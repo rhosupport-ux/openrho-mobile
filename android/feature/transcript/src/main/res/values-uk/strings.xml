@@ -20,9 +20,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Завантаження попередніх повідомлень</string>
-    <string name="transcript_empty_loading_description">Завантаження сесії</string>
+    <string name="transcript_empty_loading_description">Завантаження чату</string>
     <string name="transcript_empty_title">Повідомлень ще немає</string>
-    <string name="transcript_empty_subtitle">Почніть сесію нижче</string>
+    <string name="transcript_empty_subtitle">Напишіть нижче, щоб почати</string>
     <string name="transcript_compaction_queued">Компактування в черзі</string>
 
     <!-- Code blocks -->
@@ -79,7 +79,7 @@
     <string name="transcript_tool_failed">Помилка</string>
     <string name="transcript_tool_running">Виконується</string>
     <string name="transcript_tool_completed">Завершено</string>
-    <string name="transcript_subagent_open_click_label">Відкрити сесію субагента</string>
+    <string name="transcript_subagent_open_click_label">Відкрити чат субагента</string>
     <string name="transcript_tool_group_failed_count">З помилкою: %1$d</string>
     <string name="transcript_expanded">Розгорнуто</string>
     <string name="transcript_collapsed">Згорнуто</string>
@@ -167,7 +167,55 @@
         <item quantity="other">%1$d думок</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s і ще</string>
+    <string name="transcript_tools_searched_web">шукав у інтернеті</string>
+    <string name="transcript_tools_searched_files">шукав у файлах</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">прочитав %1$s</string>
+    <string name="transcript_tools_changed_one">змінив %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">прочитав %1$d сторінку</item>
+        <item quantity="few">прочитав %1$d сторінки</item>
+        <item quantity="many">прочитав %1$d сторінок</item>
+        <item quantity="other">прочитав %1$d сторінок</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">прочитав %1$d файл</item>
+        <item quantity="few">прочитав %1$d файли</item>
+        <item quantity="many">прочитав %1$d файлів</item>
+        <item quantity="other">прочитав %1$d файлів</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">змінив %1$d файл</item>
+        <item quantity="few">змінив %1$d файли</item>
+        <item quantity="many">змінив %1$d файлів</item>
+        <item quantity="other">змінив %1$d файлів</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">запустив %1$d команду</item>
+        <item quantity="few">запустив %1$d команди</item>
+        <item quantity="many">запустив %1$d команд</item>
+        <item quantity="other">запустив %1$d команд</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">запустив %1$d скрипт</item>
+        <item quantity="few">запустив %1$d скрипти</item>
+        <item quantity="many">запустив %1$d скриптів</item>
+        <item quantity="other">запустив %1$d скриптів</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">запитав %1$d агента</item>
+        <item quantity="few">запитав %1$d агента</item>
+        <item quantity="many">запитав %1$d агентів</item>
+        <item quantity="other">запитав %1$d агентів</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">використав %1$s %2$d раз</item>
+        <item quantity="few">використав %1$s %2$d рази</item>
+        <item quantity="many">використав %1$s %2$d разів</item>
+        <item quantity="other">використав %1$s %2$d разів</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Запитання</string>
@@ -199,7 +247,7 @@
     <string name="transcript_failed_send_move_to">Перемістити до %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Нова сесія</string>
+    <string name="transcript_session_link_new_session">Новий чат</string>
     <string name="transcript_links_to_description">Посилання на %1$s</string>
     <string name="transcript_link_preview_video">Відео</string>
     <string name="transcript_link_preview_post">Допис</string>

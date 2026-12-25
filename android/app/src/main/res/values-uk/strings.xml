@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Не вдалося додати надіслані елементи</string>
-    <string name="app_alert_open_session_failed_title">Не вдалося відкрити сесію</string>
+    <string name="app_alert_open_session_failed_title">Не вдалося відкрити чат</string>
     <string name="app_alert_pairing_failed_title">Не вдалося сполучити із сервером</string>
     <string name="app_pairing_confirm">Сполучити</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Редагувати %1$s</string>
     <string name="app_servers_remove_description">Видалити %1$s</string>
     <string name="app_servers_remove_confirm_title">Видалити %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Адресу й пароль буде видалено з цього пристрою (%1$s). Сесії на сервері залишаться без змін.</string>
+    <string name="app_servers_remove_confirm_message">Це забуде адресу та пароль на цьому %1$s. Чати на сервері не зміняться.</string>
     <string name="app_servers_remove_confirm">Видалити сервер</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Перевірте, чи комп’ютер увімкнено, чи OpenRho на ньому відкрито і чи цей телефон у тій самій мережі Wi-Fi.</string>
-    <string name="app_error_check_computer">Перевірте, чи комп’ютер увімкнено і чи OpenRho на ньому відкрито.</string>
+    <string name="app_error_check_same_network">Перевірте, що компʼютер увімкнено, OpenRho на ньому відкрито, а цей телефон — у тій самій мережі Wi-Fi.</string>
+    <string name="app_error_check_computer">Перевірте, що компʼютер увімкнено, а OpenRho на ньому відкрито.</string>
     <string name="app_error_check_address">Перевірте, чи немає в адресі помилок. Якщо вона закінчується на .ts.net, увімкніть Tailscale на цьому телефоні.</string>
     <string name="app_error_check_internet">Перевірте підключення цього телефону до інтернету.</string>
     <string name="app_error_phase">Етап: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Необов’язково</string>
     <string name="app_connection_progress_pairing">Сполучення</string>
     <string name="app_connection_progress_connecting">Підключення</string>
-    <string name="app_connection_progress_loading_sessions">Завантаження сесій</string>
+    <string name="app_connection_progress_loading_sessions">Завантаження чатів</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Сполучити з %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Сполучення</string>
     <string name="app_error_phase_connect">Підключитися</string>
-    <string name="app_error_phase_load_sessions">Завантажити сесії</string>
+    <string name="app_error_phase_load_sessions">Завантажити чати</string>
     <string name="app_error_candidate_detail">Варіант %1$d: %2$s</string>
     <string name="app_error_invalid_address">Недоступно (некоректна адреса)</string>
     <string name="app_error_title_pair">Не вдалося сполучити</string>
-    <string name="app_error_title_load_sessions">Не вдалося завантажити сесії</string>
+    <string name="app_error_title_load_sessions">Не вдалося завантажити чати</string>
     <string name="app_error_title_connect">Не вдалося підключитися до %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Не вдалося підключитися до %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">сервера</string>
+    <string name="app_resonance_server_fallback_name">Ваш компʼютер</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Назва</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Буфер обміну порожній</string>
     <string name="app_paste_not_a_pairing_link">Це не посилання для сполучення</string>
-    <string name="app_server_no_longer_saved">Цей сервер більше не збережено на цьому пристрої (%1$s). Підключіться до нього знову, щоб відкрити сесію.</string>
-    <string name="app_session_no_longer_available">Можливо, її видалено або сервер недоступний.</string>
+    <string name="app_server_no_longer_saved">Цей сервер більше не збережено на цьому %1$s. Підключіться до нього знову, щоб відкрити чат.</string>
+    <string name="app_session_no_longer_available">Можливо, його видалили або сервер недоступний.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Підключено до %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Щоб видалити обліковий запис, вийдіть, увійдіть знову й видаліть його протягом 5 хвилин. Так ми переконаємося, що це ви.</string>
     <string name="app_account_delete_apple_plan">У вас є підписка в App Store. Спершу скасуйте її там, а потім видаліть обліковий запис.</string>
     <string name="app_account_delete_failed">Не вдалося видалити обліковий запис. Спробуйте ще раз або напишіть на support@rhobear.ai.</string>
-    <string name="app_account_no_servers">На вашому обліковому записі поки немає серверів. Відкрийте OpenRho на десктопі свого сервера й увійдіть там з тим самим обліковим записом.</string>
+    <string name="app_account_no_servers">На вашому обліковому записі ще немає серверів. Відкрийте OpenRho на компʼютері й увійдіть там із тим самим обліковим записом.</string>
     <string name="app_account_server_online">У мережі</string>
     <string name="app_account_server_offline">Не в мережі</string>
     <string name="app_account_no_browser">На цьому телефоні немає браузера для входу. Установіть або увімкніть браузер і спробуйте ще раз.</string>
@@ -169,16 +169,17 @@
     <string name="app_plans_cancel_keep">Залишити тариф</string>
     <string name="app_plans_cancel_at_google">Скасувати в Google</string>
     <string name="app_plans_delete_first">Google Play ще поновлює ваш тариф. Спершу скасуйте його там, а потім видаліть обліковий запис.</string>
-    <string name="app_pairing_invalid_code">Це не код сполучення OpenRho. У десктопній версії OpenRho на вашому сервері відкрийте Налаштування → Сполучення, потім скануйте його QR-код або скопіюйте посилання.</string>
+    <string name="app_pairing_invalid_code">Це не код сполучення OpenRho. У OpenRho на компʼютері відкрийте Пристрої → Сполучити телефон (у старіших версіях: Налаштування → Сполучення), потім відскануйте його QR-код або скопіюйте посилання.</string>
     <string name="app_pairing_unusable_address">Не вдалося використати адресу «%1$s» із цього коду сполучення: вона %2$s.</string>
-    <string name="app_pairing_loopback">Цей сервер прослуховує лише localhost, тому цей %1$s не може до нього підключитися. Натомість сполучіть через Налаштування → Сполучення у десктопній версії OpenRho — це працює з будь-якої мережі.</string>
+    <string name="app_pairing_loopback">Цей сервер слухає лише localhost, тому цей %1$s не може до нього дістатися. Натомість сполучіться через Пристрої → Сполучити телефон у OpenRho на компʼютері (у старіших версіях: Налаштування → Сполучення) — це працює з будь-якої мережі.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сервер, на який ви надсилали дані, більше не збережено на цьому пристрої. Підключіться до нього знову й повторіть надсилання.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">востаннє використано</string>
-    <string name="app_server_form_hint_new">Вставте посилання для сполучення з розділу Налаштування → Сполучення у десктопному OpenRho або використайте адресу й пароль, з якими працює ваш сервер OpenRho.</string>
+    <string name="app_server_form_hint_new">Вставте посилання для сполучення з Пристрої → Сполучити телефон у OpenRho на компʼютері (у старіших версіях: Налаштування → Сполучення) або введіть адресу й пароль, з якими працює ваш сервер OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Зміни збережуться після підключення до цього сервера. Його додано через сполучення, тому пароль — це токен сесії. Замість зміни пароля відскануйте новий код сполучення.</string>
     <string name="app_server_form_hint_edit">Зміни збережуться після підключення до цього сервера.</string>
+    <string name="app_account_unreachable">Зараз вхід недоступний. Перевірте інтернет або натомість підключіть компʼютер.</string>
 </resources>

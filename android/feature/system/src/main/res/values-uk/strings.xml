@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_new_session">Нова сесія</string>
+    <string name="system_new_session">Новий чат</string>
     <string name="system_start_call">Почати дзвінок</string>
-    <string name="system_open_session">Відкрити сесію</string>
+    <string name="system_open_session">Відкрити чат</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Вибрано</string>
-    <string name="system_last_viewed_session">Остання переглянута сесія</string>
+    <string name="system_last_viewed_session">Останній переглянутий чат</string>
 
     <!-- Quick actions (launcher shortcuts) -->
-    <string name="system_quick_action_session_fallback">Сесія</string>
+    <string name="system_quick_action_session_fallback">Чат</string>
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
     <!-- Shortcuts and Ask OpenRho -->
-    <string name="system_session_type_name">Сесія</string>
+    <string name="system_session_type_name">Чат</string>
     <string name="system_project_type_name">Проєкт</string>
-    <string name="system_intent_open_session_description">Відкриває сесію в OpenRho.</string>
-    <string name="system_intent_new_session_description">Починає нову сесію в OpenRho.</string>
+    <string name="system_intent_open_session_description">Відкриває чат в OpenRho.</string>
+    <string name="system_intent_new_session_description">Починає новий чат в OpenRho.</string>
     <string name="system_intent_start_voice_call_title">Почати голосовий дзвінок</string>
-    <string name="system_intent_start_voice_call_description">Починає голосовий дзвінок з OpenRho у сесії. Якщо сесію не вказано, дзвінок почнеться в останній переглянутій.</string>
+    <string name="system_intent_start_voice_call_description">Починає голосовий дзвінок з OpenRho в чаті. Якщо чата немає, дзвінок почнеться в тому, який ви переглядали востаннє.</string>
     <string name="system_intent_background_call_title">Почати голосовий дзвінок у фоні</string>
     <string name="system_intent_background_call_description">Починає голосовий дзвінок з OpenRho, не відкриваючи застосунок. Дзвінок відображається в рядку стану та на екрані блокування.</string>
     <string name="system_delivery_type_name">Спосіб надсилання</string>
     <string name="system_delivery_steer">Спрямувати</string>
     <string name="system_delivery_queue">Поставити в чергу</string>
     <string name="system_ask_title">Запитати OpenRho</string>
-    <string name="system_ask_description">Надсилає повідомлення в сесію OpenRho, не відкриваючи застосунок.</string>
+    <string name="system_ask_description">Надсилає повідомлення в чат OpenRho, не відкриваючи застосунок.</string>
     <string name="system_ask_message_title">Повідомлення</string>
     <string name="system_ask_message_placeholder">Що має зробити OpenRho?</string>
-    <string name="system_ask_session_title">Сесія</string>
-    <string name="system_ask_started_new_session">Розпочато нову сесію в %1$s</string>
+    <string name="system_ask_session_title">Чат</string>
+    <string name="system_ask_started_new_session">Почато новий чат у %1$s</string>
     <string name="system_ask_queued_for">Поставлено в чергу для «%1$s»</string>
     <string name="system_ask_sent_to">Надіслано до «%1$s»</string>
-    <string name="system_ask_your_session">ваша сесія</string>
+    <string name="system_ask_your_session">ваш чат</string>
     <string name="system_ask_no_server">Спершу відкрийте OpenRho і підключіться до сервера.</string>
-    <string name="system_ask_no_project">Спершу відкрийте OpenRho і почніть сесію.</string>
+    <string name="system_ask_no_project">Відкрийте OpenRho і спершу почніть чат.</string>
     <string name="system_ask_empty_message">Немає що надсилати.</string>
     <!-- The server's error message follows. -->
     <string name="system_ask_send_failed">Не вдалося надіслати до OpenRho. %1$s</string>
@@ -56,7 +56,7 @@
     <string name="system_recording_stopped">Запис зупинено</string>
     <string name="system_recording_stop">Зупинити запис</string>
     <string name="system_recording_stop_title">Зупинити запис</string>
-    <string name="system_recording_new_session">Нова сесія</string>
+    <string name="system_recording_new_session">Новий чат</string>
 
     <!-- Live Updates: session run -->
     <string name="system_session_working">Працює</string>
@@ -76,8 +76,8 @@
     <!-- Notification channels -->
     <string name="system_channel_voice_calls">Голосові дзвінки</string>
     <string name="system_channel_recording">Запис</string>
-    <string name="system_channel_session_runs">Запуски сесій</string>
-    <string name="system_channel_session_updates">Оновлення сесій</string>
+    <string name="system_channel_session_runs">Запуски чатів</string>
+    <string name="system_channel_session_updates">Оновлення чатів</string>
     <string name="system_channel_shared_items">Надіслані елементи</string>
     <string name="system_channel_push_attention">Потрібна ваша увага</string>
     <string name="system_channel_push_finished">Завершено</string>
@@ -158,14 +158,14 @@
     <string name="system_push_action_open">Відкрити</string>
     <string name="system_push_hint_answer">Введіть свою відповідь</string>
     <string name="system_push_hint_reply">Відповісти OpenRho</string>
-    <string name="system_push_send_failed">Не вдалося надіслати. Торкніться, щоб відкрити сесію.</string>
+    <string name="system_push_send_failed">Не вдалося надіслати. Торкніться, щоб відкрити чат.</string>
 
     <!-- Share sheet: notifications -->
     <string name="system_share_continue_notification_body">Торкніться, щоб продовжити в OpenRho</string>
 
     <!-- Share sheet -->
-    <string name="system_share_your_server">ваш сервер</string>
-    <string name="system_share_new_session_in_project">Нова сесія · %1$s</string>
+    <string name="system_share_your_server">ваш комп\'ютер</string>
+    <string name="system_share_new_session_in_project">Новий чат · %1$s</string>
     <string name="system_share_save_failed_message">Спробуйте ще раз. Якщо це повторюється, звільніть місце на пристрої.</string>
     <!-- The session's title, then its project. -->
     <string name="system_share_session_chip_description">%1$s, %2$s</string>
@@ -202,20 +202,20 @@
     <string name="system_share_save_failed_title">Не вдалося зберегти для OpenRho</string>
     <string name="system_share_continue_description">Продовжити в OpenRho</string>
     <string name="system_share_no_server_title">Спершу підключіться до сервера</string>
-    <string name="system_share_no_server_message">Відкрийте OpenRho, підключіться до вашого сервера, а потім поділіться ще раз.</string>
+    <string name="system_share_no_server_message">Відкрийте OpenRho та підключіться до свого комп\'ютера, потім поділіться знову.</string>
     <string name="system_share_send_later">Надіслати пізніше</string>
     <string name="system_share_saved_continue">Збережено. Відкрийте OpenRho, щоб продовжити</string>
     <string name="system_share_loading_description">Завантаження надісланих елементів</string>
     <string name="system_share_image_description">Зображення</string>
     <string name="system_share_image_position_description">Зображення %1$d з %2$d</string>
-    <string name="system_share_search_sessions_description">Пошук сесій</string>
-    <string name="system_share_new_session_in_project_description">Нова сесія в %1$s</string>
+    <string name="system_share_search_sessions_description">Пошук чатів</string>
+    <string name="system_share_new_session_in_project_description">Новий чат у %1$s</string>
     <string name="system_share_choose_project_description">Вибрати проєкт для сесії</string>
     <string name="system_share_message_placeholder">Повідомлення</string>
     <string name="system_share_sent_to">Надіслано до %1$s</string>
     <string name="system_share_sending_description">Надсилання</string>
     <string name="system_share_sent_description">Надіслано</string>
-    <string name="system_share_sessions_title">Сесії</string>
+    <string name="system_share_sessions_title">Чати</string>
     <string name="system_share_pinned_header">Закріплені</string>
     <string name="system_share_recents_header">Нещодавні</string>
 </resources>

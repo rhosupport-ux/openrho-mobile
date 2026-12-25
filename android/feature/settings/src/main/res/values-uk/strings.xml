@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Зовнішній вигляд</string>
     <string name="settings_appearance_mode_header">Режим</string>
+    <string name="settings_appearance_mode_menu">Світла або темна</string>
     <string name="settings_appearance_theme">Тема</string>
 
     <!-- Appearance › Themes -->
@@ -10,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Пошук тем</string>
     <string name="settings_themes_no_matches">Відповідних тем немає</string>
     <string name="settings_themes_preview_description">Попередній перегляд розшифровки</string>
-    <string name="settings_themes_preview_user_message">Допоможи покращити екран сесії. Покажи, що знайдеш, і поясни зміни.</string>
+    <string name="settings_themes_preview_user_message">Допоможіть покращити екран чату. Покажіть, що знайшли, і поясніть зміни.</string>
     <string name="settings_themes_preview_reply">Знайшов проблему з компонуванням у %1$s. Розшифровка й редактор повідомлень ділять доступну висоту, тож клавіатура добре допомагає перевірити компонування.</string>
 
     <!-- Language -->
@@ -56,14 +57,20 @@
     <string name="settings_notifications_title">Сповіщення</string>
     <string name="settings_email_support">Написати в підтримку</string>
     <string name="settings_privacy_policy">Політика конфіденційності</string>
+    <string name="settings_licenses_title">Ліцензії з відкритим кодом</string>
+    <string name="settings_notifications_kind_needs_you">Потрібна ваша увага</string>
+    <string name="settings_notifications_kind_finished">Завершено</string>
+    <string name="settings_notifications_kind_failed">Щось пішло не так</string>
     <string name="settings_notifications_kind_other_agents">Запити від ваших Claude чи Codex</string>
-    <string name="settings_notifications_off_footer">Отримуйте сповіщення, коли сесія завершується, ставить запитання або потребує дозволу.</string>
+    <string name="settings_notifications_hide_words">Приховувати текст на екрані блокування</string>
+    <string name="settings_notifications_hide_words_summary">Коли текст приховано, сповіщення лише скаже, що агент завершив роботу або чекає на вас.</string>
+    <string name="settings_notifications_off_footer">Отримуйте сповіщення, коли чат завершиться, запитає щось або знадобиться дозвіл.</string>
     <string name="settings_notifications_blocked_footer">Сповіщення для OpenRho вимкнено в налаштуваннях Android.</string>
-    <string name="settings_notifications_unsupported_footer">Цей сервер не підтримує сповіщення. Оновіть OpenRho на своєму сервері.</string>
+    <string name="settings_notifications_unsupported_footer">Цей комп\'ютер ще не надсилає сповіщення. Оновіть OpenRho на ньому.</string>
     <string name="settings_notifications_open_android_settings">Відкрити налаштування Android</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Сесії</string>
+    <string name="settings_sessions_title">Чати</string>
     <string name="settings_sessions_composer_header">Редактор повідомлень</string>
     <string name="settings_sessions_return_key_sends">Надсилати клавішею Enter</string>
     <string name="settings_sessions_dictation">Диктування</string>
@@ -81,15 +88,15 @@
     <string name="settings_sessions_thinking_open">Завжди відкрито</string>
     <string name="settings_sessions_thinking_folded">Згорнуто</string>
     <string name="settings_sessions_thinking_hidden">Приховано</string>
-    <string name="settings_sessions_new_sessions_header">Нові сесії</string>
+    <string name="settings_sessions_new_sessions_header">Нові чати</string>
     <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
     <string name="settings_sessions_default_agent">Агент за замовчуванням</string>
-    <string name="settings_sessions_list_header">Список сесій</string>
+    <string name="settings_sessions_list_header">Список чатів</string>
     <string name="settings_sessions_group_by">Групувати за</string>
-    <string name="settings_sessions_open_sessions">Відкриті сесії</string>
-    <string name="settings_sessions_open_sessions_footer">Параметр «Відкриті сесії» залишає сесії, які ви відкриваєте, вгорі списку, доки ви їх не закриєте.</string>
-    <string name="settings_sessions_servers_header">Показувати сесії із серверів</string>
-    <string name="settings_sessions_servers_footer">Список сесій також показує сесії з інших ваших серверів. Якщо відкрити одну з них, ви перемкнетеся на її сервер.</string>
+    <string name="settings_sessions_open_sessions">Відкриті чати</string>
+    <string name="settings_sessions_open_sessions_footer">«Відкриті чати» тримають ті чати, які ви відкрили, нагорі списку, поки ви їх не закриєте.</string>
+    <string name="settings_sessions_servers_header">Показувати чати з</string>
+    <string name="settings_sessions_servers_footer">У списку чатів показуються також чати з ваших інших серверів. Відкриття такого чату перемикає на його сервер.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Показувати всі %1$d сервер</item>
         <item quantity="few">Показувати всі %1$d сервери</item>
@@ -212,6 +219,29 @@
     <string name="settings_connections_remove_description">%1$s припинить використовувати цей обліковий запис на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Потрібен вхід</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Навички</string>
+    <string name="settings_skills_empty">На %1$s ще немає навичок. Додайте їх там у OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Не вдалося завантажити навички</string>
+    <string name="settings_skills_loading">Завантаження навичок</string>
+    <string name="settings_skills_on">Увімкнено</string>
+    <string name="settings_skills_gone">Цієї навички більше немає</string>
+    <string name="settings_skills_turn_failed_on">Не вдалося ввімкнути %1$s</string>
+    <string name="settings_skills_turn_failed_off">Не вдалося вимкнути %1$s</string>
+    <string name="settings_connectors_title">Конектори</string>
+    <string name="settings_connectors_empty">На %1$s ще немає конекторів. Додайте їх там у OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Не вдалося завантажити конектори</string>
+    <string name="settings_connectors_loading">Завантаження конекторів</string>
+    <string name="settings_connectors_state_ready">Готово</string>
+    <string name="settings_connectors_state_connecting">Підключення</string>
+    <string name="settings_connectors_state_needs_sign_in">Потрібен вхід</string>
+    <string name="settings_connectors_state_off">Вимкнено</string>
+    <string name="settings_connectors_state_failed">Не вдалося підключитися</string>
+    <string name="settings_connectors_sign_in">Увійти</string>
+    <string name="settings_connectors_sign_in_on_computer">Увійти на %1$s</string>
+    <string name="settings_connectors_change_at_computer">Змінити це на %1$s</string>
+    <string name="settings_connectors_try_again">Спробувати ще раз</string>
+    <string name="settings_connectors_sign_in_failed">Не вдалося увійти до %1$s</string>
+    <string name="settings_connectors_may">Що агенти можуть робити з %1$s</string>
     <string name="settings_connectors_may_allow">Дозволено</string>
     <string name="settings_connectors_may_ask">Запитувати</string>
     <string name="settings_connectors_may_never">Ніколи</string>
@@ -220,6 +250,15 @@
     <string name="settings_connectors_allow_away">Він використовуватиме %1$s без запиту, зокрема на вашому комп\'ютері.</string>
     <string name="settings_connectors_no_lock">На цьому телефоні немає блокування екрана. Увімкніть його в налаштуваннях Android, а потім знову виберіть «Дозволено».</string>
     <string name="settings_connectors_may_note">Запитувати: агенти запитують щоразу перед використанням. Дозволено: запитують лише перед надсиланням або видаленням. Ніколи: жоден агент не використовує. Читання (поки не вибрано інше): агенти читають дані та запитують перед внесенням змін.</string>
+    <string name="settings_connectors_change_failed">Не вдалося змінити %1$s</string>
+    <string name="settings_connectors_unknown_reason">Комп\'ютер не сказав, що це за конектор.</string>
+    <string name="settings_connectors_reason_title">Не вдалося підключити %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Немає зв\'язку з %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Перевірте, що він увімкнений і OpenRho відкритий.</string>
+    <string name="settings_capabilities_unreachable">Немає зв\'язку з %1$s. Перевірте, що він увімкнений і OpenRho відкритий.</string>
+    <string name="settings_capabilities_update_title">Оновіть OpenRho на %1$s</string>
+    <string name="settings_capabilities_update_description">У його версії ще немає цього списку.</string>
+    <string name="settings_capabilities_too_old">OpenRho там застарий для цього. Оновіть його, а потім спробуйте ще раз.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Увімкнено</string>
@@ -233,21 +272,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">«%1$s» на іншому сервері. Виберіть сесію на цьому сервері або змініть сервер.</string>
-    <string name="settings_delegator_mode_footer">Вбудований режим працює через OpenAI без сесії. Режим сесії OpenRho працює в сесії на вашому сервері.</string>
+    <string name="settings_delegator_mode_footer">Вбудований працює на OpenAI, без чату. OpenRho Chat працює в чаті на вашому комп\'ютері.</string>
     <string name="settings_delegator_built_in">Вбудований</string>
-    <string name="settings_delegator_opencode_session">Сесія OpenRho</string>
-    <string name="settings_delegator_target_header">Цільова сесія</string>
-    <string name="settings_delegator_target_footer">Автоматичний вибір використовує сесію «Voice» на цьому сервері. Поточна сесія — ту, що на екрані.</string>
+    <string name="settings_delegator_opencode_session">Чат OpenRho</string>
+    <string name="settings_delegator_target_header">Цільовий чат</string>
+    <string name="settings_delegator_target_footer">«Автоматично» бере чат «Голос» на цьому сервері. «Переглядуваний чат» — той, що відкрито на екрані.</string>
     <string name="settings_delegator_automatic">Автоматично</string>
-    <string name="settings_delegator_viewed_session">Поточна сесія</string>
-    <string name="settings_delegator_search_placeholder">Пошук сесій</string>
-    <string name="settings_delegator_sessions_header">Виберіть сесію</string>
-    <string name="settings_delegator_sessions_footer">Вибрана сесія зберігає свою модель.</string>
-    <string name="settings_delegator_no_sessions">На цьому сервері немає сесій</string>
-    <string name="settings_delegator_no_matching_sessions">Відповідних сесій немає</string>
-    <string name="settings_delegator_new_session">Нова сесія</string>
+    <string name="settings_delegator_viewed_session">Переглядуваний чат</string>
+    <string name="settings_delegator_search_placeholder">Пошук чатів</string>
+    <string name="settings_delegator_sessions_header">Виберіть чат</string>
+    <string name="settings_delegator_sessions_footer">Вибраний чат зберігає свою модель.</string>
+    <string name="settings_delegator_no_sessions">Немає чатів на цьому сервері</string>
+    <string name="settings_delegator_no_matching_sessions">Немає відповідних чатів</string>
+    <string name="settings_delegator_new_session">Новий чат</string>
     <string name="settings_delegator_direct">Напряму</string>
-    <string name="settings_delegator_direct_session_unavailable">Напряму · Сесія недоступна</string>
+    <string name="settings_delegator_direct_session_unavailable">Напряму · Чат недоступний</string>
     <string name="settings_delegator_another_server">%1$s · Інший сервер</string>
 
     <!-- Voice › Key Editor -->
@@ -287,10 +326,13 @@
     <string name="settings_voice_read_aloud_automatic_detail">Голос, який Android використовує для вашої мови</string>
     <string name="settings_voice_read_aloud_numbered">Голос %1$d</string>
     <string name="settings_voice_read_aloud_footer">Інші голоси можна завантажити в налаштуваннях синтезу мовлення Android.</string>
+    <string name="settings_voice_read_aloud_footer_phone">У Налаштуваннях, Моделі на цьому %1$s, є ще одна: %2$s, для англійської.</string>
+    <string name="settings_voice_read_aloud_downloaded">Завантажено · читає англійською</string>
     <string name="settings_voice_read_aloud_sample">Привіт, я Rho. Ось так я читаю ваші відповіді.</string>
     <string name="settings_voice_read_aloud_failed">Не вдалося відтворити цей голос.</string>
+    <string name="settings_voice_key_signed_in">Ви увійшли</string>
     <string name="settings_voice_calls_header">Дзвінки</string>
-    <string name="settings_voice_raise_to_talk_hint">Починати дзвінок через розмовний динамік, коли ви підносите телефон до вуха у відкритій сесії</string>
+    <string name="settings_voice_raise_to_talk_hint">Починати дзвінок через вушний динамік, коли підносите телефон до вуха в чаті</string>
     <string name="settings_voice_enable">Увімкнути голос</string>
     <string name="settings_voice_model">Модель</string>
     <string name="settings_voice_model_description">Голосова модель</string>
@@ -358,7 +400,7 @@
     <string name="settings_servers_edit_server">Редагувати %1$s…</string>
     <string name="settings_servers_rename_message">Цю назву використовує лише цей %1$s. Залиште поле порожнім, щоб використати власну назву сервера.</string>
     <string name="settings_servers_remove_title">Видалити %1$s?</string>
-    <string name="settings_servers_remove_message">Адресу й пароль буде видалено на цьому %1$s. Сесії на сервері залишаться без змін.</string>
+    <string name="settings_servers_remove_message">%1$s забуде адресу та пароль. Ваші чати на ньому залишаться.</string>
     <string name="settings_servers_remove_server">Видалити сервер</string>
     <string name="settings_servers_current_server_state">Поточний сервер, %1$s</string>
     <string name="settings_servers_switch_label">Перемкнутися на цей сервер</string>
@@ -373,12 +415,48 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Вставити</string>
     <string name="settings_pairing_no_camera_title">Камера недоступна</string>
-    <string name="settings_pairing_no_camera_message">Скопіюйте посилання для сполучення з Налаштування → Сполучення в OpenRho на десктопі вашого сервера, а тоді вставте його сюди.</string>
+    <string name="settings_pairing_no_camera_message">Скопіюйте посилання для сполучення з «Пристрої → Сполучити телефон» у OpenRho на комп\'ютері (у старіших версіях: Налаштування → Сполучення), а потім вставте його тут.</string>
     <string name="settings_pairing_camera_off_title">Доступ до камери вимкнено</string>
     <string name="settings_pairing_camera_off_message">Дозвольте доступ до камери в налаштуваннях, щоб сканувати QR-код, або вставте посилання для сполучення з OpenRho на десктопі.</string>
     <string name="settings_pairing_nothing_to_paste_title">Нічого вставляти</string>
-    <string name="settings_pairing_nothing_to_paste_message">У буфері обміну немає посилання для сполучення. Скопіюйте його з Налаштування → Сполучення в OpenRho на десктопі, а тоді спробуйте ще раз.</string>
+    <string name="settings_pairing_nothing_to_paste_message">У буфері обміну немає посилання для сполучення. Скопіюйте його з «Пристрої → Сполучити телефон» у OpenRho на комп\'ютері (у старіших версіях: Налаштування → Сполучення), а потім спробуйте ще раз.</string>
     <string name="settings_pairing_point_camera">Наведіть камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставити посилання для сполучення</string>
-    <string name="settings_pairing_computer_hint">На вашому сервері відкрийте Налаштування → Сполучення у десктопі OpenRho або виконайте rho pair у терміналі.</string>
+    <string name="settings_pairing_computer_hint">У OpenRho на комп\'ютері відкрийте «Пристрої → Сполучити телефон» (у старіших версіях: Налаштування → Сполучення) або виконайте rho pair у терміналі.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Зараз у роботі</string>
+    <string name="settings_at_work_now_checking">Перевірка…</string>
+    <string name="settings_at_work_now_at_work">У роботі</string>
+    <string name="settings_at_work_now_quiet">Простій</string>
+    <string name="settings_at_work_now_off">Вимкнено або немає зв\'язку</string>
+    <string name="settings_at_work_now_sign_in_failed">Помилка входу</string>
+    <string name="settings_at_work_now_processor">Процесор</string>
+    <string name="settings_at_work_now_memory">Пам\'ять</string>
+    <string name="settings_at_work_now_disk">Диск</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% зайнято</string>
+    <string name="settings_at_work_now_free">%1$s вільно</string>
+    <string name="settings_at_work_now_free_of">%1$s з %2$s вільно</string>
+    <string name="settings_at_work_now_not_known">Невідомо</string>
+    <string name="settings_at_work_now_gigabytes">%1$s ГБ</string>
+    <string name="settings_at_work_now_low">Низька</string>
+    <string name="settings_at_work_now_update">Оновіть OpenRho на цьому комп\'ютері, щоб побачити це</string>
+    <string name="settings_at_work_now_add_computer">Додайте комп\'ютер, щоб бачити його агентів.</string>
+    <string name="settings_at_work_now_last_seen">Востаннє бачили %1$s</string>
+    <string name="settings_at_work_now_just_now">щойно</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d хв тому</string>
+    <string name="settings_at_work_now_hours_ago">%1$d год тому</string>
+    <string name="settings_at_work_now_days_ago">%1$d дн тому</string>
+    <string name="settings_at_work_now_helper_one">і 1 помічник</string>
+    <string name="settings_at_work_now_helpers_many">і %1$d помічників</string>
+    <string name="settings_at_work_now_untitled">Новий чат</string>
+    <string name="settings_at_work_now_opens">Відкриває цей чат</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Низька</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s і 1 помічник</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s і %3$d помічників</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s і 1 помічник</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s і %2$d помічників</string>
 </resources>

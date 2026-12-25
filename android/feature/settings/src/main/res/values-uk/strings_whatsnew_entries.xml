@@ -4,9 +4,213 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Сесії на вашому сервері — на вашому телефоні. Стежте за їхньою роботою та надсилайте наступний крок.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Сполучайте сервер за кодом або його адресою та перемикайтеся між серверами зі списку сесій.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Чати з вашого сервера — просто на телефоні. Слідкуйте, як вони працюють, і надсилайте наступний крок.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Сполучіть сервер за кодом або адресою та перемикайтеся між серверами зі списку чатів.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Надсилайте текст, фото й файли або диктуйте замість введення тексту.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Діліться вмістом із будь-якого застосунку просто в сесію.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Відкрийте список сесій і продовжте з того місця, де зупинилися</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Поділіться з будь-якого застосунку одразу в чат.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Відкрийте список чатів і продовжте, де зупинилися</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Увійти через RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Доступ до серверів на вашому обліковому записі звідусіль — без адреси й пароля.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Увійдіть через Apple, Google, GitHub або посилання з листа.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Ваші сервери з’являться у списку, щойно OpenRho на комп’ютері увійде з тим самим обліковим записом.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Якщо сервер не відповідає, перший екран тепер підкаже, що спробувати.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Налаштування › Сервери › Обліковий запис RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Скаржитися на відповідь</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Повідомте RHOBEAR, якщо відповідь шкідлива або неправильна, не виходячи з застосунку.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Спершу побачите саме те, що надішлете: відповідь і модель, яка її написала.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Працює без облікового запису.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Торкніться останньої кнопки під завершеною відповіддю</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Розмова з поля повідомлення</string>
+    <string name="settings_whatsnew_entry_talk_summary">Якщо є голосовий ключ, порожнє поле повідомлення показує хвилю: торкніться її, щоб говорити з агентом цього чату.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Напишіть щось — і кнопка перетвориться на «Надіслати».</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Мікрофон поруч і далі перетворює вашу мову на текст.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">У Налаштування › Голос можна вказати власний ключ OpenAI просто на телефоні. Ключ Google потрібен на комп’ютері.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">У Налаштування › Голос також вибирають голос, який читає вам відповіді.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">«Слухати» вмикається одразу, і на довгих відповідях, і в беззвучному режимі.</string>
+    <string name="settings_whatsnew_entry_talk_example">Торкніться хвилі в порожньому полі повідомлення</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Чому ви не в мережі</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Телефон скаже, коли OpenRho закрито на комп’ютері, коли комп’ютер був тут востаннє або що в вас немає Інтернету. Коли все з’явиться знову, він підключиться сам.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Бачте, що воно робить</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Поки агент працює, останній рядок чату показує, що відбувається саме зараз.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">«Міркування» та довгі команди рахують секунди.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Показує файл, який читає або пише, сайт, який відкриває, і команду, яку виконує.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Якщо довго нічого не відбувається або зникає з’єднання, воно про це скаже.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Міркування, 1 хв 12 с</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Дзвінки з ключем Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Для розмови достатньо ключа Google на комп’ютері: хвиля сама почне дзвінок.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Більше про кожну модель</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">У списку моделей видно, скільки кожна читає за раз, позначку для тих, що бачить картинки, і рівень міркувань, який.used поки що, доки ви не оберете свій.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Читати відповіді вголос</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Один перемикач у Налаштуваннях, у Голосі або в меню чату — і кожну завершену відповідь вам прочитають.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Бачте, що воно думає</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Торкніться рядка «Міркування» і читайте думки моделі, поки вони з’являються.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Коли відповідь готова, вони згортаються в один рядок, який можна знову розкрити — і в старих чатах теж.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Налаштування › Чати › Міркування тримає їх завжди відкритими — згорнутими або прихованими — на всіх ваших пристроях.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Після трьох хвилин міркування можна вибрати «Відповісти зараз», «Думати менше» або «Продовжувати».</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Якщо виробник моделі надсилає лише стислий зміст або нічого, воно про це скаже.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Думка 43 с</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Оберіть агента</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Назва поруч із моделлю — це агент, який відповідає. Торкніться її, щоб вибрати іншого.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Налаштування › Моделі приховує моделі, які ви ніколи не використовуєте.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">У Налаштуваннях › Чати є тихі звуки для готової відповіді або запитання. Вони вимкнені, доки ви їх не ввімкнете.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Пропустити та прискорити</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Поки відповідь читають вголос, стрибніть на 15 секунд назад або вперед і прискорте голос.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Торкніться швидкості, щоб зробити в 1,25, 1,5 або 2 рази швидше. Так воно лишиться і для наступної відповіді.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Смужка показує, скільки вже прочитано.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Слухайте, а тоді торкніться 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Знову вхід одним дотиком</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Коли комп’ютер з вашого облікового запису RHOBEAR просить новий вхід, його замітка показує «Увійти» та відкриває обліковий запис, а не сканер сполучення.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Питає перед важливими діями</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Перед тим як агент видалить, надішле, опублікує, заплатить або зазирне на інший комп’ютер, картка скаже що, де і чи можна це відмінити.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Одне «Так» діє раз або для всього чату.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">У «Завжди» чітко видно, що саме й де ви дозволили.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Кнопка «Ні» приймає й вашо відповідь: напишіть, що зробити натомість.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Налаштування › Що йому можна зберігає всі назавжди дані дозволи. Прибрати одне можна одним дотиком.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Потрібен OpenRho 2.6 на комп’ютері.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Попросіть агента видалити папку й побачите картку</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Відкрити в OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">На rhobear.ai «Відкрити в OpenRho» переносить текст у поле повідомлення. Ви його читаєте, змінюєте й самі надсилаєте.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Що робить кожен чат</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Кожен чат у списку показує свій стан із маленькою картинкою: працює або чекає — і доки; потрібна ваша увага; завершено; або зупинено — і чому.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Відправлена робота</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Коли агент відправляє гілку або відкриває pull request, картка над полем повідомлення показує це — з перевітками і посиланням на GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Голоси від різних виробників</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Сторінка Голос показує всіх виробників, для яких на комп\'ютері є ключ, — щоб читати вам відповіді та записувати те, що ви кажете.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Ключ виробника залишається на комп\'ютері: телефон його ніколи не бачить.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Відтворіть голос, перш ніж його вибрати.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Якщо виробник не відповідає, підхопить голос вашого телефона — і про це скаже.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Відкрийте «Налаштування», «Голос», потім «Говорить», виберіть виробника, виберіть голос і торкніться відтворення.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Додайте ключі з телефона</string>
+    <string name="settings_whatsnew_entry_keys_summary">Налаштування › Підключення показує, для яких виробників моделей є ключ на комп\'ютері, і тут же дозволяє додати ключ. Ключі зберігаються на комп\'ютері, а не на цьому телефоні.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Виберіть провайдера, вставте його ключ і збережіть.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Кілька ключів для одного провайдера? Виберіть, який використовувати.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Щоб підключитися віддалено, спершу одноразово дозвольте цей телефон на комп\'ютері.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Він може додати ключ і вибрати потрібний. Але прочитати ключ він не може.</string>
+    <string name="settings_whatsnew_entry_keys_example">Додайте ключ OpenAI, а потім почніть чат</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Читайте свій код на телефоні</string>
+    <string name="settings_whatsnew_entry_files_page_summary">У меню … чату є Файли: його власна папка, папка за папкою, на телефоні.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Торкніться файлу, щоб прочитати його з підсвіткою, Markdown — як сторінку, а картинки й PDF — як є.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Пошук за назвою знаходить файл у будь-якому місці папки чату та показує, у якій папці він лежить.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Утримайте файл і виберіть «Додати до повідомлення» — він опиниться у вашому тексті, як згадка через @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">«Показати приховані файли» у меню … показує назви, що починаються з крапки.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Відкрийте чат, торкніться …, потім Файли</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Ваші кредити</string>
+    <string name="settings_whatsnew_entry_credit_summary">«Ви» показує, скільки кредитів RHOBEAR у вас лишилось, доки ви увійшли.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Графіт, Рожевий і Чіткі кольори</string>
+    <string name="settings_whatsnew_entry_skins_summary">Три нові стилі: у кожного свій день і ніч.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">«Чіткі кольори» допоможуть тим, хто однаково бачить червоний і зелений, розрізняти виконане, очікуване й зупинене.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Світлу чи Темну тему тепер можна вибрати одним дотиком угорі справа в «Налаштуваннях» і «Ви».</string>
+    <string name="settings_whatsnew_entry_skins_example">Налаштування › Вигляд › Тема</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Мої сервери</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Кожен комп\'ютер, який ви підключаєте, має одну адресу й одну назву, і повідомлення про нього показує, який це комп\'ютер.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Ваш тариф у «Ви»</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">«Ви» показує ваш тариф і коли він продовжується. «Скасувати тариф» розповідає, що у вас залишиться, а далі відкриває сторінку Google Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Одна кнопка, три форми</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Кнопка в полі повідомлення — це хвиля, щоб говорити, стрілка, щоб надіслати, і квадрат, щоб зупинити; вона змінюється з однієї на іншу.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Сповіщення з вашого комп\'ютера</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Комп\'ютер повідомляє цей телефон, коли чат завершується, ставиться запитання чи потребує дозволу — для кожного чату, який він веде.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Налаштування › Сповіщення: виберіть, про що сповіщати. Коли потрібна ваша увага, коли завершено, коли щось пішло не так.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Ваш Claude або Codex щось запитує на комп\'ютері? Одне торкання — і застосунок відкривається.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Оновіть OpenRho на комп\'ютері до збірки, яка їх надсилає.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">«Приховувати текст на екрані блокування» ховає слова з банера.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Увімкніть сповіщення, а потім запустіть чат на комп\'ютері</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Ліцензії з відкритим кодом</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Тепер «Налаштування» показує ліцензії всього, з чого складено OpenRho для Android.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Навички та конектори: увімкнено чи вимкнено</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">У Налаштуваннях тепер є сторінки Навички та Конектори. Дивіться, що пропонує ваш комп\'ютер, і вмикайте або вимикайте кожне.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Кожен рядок каже, що він робить: Готово, Підключається, Потрібен вхід, Вимкнено або Не вдалося підключитися.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Конектор, якому потрібен вхід, покаже «Увійти» тут або підкаже, де це зробити.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Нічого не додається та не видаляється на цьому телефоні.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Відкрийте Налаштування › Конектори та вимкніть одне з них</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Покажіть йому картинку під час розмови</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Додайте картинку до поля повідомлення під час дзвінка й запитайте про неї. Вона піде разом із тим, що ви скажете далі.</string>
+    <string name="settings_whatsnew_entry_timers_title">Таймери в деталях чату</string>
+    <string name="settings_whatsnew_entry_timers_summary">Бачите таймери, які встановив чат, і коли кожен спрацює наступного разу. Поставте один на паузу або видаліть.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Голос, який живе на телефоні</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Завантажте Alba один раз — і вона читатиме вам відповіді англійською без інтернету.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Ніщо з почутого не покидає ваш телефон.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Виберіть її в Налаштуваннях: Голос › Говорить, поруч із голосами Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Відкрийте Налаштування, Моделі на цьому телефоні, і завантажте Alba в розділі Голоси</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Чат і код</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">У списку тепер дві вкладки: Чат — для розмов, таймерів і вашого агента, а Код — щоб щось створювати.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Чат стартує з малою кількістю інструментів. Торкніться +, щоб увімкнути конектор для одного чату — і лише для нього.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Код працює як раніше, з усіма інструментами.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">На комп\'ютері, де ще немає вкладки Чат, список лишається саме таким, як був.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Торкніться Чату над списком, потім Новий чат</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Для вас</string>
+    <string name="settings_whatsnew_entry_for_you_summary">«Перегляд нового» тепер «Для вас»: чат показує одну річ, яку варто побачити, і ставить одне запитання, яке йому потрібне.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Торкніться варіанта або напишіть своїми словами. Ваша відповідь прийде в цей чат як звичайне повідомлення.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">«Пізніше» залишає картку до наступного разу. «Готово» прибирає її, а «Скасувати» повертає.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Відкрийте Для вас над своїми чатами й дайте відповідь на першу картку</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Моделі на цьому телефоні</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Моделі вміють відповідати прямо на телефоні, безкоштовно й без інтернету. Ваші слова залишаються на ньому, хіба що ви дозволите ними скористатися конектору.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Виберіть підходящу модель, побачте, скільки вона займе місця, і поставте завантаження на паузу або відновіть його.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Продовжте чат на своєму комп’ютері: у меню чата є «Продовжити» з назвою комп’ютера.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Відкрийте Налаштування, далі Моделі на цьому телефоні</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Зараз у роботі</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">У «Мої сервери» є сторінка для кожного збереженого комп’ютера: як він працює і які чати зараз на ньому.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Торкніться чата, щоб відкрити його, навіть на іншому комп’ютері: телефон спершу переключиться на нього.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Відкрийте «Ви», «Мої сервери», далі «Зараз у роботі»</string>
 </resources>
