@@ -103,6 +103,7 @@
     <string name="voice_provider_state_offline">Bezsaistē</string>
     <string name="voice_provider_place_phone">Šis tālrunis</string>
     <string name="voice_provider_place_tablet">Šis planšetdators</string>
+    <string name="voice_provider_brand_computer_account">Tava datora konts</string>
     <string name="voice_provider_brand_openai_account">Tavs OpenAI konts</string>
     <string name="voice_provider_name">%1$s ierīcē %2$s</string>
     <string name="voice_provider_subtitle">Ierīcē %1$s</string>
@@ -132,6 +133,7 @@
     <string name="voice_diagnosis_missing_phone_key">Pievieno savu %1$s API atslēgu, lai šis %2$s varētu veikt zvanus.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Šis tālrunis pašlaik nevar pārvērst runu vārdos. Mēģini vēlreiz pēc brīža.</string>
     <string name="voice_error_microphone_denied">Iestatījumos atļauj piekļuvi mikrofonam, lai sarunātos ar savu sesiju.</string>
     <string name="voice_error_audio_format_unavailable">Audio ierīces formāts netiek atbalstīts.</string>
     <string name="voice_error_audio_engine_rejected">Neizdevās ieslēgt zvana skaņu. Pēc brīža mēģini vēlreiz.</string>
@@ -199,15 +201,38 @@
     <string name="voice_maker_problem_check_key">Pārbaudīt atslēgu</string>
     <string name="voice_maker_problem_add_key">Pievienot atslēgu savā datorā</string>
     <string name="voice_maker_problem_no_credit">Kredīts iztērēts</string>
+    <string name="voice_maker_problem_busy">Aizņemts. Mēģini vēlreiz pēc brīža</string>
+    <string name="voice_maker_problem_too_long">Tam par garu</string>
+    <string name="voice_maker_problem_unsupported">Ar šo modeli nav iespējams</string>
+    <string name="voice_maker_problem_maker_down">Neatbild</string>
     <string name="voice_maker_says_key_refused">%1$s nepieņēma atslēgu tavā datorā.</string>
     <string name="voice_maker_says_no_key">%1$s nav atslēgas tavā datorā.</string>
     <string name="voice_maker_says_no_credit">%1$s ir beidzies kredīts.</string>
+    <string name="voice_maker_says_busy">%1$s pašlaik ir aizņemts.</string>
     <string name="voice_maker_says_too_long">%1$s nevarēja nolasīt tik daudz teksta.</string>
     <string name="voice_maker_says_unsupported">%1$s nevar lasīt ar šo balsi.</string>
+    <string name="voice_maker_says_maker_down">%1$s neatbild.</string>
+    <string name="voice_maker_says_no_answer">%1$s neatbildēja.</string>
+    <string name="voice_maker_needs_newer_openrho">Tavam datoram vajag jaunāku OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Šo nolasa tavs %2$s.</string>
+    <string name="voice_maker_writes_instead">%1$s Tavs %2$s to pierakstīja.</string>
+    <string name="voice_maker_error_broken">Neizdevās pabeigt skaņu</string>
+    <string name="voice_maker_error_needs_update">Atjaunini OpenRho savā datorā</string>
+    <string name="voice_maker_sample_text">Sveiki, esmu gatavs nolasīt tavas atbildes.</string>
+    <string name="voice_maker_price_see">Cena: skatīt %1$s</string>
+    <string name="voice_maker_price_free">Bez maksas</string>
+    <string name="voice_maker_price_hour">stundā</string>
+    <string name="voice_maker_price_a_unit">par %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ievade, %2$s izvade %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="zero">%1$s kredītu par %2$s</item>
         <item quantity="one">%1$s kredīts par %2$s</item>
         <item quantity="other">%1$s kredīti par %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="zero">%1$d balsu</item>
+        <item quantity="one">%1$d balss</item>
+        <item quantity="other">%1$d balsis</item>
     </plurals>
 </resources>

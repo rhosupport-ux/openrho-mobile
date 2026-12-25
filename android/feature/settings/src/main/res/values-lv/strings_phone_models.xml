@@ -1,28 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_models_title">Modeļi šajā ierīcē (%1$s)</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Izmanto modeli šajā ierīcē (%1$s)</string>
+    <string name="settings_phone_models_chat">Sākt sarunu</string>
+    <string name="settings_phone_models_intro">Tie atbild bez datora. Bez maksas, bez interneta. Tavi vārdi paliek šajā ierīcē (%1$s), ja vien tu neļauj savienotājam tos izmantot.</string>
+    <string name="settings_phone_models_cannot_run">Sarunu modeļi šajā ierīcē (%1$s) nevar darboties. Tiem vajag jaunāka veida procesoru. Balsis var.</string>
+    <string name="settings_phone_models_reading">Pārbauda, kas ir šajā ierīcē (%1$s)</string>
+    <string name="settings_phone_models_no_internet">Pašlaik nav interneta.</string>
+    <string name="settings_phone_models_no_internet_more">Jau esošie modeļi joprojām atbild. Lejupielādes un meklēšana gaida Wi-Fi vai mobilos datus.</string>
+    <string name="settings_phone_models_note_ready">%1$s ir gatavs.</string>
     <string name="settings_phone_models_note_freed">%1$s izdzēsts. %2$s atkal brīvs.</string>
     <string name="settings_phone_models_note_deleted">%1$s izdzēsts.</string>
+    <string name="settings_phone_models_on_phone">Šajā ierīcē (%1$s)</string>
     <string name="settings_phone_models_empty">Šajā %1$s vēl nekā nav.</string>
     <string name="settings_phone_models_empty_offered">Šajā %1$s vēl nekā nav. Modeļi sadaļā Labi darbojas šeit tam ir piemēroti.</string>
+    <string name="settings_phone_models_space_none">Vieta vēl nav izmantota.</string>
+    <string name="settings_phone_models_space_used">Izmantots: %1$s.</string>
+    <string name="settings_phone_models_space">Izmantots: %1$s, brīvs: %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Šeit darbojas labi</string>
+    <string name="settings_phone_models_runs_slowly">Darbojas, bet lēni</string>
+    <string name="settings_phone_models_runs_slowly_more">Šie atbild šeit, taču uz katru atbildi nāksies gaidīt ilgāk.</string>
+    <string name="settings_phone_models_too_big">Par lielu šai ierīcei (%1$s)</string>
+    <string name="settings_phone_models_too_big_more">Tiem vajag vairāk atmiņas, nekā ir. Tie ir šeit, lai tu zinātu, kas ir pieejams.</string>
+    <string name="settings_phone_models_fits">Der šai ierīcei (%1$s)</string>
+    <string name="settings_phone_models_runs_well">Darbojas labi</string>
+
+    <string name="settings_phone_models_in_use">Lietošanā</string>
+    <string name="settings_phone_models_ready">Gatavs</string>
+    <string name="settings_phone_models_paused">Apturēts</string>
+    <string name="settings_phone_models_checking">Pārbauda</string>
+    <string name="settings_phone_models_checking_file">Pārbauda failu</string>
+    <string name="settings_phone_models_waits_for">Gaida: %1$s</string>
+    <string name="settings_phone_models_paused_at">Apturēts pie %1$s</string>
+    <string name="settings_phone_models_downloading">Lejupielādē: %1$s</string>
+    <string name="settings_phone_models_download">Lejupielādēt</string>
+    <string name="settings_phone_models_pause">Pauzēt</string>
+    <string name="settings_phone_models_resume">Turpināt</string>
+    <string name="settings_phone_models_use">Izmantot</string>
     <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s no %2$s</string>
+
+    <string name="settings_phone_models_no_space">Tam vajag %1$s, bet ierīcē (%3$s) ir brīvi %2$s. Atbrīvo vietu un mēģini vēlreiz.</string>
+    <string name="settings_phone_models_needs_wifi">Lejupielādes gaida Wi-Fi. Ieslēdz Wi-Fi vai piekrīti mobilajiem datiem.</string>
+    <string name="settings_phone_models_offline">Pašlaik nav interneta. Pārbaudi Wi-Fi vai mobilos datus un mēģini vēlreiz.</string>
+    <string name="settings_phone_models_gated">Hugging Face pirms šī faila izsniegšanas prasa kontu, kas ir pieņēmis ražotāja noteikumus. Atver modeļa lapu, pieņem tos un mēģini vēlreiz.</string>
     <string name="settings_phone_models_gone">Veidotājs šo failu ir noņēmis. Nekas netika saglabāts. Noņem to no saraksta.</string>
     <string name="settings_phone_models_wrong_file">Fails neatbilda nospiedumam, tāpēc tas tika atmests. Nekas netika saglabāts. Mēģini vēlreiz.</string>
+    <string name="settings_phone_models_use_mobile">Izmantot mobilos datus</string>
+    <string name="settings_phone_models_open_page">Atvērt lapu</string>
     <string name="settings_phone_models_remove">Noņemt</string>
+
+    <string name="settings_phone_models_mobile_title">Izmantot mobilos datus?</string>
+    <string name="settings_phone_models_mobile_message">%1$s ir %2$s. Tā iegūšana tagad izmantos tavus mobilos datus.</string>
+    <string name="settings_phone_models_wait_wifi">Gaidīt Wi-Fi</string>
     <string name="settings_phone_models_delete_title">Dzēst šo modeli?</string>
+    <string name="settings_phone_models_delete_message">%1$s atgriežas. Vēlāk vari to iegūt atkal.</string>
     <string name="settings_phone_models_delete_message_empty">Šis modelis tiks noņemts no saraksta. Vēlāk vari to iegūt vēlreiz.</string>
+    <string name="settings_phone_models_keep">Paturēt</string>
+
+    <string name="settings_phone_models_search">Meklēt Hugging Face</string>
+    <string name="settings_phone_models_search_more">Katrs fails norāda, kā tas šeit darbotos, pirms tu to iegūsti.</string>
+    <string name="settings_phone_models_search_field">Modeļa nosaukums vai ražotājs</string>
+    <string name="settings_phone_models_search_hint">Ieraksti vismaz divus burtus.</string>
+    <string name="settings_phone_models_searching">Meklē</string>
+    <string name="settings_phone_models_search_none">Neviens modelis neatbilst „%1$s“.</string>
+    <string name="settings_phone_models_search_none_more">Pamēģini ražotāja nosaukumu vai mazāk vārdu.</string>
+    <string name="settings_phone_models_search_offline">Meklēšanai vajag internetu. Pārbaudi Wi-Fi vai mobilos datus un mēģini vēlreiz.</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face nepieņēma šajā %1$s saglabāto atslēgu. Ielīmē jaunu zemāk.</string>
+    <string name="settings_phone_models_search_failed">Neizdevās meklēt Hugging Face. Mēģini vēlreiz.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face prasa kontu, kas ir pieņēmis ražotāja noteikumus. Atver modeļa lapu.</string>
+    <string name="settings_phone_models_needs_account">Vajag kontu</string>
+
+    <string name="settings_phone_models_files">Faili</string>
+    <string name="settings_phone_models_files_more">Katrs fails norāda, kā tas darbotos šajā ierīcē (%1$s). Lejupielādē to, kuru vēlies.</string>
+    <string name="settings_phone_models_files_checking">Pārbauda failus</string>
     <string name="settings_phone_models_files_none">Šim modelim nav faila, ko šis %1$s var nolasīt.</string>
+    <string name="settings_phone_models_files_failed">Neizdevās parādīt šī modeļa failus. Mēģini vēlreiz.</string>
+    <string name="settings_phone_models_add_failed">Neizdevās pievienot šo modeli. Mēģini vēlreiz.</string>
+    <string name="settings_phone_models_no_check_value">Vietne šim failam nedeva pārbaudes vērtību, tāpēc to nevar pārbaudīt.</string>
+    <string name="settings_phone_models_no_version">Vietne nenosauca fiksētu versiju. Mēģini vēlreiz.</string>
 
     <string name="settings_phone_models_own_key">Izmantot savu atslēgu</string>
     <string name="settings_phone_models_key_title">Tava Hugging Face atslēga</string>
     <string name="settings_phone_models_key_asked">Šis modelis prasa atslēgu</string>
     <string name="settings_phone_models_key_field">Tava Hugging Face atslēga</string>
     <string name="settings_phone_models_key_saved">Atslēga ir saglabāta. Ielīmē citu, lai to mainītu.</string>
+    <string name="settings_phone_models_key_more">Glabājas tikai šajā ierīcē (%1$s) un tiek izmantota tikai modeļiem, kas to prasa.</string>
     <string name="settings_phone_models_key_check">Pārbaudīt atslēgu</string>
+    <string name="settings_phone_models_key_gated">Hugging Face pirms šī faila izsniegšanas prasa kontu, kas ir pieņēmis ražotāja noteikumus.</string>
     <string name="settings_phone_models_key_works">Hugging Face pieņem šo atslēgu.</string>
     <string name="settings_phone_models_key_wrong">Hugging Face nepieņēma šo atslēgu. Pārbaudi to lapā un pēc tam ielīmē vēlreiz.</string>
     <string name="settings_phone_models_key_none">Vēl nav saglabāta neviena atslēga. Vispirms ielīmē savu atslēgu.</string>
     <string name="settings_phone_models_key_offline">Nav interneta, tāpēc atslēgu tagad nevar pārbaudīt. Mēģini vēlreiz, kad būs internets.</string>
     <string name="settings_phone_models_key_failed">Neizdevās pārbaudīt atslēgu. Mēģini vēlreiz.</string>
+    <string name="settings_phone_models_key_status">Hugging Face atbildēja ar %1$d. Mēģini vēlāk.</string>
+
+    <string name="settings_phone_models_line_code">Raksta un pārbauda kodu.</string>
+    <string name="settings_phone_models_line_questions_code">Atbild uz jautājumiem un palīdz ar kodu.</string>
+    <string name="settings_phone_models_line_short_writing">Atbild uz īsiem jautājumiem un sakārto tavus tekstus.</string>
+    <string name="settings_phone_models_line_questions_notes">Atbild uz jautājumiem un apkopo garas piezīmes.</string>
+    <string name="settings_phone_models_line_questions_writing">Atbild uz jautājumiem un sakārto tavus tekstus.</string>
+    <string name="settings_phone_models_line_short">Atbild uz īsiem jautājumiem.</string>
+    <string name="settings_phone_models_voices">Balsis</string>
+    <string name="settings_phone_models_line_voice">Nolasa atbildes skaļi angļu valodā. Runā Alba MacKenna, izveidojis Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Ātri atbild uz īsiem jautājumiem.</string>
+    <string name="settings_phone_models_line_found">Atbild uz jautājumiem.</string>
 </resources>
