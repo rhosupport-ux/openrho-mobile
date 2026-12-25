@@ -29,8 +29,10 @@ struct VoiceTimeline: Reducer {
       if !state.phase.isTerminal { mark("voice_dropped", in: state) }
     case let .callEnded(errorMessage):
       if !state.phase.isTerminal { mark("voice_call_ended", in: state, errorMessage.map { "error=\($0)" }) }
-    case let .workAdmitted(callID, promptID):
+    case let .workAdmitted(callID, promptID, _):
       mark("voice_work_admitted", in: state, "callID=\(callID) promptID=\(promptID)")
+    case let .besideEnded(main, _):
+      mark("voice_beside_ended", in: state, "session=\(main)")
     case let .sessionStarted(callID, session):
       mark("voice_session_created", in: state, "callID=\(callID) session=\(session.id)")
     case let .draftSessionCreated(session):

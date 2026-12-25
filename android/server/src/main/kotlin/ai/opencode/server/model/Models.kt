@@ -263,6 +263,8 @@ data class OpenCodeSession(
     val forYou: ForYouCard? = null,
     /** The title of the chat that opened this one (`metadata["openrho/startedBy"]`). */
     val startedBy: String? = null,
+    /** A side chat of a talk (`metadata["openrho/beside"]`): what it says was heard, so it is never unread. */
+    val isBeside: Boolean = false,
     /** What it does and why it is quiet, by the computer's word; null from one that doesn't say. */
     val reported: ReportedState? = null,
 ) {

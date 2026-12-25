@@ -184,6 +184,16 @@ nonisolated struct OpenCodeClient: Sendable {
   var clearRevert: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   /// Copies the whole session into a new root session.
   var forkSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> OpenCodeSession
+  /// Whether a talk can have a side chat here (OpenRho 2.6 and later).
+  var offersBeside: @Sendable (_ server: OpenCodeServer) async -> Bool = { _ in false }
+  /// A read-only copy of a chat at work, for the questions of a talk.
+  /// `named`: the first of them.
+  var makeBeside: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ named: String) async throws(OpenCodeClientError) -> BesideChat
+  /// What the main chat did, read now. `since`: the last message its side
+  /// chat has.
+  var besideNotes: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ since: String?) async throws(OpenCodeClientError) -> BesideNotes
+  /// What the side chat did in the main chat after a prompt.
+  var besideActs: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ afterMessageID: String) async throws(OpenCodeClientError) -> [BesideAct]
   /// The `SessionTransfer` JSON body (`{"data": {"info", "messages"}}`).
   var exportSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Data
   var historyPage: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ cursor: String?) async throws(OpenCodeClientError) -> OpenCodeTranscriptPage
@@ -347,6 +357,12 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     stageRevert: requestStageRevert,
     clearRevert: requestClearRevert,
     forkSession: requestForkSession,
+    offersBeside: { server in
+      await OpenCodeThinkingAsk.isTaken(by: OpenCodeReadCache.shared.serverVersion(server.persistenceID))
+    },
+    makeBeside: requestMakeBeside,
+    besideNotes: requestBesideNotes,
+    besideActs: requestBesideActs,
     exportSession: requestExportSession,
     historyPage: requestHistoryPage,
     serverCapabilities: requestServerCapabilities,
@@ -395,6 +411,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     client.contextUsage = { _, _ in .inconclusive }
     client.moveToBackground = { _, _ in }
     client.takesThinkingAsks = { _ in false }
+    client.offersBeside = { _ in false }
     client.askThinking = { _, _, _ in false }
     client.tellAboutYou = { _, _ in }
     // Read beside every page refresh, as the ones above: a test that means one of them says so.

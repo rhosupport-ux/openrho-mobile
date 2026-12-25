@@ -296,7 +296,7 @@ class VoiceSteeringInstructionsTests {
         val wait = VoiceDelegator.tools.firstOrNull { it["name"] == JsonPrimitive("wait_for_session") }
         val waitDescription = wait?.get("description")?.jsonPrimitive?.content ?: ""
         assertTrue(waitDescription.contains("ending early if the user starts talking"))
-        assertTrue(delegator.contains("A session waiting on a permission or question takes no steering"))
+        assertTrue(delegator.contains("A session waiting on a permission or question takes no message"))
         assertTrue(delegator.contains("Never answer, grant, or dismiss a request the user didn't speak to."))
         assertTrue(delegator.contains("A draft waiting for the user's OK hasn't been sent."))
         assertTrue(description.contains("the result is not_sent with its pending requests"))
@@ -400,7 +400,7 @@ class VoiceSteeringInstructionsTests {
     @Test fun clarificationsStatusChecksRepeatedReadsAndAmbiguousWritesHaveDistinctRules() {
         for (engine in VoiceEngine.entries) {
             val text = VoiceInstructions.build(context, engine = engine)
-            assertTrue(text.contains("Clarifications steer the existing task; status requests ask the session for its state; a repeated read-only request is just delegated again."))
+            assertTrue(text.contains("Clarifications are passed on to the existing task; status requests ask the session for its state; a repeated read-only request is just delegated again."))
             assertTrue(text.contains("Never say \"I can't submit the same request again while it's running\"."))
             assertTrue(text.contains("Only for an external write with an uncertain outcome (a send, post, or purchase), delegate a status check first and retry the write only if it didn't happen."))
             assertTrue(text.contains("Keep any status to one short line—no repeated \"it's still running\" warnings, no \"just wait\", and no \"open the session\" unless the session is blocked on an approval or question only the user can answer there."))

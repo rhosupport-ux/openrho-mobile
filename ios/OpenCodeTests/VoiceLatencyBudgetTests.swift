@@ -320,13 +320,13 @@ struct VoiceLatencyBudgetTests {
     #expect(result["message_id"] as? String == sentIDs.first)
   }
 
-  @Test func aSteersBackgroundMoveIsTriedOnceAndLeavesThePromptItsBudget() async throws {
-    // A move that never left isn't retried for 30 s ahead of the steer.
-    let moves = LockIsolated(0)
+  @Test func theLookAtItsWorkIsTriedOnceAndLeavesThePromptItsBudget() async throws {
+    // A look that never left isn't retried for 30 s ahead of the message.
+    let looks = LockIsolated(0)
     let fixture = WireFixture { request in
       switch request.route {
-      case "POST /api/session/ses_ear/background":
-        moves.withValue { $0 += 1 }
+      case "GET /api/session/active":
+        looks.withValue { $0 += 1 }
         return .failure(.cannotConnectToHost)
       case "POST /api/session/ses_ear/prompt": return .json(status: 200, body: #"{"data":{}}"#)
       default: return .status(404)
@@ -336,8 +336,9 @@ struct VoiceLatencyBudgetTests {
     let clock = ScriptedClock()
     let output = await riding(workspace(.liveValue, viewing: ear, latency: .standard, server: fixture.server), "send_message", #"{"text":"Fix it"}"#, clock: clock)
     #expect(output.contains("message_id"), "\(output)")
-    #expect(moves.value == 1)
-    #expect(clock.sleeps.isEmpty, "Nothing waited ahead of the steer")
+    #expect(!output.contains("waits_for_running_work"), "Not known is not said")
+    #expect(looks.value == 1)
+    #expect(clock.sleeps.isEmpty, "Nothing waited ahead of the message")
   }
 
   @Test func everyStepOfAToolSharesItsBudget() async throws {

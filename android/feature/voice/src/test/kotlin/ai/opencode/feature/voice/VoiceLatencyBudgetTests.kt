@@ -42,6 +42,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -408,13 +409,13 @@ class VoiceLatencyBudgetTests {
         assertEquals(sentIDs.firstOrNull(), result.string("message_id"))
     }
 
-    @Test fun aSteersBackgroundMoveIsTriedOnceAndLeavesThePromptItsBudget() = voiceTest {
-        // A move that never left isn't retried for 30 s ahead of the steer.
-        val moves = LockIsolated(0)
+    @Test fun theLookAtItsWorkIsTriedOnceAndLeavesThePromptItsBudget() = voiceTest {
+        // A look that never left isn't retried for 30 s ahead of the message.
+        val looks = LockIsolated(0)
         val fixture = WireFixture { request ->
             when (request.route) {
-                "POST /api/session/ses_ear/background" -> {
-                    moves.increment()
+                "GET /api/session/active" -> {
+                    looks.increment()
                     WireFixture.cannotConnectToHost
                 }
                 "POST /api/session/ses_ear/prompt" -> WireFixture.json(status = 200, body = """{"data":{}}""")
@@ -424,8 +425,9 @@ class VoiceLatencyBudgetTests {
         val clock = ScriptedClock()
         val output = riding(workspace(OpenCodeClient.liveValue, viewing = ear, latency = VoiceDelegatorWorkspace.Latency.standard, server = fixture.server), fixture, "send_message", """{"text":"Fix it"}""", clock = clock)
         assertTrue(output, output.contains("message_id"))
-        assertEquals(1, moves.value)
-        assertTrue("Nothing waited ahead of the steer", clock.sleeps.isEmpty())
+        assertFalse("Not known is not said", output.contains("waits_for_running_work"))
+        assertEquals(1, looks.value)
+        assertTrue("Nothing waited ahead of the message", clock.sleeps.isEmpty())
     }
 
     @Test fun everyStepOfAToolSharesItsBudget() = voiceTest {

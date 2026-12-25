@@ -73,6 +73,8 @@
     <string name="voice_status_working">Working</string>
     <string name="voice_status_speaking">Speaking</string>
     <string name="voice_status_muted">Muted</string>
+    <!-- %s: the title of the chat that is at work while the talk stands beside it. -->
+    <string name="voice_status_beside">Beside: %s</string>
     <string name="voice_status_listening">Listening</string>
     <string name="voice_status_ending">Ending…</string>
     <string name="voice_status_ended">Ended</string>

@@ -2129,6 +2129,7 @@ private fun SessionComposerEnv.Composer() {
                                     // Collapsed mid-run: the trailing control is Stop, so dictation keeps a home
                                     // beside it; expanded it stays there too, so it never jumps between groups.
                                     if (composerControls.secondaryMic != ComposerControls.MicPlacement.none) SecondaryMicButton()
+                                    if (composerControls.callsBesideStop) TrailingButton(ComposerTrailingControl.Call)
                                     TrailingButton(composerControls.trailing)
                                 }
                             }

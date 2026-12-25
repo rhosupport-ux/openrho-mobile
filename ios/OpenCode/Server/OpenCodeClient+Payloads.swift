@@ -221,16 +221,19 @@ nonisolated extension OpenCodeClient {
     private enum Keys: String, CodingKey {
       case forYou
       case startedBy = "openrho/startedBy"
+      case beside = "openrho/beside"
     }
     private struct OtherChat: Decodable { var title: String }
     var forYou: ForYouCard?
     /// The title of the chat that opened this one.
     var startedBy: String?
+    var isBeside: Bool
 
     init(from decoder: any Decoder) throws {
       let metadata = try? decoder.container(keyedBy: Keys.self)
       forYou = try? metadata?.decodeIfPresent(ForYouCard.self, forKey: .forYou)
       startedBy = (try? metadata?.decodeIfPresent(OtherChat.self, forKey: .startedBy))?.title.nonEmpty
+      isBeside = metadata?.contains(.beside) == true
     }
   }
 

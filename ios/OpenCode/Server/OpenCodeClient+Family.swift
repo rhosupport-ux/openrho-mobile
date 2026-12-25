@@ -357,6 +357,7 @@ nonisolated extension OpenCodeClient {
       // A fork or subagent carries its parent's metadata, not its card.
       forYou: payload.metadata?.forYou.flatMap { $0.sessionID == payload.id ? $0 : nil },
       startedBy: payload.metadata?.startedBy,
+      isBeside: payload.metadata?.isBeside == true,
       reported: payload.state?.value
     )
   }

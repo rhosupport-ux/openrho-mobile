@@ -90,6 +90,8 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
         model = next.pendingModel,
         newSessionID = if (next.isOnDraft) next.draftSessionID else null,
         pictures = next.waitingPictures,
+        title = next.sessionTitle,
+        waitsForPerson = next.targetNeedsInput,
     )
     next = next.takingPictures()
     val pictureIDs = target.pictures.map { it.id }.toSet()
@@ -108,7 +110,7 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
             return@run
         }
         val created = admission.createdSession
-        val sessionID = created?.id ?: target.sessionID
+        val sessionID = admission.beside?.id ?: created?.id ?: target.sessionID
         val promptID = admission.promptID
         if (promptID != null && sessionID != null) {
             recordAdmission(
@@ -131,9 +133,12 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
             return@run
         }
         val model = target.model
-        if (model != null && sessionID != null) send(VoiceFeature.Action.PendingModelApplied(sessionID = sessionID, model = model))
+        if (model != null && sessionID != null && !admission.leavesModel) send(VoiceFeature.Action.PendingModelApplied(sessionID = sessionID, model = model))
         if (isCancelled() || sessionID == null || promptID == null) return@run
-        send(VoiceFeature.Action.WorkAdmitted(callID = callID, promptID = promptID))
+        send(VoiceFeature.Action.WorkAdmitted(callID = callID, promptID = promptID, beside = admission.beside))
+        if (admission.waitsBehindWork) {
+            voiceCall.announce(sessionID = sessionID, promptIDs = listOf(promptID), text = BesideWords.passedOn(target.title, resolvedInstruction))
+        }
     }.cancellable(VoiceFeature.CancelID.WorkAdmission(callID), cancelInFlight = true)
     return Reduced(next, effect)
 }
@@ -572,6 +577,21 @@ private fun needsHeader(state: State): Pair<State, Boolean> {
     val now = dependency(DateClient).now()
     val needs = !state.isSessionExplained(sessionID, at = now)
     return state.recordHandoff(sessionID, at = now) to needs
+}
+
+/** A talk that stands beside a chat says when that chat is done. */
+internal fun watchBeside(server: OpenCodeServer, sessionID: String, title: String): Effect<Action> {
+    val voiceWork = dependency(VoiceWorkClient)
+    return Effect.run<Action> { send ->
+        try {
+            voiceWork.awaitIdle(server, sessionID)
+            val outcome = voiceWork.outcome(server, sessionID)
+            if (!isCancelled()) send(VoiceFeature.Action.BesideEnded(sessionID, BesideWords.ended(title, outcome)))
+        } catch (_: OpenCodeClientError) {
+            // Not reached: nothing is known of its end, and the next question reads how it stands.
+            send(VoiceFeature.Action.BesideEnded(sessionID, line = null))
+        }
+    }.cancellable(VoiceFeature.CancelID.CallScope)
 }
 
 internal fun waitForWorkReply(callID: String, server: OpenCodeServer, sessionID: String, promptID: String): Effect<Action> {

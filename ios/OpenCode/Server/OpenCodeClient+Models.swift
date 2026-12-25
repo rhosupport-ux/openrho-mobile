@@ -290,6 +290,9 @@ nonisolated struct OpenCodeSession: Equatable, Codable, Identifiable, Sendable {
   var forYou: ForYouCard? = nil
   /// The title of the chat that opened this one (`metadata["openrho/startedBy"]`).
   var startedBy: String? = nil
+  /// A side chat of a talk (`metadata["openrho/beside"]`): what it says was
+  /// heard, so it is never unread.
+  var isBeside = false
   /// What it does and why it is quiet, by the computer's word; nil from one that doesn't say.
   var reported: ReportedState? = nil
 }
@@ -332,6 +335,7 @@ nonisolated extension OpenCodeSession {
     archivedMilliseconds = try container.decodeIfPresent(Int64.self, forKey: .archivedMilliseconds)
     forYou = try? container.decodeIfPresent(ForYouCard.self, forKey: .forYou)
     startedBy = try? container.decodeIfPresent(String.self, forKey: .startedBy)
+    isBeside = (try? container.decodeIfPresent(Bool.self, forKey: .isBeside)) ?? false
     reported = try? container.decodeIfPresent(ReportedState.self, forKey: .reported)
   }
 }
