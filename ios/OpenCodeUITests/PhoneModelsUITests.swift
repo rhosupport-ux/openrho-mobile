@@ -16,18 +16,35 @@ final class PhoneModelsUITests: FixtureUITestCase {
     launch(arguments: interfaceStyleArguments(appearance))
     let openSessions = button("Open chats")
     XCTAssertTrue(openSessions.waitForExistence(timeout: 60))
-    tap(openSessions)
-    tap(app.buttons["Settings"])
-    XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10))
-    show(app.descendants(matching: .any)["settings-phone-models"].firstMatch)
-    app.descendants(matching: .any)["settings-phone-models"].firstMatch.tap()
-    XCTAssertTrue(app.navigationBars["Models on this iPhone"].waitForExistence(timeout: 10))
+    try await Task.sleep(for: .seconds(2))
+    let settings = app.buttons["Settings"], models = app.descendants(matching: .any)["settings-phone-models"].firstMatch
+    try await press(openSessions, opens: settings)
+    try await press(settings, opens: app.navigationBars["Settings"])
+    show(models)
+    try await press(models, opens: app.navigationBars["Models on this iPhone"])
+  }
+
+  /// Taps where the control is drawn: XCTest calls some of them unhittable though they take taps (see `connect`).
+  /// A tap on a list that still glides is lost, so it may take a second one.
+  private func press(_ element: XCUIElement, opens next: XCUIElement) async throws {
+    for _ in 0..<3 where !next.exists {
+      if element.exists { element.tapDrawn() }
+      if next.waitForExistence(timeout: 6) { break }
+    }
+    if !next.exists { saveScreen("ph-stuck", into: "phone-models") }
+    XCTAssertTrue(next.exists, "\(element) opens \(next)")
+    try await Task.sleep(for: .seconds(1))
+  }
+
+  /// Drawn whole between the page's title and the tabs.
+  private func isShown(_ element: XCUIElement) -> Bool {
+    element.exists && !element.frame.isEmpty && element.frame.minY > 120 && element.frame.maxY < app.frame.maxY - 100
   }
 
   /// Lists are lazy: a row below the fold isn’t there until it scrolls in.
   private func show(_ element: XCUIElement) {
-    for _ in 0..<14 where !(element.exists && element.isHittable) { app.swipeUp(velocity: .slow) }
-    XCTAssertTrue(element.exists && element.isHittable, element.description)
+    for _ in 0..<14 where !isShown(element) { app.swipeUp(velocity: .slow) }
+    XCTAssertTrue(isShown(element), element.description)
   }
 
   func testAModelIsDownloadedAndAnswersInOurChat() async throws {
@@ -73,28 +90,21 @@ final class PhoneModelsUITests: FixtureUITestCase {
     let mail = app.descendants(matching: .any)["models-mail"].firstMatch
     show(mail)
     let address = app.textFields["mail-address"]
-    for _ in 0..<3 where !address.exists {
-      // The list still glides after the last swipe, and a tap on a moving row is lost.
-      try await Task.sleep(for: .seconds(2))
-      show(mail)
-      mail.tap()
-      _ = address.waitForExistence(timeout: 10)
-    }
-    XCTAssertTrue(address.exists)
+    try await press(mail, opens: address)
     try await Task.sleep(for: .seconds(1))
     saveScreen("ph-L8-iphone-1-mail", into: "phone-models")
-    address.tap()
+    address.tapDrawn()
     address.typeText("ann@gmail.com")
     XCTAssertTrue(app.links["How to Make One at Gmail"].waitForExistence(timeout: 5) || app.buttons["How to Make One at Gmail"].exists)
     saveScreen("ph-L8-iphone-2-gmail", into: "phone-models")
     address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 9) + "rho.example")
     let server = app.textFields["mail-server"]
     XCTAssertTrue(server.waitForExistence(timeout: 5), "a company we don’t know is asked for its server")
-    server.tap()
+    server.tapDrawn()
     // Nobody has this name, so no password leaves the iPhone.
     server.typeText("mail.rho.invalid")
     let password = app.secureTextFields["mail-password"]
-    password.tap()
+    password.tapDrawn()
     password.typeText("made up\n")
     XCTAssertTrue(app.descendants(matching: .any)["mail-problem"].waitForExistence(timeout: 60))
     saveScreen("ph-L8-iphone-3-problem", into: "phone-models")
@@ -105,8 +115,7 @@ final class PhoneModelsUITests: FixtureUITestCase {
     try await openPage(appearance: "dark")
     let connectors = app.descendants(matching: .any)["models-connectors"].firstMatch
     show(connectors)
-    connectors.tap()
-    XCTAssertTrue(app.buttons["connectors-ours"].waitForExistence(timeout: 10))
+    try await press(connectors, opens: app.buttons["connectors-ours"])
     try await Task.sleep(for: .seconds(1))
     saveScreen("ph-L6-iphone-1-connectors", into: "phone-models")
     let address = app.textFields["connectors-address"]
