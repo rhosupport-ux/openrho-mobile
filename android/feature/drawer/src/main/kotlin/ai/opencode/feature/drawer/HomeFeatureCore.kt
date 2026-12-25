@@ -264,6 +264,7 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
         if (action.side !in state.chatSides || action.side == state.chatSide) Reduced(state) else Reduced(state.copy(chatSide = action.side))
     }
     is Action.DefaultDirectoryLoaded -> Reduced(state.copy(defaultDirectory = action.directory))
+    is Action.ComputerAgentsLoaded -> Reduced(state.notingComputerAgents(action.agents, action.server))
     is Action.SettingsShownChanged ->
         Reduced(if (action.isShown) state.showingSettings() else state.copy(settings = null))
 

@@ -44,6 +44,7 @@ import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
+import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
@@ -674,6 +675,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class ChatSideTapped(val side: ai.opencode.server.chat.ChatSide) : Action
         /** The folder the computer was started in (`GET /api/location`), or null when it didn't answer. */
         data class DefaultDirectoryLoaded(val directory: String?) : Action
+        /** The agents the computer lists, read on every connect. */
+        data class ComputerAgentsLoaded(val server: String, val agents: List<OpenCodeAutocompleteAgent>) : Action
         /** The view popped (or pushed) Settings. */
         data class SettingsShownChanged(val isShown: Boolean) : Action
         data object Task : Action
@@ -838,6 +841,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object SessionSearch : CancelID
         data object OlderSessions : CancelID
         data object DefaultDirectory : CancelID
+        data object ComputerAgents : CancelID
     }
 
     /** The assembled body (`HomeFeatureComposition.kt`). */

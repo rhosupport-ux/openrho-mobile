@@ -51,8 +51,8 @@ class ServerSwitchingTests {
         // The same address and port (another user) has nothing to add.
         assertEquals("Computer 2", first.friendlyName(among = listOf(first, first.copy(username = "kit"))))
         // A chosen name stays as given; the unnamed one still says which it is.
-        val named = server("http://10.0.2.2:4197", name = "Server 2")
-        assertEquals("Server 2", named.friendlyName(among = listOf(first, named)))
+        val named = server("http://10.0.2.2:4197", name = "Computer 2")
+        assertEquals("Computer 2", named.friendlyName(among = listOf(first, named)))
         assertEquals("Computer 2 · 4196", first.friendlyName(among = listOf(first, named)))
         // A port the address leaves out is its scheme's.
         assertEquals("Devbox · 443", server("https://devbox.example.com").friendlyName(among = listOf(server("https://devbox.example.com"), server("http://devbox.example.com:4096"))))

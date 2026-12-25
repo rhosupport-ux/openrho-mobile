@@ -128,6 +128,18 @@ class ChatSidesTests {
         assertEquals(listOf(ChatSide.Code), state.copy(chatAgentServer = other.persistenceID).chatSides)
     }
 
+    /** A chat opened at launch has no agent chip, and the Chat side shows none: the computer is asked on connect. */
+    @Test
+    fun theComputersOwnListShowsTheTabsWhileNoChatReadsOne() {
+        val agents = listOf("build", CHAT_AGENT).map { OpenCodeAutocompleteAgent(id = it, name = it, mode = "primary") }
+        val state = home(listOf(session("a", "build")), knowsChat = false)
+        assertEquals(listOf(ChatSide.Code), state.notingComputerAgents(agents, other.persistenceID).chatSides)
+        val known = state.notingComputerAgents(agents, server.persistenceID)
+        assertEquals(listOf(ChatSide.Chat, ChatSide.Code), known.chatSides)
+        assertEquals(known, known.notingComputerAgents(emptyList(), server.persistenceID))
+        assertEquals(listOf(ChatSide.Code), known.notingComputerAgents(agents.take(1), server.persistenceID).chatSides)
+    }
+
     @Test
     fun eachSideListsOnlyItsOwnChats() {
         val state = home(listOf(session("a", "build"), session("b", "chat"), session("c", null)), side = ChatSide.Chat)

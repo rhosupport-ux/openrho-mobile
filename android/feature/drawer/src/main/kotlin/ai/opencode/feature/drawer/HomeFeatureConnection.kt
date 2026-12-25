@@ -26,6 +26,7 @@ import ai.opencode.feature.system.share.ShareInboxClient
 import ai.opencode.feature.voice.VoiceSessionBoard
 import ai.opencode.feature.voice.VoiceSessionBoardClient
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.ServerSharedKeys
@@ -124,6 +125,16 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
                 registerForPush(server),
                 Effect.run<Action> { send -> send(Action.DefaultDirectoryLoaded(client.defaultDirectory(server))) }
                     .cancellable(HomeFeature.CancelID.DefaultDirectory, cancelInFlight = true),
+                // Chat beside Code shows as soon as the computer is there: a chat opened at launch has no
+                // agent chip, so nobody else would ask.
+                Effect.run<Action> { send ->
+                    val agents = try {
+                        client.primaryAgents(server, null)
+                    } catch (_: OpenCodeClientError) {
+                        emptyList()
+                    }
+                    if (agents.isNotEmpty()) send(Action.ComputerAgentsLoaded(server.persistenceID, agents))
+                }.cancellable(HomeFeature.CancelID.ComputerAgents, cancelInFlight = true),
             ),
         )
     }
