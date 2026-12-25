@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Oflayn</string>
     <string name="voice_provider_place_phone">Bu telefon</string>
     <string name="voice_provider_place_tablet">Bu planshet</string>
+    <string name="voice_provider_brand_computer_account">Kompyuteringiz hisobi</string>
     <string name="voice_provider_brand_openai_account">OpenAI hisobingiz</string>
     <string name="voice_provider_name">%2$sdagi %1$s</string>
     <string name="voice_provider_subtitle">%1$sda</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Bu %2$sdan qo‘ng‘iroq qilish uchun %1$s API kalitingizni qo‘shing.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Bu telefon hozir nutqni so‘zlarga aylantira olmaydi. Birozdan keyin qayta urinib ko‘ring.</string>
     <string name="voice_error_microphone_denied">Sessiyangiz bilan gaplashish uchun sozlamalarda mikrofonga ruxsat bering.</string>
     <string name="voice_error_audio_format_unavailable">Audio qurilma formati qo‘llab-quvvatlanmaydi.</string>
     <string name="voice_error_audio_engine_rejected">Qo‘ng‘iroq ovozini ishga tushirib bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.</string>
@@ -197,14 +199,36 @@
     <string name="voice_maker_problem_check_key">Kalitni tekshirish</string>
     <string name="voice_maker_problem_add_key">Kompyuteringizga kalit qo‘shing</string>
     <string name="voice_maker_problem_no_credit">Kredit tugagan</string>
+    <string name="voice_maker_problem_busy">Band. Birozdan keyin qayta urinib ko‘ring</string>
+    <string name="voice_maker_problem_too_long">Buning uchun juda uzun</string>
+    <string name="voice_maker_problem_unsupported">Bu model bilan mumkin emas</string>
+    <string name="voice_maker_problem_maker_down">Javob bermayapti</string>
     <string name="voice_maker_says_key_refused">%1$s kompyuteringizdagi kalitni qabul qilmadi.</string>
     <string name="voice_maker_says_no_key">%1$s kompyuteringizda kaliti yo‘q.</string>
     <string name="voice_maker_says_no_credit">%1$s da kredit qolmadi.</string>
+    <string name="voice_maker_says_busy">%1$s hozir band.</string>
     <string name="voice_maker_says_too_long">%1$s buncha matnni o‘qiy olmadi.</string>
     <string name="voice_maker_says_unsupported">%1$s bu ovozda o‘qiy olmaydi.</string>
+    <string name="voice_maker_says_maker_down">%1$s javob bermayapti.</string>
+    <string name="voice_maker_says_no_answer">%1$s javob bermadi.</string>
+    <string name="voice_maker_needs_newer_openrho">Kompyuteringizga yangiroq OpenRho kerak.</string>
     <string name="voice_maker_reads_instead">%1$s Sizning %2$s buni o‘qiydi.</string>
+    <string name="voice_maker_writes_instead">%1$s Sizning %2$s buni yozib oldi.</string>
+    <string name="voice_maker_error_broken">Ovozni yakunlab bo‘lmadi</string>
+    <string name="voice_maker_error_needs_update">Kompyuteringizda OpenRho’ni yangilang</string>
+    <string name="voice_maker_sample_text">Salom, javoblaringizni o‘qishga tayyorman.</string>
+    <string name="voice_maker_price_see">Narx: %1$s ga qarang</string>
+    <string name="voice_maker_price_free">Bepul</string>
+    <string name="voice_maker_price_hour">soatiga</string>
+    <string name="voice_maker_price_a_unit">%1$s uchun</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s kirish, %2$s chiqish %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kredit %2$s ga</item>
         <item quantity="other">%1$s kredit %2$s ga</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d ovoz</item>
+        <item quantity="other">%1$d ovoz</item>
     </plurals>
 </resources>

@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho serveriga ulanib bo‘lmadi</string>
     <string name="server_error_folder_gone">Jild endi mavjud emas</string>
     <string name="server_error_uploads_unsupported">Bu server fayl biriktirmalarini qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang.</string>
+    <string name="server_error_chat_connectors_unsupported">Bu kompyuterda suhbat ulagichlari yo‘q. Unda OpenRho’ni yangilang.</string>
     <string name="server_error_archiving_unsupported">Bu server arxivlashni qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">Maksimal</string>
     <string name="server_delivery_steering">Yo‘naltirish</string>
     <string name="server_delivery_queued">Navbatda</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Internetsiz javoblar</string>
 </resources>

@@ -3,16 +3,52 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Ishlamoqda</string>
     <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Tayyor</string>
+    <string name="session_state_pull_request_open">Pull request ochiq</string>
+    <string name="session_state_merged">Birlashtirildi</string>
+    <string name="session_state_needs_you">Siz kerak</string>
+    <string name="session_state_needs_you_sign_in">Siz kerak: kiring</string>
+    <string name="session_state_working">Ishlayapti</string>
+    <string name="session_state_waiting">Kutmoqda</string>
+    <string name="session_state_waiting_timer">Taymerni kutmoqda</string>
     <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">%1$s gacha taymerni kutmoqda</string>
     <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Cheklovni kutmoqda</string>
+    <string name="session_state_waiting_limit_until">%1$s gacha cheklovni kutmoqda</string>
+    <string name="session_state_waiting_agent">Agentni kutmoqda</string>
+    <string name="session_state_waiting_agent_until">%1$s gacha agentni kutmoqda</string>
     <string name="session_state_stopped">To‘xtatildi</string>
     <string name="session_state_stopped_error">To‘xtatildi: xatolik</string>
     <string name="session_state_stopped_credit">To‘xtatildi: kredit yo‘q</string>
     <string name="session_state_stopped_limit">To‘xtatildi: tarif cheklovi</string>
     <string name="session_state_stopped_by_you">To‘xtatildi: siz to‘xtatdingiz</string>
+    <string name="session_state_unknown">Noma’lum</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Jonli</string>
+    <string name="session_pushed_closed">Yopilgan</string>
+    <string name="session_pushed_draft">Qoralama</string>
+    <string name="session_pushed_conflict">Ziddiyat</string>
+    <string name="session_pushed_checks_failed">Tekshiruvlar muvaffaqiyatsiz</string>
+    <string name="session_pushed_needs_work">Ish kerak</string>
+    <string name="session_pushed_checks_running">Tekshiruvlar ketmoqda</string>
+    <string name="session_pushed_reviewed">Ko‘rib chiqildi</string>
+    <string name="session_pushed_pushed">Yuborildi</string>
     <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">To‘g‘ridan-to‘g‘ri %1$s ga yuborildi</string>
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d fayl, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d fayl, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">yana %1$d</item>
+        <item quantity="other">yana %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Saytni ochish</string>
+    <string name="session_pushed_view_pull_request">Pull request’ni ko‘rish</string>
+    <string name="session_pushed_open_pull_request">Pull request’ni ochish</string>
+    <string name="session_pushed_sign_in">Tekshiruvlarni shu yerda ko‘rish uchun kompyuteringizda GitHub’ga kiring.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Ishlayotgan subagentlar, skriptlar va shelllarni ko‘rsatish</string>
     <string name="session_background_work_collapsed_description">Yig\'ilgan</string>
@@ -20,6 +56,8 @@
     <string name="session_background_work_open_subagent_label">Subagent sessiyasini ochish</string>
     <string name="session_background_work_show_shell_label">Shell natijasini ko‘rsatish</string>
     <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Tavsiya etiladi</string>
+    <string name="session_for_you_placeholder">O‘z so‘zlaringiz bilan ayting</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Maqsadni ko‘rsatish</string>
     <string name="session_goal_following">Maqsad bajarilmoqda</string>
@@ -61,6 +99,7 @@
     <string name="session_delivery_queue">Navbatga qo‘yish</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Sessiya qayerda boshlanishini tanlang</string>
+    <string name="session_draft_computer_choose">Kompyuterni tanlash</string>
     <string name="session_project_choose_folder">Jildni tanlang…</string>
     <string name="session_project_all_projects">Barcha loyihalar</string>
     <string name="session_project_selected_description">Tanlangan</string>
@@ -74,9 +113,19 @@
     <string name="session_folder_empty_title">Jildlar yo‘q</string>
     <string name="session_folder_search_empty_title">“%1$s” uchun hech qanday natija topilmadi</string>
     <string name="session_folder_search_empty_message">Yozilishini tekshiring yoki boshqa so‘z bilan qidiring.</string>
+    <string name="session_files_title">Fayllar</string>
+    <string name="session_files_search">Fayllarni qidirish</string>
+    <string name="session_files_menu">Yana</string>
+    <string name="session_files_show_hidden">Yashirin fayllarni ko‘rsatish</string>
+    <string name="session_files_empty">Bu jildda hech narsa yo‘q.</string>
+    <string name="session_files_no_match">Bunday nomli fayl yo‘q.</string>
+    <string name="session_files_open_failed">Jildni ochib bo‘lmadi</string>
+    <string name="session_files_search_failed">Bu jildni qidirib bo‘lmadi</string>
+    <string name="session_files_add_to_message">Xabarga qo‘shish</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Serverni tahrirlash…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Avval nima qilamiz?</string>
     <string name="session_starter_prompt_pick_label">Xabarga kiritish</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nomini o‘zgartirib bo‘lmadi</string>
@@ -92,6 +141,10 @@
     <string name="session_fork">Tarmoqlash</string>
     <string name="session_toggle_on_description">Yoqilgan</string>
     <string name="session_toggle_off_description">O‘chirilgan</string>
+    <string name="session_menu_thinking">O‘ylash</string>
+    <string name="session_menu_thinking_open">Doim ochiq</string>
+    <string name="session_menu_thinking_folded">Yig‘ilgan</string>
+    <string name="session_menu_thinking_hidden">Yashirin</string>
     <string name="session_guard_menu_title">Qanchalik erkin ishlashi mumkin?</string>
     <string name="session_guard_mode_ask">Avval mendan so‘rash</string>
     <string name="session_guard_mode_big">Muhim amallarda so‘rash</string>
@@ -107,8 +160,18 @@
     <string name="session_sheet_unknown_description">Noma\'lum</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Xarajat</string>
+    <string name="session_timers">Taymerlar</string>
+    <string name="session_timers_every">Har %1$s</string>
+    <string name="session_timers_next">Keyingisi: %1$s</string>
+    <string name="session_timers_waits">%1$s ni kutadi</string>
+    <string name="session_timers_paused">To‘xtatilgan</string>
+    <string name="session_timers_last_failed">Oxirgi ishga tushirish muvaffaqiyatsiz bo‘ldi</string>
+    <string name="session_timers_options">%1$s uchun sozlamalar</string>
+    <string name="session_timers_pause">To‘xtatish</string>
+    <string name="session_timers_resume">Davom ettirish</string>
     <string name="session_timers_delete">Taymerni o‘chirish</string>
     <string name="session_timers_delete_title">Ushbu taymer o‘chirilsinmi?</string>
+    <string name="session_timers_failed">Taymerni o‘zgartirib bo‘lmadi</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fayllar va havolalar</string>
     <string name="session_delete_session">Seansni o\'chirish</string>
@@ -172,6 +235,7 @@
     <string name="session_menu_export_collapsed_description">Yig\'ilgan</string>
     <string name="session_info">Sessiya haqida</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s da davom ettirish</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sessiyani yuklab bo‘lmadi</string>
     <string name="session_location_share_failed_title">Joylashuvni ulashib bo‘lmadi</string>
@@ -274,10 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Xabar yuborish</string>
     <string name="session_stop_description">To\'xtang</string>
+    <string name="session_talk_title">Rho bilan gaplashing</string>
     <string name="session_talk_how">Gapiring va to‘xtab turing: Rho ovoz chiqarib javob beradi. Uni to‘xtatish uchun gapini bo‘ling yoki sharga bosing.</string>
     <string name="session_talk_stays_here">Bepul, kalit shart emas. Ovozingiz shu qurilmada qoladi; faqat matnlar shu chatga boradi.</string>
     <string name="session_talk_leaves">Kalit shart emas. Bu qurilma tilingizdagi gapni matnga hali o‘zi aylantira olmaydi, shuning uchun bu ishni ishlab chiquvchining serverlaridagi ovoz xizmati bajaradi. Matnlar shu chatga boradi.</string>
     <string name="session_talk_needs_key">Siz tanlagan ovozda hali kalit yo‘q. Ungacha bepul gaplashishingiz mumkin.</string>
+    <string name="session_talk_needs_update">Siz tanlagan ovoz kompyuteringizda yangiroq OpenRho talab qiladi. Shu vaqtgacha bepul gaplashishingiz mumkin.</string>
+    <string name="session_talk_start">Gaplashishni boshlash</string>
     <string name="session_start_voice_call_description">Ovozli qo‘ng‘iroqni boshlash</string>
     <string name="session_model_level_default">Standart</string>
 
@@ -314,10 +381,19 @@
     <string name="session_delivery_waiting_to_send">Yuborish kutilmoqda</string>
     <string name="session_create_failed">Sessiyani yaratib bo‘lmadi.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Bu yerda biror narsani boshlash uchun shu kompyuterda OpenRho’ni yangilang.</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s ni yoqib bo‘lmadi. Xabar kutmoqda.</string>
+    <string name="session_chat_connectors_title">Ulagichlar</string>
+    <string name="session_chat_connectors_loading">Yuklanmoqda…</string>
+    <string name="session_chat_connectors_empty">Bu kompyuter ulagichlarni taklif qilmaydi.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Sal ko‘proq o‘qiydi: %1$s token</string>
+    <string name="session_chat_connectors_not_ready">Ulanmagan</string>
+    <string name="session_chat_connectors_connect_hint">Uni kompyuteringizda ulang.</string>
     <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Yoqilgani har bir javobga ozgina qo‘shadi: taxminan %1$s token.</string>
+    <string name="session_chat_connectors_free">Hammasi o‘chiq. Bu suhbatga kerakli narsani yoqing. Har biri har bir javobga ozgina qo‘shadi.</string>
     <string name="session_switch_agent_failed">Agentni almashtirib bo‘lmadi: %1$s</string>
     <string name="session_switch_model_failed">Modelni almashtirib bo‘lmadi: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kutilayotgan xabarni hozir yuborib bo‘lmadi: %1$s</string>
@@ -362,6 +438,11 @@
     <string name="session_context_accessibility_value">%2$s tokendan %1$d%% ishlatilgan</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Yuklab olingan fayllarimni ko‘rib chiq va nimani olib tashlash mumkinligini ayt. Hozircha hech narsani o‘zgartirma.</string>
+    <string name="session_no_models_title">Bitta narsa qoldi, kompyuteringizda</string>
+    <string name="session_no_models_note">U yerdagi OpenRho nima bilan o‘ylashini so‘raydi. Birini tanlang, shunda shu yerdan u bilan gaplasha olasiz.</string>
+    <string name="session_no_models_done">Tayyor, boshlash</string>
+    <string name="session_starter_set_up">OpenRho’da %1$s ni sozlashga yordam ber.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Natijani yangilab bo‘lmadi</string>

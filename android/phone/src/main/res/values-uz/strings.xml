@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Model yuklab olishlari</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%% da to‘xtatilgan</string>
+    <string name="phone_download_checking">Fayl tekshirilmoqda…</string>
+    <string name="phone_download_ready">Tayyor</string>
+    <string name="phone_download_failed">Yuklab olib bo‘lmadi</string>
+    <string name="phone_download_waiting">Kutmoqda</string>
+    <string name="phone_download_pause">Pauza</string>
 </resources>
