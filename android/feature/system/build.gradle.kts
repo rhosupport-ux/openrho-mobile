@@ -9,6 +9,8 @@ android {
 // The graph is acyclic: media, voice, system < transcript, composer, settings < session < drawer <
 // app.
 dependencies {
+    // The mail check, which runs while the app is closed.
+    implementation(project(":local"))
     implementation(libs.glance.appwidget)
     implementation(libs.glance.material3)
     implementation(libs.androidx.work.runtime)

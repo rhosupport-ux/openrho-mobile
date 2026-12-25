@@ -42,6 +42,8 @@ data class SystemAction(
         data class Draft(val projectID: String?) : Destination
         /** A New Chat draft with words from a web page typed in, never sent. */
         data class Words(val text: String) : Destination
+        /** Settings › Mail on this phone, from its notice. */
+        data object Mail : Destination
     }
 
     companion object {

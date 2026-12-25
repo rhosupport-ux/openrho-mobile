@@ -97,9 +97,11 @@ class PhoneChat(
     }.toMutableList()
 
     /** Collect to run it. Cancelling stops the model; the chat then holds half an answer, so start the next one from the written history. */
-    fun send(text: String, temperature: Double = 0.7): Flow<PhoneChatEvent> = flow { run(text, temperature) }.flowOn(Dispatchers.IO)
+    fun send(text: String, temperature: Double = 0.7, shape: JsonObject? = null): Flow<PhoneChatEvent> =
+        flow { run(text, temperature, shape) }.flowOn(Dispatchers.IO)
 
-    private suspend fun FlowCollector<PhoneChatEvent>.run(text: String, temperature: Double) {
+    /** With a [shape], a JSON schema, the model can only write an answer that fits it. */
+    private suspend fun FlowCollector<PhoneChatEvent>.run(text: String, temperature: Double, shape: JsonObject?) {
         val start = System.nanoTime()
         fun seconds() = (System.nanoTime() - start) / 1e9
         var usage = PhoneChatUsage()
@@ -107,7 +109,7 @@ class PhoneChat(
         messages += message("user", text)
         while (true) {
             val turn = Turn()
-            stream(temperature) { chunk ->
+            stream(temperature, shape) { chunk ->
                 if (turn.take(chunk)) {
                     if (usage.secondsToFirstWord == 0.0) usage = usage.copy(secondsToFirstWord = seconds())
                     emit(PhoneChatEvent.Text(said + turn.text))
@@ -153,12 +155,22 @@ class PhoneChat(
         return output
     }
 
-    private suspend fun stream(temperature: Double, take: suspend (JsonObject) -> Unit) {
+    private suspend fun stream(temperature: Double, shape: JsonObject?, take: suspend (JsonObject) -> Unit) {
         val body = buildJsonObject {
             put("messages", JsonArray(messages))
             put("temperature", temperature)
             put("stream", true)
             putJsonObject("stream_options") { put("include_usage", true) }
+            if (shape != null) {
+                putJsonObject("response_format") {
+                    put("type", "json_schema")
+                    putJsonObject("json_schema") {
+                        put("name", "answer")
+                        put("strict", true)
+                        put("schema", shape)
+                    }
+                }
+            }
             if (tools.isNotEmpty()) put("tools", buildJsonArray { tools.values.forEach { add(described(it)) } })
         }
         val request = Request.Builder().url("$url/v1/chat/completions").header("Authorization", "Bearer $key")
