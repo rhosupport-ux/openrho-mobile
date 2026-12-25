@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">පද්ධතිය</string>
+    <string name="core_theme_graphite_title">ග්‍රැෆයිට්</string>
+    <string name="core_theme_pink_title">රෝස</string>
+    <string name="core_theme_clear_title">පැහැදිලි වර්ණ</string>
     <string name="core_appearance_color_scheme_system_title">පද්ධතිය</string>
     <string name="core_appearance_color_scheme_light_title">ආලෝකය</string>
     <string name="core_appearance_color_scheme_dark_title">අඳුරු</string>

@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Nə edə bilər</string>
-    <string name="settings_may_do_every_chat">Hər sessiya</string>
-    <string name="settings_may_do_every_chat_footer">Bir sessiya üçün bunu həmin sessiyanın menyusundan dəyişin. Bütün sessiyalar üçün serverinizdə dəyişin.</string>
+    <string name="settings_may_do_every_chat">Hər çat</string>
+    <string name="settings_may_do_every_chat_footer">Bir çat üçün həmin çatın menyusundan dəyişin. Hər çat üçün isə kompüterinizdə dəyişin.</string>
     <string name="settings_may_do_mode_ask">Əvvəlcə məndən soruş</string>
     <string name="settings_may_do_mode_big">Böyük işlər üçün soruş</string>
     <string name="settings_may_do_mode_go">Sadəcə icra et</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s geri al</string>
     <string name="settings_may_do_take_back_footer">Birini geri alın, o, yenidən sizdən soruşar.</string>
-    <string name="settings_may_do_place_chat">Bir sessiyada</string>
+    <string name="settings_may_do_place_chat">Bir çatda</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">%1$s qovluğunda</string>
     <string name="settings_may_do_place_one_folder">Bir qovluqda</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">%1$s ilə</string>
     <string name="settings_may_do_place_one_connector">Bir konnektor ilə</string>
-    <string name="settings_may_do_place_everywhere">Bu serverdə hər yerdə</string>
-    <string name="settings_may_do_place_computer">Bu serverdə</string>
+    <string name="settings_may_do_place_everywhere">Bu kompüterdə hər yerdə</string>
+    <string name="settings_may_do_place_computer">Bu kompüterdə</string>
     <string name="settings_may_do_load_failed_title">Nə edə biləcəyini yükləmək mümkün olmadı</string>
-    <string name="settings_may_do_update_title">OpenRho-nu serverinizdə yeniləyin</string>
+    <string name="settings_may_do_update_title">OpenRho-nu kompüterinizdə yeniləyin</string>
     <string name="settings_may_do_update_description">OpenRho-nun versiyasında bu siyahı hələ yoxdur.</string>
 </resources>

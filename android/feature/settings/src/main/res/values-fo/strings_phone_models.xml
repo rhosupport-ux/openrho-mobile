@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Brúka ein modell á hesum %1$s</string>
     <string name="settings_phone_models_chat">Byrja setu</string>
+    <string name="settings_phone_models_intro">Tey svara uttan telda. Ókeypis, uttan alnet. Orð tíni verða verandi á hesum tøki (%1$s), um tú ikki letur eina sambinding brúka tey.</string>
     <string name="settings_phone_models_cannot_run">Modellar kunnu ikki koyra á hesum %1$s. Teir tørva nýggjari prosessori.</string>
     <string name="settings_phone_models_reading">Kanna, hvat er á hesum %1$s</string>
     <string name="settings_phone_models_no_internet">Tað er einki internet nú.</string>

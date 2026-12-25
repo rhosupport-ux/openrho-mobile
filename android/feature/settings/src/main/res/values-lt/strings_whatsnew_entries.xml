@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Siųskite tekstą, nuotraukas ir failus arba diktuokite vietoj rašymo.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Bendrinkite turinį iš bet kurios programos tiesiai į seansą.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Atidarykite seansų sąrašą ir tęskite ten, kur baigėte</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Prisijunkite su RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Pasiekite savo paskyros serverius iš bet kur, be adreso ar slaptažodžio.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Prisijunkite per „Apple“, „Google“, „GitHub“ arba el. paštu atsiųstą nuorodą.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Jūsų serveriai išvardijami, kai tik „OpenRho“ darbalaukio programa prisijungia su ta pačia paskyra.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Kai serveris neatsako, pirmasis ekranas dabar pasako, ką išbandyti.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Nustatymai › Serveriai › RHOBEAR paskyra</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Pranešti apie atsakymą</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Pasakykite RHOBEAR, kai atsakymas žalingas ar klaidingas, neišeidami iš programos.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Pirmiausia tiksliai matote, kas siunčiama: atsakymą ir jį parašiusį modelį.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Tai veikia be paskyros.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Bakstelėkite paskutinį mygtuką po baigtu atsakymu</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Kalbėkite iš žinutės laukelio</string>
+    <string name="settings_whatsnew_entry_talk_summary">Turint balso raktą, tuščiame žinutės laukelyje yra banga: bakstelėkite ją, kad pasikalbėtumėte su šio pokalbio agentu.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Ką nors parašykite ir ji virsta mygtuku „Siųsti“.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Šalia esantis mikrofonas vis dar užrašo tai, ką sakote.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Nustatymai › Balsas priima Jūsų paties „OpenAI“ raktą tiesiai telefone. „Google“ raktas dedamas kompiuteryje.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Nustatymai › Balsas taip pat parenka balsą, kuris skaito Jums atsakymus.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Klausymas prasideda iš karto, taip pat ir ilgus atsakymus bei kai skambutis nutildytas.</string>
+    <string name="settings_whatsnew_entry_talk_example">Bakstelėkite bangą tuščiame žinutės laukelyje</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Sužinokite, kodėl esate neprisijungę</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Jūsų telefonas pasako, kai „OpenRho“ uždaryta Jūsų kompiuteryje, kada kompiuteris buvo paskutinį kartą, arba kad neturite interneto. Grįžus jis prisijungia pats.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Matykite, ką jis daro</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Kol agentas dirba, paskutinė pokalbio eilutė sako, kas vyksta dabar.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Mąstymas ir ilgos komandos skaičiuoja sekundes.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Ji įvardija failą, kurį skaito ar rašo, svetainę, kurią atidaro, ir komandą, kurią vykdo.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Kai kurį laiką nebūna nė žodžio arba nutrūksta ryšys, ji tai pasako.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Mąsto, 1 min. 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Skambučiai su „Google“ raktu</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Pakanka „Google“ rakto kompiuteryje, kad galėtumėte kalbėti: banga pati pradeda skambutį.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Daugiau apie kiekvieną modelį</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Modelių sąraše matyti, kiek kiekvienas modelis perskaito iš karto, akis prie tų, kurie mato paveikslėlius, ir mąstymo lygis, kurį jis naudoja, kol pasirinksite.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Skaityti atsakymus garsiai</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Vienas jungiklis nustatymuose, skiltyje „Balsas“, arba pokalbio meniu, ir kiekvienas baigtas atsakymas Jums perskaitomas.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Matykite, ką jis galvoja</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Bakstelėkite eilutę „Mąsto“ ir skaitykite modelio mintis, kai jos atsiranda.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Kai jis atsako, jos suskleidžiamos į vieną eilutę, kurią galima atidaryti vėl, ir senuose pokalbiuose.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Nustatymai › Pokalbiai › Mąstymas palieka jas visada atidarytas, suskleistas ar paslėptas visuose Jūsų įrenginiuose.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Po trijų minučių mąstymo galite sakyti „Atsakyti dabar“, „Mąstyti mažiau“ arba „Tęsti“.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Kai modelio kūrėjas siunčia tik santrauką arba nieko, tai pasakoma.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Mąstė 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Pasirinkite savo agentą</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Vardas šalia modelio yra agentas, kuris atsako. Bakstelėkite jį, kad pasirinktumėte kitą.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Nustatymai › Modeliai paslepia modelius, kurių niekada nenaudojate.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Nustatymai › Pokalbiai turi švelnius garsus baigtam atsakymui ar klausimui. Jie išjungti, kol neįjungsite.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Praleisti ir pagreitinti</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Kol atsakymas skaitomas garsiai, šokite 15 sekundžių atgal ar pirmyn ir pagreitinkite balsą.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Bakstelėkite greitį, kad gautumėte 1,25, 1,5 ar 2 kartus greičiau. Jis tokiu lieka ir kitam atsakymui.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Linija rodo, kiek perskaityta.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Klausykite, tada bakstelėkite 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Vėl prisijunkite vienu bakstelėjimu</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Kai Jūsų RHOBEAR paskyros kompiuteris prašo naujo prisijungimo, jo pastaboje parašyta „Prisijungti“ ir atidaroma paskyra, o ne susiejimo skaitytuvas.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Klausiama prieš didelius dalykus</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Prieš agentui ką nors ištrinant, siunčiant, skelbiant, mokant ar einant į kitą kompiuterį, kortelė pasako, ką, kur ir ar tai galima atšaukti.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Taip galioja vieną kartą arba visam šiam pokalbiui.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">„Visada“ tiksliai parodo, ką leidžiate ir kur.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">„Ne“ pasiima žodį: parašykite, ką jis turėtų daryti vietoj to.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Nustatymai › Ką jis gali daryti išvardija kiekvieną ilgalaikį „taip“. Atšaukite vieną bakstelėjimu.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Reikia „OpenRho“ 2.6 Jūsų kompiuteryje.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Paprašykite agento ištrinti aplanką ir pamatykite kortelę</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Atidaryti programoje „OpenRho“</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Svetainėje rhobear.ai mygtukas „Atidaryti programoje OpenRho“ įdeda žodžius į Jūsų žinutės laukelį. Jūs juos perskaitote, pakeičiate ir išsiunčiate patys.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Ką daro kiekvienas pokalbis</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Kiekvienas Jūsų sąrašo pokalbis mažu piešinuku parodo, kaip jam sekasi: dirba, laukia ir iki kada, reikia Jūsų, baigtas arba sustabdytas ir kodėl.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Išstumtas darbas</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Kai agentas išstumia šaką arba atidaro „pull request“, kortelė virš žinutės laukelio tai parodo su patikrinimais ir nuoroda į „GitHub“.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Balsai iš kiekvieno kūrėjo</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Balso puslapyje išvardyti visi kūrėjai, kurių raktą turi Jūsų kompiuteris: jie skaito Jums atsakymus ir užrašo tai, ką sakote.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Kūrėjo raktas lieka Jūsų kompiuteryje: telefonas jo niekada nemato.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Išgirskite balsą prieš jį pasirinkdami.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Jei kūrėjas neatsako, perima paties telefono balsas ir tai pasako.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Atidarykite Nustatymai, Balsas, tada Kalba, pasirinkite kūrėją, pasirinkite balsą ir bakstelėkite groti.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Pridėkite raktų iš telefono</string>
+    <string name="settings_whatsnew_entry_keys_summary">Nustatymai › Raktai parodo, kurių modelių kūrėjų raktus turi Jūsų kompiuteris, ir iš čia prideda naują. Raktai saugomi Jūsų kompiuteryje, o ne šiame telefone.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Pasirinkite kūrėją, įklijuokite jo raktą ir išsaugokite.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Keli vieno kūrėjo raktai? Pasirinkite naudotiną.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Iš toli pirmiausia kartą įleiskite šį telefoną savo kompiuteryje.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Jis gali pridėti raktą ir pasirinkti vieną. Raktų jis niekada negali perskaityti.</string>
+    <string name="settings_whatsnew_entry_keys_example">Pridėkite „OpenAI“ raktą, tada pradėkite pokalbį</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Skaitykite savo kodą telefone</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Pokalbio meniu … yra Failai: jo paties aplankas, aplankas po aplanko, Jūsų telefone.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Bakstelėkite failą, kad perskaitytumėte jį su spalvomis, „Markdown“ kaip puslapį, paveikslėlius ir PDF tokius, kokie jie yra.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Paieška pagal pavadinimą randa failą bet kur pokalbio aplanke ir pasako, kuriame aplanke jis yra.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Palaikykite failą, ir „Pridėti prie žinutės“ įdeda jį į Jūsų žinutę kaip @ paminėjimą.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">„Rodyti paslėptus failus“ meniu … parodo pavadinimus, prasidedančius tašku.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Atidarykite pokalbį, bakstelėkite … tada Failai</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Jūsų kreditas</string>
+    <string name="settings_whatsnew_entry_credit_summary">Skiltis „Jūs“ parodo, kiek RHOBEAR kredito Jums liko, kol esate prisijungę.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafitas, rožinė ir ryškios spalvos</string>
+    <string name="settings_whatsnew_entry_skins_summary">Trys nauji stiliai, kiekvienas su sava diena ir naktimi.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Ryškios spalvos atskiria baigta, laukia ir sustabdyta žmonėms, kurie raudoną ir žalią mato vienodai.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Šviesi ar tamsi dabar vienu bakstelėjimu viršuje dešinėje nustatymuose ir skiltyje „Jūs“.</string>
+    <string name="settings_whatsnew_entry_skins_example">Nustatymai › Išvaizda › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Mano serveriai</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Kiekvienas prijungtas kompiuteris turi vieną vietą ir vieną pavadinimą, o žinutė apie jį pasako, kuris tai.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Jūsų planas skiltyje „Jūs“</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Skiltis „Jūs“ rodo turimą planą ir kada jis atsinaujina. „Atšaukti planą“ pasako, ką pasiliekate, tada atidaro paties „Google Play“ puslapį.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Vienas mygtukas, trys formos</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Mygtukas žinutės laukelyje yra banga kalbėti, rodyklė siųsti ir kvadratas sustoti, ir virsta vienas kitu.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Pranešimai iš Jūsų kompiuterio</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Jūsų kompiuteris praneša šiam telefonui, kai pokalbis baigiasi, užduoda klausimą ar reikalauja leidimo, kiekvienam jo vykdomam pokalbiui.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Nustatymai › Pranešimai: pasirinkite, dėl ko. Kai Jūsų reikia, kai baigta, kai kas nors nepavyko.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Jūsų pačių „Claude“ ar „Codex“ kompiuteryje kažko klausia? Bakstelėjimas atidaro jo programą.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Atnaujinkite „OpenRho“ kompiuteryje į versiją, kuri juos siunčia.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">„Slėpti žodžius užrakinimo ekrane“ palieka žodžius ne reklamjuostėje.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Įjunkite pranešimus, tada paleiskite pokalbį kompiuteryje</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Atvirojo kodo licencijos</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Nustatymuose dabar rodomos visko, iš ko sukurta „OpenRho“, skirta „Android“, licencijos.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Įgūdžiai ir sąsajos, įjungti ar išjungti</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Nustatymuose dabar yra Įgūdžių ir Sąsajų puslapis. Pažiūrėkite, ką siūlo Jūsų kompiuteris, ir įjunkite ar išjunkite kiekvieną.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Kiekviena eilutė sako, ką daro: Paruošta, Jungiasi, Reikia prisijungti, Išjungta arba Nepavyko prisijungti.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Sąsaja, kuriai reikia prisijungimo, sako „Prisijungti“ čia arba kur tai padaryti.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Nieko nepridedama ir nepašalinama iš šio telefono.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Atidarykite Nustatymai › Sąsajos ir vieną išjunkite</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Parodykite jam paveikslėlį, kol kalbate</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Skambučio metu pridėkite paveikslėlį prie žinutės laukelio ir paklauskite apie jį. Jis keliauja kartu su kitu, ką pasakysite.</string>
+    <string name="settings_whatsnew_entry_timers_title">Laikmačiai pokalbio informacijoje</string>
+    <string name="settings_whatsnew_entry_timers_summary">Pamatykite pokalbio nustatytus laikmačius ir kada kiekvienas veiks kitą kartą. Pristabdykite vieną arba ištrinkite.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Balsas, gyvenantis Jūsų telefone</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Vieną kartą atsisiųskite Alba, ir ji skaitys Jums atsakymus anglų kalba, be interneto.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Niekas, ką girdite, nepalieka Jūsų telefono.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Pasirinkite ją Nustatymai, Balsas, Kalba, šalia „Android“ turimų balsų.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Atidarykite Nustatymai, Modeliai šiame telefone, ir atsisiųskite Alba skiltyje Balsai</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Pokalbis ir Kodas</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Sąraše dabar yra du skirtukai: Pokalbis kalbėjimui, laikmačiams ir Jūsų agentui, ir Kodas kūrimui.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Pokalbis prasideda su keliais įrankiais. Atidarykite +, kad įjungtumėte sąsają vienam pokalbiui, ir tik jam.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kodas veikia kaip anksčiau, su visais įrankiais.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Kompiuteris, dar neturintis skirtuko Pokalbis, palieka sąrašą tokį, koks buvo.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Bakstelėkite Pokalbis virš sąrašo, tada Naujas pokalbis</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Jums</string>
+    <string name="settings_whatsnew_entry_for_you_summary">„Apsidairyti“ dabar yra „Jums“: pokalbis parodo vieną dalyką, kurį verta pamatyti, ir užduoda vieną klausimą, kurio jam reikia.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Bakstelėkite pasirinkimą arba parašykite savo žodžiais. Jūsų atsakymas keliauja į tą pokalbį kaip įprasta žinutė.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">„Vėliau“ palieka kortelę kitam kartui. „Atlikta“ ją paslepia, o „Anuliuoti“ sugrąžina.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Atidarykite „Jums“ virš savo pokalbių ir atsakykite į pirmąją kortelę</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modeliai šiame telefone</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modeliai gali atsakyti pačiame telefone, nemokamai ir be interneto. Jūsų žodžiai jame lieka, nebent leistumėte sąsajai jais naudotis.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Pasirinkite tinkamą modelį, pažiūrėkite, kiek vietos jis užima, ir pristabdykite ar tęskite jo atsisiuntimą.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Tęskite pokalbį savo kompiuteryje: pokalbio meniu yra „Tęsti“ su kompiuterio pavadinimu.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Atidarykite Nustatymai, tada Modeliai šiame telefone</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Dabar dirba</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">„Mano serveriai“ turi puslapį kiekvienam išsaugotam kompiuteriui: kaip jam sekasi ir kokie pokalbiai jame dirba dabar.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Bakstelėkite pokalbį, kad jį atidarytumėte, net kitame kompiuteryje: telefonas pirmiausia persijungia ten.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Atidarykite „Jūs“, „Mano serveriai“, tada „Dabar dirba“</string>
 </resources>

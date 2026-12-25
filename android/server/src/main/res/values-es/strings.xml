@@ -72,21 +72,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">No se pudo conectar con el servidor de OpenRho</string>
     <string name="server_error_folder_gone">La carpeta ya no existe</string>
-    <string name="server_error_uploads_unsupported">Este servidor no permite adjuntar archivos. Actualiza OpenRho en tu servidor.</string>
-    <string name="server_error_chat_connectors_unsupported">Este servidor no tiene conectores de sesiones. Actualiza OpenRho en él.</string>
-    <string name="server_error_archiving_unsupported">Este servidor no admite el archivado. Actualiza OpenRho en tu servidor.</string>
+    <string name="server_error_uploads_unsupported">Este ordenador todavía no admite archivos. Actualiza OpenRho en él.</string>
+    <string name="server_error_chat_connectors_unsupported">Este ordenador no tiene conectores de chat. Actualiza OpenRho en él.</string>
+    <string name="server_error_archiving_unsupported">Este ordenador todavía no archiva. Actualiza OpenRho en él.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho no tiene permiso para acceder a dispositivos de tu red local. Activa Dispositivos cercanos para OpenRho en Ajustes y vuelve a intentarlo.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Sesión sin título</string>
+    <string name="server_session_title_untitled">Nuevo chat</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Se forzó el cierre del shell</string>
     <string name="server_tool_shell_exit_code">El comando terminó con el código %1$d</string>
-    <string name="server_notice_session_update">Actualización de la sesión</string>
+    <string name="server_notice_session_update">Actualización del chat</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Error de conexión</string>
@@ -109,8 +109,8 @@
     <string name="server_pairing_origin_path">incluye una ruta y el servidor debe estar en la raíz de su dirección</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Servidor</string>
-    <string name="server_friendly_name_numbered">Servidor %1$s</string>
+    <string name="server_friendly_name_fallback">Tu ordenador</string>
+    <string name="server_friendly_name_numbered">Ordenador %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Se perdió la conexión después de enviar el mensaje, así que puede que haya llegado.</string>
@@ -121,8 +121,8 @@
     <string name="server_error_load_server_details">No se pudieron cargar los detalles del servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Este código de emparejamiento ha caducado o ya se ha usado. Crea uno nuevo en OpenRho para escritorio (Ajustes → Emparejamiento).</string>
-    <string name="server_error_pairing_unsupported">Este servidor no admite enlaces de emparejamiento. Actualiza OpenRho en tu servidor o añádelo manualmente.</string>
+    <string name="server_error_pairing_expired">Este código de emparejamiento caducó o ya se usó. Crea uno nuevo en OpenRho en tu ordenador: Máquinas → Emparejar un teléfono (versiones anteriores: Ajustes → Emparejamiento).</string>
+    <string name="server_error_pairing_unsupported">Este ordenador todavía no conoce los enlaces de emparejamiento. Actualiza OpenRho en él o introduce su dirección tú mismo.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introduce una URL de servidor HTTP o HTTPS válida.</string>
@@ -137,9 +137,9 @@
     <string name="server_error_list_folder">El servidor no pudo listar esta carpeta</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">No se pudieron cargar los proyectos y las sesiones</string>
-    <string name="server_error_load_session_family">No se pudo cargar la familia de sesiones</string>
-    <string name="server_error_load_session_ancestry">No se pudieron cargar las sesiones antecesoras de la sesión activa</string>
+    <string name="server_error_load_projects_and_sessions">No se pudieron cargar los proyectos y los chats</string>
+    <string name="server_error_load_session_family">No se pudieron cargar los ayudantes del chat</string>
+    <string name="server_error_load_session_ancestry">No se pudo cargar el chat activo</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Ya respondida en otro lugar</string>

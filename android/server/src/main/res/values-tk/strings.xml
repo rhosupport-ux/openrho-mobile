@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho serwerine birigip bolmady</string>
     <string name="server_error_folder_gone">Papka indi ýok</string>
     <string name="server_error_uploads_unsupported">Bu serwer faýl goşundylaryny goldamaýar. Serweriňizdäki OpenRho-y täzeläň.</string>
+    <string name="server_error_chat_connectors_unsupported">Bu kompýuterde söhbet birikdirijileri ýok. Onda OpenRho-ny täzeläň.</string>
     <string name="server_error_archiving_unsupported">Bu serwer arhiwlemegi goldamaýar. Serweriňizdäki OpenRho-y täzeläň.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">Iň ýokary</string>
     <string name="server_delivery_steering">Ugrukdyrma</string>
     <string name="server_delivery_queued">Nobat</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Internetsiz jogaplar</string>
 </resources>

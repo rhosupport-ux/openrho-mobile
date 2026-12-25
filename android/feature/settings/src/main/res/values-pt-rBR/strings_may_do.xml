@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">O que pode fazer</string>
+    <string name="settings_may_do_every_chat">Todas as conversas</string>
+    <string name="settings_may_do_every_chat_footer">Altere em uma conversa no menu dela. Para todas as conversas, mude no seu computador.</string>
+    <string name="settings_may_do_mode_ask">Perguntar antes</string>
+    <string name="settings_may_do_mode_big">Perguntar em ações importantes</string>
+    <string name="settings_may_do_mode_go">Liberdade total</string>
+    <string name="settings_may_do_allowed_header">Sempre permitido</string>
+    <string name="settings_may_do_empty">Nada ainda. Ele pergunta a cada vez.</string>
+    <string name="settings_may_do_take_back">Revogar</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Revogar %1$s</string>
+    <string name="settings_may_do_take_back_footer">Se revogar, ele perguntará novamente.</string>
+    <string name="settings_may_do_place_chat">Em uma conversa</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">Na pasta %1$s</string>
+    <string name="settings_may_do_place_one_folder">Em uma pasta</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Em %1$s</string>
+    <string name="settings_may_do_place_one_server">Em um servidor</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Com %1$s</string>
+    <string name="settings_may_do_place_one_connector">Com um conector</string>
+    <string name="settings_may_do_place_everywhere">Em qualquer lugar neste computador</string>
+    <string name="settings_may_do_place_computer">Neste computador</string>
+    <string name="settings_may_do_load_failed_title">Não foi possível carregar o que pode fazer</string>
+    <string name="settings_may_do_update_title">Atualize o OpenRho no seu computador</string>
+    <string name="settings_may_do_update_description">A versão dele ainda não tem esta lista.</string>
+</resources>

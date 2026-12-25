@@ -22,7 +22,7 @@
     <string name="voice_unmute">取消静音</string>
     <string name="voice_stage_pause">暂停</string>
     <string name="voice_stage_camera">相机</string>
-    <string name="voice_transcript_empty">对你的会话说点什么吧。</string>
+    <string name="voice_transcript_empty">和你的智能体说点什么吧。</string>
     <string name="voice_transcript_you">你</string>
     <string name="voice_transcript_user_line_description">你：%1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">正在聆听</string>
     <string name="voice_status_ending">正在结束…</string>
     <string name="voice_status_ended">已结束</string>
-    <string name="voice_session_new_title">新建会话</string>
+    <string name="voice_session_new_title">新会话</string>
     <string name="voice_call_note_builtin_fallback">本次通话使用内置委派器</string>
 
     <!-- Floating call tag and spoken length -->
@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">离线</string>
     <string name="voice_provider_place_phone">此手机</string>
     <string name="voice_provider_place_tablet">此平板</string>
+    <string name="voice_provider_brand_computer_account">你电脑上的账户</string>
     <string name="voice_provider_brand_openai_account">你的 OpenAI 账户</string>
     <string name="voice_provider_name">%2$s 上的 %1$s</string>
     <string name="voice_provider_subtitle">在 %1$s 上</string>
@@ -106,10 +107,10 @@
     <string name="voice_provider_key_placeholder">%1$s API 密钥</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">服务器上的密钥</string>
+    <string name="voice_key_source_server_row_title">你电脑上的密钥</string>
     <string name="voice_key_source_phone_footer">通话使用你自己的 OpenAI 或 xAI 密钥。</string>
-    <string name="voice_key_source_server_footer">通话使用你服务器上的 %1$s 密钥。</string>
-    <string name="voice_key_source_opencode_footer">通话费用计入你的 OpenRho Console 工作区。</string>
+    <string name="voice_key_source_server_footer">通话会使用你电脑上的 %1$s 密钥。</string>
+    <string name="voice_key_source_opencode_footer">通话费用会计入你电脑登录的账户。</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">在此手机上设置</string>
@@ -117,18 +118,19 @@
     <string name="voice_fix_choose_provider">选择提供商</string>
     <string name="voice_fix_update_opencode">更新 OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s 需要更新 OpenRho 才能进行语音通话。</string>
-    <string name="voice_diagnosis_your_server_needs_update">你的服务器需要更新 OpenRho 才能进行语音通话。</string>
+    <string name="voice_diagnosis_your_server_needs_update">你的电脑需要更新 OpenRho 才能使用语音通话。</string>
     <string name="voice_diagnosis_no_key">%1$s 未配置语音通话密钥。</string>
-    <string name="voice_diagnosis_your_server_no_key">你的服务器未配置语音通话密钥。</string>
+    <string name="voice_diagnosis_your_server_no_key">你的电脑上没有可用于语音通话的密钥。</string>
     <string name="voice_diagnosis_unreachable">无法连接到 %1$s。</string>
-    <string name="voice_diagnosis_your_server_unreachable">无法连接到你的服务器。</string>
+    <string name="voice_diagnosis_your_server_unreachable">无法连接到你的电脑。</string>
     <string name="voice_diagnosis_failed">%1$s 无法发起通话。</string>
-    <string name="voice_diagnosis_your_server_failed">你的服务器无法发起通话。</string>
+    <string name="voice_diagnosis_your_server_failed">你的电脑无法发起通话。</string>
     <string name="voice_diagnosis_key_rejected">OpenAI 未接受此%1$s上的密钥。</string>
     <string name="voice_diagnosis_missing_phone_key">添加你的 %1$s API 密钥，即可从此%2$s发起通话。</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">请在设置中允许访问麦克风，即可与会话进行语音交流。</string>
+    <string name="voice_free_cannot_hear">这部手机暂时无法把语音转成文字。请稍后再试。</string>
+    <string name="voice_error_microphone_denied">请在设置中允许使用麦克风，才能和你的智能体通话。</string>
     <string name="voice_error_audio_format_unavailable">不支持此音频硬件格式。</string>
     <string name="voice_error_audio_engine_rejected">无法启动通话音频，请稍后再试。</string>
     <string name="voice_error_server_unsupported">此服务器需要更新 OpenRho 才能进行语音通话</string>
@@ -177,8 +179,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">会话</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live 会直接将任务委派给屏幕上的会话。选择 OpenAI 语音提供商即可使用 OpenRho 会话。</string>
-    <string name="voice_delegator_unavailable_engine">%1$s 会直接将任务委派给屏幕上的会话。将语音模型切换为 GPT-Live 即可使用 OpenRho 会话。</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live 会直接转到屏幕上的会话。选择 OpenAI 语音提供商才能使用 OpenRho 会话。</string>
+    <string name="voice_delegator_unavailable_engine">%1$s 会直接转到屏幕上的会话。将语音模型切换为 GPT-Live 即可使用 OpenRho 会话。</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d秒</string>
@@ -190,4 +192,39 @@
     <string name="voice_replay_track_voice">语音</string>
     <string name="voice_replay_track_delegator">委派器</string>
     <string name="voice_replay_track_tools">工具</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">检查密钥</string>
+    <string name="voice_maker_problem_add_key">在你的电脑上添加密钥</string>
+    <string name="voice_maker_problem_no_credit">余额用完了</string>
+    <string name="voice_maker_problem_busy">忙碌中。请稍后再试</string>
+    <string name="voice_maker_problem_too_long">对它来说太长了</string>
+    <string name="voice_maker_problem_unsupported">此模型无法做到</string>
+    <string name="voice_maker_problem_maker_down">没有回应</string>
+    <string name="voice_maker_says_key_refused">%1$s 不接受你电脑上的密钥。</string>
+    <string name="voice_maker_says_no_key">%1$s 在你的电脑上没有密钥。</string>
+    <string name="voice_maker_says_no_credit">%1$s 没有余额了。</string>
+    <string name="voice_maker_says_busy">%1$s 现在很忙。</string>
+    <string name="voice_maker_says_too_long">%1$s 读不了这么多文本。</string>
+    <string name="voice_maker_says_unsupported">%1$s 无法用那个声音朗读。</string>
+    <string name="voice_maker_says_maker_down">%1$s 没有回应。</string>
+    <string name="voice_maker_says_no_answer">%1$s 没有回应。</string>
+    <string name="voice_maker_needs_newer_openrho">你的电脑需要更新 OpenRho。</string>
+    <string name="voice_maker_reads_instead">%1$s，你的 %2$s 来读这条。</string>
+    <string name="voice_maker_writes_instead">%1$s 你的%2$s记下了这个。</string>
+    <string name="voice_maker_error_broken">无法完成音频</string>
+    <string name="voice_maker_error_needs_update">在电脑上更新 OpenRho</string>
+    <string name="voice_maker_sample_text">你好，我已准备好为你朗读回答。</string>
+    <string name="voice_maker_price_see">价格：见 %1$s</string>
+    <string name="voice_maker_price_free">免费</string>
+    <string name="voice_maker_price_hour">每小时</string>
+    <string name="voice_maker_price_a_unit">每%1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">输入 %1$s，输出 %2$s %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">每 %2$s %1$s 额度</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">%1$d 个声音</item>
+    </plurals>
 </resources>

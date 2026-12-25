@@ -48,12 +48,12 @@
     <string name="session_pushed_open_site">Άνοιγμα ιστότοπου</string>
     <string name="session_pushed_view_pull_request">Προβολή αιτήματος ενσωμάτωσης</string>
     <string name="session_pushed_open_pull_request">Άνοιγμα αιτήματος ενσωμάτωσης</string>
-    <string name="session_pushed_sign_in">Συνδεθείτε στο GitHub στον διακομιστή σας για να δείτε εδώ τους ελέγχους.</string>
+    <string name="session_pushed_sign_in">Συνδεστείτε στο GitHub στον υπολογιστή σας για να δείτε εδώ τους ελέγχους.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Εμφάνιση ενεργών υποπρακτόρων, σεναρίων και κελυφών</string>
     <string name="session_background_work_collapsed_description">Συμπτυγμένο</string>
     <string name="session_background_work_expanded_description">Αναπτυγμένο</string>
-    <string name="session_background_work_open_subagent_label">Άνοιγμα συνεδρίας του υποπράκτορα</string>
+    <string name="session_background_work_open_subagent_label">Ανοίξτε τη συνομιλία του υποπράκτορα</string>
     <string name="session_background_work_show_shell_label">Εμφάνιση εξόδου του κελύφους</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Συνιστάται</string>
@@ -98,8 +98,8 @@
     <string name="session_delivery_steer">Καθοδήγηση</string>
     <string name="session_delivery_queue">Ουρά</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Επιλέξτε πού ξεκινά η συνεδρία</string>
-    <string name="session_draft_computer_choose">Επιλογή διακομιστή</string>
+    <string name="session_draft_project_choose_label">Επιλέξτε πού ξεκινά η συνομιλία</string>
+    <string name="session_draft_computer_choose">Επιλέξτε τον υπολογιστή</string>
     <string name="session_project_choose_folder">Επιλογή φακέλου…</string>
     <string name="session_project_all_projects">Όλα τα έργα</string>
     <string name="session_project_selected_description">Επιλεγμένο</string>
@@ -130,8 +130,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Αδυναμία μετονομασίας</string>
     <string name="session_sheet_status_description">Κατάσταση</string>
-    <string name="session_rename_title">Μετονομασία συνεδρίας</string>
-    <string name="session_untitled_title">Συνεδρία</string>
+    <string name="session_rename_title">Μετονομασία συνομιλίας</string>
+    <string name="session_untitled_title">Συνομιλία</string>
     <string name="session_pin">Καρφίτσωμα</string>
     <string name="session_pinned">Καρφιτσωμένη</string>
     <string name="session_unread">Αδιάβαστη</string>
@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Ρωτάει για τα μεγάλα</string>
     <string name="session_guard_mode_go">Προχωράει μόνο του</string>
     <string name="session_guard_go_sign_description">Το «Προχωράει μόνο του» είναι ενεργό. Δεν σας ρωτάει τίποτα. Πατήστε για να ξαναρωτιέται για τα μεγάλα.</string>
-    <string name="session_guard_switch_on_computer">Ενεργοποιήστε το στον διακομιστή σας</string>
+    <string name="session_guard_switch_on_computer">Ενεργοποιήστε το στον υπολογιστή σας</string>
     <string name="session_read_answers_aloud">Ανάγνωση απαντήσεων</string>
     <string name="session_export">Εξαγωγή</string>
     <string name="session_export_markdown">Markdown</string>
@@ -174,11 +174,11 @@
     <string name="session_timers_failed">Αποτυχία αλλαγής χρονοδιακόπτη</string>
     <string name="session_sheet_media">Πολυμέσα</string>
     <string name="session_sheet_media_value">Αρχεία και σύνδεσμοι</string>
-    <string name="session_delete_session">Διαγραφή συνεδρίας</string>
+    <string name="session_delete_session">Διαγραφή συνομιλίας</string>
     <string name="session_rename_placeholder">Τίτλος</string>
     <string name="session_auto_rename">Αυτόματη μετονομασία</string>
     <string name="session_delete_confirm_title">Διαγραφή «%1$s»;</string>
-    <string name="session_delete_confirm_message">Η συνεδρία αφαιρείται από τον διακομιστή για όλες τις εφαρμογές-πελάτες.</string>
+    <string name="session_delete_confirm_message">Αυτό αφαιρεί τη συνομιλία από τον διακομιστή για όλους τους πελάτες.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Μεταφορά στο παρασκήνιο</string>
     <string name="session_move_to_background_hint">Συνεχίστε την εργασία στο παρασκήνιο ώστε ο πράκτορας να διαβάσει το επόμενο μήνυμά σας</string>
@@ -220,24 +220,24 @@
     <string name="session_dictation_preparing">Προετοιμασία υπαγόρευσης…</string>
     <string name="session_message_placeholder">Μήνυμα</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Επιστροφή στην κύρια συνεδρία</string>
-    <string name="session_header_open_from_catch_up_label">Άνοιγμα συνεδρίας και έξοδος από την ενημέρωση</string>
-    <string name="session_header_show_details_label">Εμφάνιση λεπτομερειών συνεδρίας</string>
+    <string name="session_back_to_main_description">Επιστροφή στην κύρια συνομιλία</string>
+    <string name="session_header_open_from_catch_up_label">Ανοίξτε τη συνομιλία και βγείτε από την Ενημέρωση</string>
+    <string name="session_header_show_details_label">Εμφάνιση λεπτομερειών συνομιλίας</string>
     <string name="session_header_syncing_description">Συγχρονισμός</string>
     <string name="session_header_last_known_description">Τελευταία γνωστή κατάσταση</string>
     <string name="session_menu_more_description">Περισσότερα</string>
     <string name="session_unpin">Ξεκαρφίτσωμα</string>
-    <string name="session_copy_session_id">Αντιγραφή ID συνεδρίας</string>
+    <string name="session_copy_session_id">Αντιγραφή ID συνομιλίας</string>
     <string name="session_mark_as_read">Σήμανση ως αναγνωσμένης</string>
     <string name="session_mark_as_unread">Σήμανση ως αδιάβαστης</string>
     <string name="session_unmute">Άρση σίγασης</string>
     <string name="session_menu_export_expanded_description">Αναπτυγμένο</string>
     <string name="session_menu_export_collapsed_description">Συμπτυγμένο</string>
-    <string name="session_info">Πληροφορίες συνεδρίας</string>
+    <string name="session_info">Στοιχεία συνομιλίας</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Συνέχεια σε %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Αδυναμία φόρτωσης συνεδρίας</string>
+    <string name="session_load_failed_title">Δεν φορτώθηκε η συνομιλία</string>
     <string name="session_location_share_failed_title">Αδυναμία κοινοποίησης τοποθεσίας</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Διακοπή αυτού του κελύφους;</string>
@@ -340,10 +340,10 @@
     <string name="session_stop_description">Διακοπή</string>
     <string name="session_talk_title">Ομιλία με το Rho</string>
     <string name="session_talk_how">Πείτε τι θέλετε και κάντε παύση: το Rho απαντά προφορικά. Πείτε κάτι πάνω του ή πατήστε τη μπάλα για να το σταματήσετε.</string>
-    <string name="session_talk_stays_here">Δωρεάν, χωρίς κλειδί. Η φωνή σας μένει σε αυτή τη συσκευή· μόνο τα λόγια πάνε σε αυτή τη συνεδρία.</string>
-    <string name="session_talk_leaves">Δεν χρειάζεται κλειδί. Αυτή η συσκευή δεν μπορεί ακόμη μόνη της να μετατρέπει την ομιλία σε κείμενο στη γλώσσα σας, γι\' αυτό το κάνει η υπηρεσία ομιλίας της στους διακομιστές του κατασκευαστή. Τα λόγια πάνε σε αυτή τη συνεδρία.</string>
+    <string name="session_talk_stays_here">Δωρεάν, δεν χρειάζεται κλειδί. Η φωνή σας παραμένει σε αυτή τη συσκευή· μόνο οι λέξεις πηγαίνουν σε αυτή τη συνομιλία.</string>
+    <string name="session_talk_leaves">Δεν χρειάζεται κλειδί. Αυτή η συσκευή δεν μπορεί ακόμα να μετατρέψει την ομιλία σε λέξεις από μόνη της στη γλώσσα σας, επομένως η υπηρεσία ομιλίας της το κάνει στους διακομιστές του κατασκευαστή. Οι λέξεις πηγαίνουν σε αυτή τη συνομιλία.</string>
     <string name="session_talk_needs_key">Η φωνή που επιλέξατε δεν έχει ακόμη κλειδί. Έως τότε μπορείτε να μιλάτε δωρεάν.</string>
-    <string name="session_talk_needs_update">Η φωνή που επιλέξατε χρειάζεται νεότερο OpenRho στον διακομιστή σας. Έως τότε μπορείτε να μιλάτε δωρεάν.</string>
+    <string name="session_talk_needs_update">Η φωνή που επιλέξατε χρειάζεται νεότερο OpenRho στον υπολογιστή σας. Μέχρι τότε μπορείτε να μιλάτε δωρεάν.</string>
     <string name="session_talk_start">Έναρξη ομιλίας</string>
     <string name="session_start_voice_call_description">Έναρξη φωνητικής κλήσης</string>
     <string name="session_model_level_default">Προεπιλογή</string>
@@ -358,7 +358,7 @@
     <string name="session_server_lost">Το %1$s είναι σβηστό ή δεν έχει ίντερνετ</string>
     <string name="session_server_not_connected">Το %1$s δεν είναι συνδεδεμένο</string>
     <string name="session_server_no_internet">Δεν έχετε ίντερνετ</string>
-    <string name="session_server_chats_readable">Οι συνομιλίες σας είναι ακόμη εδώ για ανάγνωση</string>
+    <string name="session_server_chats_readable">Οι συνομιλίες σας είναι εδώ για να τις διαβάσετε</string>
     <string name="session_server_maybe_closed">Το OpenRho μπορεί να είναι κλειστό εκεί</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Τελευταία εμφάνιση: %1$s</string>
@@ -377,40 +377,40 @@
     <string name="session_something_went_wrong_sentence">Κάτι πήγε στραβά.</string>
     <string name="session_load_earlier_failed">Αδυναμία φόρτωσης προηγούμενων μηνυμάτων</string>
     <string name="session_move_to_background_failed">Αδυναμία μετακίνησης στο παρασκήνιο: %1$s</string>
-    <string name="session_move_failed_reason">Αδυναμία μετακίνησης συνεδρίας</string>
+    <string name="session_move_failed_reason">Δεν μετακινήθηκε η συνομιλία</string>
     <string name="session_delivery_waiting_to_send">Αναμονή για αποστολή</string>
-    <string name="session_create_failed">Αδυναμία δημιουργίας συνεδρίας.</string>
+    <string name="session_create_failed">Δεν δημιουργήθηκε η συνομιλία.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">Ενημερώστε το OpenRho σε αυτόν τον διακομιστή για να ξεκινήσετε κάτι εδώ.</string>
+    <string name="session_chat_needs_newer">Ενημερώστε το OpenRho σε αυτόν τον υπολογιστή για να ξεκινήσετε κάτι εδώ.</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">Δεν ήταν δυνατή η ενεργοποίηση του %1$s. Το μήνυμα περιμένει.</string>
     <string name="session_chat_connectors_title">Συνδετήρες</string>
     <string name="session_chat_connectors_loading">Φόρτωση…</string>
-    <string name="session_chat_connectors_empty">Αυτός ο διακομιστής δεν προσφέρει συνδετήρες.</string>
+    <string name="session_chat_connectors_empty">Αυτός ο υπολογιστής δεν προσφέρει συνδετήρες.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Χρησιμοποιεί λίγο παραπάνω: %1$s</string>
+    <string name="session_chat_connectors_each">Διαβάζει λίγο περισσότερο: %1$s διακριτικά</string>
     <string name="session_chat_connectors_not_ready">Δεν είναι συνδεδεμένος</string>
-    <string name="session_chat_connectors_connect_hint">Συνδέστε τον στον διακομιστή σας.</string>
+    <string name="session_chat_connectors_connect_hint">Συνδέστε τον στον υπολογιστή σας.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_cost">Χρησιμοποιεί λίγο παραπάνω συνολικά: %1$s</string>
-    <string name="session_chat_connectors_free">Δεν προσθέτει κάτι σε μια απάντηση.</string>
+    <string name="session_chat_connectors_cost">Ό,τι είναι ενεργό προσθέτει λίγο σε κάθε απάντηση: περίπου %1$s tokens.</string>
+    <string name="session_chat_connectors_free">Όλα ανενεργά. Ενεργοποιήστε ό,τι χρειάζεται αυτή η συνομιλία. Κάθε ένα προσθέτει λίγο σε κάθε απάντηση.</string>
     <string name="session_switch_agent_failed">Αδυναμία αλλαγής πράκτορα: %1$s</string>
     <string name="session_switch_model_failed">Αδυναμία αλλαγής μοντέλου: %1$s</string>
     <string name="session_pending_send_now_failed_details">Αδυναμία άμεσης αποστολής του εκκρεμούς μηνύματος: %1$s</string>
     <string name="session_pending_cancel_failed_details">Αδυναμία ακύρωσης του εκκρεμούς μηνύματος: %1$s</string>
     <string name="session_pending_queue_failed_details">Αδυναμία προσθήκης του εκκρεμούς μηνύματος στην ουρά: %1$s</string>
     <string name="session_stopped_before_sent">Διακόπηκε πριν σταλεί</string>
-    <string name="session_stop_failed">Αδυναμία διακοπής συνεδρίας</string>
+    <string name="session_stop_failed">Δεν σταμάτησε η συνομιλία</string>
     <string name="session_undo_message_failed">Αδυναμία αναίρεσης μηνύματος: %1$s</string>
     <string name="session_revert_failed">Αδυναμία επαναφοράς</string>
     <string name="session_revert_failed_details">Αδυναμία επαναφοράς: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Αδυναμία μετονομασίας συνεδρίας</string>
-    <string name="session_sheet_compact_failed_title">Αδυναμία συμπίεσης συνεδρίας</string>
-    <string name="session_sheet_fork_failed_title">Αδυναμία διακλάδωσης συνεδρίας</string>
+    <string name="session_sheet_rename_failed_title">Δεν μετονομάστηκε η συνομιλία</string>
+    <string name="session_sheet_compact_failed_title">Δεν έγινε συμπαγής η συνομιλία</string>
+    <string name="session_sheet_fork_failed_title">Δεν διακλαδώθηκε η συνομιλία</string>
     <string name="session_sheet_save_export_failed">Αδυναμία αποθήκευσης εξαγωγής</string>
-    <string name="session_sheet_export_failed_title">Αδυναμία εξαγωγής συνεδρίας</string>
+    <string name="session_sheet_export_failed_title">Δεν έγινε εξαγωγή συνομιλίας</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Ο διακομιστής δεν υποστηρίζει αρχεία</string>
@@ -424,14 +424,14 @@
         <item quantity="other">Δεν ήταν δυνατή η προσθήκη %1$d αρχείων.</item>
     </plurals>
     <string name="session_large_upload_title">Μεταφόρτωση %1$s;</string>
-    <string name="session_large_upload_message_one">Το «%1$s» είναι μεγάλο αρχείο. Το μήνυμα θα σταλεί μόλις ολοκληρωθεί η μεταφόρτωση στον διακομιστή σας.</string>
+    <string name="session_large_upload_message_one">Το «%1$s» είναι μεγάλο αρχείο. Το μήνυμα θα σταλεί μόλις ολοκληρωθεί η μεταφόρτωση στον υπολογιστή σας.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d αρχείο είναι μεγάλο. Το μήνυμα θα σταλεί μόλις ολοκληρωθεί η μεταφόρτωση στον διακομιστή σας.</item>
-        <item quantity="other">%1$d αρχεία είναι μεγάλα. Το μήνυμα θα σταλεί μόλις ολοκληρωθεί η μεταφόρτωση στον διακομιστή σας.</item>
+        <item quantity="one">Το αρχείο %1$d είναι μεγάλο. Το μήνυμα θα σταλεί μόλις ολοκληρωθεί η μεταφόρτωση στον υπολογιστή σας.</item>
+        <item quantity="other">Τα αρχεία %1$d είναι μεγάλα. Το μήνυμα θα σταλεί μόλις ολοκληρωθεί η μεταφόρτωση στον υπολογιστή σας.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Νέα συνεδρία</string>
+    <string name="session_new_session_title">Νέα συνομιλία</string>
     <string name="session_pasted_text_screen_title">Επικολλημένο κείμενο</string>
     <string name="session_pasted_text_viewer_screen_title">Προβολή επικολλημένου κειμένου</string>
     <string name="session_context_summary">%1$d%% από %2$s</string>
@@ -439,7 +439,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Ρίξε μια ματιά στα Downloads μου και πες μου τι μπορεί να φύγει. Μην αλλάξεις τίποτα ακόμη.</string>
-    <string name="session_no_models_title">Μένει ένα βήμα, στον διακομιστή σας</string>
+    <string name="session_no_models_title">Ένα πράγμα ακόμα, στον υπολογιστή σας</string>
     <string name="session_no_models_note">Το OpenRho εκεί ρωτά με τι να σκεφτεί. Επιλέξτε ένα και θα μπορείτε να του μιλάτε από εδώ.</string>
     <string name="session_no_models_done">Ολοκληρώθηκε, έναρξη</string>
     <string name="session_starter_set_up">Βοήθησέ με να ρυθμίσω το %1$s στο OpenRho.</string>
@@ -450,7 +450,7 @@
     <string name="session_shell_stop_failed">Αδυναμία διακοπής κελύφους</string>
     <string name="session_quote_remove_description">Αφαίρεση παράθεσης</string>
     <string name="session_quote_comment_placeholder">Προσθέστε ένα προαιρετικό σχόλιο…</string>
-    <string name="session_media_title">Πολυμέσα συνεδρίας</string>
+    <string name="session_media_title">Πολυμέσα συνομιλίας</string>
     <string name="session_media_filter_media">Πολυμέσα</string>
     <string name="session_media_filter_files">Αρχεία</string>
     <string name="session_media_filter_links">Σύνδεσμοι</string>
@@ -462,11 +462,11 @@
     <string name="session_media_open_click_label">Άνοιγμα</string>
     <string name="session_media_open_link_click_label">Άνοιγμα συνδέσμου</string>
     <string name="session_media_empty_media_title">Κανένα πολυμέσο</string>
-    <string name="session_media_empty_media_message">Οι εικόνες, τα βίντεο και οι ήχοι που κοινοποιούνται σε αυτή τη συνεδρία εμφανίζονται εδώ.</string>
+    <string name="session_media_empty_media_message">Εικόνες, βίντεο και ήχος που μοιράστηκαν σε αυτή τη συνομιλία εμφανίζονται εδώ.</string>
     <string name="session_media_empty_files_title">Δεν υπάρχουν αρχεία</string>
-    <string name="session_media_empty_files_message">Τα έγγραφα και το επικολλημένο κείμενο από αυτή τη συνεδρία εμφανίζονται εδώ.</string>
+    <string name="session_media_empty_files_message">Έγγραφα και επικολλημένο κείμενο από αυτή τη συνομιλία εμφανίζονται εδώ.</string>
     <string name="session_media_empty_links_title">Δεν υπάρχουν σύνδεσμοι</string>
-    <string name="session_media_empty_links_message">Οι σύνδεσμοι ιστού που κοινοποιούνται σε αυτή τη συνεδρία εμφανίζονται εδώ.</string>
+    <string name="session_media_empty_links_message">Διαδικτυακοί σύνδεσμοι που μοιράστηκαν σε αυτή τη συνομιλία εμφανίζονται εδώ.</string>
     <string name="session_media_earlier_note">Τα προηγούμενα μηνύματα δεν έχουν φορτωθεί ακόμη.</string>
     <string name="session_media_load_earlier">Φόρτωση προηγούμενων μηνυμάτων</string>
     <string name="session_media_loading_earlier">Φόρτωση…</string>

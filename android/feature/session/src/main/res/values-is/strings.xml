@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Spyrðu um stóra hluti</string>
     <string name="session_guard_mode_go">Áfram</string>
     <string name="session_guard_go_sign_description">Áfram er í gangi. Engin spurnst. Pikkaðu til að spurt um stóra hluti aftur.</string>
-    <string name="session_guard_switch_on_computer">Sláðu það í gang á netþjóninum þínum.</string>
+    <string name="session_guard_switch_on_computer">Kveiktu á því á tölvunni þinni</string>
     <string name="session_read_answers_aloud">Lestu svar hátt</string>
     <string name="session_export">Útflutningur</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Stöðva</string>
     <string name="session_talk_title">Tala með Rho</string>
     <string name="session_talk_how">Segðu hvað þú vilt og gerðu hlé. Rho svarar heilþaklega. Tala yfir það eða smelltu á kúluna til að stöðva.</string>
-    <string name="session_talk_stays_here">Ókeypis, ekki krafist lykils. Röddin þín er á þessum tæki; aðeins orðin fara í þessa setu.</string>
-    <string name="session_talk_leaves">Ekki krafist lykils. Þetta tæki get ekki breytt rödd í orð sjálft á tungumálinu þínu enn, þannig talþjónninn gerir það á netþjónum skapara hans. Orðin fara í þessa setu.</string>
+    <string name="session_talk_stays_here">Ókeypis, enginn lykill nauðsynlegur. Röddin þín helst í þessu tæki; aðeins orðin fara í þetta spjall.</string>
+    <string name="session_talk_leaves">Enginn lykill nauðsynlegur. Þetta tæki getur ekki enn breytt tali í orð sjálft á þínu tungumáli, svo raddþjónusta þess gerir það á netþjónum framleiðandans. Orðin fara í þetta spjall.</string>
     <string name="session_talk_needs_key">Þessi rödd hefur enginn lykíl enn. Framþangað geturðu talað ókeypis.</string>
     <string name="session_talk_needs_update">Þessi rödd þarf nýari OpenRho á netþjunni þinni. Framþangað geturðu talað ókeypis.</string>
     <string name="session_talk_start">Hefja símtal</string>
@@ -388,12 +388,12 @@
     <string name="session_chat_connectors_loading">Hleður…</string>
     <string name="session_chat_connectors_empty">Þessi netþjónn er með engar tengingar.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Lestur smámeira: %1$s tákn</string>
+    <string name="session_chat_connectors_each">Les aðeins meira: %1$s tákn</string>
     <string name="session_chat_connectors_not_ready">Ekki tengt</string>
     <string name="session_chat_connectors_connect_hint">Tengdu það á netþjunni þinni.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Það sem er virkt leggur við smámeira við hvert svar: um %1$s tákn.</string>
-    <string name="session_chat_connectors_free">Allt slókt. Virkjaðu það setu þarfnast. Hver einn í sig leggur við smámeira við hvert svar.</string>
+    <string name="session_chat_connectors_free">Allt er slökkt. Kveiktu á því sem þetta spjall þarf. Hvert og eitt bætir smávegis við hvert svar.</string>
     <string name="session_switch_agent_failed">Ekki tókst að skipta um fulltrúa: %1$s</string>
     <string name="session_switch_model_failed">Ekki tókst að skipta um líkan: %1$s</string>
     <string name="session_pending_send_now_failed_details">Ekki tókst að senda skilaboðin í bið núna: %1$s</string>

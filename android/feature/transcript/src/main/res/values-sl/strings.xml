@@ -166,6 +166,56 @@
         <item quantity="few">%1$d misli</item>
         <item quantity="other">%1$d misli</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s in več</string>
+    <string name="transcript_tools_searched_web">Iskano po spletu</string>
+    <string name="transcript_tools_searched_files">Iskano po datotekah</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Prebrano: %1$s</string>
+    <string name="transcript_tools_changed_one">Spremenjeno: %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Prebrana %1$d stran</item>
+        <item quantity="two">Prebrani %1$d strani</item>
+        <item quantity="few">Prebrane %1$d strani</item>
+        <item quantity="other">Prebranih %1$d strani</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Prebrana %1$d datoteka</item>
+        <item quantity="two">Prebrani %1$d datoteki</item>
+        <item quantity="few">Prebrane %1$d datoteke</item>
+        <item quantity="other">Prebranih %1$d datotek</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Spremenjena %1$d datoteka</item>
+        <item quantity="two">Spremenjeni %1$d datoteki</item>
+        <item quantity="few">Spremenjene %1$d datoteke</item>
+        <item quantity="other">Spremenjenih %1$d datotek</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Izveden %1$d ukaz</item>
+        <item quantity="two">Izvedena %1$d ukaza</item>
+        <item quantity="few">Izvedeni %1$d ukazi</item>
+        <item quantity="other">Izvedenih %1$d ukazov</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Izveden %1$d skript</item>
+        <item quantity="two">Izvedena %1$d skripta</item>
+        <item quantity="few">Izvedeni %1$d skripti</item>
+        <item quantity="other">Izvedenih %1$d skriptov</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Vprašan %1$d agent</item>
+        <item quantity="two">Vprašana %1$d agenta</item>
+        <item quantity="few">Vprašani %1$d agenti</item>
+        <item quantity="other">Vprašanih %1$d agentov</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Uporabljeno %1$s: %2$d-krat</item>
+        <item quantity="two">Uporabljeno %1$s: %2$d-krat</item>
+        <item quantity="few">Uporabljeno %1$s: %2$d-krat</item>
+        <item quantity="other">Uporabljeno %1$s: %2$d-krat</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Vprašanje</string>

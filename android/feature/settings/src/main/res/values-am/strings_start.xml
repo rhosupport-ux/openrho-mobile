@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">ነጻ ሞዴል</string>
     <string name="settings_start_brain_here_note">በራስዎ ኮምፒውተር ላይ ይሰራል፣ ወጪ የለውም። አጠቃቀሙን እናሳይዎታለን</string>
     <string name="settings_start_keep_title">የእርስዎ ክፍለ ጊዜዎችና ፋይሎች ከእርስዎ ጋር ይቆያሉ።</string>
+    <string name="settings_start_keep_note">የሚልኩት ወደመረጡት ሞዴል እና ወደሚያበሩት አገናኞች ይሄዳል።</string>
     <string name="settings_start_keep_action">መልእክት ላክ፣ የት እንደሚሄድ ይመልከቱ</string>
     <string name="settings_start_hands_title">እጆችን ይስጡት።</string>
     <string name="settings_start_hands_intro">የሚጠቀማቸውን ይምረጡ። በኋላ መቀየር ይችላሉ።</string>
@@ -108,7 +109,7 @@
     <string name="settings_start_you_sign_in">ግባ</string>
     <string name="settings_start_you_sign_out">መውጣት</string>
     <string name="settings_start_you_signed_out">ወጥቷል</string>
-    <string name="settings_start_you_signed_out_note">ክፍለ ጊዜዎችዎ በእርስዎ አገልጋይ ላይ ይቀራሉ።</string>
+    <string name="settings_start_you_signed_out_note">ውይይቶችዎ በኮምፒውተርዎ ላይ ይቆያሉ።</string>
     <string name="settings_start_you_about">ስለ እርስዎ</string>
     <string name="settings_start_you_about_note">የሚሰሩት ሥራ፣ እንዴት ማየት እንደፈለጉ፣ ምን ማገናኘት እንዳለብዎ</string>
     <string name="settings_start_you_credit">የRHOBEAR ክሬዲት፦ %1$s ቀርቷል</string>

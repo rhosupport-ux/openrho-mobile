@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Tải xuống mô hình</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Đã tạm dừng ở %1$d%%</string>
+    <string name="phone_download_checking">Đang kiểm tra tệp…</string>
+    <string name="phone_download_ready">Sẵn sàng</string>
+    <string name="phone_download_failed">Không tải xuống được</string>
+    <string name="phone_download_waiting">Đang chờ</string>
+    <string name="phone_download_pause">Tạm dừng</string>
+</resources>

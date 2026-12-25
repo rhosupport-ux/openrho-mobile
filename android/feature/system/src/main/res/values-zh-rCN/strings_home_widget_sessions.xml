@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">会话</string>
-    <string name="system_home_widget_sessions_description">你的会话，优先显示需要你处理的</string>
+    <string name="system_home_widget_sessions_title">聊天</string>
+    <string name="system_home_widget_sessions_description">你的聊天，需要你回应的排在最前</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="other">%d 个需要你处理</item>
     </plurals>
@@ -14,7 +14,7 @@
     <string name="system_home_widget_sessions_offline">离线 · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">离线</string>
     <string name="system_home_widget_sessions_refresh">刷新</string>
-    <string name="system_home_widget_sessions_empty">暂无会话</string>
+    <string name="system_home_widget_sessions_empty">暂无聊天</string>
     <string name="system_home_widget_sessions_needs_input">需要你回应</string>
     <string name="system_home_widget_sessions_working_now">工作中</string>
     <string name="system_home_widget_sessions_last_seen_working">上次状态：工作中</string>

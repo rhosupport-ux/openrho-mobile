@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Continua a disegnare</string>
     <string name="media_drawing_add_failed_title">Impossibile aggiungere il disegno</string>
     <string name="media_drawing_flatten_failed">Impossibile creare l\'immagine. Riprova.</string>
-    <string name="media_drawing_prompt_unavailable">Al momento il messaggio di questa sessione non accetta allegati.</string>
+    <string name="media_drawing_prompt_unavailable">Il messaggio di questa chat non accetta allegati adesso.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Bianco</string>
@@ -106,7 +106,7 @@
     <string name="media_file_card_open_description">Apri %1$s</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Torna alla sessione</string>
+    <string name="media_browser_back_to_session_description">Torna alla chat</string>
     <string name="media_browser_ask_description">Chiedi di questa pagina</string>
     <string name="media_browser_forward_description">Avanti</string>
     <string name="media_browser_open_in_browser_description">Apri nel navigatore</string>
@@ -114,24 +114,24 @@
     <string name="media_browser_ask_placeholder">Chiedi di questa pagina</string>
     <string name="media_browser_reply_needs_input">Serve il tuo intervento</string>
     <string name="media_browser_reply_working">In elaborazione</string>
-    <string name="media_browser_go_back_to_session_label">Torna alla sessione</string>
+    <string name="media_browser_go_back_to_session_label">Torna indietro alla chat</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Risposta pronta</string>
     <string name="media_browser_reply_back_to_read">· Torna a leggerla</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Sessione</string>
+    <string name="media_link_session_fallback_title">Chat</string>
     <string name="media_link_open_in_app_browser">Apri nel navigatore integrato</string>
     <string name="media_link_open_in_browser">Apri nel navigatore</string>
     <string name="media_link_open_in_app">Apri nell\'app</string>
     <string name="media_link_copy">Copia collegamento</string>
     <string name="media_link_share">Condividi…</string>
-    <string name="media_link_open_session">Apri sessione</string>
+    <string name="media_link_open_session">Apri chat</string>
     <string name="media_link_copy_session_id">Copia ID</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">Copia ID di %1$s</string>
-    <string name="media_link_open_session_named_description">Apri sessione %1$s</string>
+    <string name="media_link_open_session_named_description">Apri chat %1$s</string>
     <string name="media_link_open_host_in_app_browser_description">Apri %1$s nel navigatore integrato</string>
     <string name="media_link_open_host_in_browser_description">Apri %1$s nel navigatore</string>
     <string name="media_link_open_host_in_app_description">Apri %1$s nell\'app</string>

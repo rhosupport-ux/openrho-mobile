@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Ta telefon</string>
+    <string name="local_this_tablet">Ta tablični računalnik</string>
+    <string name="local_chat_gone">Tega klepeta ni več</string>
+    <string name="local_chat_delete_failed">Tega klepeta ni bilo mogoče izbrisati</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Tega klepeta ni bilo mogoče shraniti na tej napravi (%1$s)</string>
+    <string name="local_still_answering">Še vedno odgovarja. Najprej ga ustavite ali počakajte.</string>
+    <string name="local_answering_elsewhere">Še vedno odgovarja v drugem klepetu. Najprej ustavite tistega ali počakajte.</string>
+    <string name="local_text_only">Model na napravi %1$s bere samo besedilo. To pošljite na svoj računalnik.</string>
+    <string name="local_no_words">Model se je ustavil, preden je odgovoril. Povejte z drugimi besedami ali izberite večji model.</string>
+    <string name="local_model_stopped">Model na napravi %1$s se je ustavil. Sporočilo pošljite znova ali izberite manjši model.</string>
+    <string name="local_left_the_app">Odgovarjanje se je ustavilo, ko ste zapustili aplikacijo. Model na napravi %1$s lahko odgovarja le, ko je aplikacija odprta.</string>
+    <string name="local_question_answered">Na to vprašanje je bilo že odgovorjeno</string>
+    <string name="local_tool_stopped">Ustavljeno</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s ni odgovoril.</string>
+    <string name="local_hand_over_too_old">%1$s še ne more prevzeti klepeta. Tam posodobite OpenRho.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Tega klepeta ni bilo mogoče predati: %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Na tej napravi (%1$s) ni modela. Pridobite ga v Nastavitvah pod Modeli.</string>
+    <string name="local_model_gone">Modela tega klepeta ni več na tej napravi (%1$s). Izberite drugega.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Prijava je bila zaprta, zato se ni nič spremenilo. Ko boste pripravljeni, tapnite znova.</string>
+    <string name="local_connector_sign_in_failed">Prijava tukaj ni uspela. Če vam je izdelovalec povezovalnika dal ključ, ga prilepite in poskusite znova.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Na tem naslovu ni odgovora. Preverite ga in preverite, ali je naprava %1$s povezana z internetom.</string>
+    <string name="local_connector_not_a_connector">Ta naslov odgovarja, vendar ne kot povezovalnik. Preverite pri osebi, ki vam ga je dala.</string>
+    <string name="local_connector_already_here">Ta povezovalnik je že tukaj.</string>
+    <string name="local_connector_no_tools">Ta povezovalnik še nima orodij.</string>
+    <string name="local_connector_bad_address">To ni naslov. Videti mora kot https://example.com/mcp.</string>
+    <string name="local_connector_full">Vklopljenih je %1$d orodij in model v telefonu ne more razlikovati več. Najprej izklopite eno.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Ta naprava (%1$s) tega ni mogla shraniti. Preverite, ali ima še prostor.</string>
+</resources>

@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Les sessions de votre serveur, sur votre téléphone. Suivez leur travail en direct et envoyez l’étape suivante.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Couplez un serveur à l’aide d’un code ou de son adresse, puis passez d’un serveur à l’autre depuis la liste des sessions.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Les conversations de votre serveur, sur votre téléphone. Suivez leur travail en direct et envoyez l’étape suivante.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Couplez un serveur avec un code ou son adresse, et passez d’un serveur à l’autre depuis la liste des conversations.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Envoyez du texte, des photos et des fichiers, ou dictez votre message au lieu de le saisir.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Partagez du contenu depuis n’importe quelle application, directement dans une session.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Ouvrez la liste des sessions et reprenez là où vous en étiez</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Partagez depuis n’importe quelle application directement dans une conversation.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Ouvrez la liste des conversations et reprenez où vous en étiez</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">Se connecter avec RHOBEAR</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Parler depuis le champ de message</string>
-    <string name="settings_whatsnew_entry_talk_summary">Avec une touche vocale, le champ de message vide affiche une onde : appuyez dessus pour parler avec l\'agent de cette session.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Avec une clé vocale, la zone de message vide affiche une onde : touchez-la pour parler à l’agent de cette conversation.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Écrivez quelque chose et cela devient Envoyer.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">Le microphone à côté écrit toujours ce que vous dites.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">Paramètres › Voix prend votre propre clé OpenAI, directement sur votre téléphone. Une clé Google va sur votre serveur.</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">Voir ce qu\'il fait</string>
-    <string name="settings_whatsnew_entry_working_line_summary">Tandis que l\'agent travaille, la dernière ligne de la session dit ce qui se passe à l\'instant.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Pendant que l’agent travaille, la dernière ligne de la conversation dit ce qui se passe en ce moment.</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">La réflexion et les longues commandes comptent leurs secondes.</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">Il nomme le fichier qu\'il lit ou écrit, le site qu\'il ouvre et la commande qu\'il exécute.</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">Quand aucun mot n\'arrive pendant un moment, ou que la connexion est perdue, il le dit.</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">Lire les réponses à voix haute</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Un seul interrupteur dans Paramètres, Voix ou dans le menu d\'une session, et chaque réponse terminée vous est lue.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Un seul réglage dans Paramètres › Voix, ou dans le menu d’une conversation, et toutes les réponses terminées vous sont lues.</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">Voir ce qu\'il pense</string>
     <string name="settings_whatsnew_entry_thoughts_summary">Appuyez sur la ligne qui dit Réflexion et lisez les pensées du modèle à mesure qu\'elles arrivent.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">Quand il répond, elles se replient en une ligne que vous pouvez rouvrir, aussi dans les anciennes sessions.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">Paramètres › Sessions › Réflexion les garde toujours ouvertes, repliées ou masquées, sur tous vos appareils.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Quand il répond, les pensées se replient sur une ligne que vous pouvez rouvrir, y compris dans les anciennes conversations.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Paramètres › Conversations › Réflexion les garde toujours ouvertes, repliées ou masquées, sur tous vos appareils.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">Après trois minutes de réflexion, vous pouvez dire Répondre maintenant, Moins réfléchir ou Continuer.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">Quand le créateur du modèle n\'envoie qu\'un résumé, ou rien, il le dit.</string>
     <string name="settings_whatsnew_entry_thoughts_example">Pensée pendant 43 s</string>
@@ -72,7 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">Choisissez votre agent</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Le nom à côté du modèle est l\'agent qui répond. Appuyez dessus pour en choisir un autre.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Paramètres › Modèles masque les modèles que vous n\'utilisez jamais.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Paramètres › Sessions propose des sons discrets pour une réponse terminée ou une question. Ils sont désactivés jusqu\'à ce que vous les activiez.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Paramètres › Conversations propose des sons discrets pour une réponse terminée ou une question. Ils restent désactivés tant que vous ne les activez pas.</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Passer et accélérer</string>
@@ -88,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">Demande avant les actions importantes</string>
     <string name="settings_whatsnew_entry_big_things_summary">Avant qu\'un agent supprime, envoie, publie, paie ou accède à un autre serveur, une carte indique quoi, où et si l\'action peut être annulée.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">Un oui compte une fois, ou pour toute cette session.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Un oui vaut pour une fois, ou pour toute cette conversation.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Toujours indique exactement ce que vous autorisez, et où.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Un non s\'accompagne d\'un mot : écrivez ce qu\'il doit faire à la place.</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">Paramètres › Ce qu\'il peut faire liste tous les oui définitifs. Annulez-en un d\'une pression.</string>
@@ -100,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">Sur rhobear.ai, « Ouvrir dans OpenRho » place le texte dans votre zone de message. Vous le lisez, le modifiez et l’envoyez vous-même.</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">Ce que fait chaque session</string>
-    <string name="settings_whatsnew_entry_true_states_summary">Chaque session de votre liste indique où elle en est, avec un petit dessin : en cours, en attente et jusqu’à quand, a besoin de vous, terminée, ou arrêtée, et pourquoi.</string>
+    <string name="settings_whatsnew_entry_true_states_title">Ce que fait chaque conversation</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Chaque conversation de votre liste dit où elle en est, avec un petit dessin : en cours, en attente et jusqu’à quand, a besoin de vous, terminée, ou arrêtée et pourquoi.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">Travail envoyé</string>
@@ -109,7 +109,7 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Des voix pour chaque fournisseur</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">La page Voix liste tous les fournisseurs pour lesquels votre ordinateur a une clé, pour lire les réponses à voix haute et noter ce que vous dites.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">La page Voix liste tous les fournisseurs pour lesquels votre ordinateur a une clé, pour lire les réponses et noter ce que vous dites.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">La clé d’un fournisseur reste sur votre ordinateur : votre téléphone ne la voit jamais.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Écoutez une voix avant de la choisir.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Si un fournisseur ne répond pas, la voix de votre téléphone prend le relais et vous le dit.</string>
@@ -117,21 +117,21 @@
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Ajouter des clés depuis votre téléphone</string>
-    <string name="settings_whatsnew_entry_keys_summary">Paramètres › Connexions montre les fournisseurs de modèles pour lesquels votre ordinateur a une clé, et permet d’en ajouter une depuis ici. Les clés restent sur votre ordinateur, pas sur ce téléphone.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Paramètres › Connexions montre les fournisseurs de modèles pour lesquels votre ordinateur a une clé, et vous en ajoute une ici. Les clés sont enregistrées sur votre ordinateur, pas sur ce téléphone.</string>
     <string name="settings_whatsnew_entry_keys_detail_1">Choisissez un fournisseur, collez sa clé et enregistrez.</string>
     <string name="settings_whatsnew_entry_keys_detail_2">Plusieurs clés pour un fournisseur ? Choisissez celle à utiliser.</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">Quand vous êtes à distance, autorisez d’abord ce téléphone une fois sur votre ordinateur.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Depuis l’extérieur, autorisez d’abord une fois ce téléphone sur votre ordinateur.</string>
     <string name="settings_whatsnew_entry_keys_detail_4">Il est possible d’ajouter une clé et d’en choisir une, mais jamais de la lire.</string>
-    <string name="settings_whatsnew_entry_keys_example">Ajoutez une clé OpenAI, puis démarrez une session</string>
+    <string name="settings_whatsnew_entry_keys_example">Ajoutez une clé OpenAI, puis démarrez une conversation</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Lisez votre code sur votre téléphone</string>
-    <string name="settings_whatsnew_entry_files_page_summary">Le menu … d’une session a Fichiers : son dossier, dossier par dossier, sur votre téléphone.</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Le menu … d’une conversation a Fichiers : son propre dossier, dossier par dossier, sur votre téléphone.</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">Touchez un fichier pour le lire en couleurs, le Markdown comme une page, les images et les PDF tels quels.</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">La recherche par nom trouve un fichier partout dans le dossier de la session et dit quel dossier le contient.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">La recherche par nom trouve un fichier partout dans le dossier de la conversation et indique le dossier qui le contient.</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">Maintenez un fichier et choisissez « Ajouter au message » pour l’insérer dans votre message, comme une mention @.</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">« Afficher les fichiers masqués » dans le menu … montre les noms qui commencent par un point.</string>
-    <string name="settings_whatsnew_entry_files_page_example">Ouvrez une session, touchez … puis Fichiers</string>
+    <string name="settings_whatsnew_entry_files_page_example">Ouvrez une conversation, touchez … puis Fichiers</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">Votre crédit</string>
@@ -146,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">Mes serveurs</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">Chaque ordinateur auquel vous vous connectez a son adresse et son nom, et un message qui le concerne dit de lequel il s’agit.</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Chaque ordinateur auquel vous vous connectez a une adresse et un nom, et un message à son sujet dit de lequel il s’agit.</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">Votre forfait dans Vous</string>
@@ -158,12 +158,12 @@
 
     <!-- 2026-12-24-13-notifications -->
     <string name="settings_whatsnew_entry_notifications_title">Notifications de votre ordinateur</string>
-    <string name="settings_whatsnew_entry_notifications_summary">Votre ordinateur prévient ce téléphone quand une session se termine, pose une question ou a besoin d’une autorisation, pour toutes les sessions qu’il lance.</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Votre ordinateur prévient ce téléphone quand une conversation est terminée, pose une question ou a besoin d’une autorisation, pour toutes les conversations qu’il fait tourner.</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">Paramètres › Notifications : choisissez pour quoi. Quand il a besoin de vous, quand c’est terminé, quand quelque chose a échoué.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">Votre Claude ou Codex demande quelque chose sur l’ordinateur ? Une touche ouvre son application.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Votre Claude ou Codex demande quelque chose sur l’ordinateur ? Un appui ouvre son application.</string>
     <string name="settings_whatsnew_entry_notifications_detail_3">Mettez à jour OpenRho sur votre ordinateur vers une version qui les envoie.</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">« Masquer les mots sur l’écran de verrouillage » garde le texte hors de la bannière.</string>
-    <string name="settings_whatsnew_entry_notifications_example">Activez les notifications, puis lancez une session sur votre ordinateur</string>
+    <string name="settings_whatsnew_entry_notifications_example">Activez les notifications, puis lancez une conversation sur votre ordinateur</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">Licences open source</string>
@@ -171,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">Compétences et connecteurs, activés ou désactivés</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Les Paramètres ont maintenant une page Compétences et une page Connecteurs. Voyez ce que votre ordinateur offre et activez ou désactivez chacun.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Les Paramètres ont maintenant une page Compétences et une page Connecteurs. Voyez ce que propose votre ordinateur et activez ou désactivez chacun.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Chaque ligne dit ce qu’elle fait : Prêt, Connexion, Connexion nécessaire, Désactivé ou Échec de connexion.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Un connecteur qui a besoin d’une connexion affiche « Se connecter » ici, ou indique où le faire.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Rien n’est ajouté ni supprimé sur ce téléphone.</string>
@@ -180,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Montrez-lui une image pendant l’appel</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Ajoutez une image à la zone de message pendant un appel et posez une question à son sujet. Elle accompagne ce que vous dites ensuite.</string>
-    <string name="settings_whatsnew_entry_timers_title">Les minuteurs dans les détails d’une session</string>
-    <string name="settings_whatsnew_entry_timers_summary">Voir les minuteurs qu’une session a définis et quand chacun se lance ensuite. Mettez-en un en pause ou supprimez-le.</string>
+    <string name="settings_whatsnew_entry_timers_title">Les minuteurs dans les détails d’une conversation</string>
+    <string name="settings_whatsnew_entry_timers_summary">Voir les minuteurs qu’une conversation a réglés et quand chacun se lance ensuite. Mettez-en un en pause, ou supprimez-le.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">Une voix qui vit sur votre téléphone</string>
@@ -189,12 +189,12 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Rien de ce que vous entendez ne quitte votre téléphone.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Choisissez-la dans Paramètres, Voix, Parle, à côté des voix d’Android.</string>
     <string name="settings_whatsnew_entry_phone_voice_example">Ouvrez Paramètres, Modèles sur ce téléphone, puis téléchargez Alba dans Voix</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">Session et Code</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">La liste a désormais deux onglets : Session pour parler, les minuteurs et votre agent, et Code pour créer des choses.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">La session démarre avec peu d’outils. Ouvrez + pour activer un connecteur pour une seule session, et pas une autre.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Conversation et Code</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">La liste a maintenant deux onglets : Conversation pour discuter, les minuteurs et votre agent, et Code pour créer des choses.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">La conversation démarre avec peu d’outils. Ouvrez + pour activer un connecteur sur une conversation, et uniquement celle-là.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Code fonctionne comme avant, avec tous les outils.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Un serveur qui n’a pas encore l’onglet Session garde la liste telle qu’elle était.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">Touchez Session au-dessus de la liste, puis Session sans titre</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Un ordinateur qui n’a pas encore l’onglet Conversation garde la liste exactement comme avant.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Touchez Conversation au-dessus de la liste, puis Nouvelle conversation</string>
 
     <!-- 2026-12-24-18-for-you -->
     <string name="settings_whatsnew_entry_for_you_title">Pour vous</string>
@@ -204,6 +204,7 @@
     <string name="settings_whatsnew_entry_for_you_example">Ouvrez Pour vous au-dessus de vos sessions et répondez à la première carte</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Modèles sur ce téléphone</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Les modèles peuvent répondre sur le téléphone lui-même, gratuitement et sans Internet. Vos mots y restent, sauf si vous laissez un connecteur les utiliser.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Choisissez le modèle qu’il vous faut, voyez l’espace qu’il prend, et mettez ou reprenez son téléchargement.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Poursuivez la session depuis votre serveur : le menu de la session a Continuer sur, avec le nom du serveur.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Ouvrez Paramètres, puis Modèles sur ce téléphone</string>

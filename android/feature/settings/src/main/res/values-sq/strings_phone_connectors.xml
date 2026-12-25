@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Lidhësit në këtë %1$s</string>
+    <string name="settings_phone_connectors_intro">Ky %1$s flet drejtpërdrejt me një lidhës. Çfarë shkruan një model në të del nga ky %1$s; çdo herë, të pyet fillimisht.</string>
+    <string name="settings_phone_connectors_no_model">Ende asnjë model këtu nuk mund të përdorë lidhës. Ato që munden e tregojnë në faqen para kësaj.</string>
+    <string name="settings_phone_connectors_ours">Lidh RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Mjetet tona. Hyn vetëm një herë.</string>
+    <string name="settings_phone_connectors_ours_footer">Disa nga mjetet e tij përdorin kreditë e tua RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Një tjetër, sipas adresës</string>
+    <string name="settings_phone_connectors_key">Tasti</string>
+    <string name="settings_phone_connectors_key_show">Kam një tast për të</string>
+    <string name="settings_phone_connectors_connect">Lidhu</string>
+    <string name="settings_phone_connectors_another_footer">Çdo server MCP funksionon. Nëse kërkon hyrje, hapet faqja e tij. Tasti mbetet në këtë %1$s.</string>
+    <string name="settings_phone_connectors_pick">Zgjidh mjetet e tij</string>
+    <string name="settings_phone_connectors_on">%1$d nga %2$d mjete aktive</string>
+    <string name="settings_phone_connectors_check">Kontrollo sërish</string>
+    <string name="settings_phone_connectors_remove">Hiq</string>
+    <string name="settings_phone_connectors_remove_title">Të hiqet ky lidhës?</string>
+    <string name="settings_phone_connectors_remove_more">Modelet në këtë %1$s nuk mund të përdorin më %2$s, dhe këtu do të dalësh prej tij.</string>
+    <string name="settings_phone_connectors_keep">Mbaje</string>
+    <string name="settings_phone_connectors_footer">Një model në telefon dallon deri në %1$d mjete. Aktivizo ato që të duhen.</string>
+</resources>

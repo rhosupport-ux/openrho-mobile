@@ -4,9 +4,213 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">เซสชันบนเซิร์ฟเวอร์ของคุณ ใช้งานได้บนมือถือแล้ว ติดตามการทำงานและส่งขั้นตอนถัดไป</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">จับคู่เซิร์ฟเวอร์ด้วยรหัสหรือที่อยู่ และสลับเซิร์ฟเวอร์ได้จากรายการเซสชัน</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">แชตบนเซิร์ฟเวอร์ของคุณ อยู่บนมือถือของคุณ ตามดูพวกมันกำลังทำงานอะไรอยู่และส่งขั้นตอนต่อไปได้</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">จับคู่เซิร์ฟเวอร์ด้วยรหัสหรือที่อยู่ แล้วสลับระหว่างเซิร์ฟเวอร์จากรายการแชต</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">ส่งข้อความ รูปถ่าย และไฟล์ หรือพูดแทนการพิมพ์</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">แชร์จากแอปใดก็ได้เข้าเซสชันโดยตรง</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">เปิดรายการเซสชันแล้วทำต่อจากที่ค้างไว้</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">แชร์จากแอปใดก็ได้เข้าไปในแชตได้เลย</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">เปิดรายการแชตแล้วทำต่อจากที่เคยหยุด</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">ลงชื่อเข้าใช้ด้วย RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">เข้าถึงเซิร์ฟเวอร์ในบัญชีของคุณได้จากทุกที่ โดยไม่ต้องใช้ที่อยู่หรือรหัสผ่าน</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">ลงชื่อเข้าใช้ด้วย Apple, Google, GitHub หรือลิงก์ทางอีเมล</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">เซิร์ฟเวอร์ของคุณจะแสดงทันทีเมื่อ OpenRho บนคอมพิวเตอร์ลงชื่อเข้าใช้ด้วยบัญชีเดียวกัน</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">เมื่อเซิร์ฟเวอร์ไม่ตอบ หน้าแรกจะบอกว่าควรลองทำอะไร</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">การตั้งค่า › เซิร์ฟเวอร์ › บัญชี RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">รายงานคำตอบ</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">แจ้ง RHOBEAR เมื่อคำตอบเป็นอันตรายหรือผิด โดยไม่ต้องออกจากแอป</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">คุณจะเห็นสิ่งที่จะส่งอย่างชัดเจนก่อน: คำตอบและโมเดลที่เขียนมัน</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">ใช้งานได้โดยไม่ต้องมีบัญชี</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">แตะปุ่มสุดท้ายใต้คำตอบที่เสร็จแล้ว</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">พูดจากช่องข้อความ</string>
+    <string name="settings_whatsnew_entry_talk_summary">เมื่อมีคีย์เสียง ช่องข้อความที่ว่างอยู่จะมีรูปคลื่น: แตะเพื่อพูดกับเอเจนต์ของแชตนี้</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">พิมพ์อะไรสักอย่างแล้วมันจะกลายเป็นปุ่มส่ง</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">ไมโครโฟนข้างๆ ยังคงเขียนสิ่งที่คุณพูด</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">การตั้งค่า › เสียง รับคีย์ OpenAI ของคุณเองบนโทรศัพท์ได้เลย คีย์ Google ใส่ไว้บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">การตั้งค่า › เสียง ยังเลือกเสียงที่อ่านคำตอบให้คุณด้วย</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">ฟังเริ่มทันที แม้กับคำตอบยาวและเมื่อปิดเสียงเรียกเข้า</string>
+    <string name="settings_whatsnew_entry_talk_example">แตะคลื่นเสียงในช่องข้อความที่ว่าง</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">รู้ว่าทำไมจึงออฟไลน์</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">โทรศัพท์จะบอกเมื่อ OpenRho ปิดอยู่บนคอมพิวเตอร์ คอมพิวเตอร์ออนไลน์ครั้งล่าสุดเมื่อใด หรือเมื่อคุณไม่มีอินเทอร์เน็ต เมื่อกลับมาจะเชื่อมต่อเอง</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">ดูว่ากำลังทำอะไรอยู่</string>
+    <string name="settings_whatsnew_entry_working_line_summary">ตอนเอเจนต์ทำงาน บรรทัดสุดท้ายของแชตจะบอกว่าตอนนี้กำลังเกิดอะไรขึ้น</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">การคิดและคำสั่งที่ใช้เวลานานจะนับวินาที</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">ระบุชื่อไฟล์ที่อ่านหรือเขียน เว็บไซต์ที่เปิด และคำสั่งที่รัน</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">เมื่อไม่มีคำมาสักพัก หรือการเชื่อมต่อหลุด จะแจ้งให้ทราบ</string>
+    <string name="settings_whatsnew_entry_working_line_example">กำลังคิด 1 นาที 12 วินาที</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">โทรด้วยคีย์ Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">คีย์ Google บนคอมพิวเตอร์ก็พอสำหรับการพูดคุย: แตะคลื่นเสียงแล้วสายจะเริ่มเอง</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">ข้อมูลเพิ่มเติมของแต่ละโมเดล</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">รายการโมเดลแสดงว่าแต่ละโมเดลอ่านได้มากเท่าไรในคราวเดียว ดวงตาบนโมเดลที่มองเห็นภาพได้ และระดับการคิดที่ใช้จนกว่าคุณจะเลือก</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">อ่านคำตอบออกเสียง</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">เปิดสวิตช์เดียวใน การตั้งค่า › เสียง หรือในเมนูของแชต คำตอบที่เสร็จแล้วทุกข้อจะถูกอ่านให้ฟัง</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">ดูว่ามันคิดอะไร</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">แตะบรรทัดที่เขียนว่ากำลังคิด แล้วอ่านความคิดของโมเดลเมื่อมาถึง</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">พอมันตอบความคิดเหล่านั้นจะพับเป็นบรรทัดเดียวที่คุณเปิดออกใหม่ได้ รวมถึงในแชตเก่าด้วย</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">การตั้งค่า › แชต › กำลังคิด จะให้เปิดไว้เสมอ ไม่ว่าจะพับไว้หรือซ่อน บนอุปกรณ์ทั้งหมดของคุณ</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">หลังจากคิดสามนาที คุณพูดได้ว่า ตอบเลย คิดน้อยลง หรือ ทำต่อ</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">เมื่อผู้สร้างโมเดลส่งมาเพียงสรุป หรือไม่ส่งอะไรเลย จะแจ้งให้ทราบ</string>
+    <string name="settings_whatsnew_entry_thoughts_example">คิดอยู่ 43 วินาที</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">เลือกเอเจนต์ของคุณ</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">ชื่อข้างโมเดลคือเอเจนต์ที่จะตอบ แตะเพื่อเลือกเอเจนต์อื่น</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">การตั้งค่า › โมเดล ช่วยซ่อนโมเดลที่คุณไม่เคยใช้</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">การตั้งค่า › แชต มีเสียงเบาๆ เมื่อตอบเสร็จหรือมีคำถาม ปิดไว้จนกว่าคุณจะเปิดเอง</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">ข้ามและเร่งความเร็ว</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">ขณะอ่านคำตอบออกเสียง ข้ามถอยหลังหรือไปข้างหน้า 15 วินาที และทำให้เสียงเร็วขึ้นได้</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">แตะความเร็วเพื่อเร่งเป็น 1.25, 1.5 หรือ 2 เท่า ความเร็วนี้จะคงไว้สำหรับคำตอบถัดไป</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">เส้นแสดงว่าอ่านไปแล้วเท่าไร</string>
+    <string name="settings_whatsnew_entry_play_bar_example">ฟัง แล้วแตะ 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">กลับเข้าได้ในแตะเดียว</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">เมื่อคอมพิวเตอร์จากบัญชี RHOBEAR ของคุณขอให้ลงชื่อเข้าใช้ใหม่ การแจ้งเตือนจะบอกว่า ลงชื่อเข้าใช้ และเปิดบัญชี ไม่ใช่ตัวสแกนการจับคู่</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">ถามก่อนเรื่องใหญ่</string>
+    <string name="settings_whatsnew_entry_big_things_summary">ก่อนที่เอเจนต์จะลบ ส่ง เผยแพร่ ชำระเงิน หรือเข้าสู่คอมพิวเตอร์เครื่องอื่น การ์ดจะบอกว่าทำอะไร ที่ไหน และย้อนกลับได้หรือไม่</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">ตอบใช่ได้ครั้งเดียว หรือใช้ได้ทั้งแชตนี้ทั้งแชต</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">แสดงให้เห็นเสมอว่าคุณอนุญาตอะไร และที่ไหน</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">การตอบ ไม่ อาจแนบข้อความ: เขียนว่าควรทำอะไรแทน</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">การตั้งค่า › สิ่งที่ทำได้ แสดงรายการ ใช่ ระยะยาวทุกรายการ แตะหนึ่งครั้งเพื่อเอาคืน</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">ต้องใช้ OpenRho 2.6 บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_whatsnew_entry_big_things_example">ลองสั่งให้เอเจนต์ลบโฟลเดอร์แล้วดูการ์ด</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">เปิดใน OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">บน rhobear.ai ปุ่ม เปิดใน OpenRho จะวางข้อความลงในช่องข้อความของคุณ คุณอ่าน แก้ไข และส่งเอง</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">แต่ละแชตกำลังทำอะไร</string>
+    <string name="settings_whatsnew_entry_true_states_summary">ทุกแชตในรายการของคุณบอกว่าสถานะเป็นอย่างไร พร้อมรูปเล็กๆ: กำลังทำงาน, รออยู่และรอถึงเมื่อไหร่, รอคุณดำเนินการ, เสร็จสิ้นแล้ว หรือหยุดแล้วพร้อมเหตุผล</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">งานที่พุชแล้ว</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">เมื่อเอเจนต์พุชบรานช์หรือเปิด pull request การ์ดเหนือช่องข้อความจะแสดงพร้อมผลตรวจสอบและลิงก์ไปยัง GitHub</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">เสียงจากผู้ให้บริการทุกราย</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">หน้าเสียงจะแสดงผู้ให้บริการทุกเจ้าที่คอมพิวเตอร์ของคุณมีคีย์ไว้ เพื่ออ่านคำตอบให้ฟังและเขียนสิ่งที่คุณพูดเป็นตัวอักษร</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">คีย์ของผู้ให้บริการจะเก็บไว้ในคอมพิวเตอร์ของคุณ มือถือของคุณไม่มีวันเห็นมัน</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">เล่นเสียงก่อนที่จะเลือก</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">ถ้าผู้ให้บริการไม่ตอบ เสียงของโทรศัพท์เองจะอ่านแทนและแจ้งให้ทราบ</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">เปิด การตั้งค่า เสียง แล้ว การพูด เลือกผู้ให้บริการ เลือกเสียง แล้วแตะเล่น</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">เพิ่มคีย์จากโทรศัพท์</string>
+    <string name="settings_whatsnew_entry_keys_summary">การตั้งค่า › การเชื่อมต่อ แสดงว่าคอมพิวเตอร์ของคุณมีคีย์ของผู้ให้บริการโมเดลรายไหนบ้าง และเพิ่มคีย์ใหม่จากที่นี่ได้ คีย์ถูกบันทึกไว้ในคอมพิวเตอร์ของคุณ ไม่ใช่บนมือถือเครื่องนี้</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">เลือกผู้ให้บริการ วางคีย์ของเขา แล้วบันทึก</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">ผู้ให้บริการรายเดียวมีหลายคีย์? เลือกคีย์ที่จะใช้</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">ตอนอยู่ไกล ต้องอนุญาตให้มือถือเครื่องนี้เข้าจากคอมพิวเตอร์ก่อนครั้งเดียว</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">เพิ่มคีย์และเลือกคีย์ได้ แต่อ่านคีย์ไม่ได้เลย</string>
+    <string name="settings_whatsnew_entry_keys_example">เพิ่มคีย์ OpenAI แล้วเริ่มแชต</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">อ่านโค้ดของคุณบนโทรศัพท์</string>
+    <string name="settings_whatsnew_entry_files_page_summary">เมนู … ของแชตมีไฟล์: โฟลเดอร์ของแชตนั้น เรียงเป็นโฟลเดอร์ๆ อยู่บนมือถือของคุณ</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">แตะไฟล์เพื่ออ่านแบบมีสี Markdown แสดงเป็นหน้า รูปภาพและ PDF แสดงตามจริง</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">ค้นหาตามชื่อเจอไฟล์ได้ทุกที่ในโฟลเดอร์ของแชต และบอกว่าโฟลเดอร์ไหนมีมันอยู่</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">กดไฟล์ค้างแล้วเลือก เพิ่มในข้อความ จะใส่ไฟล์ลงในข้อความของคุณ เหมือนการกล่าวถึงด้วย @</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">แสดงไฟล์ที่ซ่อนในเมนู … จะแสดงชื่อที่ขึ้นต้นด้วยจุด</string>
+    <string name="settings_whatsnew_entry_files_page_example">เปิดแชต แตะ … แล้วเลือกไฟล์</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">เครดิตของคุณ</string>
+    <string name="settings_whatsnew_entry_credit_summary">หน้า คุณ แสดงเครดิต RHOBEAR ที่เหลือขณะที่คุณลงชื่อเข้าใช้</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">กราไฟต์ ชมพู และสีชัดเจน</string>
+    <string name="settings_whatsnew_entry_skins_summary">สามรูปลักษณ์ใหม่ แต่ละแบบมีกลางวันและกลางคืนของตัวเอง</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">สีชัดเจนช่วยให้คนที่เห็นสีแดงและเขียวเหมือนกันแยกเสร็จ กำลังรอ และหยุดได้</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">สว่างหรือมืดอยู่ห่างเพียงแตะเดียวที่มุมขวาบนของการตั้งค่าและคุณ</string>
+    <string name="settings_whatsnew_entry_skins_example">การตั้งค่า › ลักษณะที่ปรากฏ › ธีม</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">เซิร์ฟเวอร์ของฉัน</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">คอมพิวเตอร์ทุกเครื่องที่คุณเชื่อมต่อก็มีที่อยู่เดียวและชื่อเดียว ข้อความที่เกี่ยวกับเครื่องไหนก็จะบอกว่าเป็นเครื่องไหน</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">แพ็กเกจของคุณในหน้าคุณ</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">หน้า คุณ แสดงแพ็กเกจที่คุณมีและวันต่ออายุ ยกเลิกแพ็กเกจ จะบอกว่าคุณเก็บอะไรไว้ แล้วเปิดหน้าของ Google Play เอง</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">หนึ่งปุ่ม สามรูปแบบ</string>
+    <string name="settings_whatsnew_entry_message_button_summary">ปุ่มในช่องข้อความเป็นคลื่นเสียงเมื่อจะพูด ลูกศรเมื่อจะส่ง และสี่เหลี่ยมเมื่อจะหยุด และเปลี่ยนจากแบบหนึ่งเป็นอีกแบบ</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">การแจ้งเตือนจากคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_whatsnew_entry_notifications_summary">คอมพิวเตอร์ของคุณจะบอกมือถือเครื่องนี้เมื่อแชตเสร็จ ถามคำถาม หรือขอสิทธิ์ ใช้ได้กับทุกแชตที่มันรันอยู่</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">การตั้งค่า › การแจ้งเตือน: เลือกว่าจะแจ้งเรื่องอะไร เมื่อต้องการคุณ เมื่อเสร็จ เมื่อมีสิ่งผิดพลาด</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude หรือ Codex ของคุณ_ask Something_อยู่บนคอมพิวเตอร์ใช่ไหม? แตะครั้งเดียวที่เปิดแอปนั้น</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">อัปเดต OpenRho บนคอมพิวเตอร์ของคุณเป็นเวอร์ชันที่ส่งการแจ้งเตือนเหล่านี้</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">ซ่อนข้อความบนหน้าจอล็อกจะไม่แสดงข้อความบนแบนเนอร์</string>
+    <string name="settings_whatsnew_entry_notifications_example">เปิดการแจ้งเตือน แล้วรันแชตบนคอมพิวเตอร์ของคุณ</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">ใบอนุญาตโอเพนซอร์ส</string>
+    <string name="settings_whatsnew_entry_licenses_summary">ตอนนี้การตั้งค่าแสดงใบอนุญาตของทุกสิ่งที่ใช้สร้าง OpenRho สำหรับ Android</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">ทักษะและตัวเชื่อมต่อ เปิดหรือปิด</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">การตั้งค่ามีหน้าทักษะและหน้าตัวเชื่อมต่อแล้ว ดูว่าคอมพิวเตอร์ของคุณมีอะไรให้ แล้วเปิดหรือปิดแต่ละอย่างได้</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">แต่ละแถวบอกว่ากำลังทำอะไร: พร้อม กำลังเชื่อมต่อ ต้องลงชื่อเข้าใช้ ปิด หรือเชื่อมต่อไม่ได้</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">ตัวเชื่อมต่อที่ต้องลงชื่อเข้าใช้จะแสดง ลงชื่อเข้าใช้ ที่นี่ หรือบอกว่าต้องทำที่ไหน</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">ไม่มีอะไรถูกเพิ่มหรือลบจากโทรศัพท์เครื่องนี้</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">เปิด การตั้งค่า › ตัวเชื่อมต่อ แล้วปิดหนึ่งรายการ</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">แสดงรูปให้ดูขณะพูด</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">เพิ่มรูปภาพลงในช่องข้อความระหว่างสนทนาแล้วถามเกี่ยวกับรูปนั้น รูปจะไปพร้อมกับสิ่งที่คุณพูดต่อไป</string>
+    <string name="settings_whatsnew_entry_timers_title">ตัวจับเวลาในรายละเอียดของแชต</string>
+    <string name="settings_whatsnew_entry_timers_summary">ดูตัวจับเวลาที่แชตตั้งไว้ และแต่ละตัวจะรันครั้งถัดไปเมื่อไหร่ หยุดชั่วคราวหรือลบได้</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">เสียงที่อยู่บนโทรศัพท์ของคุณ</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">ดาวน์โหลด Alba ครั้งเดียว เธอจะอ่านคำตอบให้คุณเป็นภาษาอังกฤษโดยไม่ต้องใช้อินเทอร์เน็ต</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">สิ่งที่คุณได้ยินไม่ออกจากโทรศัพท์ของคุณเลย</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">เลือกเธอได้ที่ การตั้งค่า เสียง การพูด ข้างเสียงของ Android</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">เปิด การตั้งค่า โมเดลบนโทรศัพท์เครื่องนี้ แล้วดาวน์โหลด Alba ใต้เสียง</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">แชตและโค้ด</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">ตอนนี้รายการมีสองแท็บ: แชตไว้คุย ตั้งเวลา และใช้เอเจนต์ของคุณ กับโค้ดไว้สร้างสิ่งต่างๆ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">แชตเริ่มต้นด้วยเครื่องมือไม่กี่อย่าง เปิด + เพื่อเปิดตัวเชื่อมต่อให้แชตเดียว และเฉพาะแชตนั้น</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">โค้ดทำงานเหมือนเดิม ด้วยเครื่องมือทุกอย่าง</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">คอมพิวเตอร์ที่ยังไม่มีแท็บแชต รายการจะยังคงหน้าตาเดิมทุกอย่าง</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">แตะแชตเหนือรายการ แล้วเลือกแชตใหม่</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">สำหรับคุณ</string>
+    <string name="settings_whatsnew_entry_for_you_summary">ตามให้ทัน กลายเป็น สำหรับคุณ แล้ว: แชทแสดงสิ่งหนึ่งที่น่าดู และถามคำถามเดียวที่ต้องการ</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">แตะตัวเลือก หรือเขียนด้วยคำพูดของคุณเอง คำตอบจะส่งไปยังแชทนั้นเป็นข้อความปกติ</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">ไว้ทีหลัง เก็บการ์ดไว้ดูครั้งหน้า เสร็จ เก็บการ์ดออก และ เลิกทำ นำกลับมา</string>
+    <string name="settings_whatsnew_entry_for_you_example">เปิด สำหรับคุณ เหนือแชทของคุณ แล้วตอบการ์ดใบแรก</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">โมเดลบนโทรศัพท์เครื่องนี้</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">โมเดลตอบบนโทรศัพท์ได้เอง ฟรี และไม่ต้องใช้อินเทอร์เน็ต คำพูดของคุณอยู่บนเครื่อง เว้นแต่คุณอนุญาตให้ตัวเชื่อมต่อใช้</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">เลือกโมเดลที่เหมาะ ดูว่าใช้พื้นที่เท่าไร และหยุดหรือดาวน์โหลดต่อได้</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">คุยต่อที่คอมพิวเตอร์: เมนูของแชทมี ดำเนินการต่อบน พร้อมชื่อคอมพิวเตอร์</string>
+    <string name="settings_whatsnew_entry_phone_models_example">เปิดการตั้งค่า แล้วเปิดโมเดลบนโทรศัพท์เครื่องนี้</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">กำลังทำงานอยู่</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">เซิร์ฟเวอร์ของฉันมีหน้าสำหรับคอมพิวเตอร์ทุกเครื่องที่คุณบันทึกไว้: สถานะเป็นอย่างไร และแชทใดกำลังทำงานอยู่บนเครื่องนั้น</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">แตะแชทเพื่อเปิด แม้จะอยู่บนคอมพิวเตอร์เครื่องอื่น โทรศัพท์จะสลับไปที่นั่นก่อน</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">เปิด คุณ แล้วเซิร์ฟเวอร์ของฉัน จากนั้น กำลังทำงานอยู่</string>
 </resources>

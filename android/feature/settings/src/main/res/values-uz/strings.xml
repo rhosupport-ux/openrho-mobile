@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Tashqi ko\'rinish</string>
     <string name="settings_appearance_mode_header">Rejim</string>
+    <string name="settings_appearance_mode_menu">Yorug‘ yoki qorong‘i</string>
     <string name="settings_appearance_theme">Mavzu</string>
 
     <!-- Appearance › Themes -->
@@ -20,6 +21,7 @@
     <string name="settings_language_suggested_header">Tavsiya etilgan</string>
     <string name="settings_language_all_header">Barcha tillar</string>
     <string name="settings_language_no_matches">Mos tillar yo‘q</string>
+    <string name="settings_language_machine_made">Mashina yaratgan. Nima xato ekanini bizga ayting.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Tajriba</string>
@@ -53,6 +55,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirishnomalar</string>
     <string name="settings_email_support">Yordamga email yuborish</string>
+    <string name="settings_privacy_policy">Maxfiylik siyosati</string>
+    <string name="settings_licenses_title">Ochiq manbali litsenziyalar</string>
+    <string name="settings_notifications_kind_needs_you">Siz kerak</string>
+    <string name="settings_notifications_kind_finished">Tayyor</string>
+    <string name="settings_notifications_kind_failed">Nimadir xato ketdi</string>
+    <string name="settings_notifications_kind_other_agents">Shaxsiy Claude yoki Codex so‘rovlari</string>
+    <string name="settings_notifications_hide_words">Qulf ekranida so‘zlarni yashirish</string>
+    <string name="settings_notifications_hide_words_summary">So‘zlar yashirilsa, bildirishnoma faqat agentingiz tugatgani yoki sizga kerakligini aytadi.</string>
     <string name="settings_notifications_off_footer">Sessiya yakunlanganda, savol berganda yoki ruxsat kerak bo‘lganda bildirishnoma oling.</string>
     <string name="settings_notifications_blocked_footer">Android sozlamalarida OpenRho uchun bildirishnomalar o‘chirilgan.</string>
     <string name="settings_notifications_unsupported_footer">Bu server bildirishnomalarni qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang.</string>
@@ -92,6 +102,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Bu telefonga kalit qo‘shishga ruxsat berish</string>
+    <string name="settings_keydoor_let_in">Bu telefonga ruxsat berish</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s bu telefonni hali tanimaydi. Unga bir marta ruxsat bering, shunda bu yerda uning provayderlarini ko‘rasiz va istalgan joydan kalit qo‘sha olasiz.</string>
+    <string name="settings_keydoor_start">Kodni skanerlash</string>
+    <string name="settings_keydoor_hint">Kompyuteringizda OpenRho’dagi Qurilmalar bo‘limini oching va Telefon kalit qo‘shishiga ruxsat bering.</string>
+    <string name="settings_keydoor_no_camera">Kamera yo‘qmi?</string>
+    <string name="settings_keydoor_use_digits">O‘rniga raqamdan foydalanish</string>
+    <string name="settings_keydoor_without_camera">Kompyuteringizda OpenRho’dagi Qurilmalar bo‘limini oching va Telefon kalit qo‘shishiga ruxsat bering. Bu raqam bilan ham ishlaydi.</string>
+    <string name="settings_keydoor_camera_off">Kompyuterdagi kodni skanerlash uchun Sozlamalarda kameraga ruxsat bering yoki raqamdan foydalaning.</string>
+    <string name="settings_keydoor_digits">Kompyuteringizda kod ostidagi “Kamera yo‘qmi?” ni tanlang va bu raqamni kiriting:</string>
+    <string name="settings_keydoor_answer">Endi kompyuteringiz ko‘rsatgan to‘rtta raqamni kiriting:</string>
+    <string name="settings_keydoor_answer_label">To‘rtta raqam</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Raqamlar noto‘g‘ri. %1$d ta urinish qoldi.</item>
+        <item quantity="other">Raqamlar noto‘g‘ri. %1$d ta urinish qoldi.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">O‘rniga kodni skanerlash</string>
+    <string name="settings_keydoor_connecting">%1$s ga ulanmoqda…</string>
+    <string name="settings_keydoor_connected">%1$s ga ulandi</string>
+    <string name="settings_keydoor_other_code">Bu boshqa kod. Kompyuteringizda “Telefon kalit qo‘shishiga ruxsat” ostidagi kodni skanerlang.</string>
+    <string name="settings_keydoor_unsupported">%1$s dagi OpenRho versiyasi juda eski. Uni o‘sha yerda yangilang va qayta urinib ko‘ring.</string>
+    <string name="settings_keydoor_closed">Bu kodning vaqti tugadi. Kompyuteringizda yana “Telefon kalit qo‘shishiga ruxsat”ni tanlang.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s — kod ko‘rsatilgan kompyuter emas, shuning uchun hech narsa ulanmadi. Avval o‘sha kompyuterga o‘ting, so‘ng qayta urinib ko‘ring.</string>
+    <string name="settings_keydoor_wrong_digits">Uch marta noto‘g‘ri kiritildi. Yangi raqamlar bilan qaytadan boshlang.</string>
+    <string name="settings_keydoor_unreachable">%1$s bilan bog‘lanib bo‘lmadi. U yoqilgani va OpenRho ochiqligini tekshiring.</string>
+    <string name="settings_keydoor_other">O‘xshamadi. Qayta urinib ko‘ring.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s bu telefonni hali tanimaydi. Avval unga kalit qo‘shishga ruxsat bering.</string>
+    <string name="settings_keydoor_key_gone">Bu kalit endi %1$s da mavjud emas.</string>
+    <string name="settings_keydoor_key_format">Bu API kalitiga o‘xshamaydi.</string>
+    <string name="settings_keydoor_key_refused">%1$s bu kalitni saqlay olmadi.</string>
+    <string name="settings_keydoor_key_footer">Kalitni faqat %1$s ocha oladi. U o‘sha yerda saqlanadi va hech qanday telefon uni qayta o‘qiy olmaydi.</string>
+    <string name="settings_keydoor_away_footer">Kalitlar %1$s da saqlanadi. Bu yerdan OpenAI va Google kalitlarini qo‘shishingiz mumkin. Qolgani kompyuteringizda bajariladi.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Ulanishlar</string>
@@ -169,6 +211,48 @@
     <string name="settings_connections_sign_out_title">Hamma joyda %1$s dan chiqilsinmi?</string>
     <string name="settings_connections_remove_description">%1$s %2$s da bu hisobdan foydalanishni to‘xtatadi.</string>
     <string name="settings_connections_needs_sign_in">Kirish kerak</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Ko‘nikmalar</string>
+    <string name="settings_skills_empty">%1$s da hali ko‘nikmalar yo‘q. Ularni u yerda OpenRho’da qo‘shing.</string>
+    <string name="settings_skills_load_failed_title">Ko‘nikmalarni yuklab bo‘lmadi</string>
+    <string name="settings_skills_loading">Ko‘nikmalar yuklanmoqda</string>
+    <string name="settings_skills_on">Yoqilgan</string>
+    <string name="settings_skills_gone">Bu ko‘nikma endi yo‘q</string>
+    <string name="settings_skills_turn_failed_on">%1$s ni yoqib bo‘lmadi</string>
+    <string name="settings_skills_turn_failed_off">%1$s ni o‘chirib bo‘lmadi</string>
+    <string name="settings_connectors_title">Ulagichlar</string>
+    <string name="settings_connectors_empty">%1$s da hali ulagichlar yo‘q. Ularni u yerda OpenRho’da qo‘shing.</string>
+    <string name="settings_connectors_load_failed_title">Ulagichlarni yuklab bo‘lmadi</string>
+    <string name="settings_connectors_loading">Ulagichlar yuklanmoqda</string>
+    <string name="settings_connectors_state_ready">Tayyor</string>
+    <string name="settings_connectors_state_connecting">Ulanmoqda</string>
+    <string name="settings_connectors_state_needs_sign_in">Kirish kerak</string>
+    <string name="settings_connectors_state_off">O‘chiq</string>
+    <string name="settings_connectors_state_failed">Ulanib bo‘lmadi</string>
+    <string name="settings_connectors_sign_in">Kirish</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s da kiring</string>
+    <string name="settings_connectors_change_at_computer">Buni %1$s da o‘zgartiring</string>
+    <string name="settings_connectors_try_again">Qayta urinish</string>
+    <string name="settings_connectors_sign_in_failed">%1$s ga kirib bo‘lmadi</string>
+    <string name="settings_connectors_may">Agentlar %1$s bilan nima qila oladi</string>
+    <string name="settings_connectors_may_allow">Ruxsat berilgan</string>
+    <string name="settings_connectors_may_ask">So‘rash</string>
+    <string name="settings_connectors_may_never">Hech qachon</string>
+    <string name="settings_connectors_may_reads">O‘qiydi</string>
+    <string name="settings_connectors_allow_title">%1$s ga ruxsat berilsinmi?</string>
+    <string name="settings_connectors_allow_away">U sizdan so‘ramasdan %1$s dan foydalanadi, kompyuteringizda ham.</string>
+    <string name="settings_connectors_no_lock">Bu telefonda ekran qulfi yo‘q. Android sozlamalarida uni o‘rnating, so‘ng yana “Ruxsat berilgan”ni tanlang.</string>
+    <string name="settings_connectors_may_note">So‘rash: agentlar har safar foydalanishdan oldin so‘raydi. Ruxsat berilgan: faqat yuborish yoki o‘chirishdan oldin so‘raydi. Hech qachon: hech bir agent undan foydalanmaydi. O‘qiydi (tanlovingizgacha): agentlar u orqali o‘qiydi va biror narsani o‘zgartirishdan oldin so‘raydi.</string>
+    <string name="settings_connectors_change_failed">%1$s ni o‘zgartirib bo‘lmadi</string>
+    <string name="settings_connectors_unknown_reason">Kompyuter bu ulagich nima ekanini aytmadi.</string>
+    <string name="settings_connectors_reason_title">%1$s ni ulab bo‘lmadi</string>
+    <string name="settings_capabilities_unreachable_title">%1$s ga yetib bo‘lmadi</string>
+    <string name="settings_capabilities_unreachable_description">U yoqilgani va OpenRho ochiqligini tekshiring.</string>
+    <string name="settings_capabilities_unreachable">%1$s ga yetib bo‘lmadi. U yoqilgani va OpenRho ochiqligini tekshiring.</string>
+    <string name="settings_capabilities_update_title">%1$s da OpenRho’ni yangilang</string>
+    <string name="settings_capabilities_update_description">Uning versiyasida bu ro‘yxat hali yo‘q.</string>
+    <string name="settings_capabilities_too_old">U yerdagi OpenRho buning uchun juda eski. Yangilang va qayta urinib ko‘ring.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Yoqilgan</string>
     <string name="settings_value_off">O‘chirilgan</string>
@@ -233,8 +317,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Android tilingiz uchun ishlatadigan ovoz</string>
     <string name="settings_voice_read_aloud_numbered">Ovoz %1$d</string>
     <string name="settings_voice_read_aloud_footer">Boshqa ovozlarni Android’ning matnni nutqqa aylantirish sozlamalaridan yuklab oling.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Sozlamalar, bu qurilmadagi (%1$s) modellarda yana bittasi bor: %2$s, ingliz tili uchun.</string>
+    <string name="settings_voice_read_aloud_downloaded">Yuklab olingan · inglizcha o‘qiydi</string>
     <string name="settings_voice_read_aloud_sample">Salom, men Rho. Javoblaringizni shunday o‘qiyman.</string>
     <string name="settings_voice_read_aloud_failed">Bu ovozni ijro etib bo‘lmadi.</string>
+    <string name="settings_voice_key_signed_in">Kirilgan</string>
     <string name="settings_voice_calls_header">Qo‘ng‘iroqlar</string>
     <string name="settings_voice_raise_to_talk_hint">Sessiyada telefonni quloqqa tutganda quloq dinamigi orqali qo‘ng‘iroq boshlashni yoqish yoki o‘chirish</string>
     <string name="settings_voice_enable">Ovozni yoqish</string>
@@ -297,6 +384,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Kompyuteriga ulanadigan telefonlarni ko‘rish yoki olib tashlash uchun u yerda OpenRho’dagi Qurilmalar bo‘limini oching.</string>
     <string name="settings_servers_header">Serverlar</string>
     <string name="settings_servers_edit_server">%1$s ni tahrirlash…</string>
     <string name="settings_servers_rename_message">Bu nom faqat shu %1$s uchun ishlatiladi. Serverning o‘z nomini ishlatish uchun uni bo‘sh qoldiring.</string>
@@ -324,4 +412,40 @@
     <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
     <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
     <string name="settings_pairing_computer_hint">Serveringizdagi OpenRho desktop ilovasida Sozlamalar → Juftlanmoqda bo\'limini oching yoki terminalda rho pair buyrug\'ini ishga tushiring.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Hozir ishda</string>
+    <string name="settings_at_work_now_checking">Tekshirilmoqda…</string>
+    <string name="settings_at_work_now_at_work">Ishda</string>
+    <string name="settings_at_work_now_quiet">Tinch</string>
+    <string name="settings_at_work_now_off">O‘chiq yoki yetib bo‘lmaydi</string>
+    <string name="settings_at_work_now_sign_in_failed">Kirish muvaffaqiyatsiz</string>
+    <string name="settings_at_work_now_processor">Protsessor</string>
+    <string name="settings_at_work_now_memory">Xotira</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% band</string>
+    <string name="settings_at_work_now_free">%1$s bo‘sh</string>
+    <string name="settings_at_work_now_free_of">%2$s dan %1$s bo‘sh</string>
+    <string name="settings_at_work_now_not_known">Noma’lum</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Past</string>
+    <string name="settings_at_work_now_update">Buni ko‘rish uchun shu kompyuterda OpenRho’ni yangilang</string>
+    <string name="settings_at_work_now_add_computer">Agentlarini ko‘rish uchun kompyuter qo‘shing.</string>
+    <string name="settings_at_work_now_last_seen">Oxirgi ko‘rilgan: %1$s</string>
+    <string name="settings_at_work_now_just_now">hozirgina</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d daq oldin</string>
+    <string name="settings_at_work_now_hours_ago">%1$d soat oldin</string>
+    <string name="settings_at_work_now_days_ago">%1$d kun oldin</string>
+    <string name="settings_at_work_now_helper_one">va 1 yordamchi</string>
+    <string name="settings_at_work_now_helpers_many">va %1$d yordamchi</string>
+    <string name="settings_at_work_now_untitled">Yangi suhbat</string>
+    <string name="settings_at_work_now_opens">Bu suhbatni ochadi</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, past</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s va 1 yordamchi</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s va %3$d yordamchi</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s va 1 yordamchi</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s va %2$d yordamchi</string>
 </resources>

@@ -2,12 +2,66 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Виконується</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Готово</string>
+    <string name="session_state_pull_request_open">Запит на злиття відкрито</string>
+    <string name="session_state_merged">Злито</string>
+    <string name="session_state_needs_you">Потрібна ваша увага</string>
+    <string name="session_state_needs_you_sign_in">Потрібна ваша увага: увійдіть</string>
+    <string name="session_state_working">Працює</string>
+    <string name="session_state_waiting">Очікує</string>
+    <string name="session_state_waiting_timer">Очікує таймера</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Очікує таймера до %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Очікує скидання ліміту</string>
+    <string name="session_state_waiting_limit_until">Очікує скидання ліміту до %1$s</string>
+    <string name="session_state_waiting_agent">Очікує агента</string>
+    <string name="session_state_waiting_agent_until">Очікує агента до %1$s</string>
+    <string name="session_state_stopped">Зупинено</string>
+    <string name="session_state_stopped_error">Зупинено: помилка</string>
+    <string name="session_state_stopped_credit">Зупинено: немає коштів</string>
+    <string name="session_state_stopped_limit">Зупинено: ліміт тарифу</string>
+    <string name="session_state_stopped_by_you">Зупинено: вами</string>
+    <string name="session_state_unknown">Невідомо</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Опубліковано</string>
+    <string name="session_pushed_closed">Закрито</string>
+    <string name="session_pushed_draft">Чернетка</string>
+    <string name="session_pushed_conflict">Конфлікт</string>
+    <string name="session_pushed_checks_failed">Перевірки з помилкою</string>
+    <string name="session_pushed_needs_work">Потрібні правки</string>
+    <string name="session_pushed_checks_running">Перевірки виконуються</string>
+    <string name="session_pushed_reviewed">Переглянуто</string>
+    <string name="session_pushed_pushed">Відправлено</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Відправлено одразу в %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d файл, +%3$d −%4$d</item>
+        <item quantity="few">%1$s, %2$d файли, +%3$d −%4$d</item>
+        <item quantity="many">%1$s, %2$d файлів, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d файлів, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">Ще %1$d</item>
+        <item quantity="few">Ще %1$d</item>
+        <item quantity="many">Ще %1$d</item>
+        <item quantity="other">Ще %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Відкрити сайт</string>
+    <string name="session_pushed_view_pull_request">Переглянути запит на злиття</string>
+    <string name="session_pushed_open_pull_request">Відкрити запит на злиття</string>
+    <string name="session_pushed_sign_in">Увійдіть у GitHub на своєму комп’ютері, щоб бачити перевірки тут.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Показати активні субагенти, скрипти й команди</string>
     <string name="session_background_work_collapsed_description">Згорнуто</string>
     <string name="session_background_work_expanded_description">Розгорнуто</string>
-    <string name="session_background_work_open_subagent_label">Відкрити сесію субагента</string>
+    <string name="session_background_work_open_subagent_label">Відкрити чат субагента</string>
     <string name="session_background_work_show_shell_label">Показати вивід команди</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Рекомендовані</string>
+    <string name="session_for_you_placeholder">Скажіть своїми словами</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Показати мету</string>
     <string name="session_goal_following">Рух до мети</string>
@@ -48,7 +102,8 @@
     <string name="session_delivery_steer">Спрямувати</string>
     <string name="session_delivery_queue">Поставити в чергу</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Вибрати, де почати сесію</string>
+    <string name="session_draft_project_choose_label">Виберіть, де починається чат</string>
+    <string name="session_draft_computer_choose">Виберіть комп’ютер</string>
     <string name="session_project_choose_folder">Вибрати папку…</string>
     <string name="session_project_all_projects">Всі проекти</string>
     <string name="session_project_selected_description">Вибрано</string>
@@ -62,15 +117,25 @@
     <string name="session_folder_empty_title">Немає папок</string>
     <string name="session_folder_search_empty_title">Немає результатів для «%1$s»</string>
     <string name="session_folder_search_empty_message">Перевірте написання або змініть пошуковий запит.</string>
+    <string name="session_files_title">Файли</string>
+    <string name="session_files_search">Пошук файлів</string>
+    <string name="session_files_menu">Більше</string>
+    <string name="session_files_show_hidden">Показати приховані файли</string>
+    <string name="session_files_empty">Ця папка порожня.</string>
+    <string name="session_files_no_match">Файла з такою назвою немає.</string>
+    <string name="session_files_open_failed">Не вдалося відкрити папку</string>
+    <string name="session_files_search_failed">Не вдалося шукати в цій папці</string>
+    <string name="session_files_add_to_message">Додати до повідомлення</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Редагувати сервер…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">З чого почнемо?</string>
     <string name="session_starter_prompt_pick_label">Вставити в повідомлення</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Не вдалося перейменувати</string>
     <string name="session_sheet_status_description">Стан</string>
-    <string name="session_rename_title">Перейменувати сесію</string>
-    <string name="session_untitled_title">Сесія</string>
+    <string name="session_rename_title">Перейменувати чат</string>
+    <string name="session_untitled_title">Чат</string>
     <string name="session_pin">Закріпити</string>
     <string name="session_pinned">Закріплені</string>
     <string name="session_unread">Непрочитані</string>
@@ -80,6 +145,17 @@
     <string name="session_fork">Відгалузити</string>
     <string name="session_toggle_on_description">Увімкнено</string>
     <string name="session_toggle_off_description">Вимкнено</string>
+    <string name="session_menu_thinking">Міркування</string>
+    <string name="session_menu_thinking_open">Завжди відкрито</string>
+    <string name="session_menu_thinking_folded">Згорнуто</string>
+    <string name="session_menu_thinking_hidden">Приховано</string>
+    <string name="session_guard_menu_title">Наскільки вільно діяти?</string>
+    <string name="session_guard_mode_ask">Спершу запитувати</string>
+    <string name="session_guard_mode_big">Запитувати про важливе</string>
+    <string name="session_guard_mode_go">Просто діяти</string>
+    <string name="session_guard_go_sign_description">Увімкнено «Просто діяти». Запитів немає. Торкніться, щоб знову запитувати про важливе.</string>
+    <string name="session_guard_switch_on_computer">Увімкніть на своєму комп\'ютері</string>
+    <string name="session_read_answers_aloud">Читати відповіді вголос</string>
     <string name="session_export">Експортувати</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,13 +164,25 @@
     <string name="session_sheet_unknown_description">Невідомо</string>
     <string name="session_sheet_context_tokens">%1$s токенів</string>
     <string name="session_sheet_cost">Вартість</string>
+    <string name="session_timers">Таймери</string>
+    <string name="session_timers_every">Кожні %1$s</string>
+    <string name="session_timers_next">Далі: %1$s</string>
+    <string name="session_timers_waits">Очікує %1$s</string>
+    <string name="session_timers_paused">На паузі</string>
+    <string name="session_timers_last_failed">Останній запуск не вдався</string>
+    <string name="session_timers_options">Параметри %1$s</string>
+    <string name="session_timers_pause">Пауза</string>
+    <string name="session_timers_resume">Відновити</string>
+    <string name="session_timers_delete">Видалити таймер</string>
+    <string name="session_timers_delete_title">Видалити цей таймер?</string>
+    <string name="session_timers_failed">Не вдалося змінити таймер</string>
     <string name="session_sheet_media">Медіа</string>
     <string name="session_sheet_media_value">Файли й посилання</string>
-    <string name="session_delete_session">Видалити сесію</string>
+    <string name="session_delete_session">Видалити чат</string>
     <string name="session_rename_placeholder">Назва</string>
     <string name="session_auto_rename">Перейменувати автоматично</string>
     <string name="session_delete_confirm_title">Видалити «%1$s»?</string>
-    <string name="session_delete_confirm_message">Сесію буде видалено із сервера для всіх клієнтів.</string>
+    <string name="session_delete_confirm_message">Це видалить чат із сервера для всіх клієнтів.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Перевести у фоновий режим</string>
     <string name="session_move_to_background_hint">Продовжити роботу у фоні, щоб агент прочитав ваше наступне повідомлення</string>
@@ -140,22 +228,24 @@
     <string name="session_dictation_preparing">Підготовка до диктування…</string>
     <string name="session_message_placeholder">Повідомлення</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Назад до основної сесії</string>
-    <string name="session_header_open_from_catch_up_label">Відкрити сесію й вийти з перегляду нового</string>
-    <string name="session_header_show_details_label">Показати деталі сесії</string>
+    <string name="session_back_to_main_description">Назад до головного чату</string>
+    <string name="session_header_open_from_catch_up_label">Відкрити чат і вийти з Перегляду нового</string>
+    <string name="session_header_show_details_label">Показати деталі чату</string>
     <string name="session_header_syncing_description">Синхронізація</string>
     <string name="session_header_last_known_description">Останній відомий стан</string>
     <string name="session_menu_more_description">Більше</string>
     <string name="session_unpin">Відкріпити</string>
-    <string name="session_copy_session_id">Копіювати ідентифікатор сеансу</string>
+    <string name="session_copy_session_id">Копіювати ID чату</string>
     <string name="session_mark_as_read">Позначити як прочитану</string>
     <string name="session_mark_as_unread">Позначити як непрочитану</string>
     <string name="session_unmute">Увімкнути сповіщення</string>
     <string name="session_menu_export_expanded_description">Розгорнуто</string>
     <string name="session_menu_export_collapsed_description">Згорнуто</string>
-    <string name="session_info">Інформація про сесію</string>
+    <string name="session_info">Про чат</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Продовжити на %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Не вдалося завантажити сесію</string>
+    <string name="session_load_failed_title">Не вдалося завантажити чат</string>
     <string name="session_location_share_failed_title">Не вдалося поділитися розташуванням</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Зупинити цю команду?</string>
@@ -268,6 +358,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Надіслати повідомлення</string>
     <string name="session_stop_description">Зупинити</string>
+    <string name="session_talk_title">Поговорити з Rho</string>
+    <string name="session_talk_how">Скажіть, що потрібно, і зробіть паузу: Rho відповість вголос. Перебийте або торкніться кульки, щоб зупинити.</string>
+    <string name="session_talk_stays_here">Безкоштовно, ключ не потрібен. Ваш голос залишається на цьому пристрої; до цього чату передаються лише слова.</string>
+    <string name="session_talk_leaves">Ключ не потрібен. Цей пристрій ще не вміє сам перетворювати мовлення на слова вашою мовою, тому служба мовлення робить це на серверах виробника. Слова передаються до цього чату.</string>
+    <string name="session_talk_needs_key">Для вибраного голосу ще немає ключа. Доти можна говорити безкоштовно.</string>
+    <string name="session_talk_needs_update">Для обраного голосу потрібен новіший OpenRho на вашому комп’ютері. А поки що ви можете говорити безкоштовно.</string>
+    <string name="session_talk_start">Почати розмову</string>
     <string name="session_start_voice_call_description">Почати голосовий дзвінок</string>
     <string name="session_model_level_default">За замовчуванням</string>
 
@@ -281,7 +378,7 @@
     <string name="session_server_lost">%1$s вимкнено або він без інтернету</string>
     <string name="session_server_not_connected">%1$s не підключено</string>
     <string name="session_server_no_internet">У вас немає інтернету</string>
-    <string name="session_server_chats_readable">Ваші чати все ще можна читати тут</string>
+    <string name="session_server_chats_readable">Ваші чати досі можна читати тут</string>
     <string name="session_server_maybe_closed">Можливо, OpenRho там закрито</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Востаннє в мережі: %1$s</string>
@@ -300,26 +397,40 @@
     <string name="session_something_went_wrong_sentence">Щось пішло не так.</string>
     <string name="session_load_earlier_failed">Не вдалося завантажити попередні повідомлення</string>
     <string name="session_move_to_background_failed">Не вдалося перевести у фон: %1$s</string>
-    <string name="session_move_failed_reason">Не вдалося перемістити сесію</string>
+    <string name="session_move_failed_reason">Не вдалося перемістити чат</string>
     <string name="session_delivery_waiting_to_send">Очікування надсилання</string>
-    <string name="session_create_failed">Не вдалося створити сесію.</string>
+    <string name="session_create_failed">Не вдалося створити чат.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Оновіть OpenRho на цьому комп’ютері, щоб почати тут щось.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Не вдалося ввімкнути %1$s. Повідомлення чекає.</string>
+    <string name="session_chat_connectors_title">Конектори</string>
+    <string name="session_chat_connectors_loading">Завантаження…</string>
+    <string name="session_chat_connectors_empty">На цьому комп’ютері немає конекторів.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Читає трохи більше: %1$s токенів</string>
+    <string name="session_chat_connectors_not_ready">Не підключено</string>
+    <string name="session_chat_connectors_connect_hint">Підключіть його на комп’ютері.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Увімкнене додає трохи до кожної відповіді: приблизно %1$s токенів.</string>
+    <string name="session_chat_connectors_free">Усе вимкнено. Увімкніть те, що потрібно цьому чату. Кожен пункт додає трохи до кожної відповіді.</string>
     <string name="session_switch_agent_failed">Не вдалося змінити агента: %1$s</string>
     <string name="session_switch_model_failed">Не вдалося змінити модель: %1$s</string>
     <string name="session_pending_send_now_failed_details">Не вдалося надіслати повідомлення в очікуванні зараз: %1$s</string>
     <string name="session_pending_cancel_failed_details">Не вдалося скасувати повідомлення в очікуванні: %1$s</string>
     <string name="session_pending_queue_failed_details">Не вдалося поставити повідомлення в очікуванні в чергу: %1$s</string>
     <string name="session_stopped_before_sent">Перервано до надсилання</string>
-    <string name="session_stop_failed">Не вдалося зупинити сесію</string>
+    <string name="session_stop_failed">Не вдалося зупинити чат</string>
     <string name="session_undo_message_failed">Не вдалося скасувати повідомлення: %1$s</string>
     <string name="session_revert_failed">Не вдалося скинути зміни</string>
     <string name="session_revert_failed_details">Не вдалося скинути зміни: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Не вдалося перейменувати сесію</string>
-    <string name="session_sheet_compact_failed_title">Не вдалося стиснути сесію</string>
-    <string name="session_sheet_fork_failed_title">Не вдалося відгалузити сесію</string>
+    <string name="session_sheet_rename_failed_title">Не вдалося перейменувати чат</string>
+    <string name="session_sheet_compact_failed_title">Не вдалося стиснути чат</string>
+    <string name="session_sheet_fork_failed_title">Не вдалося відгалузити чат</string>
     <string name="session_sheet_save_export_failed">Не вдалося зберегти експорт</string>
-    <string name="session_sheet_export_failed_title">Не вдалося експортувати сесію</string>
+    <string name="session_sheet_export_failed_title">Не вдалося експортувати чат</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Сервер не підтримує файли</string>
@@ -335,22 +446,27 @@
         <item quantity="other">Не вдалося додати %1$d файлу.</item>
     </plurals>
     <string name="session_large_upload_title">Завантажити %1$s?</string>
-    <string name="session_large_upload_message_one">«%1$s» — великий файл. Повідомлення буде надіслано після завершення завантаження на ваш сервер.</string>
+    <string name="session_large_upload_message_one">«%1$s» — великий файл. Повідомлення надішлеться, коли завершиться завантаження на ваш комп’ютер.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d файл великого розміру. Повідомлення буде надіслано після завершення завантаження на ваш сервер.</item>
-        <item quantity="few">%1$d файли великого розміру. Повідомлення буде надіслано після завершення завантаження на ваш сервер.</item>
-        <item quantity="many">%1$d файлів великого розміру. Повідомлення буде надіслано після завершення завантаження на ваш сервер.</item>
-        <item quantity="other">%1$d файлу великого розміру. Повідомлення буде надіслано після завершення завантаження на ваш сервер.</item>
+        <item quantity="one">%1$d файл великий. Повідомлення надішлеться, коли завершиться завантаження на ваш комп’ютер.</item>
+        <item quantity="few">%1$d файли великі. Повідомлення надішлеться, коли завершиться завантаження на ваш комп’ютер.</item>
+        <item quantity="many">%1$d файлів великі. Повідомлення надішлеться, коли завершиться завантаження на ваш комп’ютер.</item>
+        <item quantity="other">%1$d файлів великі. Повідомлення надішлеться, коли завершиться завантаження на ваш комп’ютер.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Нова сесія</string>
+    <string name="session_new_session_title">Новий чат</string>
     <string name="session_pasted_text_screen_title">Вставлений текст</string>
     <string name="session_pasted_text_viewer_screen_title">Перегляд вставленого тексту</string>
     <string name="session_context_summary">%1$d%% із %2$s</string>
     <string name="session_context_accessibility_value">Використано %1$d%% із %2$s токенів</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Переглянь мою папку «Завантаження» і скажи, що можна прибрати. Поки нічого не змінюй.</string>
+    <string name="session_no_models_title">Залишилася одна справа — на вашому комп’ютері</string>
+    <string name="session_no_models_note">Там OpenRho запитає, чим йому думати. Виберіть один, і зможете говорити з ним звідси.</string>
+    <string name="session_no_models_done">Готово, почнімо</string>
+    <string name="session_starter_set_up">Допоможіть налаштувати %1$s в OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Не вдалося оновити вивід</string>
@@ -358,7 +474,7 @@
     <string name="session_shell_stop_failed">Не вдалося зупинити команду</string>
     <string name="session_quote_remove_description">Видалити цитату</string>
     <string name="session_quote_comment_placeholder">Додайте коментар за бажанням…</string>
-    <string name="session_media_title">Медіа сесії</string>
+    <string name="session_media_title">Медіа чату</string>
     <string name="session_media_filter_media">Медіа</string>
     <string name="session_media_filter_files">Файли</string>
     <string name="session_media_filter_links">Посилання</string>
@@ -370,11 +486,11 @@
     <string name="session_media_open_click_label">Відкрити</string>
     <string name="session_media_open_link_click_label">Відкрити посилання</string>
     <string name="session_media_empty_media_title">Немає медіа</string>
-    <string name="session_media_empty_media_message">Тут з’являтимуться зображення, відео й аудіо, надіслані в цій сесії.</string>
+    <string name="session_media_empty_media_message">Зображення, відео та аудіо з цього чату з’являтимуться тут.</string>
     <string name="session_media_empty_files_title">Немає файлів</string>
-    <string name="session_media_empty_files_message">Тут з’являтимуться документи та вставлений текст із цієї сесії.</string>
+    <string name="session_media_empty_files_message">Документи та вставлений текст із цього чату з’являтимуться тут.</string>
     <string name="session_media_empty_links_title">Немає посилань</string>
-    <string name="session_media_empty_links_message">Вебпосилання з цієї сесії з’являться тут.</string>
+    <string name="session_media_empty_links_message">Вебпосилання з цього чату з’являтимуться тут.</string>
     <string name="session_media_earlier_note">Раніші повідомлення ще не завантажено.</string>
     <string name="session_media_load_earlier">Завантажити раніші повідомлення</string>
     <string name="session_media_loading_earlier">Завантаження…</string>

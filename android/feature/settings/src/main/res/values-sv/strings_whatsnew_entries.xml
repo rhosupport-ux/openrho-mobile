@@ -4,9 +4,213 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sessionerna på din server, i din telefon. Följ med i arbetet och skicka nästa steg.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Para ihop en server med en kod eller serverns adress och växla mellan servrar från sessionslistan.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Chatterna på din server, på din telefon. Följ med när de arbetar och skicka nästa steg.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Para ihop en server med en kod eller dess adress, och byt mellan servrar från chattlistan.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Skicka text, foton och filer, eller diktera i stället för att skriva.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Dela från valfri app direkt till en session.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Öppna sessionslistan och fortsätt där du slutade</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Dela från valfri app rakt in i en chatt.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Öppna chattlistan och fortsätt där du var</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Logga in med RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Nå servrarna på ditt konto var som helst, utan adress eller lösenord.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Logga in med Apple, Google, GitHub eller en länk i e-post.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Dina servrar listas så fort OpenRho på datorn är inloggat med samma konto.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">När en server inte svarar säger första skärmen nu vad du kan prova.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Inställningar › Servrar › RHOBEAR-konto</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Rapportera ett svar</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Säg till RHOBEAR när ett svar är skadligt eller fel, utan att lämna appen.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Du ser först exakt vad som skickas: svaret och modellen som skrev det.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Det fungerar utan konto.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Tryck på sista knappen under ett färdigt svar</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Prata från meddelanderutan</string>
+    <string name="settings_whatsnew_entry_talk_summary">Med en röstnyckel har den tomma meddelanderutan en våg: tryck på den för att prata med agenten i den här chatten.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Skriv något så blir det Skicka.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofonen bredvid skriver fortfarande det du säger.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Inställningar › Röst tar din egen OpenAI-nyckel, direkt på telefonen. En Google-nyckel läggs på datorn.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Inställningar › Röst väljer också rösten som läser upp svar för dig.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Lyssna startar direkt, även på långa svar och med ringsignalen på tyst.</string>
+    <string name="settings_whatsnew_entry_talk_example">Tryck på vågen i en tom meddelanderuta</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Se varför du är offline</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Din telefon säger till när OpenRho är stängt på datorn, när datorn senast fanns, eller att du saknar internet. Den ansluter själv när det är tillbaka.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Se vad den gör</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Medan agenten arbetar visar chattens sista rad vad som händer just nu.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Tänkande och långa kommandon räknar sina sekunder.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Den nämner filen den läser eller skriver, webbplatsen den öppnar och kommandot den kör.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">När inget ord kommer på ett tag, eller anslutningen bryts, säger den det.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Tänker, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Samtal med en Google-nyckel</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">En Google-nyckel på datorn räcker för att prata: vågen startar samtalet av sig själv.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Mer om varje modell</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Modelllistan visar hur mycket varje modell läser åt gången, ett öga på dem som ser bilder och den tänkenivå den använder tills du väljer.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Läs upp svar</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">En omkopplare i Inställningar › Röst, eller i en chatts meny, så läses alla färdiga svar upp för dig.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Se vad den tänker</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Tryck på raden som säger Tänker och läs modellens tankar medan de kommer.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">När den svarar hopfälls de till en rad som du kan öppna igen, även i gamla chattar.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Inställningar › Chattar › Tänker håller dem alltid öppna, hopfällda eller dolda, på alla dina enheter.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Efter tre minuters tänkande kan du säga Svara nu, Tänk mindre eller Fortsätt.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">När en modells tillverkare bara skickar en sammanfattning, eller inget alls, säger den det.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Tänkte i 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Välj din agent</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Namnet vid modellen är agenten som svarar. Tryck på det för att välja en annan.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Inställningar › Modeller döljer modellerna du aldrig använder.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Inställningar › Chattar har diskreta ljud för ett färdigt svar eller en fråga. De är av tills du slår på dem.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Hoppa och öka farten</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Medan ett svar läses upp kan du hoppa 15 sekunder bakåt eller framåt och göra rösten snabbare.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Tryck på farten för 1,25, 1,5 eller 2 gånger snabbare. Den ligger kvar för nästa svar.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Linjen visar hur mycket som lästs.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Lyssna och tryck sedan på 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Tillbaka med ett tryck</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">När en dator från ditt RHOBEAR-konto ber om en ny inloggning står det Logga in i avisen, och kontot öppnas, inte parningsskannern.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Frågar före stora saker</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Innan en agent raderar, skickar, publicerar, betalar eller går in på en annan dator visar ett kort vad, var och om det går att ångra.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Ett ja räknas en gång, eller för hela den här chatten.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Visar alltid exakt vad du tillåter, och var.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Nej kan ta med ett ord: skriv vad den ska göra i stället.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Inställningar › Vad den får göra listar varje bestående ja. Ta tillbaka ett med ett tryck.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Kräver OpenRho 2.6 på din dator.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Be agenten radera en mapp och se kortet</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Öppna i OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">På rhobear.ai lägger Öppna i OpenRho orden i din meddelanderuta. Du läser, ändrar och skickar själv.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Vad varje chatt gör</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Varje chatt i listan säger hur det står, med en liten bild: arbetar, väntar och till när, behöver dig, klar, eller stoppad och varför.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Pushat arbete</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">När en agent pushar en gren eller öppnar en pull request visar ett kort ovanför meddelanderutan det, med kontroller och en länk till GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Röster från alla leverantörer</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Sidan Röst listar alla tillverkare som din dator har en nyckel för, för att läsa upp svar för dig och skriva ner vad du säger.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">En tillverkaares nyckel stannar på din dator: din telefon ser den aldrig.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Spela upp en röst innan du väljer den.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Om en leverantör inte svarar tar telefonens egen röst över och säger det.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Öppna Inställningar, Röst och sedan Talar, välj en leverantör, välj en röst och tryck på spela.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Lägg till nycklar från telefonen</string>
+    <string name="settings_whatsnew_entry_keys_summary">Inställningar › Anslutningar visar vilka modelltillverkare din dator har en nyckel för, och du kan lägga till en där. Nycklarna sparas på din dator, inte på den här telefonen.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Välj en leverantör, klistra in nyckeln och spara.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Flera nycklar för en leverantör? Välj den som ska användas.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">När du är borta, släpp in den här telefonen en gång på din dator först.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Den kan lägga till en nyckel och välja en. Den kan aldrig läsa en nyckel.</string>
+    <string name="settings_whatsnew_entry_keys_example">Lägg till en OpenAI-nyckel och starta sedan en chatt</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Läs din kod på telefonen</string>
+    <string name="settings_whatsnew_entry_files_page_summary">En chatts …-meny har Filer: sin egen mapp, mapp för mapp, på din telefon.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Tryck på en fil för att läsa den i färg, Markdown som en sida, bilder och PDF-filer som de är.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Sök på namn hittar en fil var som helst i chattens mapp och säger vilken mapp den ligger i.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Håll in en fil och Lägg till i meddelande lägger den i ditt meddelande, som en @-omnämning.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Visa dolda filer i …-menyn visar namn som börjar med en punkt.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Öppna en chatt, tryck på … och välj Filer</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Din kredit</string>
+    <string name="settings_whatsnew_entry_credit_summary">Du visar hur mycket RHOBEAR-kredit du har kvar medan du är inloggad.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, Rosa och Tydliga färger</string>
+    <string name="settings_whatsnew_entry_skins_summary">Tre nya utseenden, vart och ett med egen dag och natt.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Tydliga färger håller klart, väntar och stoppad isär för dem som ser rött och grönt lika.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Ljust eller mörkt är nu ett tryck bort uppe till höger i Inställningar och Du.</string>
+    <string name="settings_whatsnew_entry_skins_example">Inställningar › Utseende › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Mina servrar</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Varje dator du ansluter har en plats och ett namn, och ett meddelande om en av dem säger vilken det är.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Din plan under Du</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Du visar din plan och när den förnyas. Avsluta plan säger vad du behåller och öppnar sedan Google Plays egen sida.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">En knapp, tre former</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Knappen i meddelanderutan är en våg för att prata, en pil för att skicka och en fyrkant för att stoppa, och växlar från en till nästa.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Aviseringar från din dator</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Din dator säger till den här telefonen när en chatt blir klar, ställer en fråga eller behöver lov, för varje chatt den kör.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Inställningar › Aviseringar: välj vad de gäller. När den behöver dig, när den är klar, när något gick fel.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Din egen Claude eller Codex frågar om något på datorn? Ett tryck öppnar dess app.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Uppdatera OpenRho på din dator till en build som skickar dem.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Dölj ord på låsskärmen håller orden borta från bannern.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Slå på aviseringar och kör sedan en chatt på din dator</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Öppen källkod-licenser</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Inställningar visar nu licenserna för allt som OpenRho för Android är byggt av.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Färdigheter och kopplingar, på eller av</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Inställningar har nu en Färdigheter-sida och en Connectors-sida. Se vad din dator erbjuder och sätt på eller av var och en.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Varje rad säger vad den gör: Redo, Ansluter, Behöver inloggning, Av eller Kunde inte ansluta.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">En koppling som behöver inloggning säger Logga in här, eller var du gör det.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Inget läggs till eller tas bort från den här telefonen.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Öppna Inställningar › Kopplingar och stäng av en</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Visa den en bild medan du pratar</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Lägg till en bild i meddelanderutan under ett samtal och fråga om den. Den följer med det du säger härnäst.</string>
+    <string name="settings_whatsnew_entry_timers_title">Timers i chattens detaljer</string>
+    <string name="settings_whatsnew_entry_timers_summary">Se vilka timers en chatt har ställt in och när de körs nästa. Pausa en, eller radera den.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">En röst som bor på din telefon</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Ladda ner Alba en gång så läser hon upp svar åt dig på engelska, utan internet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Inget du hör lämnar din telefon.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Välj henne i Inställningar, Röst, Talar, bredvid Androids röster.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Öppna Inställningar, Modeller på den här telefonen och ladda ner Alba under Röster</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Chatt och kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Listan har nu två flikar: Chatt för att prata, timers och din agent, och Kod för att bygga saker.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Chatt börjar med få verktyg. Öppna + för att slå på en anslutning för en enda chatt, bara den.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod fungerar som förut, med alla verktyg.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">En dator som inte har fliken Chatt än behåller listan precis som den var.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Tryck på Chatt ovanför listan, sedan Ny chatt</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">För dig</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Få koll är nu För dig: en chatt visar dig det enda som är värt att se och ställer den enda fråga den behöver.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Tryck på ett val eller skriv med egna ord. Ditt svar går till den chatten som ett vanligt meddelande.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Senare sparar kortet till nästa gång du tittar. Klar lägger det åt sidan, och Ångra tar tillbaka det.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Öppna För dig ovanför dina chattar och svara på det första kortet</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modeller på den här telefonen</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modeller kan svara på själva telefonen, gratis och utan internet. Dina ord stannar där, om du inte låter en koppling använda dem.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Välj en modell som passar, se hur mycket plats den tar och pausa eller återuppta nedladdningen.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Fortsätt chatten på din dator: chattens meny har Fortsätt på, med datorns namn.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Öppna Inställningar och sedan Modeller på den här telefonen</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Arbetar just nu</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Mina servrar har en sida för varje dator du sparat: hur det går för den och vilka chattar som arbetar på den just nu.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Tryck på en chatt för att öppna den, även på en annan dator: telefonen byter dit först.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Öppna Du, Mina servrar och sedan Arbetar just nu</string>
 </resources>

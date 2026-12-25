@@ -22,7 +22,7 @@
     <string name="voice_unmute">Deixa de silenciar</string>
     <string name="voice_stage_pause">Pausa</string>
     <string name="voice_stage_camera">Càmera</string>
-    <string name="voice_transcript_empty">Digues alguna cosa a la teva sessió.</string>
+    <string name="voice_transcript_empty">Digues alguna cosa al teu agent.</string>
     <string name="voice_transcript_you">Tu</string>
     <string name="voice_transcript_user_line_description">Tu: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Escoltant</string>
     <string name="voice_status_ending">S\'està finalitzant…</string>
     <string name="voice_status_ended">Finalitzada</string>
-    <string name="voice_session_new_title">Nova sessió</string>
+    <string name="voice_session_new_title">Xat nou</string>
     <string name="voice_call_note_builtin_fallback">Es fa servir el delegador integrat per a aquesta trucada</string>
 
     <!-- Floating call tag and spoken length -->
@@ -103,7 +103,7 @@
     <string name="voice_provider_state_offline">Sense connexió</string>
     <string name="voice_provider_place_phone">Aquest mòbil</string>
     <string name="voice_provider_place_tablet">Aquesta tauleta</string>
-    <string name="voice_provider_brand_computer_account">El compte del teu servidor</string>
+    <string name="voice_provider_brand_computer_account">El compte del teu ordinador</string>
     <string name="voice_provider_brand_openai_account">El teu compte d\'OpenAI</string>
     <string name="voice_provider_name">%1$s a %2$s</string>
     <string name="voice_provider_subtitle">A %1$s</string>
@@ -111,10 +111,10 @@
     <string name="voice_provider_key_placeholder">Tecla API de %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Tecla al teu servidor</string>
+    <string name="voice_key_source_server_row_title">Tecla a l\'ordinador</string>
     <string name="voice_key_source_phone_footer">Les trucades fan servir la teva tecla d\'OpenAI o xAI.</string>
-    <string name="voice_key_source_server_footer">Les trucades fan servir la tecla de %1$s del teu servidor.</string>
-    <string name="voice_key_source_opencode_footer">Les trucades es facturen al teu espai de treball d\'OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">Les trucades fan servir la tecla %1$s del teu ordinador.</string>
+    <string name="voice_key_source_opencode_footer">Les trucades es cobren al compte amb què el teu ordinador ha iniciat sessió.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Configura en aquest mòbil</string>
@@ -122,19 +122,19 @@
     <string name="voice_fix_choose_provider">Tria el proveïdor</string>
     <string name="voice_fix_update_opencode">Actualitza OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s necessita una versió més recent d\'OpenRho per a les trucades de veu.</string>
-    <string name="voice_diagnosis_your_server_needs_update">El teu servidor necessita una versió més recent d\'OpenRho per a les trucades de veu.</string>
+    <string name="voice_diagnosis_your_server_needs_update">El teu ordinador necessita un OpenRho més nou per a les trucades de veu.</string>
     <string name="voice_diagnosis_no_key">%1$s no té cap tecla per a les trucades de veu.</string>
-    <string name="voice_diagnosis_your_server_no_key">El teu servidor no té cap tecla per a les trucades de veu.</string>
+    <string name="voice_diagnosis_your_server_no_key">El teu ordinador no té cap tecla per a les trucades de veu.</string>
     <string name="voice_diagnosis_unreachable">No s\'ha pogut connectar amb %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">No s\'ha pogut connectar amb el teu servidor.</string>
+    <string name="voice_diagnosis_your_server_unreachable">No s\'ha pogut contactar amb el teu ordinador.</string>
     <string name="voice_diagnosis_failed">%1$s no ha pogut iniciar la trucada.</string>
-    <string name="voice_diagnosis_your_server_failed">El teu servidor no ha pogut iniciar la trucada.</string>
+    <string name="voice_diagnosis_your_server_failed">El teu ordinador no ha pogut iniciar la trucada.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI no ha acceptat la tecla d\'aquest dispositiu (%1$s).</string>
     <string name="voice_diagnosis_missing_phone_key">Afegeix la teva tecla API de %1$s per trucar des d\'aquest dispositiu (%2$s).</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Aquest mòbil no pot convertir la veu en text ara mateix. Torna-ho a provar d\'un moment.</string>
-    <string name="voice_error_microphone_denied">Permet l\'accés al micròfon a Configuració per parlar amb la teva sessió.</string>
+    <string name="voice_error_microphone_denied">Permet l\'accés al micròfil a la configuració per parlar amb el teu agent.</string>
     <string name="voice_error_audio_format_unavailable">El format d\'àudio del dispositiu no és compatible.</string>
     <string name="voice_error_audio_engine_rejected">No s\'ha pogut iniciar l\'àudio de la trucada. Torna-ho a provar d\'aquí a un moment.</string>
     <string name="voice_error_server_unsupported">Aquest servidor necessita una versió més recent d\'OpenRho per a les trucades de veu</string>
@@ -182,9 +182,9 @@
     <string name="voice_open_link_card_title">Vols obrir %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Sessió</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delega directament a la sessió en pantalla. Tria un proveïdor de veu d\'OpenAI per fer servir una sessió d\'OpenRho.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delega directament a la sessió en pantalla. Canvia el model de veu a GPT-Live per fer servir una sessió d\'OpenRho.</string>
+    <string name="voice_delegator_session_fallback">Xat</string>
+    <string name="voice_delegator_unavailable_gemini">El Gemini Live delega directament al xat en pantalla. Tria un proveïdor de veu d\'OpenAI per fer servir un xat de l\'OpenRho.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s delega directament al xat en pantalla. Canvia el model de veu a GPT-Live per fer servir un xat de l\'OpenRho.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>
@@ -199,25 +199,25 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Comprova la tecla</string>
-    <string name="voice_maker_problem_add_key">Afegeix una tecla al teu servidor</string>
+    <string name="voice_maker_problem_add_key">Afegeix una tecla al teu ordinador</string>
     <string name="voice_maker_problem_no_credit">Crèdit esgotat</string>
     <string name="voice_maker_problem_busy">Ocupat. Torna-ho a provar d\'un moment</string>
     <string name="voice_maker_problem_too_long">Massa llarg per a ell</string>
     <string name="voice_maker_problem_unsupported">No és possible amb aquest model</string>
     <string name="voice_maker_problem_maker_down">No respon</string>
-    <string name="voice_maker_says_key_refused">%1$s no ha acceptat la tecla al teu servidor.</string>
-    <string name="voice_maker_says_no_key">%1$s no té cap tecla al teu servidor.</string>
+    <string name="voice_maker_says_key_refused">%1$s no ha acceptat la tecla al teu ordinador.</string>
+    <string name="voice_maker_says_no_key">%1$s no té cap tecla al teu ordinador.</string>
     <string name="voice_maker_says_no_credit">%1$s no li queda crèdit.</string>
     <string name="voice_maker_says_busy">%1$s està ocupat ara mateix.</string>
     <string name="voice_maker_says_too_long">%1$s no ha pogut llegir un text tan llarg.</string>
     <string name="voice_maker_says_unsupported">%1$s no pot llegir amb aquesta veu.</string>
     <string name="voice_maker_says_maker_down">%1$s no respon.</string>
     <string name="voice_maker_says_no_answer">%1$s no ha respost.</string>
-    <string name="voice_maker_needs_newer_openrho">El teu servidor necessita un OpenRho més nou.</string>
+    <string name="voice_maker_needs_newer_openrho">El teu ordinador necessita un OpenRho més nou.</string>
     <string name="voice_maker_reads_instead">%1$s El teu %2$s la llegeix.</string>
     <string name="voice_maker_writes_instead">%1$s El teu %2$s ho ha escrit.</string>
     <string name="voice_maker_error_broken">No s\'ha pogut acabar el so</string>
-    <string name="voice_maker_error_needs_update">Actualitza l’OpenRho al teu servidor</string>
+    <string name="voice_maker_error_needs_update">Actualitza l\'OpenRho a l\'ordinador</string>
     <string name="voice_maker_sample_text">Hola, estic a punt de llegir les teves respostes.</string>
     <string name="voice_maker_price_see">Preu: mira %1$s</string>
     <string name="voice_maker_price_free">Gratuït</string>

@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">የሚመከር</string>
     <string name="settings_language_all_header">ሁሉም ቋንቋዎች</string>
     <string name="settings_language_no_matches">የሚዛመዱ ቋንቋዎች የሉም</string>
+    <string name="settings_language_machine_made">በማሽን የተሠራ። ምን እንደተሳሳተ ንገሩን።</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">ሙከራዊ</string>
@@ -105,13 +106,13 @@
     <string name="settings_keydoor_let_in">ይህን ስልክ ያስገቡ</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s ይህን ስልክ አሁን አያውቅም። አንድ ጊዜ ያስገቡት፣ ከዚያ አቅራቢዎቹን እዚህ ያዩታል እና ከየትም ቦታ ቁልፍ መጨመር ይችላሉ።</string>
     <string name="settings_keydoor_start">ኮድ ቃኝ</string>
-    <string name="settings_keydoor_hint">በእርስዎ ኮምፒውተር ላይ OpenRho ውስጥ ማሽኖችን ክፈት እና “ስልክ ቁልፍ ያክል” የሚለውን ይምረጡ።</string>
+    <string name="settings_keydoor_hint">በኮምፒውተርዎ ላይ፣ OpenRho ውስጥ «ማሽኖች»ን ከፍተው «ስልክ ቁልፎችን እንዲያክል ፍቀድ» የሚለውን ይምረጡ።</string>
     <string name="settings_keydoor_no_camera">ካሜራ የለም?</string>
     <string name="settings_keydoor_use_digits">በምትኩ ቁጥር ተጠቀም</string>
-    <string name="settings_keydoor_without_camera">በእርስዎ ኮምፒውተር ላይ OpenRho ውስጥ ማሽኖችን ክፈት እና “ስልክ ቁልፍ ያክል” የሚለውን ይምረጡ። በቁጥርም ይሰራል።</string>
-    <string name="settings_keydoor_camera_off">የኮምፒውተርዎን ኮድ ለመቃኝ በቅንብሮች ውስጥ የካሜራ መዳረሻ ይፍቀዱ፣ ወይም በምትኩ ቁጥር ይጠቀሙ።</string>
-    <string name="settings_keydoor_digits">በእርስዎ ኮምፒውተር ላይ ከኮዱ በታች “ካሜራ የለም?” የሚለውን ይምረጡና ይህን ቁጥር ይተይቡ፦</string>
-    <string name="settings_keydoor_answer">ከዚያ ኮምፒውተርዎ የሚያሳየውን አራት አሃዞች ይተይቡ፦</string>
+    <string name="settings_keydoor_without_camera">በኮምፒውተርዎ ላይ፣ OpenRho ውስጥ «ማሽኖች»ን ከፍተው «ስልክ ቁልፎችን እንዲያክል ፍቀድ» የሚለውን ይምረጡ። በቁጥርም ይሰራል።</string>
+    <string name="settings_keydoor_camera_off">በኮምፒውተርዎ ላይ ያለውን ኮድ ለመቃኘት በቅንብሮች ውስጥ የካሜራ ፈቃድ ይስጡ፣ ወይም በምትኩ ቁጥር ይጠቀሙ።</string>
+    <string name="settings_keydoor_digits">በኮምፒውተርዎ ላይ ከኮዱ ሥር «ካሜራ የለም?» የሚለውን መርጠው ይህን ቁጥር ያስገቡ፦</string>
+    <string name="settings_keydoor_answer">ከዚያ ኮምፒውተርዎ የሚያሳያቸውን አራት አሃዞች ያስገቡ፦</string>
     <string name="settings_keydoor_answer_label">አራት አሃዞች</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">ትክክለኛ አሃዞች አይደሉም። %1$d ሙከራ ቀርቷል።</item>
@@ -120,10 +121,10 @@
     <string name="settings_keydoor_scan_instead">በምትኩ ኮድ ቃኝ</string>
     <string name="settings_keydoor_connecting">ከ%1$s ጋር በመገናኘት ላይ…</string>
     <string name="settings_keydoor_connected">ከ%1$s ጋር ተገናኝቷል</string>
-    <string name="settings_keydoor_other_code">የተለየ ኮድ ነው። በእርስዎ ኮምፒውተር ላይ ከ“ስልክ ቁልፍ ያክል” በታች ያለውን ኮድ ቃኝ።</string>
+    <string name="settings_keydoor_other_code">ያ የተለየ ኮድ ነው። በኮምፒውተርዎ ላይ «ስልክ ቁልፎችን እንዲያክል ፍቀድ» ሥር ያለውን ይቃኙ።</string>
     <string name="settings_keydoor_unsupported">በ%1$s ላይ ያለው OpenRho ለዚህ በጣም የተድሶ ነው። እዚያ ያዘምኑት፣ ከዚያ እንደገና ይሞክሩ።</string>
-    <string name="settings_keydoor_closed">ያ ኮድ ጊዜው አልፏል። በእርስዎ ኮምፒውተር ላይ “ስልክ ቁልፍ ያክል” የሚለውን እንደገና ይምረጡ።</string>
-    <string name="settings_keydoor_not_that_computer">%1$s ኮዱን የሚያሳየው ኮምፒውተር አይደለም፤ ስለዚህ ምንም አልተገናኘም። መጀመሪያ ወደ ያ ኮምፒውተር ይቀይሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="settings_keydoor_closed">የኮዱ ጊዜ አልፏል። በኮምፒውተርዎ ላይ እንደገና «ስልክ ቁልፎችን እንዲያክል ፍቀድ» የሚለውን ይምረጡ።</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ኮዱን እያሳየ ያለው ኮምፒውተር አይደለም፣ ስለዚህ ምንም አልተገናኘም። መጀመሪያ ወደዚያ ኮምፒውተር ይቀይሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
     <string name="settings_keydoor_wrong_digits">ሦስት ጊዜ አሳስተዋል። በአዲስ አሃዞች እንደገና ይጀምሩ።</string>
     <string name="settings_keydoor_unreachable">%1$sን ማግኘት አልተቻለም። በርቶ መሆኑንና OpenRho ክፍት መሆኑን ያረጋግጡ።</string>
     <string name="settings_keydoor_other">አልሰራም። እንደገና ይሞክሩ።</string>
@@ -132,7 +133,7 @@
     <string name="settings_keydoor_key_format">እንደ API ቁልፍ አይመስልም።</string>
     <string name="settings_keydoor_key_refused">%1$s ያ ቁልፍ ማስቀመጥ አልቻለም።</string>
     <string name="settings_keydoor_key_footer">%1$s ብቻ ነው ቁልፉን መክፈት የሚችለው። እዚያ ተቀምጧል፤ ምንም ስልክ ደግሞ ማንበብ አይችልም።</string>
-    <string name="settings_keydoor_away_footer">ቁልፎች በ%1$s ላይ ተቀምጠዋል። ከእዚህ OpenAI እና Google ቁልፎችን መጨመር ይችላሉ። ሌላው ሁሉ በእርስዎ ኮምፒውተር ላይ ይፈጸማል።</string>
+    <string name="settings_keydoor_away_footer">ቁልፎች በ%1$s ላይ ይቀመጣሉ። ከዚህ የOpenAI እና የGoogle ቁልፎችን ማከል ይችላሉ። ሌላው ነገር ሁሉ በኮምፒውተርዎ ላይ ይከናወናል።</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">ግንኙነቶች</string>
@@ -239,7 +240,7 @@
     <string name="settings_connectors_may_never">አይፈቀድም</string>
     <string name="settings_connectors_may_reads">ያነባል</string>
     <string name="settings_connectors_allow_title">%1$s ይፈቀድ?</string>
-    <string name="settings_connectors_allow_away">በእርስዎ አገልጋይ ላይም ሆኖ %1$sን ያለእርስዎ ፍቃድ ይጠቀማል።</string>
+    <string name="settings_connectors_allow_away">በኮምፒውተርዎም ላይ ጭምር እርስዎን ሳይጠይቅ %1$sን ይጠቀማል።</string>
     <string name="settings_connectors_no_lock">ይህ ስልክ የስክሪን መቆለፊያ የለውም። በAndroid ቅንብሮች አንድ ያዋቅሩ፣ ከዚያ «ተፍቅዷል» የሚለውን እንደገና ይምረጡ።</string>
     <string name="settings_connectors_may_note">ይጠይቃል፦ ወኪሎች ከመጠቀም በፊት በየጊዜው ይጠይቃሉ። ተፍቅዷል፦ ከመላክ ወይም ከመሰረዝ በፊት ብቻ ይጠይቃሉ። አይፈቀድም፦ ምንም ወኪል አይጠቀምበትም። ያነባል፣ እርስዎ እስኪምረጡ ድረስ፦ ወኪሎች በእርሱ ያነባሉ እና ማንኛውንም ነገር ከመቀየራቸው በፊት ይጠይቃሉ።</string>
     <string name="settings_connectors_change_failed">%1$sን መለወጥ አልተሳካም</string>
@@ -383,7 +384,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">አገልጋይ መድረስ የሚችሉትን ስልኮች ለማየት ወይም ለማስወገድ፣ በያ OpenRho ውስጥ Machines ክፈቱ።</string>
+    <string name="settings_servers_phones_footer">ኮምፒውተርን ማግኘት የሚችሉ ስልኮችን ለማየት ወይም ለማስወገድ፣ እዚያ OpenRho ውስጥ «ማሽኖች»ን ይክፈቱ።</string>
     <string name="settings_servers_header">አገልጋዮች</string>
     <string name="settings_servers_edit_server">%1$s አርትዕ…</string>
     <string name="settings_servers_rename_message">ይህ %1$s ብቻ ስሙን ይጠቀማል። የአገልጋዩን ስም ለመጠቀም ባዶ ይተውት።</string>

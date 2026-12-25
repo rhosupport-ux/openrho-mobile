@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Ба сервери OpenRho пайваст шудан нашуд</string>
     <string name="server_error_folder_gone">Папка дигар вуҷуд надорад</string>
     <string name="server_error_uploads_unsupported">Ин сервер замимаҳои файлро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед.</string>
+    <string name="server_error_chat_connectors_unsupported">Ин компютер пайвасткунакҳои сӯҳбат надорад. Дар он OpenRho-ро навсозӣ кунед.</string>
     <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">Ҳадди аксар</string>
     <string name="server_delivery_steering">Роҳнамоӣ</string>
     <string name="server_delivery_queued">Дар навбат</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Ҷавобҳо бе интернет</string>
 </resources>

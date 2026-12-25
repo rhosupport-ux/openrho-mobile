@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">描き込みを続ける</string>
     <string name="media_drawing_add_failed_title">描き込みを追加できませんでした</string>
     <string name="media_drawing_flatten_failed">画像を作成できませんでした。もう一度試してください。</string>
-    <string name="media_drawing_prompt_unavailable">このセッションのメッセージには、今は添付ファイルを追加できません。</string>
+    <string name="media_drawing_prompt_unavailable">このチャットのメッセージには今、添付ファイルを追加できません。</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">白</string>
@@ -104,7 +104,7 @@
     <string name="media_file_card_open_description">%1$sを開く</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">セッションに戻る</string>
+    <string name="media_browser_back_to_session_description">チャットに戻る</string>
     <string name="media_browser_ask_description">このページについて質問</string>
     <string name="media_browser_forward_description">進む</string>
     <string name="media_browser_open_in_browser_description">ブラウザーで開く</string>
@@ -112,24 +112,24 @@
     <string name="media_browser_ask_placeholder">このページについて質問</string>
     <string name="media_browser_reply_needs_input">入力が必要です</string>
     <string name="media_browser_reply_working">作業中</string>
-    <string name="media_browser_go_back_to_session_label">セッションに戻る</string>
+    <string name="media_browser_go_back_to_session_label">チャットに戻る</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">応答の準備ができました</string>
     <string name="media_browser_reply_back_to_read">· 戻って読む</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">セッション</string>
+    <string name="media_link_session_fallback_title">チャット</string>
     <string name="media_link_open_in_app_browser">アプリ内ブラウザーで開く</string>
     <string name="media_link_open_in_browser">ブラウザーで開く</string>
     <string name="media_link_open_in_app">アプリで開く</string>
     <string name="media_link_copy">リンクをコピー</string>
     <string name="media_link_share">共有…</string>
-    <string name="media_link_open_session">セッションを開く</string>
+    <string name="media_link_open_session">チャットを開く</string>
     <string name="media_link_copy_session_id">IDをコピー</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">%1$sのIDをコピー</string>
-    <string name="media_link_open_session_named_description">セッション%1$sを開く</string>
+    <string name="media_link_open_session_named_description">チャット%1$sを開く</string>
     <string name="media_link_open_host_in_app_browser_description">%1$sをアプリ内ブラウザーで開く</string>
     <string name="media_link_open_host_in_browser_description">%1$sをブラウザーで開く</string>
     <string name="media_link_open_host_in_app_description">%1$sをアプリで開く</string>

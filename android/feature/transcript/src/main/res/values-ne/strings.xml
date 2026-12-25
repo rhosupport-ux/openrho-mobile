@@ -160,6 +160,42 @@
         <item quantity="one">%1$d विचार</item>
         <item quantity="other">%1$d विचारहरू</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s र अरू</string>
+    <string name="transcript_tools_searched_web">वेबमा खोजियो</string>
+    <string name="transcript_tools_searched_files">फाइलहरूमा खोजियो</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s पढियो</string>
+    <string name="transcript_tools_changed_one">%1$s परिवर्तन गरियो</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">%1$d पृष्ठ पढियो</item>
+        <item quantity="other">%1$d पृष्ठ पढिए</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">%1$d फाइल पढियो</item>
+        <item quantity="other">%1$d फाइल पढिए</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">%1$d फाइल परिवर्तन गरियो</item>
+        <item quantity="other">%1$d फाइल परिवर्तन गरिए</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">%1$d आदेश चलाइयो</item>
+        <item quantity="other">%1$d आदेश चलाइए</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">%1$d स्क्रिप्ट चलाइयो</item>
+        <item quantity="other">%1$d स्क्रिप्ट चलाइए</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">%1$d एजेन्टलाई सोधियो</item>
+        <item quantity="other">%1$d एजेन्टलाई सोधियो</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s %2$d पटक प्रयोग गरियो</item>
+        <item quantity="other">%1$s %2$d पटक प्रयोग गरियो</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">प्रश्न</string>

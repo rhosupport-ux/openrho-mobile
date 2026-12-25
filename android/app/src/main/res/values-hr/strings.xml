@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nije moguće dodati podijeljene stavke</string>
-    <string name="app_alert_open_session_failed_title">Nije moguće otvoriti sesiju</string>
+    <string name="app_alert_open_session_failed_title">Razgovor se ne može otvoriti</string>
     <string name="app_alert_pairing_failed_title">Nije moguće upariti s poslužiteljem</string>
     <string name="app_pairing_confirm">Upari</string>
 
@@ -31,7 +31,7 @@
     <string name="app_servers_edit_description">Uredi %1$s</string>
     <string name="app_servers_remove_description">Ukloni %1$s</string>
     <string name="app_servers_remove_confirm_title">Ukloniti %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Time se brišu adresa i lozinka s ovog uređaja %1$s. Sesije na poslužitelju ostaju nepromijenjene.</string>
+    <string name="app_servers_remove_confirm_message">Ovim se zaboravljaju adresa i lozinka na ovom %1$s. Razgovori na poslužitelju nisu pogođeni.</string>
     <string name="app_servers_remove_confirm">Ukloni poslužitelj</string>
 
     <!-- Connection error card -->
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Neobavezno</string>
     <string name="app_connection_progress_pairing">Uparivanje</string>
     <string name="app_connection_progress_connecting">Povezivanje</string>
-    <string name="app_connection_progress_loading_sessions">Učitavanje sesija</string>
+    <string name="app_connection_progress_loading_sessions">Učitavanje razgovora</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Upariti s %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Uparivanje</string>
     <string name="app_error_phase_connect">Poveži se</string>
-    <string name="app_error_phase_load_sessions">Učitaj sesije</string>
+    <string name="app_error_phase_load_sessions">Učitaj razgovore</string>
     <string name="app_error_candidate_detail">Kandidat %1$d: %2$s</string>
     <string name="app_error_invalid_address">Nedostupno (nevažeća adresa)</string>
     <string name="app_error_title_pair">Nije moguće upariti</string>
-    <string name="app_error_title_load_sessions">Nije moguće učitati sesije</string>
+    <string name="app_error_title_load_sessions">Razgovore nije moguće učitati</string>
     <string name="app_error_title_connect">Nije moguće povezati se s %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Nije moguće povezati se s %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">poslužiteljem</string>
+    <string name="app_resonance_server_fallback_name">Vaše računalo</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Naziv</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Međuspremnik je prazan</string>
     <string name="app_paste_not_a_pairing_link">To nije veza za uparivanje</string>
-    <string name="app_server_no_longer_saved">Ovaj poslužitelj više nije spremljen na uređaju %1$s. Ponovno se povežite s njim da biste otvorili sesiju.</string>
-    <string name="app_session_no_longer_available">Možda je izbrisana ili poslužitelj nije dostupan.</string>
+    <string name="app_server_no_longer_saved">Ovaj poslužitelj više nije spremljen na ovom %1$s. Ponovno se povežite s njim da otvorite razgovor.</string>
+    <string name="app_session_no_longer_available">Možda je obrisan ili poslužitelj nije dostupan.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Povezano s %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Da biste izbrisali račun, odjavite se, ponovno se prijavite i izbrišite ga u roku od 5 minuta. Tako provjeravamo da ste to vi.</string>
     <string name="app_account_delete_apple_plan">Imate pretplatu putem App Storea. Prvo je otkažite ondje, a zatim izbrišite račun.</string>
     <string name="app_account_delete_failed">Račun nije moguće izbrisati. Pokušajte ponovno ili pišite na support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Na vašem računu još nema poslužitelja. Otvorite OpenRho desktop na svojem poslužitelju i prijavite se tamo s istim računom.</string>
+    <string name="app_account_no_servers">Na vašem računu još nema poslužitelja. Otvorite OpenRho na svom računalu i prijavite se tamo istim računom.</string>
     <string name="app_account_server_online">Na mreži</string>
     <string name="app_account_server_offline">Izvan mreže</string>
     <string name="app_account_no_browser">Na ovom telefonu nema preglednika za prijavu. Instalirajte ili uključite preglednik pa pokušajte ponovno.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Zadrži moj plan</string>
     <string name="app_plans_cancel_at_google">Otkaži na Googleu</string>
     <string name="app_plans_delete_first">Google Play još obnavlja vaš plan. Najprije ga otkažite ondje, a zatim izbrišite račun.</string>
-    <string name="app_pairing_invalid_code">To nije kod za uparivanje aplikacije OpenRho. U OpenRho desktopu na svom poslužitelju otvorite Postavke → Uparivanje, a zatim skenirajte QR kod ili kopirajte poveznicu.</string>
+    <string name="app_pairing_invalid_code">Ovo nije OpenRho kod za uparivanje. U OpenRho na vašem računalu otvorite Machines → Pair a Phone (starije verzije: Postavke → Uparivanje), pa skenirajte njegov QR kod ili kopirajte poveznicu.</string>
     <string name="app_pairing_unusable_address">Nije moguće upotrijebiti „%1$s” iz ovog koda za uparivanje: %2$s.</string>
-    <string name="app_pairing_loopback">Taj poslužitelj osluškuje samo na adresi localhost, pa mu ovaj %1$s ne može pristupiti. Umjesto toga uparite uređaj u OpenRho desktopu, u odjeljku Postavke → Uparivanje; to funkcionira s bilo koje mreže.</string>
+    <string name="app_pairing_loopback">Ovaj poslužitelj sluša samo na localhostu, pa do njega ovaj %1$s ne može doći. Uparite bolje kroz Machines → Pair a Phone u OpenRho na vašem računalu (starije verzije: Postavke → Uparivanje), jer to radi s bilo koje mreže.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Poslužitelj na koji ste dijelili više nije spremljen na ovom uređaju. Ponovno se povežite s njim pa ponovno podijelite.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">zadnje korišteno</string>
-    <string name="app_server_form_hint_new">Zalijepi poveznicu za uparivanje iz Postavke → Uparivanje u OpenRho desktopu ili koristi adresu i lozinku s kojima radi vaš OpenRho poslužitelj.</string>
+    <string name="app_server_form_hint_new">Zalijepite poveznicu za uparivanje iz Machines → Pair a Phone u OpenRho na vašem računalu (starije verzije: Postavke → Uparivanje) ili upišite adresu i lozinku s kojima radi vaš OpenRho poslužitelj.</string>
     <string name="app_server_form_hint_edit_paired">Promjene se spremaju nakon povezivanja s ovim poslužiteljem. Poslužitelj je uparen, pa je njegova lozinka token sesije; umjesto promjene lozinke skenirajte novi kod za uparivanje.</string>
     <string name="app_server_form_hint_edit">Promjene se spremaju nakon povezivanja s ovim poslužiteljem.</string>
-    <string name="app_account_unreachable">Prijava trenutno nije dostupna. Provjerite internetu ili umjesto toga povežite svoj poslužitelj.</string>
+    <string name="app_account_unreachable">Prijava trenutno nije dostupna. Provjerite internet ili se umjesto toga povežite na svoje računalo.</string>
 </resources>

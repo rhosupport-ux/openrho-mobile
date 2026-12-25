@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Konektory na tym %1$s</string>
+    <string name="settings_phone_connectors_intro">Ten %1$s łączy się bezpośrednio z konektorem. To, co przesyła do niego model, opuszcza ten %1$s; za każdym razem najpierw cię zapyta.</string>
+    <string name="settings_phone_connectors_no_model">Żaden model tutaj nie może jeszcze z nich korzystać. Te, które mogą, informują o tym na poprzedniej stronie.</string>
+    <string name="settings_phone_connectors_ours">Połącz RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Nasze własne narzędzia. Logujesz się tylko raz.</string>
+    <string name="settings_phone_connectors_ours_footer">Niektóre z tych narzędzi zużywają twoje środki RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Inny, według adresu</string>
+    <string name="settings_phone_connectors_key">Klucz</string>
+    <string name="settings_phone_connectors_key_show">Mam do niego klucz</string>
+    <string name="settings_phone_connectors_connect">Połącz</string>
+    <string name="settings_phone_connectors_another_footer">Działa każdy serwer MCP. Jeśli wymaga logowania, otworzy się jego strona. Klucz pozostaje na tym %1$s.</string>
+    <string name="settings_phone_connectors_pick">Wybierz jego narzędzia</string>
+    <string name="settings_phone_connectors_on">%1$d z %2$d narzędzi włączonych</string>
+    <string name="settings_phone_connectors_check">Sprawdź ponownie</string>
+    <string name="settings_phone_connectors_remove">Usuń</string>
+    <string name="settings_phone_connectors_remove_title">Usunąć ten konektor?</string>
+    <string name="settings_phone_connectors_remove_more">Modele na tym %1$s nie będą mogły już używać %2$s, a ty zostaniesz z niego tutaj wylogowany.</string>
+    <string name="settings_phone_connectors_keep">Zachowaj</string>
+    <string name="settings_phone_connectors_footer">Model na telefonie rozróżnia do %1$d narzędzi. Włącz te, których potrzebujesz.</string>
+</resources>

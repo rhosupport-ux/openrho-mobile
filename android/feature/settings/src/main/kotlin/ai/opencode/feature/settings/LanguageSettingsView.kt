@@ -105,11 +105,12 @@ fun LanguageSettingsView(store: SettingsStore) {
 
 @Composable
 private fun LanguageRows(languages: List<Locale>, current: Locale?, choose: (Locale) -> Unit) {
+    val machineMade = stringResource(R.string.settings_language_machine_made)
     languages.forEachIndexed { index, language ->
         if (index > 0) SettingsDivider()
         LanguageRow(
             title = language.spokenName,
-            summary = null,
+            summary = if (AppLanguages.isMachineMade(language)) AnnotatedString(machineMade) else null,
             isSelected = current?.toLanguageTag() == language.toLanguageTag(),
             onClick = { choose(language) },
         )

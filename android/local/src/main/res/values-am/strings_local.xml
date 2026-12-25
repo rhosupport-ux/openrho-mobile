@@ -3,12 +3,12 @@
     <string name="local_this_phone">ይህ ስልክ</string>
     <string name="local_this_tablet">ይህ ታብሌት</string>
     <string name="local_chat_gone">ይህ ክፍለ ጊዜ ጠፍቷል</string>
-    <string name="local_chat_delete_failed">ይህን ክፍለ ጊዜ መሰረዝ አልተቻለም</string>
+    <string name="local_chat_delete_failed">ይህን ውይይት መሰረዝ አልተቻለም</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">ይህን ክፍለ ጊዜ በዚህ %1$s ማስቀመጥ አልተቻለም</string>
     <string name="local_still_answering">እስካሁን በመመለስ ላይ ነው። መጀመሪያ ያቁሙት፣ ወይም ይጠብቁ።</string>
-    <string name="local_answering_elsewhere">በሌላ ክፍለ ጊዜ በመመለስ ላይ ይገኛል። መጀመሪያ ያንን ያቁሙ፣ ወይም ይጠብቁ።</string>
-    <string name="local_text_only">በዚህ %1$s ላይ ያለው ሞዴል ጽሑፍ ብቻ ያነባል። ይህን ለአገልጋይዎ ይላኩ።</string>
+    <string name="local_answering_elsewhere">አሁንም በሌላ ውይይት በመመለስ ላይ ነው። መጀመሪያ ያኛውን ያቁሙ ወይም ይጠብቁ።</string>
+    <string name="local_text_only">በዚህ %1$s ላይ ያለው ሞዴል ጽሑፍ ብቻ ያነባል። ይህን ወደ ኮምፒውተርዎ ይላኩ።</string>
     <string name="local_no_words">ሞዴሉ ሳይመልስ ቆሟል። በሌላ አገላለጽ ይንገሩት፣ ወይም ትልቅ ሞዴል ይምረጡ።</string>
     <string name="local_model_stopped">በዚህ %1$s ላይ ያለው ሞዴል ቆሟል። መልእክቱን እንደገና ይላኩ፣ ወይም ትንሽ ሞዴል ይምረጡ።</string>
     <string name="local_left_the_app">መተግበሪያውን ሲወጡ መልሱ ቆሟል። በዚህ %1$s ላይ ያለ ሞዴል መተግበሪያው ክፍት እስከሆነ ብቻ ነው የሚመልሰው።</string>

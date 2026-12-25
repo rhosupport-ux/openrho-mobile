@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Odložišče je prazno</string>
     <string name="settings_resonance_link_problem">Vnesi celotno povezavo za seznanjanje iz Nastavitve → Seznanjanje v OpenRho desktop.</string>
     <string name="settings_resonance_scan_code">Skeniraj kodo</string>
+    <string name="settings_resonance_scan_hint">Usmerite na kodo</string>
     <string name="settings_resonance_paste_link">Prilepi povezavo</string>
     <string name="settings_resonance_no_camera_title">Kamera ni na voljo</string>
     <string name="settings_resonance_camera_off_title">Dostop do kamere je izklopljen</string>
     <string name="settings_resonance_camera_off_message">V Nastavitvah dovoli dostop do kamere za skeniranje kode za seznanjanje ali pa prilepi povezavo.</string>
     <string name="settings_resonance_no_camera_message">Kopiraj povezavo za seznanjanje iz Nastavitve → Seznanjanje v OpenRho desktop na vašem strežniku in jo prilepi tukaj.</string>
+    <string name="settings_resonance_pairing">Povezovanje …</string>
+    <string name="settings_resonance_connected">Vaš računalnik je povezan.</string>
     <string name="settings_resonance_failure_title">Seznanjanje ni uspelo</string>
     <string name="settings_resonance_copy_error_report">Kopiraj poročilo o napaki</string>
     <string name="settings_resonance_add_server">Dodaj strežnik</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Dodaj glavo</string>
     <string name="settings_resonance_headers_detail">Pošljejo se z vsako zahtevo za posredniški strežnik, kot je Cloudflare Access, pred vašim strežnikom.</string>
     <string name="settings_resonance_pair">Seznani</string>
+    <string name="settings_resonance_scan_where">V OpenRho na računalniku: Machines, nato Pair a Phone.</string>
+    <string name="settings_resonance_scan_older">Starejši OpenRho: Settings, nato Pairing.</string>
+    <string name="settings_resonance_pairing_note">Vaš telefon in vaš računalnik\\nse iščeta.</string>
+    <string name="settings_resonance_connected_picked">Izbrano zanj: %1$s.</string>
 </resources>

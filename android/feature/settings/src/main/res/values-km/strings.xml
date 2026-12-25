@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">បានស្នើ</string>
     <string name="settings_language_all_header">ភាសាទាំងអស់</string>
     <string name="settings_language_no_matches">គ្មានភាសាដែលត្រូវគ្នា</string>
+    <string name="settings_language_machine_made">បកប្រែដោយម៉ាស៊ីន។ សូមប្រាប់យើងថាមានអ្វីខុស។</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">ពិសោធន៍</string>
@@ -103,13 +104,13 @@
     <string name="settings_keydoor_let_in">អនុញ្ញាតឱ្យទូរសព្ទនេះចូល</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s មិនស្គាល់ទូរសព្ទនេះទេ។ អនុញ្ញាតចូលម្តង បន្ទាប់មកអ្នកឃើញអ្នកផ្តល់សេវារបស់វានៅទីនេះ ហើយអាចបន្ថែមសោពីកន្លែងណាក៏បាន។</string>
     <string name="settings_keydoor_start">ស្កេនកូដ</string>
-    <string name="settings_keydoor_hint">នៅលើកុំព្យូទ័ររបស់អ្នក បើក Machines ក្នុង OpenRho ហើយជ្រើសរើស Let a Phone Add Keys។</string>
+    <string name="settings_keydoor_hint">នៅលើកុំព្យូទ័ររបស់អ្នក សូមបើក Machines ក្នុង OpenRho ហើយជ្រើសរើស Let a Phone Add Keys។</string>
     <string name="settings_keydoor_no_camera">គ្មានកាមេរ៉ា?</string>
     <string name="settings_keydoor_use_digits">ប្រើលេខជំនួសវិញ</string>
-    <string name="settings_keydoor_without_camera">នៅលើកុំព្យូទ័ររបស់អ្នក បើក Machines ក្នុង OpenRho ហើយជ្រើសរើស Let a Phone Add Keys។ ប្រើលេខក៏បានដែរ។</string>
-    <string name="settings_keydoor_camera_off">អនុញ្ញាតការចូលប្រើកាមេរ៉ាក្នុងការកំណត់ ដើម្បីស្កេនកូដនៅលើកុំព្យូទ័ររបស់អ្នក ឬប្រើលេខជំនួសវិញ។</string>
-    <string name="settings_keydoor_digits">នៅលើកុំព្យូទ័ររបស់អ្នក ជ្រើសរើស “No camera?” ក្រោមកូដ ហើយវាយលេខនេះ៖</string>
-    <string name="settings_keydoor_answer">បន្ទាប់មកវាយលេខបួនតួដែលកុំព្យូទ័ររបស់អ្នកបង្ហាញ៖</string>
+    <string name="settings_keydoor_without_camera">នៅលើកុំព្យូទ័ររបស់អ្នក សូមបើក Machines ក្នុង OpenRho ហើយជ្រើសរើស Let a Phone Add Keys។ វាក៏ដំណើរការជាមួយលេខផងដែរ។</string>
+    <string name="settings_keydoor_camera_off">សូមអនុញ្ញាតការចូលប្រើកាមេរ៉ាក្នុងការកំណត់ ដើម្បីស្កេនកូដលើកុំព្យូទ័ររបស់អ្នក ឬប្រើលេខជំនួសវិញ។</string>
+    <string name="settings_keydoor_digits">នៅលើកុំព្យូទ័ររបស់អ្នក សូមជ្រើសរើស “គ្មានកាមេរ៉ា?” នៅក្រោមកូដ ហើយវាយលេខនេះ៖</string>
+    <string name="settings_keydoor_answer">បន្ទាប់មក វាយលេខបួនតួដែលកុំព្យូទ័ររបស់អ្នកបង្ហាញ៖</string>
     <string name="settings_keydoor_answer_label">លេខបួនតួ</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="other">លេខមិនត្រឹមត្រូវទេ។ នៅសល់ %1$d ការព្យាយាម។</item>
@@ -117,10 +118,10 @@
     <string name="settings_keydoor_scan_instead">ស្កេនកូដជំនួសវិញ</string>
     <string name="settings_keydoor_connecting">កំពុងភ្ជាប់ទៅ %1$s…</string>
     <string name="settings_keydoor_connected">បានភ្ជាប់ទៅ %1$s</string>
-    <string name="settings_keydoor_other_code">នេះជាកូដផ្សេង។ ស្កេនកូដនៅក្រោម Let a Phone Add Keys នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="settings_keydoor_other_code">នោះជាកូដផ្សេង។ សូមស្កេនកូដដែលនៅក្រោម Let a Phone Add Keys លើកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="settings_keydoor_unsupported">OpenRho លើ %1$s ចាស់ពេកសម្រាប់រឿងនេះ។ អាប់ដេតនៅទីនោះ រួចព្យាយាមម្តងទៀត។</string>
-    <string name="settings_keydoor_closed">កូដនោះអស់ពេលហើយ។ ជ្រើសរើស Let a Phone Add Keys នៅលើកុំព្យូទ័ររបស់អ្នកម្តងទៀត។</string>
-    <string name="settings_keydoor_not_that_computer">%1$s មិនមែនជាកុំព្យូទ័រដែលបង្ហាញកូដទេ ដូច្នេះគ្មានអ្វីត្រូវបានភ្ជាប់ទេ។ ប្តូរទៅកុំព្យូទ័រនោះជាមុន រួចព្យាយាមម្តងទៀត។</string>
+    <string name="settings_keydoor_closed">កូដនោះផុតកំណត់ហើយ។ សូមជ្រើសរើស Let a Phone Add Keys លើកុំព្យូទ័ររបស់អ្នកម្តងទៀត។</string>
+    <string name="settings_keydoor_not_that_computer">%1$s មិនមែនជាកុំព្យូទ័រដែលបង្ហាញកូដនោះទេ ដូច្នេះគ្មានអ្វីត្រូវបានភ្ជាប់ឡើយ។ សូមប្តូរទៅកុំព្យូទ័រនោះសិន រួចព្យាយាមម្តងទៀត។</string>
     <string name="settings_keydoor_wrong_digits">ព្យាយាមខុសបីដង។ ចាប់ផ្តើមឡើងវិញជាមួយលេខតួថ្មី។</string>
     <string name="settings_keydoor_unreachable">មិនអាចភ្ជាប់ដល់ %1$s បានទេ។ ពិនិត្យមើលថាវាកំពុងដំណើរការ ហើយ OpenRho ត្រូវបានបើក។</string>
     <string name="settings_keydoor_other">ការនោះមិនបានដំណើរការទេ។ ព្យាយាមម្តងទៀត។</string>
@@ -129,7 +130,7 @@
     <string name="settings_keydoor_key_format">នោះមិនដូចសោ API ទេ។</string>
     <string name="settings_keydoor_key_refused">%1$s មិនអាចរក្សាទុកសោនោះបានទេ។</string>
     <string name="settings_keydoor_key_footer">មានតែ %1$s ប៉ុណ្ណោះដែលអាចបើកសោនោះ។ វាត្រូវបានរក្សាទុកនៅទីនោះ ហើយគ្មានទូរសព្ទណាអានវាត្រឡប់មកវិញបានទេ។</string>
-    <string name="settings_keydoor_away_footer">សោត្រូវបានរក្សាទុកនៅលើ %1$s។ ពីទីនេះអ្នកអាចបន្ថែមសោ OpenAI និង Google។ រឿងផ្សេងទៀតសុទ្ធតែធ្វើនៅលើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="settings_keydoor_away_footer">សោត្រូវបានរក្សាទុកនៅលើ %1$s។ ពីទីនេះ អ្នកអាចបន្ថែមសោ OpenAI និង Google។ អ្វីៗផ្សេងទៀតគឺធ្វើនៅលើកុំព្យូទ័ររបស់អ្នក។</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">ការតភ្ជាប់</string>
@@ -235,7 +236,7 @@
     <string name="settings_connectors_may_never">មិនអនុញ្ញាត</string>
     <string name="settings_connectors_may_reads">អាន</string>
     <string name="settings_connectors_allow_title">អនុញ្ញាត %1$s?</string>
-    <string name="settings_connectors_allow_away">វានឹងប្រើ %1$s ដោយមិនសួរអ្នក ទាំងលើម៉ាស៊ីនមេរបស់អ្នកផងដែរ។</string>
+    <string name="settings_connectors_allow_away">វានឹងប្រើ %1$s ដោយមិនសួរអ្នក នៅលើកុំព្យូទ័ររបស់អ្នកផងដែរ។</string>
     <string name="settings_connectors_no_lock">ទូរសព្ទនេះគ្មានសោអេក្រង់ទេ។ ដាក់សោមួយក្នុងការកំណត់ Android រួចជ្រើសអនុញ្ញាតម្តងទៀត។</string>
     <string name="settings_connectors_may_note">សួរ៖ ភ្នាក់ងារសួរជារៀងរាល់ពេលមុនពេលប្រើវា។ អនុញ្ញាត៖ ពួកវាសួរតែមុនពេលផ្ញើ ឬលុប។ មិនអនុញ្ញាត៖ គ្មានភ្នាក់ងារប្រើវាទេ។ អាន រហូតទាល់តែអ្នកជ្រើសរើស៖ ភ្នាក់ងារអានតាមរយៈវា ហើយសួរមុនពេលកែប្តូរអ្វីមួយ។</string>
     <string name="settings_connectors_change_failed">មិនអាចកែ %1$s បានទេ</string>
@@ -377,7 +378,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">ដើម្បីមើល ឬដកទូរសព្ទដែលអាចភ្ជាប់ដល់ម៉ាស៊ីនមេបាន សូមបើកម៉ាស៊ីននៅក្នុង OpenRho នៅទីនោះ។</string>
+    <string name="settings_servers_phones_footer">ដើម្បីមើល ឬដកទូរសព្ទដែលអាចភ្ជាប់ទៅកុំព្យូទ័រចេញ សូមបើក Machines ក្នុង OpenRho នៅទីនោះ។</string>
     <string name="settings_servers_header">ម៉ាស៊ីនមេ</string>
     <string name="settings_servers_edit_server">កែសម្រួល %1$s…</string>
     <string name="settings_servers_rename_message">ឈ្មោះនេះប្រើតែលើ %1$s នេះប៉ុណ្ណោះ។ ទុកឱ្យទំនេរ ដើម្បីប្រើឈ្មោះដើមរបស់ម៉ាស៊ីនមេ។</string>

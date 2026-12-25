@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Čo môže robiť</string>
+    <string name="settings_may_do_every_chat">Každý čet</string>
+    <string name="settings_may_do_every_chat_footer">Pre jeden čet to zmeňte v ponuke daného četu. Pre každý čet to zmeňte vo svojom počítači.</string>
+    <string name="settings_may_do_mode_ask">Najprv sa opýtať</string>
+    <string name="settings_may_do_mode_big">Pýtať sa na veľké veci</string>
+    <string name="settings_may_do_mode_go">Bez pýtania</string>
+    <string name="settings_may_do_allowed_header">Vždy povolené</string>
+    <string name="settings_may_do_empty">Zatiaľ nič. Zakaždým sa vás opýta.</string>
+    <string name="settings_may_do_take_back">Odvolať</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Odvolať %1$s</string>
+    <string name="settings_may_do_take_back_footer">Ak niečo odvoláte, znova sa vás opýta.</string>
+    <string name="settings_may_do_place_chat">V jednom čete</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">V priečinku %1$s</string>
+    <string name="settings_may_do_place_one_folder">V jednom priečinku</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Na %1$s</string>
+    <string name="settings_may_do_place_one_server">Na jednom serveri</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">S %1$s</string>
+    <string name="settings_may_do_place_one_connector">S jedným konektorom</string>
+    <string name="settings_may_do_place_everywhere">Všade na tomto počítači</string>
+    <string name="settings_may_do_place_computer">Na tomto počítači</string>
+    <string name="settings_may_do_load_failed_title">Nepodarilo sa načítať, čo môže robiť</string>
+    <string name="settings_may_do_update_title">Aktualizovať OpenRho v počítači</string>
+    <string name="settings_may_do_update_description">V tejto verzii tento zoznam zatiaľ nie je.</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Šis telefonas</string>
+    <string name="local_this_tablet">Šis planšetinis kompiuteris</string>
+    <string name="local_chat_gone">Šio pokalbio nebėra</string>
+    <string name="local_chat_delete_failed">Nepavyko ištrinti šio pokalbio</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Nepavyko išsaugoti šio pokalbio šiame įrenginyje (%1$s)</string>
+    <string name="local_still_answering">Vis dar atsakoma. Pirmiausia sustabdykite arba palaukite.</string>
+    <string name="local_answering_elsewhere">Vis dar atsakoma kitame pokalbyje. Pirmiausia sustabdykite jį arba palaukite.</string>
+    <string name="local_text_only">Modelis šiame %1$s skaito tik tekstą. Nusiųskite tai į savo kompiuterį.</string>
+    <string name="local_no_words">Modelis sustojo nespėjęs atsakyti. Pasakykite kitais žodžiais arba pasirinkite didesnį modelį.</string>
+    <string name="local_model_stopped">Modelis šiame %1$s sustojo. Siųskite žinutę dar kartą arba pasirinkite mažesnį modelį.</string>
+    <string name="local_left_the_app">Atsakymas nutrūko, kai išėjote iš programos. Modelis šiame %1$s gali atsakyti tik tada, kai programa atidaryta.</string>
+    <string name="local_question_answered">Į šį klausimą jau atsakyta</string>
+    <string name="local_tool_stopped">Sustabdyta</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s neatsakė.</string>
+    <string name="local_hand_over_too_old">%1$s dar negali perimti pokalbio. Atnaujinkite ten „OpenRho“.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Nepavyko perduoti šio pokalbio kompiuteriui %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Šiame įrenginyje (%1$s) nėra modelio. Gaukite jį Nustatymuose, skiltyje Modeliai.</string>
+    <string name="local_model_gone">Šio pokalbio modelio nebėra šiame įrenginyje (%1$s). Pasirinkite kitą.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Prisijungimas buvo uždarytas, todėl niekas nepasikeitė. Palieskite dar kartą, kai būsite pasiruošę.</string>
+    <string name="local_connector_sign_in_failed">Nepavyko čia prisijungti. Jei sąsajos kūrėjas suteikė raktą, įklijuokite jį ir bandykite dar kartą.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Šiuo adresu niekas neatsakė. Patikrinkite jį ir ar šis %1$s prijungtas prie interneto.</string>
+    <string name="local_connector_not_a_connector">Šis adresas atsako, bet ne kaip sąsaja. Pasitikrinkite su tuo, kas Jums jį davė.</string>
+    <string name="local_connector_already_here">Ši sąsaja jau čia.</string>
+    <string name="local_connector_no_tools">Šioje sąsajoje dar nėra įrankių.</string>
+    <string name="local_connector_bad_address">Tai ne adresas. Jis atrodo kaip https://example.com/mcp.</string>
+    <string name="local_connector_full">Įjungta įrankių: %1$d, ir telefono modelis daugiau atskirti negali. Pirmiausia išjunkite vieną.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Šis įrenginys (%1$s) negalėjo to išsaugoti. Patikrinkite, ar dar liko vietos.</string>
+</resources>

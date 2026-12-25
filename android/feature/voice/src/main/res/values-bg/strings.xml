@@ -22,7 +22,7 @@
     <string name="voice_unmute">Отмяна на заглушаването</string>
     <string name="voice_stage_pause">Пауза</string>
     <string name="voice_stage_camera">Камера</string>
-    <string name="voice_transcript_empty">Кажете нещо на сесията си.</string>
+    <string name="voice_transcript_empty">Кажете нещо на агента си.</string>
     <string name="voice_transcript_you">Вие</string>
     <string name="voice_transcript_user_line_description">Вие: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Слуша</string>
     <string name="voice_status_ending">Приключване…</string>
     <string name="voice_status_ended">Приключи</string>
-    <string name="voice_session_new_title">Нова сесия</string>
+    <string name="voice_session_new_title">Нов чат</string>
     <string name="voice_call_note_builtin_fallback">За това обаждане се използва вграденият делегатор</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,7 +101,7 @@
     <string name="voice_provider_state_offline">Офлайн</string>
     <string name="voice_provider_place_phone">Този телефон</string>
     <string name="voice_provider_place_tablet">Този таблет</string>
-    <string name="voice_provider_brand_computer_account">Акаунт на сървъра</string>
+    <string name="voice_provider_brand_computer_account">Акаунт на вашия компютър</string>
     <string name="voice_provider_brand_openai_account">Вашият OpenAI акаунт</string>
     <string name="voice_provider_name">%1$s на %2$s</string>
     <string name="voice_provider_subtitle">На %1$s</string>
@@ -109,10 +109,10 @@
     <string name="voice_provider_key_placeholder">API ключ за %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Ключ на вашия сървър</string>
+    <string name="voice_key_source_server_row_title">Ключ на вашия компютър</string>
     <string name="voice_key_source_phone_footer">Обажданията използват вашия ключ за OpenAI или xAI.</string>
-    <string name="voice_key_source_server_footer">Обажданията използват ключа за %1$s на вашия сървър.</string>
-    <string name="voice_key_source_opencode_footer">Обажданията се таксуват към работното ви пространство в OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">Обажданията използват %1$s ключа на вашия компютър.</string>
+    <string name="voice_key_source_opencode_footer">Обажданията се таксуват по акаунта, в който е вписан компютърът ви.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Настройване на този телефон</string>
@@ -120,19 +120,19 @@
     <string name="voice_fix_choose_provider">Изберете доставчик</string>
     <string name="voice_fix_update_opencode">Актуализирайте OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s се нуждае от по-нова версия на OpenRho за гласови обаждания.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Вашият сървър се нуждае от по-нова версия на OpenRho за гласови обаждания.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Вашият компютър се нуждае от по-нова версия на OpenRho за гласови обаждания.</string>
     <string name="voice_diagnosis_no_key">%1$s няма ключ за гласови обаждания.</string>
-    <string name="voice_diagnosis_your_server_no_key">Вашият сървър няма ключ за гласови обаждания.</string>
+    <string name="voice_diagnosis_your_server_no_key">Вашият компютър няма ключ за гласови обаждания.</string>
     <string name="voice_diagnosis_unreachable">Неуспешно свързване с %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Неуспешно свързване с вашия сървър.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Не може да се свърже с вашия компютър.</string>
     <string name="voice_diagnosis_failed">%1$s не успя да започне обаждането.</string>
-    <string name="voice_diagnosis_your_server_failed">Вашият сървър не успя да започне обаждането.</string>
+    <string name="voice_diagnosis_your_server_failed">Компютърът ви не можа да започне обаждането.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI не прие ключа на този %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Добавете API ключа си за %1$s, за да се обаждате от този %2$s.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Този телефон не може да преобразува гласа в текст сега. Опитайте отново след миг.</string>
-    <string name="voice_error_microphone_denied">Разрешете достъпа до микрофона в Настройки, за да говорите със сесията си.</string>
+    <string name="voice_error_microphone_denied">Разрешете достъпа до микрофона в Настройките, за да говорите с агента си.</string>
     <string name="voice_error_audio_format_unavailable">Аудиоформатът на устройството не се поддържа.</string>
     <string name="voice_error_audio_engine_rejected">Неуспешно стартиране на аудиото за обаждането. Опитайте отново след малко.</string>
     <string name="voice_error_server_unsupported">Този сървър се нуждае от по-нова версия на OpenRho за гласови обаждания</string>
@@ -180,9 +180,9 @@
     <string name="voice_open_link_card_title">Да се отвори ли %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Сесия</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live възлага задачи директно на сесията на екрана. Изберете OpenAI като доставчик на глас, за да използвате сесия в OpenRho.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s възлага задачи директно на сесията на екрана. Сменете гласовия модел на GPT-Live, за да използвате сесия в OpenRho.</string>
+    <string name="voice_delegator_session_fallback">Чат</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live прехвърля директно към чата на екрана. Изберете доставчик на глас от OpenAI, за да използвате чат в OpenRho.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s прехвърля директно към чата на екрана. Сменете „Гласов модел“ на GPT-Live, за да използвате чат в OpenRho.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d сек</string>
@@ -203,7 +203,7 @@
     <string name="voice_maker_problem_too_long">Прекасно дълго</string>
     <string name="voice_maker_problem_unsupported">Не е възможно с този модел</string>
     <string name="voice_maker_problem_maker_down">Не отговаря</string>
-    <string name="voice_maker_says_key_refused">%1$s не приема ключа на компютъра ви.</string>
+    <string name="voice_maker_says_key_refused">%1$s не прие ключа на компютъра ви.</string>
     <string name="voice_maker_says_no_key">%1$s няма ключ на компютъра ви.</string>
     <string name="voice_maker_says_no_credit">%1$s няма наличен кредит.</string>
     <string name="voice_maker_says_busy">%1$s е зает сега.</string>
@@ -211,11 +211,11 @@
     <string name="voice_maker_says_unsupported">%1$s не може да чете с този глас.</string>
     <string name="voice_maker_says_maker_down">%1$s не отговаря.</string>
     <string name="voice_maker_says_no_answer">%1$s не отговори.</string>
-    <string name="voice_maker_needs_newer_openrho">На компютъра ви е нужен по-нов OpenRho.</string>
+    <string name="voice_maker_needs_newer_openrho">Вашият компютър се нуждае от по-нова версия на OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Вашият %2$s чете това.</string>
     <string name="voice_maker_writes_instead">%1$s Вашият %2$s е го написал.</string>
     <string name="voice_maker_error_broken">Не може да завърши звука.</string>
-    <string name="voice_maker_error_needs_update">Актуализирайте OpenRho на компютъра си.</string>
+    <string name="voice_maker_error_needs_update">Актуализирайте OpenRho на вашия компютър</string>
     <string name="voice_maker_sample_text">Здравей, съм готов да прочета отговорите ви.</string>
     <string name="voice_maker_price_see">Цена: вижте %1$s</string>
     <string name="voice_maker_price_free">Безплатна</string>

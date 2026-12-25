@@ -60,21 +60,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRhoサーバーに接続できませんでした</string>
     <string name="server_error_folder_gone">フォルダが見つかりません</string>
-    <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。サーバー上のOpenRhoを更新してください。</string>
-    <string name="server_error_chat_connectors_unsupported">このサーバーにはセッションコネクタがありません。OpenRhoを更新してください。</string>
-    <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。サーバー上のOpenRhoを更新してください。</string>
+    <string name="server_error_uploads_unsupported">このパソコンはまだファイルを受け取れません。このパソコンのOpenRhoを更新してください。</string>
+    <string name="server_error_chat_connectors_unsupported">このパソコンにはチャットのコネクタがありません。このパソコンのOpenRhoを更新してください。</string>
+    <string name="server_error_archiving_unsupported">このパソコンはまだアーカイブできません。このパソコンのOpenRhoを更新してください。</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRhoにはローカルネットワーク上のデバイスへの接続が許可されていません。設定でOpenRhoの「付近のデバイス」を許可してから、もう一度試してください。</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">無題のセッション</string>
+    <string name="server_session_title_untitled">新しいチャット</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">シェル</string>
     <string name="server_tool_shell_killed">シェルが強制終了されました</string>
     <string name="server_tool_shell_exit_code">コマンドが終了コード%1$dで終了しました</string>
-    <string name="server_notice_session_update">セッションの更新</string>
+    <string name="server_notice_session_update">チャットの更新</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">接続に失敗しました</string>
@@ -97,8 +97,8 @@
     <string name="server_pairing_origin_path">パスが含まれています。サーバーはアドレスのルートにある必要があります</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">サーバー</string>
-    <string name="server_friendly_name_numbered">サーバー %1$s</string>
+    <string name="server_friendly_name_fallback">あなたのパソコン</string>
+    <string name="server_friendly_name_numbered">パソコン%1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">メッセージの送信後に接続が切れたため、届いている可能性があります。</string>
@@ -109,8 +109,8 @@
     <string name="server_error_load_server_details">サーバーの詳細を読み込めませんでした</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">このペアリングコードは有効期限が切れたか、すでに使用されています。OpenRhoデスクトップ（設定 → ペアリング）で新しく発行してください。</string>
-    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していません。サーバー上のOpenRhoを更新するか、サーバーを手動で追加してください。</string>
+    <string name="server_error_pairing_expired">このペアリングコードは期限切れか、すでに使われています。手元のパソコンのOpenRhoで新しいコードを作成してください:Machines → Pair a Phone(古いバージョン:設定 → ペアリング)</string>
+    <string name="server_error_pairing_unsupported">このパソコンはまだペアリングリンクに対応していません。OpenRhoを更新するか、アドレスを自分で入力してください。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>
@@ -125,9 +125,9 @@
     <string name="server_error_list_folder">サーバーがこのフォルダの内容を取得できませんでした</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">プロジェクトとセッションを読み込めませんでした</string>
-    <string name="server_error_load_session_family">セッションの親子関係を読み込めませんでした</string>
-    <string name="server_error_load_session_ancestry">アクティブなセッションの上位セッションを読み込めませんでした</string>
+    <string name="server_error_load_projects_and_sessions">プロジェクトとチャットを読み込めませんでした</string>
+    <string name="server_error_load_session_family">このチャットのヘルパーを読み込めませんでした</string>
+    <string name="server_error_load_session_ancestry">アクティブなチャットを読み込めませんでした</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">別の場所で回答済み</string>

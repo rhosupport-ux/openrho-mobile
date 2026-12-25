@@ -4,9 +4,213 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">在手機上查看伺服器中的工作階段。隨時查看執行進度，並傳送下一步。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">使用配對碼或位址配對伺服器，並在工作階段清單中切換伺服器。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">伺服器上的聊天，就在你手機上。邊看它們工作，邊傳送下一步。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">用配對碼或位址配對伺服器，也能從聊天清單切換伺服器。</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">傳送文字、照片和檔案，或用語音輸入取代打字。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">從任何應用程式直接分享到工作階段。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">開啟工作階段清單，從上次中斷的地方繼續</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">從任何應用程式分享，直接進入聊天。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">開啟聊天清單，接著上次繼續聊</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">使用 RHOBEAR 登入</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">不需要位址或密碼，隨時隨地連上你帳號裡的伺服器。</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">用 Apple、Google、GitHub 或電子郵件連結登入。</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">只要電腦版 OpenRho 用同一個帳號登入，你的伺服器就會立刻列出。</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">伺服器沒有回應時，首頁現在會告訴你可以怎麼試。</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">設定 › 伺服器 › RHOBEAR 帳號</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">回報回覆</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">不必離開應用程式，就能告訴 RHOBEAR 某個回答有害或有誤。</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">你會先看到將要傳送的確切內容：回覆，以及寫出它的模型。</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">不需要帳號即可使用。</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">點一下已完成回覆下方的最後一個按鈕</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">在訊息框裡直接說話</string>
+    <string name="settings_whatsnew_entry_talk_summary">設好語音金鑰後，空白的訊息框会出现波形圖樣：點一下，就能和這個聊天的代理程式說話。</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">寫點什麼，它就變成「傳送」。</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">旁邊的麥克風仍會把你說的話寫下來。</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">設定 › 語音 可以直接在手機上填入你自己的 OpenAI 金鑰。Google 金鑰則放在電腦上。</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">設定 › 語音 還能選擇為你朗讀回答的聲音。</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">「聽」會立即開始，長回答也一樣，響鈴靜音時也一樣。</string>
+    <string name="settings_whatsnew_entry_talk_example">點一下空訊息框裡的聲波</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">知道為什麼離線</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">當電腦上的 OpenRho 已關閉、電腦上次在線是什麼時候、或你沒有網路時，手機會告訴你。恢復後會自動連線。</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">看看它在做什麼</string>
+    <string name="settings_whatsnew_entry_working_line_summary">代理程式working時，聊天最後一行會顯示現在正在進行的事。</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">思考和耗時較長的指令會計時。</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">它會寫明讀取或寫入的檔案、開啟的網站和執行的指令。</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">如果一段時間沒有訊息，或連線中斷，它會告訴你。</string>
+    <string name="settings_whatsnew_entry_working_line_example">思考中，1 分 12 秒</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">用 Google 金鑰通話</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">電腦上有 Google 金鑰就能對話：點一下聲波就會自動開始通話。</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">更多模型資訊</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">模型清單會顯示每個模型一次能讀多少、看得懂圖片的模型有一隻眼睛，以及你選擇之前它使用的思考程度。</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">朗讀回答</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">在「設定 › 語音」或某個聊天的選單裡打開一個開關，完成的回答就會念給你聽。</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">看看它在想什麼</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">點一下「思考中」那一列，邊收到邊讀模型的想法。</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">回答時，思考內容會摺疊成一行，隨時可以再開啟，舊聊天也一样。</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">「設定 › 聊天 › 思考」會讓它們在所有裝置上都保持開啟，可以摺疊或隐藏。</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">思考三分鐘後，你可以說「現在回答」、「少想一點」或「繼續」。</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">當模型的供應方只傳送摘要或什麼都不傳時，會明確告訴你。</string>
+    <string name="settings_whatsnew_entry_thoughts_example">思考了 43 秒</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">選擇你的代理程式</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">模型旁邊的名字是回答你的代理程式。點一下可以換一個。</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">設定 › 模型 可以隱藏你從不使用的模型。</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">「設定 › 聊天」裡有回覆完成或提出問題時的輕柔音效。預設是關閉的，要自己開啟。</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">跳過與加速</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">朗讀回答時，可以倒退或快轉 15 秒，還能加快語速。</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">點一下速度可切換為 1.25、1.5 或 2 倍速，下一則回覆也維持這個速度。</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">這條線顯示已讀到哪裡。</string>
+    <string name="settings_whatsnew_entry_play_bar_example">聽完後點一下 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">一鍵重新登入</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">當你 RHOBEAR 帳號裡的電腦要求重新登入時，它的通知會顯示「登入」並開啟帳號，而不是配對掃描器。</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">大事之前先問你</string>
+    <string name="settings_whatsnew_entry_big_things_summary">在代理程式刪除、傳送、發布、付款或進入另一台電腦之前，會有一張卡片說明做什麼、在哪裡，以及能否復原。</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">選「是」可以只用一次，也可以套用在整个聊天。</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">一律準確顯示你允許了什麼、在哪裡允許。</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">「不」可以附上一句話：寫下它應該改做什麼。</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">設定 › 它可以做什麼 列出每一個長期有效的「是」。點一下就能收回。</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">你的電腦需要 OpenRho 2.6。</string>
+    <string name="settings_whatsnew_entry_big_things_example">請代理程式刪除一個資料夾，看看那張卡片</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">在 OpenRho 中開啟</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">在 rhobear.ai 上，「在 OpenRho 中開啟」會把文字放進你的訊息框。由你閱讀、修改並親自傳送。</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">每個聊天在做什麼</string>
+    <string name="settings_whatsnew_entry_true_states_summary">清單裡的每個聊天都會用一個小圖示說明狀況：工作中、等待中（以及等到什麼時候）、需要你處理、已完成，或已停止及原因。</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">已推送的工作</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">代理程式推送分支或開啟拉取請求時，訊息框上方的卡片會顯示它，並附上檢查結果和 GitHub 連結。</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">每個供應商的聲音</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">「語音」頁面會列出你電腦上有金鑰的所有廠商，用来念回答給你聽，也把你說的話記下來。</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">廠商的金鑰只会留在你的電腦上：手機永远看不到。</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">選擇之前先試聽一個聲音。</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">如果某個供應商沒有回應，會改用手機內建的聲音，並告訴你。</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">開啟「設定」›「語音」›「朗讀」，選擇供應商和聲音，然後點一下播放。</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">在手機上新增金鑰</string>
+    <string name="settings_whatsnew_entry_keys_summary">「設定 › 連線」会显示你電腦上有金鑰的模型供應商，也可以從這裡新增。金鑰儲存在你的電腦上，不在這支手機上。</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">選擇供應商，貼上它的金鑰，然後儲存。</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">同一個供應商有多把金鑰？選擇要使用的那一把。</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">不在電腦旁時，先在你的電腦上放行這支手機一次。</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">它可以新增金鑰並選擇其中一把，但永遠無法讀取金鑰。</string>
+    <string name="settings_whatsnew_entry_keys_example">新增 OpenAI 金鑰，然後開始一個聊天</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">在手機上閱讀你的程式碼</string>
+    <string name="settings_whatsnew_entry_files_page_summary">聊天的「…」選單裡有「檔案」：它自己的資料夾，一層一層，就在你的手機上。</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">點一下檔案就能以彩色閱讀，Markdown 顯示為頁面，圖片和 PDF 維持原樣。</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">用名稱搜尋，可以在聊天的資料夾裡任何位置找到檔案，並顯示它放在哪個資料夾。</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">長按檔案並選擇「加入訊息」，就會像 @ 提及一樣放進你的訊息。</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">「…」選單裡的「顯示隱藏檔案」會顯示以點開頭的名稱。</string>
+    <string name="settings_whatsnew_entry_files_page_example">開啟一個聊天，點「…」，再點「檔案」</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">你的點數</string>
+    <string name="settings_whatsnew_entry_credit_summary">「我」會顯示你登入期間剩餘的 RHOBEAR 點數。</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">石墨、粉紅和清晰配色</string>
+    <string name="settings_whatsnew_entry_skins_summary">三種新外觀，每種都有白天和夜晚。</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">「清晰配色」讓紅綠色覺相同的人也能分清已完成、等待中和已停止。</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">「淺色或深色」現在在「設定」和「我」的右上角點一下就能切換。</string>
+    <string name="settings_whatsnew_entry_skins_example">設定 › 外觀 › 主題</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">我的伺服器</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">你連線的每台電腦都有一個位址和一個名稱，关于其中一台的通知會写明是哪一台。</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">「我」裡的你的方案</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">「我」會顯示你的方案和續訂時間。「取消方案」會說明你會保留什麼，然後開啟 Google Play 自己的頁面。</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">一個按鈕，三種形狀</string>
+    <string name="settings_whatsnew_entry_message_button_summary">訊息框裡的按鈕：說話時是聲波，傳送時是箭頭，停止時是方塊，並依序切換。</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">來自你電腦的通知</string>
+    <string name="settings_whatsnew_entry_notifications_summary">電腦執行的每個聊天，在完成、提問或需要授權時，都会通知這支手機。</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">設定 › 通知：選擇通知的時機。需要你時、完成時、出問題時。</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">電腦上的 Claude 或 Codex 要問你事？點一下就能開啟它的應用程式。</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">把電腦上的 OpenRho 更新到會發送通知的版本。</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">「在鎖定畫面隱藏文字」會讓橫幅不顯示內容。</string>
+    <string name="settings_whatsnew_entry_notifications_example">開啟通知，然後在電腦上執行一個聊天</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">開放原始碼授權</string>
+    <string name="settings_whatsnew_entry_licenses_summary">設定現在會顯示組成 OpenRho Android 版的所有元件的授權條款。</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">技能和連接器，開或關</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">設定裡现在有「技能」頁面和「連線工具」頁面。看看你的電腦提供了什麼，並逐一開啟或關閉。</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">每一列都說明它在做什麼：已就緒、連線中、需要登入、已關閉或無法連線。</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">需要登入的連接器會在這裡顯示「登入」，或告訴你該去哪裡登入。</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">不會對這支手機新增或移除任何東西。</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">開啟 設定 › 連接器，關閉其中一個</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">邊說邊給它看圖片</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">通話時在訊息框裡加一張圖片並就它提問。它會隨你接下來說的話一起送出。</string>
+    <string name="settings_whatsnew_entry_timers_title">聊天詳情裡的計時器</string>
+    <string name="settings_whatsnew_entry_timers_summary">查看聊天設定的計時器，以及每個下次執行的時間。可以暫停或刪除。</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">住在你手機裡的聲音</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">下載一次 Alba，她就能不連網用英語為你朗讀回答。</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">你聽到的一切都不會離開你的手機。</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">在「設定」›「語音」›「朗讀」中選擇她，就在 Android 內建語音旁邊。</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">開啟「設定」›「這支手機上的模型」，在「音色」下下載 Alba</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">聊天與程式碼</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">清單现在有两个分頁：「聊天」用来对话、看計時器和你的代理程式，「程式碼」用来做东西。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">「聊天」預設只開很少的工具。打开「+」就能为某个聊天開啟某个連線工具，而且只開那一個。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">程式碼功能照舊，所有工具都能用。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">还没有「聊天」分頁的電腦，清單会維持原樣。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">點清單上方的「聊天」，再點「新增聊天」</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">為你推薦</string>
+    <string name="settings_whatsnew_entry_for_you_summary">「追進度」現在叫「為你推薦」：聊天會讓你看值得一看的一件事，並只問它需要的一個問題。</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">點一下選項，或用自己的話寫。你的回答會以一般訊息傳送到那個聊天。</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">「稍後」會把卡片留到下次再看。「完成」會收起它，「復原」會把它找回來。</string>
+    <string name="settings_whatsnew_entry_for_you_example">開啟聊天上方的「為你推薦」，回答第一張卡片</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">這支手機上的模型</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">模型可以直接在手機上回答，免費且不需網路。除非你允許某個連接器使用，否則你的文字只會留在手機裡。</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">選一個合適的模型，看它佔多少空間，並暫停或繼續下載。</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">到電腦上繼續聊天：聊天選單裡有「在……上繼續」，後面是電腦的名稱。</string>
+    <string name="settings_whatsnew_entry_phone_models_example">開啟「設定」，再開啟「這支手機上的模型」</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">工作中</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">「我的伺服器」為你儲存的每台電腦提供一個頁面：它的狀況如何，以及此刻正在它上面執行的聊天。</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">點一下聊天就能開啟，即使它在另一台電腦上：手機會先切換過去。</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">依序開啟「我」、「我的伺服器」、「工作中」</string>
 </resources>

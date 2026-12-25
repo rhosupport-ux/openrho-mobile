@@ -22,7 +22,7 @@
     <string name="voice_unmute">Stummschaltung aufheben</string>
     <string name="voice_stage_pause">Pause</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Sag etwas zu deiner Sitzung.</string>
+    <string name="voice_transcript_empty">Sag deinem Agenten etwas.</string>
     <string name="voice_transcript_you">Du</string>
     <string name="voice_transcript_user_line_description">Du: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Hört zu</string>
     <string name="voice_status_ending">Wird beendet…</string>
     <string name="voice_status_ended">Beendet</string>
-    <string name="voice_session_new_title">Neue Sitzung</string>
+    <string name="voice_session_new_title">Neuer Chat</string>
     <string name="voice_call_note_builtin_fallback">Integrierter Delegator wird für diesen Anruf verwendet</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,7 +101,7 @@
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">Dieses Handy</string>
     <string name="voice_provider_place_tablet">Dieses Tablet</string>
-    <string name="voice_provider_brand_computer_account">Konto deines Servers</string>
+    <string name="voice_provider_brand_computer_account">Das Konto auf deinem Computer</string>
     <string name="voice_provider_brand_openai_account">Dein OpenAI-Konto</string>
     <string name="voice_provider_name">%1$s auf %2$s</string>
     <string name="voice_provider_subtitle">Auf %1$s</string>
@@ -109,10 +109,10 @@
     <string name="voice_provider_key_placeholder">%1$s-API-Schlüssel</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Schlüssel auf deinem Server</string>
+    <string name="voice_key_source_server_row_title">Schlüssel auf deinem Computer</string>
     <string name="voice_key_source_phone_footer">Anrufe verwenden deinen eigenen OpenAI- oder xAI-Schlüssel.</string>
-    <string name="voice_key_source_server_footer">Anrufe verwenden den %1$s-Schlüssel auf deinem Server.</string>
-    <string name="voice_key_source_opencode_footer">Anrufe werden über deinen OpenRho Console-Arbeitsbereich abgerechnet.</string>
+    <string name="voice_key_source_server_footer">Anrufe verwenden deinen %1$s-Schlüssel auf dem Computer.</string>
+    <string name="voice_key_source_opencode_footer">Anrufe werden über das Konto abgerechnet, mit dem dein Computer angemeldet ist.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Auf diesem Handy einrichten</string>
@@ -120,19 +120,19 @@
     <string name="voice_fix_choose_provider">Anbieter auswählen</string>
     <string name="voice_fix_update_opencode">OpenRho aktualisieren</string>
     <string name="voice_diagnosis_needs_update">%1$s braucht eine neuere OpenRho-Version für Sprachanrufe.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Dein Server braucht eine neuere OpenRho-Version für Sprachanrufe.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Für Sprachanrufe braucht dein Computer ein neueres OpenRho.</string>
     <string name="voice_diagnosis_no_key">%1$s hat keinen Schlüssel für Sprachanrufe.</string>
-    <string name="voice_diagnosis_your_server_no_key">Dein Server hat keinen Schlüssel für Sprachanrufe.</string>
+    <string name="voice_diagnosis_your_server_no_key">Dein Computer hat keinen Schlüssel für Sprachanrufe.</string>
     <string name="voice_diagnosis_unreachable">%1$s ist nicht erreichbar.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Dein Server ist nicht erreichbar.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Dein Computer war nicht erreichbar.</string>
     <string name="voice_diagnosis_failed">%1$s konnte den Anruf nicht starten.</string>
-    <string name="voice_diagnosis_your_server_failed">Dein Server konnte den Anruf nicht starten.</string>
+    <string name="voice_diagnosis_your_server_failed">Dein Computer konnte den Anruf nicht starten.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI hat den Schlüssel auf diesem %1$s nicht akzeptiert.</string>
     <string name="voice_diagnosis_missing_phone_key">Füge deinen %1$s-API-Schlüssel hinzu, um von diesem %2$s aus anzurufen.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Dieses Handy kann Sprache gerade nicht in Text umwandeln. Versuche es gleich noch einmal.</string>
-    <string name="voice_error_microphone_denied">Erlaube den Mikrofonzugriff in den Einstellungen, um mit deiner Sitzung zu sprechen.</string>
+    <string name="voice_error_microphone_denied">Erlaube den Zugriff auf das Mikrofon in den Einstellungen, um mit deinem Agenten zu sprechen.</string>
     <string name="voice_error_audio_format_unavailable">Das Audioformat der Hardware wird nicht unterstützt.</string>
     <string name="voice_error_audio_engine_rejected">Anruf-Audio konnte nicht gestartet werden. Versuch es gleich noch einmal.</string>
     <string name="voice_error_server_unsupported">Dieser Server braucht eine neuere OpenRho-Version für Sprachanrufe</string>
@@ -180,9 +180,9 @@
     <string name="voice_open_link_card_title">%1$s öffnen?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Sitzung</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegiert direkt an die angezeigte Sitzung. Wähle OpenAI als Sprachanbieter, um eine OpenRho-Sitzung zu verwenden.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegiert direkt an die angezeigte Sitzung. Wechsle das Sprachmodell zu GPT-Live, um eine OpenRho-Sitzung zu verwenden.</string>
+    <string name="voice_delegator_session_fallback">Chat</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live gibt direkt an den Chat auf dem Bildschirm weiter. Wähle einen OpenAI-Sprachanbieter, um einen OpenRho-Chat zu verwenden.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s gibt direkt an den Chat auf dem Bildschirm weiter. Wechsle das Sprachmodell zu GPT-Live, um einen OpenRho-Chat zu verwenden.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
@@ -197,25 +197,25 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Schlüssel prüfen</string>
-    <string name="voice_maker_problem_add_key">Schlüssel auf deinem Server hinzufügen</string>
+    <string name="voice_maker_problem_add_key">Schlüssel auf deinem Computer hinzufügen</string>
     <string name="voice_maker_problem_no_credit">Guthaben aufgebraucht</string>
     <string name="voice_maker_problem_busy">Ausgelastet. Versuche es gleich noch einmal</string>
     <string name="voice_maker_problem_too_long">Zu lang dafür</string>
     <string name="voice_maker_problem_unsupported">Mit diesem Modell nicht möglich</string>
     <string name="voice_maker_problem_maker_down">Antwortet nicht</string>
-    <string name="voice_maker_says_key_refused">%1$s hat den Schlüssel auf deinem Server nicht akzeptiert.</string>
-    <string name="voice_maker_says_no_key">%1$s hat keinen Schlüssel auf deinem Server.</string>
+    <string name="voice_maker_says_key_refused">%1$s hat den Schlüssel auf deinem Computer nicht akzeptiert.</string>
+    <string name="voice_maker_says_no_key">%1$s hat keinen Schlüssel auf deinem Computer.</string>
     <string name="voice_maker_says_no_credit">%1$s hat kein Guthaben mehr.</string>
     <string name="voice_maker_says_busy">%1$s ist gerade ausgelastet.</string>
     <string name="voice_maker_says_too_long">%1$s konnte nicht so viel Text vorlesen.</string>
     <string name="voice_maker_says_unsupported">%1$s kann mit dieser Stimme nicht vorlesen.</string>
     <string name="voice_maker_says_maker_down">%1$s antwortet nicht.</string>
     <string name="voice_maker_says_no_answer">%1$s hat nicht geantwortet.</string>
-    <string name="voice_maker_needs_newer_openrho">Dein Server braucht ein neueres OpenRho.</string>
+    <string name="voice_maker_needs_newer_openrho">Dein Computer braucht ein neueres OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Dein %2$s liest das vor.</string>
     <string name="voice_maker_writes_instead">%1$s Dein %2$s hat das aufgeschrieben.</string>
     <string name="voice_maker_error_broken">Ton konnte nicht fertiggestellt werden</string>
-    <string name="voice_maker_error_needs_update">OpenRho auf deinem Server aktualisieren</string>
+    <string name="voice_maker_error_needs_update">OpenRho auf deinem Computer aktualisieren</string>
     <string name="voice_maker_sample_text">Hallo, ich bin bereit, deine Antworten vorzulesen.</string>
     <string name="voice_maker_price_see">Preis: siehe %1$s</string>
     <string name="voice_maker_price_free">Kostenlos</string>

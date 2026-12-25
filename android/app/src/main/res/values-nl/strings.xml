@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Gedeelde items toevoegen mislukt</string>
-    <string name="app_alert_open_session_failed_title">Sessie openen mislukt</string>
+    <string name="app_alert_open_session_failed_title">Chat openen mislukt</string>
     <string name="app_alert_pairing_failed_title">Koppelen met server mislukt</string>
     <string name="app_pairing_confirm">Koppelen</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">%1$s bewerken</string>
     <string name="app_servers_remove_description">%1$s verwijderen</string>
     <string name="app_servers_remove_confirm_title">%1$s verwijderen?</string>
-    <string name="app_servers_remove_confirm_message">Hiermee verwijder je het opgeslagen adres en wachtwoord op deze %1$s. Sessies op de server blijven ongewijzigd.</string>
+    <string name="app_servers_remove_confirm_message">Hierdoor worden het adres en wachtwoord op deze %1$s vergeten. Chats op de server blijven bestaan.</string>
     <string name="app_servers_remove_confirm">Server verwijderen</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Controleer of de computer aanstaat, OpenRho erop geopend is en deze telefoon op dezelfde wifi zit.</string>
-    <string name="app_error_check_computer">Controleer of de computer aanstaat en OpenRho erop geopend is.</string>
+    <string name="app_error_check_same_network">Controleer of de computer aanstaat, OpenRho erop open is en deze telefoon dezelfde Wi-Fi gebruikt.</string>
+    <string name="app_error_check_computer">Controleer of de computer aanstaat en OpenRho erop open is.</string>
     <string name="app_error_check_address">Controleer het adres op typefouten. Eindigt het op .ts.net, zet dan Tailscale aan op deze telefoon.</string>
     <string name="app_error_check_internet">Controleer de internetverbinding van deze telefoon.</string>
     <string name="app_error_phase">Fase: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Optioneel</string>
     <string name="app_connection_progress_pairing">Koppelen</string>
     <string name="app_connection_progress_connecting">Verbinding maken</string>
-    <string name="app_connection_progress_loading_sessions">Sessies laden</string>
+    <string name="app_connection_progress_loading_sessions">Chats laden</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Koppelen met %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Koppelen</string>
     <string name="app_error_phase_connect">Verbinden</string>
-    <string name="app_error_phase_load_sessions">Sessies laden</string>
+    <string name="app_error_phase_load_sessions">Chats laden</string>
     <string name="app_error_candidate_detail">Kandidaat %1$d: %2$s</string>
     <string name="app_error_invalid_address">Niet beschikbaar (ongeldig adres)</string>
     <string name="app_error_title_pair">Koppelen mislukt</string>
-    <string name="app_error_title_load_sessions">Sessies laden mislukt</string>
+    <string name="app_error_title_load_sessions">Chats laden mislukt</string>
     <string name="app_error_title_connect">Verbinden met %1$s mislukt</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Verbinden met %1$s mislukt</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">server</string>
+    <string name="app_resonance_server_fallback_name">Jouw computer</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Naam</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Je klembord is leeg</string>
     <string name="app_paste_not_a_pairing_link">Dat is geen koppellink</string>
-    <string name="app_server_no_longer_saved">Deze server is niet meer opgeslagen op deze %1$s. Maak opnieuw verbinding om de sessie te openen.</string>
-    <string name="app_session_no_longer_available">De sessie is mogelijk verwijderd of de server is niet beschikbaar.</string>
+    <string name="app_server_no_longer_saved">Deze server is niet meer opgeslagen op deze %1$s. Verbind er opnieuw mee om de chat te openen.</string>
+    <string name="app_session_no_longer_available">Mogelijk is hij verwijderd, of is de server niet beschikbaar.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Verbonden met %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Als je je account wilt verwijderen, meld je dan af, meld je opnieuw aan en verwijder het binnen 5 minuten. Zo weten we zeker dat jij het bent.</string>
     <string name="app_account_delete_apple_plan">Je hebt een abonnement via de App Store. Zeg het daar eerst op en verwijder daarna je account.</string>
     <string name="app_account_delete_failed">Je account kon niet worden verwijderd. Probeer het opnieuw of schrijf naar support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Nog geen servers op je account. Open OpenRho desktop op je server en meld je daar aan met hetzelfde account.</string>
+    <string name="app_account_no_servers">Nog geen servers op je account. Open OpenRho op je computer en meld je daar aan met hetzelfde account.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>
     <string name="app_account_no_browser">Er is geen browser op deze telefoon om mee aan te melden. Installeer of schakel een browser in en probeer het opnieuw.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Abonnement houden</string>
     <string name="app_plans_cancel_at_google">Annuleren bij Google</string>
     <string name="app_plans_delete_first">Google Play verlengt je abonnement nog. Zeg het daar eerst op en verwijder dan je account.</string>
-    <string name="app_pairing_invalid_code">Dat is geen OpenRho-koppelingscode. Open in OpenRho desktop op je server Instellingen → Koppelen en scan de QR-code of kopieer de link.</string>
+    <string name="app_pairing_invalid_code">Dit is geen OpenRho-koppelingscode. Open in OpenRho op je computer Machines → Koppel een telefoon (oudere versies: Instellingen → Koppelen) en scan de QR-code of kopieer de link.</string>
     <string name="app_pairing_unusable_address">‘%1$s’ uit deze koppelcode kan niet worden gebruikt: het %2$s.</string>
-    <string name="app_pairing_loopback">Die server luistert alleen op localhost, dus deze %1$s kan hem niet bereiken. Koppel in plaats daarvan via Instellingen → Koppelen in OpenRho desktop; dat werkt vanaf elk netwerk.</string>
+    <string name="app_pairing_loopback">Deze server luistert alleen op localhost, dus deze %1$s kan hem niet bereiken. Koppel liever via Machines → Koppel een telefoon in OpenRho op je computer (oudere versies: Instellingen → Koppelen); dat werkt vanaf elk netwerk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">De server waarmee je hebt gedeeld, is niet meer opgeslagen op dit apparaat. Maak opnieuw verbinding en deel daarna opnieuw.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">laatst gebruikt</string>
-    <string name="app_server_form_hint_new">Plak de koppelingslink uit Instellingen → Koppelen in OpenRho desktop, of gebruik het adres en wachtwoord waarmee je OpenRho-server draait.</string>
+    <string name="app_server_form_hint_new">Plak de koppelingslink uit Machines → Koppel een telefoon in OpenRho op je computer (oudere versies: Instellingen → Koppelen), of gebruik het adres en wachtwoord waarmee je OpenRho-server draait.</string>
     <string name="app_server_form_hint_edit_paired">Wijzigingen worden opgeslagen zodra deze server verbinding maakt. Deze server is gekoppeld, dus het wachtwoord is een sessietoken. Scan een nieuwe koppelcode in plaats van het te wijzigen.</string>
     <string name="app_server_form_hint_edit">Wijzigingen worden opgeslagen zodra deze server verbinding maakt.</string>
-    <string name="app_account_unreachable">Aanmelden is nu niet bereikbaar. Controleer je internet, of verbind je server.</string>
+    <string name="app_account_unreachable">Aanmelden is nu niet bereikbaar. Controleer je internet, of verbind je computer.</string>
 </resources>

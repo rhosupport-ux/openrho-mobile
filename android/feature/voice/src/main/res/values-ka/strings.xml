@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">ქსელგარეშე</string>
     <string name="voice_provider_place_phone">ეს ტელეფონი</string>
     <string name="voice_provider_place_tablet">ეს პლანშეტი</string>
+    <string name="voice_provider_brand_computer_account">თქვენი კომპიუტერის ანგარიში</string>
     <string name="voice_provider_brand_openai_account">თქვენი OpenAI ანგარიში</string>
     <string name="voice_provider_name">%1$s %2$s-ზე</string>
     <string name="voice_provider_subtitle">%1$s-ზე</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">დაამატეთ %1$s-ის API გასაღები, რომ ეს %2$s ზარებისთვის გამოიყენოთ.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">ამ ტელეფონს ახლა მეტყველების სიტყვებად გადაქცევა არ შეუძლია. სცადეთ ცოტა ხანში.</string>
     <string name="voice_error_microphone_denied">სესიასთან სასაუბროდ პარამეტრებში მიკროფონზე წვდომა დაუშვით.</string>
     <string name="voice_error_audio_format_unavailable">აუდიომოწყობილობის ფორმატი მხარდაჭერილი არ არის.</string>
     <string name="voice_error_audio_engine_rejected">ზარის აუდიო ვერ ჩაირთო. ცოტა ხანში ხელახლა სცადეთ.</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">ხმა</string>
     <string name="voice_replay_track_delegator">დელეგატორი</string>
     <string name="voice_replay_track_tools">ხელსაწყოები</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">შეამოწმეთ გასაღები</string>
+    <string name="voice_maker_problem_add_key">დაამატეთ გასაღები კომპიუტერზე</string>
+    <string name="voice_maker_problem_no_credit">კრედიტი ამოიწურა</string>
+    <string name="voice_maker_problem_busy">დაკავებულია. სცადეთ ცოტა ხანში</string>
+    <string name="voice_maker_problem_too_long">მისთვის ზედმეტად გრძელია</string>
+    <string name="voice_maker_problem_unsupported">ამ მოდელით შეუძლებელია</string>
+    <string name="voice_maker_problem_maker_down">არ პასუხობს</string>
+    <string name="voice_maker_says_key_refused">%1$s-მა არ მიიღო გასაღები თქვენს კომპიუტერზე.</string>
+    <string name="voice_maker_says_no_key">%1$s-ს თქვენს კომპიუტერზე გასაღები არ აქვს.</string>
+    <string name="voice_maker_says_no_credit">%1$s-ს კრედიტი ამოეწურა.</string>
+    <string name="voice_maker_says_busy">%1$s ახლა დაკავებულია.</string>
+    <string name="voice_maker_says_too_long">%1$s-მა ამდენი ტექსტი ვერ წაიკითხა.</string>
+    <string name="voice_maker_says_unsupported">%1$s ამ ხმით ვერ წაიკითხავს.</string>
+    <string name="voice_maker_says_maker_down">%1$s არ პასუხობს.</string>
+    <string name="voice_maker_says_no_answer">%1$s არ უპასუხა.</string>
+    <string name="voice_maker_needs_newer_openrho">თქვენს კომპიუტერს უფრო ახალი OpenRho სჭირდება.</string>
+    <string name="voice_maker_reads_instead">%1$s ამას თქვენი %2$s კითხულობს.</string>
+    <string name="voice_maker_writes_instead">%1$s თქვენმა %2$s ეს ჩაწერა.</string>
+    <string name="voice_maker_error_broken">ხმის დასრულება ვერ მოხერხდა</string>
+    <string name="voice_maker_error_needs_update">განაახლეთ OpenRho თქვენს კომპიუტერზე</string>
+    <string name="voice_maker_sample_text">გამარჯობა, მზად ვარ თქვენი პასუხების წასაკითხად.</string>
+    <string name="voice_maker_price_see">ფასი: იხილეთ %1$s</string>
+    <string name="voice_maker_price_free">უფასო</string>
+    <string name="voice_maker_price_hour">საათში</string>
+    <string name="voice_maker_price_a_unit">ერთი %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s შესასვლელი, %2$s გამოსასვლელი %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s კრედიტი თითო %2$s</item>
+        <item quantity="other">%1$s კრედიტი თითო %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d ხმა</item>
+        <item quantity="other">%1$d ხმა</item>
+    </plurals>
 </resources>

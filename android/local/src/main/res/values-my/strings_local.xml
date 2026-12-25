@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">ဤဖုန်း</string>
+    <string name="local_this_tablet">ဤတက်ဘလက်</string>
+    <string name="local_chat_gone">ဤချတ် မရှိတော့ပါ</string>
+    <string name="local_chat_delete_failed">ဤစကားပြောခန်းကို ဖျက်၍မရပါ</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">ဤချတ်ကို ဤစက် (%1$s) ပေါ်တွင် မသိမ်းနိုင်ပါ</string>
+    <string name="local_still_answering">ဖြေနေဆဲဖြစ်သည်။ အရင်ရပ်ပါ သို့မဟုတ် စောင့်ပါ။</string>
+    <string name="local_answering_elsewhere">အခြားစကားပြောခန်းတွင် ဖြေနေဆဲဖြစ်သည်။ ၎င်းကို အရင်ရပ်ပါ သို့မဟုတ် စောင့်ပါ။</string>
+    <string name="local_text_only">ဤ %1$s ပေါ်ရှိ မော်ဒယ်သည် စာသားကိုသာ ဖတ်နိုင်သည်။ ၎င်းကို သင့်ကွန်ပျူတာသို့ ပို့ပါ။</string>
+    <string name="local_no_words">မော်ဒယ်သည် မဖြေမီ ရပ်သွားသည်။ အခြားစကားလုံးများဖြင့် ပြောပါ သို့မဟုတ် ပိုကြီးသော မော်ဒယ်ကို ရွေးပါ။</string>
+    <string name="local_model_stopped">ဤ %1$s ပေါ်ရှိ မော်ဒယ် ရပ်သွားသည်။ မက်ဆေ့ဂျ်ကို ထပ်ပို့ပါ သို့မဟုတ် ပိုသေးသော မော်ဒယ်ကို ရွေးပါ။</string>
+    <string name="local_left_the_app">သင် အက်ပ်မှ ထွက်သွားသောအခါ အဖြေ ရပ်သွားသည်။ ဤ %1$s ပေါ်ရှိ မော်ဒယ်သည် အက်ပ်ဖွင့်ထားချိန်တွင်သာ ဖြေနိုင်ပါသည်။</string>
+    <string name="local_question_answered">ဤမေးခွန်းကို ဖြေပြီးသား</string>
+    <string name="local_tool_stopped">ရပ်ထားသည်</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s မဖြေခဲ့ပါ။</string>
+    <string name="local_hand_over_too_old">%1$s က ချတ်ကို မလက်ခံနိုင်သေးပါ။ ထိုနေရာတွင် OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">ဤချတ်ကို %1$s သို့ မလွှဲပြောင်းနိုင်ပါ။ %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">ဤစက် (%1$s) တွင် မော်ဒယ်မရှိပါ။ ဆက်တင်များ၊ မော်ဒယ်များ အောက်တွင် တစ်ခုရယူပါ။</string>
+    <string name="local_model_gone">ဤချတ်၏ မော်ဒယ်သည် ဤစက် (%1$s) ပေါ်တွင် မရှိတော့ပါ။ အခြားတစ်ခုရွေးပါ။</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">အကောင့်ဝင်ခြင်းကို ပိတ်လိုက်သဖြင့် မည်သည့်အရာမျှ မပြောင်းလဲပါ။ အဆင်သင့်ဖြစ်ပါက ထပ်နှိပ်ပါ။</string>
+    <string name="local_connector_sign_in_failed">ဤနေရာတွင် အကောင့်ဝင်၍ မရပါ။ ချိတ်ဆက်ကိရိယာ ပြုလုပ်သူက သော့ပေးထားပါက ၎င်းကို ကူးထည့်ပြီး ပြန်ကြိုးစားပါ။</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">ဤလိပ်စာတွင် မည်သည့်တုံ့ပြန်မှုမျှ မရှိပါ။ လိပ်စာနှင့် ဤ %1$s သည် အင်တာနက် ချိတ်ဆက်ထားခြင်း ရှိမရှိ စစ်ဆေးပါ။</string>
+    <string name="local_connector_not_a_connector">ဤလိပ်စာက ဖြေသော်လည်း ချိတ်ဆက်ကိရိယာအနေဖြင့် မဟုတ်ပါ။ ပေးသူနှင့် စစ်ဆေးပါ။</string>
+    <string name="local_connector_already_here">ဤချိတ်ဆက်ကိရိယာ ဤနေရာတွင် ရှိပြီးသား။</string>
+    <string name="local_connector_no_tools">ဤချိတ်ဆက်ကိရိယာတွင် ကိရိယာများ မရှိသေးပါ။</string>
+    <string name="local_connector_bad_address">ဤသည် လိပ်စာမဟုတ်ပါ။ https://example.com/mcp ကဲ့သို့ ဖြစ်သင့်သည်။</string>
+    <string name="local_connector_full">ကိရိယာ %1$d ခု ဖွင့်ထားပြီး ဖုန်းပေါ်ရှိ မော်ဒယ်က ထိုထက်ပိုမခွဲခြားနိုင်ပါ။ ဦးစွာ တစ်ခုပိတ်ပါ။</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">ဤစက် (%1$s) က ၎င်းကို မသိမ်းနိုင်ပါ။ နေရာကျန်သေးလားစစ်ပါ။</string>
+</resources>

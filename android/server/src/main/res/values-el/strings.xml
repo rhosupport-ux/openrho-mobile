@@ -66,21 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Δεν ήταν δυνατή η σύνδεση στον διακομιστή OpenRho</string>
     <string name="server_error_folder_gone">Ο φάκελος δεν υπάρχει πια</string>
-    <string name="server_error_uploads_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνημμένα αρχεία. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
-    <string name="server_error_chat_connectors_unsupported">Αυτός ο διακομιστής δεν έχει συνδέσμους συνεδριών. Ενημερώστε το OpenRho σε αυτόν.</string>
-    <string name="server_error_archiving_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει αρχειοθέτηση. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
+    <string name="server_error_uploads_unsupported">Αυτός ο υπολογιστής δεν δέχεται ακόμη αρχεία. Ενημερώστε το OpenRho σε αυτόν.</string>
+    <string name="server_error_chat_connectors_unsupported">Αυτός ο υπολογιστής δεν έχει συνδετήρες συνομιλίας. Ενημερώστε το OpenRho σε αυτόν.</string>
+    <string name="server_error_archiving_unsupported">Αυτός ο υπολογιστής δεν αρχειοθετεί ακόμη. Ενημερώστε το OpenRho σε αυτόν.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">Το OpenRho δεν έχει άδεια πρόσβασης σε συσκευές του τοπικού δικτύου σας. Ενεργοποιήστε την άδεια «Κοντινές συσκευές» για το OpenRho στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Συνεδρία χωρίς τίτλο</string>
+    <string name="server_session_title_untitled">Νέα συνομιλία</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Κέλυφος</string>
     <string name="server_tool_shell_killed">Το κέλυφος τερματίστηκε αναγκαστικά</string>
     <string name="server_tool_shell_exit_code">Η εντολή τερματίστηκε με κωδικό %1$d</string>
-    <string name="server_notice_session_update">Ενημέρωση συνεδρίας</string>
+    <string name="server_notice_session_update">Ενημέρωση συνομιλίας</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Η σύνδεση απέτυχε</string>
@@ -103,8 +103,8 @@
     <string name="server_pairing_origin_path">περιέχει διαδρομή, ενώ ο διακομιστής πρέπει να βρίσκεται στη ρίζα της διεύθυνσής του</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Διακομιστής</string>
-    <string name="server_friendly_name_numbered">Διακομιστής %1$s</string>
+    <string name="server_friendly_name_fallback">Ο υπολογιστής σας</string>
+    <string name="server_friendly_name_numbered">Υπολογιστής %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Η σύνδεση διακόπηκε μετά την αποστολή του μηνύματος, οπότε μπορεί να παραδόθηκε.</string>
@@ -115,8 +115,8 @@
     <string name="server_error_load_server_details">Αδυναμία φόρτωσης στοιχείων διακομιστή</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Δημιουργήστε έναν νέο στο OpenRho στον υπολογιστή (Ρυθμίσεις → Ζευγοποίηση).</string>
-    <string name="server_error_pairing_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το OpenRho στον διακομιστή σας ή προσθέστε τον διακομιστή χειροκίνητα.</string>
+    <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έχει λήξει ή έχει ήδη χρησιμοποιηθεί. Δημιουργήστε νέο στο OpenRho στον υπολογιστή σας: Μηχανές → Ζευγοποίηση κινητού (παλαιότερες εκδόσεις: Ρυθμίσεις → Ζευγοποίηση).</string>
+    <string name="server_error_pairing_unsupported">Αυτός ο υπολογιστής δεν γνωρίζει ακόμη συνδέσμους ζευγοποίησης. Ενημερώστε το OpenRho σε αυτόν ή εισάγετε μόνοι σας τη διεύθυνσή του.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Εισαγάγετε έγκυρο URL διακομιστή HTTP ή HTTPS.</string>
@@ -131,9 +131,9 @@
     <string name="server_error_list_folder">Ο διακομιστής δεν μπόρεσε να εμφανίσει τα περιεχόμενα αυτού του φακέλου</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Αδυναμία φόρτωσης έργων και συνεδριών</string>
-    <string name="server_error_load_session_family">Αδυναμία φόρτωσης της οικογένειας συνεδριών</string>
-    <string name="server_error_load_session_ancestry">Αδυναμία φόρτωσης των προγονικών συνεδριών της ενεργής συνεδρίας</string>
+    <string name="server_error_load_projects_and_sessions">Αδυναμία φόρτωσης έργων και συνομιλιών</string>
+    <string name="server_error_load_session_family">Αδυναμία φόρτωσης των βοηθών της συνομιλίας</string>
+    <string name="server_error_load_session_ancestry">Αδυναμία φόρτωσης της ενεργής συνομιλίας</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Έχει ήδη απαντηθεί αλλού</string>

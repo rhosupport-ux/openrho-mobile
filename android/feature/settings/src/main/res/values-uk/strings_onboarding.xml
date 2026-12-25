@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Нове</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Нова сесія</string>
+    <string name="settings_whatsnew_action_new_session">Новий чат</string>
     <string name="settings_whatsnew_action_try_it">Спробувати</string>
-    <string name="settings_whatsnew_action_try_it_hint">Відкрити нову сесію із заповненим запитом</string>
+    <string name="settings_whatsnew_action_try_it_hint">Відкрити новий чат із уже введеним запитом</string>
     <string name="settings_whatsnew_action_choose_model">Вибрати модель</string>
     <string name="settings_whatsnew_action_start_call">Почати дзвінок</string>
     <string name="settings_whatsnew_action_set_up_voice">Налаштувати голос</string>
@@ -19,18 +19,21 @@
     <string name="settings_whatsnew_action_open_page">Відкрити %1$s</string>
     <string name="settings_whatsnew_page_servers">Сервери</string>
     <string name="settings_resonance_clipboard_empty">Буфер обміну порожній</string>
-    <string name="settings_resonance_link_problem">Введіть повне посилання для сполучення з «Налаштування → Сполучення» в OpenRho desktop.</string>
+    <string name="settings_resonance_link_problem">Введіть повне посилання для сполучення з «Машини → Сполучити телефон» в OpenRho на комп\'ютері (старіші версії: «Налаштування → Сполучення»).</string>
     <string name="settings_resonance_scan_code">Сканувати код</string>
+    <string name="settings_resonance_scan_hint">Навести на код</string>
     <string name="settings_resonance_paste_link">Вставити посилання</string>
     <string name="settings_resonance_no_camera_title">Камера недоступна</string>
     <string name="settings_resonance_camera_off_title">Доступ до камери вимкнено</string>
     <string name="settings_resonance_camera_off_message">Дозвольте доступ до камери в налаштуваннях, щоб сканувати код сполучення, або вставте посилання.</string>
-    <string name="settings_resonance_no_camera_message">Скопіюйте посилання для сполучення з «Налаштування → Сполучення» в OpenRho desktop на вашому сервері та вставте його тут.</string>
+    <string name="settings_resonance_no_camera_message">Скопіюйте посилання для сполучення з «Машини → Сполучити телефон» в OpenRho на комп\'ютері (старіші версії: «Налаштування → Сполучення»), а потім вставте його тут.</string>
+    <string name="settings_resonance_pairing">Підключення…</string>
+    <string name="settings_resonance_connected">Ваш комп\'ютер підключено.</string>
     <string name="settings_resonance_failure_title">Не вдалося сполучити</string>
     <string name="settings_resonance_copy_error_report">Копіювати звіт про помилку</string>
     <string name="settings_resonance_add_server">Додати сервер</string>
     <string name="settings_resonance_link_header">Посилання для сполучення</string>
-    <string name="settings_resonance_link_hint">Скопіюйте його з **Налаштування → Сполучення** в OpenRho desktop.</string>
+    <string name="settings_resonance_link_hint">Скопіюйте його з **Машини → Сполучити телефон** в OpenRho на комп\'ютері.</string>
     <string name="settings_resonance_name_header">Назва сервера (необов’язково)</string>
     <string name="settings_resonance_name_label">Назва сервера</string>
     <string name="settings_resonance_paste">Вставити</string>
@@ -40,7 +43,7 @@
     <string name="settings_resonance_password_header">Пароль (необов\'язково)</string>
     <string name="settings_resonance_hide_password">Приховати пароль</string>
     <string name="settings_resonance_show_password">Показати пароль</string>
-    <string name="settings_resonance_password_hint">Використайте пароль, із яким налаштовано ваш сервер OpenRho. Щоб побачити його, виконайте rho service get password на тому комп’ютері.</string>
+    <string name="settings_resonance_password_hint">Використайте пароль, із яким налаштований ваш сервер OpenRho. Щоб його побачити, виконайте rho service get password на цьому комп\'ютері.</string>
     <string name="settings_resonance_address_problem">Введіть коректну адресу сервера HTTP або HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Немає посилання для сполучення?</string>
     <string name="settings_resonance_enter_address">Ввести адресу сервера</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Додати заголовок</string>
     <string name="settings_resonance_headers_detail">Надсилаються з кожним запитом для проксі перед сервером, як-от Cloudflare Access.</string>
     <string name="settings_resonance_pair">Сполучити</string>
+    <string name="settings_resonance_scan_where">У OpenRho на комп\'ютері: «Машини», потім «Сполучити телефон».</string>
+    <string name="settings_resonance_scan_older">У старішій версії OpenRho: Налаштування, потім Сполучення.</string>
+    <string name="settings_resonance_pairing_note">Ваш телефон і ваш комп\'ютер\nзнайшли одне одного.</string>
+    <string name="settings_resonance_connected_picked">Для цього вибрано: %1$s.</string>
 </resources>

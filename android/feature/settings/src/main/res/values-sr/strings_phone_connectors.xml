@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Конектори на овом %1$s</string>
+    <string name="settings_phone_connectors_intro">Овај %1$s директно комуницира са конектором. Оно што му модел пошаље напушта овај %1$s, али ће вас сваки пут прво питати.</string>
+    <string name="settings_phone_connectors_no_model">Овде ниједан модел још не може да их користи. Они који могу то наводе на претходној страници.</string>
+    <string name="settings_phone_connectors_ours">Повежи RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Наши сопствени алати. Пријављујете се једном.</string>
+    <string name="settings_phone_connectors_ours_footer">Неки од ових алата користе ваш RHOBEAR кредит.</string>
+    <string name="settings_phone_connectors_another">Други, преко адресе</string>
+    <string name="settings_phone_connectors_key">Кључ</string>
+    <string name="settings_phone_connectors_key_show">Имам кључ за ово</string>
+    <string name="settings_phone_connectors_connect">Повежи се</string>
+    <string name="settings_phone_connectors_another_footer">Сваки MCP сервер ради. Ако захтева пријаву, отвориће се његова страница. Кључ остаје на овом %1$s.</string>
+    <string name="settings_phone_connectors_pick">Изаберите његове алате</string>
+    <string name="settings_phone_connectors_on">%1$d од %2$d алата укључено</string>
+    <string name="settings_phone_connectors_check">Провери поново</string>
+    <string name="settings_phone_connectors_remove">Уклони</string>
+    <string name="settings_phone_connectors_remove_title">Уклонити овај конектор?</string>
+    <string name="settings_phone_connectors_remove_more">Модели на овом %1$s више неће моћи да користе %2$s и бићете одјављени са њега.</string>
+    <string name="settings_phone_connectors_keep">Задржи</string>
+    <string name="settings_phone_connectors_footer">Модел на телефону може да разликује до %1$d алата. Укључите оне који су вам потребни.</string>
+</resources>

@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_new_session">Phiên mới</string>
+    <string name="system_new_session">Cuộc trò chuyện mới</string>
     <string name="system_start_call">Bắt đầu cuộc gọi</string>
-    <string name="system_open_session">Mở phiên</string>
+    <string name="system_open_session">Mở cuộc trò chuyện</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Đã chọn</string>
-    <string name="system_last_viewed_session">Phiên xem gần nhất</string>
+    <string name="system_last_viewed_session">Cuộc trò chuyện đã xem gần nhất</string>
 
     <!-- Quick actions (launcher shortcuts) -->
-    <string name="system_quick_action_session_fallback">Phiên</string>
+    <string name="system_quick_action_session_fallback">Cuộc trò chuyện</string>
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
     <!-- Shortcuts and Ask OpenRho -->
-    <string name="system_session_type_name">Phiên</string>
+    <string name="system_session_type_name">Cuộc trò chuyện</string>
     <string name="system_project_type_name">Dự án</string>
-    <string name="system_intent_open_session_description">Mở một phiên trong OpenRho.</string>
-    <string name="system_intent_new_session_description">Bắt đầu phiên mới trong OpenRho.</string>
+    <string name="system_intent_open_session_description">Mở một cuộc trò chuyện trong OpenRho.</string>
+    <string name="system_intent_new_session_description">Bắt đầu một cuộc trò chuyện mới trong OpenRho.</string>
     <string name="system_intent_start_voice_call_title">Bắt đầu cuộc gọi thoại</string>
-    <string name="system_intent_start_voice_call_description">Bắt đầu cuộc gọi thoại với OpenRho trong một phiên. Nếu không chọn phiên, cuộc gọi sẽ bắt đầu trong phiên bạn xem gần nhất.</string>
+    <string name="system_intent_start_voice_call_description">Bắt đầu cuộc gọi thoại với OpenRho trong một cuộc trò chuyện. Nếu không chọn cuộc trò chuyện, cuộc gọi sẽ diễn ra trong cuộc trò chuyện bạn xem gần nhất.</string>
     <string name="system_intent_background_call_title">Bắt đầu cuộc gọi thoại dưới nền</string>
     <string name="system_intent_background_call_description">Bắt đầu cuộc gọi thoại với OpenRho mà không mở ứng dụng. Cuộc gọi hiển thị trên thanh trạng thái và màn hình khóa.</string>
     <string name="system_delivery_type_name">Cách gửi</string>
     <string name="system_delivery_steer">Điều hướng</string>
     <string name="system_delivery_queue">Xếp hàng</string>
     <string name="system_ask_title">Hỏi OpenRho</string>
-    <string name="system_ask_description">Gửi tin nhắn đến một phiên OpenRho mà không mở ứng dụng.</string>
+    <string name="system_ask_description">Gửi tin nhắn đến một cuộc trò chuyện OpenRho mà không cần mở ứng dụng.</string>
     <string name="system_ask_message_title">Tin nhắn</string>
     <string name="system_ask_message_placeholder">Bạn muốn OpenRho làm gì?</string>
-    <string name="system_ask_session_title">Phiên</string>
-    <string name="system_ask_started_new_session">Đã bắt đầu phiên mới trong %1$s</string>
+    <string name="system_ask_session_title">Cuộc trò chuyện</string>
+    <string name="system_ask_started_new_session">Đã bắt đầu cuộc trò chuyện mới trong %1$s</string>
     <string name="system_ask_queued_for">Đã xếp hàng cho “%1$s”</string>
     <string name="system_ask_sent_to">Đã gửi đến “%1$s”</string>
-    <string name="system_ask_your_session">phiên của bạn</string>
+    <string name="system_ask_your_session">cuộc trò chuyện của bạn</string>
     <string name="system_ask_no_server">Hãy mở OpenRho và kết nối với máy chủ trước.</string>
-    <string name="system_ask_no_project">Hãy mở OpenRho và bắt đầu một phiên trước.</string>
+    <string name="system_ask_no_project">Mở OpenRho và bắt đầu một cuộc trò chuyện trước.</string>
     <string name="system_ask_empty_message">Không có gì để gửi.</string>
     <!-- The server's error message follows. -->
     <string name="system_ask_send_failed">Không thể gửi đến OpenRho. %1$s</string>
@@ -56,7 +56,7 @@
     <string name="system_recording_stopped">Đã dừng ghi âm</string>
     <string name="system_recording_stop">Dừng ghi âm</string>
     <string name="system_recording_stop_title">Dừng ghi âm</string>
-    <string name="system_recording_new_session">Phiên mới</string>
+    <string name="system_recording_new_session">Cuộc trò chuyện mới</string>
 
     <!-- Live Updates: session run -->
     <string name="system_session_working">Đang làm việc</string>
@@ -76,8 +76,8 @@
     <!-- Notification channels -->
     <string name="system_channel_voice_calls">Cuộc gọi thoại</string>
     <string name="system_channel_recording">Đang ghi âm</string>
-    <string name="system_channel_session_runs">Chạy phiên</string>
-    <string name="system_channel_session_updates">Cập nhật phiên</string>
+    <string name="system_channel_session_runs">Chạy cuộc trò chuyện</string>
+    <string name="system_channel_session_updates">Cập nhật cuộc trò chuyện</string>
     <string name="system_channel_shared_items">Mục được chia sẻ</string>
     <string name="system_channel_push_attention">Cần bạn</string>
     <string name="system_channel_push_finished">Đã hoàn tất</string>
@@ -131,14 +131,14 @@
     <string name="system_push_action_open">Mở</string>
     <string name="system_push_hint_answer">Nhập câu trả lời của bạn</string>
     <string name="system_push_hint_reply">Trả lời OpenRho</string>
-    <string name="system_push_send_failed">Không thể gửi. Chạm để mở phiên.</string>
+    <string name="system_push_send_failed">Không thể gửi. Chạm để mở cuộc trò chuyện.</string>
 
     <!-- Share sheet: notifications -->
     <string name="system_share_continue_notification_body">Chạm để tiếp tục trong OpenRho</string>
 
     <!-- Share sheet -->
-    <string name="system_share_your_server">máy chủ của bạn</string>
-    <string name="system_share_new_session_in_project">Phiên mới · %1$s</string>
+    <string name="system_share_your_server">máy tính của bạn</string>
+    <string name="system_share_new_session_in_project">Cuộc trò chuyện mới · %1$s</string>
     <string name="system_share_save_failed_message">Thử lại. Nếu vẫn gặp lỗi, hãy giải phóng dung lượng trên thiết bị này.</string>
     <!-- The session's title, then its project. -->
     <string name="system_share_session_chip_description">%1$s, %2$s</string>
@@ -163,20 +163,20 @@
     <string name="system_share_save_failed_title">Không thể lưu cho OpenRho</string>
     <string name="system_share_continue_description">Tiếp tục trong OpenRho</string>
     <string name="system_share_no_server_title">Kết nối với máy chủ trước</string>
-    <string name="system_share_no_server_message">Mở OpenRho và kết nối với máy chủ của bạn, rồi chia sẻ lại.</string>
+    <string name="system_share_no_server_message">Mở OpenRho và kết nối với máy tính của bạn, rồi chia sẻ lại.</string>
     <string name="system_share_send_later">Gửi sau</string>
     <string name="system_share_saved_continue">Đã lưu. Mở OpenRho để tiếp tục</string>
     <string name="system_share_loading_description">Đang tải các mục được chia sẻ</string>
     <string name="system_share_image_description">Hình ảnh</string>
     <string name="system_share_image_position_description">Hình ảnh %1$d trên %2$d</string>
-    <string name="system_share_search_sessions_description">Tìm kiếm phiên</string>
-    <string name="system_share_new_session_in_project_description">Phiên mới trong %1$s</string>
+    <string name="system_share_search_sessions_description">Tìm kiếm cuộc trò chuyện</string>
+    <string name="system_share_new_session_in_project_description">Cuộc trò chuyện mới trong %1$s</string>
     <string name="system_share_choose_project_description">Chọn dự án cho phiên</string>
     <string name="system_share_message_placeholder">Tin nhắn</string>
     <string name="system_share_sent_to">Đã gửi đến %1$s</string>
     <string name="system_share_sending_description">Đang gửi</string>
     <string name="system_share_sent_description">Đã gửi</string>
-    <string name="system_share_sessions_title">Phiên</string>
+    <string name="system_share_sessions_title">Các cuộc trò chuyện</string>
     <string name="system_share_pinned_header">Đã ghim</string>
     <string name="system_share_recents_header">Gần đây</string>
 </resources>

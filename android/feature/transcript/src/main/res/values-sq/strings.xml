@@ -160,6 +160,42 @@
         <item quantity="one">%1$d mendim</item>
         <item quantity="other">%1$d mendime</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s dhe të tjera</string>
+    <string name="transcript_tools_searched_web">U kërkua në rrjet</string>
+    <string name="transcript_tools_searched_files">U kërkua në skedarë</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">U lexua %1$s</string>
+    <string name="transcript_tools_changed_one">U ndryshua %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">U lexua %1$d faqe</item>
+        <item quantity="other">U lexuan %1$d faqe</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">U lexua %1$d skedar</item>
+        <item quantity="other">U lexuan %1$d skedarë</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">U ndryshua %1$d skedar</item>
+        <item quantity="other">U ndryshuan %1$d skedarë</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">U ekzekutua %1$d komandë</item>
+        <item quantity="other">U ekzekutuan %1$d komanda</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">U ekzekutua %1$d skenar</item>
+        <item quantity="other">U ekzekutuan %1$d skenarë</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">U pyet %1$d agjent</item>
+        <item quantity="other">U pyetën %1$d agjentë</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">U përdor %1$s %2$d herë</item>
+        <item quantity="other">U përdor %1$s %2$d herë</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Pyetje</string>

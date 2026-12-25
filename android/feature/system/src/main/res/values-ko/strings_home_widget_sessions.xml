@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">세션</string>
-    <string name="system_home_widget_sessions_description">내 세션 중 확인이 필요한 세션을 먼저 보여줘요</string>
+    <string name="system_home_widget_sessions_title">채팅</string>
+    <string name="system_home_widget_sessions_description">내 채팅, 확인 필요한 것부터 먼저</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="other">%d개 확인 필요</item>
     </plurals>
@@ -14,7 +14,7 @@
     <string name="system_home_widget_sessions_offline">오프라인 · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">오프라인</string>
     <string name="system_home_widget_sessions_refresh">새로 고침</string>
-    <string name="system_home_widget_sessions_empty">아직 세션이 없어요</string>
+    <string name="system_home_widget_sessions_empty">아직 채팅이 없어요</string>
     <string name="system_home_widget_sessions_needs_input">입력이 필요해요</string>
     <string name="system_home_widget_sessions_working_now">작업 중</string>
     <string name="system_home_widget_sessions_last_seen_working">마지막 확인 시 작업 중</string>

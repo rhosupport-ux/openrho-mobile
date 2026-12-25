@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modeller på denna %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Använd en modell på denna %1$s</string>
+    <string name="settings_phone_models_chat">Starta en chatt</string>
+    <string name="settings_phone_models_intro">De svarar utan en dator. Gratis, utan internet. Dina ord stannar på den här %1$s, om du inte låter en koppling använda dem.</string>
+    <string name="settings_phone_models_cannot_run">Chattmodeller kan inte köras på den här %1$s. De behöver en nyare typ av processor. Röster kan.</string>
+    <string name="settings_phone_models_reading">Kontrollerar vad som finns på denna %1$s</string>
+    <string name="settings_phone_models_no_internet">Det finns inget internet just nu.</string>
+    <string name="settings_phone_models_no_internet_more">Modeller som redan finns här svarar ändå. Nerladdningar och sök väntar på Wi-Fi eller mobildata.</string>
+    <string name="settings_phone_models_note_ready">%1$s är redo.</string>
+    <string name="settings_phone_models_note_freed">Raderade %1$s. %2$s är ledigt igen.</string>
+    <string name="settings_phone_models_note_deleted">Raderade %1$s.</string>
+    <string name="settings_phone_models_on_phone">På denna %1$s</string>
+    <string name="settings_phone_models_empty">Det finns inget på den här %1$s än.</string>
+    <string name="settings_phone_models_empty_offered">Det finns inget på den här %1$s än. Modellerna under Körs bra här passar för den.</string>
+    <string name="settings_phone_models_space_none">Inget utrymme använt ännu.</string>
+    <string name="settings_phone_models_space_used">%1$s använt.</string>
+    <string name="settings_phone_models_space">%1$s använt, %2$s ledigt.</string>
+    <string name="settings_phone_models_runs_well_here">Kör bra här</string>
+    <string name="settings_phone_models_runs_slowly">Kör, men långsamt</string>
+    <string name="settings_phone_models_runs_slowly_more">Dessa svarar här, men du får vänta längre på varje svar.</string>
+    <string name="settings_phone_models_too_big">För stor för denna %1$s</string>
+    <string name="settings_phone_models_too_big_more">Dessa kräver mer minne än vad som finns. De är med så att du vet vad som finns därute.</string>
+    <string name="settings_phone_models_fits">Rymmer på denna %1$s</string>
+    <string name="settings_phone_models_runs_well">Kör bra</string>
+
+    <string name="settings_phone_models_in_use">Används</string>
+    <string name="settings_phone_models_ready">Redo</string>
+    <string name="settings_phone_models_paused">Pausat</string>
+    <string name="settings_phone_models_checking">Kontrollerar</string>
+    <string name="settings_phone_models_checking_file">Kontrollerar filen</string>
+    <string name="settings_phone_models_waits_for">Väntar på %1$s</string>
+    <string name="settings_phone_models_paused_at">Pausat vid %1$s</string>
+    <string name="settings_phone_models_downloading">Laddar ner %1$s</string>
+    <string name="settings_phone_models_download">Ladda ner</string>
+    <string name="settings_phone_models_pause">Pausa</string>
+    <string name="settings_phone_models_resume">Fortsätt</string>
+    <string name="settings_phone_models_use">Använd</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s av %2$s</string>
+
+    <string name="settings_phone_models_no_space">Detta kräver %1$s och denna %3$s har %2$s ledigt. Frigör utrymme, försök sedan igen.</string>
+    <string name="settings_phone_models_needs_wifi">Nerladdningar väntar på Wi-Fi. Slå på Wi-Fi, eller godkänn mobildata.</string>
+    <string name="settings_phone_models_offline">Det finns inget internet just nu. Kontrollera Wi-Fi eller mobildata, försök igen.</string>
+    <string name="settings_phone_models_gated">Hugging Face vill ha ett konto som har godtagit tillverkarens villkor innan den lämnar över den här filen. Öppna modellens sida och godta dem, försök sedan igen.</string>
+    <string name="settings_phone_models_gone">Skaparen tog bort den här filen. Inget sparades. Ta bort den från listan.</string>
+    <string name="settings_phone_models_wrong_file">Filen matchade inte sitt fingeravtryck och togs bort. Inget sparades. Försök igen.</string>
+    <string name="settings_phone_models_use_mobile">Använd mobildata</string>
+    <string name="settings_phone_models_open_page">Öppna sidan</string>
+    <string name="settings_phone_models_remove">Ta bort</string>
+
+    <string name="settings_phone_models_mobile_title">Använda mobildata?</string>
+    <string name="settings_phone_models_mobile_message">%1$s är %2$s. Hämtar du den nu används din mobildata.</string>
+    <string name="settings_phone_models_wait_wifi">Vänta på Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Radera den här modellen?</string>
+    <string name="settings_phone_models_delete_message">%1$s kommer tillbaka. Du kan hämta den igen senare.</string>
+    <string name="settings_phone_models_delete_message_empty">Modellen tas bort från listan. Du kan hämta den igen senare.</string>
+    <string name="settings_phone_models_keep">Behåll den</string>
+
+    <string name="settings_phone_models_search">Sök på Hugging Face</string>
+    <string name="settings_phone_models_search_more">Varje fil visar hur den skulle köra här innan du hämtar den.</string>
+    <string name="settings_phone_models_search_field">Modellnamn eller tillverkare</string>
+    <string name="settings_phone_models_search_hint">Skriv minst två bokstäver.</string>
+    <string name="settings_phone_models_searching">Söker</string>
+    <string name="settings_phone_models_search_none">Inga modeller matchar “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Prova tillverkarens namn, eller färre ord.</string>
+    <string name="settings_phone_models_search_offline">Sökning kräver internet. Kontrollera Wi-Fi eller mobildata, försök igen.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face godkände inte nyckeln som sparats på den här %1$s. Klistra in en ny nedan.</string>
+    <string name="settings_phone_models_search_failed">Kunde inte söka på Hugging Face. Försök igen.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face vill ha ett konto som har godtagit tillverkarens villkor. Öppna modellens sida.</string>
+    <string name="settings_phone_models_needs_account">Kräver ett konto</string>
+
+    <string name="settings_phone_models_files">Filer</string>
+    <string name="settings_phone_models_files_more">Varje fil visar hur den skulle köra på denna %1$s. Ladda ner den du vill ha.</string>
+    <string name="settings_phone_models_files_checking">Kontrollerar filerna</string>
+    <string name="settings_phone_models_files_none">Den här modellen har ingen fil som den här %1$s kan läsa.</string>
+    <string name="settings_phone_models_files_failed">Kunde inte visa filerna för den här modellen. Försök igen.</string>
+    <string name="settings_phone_models_add_failed">Kunde inte lägga till den här modellen. Försök igen.</string>
+    <string name="settings_phone_models_no_check_value">Webbsajten gav den här filen inget kontrollvärde, så den kan inte kontrolleras.</string>
+    <string name="settings_phone_models_no_version">Webbsajten angav ingen fast version. Försök igen.</string>
+
+    <string name="settings_phone_models_own_key">Använd min egen nyckel</string>
+    <string name="settings_phone_models_key_title">Din Hugging Face-nyckel</string>
+    <string name="settings_phone_models_key_asked">Den här modellen kräver en nyckel</string>
+    <string name="settings_phone_models_key_field">Din Hugging Face-nyckel</string>
+    <string name="settings_phone_models_key_saved">En nyckel är sparad. Klistra in en annan för att ändra den.</string>
+    <string name="settings_phone_models_key_more">Sparas bara på denna %1$s och används bara för modeller som kräver en.</string>
+    <string name="settings_phone_models_key_check">Kontrollera nyckel</string>
+    <string name="settings_phone_models_key_gated">Hugging Face vill ha ett konto som har accepterat tillverkarens villkor innan den lämnar över den här filen.</string>
+    <string name="settings_phone_models_key_works">Hugging Face godkänner den här nyckeln.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face godkände inte den nyckeln. Kontrollera den på sidan och klistra sedan in den igen.</string>
+    <string name="settings_phone_models_key_none">Ingen nyckel är sparad än. Klistra in din nyckel först.</string>
+    <string name="settings_phone_models_key_offline">Det finns inget internet, så nyckeln kan inte kontrolleras nu. Försök igen när du har anslutning.</string>
+    <string name="settings_phone_models_key_failed">Kunde inte kontrollera nyckeln. Försök igen.</string>
+    <string name="settings_phone_models_key_status">Hugging Face svarade %1$d. Försök igen senare.</string>
+
+    <string name="settings_phone_models_line_code">Skriver och kontrollerar kod.</string>
+    <string name="settings_phone_models_line_questions_code">Svarar på frågor och hjälper till med kod.</string>
+    <string name="settings_phone_models_line_short_writing">Svarar på korta frågor och putsar din text.</string>
+    <string name="settings_phone_models_line_questions_notes">Svarar på frågor och sammanfattar långa anteckningar.</string>
+    <string name="settings_phone_models_line_questions_writing">Svarar på frågor och putsar din text.</string>
+    <string name="settings_phone_models_line_short">Svarar på korta frågor.</string>
+    <string name="settings_phone_models_voices">Röster</string>
+    <string name="settings_phone_models_line_voice">Läser upp svar på engelska. Talas av Alba MacKenna, gjord av Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Svarar på korta frågor, fort.</string>
+    <string name="settings_phone_models_line_found">Svarar på frågor.</string>
+</resources>

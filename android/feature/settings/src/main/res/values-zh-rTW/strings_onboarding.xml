@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">最新</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">新增工作階段</string>
+    <string name="settings_whatsnew_action_new_session">新聊天</string>
     <string name="settings_whatsnew_action_try_it">試試看</string>
-    <string name="settings_whatsnew_action_try_it_hint">開啟新工作階段並預先填入提示詞</string>
+    <string name="settings_whatsnew_action_try_it_hint">開啟新聊天，提示詞已先填好</string>
     <string name="settings_whatsnew_action_choose_model">選擇模型</string>
     <string name="settings_whatsnew_action_start_call">開始通話</string>
     <string name="settings_whatsnew_action_set_up_voice">設定語音</string>
@@ -19,18 +19,21 @@
     <string name="settings_whatsnew_action_open_page">開啟 %1$s</string>
     <string name="settings_whatsnew_page_servers">伺服器</string>
     <string name="settings_resonance_clipboard_empty">剪貼簿是空的</string>
-    <string name="settings_resonance_link_problem">請輸入完整的配對連結，可從 OpenRho 桌面版的「設定 → 配對中」取得。</string>
+    <string name="settings_resonance_link_problem">請輸入在電腦上 OpenRho 的 Machines → Pair a Phone 取得的完整配對連結（舊版本：Settings → Pairing）。</string>
     <string name="settings_resonance_scan_code">掃描配對碼</string>
+    <string name="settings_resonance_scan_hint">對準 QR 碼</string>
     <string name="settings_resonance_paste_link">貼上連結</string>
     <string name="settings_resonance_no_camera_title">沒有可用的相機</string>
     <string name="settings_resonance_camera_off_title">相機權限已關閉</string>
     <string name="settings_resonance_camera_off_message">請在「設定」中允許相機權限以掃描配對碼，或改為貼上連結。</string>
-    <string name="settings_resonance_no_camera_message">從伺服器上 OpenRho 桌面版的「設定 → 配對中」複製配對連結，然後貼到這裡。</string>
+    <string name="settings_resonance_no_camera_message">從電腦上 OpenRho 的 Machines → Pair a Phone 複製配對連結（舊版本：Settings → Pairing），再貼到這裡。</string>
+    <string name="settings_resonance_pairing">正在連線…</string>
+    <string name="settings_resonance_connected">你的電腦已連線。</string>
     <string name="settings_resonance_failure_title">無法配對</string>
     <string name="settings_resonance_copy_error_report">複製錯誤報告</string>
     <string name="settings_resonance_add_server">新增伺服器</string>
     <string name="settings_resonance_link_header">配對連結</string>
-    <string name="settings_resonance_link_hint">請從 OpenRho 桌面版的 **設定 → 配對中** 複製。</string>
+    <string name="settings_resonance_link_hint">從電腦上 OpenRho 的 **Machines → Pair a Phone** 複製。</string>
     <string name="settings_resonance_name_header">伺服器名稱（選填）</string>
     <string name="settings_resonance_name_label">伺服器名稱</string>
     <string name="settings_resonance_paste">貼上</string>
@@ -40,7 +43,7 @@
     <string name="settings_resonance_password_header">密碼（選填）</string>
     <string name="settings_resonance_hide_password">隱藏密碼</string>
     <string name="settings_resonance_show_password">顯示密碼</string>
-    <string name="settings_resonance_password_hint">使用你的 OpenRho 伺服器設定時的密碼。若要查看，請在該電腦上執行 rho service get password。</string>
+    <string name="settings_resonance_password_hint">使用設定 OpenRho 伺服器時所用的密碼。想查看的話，在那台電腦上執行 rho service get password。</string>
     <string name="settings_resonance_address_problem">請輸入有效的 HTTP 或 HTTPS 伺服器位址。</string>
     <string name="settings_resonance_no_link_prompt">沒有配對連結？</string>
     <string name="settings_resonance_enter_address">輸入伺服器 URL</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">新增標頭</string>
     <string name="settings_resonance_headers_detail">隨每個要求傳送，供伺服器前端的代理服務（如 Cloudflare Access）使用。</string>
     <string name="settings_resonance_pair">配對</string>
+    <string name="settings_resonance_scan_where">在電腦上的 OpenRho：點 Machines，再點 Pair a Phone。</string>
+    <string name="settings_resonance_scan_older">舊版 OpenRho：設定，然後是配對。</string>
+    <string name="settings_resonance_pairing_note">你的手機和電腦\n正在互相尋找。</string>
+    <string name="settings_resonance_connected_picked">已為它選好：%1$s。</string>
 </resources>

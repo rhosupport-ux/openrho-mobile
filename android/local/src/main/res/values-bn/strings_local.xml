@@ -3,12 +3,12 @@
     <string name="local_this_phone">এই ফোন</string>
     <string name="local_this_tablet">এই ট্যাবলেট</string>
     <string name="local_chat_gone">এই সেশনটি আর নেই</string>
-    <string name="local_chat_delete_failed">এই সেশনটি মুছে দেওয়া যায়নি</string>
+    <string name="local_chat_delete_failed">এই চ্যাটটি মোছা যায়নি</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">এই %1$s-এ এই সেশনটি সংরক্ষণ করা যায়নি</string>
     <string name="local_still_answering">এখনও উত্তর দিচ্ছে। আগে এটি থামান, নয়তো অপেক্ষা করুন।</string>
-    <string name="local_answering_elsewhere">অন্য একটি সেশনে এখনও উত্তর দিচ্ছে। আগে সেটি থামান, নয়তো অপেক্ষা করুন।</string>
-    <string name="local_text_only">এই %1$s-এর মডেল শুধু পাঠ্য পড়তে পারে। এটি আপনার সার্ভারে পাঠান।</string>
+    <string name="local_answering_elsewhere">অন্য চ্যাটে এখনও উত্তর দেওয়া হচ্ছে। সেটি আগে থামান, বা অপেক্ষা করুন।</string>
+    <string name="local_text_only">এই %1$s-এর মডেল শুধু পাঠ্য পড়তে পারে। এটি আপনার কম্পিউটারে পাঠান।</string>
     <string name="local_no_words">মডেলটি উত্তর দেওয়ার আগেই থেমে গেছে। অন্যভাবে বলুন, বা বড় মডেল বেছে নিন।</string>
     <string name="local_model_stopped">এই %1$s-এর মডেলটি থেমে গেছে। বার্তাটি আবার পাঠান, বা ছোট মডেল বেছে নিন।</string>
     <string name="local_left_the_app">অ্যাপ ছেড়ে দেওয়ায় উত্তর থেমে গেছে। এই %1$s-এর মডেল অ্যাপ খোলা থাকা অবস্থায় শুধু উত্তর দিতে পারে।</string>

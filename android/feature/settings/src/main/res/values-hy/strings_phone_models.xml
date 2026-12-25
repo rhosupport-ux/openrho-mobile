@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Մոդելներ այս սարքում (%1$s)</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Օգտագործել մոդել այս սարքում (%1$s)</string>
+    <string name="settings_phone_models_chat">Սկսել զրույց</string>
+    <string name="settings_phone_models_intro">Դրանք պատասխանում են առանց համակարգչի։ Անվճար, առանց ինտերնետի։ Ձեր բառերը մնում են այս սարքում (%1$s), եթե չթույլատրեք կապակցիչին օգտագործել դրանք։</string>
+    <string name="settings_phone_models_cannot_run">Զրույցի մոդելները չեն աշխատում այս սարքում (%1$s)։ Դրանց ավելի նոր տեսակի պրոցեսոր է պետք։ Ձայները աշխատում են։</string>
+    <string name="settings_phone_models_reading">Ստուգվում է, թե ինչ կա այս սարքում (%1$s)</string>
+    <string name="settings_phone_models_no_internet">Հիմա ինտերնետ չկա։</string>
+    <string name="settings_phone_models_no_internet_more">Արդեն եղած մոդելները շարունակում են պատասխանել։ Ներբեռնումները և որոնումը սպասում են Wi-Fi-ի կամ բջջային տվյալների։</string>
+    <string name="settings_phone_models_note_ready">%1$s-ը պատրաստ է։</string>
+    <string name="settings_phone_models_note_freed">%1$s-ը ջնջվել է։ %2$s կրկին ազատ է։</string>
+    <string name="settings_phone_models_note_deleted">%1$s-ը ջնջվել է։</string>
+    <string name="settings_phone_models_on_phone">Այս սարքում (%1$s)</string>
+    <string name="settings_phone_models_empty">Այս %1$s-ում դեռ ոչինչ չկա։</string>
+    <string name="settings_phone_models_empty_offered">Այս %1$s-ում դեռ ոչինչ չկա։ «Լավ է աշխատում այստեղ» բաժնի մոդելները համապատասխանում են։</string>
+    <string name="settings_phone_models_space_none">Տեղ դեռ չի օգտագործվել։</string>
+    <string name="settings_phone_models_space_used">Օգտագործվել է %1$s։</string>
+    <string name="settings_phone_models_space">Օգտագործվել է %1$s, ազատ է %2$s։</string>
+    <string name="settings_phone_models_runs_well_here">Այստեղ լավ է աշխատում</string>
+    <string name="settings_phone_models_runs_slowly">Աշխատում է, բայց դանդաղ</string>
+    <string name="settings_phone_models_runs_slowly_more">Սրանք այստեղ պատասխանում են, բայց յուրաքանչյուրի համար ավելի երկար կսպասեք։</string>
+    <string name="settings_phone_models_too_big">Շատ մեծ է այս սարքի (%1$s) համար</string>
+    <string name="settings_phone_models_too_big_more">Սրանց ավելի շատ հիշողություն է պետք, քան կա։ Դրանք այստեղ են, որպեսզի իմանաք՝ ինչ կա։</string>
+    <string name="settings_phone_models_fits">Համապատասխանում է այս սարքին (%1$s)</string>
+    <string name="settings_phone_models_runs_well">Լավ է աշխատում</string>
+
+    <string name="settings_phone_models_in_use">Օգտագործվում է</string>
+    <string name="settings_phone_models_ready">Պատրաստ է</string>
+    <string name="settings_phone_models_paused">Դադարեցված է</string>
+    <string name="settings_phone_models_checking">Ստուգվում է</string>
+    <string name="settings_phone_models_checking_file">Ֆայլը ստուգվում է</string>
+    <string name="settings_phone_models_waits_for">Սպասում է %1$s-ին</string>
+    <string name="settings_phone_models_paused_at">Դադարեցված է %1$s-ի վրա</string>
+    <string name="settings_phone_models_downloading">Ներբեռնվում է %1$s</string>
+    <string name="settings_phone_models_download">Ներբեռնել</string>
+    <string name="settings_phone_models_pause">Դադարեցնել</string>
+    <string name="settings_phone_models_resume">Շարունակել</string>
+    <string name="settings_phone_models_use">Օգտագործել</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s ԳԲ</string>
+    <string name="settings_phone_models_megabytes">%1$s ՄԲ</string>
+    <string name="settings_phone_models_progress">%1$s %2$s-ից</string>
+
+    <string name="settings_phone_models_no_space">Սրան պետք է %1$s, իսկ այս սարքում (%3$s) ազատ է %2$s։ Ազատեք տեղ և փորձեք նորից։</string>
+    <string name="settings_phone_models_needs_wifi">Ներբեռնումները սպասում են Wi-Fi-ի։ Միացրեք Wi-Fi-ը կամ թույլ տվեք բջջային տվյալները։</string>
+    <string name="settings_phone_models_offline">Հիմա ինտերնետ չկա։ Ստուգեք Wi-Fi-ը կամ բջջային տվյալները և փորձեք նորից։</string>
+    <string name="settings_phone_models_gated">Hugging Face-ը այս ֆայլը տալուց առաջ պահանջում է հաշիվ, որը ընդունել է ստեղծողի պայմանները։ Բացեք մոդելի էջը, ընդունեք դրանք և փորձեք նորից։</string>
+    <string name="settings_phone_models_gone">Հեղինակը հեռացրել է այս ֆայլը։ Ոչինչ չի պահպանվել։ Հեռացրեք այն ցուցակից։</string>
+    <string name="settings_phone_models_wrong_file">Ֆայլը չհամապատասխանեց իր մատնահետքին և ջնջվեց։ Ոչինչ չի պահպանվել։ Կրկին փորձեք։</string>
+    <string name="settings_phone_models_use_mobile">Օգտագործել բջջային տվյալները</string>
+    <string name="settings_phone_models_open_page">Բացել էջը</string>
+    <string name="settings_phone_models_remove">Հեռացնել</string>
+
+    <string name="settings_phone_models_mobile_title">Օգտագործե՞լ բջջային տվյալները։</string>
+    <string name="settings_phone_models_mobile_message">%1$s-ը %2$s է։ Հիմա ստանալը կօգտագործի ձեր բջջային տվյալները։</string>
+    <string name="settings_phone_models_wait_wifi">Սպասել Wi-Fi-ի</string>
+    <string name="settings_phone_models_delete_title">Ջնջե՞լ այս մոդելը</string>
+    <string name="settings_phone_models_delete_message">%1$s-ը վերադառնում է։ Կարող եք հետո նորից ստանալ։</string>
+    <string name="settings_phone_models_delete_message_empty">Այս մոդելը կհեռացվի ցուցակից։ Ավելի ուշ կարող եք կրկին ստանալ այն։</string>
+    <string name="settings_phone_models_keep">Պահել</string>
+
+    <string name="settings_phone_models_search">Որոնել Hugging Face-ում</string>
+    <string name="settings_phone_models_search_more">Յուրաքանչյուր ֆայլ ասում է, թե ինչպես կաշխատի այստեղ, մինչ դուք այն ստանաք։</string>
+    <string name="settings_phone_models_search_field">Մոդելի անունը կամ ստեղծողը</string>
+    <string name="settings_phone_models_search_hint">Մուտքագրեք առնվազն երկու տառ։</string>
+    <string name="settings_phone_models_searching">Որոնվում է</string>
+    <string name="settings_phone_models_search_none">«%1$s»-ին համապատասխանող մոդել չկա։</string>
+    <string name="settings_phone_models_search_none_more">Փորձեք ստեղծողի անունը կամ ավելի քիչ բառեր։</string>
+    <string name="settings_phone_models_search_offline">Որոնումը ինտերնետ է պահանջում։ Ստուգեք Wi-Fi-ը կամ բջջային տվյալները և փորձեք նորից։</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face-ը չընդունեց այս %1$s-ում պահված բանալին։ Տեղադրեք նորը ստորև։</string>
+    <string name="settings_phone_models_search_failed">Չհաջողվեց որոնել Hugging Face-ում։ Փորձեք նորից։</string>
+    <string name="settings_phone_models_search_gated">Hugging Face-ը պահանջում է հաշիվ, որը ընդունել է ստեղծողի պայմանները։ Բացեք մոդելի էջը։</string>
+    <string name="settings_phone_models_needs_account">Հաշիվ է պետք</string>
+
+    <string name="settings_phone_models_files">Ֆայլեր</string>
+    <string name="settings_phone_models_files_more">Յուրաքանչյուր ֆայլ ասում է, թե ինչպես կաշխատի այս սարքում (%1$s)։ Ներբեռնեք ձեզ պետքականը։</string>
+    <string name="settings_phone_models_files_checking">Ֆայլերը ստուգվում են</string>
+    <string name="settings_phone_models_files_none">Այս մոդելը չունի ֆայլ, որն այս %1$s-ը կարող է կարդալ։</string>
+    <string name="settings_phone_models_files_failed">Չհաջողվեց ցույց տալ այս մոդելի ֆայլերը։ Փորձեք նորից։</string>
+    <string name="settings_phone_models_add_failed">Չհաջողվեց ավելացնել այս մոդելը։ Փորձեք նորից։</string>
+    <string name="settings_phone_models_no_check_value">Կայքը այս ֆայլի համար ստուգման արժեք չտվեց, ուստի այն հնարավոր չէ ստուգել։</string>
+    <string name="settings_phone_models_no_version">Կայքը չանվանեց ֆիքսված տարբերակ։ Փորձեք նորից։</string>
+
+    <string name="settings_phone_models_own_key">Օգտագործել իմ սեփական բանալին</string>
+    <string name="settings_phone_models_key_title">Ձեր Hugging Face բանալին</string>
+    <string name="settings_phone_models_key_asked">Այս մոդելը բանալի է պահանջում</string>
+    <string name="settings_phone_models_key_field">Ձեր Hugging Face բանալին</string>
+    <string name="settings_phone_models_key_saved">Բանալին պահված է։ Տեղադրեք մեկ ուրիշը՝ այն փոխելու համար։</string>
+    <string name="settings_phone_models_key_more">Պահվում է միայն այս սարքում (%1$s) և օգտագործվում է միայն այն պահանջող մոդելների համար։</string>
+    <string name="settings_phone_models_key_check">Ստուգել բանալին</string>
+    <string name="settings_phone_models_key_gated">Hugging Face-ը այս ֆայլը տալուց առաջ պահանջում է հաշիվ, որը ընդունել է ստեղծողի պայմանները։</string>
+    <string name="settings_phone_models_key_works">Hugging Face-ն ընդունում է այս բանալին։</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face-ը չընդունեց այդ բանալին։ Ստուգեք այն էջում, ապա նորից տեղադրեք։</string>
+    <string name="settings_phone_models_key_none">Դեռ բանալի պահված չէ։ Նախ տեղադրեք ձեր բանալին։</string>
+    <string name="settings_phone_models_key_offline">Համացանց չկա, ուստի բանալին հիմա հնարավոր չէ ստուգել։ Կրկին փորձեք միանալուց հետո։</string>
+    <string name="settings_phone_models_key_failed">Չհաջողվեց ստուգել բանալին։ Կրկին փորձեք։</string>
+    <string name="settings_phone_models_key_status">Hugging Face-ը պատասխանեց %1$d։ Փորձեք ավելի ուշ։</string>
+
+    <string name="settings_phone_models_line_code">Գրում և ստուգում է կոդը։</string>
+    <string name="settings_phone_models_line_questions_code">Պատասխանում է հարցերի և օգնում կոդի հետ։</string>
+    <string name="settings_phone_models_line_short_writing">Պատասխանում է կարճ հարցերի և կարգի բերում ձեր տեքստերը։</string>
+    <string name="settings_phone_models_line_questions_notes">Պատասխանում է հարցերի և ամփոփում երկար նշումները։</string>
+    <string name="settings_phone_models_line_questions_writing">Պատասխանում է հարցերի և կարգի բերում ձեր տեքստերը։</string>
+    <string name="settings_phone_models_line_short">Պատասխանում է կարճ հարցերի։</string>
+    <string name="settings_phone_models_voices">Ձայներ</string>
+    <string name="settings_phone_models_line_voice">Պատասխանները բարձրաձայն կարդում է անգլերեն։ Խոսում է Alba MacKenna-ն, ստեղծել է Kyutai-ը։</string>
+    <string name="settings_phone_models_line_quick">Արագ պատասխանում է կարճ հարցերի։</string>
+    <string name="settings_phone_models_line_found">Պատասխանում է հարցերի։</string>
+</resources>

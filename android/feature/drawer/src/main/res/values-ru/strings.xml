@@ -15,19 +15,31 @@
     <string name="drawer_catch_up_swipe_mark_read">Отметить\nпрочитанной</string>
     <string name="drawer_catch_up_swipe_keep_unread">Оставить\nнепрочитанной</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Для вас</string>
+    <string name="drawer_for_you_leave_description">Выйти из «Для вас»</string>
+    <string name="drawer_for_you_later">Позже</string>
+    <string name="drawer_for_you_done">Готово</string>
+    <string name="drawer_for_you_sent">Отправлено</string>
+    <string name="drawer_for_you_open_action">Посмотрите, что агенты показывают и о чём спрашивают</string>
+
     <!-- Drawer container -->
-    <string name="drawer_close_description">Закрыть список сессий</string>
+    <string name="drawer_close_description">Закрыть список чатов</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Удалить «%1$s»?</string>
-    <string name="drawer_delete_session_message">Сессия будет удалена с сервера для всех клиентов.</string>
-    <string name="drawer_new_session">Новая сессия</string>
+    <string name="drawer_delete_session_message">Это удалит чат с сервера для всех клиентов.</string>
+    <string name="drawer_new_session">Новый чат</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Чат</string>
+    <string name="drawer_side_code">Код</string>
+    <string name="drawer_side_label">Чат или Code</string>
     <string name="drawer_start_voice_call_description">Начать голосовой звонок</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Архив</string>
     <string name="drawer_archived_search_placeholder">Поиск в архиве</string>
-    <string name="drawer_archived_empty">Нет сессий в архиве</string>
+    <string name="drawer_archived_empty">Нет чатов в архиве</string>
     <string name="drawer_no_results">Нет результатов</string>
 
     <!-- Session row actions -->
@@ -53,23 +65,23 @@
     <string name="drawer_section_older">Ранее</string>
     <string name="drawer_show_all">Показать все</string>
     <string name="drawer_all_projects">Все проекты</string>
-    <string name="drawer_new_session_in_project">Новая сессия в %1$s</string>
+    <string name="drawer_new_session_in_project">Новый чат в %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d сессия</item>
-        <item quantity="few">%1$d сессии</item>
-        <item quantity="many">%1$d сессий</item>
-        <item quantity="other">%1$d сессии</item>
+        <item quantity="one">%1$d чат</item>
+        <item quantity="few">%1$d чата</item>
+        <item quantity="many">%1$d чатов</item>
+        <item quantity="other">%1$d чатов</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Пролистать непрочитанные и ожидающие ответа сессии</string>
+    <string name="drawer_catch_up_open_action">Листайте непрочитанные и ожидающие чаты</string>
     <string name="drawer_mark_all_read">Отметить все прочитанными</string>
     <string name="drawer_whats_new">Что нового</string>
     <string name="drawer_whats_new_hide">Скрыть</string>
-    <string name="drawer_empty_title">Нет сессий</string>
-    <string name="drawer_empty_message">Нажмите «Новая сессия», чтобы начать.</string>
+    <string name="drawer_empty_title">Чатов пока нет</string>
+    <string name="drawer_empty_message">Начните с кнопки «Новый чат».</string>
     <string name="drawer_search_no_results_title">Нет результатов для «%1$s»</string>
     <string name="drawer_search_no_results_message">Проверьте написание или измените запрос.</string>
-    <string name="drawer_load_more_description">Загрузка других сессий</string>
-    <string name="drawer_load_more_failed">Не удалось загрузить другие сессии</string>
+    <string name="drawer_load_more_description">Загружаем ещё чаты</string>
+    <string name="drawer_load_more_failed">Не удалось загрузить ещё чаты</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Отменить выбор</string>
@@ -81,25 +93,25 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Дополнительные опции</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">Удалить %1$d сессию?</item>
-        <item quantity="few">Удалить %1$d сессии?</item>
-        <item quantity="many">Удалить %1$d сессий?</item>
-        <item quantity="other">Удалить %1$d сессии?</item>
+        <item quantity="one">Удалить %1$d чат?</item>
+        <item quantity="few">Удалить %1$d чата?</item>
+        <item quantity="many">Удалить %1$d чатов?</item>
+        <item quantity="other">Удалить %1$d чатов?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Эти сессии будут удалены с сервера для всех клиентов.</string>
+    <string name="drawer_delete_sessions_message">Это удалит их с сервера для всех клиентов.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Непрочитанные</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Открыть сессии</string>
+    <string name="drawer_button_open_sessions_description">Открыть чаты</string>
     <string name="drawer_button_hide_sidebar_description">Скрыть боковую панель</string>
     <string name="drawer_button_show_sidebar_description">Показать боковую панель</string>
-    <string name="drawer_button_attention_state">В сессии нужен ваш ответ</string>
-    <string name="drawer_button_unread_state">Непрочитанные сессии</string>
+    <string name="drawer_button_attention_state">Чат ждёт вашего ответа</string>
+    <string name="drawer_button_unread_state">Непрочитанные чаты</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Поиск сессий</string>
+    <string name="drawer_search_description">Поиск по чатам</string>
     <string name="drawer_search_cancel_description">Отменить поиск</string>
 
     <!-- Pin drop zone -->
@@ -136,6 +148,8 @@
     <string name="drawer_row_pinned_state">Закреплена</string>
     <string name="drawer_row_muted_state">Уведомления отключены</string>
     <string name="drawer_row_hidden_state">Скрыты</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Открыт чатом %1$s</string>
     <string name="drawer_row_unread_state">Непрочитанная</string>
     <string name="drawer_row_unsent_failed_state">Не удалось отправить</string>
     <string name="drawer_row_unsent_sending_state">Отправка</string>
@@ -143,28 +157,28 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Не удалось удалить «%1$s»</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">Не удалось удалить %1$d сессию</item>
-        <item quantity="few">Не удалось удалить %1$d сессии</item>
-        <item quantity="many">Не удалось удалить %1$d сессий</item>
-        <item quantity="other">Не удалось удалить %1$d сессии</item>
+        <item quantity="one">Не удалось удалить %1$d чат</item>
+        <item quantity="few">Не удалось удалить %1$d чата</item>
+        <item quantity="many">Не удалось удалить %1$d чатов</item>
+        <item quantity="other">Не удалось удалить %1$d чатов</item>
     </plurals>
     <string name="drawer_archive_error">Не удалось архивировать «%1$s»</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">Не удалось архивировать %1$d сессию</item>
-        <item quantity="few">Не удалось архивировать %1$d сессии</item>
-        <item quantity="many">Не удалось архивировать %1$d сессий</item>
-        <item quantity="other">Не удалось архивировать %1$d сессии</item>
+        <item quantity="one">Не удалось архивировать %1$d чат</item>
+        <item quantity="few">Не удалось архивировать %1$d чата</item>
+        <item quantity="many">Не удалось архивировать %1$d чатов</item>
+        <item quantity="other">Не удалось архивировать %1$d чатов</item>
     </plurals>
     <string name="drawer_unarchive_error">Не удалось извлечь «%1$s» из архива</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">Не удалось извлечь из архива %1$d сессию</item>
-        <item quantity="few">Не удалось извлечь из архива %1$d сессии</item>
-        <item quantity="many">Не удалось извлечь из архива %1$d сессий</item>
-        <item quantity="other">Не удалось извлечь из архива %1$d сессии</item>
+        <item quantity="one">Не удалось извлечь из архива %1$d чат</item>
+        <item quantity="few">Не удалось извлечь из архива %1$d чата</item>
+        <item quantity="many">Не удалось извлечь из архива %1$d чатов</item>
+        <item quantity="other">Не удалось извлечь из архива %1$d чатов</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Новая сессия</string>
+    <string name="drawer_session_activity_new_session">Новый чат</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">сейчас</string>
@@ -189,11 +203,12 @@
     <string name="drawer_date_yesterday">Вчера</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Помоги улучшить экран сессии. Покажи, что найдёшь, и объясни изменения.</string>
+    <string name="drawer_appearance_preview_user_text">Помоги улучшить экран чата. Покажи, что найдёшь, и объясни изменения.</string>
     <string name="drawer_appearance_preview_assistant_text">Я нашёл проблему с компоновкой в `SessionView.swift`. Переписка и поле ввода делят доступную высоту, поэтому открытие клавиатуры — хорошая проверка.</string>
     <string name="drawer_appearance_preview_changes_heading">Что бы я изменил</string>
     <string name="drawer_appearance_preview_change_composer">Держать поле ввода над клавиатурой.</string>
     <string name="drawer_appearance_preview_change_scroll">Сохранять позицию прокрутки при появлении текста.</string>
     <string name="drawer_appearance_preview_change_tools">Сделать **ход работы инструментов** наглядным.</string>
     <string name="drawer_notifications_change_error">Не удалось изменить настройки уведомлений. Попробуйте снова.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Вашему компьютеру нужна более новая версия OpenRho.</string>
 </resources>

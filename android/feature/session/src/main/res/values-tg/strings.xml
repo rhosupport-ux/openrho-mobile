@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Иҷро мешавад</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Тайёр</string>
+    <string name="session_state_pull_request_open">Дархости якҷоякунӣ кушода аст</string>
+    <string name="session_state_merged">Якҷоя шуд</string>
+    <string name="session_state_needs_you">Шумо лозиматон</string>
+    <string name="session_state_needs_you_sign_in">Шумо лозиматон: ворид шавед</string>
+    <string name="session_state_working">Кор мекунад</string>
+    <string name="session_state_waiting">Интизор аст</string>
+    <string name="session_state_waiting_timer">Интизори таймер аст</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Интизори таймер то %1$s аст</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Интизори маҳдудият аст</string>
+    <string name="session_state_waiting_limit_until">Интизори маҳдудият то %1$s аст</string>
+    <string name="session_state_waiting_agent">Интизори агент аст</string>
+    <string name="session_state_waiting_agent_until">Интизори агент то %1$s аст</string>
+    <string name="session_state_stopped">Боздошта шуд</string>
+    <string name="session_state_stopped_error">Боздошта шуд: хатогӣ</string>
+    <string name="session_state_stopped_credit">Боздошта шуд: маблағ нест</string>
+    <string name="session_state_stopped_limit">Боздошта шуд: маҳдудияти нақша</string>
+    <string name="session_state_stopped_by_you">Боздошта шуд: аз ҷониби шумо</string>
+    <string name="session_state_unknown">Маълум нест</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Мустақим</string>
+    <string name="session_pushed_closed">Баста</string>
+    <string name="session_pushed_draft">Пешнавис</string>
+    <string name="session_pushed_conflict">Низоъ</string>
+    <string name="session_pushed_checks_failed">Санҷишҳо номуваффақ шуданд</string>
+    <string name="session_pushed_needs_work">Кор лозим аст</string>
+    <string name="session_pushed_checks_running">Санҷишҳо идома доранд</string>
+    <string name="session_pushed_reviewed">Баррасӣ шуд</string>
+    <string name="session_pushed_pushed">Фиристода шуд</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Бевосита ба %1$s фиристода шуд</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d файл, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d файл, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">боз %1$d</item>
+        <item quantity="other">боз %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Кушодани сайт</string>
+    <string name="session_pushed_view_pull_request">Дидани дархости якҷоякунӣ</string>
+    <string name="session_pushed_open_pull_request">Кушодани дархости якҷоякунӣ</string>
+    <string name="session_pushed_sign_in">Барои дидани санҷишҳо дар ин ҷо ба GitHub дар компютери худ ворид шавед.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Зер-агентҳо, скриптҳо ва shell-ҳои фаъолро нишон диҳед</string>
     <string name="session_background_work_collapsed_description">Ҷамъшуда</string>
     <string name="session_background_work_expanded_description">Васеъшуда</string>
     <string name="session_background_work_open_subagent_label">Сессияи зер-агентро кушоед</string>
     <string name="session_background_work_show_shell_label">Натиҷаи shell-ро нишон диҳед</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Тавсия мешавад</string>
+    <string name="session_for_you_placeholder">Бо суханони худ бигӯед</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Ҳадафро нишон диҳед</string>
     <string name="session_goal_following">Пайгирии ҳадаф</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">Навбат</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Ҷои оғози сессияро интихоб кунед</string>
+    <string name="session_draft_computer_choose">Интихоби компютер</string>
     <string name="session_project_choose_folder">Папкаро интихоб кунед…</string>
     <string name="session_project_all_projects">Ҳамаи лоиҳаҳо</string>
     <string name="session_project_selected_description">Интихобшуда</string>
@@ -62,9 +113,19 @@
     <string name="session_folder_empty_title">Папкаҳо нестанд</string>
     <string name="session_folder_search_empty_title">Ягон натиҷа барои «%1$s»</string>
     <string name="session_folder_search_empty_message">Имлоро санҷед ё аз нав ҷустуҷӯ кунед.</string>
+    <string name="session_files_title">Файлҳо</string>
+    <string name="session_files_search">Ҷустуҷӯи файлҳо</string>
+    <string name="session_files_menu">Бештар</string>
+    <string name="session_files_show_hidden">Нишон додани файлҳои пинҳон</string>
+    <string name="session_files_empty">Дар ин папка чизе нест.</string>
+    <string name="session_files_no_match">Файл бо ин ном нест.</string>
+    <string name="session_files_open_failed">Папкаро кушодан муяссар нашуд</string>
+    <string name="session_files_search_failed">Ин папкаро ҷустуҷӯ кардан муяссар нашуд</string>
+    <string name="session_files_add_to_message">Илова ба паём</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Серверро таҳрир кунед…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Аввал чӣ кор кунем?</string>
     <string name="session_starter_prompt_pick_label">Инро ба паём ворид кунед</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Ном иваз нашуд</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">Шоха созед</string>
     <string name="session_toggle_on_description">Фаъол</string>
     <string name="session_toggle_off_description">Хомӯш</string>
+    <string name="session_menu_thinking">Андеша</string>
+    <string name="session_menu_thinking_open">Ҳамеша кушода</string>
+    <string name="session_menu_thinking_folded">Печонида</string>
+    <string name="session_menu_thinking_hidden">Пинҳон</string>
+    <string name="session_guard_menu_title">То чӣ андоза озод кор кунад?</string>
+    <string name="session_guard_mode_ask">Аввал аз ман пурсед</string>
+    <string name="session_guard_mode_big">Барои корҳои калон пурсед</string>
+    <string name="session_guard_mode_go">Танҳо пеш равед</string>
+    <string name="session_guard_go_sign_description">Ҳолати «Танҳо пеш равед» фаъол аст. Ҳеҷ чиз пурсида намешавад. Ламс кунед, то дар бораи корҳои калон боз пурсида шавад.</string>
+    <string name="session_guard_switch_on_computer">Онро дар компютери худ фаъол кунед</string>
+    <string name="session_read_answers_aloud">Ҷавобҳоро бо овози баланд хонед</string>
     <string name="session_export">Содирот</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +160,18 @@
     <string name="session_sheet_unknown_description">номаълум</string>
     <string name="session_sheet_context_tokens">%1$s токен</string>
     <string name="session_sheet_cost">Арзиш</string>
+    <string name="session_timers">Таймерҳо</string>
+    <string name="session_timers_every">Ҳар %1$s</string>
+    <string name="session_timers_next">Навбатӣ: %1$s</string>
+    <string name="session_timers_waits">Интизори %1$s аст</string>
+    <string name="session_timers_paused">Таваққуф шуд</string>
+    <string name="session_timers_last_failed">Иҷрои охирин номуваффақ шуд</string>
+    <string name="session_timers_options">Имконот барои %1$s</string>
+    <string name="session_timers_pause">Таваққуф</string>
+    <string name="session_timers_resume">Идома додан</string>
+    <string name="session_timers_delete">Таймерро нест кунед</string>
+    <string name="session_timers_delete_title">Ин таймер нест карда шавад?</string>
+    <string name="session_timers_failed">Таймерро тағйир додан муяссар нашуд</string>
     <string name="session_sheet_media">Медиа</string>
     <string name="session_sheet_media_value">Файлҳо ва истинодҳо</string>
     <string name="session_delete_session">Сеансро нест кунед</string>
@@ -150,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Васеъшуда</string>
     <string name="session_menu_export_collapsed_description">Ҷамъшуда</string>
     <string name="session_info">Маълумоти сессия</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Идома додан дар %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Сессия бор нашуд</string>
     <string name="session_location_share_failed_title">Ҷойгиршавӣ мубодила нашуд</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Паёмро фиристед</string>
     <string name="session_stop_description">Ист</string>
+    <string name="session_talk_title">Бо Rho гап занед</string>
+    <string name="session_talk_how">Он чиро, ки мехоҳед, бигӯед ва таваққуф кунед: Rho бо овози баланд ҷавоб медиҳад. Барои қатъ кардани он, суханашро буред ё тӯбчаро ламс кунед.</string>
+    <string name="session_talk_stays_here">Ройгон, калид лозим нест. Овози шумо дар ин дастгоҳ мемонад; танҳо калимаҳо ба ин чат мераванд.</string>
+    <string name="session_talk_leaves">Калид лозим нест. Ин дастгоҳ то ҳол наметавонад нутқро бо забони шумо мустақилона ба калимаҳо табдил диҳад, бинобар ин хидмати нутқи он ин корро дар серверҳои созанда анҷом медиҳад. Калимаҳо ба ин чат мераванд.</string>
+    <string name="session_talk_needs_key">Овозе, ки интихоб кардед, ҳанӯз калид надорад. То он вақт шумо метавонед ройгон гап занед.</string>
+    <string name="session_talk_needs_update">Овози интихобкардаатон ба OpenRho-и навтар дар компютератон ниёз дорад. То он вақт метавонед ройгон сӯҳбат кунед.</string>
+    <string name="session_talk_start">Оғози сӯҳбат</string>
     <string name="session_start_voice_call_description">Занги овозиро оғоз кунед</string>
     <string name="session_model_level_default">Пешфарз</string>
 
@@ -287,6 +380,20 @@
     <string name="session_move_failed_reason">Сессия кӯчонида нашуд</string>
     <string name="session_delivery_waiting_to_send">Мунтазири фиристодан</string>
     <string name="session_create_failed">Сессия эҷод нашуд.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Барои оғози чизе дар ин ҷо OpenRho-ро дар ин компютер навсозӣ кунед.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s-ро фаъол кардан муяссар нашуд. Паём интизор аст.</string>
+    <string name="session_chat_connectors_title">Пайвасткунакҳо</string>
+    <string name="session_chat_connectors_loading">Бор мешавад…</string>
+    <string name="session_chat_connectors_empty">Ин компютер пайвасткунакҳо пешниҳод намекунад.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Каме бештар мехонад: %1$s токен</string>
+    <string name="session_chat_connectors_not_ready">Пайваст нашудааст</string>
+    <string name="session_chat_connectors_connect_hint">Онро дар компютери худ пайваст кунед.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Он чи фаъол аст, ба ҳар ҷавоб андаке илова мекунад: тақрибан %1$s токен.</string>
+    <string name="session_chat_connectors_free">Ҳама ғайрифаъол аст. Он чиро, ки ин сӯҳбат ба он ниёз дорад, фаъол кунед. Ҳар кадоме ба ҳар ҷавоб андаке илова мекунад.</string>
     <string name="session_switch_agent_failed">Агент иваз нашуд: %1$s</string>
     <string name="session_switch_model_failed">Модел иваз нашуд: %1$s</string>
     <string name="session_pending_send_now_failed_details">Паёми интизор ҳозир фиристода нашуд: %1$s</string>
@@ -331,6 +438,11 @@
     <string name="session_context_accessibility_value">%1$d%% аз %2$s токен истифода шуд</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Боргириҳои маро бубин ва бигӯ, чиро метавон дур кард. Ҳоло чизеро тағйир надеҳ.</string>
+    <string name="session_no_models_title">Як чиз монд, дар компютери шумо</string>
+    <string name="session_no_models_note">OpenRho дар он ҷо мепурсад, ки бо чӣ андеша кунад. Яке аз онҳоро интихоб кунед ва аз ин ҷо бо он гап зада метавонед.</string>
+    <string name="session_no_models_done">Тайёр, оғоз</string>
+    <string name="session_starter_set_up">Ба ман кумак кун, ки %1$s-ро дар OpenRho танзим кунам.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Натиҷа навсозӣ нашуд</string>

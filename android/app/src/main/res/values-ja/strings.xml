@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">共有項目を追加できませんでした</string>
-    <string name="app_alert_open_session_failed_title">セッションを開けませんでした</string>
+    <string name="app_alert_open_session_failed_title">チャットを開けませんでした</string>
     <string name="app_alert_pairing_failed_title">サーバーとペアリングできませんでした</string>
     <string name="app_pairing_confirm">ペアリング</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">%1$sを編集</string>
     <string name="app_servers_remove_description">%1$sを削除</string>
     <string name="app_servers_remove_confirm_title">%1$sを削除しますか？</string>
-    <string name="app_servers_remove_confirm_message">この%1$sに保存されたアドレスとパスワードを削除します。サーバー上のセッションには影響しません。</string>
+    <string name="app_servers_remove_confirm_message">この%1$sに保存されたアドレスとパスワードを削除します。サーバー上のチャットは影響を受けません。</string>
     <string name="app_servers_remove_confirm">サーバーを削除</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">コンピュータの電源が入っていて、OpenRhoが開いていて、このスマホが同じWi-Fiにつながっているか確認してください。</string>
-    <string name="app_error_check_computer">コンピュータの電源が入っていて、OpenRhoが開いているか確認してください。</string>
+    <string name="app_error_check_same_network">コンピューターが電源が入ってOpenRhoが起動しているか、このスマホが同じWi-Fiにつながっているか確認してください。</string>
+    <string name="app_error_check_computer">コンピューターが電源が入ってOpenRhoが起動しているか確認してください。</string>
     <string name="app_error_check_address">アドレスに入力ミスがないか確認してください。.ts.netで終わる場合は、このスマホでTailscaleをオンにしてください。</string>
     <string name="app_error_check_internet">このスマホのインターネット接続を確認してください。</string>
     <string name="app_error_phase">段階: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">任意</string>
     <string name="app_connection_progress_pairing">ペアリング中</string>
     <string name="app_connection_progress_connecting">接続中</string>
-    <string name="app_connection_progress_loading_sessions">セッションを読み込み中</string>
+    <string name="app_connection_progress_loading_sessions">チャットを読み込み中</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$sとペアリングしますか？</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">ペアリング</string>
     <string name="app_error_phase_connect">接続</string>
-    <string name="app_error_phase_load_sessions">セッションを読み込む</string>
+    <string name="app_error_phase_load_sessions">チャットを読み込む</string>
     <string name="app_error_candidate_detail">候補 %1$d: %2$s</string>
     <string name="app_error_invalid_address">利用不可（無効なアドレス）</string>
     <string name="app_error_title_pair">ペアリングできませんでした</string>
-    <string name="app_error_title_load_sessions">セッションを読み込めませんでした</string>
+    <string name="app_error_title_load_sessions">チャットを読み込めませんでした</string>
     <string name="app_error_title_connect">%1$sに接続できませんでした</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$sに接続できませんでした</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">サーバー</string>
+    <string name="app_resonance_server_fallback_name">マイコンピューター</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">名前</string>
     <string name="app_error_announcement">%1$s。%2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">クリップボードは空です</string>
     <string name="app_paste_not_a_pairing_link">ペアリング用のリンクではありません</string>
-    <string name="app_server_no_longer_saved">このサーバーは、この%1$sにはもう保存されていません。セッションを開くには、もう一度接続してください。</string>
-    <string name="app_session_no_longer_available">削除されたか、サーバーが利用できない可能性があります。</string>
+    <string name="app_server_no_longer_saved">このサーバーはこの%1$sに保存されていません。再接続するとチャットを開けます。</string>
+    <string name="app_session_no_longer_available">削除されたか、サーバーが利用できないのかもしれません。</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sに接続しました</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">アカウントを削除するには、サインアウトしてもう一度サインインし、5分以内に削除してください。ご本人であることを確認するためです。</string>
     <string name="app_account_delete_apple_plan">App Storeのプランがあります。先にApp Storeで解約してから、アカウントを削除してください。</string>
     <string name="app_account_delete_failed">アカウントを削除できませんでした。もう一度試すか、support@rhobear.ai までご連絡ください。</string>
-    <string name="app_account_no_servers">アカウントにはまだサーバーがありません。あなたのサーバーでOpenRhoデスクトップを開き、同じアカウントでサインインしてください。</string>
+    <string name="app_account_no_servers">このアカウントにはまだサーバーがありません。コンピューターでOpenRhoを開き、同じアカウントでサインインしてください。</string>
     <string name="app_account_server_online">オンライン</string>
     <string name="app_account_server_offline">オフライン</string>
     <string name="app_account_no_browser">このスマホにはサインインに使えるブラウザーがありません。ブラウザーをインストールするか有効にしてから、もう一度試してください。</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">プランを維持する</string>
     <string name="app_plans_cancel_at_google">Googleでキャンセル</string>
     <string name="app_plans_delete_first">Google Play でプランがまだ更新される設定です。先にそちらで解約してから、アカウントを削除してください。</string>
-    <string name="app_pairing_invalid_code">これはOpenRhoのペアリングコードではありません。サーバー上のOpenRhoデスクトップで設定 → ペアリングを開き、QRコードをスキャンするか、リンクをコピーしてください。</string>
+    <string name="app_pairing_invalid_code">OpenRhoのペアリングコードではありません。コンピューターでOpenRhoを開き、マシン → スマホをペアリング（古いバージョンでは 設定 → ペアリング）からQRコードをスキャンするか、リンクをコピーしてください。</string>
     <string name="app_pairing_unusable_address">このペアリングコードの「%1$s」は使えませんでした。理由: %2$s。</string>
-    <string name="app_pairing_loopback">そのサーバーはlocalhostでのみ待ち受けているため、この%1$sからは接続できません。代わりに、OpenRhoデスクトップの設定 → ペアリングからペアリングしてください。この方法なら、どのネットワークからでも接続できます。</string>
+    <string name="app_pairing_loopback">このサーバーはlocalhostでのみ通信を受けるため、この%1$sから届きません。代わりに、コンピューターのOpenRhoで マシン → スマホをペアリング（古いバージョンでは 設定 → ペアリング）からペアリングしてください。どのネットワークからも使えます。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">共有先のサーバーは、この端末にはもう保存されていません。もう一度接続してから、共有し直してください。</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">前回使用</string>
-    <string name="app_server_form_hint_new">OpenRhoデスクトップの「設定 → ペアリング」からペアリングリンクを貼り付けるか、OpenRhoサーバーの起動に使っているアドレスとパスワードを使用してください。</string>
+    <string name="app_server_form_hint_new">コンピューターでOpenRhoを開き、マシン → スマホをペアリング（古いバージョンでは 設定 → ペアリング）出的ペアリングリンクを貼り付けるか、OpenRhoサーバーが使用中のアドレスとパスワードを入力してください。</string>
     <string name="app_server_form_hint_edit_paired">変更はこのサーバーに接続すると保存されます。このサーバーはペアリング済みのため、パスワードはセッショントークンです。変更せずに、新しいペアリングコードをスキャンしてください。</string>
     <string name="app_server_form_hint_edit">変更はこのサーバーに接続すると保存されます。</string>
-    <string name="app_account_unreachable">サインインに一時的に接続できません。インターネットを確認するか、サーバーに直接接続してください。</string>
+    <string name="app_account_unreachable">現在、サインイン先につながいません。インターネットを確認するか、代わりにコンピューターを接続してください。</string>
 </resources>

@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">ड्रॉ करते रहें</string>
     <string name="media_drawing_add_failed_title">ड्रॉइंग नहीं जोड़ सके</string>
     <string name="media_drawing_flatten_failed">छवि नहीं बन सकी। फिर से कोशिश करें।</string>
-    <string name="media_drawing_prompt_unavailable">इस सेशन के संदेश में अभी अटैचमेंट नहीं जोड़े जा सकते।</string>
+    <string name="media_drawing_prompt_unavailable">इस चैट का संदेश अभी अटैचमेंट नहीं ले सकता।</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">सफ़ेद</string>
@@ -105,7 +105,7 @@
     <string name="media_file_card_open_description">%1$s खोलें</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">सेशन पर वापस जाएँ</string>
+    <string name="media_browser_back_to_session_description">चैट पर वापस जाएँ</string>
     <string name="media_browser_ask_description">इस पृष्ठ के बारे में पूछें</string>
     <string name="media_browser_forward_description">आगे जाएँ</string>
     <string name="media_browser_open_in_browser_description">ब्राउज़र में खोलें</string>
@@ -113,24 +113,24 @@
     <string name="media_browser_ask_placeholder">इस पृष्ठ के बारे में पूछें</string>
     <string name="media_browser_reply_needs_input">आपका इनपुट चाहिए</string>
     <string name="media_browser_reply_working">कार्य जारी है</string>
-    <string name="media_browser_go_back_to_session_label">सेशन पर वापस जाएँ</string>
+    <string name="media_browser_go_back_to_session_label">चैट पर वापस जाएँ</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">जवाब तैयार है</string>
     <string name="media_browser_reply_back_to_read">· पढ़ने के लिए वापस जाएँ</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">सेशन</string>
+    <string name="media_link_session_fallback_title">चैट</string>
     <string name="media_link_open_in_app_browser">ऐप के ब्राउज़र में खोलें</string>
     <string name="media_link_open_in_browser">ब्राउज़र में खोलें</string>
     <string name="media_link_open_in_app">ऐप में खोलें</string>
     <string name="media_link_copy">लिंक की प्रतिलिपि करें</string>
     <string name="media_link_share">शेयर करें…</string>
-    <string name="media_link_open_session">सेशन खोलें</string>
+    <string name="media_link_open_session">चैट खोलें</string>
     <string name="media_link_copy_session_id">ID कॉपी करें</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">%1$s का ID कॉपी करें</string>
-    <string name="media_link_open_session_named_description">सेशन %1$s खोलें</string>
+    <string name="media_link_open_session_named_description">चैट %1$s खोलें</string>
     <string name="media_link_open_host_in_app_browser_description">%1$s को ऐप के ब्राउज़र में खोलें</string>
     <string name="media_link_open_host_in_browser_description">%1$s को ब्राउज़र में खोलें</string>
     <string name="media_link_open_host_in_app_description">%1$s को ऐप में खोलें</string>

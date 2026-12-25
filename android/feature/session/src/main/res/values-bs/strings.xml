@@ -152,7 +152,7 @@
     <string name="session_guard_mode_big">Pitaj za važne stvari</string>
     <string name="session_guard_mode_go">Samo radi</string>
     <string name="session_guard_go_sign_description">Opcija „Samo radi“ je uključena. Ništa se ne pita. Dodirni da se ponovo pita za važne stvari.</string>
-    <string name="session_guard_switch_on_computer">Uključi na svom serveru</string>
+    <string name="session_guard_switch_on_computer">Uključi na svom računaru</string>
     <string name="session_read_answers_aloud">Pročitaj odgovore naglas</string>
     <string name="session_export">Izvezi</string>
     <string name="session_export_markdown">Markdown</string>
@@ -350,8 +350,8 @@
     <string name="session_stop_description">Zaustavi</string>
     <string name="session_talk_title">Razgovaraj s Rho</string>
     <string name="session_talk_how">Reci šta želiš i napravi pauzu: Rho odgovara naglas. Govori preko toga ili dodirni kuglicu da ga zaustaviš.</string>
-    <string name="session_talk_stays_here">Besplatno, ključ nije potreban. Tvoj glas ostaje na ovom uređaju; samo se riječi šalju u ovu sesiju.</string>
-    <string name="session_talk_leaves">Ključ nije potreban. Ovaj uređaj još ne može sam pretvoriti govor u riječi na tvom jeziku, pa njegova govorna usluga to radi na serverima proizvođača. Riječi se šalju u ovu sesiju.</string>
+    <string name="session_talk_stays_here">Besplatno, ključ nije potreban. Tvoj glas ostaje na ovom uređaju; samo riječi idu u ovaj chat.</string>
+    <string name="session_talk_leaves">Ključ nije potreban. Ovaj uređaj još ne može sam pretvoriti govor u riječi na tvom jeziku, pa njegova govorna usluga to radi na serverima proizvođača. Riječi idu u ovaj chat.</string>
     <string name="session_talk_needs_key">Odabrani glas još nema ključ. Do tada možeš razgovarati besplatno.</string>
     <string name="session_talk_needs_update">Odabrani glas zahtijeva noviji OpenRho na tvom serveru. Do tada možeš razgovarati besplatno.</string>
     <string name="session_talk_start">Započni razgovor</string>
@@ -398,12 +398,12 @@
     <string name="session_chat_connectors_loading">Učitavanje…</string>
     <string name="session_chat_connectors_empty">Ovaj server ne nudi konektore.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Koristi malo više: %1$s</string>
+    <string name="session_chat_connectors_each">Čita malo više: %1$s tokena</string>
     <string name="session_chat_connectors_not_ready">Nije povezano</string>
     <string name="session_chat_connectors_connect_hint">Poveži ga na svom serveru.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Ukupno koristi malo više: %1$s</string>
-    <string name="session_chat_connectors_free">Ništa ne dodaje odgovoru.</string>
+    <string name="session_chat_connectors_free">Sve je isključeno. Uključite ono što ovaj razgovor treba. Svako od njih dodaje malo svakom odgovoru.</string>
     <string name="session_switch_agent_failed">Promjena agenta nije uspjela: %1$s</string>
     <string name="session_switch_model_failed">Promjena modela nije uspjela: %1$s</string>
     <string name="session_pending_send_now_failed_details">Slanje poruke na čekanju odmah nije uspjelo: %1$s</string>

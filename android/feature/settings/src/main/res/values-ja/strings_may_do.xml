@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">何ができるか</string>
-    <string name="settings_may_do_every_chat">すべてのセッション</string>
-    <string name="settings_may_do_every_chat_footer">1つのセッションはそのメニューから変更できます。すべてのセッションはサーバーで変更してください。</string>
+    <string name="settings_may_do_every_chat">すべてのチャット</string>
+    <string name="settings_may_do_every_chat_footer">1つのチャットで変更するにはそのチャットのメニューから、すべてのチャットで変更するにはパソコンで行ってください。</string>
     <string name="settings_may_do_mode_ask">まず確認する</string>
     <string name="settings_may_do_mode_big">大きな操作のみ確認</string>
     <string name="settings_may_do_mode_go">そのまま進める</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$sを取り消す</string>
     <string name="settings_may_do_take_back_footer">1つ取り消すと、また確認するようになります。</string>
-    <string name="settings_may_do_place_chat">1つのセッション内</string>
+    <string name="settings_may_do_place_chat">1つのチャット内</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">%1$s フォルダ内</string>
     <string name="settings_may_do_place_one_folder">1つのフォルダ内</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">%1$s を使用</string>
     <string name="settings_may_do_place_one_connector">1つのコネクタで</string>
-    <string name="settings_may_do_place_everywhere">このサーバー全体</string>
-    <string name="settings_may_do_place_computer">このサーバー上</string>
+    <string name="settings_may_do_place_everywhere">このパソコン全体</string>
+    <string name="settings_may_do_place_computer">このパソコン上</string>
     <string name="settings_may_do_load_failed_title">許可内容を読み込めませんでした</string>
-    <string name="settings_may_do_update_title">サーバーの OpenRho を更新</string>
+    <string name="settings_may_do_update_title">パソコンのOpenRhoを更新</string>
     <string name="settings_may_do_update_description">そのバージョンにはまだこのリストがありません。</string>
 </resources>

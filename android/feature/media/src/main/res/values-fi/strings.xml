@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Jatka piirtämistä</string>
     <string name="media_drawing_add_failed_title">Piirroksen lisääminen epäonnistui</string>
     <string name="media_drawing_flatten_failed">Kuvan luominen epäonnistui. Yritä uudelleen.</string>
-    <string name="media_drawing_prompt_unavailable">Tämän istunnon viestiin ei voi juuri nyt lisätä liitteitä.</string>
+    <string name="media_drawing_prompt_unavailable">Tämän keskustelun viestiin ei voi lisätä liitteitä juuri nyt.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Valkoinen</string>
@@ -105,7 +105,7 @@
     <string name="media_file_card_open_description">Avaa %1$s</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Takaisin istuntoon</string>
+    <string name="media_browser_back_to_session_description">Takaisin keskusteluun</string>
     <string name="media_browser_ask_description">Kysy tästä sivusta</string>
     <string name="media_browser_forward_description">Eteenpäin</string>
     <string name="media_browser_open_in_browser_description">Avaa selaimessa</string>
@@ -113,24 +113,24 @@
     <string name="media_browser_ask_placeholder">Kysy tästä sivusta</string>
     <string name="media_browser_reply_needs_input">Sinua tarvitaan</string>
     <string name="media_browser_reply_working">Työskennellään</string>
-    <string name="media_browser_go_back_to_session_label">Palaa istuntoon</string>
+    <string name="media_browser_go_back_to_session_label">Siirry takaisin keskusteluun</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Vastaus valmiina</string>
     <string name="media_browser_reply_back_to_read">· Palaa lukemaan</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Istunto</string>
+    <string name="media_link_session_fallback_title">Keskustelu</string>
     <string name="media_link_open_in_app_browser">Avaa sovelluksen selaimessa</string>
     <string name="media_link_open_in_browser">Avaa selaimessa</string>
     <string name="media_link_open_in_app">Avaa sovelluksessa</string>
     <string name="media_link_copy">Kopioi linkki</string>
     <string name="media_link_share">Jaa…</string>
-    <string name="media_link_open_session">Avaa istunto</string>
+    <string name="media_link_open_session">Avaa keskustelu</string>
     <string name="media_link_copy_session_id">Kopioi tunnus</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">Kopioi kohteen %1$s tunnus</string>
-    <string name="media_link_open_session_named_description">Avaa istunto %1$s</string>
+    <string name="media_link_open_session_named_description">Avaa keskustelu %1$s</string>
     <string name="media_link_open_host_in_app_browser_description">Avaa %1$s sovelluksen selaimessa</string>
     <string name="media_link_open_host_in_browser_description">Avaa %1$s selaimessa</string>
     <string name="media_link_open_host_in_app_description">Avaa %1$s sovelluksessa</string>

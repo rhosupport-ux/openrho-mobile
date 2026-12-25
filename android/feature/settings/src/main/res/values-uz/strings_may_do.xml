@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Nima qila oladi</string>
+    <string name="settings_may_do_every_chat">Har bir chat</string>
+    <string name="settings_may_do_every_chat_footer">Bitta chat uchun uni shu chat menyusida o’zgartiring. Barcha chatlar uchun esa kompyuteringizda o’zgartiring.</string>
+    <string name="settings_may_do_mode_ask">Avval mendan so‘rash</string>
+    <string name="settings_may_do_mode_big">Katta amallarda so‘rash</string>
+    <string name="settings_may_do_mode_go">Erkin ishlash</string>
+    <string name="settings_may_do_allowed_header">Doim ruxsat berilgan</string>
+    <string name="settings_may_do_empty">Hozircha hech narsa yo‘q. Har safar sizdan so‘raydi.</string>
+    <string name="settings_may_do_take_back">Qaytarib olish</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">%1$s ni qaytarib olish</string>
+    <string name="settings_may_do_take_back_footer">Birortasini qaytarib olsangiz, u yana sizdan so‘raydi.</string>
+    <string name="settings_may_do_place_chat">Bitta chatda</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">%1$s jildida</string>
+    <string name="settings_may_do_place_one_folder">Bitta jildda</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">%1$s da</string>
+    <string name="settings_may_do_place_one_server">Bitta serverda</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">%1$s bilan</string>
+    <string name="settings_may_do_place_one_connector">Bitta konnektor bilan</string>
+    <string name="settings_may_do_place_everywhere">Bu kompyuterda hamma joyda</string>
+    <string name="settings_may_do_place_computer">Bu kompyuterda</string>
+    <string name="settings_may_do_load_failed_title">Nima qila olishini yuklab bo‘lmadi</string>
+    <string name="settings_may_do_update_title">OpenRho’ni kompyuteringizda yangilash</string>
+    <string name="settings_may_do_update_description">Uning versiyasida bu ro‘yxat hali yo‘q.</string>
+</resources>

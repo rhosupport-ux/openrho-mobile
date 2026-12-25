@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Šta smije raditi</string>
-    <string name="settings_may_do_every_chat">Svaka sesija</string>
-    <string name="settings_may_do_every_chat_footer">Promijeni za jednu sesiju u meniju te sesije. Za sve sesije mijenjaj na svom serveru.</string>
+    <string name="settings_may_do_every_chat">Svaki razgovor</string>
+    <string name="settings_may_do_every_chat_footer">Promijeni to za jedan razgovor u meniju tog razgovora. Za svaki razgovor, promijeni na svom računaru.</string>
     <string name="settings_may_do_mode_ask">Prvo me pitaj</string>
     <string name="settings_may_do_mode_big">Pitaj za velike stvari</string>
     <string name="settings_may_do_mode_go">Samo radi</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Uzmi nazad %1$s</string>
     <string name="settings_may_do_take_back_footer">Uzmi jedno nazad i ponovo će te pitati.</string>
-    <string name="settings_may_do_place_chat">U jednoj sesiji</string>
+    <string name="settings_may_do_place_chat">U jednom razgovoru</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">U fascikli %1$s</string>
     <string name="settings_may_do_place_one_folder">U jednoj fascikli</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Sa %1$s</string>
     <string name="settings_may_do_place_one_connector">Sa jednim konektorom</string>
-    <string name="settings_may_do_place_everywhere">Svuda na ovom serveru</string>
-    <string name="settings_may_do_place_computer">Na ovom serveru</string>
+    <string name="settings_may_do_place_everywhere">Svugdje na ovom računaru</string>
+    <string name="settings_may_do_place_computer">Na ovom računaru</string>
     <string name="settings_may_do_load_failed_title">Nije moguće učitati šta smije raditi</string>
-    <string name="settings_may_do_update_title">Ažuriraj OpenRho na svom serveru</string>
+    <string name="settings_may_do_update_title">Ažuriraj OpenRho na svom računaru</string>
     <string name="settings_may_do_update_description">Ta verzija još nema ovu listu.</string>
 </resources>

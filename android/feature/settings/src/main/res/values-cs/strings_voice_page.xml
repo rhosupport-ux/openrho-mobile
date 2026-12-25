@@ -9,9 +9,9 @@
     <string name="settings_voice_page_hears_note">Zdarma. V jazyce vašeho telefonu, nic se nestahuje</string>
     <string name="settings_voice_page_hears_footer">Je to mikrofon v poli zprávy. Při živém hovoru naslouchá samo AI: %1$s.</string>
     <string name="settings_voice_page_free_title">Zdarma, na tomto %1$s</string>
-    <string name="settings_voice_page_free_note">Android vás slyší a mluví; model této relace odpovídá. Bez klíče.</string>
+    <string name="settings_voice_page_free_note">Android vás slyší i mluví; odpovídá vlastní model tohoto chatu. Bez klíče.</string>
     <string name="settings_voice_page_free_footer">Rho mluví hlasem, který si vyberete v části Hlas.</string>
-    <string name="settings_voice_page_free_value">Model vaší relace</string>
+    <string name="settings_voice_page_free_value">Model vašeho chatu</string>
     <string name="settings_voice_page_own_key_note">S vlastním klíčem %1$s</string>
     <string name="settings_voice_page_speaks_talk">Během živého hovoru</string>
     <string name="settings_voice_page_speaks_aloud">Čtení odpovědí nahlas</string>
@@ -36,11 +36,12 @@
     <string name="settings_voice_page_turns_itself_note">%1$s naslouchá samo, až dopovíte. Nic není nutné nastavit.</string>
     <string name="settings_voice_page_turns_realtime">Nastavím si to sám, přes Realtime</string>
     <string name="settings_voice_page_key_header">Klíče pro živé hovory</string>
-    <string name="settings_voice_page_key_footer">Jen model živého hlasu ho potřebuje. Klíč OpenAI nebo xAI zůstává v tomto zařízení, klíč Google jde do vašeho počítače. Pro vaše relace funguje každý poskytovatel.</string>
-    <string name="settings_voice_page_key_chats">Klíče pro vaše relace</string>
-    <string name="settings_voice_page_key_google">Je to klíč Google. Hovory Google běží přes váš počítač: klíč přidejte tam.</string>
+    <string name="settings_voice_page_key_footer">Klíč potřebuje jen živý hlasový model. Klíč OpenAI nebo xAI zůstává v tomto zařízení, klíč Google patří do vašeho počítače. Pro vaše chaty funguje jakýkoli poskytovatel.</string>
+    <string name="settings_voice_page_key_chats">Klíče pro vaše chaty</string>
+    <string name="settings_voice_page_key_google">To je klíč Google. Hovory Google běží přes váš počítač: přidejte klíč tam.</string>
+    <string name="settings_voice_page_key_chat">To je klíč pro %1$s. Hlas potřebuje klíč OpenAI.</string>
     <string name="settings_voice_page_read_answers">Číst odpovědi nahlas</string>
-    <string name="settings_voice_page_read_answers_footer">Každá hotová odpověď v relaci, kterou prohlížíte, se přečte sama. Klepnutím na reproduktor pod ní ji zastavíte.</string>
+    <string name="settings_voice_page_read_answers_footer">Každá dokončená odpověď v chatu, na který se díváte, se přečte sama. Klepnutím na reproduktor pod ní ji zastavíte.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Zdarma. Vaše slova se zapíší na tomto %1$s.</string>
@@ -48,12 +49,12 @@
     <string name="settings_voice_page_maker_on_computer">Na vašem počítači</string>
     <string name="settings_voice_page_maker_own_address">Vaše vlastní adresa</string>
     <string name="settings_voice_page_maker_add_another">Přidat další</string>
-    <string name="settings_voice_page_maker_needs_key">Potřebuje klíč na vašem počítači</string>
+    <string name="settings_voice_page_maker_needs_key">Potřebuje klíč ve vašem počítači</string>
     <string name="settings_voice_page_maker_make_key">Vytvořit klíč na %1$s</string>
     <string name="settings_voice_page_maker_asking">Ptá se %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s neodpovědělo.</string>
     <string name="settings_voice_page_maker_try_again">Zkusit znovu</string>
-    <string name="settings_voice_page_maker_needs_update">Aktualizujte OpenRho ve vašem počítači, abyste viděli, co %1$s nabízí.</string>
+    <string name="settings_voice_page_maker_needs_update">Aktualizujte OpenRho na vašem počítači a uvidíte, co %1$s nabízí.</string>
     <string name="settings_voice_page_maker_speaks_footer">Výběrem modelu a pak hlasu %1$s čte vaše odpovědi.</string>
     <string name="settings_voice_page_maker_hears_footer">Výběrem modelu %1$s zapíše vaše slova.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s neuvádí žádné modely. Napište ten, který chcete.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Zastavit %1$s</string>
     <string name="settings_voice_page_maker_playing">Přehrávání</string>
     <string name="settings_voice_page_maker_play_hint">Přehrává jednu větu z vašeho kreditu na %1$s.</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Když přestanete mluvit, %1$s zapíše vaše slova pomocí klíče na vašem serveru. Pokud neodpoví, slova z %2$s zůstanou.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Až domluvíte, %1$s vaše slova přepíše pomocí klíče ve vašem počítači. Pokud neodpoví, slova z tohoto %2$s zůstanou.</string>
     <string name="settings_voice_page_maker_who_reads">Kdo čte</string>
-    <string name="settings_voice_page_maker_reads_footer">Každá dokončená odpověď v relaci, kterou prohlížíte, se přečte sama pomocí klíče na vašem serveru. Pokud tvůrce neodpoví, váš %1$s ji přečte a řekne to.</string>
+    <string name="settings_voice_page_maker_reads_footer">Každá dokončená odpověď v otevřeném chatu se přečte sama pomocí klíče ve vašem počítači. Pokud tvůrce neodpoví, přečte ji váš %1$s a řekne to.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Klepnutím na Poslechnout pod odpovědí uslyšíte, jak ji čte vámi vybraný tvůrce.</string>
     <string name="settings_voice_page_maker_on_this_phone">Na tomto telefonu</string>
     <string name="settings_voice_page_maker_on_this_tablet">Na tomto tabletu</string>

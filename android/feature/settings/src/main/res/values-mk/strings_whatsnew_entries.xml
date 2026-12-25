@@ -94,4 +94,123 @@
     <string name="settings_whatsnew_entry_big_things_detail_4">Поставки › Што може да направа гиdraта секое постојни да. Онимите едно со еден цврстник.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Потребен е OpenRho 2.6 на вашиот сервер.</string>
     <string name="settings_whatsnew_entry_big_things_example">Барајте од агентот да избриши папка и гледајте картата.</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Отвори во OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">На rhobear.ai, „Отвори во OpenRho“ ги става зборовите во полето за пораки. Вие ги читате, ги менувате и самите ги испраќате.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Што прави секој разговор</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Секој разговор во вашата листа кажува каде е, со мал цртеж: работи, чека и до кога, ве бара, готов е или запрен и зошто.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Испратена работа</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Кога агент испраќа гранка или отвора pull request, картичка над полето за пораки го покажува тоа, со проверките и врска до GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Гласови од секој производител</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Страницата Глас ги наведува сите производители за кои вашиот компјутер има клуч, за да ви ги чита одговорите и да запишува што кажувате.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Клучот на производителот останува на вашиот компјутер: телефонот никогаш не го гледа.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Пуштете глас пред да го изберете.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ако производител не одговори, презема гласот на телефонот и тоа го кажува.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Отворете Поставки, Глас, па „Зборува“, изберете производител, изберете глас и допрете пушти.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Додавајте клучеви од телефонот</string>
+    <string name="settings_whatsnew_entry_keys_summary">Поставки › Клучеви покажува за кои производители на модели вашиот компјутер има клуч, и додава нов оттука. Клучевите се зачувуваат на вашиот компјутер, не на овој телефон.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Изберете производител, залепете го клучот и зачувајте.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Повеќе клучеви за еден производител? Изберете го оној што ќе се користи.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Од далечина, прво пуштете го овој телефон еднаш на вашиот компјутер.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Може да додаде клуч и да избере еден. Никогаш не може да прочита клуч.</string>
+    <string name="settings_whatsnew_entry_keys_example">Додајте клуч за OpenAI, па започнете разговор</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Читајте го кодот на телефон</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Менито … на разговорот има Датотеки: неговата папка, папка по папка, на вашиот телефон.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Допрете датотека за да ја читате во боја, Markdown како страница, слики и PDF како што се.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Пребарувањето по име наоѓа датотека каде било во папката на разговорот и кажува која папка ја содржи.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Задржете датотека и „Додај во порака“ ја става во пораката, како спомнување со @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">„Прикажи скриени датотеки“ во менито … ги покажува имињата што почнуваат со точка.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Отворете разговор, допрете … па Датотеки</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Вашиот кредит</string>
+    <string name="settings_whatsnew_entry_credit_summary">„Ти“ покажува колку RHOBEAR кредит ви остана додека сте најавени.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Графит, розова и јасни бои</string>
+    <string name="settings_whatsnew_entry_skins_summary">Три нови изгледи, секој со свој ден и ноќ.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Јасните бои ги одвојуваат готово, чека и запрено за луѓе што црвеното и зеленото ги гледаат исто.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Светло или темно е сега на еден допир горе десно во Поставки и Ти.</string>
+    <string name="settings_whatsnew_entry_skins_example">Поставки › Изглед › Тема</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Мои сервери</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Секој компјутер што го поврзувате има едно место и едно име, а порака за него кажува кој е.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Вашиот план на „Ти“</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">„Ти“ го покажува планот што го имате и кога се обновува. „Откажи план“ кажува што задржувате, па ја отвора страницата на Google Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Едно копче, три облици</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Копчето во полето за пораки е бран за зборување, стрелка за испраќање и квадрат за запирање, и се претвора од едното во другото.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Известувања од вашиот компјутер</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Вашиот компјутер му кажува на овој телефон кога разговор завршува, поставува прашање или бара дозвола, за секој разговор што го води.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Поставки › Известувања: изберете за што. Кога ве бара, кога завршил, кога нешто тргнало наопаку.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Вашиот Claude или Codex прашува нешто на компјутерот? Допир ја отвора неговата апликација.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Ажурирајте го OpenRho на компјутерот на верзија што ги испраќа.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">„Скриј зборови на заклучен екран“ ги држи зборовите надвор од известувањето.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Вклучете известувања, па започнете разговор на компјутерот</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Лиценци за отворен код</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Поставките сега ги покажуваат лиценците на сè од што е изграден OpenRho за Android.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Вештини и конектори, вклучени или исклучени</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Поставките сега имаат страница Вештини и страница Конектори. Погледнете што нуди вашиот компјутер и вклучете или исклучете го секое.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Секој ред кажува што прави: Подготвено, Се поврзува, Бара најава, Исклучено или Не успеа да се поврзе.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Конектор што бара најава кажува Најави се овде, или каде да го направите тоа.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Ништо не се додава или отстранува од овој телефон.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Отворете Поставки › Конектори и исклучете еден</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Покажете му слика додека зборувате</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Додајте слика во полето за пораки за време на повик и прашајте за неа. Оди со следното што ќе го кажете.</string>
+    <string name="settings_whatsnew_entry_timers_title">Тајмери во деталите на разговорот</string>
+    <string name="settings_whatsnew_entry_timers_summary">Погледнете ги тајмерите што ги поставил разговорот и кога ќе работи секој следниот пат. Паузирајте еден или избришете го.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Глас што живее на вашиот телефон</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Преземете ја Alba еднаш и таа ви ги чита одговорите на англиски, без интернет.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Ништо што го слушате не го напушта телефонот.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Изберете ја во Поставки, Глас, „Зборува“, покрај гласовите што ги има Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Отворете Поставки, Модели на овој телефон, и преземете ја Alba под Гласови</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Разговор и Код</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Листата сега има два таба: Разговор за зборување, тајмери и вашиот агент, и Код за градење.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Разговор започнува со малку алатки. Отворете + за да вклучите конектор за еден разговор, и само за него.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Код работи како порано, со сите алатки.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Компјутер што сè уште го нема табот Разговор ја задржува листата точно како што била.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Допрете Разговор над листата, па Нов разговор</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">За тебе</string>
+    <string name="settings_whatsnew_entry_for_you_summary">„Разгледај“ сега е „За тебе“: разговор ти го покажува она едно нешто вредно за гледање и ти го поставува она едно прашање што му треба.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Допрете избор или пишете со свои зборови. Вашиот одговор оди во тој разговор како обична порака.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">„Подоцна“ ја чува картичката за следниот пат. „Готово“ ја отстранува, а „Врати“ ја враќа назад.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Отворете „За тебе“ над вашите разговори и одговорете на првата картичка</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Модели на овој телефон</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Моделите можат да одговараат на самиот телефон, бесплатно и без интернет. Вашите зборови остануваат на него, освен ако не дозволите конектор да ги користи.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Изберете модел што одговара, видете колку простор зафаќа и паузирајте или продолжете го преземањето.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Продолжете го разговорот на вашиот компјутер: менито на разговорот има „Продолжи на“, со името на компјутерот.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Отворете Поставки, па Модели на овој телефон</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Во работа сега</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">„Мои сервери“ има страница за секој компјутер што сте го зачувале: како му оди и кои разговори работат на него токму сега.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Допрете разговор за да го отворите, дури и на друг компјутер: телефонот прво се префрла таму.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Отворете Ти, Мои сервери, па Во работа сега</string>
 </resources>

@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Las sesiones de tu servidor, en tu teléfono. Lee cómo trabajan y envía el siguiente paso.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Empareja un servidor con un código o su dirección, y cambia de servidor desde la lista de sesiones.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Los chats de tu servidor, en tu teléfono. Síguelos mientras trabajan y envía el siguiente paso.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Empareja un servidor con un código o su dirección, y cambia entre servidores desde la lista de chats.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Envía texto, fotos y archivos, o dicta en lugar de escribir.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Comparte desde cualquier aplicación directamente en una sesión.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Abre la lista de sesiones y continúa donde lo dejaste</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Comparte desde cualquier app directamente en un chat.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Abre la lista de chats y retoma donde lo dejaste</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">Inicia sesión con RHOBEAR</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Habla desde el cuadro de mensaje</string>
-    <string name="settings_whatsnew_entry_talk_summary">Con una clave de voz, el cuadro de mensaje vacío tiene una onda: tócala para hablar con el agente de esta sesión.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Con una clave de voz, la caja de mensaje vacía tiene una onda: tócala para hablar con el agente de este chat.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Escribe algo y se convierte en Enviar.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">El micrófono de al lado sigue escribiendo lo que dices.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">Ajustes › Voz usa tu propia clave de OpenAI, directamente en tu teléfono. Una clave de Google va en tu computadora.</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">Ver qué está haciendo</string>
-    <string name="settings_whatsnew_entry_working_line_summary">Mientras el agente trabaja, la última línea de la sesión dice qué está pasando ahora mismo.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Mientras el agente trabaja, la última línea del chat dice qué está pasando ahora.</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">Pensando y los comandos largos cuentan sus segundos.</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">Dice el archivo que lee o escribe, el sitio que abre y el comando que ejecuta.</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">Cuando no llega nada en un rato, o se pierde la conexión, lo avisa.</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">Leer respuestas en voz alta</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Un interruptor en Ajustes, Voz, o en el menú de una sesión, y todas las respuestas terminadas se leen en voz alta.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Un interruptor en Ajustes › Voz, o en el menú de un chat, y cada respuesta terminada se lee en voz alta.</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">Ver lo que piensa</string>
     <string name="settings_whatsnew_entry_thoughts_summary">Toca la línea que dice Pensando y lee los pensamientos del modelo a medida que llegan.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">Cuando responde, se pliegan en una línea que puedes abrir de nuevo, también en sesiones antiguas.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">Ajustes › Sesiones › Pensando los mantiene siempre abiertos, plegados u ocultos, en todos tus dispositivos.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Cuando responde, se pliegan en una línea que puedes abrir otra vez, también en chats viejos.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Ajustes › Chats › Pensando los deja siempre abiertos, plegados u ocultos, en todos tus dispositivos.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">Después de tres minutos pensando puedes decir Responder ahora, Pensar menos o Seguir.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">Cuando el creador de un modelo envía solo un resumen, o nada, lo avisa.</string>
     <string name="settings_whatsnew_entry_thoughts_example">Pensamiento durante 43 s</string>
@@ -72,7 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">Elige tu agente</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">El nombre junto al modelo es el agente que responde. Tócalo para elegir otro.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Ajustes › Modelos oculta los modelos que nunca usas.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Ajustes › Sesiones tiene sonidos suaves para una respuesta terminada o una pregunta. Están apagados hasta que los actives.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Ajustes › Chats tiene sonidos suaves para una respuesta terminada o una pregunta. Están desactivados hasta que los actives.</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Saltar y acelerar</string>
@@ -88,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">Pregunta antes de algo grande</string>
     <string name="settings_whatsnew_entry_big_things_summary">Antes de que un agente elimine, envíe, publique, pague o entre en otra computadora, una tarjeta dice qué, dónde y si se puede deshacer.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">Un sí vale una vez, o para toda esta sesión.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Un «Sí» cuenta una vez, o para todo este chat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Siempre muestra exactamente qué permites y dónde.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">«No» se lleva una palabra: escribe qué debería hacer en su lugar.</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">Ajustes › Qué puede hacer lista todos los sí permanentes. Retira uno con un toque.</string>
@@ -100,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">En rhobear.ai, Abrir en OpenRho pone las palabras en tu cuadro de mensaje. Tú las lees, las cambias y las envías.</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">Qué está haciendo cada sesión</string>
-    <string name="settings_whatsnew_entry_true_states_summary">Cada sesión de tu lista dice cómo va, con un dibujito: trabajando, esperando y hasta cuándo, te necesita, lista, o detenida y por qué.</string>
+    <string name="settings_whatsnew_entry_true_states_title">Qué está haciendo cada chat</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Cada chat de tu lista dice cómo va, con un dibujito: trabajando, esperando y hasta cuándo, te necesita, terminado, o detenida y por qué.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">Trabajo enviado</string>
@@ -109,29 +109,29 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Voces de todos los proveedores</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">La página Voz lista todos los proveedores para los que tu servidor tiene una clave, para leerte las respuestas y para escribir lo que dices.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">La clave de un proveedor se queda en tu servidor: tu teléfono nunca la ve.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">La página Voz lista todos los proveedores para los que tu computadora tiene una clave, para leerte las respuestas y para escribir lo que digas.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">La clave de un proveedor se queda en tu computadora: tu teléfono nunca la ve.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Reproduce una voz antes de elegirla.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Si un proveedor no responde, sigue la voz del propio teléfono y lo avisa.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Abre Ajustes, Voz y luego Habla, elige un proveedor, elige una voz y toca Reproducir.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Añade claves desde tu teléfono</string>
-    <string name="settings_whatsnew_entry_keys_summary">Ajustes › Conexiones muestra para qué proveedores de modelos tiene una clave tu servidor, y te deja añadir una desde aquí. Las claves se guardan en tu servidor, no en este teléfono.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Ajustes › Conexiones muestra qué proveedores de modelo tienen clave en tu computadora, y agrega una desde aquí. Las claves se guardan en tu computadora, no en este teléfono.</string>
     <string name="settings_whatsnew_entry_keys_detail_1">Elige un proveedor, pega su clave y guarda.</string>
     <string name="settings_whatsnew_entry_keys_detail_2">¿Varias claves para un proveedor? Elige la que quieres usar.</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">Si estás fuera, primero autoriza este teléfono una vez en tu servidor.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Desde fuera, autoriza primero una vez a este teléfono en tu computadora.</string>
     <string name="settings_whatsnew_entry_keys_detail_4">Puede añadir una clave y elegir cuál usar. Nunca puede leer una clave.</string>
-    <string name="settings_whatsnew_entry_keys_example">Añade una clave de OpenAI y luego inicia una sesión</string>
+    <string name="settings_whatsnew_entry_keys_example">Agrega una clave de OpenAI y luego empieza un chat</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Lee tu código en el teléfono</string>
-    <string name="settings_whatsnew_entry_files_page_summary">El menú … de una sesión tiene Archivos: su propia carpeta, carpeta por carpeta, en tu teléfono.</string>
+    <string name="settings_whatsnew_entry_files_page_summary">El menú … de un chat tiene Archivos: su propia carpeta, carpeta por carpeta, en tu teléfono.</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">Toca un archivo para leerlo a color: Markdown como una página, imágenes y PDFs tal cual.</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">Buscar por nombre encuentra un archivo en cualquier parte de la carpeta de la sesión y dice en qué carpeta está.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Buscar por nombre encuentra un archivo en cualquier parte de la carpeta del chat y dice en qué carpeta está.</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">Mantén pulsado un archivo y Añadir al mensaje lo pone en tu mensaje, como una mención @.</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">Mostrar archivos ocultos en el menú … muestra los nombres que empiezan por un punto.</string>
-    <string name="settings_whatsnew_entry_files_page_example">Abre una sesión, toca … y luego Archivos</string>
+    <string name="settings_whatsnew_entry_files_page_example">Abre un chat, toca … y luego Archivos</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">Tu crédito</string>
@@ -146,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">Mis servidores</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">Cada servidor al que te conectas tiene un lugar y un nombre, y un mensaje sobre uno te dice cuál es.</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Cada computadora que conectes tiene una sola dirección y un solo nombre, y un mensaje sobre una dice cuál es.</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">Tu plan en «Tú»</string>
@@ -157,13 +157,13 @@
     <string name="settings_whatsnew_entry_message_button_summary">El botón del cuadro de mensaje es una onda para iniciar la llamada de voz, una flecha para enviar y un cuadrado para detener, y pasa de uno a otro.</string>
 
     <!-- 2026-12-24-13-notifications -->
-    <string name="settings_whatsnew_entry_notifications_title">Notificaciones de tu servidor</string>
-    <string name="settings_whatsnew_entry_notifications_summary">Tu servidor le avisa a este teléfono cuando una sesión termina, hace una pregunta o necesita permiso, por cada sesión que ejecuta.</string>
+    <string name="settings_whatsnew_entry_notifications_title">Notificaciones de tu computadora</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Tu computadora avisa a este teléfono cuando un chat termina, hace una pregunta o necesita permiso, por cada chat que ejecuta.</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">Ajustes › Notificaciones: elige para qué. Cuando te necesita, cuando terminó, cuando algo salió mal.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">¿Tu propio Claude o Codex pregunta algo en el servidor? Un toque abre su aplicación.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_3">Actualiza OpenRho en tu servidor a una versión que las envíe.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">¿Tu propio Claude o Codex pregunta algo en la computadora? Un toque abre su app.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Actualiza OpenRho en tu computadora a una versión que las envíe.</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">Ocultar palabras en la pantalla de bloqueo quita el texto del aviso.</string>
-    <string name="settings_whatsnew_entry_notifications_example">Activa las notificaciones y luego ejecuta una sesión en tu servidor</string>
+    <string name="settings_whatsnew_entry_notifications_example">Activa las notificaciones y luego ejecuta un chat en tu computadora</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">Licencias de código abierto</string>
@@ -171,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">Habilidades y conectores, activados o desactivados</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Ajustes ahora tiene una página de Habilidades y otra de Conectores. Mira qué ofrece tu servidor y activa o desactiva cada uno.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Ajustes ya tiene una página de Habilidades y una de Conectores. Mira qué ofrece tu computadora y activa o desactiva cada uno.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Cada fila dice qué está haciendo: Listo, Conectando, Necesita inicio de sesión, Desactivado, o No se pudo conectar.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Un conector que necesita iniciar sesión dice aquí Iniciar sesión, o dónde hacerlo.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">No se añade ni se elimina nada de este teléfono.</string>
@@ -180,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Muéstrale una imagen mientras hablas</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Añade una imagen al cuadro de mensaje durante una llamada y pregúntale por ella. Se envía con lo siguiente que digas.</string>
-    <string name="settings_whatsnew_entry_timers_title">Temporizadores en los detalles de una sesión</string>
-    <string name="settings_whatsnew_entry_timers_summary">Mira los temporizadores que ha fijado una sesión y cuándo se ejecuta cada uno. Pausa uno o elimínalo.</string>
+    <string name="settings_whatsnew_entry_timers_title">Temporizadores en los detalles de un chat</string>
+    <string name="settings_whatsnew_entry_timers_summary">Mira los temporizadores que puso un chat y cuándo se ejecuta cada uno. Pausa uno, o elimínalo.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">Una voz que vive en tu teléfono</string>
@@ -189,10 +189,28 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Nada de lo que escuchas sale de tu teléfono.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Elegirla en Ajustes, Voz, Habla, junto a las voces que trae Android.</string>
     <string name="settings_whatsnew_entry_phone_voice_example">Abre Ajustes, Modelos en este teléfono, y descarga Alba en Voces</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">Sesión y código</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">La lista ya tiene dos pestañas: Sesión para hablar, temporizadores y tu agente, y código para crear cosas.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Sesión empieza con pocas herramientas. Abre + para activar un conector en una sesión, y solo en esa.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Chat y Código</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">La lista ya tiene dos pestañas: Chat para conversar, temporizadores y tu agente, y Código para crear cosas.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Chat empieza con pocas herramientas. Abre + para activar un conector en un solo chat, y solo en ese.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Código funciona como antes, con todas las herramientas.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Un servidor que aún no tenga la pestaña Sesión mantiene la lista igual que antes.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">Toca Sesión sobre la lista y luego Sesión sin título</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Una computadora que aún no tiene la pestaña Chat deja la lista igual que siempre.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Toca Chat arriba de la lista y luego Nuevo chat</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Para ti</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Ponerse al día ahora es Para ti: un chat te muestra lo único que vale la pena ver, y te hace la única pregunta que necesita.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Toca una opción, o escribe con tus propias palabras. Tu respuesta va a ese chat como un mensaje normal.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Más tarde conserva la tarjeta para la próxima vez que mires. Listo la quita de en medio, y Deshacer la devuelve.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Abre Para ti sobre tus chats y responde la primera tarjeta</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modelos en este teléfono</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Los modelos pueden responder en el propio teléfono, gratis y sin Internet. Tus palabras se quedan en él, salvo que dejes que un conector las use.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Elige un modelo que te sirva, mira cuánto espacio ocupa, y pausa o reanuda su descarga.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Continúa con el chat en tu ordenador: el menú del chat tiene Continuar en, con el nombre del ordenador.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Abre Ajustes y luego Modelos en este teléfono</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Trabajando ahora</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Mis servidores tiene una página para cada ordenador que hayas guardado: cómo va, y los chats que trabajan en él ahora mismo.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Toca un chat para abrirlo, aunque esté en otro ordenador: el teléfono cambia a él primero.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Abre Tú, Mis servidores y luego Trabajando ahora</string>
 </resources>

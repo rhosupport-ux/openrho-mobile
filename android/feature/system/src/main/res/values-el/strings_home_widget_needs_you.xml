@@ -4,8 +4,8 @@
     <string name="system_home_widget_needs_you_description">Απαντά σε αιτήματα δικαιωμάτων και ερωτήσεις από την αρχική σας οθόνη.</string>
     <string name="system_home_widget_needs_you_caught_up">Τα διαβάσατε όλα</string>
     <plurals name="system_home_widget_needs_you_working">
-        <item quantity="one">%1$d συνεδρία εργάζεται</item>
-        <item quantity="other">%1$d συνεδρίες εργάζονται</item>
+        <item quantity="one">%1$d συνομιλία σε εργασία</item>
+        <item quantity="other">%1$d συνομιλίες σε εργασία</item>
     </plurals>
     <string name="system_home_widget_needs_you_position">%1$d από %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Να επιτρέπεται μία φορά</string>

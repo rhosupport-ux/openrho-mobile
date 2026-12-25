@@ -13,21 +13,21 @@
     <string name="core_session_list_grouping_none_title">Aucun</string>
     <string name="core_session_list_grouping_date_title">Date</string>
     <string name="core_session_list_grouping_project_title">Projet</string>
-    <string name="core_session_list_grouping_server_title">Serveur</string>
+    <string name="core_session_list_grouping_server_title">Ordinateur</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Sélection de l’agent</string>
     <string name="core_experiment_auto_accept_permissions_title">Accepter automatiquement les permissions</string>
     <string name="core_experiment_background_call_intent_title">Raccourci d’appel en arrière-plan</string>
-    <string name="core_experiment_voice_session_delegator_title">Délégation de sessions OpenRho</string>
+    <string name="core_experiment_voice_session_delegator_title">Délégateur de discussion OpenRho</string>
     <string name="core_experiment_share_screen_with_agents_title">Partager l’écran avec les agents</string>
     <string name="core_experiment_inbox_sidebar_title">Volet de réception</string>
-    <string name="core_experiment_session_list_title">Options de la liste des sessions</string>
-    <string name="core_experiment_session_live_activity_title">Suivi de session en direct</string>
+    <string name="core_experiment_session_list_title">Options de la liste de discussions</string>
+    <string name="core_experiment_session_live_activity_title">Mises à jour en direct</string>
     <string name="core_experiment_sound_effects_title">Effets sonores</string>
     <string name="core_experiment_server_address_links_title">Ouvrir les liens selon l’URL du serveur</string>
     <string name="core_experiment_in_app_browser_title">Navigateur intégré</string>
     <string name="core_experiment_since_you_left_title">Depuis votre départ</string>
-    <string name="core_experiment_session_switcher_title">Changement de session</string>
+    <string name="core_experiment_session_switcher_title">Sélecteur de discussion</string>
     <string name="core_experiment_server_title_switch_title">Changer de serveur via le titre</string>
     <string name="core_experiment_group_composer_title">Zone de saisie</string>
     <string name="core_experiment_group_calls_title">Appels</string>

@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Se încarcă agenții…</string>
     <string name="composer_agent_server_default">Implicit pe server</string>
     <string name="composer_agent_default_title">Agent implicit</string>
-    <string name="composer_agent_default_footer">Sesiunile noi încep cu acest agent. Fiecare sesiune reține agentul ales.</string>
+    <string name="composer_agent_default_footer">Chat-urile noi pornesc cu acest agent. Fiecare chat reține agentul pe care îl alegi.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Vizor</string>
@@ -83,6 +83,7 @@
     <string name="composer_request_summary_show_command_action">Arată comanda completă</string>
     <string name="composer_request_summary_show_details_action">Arată toate detaliile</string>
     <string name="composer_request_show_scope_action">Arată pentru ce nu se va mai cere permisiunea</string>
+    <string name="composer_request_always">Mereu</string>
     <string name="composer_request_sending_description">Se trimite</string>
 
     <!-- Request review sheet -->
@@ -109,7 +110,7 @@
     <string name="composer_model_no_results_message">Verifică ortografia sau încearcă altă căutare.</string>
     <string name="composer_model_load_failed_title">Nu s-au putut încărca modelele</string>
     <string name="composer_model_empty_title">Niciun model</string>
-    <string name="composer_model_empty_message">Conectează un furnizor în OpenRho pe serverul tău, apoi încearcă din nou.</string>
+    <string name="composer_model_empty_message">Conectează un furnizor în OpenRho de pe calculatorul tău, apoi încearcă din nou.</string>
     <string name="composer_model_unfavorite">Elimină din favorite</string>
     <string name="composer_model_favorite">Adaugă la favorite</string>
     <string name="composer_model_choose_description">Alege modelul</string>
@@ -160,8 +161,9 @@
     <string name="composer_attachment_menu_files">Fișiere</string>
     <string name="composer_attachment_menu_location">Locația</string>
     <string name="composer_attachment_menu_paste">Lipește</string>
+    <string name="composer_attachment_menu_connectors">Conectori</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Sesiune nouă</string>
+    <string name="composer_autocomplete_new_session">Chat nou</string>
     <string name="composer_autocomplete_skill">Abilitate</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Comandă</string>
@@ -171,7 +173,7 @@
     <string name="composer_autocomplete_skill_description">Abilitate, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fișier, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sesiune, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Chat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Comandă, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Comandă, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -197,6 +199,95 @@
     <string name="composer_request_decline_placeholder">Spune-i ce să facă în schimb</string>
     <string name="composer_request_reason_description">Motiv</string>
     <string name="composer_request_failed">Solicitarea a eșuat</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s vrea să %2$s</string>
+    <string name="composer_guard_wipe">șteargă complet %1$s</string>
+    <string name="composer_guard_delete_folder">șteargă întregul folder %1$s</string>
+    <string name="composer_guard_delete_many">șteargă mai multe fișiere din %1$s</string>
+    <string name="composer_guard_delete_outside">șteargă %1$s, din afara folderului acestui chat</string>
+    <string name="composer_guard_delete_work">șteargă munca nesalvată în Git</string>
+    <string name="composer_guard_overwrite">modifice %1$s, din afara folderului acestui chat</string>
+    <string name="composer_guard_send_mail">trimită un e-mail în numele tău</string>
+    <string name="composer_guard_send_web">trimită ceva către %1$s</string>
+    <string name="composer_guard_send_github">posteze pe GitHub în numele tău</string>
+    <string name="composer_guard_send_connector">trimită ceva în numele tău</string>
+    <string name="composer_guard_publish_main">pună munca ta pe %1$s</string>
+    <string name="composer_guard_publish_force">suprascrie %1$s pentru toată lumea</string>
+    <string name="composer_guard_publish_branch">șteargă %1$s pentru toată lumea</string>
+    <string name="composer_guard_publish_package">publice un pachet pentru toată lumea</string>
+    <string name="composer_guard_publish_site">pună online o versiune nouă</string>
+    <string name="composer_guard_money">cheltuiască bani: %1$s</string>
+    <string name="composer_guard_secret_read">citească %1$s, unde se află chei sau parole</string>
+    <string name="composer_guard_secret_write">modifice %1$s, unde se află chei sau parole</string>
+    <string name="composer_guard_install_add">instaleze %1$s pe acest calculator</string>
+    <string name="composer_guard_install_remove">elimine %1$s de pe acest calculator</string>
+    <string name="composer_guard_install_connector">adauge conectorul %1$s</string>
+    <string name="composer_guard_system_admin">lucreze ca administrator</string>
+    <string name="composer_guard_system_startup">pornească automat ceva pe acest calculator</string>
+    <string name="composer_guard_system_firewall">modifice firewallul sau protecția antivirus</string>
+    <string name="composer_guard_system_settings">modifice o setare a acestui calculator</string>
+    <string name="composer_guard_rules">modifice ce are permisiunea să facă singur</string>
+    <string name="composer_guard_server">acceseze %1$s, un alt calculator</string>
+    <string name="composer_guard_server_admin">acceseze %1$s, un alt calculator, ca administrator</string>
+    <string name="composer_guard_hidden">ruleze ceva ce nu poate fi citit în prealabil</string>
+    <string name="composer_guard_change_file">modifice %1$s</string>
+    <string name="composer_guard_change_command">ruleze o comandă care modifică ceva</string>
+    <string name="composer_guard_change_tool">folosească %1$s</string>
+    <string name="composer_guard_connector_write">modifice ceva în %1$s</string>
+    <string name="composer_guard_connector_send">trimită ceva prin %1$s</string>
+    <string name="composer_guard_connector_delete">șteargă ceva din %1$s</string>
+    <string name="composer_guard_connector_unmarked">folosească %1$s, care nu specifică dacă modifică ceva</string>
+    <string name="composer_guard_private">%1$s va fi citit de %2$s prin %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s va fi citit de un model pe care acest calculator nu îl poate identifica.</string>
+    <string name="composer_guard_private_mail">E-mailul tău</string>
+    <string name="composer_guard_private_keys">Un fișier cu chei</string>
+    <string name="composer_guard_private_server">Conținutul unui server</string>
+    <string name="composer_guard_private_other">Ceva privat de-al tău</string>
+    <string name="composer_guard_where">Unde</string>
+    <string name="composer_guard_to">Către</string>
+    <string name="composer_guard_about">Despre</string>
+    <string name="composer_guard_says">Spune</string>
+    <string name="composer_guard_with">Cu</string>
+    <string name="composer_guard_as">Ca</string>
+    <string name="composer_guard_also">De asemenea</string>
+    <string name="composer_guard_why">De ce</string>
+    <string name="composer_guard_undo">Anulează</string>
+    <string name="composer_guard_publish_where">%1$s, pentru toți cei care îl folosesc</string>
+    <string name="composer_guard_computer_place">%1$s, pe calculator</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Doar vizualizare</string>
+    <string name="composer_guard_may_change">Poate modifica lucruri</string>
+    <string name="composer_guard_scope_chat">În acest chat</string>
+    <string name="composer_guard_scope_folder">În acest folder</string>
+    <string name="composer_guard_scope_server">Pe acest server</string>
+    <string name="composer_guard_scope_connector">Cu acest conector</string>
+    <string name="composer_guard_scope_everywhere">Peste tot pe acest calculator</string>
+    <string name="composer_guard_level_choice_description">Ce poate face acolo</string>
+    <string name="composer_guard_level_look_stopped">Aceasta este mai mult decât o vizualizare: este oprită, iar %1$s află că are voie doar să vizualizeze.</string>
+    <string name="composer_guard_level_look">Citește și listează. OpenRho oprește orice comandă pe care nu o recunoaște ca citire.</string>
+    <string name="composer_guard_level_live">Acest server este marcat Live: este folosit acum. Așadar, se întreabă de fiecare dată, niciodată Mereu.</string>
+    <string name="composer_guard_level_change">Poate modifica, reporni și șterge acolo.</string>
+    <string name="composer_guard_waits_since">Așteaptă de la %1$s</string>
+    <string name="composer_guard_allowed_from_now">Permis de acum înainte: %1$s. Poți revoca din Setări, Ce poate face.</string>
+    <string name="composer_guard_scope_selected">Selectată</string>
+    <string name="composer_guard_yes_once">Da, o dată</string>
+    <string name="composer_guard_yes_chat">Da, în acest chat</string>
+    <string name="composer_guard_always">Mereu…</string>
+    <string name="composer_guard_asked_each_time">Întreabă de fiecare dată</string>
+    <string name="composer_guard_always_allow">Permite mereu</string>
+    <string name="composer_guard_yes_add">Da, adaugă</string>
+    <string name="composer_guard_no_description">Nu. Trimite ce este în câmpul de mesaj ca instrucțiune alternativă</string>
+    <string name="composer_guard_undo_publish">Da, cu o altă modificare în plus</string>
+    <string name="composer_guard_undo_yes">Da</string>
+    <string name="composer_guard_undo_delete">Nu. Nu ajunge în Coșul de reciclare</string>
+    <string name="composer_guard_undo_sent">Nu. Ce e trimis rămâne trimis</string>
+    <string name="composer_guard_undo_no">Nu</string>
+    <string name="composer_guard_back">Înapoi</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d fișier</item>
+        <item quantity="few">%1$s. %2$d fișiere</item>
+        <item quantity="other">%1$s. %2$d de fișiere</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">Accesul la locație este dezactivat pentru OpenRho. Activează-l în Setări.</string>
     <string name="composer_location_unavailable">Nu s-a putut găsi locația ta.</string>

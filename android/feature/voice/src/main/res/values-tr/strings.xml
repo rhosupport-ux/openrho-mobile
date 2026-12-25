@@ -22,7 +22,7 @@
     <string name="voice_unmute">Sessizden çıkar</string>
     <string name="voice_stage_pause">Duraklat</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Oturumunuza bir şey söyleyin.</string>
+    <string name="voice_transcript_empty">Ajanınıza bir şey söyleyin.</string>
     <string name="voice_transcript_you">Siz</string>
     <string name="voice_transcript_user_line_description">Siz: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Dinliyor</string>
     <string name="voice_status_ending">Sonlandırılıyor…</string>
     <string name="voice_status_ended">Sona erdi</string>
-    <string name="voice_session_new_title">Yeni oturum</string>
+    <string name="voice_session_new_title">Yeni sohbet</string>
     <string name="voice_call_note_builtin_fallback">Bu aramada yerleşik görev devredici kullanılıyor</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Çevrimdışı</string>
     <string name="voice_provider_place_phone">Bu telefon</string>
     <string name="voice_provider_place_tablet">Bu tablet</string>
+    <string name="voice_provider_brand_computer_account">Bilgisayarınızdaki hesap</string>
     <string name="voice_provider_brand_openai_account">OpenAI hesabınız</string>
     <string name="voice_provider_name">%2$s üzerinde %1$s</string>
     <string name="voice_provider_subtitle">%1$s üzerinde</string>
@@ -108,10 +109,10 @@
     <string name="voice_provider_key_placeholder">%1$s API anahtarı</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Sunucunuzdaki anahtar</string>
+    <string name="voice_key_source_server_row_title">Bilgisayarınızdaki anahtar</string>
     <string name="voice_key_source_phone_footer">Aramalarda kendi OpenAI veya xAI anahtarınız kullanılır.</string>
-    <string name="voice_key_source_server_footer">Aramalarda sunucunuzdaki %1$s anahtarı kullanılır.</string>
-    <string name="voice_key_source_opencode_footer">Aramalar OpenRho Console çalışma alanınıza faturalandırılır.</string>
+    <string name="voice_key_source_server_footer">Aramalar bilgisayarınızdaki %1$s anahtarını kullanır.</string>
+    <string name="voice_key_source_opencode_footer">Aramalar, bilgisayarınızın oturum açtığı hesaptan faturalandırılır.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Bu telefonda kur</string>
@@ -119,18 +120,19 @@
     <string name="voice_fix_choose_provider">Sağlayıcı seç</string>
     <string name="voice_fix_update_opencode">OpenRho\'u güncelle</string>
     <string name="voice_diagnosis_needs_update">%1$s, sesli aramalar için daha yeni bir OpenRho sürümüne ihtiyaç duyuyor.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Sunucunuz, sesli aramalar için daha yeni bir OpenRho sürümüne ihtiyaç duyuyor.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Sesli aramalar için bilgisayarınız daha yeni bir OpenRho sürümü istiyor.</string>
     <string name="voice_diagnosis_no_key">%1$s üzerinde sesli arama anahtarı yok.</string>
-    <string name="voice_diagnosis_your_server_no_key">Sunucunuzda sesli arama anahtarı yok.</string>
+    <string name="voice_diagnosis_your_server_no_key">Bilgisayarınızda sesli aramalar için bir anahtar yok.</string>
     <string name="voice_diagnosis_unreachable">%1$s ile bağlantı kurulamadı.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Sunucunuza ulaşılamadı.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Bilgisayarınıza ulaşılamadı.</string>
     <string name="voice_diagnosis_failed">%1$s aramayı başlatamadı.</string>
-    <string name="voice_diagnosis_your_server_failed">Sunucunuz aramayı başlatamadı.</string>
+    <string name="voice_diagnosis_your_server_failed">Bilgisayarınız aramayı başlatamadı.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI bu %1$s üzerindeki anahtarı kabul etmedi.</string>
     <string name="voice_diagnosis_missing_phone_key">Bu %2$s üzerinden arama yapmak için %1$s API anahtarınızı ekleyin.</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">Oturumunuzla konuşmak için Ayarlar\'dan mikrofon erişimine izin verin.</string>
+    <string name="voice_free_cannot_hear">Bu telefon şu an konuşmayı yazıya çeviremiyor. Biraz sonra tekrar deneyin.</string>
+    <string name="voice_error_microphone_denied">Ajanınızla konuşmak için Ayarlar’da mikrofon erişimine izin verin.</string>
     <string name="voice_error_audio_format_unavailable">Ses donanımının biçimi desteklenmiyor.</string>
     <string name="voice_error_audio_engine_rejected">Arama sesi başlatılamadı. Biraz sonra tekrar deneyin.</string>
     <string name="voice_error_server_unsupported">Bu sunucu, sesli aramalar için daha yeni bir OpenRho sürümüne ihtiyaç duyuyor</string>
@@ -178,9 +180,9 @@
     <string name="voice_open_link_card_title">%1$s açılsın mı?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Oturum</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live görevleri doğrudan ekrandaki oturuma devreder. Bir OpenRho oturumu kullanmak için OpenAI ses sağlayıcısını seçin.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s görevleri doğrudan ekrandaki oturuma devreder. Bir OpenRho oturumu kullanmak için ses modelini GPT-Live olarak değiştirin.</string>
+    <string name="voice_delegator_session_fallback">Sohbet</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live doğrudan ekrandaki sohbete devreder. Bir OpenRho sohbeti kullanmak için bir OpenAI Ses Sağlayıcısı seçin.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s doğrudan ekrandaki sohbete devreder. Bir OpenRho sohbeti kullanmak için Ses Modelini GPT-Live olarak değiştirin.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d sn</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Ses</string>
     <string name="voice_replay_track_delegator">Görev devredici</string>
     <string name="voice_replay_track_tools">Araçlar</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Anahtarı kontrol edin</string>
+    <string name="voice_maker_problem_add_key">Sunucunuza anahtar ekleyin</string>
+    <string name="voice_maker_problem_no_credit">Kredi tükendi</string>
+    <string name="voice_maker_problem_busy">Meşgul. Biraz sonra tekrar deneyin</string>
+    <string name="voice_maker_problem_too_long">Bunun için çok uzun</string>
+    <string name="voice_maker_problem_unsupported">Bu modelle mümkün değil</string>
+    <string name="voice_maker_problem_maker_down">Yanıt vermiyor</string>
+    <string name="voice_maker_says_key_refused">%1$s sunucunuzdaki anahtarı kabul etmedi.</string>
+    <string name="voice_maker_says_no_key">%1$s sunucunuzda bir anahtara sahip değil.</string>
+    <string name="voice_maker_says_no_credit">%1$s için kredi kalmadı.</string>
+    <string name="voice_maker_says_busy">%1$s şu an meşgul.</string>
+    <string name="voice_maker_says_too_long">%1$s bu kadar çok metni okuyamadı.</string>
+    <string name="voice_maker_says_unsupported">%1$s bu sesle okuyamıyor.</string>
+    <string name="voice_maker_says_maker_down">%1$s yanıt vermiyor.</string>
+    <string name="voice_maker_says_no_answer">%1$s yanıt vermedi.</string>
+    <string name="voice_maker_needs_newer_openrho">Bilgisayarınız daha yeni bir OpenRho sürümü istiyor.</string>
+    <string name="voice_maker_reads_instead">%1$s Bunu sizin %2$s okuyor.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s bunu yazdı.</string>
+    <string name="voice_maker_error_broken">Ses tamamlanamadı</string>
+    <string name="voice_maker_error_needs_update">OpenRho’u bilgisayarınızda güncelleyin</string>
+    <string name="voice_maker_sample_text">Merhaba, yanıtlarınızı okumaya hazırım.</string>
+    <string name="voice_maker_price_see">Fiyat: %1$s bölümüne bakın</string>
+    <string name="voice_maker_price_free">Ücretsiz</string>
+    <string name="voice_maker_price_hour">saatte</string>
+    <string name="voice_maker_price_a_unit">%1$s başına</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s giriş, %2$s çıkış %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%2$s başına %1$s kredi</item>
+        <item quantity="other">%2$s başına %1$s kredi</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d ses</item>
+        <item quantity="other">%1$d ses</item>
+    </plurals>
 </resources>

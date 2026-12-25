@@ -2,13 +2,13 @@
 <resources>
     <string name="local_this_phone">Ovaj telefon</string>
     <string name="local_this_tablet">Ovaj tablet</string>
-    <string name="local_chat_gone">Ova sesija više ne postoji</string>
-    <string name="local_chat_delete_failed">Brisanje ove sesije nije uspjelo</string>
+    <string name="local_chat_gone">Ovaj razgovor više ne postoji</string>
+    <string name="local_chat_delete_failed">Nije uspjelo brisanje ovog razgovora</string>
     <!-- %1$s is “phone” or “tablet”. -->
-    <string name="local_chat_save_failed">Ovu sesiju nije moguće spremiti na ovaj %1$s</string>
+    <string name="local_chat_save_failed">Nije moguće spremiti ovaj razgovor na ovom %1$s</string>
     <string name="local_still_answering">Još uvijek odgovara. Prvo je zaustavite ili pričekajte.</string>
-    <string name="local_answering_elsewhere">Još uvijek odgovara u drugoj sesiji. Prvo zaustavite onu, ili pričekajte.</string>
-    <string name="local_text_only">Model na ovom %1$s čita samo tekst. Pošaljite ovo na svoj poslužitelj.</string>
+    <string name="local_answering_elsewhere">Još odgovara u drugom razgovoru. Prvo ga zaustavi ili pričekaj.</string>
+    <string name="local_text_only">Model na ovom %1$s čita samo tekst. Pošalji ovo na svoje računalo.</string>
     <string name="local_no_words">Model je stao prije nego što je odgovorio. Recite to drugim riječima ili odaberite veći model.</string>
     <string name="local_model_stopped">Model na ovom %1$s se zaustavio. Pošaljite porinu ponovno ili odaberite manji model.</string>
     <string name="local_left_the_app">Odgovor je stao kad ste napustili aplikaciju. Model na ovom %1$s može odgovarati samo dok je aplikacija otvorena.</string>
@@ -16,12 +16,12 @@
     <string name="local_tool_stopped">Zaustavljeno</string>
     <!-- %1$s is a computer’s name. -->
     <string name="local_computer_silent">%1$s nije odgovorio.</string>
-    <string name="local_hand_over_too_old">%1$s još ne može preuzeti sesiju. Ažurirajte OpenRho tamo.</string>
+    <string name="local_hand_over_too_old">%1$s još ne može preuzeti razgovor. Ažurirajte OpenRho tamo.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
-    <string name="local_hand_over_failed">Ovu sesiju nije moguće predati na %1$s. %2$s</string>
+    <string name="local_hand_over_failed">Nije moguće predati ovaj razgovor %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_no_model">Na ovom %1$s nema modela. Uzmite jedan u Postavkama, pod Modeli.</string>
-    <string name="local_model_gone">Model ove sesije više nije na ovom %1$s. Odaberite drugi.</string>
+    <string name="local_model_gone">Model ovog razgovora više nije na ovom %1$s. Odaberite drugi.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Prijava je zatvorena, pa se ništa nije promijenilo. Dodirnite ponovno kad ste spremni.</string>

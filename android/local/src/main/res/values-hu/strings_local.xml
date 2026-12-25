@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Ez a telefon</string>
+    <string name="local_this_tablet">Ez a táblagép</string>
+    <string name="local_chat_gone">Ez a csevegés már nem létezik</string>
+    <string name="local_chat_delete_failed">Nem sikerült törölni ezt a csevegést</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Nem sikerült elmenteni ezt a csevegést ezen: %1$s</string>
+    <string name="local_still_answering">Még válaszol. Előbb állítsa le, vagy várjon.</string>
+    <string name="local_answering_elsewhere">Még válaszol egy másik csevegésben. Előbb állítsa le azt, vagy várjon.</string>
+    <string name="local_text_only">A(z) %1$s készüléken futó modell csak szöveget olvas. Küldje el a számítógépére.</string>
+    <string name="local_no_words">A modell leállt, mielőtt válaszolt volna. Fogalmazza meg másként, vagy válasszon nagyobb modellt.</string>
+    <string name="local_model_stopped">A(z) %1$s készüléken futó modell leállt. Küldje el újra az üzenetet, vagy válasszon kisebb modellt.</string>
+    <string name="local_left_the_app">A válaszadás leállt, amikor kilépett az alkalmazásból. A(z) %1$s készüléken futó modell csak akkor tud válaszolni, ha az alkalmazás nyitva van.</string>
+    <string name="local_question_answered">Erre a kérdésre már válaszoltak</string>
+    <string name="local_tool_stopped">Leállítva</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s nem válaszolt.</string>
+    <string name="local_hand_over_too_old">%1$s még nem tudja átvenni a csevegést. Frissítse ott az OpenRho-t.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Nem sikerült átadni ezt a csevegést: %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Ezen a(z) %1$s nincs modell. Szerezzen egyet a Beállítások, Modellek részben.</string>
+    <string name="local_model_gone">A csevegés modellje már nincs ezen: %1$s. Válasszon másikat.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">A bejelentkezés bezárult, így semmi sem változott. Koppintson újra, ha készen áll.</string>
+    <string name="local_connector_sign_in_failed">A bejelentkezés nem sikerült. Ha a csatlakozó készítőjétől kapott kulcsot, illessze be, és próbálja újra.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Semmi sem válaszolt ezen a címen. Ellenőrizze a címet, és hogy ez a(z) %1$s csatlakozik-e az internethez.</string>
+    <string name="local_connector_not_a_connector">Ez a cím válaszol, de nem csatlakozóként. Kérdezze meg azt, aki megadta.</string>
+    <string name="local_connector_already_here">Ez a csatlakozó már itt van.</string>
+    <string name="local_connector_no_tools">Ennek a csatlakozónak még nincsenek eszközei.</string>
+    <string name="local_connector_bad_address">Ez nem cím. Valami ilyennek kell lennie: https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d eszköz van bekapcsolva, és a telefonon futó modell ennél többet nem tud megkülönböztetni. Előbb kapcsoljon ki egyet.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Ez a(z) %1$s nem tudta ezt elmenteni. Ellenőrizze, hogy maradt-e szabad hely.</string>
+</resources>

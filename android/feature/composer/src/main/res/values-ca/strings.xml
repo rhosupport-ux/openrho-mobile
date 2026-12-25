@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">S\'estan carregant els agents…</string>
     <string name="composer_agent_server_default">Per defecte del servidor</string>
     <string name="composer_agent_default_title">Agent per defecte</string>
-    <string name="composer_agent_default_footer">Les sessions noves comencen amb aquest agent. Cada sessió recorda el que tries.</string>
+    <string name="composer_agent_default_footer">Els xats nous comencen amb aquest agent. Cada xat recorda el que tries.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Visor</string>
@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Comprova l\'ortografia o prova una altra cerca.</string>
     <string name="composer_model_load_failed_title">No s\'han pogut carregar els models</string>
     <string name="composer_model_empty_title">No hi ha models</string>
-    <string name="composer_model_empty_message">Connecta un proveïdor a OpenRho al teu servidor i torna-ho a provar.</string>
+    <string name="composer_model_empty_message">Connecta un proveïdor a OpenRho al teu ordinador i torna-ho a provar.</string>
     <string name="composer_model_unfavorite">Desmarca com a preferit</string>
     <string name="composer_model_favorite">Marca com a preferit</string>
     <string name="composer_model_choose_description">Tria el model</string>
@@ -163,7 +163,7 @@
     <string name="composer_attachment_menu_paste">Enganxa</string>
     <string name="composer_attachment_menu_connectors">Connectors</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nova sessió</string>
+    <string name="composer_autocomplete_new_session">Xat nou</string>
     <string name="composer_autocomplete_skill">Habilitat</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Ordre</string>
@@ -173,7 +173,7 @@
     <string name="composer_autocomplete_skill_description">Habilitat, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fitxer, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sessió, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Xat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Ordre, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Ordre, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -204,9 +204,9 @@
     <string name="composer_guard_wipe">esborrar %1$s</string>
     <string name="composer_guard_delete_folder">suprimir tota la carpeta %1$s</string>
     <string name="composer_guard_delete_many">suprimir molts fitxers a %1$s</string>
-    <string name="composer_guard_delete_outside">suprimir %1$s, fora de la carpeta d\'aquesta sessió</string>
+    <string name="composer_guard_delete_outside">suprimir %1$s, fora de la carpeta d\'aquest xat</string>
     <string name="composer_guard_delete_work">descartar la feina no desada a Git</string>
-    <string name="composer_guard_overwrite">modificar %1$s, fora de la carpeta d\'aquesta sessió</string>
+    <string name="composer_guard_overwrite">modificar %1$s, fora de la carpeta d\'aquest xat</string>
     <string name="composer_guard_send_mail">enviar un correu en nom teu</string>
     <string name="composer_guard_send_web">enviar alguna cosa a %1$s</string>
     <string name="composer_guard_send_github">publicar a GitHub en nom teu</string>
@@ -219,16 +219,16 @@
     <string name="composer_guard_money">gastar diners: %1$s</string>
     <string name="composer_guard_secret_read">llegir %1$s, on hi ha claus o contrasenyes</string>
     <string name="composer_guard_secret_write">modificar %1$s, on hi ha claus o contrasenyes</string>
-    <string name="composer_guard_install_add">instal·lar %1$s en aquest servidor</string>
-    <string name="composer_guard_install_remove">eliminar %1$s d\'aquest servidor</string>
+    <string name="composer_guard_install_add">instal·lar %1$s en aquest ordinador</string>
+    <string name="composer_guard_install_remove">eliminar %1$s d\'aquest ordinador</string>
     <string name="composer_guard_install_connector">afegir el connector %1$s</string>
     <string name="composer_guard_system_admin">actuar com a administrador</string>
-    <string name="composer_guard_system_startup">iniciar alguna cosa pel seu compte en aquest servidor</string>
+    <string name="composer_guard_system_startup">iniciar alguna cosa per si sola en aquest ordinador</string>
     <string name="composer_guard_system_firewall">modificar el tallafoc o la protecció antivirus</string>
-    <string name="composer_guard_system_settings">modificar la configuració d\'aquest servidor</string>
+    <string name="composer_guard_system_settings">canviar un paràmetre d\'aquest ordinador</string>
     <string name="composer_guard_rules">modificar el que pot fer pel seu compte</string>
-    <string name="composer_guard_server">accedir a %1$s, un altre servidor</string>
-    <string name="composer_guard_server_admin">accedir a %1$s, un altre servidor, com a administrador</string>
+    <string name="composer_guard_server">accedir a %1$s, un altre ordinador</string>
+    <string name="composer_guard_server_admin">accedir a %1$s, un altre ordinador, com a administrador</string>
     <string name="composer_guard_hidden">executar alguna cosa que ningú no pot llegir abans</string>
     <string name="composer_guard_change_file">modificar %1$s</string>
     <string name="composer_guard_change_command">executar una ordre que modifica coses</string>
@@ -237,6 +237,12 @@
     <string name="composer_guard_connector_send">enviar alguna cosa amb %1$s</string>
     <string name="composer_guard_connector_delete">suprimir alguna cosa a %1$s</string>
     <string name="composer_guard_connector_unmarked">fer servir %1$s, que no indica si modifica alguna cosa</string>
+    <string name="composer_guard_private">%1$s serà llegit per %2$s mitjançant %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s serà llegit per un model que aquest ordinador no pot identificar.</string>
+    <string name="composer_guard_private_mail">El teu correu</string>
+    <string name="composer_guard_private_keys">Un fitxer de claus</string>
+    <string name="composer_guard_private_server">El contingut d\'un servidor</string>
+    <string name="composer_guard_private_other">Alguna cosa privada teva</string>
     <string name="composer_guard_where">On</string>
     <string name="composer_guard_to">A</string>
     <string name="composer_guard_about">Sobre</string>
@@ -247,15 +253,15 @@
     <string name="composer_guard_why">Per què</string>
     <string name="composer_guard_undo">Desfer</string>
     <string name="composer_guard_publish_where">%1$s, per a tothom qui ho fa servir</string>
-    <string name="composer_guard_computer_place">%1$s, al servidor</string>
+    <string name="composer_guard_computer_place">%1$s, a l\'ordinador</string>
     <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
     <string name="composer_guard_look_only">Només consultar</string>
     <string name="composer_guard_may_change">Pot fer canvis</string>
-    <string name="composer_guard_scope_chat">En aquesta sessió</string>
+    <string name="composer_guard_scope_chat">En aquest xat</string>
     <string name="composer_guard_scope_folder">En aquesta carpeta</string>
     <string name="composer_guard_scope_server">En aquest servidor</string>
     <string name="composer_guard_scope_connector">Amb aquest connector</string>
-    <string name="composer_guard_scope_everywhere">A tot arreu d\'aquest servidor</string>
+    <string name="composer_guard_scope_everywhere">A tot arreu d\'aquest ordinador</string>
     <string name="composer_guard_level_choice_description">Què hi pot fer</string>
     <string name="composer_guard_level_look_stopped">Això és més que una consulta: s\'ha aturat, i s\'avisa %1$s que només pot consultar.</string>
     <string name="composer_guard_level_look">Llegeix i llista. OpenRho atura qualsevol ordre que no reconegui com a lectura.</string>
@@ -265,7 +271,7 @@
     <string name="composer_guard_allowed_from_now">Permès a partir d\'ara: %1$s. Revoca-ho a Configuració, Què pot fer.</string>
     <string name="composer_guard_scope_selected">Seleccionada</string>
     <string name="composer_guard_yes_once">Sí, una vegada</string>
-    <string name="composer_guard_yes_chat">Sí, en aquesta sessió</string>
+    <string name="composer_guard_yes_chat">Sí, en aquest xat</string>
     <string name="composer_guard_always">Sempre…</string>
     <string name="composer_guard_asked_each_time">Es pregunta cada vegada</string>
     <string name="composer_guard_always_allow">Permetre sempre</string>

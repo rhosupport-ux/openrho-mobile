@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Eitt ókeypis</string>
     <string name="settings_start_brain_here_note">Koyrir á telduni hjá tær, kostar einki. Vit vísa tær hvussu</string>
     <string name="settings_start_keep_title">Seturnar og fílurnar tínar verða verandi hjá tær.</string>
+    <string name="settings_start_keep_note">Tað, sum tú sendir, fer til fyrimyndina, sum tú velur, og til sambindingar, sum tú tendrar.</string>
     <string name="settings_start_keep_action">Send eitt boð og síggj, hvar tað fer</string>
     <string name="settings_start_hands_title">Givið tí hendur.</string>
     <string name="settings_start_hands_intro">Set haka við tað, tað má brúka. Tú kanst broyta tað seinni.</string>
@@ -108,7 +109,7 @@
     <string name="settings_start_you_sign_in">Rita inn</string>
     <string name="settings_start_you_sign_out">Rita út</string>
     <string name="settings_start_you_signed_out">Ritað út</string>
-    <string name="settings_start_you_signed_out_note">Setur tínar liggja á tínum ambætara.</string>
+    <string name="settings_start_you_signed_out_note">Tíni kjak verða verandi á tínari teldu.</string>
     <string name="settings_start_you_about">Um tær</string>
     <string name="settings_start_you_about_note">Hvat tú gerir, hvussu tú vilt síggja tað, hvat skal tengjast</string>
     <string name="settings_start_you_credit">RHOBEAR kredittur: %1$s eftir</string>

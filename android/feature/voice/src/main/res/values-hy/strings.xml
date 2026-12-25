@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Անցանց</string>
     <string name="voice_provider_place_phone">Այս հեռախոսը</string>
     <string name="voice_provider_place_tablet">Այս պլանշետը</string>
+    <string name="voice_provider_brand_computer_account">Ձեր համակարգչի հաշիվը</string>
     <string name="voice_provider_brand_openai_account">Ձեր OpenAI հաշիվը</string>
     <string name="voice_provider_name">%1$s՝ %2$s-ում</string>
     <string name="voice_provider_subtitle">%1$s-ում</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Ավելացրեք %1$s-ի ձեր API բանալին՝ այս %2$sից զանգելու համար։</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Այս հեռախոսը հիմա չի կարող խոսքը բառերի վերածել։ Փորձեք նորից մի քանի պահից։</string>
     <string name="voice_error_microphone_denied">Կարգավորումներում թույլատրեք խոսափողի հասանելիությունը՝ ձեր նիստի հետ խոսելու համար։</string>
     <string name="voice_error_audio_format_unavailable">Ձայնային սարքավորման ձևաչափը չի աջակցվում։</string>
     <string name="voice_error_audio_engine_rejected">Չհաջողվեց միացնել զանգի ձայնը։ Քիչ անց կրկին փորձեք։</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Ձայն</string>
     <string name="voice_replay_track_delegator">Պատվիրակող</string>
     <string name="voice_replay_track_tools">Գործիքներ</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Ստուգել բանալին</string>
+    <string name="voice_maker_problem_add_key">Ավելացնել բանալի ձեր համակարգչում</string>
+    <string name="voice_maker_problem_no_credit">Միջոցները սպառվել են</string>
+    <string name="voice_maker_problem_busy">Զբաղված է։ Փորձեք նորից մի քանի պահից</string>
+    <string name="voice_maker_problem_too_long">Շատ երկար է դրա համար</string>
+    <string name="voice_maker_problem_unsupported">Հնարավոր չէ այս մոդելով</string>
+    <string name="voice_maker_problem_maker_down">Չի պատասխանում</string>
+    <string name="voice_maker_says_key_refused">%1$s-ը չընդունեց ձեր համակարգչի բանալին։</string>
+    <string name="voice_maker_says_no_key">%1$s-ը ձեր համակարգչում բանալի չունի։</string>
+    <string name="voice_maker_says_no_credit">%1$s-ում այլևս միջոցներ չկան։</string>
+    <string name="voice_maker_says_busy">%1$s-ը հիմա զբաղված է։</string>
+    <string name="voice_maker_says_too_long">%1$s-ը չկարողացավ կարդալ այդքան տեքստ։</string>
+    <string name="voice_maker_says_unsupported">%1$s-ը չի կարող կարդալ այդ ձայնով։</string>
+    <string name="voice_maker_says_maker_down">%1$s-ը չի պատասխանում։</string>
+    <string name="voice_maker_says_no_answer">%1$s-ը չպատասխանեց։</string>
+    <string name="voice_maker_needs_newer_openrho">Ձեր համակարգչին ավելի նոր OpenRho է պետք։</string>
+    <string name="voice_maker_reads_instead">%1$s Սա կարդում է ձեր %2$s-ը։</string>
+    <string name="voice_maker_writes_instead">%1$s Ձեր %2$s-ը սա գրեց։</string>
+    <string name="voice_maker_error_broken">Չհաջողվեց ավարտել ձայնը</string>
+    <string name="voice_maker_error_needs_update">Թարմացրեք OpenRho-ն ձեր համակարգչում</string>
+    <string name="voice_maker_sample_text">Բարև, պատրաստ եմ կարդալ ձեր պատասխանները։</string>
+    <string name="voice_maker_price_see">Գինը՝ տես %1$s</string>
+    <string name="voice_maker_price_free">Անվճար</string>
+    <string name="voice_maker_price_hour">ժամում</string>
+    <string name="voice_maker_price_a_unit">%1$s-ի համար</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s մուտք, %2$s ելք %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s կրեդիտ %2$s-ի համար</item>
+        <item quantity="other">%1$s կրեդիտ %2$s-ի համար</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d ձայն</item>
+        <item quantity="other">%1$d ձայն</item>
+    </plurals>
 </resources>

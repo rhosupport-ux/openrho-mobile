@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Preberanie modelov</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Pozastavené na %1$d%%</string>
+    <string name="phone_download_checking">Kontrolujem súbor…</string>
+    <string name="phone_download_ready">Pripravené</string>
+    <string name="phone_download_failed">Nepodarilo sa stiahnuť</string>
+    <string name="phone_download_waiting">Čaká</string>
+    <string name="phone_download_pause">Pozastaviť</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Ինչ կարող է անել</string>
+    <string name="settings_may_do_every_chat">Բոլոր չաթերը</string>
+    <string name="settings_may_do_every_chat_footer">Առանձին չաթի համար փոխեք այն այդ չաթի ընտրացանկում։ Բոլոր չաթերի համար փոխեք ձեր համակարգչում։</string>
+    <string name="settings_may_do_mode_ask">Նախ հարցնել ինձ</string>
+    <string name="settings_may_do_mode_big">Հարցնել կարևոր դեպքերում</string>
+    <string name="settings_may_do_mode_go">Պարզապես գործել</string>
+    <string name="settings_may_do_allowed_header">Միշտ թույլատրված է</string>
+    <string name="settings_may_do_empty">Դեռ ոչինչ չկա։ Այն ամեն անգամ հարցնում է ձեզ։</string>
+    <string name="settings_may_do_take_back">Հետ կանչել</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Հետ կանչել %1$s-ը</string>
+    <string name="settings_may_do_take_back_footer">Հետ կանչեք որևէ մեկը, և այն նորից կհարցնի ձեզ։</string>
+    <string name="settings_may_do_place_chat">Մեկ չաթում</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">%1$s թղթապանակում</string>
+    <string name="settings_may_do_place_one_folder">Մեկ թղթապանակում</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">%1$s-ում</string>
+    <string name="settings_may_do_place_one_server">Մեկ սերվերում</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">%1$s-ով</string>
+    <string name="settings_may_do_place_one_connector">Մեկ միացուցիչով</string>
+    <string name="settings_may_do_place_everywhere">Այս համակարգչում ամենուր</string>
+    <string name="settings_may_do_place_computer">Այս համակարգչում</string>
+    <string name="settings_may_do_load_failed_title">Չհաջողվեց բեռնել թույլտվությունները</string>
+    <string name="settings_may_do_update_title">Թարմացրեք OpenRho-ն ձեր համակարգչում</string>
+    <string name="settings_may_do_update_description">Դրա տարբերակում այս ցուցակը դեռ չկա։</string>
+</resources>

@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">མཐུད་ལམ་མེད།</string>
     <string name="voice_provider_place_phone">འགྲུལ་འཕྲིན་འདི།</string>
     <string name="voice_provider_place_tablet">ཊེབ་ལེཊ་འདི།</string>
+    <string name="voice_provider_brand_computer_account">ཁྱོད་ཀྱི་གློག་ཀླད་ཀྱི་རྩིས་ཐོ།</string>
     <string name="voice_provider_brand_openai_account">ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ།</string>
     <string name="voice_provider_name">%2$s གུའི་ %1$s</string>
     <string name="voice_provider_subtitle">%1$s གུ།</string>
@@ -128,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">%2$s འདི་ལས་བོད་བརྡ་གཏང་ནིའི་དོན་ལུ་ ཁྱོད་ཀྱི་ %1$s APIལྡེ་མིག་ཁ་སྐོང་འབད།</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">ཁ་པར་འདིས་ ད་ལྟོ་ གཏམ་འདི་ ཚིག་ལུ་བསྒྱུར་མི་ཚུགས། སྐར་ཆ་ཉུང་ཙམ་གི་ཤུལ་ལས་ ལོག་ཚོད་ལྟ་འབད།</string>
     <string name="voice_error_microphone_denied">ཁྱོད་ཀྱི་ལཱ་ཡུན་དང་ཁ་སླབ་ནི་ལུ་ སྒྲིག་སྟངས་ནང་མའི་ཀྲོ་ཕོན་ལག་ལེན་གྱི་གནང་བ་བྱིན།</string>
     <string name="voice_error_audio_format_unavailable">སྒྲའི་སྲ་ཆས་ཀྱི་རྣམ་གཞག་ལུ་རྒྱབ་སྐྱོར་མེད།</string>
     <string name="voice_error_audio_engine_rejected">བོད་བརྡའི་སྒྲ་འགོ་བཙུགས་མ་ཚུགས། དུམ་གྲ་ཅིག་ལས་ལོག་ཚོད་ལྟ་འབད།</string>
@@ -190,4 +192,39 @@
     <string name="voice_replay_track_voice">སྐད།</string>
     <string name="voice_replay_track_delegator">ལཱ་འགན་སྤྲོད་མི།</string>
     <string name="voice_replay_track_tools">ལག་ཆ་ཚུ།</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">ལྡེ་མིག་ཞིབ་དཔྱད་འབད།</string>
+    <string name="voice_maker_problem_add_key">ཁྱོད་ཀྱི་གློག་རིག་ནང་ལྡེ་མིག་ཁ་སྐོང་འབད།</string>
+    <string name="voice_maker_problem_no_credit">ཀྲེ་ཌིཊ་རྫོགས་སོང་ནུག།</string>
+    <string name="voice_maker_problem_busy">ལས་འགན་མང་། སྐར་ཆ་ཉུང་ཙམ་གི་ཤུལ་ལས་ ལོག་ཚོད་ལྟ་འབད།</string>
+    <string name="voice_maker_problem_too_long">དེ་ལུ་ རིང་དྲགས་པ།</string>
+    <string name="voice_maker_problem_unsupported">དཔེ་ཚད་འདི་དང་བཅས་ ལཱ་འབད་མི་ཚུགས།</string>
+    <string name="voice_maker_problem_maker_down">ལན་མི་འདེབས།</string>
+    <string name="voice_maker_says_key_refused">%1$s གིས་ཁྱོད་ཀྱི་གློག་རིག་ནང་གི་ལྡེ་མིག་དང་ལེན་མ་འབད།</string>
+    <string name="voice_maker_says_no_key">%1$s ལུ་ཁྱོད་ཀྱི་གློག་རིག་ནང་ལྡེ་མིག་མིན་འདུག།</string>
+    <string name="voice_maker_says_no_credit">%1$s ལུ་ཀྲེ་ཌིཊ་ལྷག་ལུས་མིན་འདུག།</string>
+    <string name="voice_maker_says_busy">%1$s ད་ལྟོ་ལཱ་མང་ཡོད།</string>
+    <string name="voice_maker_says_too_long">%1$s གིས་ཡིག་གུ་དེ་ཅིག་ལྷག་མ་ཚུགས།</string>
+    <string name="voice_maker_says_unsupported">%1$s གིས་སྐད་དེ་གིས་ལྷག་མི་ཚུགས།</string>
+    <string name="voice_maker_says_maker_down">%1$s གིས་ ལན་མི་འདེབས།</string>
+    <string name="voice_maker_says_no_answer">%1$s གིས་ ལན་མ་བཏབ།</string>
+    <string name="voice_maker_needs_newer_openrho">ཁྱོད་ཀྱི་གློག་ཀླད་ལུ་ OpenRho གསརཔ་དགོ།</string>
+    <string name="voice_maker_reads_instead">%1$s ཁྱོད་ཀྱི་ %2$s གིས་འདི་ལྷགཔ་ཨིན།</string>
+    <string name="voice_maker_writes_instead">%1$s ཁྱོད་ཀྱི་ %2$s གིས་ འདི་བྲིས་ཡོདཔ།</string>
+    <string name="voice_maker_error_broken">སྒྲ་མཇུག་མ་བསྡུ།</string>
+    <string name="voice_maker_error_needs_update">ཁྱོད་ཀྱི་གློག་ཀླད་གུ་ OpenRho དུས་མཐུན་བཟོ།</string>
+    <string name="voice_maker_sample_text">བཀྲ་ཤིས་བདེ་ལེགས། ང་ ཁྱོད་ཀྱི་ལན་ཚུ་ཀློག་ནི་ལུ་ གྲ་སྒྲིག་ཡོད།</string>
+    <string name="voice_maker_price_see">རིན་གོང་། %1$s ལྟ།</string>
+    <string name="voice_maker_price_free">རིན་མེད།</string>
+    <string name="voice_maker_price_hour">ཆུ་ཚོད་རེ།</string>
+    <string name="voice_maker_price_a_unit">%1$s རེ།</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ནང་། %2$s ཕྱིར། %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%2$s རེ་ལུ་ཀྲེ་ཌིཊ་ %1$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">སྐད་ %1$d</item>
+    </plurals>
 </resources>

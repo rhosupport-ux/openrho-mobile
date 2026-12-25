@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Được phép làm gì</string>
+    <string name="settings_may_do_every_chat">Mọi phiên</string>
+    <string name="settings_may_do_every_chat_footer">Đổi cho một phiên trong menu của phiên đó. Muốn áp dụng cho mọi phiên, hãy đổi trên máy tính của bạn.</string>
+    <string name="settings_may_do_mode_ask">Hỏi tôi trước</string>
+    <string name="settings_may_do_mode_big">Hỏi khi làm việc lớn</string>
+    <string name="settings_may_do_mode_go">Cứ làm</string>
+    <string name="settings_may_do_allowed_header">Luôn được phép</string>
+    <string name="settings_may_do_empty">Chưa có gì. Sẽ hỏi bạn mỗi lần.</string>
+    <string name="settings_may_do_take_back">Thu hồi</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Thu hồi %1$s</string>
+    <string name="settings_may_do_take_back_footer">Nếu thu hồi, ứng dụng sẽ hỏi lại bạn.</string>
+    <string name="settings_may_do_place_chat">Trong một phiên</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">Trong thư mục %1$s</string>
+    <string name="settings_may_do_place_one_folder">Trong một thư mục</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Trên %1$s</string>
+    <string name="settings_may_do_place_one_server">Trên một máy chủ</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Với %1$s</string>
+    <string name="settings_may_do_place_one_connector">Với một trình kết nối</string>
+    <string name="settings_may_do_place_everywhere">Mọi nơi trên máy tính này</string>
+    <string name="settings_may_do_place_computer">Trên máy tính này</string>
+    <string name="settings_may_do_load_failed_title">Không thể tải danh sách được phép</string>
+    <string name="settings_may_do_update_title">Cập nhật OpenRho trên máy tính của bạn</string>
+    <string name="settings_may_do_update_description">Phiên bản này chưa có danh sách này.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">དཔེ་ཚད་ཕབ་ལེན་ཚུ།</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%% ལུ་ ཐེངས་ཅིག་བཀག་ཡོད།</string>
+    <string name="phone_download_checking">ཡིག་སྣོད་ཞིབ་དཔྱད་འབད་བཞིན་ཡོད…</string>
+    <string name="phone_download_ready">གྲ་སྒྲིག</string>
+    <string name="phone_download_failed">ཕབ་ལེན་འབད་མ་ཚུགས།</string>
+    <string name="phone_download_waiting">བསྒུག་སྡོད་ཡོད།</string>
+    <string name="phone_download_pause">ཐེངས་ཅིག་བཀག</string>
+</resources>

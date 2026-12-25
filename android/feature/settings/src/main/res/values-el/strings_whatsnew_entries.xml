@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Οι συνεδρίες του διακομιστή σας, στο κινητό σας. Παρακολουθήστε την εργασία τους και στείλτε το επόμενο βήμα.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Ζευγοποιήστε έναν διακομιστή με κωδικό ή τη διεύθυνσή του και εναλλάσσετε διακομιστές από τη λίστα συνεδριών.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Οι συνομιλίες στον διακομιστή σας, στο κινητό σας. Παρακολουθείτε τη δουλειά τους και στέλνετε το επόμενο βήμα.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Ζευγοποιήστε έναν διακομιστή με κωδικό ή με τη διεύθυνσή του και περνάτε από διακομιστή σε διακομιστή από τη λίστα συνομιλιών.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Στείλτε κείμενο, φωτογραφίες και αρχεία ή υπαγορέψτε αντί να πληκτρολογείτε.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Κοινοποιήστε περιεχόμενο από οποιαδήποτε εφαρμογή απευθείας σε μια συνεδρία.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Ανοίξτε τη λίστα συνεδριών και συνεχίστε από εκεί που σταματήσατε</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Κοινοποιήστε από οποιαδήποτε εφαρμογή κατευθείαν σε μια συνομιλία.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Ανοίξτε τη λίστα συνομιλιών και συνεχίστε από όπου σταματήσατε</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">Σύνδεση με RHOBEAR</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Μιλήστε από το πεδίο μηνύματος</string>
-    <string name="settings_whatsnew_entry_talk_summary">Με κλειδί φωνής, το άδειο πεδίο μηνύματος έχει ένα κύμα: πατήστε το για να μιλήσετε με τον πράκτορα αυτής της συνεδρίας.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Με κλειδί φωνής, το άδειο πεδίο μηνύματος έχει ένα κυμάτιο: πατήστε το για να μιλήσετε με τον πράκτορα αυτής της συνομιλίας.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Γράψτε κάτι και γίνεται Αποστολή.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">Το μικρόφωνο δίπλα του εξακολουθεί να γράφει αυτό που λέτε.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">Ρυθμίσεις › Φωνή δέχεται το δικό σας κλειδί OpenAI, κατευθείαν στο κινητό. Το κλειδί Google μπαίνει στον υπολογιστή σας.</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">Δείτε τι κάνει τώρα</string>
-    <string name="settings_whatsnew_entry_working_line_summary">Ενώ ο πράκτορας δουλεύει, η τελευταία γραμμή της συνεδρίας λέει τι γίνεται τώρα.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Ενώ ο πράκτορας δουλεύει, η τελευταία γραμμή της συνομιλίας λέει τι γίνεται τώρα.</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">Η σκέψη και οι μεγάλες εντολές μετρούν τα δευτερόλεπτά τους.</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">Αναφέρει το αρχείο που διαβάζει ή γράφει, τον ιστότοπο που ανοίγει και την εντολή που εκτελεί.</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">Όταν δεν έρχεται μήνυμα για λίγο, ή χάνεται η σύνδεση, το αναφέρει.</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">Ανάγνωση απαντήσεων</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Ένας διακόπτης στις Ρυθμίσεις › Φωνή, ή στο μενού μιας συνεδρίας, και κάθε ολοκληρωμένη απάντηση διαβάζεται σε εσάς.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Ένας διακόπτης στις Ρυθμίσεις › Φωνή, ή στο μενού μιας συνομιλίας, και κάθε ολοκληρωμένη απάντηση διαβάζεται σε εσάς.</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">Δείτε τι σκέφτεται</string>
     <string name="settings_whatsnew_entry_thoughts_summary">Πατήστε τη γραμμή που γράφει Σκέψη και διαβάστε τις σκέψεις του μοντέλου καθώς έρχονται.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">Όταν απαντά, μαζεύονται σε μία γραμμή που μπορείτε να ανοίξετε ξανά, και σε παλιές συνεδρίες.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">Ρυθμίσεις › Συνεδρίες › Σκέψη τις κρατά πάντα ανοιχτές, διπλωμένες ή κρυφές, σε όλες τις συσκευές σας.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Όταν απαντά, οι σκέψεις διπλώνουν σε μία γραμμή που μπορείτε να ξανανοίξετε, και σε παλιές συνομιλίες.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Ρυθμίσεις › Συνομιλίες › Σκέψη τις κρατά πάντα ανοιχτές, διπλωμένες ή κρυμμένες, σε όλες τις συσκευές σας.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">Μετά από τρία λεπτά σκέψης μπορείτε να πείτε Απάντηση τώρα, Λιγότερη σκέψη ή Συνέχισε.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">Όταν ο δημιουργός ενός μοντέλου στέλνει μόνο μια σύνοψη, ή τίποτα, το αναφέρει.</string>
     <string name="settings_whatsnew_entry_thoughts_example">Σκέψη για 43 δευτ.</string>
@@ -72,7 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">Επιλέξτε τον πράκτορά σας</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Το όνομα δίπλα στο μοντέλο είναι ο πράκτορας που απαντά. Πατήστε το για να επιλέξετε άλλον.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Ρυθμίσεις › Μοντέλα κρύβει τα μοντέλα που δεν χρησιμοποιείτε ποτέ.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Στις Ρυθμίσεις › Συνεδρίες υπάρχουν ήπιοι ήχοι για ολοκληρωμένη απάντηση ή ερώτηση. Είναι ανενεργοί μέχρι να τους ενεργοποιήσετε.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Στις Ρυθμίσεις › Συνομιλίες υπάρχουν ήπιοι ήχοι για ολοκληρωμένη απάντηση ή ερώτηση. Είναι ανενεργοί έως ότου τους ενεργοποιήσετε.</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Παράλειψη και επιτάχυνση</string>
@@ -88,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">Ρωτάει πριν από μεγάλα βήματα</string>
     <string name="settings_whatsnew_entry_big_things_summary">Πριν ένας πράκτορας διαγράψει, στείλει, δημοσιεύσει, πληρώσει ή μπει σε άλλον υπολογιστή, μια κάρτα λέει τι, πού και αν μπορεί να αντιστραφεί.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">Ένα ναι ισχύει μία φορά, ή για ολη τη συνεδρία.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Ένα ναι μετρά μία φορά ή για ολόκληρη τη συνομιλία.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Το Πάντα δείχνει ακριβώς τι επιτρέπετε και πού.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Μετά το Όχι μπορείτε να γράψετε: τι πρέπει να κάνει αντ\' αυτού.</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">Στις Ρυθμίσεις › Τι Μπορεί να Κάνει βρίσκονται όλα τα μόνιμα ναι. Αιρέστε ένα με ένα πάτημα.</string>
@@ -100,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">Στο rhobear.ai, το «Άνοιγμα στο OpenRho» βάζει τα λόγια στο πλαίσιο μηνύματός σας. Τα διαβάζετε, τα αλλάζετε και τα στέλνετε μόνοι σας.</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">Τι κάνει κάθε συνεδρία</string>
-    <string name="settings_whatsnew_entry_true_states_summary">Κάθε συνεδρία στη λίστα σας λέει πώς πάει, με ένα μικρό εικονίδιο: Εργασία, Αναμονή και μέχρι πότε, σας χρειάζεται, Ολοκληρώθηκε, ή Σταμάτησε και γιατί.</string>
+    <string name="settings_whatsnew_entry_true_states_title">Τι κάνει κάθε συνομιλία</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Κάθε συνομιλία στη λίστα λέει σε ποιο σημείο βρίσκεται, με ένα μικρό σχέδιο: Εργασία, Αναμονή και μέχρι πότε, Σας χρειάζεται, Ολοκληρώθηκε ή Σταμάτησε και γιατί.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">Εργασία που στάλθηκε</string>
@@ -109,29 +109,29 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Φωνές από κάθε προμηθευτή</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Η σελίδα Φωνή列举</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Το κλειδί ενός προμηθευτή μένει στον υπολογιστή σας: το κινητό σας δεν το βλέπει ποτέ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Η σελίδα Φωνή enumerates—lists κάθε κατασκευαστή για τον οποίο ο υπολογιστής σας έχει κλειδί, για να διαβάζει απαντήσεις και να καταγράφει αυτό που λέτε.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Το κλειδί ενός κατασκευαστή μένει στον υπολογιστή σας: το κινητό σας δεν το βλέπει ποτέ.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Δοκιμάστε μια φωνή πριν την επιλέξετε.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Αν ένας προμηθευτής δεν απαντήσει, αναλαμβάνει η φωνή του κινητού σας και το σας το λέει.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Ανοίξτε Ρυθμίσεις, Φωνή, μετά Μιλάει, επιλέξτε προμηθευτή, επιλέξτε φωνή και πατήστε Αναπαραγωγή.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Προσθήκη συνδέσεων από το κινητό</string>
-    <string name="settings_whatsnew_entry_keys_summary">Το Ρυθμίσεις › Συνδέσεις δείχνει για ποιους προμηθευτές μοντέλων έχει ο υπολογιστής σας κλειδί και προσθέτει ένα από εδώ. Τα κλειδιά αποθηκεύονται στον υπολογιστή σας, όχι σε αυτό το κινητό.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Ρυθμίσεις › Συνδέσεις δείχνει τους κατασκευαστές μοντέλων για τους οποίους ο υπολογιστής σας έχει κλειδί και προσθέτει ένα από εδώ. Τα κλειδιά αποθηκεύονται στον υπολογιστή σας, όχι σε αυτό το κινητό.</string>
     <string name="settings_whatsnew_entry_keys_detail_1">Επιλέξτε προμηθευτή, επικολλήστε το κλειδί του και αποθηκεύστε.</string>
     <string name="settings_whatsnew_entry_keys_detail_2">Πολλά κλειδιά για τον ίδιο προμηθευτή; Επιλέξτε ποιο να χρησιμοποιηθεί.</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">Από απόσταση, επιτρέψτε πρώτα μία φορά η πρόσβαση του κινητού στον υπολογιστή σας.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Από απόσταση, επιτρέψτε πρώτα στο κινητό αυτό μία φορά πρόσβαση στον υπολογιστή σας.</string>
     <string name="settings_whatsnew_entry_keys_detail_4">Μπορεί να προσθέσει κλειδί και να επιλέξει ένα. Δεν μπορεί ποτέ να διαβάσει κλειδί.</string>
-    <string name="settings_whatsnew_entry_keys_example">Προσθέστε κλειδί OpenAI και μετά ξεκινήστε μια συνεδρία</string>
+    <string name="settings_whatsnew_entry_keys_example">Προσθέστε κλειδί OpenAI, μετά ξεκινήστε μια συνομιλία</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Διαβάστε τον κώδικά σας στο κινητό</string>
-    <string name="settings_whatsnew_entry_files_page_summary">Το μενού … μιας συνεδρίας έχει Αρχεία: τον δικό της φάκελο, φάκελο με φάκελο, στο κινητό σας.</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Το μενού … μιας συνομιλίας έχει Αρχεία: τον δικό της φάκελο, φάκελο με φάκελο, στο κινητό σας.</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">Πατήστε ένα αρχείο για να το διαβάσετε έγχρωμο, Markdown ως σελίδα, εικόνες και PDF όπως είναι.</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">Η αναζήτηση με όνομα βρίσκει ένα αρχείο οπουδήποτε στον φάκελο της συνεδρίας και λέει σε ποιον φάκελο βρίσκεται.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Η αναζήτηση με όνομα βρίσκει ένα αρχείο οπουδήποτε στον φάκελο της συνομιλίας και λέει σε ποιο φάκελο βρίσκεται.</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">Κρατήστε πατημένο ένα αρχείο και «Προσθήκη στο μήνυμα» το βάζει στο μήνυμά σας, όπως όταν αναφέρετε με @.</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">Η Εμφάνιση κρυφών αρχεία στο μενού … δείχνει ονόματα που ξεκινούν με τελεία.</string>
-    <string name="settings_whatsnew_entry_files_page_example">Ανοίξτε μια συνεδρία, πατήστε … και μετά Αρχεία</string>
+    <string name="settings_whatsnew_entry_files_page_example">Ανοίξτε μια συνομιλία, πατήστε … και μετά Αρχεία</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">Η πίστωσή σας</string>
@@ -146,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">Οι διακομιστές μου</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">Κάθε υπολογιστής στον οποίο συνδέεστε έχει ένα σημείο και ένα όνομα, και ένα μήνυμα που τον αφορά λέει σε ποιον ανήκει.</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Κάθε υπολογιστής που συνδέετε έχει μία διεύθυνση και ένα όνομα, και ένα μήνυμα που τον αφορά λέει ποιος είναι.</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">Το πρόγραμμά σας στο «Εσείς»</string>
@@ -158,12 +158,12 @@
 
     <!-- 2026-12-24-13-notifications -->
     <string name="settings_whatsnew_entry_notifications_title">Ειδοποιήσεις από τον υπολογιστή σας</string>
-    <string name="settings_whatsnew_entry_notifications_summary">Ο υπολογιστής σας λέει σε αυτό το κινητό πότε ολοκληρώνεται μια συνεδρία, πότε ρωτάει ή χρειάζεται άδεια, για κάθε συνεδρία που τρέχει.</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Ο υπολογιστής σας λέει σε αυτό το κινητό πότε μια συνομιλία ολοκληρώθηκε, ρωτάει κάτι ή χρειάζεται άδεια, για κάθε συνομιλία που τρέχει.</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">Ρυθμίσεις › Ειδοποιήσεις: επιλέξτε για τι.Όταν σας χρειάζεται, όταν ολοκληρώθηκε, όταν κάτι πήγε στραβά.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">Ο δικός σας Claude ή Codex ρωτάει κάτι στον υπολογιστή; Με ένα πάτημα ανοίγει η εφαρμογή του.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Ο δικός σας Claude ή Codex ρωτάει κάτι στον υπολογιστή; Με ένα πάτημα ανοίγει την εφαρμογή του.</string>
     <string name="settings_whatsnew_entry_notifications_detail_3">Ενημερώστε το OpenRho στον υπολογιστή σας σε έκδοση που τις στέλνει.</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">Η «Απόκρυψη λόγων στην οθόνη κλειδώματος» κρατάει τα λόγια εκτός από την ειδοποίηση.</string>
-    <string name="settings_whatsnew_entry_notifications_example">Ενεργοποιήστε τις ειδοποιήσεις και μετά τρέξτε μια συνεδρία στον υπολογιστή σας</string>
+    <string name="settings_whatsnew_entry_notifications_example">Ενεργοποιήστε τις ειδοποιήσεις και μετά τρέξτε μια συνομιλία στον υπολογιστή σας</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">Άδειες ανοιχτού κώδικα</string>
@@ -171,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">Ικανότητες και Connectors, ενεργά ή ανενεργά</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Οι Ρυθμίσεις έχουν τώρα μια σελίδα Ικανότητες και μια σελίδα Connectors. Δείτε τι προσφέρει ο υπολογιστής σας και αλλάξτε το καθένα σε ενεργό ή ανενεργό.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Το Ρυθμίσεις έχει τώρα σελίδα Ικανότητες και σελίδα Συνδέσεις. Δείτε τι προσφέρει ο υπολογιστής σας και ενεργοποιήστε ή απενεργοποιήστε κάθε μία.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Κάθε γραμμή λέει τι κάνει: Έτοιμο, Συνδέεται, Χρειάζεται σύνδεση, Ανενεργό ή Αποτυχία σύνδεσης.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Ένα Connector που χρειάζεται σύνδεση λέει Σύνδεση εδώ, ή πού να το κάνετε.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Τίποτα δεν προστίθεται ή αφαιρείται από αυτό το κινητό.</string>
@@ -180,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Δείξτε του μια εικόνα ενώ μιλάτε</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Προσθέστε μια εικόνα στο πλαίσιο μηνύματος κατά τη διάρκεια κλήσης και ρωτήστε γι\' αυτήν. Στέλνεται μαζί με ό,τι λέτε μετά.</string>
-    <string name="settings_whatsnew_entry_timers_title">Χρονοδιακόπτες στις λεπτομέρειες μιας συνεδρίας</string>
-    <string name="settings_whatsnew_entry_timers_summary">Δείτε τους χρονοδιακόπτες που έχει ορίσει μια συνεδρία και πότε τρέχει ο καθέναςepomeni. Κάντε Παύση σε έναν ή διαγράψτε τον.</string>
+    <string name="settings_whatsnew_entry_timers_title">Χρονοδιακόπτες στις λεπτομέρειες μιας συνομιλίας</string>
+    <string name="settings_whatsnew_entry_timers_summary">Δείτε τους χρονοδιακόπτες που έχει ορίσει μια συνομιλία και πότε τρέχει καθένας επόμενη. Κάντε παύση σε έναν ή διαγράψτε τον.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">Μια φωνή που ζει στο κινητό σας</string>
@@ -189,12 +189,12 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Αυτό που ακούτε δεν φεύγει από το κινητό σας.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Διαλέξτε τη στις Ρυθμίσεις, Φωνή, Μιλάει, δίπλα στις φωνές που έχει το Android.</string>
     <string name="settings_whatsnew_entry_phone_voice_example">Ανοίξτε Ρυθμίσεις, Μοντέλα σε αυτό το κινητό και κατεβάστε την Alba στις Φωνές</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">Συνεδρία και Κώδικας</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">Η λίστα έχει τώρα δύο καρτέλες: Συνεδρία για συνομιλία, χρονοδιακόπτες και τον πράκτορά σας, και Κώδικας για να χτίζετε πράγματα.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Η Συνεδρία ξεκινά με λίγα εργαλεία. Ανοίξτε το + για να ενεργοποιήσετε έναν συνδετήρα σε μία συνεδρία, και μόνο σε αυτήν.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Συνομιλία και Κώδικας</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Η λίστα έχει τώρα δύο καρτέλες: Συνομιλία για να μιλάτε, για χρονοδιακόπτες και τον πράκτορά σας, και Κώδικας για να χτίζετε πράγματα.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Η Συνομιλία ξεκινά με λίγα εργαλεία. Ανοίξτε το + για να ενεργοποιήσετε μια Σύνδεση σε μία συνομιλία, και μόνο σε αυτήν.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Ο Κώδικας δουλεύει όπως πριν, με κάθε εργαλείο.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Ένας διακομιστής που δεν έχει ακόμα την καρτέλα Συνεδρία κρατά τη λίστα ακριβώς όπως ήταν.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">Πατήστε Συνεδρία πάνω από τη λίστα, μετά Συνεδρία χωρίς τίτλο</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Ένας υπολογιστής που δεν έχει ακόμα την καρτέλα Συνομιλία κρατά τη λίστα ακριβώς όπως ήταν.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Πατήστε Συνομιλία πάνω από τη λίστα, μετά Νέα συνομιλία</string>
 
     <!-- 2026-12-24-18-for-you -->
     <string name="settings_whatsnew_entry_for_you_title">Για εσάς</string>
@@ -204,6 +204,7 @@
     <string name="settings_whatsnew_entry_for_you_example">Ανοίξτε Για εσάς πάνω από τις συνεδρίες σας και απαντήστε στην πρώτη κάρτα</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Μοντέλα σε αυτό το κινητό</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Τα μοντέλα μπορούν να απαντούν στο ίδιο το τηλέφωνο, δωρεάν και χωρίς ίντερνετ. Τα λόγια σας μένουν εκεί, εκτός αν αφήσετε έναν σύνδεσμο να τα χρησιμοποιήσει.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Διαλέξτε ένα μοντέλο που σας βγαίνει, δείτε πόσο χώρο παίρνει και κάντε Παύση ή Συνέχεια στη λήψη του.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Συνεχίστε τη συνεδρία στον διακομιστή σας: το μενού της συνεδρίας έχει Συνέχεια σε, με το όνομα του διακομιστή.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Ανοίξτε Ρυθμίσεις, μετά Μοντέλα σε αυτό το κινητό</string>

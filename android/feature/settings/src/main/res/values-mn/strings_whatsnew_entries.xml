@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Текст, зураг, файл илгээж, бичихийн оронд ярьж оруулж болно.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Дурын аппаас сесс рүү шууд хуваалцана уу.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Сессийн жагсаалтыг нээж, зогссон газраасаа үргэлжлүүлнэ үү</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR-аар нэвтрэх</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Бүртгэлийнхээ серверүүдэд хаанаас ч хаяг, нууц үггүйгээр хүр.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple, Google, GitHub эсвэл имэйлээр ирсэн холбоосоор нэвтэр.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">OpenRho-ийн десктоп ижил бүртгэлээр нэвтэрмэгц серверүүд тань жагсаагдана.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Сервер хариулахгүй үед эхний дэлгэц одоо юу оролдохыг хэлнэ.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Тохиргоо › Серверүүд › RHOBEAR бүртгэл</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Хариултыг мэдэгдэх</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Хариулт хор хөнөөлтэй эсвэл буруу үед аппаас гарахгүйгээр RHOBEAR-т хэл.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Юу илгээгдэхийг эхлээд яг харна: хариулт болон түүнийг бичсэн загвар.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Бүртгэлгүйгээр ажиллана.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Дууссан хариултын доорх сүүлчийн товчийг товш</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Мессежийн талбараас яр</string>
+    <string name="settings_whatsnew_entry_talk_summary">Дууны түлхүүртэй бол хоосон мессежийн талбарт долгион байдаг: товшоод энэ чатын агенттай яр.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Ямар нэг юм бичвэл Илгээх болж хувирна.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Хажуугийн микрофон таны хэлснийг бичсээр байна.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Тохиргоо › Дуу хоолой нь таны өөрийн OpenAI түлхүүрийг утсан дээр шууд авна. Google түлхүүр компьютер дээр орно.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Тохиргоо › Дуу хоолой нь хариултыг танд унших хоолойг бас сонгоно.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Сонсох нь шууд эхэлнэ, урт хариулт болон хонх чимээгүй үед ч.</string>
+    <string name="settings_whatsnew_entry_talk_example">Хоосон мессежийн талбар дахь долгионыг товш</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Яагаад офлайн байгаагаа мэд</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Таны компьютер дээр OpenRho хаагдсан, компьютер хамгийн сүүлд хэзээ байсан, эсвэл танд интернет байхгүй үед утас тань хэлнэ. Буцаж ирэхэд өөрөө холбогдоно.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Юу хийж байгааг хар</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Агент ажиллаж байхад чатын сүүлийн мөр яг одоо юу болж байгааг хэлнэ.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Бодох болон урт тушаалууд секундээ тоолно.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Энэ нь уншиж эсвэл бичиж буй файл, нээж буй сайт, ажиллуулж буй тушаалыг нэрлэнэ.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Хэсэг хугацаанд үг ирэхгүй эсвэл холболт тасрах үед үүнийг хэлнэ.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Боддог, 1 мин 12 сек</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google түлхүүртэй дуудлага</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Компьютер дээрх Google түлхүүр ярихад хангалттай: долгион дуудлагыг өөрөө эхлүүлнэ.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Загвар бүрийн тухай дэлгэрэнгүй</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Загварын жагсаалт загвар бүр нэг дор хэр их уншихыг, зураг хардаг загваруудын дэргэдэх нүдийг, мөн та сонгох хүртэл ашиглах бодолтын түвшинг харуулна.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Хариултыг чанга унших</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Тохиргоо, Дуу хоолой эсвэл чатын цэс дэх нэг унтраалга, тэгээд дууссан хариулт бүр танд уншигдана.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Юу бодож байгааг хар</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">“Боддог” гэсэн мөрийг товшоод загварын бодлыг гарч ирэх тусам унш.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Хариулах үед тэдгээр нь дахин нээж болох нэг мөр болж хуримтлагдана, хуучин чатуудад ч.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Тохиргоо › Чат › Бодох нь тэдгээрийг бүх төхөөрөмж дээр тань үргэлж нээлттэй, хураасан эсвэл нуусан байлгана.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Гурван минут бодсоны дараа “Одоо хариул”, “Бага бод” эсвэл “Үргэлжлүүл” гэж хэлж болно.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Загварын үйлдвэрлэгч зөвхөн хураангуй эсвэл юу ч илгээхгүй үед үүнийг хэлнэ.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">43 сек бодсон</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Агентаа сонго</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Загварын хажуугийн нэр хариулдаг агент юм. Өөрийг сонгохын тулд товш.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Тохиргоо › Загварууд хэзээ ч ашигладаггүй загваруудыг нууна.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Тохиргоо › Чат дууссан хариулт эсвэл асуултад зориулсан зөөлөн дуутай. Асаах хүртэл унтраастай.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Алгасах ба хурдлах</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Хариулт чанга уншигдаж байхад 15 секунд ухраах эсвэл урагшлуулж, хоолойг хурдасга.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">1.25, 1.5 эсвэл 2 дахин хурдан болгохын тулд хурдыг товш. Дараагийн хариултад ч ингэж үлдэнэ.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Мөр нь хэр их уншигдсаныг харуулна.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Сонс, дараа нь 1×-г товш</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Нэг товшилтоор буцаж нэвтрэх</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Таны RHOBEAR бүртгэлийн компьютер шинэ нэвтрэлт хүсэхэд түүний тэмдэглэл “Нэвтрэх” гэж бичигдэж, холбох сканер биш бүртгэлийг нээнэ.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Том зүйлийн өмнө асууна</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Агент устгах, илгээх, нийтлэх, төлөх эсвэл өөр компьютерт орохын өмнө карт юу, хаана, буцаах боломжтой эсэхийг хэлнэ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Тийм гэдэг нэг удаа эсвэл энэ чатын турш тооцогдоно.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Үргэлж гэдэг нь юуг, хаана зөвшөөрснийг яг харуулна.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Үгүй гэдэг үг дагуулна: оронд нь юу хийхийг бичнэ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Тохиргоо › Юу хийж болох вэ гэдэг нь урт хугацааны “тийм” бүрийг жагсаана. Нэг товшилтоор буцаа.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Таны компьютер дээр OpenRho 2.6 хэрэгтэй.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Агентаас хавтас устгахыг хүсээд картыг хар</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho-д нээх</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai дээр “OpenRho-д нээх” нь үгсийг таны мессежийн талбарт оруулна. Та тэдгээрийг уншиж, өөрчилж, өөрөө илгээнэ.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Чат бүр юу хийж байна</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Таны жагсаалтын чат бүр жижиг зургаар байдлаа хэлнэ: ажиллаж байна, хүлээж байна хэдэн цаг хүртэл, танд хэрэгтэй, дууссан, эсвэл зогссон ба яагаад.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Түлхсэн ажил</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Агент салаа түлхэх эсвэл pull request нээхэд мессежийн талбарын дээрх карт шалгалтууд болон GitHub холбоостойгоор үүнийг харуулна.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Үйлдвэрлэгч бүрийн хоолой</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Дууны хуудас таны компьютерт түлхүүртэй үйлдвэрлэгч бүрийг жагсааж, танд хариулт уншиж, таны хэлснийг бичнэ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Үйлдвэрлэгчийн түлхүүр таны компьютер дээр үлдэнэ: утас тань хэзээ ч харахгүй.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Хоолойг сонгохын өмнө тоглуул.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Үйлдвэрлэгч хариулахгүй бол утасны өөрийн хоолой авч, үүнийг хэлнэ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Тохиргоо, Дуу хоолой, дараа нь Ярьдаг хэсгийг нээ, үйлдвэрлэгч сонго, хоолой сонго, тоглуулахыг товш.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Утсаасаа түлхүүр нэм</string>
+    <string name="settings_whatsnew_entry_keys_summary">Тохиргоо › Түлхүүр таны компьютерт ямар загвар үйлдвэрлэгчийн түлхүүр байгааг харуулж, эндээс нэгийг нэмнэ. Түлхүүрүүд таны компьютер дээр хадгалагдах бөгөөд энэ утсан дээр биш.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Үйлдвэрлэгч сонгож, түлхүүрийг нь буулгаад хадгал.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Нэг үйлдвэрлэгчид хэд хэдэн түлхүүр байна уу? Ашиглах нэгийг сонго.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Алсаас бол эхлээд энэ утсыг нэг удаа компьютер дээрээ нэвтрүүл.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Түлхүүр нэмж, нэгийг сонгож чадна. Түлхүүрийг хэзээ ч уншиж чадахгүй.</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI түлхүүр нэмээд чат эхлүүл</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Кодоо утсан дээрээ унш</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Чатын … цэсэнд Файлууд байдаг: түүний өөрийн хавтас, хавтас хавтсаар, таны утсан дээр.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Файлыг өнгөтэй унших бол товш, Markdown-ыг хуудас болгон, зураг болон PDF-ийг байгаагаар нь.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Нэрээр хайх нь чатын хавтаснаас хаанаас ч файл олж, аль хавтсанд байгааг хэлнэ.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Файлыг дараад барьвал “Мессежид нэмэх” нь түүнийг @ дурдлага шиг таны мессежид оруулна.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… цэс дэх “Нуусан файлуудыг харуулах” нь цэгээр эхэлсэн нэрүүдийг харуулна.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Чат нээ, … товш, дараа нь Файлууд</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Таны кредит</string>
+    <string name="settings_whatsnew_entry_credit_summary">“Та” нь нэвтэрсэн байхад танд хэдэн RHOBEAR кредит үлдсэнийг харуулна.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Графит, ягаан болон тод өнгө</string>
+    <string name="settings_whatsnew_entry_skins_summary">Гурван шинэ төрх, тус бүр өөрийн өдөр, шөнөтэй.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Тод өнгө нь улаан, ногоонийг адилхан хардаг хүмүүст дууссан, хүлээж буй, зогссоныг ялгана.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Цайвар эсвэл бараан нь одоо Тохиргоо болон Та хэсгийн баруун дээд буланд нэг товшилт.</string>
+    <string name="settings_whatsnew_entry_skins_example">Тохиргоо › Гадаад төрх › Загвар</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Миний серверүүд</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Таны холбосон компьютер бүр нэг байр, нэг нэртэй бөгөөд түүний тухай мессеж аль нь болохыг хэлнэ.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">“Та” дахь таны төлөвлөгөө</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“Та” нь танд байгаа төлөвлөгөө болон хэзээ шинэчлэгдэхийг харуулна. “Төлөвлөгөө цуцлах” нь юуг хадгалахыг хэлээд Google Play-ийн өөрийн хуудсыг нээнэ.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Нэг товч, гурван хэлбэр</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Мессежийн талбар дахь товч нь ярихад долгион, илгээхэд сум, зогсооход дөрвөлжин бөгөөд нэгээс нөгөөд шилжинэ.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Компьютерээс ирэх мэдэгдэл</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Таны компьютер ажиллуулж буй чат бүрийн хувьд чат дуусах, асуулт асуух эсвэл зөвшөөрөл хэрэгтэй үед энэ утсанд мэдэгдэнэ.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Тохиргоо › Мэдэгдэл: юуны тулд гэдгийг сонго. Танд хэрэгтэй үед, дууссан үед, ямар нэг юм буруу болсон үед.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Таны өөрийн Claude эсвэл Codex компьютер дээр юм асуув уу? Нэг товшилт түүний аппыг нээнэ.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Компьютер дээрээ OpenRho-г тэдгээрийг илгээдэг хувилбар руу шинэчил.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“Түгжигдсэн дэлгэц дээрх үгсийг нуух” нь үгсийг баннераас холдуулна.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Мэдэгдлийг асаагаад компьютер дээрээ чат ажиллуул</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Нээлттэй эхийн лиценз</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Тохиргоо одоо Android-д зориулсан OpenRho-г бүтээхэд ашигласан бүх зүйлийн лицензийг харуулна.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Ур чадвар ба холбогчууд, асаалттай эсвэл унтраалттай</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Тохиргоонд одоо Ур чадвар болон Холбогчийн хуудас байна. Таны компьютер юу санал болгохыг хараад тус бүрийг асаах эсвэл унтраа.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Мөр бүр юу хийж буйгаа хэлнэ: Бэлэн, Холбогдож байна, Нэвтрэх шаардлагатай, Унтраасан эсвэл Холбогдож чадсангүй.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Нэвтрэх шаардлагатай холбогч энд “Нэвтрэх” гэж эсвэл хаана хийхийг хэлнэ.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Энэ утаснаас юу ч нэмэгдэхгүй, хасагдахгүй.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Тохиргоо › Холбогчуудыг нээгээд нэгийг унтраа</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Ярьж байхдаа түүнд зураг үзүүл</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Дуудлагын үеэр мессежийн талбарт зураг нэмээд түүний тухай асуу. Энэ нь таны дараагийн хэлсэнтэй хамт явна.</string>
+    <string name="settings_whatsnew_entry_timers_title">Чатын дэлгэрэнгүй дэх цаг хэмжигч</string>
+    <string name="settings_whatsnew_entry_timers_summary">Чатын тавьсан цаг хэмжигчүүд болон тус бүр хэзээ дахин ажиллахыг хар. Нэгийг түр зогсоох эсвэл устга.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Утсан дээр тань амьдардаг хоолой</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba-г нэг удаа татаж ав, тэр хариултыг танд англиар, интернетгүйгээр уншина.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Таны сонссон зүйл утсаа орхихгүй.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Түүнийг Тохиргоо, Дуу хоолой, Ярьдаг хэсэгт Android-ийн хоолойн хажууд сонго.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Тохиргоо, Энэ утсан дээрх загварууд хэсгийг нээж, Alba-г Хоолой хэсгээс татаж ав</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Чат ба Код</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Жагсаалтад одоо хоёр таб байна: ярих, цаг хэмжигч, агентад зориулсан Чат ба бүтээхэд зориулсан Код.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Чат цөөн хэрэгсэлтэй эхэлнэ. Нэг чатад л холбогч асаахын тулд + нээ.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Код өмнөх шигээ, бүх хэрэгсэлтэй ажиллана.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Чат табгүй компьютер жагсаалтыг яг өмнөх шигээ хадгална.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Жагсаалтын дээрх Чат-ыг товшоод Шинэ чат</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Танд зориулсан</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“Тойруулж харах” одоо “Танд зориулсан” болсон: чат танд харууштай ганц зүйлийг үзүүлж, хэрэгтэй ганц асуултыг асууна.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Сонголт товшино уу, эсвэл өөрийн үгээр бичнэ үү. Таны хариулт тэр чатад энгийн мессеж болж очно.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“Дараа” нь картыг дараагийн удаад зориулж хадгална. “Болсон” нь хойш тавьж, “Буцаах” нь эргүүлж авчирна.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Чатуудынхаа дээрх “Танд зориулсан”-ыг нээгээд эхний картад хариул</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Энэ утсан дээрх загварууд</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Загварууд утсан дээр өөр дээрээ үнэгүй, интернетгүйгээр хариулж чадна. Холбогчид ашиглахыг зөвшөөрөхгүй бол таны үгс түүн дээр үлдэнэ.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Тохирох загвар сонгож, хэр зай эзэлж байгааг хараад, татаж авалтыг түр зогсоох эсвэл үргэлжлүүл.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Чатаа компьютер дээрээ үргэлжлүүл: чатын цэсэнд компьютерийн нэртэй “Үргэлжлүүлэх” байна.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Тохиргоог нээгээд, дараа нь Энэ утсан дээрх загварууд</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Одоо ажиллаж байна</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“Миний серверүүд” нь хадгалсан компьютер бүрт хуудастай: тэр хэрхэн байгаа, одоо түүн дээр ямар чат ажиллаж байгаа.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Чатыг нээхийн тулд товш, өөр компьютер дээр байсан ч: утас эхлээд тийш шилжинэ.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">“Та”, “Миний серверүүд”, дараа нь “Одоо ажиллаж байна”-г нээ</string>
 </resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">此%1$s上的连接器</string>
+    <string name="settings_phone_connectors_intro">此%1$s直接与连接器通信。模型向其发送的内容会离开此%1$s；每次都会先询问你。</string>
+    <string name="settings_phone_connectors_no_model">此处的模型尚无法使用连接器。支持的模型会在上一页注明。</string>
+    <string name="settings_phone_connectors_ours">连接 RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">我们自带的工具。只需登录一次。</string>
+    <string name="settings_phone_connectors_ours_footer">其中的某些工具会消耗你的 RHOBEAR 额度。</string>
+    <string name="settings_phone_connectors_another">通过地址添加其他连接器</string>
+    <string name="settings_phone_connectors_key">密钥</string>
+    <string name="settings_phone_connectors_key_show">我有它的密钥</string>
+    <string name="settings_phone_connectors_connect">连接</string>
+    <string name="settings_phone_connectors_another_footer">支持任何 MCP 服务器。如果需要登录，会打开相应页面。密钥仅保留在此%1$s上。</string>
+    <string name="settings_phone_connectors_pick">选择其工具</string>
+    <string name="settings_phone_connectors_on">已开启 %1$d/%2$d 个工具</string>
+    <string name="settings_phone_connectors_check">重新检查</string>
+    <string name="settings_phone_connectors_remove">移除</string>
+    <string name="settings_phone_connectors_remove_title">移除此连接器？</string>
+    <string name="settings_phone_connectors_remove_more">此%1$s上的模型将无法再使用 %2$s，且你在此处也会退出登录。</string>
+    <string name="settings_phone_connectors_keep">保留</string>
+    <string name="settings_phone_connectors_footer">手机上的模型最多可区分 %1$d 个工具。请开启你需要的工具。</string>
+</resources>

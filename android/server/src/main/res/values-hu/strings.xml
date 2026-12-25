@@ -66,21 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Az OpenRho-kiszolgáló nem érhető el</string>
     <string name="server_error_folder_gone">A mappa már nem létezik</string>
-    <string name="server_error_uploads_unsupported">Ez a kiszolgáló nem támogatja a fájlmellékleteket. Frissítse az OpenRho-ot a kiszolgálóján.</string>
-    <string name="server_error_chat_connectors_unsupported">A kiszolgálón nincsenek munkamenet-kapcsolók. Frissítse az OpenRho-t rajta.</string>
-    <string name="server_error_archiving_unsupported">Ez a kiszolgáló nem támogatja az archiválást. Frissítse az OpenRho-ot a kiszolgálóján.</string>
+    <string name="server_error_uploads_unsupported">Ez a számítógép még nem fogad fájlokat. Frissítse az OpenRho-t rajta.</string>
+    <string name="server_error_chat_connectors_unsupported">Ezen a számítógépen nincsenek csevegés-csatlakozók. Frissítse az OpenRho-t rajta.</string>
+    <string name="server_error_archiving_unsupported">Ez a számítógép még nem tud archiválni. Frissítse az OpenRho-t rajta.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">Az OpenRho nem férhet hozzá a helyi hálózat eszközeihez. Engedélyezze a Közeli eszközök hozzáférést az OpenRho számára a Beállításokban, majd próbálja újra.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Névtelen munkamenet</string>
+    <string name="server_session_title_untitled">Új csevegés</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">A shell leállítva</string>
     <string name="server_tool_shell_exit_code">A parancs %1$d kóddal lépett ki</string>
-    <string name="server_notice_session_update">Munkamenet frissítése</string>
+    <string name="server_notice_session_update">Csevegésfrissítés</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Sikertelen csatlakozás</string>
@@ -103,8 +103,8 @@
     <string name="server_pairing_origin_path">útvonalat tartalmaz, pedig a kiszolgálónak a cím gyökerében kell lennie</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Kiszolgáló</string>
-    <string name="server_friendly_name_numbered">Kiszolgáló %1$s</string>
+    <string name="server_friendly_name_fallback">Az Ön számítógépe</string>
+    <string name="server_friendly_name_numbered">Számítógép %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Az üzenet elküldése után megszakadt a kapcsolat, így az üzenet megérkezhetett.</string>
@@ -115,8 +115,8 @@
     <string name="server_error_load_server_details">Nem sikerült betölteni a kiszolgáló adatait</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. Készítsen újat az OpenRho asztali verziójában (Beállítások → Párosítás).</string>
-    <string name="server_error_pairing_unsupported">Ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az OpenRho-ot a kiszolgálóján, vagy adja hozzá a kiszolgálót kézzel.</string>
+    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. Készítsen újat az OpenRho-ban a számítógépén: Gépek → Telefon párosítása (régebbi verziók: Beállítások → Párosítás).</string>
+    <string name="server_error_pairing_unsupported">Ez a számítógép még nem ismeri a párosítási linkeket. Frissítse az OpenRho-t rajta, vagy adja meg a címét kézzel.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Adjon meg egy érvényes HTTP vagy HTTPS kiszolgáló-URL-t.</string>
@@ -131,9 +131,9 @@
     <string name="server_error_list_folder">A kiszolgáló nem tudta listázni a mappa tartalmát</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Nem sikerült betölteni a projekteket és a munkameneteket</string>
-    <string name="server_error_load_session_family">Nem sikerült betölteni a munkamenetcsaládot</string>
-    <string name="server_error_load_session_ancestry">Nem sikerült betölteni az aktív munkamenet elődeit</string>
+    <string name="server_error_load_projects_and_sessions">Nem sikerült betölteni a projekteket és a csevegéseket</string>
+    <string name="server_error_load_session_family">Nem sikerült betölteni a csevegés segédjeit</string>
+    <string name="server_error_load_session_ancestry">Nem sikerült betölteni az aktív csevegést</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Máshol már megválaszolva</string>

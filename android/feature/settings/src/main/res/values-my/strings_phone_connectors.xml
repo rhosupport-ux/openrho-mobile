@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">ဤ %1$s ရှိ ချိတ်ဆက်ကိရိယာများ</string>
+    <string name="settings_phone_connectors_intro">ဤ %1$s သည် ချိတ်ဆက်ကိရိယာတစ်ခုနှင့် တိုက်ရိုက် ဆက်သွယ်သည်။ မော်ဒယ်က ၎င်းသို့ ပေးပို့သောအရာများသည် ဤ %1$s မှ ထွက်သွားမည်ဖြစ်ပြီး အကြိမ်တိုင်းတွင် သင့်ကို အရင်ဆုံး မေးပါမည်။</string>
+    <string name="settings_phone_connectors_no_model">ဤနေရာရှိ မည်သည့်မော်ဒယ်မှ ချိတ်ဆက်ကိရိယာကို မသုံးနိုင်သေးပါ။ သုံးနိုင်သည့် မော်ဒယ်များကို ယခင်စာမျက်နှာတွင် ဖော်ပြထားပါသည်။</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR ကို ချိတ်ဆက်ပါ</string>
+    <string name="settings_phone_connectors_ours_more">ကျွန်ုပ်တို့၏ ကိုယ်ပိုင်ကိရိယာများ။ တစ်ကြိမ်သာ အကောင့်ဝင်ပါ။</string>
+    <string name="settings_phone_connectors_ours_footer">၎င်း၏ ကိရိယာအချို့သည် သင့် RHOBEAR ခရက်ဒစ်ကို သုံးပါသည်။</string>
+    <string name="settings_phone_connectors_another">လိပ်စာဖြင့် အခြားတစ်ခု</string>
+    <string name="settings_phone_connectors_key">သော့</string>
+    <string name="settings_phone_connectors_key_show">ကျွန်ုပ်တွင် သော့ရှိသည်</string>
+    <string name="settings_phone_connectors_connect">ချိတ်ဆက်ပါ။</string>
+    <string name="settings_phone_connectors_another_footer">မည်သည့် MCP ဆာဗာမဆို အလုပ်လုပ်ပါသည်။ အကောင့်ဝင်ရန် လိုအပ်ပါက ၎င်း၏ စာမျက်နှာ ပွင့်လာပါမည်။ သော့သည် ဤ %1$s ပေါ်တွင်သာ ရှိနေပါမည်။</string>
+    <string name="settings_phone_connectors_pick">၎င်း၏ ကိရိယာများကို ရွေးပါ</string>
+    <string name="settings_phone_connectors_on">ကိရိယာ %2$d ခုတွင် %1$d ခု ဖွင့်ထားသည်</string>
+    <string name="settings_phone_connectors_check">ထပ်စစ်ဆေးပါ</string>
+    <string name="settings_phone_connectors_remove">ဖယ်ရှားပါ</string>
+    <string name="settings_phone_connectors_remove_title">ဤချိတ်ဆက်ကိရိယာကို ဖယ်ရှားမလား?</string>
+    <string name="settings_phone_connectors_remove_more">ဤ %1$s ပေါ်ရှိ မော်ဒယ်များသည် %2$s ကို ဆက်လက် သုံးနိုင်တော့မည် မဟုတ်သလို ဤနေရာမှလည်း သင့်အကောင့် ထွက်သွားပါမည်။</string>
+    <string name="settings_phone_connectors_keep">ဆက်ထားပါ</string>
+    <string name="settings_phone_connectors_footer">ဖုန်းပေါ်ရှိ မော်ဒယ်တစ်ခုသည် ကိရိယာပေါင်း %1$d ခုအထိ ခွဲခြားမှတ်သားနိုင်ပါသည်။ သင်လိုအပ်သည်များကို ဖွင့်ပါ။</string>
+</resources>

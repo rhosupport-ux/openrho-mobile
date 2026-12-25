@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">ဤစက် (%1$s) ပေါ်ရှိ မော်ဒယ်များ</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">ဤစက် (%1$s) ပေါ်ရှိ မော်ဒယ်ကို သုံးပါ</string>
+    <string name="settings_phone_models_chat">ချတ်စတင်ပါ</string>
+    <string name="settings_phone_models_intro">၎င်းတို့သည် ကွန်ပျူတာမလိုဘဲ ဖြေကြသည်။ အခမဲ့၊ အင်တာနက်မလို။ ချိတ်ဆက်ကိရိယာကို မသုံးခွင့်ပြုလျှင် သင့်စကားလုံးများ ဤစက် (%1$s) ပေါ်တွင်သာ ရှိနေမည်။</string>
+    <string name="settings_phone_models_cannot_run">ချတ်မော်ဒယ်များသည် ဤစက် (%1$s) ပေါ်တွင် မလည်ပတ်နိုင်ပါ။ ပိုအသစ်သော ပရိုဆက်ဆာ လိုသည်။ အသံများ လည်ပတ်နိုင်သည်။</string>
+    <string name="settings_phone_models_reading">ဤစက် (%1$s) ပေါ်တွင် ဘာရှိသည်ကို စစ်ဆေးနေသည်</string>
+    <string name="settings_phone_models_no_internet">ယခု အင်တာနက် မရှိပါ။</string>
+    <string name="settings_phone_models_no_internet_more">ရှိပြီးသား မော်ဒယ်များက ဆက်ဖြေသည်။ ဒေါင်းလုဒ်နှင့် ရှာဖွေမှုများသည် Wi-Fi သို့မဟုတ် မိုဘိုင်းဒေတာကို စောင့်သည်။</string>
+    <string name="settings_phone_models_note_ready">%1$s အဆင်သင့်ဖြစ်ပြီ။</string>
+    <string name="settings_phone_models_note_freed">%1$s ကို ဖျက်လိုက်ပါပြီ။ %2$s နေရာလွတ် ပြန်ရပါပြီ။</string>
+    <string name="settings_phone_models_note_deleted">%1$s ကို ဖျက်လိုက်ပါပြီ။</string>
+    <string name="settings_phone_models_on_phone">ဤစက် (%1$s) ပေါ်တွင်</string>
+    <string name="settings_phone_models_empty">ဤ %1$s တွင် ဘာမှ မရှိသေးပါ။</string>
+    <string name="settings_phone_models_empty_offered">ဤ %1$s တွင် ဘာမှ မရှိသေးပါ။ “ဤနေရာတွင် ကောင်းစွာ အလုပ်လုပ်သည်” အောက်ရှိ မော်ဒယ်များနှင့် ကိုက်ညီပါသည်။</string>
+    <string name="settings_phone_models_space_none">နေရာ မသုံးရသေးပါ။</string>
+    <string name="settings_phone_models_space_used">%1$s သုံးပြီး။</string>
+    <string name="settings_phone_models_space">%1$s သုံးပြီး၊ %2$s လွတ်သည်။</string>
+    <string name="settings_phone_models_runs_well_here">ဤနေရာတွင် ကောင်းစွာ လည်ပတ်သည်</string>
+    <string name="settings_phone_models_runs_slowly">လည်ပတ်သည်၊ သို့သော် နှေးသည်</string>
+    <string name="settings_phone_models_runs_slowly_more">ဤအရာများသည် ဤနေရာတွင် ဖြေနိုင်သော်လည်း တစ်ခုချင်းစီအတွက် ပိုကြာကြာ စောင့်ရမည်။</string>
+    <string name="settings_phone_models_too_big">ဤစက် (%1$s) အတွက် အလွန်ကြီးသည်</string>
+    <string name="settings_phone_models_too_big_more">၎င်းတို့ကို ရှိသည်ထက် မှတ်ဉာဏ်ပိုလိုသည်။ ဘာတွေရှိသည်ကို သင်သိရန် ဤနေရာတွင် ထားသည်။</string>
+    <string name="settings_phone_models_fits">ဤစက် (%1$s) နှင့် ကိုက်ညီသည်</string>
+    <string name="settings_phone_models_runs_well">ကောင်းစွာ လည်ပတ်သည်</string>
+
+    <string name="settings_phone_models_in_use">သုံးနေသည်</string>
+    <string name="settings_phone_models_ready">အဆင်သင့်</string>
+    <string name="settings_phone_models_paused">ခေတ္တရပ်ထားသည်</string>
+    <string name="settings_phone_models_checking">စစ်ဆေးနေသည်</string>
+    <string name="settings_phone_models_checking_file">ဖိုင်ကို စစ်ဆေးနေသည်</string>
+    <string name="settings_phone_models_waits_for">%1$s ကို စောင့်နေသည်</string>
+    <string name="settings_phone_models_paused_at">%1$s တွင် ခေတ္တရပ်ထားသည်</string>
+    <string name="settings_phone_models_downloading">%1$s ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <string name="settings_phone_models_download">ဒေါင်းလုဒ်</string>
+    <string name="settings_phone_models_pause">ခေတ္တရပ်ပါ</string>
+    <string name="settings_phone_models_resume">ဆက်လုပ်ပါ</string>
+    <string name="settings_phone_models_use">သုံးပါ</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%2$s မှ %1$s</string>
+
+    <string name="settings_phone_models_no_space">၎င်းသည် %1$s လိုပြီး ဤစက် (%3$s) တွင် %2$s လွတ်သည်။ နေရာလွတ်စေပြီး ထပ်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_needs_wifi">ဒေါင်းလုဒ်များသည် Wi-Fi ကို စောင့်သည်။ Wi-Fi ဖွင့်ပါ၊ သို့မဟုတ် မိုဘိုင်းဒေတာကို ခွင့်ပြုပါ။</string>
+    <string name="settings_phone_models_offline">ယခု အင်တာနက် မရှိပါ။ Wi-Fi သို့မဟုတ် မိုဘိုင်းဒေတာကို စစ်ပြီး ထပ်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_gated">ဤဖိုင်ကို မပေးမီ Hugging Face က ဖန်တီးသူ၏ စည်းကမ်းချက်များကို လက်ခံထားသော အကောင့်တစ်ခု လိုသည်။ မော်ဒယ်၏ စာမျက်နှာကို ဖွင့်ပြီး လက်ခံကာ ထပ်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_gone">ဖန်တီးသူက ဤဖိုင်ကို ဖယ်ရှားလိုက်ပါပြီ။ မည်သည့်အရာမှ မသိမ်းဆည်းထားပါ။ စာရင်းမှ ဖယ်ရှားလိုက်ပါ။</string>
+    <string name="settings_phone_models_wrong_file">ဖိုင်သည် ၎င်း၏ လက်ဗွေရာနှင့် မကိုက်ညီသဖြင့် စွန့်ပစ်လိုက်ပါပြီ။ မည်သည့်အရာမှ မသိမ်းထားပါ။ ပြန်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_use_mobile">မိုဘိုင်းဒေတာ သုံးပါ</string>
+    <string name="settings_phone_models_open_page">စာမျက်နှာကို ဖွင့်ပါ</string>
+    <string name="settings_phone_models_remove">ဖယ်ရှားပါ</string>
+
+    <string name="settings_phone_models_mobile_title">မိုဘိုင်းဒေတာ သုံးမလား။</string>
+    <string name="settings_phone_models_mobile_message">%1$s သည် %2$s ဖြစ်သည်။ ယခု ယူလျှင် သင့်မိုဘိုင်းဒေတာကို သုံးမည်။</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi ကို စောင့်ပါ</string>
+    <string name="settings_phone_models_delete_title">ဤမော်ဒယ်ကို ဖျက်မလား?</string>
+    <string name="settings_phone_models_delete_message">%1$s ပြန်လာမည်။ နောက်မှ ထပ်ယူနိုင်သည်။</string>
+    <string name="settings_phone_models_delete_message_empty">ဤမော်ဒယ်ကို စာရင်းမှ ဖယ်ရှားပါမည်။ နောက်မှ ပြန်ယူနိုင်ပါသည်။</string>
+    <string name="settings_phone_models_keep">ထားပါ</string>
+
+    <string name="settings_phone_models_search">Hugging Face တွင် ရှာပါ</string>
+    <string name="settings_phone_models_search_more">ဖိုင်တစ်ခုချင်းစီက သင်မယူမီ ဤနေရာတွင် မည်သို့ လည်ပတ်မည်ကို ပြောပြသည်။</string>
+    <string name="settings_phone_models_search_field">မော်ဒယ်အမည် သို့မဟုတ် ဖန်တီးသူ</string>
+    <string name="settings_phone_models_search_hint">အနည်းဆုံး စာလုံးနှစ်လုံး ရိုက်ပါ။</string>
+    <string name="settings_phone_models_searching">ရှာနေသည်</string>
+    <string name="settings_phone_models_search_none">“%1$s” နှင့် ကိုက်ညီသော မော်ဒယ် မရှိပါ။</string>
+    <string name="settings_phone_models_search_none_more">ဖန်တီးသူ၏ အမည်ကို သို့မဟုတ် စကားလုံးနည်းနည်းဖြင့် ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_search_offline">ရှာဖွေရန် အင်တာနက်လိုသည်။ Wi-Fi သို့မဟုတ် မိုဘိုင်းဒေတာကို စစ်ပြီး ထပ်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_search_wrong_key">ဤ %1$s တွင် သိမ်းထားသော သော့ကို Hugging Face က လက်မခံပါ။ အောက်တွင် အသစ်တစ်ခု ကူးထည့်ပါ။</string>
+    <string name="settings_phone_models_search_failed">Hugging Face တွင် မရှာနိုင်ပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_search_gated">Hugging Face က ဖန်တီးသူ၏ စည်းကမ်းချက်များကို လက်ခံထားသော အကောင့်တစ်ခု လိုသည်။ မော်ဒယ်၏ စာမျက်နှာကို ဖွင့်ပါ။</string>
+    <string name="settings_phone_models_needs_account">အကောင့် လိုသည်</string>
+
+    <string name="settings_phone_models_files">ဖိုင်များ</string>
+    <string name="settings_phone_models_files_more">ဖိုင်တစ်ခုချင်းစီက ဤစက် (%1$s) ပေါ်တွင် မည်သို့ လည်ပတ်မည်ကို ပြောပြသည်။ လိုချင်သည့်တစ်ခုကို ဒေါင်းလုဒ်လုပ်ပါ။</string>
+    <string name="settings_phone_models_files_checking">ဖိုင်များကို စစ်ဆေးနေသည်</string>
+    <string name="settings_phone_models_files_none">ဤမော်ဒယ်တွင် ဤ %1$s ဖတ်နိုင်သော ဖိုင် မရှိပါ။</string>
+    <string name="settings_phone_models_files_failed">ဤမော်ဒယ်၏ ဖိုင်များကို မပြနိုင်ပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_add_failed">ဤမော်ဒယ်ကို မထည့်နိုင်ပါ။ ထပ်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_no_check_value">ဝက်ဘ်ဆိုက်က ဤဖိုင်အတွက် စစ်ဆေးတန်ဖိုး မပေးသဖြင့် စစ်၍မရပါ။</string>
+    <string name="settings_phone_models_no_version">ဝက်ဘ်ဆိုက်က သတ်မှတ်ထားသော ဗားရှင်းကို မဖော်ပြပါ။ ထပ်ကြိုးစားပါ။</string>
+
+    <string name="settings_phone_models_own_key">ကိုယ်ပိုင်သော့ကို သုံးပါ</string>
+    <string name="settings_phone_models_key_title">သင့် Hugging Face သော့</string>
+    <string name="settings_phone_models_key_asked">ဤမော်ဒယ်သည် သော့တစ်ခု လိုအပ်ပါသည်</string>
+    <string name="settings_phone_models_key_field">သင့် Hugging Face သော့</string>
+    <string name="settings_phone_models_key_saved">သော့တစ်ခု သိမ်းထားပြီးပါပြီ။ ပြောင်းရန် အခြားတစ်ခု ကူးထည့်ပါ။</string>
+    <string name="settings_phone_models_key_more">ဤစက် (%1$s) ပေါ်တွင်သာ သိမ်းထားပြီး တောင်းဆိုသော မော်ဒယ်များအတွက်သာ သုံးသည်။</string>
+    <string name="settings_phone_models_key_check">သော့ကို စစ်ပါ</string>
+    <string name="settings_phone_models_key_gated">ဤဖိုင်ကို မပေးမီ Hugging Face က ဖန်တီးသူ၏ စည်းကမ်းချက်များကို လက်ခံထားသော အကောင့်တစ်ခု လိုသည်။</string>
+    <string name="settings_phone_models_key_works">Hugging Face က ဤသော့ကို လက်ခံပါသည်။</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face က ထိုသော့ကို လက်မခံပါ။ စာမျက်နှာတွင် စစ်ဆေးပြီးနောက် ထပ်မံ ကူးထည့်ပါ။</string>
+    <string name="settings_phone_models_key_none">သော့ မသိမ်းရသေးပါ။ သင့်သော့ကို အရင် ကူးထည့်ပါ။</string>
+    <string name="settings_phone_models_key_offline">အင်တာနက် မရှိသေးသောကြောင့် သော့ကို အခု မစစ်ဆေးနိုင်ပါ။ အင်တာနက် ရသောအခါ ပြန်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_key_failed">သော့ကို စစ်ဆေး၍ မရပါ။ ပြန်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_key_status">Hugging Face က %1$d ဟု ပြန်ဖြေသည်။ နောက်မှ ထပ်ကြိုးစားပါ။</string>
+
+    <string name="settings_phone_models_line_code">ကုဒ်ရေးပြီး စစ်ပေးသည်။</string>
+    <string name="settings_phone_models_line_questions_code">မေးခွန်းများကို ဖြေပြီး ကုဒ်ကို ကူညီသည်။</string>
+    <string name="settings_phone_models_line_short_writing">မေးခွန်းတိုများကို ဖြေပြီး သင့်စာရေးမှုကို ပြင်ပေးသည်။</string>
+    <string name="settings_phone_models_line_questions_notes">မေးခွန်းများကို ဖြေပြီး မှတ်စုရှည်များကို အနှစ်ချုပ်ပေးသည်။</string>
+    <string name="settings_phone_models_line_questions_writing">မေးခွန်းများကို ဖြေပြီး သင့်စာရေးမှုကို ပြင်ပေးသည်။</string>
+    <string name="settings_phone_models_line_short">မေးခွန်းတိုများကို ဖြေသည်။</string>
+    <string name="settings_phone_models_voices">အသံများ</string>
+    <string name="settings_phone_models_line_voice">အဖြေများကို အင်္ဂလိပ်လို အသံထွက်ဖတ်ပေးသည်။ Alba MacKenna က ပြောပြီး Kyutai က ပြုလုပ်သည်။</string>
+    <string name="settings_phone_models_line_quick">မေးခွန်းတိုများကို မြန်မြန်ဖြေသည်။</string>
+    <string name="settings_phone_models_line_found">မေးခွန်းများကို ဖြေသည်။</string>
+</resources>

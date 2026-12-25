@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">Није могуће приступити OpenRho серверу</string>
     <string name="server_error_folder_gone">Фасцикла више не постоји</string>
     <string name="server_error_uploads_unsupported">Овај сервер не подржава прилоге датотека. Ажурирајте OpenRho на вашем серверу.</string>
+    <string name="server_error_chat_connectors_unsupported">Овај рачунар нема конекторе за ћаскање. Ажурирајте OpenRho на њему.</string>
     <string name="server_error_archiving_unsupported">Овај сервер не подржава архивирање. Ажурирајте OpenRho на вашем серверу.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -220,4 +221,6 @@
     <string name="server_model_variant_max">Максимално</string>
     <string name="server_delivery_steering">Усмеравање</string>
     <string name="server_delivery_queued">У реду чекања</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Одговори без интернета</string>
 </resources>

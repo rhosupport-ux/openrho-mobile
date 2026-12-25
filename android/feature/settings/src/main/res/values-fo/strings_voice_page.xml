@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">Ókeypis. Telefonin tín brúkir sítt mál, einki at taka niður</string>
     <string name="settings_voice_page_hears_footer">Tað er mikrofonin í boðkassanum. Í lívandi samrøðu hoyrir AI\'in sjálvt: %1$s.</string>
     <string name="settings_voice_page_free_title">Ókeypis, %1$s-in tín</string>
-    <string name="settings_voice_page_free_note">Android hoyrir tær og tosar; tín seta svarar við sínum egna modell. Eingin lykil.</string>
+    <string name="settings_voice_page_free_note">Android hoyrir tær og talar; egna modellið hjá hesum prátinum svarar. Eingin lykil.</string>
     <string name="settings_voice_page_free_footer">Rho tosar við røddini, ið tú velur undir Talar.</string>
     <string name="settings_voice_page_free_value">Modellin, sum tín seta brúkar</string>
     <string name="settings_voice_page_own_key_note">Við tínum egna %1$s lykli</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s hoyrir sjálvt, tá ið liðugt er. Tað er einki at seta.</string>
     <string name="settings_voice_page_turns_realtime">Eg seti tað sjálvur, við Realtime</string>
     <string name="settings_voice_page_key_header">Lyklar til lívandi samrøðu</string>
-    <string name="settings_voice_page_key_footer">Bert ein lívandi raddmodell tørvar ein. Ein OpenAI ella xAI lykil verður verandi á telefonini, ein Google lykil fer til ambætaran tín. Fyri setur tínar kanst tú brúka allar veitarar.</string>
-    <string name="settings_voice_page_key_chats">Lyklar til setur tínar</string>
-    <string name="settings_voice_page_key_google">Tað er ein Google lykil. Google samrøður renna umambætaran tín: legg lykilin afturat har.</string>
+    <string name="settings_voice_page_key_footer">Bert eitt lívandi raddmodell hevur brúk fyri einum. Ein OpenAI- ella xAI-lykil verður verandi á hesi eindini, ein Google-lykil fer á tína teldu. Til tíni prát virkar hvør sum helst veitari.</string>
+    <string name="settings_voice_page_key_chats">Lyklar til tíni prát</string>
+    <string name="settings_voice_page_key_google">Hetta er ein Google-lykil. Google-samrøður koyra gjøgnum tína teldu: legg lykilin afturat har.</string>
+    <string name="settings_voice_page_key_chat">Hetta er ein %1$s-lykil. Rødd krevur ein OpenAI-lykil.</string>
     <string name="settings_voice_page_read_answers">Les svar upp</string>
     <string name="settings_voice_page_read_answers_footer">Hvørt liðugt svar í setuni, ið tú hyggur á, verður lesið upp av sjálvum sær. Eitt trýst á høgtalaran undir steðgar tað.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">Á ambætaranum tín</string>
     <string name="settings_voice_page_maker_own_address">Tín egna adressa</string>
     <string name="settings_voice_page_maker_add_another">Legg afturat øðrum</string>
-    <string name="settings_voice_page_maker_needs_key">Tørvar lykil á ambætaranum tín</string>
+    <string name="settings_voice_page_maker_needs_key">Krevur ein lykil á tínari teldu</string>
     <string name="settings_voice_page_maker_make_key">Ger lykil á %1$s</string>
     <string name="settings_voice_page_maker_asking">Spyr %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s svaraði ikki.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Steðga %1$s</string>
     <string name="settings_voice_page_maker_playing">Spælir</string>
     <string name="settings_voice_page_maker_play_hint">Spælir eina setning á tínari kredit hjá %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Tá tú steðgar at tosa, skrivar %1$s tær orðini niður, við lyklinum á ambætaranum. Um tað ikki svarar, standa orðini eftir í %2$s.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Tá tú gevst at tosa, skrivar %1$s tíni orð niður við lyklinum á tínari teldu. Um tað ikki svarar, standa orðini hjá hesum %2$s eftir.</string>
     <string name="settings_voice_page_maker_who_reads">Hvor lesur</string>
-    <string name="settings_voice_page_maker_reads_footer">Hvert endaða svar í setuni, ið tú hyggur á, verður lesið av sjálvum sær, við lyklinum á ambætaranum. Um makerin ikki svarar, lesur tín %1$s tað og sigur tað.</string>
+    <string name="settings_voice_page_maker_reads_footer">Hvørt liðugt svar í prátinum, tú hyggur at, verður lisið av sær sjálvum við lyklinum á tínari teldu. Um framleiðarin ikki svarar, lesur tín %1$s tað og sigur frá.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Trýst á Hoyr undir einum svari fyri at hoyra tað lesið av tí makerinum, ið tú velur her.</string>
     <string name="settings_voice_page_maker_on_this_phone">Á hesari telefonini</string>
     <string name="settings_voice_page_maker_on_this_tablet">Á hesum teldlinum</string>
