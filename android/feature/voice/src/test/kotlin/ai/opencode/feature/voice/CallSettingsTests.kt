@@ -10,6 +10,7 @@ import ai.opencode.feature.voice.VoiceFeature.State
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.EventStream
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.LockIsolated
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.append
+import ai.opencode.feature.voice.VoiceFeatureTestSupport.copy
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.date
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.live
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.receive
