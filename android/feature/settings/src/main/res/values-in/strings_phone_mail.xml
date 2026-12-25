@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Surel di %1$s ini</string>
+    <string name="settings_phone_mail_intro">%1$s ini mengambil surel Anda sendiri, dan sebuah model di dalamnya memberi tahu apa yang membutuhkan Anda. Tidak ada yang dikirim ke kami atau ke komputer Anda.</string>
+    <string name="settings_phone_mail_no_model">Dapatkan model dan ia akan memberi tahu apa yang penting.</string>
+    <string name="settings_phone_mail_check">Periksa Sekarang</string>
+    <string name="settings_phone_mail_checking">Memeriksa…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Terakhir dilihat: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Periksa Sendiri</string>
+    <string name="settings_phone_mail_by_itself_footer">Sekitar setiap 15 menit, lebih jarang saat ponsel diam. Anda mendapat pemberitahuan saat ada yang membutuhkan Anda.</string>
+    <string name="settings_phone_mail_no_notices">Pemberitahuan dimatikan untuk aplikasi ini, jadi Anda tidak akan menerimanya. Aktifkan di pengaturan Android.</string>
+    <string name="settings_phone_mail_matters">Membutuhkan Anda</string>
+    <string name="settings_phone_mail_unsorted">Belum diurutkan</string>
+    <string name="settings_phone_mail_rest">Tidak ada yang mendesak (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Model berkata: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Tanpa pengirim</string>
+    <string name="settings_phone_mail_no_subject">Tanpa subjek</string>
+    <string name="settings_phone_mail_boxes">Kotak surat</string>
+    <string name="settings_phone_mail_add">Tambah Kotak Surat</string>
+    <string name="settings_phone_mail_address">Alamat surel</string>
+    <string name="settings_phone_mail_app_password">Kata sandi aplikasi</string>
+    <string name="settings_phone_mail_server">Server, misalnya imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Ia hanya membaca: tidak ada yang berubah di kotak surat Anda, dan surel tetap belum dibaca. Kata sandi tetap di %1$s ini.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Kata sandi aplikasi adalah kata sandi yang dibuat %1$s khusus untuk aplikasi ini. Anda bisa mencabutnya di sana kapan saja. Kata sandi itu tetap di %2$s ini.</string>
+    <string name="settings_phone_mail_make_password">Cara Membuatnya di %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s hanya mengizinkan aplikasi masuk lewat halaman masuk miliknya sendiri. Itu belum bisa dipakai di sini.</string>
+    <string name="settings_phone_mail_read_why">Baca Alasannya di %1$s</string>
+    <string name="settings_phone_mail_server_more">Halaman bantuan perusahaan surel Anda menyebutkan server IMAP-nya. Port-nya hampir selalu 993.</string>
+    <string name="settings_phone_mail_remove">Hapus</string>
+    <string name="settings_phone_mail_remove_title">Hapus Kotak Surat Ini?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Kata sandi untuk %1$s dan semua yang dibaca darinya meninggalkan %2$s ini. Surel Anda tetap di tempatnya.</string>
+    <string name="settings_phone_mail_keep">Pertahankan</string>
+</resources>

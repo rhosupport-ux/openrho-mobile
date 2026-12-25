@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Jalannya obrolan</string>
     <string name="system_channel_session_updates">Pembaruan obrolan</string>
     <string name="system_channel_shared_items">Item yang dibagikan</string>
+    <string name="system_channel_mail">Surel</string>
     <string name="system_channel_push_attention">Perlu tindakan Anda</string>
     <string name="system_channel_push_finished">Selesai</string>
     <string name="system_channel_push_failed">Gagal</string>
@@ -179,4 +180,15 @@
     <string name="system_share_sessions_title">Obrolan</string>
     <string name="system_share_pinned_header">Disematkan</string>
     <string name="system_share_recents_header">Terbaru</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d surel membutuhkan Anda</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d surel baru</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Belum diurutkan. Buka halaman untuk melihat apa yang penting.</string>
 </resources>
