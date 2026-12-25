@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">सेशन</string>
-    <string name="system_home_widget_sessions_description">आपके सेशन, जिनमें आपकी ज़रूरत है वे सबसे पहले</string>
+    <string name="system_home_widget_sessions_title">चैटें</string>
+    <string name="system_home_widget_sessions_description">आपकी चैटें, जिनमें आपकी ज़रूरत है वे सबसे पहले</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d को आपकी ज़रूरत है</item>
         <item quantity="other">%d को आपकी ज़रूरत है</item>
@@ -16,7 +16,7 @@
     <string name="system_home_widget_sessions_offline">ऑफ़लाइन · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">ऑफ़लाइन</string>
     <string name="system_home_widget_sessions_refresh">रीफ़्रेश करें</string>
-    <string name="system_home_widget_sessions_empty">अभी कोई सेशन नहीं</string>
+    <string name="system_home_widget_sessions_empty">अभी कोई चैट नहीं</string>
     <string name="system_home_widget_sessions_needs_input">आपके इनपुट की ज़रूरत है</string>
     <string name="system_home_widget_sessions_working_now">कार्य जारी है</string>
     <string name="system_home_widget_sessions_last_seen_working">पिछली बार कार्य जारी था</string>

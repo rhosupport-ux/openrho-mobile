@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">मुफ़्त, यह %1$s पर</string>
     <string name="settings_voice_page_free_note">Android आपको सुनता है और बोलता है; इस चैट का अपना मॉडल जवाब देता है। कोई कुंजी नहीं।</string>
     <string name="settings_voice_page_free_footer">Rho, Speaks में चुनी गई आवाज़ से बात करता है.</string>
-    <string name="settings_voice_page_free_value">आपके सेशन का मॉडल</string>
+    <string name="settings_voice_page_free_value">आपकी चैट का मॉडल</string>
     <string name="settings_voice_page_own_key_note">अपने %1$s कुंजी के साथ</string>
     <string name="settings_voice_page_speaks_talk">लाइव बातचीत में</string>
     <string name="settings_voice_page_speaks_aloud">जवाब ज़ोर से पढ़ना</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">यह एक Google कुंजी है। Google बातचीत आपके कंप्यूटर के ज़रिए चलती है: कुंजी वहीं जोड़ें।</string>
     <string name="settings_voice_page_key_chat">यह एक %1$s कुंजी है। आवाज़ के लिए OpenAI कुंजी चाहिए।</string>
     <string name="settings_voice_page_read_answers">उत्तर ज़ोर से पढ़ें</string>
-    <string name="settings_voice_page_read_answers_footer">आप जो सेशन देख रहे हैं, उसके हर पूरे जवाब को अपने आप पढ़ा जाता है. इसके नीचे स्पीकर पर टैप करने से यह रुक जाता है.</string>
+    <string name="settings_voice_page_read_answers_footer">आप जो चैट देख रहे हैं, उसकी हर पूरी हुई जवाब अपने आप पढ़ी जाती है। नीचे दिए स्पीकर पर टैप करते ही वह रुक जाती है।</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">मुफ़्त. आपके शब्द इस %1$s पर लिखे जाते हैं.</string>
     <string name="settings_voice_page_maker_free_speaks_note">मुफ़्त. आपके %1$s में पहले से आवाज़ें हैं.</string>
-    <string name="settings_voice_page_maker_on_computer">अपने सर्वर पर</string>
+    <string name="settings_voice_page_maker_on_computer">आपके कंप्यूटर पर</string>
     <string name="settings_voice_page_maker_own_address">अपना पता</string>
     <string name="settings_voice_page_maker_add_another">एक और जोड़ें</string>
     <string name="settings_voice_page_maker_needs_key">आपके कंप्यूटर पर कुंजी की ज़रूरत है</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">%1$s से पूछ रहा है…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s ने जवाब नहीं दिया.</string>
     <string name="settings_voice_page_maker_try_again">फिर से कोशिश करें</string>
-    <string name="settings_voice_page_maker_needs_update">अपने सर्वर पर OpenRho अपडेट करें ताकि देख सकें कि %1$s क्या देता है.</string>
+    <string name="settings_voice_page_maker_needs_update">देखने के लिए कि %1$s क्या देता है, अपने कंप्यूटर पर OpenRho अपडेट करें।</string>
     <string name="settings_voice_page_maker_speaks_footer">%1$s आपके जवाब कैसे पढ़ता है: पहले मॉडल चुनें, फिर आवाज़.</string>
     <string name="settings_voice_page_maker_hears_footer">%1$s आपके शब्द कैसे लिखता है: मॉडल चुनें.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s कोई मॉडल नहीं रखता. जो चाहिए वह टाइप करें.</string>

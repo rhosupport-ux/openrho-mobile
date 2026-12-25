@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">शेयर किए गए आइटम नहीं जुड़ सके</string>
-    <string name="app_alert_open_session_failed_title">सेशन नहीं खुल सका</string>
+    <string name="app_alert_open_session_failed_title">चैट नहीं खुल सकी</string>
     <string name="app_alert_pairing_failed_title">सर्वर से पेयर नहीं हो सका</string>
     <string name="app_pairing_confirm">पेयर करें</string>
 
@@ -31,7 +31,7 @@
     <string name="app_servers_edit_description">%1$s संपादित करें</string>
     <string name="app_servers_remove_description">%1$s हटाएँ</string>
     <string name="app_servers_remove_confirm_title">%1$s हटाएँ?</string>
-    <string name="app_servers_remove_confirm_message">इस %1$s से सहेजा गया पता और पासवर्ड हट जाएगा। सर्वर पर मौजूद सेशन पर कोई असर नहीं पड़ेगा।</string>
+    <string name="app_servers_remove_confirm_message">इस %1$s पर सहेजा पता और पासवर्ड भूल जाएगा। सर्वर की चैट पर कोई असर नहीं पड़ेगा।</string>
     <string name="app_servers_remove_confirm">सर्वर हटाएँ</string>
 
     <!-- Connection error card -->
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">वैकल्पिक</string>
     <string name="app_connection_progress_pairing">पेयर हो रहा है</string>
     <string name="app_connection_progress_connecting">कनेक्ट हो रहा है</string>
-    <string name="app_connection_progress_loading_sessions">सेशन लोड हो रहे हैं</string>
+    <string name="app_connection_progress_loading_sessions">चैटें लोड हो रही हैं</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s से पेयर करें?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">पेयरिंग</string>
     <string name="app_error_phase_connect">कनेक्ट करें</string>
-    <string name="app_error_phase_load_sessions">सेशन लोड करें</string>
+    <string name="app_error_phase_load_sessions">चैटें लोड करें</string>
     <string name="app_error_candidate_detail">विकल्प %1$d: %2$s</string>
     <string name="app_error_invalid_address">उपलब्ध नहीं (अमान्य पता)</string>
     <string name="app_error_title_pair">पेयर नहीं हो सका</string>
-    <string name="app_error_title_load_sessions">सेशन लोड नहीं हो सके</string>
+    <string name="app_error_title_load_sessions">चैटें लोड नहीं हो सकीं</string>
     <string name="app_error_title_connect">%1$s से कनेक्ट नहीं हो सका</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s से कनेक्ट नहीं हो सका</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">सर्वर</string>
+    <string name="app_resonance_server_fallback_name">आपका कंप्यूटर</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">नाम</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">आपका क्लिपबोर्ड खाली है</string>
     <string name="app_paste_not_a_pairing_link">यह पेयरिंग लिंक नहीं है</string>
-    <string name="app_server_no_longer_saved">यह सर्वर अब इस %1$s पर सहेजा हुआ नहीं है। सेशन खोलने के लिए इससे फिर कनेक्ट करें।</string>
-    <string name="app_session_no_longer_available">शायद इसे हटा दिया गया है या सर्वर उपलब्ध नहीं है।</string>
+    <string name="app_server_no_longer_saved">यह सर्वर अब इस %1$s पर सहेजा नहीं है। चैट खोलने के लिए इससे फिर से कनेक्ट करें।</string>
+    <string name="app_session_no_longer_available">इसे हटा दिया गया होगा, या सर्वर उपलब्ध नहीं है।</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s से कनेक्ट हो गया</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">खाता हटाने के लिए साइन आउट करें, फिर से साइन इन करें और 5 मिनट के अंदर हटाएँ। इससे पक्का होता है कि यह आप ही हैं।</string>
     <string name="app_account_delete_apple_plan">App Store पर आपका एक प्लान है। पहले उसे वहाँ रद्द करें, फिर अपना खाता हटाएँ।</string>
     <string name="app_account_delete_failed">आपका खाता हटाया नहीं जा सका। फिर से कोशिश करें या support@rhobear.ai पर लिखें।</string>
-    <string name="app_account_no_servers">अभी आपके खाते पर कोई सर्वर नहीं है। अपने सर्वर पर OpenRho डेस्कटॉप खोलें और वहीं उसी खाते से साइन इन करें।</string>
+    <string name="app_account_no_servers">आपके खाते पर अभी कोई सर्वर नहीं है। अपने कंप्यूटर पर OpenRho खोलें और वहीं उसी खाते से साइन इन करें।</string>
     <string name="app_account_server_online">ऑनलाइन</string>
     <string name="app_account_server_offline">ऑफ़लाइन</string>
     <string name="app_account_no_browser">इस फ़ोन पर साइन इन करने के लिए कोई ब्राउज़र नहीं है। ब्राउज़र इंस्टॉल करें या चालू करें, फिर फिर से कोशिश करें।</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">मेरा प्लान रखें</string>
     <string name="app_plans_cancel_at_google">Google पर रद्द करें</string>
     <string name="app_plans_delete_first">Google Play अभी भी आपका प्लान नवीनीकृत कर रहा है। पहले उसे वहाँ रद्द करें, फिर अपना खाता हटाएँ।</string>
-    <string name="app_pairing_invalid_code">यह OpenRho पेयरिंग कोड नहीं है। अपने सर्वर पर OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग खोलें, फिर उसका QR कोड स्कैन करें या उसका लिंक कॉपी करें।</string>
+    <string name="app_pairing_invalid_code">यह OpenRho पेयरिंग कोड नहीं है। कंप्यूटर पर OpenRho में Machines → Pair a Phone खोलें (पुराने संस्करणों में: Settings → Pairing), फिर इसका QR कोड स्कैन करें या इसका लिंक कॉपी करें।</string>
     <string name="app_pairing_unusable_address">इस पेयरिंग कोड का “%1$s” इस्तेमाल नहीं हो सका: %2$s।</string>
-    <string name="app_pairing_loopback">वह सर्वर सिर्फ़ localhost पर कनेक्शन स्वीकार करता है, इसलिए यह %1$s उस तक नहीं पहुँच सकता। इसके बजाय OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग से पेयर करें—यह तरीका किसी भी नेटवर्क से काम करता है।</string>
+    <string name="app_pairing_loopback">यह सर्वर केवल localhost पर सुनता है, इसलिए यह %1$s तक उसे नहीं पहुँच सकता। इसके बजाय कंप्यूटर पर OpenRho में Machines → Pair a Phone से पेयर करें, जो किसी भी नेटवर्क से काम करता है।</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">जिस सर्वर पर आपने शेयर किया था, वह अब इस डिवाइस पर सहेजा हुआ नहीं है। उससे फिर कनेक्ट करें, फिर दोबारा शेयर करें।</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">पिछली बार इस्तेमाल</string>
-    <string name="app_server_form_hint_new">OpenRho डेस्कटॉप की सेटिंग्स → पेयरिंग से पेयरिंग लिंक पेस्ट करें, या उस पते और पासवर्ड का उपयोग करें जिसके साथ आपका OpenRho सर्वर चलता है।</string>
+    <string name="app_server_form_hint_new">कंप्यूटर पर OpenRho में Machines → Pair a Phone का पेयरिंग लिंक पेस्ट करें (पुराने संस्करणों में: Settings → Pairing), या वे पता और पासवर्ड इस्तेमाल करें जिन पर आपका OpenRho सर्वर चल रहा है।</string>
     <string name="app_server_form_hint_edit_paired">इस सर्वर से कनेक्ट होते ही बदलाव सहेजे जाएँगे। यह सर्वर पेयर किया गया था, इसलिए इसका पासवर्ड एक सेशन टोकन है; इसे बदलने के बजाय नया पेयरिंग कोड स्कैन करें।</string>
     <string name="app_server_form_hint_edit">इस सर्वर से कनेक्ट होते ही बदलाव सहेजे जाएँगे।</string>
-    <string name="app_account_unreachable">अभी साइन-इन से संपर्क नहीं हो पा रहा। अपना इंटरनेट जाँचें, या इसके बजाय अपना सर्वर कनेक्ट करें।</string>
+    <string name="app_account_unreachable">अभी साइन-इन तक नहीं पहुँच सकते। अपना इंटरनेट जाँचें, या इसके बजाय अपना कंप्यूटर कनेक्ट करें।</string>
 </resources>

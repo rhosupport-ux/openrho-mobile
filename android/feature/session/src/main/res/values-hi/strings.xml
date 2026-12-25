@@ -48,12 +48,12 @@
     <string name="session_pushed_open_site">साइट खोलें</string>
     <string name="session_pushed_view_pull_request">पुल रिक्वेस्ट देखें</string>
     <string name="session_pushed_open_pull_request">पुल रिक्वेस्ट खोलें</string>
-    <string name="session_pushed_sign_in">अपने कंप्यूटर पर GitHub में साइन इन करें।</string>
+    <string name="session_pushed_sign_in">यहाँ जाँचें देखने के लिए अपने कंप्यूटर पर GitHub में साइन इन करें।</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">चल रहे सबएजेंट, स्क्रिप्ट और शेल दिखाएँ</string>
     <string name="session_background_work_collapsed_description">संक्षिप्त</string>
     <string name="session_background_work_expanded_description">विस्तृत</string>
-    <string name="session_background_work_open_subagent_label">सबएजेंट का सेशन खोलें</string>
+    <string name="session_background_work_open_subagent_label">सबएजेंट की चैट खोलें</string>
     <string name="session_background_work_show_shell_label">शेल का आउटपुट दिखाएँ</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">अनुशंसित</string>
@@ -98,8 +98,8 @@
     <string name="session_delivery_steer">दिशा दें</string>
     <string name="session_delivery_queue">कतार में रखें</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">चुनें कि सेशन कहाँ शुरू हो</string>
-    <string name="session_draft_computer_choose">सर्वर चुनें</string>
+    <string name="session_draft_project_choose_label">चुनें कि चैट कहाँ शुरू हो</string>
+    <string name="session_draft_computer_choose">कंप्यूटर चुनें</string>
     <string name="session_project_choose_folder">फ़ोल्डर चुनें…</string>
     <string name="session_project_all_projects">सभी प्रोजेक्ट</string>
     <string name="session_project_selected_description">चुना हुआ</string>
@@ -130,8 +130,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">नाम नहीं बदला जा सका</string>
     <string name="session_sheet_status_description">स्थिति</string>
-    <string name="session_rename_title">सेशन का नाम बदलें</string>
-    <string name="session_untitled_title">सेशन</string>
+    <string name="session_rename_title">चैट का नाम बदलें</string>
+    <string name="session_untitled_title">चैट</string>
     <string name="session_pin">पिन करें</string>
     <string name="session_pinned">पिन किए गए</string>
     <string name="session_unread">न पढ़े गए</string>
@@ -174,11 +174,11 @@
     <string name="session_timers_failed">टाइमर नहीं बदला जा सका</string>
     <string name="session_sheet_media">मीडिया</string>
     <string name="session_sheet_media_value">फ़ाइलें और लिंक</string>
-    <string name="session_delete_session">सेशन हटाएं</string>
+    <string name="session_delete_session">चैट हटाएँ</string>
     <string name="session_rename_placeholder">शीर्षक</string>
     <string name="session_auto_rename">अपने आप नाम बदलें</string>
     <string name="session_delete_confirm_title">“%1$s” हटाएँ?</string>
-    <string name="session_delete_confirm_message">इससे सभी क्लाइंट के लिए सेशन सर्वर से हट जाएगा।</string>
+    <string name="session_delete_confirm_message">इससे चैट सर्वर से सभी क्लाइंट्स के लिए हट जाएगी।</string>
     <!-- Transcript -->
     <string name="session_move_to_background">बैकग्राउंड में भेजें</string>
     <string name="session_move_to_background_hint">चल रहा काम बैकग्राउंड में जारी रखें ताकि एजेंट आपका अगला संदेश पढ़ सके</string>
@@ -220,24 +220,24 @@
     <string name="session_dictation_preparing">बोलकर लिखने की तैयारी हो रही है…</string>
     <string name="session_message_placeholder">संदेश</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">मुख्य सेशन पर वापस जाएँ</string>
-    <string name="session_header_open_from_catch_up_label">सेशन खोलें और अपडेट देखना बंद करें</string>
-    <string name="session_header_show_details_label">सेशन का विवरण दिखाएँ</string>
+    <string name="session_back_to_main_description">मुख्य चैट पर वापस</string>
+    <string name="session_header_open_from_catch_up_label">चैट खोलें और अपडेट देखना बंद करें</string>
+    <string name="session_header_show_details_label">चैट विवरण दिखाएँ</string>
     <string name="session_header_syncing_description">सिंक हो रहा है</string>
     <string name="session_header_last_known_description">पिछली ज्ञात स्थिति</string>
     <string name="session_menu_more_description">और</string>
     <string name="session_unpin">पिन हटाएँ</string>
-    <string name="session_copy_session_id">सेशन ID कॉपी करें</string>
+    <string name="session_copy_session_id">चैट ID कॉपी करें</string>
     <string name="session_mark_as_read">पढ़ा हुआ मानें</string>
     <string name="session_mark_as_unread">न पढ़ा हुआ मानें</string>
     <string name="session_unmute">म्यूट हटाएँ</string>
     <string name="session_menu_export_expanded_description">विस्तृत</string>
     <string name="session_menu_export_collapsed_description">संक्षिप्त</string>
-    <string name="session_info">सेशन की जानकारी</string>
+    <string name="session_info">चैट जानकारी</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">%1$s पर जारी रखें</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">सेशन लोड नहीं कर सके</string>
+    <string name="session_load_failed_title">चैट लोड नहीं हो सकी</string>
     <string name="session_location_share_failed_title">जगह शेयर नहीं कर सके</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">यह शेल रोकें?</string>
@@ -343,7 +343,7 @@
     <string name="session_talk_stays_here">मुफ़्त, किसी कुंजी की ज़रूरत नहीं। आपकी आवाज़ इसी डिवाइस पर रहती है; सिर्फ़ शब्द इस चैट में जाते हैं।</string>
     <string name="session_talk_leaves">किसी कुंजी की ज़रूरत नहीं। यह डिवाइस अभी आपकी भाषा में आवाज़ को अपने आप शब्दों में नहीं बदल सकता, इसलिए इसकी स्पीच सर्विस निर्माता के सर्वर पर ऐसा करती है। शब्द इस चैट में जाते हैं।</string>
     <string name="session_talk_needs_key">आपने चुनी आवाज़ की अभी कोई कुंजी नहीं है। तब तक मुफ़्त में बात कर सकते हैं।</string>
-    <string name="session_talk_needs_update">आपने चुनी आवाज़ को आपके सर्वर पर नए OpenRho की ज़रूरत है। तब तक मुफ़्त में बात कर सकते हैं।</string>
+    <string name="session_talk_needs_update">आपने जो आवाज़ चुनी है उसे आपके कंप्यूटर पर नया OpenRho चाहिए। तब तक आप मुफ़्त में वॉइस कॉल कर सकते हैं।</string>
     <string name="session_talk_start">बात शुरू करें</string>
     <string name="session_start_voice_call_description">वॉइस कॉल शुरू करें</string>
     <string name="session_model_level_default">डिफ़ॉल्ट</string>
@@ -358,7 +358,7 @@
     <string name="session_server_lost">%1$s बंद है या उसमें इंटरनेट नहीं है</string>
     <string name="session_server_not_connected">%1$s कनेक्ट नहीं है</string>
     <string name="session_server_no_internet">आपके पास इंटरनेट नहीं है</string>
-    <string name="session_server_chats_readable">आपकी चैट अब भी यहाँ पढ़ी जा सकती हैं</string>
+    <string name="session_server_chats_readable">आपकी चैटें यहाँ पढ़ने के लिए हैं</string>
     <string name="session_server_maybe_closed">हो सकता है वहाँ OpenRho बंद हो</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">आख़िरी बार देखा गया: %1$s</string>
@@ -377,40 +377,40 @@
     <string name="session_something_went_wrong_sentence">कुछ गलत हो गया।</string>
     <string name="session_load_earlier_failed">पहले के संदेश लोड नहीं हो सके</string>
     <string name="session_move_to_background_failed">बैकग्राउंड में नहीं ले जा सके: %1$s</string>
-    <string name="session_move_failed_reason">सेशन नहीं ले जा सके</string>
+    <string name="session_move_failed_reason">चैट स्थानांतरित नहीं हो सकी</string>
     <string name="session_delivery_waiting_to_send">भेजने की प्रतीक्षा है</string>
-    <string name="session_create_failed">सेशन नहीं बन सका।</string>
+    <string name="session_create_failed">चैट नहीं बन सकी।</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">यहाँ शुरू करने के लिए इस सर्वर पर OpenRho अपडेट करें।</string>
+    <string name="session_chat_needs_newer">यहाँ कुछ शुरू करने के लिए इस कंप्यूटर पर OpenRho अपडेट करें।</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">%1$s चालू नहीं हो सका। संदेश प्रतीक्षा कर रहा है।</string>
     <string name="session_chat_connectors_title">कनेक्टर</string>
     <string name="session_chat_connectors_loading">लोड हो रहा है…</string>
-    <string name="session_chat_connectors_empty">इस सर्वर पर कोई कनेक्टर नहीं है।</string>
+    <string name="session_chat_connectors_empty">इस कंप्यूटर पर कोई कनेक्टर नहीं है।</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">थोड़ा और पढ़ता है: %1$s टोकन</string>
     <string name="session_chat_connectors_not_ready">कनेक्ट नहीं है</string>
-    <string name="session_chat_connectors_connect_hint">अपने सर्वर पर इसे कनेक्ट करें।</string>
+    <string name="session_chat_connectors_connect_hint">इसे अपने कंप्यूटर पर कनेक्ट करें।</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_cost">चालू चीज़ें हर जवाब में थोड़ा जोड़ती हैं: लगभग %1$s टोकन।</string>
-    <string name="session_chat_connectors_free">सब बंद है। इस सेशन को जिसकी ज़रूरत है उसे चालू करें। हर एक हर जवाब में थोड़ा जोड़ता है।</string>
+    <string name="session_chat_connectors_cost">जो चालू है वह हर जवाब में थोड़ा जोड़ता है: लगभग %1$s टोकन।</string>
+    <string name="session_chat_connectors_free">सभी बंद। इस चैट के लिए जो चाहिए, उसे चालू करें। हर एक हर जवाब में थोड़ा जोड़ता है।</string>
     <string name="session_switch_agent_failed">एजेंट नहीं बदला जा सका: %1$s</string>
     <string name="session_switch_model_failed">मॉडल नहीं बदला जा सका: %1$s</string>
     <string name="session_pending_send_now_failed_details">लंबित संदेश अभी नहीं भेजा जा सका: %1$s</string>
     <string name="session_pending_cancel_failed_details">लंबित संदेश रद्द नहीं किया जा सका: %1$s</string>
     <string name="session_pending_queue_failed_details">लंबित संदेश कतार में नहीं रखा जा सका: %1$s</string>
     <string name="session_stopped_before_sent">भेजने से पहले बाधित</string>
-    <string name="session_stop_failed">सेशन नहीं रोका जा सका</string>
+    <string name="session_stop_failed">चैट नहीं रुक सकी</string>
     <string name="session_undo_message_failed">संदेश पूर्ववत नहीं किया जा सका: %1$s</string>
     <string name="session_revert_failed">पूर्ववत नहीं किया जा सका</string>
     <string name="session_revert_failed_details">पूर्ववत नहीं किया जा सका: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">सेशन का नाम नहीं बदला जा सका</string>
-    <string name="session_sheet_compact_failed_title">सेशन संक्षिप्त नहीं किया जा सका</string>
-    <string name="session_sheet_fork_failed_title">सेशन फ़ोर्क नहीं किया जा सका</string>
+    <string name="session_sheet_rename_failed_title">चैट का नाम नहीं बदला जा सका</string>
+    <string name="session_sheet_compact_failed_title">चैट संक्षिप्त नहीं की जा सकी</string>
+    <string name="session_sheet_fork_failed_title">चैट को फ़ोर्क नहीं किया जा सका</string>
     <string name="session_sheet_save_export_failed">निर्यात सहेजा नहीं जा सका</string>
-    <string name="session_sheet_export_failed_title">सेशन निर्यात नहीं किया जा सका</string>
+    <string name="session_sheet_export_failed_title">चैट निर्यात नहीं की जा सकी</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">सर्वर फ़ाइलों का समर्थन नहीं करता</string>
@@ -424,14 +424,14 @@
         <item quantity="other">%1$d फ़ाइलें जोड़ी नहीं जा सकीं।</item>
     </plurals>
     <string name="session_large_upload_title">%1$s अपलोड करें?</string>
-    <string name="session_large_upload_message_one">“%1$s” बड़ी फ़ाइल है। आपके सर्वर पर अपलोड पूरा होने के बाद संदेश भेजा जाएगा।</string>
+    <string name="session_large_upload_message_one">“%1$s” बड़ी फ़ाइल है। आपके कंप्यूटर पर अपलोड पूरा होने के बाद संदेश भेज दिया जाएगा।</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d फ़ाइल बड़ी है। आपके सर्वर पर अपलोड पूरा होने के बाद संदेश भेजा जाएगा।</item>
-        <item quantity="other">%1$d फ़ाइलें बड़ी हैं। आपके सर्वर पर अपलोड पूरा होने के बाद संदेश भेजा जाएगा।</item>
+        <item quantity="one">%1$d फ़ाइल बड़ी है। आपके कंप्यूटर पर अपलोड पूरा होने के बाद संदेश भेज दिया जाएगा।</item>
+        <item quantity="other">%1$d फ़ाइलें बड़ी हैं। आपके कंप्यूटर पर अपलोड पूरा होने के बाद संदेश भेज दिया जाएगा।</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">नया सेशन</string>
+    <string name="session_new_session_title">नई चैट</string>
     <string name="session_pasted_text_screen_title">पेस्ट किया गया टेक्स्ट</string>
     <string name="session_pasted_text_viewer_screen_title">पेस्ट किए गए टेक्स्ट का व्यूअर</string>
     <string name="session_context_summary">%2$s का %1$d%%</string>
@@ -439,7 +439,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">मेरे Downloads देखें और बताएं कि क्या हटाया जा सकता है। अभी कुछ न बदलें।</string>
-    <string name="session_no_models_title">आपके सर्वर पर एक काम बचा है</string>
+    <string name="session_no_models_title">एक चीज़ बाकी है, आपके कंप्यूटर पर</string>
     <string name="session_no_models_note">वहाँ OpenRho पूछता है कि वह किसके साथ सोचे। एक चुनें, और आप यहाँ से उससे बात कर सकते हैं।</string>
     <string name="session_no_models_done">हो गया, शुरू करें</string>
     <string name="session_starter_set_up">OpenRho में %1$s सेट अप करने में मेरी मदद करें।</string>
@@ -450,7 +450,7 @@
     <string name="session_shell_stop_failed">शेल नहीं रोका जा सका</string>
     <string name="session_quote_remove_description">उद्धरण हटाएँ</string>
     <string name="session_quote_comment_placeholder">चाहें तो टिप्पणी जोड़ें…</string>
-    <string name="session_media_title">सेशन मीडिया</string>
+    <string name="session_media_title">चैट मीडिया</string>
     <string name="session_media_filter_media">मीडिया</string>
     <string name="session_media_filter_files">फ़ाइलें</string>
     <string name="session_media_filter_links">लिंक</string>
@@ -462,11 +462,11 @@
     <string name="session_media_open_click_label">खोलें</string>
     <string name="session_media_open_link_click_label">लिंक खोलें</string>
     <string name="session_media_empty_media_title">कोई मीडिया नहीं</string>
-    <string name="session_media_empty_media_message">इस सेशन में शेयर की गई छवियाँ, वीडियो और ऑडियो यहाँ दिखेंगे।</string>
+    <string name="session_media_empty_media_message">इस चैट में साझा की गई छवियाँ, वीडियो और ऑडियो यहाँ दिखेंगे।</string>
     <string name="session_media_empty_files_title">कोई फ़ाइल नहीं</string>
-    <string name="session_media_empty_files_message">इस सेशन के दस्तावेज़ और पेस्ट किया गया टेक्स्ट यहाँ दिखेंगे।</string>
+    <string name="session_media_empty_files_message">इस चैट के दस्तावेज़ और पेस्ट किया टेक्स्ट यहाँ दिखेगा।</string>
     <string name="session_media_empty_links_title">कोई लिंक नहीं</string>
-    <string name="session_media_empty_links_message">इस सेशन में शेयर किए गए वेब लिंक यहाँ दिखेंगे।</string>
+    <string name="session_media_empty_links_message">इस चैट में साझा की गई वेब लिंक यहाँ दिखेंगी।</string>
     <string name="session_media_earlier_note">पहले के संदेश अभी लोड नहीं हुए हैं।</string>
     <string name="session_media_load_earlier">पहले के संदेश लोड करें</string>
     <string name="session_media_loading_earlier">लोड हो रहा है…</string>

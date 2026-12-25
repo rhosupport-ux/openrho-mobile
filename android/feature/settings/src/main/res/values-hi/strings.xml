@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">थीम खोजें</string>
     <string name="settings_themes_no_matches">कोई मेल खाती थीम नहीं</string>
     <string name="settings_themes_preview_description">बातचीत के टेक्स्ट का पूर्वावलोकन</string>
-    <string name="settings_themes_preview_user_message">सेशन स्क्रीन बेहतर बनाने में मेरी मदद करें। जो मिले, वह दिखाएँ और बदलाव समझाएँ।</string>
+    <string name="settings_themes_preview_user_message">चैट स्क्रीन सुधारने में मेरी मदद कीजिए। जो आपको दिखे, दिखाइए और बदलाव समझाइए।</string>
     <string name="settings_themes_preview_reply">मुझे %1$s में लेआउट की समस्या मिली। बातचीत का टेक्स्ट और संदेश लेखन उपलब्ध ऊँचाई साझा करते हैं, इसलिए कीबोर्ड खोलकर इसकी अच्छी जाँच हो जाती है।</string>
 
     <!-- Language -->
@@ -62,13 +62,13 @@
     <string name="settings_notifications_kind_other_agents">आपका अपना Claude या Codex पूछता है</string>
     <string name="settings_notifications_hide_words">लॉक स्क्रीन पर शब्द छिपाएँ</string>
     <string name="settings_notifications_hide_words_summary">छिपे शब्दों के साथ, सूचना केवल इतना बताती है कि आपका एजेंट पूरा हुआ है या उसे आपकी ज़रूरत है।</string>
-    <string name="settings_notifications_off_footer">जब कोई सेशन पूरा हो, प्रश्न पूछे या अनुमति चाहिए हो, तो सूचना पाएँ।</string>
+    <string name="settings_notifications_off_footer">कोई चैट खत्म हो, सवाल पूछे या अनुमति माँगे तो सूचना पाएँ।</string>
     <string name="settings_notifications_blocked_footer">Android सेटिंग्स में OpenRho के लिए सूचनाएँ बंद हैं।</string>
-    <string name="settings_notifications_unsupported_footer">यह सर्वर सूचनाओं का समर्थन नहीं करता। अपने सर्वर पर OpenRho अपडेट करें।</string>
+    <string name="settings_notifications_unsupported_footer">यह कंप्यूटर अभी सूचनाएँ नहीं भेजता। इस पर OpenRho अपडेट करें।</string>
     <string name="settings_notifications_open_android_settings">Android सेटिंग्स खोलें</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">सेशन</string>
+    <string name="settings_sessions_title">चैट्स</string>
     <string name="settings_sessions_composer_header">संदेश लेखन</string>
     <string name="settings_sessions_return_key_sends">रिटर्न कुंजी से भेजें</string>
     <string name="settings_sessions_dictation">बोलकर लिखना</string>
@@ -86,15 +86,15 @@
     <string name="settings_sessions_thinking_open">हमेशा खुला</string>
     <string name="settings_sessions_thinking_folded">मोड़ा हुआ</string>
     <string name="settings_sessions_thinking_hidden">छिपा हुआ</string>
-    <string name="settings_sessions_new_sessions_header">नए सेशन</string>
+    <string name="settings_sessions_new_sessions_header">नई चैट्स</string>
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>
     <string name="settings_sessions_default_agent">डिफ़ॉल्ट एजेंट</string>
-    <string name="settings_sessions_list_header">सेशन सूची</string>
+    <string name="settings_sessions_list_header">चैट सूची</string>
     <string name="settings_sessions_group_by">समूहित करें</string>
-    <string name="settings_sessions_open_sessions">खुले सेशन</string>
-    <string name="settings_sessions_open_sessions_footer">खुले सेशन से आपके खोले हुए सेशन तब तक सूची में सबसे ऊपर रहते हैं, जब तक आप उन्हें बंद न करें।</string>
-    <string name="settings_sessions_servers_header">इन सर्वर के सेशन दिखाएँ</string>
-    <string name="settings_sessions_servers_footer">सेशन सूची में आपके अन्य सर्वर के सेशन भी दिखते हैं। कोई सेशन खोलने पर आप उसके सर्वर पर स्विच हो जाते हैं।</string>
+    <string name="settings_sessions_open_sessions">खुली चैट्स</string>
+    <string name="settings_sessions_open_sessions_footer">खुली चैट्स उन चैट्स को सूची के ऊपर रखती है जो आप खोलते हैं, जब तक आप उन्हें बंद नहीं करते।</string>
+    <string name="settings_sessions_servers_header">इनसे चैट्स दिखाएँ</string>
+    <string name="settings_sessions_servers_footer">चैट सूची आपके अन्य सर्वर की चैट्स भी दिखाती है। किसी चैट को खोलने पर ऐप उसके सर्वर पर चला जाता है।</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">सभी %1$d सर्वर दिखाएँ</item>
         <item quantity="other">सभी %1$d सर्वर दिखाएँ</item>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_no_lock">इस फ़ोन में स्क्रीन लॉक नहीं है. एंड्रॉइड की सेटिंग्स में लॉक सेट करें, फिर से अनुमत चुनें.</string>
     <string name="settings_connectors_may_note">पूछें: एजेंट हर बार इस्तेमाल करने से पहले पूछते हैं. अनुमत: वे भेजने या हटाने से पहले ही पूछते हैं. कभी नहीं: कोई एजेंट इसका इस्तेमाल नहीं करता. पढ़ें, जब तक आप चुनें: एजेंट इसके साथ पढ़ते हैं और कुछ बदलने से पहले पूछते हैं.</string>
     <string name="settings_connectors_change_failed">%1$s नहीं बदला जा सका</string>
-    <string name="settings_connectors_unknown_reason">सर्वर ने नहीं बताया कि यह कनेक्टर क्या है.</string>
+    <string name="settings_connectors_unknown_reason">कंप्यूटर ने नहीं बताया कि यह कनेक्टर क्या है।</string>
     <string name="settings_connectors_reason_title">%1$s से कनेक्ट नहीं हो सका</string>
     <string name="settings_capabilities_unreachable_title">%1$s तक पहुँच नहीं हो सका</string>
     <string name="settings_capabilities_unreachable_description">जाँचें कि यह चालू है और OpenRho खुला है.</string>
@@ -264,21 +264,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">कार्य सौंपने वाला</string>
     <string name="settings_delegator_other_server_note">“%1$s” दूसरे सर्वर पर है। इस सर्वर से कोई चुनें या सर्वर बदलें।</string>
-    <string name="settings_delegator_mode_footer">बिल्ट-इन विकल्प बिना सेशन के OpenAI पर चलता है। OpenRho सेशन आपके सर्वर पर एक सेशन में काम करता है।</string>
+    <string name="settings_delegator_mode_footer">बिल्ट-इन OpenAI पर चलता है, बिना किसी चैट के। OpenRho Chat आपके कंप्यूटर पर किसी चैट में काम करता है।</string>
     <string name="settings_delegator_built_in">बिल्ट-इन</string>
-    <string name="settings_delegator_opencode_session">OpenRho सेशन</string>
-    <string name="settings_delegator_target_header">लक्ष्य सेशन</string>
-    <string name="settings_delegator_target_footer">स्वचालित विकल्प इस सर्वर पर “Voice” सेशन का उपयोग करता है। स्क्रीन पर खुला सेशन विकल्प उसी सेशन का उपयोग करता है।</string>
+    <string name="settings_delegator_opencode_session">OpenRho चैट</string>
+    <string name="settings_delegator_target_header">चैट टारगेट</string>
+    <string name="settings_delegator_target_footer">अपने आप इस सर्वर पर “Voice” चैट का उपयोग करता है। देखी गई चैट स्क्रीन पर खुली चैट का उपयोग करती है।</string>
     <string name="settings_delegator_automatic">स्वचालित</string>
-    <string name="settings_delegator_viewed_session">स्क्रीन पर खुला सेशन</string>
-    <string name="settings_delegator_search_placeholder">सेशन खोजें</string>
-    <string name="settings_delegator_sessions_header">सेशन चुनें</string>
-    <string name="settings_delegator_sessions_footer">चुने गए सेशन का मॉडल वही रहता है।</string>
-    <string name="settings_delegator_no_sessions">इस सर्वर पर कोई सेशन नहीं</string>
-    <string name="settings_delegator_no_matching_sessions">कोई मेल खाता सेशन नहीं</string>
-    <string name="settings_delegator_new_session">नया सेशन</string>
+    <string name="settings_delegator_viewed_session">देखी गई चैट</string>
+    <string name="settings_delegator_search_placeholder">चैट्स खोजें</string>
+    <string name="settings_delegator_sessions_header">चैट चुनें</string>
+    <string name="settings_delegator_sessions_footer">चुनी गई चैट अपना मॉडल बनाए रखती है।</string>
+    <string name="settings_delegator_no_sessions">इस सर्वर पर कोई चैट नहीं</string>
+    <string name="settings_delegator_no_matching_sessions">कोई मेल खाती चैट नहीं</string>
+    <string name="settings_delegator_new_session">नई चैट</string>
     <string name="settings_delegator_direct">सीधे</string>
-    <string name="settings_delegator_direct_session_unavailable">सीधे · सेशन उपलब्ध नहीं है</string>
+    <string name="settings_delegator_direct_session_unavailable">सीधे · चैट उपलब्ध नहीं</string>
     <string name="settings_delegator_another_server">%1$s · दूसरा सर्वर</string>
 
     <!-- Voice › Key Editor -->
@@ -322,7 +322,7 @@
     <string name="settings_voice_read_aloud_failed">यह आवाज़ नहीं चलाई जा सकी।</string>
     <string name="settings_voice_key_signed_in">साइन इन</string>
     <string name="settings_voice_calls_header">कॉल</string>
-    <string name="settings_voice_raise_to_talk_hint">सेशन में फ़ोन कान के पास लाने पर ईयरपीस से कॉल शुरू करना चालू या बंद करें</string>
+    <string name="settings_voice_raise_to_talk_hint">चैट में फ़ोन कान के पास ले जाने पर कॉल लिस्नर से शुरू होना चालू या बंद करें</string>
     <string name="settings_voice_enable">वॉइस सक्षम करें</string>
     <string name="settings_voice_model">मॉडल</string>
     <string name="settings_voice_model_description">वॉइस मॉडल</string>
@@ -388,7 +388,7 @@
     <string name="settings_servers_edit_server">%1$s संपादित करें…</string>
     <string name="settings_servers_rename_message">यह नाम सिर्फ़ इस %1$s के लिए है। सर्वर के अपने नाम का उपयोग करने के लिए इसे खाली छोड़ें।</string>
     <string name="settings_servers_remove_title">%1$s हटाएँ?</string>
-    <string name="settings_servers_remove_message">इस %1$s से सहेजा गया पता और पासवर्ड हट जाएगा। सर्वर के सेशन पर कोई असर नहीं पड़ेगा।</string>
+    <string name="settings_servers_remove_message">इस %1$s से पता और पासवर्ड भूल जाएगा। आपकी चैट्स इस पर बनी रहेंगी।</string>
     <string name="settings_servers_remove_server">सर्वर हटाएँ</string>
     <string name="settings_servers_current_server_state">मौजूदा सर्वर, %1$s</string>
     <string name="settings_servers_switch_label">इस सर्वर पर बदलें</string>
@@ -403,14 +403,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">पेस्ट करें</string>
     <string name="settings_pairing_no_camera_title">कोई कैमरा उपलब्ध नहीं है</string>
-    <string name="settings_pairing_no_camera_message">अपने सर्वर पर OpenRho डेस्कटॉप की सेटिंग्स → पेयरिंग से पेयरिंग लिंक कॉपी करें, फिर उसे यहाँ पेस्ट करें।</string>
+    <string name="settings_pairing_no_camera_message">अपने कंप्यूटर पर OpenRho में Machines → Pair a Phone से पेयर लिंक कॉपी करें (पुराने संस्करणों में: Settings → Pairing), फिर उसे यहाँ पेस्ट करें।</string>
     <string name="settings_pairing_camera_off_title">कैमरे की अनुमति बंद है</string>
     <string name="settings_pairing_camera_off_message">QR कोड स्कैन करने के लिए सेटिंग्स में कैमरे के ऐक्सेस की अनुमति दें, या OpenRho डेस्कटॉप से पेयरिंग लिंक पेस्ट करें।</string>
     <string name="settings_pairing_nothing_to_paste_title">पेस्ट करने के लिए कुछ नहीं है</string>
-    <string name="settings_pairing_nothing_to_paste_message">आपके क्लिपबोर्ड में पेयरिंग लिंक नहीं है। इसे OpenRho डेस्कटॉप की सेटिंग्स → पेयरिंग से कॉपी करें, और फिर से कोशिश करें।</string>
+    <string name="settings_pairing_nothing_to_paste_message">आपके क्लिपबोर्ड में कोई पेयर लिंक नहीं है। इसे अपने कंप्यूटर पर OpenRho के Machines → Pair a Phone से कॉपी करें (पुराने संस्करणों में: Settings → Pairing), फिर कोशिश करें।</string>
     <string name="settings_pairing_point_camera">कैमरा QR कोड की ओर करें</string>
     <string name="settings_pairing_paste_link">पेयरिंग लिंक पेस्ट करें</string>
-    <string name="settings_pairing_computer_hint">अपने सर्वर पर OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में rho pair चलाएँ।</string>
+    <string name="settings_pairing_computer_hint">अपने कंप्यूटर पर OpenRho में Machines → Pair a Phone खोलें (पुराने संस्करणों में: Settings → Pairing), या टर्मिनल में rho pair चलाएँ।</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">अभी काम पर</string>
@@ -428,16 +428,16 @@
     <string name="settings_at_work_now_not_known">अज्ञात</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">कम</string>
-    <string name="settings_at_work_now_update">यह देखने के लिए इस सर्वर पर OpenRho अपडेट करें.</string>
-    <string name="settings_at_work_now_add_computer">एजेंट देखने के लिए एक सर्वर जोड़ें.</string>
+    <string name="settings_at_work_now_update">यह देखने के लिए इस कंप्यूटर पर OpenRho अपडेट करें</string>
+    <string name="settings_at_work_now_add_computer">उसके एजेंट देखने के लिए एक कंप्यूटर जोड़ें।</string>
     <string name="settings_at_work_now_last_seen">अंतिम बार देखा गया %1$s</string>
     <string name="settings_at_work_now_just_now">अभी</string>
     <string name="settings_at_work_now_minutes_ago">%1$d मिनट पहले</string>
     <string name="settings_at_work_now_hours_ago">%1$d घंटे पहले</string>
     <string name="settings_at_work_now_days_ago">%1$d दिन पहले</string>
     <string name="settings_at_work_now_helpers_many">और %1$d सहायक</string>
-    <string name="settings_at_work_now_untitled">बिना शीर्षक का सेशन</string>
-    <string name="settings_at_work_now_opens">यह सेशन खोलता है</string>
+    <string name="settings_at_work_now_untitled">नई चैट</string>
+    <string name="settings_at_work_now_opens">यह चैट खोलता है</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, कम</string>
