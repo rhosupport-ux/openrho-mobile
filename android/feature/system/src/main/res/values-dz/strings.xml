@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">ལཱ་ཡུན་གཡོག་བཀོལ།</string>
     <string name="system_channel_session_updates">ལཱ་ཡུན་གྱི་དུས་མཐུན་ཚུ།</string>
     <string name="system_channel_shared_items">བགོ་བཤའ་རྐྱབ་མི་ཅ་ལ་ཚུ།</string>
+    <string name="system_channel_mail">ཡིག་འཕྲིན།</string>
     <string name="system_channel_push_attention">ཁྱོད་དགོ</string>
     <string name="system_channel_push_finished">མཇུག་བསྡུ་ཡོདཔ།</string>
     <string name="system_channel_push_failed">མཐར་མ་འཁྱོལ་བ</string>
@@ -179,4 +180,15 @@
     <string name="system_share_sessions_title">ལཱ་ཡུན་ཚུ།</string>
     <string name="system_share_pinned_header">གཏན་བཟུང་འབད་ཡོདཔ།</string>
     <string name="system_share_recents_header">འཕྲལ་གྱི།</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">ཡིག་འཕྲིན་ %1$d ཁྱོད་ལུ་དགོཔ་ཨིན།</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">ཡིག་འཕྲིན་གསརཔ་ %1$d</item>
+    </plurals>
+    <string name="system_mail_not_sorted">ད་ལྟོ་ཡང་རིམ་སྒྲིག་མ་འབད་བས། ཅ་ག་རེ་གལ་ཅན་ཨིནམ་མཐོང་ནི་ལུ་ ཤོག་ལེབ་ཁ་ཕྱེ།</string>
 </resources>
