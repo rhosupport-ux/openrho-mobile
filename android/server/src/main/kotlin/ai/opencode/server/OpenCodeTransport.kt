@@ -2,6 +2,7 @@ package ai.opencode.server
 
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.server.DiagnosticsInstrumentation.recordingDiagnostics
+import ai.opencode.server.RelayGreeting.greetingTheRelay
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
@@ -68,7 +69,7 @@ class OpenCodeTransport private constructor(
             // OkHttp caps calls per host at 5 by default; the event stream and a `/wait` long poll
             // hold two, and family fan-out needs more.
             val dispatcher = Dispatcher().apply { maxRequestsPerHost = maxRequests }
-            val base = OkHttpClient.Builder().dispatcher(dispatcher).apply {
+            val base = OkHttpClient.Builder().dispatcher(dispatcher).greetingTheRelay().apply {
                 // Before connecting, and again for every redirect hop.
                 if (guard != null) addInterceptor(guard).addNetworkInterceptor(guard)
             }.build()
