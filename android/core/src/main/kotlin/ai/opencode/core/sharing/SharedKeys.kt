@@ -126,6 +126,9 @@ object SharedKeys {
     /** Remembered reasoning variant per model (`model.id` → variant), restored when picking that model again. */
     val modelVariants = SharedKey.fileStorage<Map<String, String>>(FileDirectory.Documents, "model-variants.json", emptyMap())
 
+    /** The thumb under each answer (OpenRho), by the reply's ID. Kept on this phone. */
+    val answerVotes = SharedKey.fileStorage<Map<String, AnswerVote>>(FileDirectory.Documents, "answer-votes.json", emptyMap())
+
     /** Pinned sessions. */
     val pinnedSessionKeys = SharedKey.fileStorage<List<String>>(FileDirectory.Documents, "followed-sessions.json", emptyList())
 

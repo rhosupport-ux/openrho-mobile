@@ -263,6 +263,22 @@ nonisolated struct RhobearAccountClient: Sendable {
     return answer.reference
   }
 
+  /// `POST /v1/models/feedback`: the account's thumb on one of RHOBEAR's models; nil takes it back.
+  func vote(_ account: RhobearAccount, model: String, vote: AnswerVote?) async throws(RhobearAccountError) {
+    struct Answer: Decodable {}
+    var thumb: any Sendable = NSNull()
+    if let vote { thumb = vote.rawValue }
+    let _: Answer = try await call("POST", ["v1", "models", "feedback"], account: account, body: ["model": model, "thumb": thumb])
+  }
+
+  /// `POST /v1/models/feedback`: what the person wrote about one of RHOBEAR's models (`AnswerNote.text`).
+  func note(_ account: RhobearAccount, model: String, text: String) async throws(RhobearAccountError) {
+    struct Answer: Decodable {}
+    let _: Answer = try await call(
+      "POST", ["v1", "models", "feedback"], account: account, body: ["model": model, "kind": "feedback", "text": text]
+    )
+  }
+
   /// `GET /v1/plans/status`: the account's plan and what is left of it, whoever bills it.
   func plan(_ account: RhobearAccount) async throws(RhobearAccountError) -> RhobearPlan {
     try await call("GET", ["v1", "plans", "status"], account: account)

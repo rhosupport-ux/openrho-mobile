@@ -295,6 +295,7 @@ extension SessionFeature {
       state.stoppingIDs = []
       state.shellOutput = nil
       state.replyReport = nil
+      state.answerVote = nil
       state.talkNeed = nil
       state.isCheckingTalk = false
       // The parent's page never stays over a subagent (or back).
