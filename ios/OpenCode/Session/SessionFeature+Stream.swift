@@ -675,7 +675,8 @@ extension SessionFeature {
       state.inheritsLiveWork = false
       guard state.session != nil else {
         let loadModels = loadModelsIfNeeded(&state)
-        return .merge(discard, cancelCarriedWork, loadModels, outbox, .run { _ in await dictation.prepare() })
+        let connectors: Effect<Action> = state.isChatSide ? .send(.chatConnectorsRequested) : .none
+        return .merge(discard, cancelCarriedWork, loadModels, outbox, connectors, .run { _ in await dictation.prepare() })
       }
       if state.loadError != nil, state.items.isEmpty { state.isLoading = true }
       state.loadError = nil
@@ -691,7 +692,8 @@ extension SessionFeature {
       let opens: Effect<Action> = state.initialTranscriptRequestIsExternal || state.initialTranscriptIsFresh
         ? backgroundWork
         : .merge(.send(.refreshRequested(.open)), backgroundWork)
-      return .merge(discard, inheritedLiveWork ? .concatenate(cancelCarriedWork, opens) : opens, outbox)
+      let connectors: Effect<Action> = state.isChatSide ? .send(.chatConnectorsRequested) : .none
+      return .merge(discard, inheritedLiveWork ? .concatenate(cancelCarriedWork, opens) : opens, outbox, connectors)
 
     case let .workingRunElapsed(id):
       state.workingRun.elapsed(id)

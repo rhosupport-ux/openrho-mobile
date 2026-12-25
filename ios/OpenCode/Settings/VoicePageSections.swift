@@ -375,7 +375,7 @@ struct ListenVoicePicker: View {
         row(id: "", name: "Automatic", detail: "The voice iOS uses for your language")
         ForEach(voices) { row(id: $0.id, name: $0.name, detail: $0.detail()) }
       } footer: {
-        Text("For a more natural voice, open the Settings app, then Accessibility, Read & Speak, Voices, and download a Premium or Enhanced one. It is free and shows up here.")
+        Text("For a more natural voice, open the Settings app, then Accessibility, Read & Speak, Voices, and download a Premium or Enhanced one. It is free and shows up here. Settings, Models on this \(ThisDevice.name), has one more: \(PhoneVoice.name), for English.")
       }
     }
     .listSectionSpacing(.compact)

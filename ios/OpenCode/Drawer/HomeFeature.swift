@@ -297,6 +297,15 @@ struct HomeFeature {
     @Shared(.openAtLaunchChoices) var openAtLaunchChoices: [String: OpenAtLaunch]
     @Shared(.openAtLaunchSessionIDs) var openAtLaunchSessionIDs: [String: String]
     @Shared(.appLeftAt) var appLeftAt: Date?
+    /// The side the drawer last showed, kept per phone; nil until the first look or a press.
+    @Shared(.chatSide) var storedChatSide: String?
+    /// The computer whose agent list had the chat agent (`noteChatAgent`).
+    var chatAgentServer: String?
+
+    var chatSide: ChatSide? {
+      get { storedChatSide.flatMap(ChatSide.init(rawValue:)) }
+      set { $storedChatSide.withLock { $0 = newValue?.rawValue } }
+    }
     /// `detailGeneration` when the app left: anything opened since (a
     /// notification, a link) wins over the new session a long absence opens.
     @ObservationStateIgnored var detailGenerationWhenLeft: Int?
@@ -788,6 +797,8 @@ struct HomeFeature {
     case settingsKeysSaved
     /// The drawer visually reached the other edge: its haptic.
     case sessionDrawerArrived(isOpen: Bool)
+    /// The drawer's Chat or Code control.
+    case chatSideTapped(ChatSide)
     case newSessionTapped
     /// Look Around: a new session with this in its message box, for the person to send.
     case newSessionAsked(String)
@@ -1019,7 +1030,11 @@ struct HomeFeature {
   var body: some Reducer<State, Action> {
     Reduce { state, action in
       let reduce = bodyCache.reduce ?? bodyCache.install { builtBody }
-      return reduce(&state, action)
+      let effect = reduce(&state, action)
+      // The first look is stored once, after the list is really read.
+      state.noteChatAgent()
+      state.noteFirstChatSide()
+      return effect
     }
   }
 

@@ -46,9 +46,12 @@ nonisolated struct ListenVoice: Equatable, Identifiable, Sendable {
   /// BCP 47, such as "en-US".
   var language: String
   var quality: Quality = .standard
+  /// Downloaded with the models, not one of iOS's.
+  var isDownloaded = false
 
   /// The accent, and the quality when it's better than standard.
   func detail(locale: Locale = .current) -> String {
+    if isDownloaded { return "Downloaded · reads English" }
     let region = Locale(identifier: language).region.flatMap { locale.localizedString(forRegionCode: $0.identifier) }
     return [region, quality.title].compactMap { $0 }.joined(separator: " · ")
   }
@@ -77,6 +80,8 @@ nonisolated struct ListenVoice: Equatable, Identifiable, Sendable {
         }
         return ListenVoice(id: voice.identifier, name: voice.name, language: voice.language, quality: quality)
       }
-    return speaking(Locale.preferredLanguages.first ?? "en-US", of: voices)
+    let fitting = speaking(Locale.preferredLanguages.first ?? "en-US", of: voices)
+    guard await PhoneVoice.folder() != nil else { return fitting }
+    return [ListenVoice(id: PhoneVoice.id, name: PhoneVoice.name, language: "en", isDownloaded: true)] + fitting
   }
 }

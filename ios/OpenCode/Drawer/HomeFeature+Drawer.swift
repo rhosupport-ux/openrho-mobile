@@ -63,6 +63,11 @@ extension HomeFeature {
       // .acceptedTranscriptUpdated, which publishes and persists once.
       return .send(.sessionDetail(.presented(.transcriptResponse(sessionID: sessionID, result, pageCursor: pageCursor))))
 
+    case let .chatSideTapped(side):
+      guard state.chatSides.count > 1, state.chatSide != side else { return .none }
+      state.chatSide = side
+      return .none
+
     case .newSessionTapped:
       // A draft is local; the server is only needed on first send, which
       // reports failure in the transcript. The event stream drops often on
@@ -70,7 +75,8 @@ extension HomeFeature {
       // Only a confirmed outage blocks it.
       guard state.connectionStatus != .disconnected else { return .none }
       state.leaveCatchUp()
-      state.sessionDetail = state.makeDraft(reason: "you tapped New Chat")
+      let draft = state.openNewChat(reason: "you tapped New Chat")
+      state.sessionDetail = draft
       return .none
 
     case let .newSessionAsked(text):

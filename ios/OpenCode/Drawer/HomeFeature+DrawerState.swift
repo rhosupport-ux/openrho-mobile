@@ -32,23 +32,26 @@ extension HomeFeature.State {
   var visibleSessions: [OpenCodeSession] {
     // Archives in flight leave at once (`InboxSidebarFeature.Status.archivedIDs`).
     let archiving = inboxSidebarStatus.archivedIDs
+    // With both sides, each side lists its own chats; without them the list is as it always was.
+    let shownSide: ChatSide? = chatSides.count > 1 ? activeChatSide : nil
+    func onSide(_ session: OpenCodeSession) -> Bool { shownSide == nil || side(of: session) == shownSide }
     guard !search.isEmpty else {
       let hidden = hiddenSessionIDs
       return sessions.filter {
         $0.parentID == nil && !$0.isArchived && (hidden.isEmpty || !hidden.contains($0.id))
-          && (archiving.isEmpty || !archiving.contains($0.id))
+          && (archiving.isEmpty || !archiving.contains($0.id)) && onSide($0)
       }
     }
     let local = sessions.filter {
       $0.parentID == nil && !$0.isArchived && (archiving.isEmpty || !archiving.contains($0.id))
-        && $0.title.localizedCaseInsensitiveContains(search)
+        && $0.title.localizedCaseInsensitiveContains(search) && onSide($0)
     }
     guard let found = sessionPages.search, !found.results.isEmpty else { return local }
     let current = found.query == search.trimmingCharacters(in: .whitespacesAndNewlines)
     let known = Set(sessions.map(\.id))
     let extra = found.results.filter { result in
       !known.contains(result.id) && result.parentID == nil && !result.isArchived && !recentlyDeletedIDs.contains(result.id)
-        && !archiving.contains(result.id)
+        && !archiving.contains(result.id) && onSide(result)
         && (current || result.title.localizedCaseInsensitiveContains(search))
     }
     return local + extra

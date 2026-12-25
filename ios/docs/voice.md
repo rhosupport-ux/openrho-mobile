@@ -184,6 +184,10 @@ hears and speaks, the session's own model answers. No key, no server of ours, no
   uses another voice (`ListenController`). The same watch runs between sentences. A volume
   at zero is said too. Every reading leaves its sentence count, length, time to the first
   sound and end in the log, never its words.
+- The voice downloaded in Settings › Models on this iPhone (`PhoneVoice`, Kyutai Pocket TTS through
+  `Vendor/LocalVoice`) is one of Listen's voices, first in `ListenVoice.installed()` while its files are there. It
+  reads through `MakerReading` with a client that makes the sound on the phone, one sentence ahead; it is let go a
+  minute after its last sentence. Deleted while picked: iOS's own voice reads that answer and stays picked.
 - `ListenText` says a web address as its site, a path as its file name and a table row as
   its cells.
 

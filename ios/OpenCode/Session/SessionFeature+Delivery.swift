@@ -197,7 +197,7 @@ extension SessionFeature {
       switch (handle.createdSessionID, target) {
       case let (id?, _), let (nil, .existing(id)):
         sessionID = id
-      case let (nil, .newSession(directory)):
+      case let (nil, .newSession(directory, chatHome, chatDay)):
         creating: while true {
           switch handle.begin() {
           case .cancelled, .superseded: return .withdrawn(sessionID: nil, created: nil)
@@ -208,19 +208,54 @@ extension SessionFeature {
           }
           attemptStarting()
           log.info("\(sendID) creating \(handle.newSessionID), attempt \(attempts)")
+          let folder = chatHome.map {
+            ChatSideModel.chatFolder(home: $0, day: chatDay ?? Date(), id: handle.newSessionID)
+          }
           do throws(OpenCodeClientError) {
-            let session = try await openCodeClient.createSession(server, directory, handle.newSessionID)
+            let session = try await openCodeClient.createTabsSession(
+              server,
+              folder ?? directory,
+              handle.newSessionID,
+              chatHome == nil ? nil : ChatSideModel.chatAgent
+            )
             created = session
             handle.created(session)
             skippedLastWait = false
             break creating
           } catch {
-            guard await waitToRetry(error) else { return failed(nil, nil, error) }
+            let said = chatRefusalMessage(error).map {
+              OpenCodeClientError(message: $0, statusCode: error.statusCode, refusal: error.refusal)
+            } ?? error
+            guard await waitToRetry(said) else { return failed(nil, nil, said) }
             handle.networkOperation.retried()
           }
         }
         guard let session = created else { return failed(nil, nil, OpenCodeClientError(message: "Couldn’t create the chat.")) }
         sessionID = session.id
+      }
+      // The Chat side's choices go on before the message does: one the computer refuses leaves it
+      // waiting, naming it.
+      let connectorDirectory: String?
+      if case let .newSession(_, chatHome, chatDay) = target, let chatHome {
+        connectorDirectory = created?.directory
+          ?? ChatSideModel.chatFolder(home: chatHome, day: chatDay ?? Date(), id: sessionID)
+      } else {
+        connectorDirectory = created?.directory
+      }
+      for name in handle.current().connectors {
+        do throws(OpenCodeClientError) {
+          try await openCodeClient.setChatConnector(server, connectorDirectory, sessionID, name, true)
+        } catch {
+          return failed(
+            sessionID,
+            created,
+            OpenCodeClientError(
+              message: "Couldn’t turn on \(name). The message waits.",
+              statusCode: error.statusCode,
+              refusal: error.refusal
+            )
+          )
+        }
       }
       let messageID = handle.current().messageID
       if reconcileFirst, await serverHas(messageID, sessionID: sessionID, server: server, client: openCodeClient) {

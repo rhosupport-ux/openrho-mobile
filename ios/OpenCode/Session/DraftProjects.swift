@@ -74,6 +74,8 @@ struct DraftProjectList: View {
   /// The saved computers, the one in use first: with a second, the list leads with it.
   var computers: [OpenCodeServer] = []
   var onPickComputer: (OpenCodeServer) -> Void = { _ in }
+  /// A Chat chat has no folder to pick: only the computer row shows.
+  var showsFolders = true
   @Namespace private var highlight
   @State private var order = DraftProjectOrder()
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
@@ -120,6 +122,7 @@ struct DraftProjectList: View {
       .accessibilityHint("Chooses the computer")
       .accessibilityIdentifier("draft-computer-row")
     }
+    if showsFolders {
     DraftProjectStack(folded: isComposing ? kept : nil) {
       // Keep the layout slots alive while an old folder fades out: putting
       // the transition directly under Layout temporarily adds a sixth row.
@@ -172,6 +175,7 @@ struct DraftProjectList: View {
     .onChange(of: chosen) { _, chosen in order.update(self.projects, chosen: chosen, identity: identity) }
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("draft-projects")
+    }
     }
   }
 

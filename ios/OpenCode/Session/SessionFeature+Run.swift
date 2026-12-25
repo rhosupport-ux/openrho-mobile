@@ -102,7 +102,10 @@ extension SessionFeature {
       let call: Effect<Action> = state.voice?.isOnDraft == true
         ? .send(.voice(.presented(.draftSessionCreated(session))))
         : .none
-      return .merge(startPendingWork(&state, attempt: .initial), call)
+      // The chat's own connectors replace the choices kept before it existed.
+      let connectors: Effect<Action> = state.isChatSide ? .send(.chatConnectorsRequested) : .none
+      if state.isChatSide { state.chatConnectors.draft = [] }
+      return .merge(startPendingWork(&state, attempt: .initial), call, connectors)
 
     case let .promptFailed(sessionID, error, pending):
       guard Self.ownsDelivery(sessionID: sessionID, messageID: pending.messageID, in: state) else { return .none }
@@ -122,7 +125,7 @@ extension SessionFeature {
         if !state.hasPendingLocalPrompt { state.isAwaitingReply = false }
         return publishCache(state)
       }
-      markFailed(pending, reason: error.message, in: &state)
+      markFailed(pending, reason: chatRefusalMessage(error) ?? error.message, in: &state)
       // Only clear Working when no other local send is still moving.
       if !state.hasMovingLocalPrompt { state.isAwaitingReply = false }
       haptics.play(.error)

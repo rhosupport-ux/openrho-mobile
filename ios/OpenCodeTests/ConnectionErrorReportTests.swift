@@ -157,7 +157,7 @@ struct ConnectionErrorReportTests {
       OpenRho connection error
       App: OpenRho 1.2.3 (45)
       Report generated at: 1970-01-01T00:00:00Z
-      Phase: Load sessions
+      Phase: Load chats
       Server: box.example:4096
       Attempt: 7
 

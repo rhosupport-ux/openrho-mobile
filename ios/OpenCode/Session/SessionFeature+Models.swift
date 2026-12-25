@@ -471,6 +471,9 @@ extension SessionFeature {
     case .agentsRequested, .agentsResponse, .agentPicked, .agentApplied:
       return reduceAgents(&state, action)
 
+    case .chatConnectorsRequested, .chatConnectorsResponse, .chatConnectorToggled, .chatConnectorSet:
+      return reduceChatConnectors(&state, action)
+
     default:
       passes = true
       return .none

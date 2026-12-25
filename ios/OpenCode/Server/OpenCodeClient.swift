@@ -86,6 +86,16 @@ nonisolated struct OpenCodeClient: Sendable {
   /// `id`, when given, names the session: creating it again returns the
   /// same one, so a retry after a lost response can't make a second.
   var createSession: @Sendable (_ server: OpenCodeServer, _ directory: String, _ id: String?) async throws(OpenCodeClientError) -> OpenCodeSession
+  /// Creates a session as `agent`, for the Chat side; nil keeps [createSession] as it was.
+  var createSessionAsAgent: (@Sendable (_ server: OpenCodeServer, _ directory: String, _ id: String?, _ agent: String) async throws(OpenCodeClientError) -> OpenCodeSession)? = nil
+  /// A Chat chat's connectors (`GET /api/experimental/chat-connectors`); a computer without the route says so.
+  var chatConnectors: @Sendable (_ server: OpenCodeServer, _ directory: String?, _ sessionID: String?) async throws(OpenCodeClientError) -> ChatConnectors = { _, _, _ in
+    throw .chatConnectorsUnsupported
+  }
+  /// Turns one connector on or off in one Chat chat.
+  var setChatConnector: @Sendable (_ server: OpenCodeServer, _ directory: String?, _ sessionID: String, _ serverName: String, _ on: Bool) async throws(OpenCodeClientError) -> Void = { _, _, _, _, _ in
+    throw .chatConnectorsUnsupported
+  }
   var deleteSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   var sessionFamily: @Sendable (_ server: OpenCodeServer, _ root: OpenCodeSession) async throws(OpenCodeClientError) -> OpenCodeSessionFamily
   var modelCatalog: @Sendable (_ server: OpenCodeServer, _ directory: String?) async throws(OpenCodeClientError) -> OpenCodeModelCatalog
@@ -290,6 +300,9 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
       await OpenCodeThinkingAsk.isTaken(by: OpenCodeReadCache.shared.serverVersion(server.persistenceID))
     },
     createSession: requestCreateSession,
+    createSessionAsAgent: requestCreateSessionAsAgent,
+    chatConnectors: requestChatConnectors,
+    setChatConnector: requestSetChatConnector,
     deleteSession: requestDeleteSession,
     sessionFamily: requestSessionFamily,
     modelCatalog: requestModelCatalog,

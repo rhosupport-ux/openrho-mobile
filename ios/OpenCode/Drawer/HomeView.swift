@@ -539,31 +539,43 @@ struct HomeView: View {
   /// stretches over the title into the search field (`DrawerSearchPill`).
   var drawerHeader: some View {
     let inbox = ExperimentalFeature.inboxSidebar.isActive(inboxSidebarSwitch)
-    return ZStack(alignment: .trailing) {
-      Group {
-        if inbox {
-          // Inbox Sidebar: Select stands beside search and fades with the title.
-          HStack(spacing: DrawerTunables.searchGap.value) {
+    return VStack(spacing: 0) {
+      ZStack(alignment: .trailing) {
+        Group {
+          if inbox {
+            // Inbox Sidebar: Select stands beside search and fades with the title.
+            HStack(spacing: DrawerTunables.searchGap.value) {
+              drawerTitle
+                .frame(maxWidth: .infinity, alignment: .leading)
+              InboxSelectButton(store: store, willSelect: endSearch)
+            }
+          } else {
             drawerTitle
-              .frame(maxWidth: .infinity, alignment: .leading)
-            InboxSelectButton(store: store, willSelect: endSearch)
           }
-        } else {
-          drawerTitle
         }
+        .padding(.leading, DrawerMetrics.textInset)
+        .padding(.trailing, DrawerSearchPill.size + DrawerTunables.searchGap.value)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(DrawerSearchTitleFade(state: search))
+        DrawerSearchPill(
+          state: search,
+          store: store,
+          reducedMotion: reducedMotion,
+          onEnd: endSearch
+        )
       }
-      .padding(.leading, DrawerMetrics.textInset)
-      .padding(.trailing, DrawerSearchPill.size + DrawerTunables.searchGap.value)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .modifier(DrawerSearchTitleFade(state: search))
-      DrawerSearchPill(
-        state: search,
-        store: store,
-        reducedMotion: reducedMotion,
-        onEnd: endSearch
-      )
+      .modifier(InboxSelectionSwap(store: store, isOn: inbox) { InboxSelectionHeader(store: store) })
+      // Chat beside Code, under the computer's name; only a computer that knows the chat agent has it.
+      if store.chatSides.count > 1 {
+        DrawerChatSides(
+          sides: store.chatSides,
+          selected: store.activeChatSide,
+          onPick: { store.send(.chatSideTapped($0)) }
+        )
+        .padding(.top, 8)
+        .padding(.horizontal, DrawerMetrics.textInset)
+      }
     }
-    .modifier(InboxSelectionSwap(store: store, isOn: inbox) { InboxSelectionHeader(store: store) })
     .windowControlsClearance()
   }
 

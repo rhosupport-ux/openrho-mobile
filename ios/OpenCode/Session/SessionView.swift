@@ -70,6 +70,7 @@ struct SessionView: View {
   @State var fileImporter = ComposerFileImporter()
   @State var showsFileImporter = false
   @State var showsFilesNeedUpdate = false
+  @State var showsChatConnectors = false
   @State var showsAllPhotos = false
   @State var allPhotosSelection: [PhotosPickerItem] = []
   @State var allPhotosSeedIDs: Set<String> = []
@@ -420,6 +421,9 @@ struct SessionView: View {
     .onChange(of: resolvedHeader) { diagnostics.recordHeader(headerEnvironment, resolvedHeader) }
     .modifier(ReplyReportSheet(store: store))
     .modifier(TalkSetupSheet(store: store))
+    .sheet(isPresented: $showsChatConnectors) {
+      ChatConnectorsSheet(store: store)
+    }
     .modifier(FilesNeedUpdateAlert(isPresented: $showsFilesNeedUpdate) {
       store.send(.fileSupportRetried)
       showsFileImporter = true

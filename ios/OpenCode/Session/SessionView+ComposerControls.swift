@@ -29,7 +29,10 @@ extension SessionView {
           #endif
 
           HStack(alignment: .center, spacing: ComposerTunables.leadingSpacing.value) {
-            ComposerAgentChip(store: store, isFolded: foldsComposerControls)
+            // A Chat chat runs with the chat agent: there is no agent to pick.
+            if !store.isChatSide {
+              ComposerAgentChip(store: store, isFolded: foldsComposerControls)
+            }
             OnePickerChip(
               store: store,
               controller: onePicker,
@@ -225,7 +228,7 @@ extension SessionView {
   /// A draft lists its recent projects above the composer until its first
   /// send leaves (or a call creates its session).
   var showsDraftProjects: Bool {
-    store.canChooseProject && onCatchUpOpen == nil && !holdsClientToolCard
+    (store.canChooseProject || (store.isChatSide && store.isDraft)) && onCatchUpOpen == nil && !holdsClientToolCard
   }
 
   /// The first computer's starter prompts stand above the projects until

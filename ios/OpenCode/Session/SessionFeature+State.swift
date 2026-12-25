@@ -59,7 +59,7 @@ extension SessionFeature.State {
       case loading(cursor: String?, reachedLoadedItems: Bool)
       case exhausted
     }
-    var effectiveDirectory: String? { session?.directory ?? draftProject?.directory }
+    var effectiveDirectory: String? { session?.directory ?? draftProject?.directory ?? chatHome }
 
     /// Where a session whose folder is gone (a removed worktree, say) can
     /// move: its project's own folder, when that's somewhere else.

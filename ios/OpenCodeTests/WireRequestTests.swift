@@ -546,4 +546,47 @@ struct WireRequestTests {
     #expect(unread.defaultModel?.modelID == "gpt-5.4")
   }
 
+  @Test func aChatSessionIsCreatedWithItsAgentAndOwnFolder() async throws {
+    let fixture = WireFixture { _ in
+      .json(status: 200, body: #"{"data":{"id":"0f8c1d2e","projectID":"p","title":"Chat","location":{"directory":"/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e"},"time":{"updated":1}}}"#)
+    }
+    defer { fixture.close() }
+
+    let created = try await OpenCodeClient.liveValue.createSessionAsAgent!(
+      fixture.server, "/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e", "0f8c1d2e", "chat"
+    )
+    #expect(created.id == "0f8c1d2e")
+    let request = try #require(fixture.requests.first)
+    #expect(request.route == "POST /api/session")
+    #expect(try request.json() == [
+      "id": "0f8c1d2e",
+      "location": ["directory": "/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e"],
+      "agent": "chat",
+    ] as NSDictionary)
+  }
+
+  @Test func aChatsConnectorsAreReadForItsSessionAndSetOneAtATime() async throws {
+    let body = #"{"data":{"connectors":[{"server":"notion","name":"Notion","does":"Reads pages","connected":true,"on":false,"tokens":293}],"most":1000,"finding":120}}"#
+    let fixture = WireFixture { request in
+      request.method == "GET" ? .json(status: 200, body: body) : .status(204)
+    }
+    defer { fixture.close() }
+
+    let read = try await OpenCodeClient.liveValue.chatConnectors(fixture.server, "/work", "ses_1")
+    #expect(read.connectors.count == 1)
+    #expect(read.connectors.first?.server == "notion")
+    #expect(read.connectors.first?.tokens == 293)
+    let readRequest = try #require(fixture.requests.first)
+    #expect(readRequest.route == "GET /api/experimental/chat-connectors")
+    #expect(readRequest.queryValue("location[directory]") == "/work")
+    #expect(readRequest.queryValue("sessionID") == "ses_1")
+
+    try await OpenCodeClient.liveValue.setChatConnector(fixture.server, "/work", "ses_1", "notion", true)
+    let setRequest = try #require(fixture.requests.last)
+    #expect(setRequest.route == "POST /api/experimental/chat-connectors")
+    #expect(try setRequest.json() == [
+      "sessionID": "ses_1", "server": "notion", "on": true,
+    ] as NSDictionary)
+  }
+
 }
