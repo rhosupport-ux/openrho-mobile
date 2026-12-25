@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Гадаад төрх</string>
     <string name="settings_appearance_mode_header">Горим</string>
+    <string name="settings_appearance_mode_menu">Гэрэл эсвэл харанхуй</string>
     <string name="settings_appearance_theme">Сэдэв</string>
 
     <!-- Appearance › Themes -->
@@ -53,6 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Мэдэгдэл</string>
     <string name="settings_email_support">Тусламж руу имэйл илгээх</string>
+    <string name="settings_privacy_policy">Нууцлалын бодлого</string>
+    <string name="settings_licenses_title">Нээлттэй эхийн лицензүүд</string>
+    <string name="settings_notifications_kind_needs_you">Таны оролцоо хэрэгтэй</string>
+    <string name="settings_notifications_kind_finished">Дууссан</string>
+    <string name="settings_notifications_kind_failed">Ямар нэг алдаа гарлаа</string>
+    <string name="settings_notifications_kind_other_agents">Өөрийн Claude эсвэл Codex асууж байна</string>
+    <string name="settings_notifications_hide_words">Түгжээний дэлгэц дээрх үгсийг нуух</string>
+    <string name="settings_notifications_hide_words_summary">Үгсийг нуувал мэдэгдэл нь таны агент дууссан эсвэл таныг дурьиж байгаа гэдгийг л хэлнэ.</string>
     <string name="settings_notifications_off_footer">Сесс дуусах, асуулт асуух эсвэл зөвшөөрөл хэрэгтэй үед мэдэгдэл авна.</string>
     <string name="settings_notifications_blocked_footer">Android-ын тохиргоонд OpenRho-ийн мэдэгдэл унтраалттай байна.</string>
     <string name="settings_notifications_unsupported_footer">Энэ сервер мэдэгдлийг дэмждэггүй. Таны сервер дээр OpenRho-ийг шинэчлээрэй.</string>
@@ -92,6 +101,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Энэ утсаас түлхүүр нэмэхийг зөвшөөрөх</string>
+    <string name="settings_keydoor_let_in">Энэ утсыг нэвтрүүлэх</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s энэ утсыг одоогоор мэдэхгүй байна. Нэг удаа нэвтрүүлбэл түүний үйлчилгээ үзүүлэгчид энд харагдаж, хаанаас ч түлхүүр нэмж чадна.</string>
+    <string name="settings_keydoor_start">Код сканнердах</string>
+    <string name="settings_keydoor_hint">Сервер дээр OpenRho-гоо нээгээд Серверүүд хэсгээс Утас түлхүүр нэмэхийг сонгоно.</string>
+    <string name="settings_keydoor_no_camera">Камер байхгүй?</string>
+    <string name="settings_keydoor_use_digits">Үүний оронд дугаар ашиглах</string>
+    <string name="settings_keydoor_without_camera">Сервер дээр OpenRho-гоо нээгээд Серверүүд хэсгээс Утас түлхүүр нэмэхийг сонгоно. Дугаараар ч ажиллана.</string>
+    <string name="settings_keydoor_camera_off">Сервер дээрх кодыг сканнердахын тулд Тохиргоонд камерын зөвшөөрлийг нээж өгөөд, эсвэл дугаар ашиглаарай.</string>
+    <string name="settings_keydoor_digits">Сервер дээр кодын доороос «Камер байхгүй?»-г сонгоод энэ дугаарыг оруулна:</string>
+    <string name="settings_keydoor_answer">Дараа нь сервер харуулж байгаа дөрвөн цифрийг оруулна:</string>
+    <string name="settings_keydoor_answer_label">Дөрвөн цифр</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Зөв цифр биш. %1$d оролдлого үлдлээ.</item>
+        <item quantity="other">Зөв цифр биш. %1$d оролдлого үлдсэн.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Үүний оронд код сканнердах</string>
+    <string name="settings_keydoor_connecting">%1$s-тэй холбож байна…</string>
+    <string name="settings_keydoor_connected">%1$s-тэй холбогдсон</string>
+    <string name="settings_keydoor_other_code">Энэ өөр код байна. Сервер дээрх Утас түлхүүр нэмэх хэсгийн доорх кодыг сканнерд.</string>
+    <string name="settings_keydoor_unsupported">%1$s дээрх OpenRho энэ үйлдэлд хуучирсан байна. Тэр дээр нь шинэчлээд, дахин оролдоно уу.</string>
+    <string name="settings_keydoor_closed">Тэр кодын хугацаа дууслаа. Сервер дээр дахин Утас түлхүүр нэмэхийг сонго.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s кодыг харуулж байгаа сервер биш тул холболт хийгдээгүй байна. Эхлээд тэр сервер рүү шилжиж, дахин оролдоно.</string>
+    <string name="settings_keydoor_wrong_digits">Гурван удаа буруу орлло. Шинэ цифрээр дахин эхэл.</string>
+    <string name="settings_keydoor_unreachable">%1$s-д хүрч чадсангүй. Асаалттай бөгөөд OpenRho нээлттэй эсэхийг шалга.</string>
+    <string name="settings_keydoor_other">Ажиллаагүй байна. Дахин оролдоно уу.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s энэ утсыг одоогоор мэдэхгүй байна. Эхлээд түлхүүр нэмэхийг нь зөвшөөрнө.</string>
+    <string name="settings_keydoor_key_gone">Тэр түлхүүр %1$s дээр байхгүй болсон.</string>
+    <string name="settings_keydoor_key_format">Энэ API түлхүүр мэт харагдахгүй байна.</string>
+    <string name="settings_keydoor_key_refused">%1$s тэр түлхүүрийг хадгалж чадсангүй.</string>
+    <string name="settings_keydoor_key_footer">Зөвхөн %1$s түлхүүрийг нээж чадна. Тэр дээр л хадгалагдаж, ямар ч утас дахин уншиж чадахгүй.</string>
+    <string name="settings_keydoor_away_footer">Түлхүүрүүд %1$s дээр хадгалагдана. Эндээс OpenAI болон Google-ын түлхүүр нэмж болно. Бусад бүх зүйлийг сервер дээр хийнэ.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Холболтууд</string>
@@ -169,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Бүх газарт %1$s бүртгэлээс гарах уу?</string>
     <string name="settings_connections_remove_description">%1$s нь %2$s дээр энэ бүртгэлийг ашиглахаа болино.</string>
     <string name="settings_connections_needs_sign_in">Нэвтрэх шаардлагатай</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Ур чадварууд</string>
+    <string name="settings_skills_empty">%1$s дээр одоогоор ур чадвар байхгүй. Тэдгээрийг OpenRho дээр нэмнэ.</string>
+    <string name="settings_skills_load_failed_title">Ур чадваруудыг ачаалж чадсангүй</string>
+    <string name="settings_skills_loading">Ур чадваруудыг ачаалж байна</string>
+    <string name="settings_skills_on">Асаалттай</string>
+    <string name="settings_skills_gone">Энэ ур чадвар алга болсон</string>
+    <string name="settings_skills_turn_failed_on">%1$s-г асааж чадсангүй</string>
+    <string name="settings_skills_turn_failed_off">%1$s-г унтрааж чадсангүй</string>
+    <string name="settings_connectors_title">Холбогчууд</string>
+    <string name="settings_connectors_empty">%1$s дээр одоогоор холбогч байхгүй. Тэдгээрийг OpenRho дээр нэмнэ.</string>
+    <string name="settings_connectors_load_failed_title">Холбогчуудыг ачаалж чадсангүй</string>
+    <string name="settings_connectors_loading">Холбогчуудыг ачаалж байна</string>
+    <string name="settings_connectors_state_ready">Бэлэн</string>
+    <string name="settings_connectors_state_connecting">Холбож байна</string>
+    <string name="settings_connectors_state_needs_sign_in">Нэвтрэх шаардлагатай</string>
+    <string name="settings_connectors_state_off">Унтраалттай</string>
+    <string name="settings_connectors_state_failed">Холбогдож чадсангүй</string>
+    <string name="settings_connectors_sign_in">Нэвтрэх</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s дээр нэвтрэх</string>
+    <string name="settings_connectors_change_at_computer">Үүнийг %1$s дээр өөрчил</string>
+    <string name="settings_connectors_try_again">Дахин оролдох</string>
+    <string name="settings_connectors_sign_in_failed">%1$s-д нэвтэрч чадсангүй</string>
+    <string name="settings_connectors_may">%1$s-ыг агентууд юу хийж чадах вэ</string>
+    <string name="settings_connectors_may_allow">Зөвшөөрөх</string>
+    <string name="settings_connectors_may_ask">Асуух</string>
+    <string name="settings_connectors_may_never">Хэзээ ч биш</string>
+    <string name="settings_connectors_may_reads">Унших</string>
+    <string name="settings_connectors_allow_title">%1$s-г зөвшөөрөх үү?</string>
+    <string name="settings_connectors_allow_away">Таны компьютераас ч %1$s-г танаас асуулгүй ашиглана.</string>
+    <string name="settings_connectors_no_lock">Энэ утанд дэлгэцийн түгжээ байхгүй. Android-ын тохиргоонд түгжээ тохируулж, дараа нь дахин Зөвшөөрөх-г сонго.</string>
+    <string name="settings_connectors_may_note">Асуух: агентууд үүнийг ашиглахаа өмнө бүрд нь асууна. Зөвшөөрөх: зөвхөн илгээх эсвэл устгахын өмнө асууна. Хэзээ ч биш: агентууд үүнийг ашиглахгүй. Унших (та сонгох хүртэл): агентууд үүнийг ашиглан уншина, өөрчлөлт хийхээсээ өмнө асууна.</string>
+    <string name="settings_connectors_change_failed">%1$s-г өөрчилж чадсангүй</string>
+    <string name="settings_connectors_unknown_reason">Сервер энэ холбогч юу вэ гэдгийг хэлээгүй.</string>
+    <string name="settings_connectors_reason_title">%1$s-г холбож чадсангүй</string>
+    <string name="settings_capabilities_unreachable_title">%1$s-д хүрч чадсангүй</string>
+    <string name="settings_capabilities_unreachable_description">Асаалттай, OpenRho нээлттэй эсэхийг шалгаарай.</string>
+    <string name="settings_capabilities_unreachable">%1$s-д хүрч чадсангүй. Асаалттай, OpenRho нээлттэй эсэхийг шалгаарай.</string>
+    <string name="settings_capabilities_update_title">%1$s дээрх OpenRho-г шинэчлэх</string>
+    <string name="settings_capabilities_update_description">Түүний хувилбарт энэ жагсаалт хараахан байхгүй.</string>
+    <string name="settings_capabilities_too_old">Тэнд байгаа OpenRho энэд хэт хуучин байна. Шинэчлээд, дахин оролдо.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Асаалттай</string>
     <string name="settings_value_off">Унтраалттай</string>
@@ -233,8 +316,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Android таны хэлэнд ашигладаг хоолой</string>
     <string name="settings_voice_read_aloud_numbered">Хоолой %1$d</string>
     <string name="settings_voice_read_aloud_footer">Android-ийн текстийг яриа болгох тохиргооноос өөр хоолой татаж аваарай.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Энэ %1$s дээрх Тохиргоо, Загварууд-д нэг нэмэлт байна: англи хэлний %2$s.</string>
+    <string name="settings_voice_read_aloud_downloaded">Татагдсан · англиг уншдаг</string>
     <string name="settings_voice_read_aloud_sample">Сайн уу, намайг Rho гэдэг. Би таны хариултыг ингэж уншдаг.</string>
     <string name="settings_voice_read_aloud_failed">Энэ хоолойг тоглуулж чадсангүй.</string>
+    <string name="settings_voice_key_signed_in">Нэвтэрсэн</string>
     <string name="settings_voice_calls_header">Дуудлага</string>
     <string name="settings_voice_raise_to_talk_hint">Сесс нээлттэй үед утсаа чихэндээ ойртуулахад чихний чанга яригчаар дуудлага эхлүүлэхийг асаах, унтраах</string>
     <string name="settings_voice_enable">Дуу хоолойг идэвхжүүлэх</string>
@@ -297,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Аль серверт хүрч чадах утсуудыг харах эсвэл арилгахын тулд тэндхийн OpenRho-оос Machines-г нээнэ үү.</string>
     <string name="settings_servers_header">Серверүүд</string>
     <string name="settings_servers_edit_server">%1$s засварлах…</string>
     <string name="settings_servers_rename_message">Энэ нэрийг зөвхөн энэ %1$s ашиглана. Хоосон орхиход серверийн өөрийн нэр ашиглагдана.</string>
@@ -324,4 +411,40 @@
     <string name="settings_pairing_point_camera">Камераа QR код руу чиглүүлнэ үү</string>
     <string name="settings_pairing_paste_link">Хослуулах холбоосыг буулгах</string>
     <string name="settings_pairing_computer_hint">Таны сервер дээр OpenRho десктопын Тохиргоо → Хослуулж байна цэсийг нээх, эсвэл терминал дээр rho pair ажиллуулна уу.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Одоо ажиллаж байна</string>
+    <string name="settings_at_work_now_checking">Шалгаж байна…</string>
+    <string name="settings_at_work_now_at_work">Ажиллаж байна</string>
+    <string name="settings_at_work_now_quiet">Тайван</string>
+    <string name="settings_at_work_now_off">Унтраалттай эсвэл хүрэхгүй байна</string>
+    <string name="settings_at_work_now_sign_in_failed">Нэвтрэх амжилтгүй болсон</string>
+    <string name="settings_at_work_now_processor">Процессор</string>
+    <string name="settings_at_work_now_memory">Санах ой</string>
+    <string name="settings_at_work_now_disk">Диск</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% ачаалалтай</string>
+    <string name="settings_at_work_now_free">%1$s чөлөөтэй</string>
+    <string name="settings_at_work_now_free_of">%2$s-аас %1$s чөлөөтэй</string>
+    <string name="settings_at_work_now_not_known">Мэдэгдэхгүй</string>
+    <string name="settings_at_work_now_gigabytes">%1$s ГБ</string>
+    <string name="settings_at_work_now_low">Бага</string>
+    <string name="settings_at_work_now_update">Үүнийг харахын тулд энэ сервер дээрх OpenRho-г шинэчлэ</string>
+    <string name="settings_at_work_now_add_computer">Түүний агентуудыг харахын тулд сервер нэмнэ үү.</string>
+    <string name="settings_at_work_now_last_seen">Сүүлд харагдсан %1$s</string>
+    <string name="settings_at_work_now_just_now">яг одоо</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d мин өмнө</string>
+    <string name="settings_at_work_now_hours_ago">%1$d цагийн өмнө</string>
+    <string name="settings_at_work_now_days_ago">%1$d өдрийн өмнө</string>
+    <string name="settings_at_work_now_helper_one">ба 1 туслагч</string>
+    <string name="settings_at_work_now_helpers_many">ба %1$d туслагч</string>
+    <string name="settings_at_work_now_untitled">Гарчиггүй сесс</string>
+    <string name="settings_at_work_now_opens">Энэ сессийг нээнэ</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Бага</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s ба 1 туслагч</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s ба %3$d туслагч</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s ба 1 туслагч</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s ба %2$d туслагч</string>
 </resources>

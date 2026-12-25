@@ -257,6 +257,31 @@
     <string name="composer_guard_scope_connector">S ovim konektorom</string>
     <string name="composer_guard_scope_everywhere">Svugdje na ovom poslužitelju</string>
     <string name="composer_guard_level_choice_description">Što tamo smije raditi</string>
+    <string name="composer_guard_level_look_stopped">Ovo je više od samog pregleda: zaustavljeno je, a %1$s čuje da smije samo pregledavati.</string>
+    <string name="composer_guard_level_look">Čita i ispisuje popise. OpenRho zaustavlja svaku naredbu koju ne prepozna kao čitanje.</string>
+    <string name="composer_guard_level_live">Ovaj je poslužitelj označen kao Live: ljudi ga sada koriste. Pa se svaki put pita, nikad Uvijek.</string>
+    <string name="composer_guard_level_change">Tamo može mijenjati, ponovno pokretati i brisati.</string>
+    <string name="composer_guard_waits_since">Čeka od %1$s</string>
+    <string name="composer_guard_allowed_from_now">Dozvoljeno od sada: %1$s. To opozovite u Postavkama, pod Što smije raditi.</string>
+    <string name="composer_guard_scope_selected">Odabrano</string>
+    <string name="composer_guard_yes_once">Da, jednom</string>
+    <string name="composer_guard_yes_chat">Da, u ovoj sesiji</string>
+    <string name="composer_guard_always">Uvijek…</string>
+    <string name="composer_guard_asked_each_time">Pita se svaki put</string>
+    <string name="composer_guard_always_allow">Dopusti uvijek</string>
+    <string name="composer_guard_yes_add">Da, dodaj</string>
+    <string name="composer_guard_no_description">Ne. Šalje ono što piše u polju poruke kao uputu što umjesto toga učiniti</string>
+    <string name="composer_guard_undo_publish">Da, s još jednom izmjenom preko toga</string>
+    <string name="composer_guard_undo_yes">Da</string>
+    <string name="composer_guard_undo_delete">Ne. Ne ide u Koš za smeće</string>
+    <string name="composer_guard_undo_sent">Ne. Poslano je poslano</string>
+    <string name="composer_guard_undo_no">Ne</string>
+    <string name="composer_guard_back">Nazad</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d datoteka</item>
+        <item quantity="few">%1$s. %2$d datoteke</item>
+        <item quantity="other">%1$s. %2$d datoteka</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">Pristup lokaciji za OpenRho je isključen. Uključite ga u postavkama.</string>
     <string name="composer_location_unavailable">Nije moguće pronaći vašu lokaciju.</string>

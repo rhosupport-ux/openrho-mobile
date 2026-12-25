@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">მიმდინარეობს</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">დასრულება</string>
+    <string name="session_state_pull_request_open">შერწყმის მოთხოვნა ღიაა</string>
+    <string name="session_state_merged">შერწყმული</string>
+    <string name="session_state_needs_you">საჭიროებს ყურადღებას</string>
+    <string name="session_state_needs_you_sign_in">საჭიროებს ყურადღებას: შესვლა</string>
+    <string name="session_state_working">მუშაობს</string>
+    <string name="session_state_waiting">ელოდება</string>
+    <string name="session_state_waiting_timer">ელოდება ტაიმერს</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">ელოდება ტაიმერს %1$s-მდე</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">ელოდება ლიმიტს</string>
+    <string name="session_state_waiting_limit_until">ელოდება ლიმიტს %1$s-მდე</string>
+    <string name="session_state_waiting_agent">ელოდება აგენტს</string>
+    <string name="session_state_waiting_agent_until">ელოდება აგენტს %1$s-მდე</string>
+    <string name="session_state_stopped">შეჩერებულია</string>
+    <string name="session_state_stopped_error">შეჩერებულია: შეცდომა</string>
+    <string name="session_state_stopped_credit">შეჩერებულია: კრედიტი ამოიწურა</string>
+    <string name="session_state_stopped_limit">შეჩერებულია: გეგმის ლიმიტი</string>
+    <string name="session_state_stopped_by_you">შეჩერებულია: თქვენ მიერ</string>
+    <string name="session_state_unknown">უცნობია</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">აქტიური</string>
+    <string name="session_pushed_closed">დახურული</string>
+    <string name="session_pushed_draft">მონახაზი</string>
+    <string name="session_pushed_conflict">კონფლიქტი</string>
+    <string name="session_pushed_checks_failed">შემოწმებები ვერ შედგა</string>
+    <string name="session_pushed_needs_work">საჭიროებს გაუმჯობესებას</string>
+    <string name="session_pushed_checks_running">შემოწმებები მიმდინარეობს</string>
+    <string name="session_pushed_reviewed">მიმოხილულია</string>
+    <string name="session_pushed_pushed">გაგზავნილია</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">პირდაპირ %1$s-ში გაგზავნილია</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d ფაილი, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d ფაილი, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">კიდევ %1$d</item>
+        <item quantity="other">კიდევ %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">საიტის გახსნა</string>
+    <string name="session_pushed_view_pull_request">შერწყმის მოთხოვნის ნახვა</string>
+    <string name="session_pushed_open_pull_request">შერწყმის მოთხოვნის გახსნა</string>
+    <string name="session_pushed_sign_in">შედით GitHub-ში თქვენ სერვერზე, რომ აქ დაინახოთ შემოწმებები.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">მოქმედი ქვეაგენტების, სკრიპტებისა და გარსების ჩვენება</string>
     <string name="session_background_work_collapsed_description">ჩაკეცილი</string>
     <string name="session_background_work_expanded_description">გაშლილი</string>
     <string name="session_background_work_open_subagent_label">ქვეაგენტის სესიის გახსნა</string>
     <string name="session_background_work_show_shell_label">გარსის შედეგის ჩვენება</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">რეკომენდებულია</string>
+    <string name="session_for_you_placeholder">დაწერეთ საკუთარი სიტყვებით</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">მიზნის ჩვენება</string>
     <string name="session_goal_following">მიზანს მიჰყვება</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">რიგში ჩადგომა</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">აირჩიეთ, სად დაიწყოს სესია</string>
+    <string name="session_draft_computer_choose">აირჩიე სერვერი</string>
     <string name="session_project_choose_folder">აირჩიე საქაღალდე…</string>
     <string name="session_project_all_projects">ყველა პროექტი</string>
     <string name="session_project_selected_description">არჩეულია</string>
@@ -62,9 +113,19 @@
     <string name="session_folder_empty_title">საქაღალდეები არ არის</string>
     <string name="session_folder_search_empty_title">„%1$s“ — შედეგები არ არის</string>
     <string name="session_folder_search_empty_message">შეამოწმეთ მართლწერა ან სცადეთ სხვა საძიებო სიტყვა.</string>
+    <string name="session_files_title">ფაილები</string>
+    <string name="session_files_search">ფაილების ძებნა</string>
+    <string name="session_files_menu">მეტი</string>
+    <string name="session_files_show_hidden">დამალული ფაილების ჩვენება</string>
+    <string name="session_files_empty">ამ საქაღალდეში არაფერია.</string>
+    <string name="session_files_no_match">ასეთ სახელის ფაილი არ არის.</string>
+    <string name="session_files_open_failed">საქაღალდის გახსნა ვერ მოხერხდა</string>
+    <string name="session_files_search_failed">ამ საქაღალდეში ძებნა ვერ მოხერხდა</string>
+    <string name="session_files_add_to_message">შეტყობინებაში დამატება</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">სერვერის რედაქტირება…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">რას დავიწყებთ ჯერ?</string>
     <string name="session_starter_prompt_pick_label">შეტყობინებაში ჩასმა</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">გადარქმევა ვერ მოხერხდა</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">განშტოება</string>
     <string name="session_toggle_on_description">ჩართული</string>
     <string name="session_toggle_off_description">გამორთული</string>
+    <string name="session_menu_thinking">ფიქრი</string>
+    <string name="session_menu_thinking_open">ყოველთვის ღია</string>
+    <string name="session_menu_thinking_folded">დაკეცილი</string>
+    <string name="session_menu_thinking_hidden">დამალული</string>
+    <string name="session_guard_menu_title">რამდენად თავისუფლად იმუშაოს?</string>
+    <string name="session_guard_mode_ask">ჯერ მკითხოს</string>
+    <string name="session_guard_mode_big">დიდი საქმეებისას მკითხოს</string>
+    <string name="session_guard_mode_go">შეუფერხებლად იმუშაოს</string>
+    <string name="session_guard_go_sign_description">შეუფერხებელი რეჟიმი ჩართულია. არაფერს გიკითხავს. შეეხეთ, რომ ისევ დიდი საქმეების შესახებ გკითხოს.</string>
+    <string name="session_guard_switch_on_computer">ჩართეთ თქვენ სერვერზე</string>
+    <string name="session_read_answers_aloud">პასუხების ხმამაღლა კითხვა</string>
     <string name="session_export">ექსპორტი</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +160,18 @@
     <string name="session_sheet_unknown_description">უცნობი</string>
     <string name="session_sheet_context_tokens">%1$s ტოკენი</string>
     <string name="session_sheet_cost">ღირებულება</string>
+    <string name="session_timers">ტაიმერები</string>
+    <string name="session_timers_every">ყოველ %1$s</string>
+    <string name="session_timers_next">შემდეგი: %1$s</string>
+    <string name="session_timers_waits">ელოდება %1$s</string>
+    <string name="session_timers_paused">შეჩერებულია</string>
+    <string name="session_timers_last_failed">ბოლო გაშვება ვერ შედგა</string>
+    <string name="session_timers_options">%1$s-ის პარამეტრები</string>
+    <string name="session_timers_pause">პაუზა</string>
+    <string name="session_timers_resume">გაგრძელება</string>
+    <string name="session_timers_delete">ტაიმერის წაშლა</string>
+    <string name="session_timers_delete_title">წავშალოთ ეს ტაიმერი?</string>
+    <string name="session_timers_failed">ტაიმერის შეცვლა ვერ შედგა</string>
     <string name="session_sheet_media">მედია</string>
     <string name="session_sheet_media_value">ფაილები და ბმულები</string>
     <string name="session_delete_session">სესიის წაშლა</string>
@@ -150,6 +234,8 @@
     <string name="session_menu_export_expanded_description">გაშლილი</string>
     <string name="session_menu_export_collapsed_description">ჩაკეცილი</string>
     <string name="session_info">სესიის ინფორმაცია</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">გაგრძელება %1$s-ზე</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">სესიის ჩატვირთვა ვერ მოხერხდა</string>
     <string name="session_location_share_failed_title">მდებარეობის გაზიარება ვერ მოხერხდა</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">შეტყობინების გაგზავნა</string>
     <string name="session_stop_description">შეჩერება</string>
+    <string name="session_talk_title">Rho-სთან საუბარი</string>
+    <string name="session_talk_how">უთქვით, რა გინდათ, და აწყვეტეთ: Rho ხმამაღლა პასუხობს. თქვენც ილაპარაკეთ ან შეეხეთ ბურთს, რომ შეჩერდეს.</string>
+    <string name="session_talk_stays_here">უფასოა, გასაღები არ სჭირდება. თქვენი ხმა მხოლოდ ამ მოწყობილობაზე რჩება; მხოლოდ სიტყვები მიდის ამ სესიაში.</string>
+    <string name="session_talk_leaves">გასაღები არ სჭირდება. ამ მოწყობილობამ ჯერ თქვენს ენაზე ხმა ტექსტად ვერ დააქცია, ამიტომ ამას მისი ხმოვანი სერვისი აკეთებს დამმუშავებლის სერვერებზე. სიტყვები მიდის ამ სესიაში.</string>
+    <string name="session_talk_needs_key">არჩეულ ხმას ჯერ გასაღები არ აქვს. მანამდე უფასოდ შეგიძლიათ ისაუბროთ.</string>
+    <string name="session_talk_needs_update">არჩეული ხმისთვის თქვენს სერვერზე უფრო ახალი OpenRho სჭირდება. მანამდე უფასოდ შეგიძლიათ ისაუბროთ.</string>
+    <string name="session_talk_start">საუბრის დაწყება</string>
     <string name="session_start_voice_call_description">ხმოვანი ზარის დაწყება</string>
     <string name="session_model_level_default">ნაგულისხმევი</string>
 
@@ -287,6 +380,20 @@
     <string name="session_move_failed_reason">სესიის გადატანა ვერ მოხერხდა</string>
     <string name="session_delivery_waiting_to_send">გაგზავნის მოლოდინში</string>
     <string name="session_create_failed">სესიის შექმნა ვერ მოხერხდა.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">განაახლეთ OpenRho ამ სერვერზე, რომ აქ რამის დაწყება შეძლოთ.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s-ის ჩართვა ვერ შედგა. შეტყობინება ელოდება.</string>
+    <string name="session_chat_connectors_title">ინტეგრაციები</string>
+    <string name="session_chat_connectors_loading">იტვირთება…</string>
+    <string name="session_chat_connectors_empty">ამ სერვერს ინტეგრაციები არ აქვს.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">წაკითხვაზე ოდნავ მეტია: %1$s ტოკენი</string>
+    <string name="session_chat_connectors_not_ready">არ არის დაკავშირებული</string>
+    <string name="session_chat_connectors_connect_hint">დააკავშირეთ იგი თქვენს სერვერზე.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">ჩართული ინტეგრაციები ყოველ პასუხს ოდნავ ზრდის: დაახლოებით %1$s ტოკენი.</string>
+    <string name="session_chat_connectors_free">ყველა გამორთულია. ჩართეთ ის, რაც ამ სესიას სჭირდება. თითოეული ყოველ პასუხს ოდნავ ზრდის.</string>
     <string name="session_switch_agent_failed">აგენტის შეცვლა ვერ მოხერხდა: %1$s</string>
     <string name="session_switch_model_failed">მოდელის შეცვლა ვერ მოხერხდა: %1$s</string>
     <string name="session_pending_send_now_failed_details">მომლოდინე შეტყობინების ახლავე გაგზავნა ვერ მოხერხდა: %1$s</string>
@@ -331,6 +438,11 @@
     <string name="session_context_accessibility_value">%2$s ტოკენიდან გამოყენებულია %1$d%%</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">გადაიკითხე ჩემი Downloads და მითხარი, რის წაშლაც შეიძლება. ჯერ არაფრის შეცვლა ნუ გააკეთებ.</string>
+    <string name="session_no_models_title">ერთი რამ დარჩა, თქვენს სერვერზე</string>
+    <string name="session_no_models_note">OpenRho იქ გკითხავს, რით უნდა იფიქროს. აირჩიეთ ერთი და აქედან შეძლებთ მასთან საუბარს.</string>
+    <string name="session_no_models_done">მზადაა, დაწყება</string>
+    <string name="session_starter_set_up">დამეხმარე %1$s-ის გამართვაში OpenRho-ში.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">შედეგის განახლება ვერ მოხერხდა</string>

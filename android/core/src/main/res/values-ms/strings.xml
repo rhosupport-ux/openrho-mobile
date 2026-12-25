@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Tiada</string>
     <string name="core_session_list_grouping_date_title">Tarikh</string>
     <string name="core_session_list_grouping_project_title">Projek</string>
+    <string name="core_session_list_grouping_server_title">Pelayan</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Pemilihan ejen</string>
     <string name="core_experiment_auto_accept_permissions_title">Terima kebenaran secara automatik</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistem</string>
+    <string name="core_theme_graphite_title">Graphite</string>
+    <string name="core_theme_pink_title">Pink</string>
+    <string name="core_theme_clear_title">Warna jernih</string>
     <string name="core_appearance_color_scheme_system_title">Sistem</string>
     <string name="core_appearance_color_scheme_light_title">Cerah</string>
     <string name="core_appearance_color_scheme_dark_title">Gelap</string>

@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho सर्भरमा जडान गर्न सकिएन</string>
     <string name="server_error_folder_gone">फोल्डर अब छैन</string>
     <string name="server_error_uploads_unsupported">यो सर्भरमा फाइल संलग्न गर्ने सुविधा छैन। तपाईंको सर्भरमा OpenRho अपडेट गर्नुहोस्।</string>
+    <string name="server_error_chat_connectors_unsupported">यस सर्भरमा सत्र कनेक्टरहरू छैनन्। त्यसमा OpenRho अपडेट गर्नुहोस्।</string>
     <string name="server_error_archiving_unsupported">यो सर्भरमा आर्काइभ गर्ने सुविधा छैन। तपाईंको सर्भरमा OpenRho अपडेट गर्नुहोस्।</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">अधिकतम</string>
     <string name="server_delivery_steering">दिशानिर्देशन</string>
     <string name="server_delivery_queued">लामबद्ध</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">इन्टरनेट बिना उत्तर</string>
 </resources>

@@ -16,6 +16,7 @@
     <string name="common_open_settings">გახსნა პარამეტრები</string>
     <string name="common_remove">წაშლა</string>
     <string name="common_rename">გადარქმევა</string>
+    <string name="common_loading">იტვირთება</string>
     <string name="common_retry">ხელახლა ცდა</string>
     <string name="common_save">შენახვა</string>
     <string name="common_search">ძებნა</string>

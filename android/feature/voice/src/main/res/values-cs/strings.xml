@@ -105,6 +105,7 @@
     <string name="voice_provider_state_offline">Bez připojení</string>
     <string name="voice_provider_place_phone">Tento telefon</string>
     <string name="voice_provider_place_tablet">Tento tablet</string>
+    <string name="voice_provider_brand_computer_account">Účet vašeho serveru</string>
     <string name="voice_provider_brand_openai_account">Váš účet OpenAI</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
@@ -134,6 +135,7 @@
     <string name="voice_diagnosis_missing_phone_key">Přidejte svůj API klíč %1$s, abyste mohli volat přes tento %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Tento telefon teď nemůže převést řeč na text. Zkuste to znovu za okamžik.</string>
     <string name="voice_error_microphone_denied">Chcete-li mluvit se svou relací, povolte v nastavení přístup k mikrofonu.</string>
     <string name="voice_error_audio_format_unavailable">Zvukový formát zařízení není podporován.</string>
     <string name="voice_error_audio_engine_rejected">Nepodařilo se spustit zvuk hovoru. Zkuste to za chvíli znovu.</string>
@@ -196,4 +198,45 @@
     <string name="voice_replay_track_voice">Hlas</string>
     <string name="voice_replay_track_delegator">Delegátor</string>
     <string name="voice_replay_track_tools">Nástroje</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Zkontrolovat klíč</string>
+    <string name="voice_maker_problem_add_key">Přidat klíč na svém serveru</string>
+    <string name="voice_maker_problem_no_credit">Kredit došel</string>
+    <string name="voice_maker_problem_busy">Vytíženo. Zkuste to znovu za chvíli.</string>
+    <string name="voice_maker_problem_too_long">Příliš dlouhé</string>
+    <string name="voice_maker_problem_unsupported">Tento model to nepodporuje.</string>
+    <string name="voice_maker_problem_maker_down">Neodpovídá</string>
+    <string name="voice_maker_says_key_refused">%1$s nepřijal klíč na vašem serveru.</string>
+    <string name="voice_maker_says_no_key">%1$s nemá klíč na vašem serveru.</string>
+    <string name="voice_maker_says_no_credit">%1$s došel kredit.</string>
+    <string name="voice_maker_says_busy">%1$s je teď vytížené.</string>
+    <string name="voice_maker_says_too_long">%1$s nemůže přečíst tolik textu.</string>
+    <string name="voice_maker_says_unsupported">%1$s tento hlas nepodporuje.</string>
+    <string name="voice_maker_says_maker_down">%1$s neodpovídá.</string>
+    <string name="voice_maker_says_no_answer">%1$s neodpovědělo.</string>
+    <string name="voice_maker_needs_newer_openrho">Váš server potřebuje novější OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Váš %2$s to čte.</string>
+    <string name="voice_maker_writes_instead">%1$s Váš %2$s to zapsal.</string>
+    <string name="voice_maker_error_broken">Zvuk se nepodařilo dokončit.</string>
+    <string name="voice_maker_error_needs_update">Aktualizujte OpenRho na svém serveru.</string>
+    <string name="voice_maker_sample_text">Ahoj, jsem připravený číst vaše odpovědi.</string>
+    <string name="voice_maker_price_see">Cena: viz %1$s</string>
+    <string name="voice_maker_price_free">Zdarma</string>
+    <string name="voice_maker_price_hour">za hodinu</string>
+    <string name="voice_maker_price_a_unit">za %1$s</string>
+    <string name="voice_maker_price_per">%1$s za %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s vstup, %2$s výstup %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit za %2$s</item>
+        <item quantity="few">%1$s kredity za %2$s</item>
+        <item quantity="many">%1$s kreditů za %2$s</item>
+        <item quantity="other">%1$s kreditů za %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d hlas</item>
+        <item quantity="few">%1$d hlasy</item>
+        <item quantity="many">%1$d hlasů</item>
+        <item quantity="other">%1$d hlasů</item>
+    </plurals>
 </resources>

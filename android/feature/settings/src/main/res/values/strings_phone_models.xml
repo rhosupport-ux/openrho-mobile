@@ -6,7 +6,7 @@
     <string name="settings_phone_models_without_computer">Use a model on this %1$s</string>
     <string name="settings_phone_models_chat">Start a Chat</string>
     <string name="settings_phone_models_intro">They answer without a computer. Free, without internet, and nothing you write leaves this %1$s.</string>
-    <string name="settings_phone_models_cannot_run">Models can’t run on this %1$s. They need a newer kind of processor.</string>
+    <string name="settings_phone_models_cannot_run">Chat models can’t run on this %1$s. They need a newer kind of processor. Voices can.</string>
     <string name="settings_phone_models_reading">Checking what is on this %1$s</string>
     <string name="settings_phone_models_no_internet">There’s no internet right now.</string>
     <string name="settings_phone_models_no_internet_more">Models already here still answer. Downloads and search wait for Wi-Fi or mobile data.</string>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Ponsel ini</string>
+    <string name="local_this_tablet">Tablet ini</string>
+    <string name="local_chat_gone">Sesi ini sudah hilang</string>
+    <string name="local_chat_delete_failed">Gagal menghapus sesi ini</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Gagal menyimpan sesi ini di %1$s</string>
+    <string name="local_still_answering">Masih menjawab. Hentikan dulu, atau tunggu.</string>
+    <string name="local_answering_elsewhere">Masih menjawab di sesi lain. Hentikan yang itu dulu, atau tunggu.</string>
+    <string name="local_text_only">Model di %1$s hanya membaca teks. Kirim ini ke komputer Anda.</string>
+    <string name="local_no_words">Model berhenti sebelum menjawab. Katakan dengan kata lain, atau pilih model lebih besar.</string>
+    <string name="local_model_stopped">Model di %1$s berhenti. Kirim ulang pesan, atau pilih model lebih kecil.</string>
+    <string name="local_left_the_app">Jawaban berhenti saat Anda keluar dari aplikasi. Model di %1$s hanya bisa menjawab saat aplikasi terbuka.</string>
+    <string name="local_question_answered">Pertanyaan ini sudah dijawab</string>
+    <string name="local_tool_stopped">Dihentikan</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s tidak menjawab.</string>
+    <string name="local_hand_over_too_old">%1$s belum bisa mengambil alih sesi. Perbarui OpenRho di sana.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Gagal menyerahkan sesi ini ke %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Tidak ada model di %1$s. Pilih satu di Pengaturan, di bawah Model.</string>
+    <string name="local_model_gone">Model sesi ini tidak lagi di %1$s. Pilih yang lain.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Masuk ditutup, jadi tidak ada yang berubah. Tekan lagi saat Anda siap.</string>
+    <string name="local_connector_sign_in_failed">Masuk di sini tidak berhasil. Jika pembuat konektor memberi Anda kunci, tempel dan coba lagi.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Tidak ada yang menjawab di alamat ini. Periksa alamatnya, dan pastikan %1$s terhubung ke internet.</string>
+    <string name="local_connector_not_a_connector">Alamat ini menjawab, bukan seperti konektor. Periksa dengan yang memberikannya kepada Anda.</string>
+    <string name="local_connector_already_here">Konektor ini sudah ada di sini.</string>
+    <string name="local_connector_no_tools">Konektor ini belum memiliki alat.</string>
+    <string name="local_connector_bad_address">Ini bukan alamat. Contohnya https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d alat aktif, dan model di ponsel tidak bisa menangani lebih banyak. Matikan satu dulu.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">%1$s ini gagal menyimpan. Periksa apakah masih ada ruang kosong.</string>
+</resources>

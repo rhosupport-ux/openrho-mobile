@@ -61,6 +61,7 @@
     <string name="server_error_unreachable">ເຊື່ອມຕໍ່ກັບເຊີບເວີ OpenRho ບໍ່ໄດ້</string>
     <string name="server_error_folder_gone">ໂຟນເດີບໍ່ຢູ່ແລ້ວ</string>
     <string name="server_error_uploads_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບໄຟລ໌ແນບ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
+    <string name="server_error_chat_connectors_unsupported">ເຊີບເວີນີ້ບໍ່ມການເຊື່ອມຕໍ່ເຊດຊັນ. ອັບເດດ OpenRho ໃນເຊີບເວີນັ້ນ.</string>
     <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການເກັບໃສ່ຄັງ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -194,4 +195,6 @@
     <string name="server_model_variant_max">ສູງສຸດ</string>
     <string name="server_delivery_steering">ປັບທິດທາງ</string>
     <string name="server_delivery_queued">ຄິວ</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">ຄຳຕອບບໍ່ຕ້ອງອິນເຕີເນັດ</string>
 </resources>

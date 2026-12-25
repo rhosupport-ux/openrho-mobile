@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">이 %1$s에 있는 모델</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">이 %1$s에서 모델 사용</string>
+    <string name="settings_phone_models_chat">세션 시작</string>
+    <string name="settings_phone_models_intro">서버 없이도 답해요. 무료이고 인터넷도 필요 없어요. 입력한 내용도 이 %1$s 밖으로 나가지 않아요.</string>
+    <string name="settings_phone_models_cannot_run">이 %1$s에서는 모델을 실행할 수 없어요. 더 최신 프로세서가 필요해요.</string>
+    <string name="settings_phone_models_reading">이 %1$s에 무엇이 있는지 확인 중</string>
+    <string name="settings_phone_models_no_internet">지금은 인터넷이 없어요.</string>
+    <string name="settings_phone_models_no_internet_more">이미 있는 모델은 계속 답해요. 다운로드와 검색은 Wi-Fi나 모바일 데이터를 기다려요.</string>
+    <string name="settings_phone_models_note_ready">%1$s 준비 완료.</string>
+    <string name="settings_phone_models_note_freed">%1$s 삭제했어요. %2$s에 여유 공간이 다시 생겼어요.</string>
+    <string name="settings_phone_models_note_deleted">%1$s 삭제했어요.</string>
+    <string name="settings_phone_models_on_phone">이 %1$s에</string>
+    <string name="settings_phone_models_empty">이 %1$s에는 아직 아무것도 없어요.</string>
+    <string name="settings_phone_models_empty_offered">이 %1$s에는 아직 아무것도 없어요. \'여기서 잘 실행돼요\'의 모델이 맞아요.</string>
+    <string name="settings_phone_models_space_none">아직 사용한 공간이 없어요.</string>
+    <string name="settings_phone_models_space_used">%1$s 사용됨.</string>
+    <string name="settings_phone_models_space">%1$s 사용, %2$s 여유.</string>
+    <string name="settings_phone_models_runs_well_here">여기서 잘 실행돼요</string>
+    <string name="settings_phone_models_runs_slowly">실행되지만 느려요</string>
+    <string name="settings_phone_models_runs_slowly_more">이 모델들도 여기서 답하지만, 답변까지 더 오래 걸려요.</string>
+    <string name="settings_phone_models_too_big">이 %1$s에는 너무 커요</string>
+    <string name="settings_phone_models_too_big_more">이 모델들은 지금 있는 메모리보다 더 많아야 해요. 어떤 게 있는지 알려려고 여기에 두었어요.</string>
+    <string name="settings_phone_models_fits">이 %1$s에 맞아요</string>
+    <string name="settings_phone_models_runs_well">잘 실행돼요</string>
+
+    <string name="settings_phone_models_in_use">사용 중</string>
+    <string name="settings_phone_models_ready">준비됨</string>
+    <string name="settings_phone_models_paused">일시 정지됨</string>
+    <string name="settings_phone_models_checking">확인 중</string>
+    <string name="settings_phone_models_checking_file">파일을 확인 중</string>
+    <string name="settings_phone_models_waits_for">%1$s 대기 중</string>
+    <string name="settings_phone_models_paused_at">%1$s에서 일시 정지됨</string>
+    <string name="settings_phone_models_downloading">%1$s 다운로드 중</string>
+    <string name="settings_phone_models_download">다운로드</string>
+    <string name="settings_phone_models_pause">일시 정지</string>
+    <string name="settings_phone_models_resume">다시 재생</string>
+    <string name="settings_phone_models_use">사용</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%2$s 중 %1$s</string>
+
+    <string name="settings_phone_models_no_space">이 모델에는 %1$s이 필요하고, 이 %3$s에는 %2$s만 여유가 있어요. 공간을 조금 확보한 다음 다시 시도해 보세요.</string>
+    <string name="settings_phone_models_needs_wifi">다운로드는 Wi-Fi를 기다려요. Wi-Fi를 켜거나 모바일 데이터에 동의하세요.</string>
+    <string name="settings_phone_models_offline">지금은 인터넷이 없어요. Wi-Fi나 모바일 데이터를 확인한 다음 다시 시도해 보세요.</string>
+    <string name="settings_phone_models_gated">이 파일을 주려면 Hugging Face가 제작자 약관에 동의한 계정을 원해요. 모델 페이지를 열어 약관에 동의한 다음 다시 시도해 보세요.</string>
+    <string name="settings_phone_models_gone">제작자가 이 파일을 내렸어요. 저장된 건 없어요. 목록에서 제거하세요.</string>
+    <string name="settings_phone_models_wrong_file">파일 지문이 맞지 않아서 파일을 버렸어요. 저장된 건 없어요. 다시 시도해 보세요.</string>
+    <string name="settings_phone_models_use_mobile">모바일 데이터 사용</string>
+    <string name="settings_phone_models_open_page">페이지 열기</string>
+    <string name="settings_phone_models_remove">제거</string>
+
+    <string name="settings_phone_models_mobile_title">모바일 데이터를 사용할까요?</string>
+    <string name="settings_phone_models_mobile_message">%1$s은(는) %2$s예요. 지금 받으면 모바일 데이터를 사용해요.</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi 기다리기</string>
+    <string name="settings_phone_models_delete_title">이 모델을 삭제할까요?</string>
+    <string name="settings_phone_models_delete_message">%1$s도 목록에서 사라져요. 나중에 다시 받을 수 있어요.</string>
+    <string name="settings_phone_models_delete_message_empty">이 모델은 목록에서 사라져요. 나중에 다시 받을 수 있어요.</string>
+    <string name="settings_phone_models_keep">유지</string>
+
+    <string name="settings_phone_models_search">Hugging Face 검색</string>
+    <string name="settings_phone_models_search_more">각 파일은 받기 전에 여기서 어떻게 돌아가는지 알려줘요.</string>
+    <string name="settings_phone_models_search_field">모델 이름이나 제작자</string>
+    <string name="settings_phone_models_search_hint">글자를 두 개 이상 입력하세요.</string>
+    <string name="settings_phone_models_searching">검색 중</string>
+    <string name="settings_phone_models_search_none">“%1$s”와(과) 일치하는 모델이 없어요.</string>
+    <string name="settings_phone_models_search_none_more">제작사 이름으로 찾거나 단어를 줄여 보세요.</string>
+    <string name="settings_phone_models_search_offline">검색은 인터넷이 필요해요. Wi-Fi나 모바일 데이터를 확인한 뒤 다시 시도하세요.</string>
+    <string name="settings_phone_models_search_wrong_key">이 %1$s에 저장된 키를 Hugging Face가 받아들이지 않았어요. 아래에 새 키를 붙여넣으세요.</string>
+    <string name="settings_phone_models_search_failed">Hugging Face를 검색하지 못했어요. 다시 시도하세요.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face는 제작사 약관에 동의한 계정을 원해요. 모델 페이지를 열어 보세요.</string>
+    <string name="settings_phone_models_needs_account">계정 필요</string>
+
+    <string name="settings_phone_models_files">파일</string>
+    <string name="settings_phone_models_files_more">각 파일에 이 %1$s에서 실행하는 방법이 적혀 있어요. 원하는 파일을 다운로드하세요.</string>
+    <string name="settings_phone_models_files_checking">파일을 확인 중</string>
+    <string name="settings_phone_models_files_none">이 %1$s가 읽을 수 있는 파일이 이 모델에 없어요.</string>
+    <string name="settings_phone_models_files_failed">이 모델의 파일을 표시하지 못했어요. 다시 시도하세요.</string>
+    <string name="settings_phone_models_add_failed">이 모델을 추가하지 못했어요. 다시 시도하세요.</string>
+    <string name="settings_phone_models_no_check_value">웹사이트에 이 파일의 검증 값이 없어서 확인할 수 없어요.</string>
+    <string name="settings_phone_models_no_version">웹사이트에 고정 버전을 적지 않았어요. 다시 시도하세요.</string>
+
+    <string name="settings_phone_models_own_key">내 키 사용</string>
+    <string name="settings_phone_models_key_title">내 Hugging Face 키</string>
+    <string name="settings_phone_models_key_asked">이 모델에 키가 필요해요</string>
+    <string name="settings_phone_models_key_field">내 Hugging Face 키</string>
+    <string name="settings_phone_models_key_saved">키가 저장되어 있어요. 다시 붙여넣으면 바뀐어요.</string>
+    <string name="settings_phone_models_key_more">이 %1$s에만 저장되고, 키가 필요한 모델에만 사용돼요.</string>
+    <string name="settings_phone_models_key_check">키 확인</string>
+    <string name="settings_phone_models_key_gated">Hugging Face는 이 파일을 주기 전에 제작사 약관에 동의한 계정을 원해요.</string>
+    <string name="settings_phone_models_key_works">Hugging Face가 이 키를 받아들여요.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face가 그 키를 받아들이지 않았어요. 페이지에서 키를 확인한 뒤 다시 붙여넣으세요.</string>
+    <string name="settings_phone_models_key_none">아직 저장된 키가 없어요. 먼저 키를 붙여넣으세요.</string>
+    <string name="settings_phone_models_key_offline">인터넷이 없어서 지금은 키를 확인할 수 없어요. 인터넷이 되면 다시 시도하세요.</string>
+    <string name="settings_phone_models_key_failed">키를 확인하지 못했어요. 다시 시도하세요.</string>
+    <string name="settings_phone_models_key_status">Hugging Face 응답은 %1$d예요. 나중에 다시 시도하세요.</string>
+
+    <string name="settings_phone_models_line_code">코드를 작성하고 확인해요.</string>
+    <string name="settings_phone_models_line_questions_code">질문에 답하고 코드 작업도 도와줘요.</string>
+    <string name="settings_phone_models_line_short_writing">짧은 질문에 답하고 글도 다듬어요.</string>
+    <string name="settings_phone_models_line_questions_notes">질문에 답하고 긴 메모를 요약해요.</string>
+    <string name="settings_phone_models_line_questions_writing">질문에 답하고 글을 다듬어요.</string>
+    <string name="settings_phone_models_line_short">짧은 질문에 답해요.</string>
+    <string name="settings_phone_models_voices">목소리</string>
+    <string name="settings_phone_models_line_voice">영어로 답변을 소리 내어 읽어요. Alba MacKenna가 말하고 Kyutai가 만들었어요.</string>
+    <string name="settings_phone_models_line_quick">짧은 질문에 빠르게 답해요.</string>
+    <string name="settings_phone_models_line_found">질문에 답해요.</string>
+</resources>

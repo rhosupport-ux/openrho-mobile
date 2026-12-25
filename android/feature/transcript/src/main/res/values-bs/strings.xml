@@ -201,6 +201,11 @@
         <item quantity="few">Pita %1$d agenta</item>
         <item quantity="other">Pita %1$d agenata</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Iskorišteno %1$s %2$d put</item>
+        <item quantity="few">Iskorišteno %1$s %2$d puta</item>
+        <item quantity="other">Iskorišteno %1$s %2$d putova</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Pitanje</string>

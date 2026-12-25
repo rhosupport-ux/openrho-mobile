@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Papan klip anda kosong</string>
     <string name="settings_resonance_link_problem">Masukkan pautan pasangan penuh daripada Tetapan → Memasangkan dalam OpenRho desktop.</string>
     <string name="settings_resonance_scan_code">Imbas kod</string>
+    <string name="settings_resonance_scan_hint">Halakan pada kod</string>
     <string name="settings_resonance_paste_link">Tampal pautan</string>
     <string name="settings_resonance_no_camera_title">Tiada kamera tersedia</string>
     <string name="settings_resonance_camera_off_title">Akses kamera dimatikan</string>
     <string name="settings_resonance_camera_off_message">Benarkan akses kamera dalam Tetapan untuk mengimbas kod pemasangan, atau tampal pautan sahaja.</string>
     <string name="settings_resonance_no_camera_message">Salin pautan pasangan daripada Tetapan → Memasangkan dalam OpenRho desktop pada pelayan anda, kemudian tampalkan di sini.</string>
+    <string name="settings_resonance_pairing">Menyambung…</string>
+    <string name="settings_resonance_connected">Pelayan anda disambungkan.</string>
     <string name="settings_resonance_failure_title">Tidak dapat berpasangan</string>
     <string name="settings_resonance_copy_error_report">Salin laporan ralat</string>
     <string name="settings_resonance_add_server">Tambah pelayan</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Tambah pengepala</string>
     <string name="settings_resonance_headers_detail">Dihantar bersama setiap permintaan, untuk proksi di hadapan pelayan seperti Cloudflare Access.</string>
     <string name="settings_resonance_pair">Pasangkan</string>
+    <string name="settings_resonance_scan_where">Dalam OpenRho pada pelayan anda: Mesin, kemudian Pasangkan Telefon.</string>
+    <string name="settings_resonance_scan_older">OpenRho lama: Tetapan, kemudian Memasangkan.</string>
+    <string name="settings_resonance_pairing_note">Telefon anda dan pelayan anda\nsedang mencari antara satu sama lain.</string>
+    <string name="settings_resonance_connected_picked">Dipilih untuk itu: %1$s.</string>
 </resources>

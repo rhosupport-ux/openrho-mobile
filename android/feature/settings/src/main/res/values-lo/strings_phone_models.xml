@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">ຕົວແບບໃນ %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">ໃຊ້ຕົວແບບໃນ %1$s</string>
+    <string name="settings_phone_models_chat">ເລີ່ມເຊດຊັນ</string>
+    <string name="settings_phone_models_intro">ພວກມັນຕອບໄດ້ໂດຍບໍ່ຕ້ອງມີເຄື່ອງຄອມພິວເຕີ. ໃຊ້ຟຣີ, ບໍ່ຕ້ອງອິນເຕີເນັດ ແລະ ສິ່ງທີ່ເຈົ້າພິມກໍບໍ່ອອກນອກ %1$s</string>
+    <string name="settings_phone_models_cannot_run">ຕົວແບບແລ່ນໃນ %1$s ບໍ່ໄດ້. ຕ້ອງໃຊ້ໂປຣເຊສເຊີຊະນິດໃໝ່ກວ່າ.</string>
+    <string name="settings_phone_models_reading">ກຳລັງກວດວ່າໃນ %1$s ມີຫຍັງ</string>
+    <string name="settings_phone_models_no_internet">ດຽວນີ້ບໍ່ມີອິນເຕີເນັດ.</string>
+    <string name="settings_phone_models_no_internet_more">ຕົວແບບທີ່ມີຢູ່ແລ້ວຍັງຕອບໄດ້. ສ່ວນການດາວໂຫຼດ ແລະ ການຄົ້ນຫາຕ້ອງລໍ Wi-Fi ຫຼືຂໍ້ມູນມືຖື.</string>
+    <string name="settings_phone_models_note_ready">%1$s ພ້ອມແລ້ວ.</string>
+    <string name="settings_phone_models_note_freed">ລຶບ %1$s ແລ້ວ. %2$s ວ່າງອີກແລ້ວ.</string>
+    <string name="settings_phone_models_note_deleted">ລຶບ %1$s ແລ້ວ.</string>
+    <string name="settings_phone_models_on_phone">ໃນ %1$s</string>
+    <string name="settings_phone_models_empty">ຍັງບໍ່ມີຫຍັງໃນ %1$s ເທື່ອ.</string>
+    <string name="settings_phone_models_empty_offered">ຍັງບໍ່ມີຫຍັງໃນ %1$s ເທື່ອ. ຕົວແບບໃນກຸ່ມ ແລ່ນໄດ້ດີຢູ່ນີ້ ໃສ່ກັບມັນໄດ້.</string>
+    <string name="settings_phone_models_space_none">ຍັງບໍ່ໄດ້ໃຊ້ພື້ນທີ່.</string>
+    <string name="settings_phone_models_space_used">ໃຊ້ໄປ %1$s.</string>
+    <string name="settings_phone_models_space">ໃຊ້ໄປ %1$s, ເຫຼືອ %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">ແລ່ນໄດ້ດີຢູ່ນີ້</string>
+    <string name="settings_phone_models_runs_slowly">ແລ່ນໄດ້ ແຕ່ຊ້າ</string>
+    <string name="settings_phone_models_runs_slowly_more">ເຫຼົ່ານີ້ຕອບໄດ້ຢູ່ນີ້ ແຕ່ເຈົ້າຈະລໍຖ້າດົນຂຶ້ນໃນແຕ່ລະໂຕ.</string>
+    <string name="settings_phone_models_too_big">ໃຫຍ່ເກີນໄປສຳລັບ %1$s</string>
+    <string name="settings_phone_models_too_big_more">ເຫຼົ່ານີ້ຕ້ອງການຄວາມຈຳຫຼາຍກວ່າທີ່ມີ. ມັນຢູ່ນີ້ເພື່ອໃຫ້ເຈົ້າຮູ້ວ່າມີຫຍັງຢູ່ນອກນັ້ນ.</string>
+    <string name="settings_phone_models_fits">ໃສ່ກັບ %1$s ໄດ້</string>
+    <string name="settings_phone_models_runs_well">ແລ່ນໄດ້ດີ</string>
+
+    <string name="settings_phone_models_in_use">ກຳລັງໃຊ້</string>
+    <string name="settings_phone_models_ready">ພ້ອມແລ້ວ</string>
+    <string name="settings_phone_models_paused">ຢຸດຊົ່ວຄາວແລ້ວ</string>
+    <string name="settings_phone_models_checking">ກຳລັງກວດສອບ</string>
+    <string name="settings_phone_models_checking_file">ກຳລັງກວດໄຟລ໌</string>
+    <string name="settings_phone_models_waits_for">ລໍ %1$s</string>
+    <string name="settings_phone_models_paused_at">ຢຸດຊົ່ວຄາວແລ້ວທີ່ %1$s</string>
+    <string name="settings_phone_models_downloading">ກຳລັງດາວໂຫຼດ %1$s</string>
+    <string name="settings_phone_models_download">ດາວໂຫຼດ</string>
+    <string name="settings_phone_models_pause">ຢຸດຊົ່ວຄາວ</string>
+    <string name="settings_phone_models_resume">ສືບຕໍ່</string>
+    <string name="settings_phone_models_use">ໃຊ້</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s ຈາກ %2$s</string>
+
+    <string name="settings_phone_models_no_space">ອັນນີ້ຕ້ອງໃຊ້ %1$s ແລະ %3$s ນີ້ເຫຼືອ %2$s. ວ່າງພື້ນທີ່ແດ່ ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_phone_models_needs_wifi">ການດາວໂຫຼດຕ້ອງລໍ Wi-Fi. ເປີດ Wi-Fi ຫຼືກົດແມ່ນໃຊ້ຂໍ້ມູນມືຖື.</string>
+    <string name="settings_phone_models_offline">ດຽວນີ້ບໍ່ມີອິນເຕີເນັດ. ກວດ Wi-Fi ຫຼືຂໍ້ມູນມືຖື ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_phone_models_gated">Hugging Face ຕ້ອງການບັນຊີທີ່ຍອມຮັບເງື່ອນໄຂຂອງຜູ້ສ້າງກ່ອນ ຈຶ່ງຈະມອບໄຟລ໌ນີ້ໃຫ້. ເປີດໜ້າຂອງຕົວແບບ ແລ້ວຍອມຮັບເງື່ອນໄຂ ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_phone_models_gone">ຜູ້ສ້າງລຶບໄຟລ໌ນີ້ອອກແລ້ວ. ບໍ່ມີຫຍັງຖືກບັນທຶກໄວ້. ເອົາອອກຈາກລາຍການແດ່.</string>
+    <string name="settings_phone_models_wrong_file">ໄຟລ໌ບໍ່ກົງກັບລາຍນິ້ວມືຂອງມັນ ຈຶ່ງຖືກຕັ້ງຖິ່ມ. ບໍ່ມີຫຍັງຖືກເກັບໄວ້. ລອງໃໝ່.</string>
+    <string name="settings_phone_models_use_mobile">ໃຊ້ຂໍ້ມູນມືຖື</string>
+    <string name="settings_phone_models_open_page">ເປີດໜ້າ</string>
+    <string name="settings_phone_models_remove">ເອົາອອກ</string>
+
+    <string name="settings_phone_models_mobile_title">ໃຊ້ຂໍ້ມູນມືຖືບໍ?</string>
+    <string name="settings_phone_models_mobile_message">%1$s ຂະໜາດ %2$s. ດາວໂຫຼດດຽວນີ້ຈະໃຊ້ຂໍ້ມູນມືຖືຂອງເຈົ້າ.</string>
+    <string name="settings_phone_models_wait_wifi">ລໍ Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">ລຶບຕົວແບບນີ້ບໍ?</string>
+    <string name="settings_phone_models_delete_message">%1$s ກັບມາໄດ້. ເຈົ້າດາວໂຫຼດມັນໄດ້ອີກພາຍຫຼັງ.</string>
+    <string name="settings_phone_models_delete_message_empty">ຕົວແບບນີ້ຈອອກຈາກລາຍການ. ເຈົ້າດາວໂຫຼດມັນໄດ້ອີກພາຍຫຼັງ.</string>
+    <string name="settings_phone_models_keep">ຮັກສາໄວ້</string>
+
+    <string name="settings_phone_models_search">ຄົ້ນຫາ Hugging Face</string>
+    <string name="settings_phone_models_search_more">ແຕ່ລະໄຟລ໌ບອກວ່າມັນຈະແລ່ນຢູ່ນີ້ແນວໃດ ກ່ອນທີ່ເຈົ້າຈະດາວໂຫຼດ.</string>
+    <string name="settings_phone_models_search_field">ຊື່ຕົວແບບ ຫຼື ຜູ້ສ້າງ</string>
+    <string name="settings_phone_models_search_hint">ພິມຢ່າງໜ້ອຍສອງຕົວອັກສອນ.</string>
+</resources>

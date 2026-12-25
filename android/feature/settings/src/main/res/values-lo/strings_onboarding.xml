@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">ຄລິບບອດຂອງເຈົ້າຫວ່າງເປົ່າ</string>
     <string name="settings_resonance_link_problem">ໃສ່ລິ້ງຈັບຄູ່ແບບເຕັມຈາກ ການຕັ້ງຄ່າ → ຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ</string>
     <string name="settings_resonance_scan_code">ສະແກນລະຫັດ</string>
+    <string name="settings_resonance_scan_hint">ຊີ້ກ້ອງໃສ່ລະຫັດ</string>
     <string name="settings_resonance_paste_link">ວາງລິ້ງ</string>
     <string name="settings_resonance_no_camera_title">ບໍ່ມີກ້ອງໃຫ້ໃຊ້</string>
     <string name="settings_resonance_camera_off_title">ການເຂົ້າເຖິງກ້ອງປິດຢູ່</string>
     <string name="settings_resonance_camera_off_message">ອະນຸຍາດໃຫ້ເຂົ້າເຖິງກ້ອງໃນການຕັ້ງຄ່າເພື່ອສະແກນລະຫັດຈັບຄູ່ ຫຼື ວາງລິ້ງແທນ.</string>
     <string name="settings_resonance_no_camera_message">ສຳເນົາລິ້ງຈັບຄູ່ຈາກ ການຕັ້ງຄ່າ → ຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ ເທິງເຊີບເວີຂອງເຈົ້າ ແລ້ວວາງລິ້ງຢູ່ນີ້</string>
+    <string name="settings_resonance_pairing">ກຳລັງເຊື່ອມຕໍ່…</string>
+    <string name="settings_resonance_connected">ເຊີບເວີຂອງເຈົ້າເຊື່ອມຕໍ່ແລ້ວ</string>
     <string name="settings_resonance_failure_title">ຈັບຄູ່ບໍ່ໄດ້</string>
     <string name="settings_resonance_copy_error_report">ສຳເນົາລາຍງານຄວາມຜິດພາດ</string>
     <string name="settings_resonance_add_server">ເພີ່ມເຊີບເວີ</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">ເພີ່ມສ່ວນຫົວ</string>
     <string name="settings_resonance_headers_detail">ສົ່ງໄປກັບທຸກຄຳຂໍ ສຳລັບພຣັອກຊີທີ່ຢູ່ໜ້າເຊີບເວີ ເຊັ່ນ Cloudflare Access.</string>
     <string name="settings_resonance_pair">ຈັບຄູ່</string>
+    <string name="settings_resonance_scan_where">ໃນ OpenRho ເທິງເຊີບເວີຂອງເຈົ້າ: ເປີດ Machines ແລ້ວເລືອກ Pair a Phone.</string>
+    <string name="settings_resonance_scan_older">ໃນ OpenRho ເວີຊັນເກົ່າ: ການຕັ້ງຄ່າ ແລ້ວເລືອກ Pairing.</string>
+    <string name="settings_resonance_pairing_note">ໂທລະສັບຂອງເຈົ້າກັບເຊີບເວີຂອງເຈົ້າ\nກຳລັງຊອກຫາກັນແລະກັນ.</string>
+    <string name="settings_resonance_connected_picked">ເລືອກແລ້ວສຳລັບມັນ: %1$s.</string>
 </resources>

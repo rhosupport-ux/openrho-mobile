@@ -2,12 +2,60 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">လုပ်ဆောင်နေသည်</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">ပြီးပါပြီ</string>
+    <string name="session_state_pull_request_open">ပေါင်းထည့်ရန် တောင်းဆိုမှု ဖွင့်ထားသည်</string>
+    <string name="session_state_merged">ပေါင်းထည့်ပြီး</string>
+    <string name="session_state_needs_you">သင့်ကို လိုအပ်သည်</string>
+    <string name="session_state_needs_you_sign_in">သင့်ကို လိုအပ်သည်: အကောင့်ဝင်ပါ</string>
+    <string name="session_state_working">အလုပ်လုပ်တယ်။</string>
+    <string name="session_state_waiting">စောင့်ဆိုင်းနေသည်</string>
+    <string name="session_state_waiting_timer">Timer ကို စောင့်ဆိုင်းနေသည်</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Timer ကို %1$s အထိ စောင့်ဆိုင်းနေသည်</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">ကန့်သတ်ချက်ကို စောင့်ဆိုင်းနေသည်</string>
+    <string name="session_state_waiting_limit_until">ကန့်သတ်ချက်ကို %1$s အထိ စောင့်ဆိုင်းနေသည်</string>
+    <string name="session_state_waiting_agent">အေးဂျင့် စောင့်ဆိုင်းနေသည်</string>
+    <string name="session_state_waiting_agent_until">အေးဂျင့်ကို %1$s အထိ စောင့်ဆိုင်းနေသည်</string>
+    <string name="session_state_stopped">ရပ်ထားသည်</string>
+    <string name="session_state_stopped_error">ရပ်ထားသည်: အမှားတစ်ခု</string>
+    <string name="session_state_stopped_credit">ရပ်ထားသည်: ကရက်ဒစ် မရှိ</string>
+    <string name="session_state_stopped_limit">ရပ်ထားသည်: အစီအစဉ် ကန့်သတ်ချက်</string>
+    <string name="session_state_stopped_by_you">ရပ်ထားသည်: သင် ရပ်ထားသည်</string>
+    <string name="session_state_unknown">မသိရပါ</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">တိုက်ရိုက်</string>
+    <string name="session_pushed_closed">ပိတ်ထားသည်</string>
+    <string name="session_pushed_draft">မူကြမ်း</string>
+    <string name="session_pushed_conflict">ပဋိပက္ခ</string>
+    <string name="session_pushed_checks_failed">စစ်ဆေးမှု မအောင်မြင်ပါ</string>
+    <string name="session_pushed_needs_work">ဆက်လုပ်ရန် လိုအပ်သည်</string>
+    <string name="session_pushed_checks_running">စစ်ဆေးမှုများ လုပ်ဆောင်နေသည်</string>
+    <string name="session_pushed_reviewed">ပြန်စစ်ပြီး</string>
+    <string name="session_pushed_pushed">တွန်းပို့ပြီး</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">%1$s သို့ တိုက်ရိုက် တွန်းပို့ပြီး</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="other">%1$s၊ ဖိုင် %2$d ခု၊ +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="other">နောက်ထပ် %1$d ခု</item>
+    </plurals>
+    <string name="session_pushed_open_site">ဆိုက်ကို ဖွင့်ပါ</string>
+    <string name="session_pushed_view_pull_request">ပေါင်းထည့်ရန် တောင်းဆိုမှုကို ကြည့်ရန်</string>
+    <string name="session_pushed_open_pull_request">ပေါင်းထည့်ရန် တောင်းဆိုမှုကို ဖွင့်ပါ</string>
+    <string name="session_pushed_sign_in">စစ်ဆေးမှုတွေကို ဒီမှာ မြင်ရန် သင့်ဆာဗာမှာ GitHub အကောင့်ဝင်ပါ။</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">လုပ်ဆောင်နေသည့် အေးဂျင့်ခွဲများ၊ script များနှင့် shell များကို ပြပါ</string>
     <string name="session_background_work_collapsed_description">ခေါက်သိမ်းထားသည်</string>
     <string name="session_background_work_expanded_description">ချဲ့ထားသည်</string>
     <string name="session_background_work_open_subagent_label">အေးဂျင့်ခွဲ၏ စက်ရှင်ကို ဖွင့်ပါ</string>
     <string name="session_background_work_show_shell_label">shell ၏ ရလဒ်ကို ပြပါ</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">အကြံပြုထားသည်။</string>
+    <string name="session_for_you_placeholder">သင့်ကိုယ်ပိုင်စကားနဲ့ ပြောပြပါ</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">ရည်မှန်းချက်ကို ပြပါ</string>
     <string name="session_goal_following">ရည်မှန်းချက်အတိုင်း လုပ်နေသည်</string>
@@ -49,6 +97,7 @@
     <string name="session_delivery_queue">တန်းစီပါ</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">စက်ရှင် စတင်မည့်နေရာကို ရွေးပါ</string>
+    <string name="session_draft_computer_choose">ဆာဗာကို ရွေးပါ။</string>
     <string name="session_project_choose_folder">ဖိုင်တွဲကို ရွေးပါ…</string>
     <string name="session_project_all_projects">ပရောဂျက်အားလုံး</string>
     <string name="session_project_selected_description">ရွေးထားသည်</string>
@@ -62,9 +111,19 @@
     <string name="session_folder_empty_title">ဖိုင်တွဲ မရှိပါ</string>
     <string name="session_folder_search_empty_title">“%1$s” အတွက် ရလဒ်မရှိပါ</string>
     <string name="session_folder_search_empty_message">စာလုံးပေါင်းကို စစ်ပါ သို့မဟုတ် အသစ်ပြန်ရှာပါ။</string>
+    <string name="session_files_title">ဖိုင်များ</string>
+    <string name="session_files_search">ဖိုင်များကို ရှာရန်</string>
+    <string name="session_files_menu">နောက်ထပ်</string>
+    <string name="session_files_show_hidden">ဝှက်ထားသော ဖိုင်များကို ပြပါ</string>
+    <string name="session_files_empty">ဒီဖိုင်တွဲမှာ ဘာမှ မရှိပါ။</string>
+    <string name="session_files_no_match">ဒီအမည်နဲ့ ဖိုင် မရှိပါ။</string>
+    <string name="session_files_open_failed">ဖိုင်တွဲကို ဖွင့်လို့ မရပါ</string>
+    <string name="session_files_search_failed">ဒီဖိုင်တွဲမှာ ရှာလို့ မရပါ</string>
+    <string name="session_files_add_to_message">မက်ဆေ့ဂျ်ထဲ ထည့်ပါ</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">ဆာဗာကို တည်းဖြတ်ပါ…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">ဘာကို ဦးစွာ လုပ်ကြမလဲ?</string>
     <string name="session_starter_prompt_pick_label">မက်ဆေ့ဂျ်ထဲ ထည့်ပါ</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">အမည် မပြောင်းနိုင်ပါ</string>
@@ -80,6 +139,17 @@
     <string name="session_fork">စက်ရှင်ခွဲပါ</string>
     <string name="session_toggle_on_description">ဖွင့်</string>
     <string name="session_toggle_off_description">ပိတ်</string>
+    <string name="session_menu_thinking">စဉ်းစားနေသည်။</string>
+    <string name="session_menu_thinking_open">အမြဲဖွင့်ထား</string>
+    <string name="session_menu_thinking_folded">ခေါက်ထား</string>
+    <string name="session_menu_thinking_hidden">ဝှက်ထား</string>
+    <string name="session_guard_menu_title">ဘယ်လောက် လွတ်လပ်စွာ လုပ်ဆောင်စေမလဲ?</string>
+    <string name="session_guard_mode_ask">အရင်ဆုံး မေးပါ</string>
+    <string name="session_guard_mode_big">ကြီးမားတဲ့ ကိစ္စတွေ အရင်မေးပါ</string>
+    <string name="session_guard_mode_go">ဆက်လုပ်သွားပါ</string>
+    <string name="session_guard_go_sign_description">ဆက်လုပ်သွားပါ မုဒ် ဖွင့်ထားပါတယ်။ ဘာမှ မမေးပါ။ ကိစ္စကြီးတွေကို ပြန်မေးခိုင်းဖို့ နှိပ်ပါ။</string>
+    <string name="session_guard_switch_on_computer">သင့်ဆာဗာမှာ ဒါကို ဖွင့်ပါ</string>
+    <string name="session_read_answers_aloud">အဖြေများကို အသံထွက်ဖတ်ခြင်း</string>
     <string name="session_export">တင်ပို့ခြင်း။</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +158,18 @@
     <string name="session_sheet_unknown_description">အမည်မသိ</string>
     <string name="session_sheet_context_tokens">တိုကင် %1$s</string>
     <string name="session_sheet_cost">ကုန်ကျစရိတ်</string>
+    <string name="session_timers">Timer များ</string>
+    <string name="session_timers_every">%1$s တိုင်း</string>
+    <string name="session_timers_next">နောက်ကြိမ်: %1$s</string>
+    <string name="session_timers_waits">%1$s စောင့်နေသည်</string>
+    <string name="session_timers_paused">ခဏရပ်ထားသည်</string>
+    <string name="session_timers_last_failed">နောက်ဆုံးအကြိမ် လုပ်ဆောင်မှု မအောင်မြင်ပါ။</string>
+    <string name="session_timers_options">%1$s အတွက် ရွေးချယ်မှုများ</string>
+    <string name="session_timers_pause">ခဏရပ်ပါ</string>
+    <string name="session_timers_resume">ပြန်ဆက်လုပ်</string>
+    <string name="session_timers_delete">Timer ကို ဖျက်ပါ</string>
+    <string name="session_timers_delete_title">ဤ Timer ကို ဖျက်မှာလား?</string>
+    <string name="session_timers_failed">Timer ကို မပြောင်းလဲနိုင်ပါ</string>
     <string name="session_sheet_media">မီဒီယာ</string>
     <string name="session_sheet_media_value">ဖိုင်များနှင့် လင့်ခ်များ</string>
     <string name="session_delete_session">စက်ရှင်ကို ဖျက်ပါ။</string>
@@ -148,6 +230,8 @@
     <string name="session_menu_export_expanded_description">ချဲ့ထားသည်</string>
     <string name="session_menu_export_collapsed_description">ခေါက်သိမ်းထားသည်</string>
     <string name="session_info">စက်ရှင် အချက်အလက်</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s တွင် ဆက်ရန်</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">စက်ရှင်ကို မဖွင့်နိုင်ပါ</string>
     <string name="session_location_share_failed_title">တည်နေရာ မမျှဝေနိုင်ပါ</string>
@@ -244,6 +328,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">မက်ဆေ့ဂျ် ပို့ပါ</string>
     <string name="session_stop_description">ရပ်ပါ။</string>
+    <string name="session_talk_title">Rho နဲ့ စကားပြောပါ</string>
+    <string name="session_talk_how">လိုအပ်တာကို ပြောပြီး ခဏရပ်လိုက်ပါ — Rho က အသံထွက် ဖြေပေးမယ်။ စကားလွှမ်းပြောတာ ဒါမှမဟုတ် လုံးကို နှိပ်တာနဲ့ ရပ်နိုင်တယ်။</string>
+    <string name="session_talk_stays_here">အခမဲ့၊ သော့ မလိုပါ။ သင့်အသံက ဒီစက်ပေါ်မှာပဲ ရှိနေမယ်။ စကားလုံးတွေပဲ ဒီစက်ရှင်ဆီ ရောက်သွားမယ်။</string>
+    <string name="session_talk_leaves">သော့ မလိုပါ။ ဒီစက်က သင့်ဘာသာစကားအတွက် စကားကို စာသားအဖြစ် ကိုယ်တိုင် မပြောင်းနိုင်သေးလို့၊ ၎င်းရဲ့ အသံဝန်ဆောင်မှုကို ပေးထားသူ့ ဆာဗာတွေမှာ လုပ်ဆောင်ခိုင်းပါတယ်။ စကားလုံးတွေက ဒီစက်ရှင်ဆီ ရောက်သွားပါတယ်။</string>
+    <string name="session_talk_needs_key">ရွေးထားတဲ့ အသံမှာ သော့ မရှိသေးပါ။ ဆိုသည်အထိ အခမဲ့ စကားပြောနိုင်ပါတယ်။</string>
+    <string name="session_talk_needs_update">ရွေးထားတဲ့ အသံအတွက် သင့်ဆာဗာမှာ OpenRho အသစ် လိုအပ်ပါတယ်။ ဆိုသည်အထိ အခမဲ့ စကားပြောနိုင်ပါတယ်။</string>
+    <string name="session_talk_start">စကားပြောရန် စတင်ပါ</string>
     <string name="session_start_voice_call_description">အသံခေါ်ဆိုမှု စတင်ပါ</string>
     <string name="session_model_level_default">မူရင်း</string>
 
@@ -279,6 +370,20 @@
     <string name="session_move_failed_reason">စက်ရှင်ကို မရွှေ့နိုင်ပါ</string>
     <string name="session_delivery_waiting_to_send">ပို့ရန် စောင့်နေသည်</string>
     <string name="session_create_failed">စက်ရှင်ကို မဖန်တီးနိုင်ပါ။</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">ဒီဆာဗာမှာ တစ်ခုခု စတင်ဖို့ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s ကို ဖွင့်လို့ မရပါ။ မက်ဆေ့ဂျ် စောင့်နေပါတယ်။</string>
+    <string name="session_chat_connectors_title">ချိတ်ဆက်ကိရိယာများ</string>
+    <string name="session_chat_connectors_loading">တင်နေသည်…</string>
+    <string name="session_chat_connectors_empty">ဒီဆာဗာမှာ ချိတ်ဆက်ကိရိယာ မရှိပါ။</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">နည်းနည်း ပိုဖတ်ရသည်: တိုကင် %1$s</string>
+    <string name="session_chat_connectors_not_ready">မချိတ်ဆက်ထားပါ</string>
+    <string name="session_chat_connectors_connect_hint">သင့်ဆာဗာမှာ ချိတ်ဆက်လိုက်ပါ။</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">ဖွင့်ထားတာတွေက အဖြေတိုင်းကို နည်းနည်း ပိုစားပါတယ်: တိုကင် %1$s ခန့်။</string>
+    <string name="session_chat_connectors_free">အားလုံး ပိတ်ထားသည်။ ဒီစက်ရှင်အတွက် လိုအပ်တာတွေ ဖွင့်လိုက်ပါ။ တစ်ခုချင်းစီက အဖြေတိုင်းကို နည်းနည်း ပိုစားပါတယ်။</string>
     <string name="session_switch_agent_failed">အေးဂျင့် မပြောင်းနိုင်ပါ: %1$s</string>
     <string name="session_switch_model_failed">မော်ဒယ် မပြောင်းနိုင်ပါ: %1$s</string>
     <string name="session_pending_send_now_failed_details">စောင့်ဆိုင်းနေသော မက်ဆေ့ဂျ်ကို အခု မပို့နိုင်ပါ: %1$s</string>
@@ -321,6 +426,11 @@
     <string name="session_context_accessibility_value">တိုကင် %2$s ၏ %1$d%% ကို သုံးထားသည်</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">ကျွန်ုပ်ရဲ့ Downloads ထဲကို စစ်ကြည့်ပြီး ဖျက်လို့ရတာတွေ ပြောပြပါ။ အခုတော့ ဘာမှ မပြင်ပါနဲ့။</string>
+    <string name="session_no_models_title">လိုအပ်တာ တစ်ခုပဲ ကျန်ပါတယ်၊ သင့်ဆာဗာမှာ</string>
+    <string name="session_no_models_note">အဲဒီ OpenRho က ဘာနဲ့ စဉ်းစားရမလဲ မေးလာပါမယ်။ တစ်ခုရွေးပြီးရင် ဒီကနေ စကားပြောနိုင်ပါတယ်။</string>
+    <string name="session_no_models_done">ပြီးပါပြီ၊ စတင်ပါ</string>
+    <string name="session_starter_set_up">OpenRho မှာ %1$s ကို စနစ်ထည့်သွင်းဖို့ ကူညီပေးပါ။</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ရလဒ်ကို ပြန်မဖွင့်နိုင်ပါ</string>

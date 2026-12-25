@@ -16,6 +16,7 @@
     <string name="common_open_settings">Тохиргоог нээх</string>
     <string name="common_remove">Арилгах</string>
     <string name="common_rename">Нэрээ өөрчлөх</string>
+    <string name="common_loading">Ачааж байна</string>
     <string name="common_retry">Дахин оролдох</string>
     <string name="common_save">Хадгалах</string>
     <string name="common_search">Хайх</string>

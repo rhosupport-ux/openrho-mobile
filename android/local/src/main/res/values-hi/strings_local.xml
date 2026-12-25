@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">यह फ़ोन</string>
+    <string name="local_this_tablet">यह टैबलेट</string>
+    <string name="local_chat_gone">यह सेशन अब नहीं है</string>
+    <string name="local_chat_delete_failed">यह सेशन हटाया नहीं जा सका</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">यह सेशन इस %1$s पर सहेजा नहीं जा सका</string>
+    <string name="local_still_answering">अभी जवाब आ रहा है। पहले इसे रोकें, या इंतज़ार करें।</string>
+    <string name="local_answering_elsewhere">दूसरे सेशन में अभी जवाब आ रहा है। पहले उसे रोकें, या इंतज़ार करें।</string>
+    <string name="local_text_only">इस %1$s का मॉडल केवल टेक्स्ट पढ़ता है। इसे अपने सर्वर पर भेजें।</string>
+    <string name="local_no_words">मॉडल जवाब देने से पहले रुक गया। दूसरे शब्दों में कहें, या बड़ा मॉडल चुनें।</string>
+    <string name="local_model_stopped">इस %1$s का मॉडल रुक गया। संदेश फिर से भेजें, या छोटा मॉडल चुनें।</string>
+    <string name="local_left_the_app">ऐप छोड़ने पर जवाब रुक गया। इस %1$s का मॉडल तभी जवाब दे सकता है जब ऐप खुला हो।</string>
+    <string name="local_question_answered">इस प्रश्न का जवाब पहले ही दिया जा चुका है।</string>
+    <string name="local_tool_stopped">बंद</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s ने जवाब नहीं दिया।</string>
+    <string name="local_hand_over_too_old">%1$s अभी सेशन संभाल नहीं सकता। वहां OpenRho अपडेट करें।</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">यह सेशन %1$s को सौंपा नहीं जा सका। %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">इस %1$s पर कोई मॉडल नहीं है। सेटिंग्स में मॉडल से एक लें।</string>
+    <string name="local_model_gone">इस सेशन का मॉडल अब इस %1$s पर नहीं है। दूसरा चुनें।</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">साइन-इन बंद हो गया, इसलिए कुछ नहीं बदला। तैयार होने पर फिर से टैप करें।</string>
+    <string name="local_connector_sign_in_failed">यहां साइन-इन काम नहीं किया। यदि कनेक्टर के निर्माता ने आपको एक कुंजी दी है, तो इसे पेस्ट करें और फिर से कोशिश करें।</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">इस पते पर किसी ने जवाब नहीं दिया। इसे जाँचें, और यह भी कि यह %1$s इंटरनेट पर है।</string>
+    <string name="local_connector_not_a_connector">यह पता जवाब देता है, लेकिन कनेक्टर की तरह नहीं। इसे जिसने आपको दिया, उससे जाँचें।</string>
+    <string name="local_connector_already_here">यह कनेक्टर पहले से यहाँ है।</string>
+    <string name="local_connector_no_tools">इस कनेक्टर के पास अभी कोई टूल नहीं हैं।</string>
+    <string name="local_connector_bad_address">यह पता नहीं है। यह https://example.com/mcp जैसा दिखता है।</string>
+    <string name="local_connector_full">%1$d टूल चालू हैं, और फ़ोन का मॉडल और अधिक संभाल नहीं सकता। पहले एक बंद करें।</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">यह %1$s इसे सहेज नहीं सका। जाँचें कि इसमें जगह बची है या नहीं।</string>
+</resources>

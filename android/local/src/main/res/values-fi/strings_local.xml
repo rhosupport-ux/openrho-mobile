@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Tämä puhelin</string>
+    <string name="local_this_tablet">Tämä tabletti</string>
+    <string name="local_chat_gone">Tätä istuntoa ei enää ole</string>
+    <string name="local_chat_delete_failed">Istunnon poistaminen ei onnistunut</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Tämä istunto ei tallentunut tälle laitteelle (%1$s)</string>
+    <string name="local_still_answering">Se vastaa yhä. Pysäytä se ensin tai odota.</string>
+    <string name="local_answering_elsewhere">Toinen istunto vastaa yhä. Pysäytä se ensin tai odota.</string>
+    <string name="local_text_only">Tämän laitteen malli lukee vain tekstiä (%1$s). Lähetä se palvelimellesi.</string>
+    <string name="local_no_words">Malli pysähtyi ennen vastausta. Sano asia toisin sanoin tai valitse suurempi malli.</string>
+    <string name="local_model_stopped">Malli tällä laitteella (%1$s) pysähtyi. Lähetä viesti uudelleen tai valitse pienempi malli.</string>
+    <string name="local_left_the_app">Vastaus pysähtyi, kun poistuit sovelluksesta. Malli tällä laitteella (%1$s) vastaa vain, kun sovellus on auki.</string>
+    <string name="local_question_answered">Tämä kysymys on jo vastattu</string>
+    <string name="local_tool_stopped">Pysäytetty</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s ei vastannut.</string>
+    <string name="local_hand_over_too_old">%1$s ei vielä ota istuntoa hoitaakseen. Päivitä OpenRho siellä.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Istunnon siirto palvelimelle %1$s epäonnistui. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Tällä laitteella (%1$s) ei ole mallia. Hanki sellainen asetuksista, kohdasta Mallit.</string>
+    <string name="local_model_gone">Istunnon mallia ei ole enää tällä laitteella (%1$s). Valitse toinen.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Kirjautuminen suljettiin, joten mitään ei muuttunut. Napauta uudelleen, kun olet valmis.</string>
+    <string name="local_connector_sign_in_failed">Kirjautuminen ei onnistunut täällä. Jos liitännän tekijä antoi sinulle avaimen, liitä se ja yritä uudelleen.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Osoitteeseen ei vastannut mikään. Tarkista osoite ja että tällä laitteella (%1$s) on internet-yhteys.</string>
+    <string name="local_connector_not_a_connector">Tämä osoite vastaa, mutta ei niinkuin liitäntä. Tarkista asia sen kanssa, joka sinulle sen antoi.</string>
+    <string name="local_connector_already_here">Tämä liitäntä on jo täällä.</string>
+    <string name="local_connector_no_tools">Tässä liitännässä ei ole vielä työkaluja.</string>
+    <string name="local_connector_bad_address">Tämä ei ole osoite. Se näyttää tältä: https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d työkalua on päällä, eikä malli puhelimessa pysty pitämään useampaa erillään. Kytke yksi pois käytöstä ensin.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Tämä laite (%1$s) ei onnistunut tallentamaan. Tarkista, että tilaa on vielä jäljellä.</string>
+</resources>

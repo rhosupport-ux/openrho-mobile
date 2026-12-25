@@ -94,4 +94,105 @@
     <string name="settings_whatsnew_entry_big_things_detail_4">ቅንብሮች › ምን ማድረግ እንደሚችል ሁሉንም ቋሚ አዎዎችን ይዘርዝራል። በአንድ ንካ አንዱን መልሰው ማንሳት ይችላሉ።</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">በአገልጋይዎ ላይ OpenRho 2.6 ያስፈልጋል።</string>
     <string name="settings_whatsnew_entry_big_things_example">ወኪሉ አቃፊ እንዲሰርዝ ይሏቸው፤ ካርዱንም ይመልከቱ</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho- ውስጥ ክፈት</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">RHOBEAR.ai- ውስጥ፣ \'Open in OpenRho\' ቃላትን ወደ መልእክት ቦክስ ውስጥ ይረዳል፣ አንብብላልና ለማሻሻልም ትላንት እና ለማስዋልም ትላንት ሕያልዎ ነው።</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">የክፍለ ጊዜዎች ሁሉም ማንኛውን ይሰራሉ?</string>
+    <string name="settings_whatsnew_entry_true_states_summary">ዝርዝርዎው ውስጥ የተጣለውን ክፍለ ጊዜ ሁሉም ስለ ሁንታዋ ይላል፣ ትልቅነቱ ያለ ምስል ጋር: በሥራ ላይ, በመጠባበቅ ላይ እና ምን ድረስ, ወደአንዱ ይፈልጋል, ተጠናቋል, ይቆማል እና ለምን።</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">ተልኳል ሥራ</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">ወኪል ባራናውን ይልቃል ወይም pull request ክፈት፣ የመልእክት ቦክስ ላይ ኪርድ አንዳች ይሳያል፣ የሸሽቆችውንና GitHub አገናኝን ጋር።</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">ከሁሉም ተሠራዊት ድምፆች</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">የድምፅ ገጽ አገልጋይዎ ቁልፍ የለዉ የሚሄዱትን ሁሉም ተሠራዊት ይዝርዛል፣ መልኮችን ለእርስዎ አንብበልም እና የምትናገሩትን ጽሑፍ ጻፍላል።</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">ተሠራዊቱ ቁልፍ በአገልጋይዎ ይቆማል፣ ስልክዎ አይይዛልም።</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">አንድ ድምፅ ለመምረጥ በፊት አጫወቱ።</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">ተሠራዊቱ አይመልሳም ጊዜ፣ ስልክዎ ሕያልዋ ድምፅ ይገባል እና እንደነው ይላል።</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">ቅንብሮች ክፈት, ድምፅ, ቀጣይ ይናገራል, ተሠራዊት አንኳኳው ይምረጡ, ድምፅ አንኳኳው ይምረጡ, እና Play ይጫኑ።</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">ከስልክዎ ቁልፆች አክል</string>
+    <string name="settings_whatsnew_entry_keys_summary">ቅንብሮች › ቁልፆች አገልጋይዎ ቁልፍ የለዉ የሚሄዱትን ሞዴል ተሠራዊት ይሳያል፣ ከዚህም አንኳኳው ይክልላል። ቁልፆች በአገልጋይዎ ተቀምጡ፣ በዚህ ስልክ ይቋረጣሉ።</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">ተሠራዊት አንኳኳው ይምረጡ፣ ቁልፉን ለጥፍ እና አስቀምጥ።</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">ለአንድ ተሠራዊት ትንሽ ቁልፆች አ᠋? ተጠቀምበትን አንኳኳው ይምረጡ።</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">ከረገዛ፣ ዚህ ስልክ አንድ ጊዜ በአገልጋይዎ ውስጥ መግባት ይለዋል።</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">ቁልፍ ረዳይ ይችላል እና አንኳኳው ይምረጣል፣ ነገር ግን ቁልፍ አይነብብም።</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI ቁልፍ አክል፣ ቀጣይ ክፍለ ጊዜ ጀምር።</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">ኮድዎን ስልክዎ ውስጥ አንብብ</string>
+    <string name="settings_whatsnew_entry_files_page_summary">የክፍለ ጊዜው የተለወጠ ምንምክር ፋይሎች ላይ ነው፦ ባለቤቱ አቃፊ፣ አቃፊ በአቃፊ፣ ስልክዎ ውስጥ።</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">ፋይል አንኳኳው ይጫኑ እንደነው አንብበልም፣ Markdown እንደ ገጽ፣ ምስላትና PDF እንደነው ይገኛሉ።</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">ስም መፍለጋ ፋይል አንድ ሁሉም ውስጥ ይገኛል፣ የክፍለ ጊዜው አቃፊ ውስጥ፣ እና የሚያዳኝበት የአቃፊ ስም ይላል።</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">ፋይል አንድ ይጠብቅ እና ወደ መልእክት አክል ወደ መልእክትዎ ይረዳል፣ እንደ @ የስም ይስቀል።</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">የተደበቀ ፋይሎች አሳይ በየተለወጠ ምንምክር በንጉሥ መጀመሪያ የሚጀምሩትን ስሞች ይሳያል።</string>
+    <string name="settings_whatsnew_entry_files_page_example">ክፍለ ጊዜ ክፈት፣ … ይጫኑ ቀጣይ ፋይሎች።</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">ክፍያዎ</string>
+    <string name="settings_whatsnew_entry_credit_summary">እርስዎ በመግባት ላይ RHOBEAR ክፍያ እንደንችልም የሌለውን ይሳያል።</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">ግራፋይት፣ ሮዝ እና አጽዳ ቦታዎች</string>
+    <string name="settings_whatsnew_entry_skins_summary">ሶስት አዲስ ዝማኔዎች፣ አንዱም ለሕወትና ሌሊት ሕይወት ያለዉ ነው።</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">አጽዳ ቦታዎች ተጠናቋል፣ በመጠባበቅ ላይ እና ቆሟል እንደነው ይለዋሉ፣ ለሰዎች ቀይ እና አረንጓዴ እንደነው የሚያይሉ ለዚህ።</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">ብርሃን ወይም ጨለማ አሁን አንድ ግድያ በቀላሉ ነው፣ በቅንብሮች እና እርስዎ ውስጥ የተቀረዡ ጥቂት በቀላሉ።</string>
+    <string name="settings_whatsnew_entry_skins_example">ቅንብሮች › ዝማኔነት › ገጽታ</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">አገልጋዮቼ</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">አገናኘው ሁሉም አገልጋይ አንድ ቦታና ስም አንድ ይላል፣ እና መልእክት ለአንድን ይላል የነው።</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">የእርስዎ ዕቅድ</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">እርስዎ የሚለውን ዕቅድ እና ምን ድረስ ይሸከመዋል ይሳያል። ዕቅድ ሰርዝ ማንኛውን አቆዥላል ይላል፣ ቀጣይ Google Play ገጹን ይክፈታል።</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">አንድ ቁርስተኛ፣ ሶስት ቅርሻችን</string>
+    <string name="settings_whatsnew_entry_message_button_summary">የመልእክት ቦክስ ቁርስተኛ እንደ ጣዕዝ ይናገራል፣ እንደ አገልጋዩ ላክና እንደ ቀርብ አቁም ነው፣ እና ከአንደበቱ ወደ ቀጣዩ ይለዋለት።</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">ከአገልጋይዎ የሚመልሳቸው አስታውሰያዎች</string>
+    <string name="settings_whatsnew_entry_notifications_summary">አገልጋይዎ ዚህ ስልክ ይላል የክፍለ ጊዜ ተጠናቀቀረበት ጊዜ፣ ጥያቄ ይጠይቃል ወይም ለመታወቂያ ይፈልጋል ለክፍለ ጊዜ ሁሉሉችም።</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">ቅንብሮች › አስታውሰያዎች: ለምን መምረጥ ይፈልጋሉ፣ ወደአንዱ ይፈልጋሉ ጊዜ፣ ተጠናቀቀረበት ጊዜ፣ ነገር ግን ነፃ ነው ጊዜ።</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">የእርስዎ የክላውድ ወይም ኮዴክስ በአገልጋይ ውስጥ ነገር አንድ ይጠይቃል? አንድ ግድያ የሚሄዱን መተግበሪያ ይክፈታል።</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">OpenRho በአገልጋይዎ ዝማኔ ይቆማል፣ ወደ ሁሉም መልሶችን ለማድረግ የሚያስችል ዝማኔ።</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">በዓቅድ ገጽ ውስጥ ቃላት ደብቅ ቃላትንም ከባነር ይጠቀማል።</string>
+    <string name="settings_whatsnew_entry_notifications_example">አስታውሰያዎች አቆዥ፣ ቀጣይ ክፍለ ጊዜ በአገልጋይዎ ለመስራት።</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">ክፍልት ለመጠቀም ሰነዶች</string>
+    <string name="settings_whatsnew_entry_licenses_summary">የቅንብሮች ክፍል አሁን OpenRho for Android የተሰራባቸውን ሁሉንም ነገሮች ፈቃዶች ያሳያል።</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">ክህሎትና መገናኛዎች፣ በሥራ ላይ ወይም ጠፍቷል</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">ቅንብሮች አሁን የክህሎት ገጽና የመገናኛዎች ገጽ ይላሉ፣ አገልጋይዎ የሚለውንም ይይዱታል፣ አንዱንም በሥራ ላይ ወይም ጠፍቷል ለማዘጋጀ።</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">አንዱም ሰባት ማንኛውን ይሰራል ይላል፦ ዝግጁ፣ ለመገናኛት ላይ፣ ለመግባት ይፈልጋሉ፣ ጠፍቷል ወይም አገናኝ አልቻልን።</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">ለመግባት የሚፈልጋል መገናኛ በዚህ መግባት ይላል፣ ወይም በምን ይፈልጋሉ።</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">አንድም ነገር ከዚህ ስልክ አልተᨈቀውም ወይም አልተለወጠንም።</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">ቅንብሮች ክፈት › መገናኛዎች እና አንዱን ጠፍተዋል።</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">የድምፅ ጥሪ ጀምረው ጊዜ ምስል አሳይ።</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">በጥሪ ጊዜ ምስል ወደ መልእክት ቦክስ አክል እና ስለዚህ ጥያቄ ይጠይቃሉ፣ ይህም ቀጣዩ የሚናገሩትን ይወስዳል።</string>
+    <string name="settings_whatsnew_entry_timers_title">የክፍለ ጊዜ ዝርዝር ውስጥ ሰዓት ቆጣሪዎች</string>
+    <string name="settings_whatsnew_entry_timers_summary">ክፍለ ጊዜ ያስችል የሚሄዱን ሰዓት ቆጣሪዎችን ይይዱታል፣ አንዱም ምን ድረስ ይጫኑበት፣ አንዱን ለአፍታ አቁም ወይም ሰርዝ።</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">ስልክዎ ውስጥ የሚኖር ድምፅ</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Albaን አንድ ጊዜ አውርደው፣ በይነመረብ ሳያስፈልጋት መልሶችን በእንግሊዝኛ ጮክ ብላ ያነብልዎታል።</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">የሚሰሙት ነገር ከስልክዎ አይወጣም።</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Albaን ከቅንብሮች፣ ድምፅ፣ ይናገራል ውስጥ፣ Android ያሉት ድምፆች አጠገብ ይምረጡ።</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">ቅንብሮች፣ በዚህ ስልክ ላይ ያሉ ሞዴሎች የሚለውን ክፈት፣ Albaን በድምፆች አውርድ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">ክፍለ ጊዜ እና ኮድ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">ዝርዝሩ አሁን ሁለት ትሮች አሉት፦ ለመነጋገር፣ ለሰዓት ቆጣሪዎች እና ለወኪልዎ ክፍለ ጊዜ፣ እና ለመገንባት ኮድ።</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">ክፍለ ጊዜ በጥቂት መሳሪያዎች ይጀምራል። አገናኝን ለአንድ ክፍለ ጊዜ፣ ለዚያ ብቻ ለማንቃት + ይክፈቱ።</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">ኮድ እንደቀድሞው ይሠራል፣ ከሁሉም መሳሪያዎች ጋር።</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">የክፍለ ጊዜ ትር የሌለው አገልጋይ ዝርዝሩን ልክ እንደነበረው ያቆየዋል።</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">ከዝርዝሩ በላይ ያለውን ክፍለ ጊዜ ይንኩ፣ ከዚያ ርዕስ የሌለው ክፍለ ጊዜ</string>
 </resources>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">%1$s mudelid</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Kasuta mudelit: %1$s</string>
+    <string name="settings_phone_models_chat">Alusta seanssi</string>
+    <string name="settings_phone_models_intro">Need vastavad ilma serverita. On tasuta, ei vaja interneti ja see, mida sa kirjutad, ei lahku %1$s-st.</string>
+    <string name="settings_phone_models_cannot_run">%1$s ei saa neid mudelid käitada. Vaja on uuemat protsessorit.</string>
+    <string name="settings_phone_models_reading">Kontrollitakse, mis %1$s-s on</string>
+    <string name="settings_phone_models_no_internet">Praegu pole interneti ühendust.</string>
+    <string name="settings_phone_models_no_internet_more">Siin juba allalaaditud mudelid vastavad ikka. Allalaadimised ja otsing ootavad, kuni saad Wi-Fi või mobiilset andmesidet.</string>
+    <string name="settings_phone_models_note_ready">%1$s on valmis.</string>
+    <string name="settings_phone_models_note_freed">Kustutati %1$s. %2$s on jälle vaba.</string>
+    <string name="settings_phone_models_note_deleted">Kustutati %1$s.</string>
+    <string name="settings_phone_models_on_phone">Selles %1$s</string>
+    <string name="settings_phone_models_empty">Selles %1$s ei ole veel midagi.</string>
+    <string name="settings_phone_models_empty_offered">Selles %1$s ei ole veel midagi. Sobivad mudelid on jaotises „Töötab siin hästi“.</string>
+    <string name="settings_phone_models_space_none">Ruumi pole veel kasutatud.</string>
+    <string name="settings_phone_models_space_used">Kasutatud %1$s.</string>
+    <string name="settings_phone_models_space">%1$s kasutatud, %2$s vaba.</string>
+    <string name="settings_phone_models_runs_well_here">Töötab siin hästi</string>
+    <string name="settings_phone_models_runs_slowly">Töötab, aga aeglaselt</string>
+    <string name="settings_phone_models_runs_slowly_more">Need vastavad ka siin, aga iga vastuse ootamine võtab kauem aega.</string>
+    <string name="settings_phone_models_too_big">Liiga suur %1$s jaoks</string>
+    <string name="settings_phone_models_too_big_more">Need vajavad rohkem mälu, kui siin on. Need on siin, et teada, milliseid on üldse olemas.</string>
+    <string name="settings_phone_models_fits">Sobib %1$s jaoks</string>
+    <string name="settings_phone_models_runs_well">Töötab hästi</string>
+
+    <string name="settings_phone_models_in_use">Kasutuses</string>
+    <string name="settings_phone_models_ready">Valmis</string>
+    <string name="settings_phone_models_paused">Peatatud</string>
+    <string name="settings_phone_models_checking">Kontrollimine</string>
+    <string name="settings_phone_models_checking_file">Kontrollin faili</string>
+    <string name="settings_phone_models_waits_for">Ootab: %1$s</string>
+    <string name="settings_phone_models_paused_at">Peatatud: %1$s</string>
+    <string name="settings_phone_models_downloading">Laadin alla: %1$s</string>
+    <string name="settings_phone_models_download">Laadi alla</string>
+    <string name="settings_phone_models_pause">Peata</string>
+    <string name="settings_phone_models_resume">Jätka</string>
+    <string name="settings_phone_models_use">Kasuta</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s / %2$s</string>
+
+    <string name="settings_phone_models_no_space">Vaja on %1$s, aga %3$s-s on vaba ainult %2$s. Vabasta ruumi ja proovi uuesti.</string>
+    <string name="settings_phone_models_needs_wifi">Allalaadimised ootavad Wi-Fi-ühendust. Lülita Wi-Fi sisse või luba mobiilne andmeside.</string>
+    <string name="settings_phone_models_offline">Praegu pole interneti ühendust. Kontrolli Wi-Fi või mobiilset andmesidet ja proovi uuesti.</string>
+    <string name="settings_phone_models_gated">Hugging Face annab selle faili alles siis, kui kontol on looja tingimused heaks kiidetud. Ava mudeli leht ja kiida need heaks, proovi siis uuesti.</string>
+    <string name="settings_phone_models_gone">Looja on selle faili eemaldanud. Midagi ei salvestunud. Eemalda see nimekirjast.</string>
+    <string name="settings_phone_models_wrong_file">Fail ei kattunud allkirjaga, seega ta heideti minema. Midagi ei salvestunud. Proovi uuesti.</string>
+    <string name="settings_phone_models_use_mobile">Kasuta mobiilset andmesidet</string>
+    <string name="settings_phone_models_open_page">Ava leht</string>
+    <string name="settings_phone_models_remove">Eemalda</string>
+
+    <string name="settings_phone_models_mobile_title">Kas kasutada mobiilset andmesidet?</string>
+    <string name="settings_phone_models_mobile_message">%1$s on %2$s. Kui laadid selle praegu alla, läheb see mobiilse andmeside arvel.</string>
+    <string name="settings_phone_models_wait_wifi">Oota Wi-Fi-ühendust</string>
+    <string name="settings_phone_models_delete_title">Kustutada see mudel?</string>
+    <string name="settings_phone_models_delete_message">%1$s kaob. Saad selle hiljem uuesti alla laadida.</string>
+    <string name="settings_phone_models_delete_message_empty">See mudel lahkub nimekirjast. Saad selle hiljem uuesti hangida.</string>
+    <string name="settings_phone_models_keep">Jäta</string>
+
+    <string name="settings_phone_models_search">Otsi Hugging Face\'ist</string>
+    <string name="settings_phone_models_search_more">Iga faili juures on näha, kuidas ta siin töötaks, enne kui sa ta hangid.</string>
+    <string name="settings_phone_models_search_field">Mudeli nimi või looja</string>
+    <string name="settings_phone_models_search_hint">Kirjuta vähemalt kaks tähte.</string>
+    <string name="settings_phone_models_searching">Otsin</string>
+    <string name="settings_phone_models_search_none">Valikule “%1$s” vastavaid mudeleid pole.</string>
+    <string name="settings_phone_models_search_none_more">Proovi tegija nime või vähem sõnu.</string>
+    <string name="settings_phone_models_search_offline">Otsing vajab interneti. Kontrolli Wi-Fi-d või mobiilset andmesidet ja proovi uuesti.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face ei aktsepteerinud siin %1$s salvestatud klahvi. Kleebi allpool uus.</string>
+    <string name="settings_phone_models_search_failed">Hugging Face\'i otsing ebaõnnestus. Proovi uuesti.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face tahab kontot, mis on aktsepteerinud tegija tingimused. Ava mudeli leht.</string>
+    <string name="settings_phone_models_needs_account">Vajab kontot</string>
+
+    <string name="settings_phone_models_files">Failid</string>
+    <string name="settings_phone_models_files_more">Iga fail ütleb, kuidas see siin %1$s töötaks. Laadi alla see, mida tahad.</string>
+    <string name="settings_phone_models_files_checking">Failide kontrollimine</string>
+    <string name="settings_phone_models_files_none">Sellel mudelil pole faili, mida see %1$s saaks lugeda.</string>
+    <string name="settings_phone_models_files_failed">Selle mudeli faile ei saanud näidata. Proovi uuesti.</string>
+    <string name="settings_phone_models_add_failed">Seda mudelit ei saanud lisada. Proovi uuesti.</string>
+    <string name="settings_phone_models_no_check_value">Saidil polnud sellel failil kontrollväärtust, nii et seda ei saa kontrollida.</string>
+    <string name="settings_phone_models_no_version">Saidil polnud kindlat versiooni nimetatud. Proovi uuesti.</string>
+
+    <string name="settings_phone_models_own_key">Kasuta oma klahvi</string>
+    <string name="settings_phone_models_key_title">Sinu Hugging Face klahv</string>
+    <string name="settings_phone_models_key_asked">See mudel küsib klahvi</string>
+    <string name="settings_phone_models_key_field">Sinu Hugging Face klahv</string>
+    <string name="settings_phone_models_key_saved">Klahv on salvestatud. Vahutamiseks kleebi teine.</string>
+    <string name="settings_phone_models_key_more">Püsib ainult selles %1$s ja on ainult mudelitel, mis klahvi küsivad.</string>
+    <string name="settings_phone_models_key_check">Kontrolli klahv</string>
+    <string name="settings_phone_models_key_gated">Enne kui Hugging Face annab selle faili alla, tahab ta kontot, mis on aktsepteerinud tegija tingimused.</string>
+    <string name="settings_phone_models_key_works">Hugging Face aktsepteerib seda klahvi.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face ei aktsepteerinud seda klahvi. Kontrolli see lehel ja kleebi uuesti.</string>
+    <string name="settings_phone_models_key_none">Klahve pole veel salvestatud. Kleabi kõigepealt oma klahv.</string>
+    <string name="settings_phone_models_key_offline">Interneti pole, seega ei saa klahvi praegu kontrollida. Proovi uuesti, kui see on tagasi.</string>
+    <string name="settings_phone_models_key_failed">Klahvi ei saanud kontrollida. Proovi uuesti.</string>
+    <string name="settings_phone_models_key_status">Hugging Face vastas: %1$d. Proovi hiljem uuesti.</string>
+
+    <string name="settings_phone_models_line_code">Kirjutab koodi ja kontrollib seda.</string>
+    <string name="settings_phone_models_line_questions_code">Vastab küsimustele ja aitab koodiga.</string>
+    <string name="settings_phone_models_line_short_writing">Vastab lühikestele küsimustele ja parandab su teksti.</string>
+    <string name="settings_phone_models_line_questions_notes">Vastab küsimustele ja teeb pikkude märkmetest kokkuvõtte.</string>
+    <string name="settings_phone_models_line_questions_writing">Vastab küsimustele ja parandab su teksti.</string>
+    <string name="settings_phone_models_line_short">Vastab lühikestele küsimustele.</string>
+    <string name="settings_phone_models_voices">Hääled</string>
+    <string name="settings_phone_models_line_voice">Lugeb vastused ette inglise keeles. Räägib Alba MacKenna, teinud Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Vastab kiiresti lühikestele küsimustele.</string>
+    <string name="settings_phone_models_line_found">Vastab küsimustele.</string>
+</resources>

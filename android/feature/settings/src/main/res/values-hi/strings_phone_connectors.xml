@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">इस %1$s पर कनेक्टर</string>
+    <string name="settings_phone_connectors_intro">यह %1$s सीधे एक कनेक्टर से बात करता है। कोई मॉडल जो इसमें लिखता है, वह इस %1$s छोड़ देता है; हर बार, यह पहले आपसे पूछता है।</string>
+    <string name="settings_phone_connectors_no_model">यहाँ कोई मॉडल अभी इसका उपयोग नहीं कर सकता। जो कर सकते हैं, वे पिछले पेज पर बताते हैं।</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR कनेक्ट करें</string>
+    <string name="settings_phone_connectors_ours_more">हमारे अपने टूल। आप एक बार साइन इन करें।</string>
+    <string name="settings_phone_connectors_ours_footer">इसके कुछ टूल आपके RHOBEAR क्रेडिट का उपयोग करते हैं।</string>
+    <string name="settings_phone_connectors_another">दूसरा, पते द्वारा</string>
+    <string name="settings_phone_connectors_key">कुंजी</string>
+    <string name="settings_phone_connectors_key_show">मेरे पास इसकी कुंजी है</string>
+    <string name="settings_phone_connectors_connect">कनेक्ट करें</string>
+    <string name="settings_phone_connectors_another_footer">कोई भी MCP सर्वर काम करता है। यदि इसमें साइन-इन ज़रूरी है, तो उसका पेज खुलता है। एक कुंजी इस %1$s पर रहती है।</string>
+    <string name="settings_phone_connectors_pick">इसके टूल चुनें</string>
+    <string name="settings_phone_connectors_on">%2$d में से %1$d टूल चालू हैं</string>
+    <string name="settings_phone_connectors_check">फिर से जाँचें</string>
+    <string name="settings_phone_connectors_remove">हटाएँ</string>
+    <string name="settings_phone_connectors_remove_title">इस कनेक्टर को हटाएँ?</string>
+    <string name="settings_phone_connectors_remove_more">इस %1$s के मॉडल अब %2$s का उपयोग नहीं कर सकते, और आप यहाँ इससे साइन आउट हो चुके हैं।</string>
+    <string name="settings_phone_connectors_keep">इसे रखें</string>
+    <string name="settings_phone_connectors_footer">फ़ोन पर एक मॉडल अधिकतम %1$d टूल रख सकता है। जिनकी ज़रूरत है उन्हें चालू करें।</string>
+</resources>

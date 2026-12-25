@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">%1$s འདི་གུ་ཡོད་པའི་དཔེ་ཚད་ཚུ།</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">%1$s འདི་གུ་དཔེ་ཚད་ཅིག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_phone_models_chat">ལཱ་ཡུན་ཅིག་འགོ་བཙུགས།</string>
+    <string name="settings_phone_models_intro">ཚུ་གིས་སར་བ་མེདཔ་ཨིན་མས་ལན་གསལ་འབྱིནམ། དངུལ་མི་དགོ། ཨིན་ཊར་ནེཊ་ཡང་མི་དགོ། ཁྱོད་ཀྱིས་བཀོད་མི་ག་ནི་ཡང་ %1$s འདི་ལས་ཕྱིར་མི་ཐོན།</string>
+    <string name="settings_phone_models_cannot_run">དཔེ་ཚད་ཚུ་ %1$s འདི་གུ་གཡོག་བཀོལ་མི་ཚུགས། ཚུ་ལུ་པྲོ་སེ་སར་གསརཔ་ཅིག་དགོ།</string>
+    <string name="settings_phone_models_reading">%1$s འདི་གུ་ག་ཅི་ཡོད་ཨིན་ན་ཞིབ་དཔྱད་འབད་དོ།</string>
+    <string name="settings_phone_models_no_internet">ད་ལྟོ་ཨིན་ཊར་ནེཊ་མེན་འདུག</string>
+    <string name="settings_phone_models_no_internet_more">འདིར་ཡོད་པའི་དཔེ་ཚད་ཚུ་མུ་མཐུད་ལན་གསལ་འབྱིནམ། ཕབ་ལེན་དང་འཚོལ་ཞིབ་ Wi-Fi སྦེ་ཡང་ན་སྤྱོད་འཕྲིན་དུང་ཁག་གི་དོན་ལུ་བསྒུབ་བཞགཔ་ཨིན།</string>
+    <string name="settings_phone_models_note_ready">%1$s གྲ་སྒྲིགཔ་ཨིན།</string>
+    <string name="settings_phone_models_note_freed">%1$s བཏོན་གཏང་ཡོདཔ། ད་རུང་ %2$s ལཱ་མེདཔ།</string>
+    <string name="settings_phone_models_note_deleted">%1$s བཏོན་གཏང་ཡོདཔ།</string>
+    <string name="settings_phone_models_on_phone">%1$s འདི་གུ།</string>
+    <string name="settings_phone_models_empty">%1$s འདི་གུ་ད་རུང་ག་ནི་ཡང་མེད།</string>
+    <string name="settings_phone_models_empty_offered">%1$s འདི་གུ་ད་རུང་ག་ནི་ཡང་མེད། འདིར་ལེགས་སྦེ་འཁྱོལ་གྱི་འོག་ལུ་དཔེ་ཚད་ཚུ་འདི་ནང་འཛུཝ་ཨིན།</string>
+    <string name="settings_phone_models_space_none">ད་བར་དུ་ས་ཁོང་བཀོལ་མི་མེདཔ།</string>
+    <string name="settings_phone_models_space_used">%1$s བཀོལ་ཡོདཔ།</string>
+    <string name="settings_phone_models_space">%1$s བཀོལ་ཡོདཔ། %2$s ལཱ་མེདཔ།</string>
+    <string name="settings_phone_models_runs_well_here">འདིར་ལེགས་སྦེ་འཁྱོལ།</string>
+    <string name="settings_phone_models_runs_slowly">འཁྱོལཝ་ཨིན་རུང་ད་ལངཝ་ཨིན།</string>
+    <string name="settings_phone_models_runs_slowly_more">ཚུ་འདིར་ལན་གསལ་འབྱིནཝ་ཨིན་རུང་གཅིག་གི་དོན་ལུ་དུས་ཡཝ་ད་ལང་དགོཝ་ཨིན།</string>
+    <string name="settings_phone_models_too_big">%1$s འདི་གི་དོན་ལུ་ཆེ་དྲགས།</string>
+    <string name="settings_phone_models_too_big_more">ཚུ་ལུ་ཡོད་མི་ལས་དྲན་ཚད་མང་སུ་དགོཝ་ཨིན། ག་ཅི་ཡོདཔ་ཨིན་ན་ཤེས་ནང་འཐབ་འཐབ་ཁར་འདིར་བཞག་ཡོདཔ་ཨིན།</string>
+    <string name="settings_phone_models_fits">%1$s འདི་ནང་འཛུཝ།</string>
+    <string name="settings_phone_models_runs_well">ལེགས་སྦེ་འཁྱོལ།</string>
+
+    <string name="settings_phone_models_in_use">བཀོལ་ཏེ་ཡོདཔ།</string>
+    <string name="settings_phone_models_ready">གྲ་སྒྲིག</string>
+    <string name="settings_phone_models_paused">ཐེངས་ཅིག་བཀག་ཡོདཔ།</string>
+    <string name="settings_phone_models_checking">ཞིབ་དཔྱད་འབད་དོ།</string>
+    <string name="settings_phone_models_checking_file">ཡིག་སྣོད་འདི་ཞིབ་དཔྱད་འབད་དོ།</string>
+    <string name="settings_phone_models_waits_for">%1$s གི་དོན་ལུ་བསྒུབ་བཞགཔ་ཨིན།</string>
+    <string name="settings_phone_models_paused_at">%1$s ལུ་ཐེངས་ཅིག་བཀག་ཡོདཔ།</string>
+    <string name="settings_phone_models_downloading">%1$s ཕབ་ལེན་འབད་དོ།</string>
+    <string name="settings_phone_models_download">ཕབ་ལེན་འབད།</string>
+    <string name="settings_phone_models_pause">ཐེངས་ཅིག་བཀག</string>
+    <string name="settings_phone_models_resume">སླར་འགོ་འཛུགས</string>
+    <string name="settings_phone_models_use">ལག་ལེན་འཐབ།</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%2$s གྱི་ནང་ལས་ %1$s</string>
+
+    <string name="settings_phone_models_no_space">འདི་ལུ་ %1$s དགོཝ་ཨིན་རུང་ %3$s འདི་གུ་ %2$s ལཱ་མེདཔ་ཨིན། ས་ཁོང་ཅིག་སྟོངཝ་བཟོ་འཐབ་འཐབ་ཁར་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_needs_wifi">ཕབ་ལེན་ཚུ་ Wi-Fi གི་དོན་ལུ་བསྒུབ་བཞགཔ་ཨིན། Wi-Fi ཁ་ཕྱེ་འཐབ་ཨིན་ན་ཡང་ སྤྱོད་འཕྲིན་དུང་ཁག་ལུ་ཨིན་ཟེར་ཞུ།</string>
+    <string name="settings_phone_models_offline">ད་ལྟོ་ཨིན་ཊར་ནེཊ་མེན་འདུག Wi-Fi སྦེ་ཡང་ན་སྤྱོད་འཕྲིན་དུང་ཁག་ཞིབ་དཔྱད་འཐབ་འཐབ་ཁར་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_gated">Hugging Face གིས་འདི་གི་ཡིག་སྣོད་གཏངམ་ཤུལ་ལས་མ་གཏངམ་ཧེ་མར་ བཟོ་སྐྲུན་པའི་དོན་འཐབ་ལེན་ཡོད་པའི་རྩིས་ཐོ་ཅིག་དགོཝ་ཨིན། དཔེ་ཚད་ཀྱི་ཤོག་ངོམ་ཁ་ཕྱེ་འཐབ་དོན་འཐབ་ལེན་འཐབ་འཐབ་ཁར་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_gone">བཟོ་སྐྲུན་པ་གིས་འདི་གི་ཡིག་སྣོད་ཕྱིར་ལེན་འཐབ་ཡོདཔ། ག་ནི་ཡང་བསྲུང་མ་འབྱུང་། ཐོ་ལས་རྩ་བསྐྲད་གཏང་།</string>
+    <string name="settings_phone_models_wrong_file">ཡིག་སྣོད་འདི་གི་ལག་རྟགས་དང་མི་འཛོམས་མཐུན་པས་དེ་བཏོན་གཏང་ཡོདཔ། ག་ནི་ཡང་མ་བཞག བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_use_mobile">སྤྱོད་འཕྲིན་དུང་ཁག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_phone_models_open_page">ཤོག་ངོམ་ཁ་ཕྱེ།</string>
+    <string name="settings_phone_models_remove">རྩ་བསྐྲད་གཏང་།</string>
+
+    <string name="settings_phone_models_mobile_title">སྤྱོད་འཕྲིན་དུང་ཁག་ལག་ལེན་འཐབ་ནི་ཨིན་ན?</string>
+    <string name="settings_phone_models_mobile_message">%1$s འདི་ %2$s ཨིན། ད་ལྟོ་ལེན་འཐབ་འབད་བ་ཅིན་ཁྱོད་ཀྱི་སྤྱོད་འཕྲིན་དུང་ཁག་བཀོལཝ་ཨིན།</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi གི་དོན་ལུ་བསྒུབ་བཞག</string>
+    <string name="settings_phone_models_delete_title">དཔེ་ཚད་འདི་བཏོན་གཏང་ནི་ཨིན་ན?</string>
+    <string name="settings_phone_models_delete_message">%1$s ལོག་འོངཝ་ཨིན། ཤུལ་ལས་ལོག་ལེན་འཐབ་ཆོག</string>
+    <string name="settings_phone_models_delete_message_empty">དཔེ་ཚད་འདི་ཐོ་ལས་ཕྱིར་འགྱོཝ་ཨིན། ཤུལ་ལས་ལོག་ལེན་འཐབ་ཆོག</string>
+    <string name="settings_phone_models_keep">དེ་སྦེ་བཞག།</string>
+
+    <string name="settings_phone_models_search">Hugging Face ནང་འཚོལ༌ནི</string>
+    <string name="settings_phone_models_search_more">ཁྱོད་ཀྱིས་ལེན་མ་ཤུལ་ཧེ་མར་ ཡིག་སྣོད་ག་ར་གིས་འདིར་ག་དེ་སྦེ་འཁྱོཝ་ཨིན་ན་བཤདཝ་ཨིན།</string>
+    <string name="settings_phone_models_search_field">དཔེ་ཚད་ཀྱི་མིང་ ཡང་ན་བཟོ་སྐྲུན་པ།</string>
+    <string name="settings_phone_models_search_hint">ཡིག་འབྲུ་ཉུང་མཐུར་གཉིས་མད་བཀོད།</string>
+    <string name="settings_phone_models_searching">འཚོལ་བཞིན་ཡོདཔ།</string>
+    <string name="settings_phone_models_search_none">“%1$s” དང་མཐུནཔའི་དཔེ་ཚད་མེད།</string>
+    <string name="settings_phone_models_search_none_more">བཟོ་མི་ག་རའི་མིང་ཚོད་ལྟ་འབད, ཡང་ན་ཚིག་ཉུང་སུ་བཙུགས།</string>
+    <string name="settings_phone_models_search_offline">འཚོལ་ནི་ལུ་ཨིན་ཊར་ནེཊ་དགོ། Wi-Fi ཡང་ན་ཨོ་ཊིབ་ལ་ཌ་ཞིབ་དཔྱད་འབད་འཕྲོ་ལས་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face གིས་འདི་གི %1$s ནང་བསྲུངས་ཡོད་པའི་ལྡེ་མིག་འདི་མ་ལེན། མར་ཁར་གསརཔ་གཅིག་སྦྱར།</string>
+    <string name="settings_phone_models_search_failed">Hugging Face འཚོལ་མ་ཚུགས། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_search_gated">Hugging Face གིས་བཟོ་མི་ག་རའི་དོན་འཁོད་ལུ་གོ་བཞེས་ཅན་གྱི་རྩིས་ཐོ་འོས། དཔེ་ཚད་ཀྱི་ཤོག་ངོས་ཁ་ཕྱེ།</string>
+    <string name="settings_phone_models_needs_account">རྩིས་ཐོ་དགོ།</string>
+
+    <string name="settings_phone_models_files">ཡིག་སྣོད་ཚུ།</string>
+    <string name="settings_phone_models_files_more">ཡིག་སྣོད་རེ་རེ་ནང་འདི་ %1$s གུ་ག་དེ་སྦེ་འཁྱོལ་ཨིན་ན་བཤདཔ་ཨིན། ཁྱོད་དགོཔ་ཕབ་ལེན་འབད།</string>
+    <string name="settings_phone_models_files_checking">ཡིག་སྣོད་ཚུ་ཞིབ་དཔྱད་འབད་དོ།</string>
+    <string name="settings_phone_models_files_none">དཔེ་ཚད་འདི་གི་ན་ %1$s གྱིས་ལྸག་ཚུགས་མི་ཡིག་སྣོད་མེད།</string>
+    <string name="settings_phone_models_files_failed">དཔེ་ཚད་འདི་གི་ཡིག་སྣོད་ཚུ་སྟོན་མ་ཚུགས། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_add_failed">དཔེ་ཚད་འདི་ཁ་སྐོང་འབད་མ་ཚུགས། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_no_check_value">དྲ་ཚིགས་ཀྱིས་ཡིག་སྣོད་འདི་ལུ་ཞིབ་བེ་ལུ་བྱིན་མ་ནི་ཨིན་མཐུབ, ཞིབ་དཔྱད་འབད་མི་ཚུགས།</string>
+    <string name="settings_phone_models_no_version">དྲ་ཚིགས་ཀྱིས་གཏན་ཁེལ་ཐོན་རིམ་ཅིག་མིང་བཙུགས་མ་ནི་ཨིན། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+
+    <string name="settings_phone_models_own_key">ང་རའི་ལྡེ་མིག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_phone_models_key_title">ཁྱོད་ཀྱི་ Hugging Faceལྡེ་མིག།</string>
+    <string name="settings_phone_models_key_asked">དཔེ་ཚད་འདི་ལྡེ་མིག་འདྲཝ་ཨིན།</string>
+    <string name="settings_phone_models_key_field">ཁྱོད་ཀྱི་ Hugging Faceལྡེ་མིག</string>
+    <string name="settings_phone_models_key_saved">ལྡེ་མིག་བསྲུངས་ཡོདཔ་ཨིན། ཞུན་དག་འབད་ན་གཞན་ཅིག་སྦྱར།</string>
+    <string name="settings_phone_models_key_more">ཉར་ཚགས་འདི་ %1$s འདི་གུ་རྐྱངམ་ཅིག་ཨིན། དེ་ཡང་ལྡེ་མིག་འདྲཝ་འབད་མི་དཔེ་ཚད་ལུ་རྐྱངམ་ཅིག་བཀོལཝ་ཨིན།</string>
+    <string name="settings_phone_models_key_check">ལྡེ་མིག་ཞིབ་དཔྱད།</string>
+    <string name="settings_phone_models_key_gated">Hugging Face གིས་ཡིག་སྣོད་འདི་བྱིན་མ་དོ་ཁ་ར་བཟོ་མི་ག་རའི་དོན་འཁོད་ལུ་གོ་བཞེས་ཅན་གྱི་རྩིས་ཐོ་འོས།</string>
+    <string name="settings_phone_models_key_works">Hugging Face གིས་ལྡེ་མིག་འདི་ལེནཝ་ཨིན།</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face གིས་དེ་ལྡེ་མིག་ལེན་མ་ནི་ཨིན། ཤོག་ངོས་ཨིན་ན་ཞིབ་དཔྱད་འབད, ཤུལ་ལས་ལོག་སྦྱར།</string>
+    <string name="settings_phone_models_key_none">ད་ཆ་མཉམ་ལྡེ་མིག་བསྲུངས་མ་ཡོད། ག་དང་ཕ་མ་ཁྱོད་ཀྱི་ལྡེ་མིག་སྦྱར།</string>
+    <string name="settings_phone_models_key_offline">ཨིན་ཊར་ནེཊ་མེན་མཐུབ, མཚམས་འདི་ལྡེ་མིག་ཞིབ་དཔྱད་འབད་མི་ཚུགས། ཡོད་པ་ཨིན་མས་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_key_failed">ལྡེ་མིག་ཞིབ་དཔྱད་འབད་མ་ཚུགས། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_phone_models_key_status">Hugging Face གིས་ལན་ %1$d བཏང་ཡོདཔ། ཤུལ་ལས་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+
+    <string name="settings_phone_models_line_code">རྟགས་བྲིས་དང་ཞིབ་དཔྱད་འབདཝ་ཨིན།</string>
+    <string name="settings_phone_models_line_questions_code">དྲི་བ་ཚུ་ལན་སླབ་དང་རྟགས་ལུ་ཕྱག་འབདཝ་ཨིན།</string>
+    <string name="settings_phone_models_line_short_writing">དྲི་བ་ཚ་བ་ལཱ་ཡུན་ལན་སླབ་དང་ཁྱོད་ཀྱི་བྲིས་ཆ་ལེགས་སྐྱོང་འབདཝ་ཨིན།</string>
+    <string name="settings_phone_models_line_questions_notes">དྲི་བ་ཚུ་ལན་སླབ་དང་ཟིན་བྲིས་ཡུན་རིང་ཚུ་བསྡུ་བསྡོམས་འབདཝ་ཨིན།</string>
+    <string name="settings_phone_models_line_questions_writing">དྲི་བ་ཚུ་ལན་སླབ་དང་ཁྱོད་ཀྱི་བྲིས་ཆ་ལེགས་སྐྱོང་འབདཝ་ཨིན།</string>
+    <string name="settings_phone_models_line_short">དྲི་བ་ཚ་བ་ལཱ་ཡུན་ལན་སླབཝ་ཨིན།</string>
+    <string name="settings_phone_models_voices">སྐད་ཚུ།</string>
+    <string name="settings_phone_models_line_voice">ལན་ཚུ་དབྱིན་ཇི་སྐད་ནང་སྐད་ཤུགས་སྦེ་ལྷག་ནི། Alba MacKennaཀྱིས་སྐད་བཤདཔ་ཨིན། Kyutaiགིས་བཟོ་མི།</string>
+    <string name="settings_phone_models_line_quick">དྲི་བ་ཚ་བ་ལཱ་ཡུན་མགྱོགསཔ་སྦེ་ལན་སླབཝ་ཨིན།</string>
+    <string name="settings_phone_models_line_found">དྲི་བ་ཚུ་ལན་སླབཝ་ཨིན།</string>
+</resources>

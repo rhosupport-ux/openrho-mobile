@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">ម៉ូដែលលើ %1$sនេះ</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">ប្រើម៉ូដែលលើ %1$sនេះ</string>
+    <string name="settings_phone_models_chat">ចាប់ផ្ដើមសម័យ</string>
+    <string name="settings_phone_models_intro">គាត់ឆ្លើយដោយមិនត្រូវម៉ាស៊ីនមេ។ ឥឡូវនេះមិនប្អូនៗ មិនត្រូវអ៊ីនធឺណិត និងអ្នកសរសេរអ្វីទេមុនទៅកាន់ %1$sនេះ។</string>
+    <string name="settings_phone_models_cannot_run">ម៉ូដែលមិនអាចដំណើរការលើ %1$sនេះ។ ត្រូវការប្រូសេស័រថ្មីនៅ។</string>
+    <string name="settings_phone_models_reading">កំពុងពិនិត្យថាមានអ្វីក៏លើ %1$sនេះ</string>
+    <string name="settings_phone_models_no_internet">មិនមានអ៊ីនធឺណិតឥឡូវនេះ។</string>
+    <string name="settings_phone_models_no_internet_more">ម៉ូដែលមាននៅលើបន្ទាប់ក្រោយជាងនេះមួយដែលជឿជាក់ឆ្លើយ។ ការទាញយកនិងការស្វែងរករង់ចាំ Wi-Fi ឬទិន្នន័យទូរសព្ទ។</string>
+    <string name="settings_phone_models_note_ready">%1$s រួចរាល់។</string>
+    <string name="settings_phone_models_note_freed">លុប %1$s។ %2$s មានទំនេរហើយ។</string>
+    <string name="settings_phone_models_note_deleted">លុប %1$s។</string>
+    <string name="settings_phone_models_on_phone">លើ %1$sនេះ</string>
+    <string name="settings_phone_models_empty">មិនមានអ្វីលើ %1$sនេះទេ។</string>
+    <string name="settings_phone_models_empty_offered">មិនទាន់មានអ្វីលើ %1$sនេះទេ។ ម៉ូដែលនៅក្រោម “ដំណើរការល្អលើទីនេះ” គឺសមនឹងវា។</string>
+    <string name="settings_phone_models_space_none">មិនបានប្រើទទួលប្រអប់ណាមួយទេ។</string>
+    <string name="settings_phone_models_space_used">%1$s បានប្រើហើយ។</string>
+    <string name="settings_phone_models_space">%1$s បានប្រើ។ %2$s ទំនេរ។</string>
+    <string name="settings_phone_models_runs_well_here">ដំណើរការល្អលើទីនេះ</string>
+    <string name="settings_phone_models_runs_slowly">ដំណើរការបាន, ប៉ុន្តះថ្លាញ់</string>
+    <string name="settings_phone_models_runs_slowly_more">គាត់ឆ្លើយលើទីនេះ, ប៉ុន្តះត្រូវរង់ចាំវិញរហូតដល់ប្រអប់ឯង។</string>
+    <string name="settings_phone_models_too_big">ធ្វើស្របស្រួលសម្រួលសម្រាប់ %1$sនេះ។</string>
+    <string name="settings_phone_models_too_big_more">គាត់ត្រូវអង្គចងចាំច្រើនជាងមានដោយ។ គេមាននៅលើនេះដើម្បីឱ្យអ្នកដឹងថាមានអ្វីខ្លាំងក្នុងក្រោយនេះ។</string>
+    <string name="settings_phone_models_fits">បានលើ %1$sនេះ។</string>
+    <string name="settings_phone_models_runs_well">ដំណើរការល្អ។</string>
+
+    <string name="settings_phone_models_in_use">កំពុងប្រើ។</string>
+    <string name="settings_phone_models_ready">រួចរាល់</string>
+    <string name="settings_phone_models_paused">បានផ្អាក</string>
+    <string name="settings_phone_models_checking">កំពុងពិនិត្យ</string>
+    <string name="settings_phone_models_checking_file">កំពុងពិនិត្យឯកសារ។</string>
+    <string name="settings_phone_models_waits_for">រង់ចាំ %1$s។</string>
+    <string name="settings_phone_models_paused_at">បានផ្អាកនៅលើ %1$s។</string>
+    <string name="settings_phone_models_downloading">កំពុងទាញយក %1$s។</string>
+    <string name="settings_phone_models_download">ទាញយក</string>
+    <string name="settings_phone_models_pause">ផ្អាក</string>
+    <string name="settings_phone_models_resume">បន្ត</string>
+    <string name="settings_phone_models_use">ប្រើ</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$sពី %2$s</string>
+
+    <string name="settings_phone_models_no_space">នេះត្រូវ %1$s និង %3$sនេះមាន %2$s ទំនេរ។ ដូច្រយទទួលប្រអប់, ហើយសាកល្បងម្តងទៀត។</string>
+    <string name="settings_phone_models_needs_wifi">ការទាញយករង់ចាំ Wi-Fi។ បើក Wi-Fi ឬបាទ/ចាសសម្រាប់ទិន្នន័យទូរសព្ទ។</string>
+    <string name="settings_phone_models_offline">មិនមានអ៊ីនធឺណិតឥឡូវនេះ។ ពិនិត្យ Wi-Fi ឬទិន្នន័យទូរសព្ទ, ហើយសាកល្បងម្តងទៀត។</string>
+    <string name="settings_phone_models_gated">Hugging Face ត្រូវការគណនីដែលបានរុងរឿងនឹងអ្នកបង្កើតដើម្បីឱ្យឯកសាងនេះ។ បើកទំព័ររបស់ម៉ូដែល រុងរឿង, ហើយសាកល្បងម្តងទៀត។</string>
+    <string name="settings_phone_models_gone">អ្នកបង្កើតបានយកឯកសាងនេះចេញទៅហើយ។ គ្មានអ្វីទុកទាំងអស់។ ដកវាចេញពីបញ្ជី។</string>
+    <string name="settings_phone_models_wrong_file">ឯកសាងមិនត្រូវគ្រប់គ្រាប់ជំនួយរបស់វាទេ, ទោះបីវាត្រូវចូលទស្សនា។ គ្មានអ្វីទុកទាំងអស់។ សាកល្បងម្តងទៀត។</string>
+    <string name="settings_phone_models_use_mobile">ប្រើទិន្នន័យទូរសព្ទ</string>
+    <string name="settings_phone_models_open_page">បើកទំព័រនេះ</string>
+    <string name="settings_phone_models_remove">ដកចេញ</string>
+
+    <string name="settings_phone_models_mobile_title">ប្រើទិន្នន័យទូរសព្ទ?</string>
+    <string name="settings_phone_models_mobile_message">%1$s មាន %2$s។ ការទាញយកឥឡូវនេះប្រើទិន្នន័យទូរសព្ទរបស់អ្នក។</string>
+    <string name="settings_phone_models_wait_wifi">រង់ចាំ Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">លុបម៉ូដែលនេះ?</string>
+    <string name="settings_phone_models_delete_message">%1$s អាចមកវិញបានហើយ។ អ្នកអាចយកវាម្តងទៀតបានពេលក្រោយ។</string>
+    <string name="settings_phone_models_delete_message_empty">ម៉ូដែលនេះចូលចេញពីបញ្ជី។ អ្នកអាចយកវាម្តងទៀតបានពេលក្រោយ។</string>
+    <string name="settings_phone_models_keep">រក្សាទុកវា។</string>
+
+    <string name="settings_phone_models_search">ស្វែងរក Hugging Face</string>
+    <string name="settings_phone_models_search_more">ឯកសាងមួយក៏និយាយថាវានឹងដំណើរការលើទីនេះមុនទៅយកវា។</string>
+    <string name="settings_phone_models_search_field">ឈ្មោះម៉ូដែល ឬអ្នកបង្កើត</string>
+    <string name="settings_phone_models_search_hint">សរសេរអក្សរអាចីនពីរឡើង។</string>
+    <string name="settings_phone_models_searching">កំពុងស្វែងរក</string>
+    <string name="settings_phone_models_search_none">គ្មានម៉ូដែលផ្សព្វផ្សាស់ “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">ព្យាយាមដូចឈ្មោះក្រុមហ៊ុន ឬប៉ុន្តែពាក្យតិចទៀត</string>
+    <string name="settings_phone_models_search_offline">ការស្វែងរកត្រូវការអ៊ីនធឺណិត. ពិនិត្យ Wi-Fi ឬទូរស័ព្ទចល័ត បន្តព្យាយាមម្តងទៀត.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face មិនអាចទទួលបានសោដែលរក្សាទុកនៅលើ %1$s. បិទភ្ជាប់សោថ្មីមួយក្នុងក្រោយនេះ.</string>
+    <string name="settings_phone_models_search_failed">មិនអាចស្វែងរក Hugging Face. ព្យាយាមម្តងទៀត.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face ត្រូវការគណនីដែលទទួលយកប្រកាសការប្រើរបស់ក្រុមហ៊ុន. បើកទំព័ររបស់ម៉ូដែល.</string>
+    <string name="settings_phone_models_needs_account">ត្រូវការគណនី</string>
+
+    <string name="settings_phone_models_files">ឯកសារ</string>
+    <string name="settings_phone_models_files_more">ឯកសារប៉ុណ្ណោះនិយាយថាវានឹងដំណើរការលើ %1$s ដូចម្តេច. ទាញយកឯកសារដែលអ្នកចង់.</string>
+    <string name="settings_phone_models_files_checking">កំពុងពិនិត្យឯកសារ</string>
+    <string name="settings_phone_models_files_none">ម៉ូដែលនេះមិនមានឯកសារដែល %1$s នេះអាចអានបានទេ.</string>
+    <string name="settings_phone_models_files_failed">មិនអាចបង្ហាញឯកសាររបស់ម៉ូដែលនេះ. ព្យាយាមម្តងទៀត.</string>
+    <string name="settings_phone_models_add_failed">មិនអាចបន្ថែមម៉ូដែលនេះ. ព្យាយាមម្តងទៀត.</string>
+    <string name="settings_phone_models_no_check_value">គេហទំព័រមិនផ្តល់តម្លៃពិនិត្យអាចពិនិត្យឯកសារនេះ ហើយវាមិនអាចពិនិត្យបានទេ.</string>
+    <string name="settings_phone_models_no_version">គេហទំព័រមិនបញ្ជាក់កំណែដែលត្រឹងត្រាយ. ព្យាយាមម្តងទៀត.</string>
+
+    <string name="settings_phone_models_own_key">ប្រើសោរបស់ខ្ញុំ</string>
+    <string name="settings_phone_models_key_title">សោ Hugging Face របស់អ្នក</string>
+    <string name="settings_phone_models_key_asked">ម៉ូដែលនេះសួរសោ</string>
+    <string name="settings_phone_models_key_field">សោ Hugging Face របស់អ្នក</string>
+    <string name="settings_phone_models_key_saved">បានរក្សាទុកសោមួយហើយ. បិទភ្ជាប់សោផ្សេងមួយដើម្បីកែវា.</string>
+    <string name="settings_phone_models_key_more">រក្សាទុកតែនៅលើ %1$s តែប៉ុណ្ណោះ និងប្រើតែសម្រាប់ម៉ូដែលដែលសួរសោម្តេចមួយហើយ.</string>
+    <string name="settings_phone_models_key_check">ពិនិត្យសោ</string>
+    <string name="settings_phone_models_key_gated">Hugging Face ត្រូវការគណនីដែលទទួលយកប្រកាសការប្រើរបស់ក្រុមហ៊ុន ជាមុនដល់ឯកសារនេះផ្តល់ជាមួយអ្នក.</string>
+    <string name="settings_phone_models_key_works">Hugging Face ទទួលបានសោនេះ.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face មិនទទួលបានសោនេះ. ពិនិត្យវាលើទំព័រ បន្តបិទភ្ជាប់ម្តងទៀត.</string>
+    <string name="settings_phone_models_key_none">គ្មានសោដែលរក្សាទុកនៅហើយ. បិទភ្ជាប់សោរបស់អ្នកមុន.</string>
+    <string name="settings_phone_models_key_offline">គ្មានអ៊ីនធឺណិត សោអត់អាចពិនិត្យបានឥឡូវនេះ. ព្យាយាមម្តងទៀតពេលមានអ៊ីនធឺណិត.</string>
+    <string name="settings_phone_models_key_failed">មិនអាចពិនិត្យសោ. ព្យាយាមម្តងទៀត.</string>
+    <string name="settings_phone_models_key_status">Hugging Face ឆ្លើយ %1$d. ព្យាយាមម្តងទៀតពេលក្រោយ.</string>
+
+    <string name="settings_phone_models_line_code">សរសេរនិងពិនិត្យកូដ</string>
+    <string name="settings_phone_models_line_questions_code">ឆ្លើយសំណួរនិងជំនាញកូដ</string>
+    <string name="settings_phone_models_line_short_writing">ឆ្លើយសំណួរតិច និងដូចំណាក់ថាមូយរបស់អ្នក</string>
+    <string name="settings_phone_models_line_questions_notes">ឆ្លើយសំណួរនិងកំណត់អារម្មណ៍ប៉ុន្តែយូរ</string>
+    <string name="settings_phone_models_line_questions_writing">ឆ្លើយសំណួរ និងកែសម្រួលអត្តអង្គអក្សររបស់អ្នក</string>
+    <string name="settings_phone_models_line_short">ឆ្លើយសំណួរតិច</string>
+    <string name="settings_phone_models_voices">សំឡេង</string>
+    <string name="settings_phone_models_line_voice">អានចម្លើយដើម្បីនិយាយជាភាសាអង់គ្លេស. ដំណើរការដោយ Alba MacKenna, បង្កើតដោយ Kyutai.</string>
+    <string name="settings_phone_models_line_quick">ឆ្លើយសំណួរតិចរហ័ស</string>
+    <string name="settings_phone_models_line_found">ឆ្លើយសំណួរ</string>
+</resources>

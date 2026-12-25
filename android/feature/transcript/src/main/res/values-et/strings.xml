@@ -160,6 +160,42 @@
         <item quantity="one">%1$d mõte</item>
         <item quantity="other">%1$d mõtet</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s ja %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s ja veel</string>
+    <string name="transcript_tools_searched_web">Otsis veebist</string>
+    <string name="transcript_tools_searched_files">Otsis faile</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Luges %1$s</string>
+    <string name="transcript_tools_changed_one">Muutis %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Luges %1$d lehekülge</item>
+        <item quantity="other">Luges %1$d lehekülge</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Luges %1$d faili</item>
+        <item quantity="other">Luges %1$d faili</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Muutis %1$d faili</item>
+        <item quantity="other">Muutis %1$d faili</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Käivitas %1$d käsu</item>
+        <item quantity="other">Käivitas %1$d käsku</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Käivitas %1$d skripti</item>
+        <item quantity="other">Käivitas %1$d skripti</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Küsis %1$d agentit</item>
+        <item quantity="other">Küsis %1$d agentit</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Kasutatud %1$s %2$d kord</item>
+        <item quantity="other">Kasutatud %1$s %2$d korda</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Küsimus</string>

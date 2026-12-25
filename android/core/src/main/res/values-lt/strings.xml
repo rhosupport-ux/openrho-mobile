@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Nėra</string>
     <string name="core_session_list_grouping_date_title">Data</string>
     <string name="core_session_list_grouping_project_title">Projektas</string>
+    <string name="core_session_list_grouping_server_title">Serveris</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agento pasirinkimas</string>
     <string name="core_experiment_auto_accept_permissions_title">Automatiškai priimti leidimus</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistema</string>
+    <string name="core_theme_graphite_title">Grafitas</string>
+    <string name="core_theme_pink_title">Rožinis</string>
+    <string name="core_theme_clear_title">Šviesūs spalvos</string>
     <string name="core_appearance_color_scheme_system_title">Sistema</string>
     <string name="core_appearance_color_scheme_light_title">Šviesi</string>
     <string name="core_appearance_color_scheme_dark_title">Tamsi</string>

@@ -160,6 +160,42 @@
         <item quantity="one">%1$d σκέψη</item>
         <item quantity="other">%1$d σκέψεις</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s, και άλλα</string>
+    <string name="transcript_tools_searched_web">Ψάχνει στο διαδίκτυο</string>
+    <string name="transcript_tools_searched_files">Ψάχνει στα αρχεία</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Διαβάζει το %1$s</string>
+    <string name="transcript_tools_changed_one">Αλλάζει το %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Διαβάζει %1$d σελίδα</item>
+        <item quantity="other">Διαβάζει %1$d σελίδες</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Διαβάζει %1$d αρχείο</item>
+        <item quantity="other">Διαβάζει %1$d αρχεία</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Αλλάζει %1$d αρχείο</item>
+        <item quantity="other">Αλλάζει %1$d αρχεία</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Τρέχει %1$d εντολή</item>
+        <item quantity="other">Τρέχει %1$d εντολές</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Τρέχει %1$d σενάριο</item>
+        <item quantity="other">Τρέχει %1$d σενάρια</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Ρωτάει %1$d πράκτορα</item>
+        <item quantity="other">Ρωτάει %1$d πράκτορες</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Χρησιμοποιεί %1$s %2$d φορά</item>
+        <item quantity="other">Χρησιμοποιεί %1$s %2$d φορές</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Ερώτηση</string>

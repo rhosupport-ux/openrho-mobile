@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Je klembord is leeg</string>
     <string name="settings_resonance_link_problem">Voer een volledige koppelingslink in vanuit Instellingen → Koppelen in OpenRho desktop.</string>
     <string name="settings_resonance_scan_code">Code scannen</string>
+    <string name="settings_resonance_scan_hint">Richt op de code</string>
     <string name="settings_resonance_paste_link">Link plakken</string>
     <string name="settings_resonance_no_camera_title">Geen camera beschikbaar</string>
     <string name="settings_resonance_camera_off_title">Cameratoegang staat uit</string>
     <string name="settings_resonance_camera_off_message">Sta cameratoegang toe in Instellingen om een koppelcode te scannen, of plak de link.</string>
     <string name="settings_resonance_no_camera_message">Kopieer de koppelingslink vanuit Instellingen → Koppelen in OpenRho desktop op je server en plak die hier.</string>
+    <string name="settings_resonance_pairing">Verbinding maken…</string>
+    <string name="settings_resonance_connected">Je server is verbonden.</string>
     <string name="settings_resonance_failure_title">Koppelen mislukt</string>
     <string name="settings_resonance_copy_error_report">Foutrapport kopiëren</string>
     <string name="settings_resonance_add_server">Server toevoegen</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Header toevoegen</string>
     <string name="settings_resonance_headers_detail">Worden bij elk verzoek meegestuurd, voor een proxy vóór de server zoals Cloudflare Access.</string>
     <string name="settings_resonance_pair">Koppelen</string>
+    <string name="settings_resonance_scan_where">In OpenRho op je server: Machines, daarna Koppel een telefoon.</string>
+    <string name="settings_resonance_scan_older">Oudere OpenRho: Instellingen, daarna Koppelen.</string>
+    <string name="settings_resonance_pairing_note">Je telefoon en je server\nzoeken elkaar.</string>
+    <string name="settings_resonance_connected_picked">Gekozen hiervoor: %1$s.</string>
 </resources>

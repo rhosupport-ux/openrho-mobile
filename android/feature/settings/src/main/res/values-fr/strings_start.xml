@@ -120,4 +120,11 @@
     <string name="settings_start_you_computers_some">%1$d connectés</string>
     <string name="settings_start_you_settings">Paramètres</string>
     <string name="settings_start_you_settings_note">Apparence, langue, connexions, modèles et voix</string>
+    <string name="settings_start_view_title">Comment voulez-vous le voir ?</string>
+    <string name="settings_start_view_builder">Constructeur</string>
+    <string name="settings_start_view_builder_note">Montrez-moi le code et les commandes.</string>
+    <string name="settings_start_view_results">Résultats</string>
+    <string name="settings_start_view_results_note">Montrez-moi les progrès et ce qui est fait.</string>
+    <string name="settings_start_you_plan">Votre forfait</string>
+    <string name="settings_start_you_plan_cancel">Annuler le forfait</string>
 </resources>

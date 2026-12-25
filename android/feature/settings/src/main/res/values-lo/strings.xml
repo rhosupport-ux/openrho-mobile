@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">ຮູບລັກສະນະ</string>
     <string name="settings_appearance_mode_header">ໂໝດ</string>
+    <string name="settings_appearance_mode_menu">ແສງສະຫວ່າງ ຫລື ມືດ</string>
     <string name="settings_appearance_theme">ຫົວຂໍ້</string>
 
     <!-- Appearance › Themes -->
@@ -52,6 +53,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">ການແຈ້ງເຕືອນ</string>
     <string name="settings_email_support">ສົ່ງອີເມວຫາຝ່າຍຊ່ວຍເຫຼືອ</string>
+    <string name="settings_privacy_policy">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</string>
+    <string name="settings_licenses_title">ໃບອະນຸຍາດແຫຼ່ງເປີດ</string>
+    <string name="settings_notifications_kind_needs_you">ຕ້ອງການເຈົ້າ</string>
+    <string name="settings_notifications_kind_finished">ສຳເລັດແລ້ວ</string>
+    <string name="settings_notifications_kind_failed">ມີບາງຢ່າງຜິດພາດ</string>
+    <string name="settings_notifications_kind_other_agents">Claude ຫລື Codex ຂອງເຈົ້າຂໍຄຳຕອບ</string>
+    <string name="settings_notifications_hide_words">ຫລົບຊ່ອນຄຳເທິງໜ້າຈໍລັອກ</string>
+    <string name="settings_notifications_hide_words_summary">ເມື່ອເຊື່ອງຄຳ ການແຈ້ງເຕືອນຈະກ່າວສະເພາະວ່າ ຕົວແທນຂອງເຈົ້າສຳເລັດແລ້ວ ຫລື ຕ້ອງການເຈົ້າ</string>
     <string name="settings_notifications_off_footer">ຮັບການແຈ້ງເຕືອນເມື່ອເຊດຊັນສຳເລັດ, ຖາມຄຳຖາມ ຫຼື ຕ້ອງການການອະນຸຍາດ.</string>
     <string name="settings_notifications_blocked_footer">ການແຈ້ງເຕືອນສຳລັບ OpenRho ຖືກປິດໄວ້ໃນການຕັ້ງຄ່າ Android.</string>
     <string name="settings_notifications_unsupported_footer">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
@@ -90,6 +99,37 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">ໃຫ້ໂທລະສັບນີ້ເພີ່ມລະຫັດ</string>
+    <string name="settings_keydoor_let_in">ຍອມໃຫ້ໂທລະສັບນີ້ເຂົ້າໃນ</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ຍັງບໍ່ຮູ້ຈັກໂທລະສັບນີ້. ຍອມໃຫ້ເຂົ້າຄັ້ງດຽວ ແລ້ວເຈົ້າຈະເຫັນຜູ້ໃຫ້ບໍລິການຂອງມັນຢູ່ນີ້ ແລະ ໃສ່ລະຫັດຈາກບ່ອນໃດກໍໄດ້.</string>
+    <string name="settings_keydoor_start">ສະແກນລະຫັດ</string>
+    <string name="settings_keydoor_hint">ເທິງຄອມພິວເຕີຂອງເຈົ້າ ເປີດ “ເຄື່ອງ” ໃນ OpenRho ແລ້ວເລືອກ “ໃຫ້ໂທລະສັບເພີ່ມລະຫັດ”.</string>
+    <string name="settings_keydoor_no_camera">ບໍ່ມີກ້ອງ?</string>
+    <string name="settings_keydoor_use_digits">ໃຊ້ໝາຍເລກແທນ</string>
+    <string name="settings_keydoor_without_camera">ເທິງຄອມພິວເຕີຂອງເຈົ້າ ເປີດ “ເຄື່ອງ” ໃນ OpenRho ແລ້ວເລືອກ “ໃຫ້ໂທລະສັບເພີ່ມລະຫັດ”. ໃຊ້ໝາຍເລກກໍໄດ້ຄືກັນ.</string>
+    <string name="settings_keydoor_camera_off">ອະນຸຍາດໃຫ້ກ້ອງໃນການຕັ້ງຄ່າ ເພື່ອສະແກນລະຫັດເທິງຄອມພິວເຕີຂອງເຈົ້າ ຫລື ໃຊ້ໝາຍເລກແທນ.</string>
+    <string name="settings_keydoor_digits">ເທິງຄອມພິວເຕີຂອງເຈົ້າ ເລືອກ “ບໍ່ມີກ້ອງ?” ໃຕ້ລະຫັດ ແລ້ວພິມໝາຍເລກນີ້:</string>
+    <string name="settings_keydoor_answer">ຈາກນັ້ນພິມເລກສີ່ຕົວທີ່ຄອມພິວເຕີຂອງເຈົ້າສະແດງ:</string>
+    <string name="settings_keydoor_answer_label">ເລກສີ່ຕົວ</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">ເລກບໍ່ຖືກຕ້ອງ. ເຫລືອອີກ %1$d ຄັ້ງ.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">ສະແກນລະຫັດແທນ</string>
+    <string name="settings_keydoor_connecting">ກຳລັງເຊື່ອມຕໍ່ໄປຫາ %1$s…</string>
+    <string name="settings_keydoor_connected">ເຊື່ອມຕໍ່ໄປຫາ %1$s ແລ້ວ</string>
+    <string name="settings_keydoor_other_code">ນັ້ນແມ່ນລະຫັດອື່ນ. ສະແກນລະຫັດໃຕ້ “ໃຫ້ໂທລະສັບເພີ່ມລະຫັດ” ເທິງຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_keydoor_unsupported">OpenRho ເທິງ %1$s ເກົ່າເກີນໄປສຳລັບສິ່ງນີ້. ອັບເດດຢູ່ບ່ອນນັ້ນກ່ອນ ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_keydoor_closed">ລະຫັດນັ້ນໝົດເວລາແລ້ວ. ເລືອກ “ໃຫ້ໂທລະສັບເພີ່ມລະຫັດ” ເທິງຄອມພິວເຕີຂອງເຈົ້າອີກຄັ້ງ.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ບໍ່ແມ່ນຄອມພິວເຕີທີ່ສະແດງລະຫັດ ສະນັ້ນຈຶ່ງບໍ່ໄດ້ເຊື່ອມຕໍ່ຫຍັງເລີຍ. ປ່ຽນໄປໃຊ້ຄອມພິວເຕີນັ້ນກ່ອນ ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_keydoor_wrong_digits">ພະຍາຍາມຜິດ 3 ຄັ້ງແລ້ວ. ເລີ່ມໃໝ່ດ້ວຍເລກໃໝ່.</string>
+    <string name="settings_keydoor_unreachable">ເຊື່ອມຕໍ່ %1$s ບໍ່ໄດ້. ກວດເບິ່ງວ່າມັນເປີດຢູ່ ແລະ OpenRho ກໍເປີດຢູ່.</string>
+    <string name="settings_keydoor_other">ບໍ່ໄດ້ຜົນ. ລອງໃໝ່.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ຍັງບໍ່ຮູ້ຈັກໂທລະສັບນີ້. ໃຫ້ມັນເພີ່ມລະຫັດກ່ອນ.</string>
+    <string name="settings_keydoor_key_gone">ລະຫັດນັ້ນບໍ່ໄດ້ຢູ່ໃນ %1$s ອີກແລ້ວ.</string>
+    <string name="settings_keydoor_key_format">ນັ້ນບໍ່ຄ້າຍຄືລະຫັດ API.</string>
+    <string name="settings_keydoor_key_refused">%1$s ບັນທຶກລະຫັດນັ້ນບໍ່ໄດ້.</string>
+    <string name="settings_keydoor_key_footer">ມີສະເພາະ %1$s ເທົ່ານັ້ນທີ່ເປີດລະຫັດນີ້ໄດ້. ມັນຖືກບັນທຶກໄວ້ບ່ອນນັ້ນ ແລະ ບໍ່ມີໂທລະສັບໃດອ່ານກັບຄືນໄດ້.</string>
+    <string name="settings_keydoor_away_footer">ລະຫັດຖືກບັນທຶກໄວ້ໃນ %1$s. ຈາກນີ້ເຈົ້າເພີ່ມລະຫັດ OpenAI ແລະ Google ໄດ້. ອື່ນໆຕ້ອງເຮັດເທິງຄອມພິວເຕີຂອງເຈົ້າ.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">ການເຊື່ອມຕໍ່</string>
@@ -166,6 +206,48 @@
     <string name="settings_connections_sign_out_title">ອອກຈາກລະບົບ %1$s ຢູ່ທຸກບ່ອນບໍ?</string>
     <string name="settings_connections_remove_description">%1$s ຈະຢຸດໃຊ້ບັນຊີນີ້ໃນ %2$s</string>
     <string name="settings_connections_needs_sign_in">ຕ້ອງເຂົ້າສູ່ລະບົບ</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">ທັກສະ</string>
+    <string name="settings_skills_empty">ຍັງບໍ່ມີທັກສະໃນ %1$s. ໄປເພີ່ມໃນ OpenRho ບ່ອນນັ້ນ.</string>
+    <string name="settings_skills_load_failed_title">ໂຫລດທັກສະບໍ່ໄດ້</string>
+    <string name="settings_skills_loading">ກຳລັງໂຫລດທັກສະ</string>
+    <string name="settings_skills_on">ເປີດ</string>
+    <string name="settings_skills_gone">ທັກສະນີ້ຫາຍໄປແລ້ວ</string>
+    <string name="settings_skills_turn_failed_on">ເປີດ %1$s ບໍ່ໄດ້</string>
+    <string name="settings_skills_turn_failed_off">ປິດ %1$s ບໍ່ໄດ້</string>
+    <string name="settings_connectors_title">ການເຊື່ອມຕໍ່</string>
+    <string name="settings_connectors_empty">ຍັງບໍ່ມີການເຊື່ອມຕໍ່ໃນ %1$s. ໄປເພີ່ມໃນ OpenRho ບ່ອນນັ້ນ.</string>
+    <string name="settings_connectors_load_failed_title">ໂຫລດການເຊື່ອມຕໍ່ບໍ່ໄດ້</string>
+    <string name="settings_connectors_loading">ກຳລັງໂຫລດການເຊື່ອມຕໍ່</string>
+    <string name="settings_connectors_state_ready">ພ້ອມແລ້ວ</string>
+    <string name="settings_connectors_state_connecting">ກຳລັງເຊື່ອມຕໍ່</string>
+    <string name="settings_connectors_state_needs_sign_in">ຕ້ອງເຂົ້າສູ່ລະບົບ</string>
+    <string name="settings_connectors_state_off">ປິດ</string>
+    <string name="settings_connectors_state_failed">ເຊື່ອມຕໍ່ບໍ່ໄດ້</string>
+    <string name="settings_connectors_sign_in">ເຂົ້າສູ່ລະບົບ</string>
+    <string name="settings_connectors_sign_in_on_computer">ເຂົ້າສູ່ລະບົບໃນ %1$s</string>
+    <string name="settings_connectors_change_at_computer">ແກ້ໄຂສິ່ງນີ້ທີ່ %1$s</string>
+    <string name="settings_connectors_try_again">ລອງໃໝ່</string>
+    <string name="settings_connectors_sign_in_failed">ເຂົ້າສູ່ລະບົບ %1$s ບໍ່ໄດ້</string>
+    <string name="settings_connectors_may">ຕົວແທນສາມາດເຮັດຫຍັງໄດ້ກັບ %1$s</string>
+    <string name="settings_connectors_may_allow">ອະນຸຍາດ</string>
+    <string name="settings_connectors_may_ask">ຖາມກ່ອນ</string>
+    <string name="settings_connectors_may_never">ບໍ່ໃຊ້</string>
+    <string name="settings_connectors_may_reads">ອ່ານ</string>
+    <string name="settings_connectors_allow_title">ອະນຸຍາດ %1$s ບໍ?</string>
+    <string name="settings_connectors_allow_away">ມັນຈະໃຊ້ %1$s ໂດຍບໍ່ຖາມເຈົ້າ ລວມທັງເທິງເຊີບເວີຂອງເຈົ້າ</string>
+    <string name="settings_connectors_no_lock">ໂທລະສັບນີ້ບໍ່ມີລັອກໜ້າຈໍ. ຕັ້ງໜຶ່ງໃນການຕັ້ງຄ່າຂອງ Android ກ່ອນ, ແລ້ວເລືອກ ອະນຸຍາດ ອີກຄັ້ງ</string>
+    <string name="settings_connectors_may_note">ຖາມກ່ອນ: ຕົວແທນຈະຖາມທຸກຄັ້ງກ່ອນໃຊ້ມັນ. ອະນຸຍາດ: ມັນຖາມກ່ອນສົ່ງ ຫຼື ລຶບເທົ່ານັ້ນ. ບໍ່ໃຊ້: ບໍ່ມີຕົວແທນໃຊ້ມັນເລີຍ. ອ່ານ, ຈົນເຈົ້າເລືອກ: ຕົວແທນອ່ານດ້ວຍມັນ ແລະ ຖາມກ່ອນປ່ຽນຫຍັງ.</string>
+    <string name="settings_connectors_change_failed">ແກ້ໄຂ %1$s ບໍ່ໄດ້</string>
+    <string name="settings_connectors_unknown_reason">ເຊີບເວີບໍ່ໄດ້ບອກວ່າການເຊື່ອມຕໍ່ນີ້ແມ່ນຫຍັງ</string>
+    <string name="settings_connectors_reason_title">ເຊື່ອມຕໍ່ %1$s ບໍ່ໄດ້</string>
+    <string name="settings_capabilities_unreachable_title">ເຂົ້າຫາ %1$s ບໍ່ໄດ້</string>
+    <string name="settings_capabilities_unreachable_description">ເບິ່ງວ່າມັນເປີດຢູ່ ແລະ OpenRho ກໍເປີດຢູ່.</string>
+    <string name="settings_capabilities_unreachable">ເຂົ້າຫາ %1$s ບໍ່ໄດ້. ເບິ່ງວ່າມັນເປີດຢູ່ ແລະ OpenRho ກໍເປີດຢູ່.</string>
+    <string name="settings_capabilities_update_title">ອັບເດດ OpenRho ເທິງ %1$s</string>
+    <string name="settings_capabilities_update_description">ເວີຊັນຂອງມັນຍັງບໍ່ມີລາຍການນີ້.</string>
+    <string name="settings_capabilities_too_old">OpenRho ຢູ່ນັ້ນເກົ່າເກີນໄປສຳລັບອັນນີ້. ອັບເດດມັນກ່ອນ ແລ້ວລອງໃໝ່.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ເປີດ</string>
     <string name="settings_value_off">ປິດ</string>
@@ -229,8 +311,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">ສຽງທີ່ Android ໃຊ້ສຳລັບພາສາຂອງທ່ານ</string>
     <string name="settings_voice_read_aloud_numbered">ສຽງ %1$d</string>
     <string name="settings_voice_read_aloud_footer">ດາວໂຫຼດສຽງເພີ່ມເຕີມໃນການຕັ້ງຄ່າຂໍ້ຄວາມເປັນສຽງເວົ້າຂອງ Android.</string>
+    <string name="settings_voice_read_aloud_footer_phone">ການຕັ້ງຄ່າ, ຕົວແບບເທິງ %1$s ນີ້, ມີໜຶ່ງເພີ່ມອີກ: %2$s, ສຳລັບພາສາອັງກິດ.</string>
+    <string name="settings_voice_read_aloud_downloaded">ດາວໂຫຼດແລ້ວ · ອ່ານພາສາອັງກິດ</string>
     <string name="settings_voice_read_aloud_sample">ສະບາຍດີ, ຂ້ອຍແມ່ນ Rho. ຂ້ອຍອ່ານຄຳຕອບຂອງທ່ານແບບນີ້.</string>
     <string name="settings_voice_read_aloud_failed">ບໍ່ສາມາດຫຼິ້ນສຽງນີ້ໄດ້.</string>
+    <string name="settings_voice_key_signed_in">ເຂົ້າສູ່ລະບົບແລ້ວ</string>
     <string name="settings_voice_calls_header">ການໂທ</string>
     <string name="settings_voice_raise_to_talk_hint">ເປີດ ຫຼືປິດການເລີ່ມໂທຜ່ານລຳໂພງແນບຫູ ເມື່ອຍົກໂທລະສັບແນບຫູຂະນະຢູ່ໃນເຊດຊັນ</string>
     <string name="settings_voice_enable">ເປີດໃຊ້ສຽງ</string>
@@ -292,6 +377,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">ຢາກເບິ່ງ ຫຼື ເອົາໂທລະສັບທີ່ເຂົ້າຫາເຊີບເວີໄດ້ອອກ, ເປີດ Machines ໃນ OpenRho ຢູ່ນັ້ນ.</string>
     <string name="settings_servers_header">ເຊີບເວີ</string>
     <string name="settings_servers_edit_server">ແກ້ໄຂ %1$s…</string>
     <string name="settings_servers_rename_message">ຊື່ນີ້ໃຊ້ສະເພາະ %1$s ນີ້ເທົ່ານັ້ນ. ເວັ້ນວ່າງໄວ້ເພື່ອໃຊ້ຊື່ຂອງເຊີບເວີເອງ.</string>
@@ -319,4 +405,40 @@
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
     <string name="settings_pairing_computer_hint">ໃນເຊີບເວີຂອງເຈົ້າ, ເປີດ ການຕັ້ງຄ່າ → ກຳລັງຈັບຄູ່ ໃນ ເດັສທັອບ OpenRho ຫຼື ແລ່ນ rho pair ໃນ terminal</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">ກຳລັງເຮັດວຽກດຽວນີ້</string>
+    <string name="settings_at_work_now_checking">ກຳລັງກວດສອບ…</string>
+    <string name="settings_at_work_now_at_work">ກຳລັງເຮັດວຽກ</string>
+    <string name="settings_at_work_now_quiet">ງຽບ</string>
+    <string name="settings_at_work_now_off">ປິດ ຫຼື ເຂົ້າຫາບໍ່ໄດ້</string>
+    <string name="settings_at_work_now_sign_in_failed">ເຂົ້າສູ່ລະບົບລົ້ມເຫລວ</string>
+    <string name="settings_at_work_now_processor">ໂປຣເຊສເຊີ</string>
+    <string name="settings_at_work_now_memory">ຄວາມຈຳ</string>
+    <string name="settings_at_work_now_disk">ດີສ্ক</string>
+    <string name="settings_at_work_now_percent_busy">ໃຊ້ງານແລ້ວ %1$d%%</string>
+    <string name="settings_at_work_now_free">ເຫຼືອ %1$s</string>
+    <string name="settings_at_work_now_free_of">ເຫຼືອ %1$s ຈາກ %2$s</string>
+    <string name="settings_at_work_now_not_known">ບໍ່ຮູ້ຈັກ</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">ຕ່ຳ</string>
+    <string name="settings_at_work_now_update">ອັບເດດ OpenRho ເທິງເຊີບເວີນີ້ ເພື່ອເບິ່ງອັນນີ້</string>
+    <string name="settings_at_work_now_add_computer">ເພີ່ມເຊີບເວີ ເພື່ອເບິ່ງຕົວແທນຂອງມັນ.</string>
+    <string name="settings_at_work_now_last_seen">ເຫັນລ້າສຸດ %1$s</string>
+    <string name="settings_at_work_now_just_now">ດຽວນີ້ເອງ</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d ນາທີກ່ອນ</string>
+    <string name="settings_at_work_now_hours_ago">%1$d ຊົ່ວໂມງກ່ອນ</string>
+    <string name="settings_at_work_now_days_ago">%1$d ວັນກ່ອນ</string>
+    <string name="settings_at_work_now_helper_one">ແລະ 1 ຜູ້ຊ່ວຍ</string>
+    <string name="settings_at_work_now_helpers_many">ແລະ %1$d ຜູ້ຊ່ວຍ</string>
+    <string name="settings_at_work_now_untitled">ເຊດຊັນບໍ່ມີຊື່</string>
+    <string name="settings_at_work_now_opens">ເປີດເຊດຊັນນີ້</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, ຕ່ຳ</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, ແລະ 1 ຜູ້ຊ່ວຍ</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, ແລະ %3$d ຜູ້ຊ່ວຍ</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, ແລະ 1 ຜູ້ຊ່ວຍ</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, ແລະ %2$d ຜູ້ຊ່ວຍ</string>
 </resources>

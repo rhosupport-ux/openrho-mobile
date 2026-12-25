@@ -2,12 +2,60 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">実行中</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">完了</string>
+    <string name="session_state_pull_request_open">プルリクエストオープン</string>
+    <string name="session_state_merged">マージ済み</string>
+    <string name="session_state_needs_you">要対応</string>
+    <string name="session_state_needs_you_sign_in">要対応：サインイン</string>
+    <string name="session_state_working">作業中</string>
+    <string name="session_state_waiting">待機中</string>
+    <string name="session_state_waiting_timer">タイマー待ち</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">%1$sまでタイマー待ち</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">制限待ち</string>
+    <string name="session_state_waiting_limit_until">%1$sまで制限待ち</string>
+    <string name="session_state_waiting_agent">エージェント待ち</string>
+    <string name="session_state_waiting_agent_until">%1$sまでエージェント待ち</string>
+    <string name="session_state_stopped">停止</string>
+    <string name="session_state_stopped_error">停止：エラー</string>
+    <string name="session_state_stopped_credit">停止：クレジット不足</string>
+    <string name="session_state_stopped_limit">停止：プランの上限</string>
+    <string name="session_state_stopped_by_you">停止：あなたの操作</string>
+    <string name="session_state_unknown">不明</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">公開中</string>
+    <string name="session_pushed_closed">クローズ</string>
+    <string name="session_pushed_draft">下書き</string>
+    <string name="session_pushed_conflict">競合</string>
+    <string name="session_pushed_checks_failed">チェック失敗</string>
+    <string name="session_pushed_needs_work">修正が必要</string>
+    <string name="session_pushed_checks_running">チェック実行中</string>
+    <string name="session_pushed_reviewed">レビュー済み</string>
+    <string name="session_pushed_pushed">プッシュ済み</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">%1$sに直接プッシュ</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="other">%1$s、%2$dファイル、+%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="other">ほか%1$d件</item>
+    </plurals>
+    <string name="session_pushed_open_site">サイトを開く</string>
+    <string name="session_pushed_view_pull_request">プルリクエストを表示</string>
+    <string name="session_pushed_open_pull_request">プルリクエストを開く</string>
+    <string name="session_pushed_sign_in">サーバーのGitHubにサインインすると、チェックがここに表示されます。</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">実行中のサブエージェント、スクリプト、シェルを表示</string>
     <string name="session_background_work_collapsed_description">折りたたみ済み</string>
     <string name="session_background_work_expanded_description">展開済み</string>
     <string name="session_background_work_open_subagent_label">サブエージェントのセッションを開く</string>
     <string name="session_background_work_show_shell_label">シェルの出力を表示</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">推奨</string>
+    <string name="session_for_you_placeholder">自分の言葉で入力</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">目標を表示</string>
     <string name="session_goal_following">目標に沿って進行中</string>
@@ -49,6 +97,7 @@
     <string name="session_delivery_queue">キューに追加</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">セッションの開始場所を選択</string>
+    <string name="session_draft_computer_choose">サーバーを選択</string>
     <string name="session_project_choose_folder">フォルダを選択…</string>
     <string name="session_project_all_projects">すべてのプロジェクト</string>
     <string name="session_project_selected_description">選択済み</string>
@@ -62,9 +111,19 @@
     <string name="session_folder_empty_title">フォルダがありません</string>
     <string name="session_folder_search_empty_title">「%1$s」の検索結果はありません</string>
     <string name="session_folder_search_empty_message">入力を確認するか、別の言葉で検索してください。</string>
+    <string name="session_files_title">ファイル</string>
+    <string name="session_files_search">ファイルを検索</string>
+    <string name="session_files_menu">その他</string>
+    <string name="session_files_show_hidden">非表示のファイルを表示</string>
+    <string name="session_files_empty">このフォルダは空です。</string>
+    <string name="session_files_no_match">その名前のファイルはありません。</string>
+    <string name="session_files_open_failed">フォルダを開けませんでした</string>
+    <string name="session_files_search_failed">このフォルダを検索できませんでした</string>
+    <string name="session_files_add_to_message">メッセージに追加</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">サーバーを編集…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">何から始めますか？</string>
     <string name="session_starter_prompt_pick_label">メッセージ欄に入力</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">名前を変更できませんでした</string>
@@ -80,6 +139,17 @@
     <string name="session_fork">フォーク</string>
     <string name="session_toggle_on_description">オン</string>
     <string name="session_toggle_off_description">オフ</string>
+    <string name="session_menu_thinking">思考中</string>
+    <string name="session_menu_thinking_open">常に開く</string>
+    <string name="session_menu_thinking_folded">折りたたむ</string>
+    <string name="session_menu_thinking_hidden">非表示</string>
+    <string name="session_guard_menu_title">どこまで自由に作業させる？</string>
+    <string name="session_guard_mode_ask">まず確認する</string>
+    <string name="session_guard_mode_big">大きな作業だけ確認</string>
+    <string name="session_guard_mode_go">そのまま進める</string>
+    <string name="session_guard_go_sign_description">「そのまま進める」がオンです。確認は行いません。タップで大きな作業の確認を再び行えるようにします。</string>
+    <string name="session_guard_switch_on_computer">サーバーでオンにしてください</string>
+    <string name="session_read_answers_aloud">回答を読み上げ</string>
     <string name="session_export">エクスポート</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +158,18 @@
     <string name="session_sheet_unknown_description">不明</string>
     <string name="session_sheet_context_tokens">%1$sトークン</string>
     <string name="session_sheet_cost">費用</string>
+    <string name="session_timers">タイマー</string>
+    <string name="session_timers_every">%1$sごと</string>
+    <string name="session_timers_next">次回：%1$s</string>
+    <string name="session_timers_waits">%1$s待機中</string>
+    <string name="session_timers_paused">一時停止中</string>
+    <string name="session_timers_last_failed">前回の実行は失敗しました</string>
+    <string name="session_timers_options">%1$sのオプション</string>
+    <string name="session_timers_pause">一時停止</string>
+    <string name="session_timers_resume">再開</string>
+    <string name="session_timers_delete">タイマーを削除</string>
+    <string name="session_timers_delete_title">このタイマーを削除しますか？</string>
+    <string name="session_timers_failed">タイマーを変更できませんでした</string>
     <string name="session_sheet_media">メディア</string>
     <string name="session_sheet_media_value">ファイルとリンク</string>
     <string name="session_delete_session">セッションを削除</string>
@@ -148,6 +230,8 @@
     <string name="session_menu_export_expanded_description">展開済み</string>
     <string name="session_menu_export_collapsed_description">折りたたみ済み</string>
     <string name="session_info">セッション情報</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$sで続行</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">セッションを読み込めませんでした</string>
     <string name="session_location_share_failed_title">位置情報を共有できませんでした</string>
@@ -244,6 +328,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">メッセージを送信</string>
     <string name="session_stop_description">停止</string>
+    <string name="session_talk_title">Rhoと話す</string>
+    <string name="session_talk_how">言いたいことを話して離すと、Rhoが声で答えます。割り込んで話しかけるか、ボールをタップすると停止します。</string>
+    <string name="session_talk_stays_here">無料・キー不要。音声はこの端末のまま、このセッションに送られるのは文字だけです。</string>
+    <string name="session_talk_leaves">キーは不要です。この端末はまだ、あなたの言語で音声を文字に変換できないため、音声サービスの提供側のサーバーで変換します。変換した文字はこのセッションに送られます。</string>
+    <string name="session_talk_needs_key">選んだ音声にはまだキーが設定されていません。それまでは無料で話せます。</string>
+    <string name="session_talk_needs_update">選んだ音声には、サーバーのOpenRhoの更新が必要です。それまでは無料で話せます。</string>
+    <string name="session_talk_start">話し始める</string>
     <string name="session_start_voice_call_description">音声通話を開始</string>
     <string name="session_model_level_default">デフォルト</string>
 
@@ -279,6 +370,20 @@
     <string name="session_move_failed_reason">セッションを移動できませんでした</string>
     <string name="session_delivery_waiting_to_send">送信待ち</string>
     <string name="session_create_failed">セッションを作成できませんでした。</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">このサーバーのOpenRhoを更新すると、ここで始められます。</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$sをオンにできませんでした。メッセージは待っています。</string>
+    <string name="session_chat_connectors_title">コネクタ</string>
+    <string name="session_chat_connectors_loading">読み込み中…</string>
+    <string name="session_chat_connectors_empty">このサーバーはコネクタを提供していません。</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">読みが増えます：%1$sトークン</string>
+    <string name="session_chat_connectors_not_ready">未接続</string>
+    <string name="session_chat_connectors_connect_hint">サーバーで接続してください。</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">オンのものは、すべての回答を少し増やします：約%1$sトークン。</string>
+    <string name="session_chat_connectors_free">すべてオフです。このセッションに必要なものだけをオンにしてください。1つごとに回答が少し増えます。</string>
     <string name="session_switch_agent_failed">エージェントを切り替えられませんでした: %1$s</string>
     <string name="session_switch_model_failed">モデルを切り替えられませんでした: %1$s</string>
     <string name="session_pending_send_now_failed_details">待機中のメッセージを今すぐ送信できませんでした: %1$s</string>
@@ -321,6 +426,11 @@
     <string name="session_context_accessibility_value">%2$sトークンのうち%1$d%%を使用</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">ダウンロードフォルダを見て、消してよいものを教えて。まだ何も変更しないで。</string>
+    <string name="session_no_models_title">サーバーで残り1つのこと</string>
+    <string name="session_no_models_note">あちらのOpenRhoは使うモデルを聞いています。1つ選べば、ここから話しかけられます。</string>
+    <string name="session_no_models_done">完了、開始</string>
+    <string name="session_starter_set_up">OpenRhoで%1$sを設定するのを手伝って。</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">出力を更新できませんでした</string>

@@ -14,6 +14,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Atzīmēt kā\nlasītu</string>
     <string name="drawer_catch_up_swipe_keep_unread">Atstāt\nnelasītu</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Tev</string>
+    <string name="drawer_for_you_leave_description">Iziet no Tev</string>
+    <string name="drawer_for_you_later">Vēlāk</string>
+    <string name="drawer_for_you_done">Gatavs</string>
+    <string name="drawer_for_you_sent">Nosūtīts</string>
+    <string name="drawer_for_you_open_action">Skaties, kas tavi aģenti parāda un jautā</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Aizvērt sesiju sarakstu</string>
 
@@ -21,6 +29,10 @@
     <string name="drawer_delete_session_title">Dzēst “%1$s”?</string>
     <string name="drawer_delete_session_message">Sesija tiks dzēsta no servera visiem klientiem.</string>
     <string name="drawer_new_session">Jauna sesija</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sesija</string>
+    <string name="drawer_side_code">Kods</string>
+    <string name="drawer_side_label">Sesija vai kods</string>
     <string name="drawer_start_voice_call_description">Sākt balss zvanu</string>
 
     <!-- Archived page -->
@@ -132,6 +144,8 @@
     <string name="drawer_row_pinned_state">Piesprausta</string>
     <string name="drawer_row_muted_state">Apklusināta</string>
     <string name="drawer_row_hidden_state">Paslēpta</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Sāka %1$s</string>
     <string name="drawer_row_unread_state">Nelasīta</string>
     <string name="drawer_row_unsent_failed_state">Neizdevās nosūtīt</string>
     <string name="drawer_row_unsent_sending_state">Notiek sūtīšana</string>
@@ -186,4 +200,5 @@
     <string name="drawer_appearance_preview_change_scroll">Saglabāt ritināšanas pozīciju, ienākot tekstam.</string>
     <string name="drawer_appearance_preview_change_tools">Padarīt **instrumentu progresu** viegli pārskatāmu.</string>
     <string name="drawer_notifications_change_error">Neizdevās mainīt paziņojumus. Mēģini vēlreiz.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Tavam serverim nepieciešams jaunāks OpenRho.</string>
 </resources>

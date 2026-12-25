@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Ekki tókst að ná sambandi við OpenRho-netþjóninn</string>
     <string name="server_error_folder_gone">Mappan er ekki lengur til</string>
     <string name="server_error_uploads_unsupported">Þessi netþjónn styður ekki skráarviðhengi. Uppfærðu OpenRho á netþjóninum þínum.</string>
+    <string name="server_error_chat_connectors_unsupported">Þessi netþjónn hefur ekki setutengla. Uppfærðu OpenRho á honum.</string>
     <string name="server_error_archiving_unsupported">Þessi netþjónn styður ekki geymslu. Uppfærðu OpenRho á netþjóninum þínum.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">Hámark</string>
     <string name="server_delivery_steering">Stýring</string>
     <string name="server_delivery_queued">Í biðröð</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Svar án netar</string>
 </resources>

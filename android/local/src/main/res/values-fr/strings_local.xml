@@ -1,3 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Ce téléphone</string>
+    <string name="local_this_tablet">Cette tablette</string>
+    <string name="local_chat_gone">Cette session a disparu</string>
+    <string name="local_chat_delete_failed">Impossible de supprimer cette session</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Impossible d’enregistrer cette session sur votre %1$s</string>
+    <string name="local_still_answering">Réponse en cours. Arrêtez-la d’abord, ou attendez.</string>
+    <string name="local_answering_elsewhere">Réponse en cours dans une autre session. Arrêtez-la d’abord, ou attendez.</string>
+    <string name="local_text_only">Le modèle de votre %1$s ne lit que du texte. Envoyez-le à votre serveur.</string>
+    <string name="local_no_words">Le modèle s’est arrêté avant de répondre. Reformulez, ou choisissez un modèle plus puissant.</string>
+    <string name="local_model_stopped">Le modèle de votre %1$s s’est arrêté. Renvoyez le message, ou choisissez un modèle plus léger.</string>
+    <string name="local_left_the_app">La réponse s’est arrêtée quand vous avez quitté l’application. Un modèle de votre %1$s ne répond que si l’application est ouverte.</string>
+    <string name="local_question_answered">Vous avez déjà répondu à cette question</string>
+    <string name="local_tool_stopped">Arrêté</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s n’a pas répondu.</string>
+    <string name="local_hand_over_too_old">%1$s ne peut pas encore reprendre une session. Mettez OpenRho à jour dessus.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Impossible de confier cette session à %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Il n’y a aucun modèle sur votre %1$s. Prenez-en un dans les Paramètres, rubrique Modèles.</string>
+    <string name="local_model_gone">Le modèle de cette session n’est plus sur votre %1$s. Choisissez-en un autre.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">La connexion a été fermée, donc rien n’a changé. Touchez à nouveau quand vous êtes prêt.</string>
+    <string name="local_connector_sign_in_failed">La connexion ici n’a pas marché. Si le créateur du connecteur vous a donné une clé, collez-la et réessayez.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Rien ne répond à cette adresse. Vérifiez-la, et que votre %1$s a bien accès à Internet.</string>
+    <string name="local_connector_not_a_connector">Cette adresse répond, mais pas comme un connecteur. Vérifiez avec la personne qui vous l’a donnée.</string>
+    <string name="local_connector_already_here">Ce connecteur est déjà ici.</string>
+    <string name="local_connector_no_tools">Ce connecteur n’a pas encore d’outils.</string>
+    <string name="local_connector_bad_address">Ce n’est pas une adresse. Elle ressemble à https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d outils sont activés, et un modèle sur un téléphone ne peut pas en distinguer davantage. Désactivez-en un d’abord.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Votre %1$s n’a pas pu enregistrer ceci. Vérifiez qu’il reste de la place.</string>
 </resources>

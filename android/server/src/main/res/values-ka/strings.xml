@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho სერვერთან დაკავშირება ვერ მოხერხდა</string>
     <string name="server_error_folder_gone">საქაღალდე აღარ არსებობს</string>
     <string name="server_error_uploads_unsupported">ეს სერვერი არ უჭერს მხარს ფაილების დანართებს. განაახლეთ OpenRho თქვენს სერვერზე.</string>
+    <string name="server_error_chat_connectors_unsupported">ამ სერვერს სესიების კავშირები არ აქვს. განაახლეთ OpenRho მასზე.</string>
     <string name="server_error_archiving_unsupported">ეს სერვერი არ უჭერს მხარს არქივირებას. განაახლეთ OpenRho თქვენს სერვერზე.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">მაქსიმალური</string>
     <string name="server_delivery_steering">მიმართულების მიცემა</string>
     <string name="server_delivery_queued">რიგში</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">პასუხობს ინტერნეტის გარეშე</string>
 </resources>

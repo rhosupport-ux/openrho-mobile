@@ -163,6 +163,49 @@
         <item quantity="few">%1$d misli</item>
         <item quantity="other">%1$d misli</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s i više</string>
+    <string name="transcript_tools_searched_web">Pretraženo po webu</string>
+    <string name="transcript_tools_searched_files">Pretraženo po datotekama</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Pročitano: %1$s</string>
+    <string name="transcript_tools_changed_one">Promijenjeno: %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Pročitana %1$d stranica</item>
+        <item quantity="few">Pročitane %1$d stranice</item>
+        <item quantity="other">Pročitano %1$d stranica</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Pročitana %1$d datoteka</item>
+        <item quantity="few">Pročitane %1$d datoteke</item>
+        <item quantity="other">Pročitano %1$d datoteka</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Promijenjena %1$d datoteka</item>
+        <item quantity="few">Promijenjene %1$d datoteke</item>
+        <item quantity="other">Promijenjeno %1$d datoteka</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Pokrenuta %1$d naredba</item>
+        <item quantity="few">Pokrenute %1$d naredbe</item>
+        <item quantity="other">Pokrenuto %1$d naredbi</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Pokrenuta %1$d skripta</item>
+        <item quantity="few">Pokrenute %1$d skripte</item>
+        <item quantity="other">Pokrenuto %1$d skripti</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Zatraženo od %1$d agenta</item>
+        <item quantity="few">Zatraženo od %1$d agenta</item>
+        <item quantity="other">Zatraženo od %1$d agenata</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Korišteno %1$s, %2$d put</item>
+        <item quantity="few">Korišteno %1$s, %2$d puta</item>
+        <item quantity="other">Korišteno %1$s, %2$d puta</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Pitanje</string>

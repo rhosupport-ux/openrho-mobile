@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Энэ %1$s дээрх холбогчууд</string>
+    <string name="settings_phone_connectors_intro">Энэ %1$s холбогчдээс тоосондоо яриа. Загвар түүнийг бичсэн зүйл %1$s-аас гарч ирнэ; бүх удаа эхлээд таасаа асууна.</string>
+    <string name="settings_phone_connectors_no_model">Энд ашиглах боломжтой загвар алга. Ашиглах боломжтой загварууд өмнөх хуудсанд харуулж байна.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR холбох</string>
+    <string name="settings_phone_connectors_ours_more">Өөрийн хэрэгслүүд. Нэг удаа нэвтрэж болно.</string>
+    <string name="settings_phone_connectors_ours_footer">Хэрэгслийн нэг хэсэг таны RHOBEAR кредит ашиглаж байна.</string>
+    <string name="settings_phone_connectors_another">Өөр нэг холболт, хаягаар</string>
+    <string name="settings_phone_connectors_key">Түлхүүр</string>
+    <string name="settings_phone_connectors_key_show">Түүний түлхүүр байна</string>
+    <string name="settings_phone_connectors_connect">Холбох</string>
+    <string name="settings_phone_connectors_another_footer">Ямар ч MCP сервер ажиллаж болно. Хэрэв тэр нэвтрэхийг хүсвэл, түүний хуудас нээгдэнэ. Түлхүүр %1$s дээр үлдлэнэ.</string>
+    <string name="settings_phone_connectors_pick">Хэрэгслийг сонгох</string>
+    <string name="settings_phone_connectors_on">%1$d/%2$d хэрэгсэл орсон</string>
+    <string name="settings_phone_connectors_check">Дахин шалгах</string>
+    <string name="settings_phone_connectors_remove">Арилгах</string>
+    <string name="settings_phone_connectors_remove_title">Энэ холболтыг арилгах уу?</string>
+    <string name="settings_phone_connectors_remove_more">%1$s дээрх загварууд %2$s-аас ашиглах боломжгүй болно, та түүнээс нэвтрээс гарсан.</string>
+    <string name="settings_phone_connectors_keep">Үлдээх</string>
+    <string name="settings_phone_connectors_footer">Утастай загвар нэг удаанд %1$d хэрэгслийг ашиглаж болно. Хэрэгтэйгээ орно уу.</string>
+</resources>

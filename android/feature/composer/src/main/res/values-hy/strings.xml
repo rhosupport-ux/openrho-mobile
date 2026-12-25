@@ -253,6 +253,30 @@
     <string name="composer_guard_scope_connector">Այս միացուցչով</string>
     <string name="composer_guard_scope_everywhere">Ամենուր՝ այս սերվերում</string>
     <string name="composer_guard_level_choice_description">Ինչ կարող է անել այնտեղ</string>
+    <string name="composer_guard_level_look_stopped">Սա ավելին է, քան միայն դիտում՝ այն կանգնեցված է, և %1$s լսում է, որ կարող է միայն դիտել։</string>
+    <string name="composer_guard_level_look">Այն կարդում և ցուցակ է տալիս։ OpenRho-ը կանգնեցնում է ամեն հրաման, որը չի ճանաչում որպես կարդալ։</string>
+    <string name="composer_guard_level_live">Այս սերվերը նշված է Live՝ մարդիկ այն հիմա օգտագործում են։ Ուստի հարցվում է ամեն անգամ, երբեք՝ «Միշտ»։</string>
+    <string name="composer_guard_level_change">Այն կարող է այդտեղ փոխել, վերագործարկել և ջնջել։</string>
+    <string name="composer_guard_waits_since">Սպասում է %1$s-ից</string>
+    <string name="composer_guard_allowed_from_now">Հիմկանից թույլատրվում է՝ %1$s։ Հետևելու դեպքում վերցրեք այն Կարգավորումներում՝ «Ի՞նչ կարող է անել» բաժնում։</string>
+    <string name="composer_guard_scope_selected">Ընտրված է</string>
+    <string name="composer_guard_yes_once">Այո, մեկ անգամ</string>
+    <string name="composer_guard_yes_chat">Այո, այս նիստում</string>
+    <string name="composer_guard_always">Միշտ…</string>
+    <string name="composer_guard_asked_each_time">Հարցվում է ամեն անգամ</string>
+    <string name="composer_guard_always_allow">Թույլատրել միշտ</string>
+    <string name="composer_guard_yes_add">Այո, ավելացնել</string>
+    <string name="composer_guard_no_description">Ոչ։ Ուղարկում է հաղորդագրության դաշտում գրվածը որպես փոխարինող հրահանգ</string>
+    <string name="composer_guard_undo_publish">Այո, վրան ևս մեկ փոփոխությամբ</string>
+    <string name="composer_guard_undo_yes">Այո</string>
+    <string name="composer_guard_undo_delete">Ոչ։ Այն չի տեղափոխվում զամբյուղ</string>
+    <string name="composer_guard_undo_sent">Ոչ։ Ուղարկվածն արդեն ուղարկված է</string>
+    <string name="composer_guard_undo_no">Ոչ</string>
+    <string name="composer_guard_back">Հետ</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d ֆայլ</item>
+        <item quantity="other">%1$s. %2$d ֆայլ</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">OpenRho-ի համար տեղանքի հասանելիությունն անջատված է։ Միացրեք կարգավորումներում։</string>
     <string name="composer_location_unavailable">Չհաջողվեց որոշել ձեր տեղանքը։</string>

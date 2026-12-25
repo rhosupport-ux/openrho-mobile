@@ -163,6 +163,44 @@
         <item quantity="many">%1$d pensées</item>
         <item quantity="other">%1$d pensées</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s, et plus</string>
+    <string name="transcript_tools_searched_web">Cherché sur le web</string>
+    <string name="transcript_tools_searched_files">Cherché dans les fichiers</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Lu %1$s</string>
+    <string name="transcript_tools_changed_one">Modifié %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Lu %1$d page</item>
+        <item quantity="many">Lu %1$d pages</item>
+        <item quantity="other">Lu %1$d pages</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Lu %1$d fichier</item>
+        <item quantity="many">Lu %1$d fichiers</item>
+        <item quantity="other">Lu %1$d fichiers</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Modifié %1$d fichier</item>
+        <item quantity="many">Modifié %1$d fichiers</item>
+        <item quantity="other">Modifié %1$d fichiers</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Exécuté %1$d commande</item>
+        <item quantity="many">Exécuté %1$d commandes</item>
+        <item quantity="other">Exécuté %1$d commandes</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Exécuté %1$d script</item>
+        <item quantity="many">Exécuté %1$d scripts</item>
+        <item quantity="other">Exécuté %1$d scripts</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Interrogé %1$d agent</item>
+        <item quantity="many">Interrogé %1$d agents</item>
+        <item quantity="other">Interrogé %1$d agents</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Question</string>

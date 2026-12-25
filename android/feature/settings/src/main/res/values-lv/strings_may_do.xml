@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Ko tā drīkst darīt</string>
+    <string name="settings_may_do_every_chat">Visās sesijās</string>
+    <string name="settings_may_do_every_chat_footer">Mainiet to vienai sesijai tās sesijas izvēlē. Visām sesijām mainiet to savā serverī.</string>
+    <string name="settings_may_do_mode_ask">Jautā pirms</string>
+    <string name="settings_may_do_mode_big">Jautāt pirms lielām darbībām</string>
+    <string name="settings_may_do_mode_go">Tālāk</string>
+    <string name="settings_may_do_allowed_header">Vienmēr atļauts</string>
+    <string name="settings_may_do_empty">Vēl nav neviena. Tā jautā ikreiz.</string>
+    <string name="settings_may_do_take_back">Atcelt</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Atcelt %1$s</string>
+    <string name="settings_may_do_take_back_footer">Atceliet vienu, un tā jautā atkārtoti.</string>
+    <string name="settings_may_do_place_chat">Vienā sesijā</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">Mapē %1$s</string>
+    <string name="settings_may_do_place_one_folder">Vienā mapē</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Serverī %1$s</string>
+    <string name="settings_may_do_place_one_server">Vienā serverī</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Ar %1$s</string>
+    <string name="settings_may_do_place_one_connector">Ar vienu savienotāju</string>
+    <string name="settings_may_do_place_everywhere">Visur šajā serverī</string>
+    <string name="settings_may_do_place_computer">Šajā serverī</string>
+    <string name="settings_may_do_load_failed_title">Neizdevās ielādēt atļaujas</string>
+    <string name="settings_may_do_update_title">Atjauniniet OpenRho savā serverī</string>
+    <string name="settings_may_do_update_description">Tā versija vēl šo sarakstu nav.</string>
+</resources>

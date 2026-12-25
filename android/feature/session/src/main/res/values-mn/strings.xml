@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Ажиллаж байна</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Болсон</string>
+    <string name="session_state_pull_request_open">Нэгтгэх хүсэлт нээлттэй</string>
+    <string name="session_state_merged">Нэгтгэсэн</string>
+    <string name="session_state_needs_you">Таны оролцоо хэрэгтэй</string>
+    <string name="session_state_needs_you_sign_in">Таны оролцоо хэрэгтэй: нэвтрэх</string>
+    <string name="session_state_working">Ажиллаж байна</string>
+    <string name="session_state_waiting">Хүлээж байна</string>
+    <string name="session_state_waiting_timer">Тимийг хүлээж байна</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Тимийг %1$s хүртэл хүлээж байна</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Хязгаарыг хүлээж байна</string>
+    <string name="session_state_waiting_limit_until">Хязгаарыг %1$s хүртэл хүлээж байна</string>
+    <string name="session_state_waiting_agent">Агентыг хүлээж байна</string>
+    <string name="session_state_waiting_agent_until">Агентыг %1$s хүртэл хүлээж байна</string>
+    <string name="session_state_stopped">Зогссон</string>
+    <string name="session_state_stopped_error">Зогссон: алдаа гарсан</string>
+    <string name="session_state_stopped_credit">Зогссон: кредит байхгүй</string>
+    <string name="session_state_stopped_limit">Зогссон: багцын хязгаар</string>
+    <string name="session_state_stopped_by_you">Зогссон: та зогсоосон</string>
+    <string name="session_state_unknown">Мэдэгдэхгүй</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Онлайн</string>
+    <string name="session_pushed_closed">Хаалттай</string>
+    <string name="session_pushed_draft">Ноорог</string>
+    <string name="session_pushed_conflict">Мөргөлдөөн</string>
+    <string name="session_pushed_checks_failed">Шалгалт амжилтгүй</string>
+    <string name="session_pushed_needs_work">Засвар хэрэгтэй</string>
+    <string name="session_pushed_checks_running">Шалгалт ажиллаж байна</string>
+    <string name="session_pushed_reviewed">Хянасан</string>
+    <string name="session_pushed_pushed">Илгээсэн</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">%1$s руу шууд илгээсэн</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d файл, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d файл, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">Өөр %1$d</item>
+        <item quantity="other">Өөр %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Сайтыг нээх</string>
+    <string name="session_pushed_view_pull_request">Нэгтгэх хүсэлтийг харах</string>
+    <string name="session_pushed_open_pull_request">Нэгтгэх хүсэлтийг нээх</string>
+    <string name="session_pushed_sign_in">Шалгалтыг энд харахын тулд сервер дээр GitHub-д нэвтэрнэ үү.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Ажиллаж буй дэд агентууд, скриптүүд болон Shell-үүдийг харуулах</string>
     <string name="session_background_work_collapsed_description">Хураасан</string>
     <string name="session_background_work_expanded_description">Дэлгэсэн</string>
     <string name="session_background_work_open_subagent_label">Дэд агентийн сессийг нээх</string>
     <string name="session_background_work_show_shell_label">Shell-ийн гаралтыг харуулах</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Санал болгож байна</string>
+    <string name="session_for_you_placeholder">Өөрийн үгээр хэлээрэй</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Зорилгыг харуулах</string>
     <string name="session_goal_following">Зорилгыг дагаж байна</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">Дараалалд оруулах</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Сессийг хаана эхлүүлэхээ сонгох</string>
+    <string name="session_draft_computer_choose">Сервер сонгох</string>
     <string name="session_project_choose_folder">Фолдер сонгох…</string>
     <string name="session_project_all_projects">Бүх төсөл</string>
     <string name="session_project_selected_description">Сонгосон</string>
@@ -62,9 +113,19 @@
     <string name="session_folder_empty_title">Фолдер алга</string>
     <string name="session_folder_search_empty_title">“%1$s”-д илэрц байхгүй</string>
     <string name="session_folder_search_empty_message">Зөв бичсэн эсэхээ шалгах эсвэл өөрөөр хайна уу.</string>
+    <string name="session_files_title">Файлууд</string>
+    <string name="session_files_search">Файл хайх</string>
+    <string name="session_files_menu">Бусад</string>
+    <string name="session_files_show_hidden">Нуусан файлуудыг харуулах</string>
+    <string name="session_files_empty">Энэ фолдерт юу ч байхгүй.</string>
+    <string name="session_files_no_match">Тэр нэртэй файл олдсонгүй.</string>
+    <string name="session_files_open_failed">Фолдерыг нээж чадсангүй</string>
+    <string name="session_files_search_failed">Энэ фолдерт хайж чадсангүй</string>
+    <string name="session_files_add_to_message">Мессежид нэмэх</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Сервер засах…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Юуныг эхлээд хийх вэ?</string>
     <string name="session_starter_prompt_pick_label">Мессежид оруулах</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Нэрийг өөрчилж чадсангүй</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">Салаалах</string>
     <string name="session_toggle_on_description">Асаалттай</string>
     <string name="session_toggle_off_description">Унтраалттай</string>
+    <string name="session_menu_thinking">Бодож байна</string>
+    <string name="session_menu_thinking_open">Үргэлж нээлттэй</string>
+    <string name="session_menu_thinking_folded">Эвхсэн</string>
+    <string name="session_menu_thinking_hidden">Нуусан</string>
+    <string name="session_guard_menu_title">Хэр чөлөөтэй ажиллах вэ?</string>
+    <string name="session_guard_mode_ask">Эхлээд асуух</string>
+    <string name="session_guard_mode_big">Том зүйлд л асуух</string>
+    <string name="session_guard_mode_go">Шууд хийх</string>
+    <string name="session_guard_go_sign_description">Шууд хийх горим идэвхтэй. Юунаас ч асуухгүй. Том зүйлийг дахин асуулгахын тулд товшино уу.</string>
+    <string name="session_guard_switch_on_computer">Сервер дээр нь идэвхжүүлнэ үү</string>
+    <string name="session_read_answers_aloud">Хариултыг чанга унших</string>
     <string name="session_export">Экспорт</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +160,18 @@
     <string name="session_sheet_unknown_description">үл мэдэгдэх</string>
     <string name="session_sheet_context_tokens">%1$s токен</string>
     <string name="session_sheet_cost">Зардал</string>
+    <string name="session_timers">Тимерүүд</string>
+    <string name="session_timers_every">%1$s тутам</string>
+    <string name="session_timers_next">Дараах: %1$s</string>
+    <string name="session_timers_waits">%1$s хүлээж байна</string>
+    <string name="session_timers_paused">Түр зогсоосон</string>
+    <string name="session_timers_last_failed">Сүүлийн ажиллуулалт амжилтгүй болсон</string>
+    <string name="session_timers_options">%1$s-ын сонголтууд</string>
+    <string name="session_timers_pause">Түр зогсоох</string>
+    <string name="session_timers_resume">Үргэлжлүүлэх</string>
+    <string name="session_timers_delete">Тимерийг устгах</string>
+    <string name="session_timers_delete_title">Энэ тимерийг устгах уу?</string>
+    <string name="session_timers_failed">Тимерийг өөрчилж чадсангүй</string>
     <string name="session_sheet_media">Медиа</string>
     <string name="session_sheet_media_value">Файлууд ба холбоосууд</string>
     <string name="session_delete_session">Сеанс устгах</string>
@@ -150,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Дэлгэсэн</string>
     <string name="session_menu_export_collapsed_description">Хураасан</string>
     <string name="session_info">Сессийн мэдээлэл</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s дээр үргэлжлүүлэх</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Сессийг ачаалж чадсангүй</string>
     <string name="session_location_share_failed_title">Байршлыг хуваалцаж чадсангүй</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Мессеж илгээх</string>
     <string name="session_stop_description">Зогс</string>
+    <string name="session_talk_title">Rho-той ярих</string>
+    <string name="session_talk_how">Хүсэж буй зүйлээ хэлээд түр зогсоо: Rho чангаар хариулна. Дууг нь давуулан хэлэх, эсвэл бөмбөгийг товшиж зогсоо.</string>
+    <string name="session_talk_stays_here">Үнэгүй, түлхүүр хэрэггүй. Таны дуу хоолой энэ төхөөрөмж дээр үлдэнэ; зөвхөн үгс нь энэ сесс рүү очно.</string>
+    <string name="session_talk_leaves">Түлхүүр хэрэггүй. Энэ төхөөрөмж таны хэлний ярианыг үг болгон хөрвүүлэхийг өөрөө хараахан чадахгүй, тиймээс үүнийг түүний яриа үйлчилгээ үүсгэгчийн серверүүд дээр хийнэ. Үгс нь энэ сесс рүү очно.</string>
+    <string name="session_talk_needs_key">Сонгосон дуу хоолойд түлхүүр хараахан байхгүй. Тэгтэл та үнэгүй ярьж болно.</string>
+    <string name="session_talk_needs_update">Сонгосон дуу хоолойд таны сервер дээрх илүү шинэ OpenRho хэрэгтэй. Тэгтэл та үнэгүй ярьж болно.</string>
+    <string name="session_talk_start">Яриа эхлүүлэх</string>
     <string name="session_start_voice_call_description">Дуут дуудлага эхлүүлэх</string>
     <string name="session_model_level_default">Өгөгдмөл</string>
 
@@ -287,6 +380,20 @@
     <string name="session_move_failed_reason">Сессийг шилжүүлж чадсангүй</string>
     <string name="session_delivery_waiting_to_send">Илгээхээр хүлээж байна</string>
     <string name="session_create_failed">Сесс үүсгэж чадсангүй.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Энд юваа эхлүүлэхийн тулд энэ сервер дээр OpenRho-г шинэчил.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s-г асааж чадсангүй. Мессеж хүлээж байна.</string>
+    <string name="session_chat_connectors_title">Холбогчууд</string>
+    <string name="session_chat_connectors_loading">Ачааж байна…</string>
+    <string name="session_chat_connectors_empty">Энэ сервер ямар ч холбогч санал болгохгүй.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Бага зэрэг унана: %1$s токен</string>
+    <string name="session_chat_connectors_not_ready">Холбогдоогүй</string>
+    <string name="session_chat_connectors_connect_hint">Үүнийг сервер дээрээ холбо.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Асаалттай нь бүх хариултад бага зэрэг нэмнэ: ойролцоогоор %1$s токен.</string>
+    <string name="session_chat_connectors_free">Бүгд унтраалттай. Энэ сессэд хэрэгтэй зүйлээ асаа. Тус бүр нь бүх хариултад бага зэрэг нэмнэ.</string>
     <string name="session_switch_agent_failed">Агентийг сольж чадсангүй: %1$s</string>
     <string name="session_switch_model_failed">Загварыг сольж чадсангүй: %1$s</string>
     <string name="session_pending_send_now_failed_details">Хүлээгдэж буй мессежийг одоо илгээж чадсангүй: %1$s</string>
@@ -331,6 +438,11 @@
     <string name="session_context_accessibility_value">%2$s токены %1$d%%-ийг ашигласан</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Миний Downloads хавтсыг үзээд юу устгаж болохыг хэл. Одоогоор юу ч өөрчлөхгүй.</string>
+    <string name="session_no_models_title">Сервер дээр нэг зүйл үлдсэн</string>
+    <string name="session_no_models_note">Тэндхэн OpenRho юугаар бодохыг нь асууна. Нэгийг нь сонгоод, эндээс түүнтэй ярих боломжтой.</string>
+    <string name="session_no_models_done">Болсон, эхлүүлье</string>
+    <string name="session_starter_set_up">OpenRho дээр %1$s-г тохируулахад надад тусла.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Гаралтыг шинэчилж чадсангүй</string>

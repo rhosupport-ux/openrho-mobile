@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho сервертэй холбогдож чадсангүй</string>
     <string name="server_error_folder_gone">Хавтас байхгүй болсон</string>
     <string name="server_error_uploads_unsupported">Энэ сервер файл хавсаргахыг дэмждэггүй. Сервер дээрээ OpenRho-ийг шинэчлэнэ үү.</string>
+    <string name="server_error_chat_connectors_unsupported">Энэ серверт сессийн холбогч алга. Дээр нь OpenRho-г шинэчилнэ үү.</string>
     <string name="server_error_archiving_unsupported">Энэ сервер архивлахыг дэмждэггүй. Сервер дээрээ OpenRho-ийг шинэчлэнэ үү.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">Дээд</string>
     <string name="server_delivery_steering">Чиглүүлж байна</string>
     <string name="server_delivery_queued">Дараалалд орсон</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Интернэтгүйгээр хариулна</string>
 </resources>

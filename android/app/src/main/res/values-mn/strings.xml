@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$s рүү холбогдож чадсангүй</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s руу холбогдож чадсангүй</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">Сервер</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Нэр</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Энэ Google бүртгэлийн багц өөр RHOBEAR бүртгэлийнх. Ашиглахын тулд тэр бүртгэлээр нэвтэрнэ үү.</string>
     <string name="app_plans_paid_not_open">Та төлсөн боловч бид багцыг тань хараахан нээж чадсангүй. Та хоёр удаа төлөхгүй.</string>
     <string name="app_plans_failed">Багцыг авч чадсангүй. Дахин оролдоно уу.</string>
+    <string name="app_plans_you_renews">%1$s-нд сунгагдана</string>
+    <string name="app_plans_you_ends">%1$s-нд дуусна</string>
+    <string name="app_plans_you_google">Энэ багцыг Google удирддаг тул цуцлахыг Google-ийн өөрийн хуудаснаас хийнэ үү.</string>
+    <string name="app_plans_you_ended">Таны багц %1$s-нд дуусна. Тэгтэл бүх зүйлийг үргэлжлүүлэн ашиглана.</string>
+    <string name="app_plans_cancel_title">%1$s цуцлах уу?</string>
+    <string name="app_plans_cancel_did_since">%1$s хойш түүгээр юу хийсэн бэ</string>
+    <string name="app_plans_cancel_did">Түүгээр юу хийсэн бэ</string>
+    <string name="app_plans_cancel_until">Таны багц %1$s хүртэл үйлчилнэ. Тэгтэл бүх зүйлийг үргэлжлүүлэн ашиглана. Дараа нь энэ багцаас авсан кредитүүд дуусна.</string>
+    <string name="app_plans_cancel_credit">Өөрөө төлж авсан кредит таны хэвээр үлдэнэ.</string>
+    <string name="app_plans_cancel_why">Яагаад? Хүсвэл л хэлнэ үү.</string>
+    <string name="app_plans_cancel_why_costs">Хэт үнэтэй</string>
+    <string name="app_plans_cancel_why_unused">Хангалттай ашигладаггүй</string>
+    <string name="app_plans_cancel_why_missing">Ямар нэг зүйл дуту байна</string>
+    <string name="app_plans_cancel_why_broken">Ямар нэг зүйл ажиллаагүй</string>
+    <string name="app_plans_cancel_why_once">Зөвхөн нэг удаа хэрэгтэй болсон</string>
+    <string name="app_plans_cancel_keep">Багцаа үлдээх</string>
+    <string name="app_plans_cancel_at_google">Google дээр цуцлах</string>
     <string name="app_plans_delete_first">Google Play таны багцыг сунгасаар байна. Эхлээд тэнд цуцлаад, дараа нь бүртгэлээ устгана уу.</string>
     <string name="app_pairing_invalid_code">Энэ OpenRho-ийн хослуулах код биш байна. Сервер дээрх OpenRho десктоп аппын Тохиргоо → Хослуулах хэсгийг нээгээд QR кодыг сканнердах эсвэл холбоосыг нь хуулна уу.</string>
     <string name="app_pairing_unusable_address">Энэ хослуулах кодын “%1$s” хаягийг ашиглаж чадсангүй: %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRho десктопын Тохиргоо → Хослуулах хэсгээс хослуулах холбоосыг буулгах, эсвэл OpenRho серверээ ажиллуулахад ашигладаг хаяг, нууц үгийг ашиглана уу.</string>
     <string name="app_server_form_hint_edit_paired">Энэ серверт холбогдоход өөрчлөлтүүд хадгалагдана. Энэ серверийг хослуулсан тул нууц үг нь сессийн токен юм. Үүнийг солихын оронд шинэ хослуулах код сканнердана уу.</string>
     <string name="app_server_form_hint_edit">Энэ серверт холбогдоход өөрчлөлтүүд хадгалагдана.</string>
+    <string name="app_account_unreachable">Одоогоор нэвтрэхэд хүрэхгүй байна. Интернэтээ шалгах эсвэл таны серверийг холбох.</string>
 </resources>

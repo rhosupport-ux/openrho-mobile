@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Engin</string>
     <string name="core_session_list_grouping_date_title">Dagsetning</string>
     <string name="core_session_list_grouping_project_title">Verkefni</string>
+    <string name="core_session_list_grouping_server_title">Netþjónn</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Val á fulltrúa</string>
     <string name="core_experiment_auto_accept_permissions_title">Samþykkja sjálfkrafa heimildir</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Kerfi</string>
+    <string name="core_theme_graphite_title">Grafít</string>
+    <string name="core_theme_pink_title">Bleikt</string>
+    <string name="core_theme_clear_title">Skýrir litir</string>
     <string name="core_appearance_color_scheme_system_title">Kerfi</string>
     <string name="core_appearance_color_scheme_light_title">Ljóst</string>
     <string name="core_appearance_color_scheme_dark_title">Dökkt</string>

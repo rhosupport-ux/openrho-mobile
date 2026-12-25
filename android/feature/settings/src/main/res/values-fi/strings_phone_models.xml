@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Mallit tässä %1$s:ssä</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Käytä mallia tässä %1$s:ssä</string>
+    <string name="settings_phone_models_chat">Aloita istunto</string>
+    <string name="settings_phone_models_intro">Ne vastaavat ilman tietokonetta. Ilmaisia, toimivat ilman internetiä, eikä mitään kirjoittamaasi lähde tästä %1$s:stä.</string>
+    <string name="settings_phone_models_cannot_run">Mallit eivät toimi tässä %1$s:ssä. Ne tarvitsevat uudemman suorittimen.</string>
+    <string name="settings_phone_models_reading">Tarkistetaan, mitä tässä %1$s:ssä on</string>
+    <string name="settings_phone_models_no_internet">Ei internet-yhteyttä juuri nyt.</string>
+    <string name="settings_phone_models_no_internet_more">Täällä olevat mallit vastaavat silti. Lataukset ja haku odottavat Wi-Fi:tä tai mobiilidataa.</string>
+    <string name="settings_phone_models_note_ready">%1$s on valmis.</string>
+    <string name="settings_phone_models_note_freed">%1$s poistettu. %2$s on jälleen vapaana.</string>
+    <string name="settings_phone_models_note_deleted">%1$s poistettu.</string>
+    <string name="settings_phone_models_on_phone">Tässä %1$s:ssä</string>
+    <string name="settings_phone_models_empty">Tässä %1$s:ssä ei ole vielä mitään.</string>
+    <string name="settings_phone_models_empty_offered">Tässä %1$s:ssä ei ole vielä mitään. Täällä hyvin toimivat mallit sopivat siihen.</string>
+    <string name="settings_phone_models_space_none">Tilaa ei ole vielä käytetty.</string>
+    <string name="settings_phone_models_space_used">%1$s käytetty.</string>
+    <string name="settings_phone_models_space">%1$s käytetty, %2$s vapaana.</string>
+    <string name="settings_phone_models_runs_well_here">Toimii hyvin täällä</string>
+    <string name="settings_phone_models_runs_slowly">Toimii, mutta hitaasti</string>
+    <string name="settings_phone_models_runs_slowly_more">Nämä vastaavat täällä, mutta jokainen kestää kauemmin.</string>
+    <string name="settings_phone_models_too_big">Liian suuri tälle %1$s:lle</string>
+    <string name="settings_phone_models_too_big_more">Nämä tarvitsevat enemmän muistia kuin on käytettävissä. Ne ovat täällä, jotta tiedät, mitä on tarjolla.</string>
+    <string name="settings_phone_models_fits">Sopii tälle %1$s:lle</string>
+    <string name="settings_phone_models_runs_well">Toimii hyvin</string>
+
+    <string name="settings_phone_models_in_use">Käytössä</string>
+    <string name="settings_phone_models_ready">Valmis</string>
+    <string name="settings_phone_models_paused">Keskeytetty</string>
+    <string name="settings_phone_models_checking">Tarkistetaan</string>
+    <string name="settings_phone_models_checking_file">Tarkistetaan tiedostoa</string>
+    <string name="settings_phone_models_waits_for">Odottaa %1$s:ää</string>
+    <string name="settings_phone_models_paused_at">Keskeytetty kohdassa %1$s</string>
+    <string name="settings_phone_models_downloading">Ladataan %1$s:ää</string>
+    <string name="settings_phone_models_download">Lataa</string>
+    <string name="settings_phone_models_pause">Keskeytä</string>
+    <string name="settings_phone_models_resume">Jatka</string>
+    <string name="settings_phone_models_use">Käytä</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s / %2$s</string>
+
+    <string name="settings_phone_models_no_space">Tämä tarvitsee %1$s, ja tässä %3$s:llä on %2$s vapaana. Vapauta tilaa ja yritä uudelleen.</string>
+    <string name="settings_phone_models_needs_wifi">Lataukset odottavat Wi-Fi:tä. Kytke Wi-Fi päälle tai salli mobiilidata.</string>
+    <string name="settings_phone_models_offline">Ei internet-yhteyttä juuri nyt. Tarkista Wi-Fi tai mobiilidata ja yritä uudelleen.</string>
+    <string name="settings_phone_models_gated">Hugging Face edellyttää tiliä, joka on hyväksynyt valmistajan ehdot, ennen tiedoston luovutusta. Avaa mallin sivu ja hyväksy ehdot, ja yritä sitten uudelleen.</string>
+    <string name="settings_phone_models_gone">Valmistaja on poistanut tiedoston. Mitään ei tallennettu. Poista se listalta.</string>
+    <string name="settings_phone_models_wrong_file">Tiedosto ei täsmännyt sormenjälkensä kanssa, joten se hylättiin. Mitään ei säilytetty. Yritä uudelleen.</string>
+    <string name="settings_phone_models_use_mobile">Käytä mobiilidataa</string>
+    <string name="settings_phone_models_open_page">Avaa sivu</string>
+    <string name="settings_phone_models_remove">Poista</string>
+
+    <string name="settings_phone_models_mobile_title">Käytä mobiilidataa?</string>
+    <string name="settings_phone_models_mobile_message">%1$s on %2$s. Sen lataaminen nyt käyttää mobiilidataasi.</string>
+    <string name="settings_phone_models_wait_wifi">Odota Wi-Fi:tä</string>
+    <string name="settings_phone_models_delete_title">Poistetaanko tämä malli?</string>
+    <string name="settings_phone_models_delete_message">%1$s palaa takaisin. Voit ladata sen uudelleen myöhemmin.</string>
+    <string name="settings_phone_models_delete_message_empty">Tämä malli poistuu listalta. Sen voi ladata uudelleen myöhemmin.</string>
+    <string name="settings_phone_models_keep">Säilytä se</string>
+
+    <string name="settings_phone_models_search">Etsi Hugging Facesta</string>
+    <string name="settings_phone_models_search_more">Jokainen tiedosto kertoo, miten se toimisi täällä ennen lataamista.</string>
+    <string name="settings_phone_models_search_field">Mallin nimi tai valmistaja</string>
+    <string name="settings_phone_models_search_hint">Kirjoita vähintään kaksi kirjainta.</string>
+    <string name="settings_phone_models_searching">Etsitään</string>
+    <string name="settings_phone_models_search_none">Ei malleja, jotka täsmäävät \"%1$s\".</string>
+    <string name="settings_phone_models_search_none_more">Kokeile valmistajan nimeä tai vähemmän sanoja.</string>
+    <string name="settings_phone_models_search_offline">Haku vaatii internetyhteyden. Tarkista Wi-Fi tai mobiilidata ja yritä uudelleen.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face ei hyväksynyt tässä %1$s:ssä tallennettua avainta. Liitä uusi alle.</string>
+    <string name="settings_phone_models_search_failed">Hugging Facea ei voitu hakea. Yritä uudelleen.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face edellyttää tilin, joka on hyväksynyt valmistajan ehdot. Avaa mallin sivu.</string>
+    <string name="settings_phone_models_needs_account">Vaatii tilin</string>
+
+    <string name="settings_phone_models_files">Tiedostot</string>
+    <string name="settings_phone_models_files_more">Jokainen tiedosto kertoo, miten se toimisi tässä %1$s:ssä. Lataa haluamasi.</string>
+    <string name="settings_phone_models_files_checking">Tarkistetaan tiedostoja</string>
+    <string name="settings_phone_models_files_none">Tässä mallissa ei ole tätä %1$s:ää varten luettavaa tiedostoa.</string>
+    <string name="settings_phone_models_files_failed">Mallin tiedostoja ei voitu näyttää. Yritä uudelleen.</string>
+    <string name="settings_phone_models_add_failed">Mallia ei voitu lisätä. Yritä uudelleen.</string>
+    <string name="settings_phone_models_no_check_value">Verkkosivusto ei antanut tälle tiedostolle tarkistusarvoa, joten sitä ei voida tarkistaa.</string>
+    <string name="settings_phone_models_no_version">Verkkosivusto ei nimeä kiinteää versiota. Yritä uudelleen.</string>
+
+    <string name="settings_phone_models_own_key">Käytä omaa avainta</string>
+    <string name="settings_phone_models_key_title">Hugging Face -avaimesi</string>
+    <string name="settings_phone_models_key_asked">Tämä malli pyytää avainta</string>
+    <string name="settings_phone_models_key_field">Hugging Face -avain</string>
+    <string name="settings_phone_models_key_saved">Avain on tallennettu. Liitä toinen vaihtaaksesi sitä.</string>
+    <string name="settings_phone_models_key_more">Säilytetään vain tässä %1$s:ssä, ja käytetään vain malleissa, jotka pyytävät avainta.</string>
+    <string name="settings_phone_models_key_check">Tarkista avain</string>
+    <string name="settings_phone_models_key_gated">Hugging Face edellyttää tilin, joka on hyväksynyt valmistajan ehdot, ennen kuin tiedosto luovutetaan.</string>
+    <string name="settings_phone_models_key_works">Hugging Face hyväksyy tämän avaimen.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face ei hyväksynyt avainta. Tarkista se sivulta ja liitä se uudelleen.</string>
+    <string name="settings_phone_models_key_none">Avainta ei ole vielä tallennettu. Liitä ensin avaimesi.</string>
+    <string name="settings_phone_models_key_offline">Internetyhteyttä ei ole, joten avainta ei voida tarkistaa juuri nyt. Yritä uudelleen, kun yhteys on käytettävissä.</string>
+    <string name="settings_phone_models_key_failed">Avainta ei voitu tarkistaa. Yritä uudelleen.</string>
+    <string name="settings_phone_models_key_status">Hugging Face vastasi %1$d. Yritä myöhemmin uudelleen.</string>
+
+    <string name="settings_phone_models_line_code">Kirjoittaa ja tarkistaa koodia.</string>
+    <string name="settings_phone_models_line_questions_code">Vastaa kysymyksiin ja auttaa koodissa.</string>
+    <string name="settings_phone_models_line_short_writing">Vastaa lyhyisiin kysymyksiin ja viimeistelee tekstiäsi.</string>
+    <string name="settings_phone_models_line_questions_notes">Vastaa kysymyksiin ja tiivistää pitkiä muistiinpanoja.</string>
+    <string name="settings_phone_models_line_questions_writing">Vastaa kysymyksiin ja viimeistelee tekstiäsi.</string>
+    <string name="settings_phone_models_line_short">Vastaa lyhyisiin kysymyksiin.</string>
+    <string name="settings_phone_models_voices">Äänet</string>
+    <string name="settings_phone_models_line_voice">Lukee vastaukset ääneen englanniksi. Äänenä Alba MacKenna, tehnyt Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Vastaa lyhyisiin kysymyksiin nopeasti.</string>
+    <string name="settings_phone_models_line_found">Vastaa kysymyksiin.</string>
+</resources>

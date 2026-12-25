@@ -16,6 +16,7 @@
     <string name="common_open_settings">සැකසුම් විවෘත කරන්න</string>
     <string name="common_remove">ඉවත් කරන්න</string>
     <string name="common_rename">නැවත නම් කරන්න</string>
+    <string name="common_loading">පැටවීම</string>
     <string name="common_retry">නැවත උත්සාහ කරන්න</string>
     <string name="common_save">සුරකින්න</string>
     <string name="common_search">සොයන්න</string>

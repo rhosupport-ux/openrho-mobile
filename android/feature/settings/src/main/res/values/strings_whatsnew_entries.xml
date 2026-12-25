@@ -196,4 +196,22 @@
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Code works as it did, with every tool.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_3">A computer that doesn’t have the Chat tab yet keeps the list exactly as it was.</string>
     <string name="settings_whatsnew_entry_chat_and_code_example">Tap Chat above the list, then New Chat</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">For You</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Catch Up is now For You: a chat shows you the one thing worth seeing, and asks you the one question it needs.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Tap a choice, or write in your own words. Your answer goes to that chat as a normal message.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Later keeps the card for the next time you look. Done puts it away, and Undo brings it back.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Open For You above your chats and answer the first card</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Models on This Phone</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Models can answer on the phone itself, free and without internet, and nothing you write leaves it.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Pick a model that fits, see how much room it takes, and pause or resume its download.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Go on with the chat at your computer: the chat’s menu has Continue on, with the computer’s name.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Open Settings, then Models on this phone</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">At Work Now</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">My Servers has a page for every computer you saved: how it is doing, and the chats working on it right now.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Tap a chat to open it, even on another computer: the phone switches there first.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Open You, My Servers, then At Work Now</string>
 </resources>

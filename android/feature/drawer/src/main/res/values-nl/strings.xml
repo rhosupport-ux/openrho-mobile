@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Markeren als\ngelezen</string>
     <string name="drawer_catch_up_swipe_keep_unread">Ongelezen\nhouden</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Voor jou</string>
+    <string name="drawer_for_you_leave_description">Voor jou verlaten</string>
+    <string name="drawer_for_you_later">Later</string>
+    <string name="drawer_for_you_done">Klaar</string>
+    <string name="drawer_for_you_sent">Verzonden</string>
+    <string name="drawer_for_you_open_action">Bekijk wat je agenten je tonen en vragen</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Sessielijst sluiten</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">“%1$s” verwijderen?</string>
     <string name="drawer_delete_session_message">Dit verwijdert de sessie van de server voor alle clients.</string>
     <string name="drawer_new_session">Nieuwe sessie</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sessie</string>
+    <string name="drawer_side_code">Code</string>
+    <string name="drawer_side_label">Sessie of Code</string>
     <string name="drawer_start_voice_call_description">Spraakoproep starten</string>
 
     <!-- Archived page -->
@@ -128,6 +140,8 @@
     <string name="drawer_row_pinned_state">Vastgezet</string>
     <string name="drawer_row_muted_state">Gedempt</string>
     <string name="drawer_row_hidden_state">Verborgen</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Gestart door %1$s</string>
     <string name="drawer_row_unread_state">Ongelezen</string>
     <string name="drawer_row_unsent_failed_state">Verzenden mislukt</string>
     <string name="drawer_row_unsent_sending_state">Verzenden</string>
@@ -176,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Behoud de scrollpositie terwijl tekst binnenkomt.</string>
     <string name="drawer_appearance_preview_change_tools">Maak de **voortgang van hulpmiddelen** overzichtelijk.</string>
     <string name="drawer_notifications_change_error">Meldingen wijzigen mislukt. Probeer het opnieuw.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Je server heeft een nieuwere OpenRho nodig.</string>
 </resources>

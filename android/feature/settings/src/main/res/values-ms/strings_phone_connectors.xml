@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Penyambung pada %1$s ini</string>
+    <string name="settings_phone_connectors_intro">%1$s ini berhubung secara terus dengan penyambung. Apa yang model hantar kepadanya akan meninggalkan %1$s ini; setiap kali, ia akan tanya anda dahulu.</string>
+    <string name="settings_phone_connectors_no_model">Belum ada model di sini yang boleh menggunakannya. Yang boleh akan menyebutnya pada halaman sebelum ini.</string>
+    <string name="settings_phone_connectors_ours">Sambung RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Alat kami sendiri. Anda log masuk sekali sahaja.</string>
+    <string name="settings_phone_connectors_ours_footer">Sebahagian alatnya menggunakan kredit RHOBEAR anda.</string>
+    <string name="settings_phone_connectors_another">Penyambung lain, ikut alamatnya</string>
+    <string name="settings_phone_connectors_key">Kunci</string>
+    <string name="settings_phone_connectors_key_show">Saya ada kunci untuknya</string>
+    <string name="settings_phone_connectors_connect">Sambung</string>
+    <string name="settings_phone_connectors_another_footer">Mana-mana pelayan MCP boleh digunakan. Jika ia perlu log masuk, halamannya akan dibuka. Kunci kekal pada %1$s ini.</string>
+    <string name="settings_phone_connectors_pick">Pilih alatnya</string>
+    <string name="settings_phone_connectors_on">%1$d daripada %2$d alat aktif</string>
+    <string name="settings_phone_connectors_check">Periksa semula</string>
+    <string name="settings_phone_connectors_remove">Alih keluar</string>
+    <string name="settings_phone_connectors_remove_title">Alih keluar penyambung ini?</string>
+    <string name="settings_phone_connectors_remove_more">Model pada %1$s ini tidak boleh lagi menggunakan %2$s, dan anda dilog keluar darinya di sini.</string>
+    <string name="settings_phone_connectors_keep">Kekalkan</string>
+    <string name="settings_phone_connectors_footer">Model pada telefon mengekalkan sehingga %1$d alat. Hidupkan yang anda perlukan.</string>
+</resources>

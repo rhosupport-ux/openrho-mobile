@@ -9,4 +9,89 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Send tekst, myndir og fílur, ella tala inn í staðin fyri at skriva.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Deil úr hvørjum forriti sum helst beinleiðis inn í eina setu.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Opna setulistan og halt fram, har tú steðgaði</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Rita inn við RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Ná ambætararnar á kontinum tínum allastaðni, uttan adressu ella loyniorð.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Rita inn við Apple, Google, GitHub ella leinkju í telduposti.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Ambætararnir eru í listanum, so hvørt sum OpenRho desktop er ritað inn við sama kontu.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Tá ið ein ambætari ikki svarar, segur fyrsta myndin nú, hvat tú kanst royna.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Innstillingar › Ambætarar › RHOBEAR kontur</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Melda svar</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Sig RHOBEAR frá, tá ið eitt svar er skaðligt ella skeivt, uttan at tú fer út úr forritinum.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Tú sást nágreiniliga, hvað verður sent: svarið og modellin, ið skrivaði tað.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Tað virkar uttan kontu.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Trýst á seinasta knøtt undir einum endaðum svari</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Tala frá boðkassanum</string>
+    <string name="settings_whatsnew_entry_talk_summary">Við raddlykli hevur tómi boðkassin eina bylgju: trýst á hana til at tala við agenturin í hesari setuni.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Skriva nakað, so hon broytist til Send.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofonin við hana skrivar framvegis tað, tú sigir.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Innstillingar › Rødd tekur tín egna OpenAI lykil, beinleiðis á telefonini. Ein Google lykil skal á ambætaran.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Innstillingar › Rødd velur eisini røddina, ið les svar fyri tær.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Hoyr byrjar straks, eisini í longum svørum og tá rinniljóðið er ljóðleyst.</string>
+    <string name="settings_whatsnew_entry_talk_example">Trýst á bylgjuna í einum tómum boðkassa</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Vit, hví tú ert uttan samband</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefonin tín sigur frá, tá ið OpenRho er stongt á tínum ambætara, tá ambætarin seinast var til, ella at tú ert uttan internet. Tað setur sambandið sjálvt, tá ambætarin er aftur.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Sí hvat tað ger</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Meðan agenturin arbeiður, sigur tann seinasta línan í setuni, hvat hendar nú.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">At hugsa og langar skipanir telja sekundirnar.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Hón sigur frá fíluni, ið hon lesur ella skrivar, síðuni, ið hon opnar, og skipanini, ið hon koyrir.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Tá ið einki kemur í eina støð, ella sambandið mist, sigur hon tað.</string>
+    <string name="settings_whatsnew_entry_working_line_example">At hugsa, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Samrøður við Google lykil</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Ein Google lykil á tínum ambætara er nokk at tala: bylgjan byrjar samrøðuna sjálv.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Meira um hvønn modell</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Modelllistin vísir, hvussu nógv hvør modell lesur á einu ferð, eitt merki um tey, ið síggja myndir, og hugsaðstigið, ið hon brúkir, til tú velur annað.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Les svar hátt</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Eitt røli í Innstillingar › Rødd, ella í menuinum í eini setu, so øll endað svar verður lesin fyri tær.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Sí hvat tað hugsar</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Trýst á línuna, ið sigur At hugsa, og les huganirnar, sum modellin kemur við.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Tá ið hon svarar, falast tey í eina línu, ið tú kann opna aftur, eisini í gomlum setum.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Innstillingar › Setur › At hugsa heldur tey altíð opnuð, faldað ella fjalt, á øllum tínum tólum.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Eftir trý minutt við at hugsa kanst tú siga Svara nú, Hugsa minni ella Halda fram.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Tá ið gerandin bak við modellin sent bert eitt samandrátt, ella einki, sigur hon tað.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Hugsan í 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Vel agentin tín</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Navnið hjá modellingnum er agenturin, ið svarar. Trýst á tað til at velja ein annan.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Innstillingar › Fyrimyndir goymir tear fyrimyndir, ið tú altíð ikki brúkar.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Innstillingar › Setur hevur létt ljóð, tá eitt svar er endað, ella tá ið hon spurjar. Sløkt er tað, inntil tú skrúvar tað á.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Leyp um og ferð upp</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Meðan eitt svar er lesið hátt, kann tú hoppa 15 sekundir aftur ella fram, og gera røddina ferðari.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Trýst á ferðina fyri 1.25, 1.5 ella 2 ferðir ferð. Soleiðis verður tað eisini til næsta svar.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Línan vísir, hvussu nógv er lesið.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Hoyr, trýst síðani á 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Inn aftur við einum trýsti</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Tá ið ein ambætari á RHOBEAR kontinum tínum biður um nýggja innritan, sigur boðið Rita inn og opnar kontuna, ikki skannaran, ið parar.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Spyrt áðrenn stórar gerðir</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Áðrenn ein agentur strikar, sendir, gerir alment, goyr ella fer inn á ein annan ambætara, sigur eitt kort, hvað, hvar og um tað kann afturvirkjast.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Eitt ja gildir einaferð, ella fyri allu hesu setuni.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Altíð vísir nágreiniliga, tað tú loyvur, og hvar.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Nei kann takast við einum boði: skrivað, hvað hon skal gera í staðin.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Innstillingar › Hvat má hon gera vísur øll varandi ja. Tak eitt teirra aftur við einum trýsti.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Krevur OpenRho 2.6 á tínum ambætara.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Bið agenturin strika eina mappu og sí kortið</string>
 </resources>
