@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">See telefon</string>
     <string name="voice_provider_place_tablet">See tahvelarvuti</string>
     <string name="voice_provider_brand_computer_account">Sinu serveri konto</string>
-    <string name="voice_provider_brand_openai_account">Sinu OpenAI konto</string>
     <string name="voice_provider_name">%1$s (%2$s)</string>
     <string name="voice_provider_subtitle">Asukoht: %1$s</string>
     <string name="voice_provider_key_row_title">%1$s klahv</string>

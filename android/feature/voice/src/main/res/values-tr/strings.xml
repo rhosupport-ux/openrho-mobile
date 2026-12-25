@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">Bu telefon</string>
     <string name="voice_provider_place_tablet">Bu tablet</string>
     <string name="voice_provider_brand_computer_account">Bilgisayarınızdaki hesap</string>
-    <string name="voice_provider_brand_openai_account">OpenAI hesabınız</string>
     <string name="voice_provider_name">%2$s üzerinde %1$s</string>
     <string name="voice_provider_subtitle">%1$s üzerinde</string>
     <string name="voice_provider_key_row_title">%1$s anahtarı</string>

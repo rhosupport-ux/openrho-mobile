@@ -100,7 +100,6 @@
     <string name="voice_provider_place_phone">此手机</string>
     <string name="voice_provider_place_tablet">此平板</string>
     <string name="voice_provider_brand_computer_account">你电脑上的账户</string>
-    <string name="voice_provider_brand_openai_account">你的 OpenAI 账户</string>
     <string name="voice_provider_name">%2$s 上的 %1$s</string>
     <string name="voice_provider_subtitle">在 %1$s 上</string>
     <string name="voice_provider_key_row_title">%1$s 密钥</string>

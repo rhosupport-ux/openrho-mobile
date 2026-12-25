@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">Այս հեռախոսը</string>
     <string name="voice_provider_place_tablet">Այս պլանշետը</string>
     <string name="voice_provider_brand_computer_account">Ձեր համակարգչի հաշիվը</string>
-    <string name="voice_provider_brand_openai_account">Ձեր OpenAI հաշիվը</string>
     <string name="voice_provider_name">%1$s՝ %2$s-ում</string>
     <string name="voice_provider_subtitle">%1$s-ում</string>
     <string name="voice_provider_key_row_title">%1$s-ի բանալի</string>

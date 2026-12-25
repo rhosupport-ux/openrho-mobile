@@ -106,7 +106,6 @@
     <string name="voice_provider_place_phone">Ten telefon</string>
     <string name="voice_provider_place_tablet">Ten tablet</string>
     <string name="voice_provider_brand_computer_account">Konto na twoim komputerze</string>
-    <string name="voice_provider_brand_openai_account">Twoje konto OpenAI</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
     <string name="voice_provider_key_row_title">Klucz %1$s</string>

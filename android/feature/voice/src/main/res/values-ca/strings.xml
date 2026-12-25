@@ -104,7 +104,6 @@
     <string name="voice_provider_place_phone">Aquest mòbil</string>
     <string name="voice_provider_place_tablet">Aquesta tauleta</string>
     <string name="voice_provider_brand_computer_account">El compte del teu ordinador</string>
-    <string name="voice_provider_brand_openai_account">El teu compte d\'OpenAI</string>
     <string name="voice_provider_name">%1$s a %2$s</string>
     <string name="voice_provider_subtitle">A %1$s</string>
     <string name="voice_provider_key_row_title">Tecla de %1$s</string>

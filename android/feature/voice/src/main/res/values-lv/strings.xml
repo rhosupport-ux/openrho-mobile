@@ -104,7 +104,6 @@
     <string name="voice_provider_place_phone">Šis tālrunis</string>
     <string name="voice_provider_place_tablet">Šis planšetdators</string>
     <string name="voice_provider_brand_computer_account">Tava datora konts</string>
-    <string name="voice_provider_brand_openai_account">Tavs OpenAI konts</string>
     <string name="voice_provider_name">%1$s ierīcē %2$s</string>
     <string name="voice_provider_subtitle">Ierīcē %1$s</string>
     <string name="voice_provider_key_row_title">%1$s atslēga</string>

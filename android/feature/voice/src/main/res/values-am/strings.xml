@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">ይህ ስልክ</string>
     <string name="voice_provider_place_tablet">ይህ ታብሌት</string>
     <string name="voice_provider_brand_computer_account">የእርስዎ አገልጋይ መለያ</string>
-    <string name="voice_provider_brand_openai_account">የእርስዎ OpenAI መለያ</string>
     <string name="voice_provider_name">%1$s በ%2$s ላይ</string>
     <string name="voice_provider_subtitle">በ%1$s ላይ</string>
     <string name="voice_provider_key_row_title">የ%1$s ቁልፍ</string>

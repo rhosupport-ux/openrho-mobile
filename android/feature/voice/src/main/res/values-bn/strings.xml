@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">এই ফোন</string>
     <string name="voice_provider_place_tablet">এই ট্যাবলেট</string>
     <string name="voice_provider_brand_computer_account">আপনার সার্ভারের অ্যাকাউন্ট</string>
-    <string name="voice_provider_brand_openai_account">আপনার OpenAI অ্যাকাউন্ট</string>
     <string name="voice_provider_name">%2$s-এ %1$s</string>
     <string name="voice_provider_subtitle">%1$s-এ</string>
     <string name="voice_provider_key_row_title">%1$s কী</string>

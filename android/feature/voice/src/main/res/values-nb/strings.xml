@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">Denne telefonen</string>
     <string name="voice_provider_place_tablet">Dette nettbrettet</string>
     <string name="voice_provider_brand_computer_account">Kontoen på datamaskinen din</string>
-    <string name="voice_provider_brand_openai_account">OpenAI-kontoen din</string>
     <string name="voice_provider_name">%1$s på %2$s</string>
     <string name="voice_provider_subtitle">På %1$s</string>
     <string name="voice_provider_key_row_title">%1$s-nøkkel</string>
