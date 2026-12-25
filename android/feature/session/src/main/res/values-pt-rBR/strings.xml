@@ -149,9 +149,9 @@
     <string name="session_menu_thinking_hidden">Oculto</string>
     <string name="session_guard_menu_title">Quanta liberdade ele pode ter?</string>
     <string name="session_guard_mode_ask">Perguntar antes</string>
-    <string name="session_guard_mode_big">Perguntar em ações importantes</string>
-    <string name="session_guard_mode_go">Liberdade total</string>
-    <string name="session_guard_go_sign_description">A Liberdade total está ativada. Nada será perguntado. Toque para ser consultado sobre ações importantes novamente.</string>
+    <string name="session_guard_mode_big">Perguntar antes de grandes mudanças</string>
+    <string name="session_guard_mode_go">Acesso total</string>
+    <string name="session_guard_go_sign_description">O Acesso total está ativado. Nada será perguntado. Toque para voltar a ser consultado antes de grandes mudanças.</string>
     <string name="session_guard_switch_on_computer">Ative no seu computador</string>
     <string name="session_read_answers_aloud">Ler respostas em voz alta</string>
     <string name="session_export">Exportar</string>

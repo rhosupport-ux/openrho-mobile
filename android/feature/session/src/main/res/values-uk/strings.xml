@@ -151,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Приховано</string>
     <string name="session_guard_menu_title">Наскільки вільно діяти?</string>
     <string name="session_guard_mode_ask">Спершу запитувати</string>
-    <string name="session_guard_mode_big">Запитувати про важливе</string>
-    <string name="session_guard_mode_go">Просто діяти</string>
-    <string name="session_guard_go_sign_description">Увімкнено «Просто діяти». Запитів немає. Торкніться, щоб знову запитувати про важливе.</string>
+    <string name="session_guard_mode_big">Запитувати перед великими змінами</string>
+    <string name="session_guard_mode_go">Повний доступ</string>
+    <string name="session_guard_go_sign_description">Увімкнено «Повний доступ». Запитів немає. Торкніться, щоб знову запитувати перед великими змінами.</string>
     <string name="session_guard_switch_on_computer">Увімкніть на своєму комп\'ютері</string>
     <string name="session_read_answers_aloud">Читати відповіді вголос</string>
     <string name="session_export">Експортувати</string>

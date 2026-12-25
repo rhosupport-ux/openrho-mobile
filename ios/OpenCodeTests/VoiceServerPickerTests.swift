@@ -251,7 +251,7 @@ struct VoiceServerPickerTests {
 
     settings.$voiceServer.withLock { $0 = .phone }
     #expect(!settings.broker.isEnabled && settings.broker.server == nil)
-    #expect(settings.providerCatalog.active.name == "Your OpenAI Account on This iPhone")
+    #expect(settings.providerCatalog.active.name == "OpenAI on This iPhone")
     #expect(settings.providerCatalog.active.state == .noKey)
   }
 

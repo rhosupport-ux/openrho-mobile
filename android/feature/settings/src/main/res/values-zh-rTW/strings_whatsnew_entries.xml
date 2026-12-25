@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">選「是」可以只用一次，也可以套用在整个聊天。</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">一律準確顯示你允許了什麼、在哪裡允許。</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">「不」可以附上一句話：寫下它應該改做什麼。</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">設定 › 它可以做什麼 列出每一個長期有效的「是」。點一下就能收回。</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">設定 › 權限 列出所有長期有效的許可。點一下就能收回。</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">你的電腦需要 OpenRho 2.6。</string>
     <string name="settings_whatsnew_entry_big_things_example">請代理程式刪除一個資料夾，看看那張卡片</string>
 

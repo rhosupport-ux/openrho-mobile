@@ -616,7 +616,7 @@ struct VoiceProviderTests {
     #expect(settings.providerCatalog.account.state == .noKey)
 
     savePhoneKey()
-    #expect(settings.providerCatalog.active.name == "Your OpenAI Account on This iPhone")
+    #expect(settings.providerCatalog.active.name == "OpenAI on This iPhone")
     #expect(settings.providerCatalog.active.state == .ready)
     #expect(settings.providerCatalog.isAutomatic)
     #expect(settings.providerCatalog.unavailable.map(\.title) == ["My Mac"])
