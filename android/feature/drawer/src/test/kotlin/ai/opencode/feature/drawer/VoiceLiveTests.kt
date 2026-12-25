@@ -111,11 +111,11 @@ class VoiceLiveTests {
             store.skipReceivedActions()
         }
         assertEquals("ses_created", store.state.sessionDetail?.voice?.target?.sessionID)
-        assertEquals("New session", store.state.sessionDetail?.voice?.sessionTitle)
+        assertEquals("New Chat", store.state.sessionDetail?.voice?.sessionTitle)
         assertEquals(updatedInstructions.value.toString(), 1, updatedInstructions.value.size)
         assertEquals(false, updatedInstructions.value.first().first.contains("has not started yet"))
-        assertTrue(updatedInstructions.value.first().first.contains("You are attached to the coding session \"New session\" in the project folder \"project\"."))
-        assertEquals("You are attached to the coding session \"New session\" in the project folder \"project\".", updatedInstructions.value.first().second)
+        assertTrue(updatedInstructions.value.first().first.contains("You are attached to the coding session \"New Chat\" in the project folder \"project\"."))
+        assertEquals("You are attached to the coding session \"New Chat\" in the project folder \"project\".", updatedInstructions.value.first().second)
 
         // 2. When the server's generated title arrives, the call and the voice agent pick it up.
         store.send(HomeFeature.Action.ServerEvent(OpenCodeServerEvent.SessionRenamed(sessionID = "ses_created", title = "Build pipeline")))

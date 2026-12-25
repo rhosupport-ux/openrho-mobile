@@ -126,7 +126,7 @@ object DrawerHeaderBackdrop {
 }
 
 /**
- * Behind New Session and Settings at the drawer's bottom: rows run on behind the upper [reach] of
+ * Behind New Chat and Settings at the drawer's bottom: rows run on behind the upper [reach] of
  * the buttons, then fade into the drawer's colour all the way through the bottom inset to the
  * screen's bottom edge, so no row below the buttons or behind their lower edge stays legible under
  * them. As with the header. [opaque] (high contrast, the Hard edge) draws the band opaque. Size it

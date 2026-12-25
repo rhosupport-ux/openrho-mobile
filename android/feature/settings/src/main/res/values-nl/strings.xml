@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Uiterlijk</string>
     <string name="settings_appearance_mode_header">Modus</string>
+    <string name="settings_appearance_mode_menu">Licht of donker</string>
     <string name="settings_appearance_theme">Thema</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Meldingen</string>
     <string name="settings_email_support">Support mailen</string>
-    <string name="settings_notifications_notify_about">Meldingen voor</string>
-    <string name="settings_notifications_level_all">Alles</string>
-    <string name="settings_notifications_level_attention">Alleen als ik nodig ben</string>
+    <string name="settings_privacy_policy">Privacybeleid</string>
+    <string name="settings_licenses_title">Open-source licenties</string>
+    <string name="settings_notifications_kind_needs_you">Heeft je nodig</string>
+    <string name="settings_notifications_kind_finished">Voltooid</string>
+    <string name="settings_notifications_kind_failed">Er ging iets mis</string>
+    <string name="settings_notifications_kind_other_agents">Je eigen Claude of Codex vraagt</string>
+    <string name="settings_notifications_hide_words">Verberg woorden op het vergrendelscherm</string>
+    <string name="settings_notifications_hide_words_summary">Met verborgen woorden zegt een melding alleen dat je agent klaar is of je nodig heeft.</string>
     <string name="settings_notifications_off_footer">Ontvang een melding als een sessie klaar is, een vraag stelt of toestemming nodig heeft.</string>
     <string name="settings_notifications_blocked_footer">Meldingen voor OpenRho staan uit in de Android-instellingen.</string>
     <string name="settings_notifications_unsupported_footer">Deze server ondersteunt geen meldingen. Werk OpenRho op je server bij.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Gemiddeld</string>
     <string name="settings_sessions_verbosity_high">Hoog</string>
     <string name="settings_sessions_verbosity_low_summary">Hulpmiddelacties worden samengevouwen tot één regel.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Elke hulpmiddelactie krijgt een eigen regel.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell-opdrachten, bewerkingen en gedachten tonen ook details.</string>
-    <string name="settings_sessions_show_thinking">Denken tonen</string>
+    <string name="settings_sessions_verbosity_medium_summary">Zolang de agent werkt, krijgt elke hulpmiddelactie een eigen regel.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-opdrachten en bewerkingen tonen ook details.</string>
+    <string name="settings_sessions_thinking">Denken</string>
+    <string name="settings_sessions_thinking_open">Altijd open</string>
+    <string name="settings_sessions_thinking_folded">Ingeklapt</string>
+    <string name="settings_sessions_thinking_hidden">Verborgen</string>
     <string name="settings_sessions_new_sessions_header">Nieuwe sessies</string>
     <string name="settings_sessions_server_default">Serverstandaard</string>
     <string name="settings_sessions_default_agent">Standaardagent</string>
@@ -90,6 +99,40 @@
         <item quantity="one">%1$d server tonen</item>
         <item quantity="other">Alle %1$d servers tonen</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Deze telefoon mag sleutels toevoegen</string>
+    <string name="settings_keydoor_let_in">Deze telefoon binnenlaten</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s kent deze telefoon nog niet. Laten we hem één keer binnenlaten; daarna zie je hier de aanbieders en kun je overal sleutels toevoegen.</string>
+    <string name="settings_keydoor_start">De code scannen</string>
+    <string name="settings_keydoor_hint">Open op je computer Machines in OpenRho en kies Laat een telefoon sleutels toevoegen.</string>
+    <string name="settings_keydoor_no_camera">Geen camera?</string>
+    <string name="settings_keydoor_use_digits">Toch een nummer gebruiken</string>
+    <string name="settings_keydoor_without_camera">Open op je computer Machines in OpenRho en kies Laat een telefoon sleutels toevoegen. Dit kan ook met een nummer.</string>
+    <string name="settings_keydoor_camera_off">Sta in Instellingen cameratoeegang toe om de code op je computer te scannen, of gebruik een nummer.</string>
+    <string name="settings_keydoor_digits">Kies op je computer onder de code “Geen camera?” en typ dit nummer:</string>
+    <string name="settings_keydoor_answer">Typ dan de vier cijfers die je computer toont:</string>
+    <string name="settings_keydoor_answer_label">Vier cijfers</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Niet de juiste cijfers. %1$d poging over.</item>
+        <item quantity="other">Niet de juiste cijfers. %1$d pogingen over.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Toch de code scannen</string>
+    <string name="settings_keydoor_connecting">Verbinding maken met %1$s…</string>
+    <string name="settings_keydoor_connected">Verbonden met %1$s</string>
+    <string name="settings_keydoor_other_code">Dit is een andere code. Scan de code onder Laat een telefoon sleutels toevoegen op je computer.</string>
+    <string name="settings_keydoor_unsupported">OpenRho op %1$s is hiertoe te oud. Werk het daar bij en probeer het opnieuw.</string>
+    <string name="settings_keydoor_closed">Deze code is verlopen. Kies op je computer opnieuw Laat een telefoon sleutels toevoegen.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s is niet de computer die de code toont, dus er is niets verbonden. Schakel eerst naar die computer en probeer het opnieuw.</string>
+    <string name="settings_keydoor_wrong_digits">Drie keer mislukt. Begin opnieuw met nieuwe cijfers.</string>
+    <string name="settings_keydoor_unreachable">Kan geen verbinding maken met %1$s. Controleer of hij aanstaat en of OpenRho open is.</string>
+    <string name="settings_keydoor_other">Dat werkte niet. Probeer het opnieuw.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s kent deze telefoon nog niet. Laat hem eerst sleutels toevoegen.</string>
+    <string name="settings_keydoor_key_gone">Deze sleutel staat niet meer op %1$s.</string>
+    <string name="settings_keydoor_key_format">Dat ziet er niet uit als een API-sleutel.</string>
+    <string name="settings_keydoor_key_refused">%1$s kon die sleutel niet opslaan.</string>
+    <string name="settings_keydoor_key_footer">Alleen %1$s kan de sleutel openen. Hij wordt daar opgeslagen en geen telefoon kan hem teruglezen.</string>
+    <string name="settings_keydoor_away_footer">Sleutels worden opgeslagen op %1$s. Hier kun je OpenAI- en Google-sleutels toevoegen. Alles anders doe je op je computer.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Verbindingen</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">%1$s voert deze opdracht uit om aan te melden.</string>
     <string name="settings_connections_run_command">Opdracht uitvoeren</string>
     <string name="settings_connections_command_waiting">Wachten tot de opdracht is voltooid</string>
-    <string name="settings_connections_claude_description">Gebruik je Claude-abonnement of een andere Claude Code-aanmelding. Installeer Claude Code op %1$s en meld je daar eerst aan.</string>
     <string name="settings_connections_connected_title">%1$s verbonden</string>
     <string name="settings_connections_loading_models">Modellen laden…</string>
     <string name="settings_connections_choose_model">Kies een model</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Overal afmelden bij %1$s?</string>
     <string name="settings_connections_remove_description">%1$s gebruikt dit account niet meer op %2$s.</string>
     <string name="settings_connections_needs_sign_in">Aanmelden nodig</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Vaardigheden</string>
+    <string name="settings_skills_empty">Nog geen vaardigheden op %1$s. Voeg ze daar toe in OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Kan vaardigheden niet laden</string>
+    <string name="settings_skills_loading">Vaardigheden laden</string>
+    <string name="settings_skills_on">Aan</string>
+    <string name="settings_skills_gone">Deze vaardigheid is weg</string>
+    <string name="settings_skills_turn_failed_on">Kan %1$s niet inschakelen</string>
+    <string name="settings_skills_turn_failed_off">Kan %1$s niet uitschakelen</string>
+    <string name="settings_connectors_title">Connectors</string>
+    <string name="settings_connectors_empty">Nog geen connectors op %1$s. Voeg ze daar toe in OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Kan connectors niet laden</string>
+    <string name="settings_connectors_loading">Connectors laden</string>
+    <string name="settings_connectors_state_ready">Klaar</string>
+    <string name="settings_connectors_state_connecting">Verbinding maken</string>
+    <string name="settings_connectors_state_needs_sign_in">Aanmelden vereist</string>
+    <string name="settings_connectors_state_off">Uit</string>
+    <string name="settings_connectors_state_failed">Kan niet verbinden</string>
+    <string name="settings_connectors_sign_in">Aanmelden</string>
+    <string name="settings_connectors_sign_in_on_computer">Aanmelden op %1$s</string>
+    <string name="settings_connectors_change_at_computer">Wijzig dit op %1$s</string>
+    <string name="settings_connectors_try_again">Opnieuw proberen</string>
+    <string name="settings_connectors_sign_in_failed">Kan niet aanmelden bij %1$s</string>
+    <string name="settings_connectors_may">Wat agents met %1$s mogen doen</string>
+    <string name="settings_connectors_may_allow">Toegestaan</string>
+    <string name="settings_connectors_may_ask">Vragen</string>
+    <string name="settings_connectors_may_never">Nooit</string>
+    <string name="settings_connectors_may_reads">Alleen lezen</string>
+    <string name="settings_connectors_allow_title">%1$s toestaan?</string>
+    <string name="settings_connectors_allow_away">De agent gebruikt %1$s zonder het te vragen, ook op je server.</string>
+    <string name="settings_connectors_no_lock">Deze telefoon heeft geen schermvergrendeling. Stel er een in via de Android-instellingen en kies dan opnieuw Toegestaan.</string>
+    <string name="settings_connectors_may_note">Vragen: agents vragen elke keer voordat ze het gebruiken. Toegestaan: ze vragen alleen voordat ze iets verzenden of verwijderen. Nooit: geen agent gebruikt het. Alleen lezen, tot je kiest: agents lezen ermee en vragen voordat ze iets wijzigen.</string>
+    <string name="settings_connectors_change_failed">Kan %1$s niet wijzigen</string>
+    <string name="settings_connectors_unknown_reason">De server zei niet wat deze connector is.</string>
+    <string name="settings_connectors_reason_title">Kan %1$s niet verbinden</string>
+    <string name="settings_capabilities_unreachable_title">Kan %1$s niet bereiken</string>
+    <string name="settings_capabilities_unreachable_description">Controleer of hij aanstaat en of OpenRho open is.</string>
+    <string name="settings_capabilities_unreachable">Kan %1$s niet bereiken. Controleer of hij aanstaat en of OpenRho open is.</string>
+    <string name="settings_capabilities_update_title">Werk OpenRho op %1$s bij</string>
+    <string name="settings_capabilities_update_description">Deze versie heeft deze lijst nog niet.</string>
+    <string name="settings_capabilities_too_old">OpenRho daar is te oud voor dit. Werk het bij en probeer het opnieuw.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Aan</string>
     <string name="settings_value_off">Uit</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Spraak</string>
     <string name="settings_voice_call_setup_header">Oproepinstellingen</string>
+    <string name="settings_voice_read_aloud_header">Voorlezen</string>
+    <string name="settings_voice_read_aloud_automatic">Automatisch</string>
+    <string name="settings_voice_read_aloud_automatic_detail">De stem die Android voor je taal gebruikt</string>
+    <string name="settings_voice_read_aloud_numbered">Stem %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Download meer stemmen in de tekst-naar-spraakinstellingen van Android.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Instellingen, Modellen op deze %1$s, hebben er nog een: %2$s, voor Engels.</string>
+    <string name="settings_voice_read_aloud_downloaded">Gedownload · leest Engels</string>
+    <string name="settings_voice_read_aloud_sample">Hoi, ik ben Rho. Zo lees ik je antwoorden voor.</string>
+    <string name="settings_voice_read_aloud_failed">Deze stem kon niet worden afgespeeld.</string>
+    <string name="settings_voice_key_signed_in">Aangemeld</string>
     <string name="settings_voice_calls_header">Oproepen</string>
     <string name="settings_voice_raise_to_talk_hint">Schakel in of uit dat een oproep via de oorspeaker start wanneer je in een sessie je telefoon naar je oor brengt</string>
     <string name="settings_voice_enable">Spraak inschakelen</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Om de telefoons te zien of te verwijderen die een server kunnen bereiken, open je Machines in OpenRho daar.</string>
     <string name="settings_servers_header">Servers</string>
     <string name="settings_servers_edit_server">%1$s bewerken…</string>
     <string name="settings_servers_rename_message">Alleen deze %1$s gebruikt de naam. Laat hem leeg om de servernaam te gebruiken.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Richt je camera op de QR-code</string>
     <string name="settings_pairing_paste_link">Koppellink plakken</string>
     <string name="settings_pairing_computer_hint">Open op je server Instellingen → Koppelen in OpenRho desktop, of voer rho pair uit in een terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Nu bezig</string>
+    <string name="settings_at_work_now_checking">Controleren…</string>
+    <string name="settings_at_work_now_at_work">Bezig</string>
+    <string name="settings_at_work_now_quiet">Stil</string>
+    <string name="settings_at_work_now_off">Uit of niet bereikbaar</string>
+    <string name="settings_at_work_now_sign_in_failed">Aanmelden mislukt</string>
+    <string name="settings_at_work_now_processor">Processor</string>
+    <string name="settings_at_work_now_memory">Geheugen</string>
+    <string name="settings_at_work_now_disk">Schijf</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% bezig</string>
+    <string name="settings_at_work_now_free">%1$s vrij</string>
+    <string name="settings_at_work_now_free_of">%1$s van %2$s vrij</string>
+    <string name="settings_at_work_now_not_known">Onbekend</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Laag</string>
+    <string name="settings_at_work_now_update">Werk OpenRho op deze server bij om dit te zien</string>
+    <string name="settings_at_work_now_add_computer">Voeg een server toe om de agents ervan te zien.</string>
+    <string name="settings_at_work_now_last_seen">Laatst gezien %1$s</string>
+    <string name="settings_at_work_now_just_now">nu</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d min geleden</string>
+    <string name="settings_at_work_now_hours_ago">%1$d uur geleden</string>
+    <string name="settings_at_work_now_days_ago">%1$d dagen geleden</string>
+    <string name="settings_at_work_now_helper_one">en 1 helper</string>
+    <string name="settings_at_work_now_helpers_many">en %1$d helpers</string>
+    <string name="settings_at_work_now_untitled">Naamloze sessie</string>
+    <string name="settings_at_work_now_opens">Opent deze sessie</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Laag</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s en 1 helper</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s en %3$d helpers</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s en 1 helper</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s en %2$d helpers</string>
 </resources>

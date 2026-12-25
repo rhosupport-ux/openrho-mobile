@@ -1,5 +1,6 @@
 package ai.opencode.server.live
 
+import android.os.Build
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
@@ -14,6 +15,8 @@ import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.ServerLinkEpoch
 import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.internal.WireJson
+import ai.opencode.server.keydoor.KeyDoor
+import ai.opencode.server.keydoor.provingPhone
 import ai.opencode.server.model.OpenCodeMediaReference
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RequestIdempotency
@@ -44,6 +47,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import java.net.URLEncoder
 
 /** Response bytes with the identity of the request that fetched them. */
 internal class MeasuredResponse(val data: ByteArray, val requestID: String, val correlation: NetworkRetry.Correlation) {
@@ -73,6 +77,9 @@ internal fun applyCapabilities(request: Request.Builder): Request.Builder {
     if (capability in values) return request
     return request.header(CAPABILITIES_HEADER, (values + capability).joinToString(", "))
 }
+
+/** This device's model, percent-encoded for a header. */
+internal val encodedDeviceModel: String = URLEncoder.encode(Build.MODEL ?: "Android phone", "UTF-8").replace("+", "%20")
 
 internal const val CAPABILITIES_HEADER = "X-OpenCode-Capabilities"
 
@@ -163,6 +170,7 @@ internal fun statusError(
     retryAfterHeader: String?,
     locationMissing: Boolean = false,
     commandFailure: String? = null,
+    refusal: String? = null,
 ): OpenCodeClientError = OpenCodeClientError(
     message = when {
         status == 401 -> localized(R.string.server_error_credentials_rejected)
@@ -172,6 +180,7 @@ internal fun statusError(
     },
     statusCode = status,
     retryAfter = OpenCodeClientError.retryAfter(retryAfterHeader),
+    refusal = refusal,
 )
 
 /** A transport exception as the client error retries classify. */
@@ -251,10 +260,12 @@ internal suspend fun perform(
             val targetURL = target.endpoint(path, query) ?: url
             val sentAt = Clock.liveValue.now()
             try {
-                performOnce(
-                    targetURL, path, method, body, timeout, followsRedirects, longPoll, isConnectionProbe,
-                    interruptibleSince = if (interruptible) epoch else null, server = target,
-                )
+                provingPhone(target, method, path, targetURL, body) { proof ->
+                    performOnce(
+                        targetURL, path, method, body, timeout, followsRedirects, longPoll, isConnectionProbe,
+                        interruptibleSince = if (interruptible) epoch else null, server = target, proof = proof,
+                    )
+                }
             } catch (error: OpenCodeClientError) {
                 // The address in use didn't answer: the next attempt races again.
                 val transport = error.transport
@@ -293,6 +304,7 @@ private suspend fun performOnce(
     isConnectionProbe: Boolean,
     interruptibleSince: ServerLinkEpoch?,
     server: OpenCodeServer,
+    proof: String?,
 ): MeasuredResponse {
     val requestID = UUID.randomUUID().toString().uppercase()
     val correlation = NetworkRetry.correlation.current() ?: NetworkRetry.Correlation()
@@ -304,7 +316,10 @@ private suspend fun performOnce(
         .method(method, requestBody(method, body))
         .header("Accept", "application/json")
     server.authorize(builder)
+    // On every request: a phone paired before this shows its model in the computer's list too.
+    builder.header("X-OpenRho-Device-Model", encodedDeviceModel)
     applyCapabilities(builder)
+    if (proof != null) builder.header(KeyDoor.ASK_HEADER, proof)
     correlation.identify(builder, requestID)
     // A read hung on a socket the phone has moved away from goes again on fresh pools or the
     // server's new address instead of waiting out its timeout (`perform` decides which requests
@@ -338,7 +353,7 @@ private suspend fun performOnce(
             "$method ${loggablePath(path)}: HTTP ${response.code}${if (locationMissing) " (location missing)" else ""} after ${(clock.now() - started).logSummary}"
         }
         val commandFailure = OpenCodeClientError.commandFailureMessage(response.body)
-        throw statusError(response.code, response.headers["Retry-After"], locationMissing, commandFailure)
+        throw statusError(response.code, response.headers["Retry-After"], locationMissing, commandFailure, OpenCodeClientError.refusal(response.body))
     }
     ServerContact.shared.heard(server.persistenceID, response.url)
     link.noteAnswer(if (isConnectionProbe) null else server.persistenceID)

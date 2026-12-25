@@ -16,6 +16,7 @@
     <string name="common_open_settings">Otevřete nastavení</string>
     <string name="common_remove">Odebrat</string>
     <string name="common_rename">Přejmenovat</string>
+    <string name="common_loading">Načítání</string>
     <string name="common_retry">Zkusit znovu</string>
     <string name="common_save">Uložit</string>
     <string name="common_search">Hledat</string>
@@ -23,4 +24,5 @@
     <string name="common_settings">Nastavení</string>
     <string name="common_share">Sdílet</string>
     <string name="common_try_again">Zkusit znovu</string>
+    <string name="common_sign_in">Přihlásit se</string>
 </resources>

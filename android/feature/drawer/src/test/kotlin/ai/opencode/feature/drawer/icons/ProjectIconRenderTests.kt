@@ -276,7 +276,7 @@ class ProjectIconRenderTests {
 
         // External URLs never receive the server's Authorization or custom headers, and
         // scheme-relative `//host` URLs are rejected outright.
-        val externalBuilt = ProjectIconLoader.buildURLRequest("https://opencode.ai/favicon.svg", server)
+        val externalBuilt = ProjectIconLoader.buildURLRequest("https://example.com/favicon.svg", server)
         assertEquals(false, externalBuilt?.second)
         assertNull(externalBuilt?.first?.header("Authorization"))
         assertNull(externalBuilt?.first?.header("CF-Access-Client-Id"))
@@ -299,14 +299,10 @@ class ProjectIconRenderTests {
         assertEquals(before404 + 1, fetchCount.get())
         assertEquals(ProjectIconResult.Missing, missingLoader.cached(missingRequest))
 
-        // Built-in OpenCode project IDs resolve without network access even when constrained.
-        constrained = true
-        val beforeOpenCode = fetchCount.get()
-        val openCodeRequest = requireNotNull(
+        // The first makers' repository has no picture of its own here: no request, so its initial shows.
+        assertNull(
             OpenCodeProject(id = "012780c4098d08caa4ea8c479ed0a4690489f38d", name = "opencode", directory = "/code/opencode").iconRequest(server),
         )
-        assertNotNull(loader.load(openCodeRequest).icon)
-        assertEquals(beforeOpenCode, fetchCount.get())
 
         // Unversioned image URLs (`private, no-cache` + `ETag`) send `If-None-Match` and reuse on 304.
         constrained = false

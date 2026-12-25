@@ -16,6 +16,7 @@
     <string name="common_open_settings">Atidaryti nustatymus</string>
     <string name="common_remove">Pašalinti</string>
     <string name="common_rename">Pervardyti</string>
+    <string name="common_loading">Įkeliama</string>
     <string name="common_retry">Bandyti dar kartą</string>
     <string name="common_save">Išsaugoti</string>
     <string name="common_search">Ieškoti</string>
@@ -23,4 +24,5 @@
     <string name="common_settings">Nustatymai</string>
     <string name="common_share">Bendrinti</string>
     <string name="common_try_again">Bandyti dar kartą</string>
+    <string name="common_sign_in">Prisijungti</string>
 </resources>

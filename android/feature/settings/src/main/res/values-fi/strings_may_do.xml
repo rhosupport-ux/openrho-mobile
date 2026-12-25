@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Mitä se saa tehdä</string>
+    <string name="settings_may_do_every_chat">Joka istunto</string>
+    <string name="settings_may_do_every_chat_footer">Muuta se yhdelle istunnossa sen valikosta. Kaikille istunnoille muutat sen palvelimellasi.</string>
+    <string name="settings_may_do_mode_ask">Kysy ensin</string>
+    <string name="settings_may_do_mode_big">Kysy isoista</string>
+    <string name="settings_may_do_mode_go">Tee vain</string>
+    <string name="settings_may_do_allowed_header">Aina sallittu</string>
+    <string name="settings_may_do_empty">Ei vielä mitään. Se kysyy joka kerta.</string>
+    <string name="settings_may_do_take_back">Peruuta</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Peruuta %1$s</string>
+    <string name="settings_may_do_take_back_footer">Peruuta yksi, niin se kysyy taas.</string>
+    <string name="settings_may_do_place_chat">Yhdessä istunnossa</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">Kansiossa %1$s</string>
+    <string name="settings_may_do_place_one_folder">Yhdessä kansiossa</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Palvelimella %1$s</string>
+    <string name="settings_may_do_place_one_server">Yhdellä palvelimella</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Liitännällä %1$s</string>
+    <string name="settings_may_do_place_one_connector">Yhdellä liitännällä</string>
+    <string name="settings_may_do_place_everywhere">Kaikkialla tällä palvelimella</string>
+    <string name="settings_may_do_place_computer">Tällä palvelimella</string>
+    <string name="settings_may_do_load_failed_title">Sallituksia ei voitu ladata</string>
+    <string name="settings_may_do_update_title">Päivitä OpenRho palvelimellasi</string>
+    <string name="settings_may_do_update_description">Sen versiossa ei ole vielä tätä listaa.</string>
+</resources>

@@ -18,6 +18,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.consumeAsFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -40,6 +41,7 @@ class VoiceProviderTests {
     )
     private val gptLive = ServerVoiceModel(model = "gpt-live-1", provider = "openai", available = true)
     private val keyless = ServerVoiceModel(model = "gpt-live-1", provider = "openai", available = false)
+    private val geminiReady = ServerVoiceModel(model = "gemini-3.8-live", provider = "google", available = true)
 
     /** The first ID the incrementing UUID client hands out: Android's call-presence ID. */
     private val presenceID = UUID(0, 0)
@@ -77,13 +79,14 @@ class VoiceProviderTests {
         start: suspend (String, RealtimeSessionConfig) -> Flow<VoiceCallEvent>,
         end: suspend () -> Unit,
         preflight: RealtimePreflightClient? = null,
+        models: suspend (OpenCodeServer) -> List<ServerVoiceModel>? = { null },
     ): DependencyValues.Builder.() -> Unit = {
         this[SharedStore] = shared.store
         this[DateClient] = DateClient.constant(Instant.ofEpochSecond(at))
         // Android: the call's ongoing-notification ID and the start cue's clock.
         this[UuidClient] = UuidClient.incrementing()
         this[Clock] = TestClock()
-        this[ServerVoiceClient] = ServerVoiceClient.testValue.let { ServerVoiceClient(checkSupport = checkSupport, models = it.models, createSession = it.createSession) }
+        this[ServerVoiceClient] = ServerVoiceClient.testValue.let { ServerVoiceClient(checkSupport = checkSupport, models = models, createSession = it.createSession) }
         this[VoiceWorkClient] = VoiceWorkClient.testValue.let { work ->
             VoiceWorkClient(submit = work.submit, awaitReply = work.awaitReply, checkSessionActive = work.checkSessionActive, recentMessages = { _, _, _ -> emptyList() })
         }
@@ -160,6 +163,18 @@ class VoiceProviderTests {
         val silent = mapOf(server.persistenceID to ServerVoiceModelsAnswer.NoAnswer, studio.persistenceID to ServerVoiceModelsAnswer.NoAnswer)
         assertEquals(server, pick(VoiceReadiness(answers = silent)).server)
         assertTrue(pick(VoiceReadiness(answers = silent)).isAutomatic)
+
+        // Only a Google key on a computer is a voice too.
+        val google = mapOf(
+            server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(keyless, geminiReady)),
+            studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(geminiReady)),
+        )
+        assertEquals(VoicePick(VoiceProviderOption.Place.Server(server), ServerVoiceProvider.geminiLive, isAutomatic = true), pick(VoiceReadiness(answers = google)))
+        assertEquals(VoiceProviderOption.Place.Phone, pick(VoiceReadiness(answers = google, hasPhoneKey = true)).place)
+        assertEquals(
+            VoicePick(VoiceProviderOption.Place.Server(studio), ServerVoiceProvider.geminiLive, isAutomatic = true),
+            pick(VoiceReadiness(answers = google + (server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(keyless))))),
+        )
 
         val picked = VoicePick.resolve(
             VoiceServerChoice.of(studio), ServerVoiceProvider.openAI, connected = server, saved = listOf(server, studio),
@@ -284,6 +299,50 @@ class VoiceProviderTests {
         store.finish()
         effects.cancel()
         assertEquals(listOf<OpenCodeServer?>(studio), brokers.value)
+    }
+
+    /** The computer says only when asked which keys it holds: the first call goes where one is, or says there is none. */
+    @Test fun theFirstCallAsksTheComputerWhichKeysItHolds() = runBlocking {
+        for ((listed, route) in listOf(
+            listOf(keyless, geminiReady) to VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive),
+            listOf(gptLive) to gptLiveServerRoute,
+            listOf(keyless) to null,
+        )) {
+            val shared = reset()
+            shared.save(listOf(server))
+            shared.know(support = mapOf(server.persistenceID to ServerVoiceSupport.supported))
+            val brokers = Locked(listOf<OpenCodeServer?>())
+            val effects = detachedScope(coroutineContext)
+            val store = TestStore(
+                shared.run { VoiceFeature.State(server, session) }, VoiceFeature(), effects,
+                callDependencies(
+                    shared, at = 1_000,
+                    checkSupport = { ServerVoiceSupport.supported },
+                    start = { key, config ->
+                        assertTrue(key.isEmpty())
+                        brokers.update { it + config.serverVoice }
+                        emptyFlow()
+                    },
+                    end = {},
+                    models = { listed },
+                ),
+            )
+            store.exhaustive = false
+            store.send(VoiceFeature.Action.Start)
+            store.eventuallyReducing { store.state.phase.isTerminal }
+            assertEquals("$listed", listOfNotNull(route).map { server }, brokers.value)
+            if (route != null) assertEquals(route, store.state.activeRoute)
+            assertEquals(
+                if (route == null) VoiceFeature.State.Phase.Failed(ServerVoiceError.missingKeyNotice) else VoiceFeature.State.Phase.Ended,
+                store.state.phase,
+            )
+            assertEquals(ServerVoiceModelsAnswer.Listed(listed), shared.run { shared(VoiceSharedKeys.voiceModelsByServer).value[server.persistenceID] })
+            effects.cancel()
+        }
+        assertEquals(
+            VoiceCallDiagnosis("My Mac doesn’t have a key for voice calls.", VoiceCallFix.chooseProvider, "My Mac"),
+            VoiceCallDiagnosis.diagnose(ServerVoiceError.missingKeyNotice, gptLiveServerRoute, "My Mac"),
+        )
     }
 
     /**

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Izskats</string>
     <string name="settings_appearance_mode_header">Režīms</string>
+    <string name="settings_appearance_mode_menu">Gaišs vai tumšs</string>
     <string name="settings_appearance_theme">Tēma</string>
 
     <!-- Appearance › Themes -->
@@ -54,9 +55,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Paziņojumi</string>
     <string name="settings_email_support">Rakstīt atbalstam</string>
-    <string name="settings_notifications_notify_about">Paziņot par</string>
-    <string name="settings_notifications_level_all">Viss</string>
-    <string name="settings_notifications_level_attention">Tikai tad, kad nepieciešama uzmanība</string>
+    <string name="settings_privacy_policy">Privātuma politika</string>
+    <string name="settings_licenses_title">Atvērtā koda licenci</string>
+    <string name="settings_notifications_kind_needs_you">Nepieciešama uzmanība</string>
+    <string name="settings_notifications_kind_finished">Pabeigts</string>
+    <string name="settings_notifications_kind_failed">Kaut kas nogāja greizi</string>
+    <string name="settings_notifications_kind_other_agents">Tava Clauds vai Codex jautā</string>
+    <string name="settings_notifications_hide_words">Slēpt vārdus uz slēguma ekrāna</string>
+    <string name="settings_notifications_hide_words_summary">Ar paslēptajiem vārdiem paziņojums saka tikai, ka aģents ir pabeidzis vai nepieciešama uzmanība.</string>
     <string name="settings_notifications_off_footer">Saņem paziņojumu, kad sesija pabeidz darbu, uzdod jautājumu vai prasa atļauju.</string>
     <string name="settings_notifications_blocked_footer">OpenRho paziņojumi Android iestatījumos ir izslēgti.</string>
     <string name="settings_notifications_unsupported_footer">Šis serveris neatbalsta paziņojumus. Atjaunini OpenRho tavā serverī.</string>
@@ -75,9 +81,12 @@
     <string name="settings_sessions_verbosity_medium">Vidēja</string>
     <string name="settings_sessions_verbosity_high">Augsta</string>
     <string name="settings_sessions_verbosity_low_summary">Instrumentu izsaukumi sakļaujas vienā rindā.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Katram instrumenta izsaukumam ir sava rinda.</string>
-    <string name="settings_sessions_verbosity_high_summary">Rāda arī čaulas komandu, labojumu un domu detaļas.</string>
-    <string name="settings_sessions_show_thinking">Rādīt domāšanu</string>
+    <string name="settings_sessions_verbosity_medium_summary">Kamēr aģents strādā, katram instrumenta izsaukumam ir sava rinda.</string>
+    <string name="settings_sessions_verbosity_high_summary">Rāda arī čaulas komandu un labojumu detaļas.</string>
+    <string name="settings_sessions_thinking">Domāšana</string>
+    <string name="settings_sessions_thinking_open">Vienmēr atvērta</string>
+    <string name="settings_sessions_thinking_folded">Sakļauta</string>
+    <string name="settings_sessions_thinking_hidden">Paslēpta</string>
     <string name="settings_sessions_new_sessions_header">Jaunas sesijas</string>
     <string name="settings_sessions_server_default">Servera noklusējums</string>
     <string name="settings_sessions_default_agent">Noklusējuma aģents</string>
@@ -92,6 +101,41 @@
         <item quantity="one">Rādīt visus %1$d serveri</item>
         <item quantity="other">Rādīt visus %1$d serverus</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Atļaut šim tālrunim pievienot atslēgas</string>
+    <string name="settings_keydoor_let_in">Atļaut piekļuvi šim tālrunim</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s vēl nezina šo tālruni. Atļaut to vienreiz, pēc tam tur redzēsi tā pakalpojumus un vari pievienot atslēgas jebkurviet.</string>
+    <string name="settings_keydoor_start">Skenēt kodu</string>
+    <string name="settings_keydoor_hint">Datorā atvērt sadaļu Machines programmā OpenRho un izvēlēties \"Atļaut tālrunim pievienot atslēgas\".</string>
+    <string name="settings_keydoor_no_camera">Nav kameras?</string>
+    <string name="settings_keydoor_use_digits">Izmantot skaitli vietā</string>
+    <string name="settings_keydoor_without_camera">Datorā atvērt sadaļu Machines programmā OpenRho un izvēlēties \"Atļaut tālrunim pievienot atslēgas\". Darbojas arī ar skaitli.</string>
+    <string name="settings_keydoor_camera_off">Atļat kameras piekļuvi iestatījumos, lai skenētu kodu datorā, vai izmanto skaitli vietā.</string>
+    <string name="settings_keydoor_digits">Datorā, zem koda, izvēlēties \"Nav kameras?\" un ievadīt šo skaitli:</string>
+    <string name="settings_keydoor_answer">Pēc tam ievadīt četrus ciparus, kurus parāda dators:</string>
+    <string name="settings_keydoor_answer_label">Četri cipari</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="zero">Nepareizi cipari. Atlikusi %1$d mēģinājumu.</item>
+        <item quantity="one">Nepareizi cipari. Atlikusi %1$d mēģinājums.</item>
+        <item quantity="other">Nepareizi cipari. Atlikusi %1$d mēģinājumi.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Skenēt kodu vietā</string>
+    <string name="settings_keydoor_connecting">Savienojums ar %1$s…</string>
+    <string name="settings_keydoor_connected">Savienots ar %1$s</string>
+    <string name="settings_keydoor_other_code">Tas ir cits kods. Skenē kodu, kas ir zem \"Atļaut tālrunim pievienot atslēgas\" datorā.</string>
+    <string name="settings_keydoor_unsupported">OpenRho %1$s ir par vecs šim. Atjaunini to tur un mēģini vēlreiz.</string>
+    <string name="settings_keydoor_closed">Šis kods ir beidzies. Datorā vēlreiz izvēlēties \"Atļaut tālrunim pievienot atslēgas\".</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nav dators, kurš parāda kodu, tāpēc nekas nav savienots. Pirmkārt pāriet uz šo datoru, tad mēģini vēlreiz.</string>
+    <string name="settings_keydoor_wrong_digits">Trīs nepareizi mēģinājumi. Sāci no jauna ar jauniem cipariem.</string>
+    <string name="settings_keydoor_unreachable">Nevar sasakties ar %1$s. Pārbaudi, vai tas ir ieslēgts un OpenRho ir atvērts.</string>
+    <string name="settings_keydoor_other">Nekas nestradāja. Mēģini vēlreiz.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s vēl nezina šo tālruni. Pirmkārt atļaut to pievienot atslēgas.</string>
+    <string name="settings_keydoor_key_gone">Šī atslēga vairs nav %1$s.</string>
+    <string name="settings_keydoor_key_format">Tas nav kā API atslēga.</string>
+    <string name="settings_keydoor_key_refused">%1$s nevarēja saglabāt šo atslēgu.</string>
+    <string name="settings_keydoor_key_footer">Tikai %1$s var atvērt atslēgu. To ir saglabāts tur, un neviens tālrunis nevar to lasīt atpakaļ.</string>
+    <string name="settings_keydoor_away_footer">Atslēgas ir saglabātas %1$s. No šejienes vari pievienot OpenAI un Google atslēgas. Visu citu daro dators.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Savienojumi</string>
@@ -152,7 +196,6 @@
     <string name="settings_connections_command_note">%1$s palaiž šo komandu, lai pierakstītos.</string>
     <string name="settings_connections_run_command">Palaist komandu</string>
     <string name="settings_connections_command_waiting">Gaida, līdz komanda pabeigs darbu</string>
-    <string name="settings_connections_claude_description">Izmanto savu Claude plānu vai citu Claude Code pierakstīšanos. Vispirms instalē Claude Code uz %1$s un pieraksties tur.</string>
     <string name="settings_connections_connected_title">%1$s savienots</string>
     <string name="settings_connections_loading_models">Ielādē modeļus…</string>
     <string name="settings_connections_choose_model">Izvēlies modeli</string>
@@ -171,6 +214,48 @@
     <string name="settings_connections_sign_out_title">Izrakstīties no %1$s visur?</string>
     <string name="settings_connections_remove_description">%1$s vairs neizmantos šo kontu uz %2$s.</string>
     <string name="settings_connections_needs_sign_in">Jāpierakstās</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Prāmes</string>
+    <string name="settings_skills_empty">Prāmes %1$s nav vēl pievienotas. Pievieno tās OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Nevarēja ielādēt prāmes</string>
+    <string name="settings_skills_loading">Ielāde prāmēm</string>
+    <string name="settings_skills_on">Ieslēgts</string>
+    <string name="settings_skills_gone">Šī prasme vairs nav</string>
+    <string name="settings_skills_turn_failed_on">Nevarēja ieslēgt %1$s</string>
+    <string name="settings_skills_turn_failed_off">Nevarēja izslēgt %1$s</string>
+    <string name="settings_connectors_title">Savienotāji</string>
+    <string name="settings_connectors_empty">Savienotāji %1$s nav vēl pievienoti. Pievieno tūs OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Nevarēja ielādēt savienotājus</string>
+    <string name="settings_connectors_loading">Ielāde savienotājiem</string>
+    <string name="settings_connectors_state_ready">Gatavs</string>
+    <string name="settings_connectors_state_connecting">Savienojas</string>
+    <string name="settings_connectors_state_needs_sign_in">Nepieciešams pierakstīšanās</string>
+    <string name="settings_connectors_state_off">Izslēgts</string>
+    <string name="settings_connectors_state_failed">Nevarēja savienoties</string>
+    <string name="settings_connectors_sign_in">Pierakstīties</string>
+    <string name="settings_connectors_sign_in_on_computer">Pierakstīties %1$s</string>
+    <string name="settings_connectors_change_at_computer">Mainīt %1$s</string>
+    <string name="settings_connectors_try_again">Mēģināt vēlreiz</string>
+    <string name="settings_connectors_sign_in_failed">Nevarēja pierakstīties %1$s</string>
+    <string name="settings_connectors_may">Kas aģenti var darīt ar %1$s</string>
+    <string name="settings_connectors_may_allow">Atļauts</string>
+    <string name="settings_connectors_may_ask">Jautāt</string>
+    <string name="settings_connectors_may_never">Nekad</string>
+    <string name="settings_connectors_may_reads">Lasīt</string>
+    <string name="settings_connectors_allow_title">Atļaut %1$s?</string>
+    <string name="settings_connectors_allow_away">Lietos %1$s bez jautājuma, arī datorā.</string>
+    <string name="settings_connectors_no_lock">Šim tālrunim nav ekrāna slēdzija. Iestatiet slēdzu Android iestatījumos, pēc tam izvēlieties Atļauts vēlreiz.</string>
+    <string name="settings_connectors_may_note">Jautāt: aģenti jautā katru reizi pirms lietošanas. Atļauts: jautā tikai pirms sūtīšanas vai dzēšanas. Nekad: nekāds aģents to nelieto. Lasīt, līdz izvēlēsies: aģenti to lasa un jautā pirms izmaiņām.</string>
+    <string name="settings_connectors_change_failed">Neizdevās mainīt %1$s</string>
+    <string name="settings_connectors_unknown_reason">Serveris neatca, kas ir šis savienotājs.</string>
+    <string name="settings_connectors_reason_title">Neizdevās pievienoties ar %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Neizdevās sasniegt %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Pārbaudiet, ka tas ir ieslēgts un OpenRho ir atvērts.</string>
+    <string name="settings_capabilities_unreachable">Neizdevās sasniegt %1$s. Pārbaudiet, ka tas ir ieslēgts un OpenRho ir atvērts.</string>
+    <string name="settings_capabilities_update_title">Atjaunināt OpenRho %1$s</string>
+    <string name="settings_capabilities_update_description">Tā versija vēl neatbalsta šo sarakstu.</string>
+    <string name="settings_capabilities_too_old">OpenRho tur ir par veci šim. Atjauniniet to, pēc tam mēģiniet vēlreiz.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Ieslēgts</string>
     <string name="settings_value_off">Izslēgts</string>
@@ -231,6 +316,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Balss</string>
     <string name="settings_voice_call_setup_header">Zvanu iestatīšana</string>
+    <string name="settings_voice_read_aloud_header">Lasīšana balsī</string>
+    <string name="settings_voice_read_aloud_automatic">Automātiski</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Balss, ko Android izmanto jūsu valodai</string>
+    <string name="settings_voice_read_aloud_numbered">Balss %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Lejupielādējiet citas balsis Android teksta pārveides runā iestatījumos.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Iestatījumos &gt; Modeļi šim %1$s: vēl viena – %2$s, angļu valodai.</string>
+    <string name="settings_voice_read_aloud_downloaded">Lejuplādēts · angļu valodā</string>
+    <string name="settings_voice_read_aloud_sample">Sveiki, es esmu Rho. Šādi es lasu jūsu atbildes.</string>
+    <string name="settings_voice_read_aloud_failed">Šo balsi neizdevās atskaņot.</string>
+    <string name="settings_voice_key_signed_in">Pierakstīts</string>
     <string name="settings_voice_calls_header">Zvani</string>
     <string name="settings_voice_raise_to_talk_hint">Ieslēdz vai izslēdz zvana sākšanu tālruņa klausulē, kad atvērtā sesijā pieliec tālruni pie auss</string>
     <string name="settings_voice_enable">Iespējot balsi</string>
@@ -294,6 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Lai redzētu vai noņemtu tālruni, kas var sasniedzēt serveri, atveriet Machines OpenRbo tur.</string>
     <string name="settings_servers_header">Serveri</string>
     <string name="settings_servers_edit_server">Rediģēt %1$s…</string>
     <string name="settings_servers_rename_message">Nosaukumu izmanto tikai šis %1$s. Atstāj tukšu, lai izmantotu paša servera nosaukumu.</string>
@@ -321,4 +417,40 @@
     <string name="settings_pairing_point_camera">Pavērs kameru pret QR kodu</string>
     <string name="settings_pairing_paste_link">Ielīmēt savienošanas saiti</string>
     <string name="settings_pairing_computer_hint">Savā serverī atver OpenRho datora lietotnē Iestatījumi → Savieno pārī vai palaid rho pair terminālī.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Tagad darbā</string>
+    <string name="settings_at_work_now_checking">Pārbauda…</string>
+    <string name="settings_at_work_now_at_work">Darbā</string>
+    <string name="settings_at_work_now_quiet">Mierīgs</string>
+    <string name="settings_at_work_now_off">Izslēgts vai nav pieejams</string>
+    <string name="settings_at_work_now_sign_in_failed">Pierakstīšanās neizdevās</string>
+    <string name="settings_at_work_now_processor">Prozessors</string>
+    <string name="settings_at_work_now_memory">Atmiņa</string>
+    <string name="settings_at_work_now_disk">Disks</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% ielādēts</string>
+    <string name="settings_at_work_now_free">%1$s brīvs</string>
+    <string name="settings_at_work_now_free_of">%1$s no %2$s brīvs</string>
+    <string name="settings_at_work_now_not_known">Nezināms</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Zema</string>
+    <string name="settings_at_work_now_update">Atjauniniet OpenRbo šim serverim, lai to redzētu.</string>
+    <string name="settings_at_work_now_add_computer">Pievienot serveri, lai redzētu tā aģentus.</string>
+    <string name="settings_at_work_now_last_seen">Pēdējoreiz redzēts %1$s</string>
+    <string name="settings_at_work_now_just_now">tiesi tagad</string>
+    <string name="settings_at_work_now_minutes_ago">pirms %1$d min.</string>
+    <string name="settings_at_work_now_hours_ago">pirms %1$d h.</string>
+    <string name="settings_at_work_now_days_ago">pirms %1$d d.</string>
+    <string name="settings_at_work_now_helper_one">un 1 palīgs</string>
+    <string name="settings_at_work_now_helpers_many">un %1$d palīgu</string>
+    <string name="settings_at_work_now_untitled">Jauna sesija</string>
+    <string name="settings_at_work_now_opens">Atver šo sesiju</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Zema</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, un 1 palīgs</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, un %3$d palīgu</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, un 1 palīgs</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, un %2$d palīgu</string>
 </resources>

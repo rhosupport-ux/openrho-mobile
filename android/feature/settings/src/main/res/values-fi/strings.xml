@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Ulkonäkö</string>
     <string name="settings_appearance_mode_header">Tila</string>
+    <string name="settings_appearance_mode_menu">Vaalea tai tumma</string>
     <string name="settings_appearance_theme">Teema</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Ilmoitukset</string>
     <string name="settings_email_support">Lähetä sähköpostia tukeen</string>
-    <string name="settings_notifications_notify_about">Mistä ilmoitetaan</string>
-    <string name="settings_notifications_level_all">Kaikki</string>
-    <string name="settings_notifications_level_attention">Vain kun minua tarvitaan</string>
+    <string name="settings_privacy_policy">Tietosuojakäytäntö</string>
+    <string name="settings_licenses_title">Avoimen lähdekoodin lisenssit</string>
+    <string name="settings_notifications_kind_needs_you">Vaatii huomiota</string>
+    <string name="settings_notifications_kind_finished">Valmis</string>
+    <string name="settings_notifications_kind_failed">Jotain meni vikaan</string>
+    <string name="settings_notifications_kind_other_agents">Oma Claude tai Codex kysyy</string>
+    <string name="settings_notifications_hide_words">Piilota sanat lukitusnäytöllä</string>
+    <string name="settings_notifications_hide_words_summary">Kun sanat on piilotettu, ilmoitus kertoo vain, että agenttisi on valmis tai tarvitsee sinua.</string>
     <string name="settings_notifications_off_footer">Saat ilmoituksen, kun istunto valmistuu, esittää kysymyksen tai tarvitsee luvan.</string>
     <string name="settings_notifications_blocked_footer">OpenRhon ilmoitukset on poistettu käytöstä Androidin asetuksissa.</string>
     <string name="settings_notifications_unsupported_footer">Tämä palvelin ei tue ilmoituksia. Päivitä OpenRho palvelimellasi.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Keskitaso</string>
     <string name="settings_sessions_verbosity_high">Korkea</string>
     <string name="settings_sessions_verbosity_low_summary">Työkalukutsut tiivistyvät yhdelle riville.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Jokainen työkalukutsu näkyy omalla rivillään.</string>
-    <string name="settings_sessions_verbosity_high_summary">Myös shell-komentojen, muokkausten ja ajatusten tiedot näkyvät.</string>
-    <string name="settings_sessions_show_thinking">Näytä pohdinta</string>
+    <string name="settings_sessions_verbosity_medium_summary">Agentin työskennellessä jokainen työkalukutsu näkyy omalla rivillään.</string>
+    <string name="settings_sessions_verbosity_high_summary">Myös shell-komentojen ja muokkausten tiedot näkyvät.</string>
+    <string name="settings_sessions_thinking">Ajattelu</string>
+    <string name="settings_sessions_thinking_open">Aina auki</string>
+    <string name="settings_sessions_thinking_folded">Supistettu</string>
+    <string name="settings_sessions_thinking_hidden">Piilotettu</string>
     <string name="settings_sessions_new_sessions_header">Uudet istunnot</string>
     <string name="settings_sessions_server_default">Palvelimen oletus</string>
     <string name="settings_sessions_default_agent">Oletusagentti</string>
@@ -90,6 +99,40 @@
         <item quantity="one">Näytä %1$d palvelin</item>
         <item quantity="other">Näytä kaikki %1$d palvelinta</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Salli tämän puhelimen lisätä avaimia</string>
+    <string name="settings_keydoor_let_in">Päästä tämä puhelin sisään</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ei tunne tätä puhelinta vielä. Päästä se sisään kerran, niin näet sen palveluntarjoajat täällä ja voit lisätä avaimia mistä tahansa.</string>
+    <string name="settings_keydoor_start">Skannaa koodi</string>
+    <string name="settings_keydoor_hint">Avaa koneellasi OpenRhosta Koneet ja valitse Salli puhelimen lisätä avaimia.</string>
+    <string name="settings_keydoor_no_camera">Ei kameraa?</string>
+    <string name="settings_keydoor_use_digits">Käytä numeroa sen sijaan</string>
+    <string name="settings_keydoor_without_camera">Avaa koneellasi OpenRhosta Koneet ja valitse Salli puhelimen lisätä avaimia. Se toimii myös numerolla.</string>
+    <string name="settings_keydoor_camera_off">Salli kameran käyttö asetuksissa ja skannaa koneellasi näkyvä koodi — tai käytä numeroa.</string>
+    <string name="settings_keydoor_digits">Valitse koneellasi koodin alta “Ei kameraa?” ja kirjoita tämä numero:</string>
+    <string name="settings_keydoor_answer">Sitten kirjoita koneesi näyttämä nelinumeroinen koodi:</string>
+    <string name="settings_keydoor_answer_label">Neljä numeroa</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Koodi ei ollut oikea. Jäljellä %1$d yritys.</item>
+        <item quantity="other">Koodi ei ollut oikea. Jäljellä %1$d yritystä.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Skannaa koodi sen sijaan</string>
+    <string name="settings_keydoor_connecting">Yhdistetään kohteeseen %1$s…</string>
+    <string name="settings_keydoor_connected">Yhdistetty kohteeseen %1$s</string>
+    <string name="settings_keydoor_other_code">Tämä on eri koodi. Skannaa se, joka on koneellasi kohdassa Salli puhelimen lisätä avaimia.</string>
+    <string name="settings_keydoor_unsupported">OpenRho kohteessa %1$s on liian vanha tähän. Päivitä se siellä ja yritä uudelleen.</string>
+    <string name="settings_keydoor_closed">Tämä koodi on vanhentunut. Valitse koneellasi uudelleen Salli puhelimen lisätä avaimia.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ei ole se kone, joka näyttää koodin, joten mitään ei yhdistetty. Vaihda ensin tuohon koneeseen ja yritä uudelleen.</string>
+    <string name="settings_keydoor_wrong_digits">Kolme väärää yrittöä. Aloita alusta uusilla numeroilla.</string>
+    <string name="settings_keydoor_unreachable">Yhteyttä kohteeseen %1$s ei saatu. Tarkista, että se on päällä ja OpenRho on auki.</string>
+    <string name="settings_keydoor_other">Tämä ei toiminut. Yritä uudelleen.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ei tunne tätä puhelinta vielä. Salli sen ensin lisätä avaimia.</string>
+    <string name="settings_keydoor_key_gone">Tätä avainta ei ole enää kohteessa %1$s.</string>
+    <string name="settings_keydoor_key_format">Tämä ei näytä API-avaimelta.</string>
+    <string name="settings_keydoor_key_refused">%1$s ei onnistunut tallentamaan sitä avainta.</string>
+    <string name="settings_keydoor_key_footer">Vain %1$s voi avata avaimen. Se tallennetaan sinne, eikä mikään puhelin saa sitä luettua.</string>
+    <string name="settings_keydoor_away_footer">Avaimet tallennetaan kohteeseen %1$s. Täältä voit lisätä OpenAI- ja Google-avaimet. Kaikki muu hoidetaan koneellasi.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Yhteydet</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">%1$s suorittaa tämän komennon kirjautuakseen.</string>
     <string name="settings_connections_run_command">Suorita komento</string>
     <string name="settings_connections_command_waiting">Odotetaan komennon valmistumista</string>
-    <string name="settings_connections_claude_description">Käytä Claude-tilaustasi tai muuta Claude Code -kirjautumista. Asenna ensin Claude Code kohteeseen %1$s ja kirjaudu sisään siellä.</string>
     <string name="settings_connections_connected_title">%1$s yhdistetty</string>
     <string name="settings_connections_loading_models">Ladataan malleja…</string>
     <string name="settings_connections_choose_model">Valitse malli</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Kirjaudutaanko ulos palvelusta %1$s kaikkialla?</string>
     <string name="settings_connections_remove_description">%1$s lakkaa käyttämästä tätä tiliä kohteessa %2$s.</string>
     <string name="settings_connections_needs_sign_in">Vaatii kirjautumisen</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Taidot</string>
+    <string name="settings_skills_empty">Ei vielä taitoja kohteessa %1$s. Lisää ne siellä OpenRhosta.</string>
+    <string name="settings_skills_load_failed_title">Taitojen lataus ei onnistunut</string>
+    <string name="settings_skills_loading">Ladataan taitoja</string>
+    <string name="settings_skills_on">Päällä</string>
+    <string name="settings_skills_gone">Tämä taito on poistettu</string>
+    <string name="settings_skills_turn_failed_on">Taitoa %1$s ei saatu päälle</string>
+    <string name="settings_skills_turn_failed_off">Taitoa %1$s ei saatu pois päältä</string>
+    <string name="settings_connectors_title">Liitännät</string>
+    <string name="settings_connectors_empty">Ei vielä liitännöitä kohteessa %1$s. Lisää ne siellä OpenRhosta.</string>
+    <string name="settings_connectors_load_failed_title">Liitännöiden lataus ei onnistunut</string>
+    <string name="settings_connectors_loading">Ladataan liitännöitä</string>
+    <string name="settings_connectors_state_ready">Valmis</string>
+    <string name="settings_connectors_state_connecting">Yhdistetään</string>
+    <string name="settings_connectors_state_needs_sign_in">Vaatii kirjautumista</string>
+    <string name="settings_connectors_state_off">Pois käytöstä</string>
+    <string name="settings_connectors_state_failed">Yhdistäminen ei onnistunut</string>
+    <string name="settings_connectors_sign_in">Kirjaudu</string>
+    <string name="settings_connectors_sign_in_on_computer">Kirjaudu kohteeseen %1$s</string>
+    <string name="settings_connectors_change_at_computer">Muuta tämä kohteessa %1$s</string>
+    <string name="settings_connectors_try_again">Yritä uudelleen</string>
+    <string name="settings_connectors_sign_in_failed">Kirjautuminen kohteeseen %1$s ei onnistunut</string>
+    <string name="settings_connectors_may">Mitä agentit saavat tehdä kohteella %1$s</string>
+    <string name="settings_connectors_may_allow">Sallittu</string>
+    <string name="settings_connectors_may_ask">Kysy</string>
+    <string name="settings_connectors_may_never">Ei koskaan</string>
+    <string name="settings_connectors_may_reads">Lukee</string>
+    <string name="settings_connectors_allow_title">Sallitaanko %1$s?</string>
+    <string name="settings_connectors_allow_away">Se käyttää %1$s kysymättä sinua, myös tietokoneellasi.</string>
+    <string name="settings_connectors_no_lock">Tässä puhelimessa ei ole näytön lukitusta. Aseta sellainen Androidin asetuksiin ja valitse sitten Sallittu uudelleen.</string>
+    <string name="settings_connectors_may_note">Kysy: agentit kysyvät aina ennen käyttöä. Sallittu: ne kysyvät vain ennen lähetystä tai poistoa. Ei koskaan: mikään agentti ei käytä sitä. Lukee, kunnes valitset: agentit lukevat sillä ja kysyvät ennen muutosten tekemistä.</string>
+    <string name="settings_connectors_change_failed">%1$s:n muuttaminen epäonnistui</string>
+    <string name="settings_connectors_unknown_reason">Tietokone ei kertonut, mikä tämä liitäntä on.</string>
+    <string name="settings_connectors_reason_title">Kohteen %1$s yhdistäminen epäonnistui</string>
+    <string name="settings_capabilities_unreachable_title">Yhteyttä kohteeseen %1$s ei saatu</string>
+    <string name="settings_capabilities_unreachable_description">Tarkista, että se on päällä ja OpenRho on auki.</string>
+    <string name="settings_capabilities_unreachable">Yhteyttä kohteeseen %1$s ei saatu. Tarkista, että se on päällä ja OpenRho on auki.</string>
+    <string name="settings_capabilities_update_title">Päivitä OpenRho palvelimessa %1$s</string>
+    <string name="settings_capabilities_update_description">Sen versiossa ei ole vielä tätä luetteloa.</string>
+    <string name="settings_capabilities_too_old">OpenRho siellä on liian vanha tähän. Päivitä se ja yritä uudelleen.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Käytössä</string>
     <string name="settings_value_off">Pois käytöstä</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ääni</string>
     <string name="settings_voice_call_setup_header">Puheluasetukset</string>
+    <string name="settings_voice_read_aloud_header">Ääneen lukeminen</string>
+    <string name="settings_voice_read_aloud_automatic">Automaattinen</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Ääni, jota Android käyttää kielellesi</string>
+    <string name="settings_voice_read_aloud_numbered">Ääni %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Lataa lisää ääniä Androidin tekstistä puheeksi ‑asetuksista.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Asetuksissa, mallit tässä %1$s, on yksi lisää: %2$s englanniksi.</string>
+    <string name="settings_voice_read_aloud_downloaded">Ladattu · lukee englantia</string>
+    <string name="settings_voice_read_aloud_sample">Hei, olen Rho. Näin luen vastauksesi.</string>
+    <string name="settings_voice_read_aloud_failed">Ääntä ei voitu toistaa.</string>
+    <string name="settings_voice_key_signed_in">Kirjauduttu sisään</string>
     <string name="settings_voice_calls_header">Puhelut</string>
     <string name="settings_voice_raise_to_talk_hint">Aloita puhelu kuulokkeen kautta nostamalla puhelin korvalle istunnossa. Ota toiminto käyttöön tai poista se käytöstä.</string>
     <string name="settings_voice_enable">Ota ääni käyttöön</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Jos haluat nähdä tai poistaa puhelimet, joilla on yhteys palvelimeen, avaa Palvelimet OpenRhossa siellä.</string>
     <string name="settings_servers_header">Palvelimet</string>
     <string name="settings_servers_edit_server">Muokkaa: %1$s…</string>
     <string name="settings_servers_rename_message">Vain tämä %1$s käyttää nimeä. Jätä kenttä tyhjäksi käyttääksesi palvelimen omaa nimeä.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Suuntaa kamera QR-koodiin</string>
     <string name="settings_pairing_paste_link">Liitä pariliitoslinkki</string>
     <string name="settings_pairing_computer_hint">Avaa palvelimellasi OpenRho-työpöytäsovelluksessa Asetukset → Muodostetaan laiteparia tai suorita rho pair terminaalissa.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Töissä nyt</string>
+    <string name="settings_at_work_now_checking">Tarkistetaan…</string>
+    <string name="settings_at_work_now_at_work">Töissä</string>
+    <string name="settings_at_work_now_quiet">Lepotilassa</string>
+    <string name="settings_at_work_now_off">Pois käytöstä tai ei tavoitettavissa</string>
+    <string name="settings_at_work_now_sign_in_failed">Kirjautuminen epäonnistui</string>
+    <string name="settings_at_work_now_processor">Prosessori</string>
+    <string name="settings_at_work_now_memory">Muisti</string>
+    <string name="settings_at_work_now_disk">Levy</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% käytössä</string>
+    <string name="settings_at_work_now_free">%1$s vapaana</string>
+    <string name="settings_at_work_now_free_of">%1$s / %2$s vapaana</string>
+    <string name="settings_at_work_now_not_known">Ei tiedossa</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Matala</string>
+    <string name="settings_at_work_now_update">Päivitä OpenRho tällä palvelimella, niin näet tämän</string>
+    <string name="settings_at_work_now_add_computer">Lisää palvelin nähdäksesi sen agentit.</string>
+    <string name="settings_at_work_now_last_seen">Viimeksi nähty %1$s</string>
+    <string name="settings_at_work_now_just_now">juuri nyt</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d min sitten</string>
+    <string name="settings_at_work_now_hours_ago">%1$d t sitten</string>
+    <string name="settings_at_work_now_days_ago">%1$d pv sitten</string>
+    <string name="settings_at_work_now_helper_one">ja 1 avustaja</string>
+    <string name="settings_at_work_now_helpers_many">ja %1$d avustajaa</string>
+    <string name="settings_at_work_now_untitled">Nimetön istunto</string>
+    <string name="settings_at_work_now_opens">Avaa tämä istunto</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Matala</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s ja 1 avustaja</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s ja %3$d avustajaa</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s ja 1 avustaja</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s ja %2$d avustajaa</string>
 </resources>

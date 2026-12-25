@@ -52,11 +52,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Laporkan Balasan Ini</string>
     <string name="transcript_reply_listen_description">Dengar balasan</string>
-    <string name="transcript_reply_listen_loading">Memuatkan audio balasan</string>
     <string name="transcript_reply_listen_pause">Jeda</string>
     <string name="transcript_reply_listen_resume">Sambung</string>
-    <string name="transcript_reply_listen_failed">Tidak dapat memainkan balasan ini</string>
-    <string name="transcript_reply_listen_unavailable">Listen tidak tersedia pada pelayan ini</string>
+    <string name="transcript_reply_listen_stop">Berhenti mendengar</string>
+    <string name="transcript_reply_listen_retry">Dengar semula</string>
+    <string name="transcript_listen_back">Undur 15 saat</string>
+    <string name="transcript_listen_forward">Maju 15 saat</string>
+    <string name="transcript_listen_speed">Kelajuan</string>
+    <string name="transcript_listen_ready">Menyediakan suara…</string>
+    <string name="transcript_listen_volume">Kelantangan anda di tahap paling rendah.</string>
+    <string name="transcript_listen_busy">Panggilan sedang menggunakan bunyi. Ketik ! untuk cuba lagi.</string>
+    <string name="transcript_listen_no_sound">Tiada bunyi. Ketik ! untuk suara lain.</string>
+    <string name="transcript_listen_no_voice">Telefon ini tiada suara untuk membaca. Tambahkan dalam tetapan teks kepada pertuturan Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Salin mesej ralat</string>
@@ -141,11 +148,14 @@
     <string name="transcript_tool_group_updates">Kemas kini</string>
     <string name="transcript_thought">Pemikiran</string>
     <string name="transcript_thinking">Berfikir</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Berfikir selama %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Model ini tidak berkongsi pemikirannya.</string>
+    <string name="transcript_thought_summary">Ini ringkasan. Pembuat model tidak menghantar pemikiran penuh.</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d pemikiran</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">Menggunakan %1$d alat</item>
     </plurals>
 
     <!-- Question rows -->

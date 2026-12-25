@@ -9,6 +9,7 @@ import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
+import ai.opencode.feature.composer.ComposerPersistence
 import ai.opencode.feature.composer.SharedComposerDraft
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.SessionSheetFeature
@@ -295,6 +296,20 @@ private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFea
     }
     SessionFeature.Delegate.OpenConnections ->
         Reduced(if (state.settings != null) state else state.presentingSettings(SettingsFeature.State.connections(state.server)))
+    is SessionFeature.Delegate.SwitchServer -> {
+        if (delegate.server.persistenceID == state.server.persistenceID) return Reduced(state)
+        // The other computer's Home takes this one's place: the draft is saved here, where it waits for a return.
+        val detail = state.sessionDetail
+        if (detail != null && state.catchUp == null && detail.readsOnView && !detail.sessionComposer.isEmpty) {
+            dependency(ComposerPersistence).scheduleDraft(
+                state.server.persistenceID,
+                detail.session?.id,
+                if (detail.session == null) detail.draftProject else null,
+                detail.sessionComposer,
+            )
+        }
+        Reduced(state, Effect.send(Action.Delegate(HomeFeature.DelegateAction.NewSessionOnServerTapped(delegate.server))))
+    }
     SessionFeature.Delegate.ReportProblem -> {
         val context = state.problemReportContext
         Reduced(state, Effect.send(Action.Traces(TraceUploadsFeature.Action.ReportProblemTapped(context, state.problemReportDestination(context)))))
@@ -387,9 +402,14 @@ internal fun notifyVoiceContentBatch(state: State, sessionID: String, events: Li
     } else {
         Effect.send(Action.detail(SessionFeature.Action.voicePresented(VoiceFeature.Action.SessionDelegatorTools(sessionID, toolEvents))))
     }
+    val freeCallEffect: Effect<Action> = if (state.sessionDetail?.voice?.hearsContent(sessionID) == true) {
+        Effect.send(Action.detail(SessionFeature.Action.voicePresented(VoiceFeature.Action.SessionContent(events))))
+    } else {
+        Effect.none()
+    }
     val pushed = forwardToSubagents(state, sessionID, SessionFeature.Action.ContentBatch(sessionID, events))
-    if (state.sessionDetail?.session?.id != sessionID) return Effect.merge(voiceEffect, delegatorToolsEffect, pushed)
-    return Effect.merge(Effect.send(Action.detail(SessionFeature.Action.ContentBatch(sessionID, events))), voiceEffect, delegatorToolsEffect, pushed)
+    if (state.sessionDetail?.session?.id != sessionID) return Effect.merge(voiceEffect, delegatorToolsEffect, freeCallEffect, pushed)
+    return Effect.merge(Effect.send(Action.detail(SessionFeature.Action.ContentBatch(sessionID, events))), voiceEffect, delegatorToolsEffect, freeCallEffect, pushed)
 }
 
 /** A run ended: the call's reply watch settles it, or just hears it stopped. */

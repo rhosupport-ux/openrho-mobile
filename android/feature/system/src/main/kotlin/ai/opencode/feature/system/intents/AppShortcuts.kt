@@ -33,9 +33,9 @@ object AskOpenCodeIntent {
  * Android has no phrase-based shortcut provider; each maps to a door in `res/xml/shortcuts.xml`.
  *
  * - Ask OpenCode → [AskOpenCodeActivity] (App Action `actions.intent.CREATE_MESSAGE`).
- * - Start Voice Call, Background Call, New Session, Open Session → App Action
+ * - Start Voice Call, Background Call, New Chat, Open Session → App Action
  *   `actions.intent.OPEN_APP_FEATURE` into [SystemActionActivity], whose feature name
- *   [feature] reads back; and the Start Call / Open Session / New Session tiles and widgets.
+ *   [feature] reads back; and the Start Call / Open Session / New Chat tiles and widgets.
  *
  * The phrases are kept as the App Action features' names.
  */
@@ -50,10 +50,10 @@ object OpenCodeShortcuts {
         ),
         AppShortcut("Background Call", SFSymbol.ButtonProgrammable, listOf("Start a background call in OpenRho")),
         AppShortcut(
-            "New Session", SFSymbol.SquareAndPencil,
+            "New Chat", SFSymbol.SquareAndPencil,
             listOf("New OpenRho session", "Start a new session in OpenRho", "New OpenRho session in <project>"),
         ),
-        AppShortcut("Open Session", SFSymbol.BubbleLeft, listOf("Open <session> in OpenRho", "Show <session> in OpenRho")),
+        AppShortcut("Open Chat", SFSymbol.BubbleLeft, listOf("Open <chat> in OpenRho", "Show <chat> in OpenRho")),
     )
 
     sealed interface Feature {

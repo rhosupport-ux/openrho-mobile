@@ -38,22 +38,27 @@ data class SystemAction(
         /** The session you'd see on opening the app: the last viewed, else the newest. */
         data object LastViewed : Destination
         data class Session(val id: String) : Destination
-        /** A New Session draft, in a project when one is named. */
+        /** A New Chat draft, in a project when one is named. */
         data class Draft(val projectID: String?) : Destination
+        /** A New Chat draft with words from a web page typed in, never sent. */
+        data class Words(val text: String) : Destination
     }
 
     companion object {
         const val URL_SCHEME = "opencode"
+        const val WORDS_LIMIT = 2_000
 
         /**
          * `opencode://session/<id>?server=<key>`, `opencode://last-session?server=<key>` and
          * `opencode://new-session?server=<key>&project=<id>`, where `<key>` may also be an address.
          * `opencode://server/<base64url address>[/session/<id>]` is the web app's session route.
-         * Links only open: a web page must never be able to start a call.
+         * `openrho://new-session?prompt=<words>` types percent-encoded plain text into a new draft.
+         * Links only open: a web page must never be able to start a call or send a message.
          */
         fun fromUrl(url: String): SystemAction? {
             val uri = runCatching { URI(url) }.getOrNull() ?: return null
-            if (uri.scheme?.lowercase() != URL_SCHEME) return null
+            val isOurs = uri.scheme?.lowercase() == "openrho" && uri.host?.lowercase() == "new-session"
+            if (uri.scheme?.lowercase() != URL_SCHEME && !isOurs) return null
             val query = linkedMapOf<String, String>()
             uri.rawQuery?.split("&")?.forEach { item ->
                 val parts = item.split("=", limit = 2)
@@ -69,7 +74,7 @@ data class SystemAction(
                     SystemAction(query["server"], Destination.Session(path[0]))
                 }
                 "last-session" -> SystemAction(query["server"], Destination.LastViewed)
-                "new-session" -> SystemAction(query["server"], Destination.Draft(query["project"]))
+                "new-session" -> SystemAction(query["server"], words(query["prompt"])?.let(Destination::Words) ?: Destination.Draft(query["project"]))
                 "server" -> {
                     if (path.isEmpty()) return null
                     val address = runCatching { String(Base64.getUrlDecoder().decode(path[0]), Charsets.UTF_8) }.getOrNull() ?: return null
@@ -79,6 +84,21 @@ data class SystemAction(
                 }
                 else -> null
             }
+        }
+
+        /** What a page may type into the message box: visible text, up to [WORDS_LIMIT]. */
+        private fun words(text: String?): String? {
+            text ?: return null
+            val visible = buildString {
+                text.codePoints().forEach { point ->
+                    val hidden = when (Character.getType(point).toByte()) {
+                        Character.CONTROL, Character.FORMAT, Character.PRIVATE_USE, Character.SURROGATE, Character.UNASSIGNED -> true
+                        else -> false
+                    }
+                    if (!hidden || point == '\n'.code || point == 0x200C || point == 0x200D) appendCodePoint(point)
+                }
+            }.trim()
+            return visible.takeIf { it.isNotEmpty() && it.length <= WORDS_LIMIT }
         }
 
         /** Spotlight's identifiers; here a session shortcut's ID: its session's scoped ID. */

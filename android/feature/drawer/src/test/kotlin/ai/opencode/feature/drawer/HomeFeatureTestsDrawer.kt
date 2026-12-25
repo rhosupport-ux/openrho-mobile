@@ -22,17 +22,20 @@ import ai.opencode.feature.drawer.HomeFeatureTestSupport.detail
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.distantPast
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.homeTest
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receive
+import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveBounded
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveDetail
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.settle
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.snapshot
 import ai.opencode.feature.drawer.list.DrawerPinDrag
 import ai.opencode.feature.drawer.list.DrawerPinDragHost
+import ai.opencode.feature.drawer.list.drawerOtherServers
 import ai.opencode.feature.drawer.list.DrawerPinDragItem
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.session.withDraft
 import ai.opencode.feature.session.withPendingFiles
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
+import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.CachedTranscriptSnapshots
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -156,6 +159,79 @@ class HomeFeatureTestsDrawer {
         h.skipInFlightEffects()
     }
 
+
+    @Test
+    fun twoSavedComputersReadTheOthersWithoutTheExperiment() = homeTest { h ->
+        val theirs = session("theirs", "Theirs", date(10))
+        h.setShared(ServerSharedKeys.savedServers, listOf(server, otherServer))
+        var reads = 0
+        val store = h.store(h.state { HomeFeature.State(server, snapshot(listOf(session("mine", "Mine", date(20))))) }) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                homeSnapshot = { asked ->
+                    assertEquals(otherServer, asked)
+                    reads += 1
+                    snapshot(listOf(theirs))
+                },
+                transcript = { _, _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.SessionDrawerArrived(isOpen = true))
+        store.receive(Action.OtherServerSnapshotLoaded::class)
+        assertEquals("A second saved computer is enough; no experiment needed", 1, reads)
+        assertEquals(listOf(theirs), h.shared(ServerSharedKeys.cachedHomeSnapshots)[otherServer.persistenceID]?.snapshot?.sessions)
+        h.skipInFlightEffects()
+    }
+
+    @Test
+    fun aComputerThatDoesNotAnswerLeavesItsLastKnownChats() = homeTest { h ->
+        val theirs = session("theirs", "Theirs", date(10))
+        h.setShared(ServerSharedKeys.savedServers, listOf(server, otherServer))
+        h.setShared(
+            ServerSharedKeys.cachedHomeSnapshots,
+            mapOf(otherServer.persistenceID to CachedHomeSnapshot(serverID = otherServer.persistenceID, snapshot = snapshot(listOf(theirs)), capturedAt = distantPast)),
+        )
+        var asked = 0
+        val store = h.store(h.state { HomeFeature.State(server, snapshot(listOf(session("mine", "Mine", date(20))))) }) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                homeSnapshot = { _ ->
+                    asked += 1
+                    throw OpenCodeClientError(message = "Offline")
+                },
+                transcript = { _, _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.SessionDrawerArrived(isOpen = true))
+        settle()
+        assertEquals(1, asked)
+        assertEquals(
+            "Its last read chats stay",
+            listOf(theirs),
+            h.shared(ServerSharedKeys.cachedHomeSnapshots)[otherServer.persistenceID]?.snapshot?.sessions,
+        )
+        val saved = h.shared(ServerSharedKeys.savedServers)
+        val cached = h.shared(ServerSharedKeys.cachedHomeSnapshots)
+        val listed = h.state { drawerOtherServers(saved, emptySet(), cached, server.persistenceID) }
+        assertEquals("The list still offers them", listOf(theirs), listed.single().snapshot.sessions)
+        assertTrue("The rest of the list still builds", store.state.recentSessions.isNotEmpty())
+        h.skipInFlightEffects()
+    }
+
+    @Test
+    fun aNewChatsComputerRowAsksTheHomeToSwitch() = homeTest { h ->
+        val draft = h.state { SessionFeature.State.draft(server = server, draftProject = null, projects = emptyList()) }
+        val store = h.sessionStore(draft)
+        store.exhaustive = false
+
+        store.send(SessionFeature.Action.ServerPicked(otherServer))
+        store.receiveBounded(
+            { action -> action is SessionFeature.Action.Delegate && action.delegate == SessionFeature.Delegate.SwitchServer(otherServer) },
+            "a switch to the other computer",
+        )
+    }
     @Test
     fun mutesArePersistentServerScopedAndForgottenWithTheSession() = homeTest { h ->
         val recent = session("recent", "Recent", Instant.now())

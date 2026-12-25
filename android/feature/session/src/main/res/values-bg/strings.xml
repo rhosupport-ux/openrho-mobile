@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Изпълнява се</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Готово</string>
+    <string name="session_state_pull_request_open">Отворена заявка за сливане</string>
+    <string name="session_state_merged">Слято</string>
+    <string name="session_state_needs_you">Нуждае се от вас</string>
+    <string name="session_state_needs_you_sign_in">Нуждае се от вас: вход</string>
+    <string name="session_state_working">Работи</string>
+    <string name="session_state_waiting">Изчаква</string>
+    <string name="session_state_waiting_timer">Изчаква таймер</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Изчаква таймер до %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Изчаква лимита</string>
+    <string name="session_state_waiting_limit_until">Изчаква лимита до %1$s</string>
+    <string name="session_state_waiting_agent">Изчаква агент</string>
+    <string name="session_state_waiting_agent_until">Изчаква агент до %1$s</string>
+    <string name="session_state_stopped">Спряно</string>
+    <string name="session_state_stopped_error">Спряно: грешка</string>
+    <string name="session_state_stopped_credit">Спряно: няма кредит</string>
+    <string name="session_state_stopped_limit">Спряно: лимит на плана</string>
+    <string name="session_state_stopped_by_you">Спряно: от вас</string>
+    <string name="session_state_unknown">Не е известно</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">На живо</string>
+    <string name="session_pushed_closed">Затворено</string>
+    <string name="session_pushed_draft">Чернова</string>
+    <string name="session_pushed_conflict">Конфликт</string>
+    <string name="session_pushed_checks_failed">Неуспешни проверки</string>
+    <string name="session_pushed_needs_work">Изисква корекции</string>
+    <string name="session_pushed_checks_running">Изпълняват се проверки</string>
+    <string name="session_pushed_reviewed">Прегледано</string>
+    <string name="session_pushed_pushed">Изпратено</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Изпратено директно в %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d файл, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d файла, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">Още %1$d</item>
+        <item quantity="other">Още %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Отваряне на сайта</string>
+    <string name="session_pushed_view_pull_request">Преглед на заявката за сливане</string>
+    <string name="session_pushed_open_pull_request">Отваряне на заявката за сливане</string>
+    <string name="session_pushed_sign_in">Влезте в GitHub на компютъра си, за да виждате проверките тук.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Показване на работещите субагенти, скриптове и shell процеси</string>
     <string name="session_background_work_collapsed_description">Свито</string>
     <string name="session_background_work_expanded_description">Разгънато</string>
     <string name="session_background_work_open_subagent_label">Отворете сесията на субагента</string>
     <string name="session_background_work_show_shell_label">Показване на изхода на черупката</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Препоръчва се</string>
+    <string name="session_for_you_placeholder">Кажете го с собствени думи</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Показване на целта</string>
     <string name="session_goal_following">Следване на целта</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">Постави на опашка</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Изберете къде да започне сесията</string>
+    <string name="session_draft_computer_choose">Изберете компютър</string>
     <string name="session_project_choose_folder">Изберете папка…</string>
     <string name="session_project_all_projects">Всички проекти</string>
     <string name="session_project_selected_description">Избран</string>
@@ -62,10 +113,19 @@
     <string name="session_folder_empty_title">Няма папки</string>
     <string name="session_folder_search_empty_title">Няма резултати за „%1$s“</string>
     <string name="session_folder_search_empty_message">Проверете правописа или опитайте с друго търсене.</string>
+    <string name="session_files_title">Файлове</string>
+    <string name="session_files_search">Търсене на файлове</string>
+    <string name="session_files_menu">Още</string>
+    <string name="session_files_show_hidden">Показване на скритите файлове</string>
+    <string name="session_files_empty">Няма нищо в тази папка.</string>
+    <string name="session_files_no_match">Няма файл с такова име.</string>
+    <string name="session_files_open_failed">Папката не можа да се отвори</string>
+    <string name="session_files_search_failed">Не можа да се търси в тази папка</string>
+    <string name="session_files_add_to_message">Добавяне към съобщението</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Редактиране на сървъра…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Опитайте да попитате</string>
+    <string name="session_starter_prompts_title">Какво да правим първо?</string>
     <string name="session_starter_prompt_pick_label">Въведете в съобщението</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Неуспешно преименуване</string>
@@ -81,6 +141,17 @@
     <string name="session_fork">Разклоняване</string>
     <string name="session_toggle_on_description">Включено</string>
     <string name="session_toggle_off_description">Изключено</string>
+    <string name="session_menu_thinking">Мислене</string>
+    <string name="session_menu_thinking_open">Винаги отворено</string>
+    <string name="session_menu_thinking_folded">Сгънато</string>
+    <string name="session_menu_thinking_hidden">Скрито</string>
+    <string name="session_guard_menu_title">Колко свободно може да работи?</string>
+    <string name="session_guard_mode_ask">Първо ме питай</string>
+    <string name="session_guard_mode_big">Питане за важни неща</string>
+    <string name="session_guard_mode_go">Просто действай</string>
+    <string name="session_guard_go_sign_description">„Просто действай“ е включено. Няма да се пита за нищо. Докоснете, за да се пита отново за важни неща.</string>
+    <string name="session_guard_switch_on_computer">Включете го от компютъра си</string>
+    <string name="session_read_answers_aloud">Четене на отговорите на глас</string>
     <string name="session_export">Експортиране</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +160,18 @@
     <string name="session_sheet_unknown_description">Неизвестен</string>
     <string name="session_sheet_context_tokens">%1$s токена</string>
     <string name="session_sheet_cost">Цена</string>
+    <string name="session_timers">Таймери</string>
+    <string name="session_timers_every">На всеки %1$s</string>
+    <string name="session_timers_next">Следващ: %1$s</string>
+    <string name="session_timers_waits">Чака %1$s</string>
+    <string name="session_timers_paused">На пауза</string>
+    <string name="session_timers_last_failed">Последното изпълнение беше неуспешно</string>
+    <string name="session_timers_options">Опции за %1$s</string>
+    <string name="session_timers_pause">Пауза</string>
+    <string name="session_timers_resume">Продължи</string>
+    <string name="session_timers_delete">Изтриване на таймера</string>
+    <string name="session_timers_delete_title">Изтриване на този таймер?</string>
+    <string name="session_timers_failed">Неуспешна промяна на таймера</string>
     <string name="session_sheet_media">Медия</string>
     <string name="session_sheet_media_value">Файлове и връзки</string>
     <string name="session_delete_session">Изтриване на сесия</string>
@@ -140,7 +223,6 @@
     <string name="session_back_to_main_description">Назад към основната сесия</string>
     <string name="session_header_open_from_catch_up_label">Отворете сесията и излезте от наваксването</string>
     <string name="session_header_show_details_label">Показване на подробности за сесията</string>
-    <string name="session_header_idle_description">В покой</string>
     <string name="session_header_syncing_description">Синхронизиране</string>
     <string name="session_header_last_known_description">Последно известно състояние</string>
     <string name="session_menu_more_description">Още</string>
@@ -152,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Разгънато</string>
     <string name="session_menu_export_collapsed_description">Свито</string>
     <string name="session_info">Информация за сесията</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Продължаване на %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Неуспешно зареждане на сесията</string>
     <string name="session_location_share_failed_title">Неуспешно споделяне на местоположението</string>
@@ -189,7 +273,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">В покой</string>
     <string name="session_activity_starting_up">Стартиране</string>
     <string name="session_activity_thinking">Мислене</string>
     <string name="session_activity_long_work">Продължителна работа</string>
@@ -201,6 +284,27 @@
     <string name="session_activity_failed">Неуспешно</string>
     <string name="session_working_stopping">Спиране…</string>
     <string name="session_status_working">Работи</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Писане на отговора</string>
+    <string name="session_now_waiting">Изчакване на модела</string>
+    <string name="session_now_words">%1$s думи</string>
+    <string name="session_now_silent">Няма отговор от %1$s</string>
+    <string name="session_now_checking">Няма отговор от %1$s. Проверка на връзката</string>
+    <string name="session_now_lost">Връзката е прекъсната. Нов опит</string>
+    <string name="session_now_reading">Четене на %1$s</string>
+    <string name="session_now_writing">Писане на %1$s</string>
+    <string name="session_now_editing">Редактиране на %1$s</string>
+    <string name="session_now_searching">Търсене на „%1$s“</string>
+    <string name="session_now_running">Изпълнение на %1$s</string>
+    <string name="session_now_asking">Запитване към %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">показване на мислите</string>
+    <string name="session_now_hide_thoughts">скриване на мислите</string>
+    <string name="session_thinking_still">Още мисли.</string>
+    <string name="session_thinking_answer_now">Отговори сега</string>
+    <string name="session_thinking_less">Мисли по-малко</string>
+    <string name="session_thinking_keep_going">Продължи</string>
+    <string name="session_thinking_ask_failed">Няма връзка с модела. Той продължава да мисли</string>
     <string name="session_status_needs_input">Изисква се отговор</string>
     <string name="session_status_done">Готово</string>
 
@@ -234,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Изпрати съобщение</string>
     <string name="session_stop_description">Спрете</string>
+    <string name="session_talk_title">Разговор с Rho</string>
+    <string name="session_talk_how">Кажете каквото искате и направете пауза: Rho отговаря на глас. Прекъснете го или докоснете топчето, за да го спрете.</string>
+    <string name="session_talk_stays_here">Безплатно, без нужда от ключ. Гласът ви остава на това устройство; само думите отиват в тази сесия.</string>
+    <string name="session_talk_leaves">Без нужда от ключ. Това устройство все още не може самостоятелно да превръща речта в думи на вашия език, затова гласовата му услуга прави това на сървърите на производителя. Думите отиват в тази сесия.</string>
+    <string name="session_talk_needs_key">Избраният от вас глас все още няма ключ. Дотогава можете да говорите безплатно.</string>
+    <string name="session_talk_needs_update">Избраният от вас глас изисква по-нов OpenRho на вашия сървър. Дотогава можете да говорите безплатно.</string>
+    <string name="session_talk_start">Започване на разговор</string>
     <string name="session_start_voice_call_description">Започване на гласово обаждане</string>
     <string name="session_model_level_default">По подразбиране</string>
 
@@ -241,6 +352,17 @@
     <string name="session_server_reconnecting">Повторно свързване с %1$s…</string>
     <string name="session_server_connect_failed">Неуспешно свързване с %1$s</string>
     <string name="session_server_sign_in_failed">Неуспешно влизане в %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho е затворен на %1$s</string>
+    <string name="session_server_switched_off">Достъпът от телефон е изключен на %1$s</string>
+    <string name="session_server_lost">%1$s е изключен или няма интернет</string>
+    <string name="session_server_not_connected">%1$s не е свързан</string>
+    <string name="session_server_no_internet">Нямате интернет</string>
+    <string name="session_server_chats_readable">Чатовете ви все още са тук за четене</string>
+    <string name="session_server_maybe_closed">OpenRho може да е затворен там</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Последно видян: %1$s</string>
+    <string name="session_server_seen_just_now">Последно видян: току-що</string>
     <string name="session_server_pair_again">Повторно сдвояване</string>
     <string name="session_server_try_again_click_label">Опитайте отново</string>
     <string name="session_server_pair_again_click_label">Повторно сдвояване</string>
@@ -258,6 +380,20 @@
     <string name="session_move_failed_reason">Неуспешно преместване на сесията</string>
     <string name="session_delivery_waiting_to_send">Изчаква изпращане</string>
     <string name="session_create_failed">Неуспешно създаване на сесията.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Актуализирайте OpenRho на този компютър, за да започнете нещо тук.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Неуспешно включване на %1$s. Съобщението чака.</string>
+    <string name="session_chat_connectors_title">Конектори</string>
+    <string name="session_chat_connectors_loading">Зареждане…</string>
+    <string name="session_chat_connectors_empty">Този компютър не предлага конектори.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Използва малко повече: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Не е свързан</string>
+    <string name="session_chat_connectors_connect_hint">Свържете го на вашия компютър.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Използва малко повече общо: %1$s</string>
+    <string name="session_chat_connectors_free">Нищо не добавя към отговор.</string>
     <string name="session_switch_agent_failed">Неуспешна смяна на агента: %1$s</string>
     <string name="session_switch_model_failed">Неуспешна смяна на модела: %1$s</string>
     <string name="session_pending_send_now_failed_details">Неуспешно изпращане на чакащото съобщение сега: %1$s</string>
@@ -302,9 +438,11 @@
     <string name="session_context_accessibility_value">Използвани %1$d%% от %2$s токена</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Какво прави този проект?</string>
-    <string name="session_starter_code_tour">Разкажи ми накратко за кода</string>
-    <string name="session_starter_recent_changes">Какво се промени тук напоследък?</string>
+    <string name="session_starter_downloads">Разгледайте изтегленията ми и кажете какво може да се изтрие. Засега не променяйте нищо.</string>
+    <string name="session_no_models_title">Остава едно нещо на компютъра ви</string>
+    <string name="session_no_models_note">OpenRho там пита с какво да мисли. Изберете едно, и ще можете да му говорите от тук.</string>
+    <string name="session_no_models_done">Готово, започнете</string>
+    <string name="session_starter_set_up">Помогнете ми да настроя %1$s в OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Неуспешно обновяване на изхода</string>

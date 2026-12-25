@@ -12,6 +12,14 @@
     <string name="drawer_catch_up_swipe_mark_read">既読に\nする</string>
     <string name="drawer_catch_up_swipe_keep_unread">未読の\nままにする</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">あなたへ</string>
+    <string name="drawer_for_you_leave_description">「あなたへ」を終了</string>
+    <string name="drawer_for_you_later">後で</string>
+    <string name="drawer_for_you_done">完了</string>
+    <string name="drawer_for_you_sent">送信済み</string>
+    <string name="drawer_for_you_open_action">エージェントの表示・質問を確認</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">セッション一覧を閉じる</string>
 
@@ -19,6 +27,10 @@
     <string name="drawer_delete_session_title">「%1$s」を削除しますか？</string>
     <string name="drawer_delete_session_message">サーバーからセッションが削除され、すべてのクライアントで利用できなくなります。</string>
     <string name="drawer_new_session">新しいセッション</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">セッション</string>
+    <string name="drawer_side_code">コード</string>
+    <string name="drawer_side_label">セッションまたはコード</string>
     <string name="drawer_start_voice_call_description">音声通話を開始</string>
 
     <!-- Archived page -->
@@ -77,8 +89,6 @@
     <string name="drawer_delete_sessions_message">サーバーからこれらのセッションが削除され、すべてのクライアントで利用できなくなります。</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">入力が必要です</string>
-    <string name="drawer_inbox_working">作業中</string>
     <string name="drawer_inbox_unread">未読</string>
 
     <!-- Drawer button -->
@@ -126,8 +136,8 @@
     <string name="drawer_row_pinned_state">ピン留め済み</string>
     <string name="drawer_row_muted_state">ミュート中</string>
     <string name="drawer_row_hidden_state">非表示</string>
-    <string name="drawer_row_needs_input_state">入力が必要です</string>
-    <string name="drawer_row_working_state">作業中</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s が開始</string>
     <string name="drawer_row_unread_state">未読</string>
     <string name="drawer_row_unsent_failed_state">送信できませんでした</string>
     <string name="drawer_row_unsent_sending_state">送信中</string>
@@ -170,4 +180,5 @@
     <string name="drawer_appearance_preview_change_scroll">テキストが届いてもスクロール位置を維持する。</string>
     <string name="drawer_appearance_preview_change_tools">**ツールの進行状況**を見やすくする。</string>
     <string name="drawer_notifications_change_error">通知設定を変更できませんでした。もう一度試してください。</string>
+    <string name="drawer_notifications_needs_newer_openrho">あなたのサーバーには、より新しい OpenRho が必要です</string>
 </resources>

@@ -31,6 +31,12 @@ object VoiceSharedKeys {
     /** Settings › Voice › Voice Provider. Automatic by default. */
     val voiceServerChoice = SharedKey.appStorage<VoiceServerChoice>("voice-server", VoiceServerChoice.Automatic)
 
+    /** Settings › Voice › Thinks: this phone alone, or a voice model on the person's own key. */
+    val talkWay = SharedKey.appStorage("talk-way", TalkWay.automatic)
+
+    /** The first tap on the wave said what a call is. */
+    val talkIntroduced = SharedKey.appStorage("talk-introduced", false)
+
     /** Settings › Voice › Delegator. Built-in by default. */
     val voiceDelegatorChoice = SharedKey.appStorage<VoiceDelegatorChoice>("voice-delegator-choice", VoiceDelegatorChoice.BuiltIn)
 
@@ -74,8 +80,23 @@ object VoiceSharedKeys {
     /** Reconnect epochs for [rhoVoiceModelsByServer], like [voiceModelsEpochs]. */
     val rhoVoiceModelsEpochs = SharedKey.inMemory<Map<String, Int>>("rho-voice-models-epochs", emptyMap())
 
-    /** What each server (by `persistenceID`) last said of its Listen route ([SpeechSupportCache]). */
-    val speechSupportByServer = SharedKey.inMemory<Map<String, SpeechSupportAnswer>>("speech-support-by-server", emptyMap())
+    /**
+     * Settings › Voice: what hears and what speaks, each computer's own (by `persistenceID`), so a
+     * restart or a switch keeps them.
+     */
+    val voiceMakersByServer = SharedKey.appStorage<Map<String, VoiceMakerPicks>>("voice-makers-by-server", emptyMap())
+
+    /** The phone's voice Listen reads with, by its engine's name for it. Null: the one Android uses for the language. */
+    val listenVoice = SharedKey.appStorage<String?>("listen-voice", null)
+
+    /** How fast Listen reads: one of [ListenPlace.speeds]. */
+    val listenSpeed = SharedKey.appStorage("listen-speed", 1f)
+
+    /** Every finished answer in the session in front is read by itself. */
+    val readsAnswersAloud = SharedKey.appStorage("listen-reads-answers", false)
+
+    /** Settings › Voice › Takes turns, for the next call. */
+    val voiceTurns = SharedKey.appStorage("voice-turns", VoiceTurns())
 
     /** Phone-local voice transcripts keyed by `serverID:sessionID`. */
     val voiceTranscripts = SharedKey.fileStorage<Map<String, VoiceTranscriptRecord>>(

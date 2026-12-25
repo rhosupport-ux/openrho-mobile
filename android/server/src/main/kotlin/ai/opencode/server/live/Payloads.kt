@@ -2,6 +2,7 @@ package ai.opencode.server.live
 
 import ai.opencode.server.model.OpenCodeFormField
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.ConnectionRoute
@@ -26,6 +27,7 @@ import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeProjectIcon
+import ai.opencode.server.model.OpenCodeServerHealth
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeTranscriptFile
 import ai.opencode.server.model.PastedText
@@ -121,12 +123,37 @@ internal data class GoalInfo(val objective: String, val status: String, val reas
     fun goal(): OpenCodeGoal? = OpenCodeGoal.Status.of(status)?.let { OpenCodeGoal(objective, it, reason) }
 }
 
+/** `GET /api/info`'s `health`, from a computer that reports it. Each part is optional. */
+@Serializable
+internal data class ServerHealthPayload(
+    val cpu: Cpu? = null,
+    val memory: Space? = null,
+    val disk: Space? = null,
+) {
+    @Serializable
+    data class Cpu(val cores: Int? = null, val busy: Double? = null)
+
+    @Serializable
+    data class Space(val total: Long? = null, val free: Long? = null)
+
+    fun health() = OpenCodeServerHealth(
+        cpu = cpu?.let { OpenCodeServerHealth.Cpu(it.cores, it.busy) },
+        memory = memory?.let { OpenCodeServerHealth.Space(it.total, it.free) },
+        disk = disk?.let { OpenCodeServerHealth.Space(it.total, it.free) },
+    )
+}
+
 /**
- * V2 `GET /api/info`: the fields every V2 server sends, and the addresses it listens on. Required
- * fields only OpenCode reports make decoding reject other servers.
+ * V2 `GET /api/info`: the fields every V2 server sends, the addresses it listens on, and how it is
+ * doing. Required fields only OpenCode reports make decoding reject other servers.
  */
 @Serializable
-internal data class ServerInfoPayload(val version: String, val pid: Int, val urls: List<String>? = null) {
+internal data class ServerInfoPayload(
+    val version: String,
+    val pid: Int,
+    val urls: List<String>? = null,
+    val health: ServerHealthPayload? = null,
+) {
     /**
      * See [requestHealth]; `server.url` is the address that answered. A password, or a server
      * with one address, needs nothing more. Without a password, an answer on a local network could
@@ -181,7 +208,7 @@ internal data class PairingSessionPayload(val token: String, val deviceName: Str
 }
 
 @Serializable
-internal data class InfoPayload(val urls: List<String>? = null, val paths: Paths? = null) {
+internal data class InfoPayload(val urls: List<String>? = null, val paths: Paths? = null, val hostname: String? = null) {
     @Serializable
     data class Paths(val tmp: String)
 }
@@ -215,6 +242,9 @@ internal data class SessionPayload(
     val agent: String? = null,
     val cost: Double? = null,
     val revert: RevertPayload? = null,
+    /** Free-form: only the For You card is read, and anything else never spoils the session. */
+    val metadata: JsonElement? = null,
+    val state: JsonElement? = null,
 )
 
 @Serializable
@@ -239,6 +269,8 @@ internal data class ModelInfoPayload(
     val capabilities: Capabilities? = null,
     val limit: Limit? = null,
     val variants: List<Variant>? = null,
+    val defaultVariant: String? = null,
+    val thoughts: String? = null,
 ) {
     @Serializable data class Capabilities(val input: List<String>? = null)
     @Serializable data class Limit(val context: Int? = null)
@@ -279,6 +311,8 @@ internal data class ModelInfoPayload(
             contextLimit = limit?.context?.takeIf { it > 0 },
             catalogID = id?.takeIf { it != modelID },
             variants = (variants ?: emptyList()).map { it.id }.filter { it != "default" },
+            defaultVariant = defaultVariant?.takeIf { default -> variants.orEmpty().any { it.id == default } && default != "default" },
+            summarizesThoughts = thoughts == "summary",
             canonicalProviderID = canonical,
             providerName = providerNames[providerID],
         )
@@ -603,7 +637,9 @@ internal data class ContentPartPayload(
                 )
                 "reasoning" -> ContentPartPayload(
                     type,
-                    text = if (shared(SharedKeys.showThinking).value) c.opt("text") { it.str() } else null,
+                    // Null hides it; "" is a thought its maker didn't share.
+                    text = if (shared(SharedKeys.thinkingView).value == ThinkingView.Hidden) null else c.opt("text") { it.str() } ?: "",
+                    time = c.opt("time") { WireJson.decodeFromJsonElement(PartTime.serializer(), it) },
                 )
                 else -> ContentPartPayload(type)
             }
@@ -679,7 +715,7 @@ internal data class LocatedPayload<T>(val location: Location? = null, val data: 
 }
 
 @Serializable
-internal data class MCPServerPayload(val name: String, val status: Status, val integrationID: String? = null) {
+internal data class MCPServerPayload(val name: String, val status: Status, val integrationID: String? = null, val may: String? = null) {
     @Serializable
     data class Status(val status: String, val error: String? = null)
 }

@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Αδυναμία σύνδεσης με %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Αδυναμία σύνδεσης με %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">τον διακομιστή</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Όνομα</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Έγινε σύνδεση με %1$s</string>
     <string name="app_account_your_servers">Οι διακομιστές σας</string>
-    <string name="app_account_sign_in_rhobear">Σύνδεση με RHOBEAR</string>
     <string name="app_account_sign_in_hint">Συνδεθείτε στο RHOBEAR για πρόσβαση στους διακομιστές του λογαριασμού σας από οπουδήποτε, χωρίς διεύθυνση ή κωδικό πρόσβασης.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Στείλτε μου σύνδεσμο σύνδεσης με email</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Η σύνδεσή σας στο RHOBEAR τερματίστηκε. Συνδεθείτε ξανά για να δείτε τους διακομιστές σας.</string>
     <string name="app_account_expired">Η σύνδεση άργησε πολύ και έληξε. Δοκιμάστε ξανά.</string>
     <string name="app_account_failed">Η σύνδεση δεν ολοκληρώθηκε (%1$s). Δοκιμάστε ξανά.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Πρόγραμμα</string>
+    <string name="app_plans_per_month">%1$s τον μήνα</string>
+    <string name="app_plans_get">Απόκτηση %1$s</string>
+    <string name="app_plans_terms">Ανανεώνεται κάθε μήνα σε αυτή την τιμή μέχρι να το ακυρώσετε στο Google Play.</string>
+    <string name="app_plans_credits_left">Απομένουν %1$s από %2$s μονάδες</string>
+    <string name="app_plans_renews">Ανανεώνεται στις %1$s</string>
+    <string name="app_plans_ends">Λήγει στις %1$s</string>
+    <string name="app_plans_manage">Διαχείριση στο Google Play</string>
+    <string name="app_plans_pending">Το Google Play περιμένει ακόμη την πληρωμή σας. Το πρόγραμμα θα ανοίξει όταν φτάσει.</string>
+    <string name="app_plans_has_one">Αυτός ο λογαριασμός έχει ήδη πρόγραμμα.</string>
+    <string name="app_plans_other_account">Το πρόγραμμα σε αυτόν τον Λογαριασμό Google ανήκει σε άλλον λογαριασμό RHOBEAR. Συνδεθείτε με εκείνον για να το χρησιμοποιήσετε.</string>
+    <string name="app_plans_paid_not_open">Πληρώσατε, αλλά δεν μπορέσαμε ακόμη να ανοίξουμε το πρόγραμμά σας. Δεν θα πληρώσετε δύο φορές.</string>
+    <string name="app_plans_failed">Δεν ήταν δυνατή η λήψη του προγράμματος. Δοκιμάστε ξανά.</string>
+    <string name="app_plans_you_renews">Ανανεώνεται %1$s</string>
+    <string name="app_plans_you_ends">Λήγει %1$s</string>
+    <string name="app_plans_you_google">Η Google διαχειρίζεται αυτό το πακέτο, γι\' αυτό η ακύρωση γίνεται στη δική της σελίδα.</string>
+    <string name="app_plans_you_ended">Το πακέτο σας λήγει στις %1$s. Έχετε τα πάντα μέχρι τότε.</string>
+    <string name="app_plans_cancel_title">Ακύρωση του %1$s;</string>
+    <string name="app_plans_cancel_did_since">Τι κάνετε με αυτό από %1$s</string>
+    <string name="app_plans_cancel_did">Τι κάνετε με αυτό</string>
+    <string name="app_plans_cancel_until">Το πακέτο σας ισχύει μέχρι %1$s. Έχετε τα πάντα μέχρι τότε. Μετά τελειώνουν οι πιστώσεις από αυτό το πακέτο.</string>
+    <string name="app_plans_cancel_credit">Οι πιστώσεις που αγοράσατε μόνοι σας μένουν δικές σας.</string>
+    <string name="app_plans_cancel_why">Γιατί; Μόνο αν θέλετε να το πείτε.</string>
+    <string name="app_plans_cancel_why_costs">Είναι πολύ ακριβό</string>
+    <string name="app_plans_cancel_why_unused">Δεν το χρησιμοποιώ αρκετά</string>
+    <string name="app_plans_cancel_why_missing">Λείπει κάτι</string>
+    <string name="app_plans_cancel_why_broken">Κάτι δεν δούλεψε</string>
+    <string name="app_plans_cancel_why_once">Το χρειάστηκα μόνο μία φορά</string>
+    <string name="app_plans_cancel_keep">Κρατήστε το πακέτο μου</string>
+    <string name="app_plans_cancel_at_google">Ακύρωση στη Google</string>
+    <string name="app_plans_delete_first">Το Google Play ανανεώνει ακόμη το πρόγραμμά σας. Ακυρώστε το πρώτα εκεί και μετά διαγράψτε τον λογαριασμό σας.</string>
     <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης OpenRho. Στον διακομιστή σας, ανοίξτε Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές και μετά σαρώστε τον κωδικό QR ή αντιγράψτε τον σύνδεσμο ζευγοποίησης.</string>
     <string name="app_pairing_unusable_address">Αδυναμία χρήσης του «%1$s» από αυτόν τον κωδικό ζευγοποίησης: %2$s.</string>
     <string name="app_pairing_loopback">Αυτός ο διακομιστής ακούει μόνο στο localhost, οπότε αυτό το %1$s δεν μπορεί να συνδεθεί σε αυτόν. Εναλλακτικά, κάντε ζευγοποίηση από Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές, κάτι που λειτουργεί από οποιοδήποτε δίκτυο.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Επικολλήστε τον σύνδεσμο ζευγοποίησης από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστή, ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης με τους οποίους εκτελείται ο διακομιστής OpenRho σας.</string>
     <string name="app_server_form_hint_edit_paired">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής. Έχει γίνει ζευγοποίηση, οπότε ο κωδικός πρόσβασής του είναι διακριτικό συνεδρίας. Σαρώστε νέο κωδικό ζευγοποίησης αντί να τον αλλάξετε.</string>
     <string name="app_server_form_hint_edit">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής.</string>
+    <string name="app_account_unreachable">Δεν είναι δυνατή η σύνδεση αυτή τη στιγμή. Ελέγξτε το ίντερνετ ή συνδέστε τον διακομιστή σας αντί γι\' αυτό.</string>
 </resources>

@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Yoxdur</string>
     <string name="core_session_list_grouping_date_title">Tarix</string>
     <string name="core_session_list_grouping_project_title">Layihə</string>
+    <string name="core_session_list_grouping_server_title">Server</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent seçimi</string>
-    <string name="core_experiment_hide_models_title">İstifadə olunmayan modelləri gizlət</string>
     <string name="core_experiment_auto_accept_permissions_title">İcazələri avtomatik qəbul et</string>
     <string name="core_experiment_background_call_intent_title">Arxa plan zəngi üçün qısa yol</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho sessiya yönləndiricisi</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistem</string>
+    <string name="core_theme_graphite_title">Qrafit</string>
+    <string name="core_theme_pink_title">Çəhrayı</string>
+    <string name="core_theme_clear_title">Aydın rənglər</string>
     <string name="core_appearance_color_scheme_system_title">Sistem</string>
     <string name="core_appearance_color_scheme_light_title">Açıq</string>
     <string name="core_appearance_color_scheme_dark_title">Tünd</string>

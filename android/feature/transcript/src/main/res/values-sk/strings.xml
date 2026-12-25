@@ -55,11 +55,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Nahlásiť túto odpoveď</string>
     <string name="transcript_reply_listen_description">Vypočuť odpoveď</string>
-    <string name="transcript_reply_listen_loading">Načítava sa zvuk odpovede</string>
     <string name="transcript_reply_listen_pause">Pozastaviť</string>
     <string name="transcript_reply_listen_resume">Pokračovať</string>
-    <string name="transcript_reply_listen_failed">Nepodarilo sa prehrať túto odpoveď</string>
-    <string name="transcript_reply_listen_unavailable">Počúvanie nie je na tomto serveri dostupné</string>
+    <string name="transcript_reply_listen_stop">Zastaviť počúvanie</string>
+    <string name="transcript_reply_listen_retry">Počúvať znova</string>
+    <string name="transcript_listen_back">O 15 sekúnd späť</string>
+    <string name="transcript_listen_forward">O 15 sekúnd dopredu</string>
+    <string name="transcript_listen_speed">Rýchlosť</string>
+    <string name="transcript_listen_ready">Hlas sa pripravuje…</string>
+    <string name="transcript_listen_volume">Hlasitosť je úplne stiahnutá.</string>
+    <string name="transcript_listen_busy">Zvuk používa hovor. Klepnutím na ! to skúste znova.</string>
+    <string name="transcript_listen_no_sound">Žiadny zvuk. Klepnutím na ! skúsite iný hlas.</string>
+    <string name="transcript_listen_no_voice">Tento telefón nemá hlas na čítanie. Pridajte ho v nastaveniach prevodu textu na reč v Androide.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Chyba kopírovania</string>
@@ -147,17 +154,17 @@
     <string name="transcript_tool_group_updates">Aktualizácie</string>
     <string name="transcript_thought">Myšlienka</string>
     <string name="transcript_thinking">Premýšľanie</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Premýšľanie: %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Tento model svoje myšlienky nezdieľal.</string>
+    <string name="transcript_thought_summary">Toto je zhrnutie. Tvorca modelu neposiela úplné myšlienky.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d myšlienka</item>
         <item quantity="few">%1$d myšlienky</item>
         <item quantity="many">%1$d myšlienky</item>
         <item quantity="other">%1$d myšlienok</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Použitý %1$d nástroj</item>
-        <item quantity="few">Použité %1$d nástroje</item>
-        <item quantity="many">Použité nástroje: %1$d</item>
-        <item quantity="other">Použitých %1$d nástrojov</item>
     </plurals>
 
     <!-- Question rows -->

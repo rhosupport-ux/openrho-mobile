@@ -33,7 +33,6 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         val isFirstRun: Boolean = false,
         /** The view is on screen. */
         val isShowing: Boolean = false,
-        val mode: Mode = Mode.desktop,
         /** The camera, once the scanner asked; null before. */
         val camera: CameraAccess? = null,
         /** A code the camera found, held while the viewfinder tightens. */
@@ -56,9 +55,6 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         /** The computer the landing is for. */
         val landedName: String? = null,
     )
-
-    /** Where OpenCode runs on the computer: which steps the page lists. */
-    enum class Mode { desktop, cli }
 
     /** What the Add Server sheet asks for: a pairing link, or a server's address and how to sign in. */
     enum class ManualMethod { link, address }
@@ -111,7 +107,6 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
     sealed interface Action {
         data object Appeared : Action
         data object Disappeared : Action
-        data class ModeTapped(val mode: Mode) : Action
         data object ScanTapped : Action
         data class CameraChecked(val access: CameraAccess) : Action
         data object CancelScanTapped : Action
@@ -172,14 +167,6 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
             ),
             Effect.cancel(listOf(CancelID.Lock, CancelID.Pasted, CancelID.Camera, CancelID.Landing)),
         )
-
-        is Action.ModeTapped ->
-            if (action.mode == state.mode) {
-                Reduced(state)
-            } else {
-                dependency(HapticsClient).play(Haptic.selection)
-                Reduced(state.copy(mode = action.mode))
-            }
 
         Action.ScanTapped -> {
             val camera = dependency(ServerCameraClient)

@@ -101,7 +101,7 @@ fun RunErrorRow(
         error.line(error.resetAt?.let { TranscriptTimeStamps.reset(it, Instant.now(), hour24 = DateFormat.is24HourFormat(context)) })
     }
     val lineSemantics = Modifier.clearAndSetSemantics {
-        contentDescription = lineText
+        contentDescription = listOfNotNull(lineText, error.refusedBy).joinToString(", ")
         customActions = actions.drop(1).map { action ->
             CustomAccessibilityAction(menuTitle(action)) { perform(action); true }
         }.plus(CustomAccessibilityAction(copyErrorLabel) { copy(error.details); true }).withinNodeLimit()
@@ -145,13 +145,16 @@ fun RunErrorRow(
                         size = OpenCodeIconSize.small,
                         tint = colors.danger,
                     )
-                    Text(
-                        if (error.isUsageLimit) AnnotatedString(lineText) else runErrorText(lineText),
-                        style = OpenCodeTextStyles.subheadline,
-                        color = colors.text,
-                        maxLines = 6,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            if (error.isUsageLimit) AnnotatedString(lineText) else runErrorText(lineText),
+                            style = OpenCodeTextStyles.subheadline,
+                            color = colors.text,
+                            maxLines = 6,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        error.refusedBy?.let { Text(it, style = OpenCodeTextStyles.caption1, color = colors.secondaryText) }
+                    }
                 }
                 if (primary != null) {
                     HorizontalDivider(color = colors.border)

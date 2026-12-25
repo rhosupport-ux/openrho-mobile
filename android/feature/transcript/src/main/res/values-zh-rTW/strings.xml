@@ -52,11 +52,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">檢舉此回覆</string>
     <string name="transcript_reply_listen_description">聆聽回覆</string>
-    <string name="transcript_reply_listen_loading">正在載入回覆音訊</string>
     <string name="transcript_reply_listen_pause">暫停</string>
     <string name="transcript_reply_listen_resume">繼續</string>
-    <string name="transcript_reply_listen_failed">無法播放此回覆</string>
-    <string name="transcript_reply_listen_unavailable">此伺服器不支援聆聽功能</string>
+    <string name="transcript_reply_listen_stop">停止收聽</string>
+    <string name="transcript_reply_listen_retry">重新收聽</string>
+    <string name="transcript_listen_back">倒轉 15 秒</string>
+    <string name="transcript_listen_forward">快轉 15 秒</string>
+    <string name="transcript_listen_speed">速度</string>
+    <string name="transcript_listen_ready">正在準備語音…</string>
+    <string name="transcript_listen_volume">音量已調到最低。</string>
+    <string name="transcript_listen_busy">通話正在使用聲音。輕觸 ! 重試。</string>
+    <string name="transcript_listen_no_sound">沒有聲音。輕觸 ! 換一個語音。</string>
+    <string name="transcript_listen_no_voice">這支手機沒有可用於朗讀的語音。請在 Android 的文字轉語音設定中新增。</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">複製錯誤</string>
@@ -141,11 +148,14 @@
     <string name="transcript_tool_group_updates">更新</string>
     <string name="transcript_thought">思考</string>
     <string name="transcript_thinking">思考中</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">思考了 %1$s</string>
+    <string name="transcript_seconds">%1$d 秒</string>
+    <string name="transcript_minutes_seconds">%1$d 分 %2$d 秒</string>
+    <string name="transcript_thought_not_shared">此模型未分享其思考過程。</string>
+    <string name="transcript_thought_summary">這是摘要。模型供應商不傳送完整的思考過程。</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d 項思考</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">已使用 %1$d 個工具</item>
     </plurals>
 
     <!-- Question rows -->

@@ -232,7 +232,7 @@ class ServerVoiceTests {
         openAIStore.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.openAI),
+                callPlace = VoiceCallPlace("Computer 1", VoiceProviderOption.Brand.openAI),
                 activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
                 startedTarget = startedTarget(),
                 activeVoice = CallVoice.marin,
@@ -277,7 +277,7 @@ class ServerVoiceTests {
         geminiStore.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.gemini),
+                callPlace = VoiceCallPlace("Computer 1", VoiceProviderOption.Brand.gemini),
                 activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive),
                 startedTarget = startedTarget(),
                 activeVoice = CallVoice.marin,
@@ -336,7 +336,7 @@ class ServerVoiceTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.openAI),
+                callPlace = VoiceCallPlace("Computer 1", VoiceProviderOption.Brand.openAI),
                 activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
                 startedTarget = startedTarget(),
                 activeVoice = CallVoice.marin,
@@ -459,7 +459,7 @@ class ServerVoiceTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.openAI),
+                callPlace = VoiceCallPlace("Computer 1", VoiceProviderOption.Brand.openAI),
                 activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
                 startedTarget = startedTarget(),
                 activeVoice = CallVoice.marin,
@@ -841,7 +841,7 @@ class ServerVoiceTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.openAI),
+                callPlace = VoiceCallPlace("Computer 1", VoiceProviderOption.Brand.openAI),
                 activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
                 startedTarget = startedTarget(),
                 activeVoice = CallVoice.marin,

@@ -8,6 +8,7 @@ import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.diagnostics.DiagnosticsStreamName
 import ai.opencode.core.diagnostics.DiagnosticsStreamProgress
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.EventBatcher
@@ -24,7 +25,9 @@ import ai.opencode.server.R
 import ai.opencode.server.SelfViewReceipts
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.core.log.AppLog
+import ai.opencode.server.model.instantFromMillis
 import ai.opencode.server.retry.TransportFailure
+import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlin.time.Duration
@@ -35,6 +38,7 @@ import ai.opencode.server.internal.WireJson
 import ai.opencode.server.internal.obj
 import ai.opencode.server.internal.opt
 import ai.opencode.server.internal.str
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeProjectIcon
 import ai.opencode.server.model.OpenCodeToolBounds
@@ -60,6 +64,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.Call
 import okhttp3.Request
 
@@ -443,7 +449,7 @@ private val HANDLED_TYPES = setOf(
     "session.execution.succeeded", "session.execution.failed", "session.execution.interrupted",
     "session.created", "session.forked", "session.viewed",
     "session.revert.staged", "session.revert.cleared", "session.revert.committed",
-    "session.renamed", "session.deleted", "session.archived", "session.unarchived",
+    "session.renamed", "session.metadata.updated", "session.deleted", "session.archived", "session.unarchived",
     "session.inbox.cancelled", "session.inbox.enqueued", "session.inbox.delivery.changed", "session.inbox.delivered",
     "session.step.started", "session.step.streamed", "session.step.ended", "session.step.failed",
     "session.text.started", "session.text.delta", "session.text.ended",
@@ -456,7 +462,7 @@ private val HANDLED_TYPES = setOf(
     "session.compaction.ended", "session.compaction.failed", "session.shell.started", "session.shell.ended",
     "permission.asked", "form.created", "permission.replied", "form.replied", "form.cancelled",
     "shell.created", "shell.exited", "shell.deleted", "experimental.job.updated", "rpc.opencode.goal.changed",
-    "project.updated",
+    "project.updated", "guard.updated",
     "model.updated", "provider.updated", "agent.updated", "command.updated", "skill.updated",
     "mcp.status.changed", "integration.updated",
 )
@@ -482,7 +488,9 @@ internal fun decodeStreamFrame(text: String): OpenCodeServerEvent? {
     if (type == "experimental.job.updated") return decodeJobUpdated(envelope["data"])
     if (type == "rpc.opencode.goal.changed") return decodeGoalChanged(envelope["data"])
     val data: EventPayload? = envelope["data"]?.takeUnless { it is JsonNull }?.let(::decodePayload)
-    return serverEvent(type, data)
+    // Only thoughts are timed; an event without a usable time still counts.
+    val at = if (type.startsWith("session.reasoning.")) runCatching { envelope.opt("created") { it.jsonPrimitive.double } }.getOrNull() else null
+    return serverEvent(type, data, at?.let(::instantFromMillis))
 }
 
 private fun decodeJobUpdated(element: JsonElement?): OpenCodeServerEvent? {
@@ -507,7 +515,7 @@ private fun decodeGoalChanged(element: JsonElement?): OpenCodeServerEvent? =
 private fun decodePayload(element: JsonElement): EventPayload? =
     try { WireJson.decodeFromJsonElement(EventPayload.serializer(), element) } catch (_: Exception) { null }
 
-private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent? {
+private fun serverEvent(type: String, data: EventPayload?, at: Instant?): OpenCodeServerEvent? {
     fun content(make: (String) -> OpenCodeLiveContentEvent): OpenCodeServerEvent? {
         val sessionID = data?.sessionID ?: return null
         val messageID = data.assistantMessageID ?: return null
@@ -551,6 +559,10 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
             val title = data.title ?: return null
             OpenCodeServerEvent.SessionRenamed(id, title)
         }
+        "session.metadata.updated" -> {
+            val id = data?.sessionID ?: return null
+            OpenCodeServerEvent.ForYouChanged(id, data.metadata?.let { ForYouCard.read(OpenCodeJSONValue.toElement(OpenCodeJSONValue.Object(it)), id) })
+        }
         "session.moved" -> {
             val id = data?.sessionID ?: return null
             // Home invalidates its messages too, as for the content-free events below.
@@ -565,6 +577,7 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
             val canonical = data.canonical ?: return null
             OpenCodeServerEvent.ProjectUpdated(ProjectPayload(id, canonical, data.name, data.repository, data.icon).project())
         }
+        "guard.updated" -> OpenCodeServerEvent.GuardChanged(data?.sessionID)
         "model.updated", "provider.updated" -> OpenCodeServerEvent.ModelsChanged
         "agent.updated" -> OpenCodeServerEvent.AgentsChanged
         "command.updated" -> OpenCodeServerEvent.CommandsChanged
@@ -602,14 +615,16 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
             val text = data?.text ?: return null
             ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.TextEnded(id, ordinal, text) }
         }
-        "session.reasoning.started" -> ordinalContent(OpenCodeLiveContentEvent::ReasoningStarted)
+        "session.reasoning.started" -> {
+            ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningStarted(id, ordinal, at) }
+        }
         "session.reasoning.delta" -> {
-            val delta = if (shared(SharedKeys.showThinking).value) data?.delta else null
+            val delta = if (shared(SharedKeys.thinkingView).value != ThinkingView.Hidden) data?.delta else null
             ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningDelta(id, ordinal, delta) }
         }
         "session.reasoning.ended" -> {
-            val text = if (shared(SharedKeys.showThinking).value) data?.text else null
-            ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningEnded(id, ordinal, text) }
+            val text = if (shared(SharedKeys.thinkingView).value != ThinkingView.Hidden) data?.text else null
+            ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningEnded(id, ordinal, text, at.takeIf { text != null }) }
         }
         "session.tool.input.started" -> {
             val name = data?.name ?: return null

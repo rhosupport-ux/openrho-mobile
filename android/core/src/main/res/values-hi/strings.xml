@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">कोई नहीं</string>
     <string name="core_session_list_grouping_date_title">तारीख</string>
     <string name="core_session_list_grouping_project_title">प्रोजेक्ट</string>
+    <string name="core_session_list_grouping_server_title">सर्वर</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">एजेंट का चयन</string>
-    <string name="core_experiment_hide_models_title">इस्तेमाल न होने वाले मॉडल छिपाएँ</string>
     <string name="core_experiment_auto_accept_permissions_title">अनुमतियाँ स्वतः स्वीकार करें</string>
     <string name="core_experiment_background_call_intent_title">बैकग्राउंड कॉल शॉर्टकट</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho सेशन डेलीगेटर</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">सिस्टम</string>
+    <string name="core_theme_graphite_title">ग्रेफ़ाइट</string>
+    <string name="core_theme_pink_title">गुलाबी</string>
+    <string name="core_theme_clear_title">साफ़ रंग</string>
     <string name="core_appearance_color_scheme_system_title">सिस्टम</string>
     <string name="core_appearance_color_scheme_light_title">हल्की</string>
     <string name="core_appearance_color_scheme_dark_title">गहरी</string>

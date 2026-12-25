@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho\'i serveriga ei saanud ühendust</string>
     <string name="server_error_folder_gone">Kausta pole enam</string>
     <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Uuenda OpenRho\'i oma serveris.</string>
+    <string name="server_error_chat_connectors_unsupported">Selles serveris pole seansside ühendajaid. Uuenda OpenRho seal.</string>
     <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Uuenda OpenRho\'i oma serveris.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -202,8 +203,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Väljas</string>
+    <string name="server_model_variant_on">Sees</string>
     <string name="server_model_variant_extra_high">Eriti kõrge</string>
     <string name="server_model_variant_max">Maksimaalne</string>
     <string name="server_delivery_steering">Suunamine</string>
     <string name="server_delivery_queued">Järjekorras</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Vastab internetita</string>
 </resources>

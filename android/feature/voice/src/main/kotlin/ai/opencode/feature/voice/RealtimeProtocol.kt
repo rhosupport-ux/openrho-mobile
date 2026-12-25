@@ -87,6 +87,7 @@ data class RealtimeSessionConfig(
      * silence, so a pause mid-sentence doesn't end the user's turn.
      */
     val turnEagerness: String = "low",
+    val turns: VoiceTurns = VoiceTurns(),
     /** Raise to Talk: whether the call starts at the ear (receiver) rather than on the speaker. */
     val isAtEar: Boolean = false,
     /** The server brokering the session through `POST /api/experimental/voice/session`. */
@@ -153,12 +154,7 @@ data class RealtimeSessionConfig(
                 "model" to RealtimeJSONs.string(transcriptionModel),
                 "languages" to RealtimeJSONs.array(transcriptionLanguages.map(RealtimeJSONs::string)),
             ),
-            "turn_detection" to RealtimeJSONs.obj(
-                "type" to RealtimeJSONs.string("semantic_vad"),
-                "eagerness" to RealtimeJSONs.string(turnEagerness),
-                "create_response" to RealtimeJSONs.bool(true),
-                "interrupt_response" to RealtimeJSONs.bool(true),
-            ),
+            "turn_detection" to turns.detection(turnEagerness),
         )
         val output = linkedMapOf("voice" to RealtimeJSONs.string(voice.rawValue))
         if (includeAudioFormat) {

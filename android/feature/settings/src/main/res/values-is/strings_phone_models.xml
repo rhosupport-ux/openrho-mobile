@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Fyrirmyndir á þessum %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Nota líkan á þessum %1$s</string>
+    <string name="settings_phone_models_chat">Byrja setu</string>
+    <string name="settings_phone_models_cannot_run">Fyrirmyndir geta ekki keyrt á þessum %1$s. Þau þurfa nýari vinnsluaðgerð.</string>
+    <string name="settings_phone_models_reading">Athugar hvað er á þessum %1$s</string>
+    <string name="settings_phone_models_no_internet">Ekkert internet núna.</string>
+    <string name="settings_phone_models_no_internet_more">Fyrirmyndurnar hér svara enn. Sækjunar og leit bíða eftir Wi-Fi eða flutningsgögnum.</string>
+    <string name="settings_phone_models_note_ready">%1$s er tilbúið.</string>
+    <string name="settings_phone_models_note_freed">Eyða %1$s. %2$s er aftur frjálst.</string>
+    <string name="settings_phone_models_note_deleted">Eyða %1$s.</string>
+    <string name="settings_phone_models_on_phone">Á þessum %1$s</string>
+    <string name="settings_phone_models_empty">Neitt er enn á þessum %1$s.</string>
+    <string name="settings_phone_models_empty_offered">Neitt er enn á þessum %1$s. Fyrirmyndirnar undir Keyrir vel hér passa við það.</string>
+    <string name="settings_phone_models_space_none">Engin pláss notuð enn.</string>
+    <string name="settings_phone_models_space_used">%1$s notuð.</string>
+    <string name="settings_phone_models_space">%1$s notuð, %2$s frjálst.</string>
+    <string name="settings_phone_models_runs_well_here">Keyrir vel hér</string>
+    <string name="settings_phone_models_runs_slowly">Keyrir, en hægt</string>
+    <string name="settings_phone_models_runs_slowly_more">Þessar svara hér, en þú munt biða lengur fyrir hverja.</string>
+    <string name="settings_phone_models_too_big">Of stór for þessum %1$s.</string>
+    <string name="settings_phone_models_too_big_more">Þessar þurfa fleiri minne en er til. Þær eru hér til að þú vitir hvað er til boðs.</string>
+    <string name="settings_phone_models_fits">Passar við %1$s.</string>
+    <string name="settings_phone_models_runs_well">Keyrir vel</string>
+
+    <string name="settings_phone_models_in_use">Í notkun</string>
+    <string name="settings_phone_models_ready">Tilbúið</string>
+    <string name="settings_phone_models_paused">Í hléi</string>
+    <string name="settings_phone_models_checking">Athugar</string>
+    <string name="settings_phone_models_checking_file">Athugar skrána</string>
+    <string name="settings_phone_models_waits_for">Biðir eftir %1$s</string>
+    <string name="settings_phone_models_paused_at">Í hléi í %1$s</string>
+    <string name="settings_phone_models_downloading">Sækir %1$s</string>
+    <string name="settings_phone_models_download">Sækja</string>
+    <string name="settings_phone_models_pause">Gera hlé</string>
+    <string name="settings_phone_models_resume">Halda áfram</string>
+    <string name="settings_phone_models_use">Nota</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s af %2$s</string>
+
+    <string name="settings_phone_models_no_space">Þetta þarf %1$s en %3$s hefur %2$s frjálst. Frigeðið pláss og reyndu aftur.</string>
+    <string name="settings_phone_models_needs_wifi">Sækjunar bíða eftir Wi-Fi. Kveikdu á Wi-Fi, eða segdu já á flutningsgögnum.</string>
+    <string name="settings_phone_models_offline">Ekkert internet núna. Athuga Wi-Fi eða flutningsgögn og reyndu aftur.</string>
+    <string name="settings_phone_models_gated">Hugging Face vill reikning sem hefur samþykkt skilmálía skaparans áður en hann veitir þessa skrá. Opnaðu síðu líkansins og samþykktu þeim, svo reyndu aftur.</string>
+    <string name="settings_phone_models_gone">Skaparinn tók niður þessa skrá. Ekki neitt var vistað. Fjarlægjið hana úr listanum.</string>
+    <string name="settings_phone_models_wrong_file">Skráan passaði ekki fingaraftryki sitt, svo hún var eytt. Ekki neitt var geymt. Reyndu aftur.</string>
+    <string name="settings_phone_models_use_mobile">Nota flutningsgögn</string>
+    <string name="settings_phone_models_open_page">Opna síðuna</string>
+    <string name="settings_phone_models_remove">Fjarlægja</string>
+
+    <string name="settings_phone_models_mobile_title">Nota flutningsgögn?</string>
+    <string name="settings_phone_models_mobile_message">%1$s er %2$s. Sækja það núna notar flutningsgögin þína.</string>
+    <string name="settings_phone_models_wait_wifi">Biða eftir Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Eyða þetta líkan?</string>
+    <string name="settings_phone_models_delete_message">%1$s kemur aftur. Þú getur fengið það seinna.</string>
+    <string name="settings_phone_models_delete_message_empty">Þetta líkan fær út úr listanum. Þú getur fengið það seinna.</string>
+    <string name="settings_phone_models_keep">Halda það</string>
+
+    <string name="settings_phone_models_search">Leita á Hugging Face</string>
+    <string name="settings_phone_models_search_more">Hver skrá segir hvernig hún keyrist hér áður en þú fær hana.</string>
+    <string name="settings_phone_models_search_field">Nafn á líkani eða skapari</string>
+    <string name="settings_phone_models_search_hint">Skrifaðu minnst tvo stafi.</string>
+    <string name="settings_phone_models_searching">Leitar</string>
+    <string name="settings_phone_models_search_none">Engar fyrirmyndir passar við „%1$s“.</string>
+    <string name="settings_phone_models_search_none_more">Reyndu nafn framleiðanda, eða færri orð.</string>
+    <string name="settings_phone_models_search_offline">Leit krefst net. Athuga Wi-Fi eða símtanett, síðan reyndu aftur.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face samþykkti ekki lykilinn sem vistaður er á þessum %1$s. Límaðu nýttan hér að neðan.</string>
+    <string name="settings_phone_models_search_failed">Ekki tókst að leita á Hugging Face. Reyndu aftur.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face vill reikning sem hefur samþykkt skilmála framleiðanda. Opnaðu síðu líkansins.</string>
+    <string name="settings_phone_models_needs_account">Þarfnast reiknings</string>
+
+    <string name="settings_phone_models_files">Skrár</string>
+    <string name="settings_phone_models_files_more">Hver skrá segir hvernig hún keyristi á þessum %1$s. Sækja þá sem þú vilt.</string>
+    <string name="settings_phone_models_files_checking">Athugar skrár</string>
+    <string name="settings_phone_models_files_none">Þetta líkan hefur engar skrár sem þetta %1$s getur lesa.</string>
+    <string name="settings_phone_models_files_failed">Ekki tókst að sýna skrár þessa líkans. Reyndu aftur.</string>
+    <string name="settings_phone_models_add_failed">Ekki tókst að bæta við þessu líkani. Reyndu aftur.</string>
+    <string name="settings_phone_models_no_check_value">Vefsíðan gaf þessari skrá enga gildi til athugunar, svo hún geti ekki verið athuguð.</string>
+    <string name="settings_phone_models_no_version">Vefsíðan skilgreindi ekki fastlega útgáfu. Reyndu aftur.</string>
+
+    <string name="settings_phone_models_own_key">Nota eigin lykill</string>
+    <string name="settings_phone_models_key_title">Hugging Face-lykillinn þinn</string>
+    <string name="settings_phone_models_key_asked">Þetta líkan þarf lykill</string>
+    <string name="settings_phone_models_key_field">Hugging Face-lykill þinn</string>
+    <string name="settings_phone_models_key_saved">Lykill er vistaður. Límaðu annan til að breyta lyklinum.</string>
+    <string name="settings_phone_models_key_more">Geymt aðeins á þessum %1$s og notað aðeins fyrir líkana sem biðst um lyklið.</string>
+    <string name="settings_phone_models_key_check">Athuga lyklið</string>
+    <string name="settings_phone_models_key_gated">Hugging Face vill reikning sem hefur samþykkt skilmála framleiðanda áður en hann veitir þessa skrá úr sig.</string>
+    <string name="settings_phone_models_key_works">Hugging Face samþykkir þennan lykill.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face samþykkti ekki þann lykill. Athugaðu hann á síðunni og límaðu hann aftur.</string>
+    <string name="settings_phone_models_key_none">Enginn lykill er vistaður ennþá. Límaðu lykilinn þinn fyrst.</string>
+    <string name="settings_phone_models_key_offline">Engin nettenging, svo lykillinn geti ekki verið athugað núna. Reyndu aftur þegar nettenging er til staðar.</string>
+    <string name="settings_phone_models_key_failed">Ekki tókst að athuga lyklið. Reyndu aftur.</string>
+    <string name="settings_phone_models_key_status">Hugging Face svaraði %1$d. Reyndu síðar.</string>
+
+    <string name="settings_phone_models_line_code">Skrifar og athugar kóða.</string>
+    <string name="settings_phone_models_line_questions_code">Svarar á spurningar og hjálpar við kóða.</string>
+    <string name="settings_phone_models_line_short_writing">Svarar á kjárar spurningar og snyrtir skrift þitt.</string>
+    <string name="settings_phone_models_line_questions_notes">Svarar á spurningar og dragur saman langefnis áskriftir.</string>
+    <string name="settings_phone_models_line_questions_writing">Svarar á spurningar og snyrtir skrift þitt.</string>
+    <string name="settings_phone_models_line_short">Svarar á kjárar spurningar.</string>
+    <string name="settings_phone_models_voices">Röddir</string>
+    <string name="settings_phone_models_line_voice">Lestur svar hárra í ensku. Talinn af Alba MacKenna, hannaður af Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Svarar á kjárar spurningar, fljótt.</string>
+    <string name="settings_phone_models_line_found">Svarar á spurningar.</string>
+</resources>

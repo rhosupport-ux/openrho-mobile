@@ -680,6 +680,7 @@ private class FloatingCallSurfaceModel(
 
     fun expand() {
         if (store.state.phase.isTerminal || float.position != null || dragMode != null) return
+        if (store.state.activeRoute == VoiceRoute.OnDevice && store.state.isAssistantSpeaking) return store.send(VoiceFeature.Action.HushTapped)
         send(FloatingCallStageFeature.Action.OrbTapped)
     }
 
@@ -1342,7 +1343,8 @@ private fun FloatingCallSurface(store: VoiceStoreOf, screen: Size, safeArea: Flo
                     // and higher as the sheet fills. It keeps one size and moves with the bloom.
                     RhoOrbView(
                         orbConfig,
-                        Modifier
+                        bloom = { look.bloom().second },
+                        modifier = Modifier
                             .placed {
                                 val (origin, _) = look.bloom()
                                 val frame = frameOf()
@@ -1351,7 +1353,6 @@ private fun FloatingCallSurface(store: VoiceStoreOf, screen: Size, safeArea: Flo
                             .graphicsLayer { alpha = look.bloomShown().toFloat() }
                             .clearAndSetSemantics {},
                         isHidden = look.isBloomHidden,
-                        bloom = { look.bloom().second },
                     )
                 }
 
@@ -1544,7 +1545,6 @@ private class FloatingCallSurfaceLook(
             radius = bloom.radius.toFloat(),
             bottom = (bottom - originY).toFloat(),
             fade = if (full > 0) 40f else 0.5f,
-            visible = frame.translate(-originX.toFloat(), -originY.toFloat()),
         )
         return Offset(originX.toFloat(), originY.toFloat()) to placed
     }
@@ -1620,8 +1620,8 @@ private fun FloatingCallOrbFace(config: RhoOrbConfig, placed: Boolean, isHidden:
     BoxWithConstraints(modifier) {
         val width = maxWidth.value
         val height = maxHeight.value
-        val bloom = if (placed) RhoOrbBloom(center = Offset(width / 2, height / 2), radius = min(width, height) / 2) else null
-        RhoOrbView(config.copy(bloom = bloom), Modifier.fillMaxSize(), isHidden = isHidden)
+        val bloom = RhoOrbBloom(center = Offset(width / 2, height / 2), radius = min(width, height) / 2 * if (placed) 1f else 0.86f)
+        RhoOrbView(config, { bloom }, Modifier.fillMaxSize(), isHidden = isHidden)
     }
 }
 

@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirişler</string>
     <string name="settings_email_support">Goldawa e-poçta iberiň</string>
-    <string name="settings_notifications_notify_about">Näme barada habar bermeli</string>
-    <string name="settings_notifications_level_all">Ählisi</string>
-    <string name="settings_notifications_level_attention">Diňe ünsüm gerek bolanda</string>
     <string name="settings_notifications_off_footer">Sessiýa tamamlananda, sorag berende ýa-da rugsat gerek bolanda bildiriş alyň.</string>
     <string name="settings_notifications_blocked_footer">Android sazlamalarynda OpenRho üçin bildirişler öçürilen.</string>
     <string name="settings_notifications_unsupported_footer">Bu serwer bildirişleri goldamaýar. OpenRho-y serweriňizde täzeläň.</string>
@@ -74,9 +71,12 @@
     <string name="settings_sessions_verbosity_medium">Orta</string>
     <string name="settings_sessions_verbosity_high">Ýokary</string>
     <string name="settings_sessions_verbosity_low_summary">Gural çagyryşlary bir setire ýygnanýar.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Her gural çagyryşy aýratyn setirde görkezilýär.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell buýruklarynyň, redaktirlemeleriň we pikirleriň jikme-jiklikleri hem görkezilýär.</string>
-    <string name="settings_sessions_show_thinking">Pikir ýöretmäni görkez</string>
+    <string name="settings_sessions_verbosity_medium_summary">Agent işleýän wagty her gural çagyryşy aýratyn setirde görkezilýär.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell buýruklarynyň we redaktirlemeleriň jikme-jiklikleri hem görkezilýär.</string>
+    <string name="settings_sessions_thinking">Pikirlenme</string>
+    <string name="settings_sessions_thinking_open">Hemişe açyk</string>
+    <string name="settings_sessions_thinking_folded">Eplenen</string>
+    <string name="settings_sessions_thinking_hidden">Gizlin</string>
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>
     <string name="settings_sessions_default_agent">Bellenen agent</string>
@@ -90,6 +90,8 @@
         <item quantity="one">Ähli %1$d serweri görkez</item>
         <item quantity="other">Ähli %1$d serweri görkez</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Baglanyşyklar</string>
@@ -149,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s girmek üçin bu buýrugy işledýär.</string>
     <string name="settings_connections_run_command">Buýrugy işlediň</string>
     <string name="settings_connections_command_waiting">Buýrugyň tamamlanmagyna garaşylýar</string>
-    <string name="settings_connections_claude_description">Claude meýilnamaňyzy ýa-da başga bir Claude Code girişini ulanyň. Ilki %1$s-de Claude Code gurnaň we şol ýerde giriň.</string>
     <string name="settings_connections_connected_title">%1$s birikdirildi</string>
     <string name="settings_connections_loading_models">Modeller ýüklenýär…</string>
     <string name="settings_connections_choose_model">Model saýlaň</string>
@@ -227,6 +228,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ses</string>
     <string name="settings_voice_call_setup_header">Jaň sazlamalary</string>
+    <string name="settings_voice_read_aloud_header">Sesli okamak</string>
+    <string name="settings_voice_read_aloud_automatic">Awtomatiki</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android-iň diliňiz üçin ulanýan sesi</string>
+    <string name="settings_voice_read_aloud_numbered">Ses %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Has köp sesi Android-iň tekstden sese sazlamalaryndan ýükläň.</string>
+    <string name="settings_voice_read_aloud_sample">Salam, men Rho. Jogaplaryňyzy şeýle okaýaryn.</string>
+    <string name="settings_voice_read_aloud_failed">Bu sesi oýnadyp bolmady.</string>
     <string name="settings_voice_calls_header">Jaňlar</string>
     <string name="settings_voice_raise_to_talk_hint">Sessiýada telefony gulagyňyza tutanyňyzda gulak dinamigi arkaly jaň başlamagy açyň ýa-da öçüriň</string>
     <string name="settings_voice_enable">Sesi işlet</string>

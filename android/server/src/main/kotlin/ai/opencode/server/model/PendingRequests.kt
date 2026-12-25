@@ -18,6 +18,9 @@ data class OpenCodePermissionRequest(
     @Serializable
     data class Source(val messageID: String, val id: String)
 
+    /** Delete, send, publish, pay, another computer: only a person's own yes answers it, never a switch. */
+    val isBigThing: Boolean get() = metadata?.containsKey("guard") == true
+
     /** An edit's unified diff (`metadata.files[0].patch`) and its file. */
     val filePreview: Pair<String, String>?
         get() {
@@ -78,7 +81,16 @@ data class OpenCodeQueuedInput(val input: OpenCodePendingInput, val images: List
 }
 
 /** An MCP server from `GET /api/mcp` and its connection status. */
-data class OpenCodeMCPServer(val name: String, val status: Status, val integrationID: String?) {
+data class OpenCodeMCPServer(
+    val name: String,
+    val status: Status,
+    val integrationID: String?,
+    /** Null on a computer that doesn't offer the choice. */
+    val may: May? = null,
+) {
+    /** What agents may do with it. [reads] holds until the person chooses. */
+    enum class May { allow, ask, never, reads }
+
     sealed interface Status {
         data object Connected : Status
         data object Pending : Status

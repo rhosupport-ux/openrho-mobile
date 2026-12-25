@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">Luring</string>
     <string name="voice_provider_place_phone">Ponsel ini</string>
     <string name="voice_provider_place_tablet">Tablet ini</string>
+    <string name="voice_provider_brand_computer_account">Akun Server Anda</string>
     <string name="voice_provider_brand_openai_account">Akun OpenAI Anda</string>
     <string name="voice_provider_name">%1$s di %2$s</string>
     <string name="voice_provider_subtitle">Di %1$s</string>
@@ -128,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">Tambahkan kunci API %1$s Anda untuk melakukan panggilan dari %2$s ini.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Ponsel ini belum bisa mengubah ucapan jadi teks sekarang. Coba lagi sebentar.</string>
     <string name="voice_error_microphone_denied">Izinkan akses mikrofon di pengaturan untuk berbicara dengan sesi Anda.</string>
     <string name="voice_error_audio_format_unavailable">Format perangkat keras audio tidak didukung.</string>
     <string name="voice_error_audio_engine_rejected">Gagal memulai audio panggilan. Coba lagi beberapa saat lagi.</string>
@@ -190,4 +192,39 @@
     <string name="voice_replay_track_voice">Suara</string>
     <string name="voice_replay_track_delegator">Pendelegasi</string>
     <string name="voice_replay_track_tools">Alat</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Periksa kunci</string>
+    <string name="voice_maker_problem_add_key">Tambah kunci di server Anda</string>
+    <string name="voice_maker_problem_no_credit">Kredit habis</string>
+    <string name="voice_maker_problem_busy">Sibuk. Coba lagi sebentar</string>
+    <string name="voice_maker_problem_too_long">Terlalu panjang untuknya</string>
+    <string name="voice_maker_problem_unsupported">Tidak bisa dengan model ini</string>
+    <string name="voice_maker_problem_maker_down">Tidak menjawab</string>
+    <string name="voice_maker_says_key_refused">%1$s tidak menerima kunci di server Anda.</string>
+    <string name="voice_maker_says_no_key">%1$s tidak punya kunci di server Anda.</string>
+    <string name="voice_maker_says_no_credit">%1$s sudah tidak punya kredit.</string>
+    <string name="voice_maker_says_busy">%1$s sedang sibuk sekarang.</string>
+    <string name="voice_maker_says_too_long">%1$s tidak bisa membaca teks sebanyak itu.</string>
+    <string name="voice_maker_says_unsupported">%1$s tidak bisa membaca dengan suara itu.</string>
+    <string name="voice_maker_says_maker_down">%1$s sedang tidak menjawab.</string>
+    <string name="voice_maker_says_no_answer">%1$s tidak menjawab.</string>
+    <string name="voice_maker_needs_newer_openrho">Server Anda butuh OpenRho yang lebih baru.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s Anda yang membacakan ini.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s Anda menuliskan ini.</string>
+    <string name="voice_maker_error_broken">Tidak bisa menyelesaikan suara</string>
+    <string name="voice_maker_error_needs_update">Perbarui OpenRho di server Anda</string>
+    <string name="voice_maker_sample_text">Hai, aku siap membaca jawaban Anda.</string>
+    <string name="voice_maker_price_see">Harga: lihat %1$s</string>
+    <string name="voice_maker_price_free">Gratis</string>
+    <string name="voice_maker_price_hour">per jam</string>
+    <string name="voice_maker_price_a_unit">per %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s masuk, %2$s keluar %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%1$s kredit per %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">%1$d suara</item>
+    </plurals>
 </resources>

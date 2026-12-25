@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">წაკითხულად\nმონიშვნა</string>
     <string name="drawer_catch_up_swipe_keep_unread">წაუკითხავად\nდატოვება</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">თქვენთვის</string>
+    <string name="drawer_for_you_leave_description">გასვლა</string>
+    <string name="drawer_for_you_later">მოგვიანებით</string>
+    <string name="drawer_for_you_done">დასრულება</string>
+    <string name="drawer_for_you_sent">გაგზავნილია</string>
+    <string name="drawer_for_you_open_action">იხილეთ, თქვენი აგენტები რას აჩვენებენ და რა გეკითხვათ</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">სესიების სიის დახურვა</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">წაიშალოს „%1$s“?</string>
     <string name="drawer_delete_session_message">სესია სერვერიდან ყველა კლიენტისთვის წაიშლება.</string>
     <string name="drawer_new_session">ახალი სესია</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">სესია</string>
+    <string name="drawer_side_code">კოდი</string>
+    <string name="drawer_side_label">სესია ან კოდი</string>
     <string name="drawer_start_voice_call_description">ხმოვანი ზარის დაწყება</string>
 
     <!-- Archived page -->
@@ -81,8 +93,6 @@
     <string name="drawer_delete_sessions_message">ეს სესიები სერვერიდან ყველა კლიენტისთვის წაიშლება.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">საჭიროა თქვენი პასუხი</string>
-    <string name="drawer_inbox_working">მუშაობს</string>
     <string name="drawer_inbox_unread">წაუკითხავი</string>
 
     <!-- Drawer button -->
@@ -130,8 +140,8 @@
     <string name="drawer_row_pinned_state">ჩამაგრებული</string>
     <string name="drawer_row_muted_state">დადუმებული</string>
     <string name="drawer_row_hidden_state">დამალული</string>
-    <string name="drawer_row_needs_input_state">საჭიროა თქვენი პასუხი</string>
-    <string name="drawer_row_working_state">მუშაობს</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s-ით დაწყებულია</string>
     <string name="drawer_row_unread_state">წაუკითხავი</string>
     <string name="drawer_row_unsent_failed_state">გაგზავნა ვერ მოხერხდა</string>
     <string name="drawer_row_unsent_sending_state">იგზავნება</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">ტექსტის გამოჩენისას გადახვევის პოზიციას შევინარჩუნებდი.</string>
     <string name="drawer_appearance_preview_change_tools">**ხელსაწყოს პროგრესს** თვალსაჩინოს გავხდიდი.</string>
     <string name="drawer_notifications_change_error">შეტყობინებების შეცვლა ვერ მოხერხდა. ხელახლა სცადეთ.</string>
+    <string name="drawer_notifications_needs_newer_openrho">თქვენს სერვერს საჭიროა უფრო ახალი OpenRho.</string>
 </resources>

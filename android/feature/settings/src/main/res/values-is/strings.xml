@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Útlit</string>
     <string name="settings_appearance_mode_header">Hamur</string>
+    <string name="settings_appearance_mode_menu">Ljóst eða dökkt</string>
     <string name="settings_appearance_theme">Þema</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Tilkynningar</string>
     <string name="settings_email_support">Senda þjónustu tölvupóst</string>
-    <string name="settings_notifications_notify_about">Tilkynna um</string>
-    <string name="settings_notifications_level_all">Allt</string>
-    <string name="settings_notifications_level_attention">Aðeins þegar mín er þörf</string>
+    <string name="settings_privacy_policy">Persónuvernd</string>
+    <string name="settings_licenses_title">Lýsingar opins kóða</string>
+    <string name="settings_notifications_kind_needs_you">Þarfnast þín</string>
+    <string name="settings_notifications_kind_finished">Lokið</string>
+    <string name="settings_notifications_kind_failed">Nokkraut tók ekki</string>
+    <string name="settings_notifications_kind_other_agents">Claude eða Codex spyr</string>
+    <string name="settings_notifications_hide_words">Fela orð á låsaskjánanum</string>
+    <string name="settings_notifications_hide_words_summary">Með falin orð segir tilkynningin aðeins að fulltrúinn þinn er lokið eða þarfnast þín.</string>
     <string name="settings_notifications_off_footer">Fáðu tilkynningu þegar setu lýkur, hún spyr spurningar eða þarf heimild.</string>
     <string name="settings_notifications_blocked_footer">Slökkt er á tilkynningum fyrir OpenRho í stillingum Android.</string>
     <string name="settings_notifications_unsupported_footer">Þessi netþjónn styður ekki tilkynningar. Uppfærðu OpenRho á netþjóninum þínum.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Miðlungs</string>
     <string name="settings_sessions_verbosity_high">Mikill</string>
     <string name="settings_sessions_verbosity_low_summary">Verkfæraköll dragast saman í eina línu.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Hvert verkfærakall fær sína eigin línu.</string>
-    <string name="settings_sessions_verbosity_high_summary">Skeljarskipanir, breytingar og hugleiðingar sýna einnig nánari upplýsingar.</string>
-    <string name="settings_sessions_show_thinking">Sýna hugsun</string>
+    <string name="settings_sessions_verbosity_medium_summary">Meðan fulltrúinn vinnur fær hvert verkfærakall sína eigin línu.</string>
+    <string name="settings_sessions_verbosity_high_summary">Skeljarskipanir og breytingar sýna einnig nánari upplýsingar.</string>
+    <string name="settings_sessions_thinking">Hugsun</string>
+    <string name="settings_sessions_thinking_open">Alltaf opin</string>
+    <string name="settings_sessions_thinking_folded">Samanbrotin</string>
+    <string name="settings_sessions_thinking_hidden">Falin</string>
     <string name="settings_sessions_new_sessions_header">Nýjar setur</string>
     <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>
     <string name="settings_sessions_default_agent">Sjálfgefinn fulltrúi</string>
@@ -90,6 +99,40 @@
         <item quantity="one">Sýna %1$d netþjón</item>
         <item quantity="other">Sýna alla %1$d netþjónana</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Látum þennan síma bæta við lykla</string>
+    <string name="settings_keydoor_let_in">Leyfa þennan síma inn</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s þekkir ekki þennan síma enn. Leyfið honum inn einu sinni, þá sérið veitendur hans hér og getið bætt við lykla úr öllum stað.</string>
+    <string name="settings_keydoor_start">Skanna kóða</string>
+    <string name="settings_keydoor_hint">Á tölvunni þinni opnið tölvur í OpenRho og veldu «Látum síma bæta við lykla».</string>
+    <string name="settings_keydoor_no_camera">Engin myndavél?</string>
+    <string name="settings_keydoor_use_digits">Notið tölu í staðinn</string>
+    <string name="settings_keydoor_without_camera">Á tölvunni þinni opnið tölvur í OpenRho og veldu «Látum síma bæta við lykla». Það virkar líka með tölu.</string>
+    <string name="settings_keydoor_camera_off">Leyfið aðgang að myndavéli í stillingum til að skanna kóðan á tölvunni þinni, eða notið tölu í staðinn.</string>
+    <string name="settings_keydoor_digits">Á tölvunni þinni veldu «Engin myndavél?» undir kóðanum og sláðu inn þessa tölu:</string>
+    <string name="settings_keydoor_answer">Þá sláðu inn fjóra tölustök sem tölvan þín sýnir:</string>
+    <string name="settings_keydoor_answer_label">Fjóra tölustök</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Ekki réttar tölustök. %1$d kostur eftir.</item>
+        <item quantity="other">Ekki réttar tölustök. %1$d kostir eftir.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Skannað kóðann í staðinn</string>
+    <string name="settings_keydoor_connecting">Tengist %1$s…</string>
+    <string name="settings_keydoor_connected">Tengt við %1$s</string>
+    <string name="settings_keydoor_other_code">Það er annar kóði. Skannað þann undir «Látum síma bæta við lykla» á tölvunni þinni.</string>
+    <string name="settings_keydoor_unsupported">OpenRho á %1$s er of gamall fyrir þetta. Uppfærðu það þar, síðan reyndu aftur.</string>
+    <string name="settings_keydoor_closed">Kóðinn hefur rennist út. Veldu «Látum síma bæta við lykla» á tölvunni þinni aftur.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s er ekki tölvan sem sýnir kóðann, svo ekki var tengt neitt. Skiftið yfir á þá tölva fyrst, síðan reyndu aftur.</string>
+    <string name="settings_keydoor_wrong_digits">Þrjár rangar reynir. Byrðu aftur með nýjum tölustökum.</string>
+    <string name="settings_keydoor_unreachable">Gat ekki náð %1$s. Athugið að tölvan er í gangi og OpenRho opið.</string>
+    <string name="settings_keydoor_other">Það tókst ekki. Reyndu aftur.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s þekkir ekki þennan síma enn. Leyfið honum að bæta við lykla fyrst.</string>
+    <string name="settings_keydoor_key_gone">Þessi lykill er ekki lengur á %1$s.</string>
+    <string name="settings_keydoor_key_format">Það sér ekki út eins og API lykill.</string>
+    <string name="settings_keydoor_key_refused">%1$s gat ekki vistað þann lykil.</string>
+    <string name="settings_keydoor_key_footer">Aðeins %1$s get opnað lykilinn. Hann er vistaður þar, og enginn sími get lesið hann aftur.</string>
+    <string name="settings_keydoor_away_footer">Lyklar eru vistaðir á %1$s. Frá þessari stað getið bætt við OpenAI og Google lyklum. Öll annað er gert á tölvunni þinni.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Tengingar</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">%1$s keyrir þessa skipun til að skrá inn.</string>
     <string name="settings_connections_run_command">Keyra skipun</string>
     <string name="settings_connections_command_waiting">Bíður eftir að skipunin klárist</string>
-    <string name="settings_connections_claude_description">Notaðu Claude áskriftina þína eða aðra Claude Code innskráningu. Settu upp Claude Code á %1$s og skráðu þig inn þar fyrst.</string>
     <string name="settings_connections_connected_title">%1$s tengt</string>
     <string name="settings_connections_loading_models">Hleður líkönum…</string>
     <string name="settings_connections_choose_model">Veldu líkan</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Skrá út af %1$s alls staðar?</string>
     <string name="settings_connections_remove_description">%1$s hættir að nota þennan reikning á %2$s.</string>
     <string name="settings_connections_needs_sign_in">Þarf innskráningu</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Færnir</string>
+    <string name="settings_skills_empty">Engar færnir á %1$s enn. Bætið við þeim þar í OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Gat ekki hlaðið færnir.</string>
+    <string name="settings_skills_loading">Hleður færnir.</string>
+    <string name="settings_skills_on">Á</string>
+    <string name="settings_skills_gone">Þessi færni er bort.</string>
+    <string name="settings_skills_turn_failed_on">Gat ekki kveikt á %1$s.</string>
+    <string name="settings_skills_turn_failed_off">Gat ekki slökkt á %1$s.</string>
+    <string name="settings_connectors_title">Tengingar</string>
+    <string name="settings_connectors_empty">Engar tengingar á %1$s enn. Bætið við þeim þar í OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Gat ekki hlaðið tengingar.</string>
+    <string name="settings_connectors_loading">Hleður tengingar.</string>
+    <string name="settings_connectors_state_ready">Tilbúið</string>
+    <string name="settings_connectors_state_connecting">Tengist</string>
+    <string name="settings_connectors_state_needs_sign_in">Þarfnast innskráningar</string>
+    <string name="settings_connectors_state_off">Slökkt</string>
+    <string name="settings_connectors_state_failed">Gat ekki tengt.</string>
+    <string name="settings_connectors_sign_in">Skrá inn</string>
+    <string name="settings_connectors_sign_in_on_computer">Skrá inn á %1$s</string>
+    <string name="settings_connectors_change_at_computer">Breytið þessu á %1$s</string>
+    <string name="settings_connectors_try_again">Reyndu aftur</string>
+    <string name="settings_connectors_sign_in_failed">Gat ekki skráð inn á %1$s</string>
+    <string name="settings_connectors_may">Hvað fulltrúar geta gert með %1$s</string>
+    <string name="settings_connectors_may_allow">Leyft</string>
+    <string name="settings_connectors_may_ask">Spyrja</string>
+    <string name="settings_connectors_may_never">Aldrei</string>
+    <string name="settings_connectors_may_reads">Les</string>
+    <string name="settings_connectors_allow_title">Leyfa %1$s?</string>
+    <string name="settings_connectors_allow_away">Það mun nota %1$s án þess að spyrja þig, á netþjunum þínum einnig.</string>
+    <string name="settings_connectors_no_lock">Þessi sími á ekki skjarlås. Settu einn í stillingar Android, síðan veldu Leyfa aftur.</string>
+    <string name="settings_connectors_may_note">Spyrja: fulltrúar spyrja alltaf áður en þeir nota það. Leyft: þeir spyrja aðeins áður en þeir senda eða eyða. Aldrei: enginn fulltrúi notar það. Les, fyrr en þú velur: fulltrúar lesa með það og spyrja áður en þeir breyta einhverju.</string>
+    <string name="settings_connectors_change_failed">Gat ekki breytt %1$s</string>
+    <string name="settings_connectors_unknown_reason">Netþjónninn sagði ekki hvað tengingin er.</string>
+    <string name="settings_connectors_reason_title">Gat ekki tengt %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Gat ekki náð %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Athugaðu að það er virkt og OpenRho er opið.</string>
+    <string name="settings_capabilities_unreachable">Gat ekki náð %1$s. Athugaðu að það er virkt og OpenRho er opið.</string>
+    <string name="settings_capabilities_update_title">Uppfærðu OpenRho á %1$s</string>
+    <string name="settings_capabilities_update_description">Útgáfan hans hefur þennan lista ekki enn.</string>
+    <string name="settings_capabilities_too_old">OpenRho þar er of gamalt fyrir þetta. Uppfærðu það, síðan reyndu aftur.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Kveikt</string>
     <string name="settings_value_off">Slökkt</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Raddsamtöl</string>
     <string name="settings_voice_call_setup_header">Uppsetning símtala</string>
+    <string name="settings_voice_read_aloud_header">Upplestur</string>
+    <string name="settings_voice_read_aloud_automatic">Sjálfvirkt</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Röddin sem Android notar fyrir tungumálið þitt</string>
+    <string name="settings_voice_read_aloud_numbered">Rödd %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Sæktu fleiri raddir í talgervilsstillingum Android.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Stillingar, fyrirmyndir á þessum %1$s, hafa eina fleiri: %2$s, fyrir ensku.</string>
+    <string name="settings_voice_read_aloud_downloaded">Niðursalið · les ensku</string>
+    <string name="settings_voice_read_aloud_sample">Hæ, ég er Rho. Svona les ég svörin þín.</string>
+    <string name="settings_voice_read_aloud_failed">Ekki tókst að spila þessa rödd.</string>
+    <string name="settings_voice_key_signed_in">Skráður inn</string>
     <string name="settings_voice_calls_header">Símtöl</string>
     <string name="settings_voice_raise_to_talk_hint">Veldu hvort símtal hefjist í hlustinni þegar þú lyftir símanum að eyranu í setu</string>
     <string name="settings_voice_enable">Virkja raddsamtöl</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Til að sjá eða fjarlægja síma sem geta náð netþjóni, opnið tæki í OpenRho þar.</string>
     <string name="settings_servers_header">Netþjónar</string>
     <string name="settings_servers_edit_server">Breyta %1$s…</string>
     <string name="settings_servers_rename_message">Aðeins þessi %1$s notar nafnið. Skildu reitinn eftir auðan til að nota nafn netþjónsins.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
     <string name="settings_pairing_computer_hint">Á netþjóninum þínum opnaðu Stillingar → Parar í OpenRho-tölvuforritinu, eða keyrðu rho pair í skel.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Að vinna núna</string>
+    <string name="settings_at_work_now_checking">Athugar…</string>
+    <string name="settings_at_work_now_at_work">Í vinnu</string>
+    <string name="settings_at_work_now_quiet">Hlýtt</string>
+    <string name="settings_at_work_now_off">Slökkt eða ekki náanlegur</string>
+    <string name="settings_at_work_now_sign_in_failed">Innskráning mistókst</string>
+    <string name="settings_at_work_now_processor">Vinnsluaðgerð</string>
+    <string name="settings_at_work_now_memory">Minni</string>
+    <string name="settings_at_work_now_disk">Diskur</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% þungulað</string>
+    <string name="settings_at_work_now_free">%1$s frjálst</string>
+    <string name="settings_at_work_now_free_of">%1$s af %2$s frjálst</string>
+    <string name="settings_at_work_now_not_known">Óþekkt</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Lítill</string>
+    <string name="settings_at_work_now_update">Uppfærðu OpenRho á þessum netþjunum til að sjá þetta.</string>
+    <string name="settings_at_work_now_add_computer">Bættu við netþjóni til að sjá fulltrúa hans.</string>
+    <string name="settings_at_work_now_last_seen">Síðast sett %1$s</string>
+    <string name="settings_at_work_now_just_now">núna</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d mín síðan</string>
+    <string name="settings_at_work_now_hours_ago">%1$d klst síðan</string>
+    <string name="settings_at_work_now_days_ago">%1$d daga síðan</string>
+    <string name="settings_at_work_now_helper_one">og 1 hjálpari</string>
+    <string name="settings_at_work_now_helpers_many">og %1$d hjálparar</string>
+    <string name="settings_at_work_now_untitled">Ónefnd seta</string>
+    <string name="settings_at_work_now_opens">Opnar þessa setu</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, lítill</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, og 1 hjálpari</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, og %3$d hjálparar</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, og 1 hjálpari</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, og %2$d hjálparar</string>
 </resources>

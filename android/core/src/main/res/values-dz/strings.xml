@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">མེད།</string>
     <string name="core_session_list_grouping_date_title">ཚེས་གྲངས།</string>
     <string name="core_session_list_grouping_project_title">ལས་འགུལ།</string>
+    <string name="core_session_list_grouping_server_title">སར་བ།</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">ལས་ཚབ་སེལ་འཐུ།</string>
-    <string name="core_experiment_hide_models_title">ལག་ལེན་མེད་པའི་དཔེ་ཚད་སྦ་བཞག</string>
     <string name="core_experiment_auto_accept_permissions_title">རང་བཞིན་ངོས་ལེན་གནང་བ་ཚུ།</string>
     <string name="core_experiment_background_call_intent_title">རྒྱབ་ཁའི་བོད་བརྡའི་མགྱོགས་ཐབས།</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho ལཱ་ཡུན་གྱི་ལཱ་འགན་སྤྲོད་མི།</string>
@@ -36,6 +36,8 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">ལམ༌ལུགས</string>
+    <string name="core_theme_pink_title">པིངཀ</string>
+    <string name="core_theme_clear_title">ཚོན་མདངས་གསལ།</string>
     <string name="core_appearance_color_scheme_system_title">ལམ༌ལུགས</string>
     <string name="core_appearance_color_scheme_light_title">ཡང་འཕྲོས་འཕྲོས</string>
     <string name="core_appearance_color_scheme_dark_title">གནག་དུང་དུ</string>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Savienotāji uz šo %1$s</string>
+    <string name="settings_phone_connectors_intro">Šis %1$s tieši savāstarpojas ar savienotāju. Kas modeļis raksta tam, iziet no šā %1$s; katru reizi to pirms nosūtīšanas jautā tevi.</string>
+    <string name="settings_phone_connectors_no_model">Šeit neviens modeļis var to vēl lietot. Varējo to norāda iepriekšējā lapā.</string>
+    <string name="settings_phone_connectors_ours">Savienot RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Mūsu instrumenti. Pieraksties vienreiz.</string>
+    <string name="settings_phone_connectors_ours_footer">Daži no tiem lieto tavo RHOBEAR kredītu.</string>
+    <string name="settings_phone_connectors_another">Cits, pēc tās adreses</string>
+    <string name="settings_phone_connectors_key">Atslēga</string>
+    <string name="settings_phone_connectors_key_show">Man ir atslēga tam.</string>
+    <string name="settings_phone_connectors_connect">Savienot</string>
+    <string name="settings_phone_connectors_another_footer">Darbojas jebkurs MCP serveris. Ja tas vēlas pierakstīties, atveras tās lapa. Atslēga paliek šim %1$s.</string>
+    <string name="settings_phone_connectors_pick">Izvēlies tās instrumentus.</string>
+    <string name="settings_phone_connectors_check">Pārbaudīt vēlreiz</string>
+    <string name="settings_phone_connectors_remove">Noņemt</string>
+    <string name="settings_phone_connectors_remove_title">Noņemt šo savienotāju?</string>
+    <string name="settings_phone_connectors_remove_more">Modeļi šim %1$s vairs nevar lietot %2$s, un tu esi izrakstīts no tā šeit.</string>
+    <string name="settings_phone_connectors_keep">Atstāt to</string>
+</resources>

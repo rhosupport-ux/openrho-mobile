@@ -104,7 +104,7 @@ class DevToolsClient(
                     withContext(Dispatchers.IO) {
                         val directory = File(context.cacheDir, "diagnostics").apply { mkdirs() }
                         directory.listFiles()?.forEach { it.delete() }
-                        val file = File(directory, "opencode-diagnostics-${bundle.report.shortID}.zip")
+                        val file = File(directory, "openrho-diagnostics-${bundle.report.shortID}.zip")
                         ZipOutputStream(file.outputStream()).use { zip ->
                             zip.putNextEntry(ZipEntry(ProblemReportBuilder.attachmentName(bundle.report)))
                             zip.write(ProblemReportBuilder.attachment(bundle).toByteArray())
@@ -145,16 +145,5 @@ class DevToolsClient(
                 },
             )
         }
-    }
-}
-
-/** Uploads every saved voice call log. `:app` installs the live value; the default does nothing. */
-class SavedVoiceLogUploads(
-    /** Starts the uploads and returns at once; they outlive the screen that asked. */
-    val uploadAll: () -> Unit = {},
-) {
-    companion object Key : DependencyKey<SavedVoiceLogUploads> {
-        override val liveValue: SavedVoiceLogUploads = SavedVoiceLogUploads()
-        override val testValue: SavedVoiceLogUploads = SavedVoiceLogUploads()
     }
 }

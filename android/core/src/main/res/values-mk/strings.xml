@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Ништо</string>
     <string name="core_session_list_grouping_date_title">Датум</string>
     <string name="core_session_list_grouping_project_title">Проект</string>
+    <string name="core_session_list_grouping_server_title">Сервер</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Избор на агент</string>
-    <string name="core_experiment_hide_models_title">Сокриј некористени модели</string>
     <string name="core_experiment_auto_accept_permissions_title">Автоматско прифаќање дозволи</string>
     <string name="core_experiment_background_call_intent_title">Кратенка за повик во позадина</string>
     <string name="core_experiment_voice_session_delegator_title">Делегатор на сесии на OpenRho</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Систем</string>
+    <string name="core_theme_graphite_title">Графит</string>
+    <string name="core_theme_pink_title">Розово</string>
+    <string name="core_theme_clear_title">Светли бои</string>
     <string name="core_appearance_color_scheme_system_title">Систем</string>
     <string name="core_appearance_color_scheme_light_title">Светлина</string>
     <string name="core_appearance_color_scheme_dark_title">Темно</string>

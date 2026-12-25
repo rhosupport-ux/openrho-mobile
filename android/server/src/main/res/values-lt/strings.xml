@@ -79,6 +79,7 @@
     <string name="server_error_unreachable">Nepavyko pasiekti OpenRho serverio</string>
     <string name="server_error_folder_gone">Aplanko nebėra</string>
     <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenRho savo serveryje.</string>
+    <string name="server_error_chat_connectors_unsupported">Šis serveris neturi seansų jungtinių. Atnaujinkite OpenRho šiame serveryje.</string>
     <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenRho savo serveryje.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -228,8 +229,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Išjungta</string>
+    <string name="server_model_variant_on">Įjungta</string>
     <string name="server_model_variant_extra_high">Ypač aukštas</string>
     <string name="server_model_variant_max">Maksimalus</string>
     <string name="server_delivery_steering">Nukreipimas</string>
     <string name="server_delivery_queued">Eilėje</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Atsakymai be interneto</string>
 </resources>

@@ -23,4 +23,5 @@
     <string name="common_settings">Nastavenia</string>
     <string name="common_share">Zdieľať</string>
     <string name="common_try_again">Skúsiť znova</string>
+    <string name="common_sign_in">Prihlásiť sa</string>
 </resources>

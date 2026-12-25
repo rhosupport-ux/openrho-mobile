@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Az OpenRho-kiszolgáló nem érhető el</string>
     <string name="server_error_folder_gone">A mappa már nem létezik</string>
     <string name="server_error_uploads_unsupported">Ez a kiszolgáló nem támogatja a fájlmellékleteket. Frissítse az OpenRho-ot a kiszolgálóján.</string>
+    <string name="server_error_chat_connectors_unsupported">A kiszolgálón nincsenek munkamenet-kapcsolók. Frissítse az OpenRho-t rajta.</string>
     <string name="server_error_archiving_unsupported">Ez a kiszolgáló nem támogatja az archiválást. Frissítse az OpenRho-ot a kiszolgálóján.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -202,8 +203,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Kikapcsolva</string>
+    <string name="server_model_variant_on">Bekapcsolva</string>
     <string name="server_model_variant_extra_high">Nagyon magas</string>
     <string name="server_model_variant_max">Max</string>
     <string name="server_delivery_steering">Irányítás</string>
     <string name="server_delivery_queued">Sorban</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Válaszol internet nélkül</string>
 </resources>

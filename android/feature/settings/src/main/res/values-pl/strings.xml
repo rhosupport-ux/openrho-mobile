@@ -55,9 +55,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Powiadomienia</string>
     <string name="settings_email_support">Napisz do pomocy technicznej</string>
-    <string name="settings_notifications_notify_about">O czym powiadamiać</string>
-    <string name="settings_notifications_level_all">Wszystko</string>
-    <string name="settings_notifications_level_attention">Tylko gdy wymaga uwagi</string>
     <string name="settings_notifications_off_footer">Otrzymuj powiadomienia, gdy sesja się zakończy, zada pytanie lub będzie wymagać zgody.</string>
     <string name="settings_notifications_blocked_footer">Powiadomienia dla OpenRho są wyłączone w ustawieniach Androida.</string>
     <string name="settings_notifications_unsupported_footer">Ten serwer nie obsługuje powiadomień. Zaktualizuj OpenRho na swoim serwerze.</string>
@@ -76,9 +73,12 @@
     <string name="settings_sessions_verbosity_medium">Średnia</string>
     <string name="settings_sessions_verbosity_high">Wysoka</string>
     <string name="settings_sessions_verbosity_low_summary">Wywołania narzędzi zwijają się do jednej linii.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Każde wywołanie narzędzia ma własną linię.</string>
-    <string name="settings_sessions_verbosity_high_summary">Polecenia powłoki, zmiany i myśli pokazują też szczegóły.</string>
-    <string name="settings_sessions_show_thinking">Pokaż myślenie</string>
+    <string name="settings_sessions_verbosity_medium_summary">Gdy agent pracuje, każde wywołanie narzędzia ma własną linię.</string>
+    <string name="settings_sessions_verbosity_high_summary">Polecenia powłoki i zmiany pokazują też szczegóły.</string>
+    <string name="settings_sessions_thinking">Myślenie</string>
+    <string name="settings_sessions_thinking_open">Zawsze otwarte</string>
+    <string name="settings_sessions_thinking_folded">Zwinięte</string>
+    <string name="settings_sessions_thinking_hidden">Ukryte</string>
     <string name="settings_sessions_new_sessions_header">Nowe sesje</string>
     <string name="settings_sessions_server_default">Domyślny serwera</string>
     <string name="settings_sessions_default_agent">Domyślny agent</string>
@@ -94,6 +94,8 @@
         <item quantity="many">Pokaż wszystkie %1$d serwerów</item>
         <item quantity="other">Pokaż wszystkie %1$d serwerów</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Połączenia</string>
@@ -155,7 +157,6 @@
     <string name="settings_connections_command_note">%1$s uruchomi to polecenie, aby się zalogować.</string>
     <string name="settings_connections_run_command">Uruchom polecenie</string>
     <string name="settings_connections_command_waiting">Oczekiwanie na zakończenie polecenia</string>
-    <string name="settings_connections_claude_description">Użyj swojego planu Claude lub innego konta Claude Code. Najpierw zainstaluj Claude Code na %1$s i zaloguj się tam.</string>
     <string name="settings_connections_connected_title">Połączono z %1$s</string>
     <string name="settings_connections_loading_models">Ładowanie modeli…</string>
     <string name="settings_connections_choose_model">Wybierz model</string>
@@ -235,6 +236,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Głos</string>
     <string name="settings_voice_call_setup_header">Konfiguracja rozmów</string>
+    <string name="settings_voice_read_aloud_header">Czytanie na głos</string>
+    <string name="settings_voice_read_aloud_automatic">Automatyczny</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Głos, którego Android używa dla Twojego języka</string>
+    <string name="settings_voice_read_aloud_numbered">Głos %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Więcej głosów pobierzesz w ustawieniach syntezy mowy Androida.</string>
+    <string name="settings_voice_read_aloud_sample">Cześć, jestem Rho. Tak czytam Twoje odpowiedzi.</string>
+    <string name="settings_voice_read_aloud_failed">Nie udało się odtworzyć tego głosu.</string>
     <string name="settings_voice_calls_header">Rozmowy</string>
     <string name="settings_voice_raise_to_talk_hint">Włącz lub wyłącz rozpoczynanie rozmowy przez słuchawkę po zbliżeniu telefonu do ucha w widoku sesji</string>
     <string name="settings_voice_enable">Włącz głos</string>

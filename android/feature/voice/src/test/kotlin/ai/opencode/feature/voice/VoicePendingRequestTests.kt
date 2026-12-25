@@ -9,6 +9,8 @@ import ai.opencode.server.model.OpenCodeFormOption
 import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingRequests
+import ai.opencode.server.model.OpenCodePermissionReply
+import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonArray
@@ -187,6 +189,7 @@ class VoicePendingRequestTests {
             getSession = { _, _ -> workshop },
             cancelForm = { _, _, _, message -> cancelled.update { it + message } },
             replyPermission = { _, _, _, _, message -> replies.update { it + message } },
+            familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = listOf(request(guard = false)), forms = emptyList()) },
         )
         val tools = workspace(client)
 
@@ -198,4 +201,23 @@ class VoicePendingRequestTests {
         tools.run(call("""{"request_id":"perm_1","decision":"once","note":"ignored"}""", name = "reply_permission"))
         assertEquals(listOf("Use the staging bucket", null), replies.value)
     }
+
+    @Test fun aCallCanRefuseABigThingButNeverAllowIt() = runBlocking<Unit> {
+        val replies = Locked(listOf<OpenCodePermissionReply>())
+        val client = OpenCodeClient.testValue.copy(
+            getSession = { _, _ -> workshop },
+            replyPermission = { _, _, _, reply, _ -> replies.update { it + reply } },
+            familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = listOf(request(guard = true)), forms = emptyList()) },
+        )
+        val tools = workspace(client)
+        for (decision in listOf("once", "always", "reject")) {
+            tools.run(call("""{"request_id":"perm_1","decision":"$decision"}""", name = "reply_permission"))
+        }
+        assertEquals(listOf(OpenCodePermissionReply.Reject), replies.value)
+    }
+
+    private fun request(guard: Boolean) = OpenCodePermissionRequest(
+        id = "perm_1", sessionID = workshop.id, action = "shell", resources = listOf("make deploy"),
+        metadata = if (guard) mapOf("guard" to OpenCodeJSONValue.Object(emptyMap())) else null,
+    )
 }

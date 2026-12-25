@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Vzhled</string>
     <string name="settings_appearance_mode_header">Režim</string>
+    <string name="settings_appearance_mode_menu">Světlý nebo tmavý</string>
     <string name="settings_appearance_theme">Téma</string>
 
     <!-- Appearance › Themes -->
@@ -55,9 +56,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Oznámení</string>
     <string name="settings_email_support">Napsat podpoře</string>
-    <string name="settings_notifications_notify_about">Oznamovat</string>
-    <string name="settings_notifications_level_all">Všechno</string>
-    <string name="settings_notifications_level_attention">Jen když mě potřebuje</string>
+    <string name="settings_privacy_policy">Zásady ochrany soukromí</string>
+    <string name="settings_licenses_title">Licence open source</string>
+    <string name="settings_notifications_kind_needs_you">Potřebuje vás</string>
+    <string name="settings_notifications_kind_finished">Dokončeno</string>
+    <string name="settings_notifications_kind_failed">Něco se pokazilo</string>
+    <string name="settings_notifications_kind_other_agents">Zeptá se váš vlastní Claude nebo Codex</string>
+    <string name="settings_notifications_hide_words">Skrýt slova na uzamčené obrazovce</string>
+    <string name="settings_notifications_hide_words_summary">Jsou-li slova skrytá, oznámí notifikace jen to, že váš agent dokončil práci nebo vás potřebuje.</string>
     <string name="settings_notifications_off_footer">Dostanete oznámení, když relace skončí, položí otázku nebo vyžaduje oprávnění.</string>
     <string name="settings_notifications_blocked_footer">Oznámení pro OpenRho jsou v nastavení Androidu vypnutá.</string>
     <string name="settings_notifications_unsupported_footer">Tento server nepodporuje oznámení. Aktualizujte OpenRho na svém serveru.</string>
@@ -76,9 +82,12 @@
     <string name="settings_sessions_verbosity_medium">Střední</string>
     <string name="settings_sessions_verbosity_high">Vysoká</string>
     <string name="settings_sessions_verbosity_low_summary">Volání nástrojů se sbalí do jednoho řádku.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Každé volání nástroje má vlastní řádek.</string>
-    <string name="settings_sessions_verbosity_high_summary">U příkazů shellu, úprav a myšlenek se zobrazují i podrobnosti.</string>
-    <string name="settings_sessions_show_thinking">Zobrazit myšlení</string>
+    <string name="settings_sessions_verbosity_medium_summary">Dokud agent pracuje, má každé volání nástroje vlastní řádek.</string>
+    <string name="settings_sessions_verbosity_high_summary">U příkazů shellu a úprav se zobrazují i podrobnosti.</string>
+    <string name="settings_sessions_thinking">Přemýšlení</string>
+    <string name="settings_sessions_thinking_open">Vždy otevřené</string>
+    <string name="settings_sessions_thinking_folded">Sbalené</string>
+    <string name="settings_sessions_thinking_hidden">Skryté</string>
     <string name="settings_sessions_new_sessions_header">Nové relace</string>
     <string name="settings_sessions_server_default">Výchozí na serveru</string>
     <string name="settings_sessions_default_agent">Výchozí agent</string>
@@ -94,6 +103,42 @@
         <item quantity="many">Zobrazit všech %1$d serveru</item>
         <item quantity="other">Zobrazit všech %1$d serverů</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Povolit tomuto telefonu přidávat klíče</string>
+    <string name="settings_keydoor_let_in">Vpusťte tento telefon</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s zatím tento telefon nezná. Povolte mu ho jednou a pak uvidíte jeho poskytovatele tady a klíče budete moci přidávat odkudkoli.</string>
+    <string name="settings_keydoor_start">Naskenovat kód</string>
+    <string name="settings_keydoor_hint">Na počítači otevřete v OpenRho Stroje a zvolte Povolit telefonu přidávat klíče.</string>
+    <string name="settings_keydoor_no_camera">Nemáte fotoaparát?</string>
+    <string name="settings_keydoor_use_digits">Použít raději číslo</string>
+    <string name="settings_keydoor_without_camera">Na počítači otevřete v OpenRho Stroje a zvolte Povolit telefonu přidávat klíče. Funguje to i s číslem.</string>
+    <string name="settings_keydoor_camera_off">Povolte v Nastavení přístup k fotoaparátu a naskenujte kód ze svého počítače, nebo použijte raději číslo.</string>
+    <string name="settings_keydoor_digits">Na počítači vyberte pod kódem „Nemáte fotoaparát?“ a zadejte toto číslo:</string>
+    <string name="settings_keydoor_answer">Pak zadejte čtyři číslice, které vidíte na počítači:</string>
+    <string name="settings_keydoor_answer_label">Čtyři číslice</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Špatné číslice. Zbývá %1$d pokus.</item>
+        <item quantity="few">Špatné číslice. Zbývají %1$d pokusy.</item>
+        <item quantity="many">Špatné číslice. Zbývá %1$d pokusu.</item>
+        <item quantity="other">Špatné číslice. Zbývá %1$d pokusů.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Raději naskenovat kód</string>
+    <string name="settings_keydoor_connecting">Připojování k %1$s…</string>
+    <string name="settings_keydoor_connected">Připojeno k %1$s</string>
+    <string name="settings_keydoor_other_code">To je jiný kód. Naskenujte ten pod možností Povolit telefonu přidávat klíče na počítači.</string>
+    <string name="settings_keydoor_unsupported">OpenRho na %1$s je na to příliš starý. Aktualizujte jej tam a zkuste to znovu.</string>
+    <string name="settings_keydoor_closed">Platnost tohoto kódu vypršela. Zvolte na počítači znovu Povolit telefonu přidávat klíče.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s není počítač, který kód zobrazuje, takže se nic nepřipojilo. Nejprve přepněte na onen počítač a zkuste to znovu.</string>
+    <string name="settings_keydoor_wrong_digits">Tři špatné pokusy. Začněte znovu s novými číslicemi.</string>
+    <string name="settings_keydoor_unreachable">Nelze se připojit k %1$s. Zkontrolujte, že je zapnutý a OpenRho je otevřené.</string>
+    <string name="settings_keydoor_other">To fungovalo ne. Zkuste to znovu.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s zatím tento telefon nezná. Nejprve mu dovolte přidávat klíče.</string>
+    <string name="settings_keydoor_key_gone">Tento klíč už na %1$s není.</string>
+    <string name="settings_keydoor_key_format">To nevypadá jako API klíč.</string>
+    <string name="settings_keydoor_key_refused">%1$s nemohl uložit tento klíč.</string>
+    <string name="settings_keydoor_key_footer">Otevřít klíč umí jen %1$s. Uloží se tam a žádný telefon si ho nemůže přečíst zpět.</string>
+    <string name="settings_keydoor_away_footer">Klíče se ukládají na %1$s. Odtud můžete přidávat klíče OpenAI a Google. Vše ostatní se děje na počítači.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Připojení</string>
@@ -155,7 +200,6 @@
     <string name="settings_connections_command_note">%1$s spustí tento příkaz pro přihlášení.</string>
     <string name="settings_connections_run_command">Spustit příkaz</string>
     <string name="settings_connections_command_waiting">Čekání na dokončení příkazu</string>
-    <string name="settings_connections_claude_description">Použijte svůj tarif Claude nebo jiné přihlášení Claude Code. Nejdříve nainstalujte Claude Code na %1$s a přihlaste se tam.</string>
     <string name="settings_connections_connected_title">%1$s připojeno</string>
     <string name="settings_connections_loading_models">Načítání modelů…</string>
     <string name="settings_connections_choose_model">Vyberte model</string>
@@ -174,6 +218,48 @@
     <string name="settings_connections_sign_out_title">Odhlásit se z %1$s všude?</string>
     <string name="settings_connections_remove_description">%1$s přestane používat tento účet na %2$s.</string>
     <string name="settings_connections_needs_sign_in">Vyžaduje přihlášení</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Dovednosti</string>
+    <string name="settings_skills_empty">Na %1$s zatím nejsou žádné dovednosti. Přidejte je tam v OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Dovednosti se nepodařilo načíst</string>
+    <string name="settings_skills_loading">Načítání dovedností</string>
+    <string name="settings_skills_on">Zapnuto</string>
+    <string name="settings_skills_gone">Tato dovednost už není</string>
+    <string name="settings_skills_turn_failed_on">Nepodařilo se zapnout %1$s</string>
+    <string name="settings_skills_turn_failed_off">Nepodařilo se vypnout %1$s</string>
+    <string name="settings_connectors_title">Konektory</string>
+    <string name="settings_connectors_empty">Na %1$s zatím nejsou žádné konektory. Přidejte je tam v OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Konektory se nepodařilo načíst</string>
+    <string name="settings_connectors_loading">Načítání konektorů</string>
+    <string name="settings_connectors_state_ready">Připraveno</string>
+    <string name="settings_connectors_state_connecting">Připojování</string>
+    <string name="settings_connectors_state_needs_sign_in">Vyžaduje přihlášení</string>
+    <string name="settings_connectors_state_off">Vypnuto</string>
+    <string name="settings_connectors_state_failed">Nepodařilo se připojit</string>
+    <string name="settings_connectors_sign_in">Přihlásit se</string>
+    <string name="settings_connectors_sign_in_on_computer">Přihlásit se na %1$s</string>
+    <string name="settings_connectors_change_at_computer">Změňte to na %1$s</string>
+    <string name="settings_connectors_try_again">Zkusit znovu</string>
+    <string name="settings_connectors_sign_in_failed">Nepodařilo se přihlásit k %1$s</string>
+    <string name="settings_connectors_may">Co s %1$s smějí agenti</string>
+    <string name="settings_connectors_may_allow">Povoleno</string>
+    <string name="settings_connectors_may_ask">Ptát se</string>
+    <string name="settings_connectors_may_never">Nikdy</string>
+    <string name="settings_connectors_may_reads">Čte</string>
+    <string name="settings_connectors_allow_title">Povolit %1$s?</string>
+    <string name="settings_connectors_allow_away">Bude %1$s používat bez ptaní, i na vašem serveru.</string>
+    <string name="settings_connectors_no_lock">Tento telefon nemá zámek obrazovky. Nastavte si ho v nastavení Androidu a pak znovu vyberte Povoleno.</string>
+    <string name="settings_connectors_may_note">Ptát se: agenti se ptají pokaždé, než ho použijí. Povoleno: ptají se jen před odesláním nebo odstraněním. Nikdy: ho žádný agent nepoužije. Čte, dokud si nevyberete: agenti s ním čtou a před změnou něčeho se ptají.</string>
+    <string name="settings_connectors_change_failed">Nepodařilo se změnit %1$s</string>
+    <string name="settings_connectors_unknown_reason">Server neřekl, co ten konektor je.</string>
+    <string name="settings_connectors_reason_title">Nepodařilo se připojit %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Nepodařilo se připojit k %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Zkontrolujte, že je zapnutý a OpenRho je otevřený.</string>
+    <string name="settings_capabilities_unreachable">Nepodařilo se připojit k %1$s. Zkontrolujte, že je zapnutý a OpenRho je otevřený.</string>
+    <string name="settings_capabilities_update_title">Aktualizovat OpenRho na %1$s</string>
+    <string name="settings_capabilities_update_description">Jeho verze zatím tento seznam nemá.</string>
+    <string name="settings_capabilities_too_old">OpenRho tam je na to příliš starý. Aktualizujte ho a zkuste to znovu.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuto</string>
     <string name="settings_value_off">Vypnuto</string>
@@ -235,6 +321,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Hlas</string>
     <string name="settings_voice_call_setup_header">Nastavení hovorů</string>
+    <string name="settings_voice_read_aloud_header">Čtení nahlas</string>
+    <string name="settings_voice_read_aloud_automatic">Automaticky</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Hlas, který Android používá pro váš jazyk</string>
+    <string name="settings_voice_read_aloud_numbered">Hlas %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Další hlasy stáhnete v nastavení převodu textu na řeč v Androidu.</string>
+    <string name="settings_voice_read_aloud_footer_phone">V Nastavení, Modely na tomto %1$s, mají ještě jeden navíc: %2$s, pro angličtinu.</string>
+    <string name="settings_voice_read_aloud_downloaded">Staženo · čte anglicky</string>
+    <string name="settings_voice_read_aloud_sample">Ahoj, já jsem Rho. Takhle čtu vaše odpovědi.</string>
+    <string name="settings_voice_read_aloud_failed">Tento hlas se nepodařilo přehrát.</string>
+    <string name="settings_voice_key_signed_in">Přihlášeno</string>
     <string name="settings_voice_calls_header">Hovory</string>
     <string name="settings_voice_raise_to_talk_hint">Zapnout nebo vypnout zahájení hovoru přes sluchátko při přiložení telefonu k uchu v otevřené relaci</string>
     <string name="settings_voice_enable">Povolit hlasové hovory</string>
@@ -299,6 +395,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Chcete-li vidět nebo odebrat telefony, které se dostanou k serveru, otevřete v OpenRho tamní Machines.</string>
     <string name="settings_servers_header">Servery</string>
     <string name="settings_servers_edit_server">Upravit %1$s…</string>
     <string name="settings_servers_rename_message">Název používá jen tento %1$s. Pokud pole necháte prázdné, použije se název serveru.</string>
@@ -326,4 +423,40 @@
     <string name="settings_pairing_point_camera">Namiřte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Vložit párovací odkaz</string>
     <string name="settings_pairing_computer_hint">Na vašem serveru otevřete v desktopové aplikaci OpenRho Nastavení → Párování, nebo spusťte rho pair v terminálu.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Teď v běhu</string>
+    <string name="settings_at_work_now_checking">Kontrola…</string>
+    <string name="settings_at_work_now_at_work">V běhu</string>
+    <string name="settings_at_work_now_quiet">Nečinný</string>
+    <string name="settings_at_work_now_off">Vypnuto nebo nedostupný</string>
+    <string name="settings_at_work_now_sign_in_failed">Přihlášení se nezdařilo</string>
+    <string name="settings_at_work_now_processor">Procesor</string>
+    <string name="settings_at_work_now_memory">Paměť</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% vytížení</string>
+    <string name="settings_at_work_now_free">%1$s volno</string>
+    <string name="settings_at_work_now_free_of">%1$s z %2$s volno</string>
+    <string name="settings_at_work_now_not_known">Neznámo</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Nízká</string>
+    <string name="settings_at_work_now_update">Pro zobrazení aktualizujte OpenRho na tomto serveru</string>
+    <string name="settings_at_work_now_add_computer">Přidejte server a uvidíte jeho agenty.</string>
+    <string name="settings_at_work_now_last_seen">Naposledy viděn %1$s</string>
+    <string name="settings_at_work_now_just_now">právě teď</string>
+    <string name="settings_at_work_now_minutes_ago">před %1$d min</string>
+    <string name="settings_at_work_now_hours_ago">před %1$d h</string>
+    <string name="settings_at_work_now_days_ago">před %1$d d</string>
+    <string name="settings_at_work_now_helper_one">a 1 pomocník</string>
+    <string name="settings_at_work_now_helpers_many">a %1$d pomocníků</string>
+    <string name="settings_at_work_now_untitled">Relace bez názvu</string>
+    <string name="settings_at_work_now_opens">Otevře tuto relaci</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Nízká</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s a 1 pomocník</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s a %3$d pomocníků</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s a 1 pomocník</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s a %2$d pomocníků</string>
 </resources>

@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Фармони пурраро нишон диҳед</string>
     <string name="composer_request_summary_show_details_action">Тафсилоти пурраро нишон диҳед</string>
     <string name="composer_request_show_scope_action">Нишон диҳед, ки барои чӣ дигар намепурсад</string>
-    <string name="composer_request_allow_once">Як бор иҷозат диҳед</string>
     <string name="composer_request_sending_description">Фиристода мешавад</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">Рад кардани дархост нашуд</string>
     <string name="composer_request_answer_failed">Фиристодани ҷавоб нашуд</string>
     <string name="composer_request_reply_failed">Фиристодани посух нашуд</string>
-    <string name="composer_request_deny">Инкор кардан</string>
     <string name="composer_request_decline_placeholder">Бигӯед, ки ба ҷояш чӣ кор кунад</string>
     <string name="composer_request_reason_description">Сабаб</string>
     <string name="composer_request_failed">Дархост иҷро нашуд</string>
@@ -210,4 +208,9 @@
     <string name="composer_model_list_full_description">Пурра</string>
     <string name="composer_model_list_half_description">Ним</string>
     <string name="composer_model_favorite_description">Ба баргузидаҳо илова кунед</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s контекст</string>
+    <string name="composer_model_sees_pictures_description">Суратҳоро мебинад</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Фикр кардан ҳамчун баромад ҳисоб мешавад.</string>
 </resources>

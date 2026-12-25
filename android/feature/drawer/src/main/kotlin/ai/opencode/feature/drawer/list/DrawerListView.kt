@@ -152,7 +152,7 @@ internal class DrawerListModelHolder {
  * @param inputs the list's view-local values (selection, environment).
  * @param isDrawerVisible The drawer shows: the shortcut rows animate only then.
  * @param catchUpFocusRequests bumped when leaving Catch Up hands TalkBack back to its row.
- * @param contentPadding room under the title and above New Session and Settings.
+ * @param contentPadding room under the title and above New Chat and Settings.
  * @param panRegions the drawer pan's regions: a rightward drag on the list reveals the rows' times.
  */
 @Composable
@@ -461,12 +461,13 @@ fun DrawerListView(
                     )
                     DrawerListItem.Archived -> ArchivedEntryRow(current.archivedCount, regularList = true, onClick = { currentActions.openArchived() })
                     is DrawerListItem.Header -> DrawerListHeaderCell(item.kind, pinDrag)
+                    is DrawerListItem.ComputerHeader -> DrawerListComputerHeaderCell(item.serverID, item.name)
                     DrawerListItem.Empty -> DrawerListEmptyRow(current.search)
                     DrawerListItem.Footer -> DrawerListFooterRow(
                         footer = current.footer ?: DrawerListFooter.loading,
                         retry = { store.send(HomeFeature.Action.SessionPages(SessionPagesAction.RetryTapped)) },
                     )
-                    is DrawerListItem.Ghost -> DrawerListGhostCell(item.index, current.reducedMotion)
+                    is DrawerListItem.Ghost -> DrawerListGhostCell(item.index, current.reducedMotion, waits = current.ghostsWait)
                     DrawerListItem.ServerNote -> current.serverNote?.let { note ->
                         DrawerServerNoteRow(note, onAction = { store.send(HomeFeature.Action.ServerSwitchNoteActionTapped) })
                     }
@@ -612,6 +613,7 @@ private fun contentType(item: DrawerListItem): Int = when (item) {
     DrawerListItem.Footer -> 7
     is DrawerListItem.ProjectHeader -> 8
     is DrawerListItem.ShowAll -> 9
+    is DrawerListItem.ComputerHeader -> 10
 }
 
 /** What the list showed of its pins, to tell a Pin, Unpin or Move outside a drag. */

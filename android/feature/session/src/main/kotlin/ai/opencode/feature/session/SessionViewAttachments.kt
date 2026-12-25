@@ -473,12 +473,14 @@ fun sessionAttachmentMenuItems(
     wantsLocationAttachment: Boolean,
     keepingLocationRowWhileMenuCloses: Boolean,
     clipboardHasImages: Boolean,
+    showsConnectors: Boolean = false,
 ): List<AttachmentMenuItem> = buildList {
     if (hasCamera) add(AttachmentMenuItem.Camera)
     add(AttachmentMenuItem.Photos)
     if (supportsFileUploads) add(AttachmentMenuItem.Files)
     if (!wantsLocationAttachment || keepingLocationRowWhileMenuCloses) add(AttachmentMenuItem.Location)
     if (clipboardHasImages) add(AttachmentMenuItem.Paste)
+    if (showsConnectors) add(AttachmentMenuItem.Connectors)
 }
 
 /**

@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Bezig</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Klaar</string>
+    <string name="session_state_pull_request_open">Pull request open</string>
+    <string name="session_state_merged">Samengevoegd</string>
+    <string name="session_state_needs_you">Heeft je nodig</string>
+    <string name="session_state_needs_you_sign_in">Heeft je nodig: aanmelden</string>
+    <string name="session_state_working">Bezig</string>
+    <string name="session_state_waiting">Wachtend</string>
+    <string name="session_state_waiting_timer">Wacht op een timer</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Wacht op een timer tot %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Wacht op de limiet</string>
+    <string name="session_state_waiting_limit_until">Wacht op de limiet tot %1$s</string>
+    <string name="session_state_waiting_agent">Wacht op een agent</string>
+    <string name="session_state_waiting_agent_until">Wacht op een agent tot %1$s</string>
+    <string name="session_state_stopped">Gestopt</string>
+    <string name="session_state_stopped_error">Gestopt: een fout</string>
+    <string name="session_state_stopped_credit">Gestopt: geen credits</string>
+    <string name="session_state_stopped_limit">Gestopt: abonnementslimiet</string>
+    <string name="session_state_stopped_by_you">Gestopt: door jou</string>
+    <string name="session_state_unknown">Onbekend</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Live</string>
+    <string name="session_pushed_closed">Gesloten</string>
+    <string name="session_pushed_draft">Concept</string>
+    <string name="session_pushed_conflict">Conflict</string>
+    <string name="session_pushed_checks_failed">Checks mislukt</string>
+    <string name="session_pushed_needs_work">Aanpassingen nodig</string>
+    <string name="session_pushed_checks_running">Checks actief</string>
+    <string name="session_pushed_reviewed">Beoordeeld</string>
+    <string name="session_pushed_pushed">Gepusht</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Direct naar %1$s gepusht</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d bestand, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d bestanden, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d meer</item>
+        <item quantity="other">%1$d meer</item>
+    </plurals>
+    <string name="session_pushed_open_site">Site openen</string>
+    <string name="session_pushed_view_pull_request">Pull request bekijken</string>
+    <string name="session_pushed_open_pull_request">Pull request openen</string>
+    <string name="session_pushed_sign_in">Meld je aan bij GitHub op je computer om checks hier te zien.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Actieve subagents, scripts en shells tonen</string>
     <string name="session_background_work_collapsed_description">Samengevouwen</string>
     <string name="session_background_work_expanded_description">Uitgevouwen</string>
     <string name="session_background_work_open_subagent_label">Sessie van de subagent openen</string>
     <string name="session_background_work_show_shell_label">Uitvoer van de shell tonen</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Aanbevolen</string>
+    <string name="session_for_you_placeholder">Zeg het in je eigen woorden</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Doel tonen</string>
     <string name="session_goal_following">Bezig met doel</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">In wachtrij plaatsen</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Kies waar de sessie start</string>
+    <string name="session_draft_computer_choose">Server kiezen</string>
     <string name="session_project_choose_folder">Map kiezen…</string>
     <string name="session_project_all_projects">Alle projecten</string>
     <string name="session_project_selected_description">Geselecteerd</string>
@@ -62,10 +113,19 @@
     <string name="session_folder_empty_title">Geen mappen</string>
     <string name="session_folder_search_empty_title">Geen resultaten voor “%1$s”</string>
     <string name="session_folder_search_empty_message">Controleer de spelling of probeer een andere zoekopdracht.</string>
+    <string name="session_files_title">Bestanden</string>
+    <string name="session_files_search">Bestanden zoeken</string>
+    <string name="session_files_menu">Meer</string>
+    <string name="session_files_show_hidden">Verborgen bestanden tonen</string>
+    <string name="session_files_empty">Niets in deze map.</string>
+    <string name="session_files_no_match">Geen bestand met die naam.</string>
+    <string name="session_files_open_failed">Kan map niet openen</string>
+    <string name="session_files_search_failed">Kan deze map niet doorzoeken</string>
+    <string name="session_files_add_to_message">Toevoegen aan bericht</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Server bewerken…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Vraag bijvoorbeeld</string>
+    <string name="session_starter_prompts_title">Waar beginnen we mee?</string>
     <string name="session_starter_prompt_pick_label">Zet dit in het bericht</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Hernoemen mislukt</string>
@@ -81,6 +141,17 @@
     <string name="session_fork">Afsplitsen</string>
     <string name="session_toggle_on_description">Aan</string>
     <string name="session_toggle_off_description">Uit</string>
+    <string name="session_menu_thinking">Denken</string>
+    <string name="session_menu_thinking_open">Altijd open</string>
+    <string name="session_menu_thinking_folded">Ingeklapt</string>
+    <string name="session_menu_thinking_hidden">Verborgen</string>
+    <string name="session_guard_menu_title">Hoe vrij mag het werken?</string>
+    <string name="session_guard_mode_ask">Vraag me eerst</string>
+    <string name="session_guard_mode_big">Vraag bij grote dingen</string>
+    <string name="session_guard_mode_go">Gewoon werken</string>
+    <string name="session_guard_go_sign_description">Gewoon werken staat aan. Er wordt niets gevraagd. Tik om weer gevraagd te worden bij grote dingen.</string>
+    <string name="session_guard_switch_on_computer">Zet dit aan op je computer</string>
+    <string name="session_read_answers_aloud">Antwoorden voorlezen</string>
     <string name="session_export">Exporteren</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +160,18 @@
     <string name="session_sheet_unknown_description">Onbekend</string>
     <string name="session_sheet_context_tokens">%1$s tokens</string>
     <string name="session_sheet_cost">Kosten</string>
+    <string name="session_timers">Timers</string>
+    <string name="session_timers_every">Elke %1$s</string>
+    <string name="session_timers_next">Volgende: %1$s</string>
+    <string name="session_timers_waits">Wacht op %1$s</string>
+    <string name="session_timers_paused">Gepauzeerd</string>
+    <string name="session_timers_last_failed">De laatste uitvoering is mislukt</string>
+    <string name="session_timers_options">Opties voor %1$s</string>
+    <string name="session_timers_pause">Pauzeren</string>
+    <string name="session_timers_resume">Hervatten</string>
+    <string name="session_timers_delete">Timer verwijderen</string>
+    <string name="session_timers_delete_title">Deze timer verwijderen?</string>
+    <string name="session_timers_failed">Kan timer niet wijzigen</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Bestanden en links</string>
     <string name="session_delete_session">Sessie verwijderen</string>
@@ -140,7 +223,6 @@
     <string name="session_back_to_main_description">Terug naar de hoofdsessie</string>
     <string name="session_header_open_from_catch_up_label">Sessie openen en Bijlezen verlaten</string>
     <string name="session_header_show_details_label">Sessiedetails tonen</string>
-    <string name="session_header_idle_description">Inactief</string>
     <string name="session_header_syncing_description">Synchroniseren</string>
     <string name="session_header_last_known_description">Laatst bekend</string>
     <string name="session_menu_more_description">Meer</string>
@@ -152,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Uitgevouwen</string>
     <string name="session_menu_export_collapsed_description">Samengevouwen</string>
     <string name="session_info">Sessie-info</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Doorgaan op %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sessie laden mislukt</string>
     <string name="session_location_share_failed_title">Locatie delen mislukt</string>
@@ -189,7 +273,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Inactief</string>
     <string name="session_activity_starting_up">Opstarten</string>
     <string name="session_activity_thinking">Denken</string>
     <string name="session_activity_long_work">Langdurig bezig</string>
@@ -201,6 +284,27 @@
     <string name="session_activity_failed">Mislukt</string>
     <string name="session_working_stopping">Bezig met stoppen…</string>
     <string name="session_status_working">Bezig</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Schrijft het antwoord</string>
+    <string name="session_now_waiting">Wacht op het model</string>
+    <string name="session_now_words">%1$s woorden</string>
+    <string name="session_now_silent">Al %1$s geen woord</string>
+    <string name="session_now_checking">Al %1$s geen woord. Verbinding wordt gecontroleerd</string>
+    <string name="session_now_lost">Verbinding verbroken. Nieuwe poging</string>
+    <string name="session_now_reading">Leest %1$s</string>
+    <string name="session_now_writing">Schrijft %1$s</string>
+    <string name="session_now_editing">Bewerkt %1$s</string>
+    <string name="session_now_searching">Zoekt naar ‘%1$s’</string>
+    <string name="session_now_running">Voert %1$s uit</string>
+    <string name="session_now_asking">Vraagt %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">gedachten tonen</string>
+    <string name="session_now_hide_thoughts">gedachten verbergen</string>
+    <string name="session_thinking_still">Denkt nog na.</string>
+    <string name="session_thinking_answer_now">Nu antwoorden</string>
+    <string name="session_thinking_less">Minder nadenken</string>
+    <string name="session_thinking_keep_going">Doorgaan</string>
+    <string name="session_thinking_ask_failed">Het model was niet bereikbaar. Het denkt verder na</string>
     <string name="session_status_needs_input">Je invoer is nodig</string>
     <string name="session_status_done">Klaar</string>
 
@@ -234,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Bericht verzenden</string>
     <string name="session_stop_description">Stoppen</string>
+    <string name="session_talk_title">Met Rho praten</string>
+    <string name="session_talk_how">Zeg wat je wilt en pauzeer: Rho antwoordt hardop. Praat eroverheen, of tik op de bal, om te stoppen.</string>
+    <string name="session_talk_stays_here">Gratis, geen sleutel nodig. Je stem blijft op dit apparaat; alleen de woorden gaan naar deze sessie.</string>
+    <string name="session_talk_leaves">Geen sleutel nodig. Dit apparaat kan spraak in jouw taal (nog) niet zelf omzetten in tekst, dus zijn spraakdienst doet dat op de servers van de maker. De woorden gaan naar deze sessie.</string>
+    <string name="session_talk_needs_key">De stem die je koos heeft nog geen sleutel. Tot die tijd kun je gratis praten.</string>
+    <string name="session_talk_needs_update">De stem die je koos heeft een nieuwere OpenRho op je computer nodig. Tot die tijd kun je gratis praten.</string>
+    <string name="session_talk_start">Gesprek starten</string>
     <string name="session_start_voice_call_description">Spraakoproep starten</string>
     <string name="session_model_level_default">Standaard</string>
 
@@ -241,6 +352,17 @@
     <string name="session_server_reconnecting">Opnieuw verbinden met %1$s…</string>
     <string name="session_server_connect_failed">Verbinden met %1$s mislukt</string>
     <string name="session_server_sign_in_failed">Aanmelden bij %1$s mislukt</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho is gesloten op %1$s</string>
+    <string name="session_server_switched_off">Telefoontoegang staat uit op %1$s</string>
+    <string name="session_server_lost">%1$s staat uit of heeft geen internet</string>
+    <string name="session_server_not_connected">%1$s is niet verbonden</string>
+    <string name="session_server_no_internet">Je hebt geen internet</string>
+    <string name="session_server_chats_readable">Je chats kun je hier nog steeds lezen</string>
+    <string name="session_server_maybe_closed">OpenRho is daar misschien gesloten</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Laatst gezien: %1$s</string>
+    <string name="session_server_seen_just_now">Laatst gezien: zojuist</string>
     <string name="session_server_pair_again">Opnieuw koppelen</string>
     <string name="session_server_try_again_click_label">opnieuw proberen</string>
     <string name="session_server_pair_again_click_label">opnieuw koppelen</string>
@@ -258,6 +380,20 @@
     <string name="session_move_failed_reason">Sessie verplaatsen mislukt</string>
     <string name="session_delivery_waiting_to_send">Wachten op verzending</string>
     <string name="session_create_failed">Sessie maken mislukt.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Werk OpenRho op deze computer bij om hier iets te starten.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Kan %1$s niet inschakelen. Het bericht wacht.</string>
+    <string name="session_chat_connectors_title">Connectors</string>
+    <string name="session_chat_connectors_loading">Laden…</string>
+    <string name="session_chat_connectors_empty">Deze computer biedt geen connectors.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Leest een beetje meer: %1$s tokens</string>
+    <string name="session_chat_connectors_not_ready">Niet verbonden</string>
+    <string name="session_chat_connectors_connect_hint">Verbind hem op je computer.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Wat aanstaat, voegt een beetje toe aan elk antwoord: ongeveer %1$s tokens.</string>
+    <string name="session_chat_connectors_free">Alles uit. Zet aan wat deze sessie nodig heeft. Elke connector voegt een beetje toe aan elk antwoord.</string>
     <string name="session_switch_agent_failed">Agent wisselen mislukt: %1$s</string>
     <string name="session_switch_model_failed">Model wisselen mislukt: %1$s</string>
     <string name="session_pending_send_now_failed_details">Bericht nu verzenden mislukt: %1$s</string>
@@ -302,9 +438,11 @@
     <string name="session_context_accessibility_value">%1$d%% van %2$s tokens gebruikt</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Wat doet dit project?</string>
-    <string name="session_starter_code_tour">Geef me een korte rondleiding door de code</string>
-    <string name="session_starter_recent_changes">Wat is hier onlangs veranderd?</string>
+    <string name="session_starter_downloads">Kijk door mijn Downloads en zeg wat eruit kan. Verander nog niets.</string>
+    <string name="session_no_models_title">Nog één ding op je computer</string>
+    <string name="session_no_models_note">OpenRho daar vraagt waarmee het moet denken. Kies er één, en je kunt er vanaf hier mee praten.</string>
+    <string name="session_no_models_done">Klaar, start</string>
+    <string name="session_starter_set_up">Help me %1$s in OpenRho instellen.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Uitvoer vernieuwen mislukt</string>

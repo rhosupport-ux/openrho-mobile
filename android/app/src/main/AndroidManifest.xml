@@ -52,6 +52,14 @@
                 <data android:host="auth" />
                 <data android:path="/done" />
             </intent-filter>
+            <!-- openrho://new-session?prompt=...: rhobear.ai's Open in OpenRho types its words into a new draft. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="openrho" />
+                <data android:host="new-session" />
+            </intent-filter>
             <!-- The pairing link's non-fetching deep link (`OpenCodePairingLink.deepLinkURL`). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

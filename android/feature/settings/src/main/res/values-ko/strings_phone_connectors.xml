@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">이 %1$s의 커넥터</string>
+    <string name="settings_phone_connectors_intro">이 %1$s은 커넥터와 직접 통신합니다. 모델이 커넥터에 보내는 내용은 이 %1$s 밖으로 나가며, 그때마다 미리 물어봅니다.</string>
+    <string name="settings_phone_connectors_no_model">아직 커넥터를 쓸 수 있는 모델이 없어요. 쓸 수 있는 모델은 앞 페이지에 표시됩니다.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR 연결</string>
+    <string name="settings_phone_connectors_ours_more">자체 도구예요. 로그인은 한 번만 하면 됩니다.</string>
+    <string name="settings_phone_connectors_ours_footer">일부 도구는 RHOBEAR 크레딧을 사용합니다.</string>
+    <string name="settings_phone_connectors_another">주소로 다른 커넥터 추가</string>
+    <string name="settings_phone_connectors_key">키</string>
+    <string name="settings_phone_connectors_key_show">키가 있어요</string>
+    <string name="settings_phone_connectors_connect">연결</string>
+    <string name="settings_phone_connectors_another_footer">MCP 서버라면 무엇이든 사용할 수 있어요. 로그인이 필요하면 해당 페이지가 열립니다. 키는 이 %1$s에만 남습니다.</string>
+    <string name="settings_phone_connectors_pick">도구 선택</string>
+    <string name="settings_phone_connectors_on">%2$d개 중 %1$d개 도구 사용 중</string>
+    <string name="settings_phone_connectors_check">다시 확인</string>
+    <string name="settings_phone_connectors_remove">제거</string>
+    <string name="settings_phone_connectors_remove_title">이 커넥터를 제거할까요?</string>
+    <string name="settings_phone_connectors_remove_more">이 %1$s의 모델이 더 이상 %2$s을 사용할 수 없고, 이곳의 로그인도 해제됩니다.</string>
+    <string name="settings_phone_connectors_keep">유지</string>
+    <string name="settings_phone_connectors_footer">휴대폰의 모델은 도구를 최대 %1$d개까지 구분해 사용합니다. 필요한 도구는 켜세요.</string>
+</resources>

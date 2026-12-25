@@ -88,7 +88,7 @@ object OnePickerCatalog {
      */
     fun parsedSearchLevel(query: String, model: OpenCodeModel): ParsedSearchLevel {
         val trimmed = query.trim()
-        if (trimmed.isEmpty() || !ModelLevelScale(model.variants).isAdjustable) return ParsedSearchLevel(null, false)
+        if (trimmed.isEmpty() || !ModelLevelScale(model).isAdjustable) return ParsedSearchLevel(null, false)
         val requested = ModelSearch.parseLevelQuery(trimmed).level ?: return ParsedSearchLevel(null, false)
         return ParsedSearchLevel(ModelSearch.resolveVariant(requested, model), true)
     }

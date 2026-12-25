@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Гузориш дар бораи ин ҷавоб</string>
     <string name="transcript_reply_listen_description">Ҷавобро гӯш кунед</string>
-    <string name="transcript_reply_listen_loading">Боркунии аудиои ҷавоб</string>
     <string name="transcript_reply_listen_pause">Таваққуф</string>
     <string name="transcript_reply_listen_resume">Идома додан</string>
-    <string name="transcript_reply_listen_failed">Наметавон ин ҷавобро пахш кард</string>
-    <string name="transcript_reply_listen_unavailable">Гӯш кардан дар ин сервер дастрас нест</string>
+    <string name="transcript_reply_listen_stop">Қатъ кардани гӯшкунӣ</string>
+    <string name="transcript_reply_listen_retry">Аз нав гӯш кардан</string>
+    <string name="transcript_listen_back">15 сония ба қафо</string>
+    <string name="transcript_listen_forward">15 сония ба пеш</string>
+    <string name="transcript_listen_speed">Суръат</string>
+    <string name="transcript_listen_ready">Овоз омода мешавад…</string>
+    <string name="transcript_listen_volume">Баландии садо пурра паст аст.</string>
+    <string name="transcript_listen_busy">Занг садоро истифода мебарад. Барои такрор ! -ро ламс кунед.</string>
+    <string name="transcript_listen_no_sound">Садо нест. Барои овози дигар ! -ро ламс кунед.</string>
+    <string name="transcript_listen_no_voice">Ин телефон овози хониш надорад. Онро дар танзимоти матн ба нутқи Android илова кунед.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Хатогии нусхабардорӣ</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Навсозиҳо</string>
     <string name="transcript_thought">Андеша</string>
     <string name="transcript_thinking">Андешаронӣ</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s андеша кард</string>
+    <string name="transcript_seconds">%1$d с</string>
+    <string name="transcript_minutes_seconds">%1$d дақ %2$d с</string>
+    <string name="transcript_thought_not_shared">Ин модел андешаҳои худро нагуфт.</string>
+    <string name="transcript_thought_summary">Ин хулоса аст. Созандаи модел андешаҳои пурраро намефиристад.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d андеша</item>
         <item quantity="other">%1$d андеша</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d абзор истифода шуд</item>
-        <item quantity="other">%1$d абзор истифода шуд</item>
     </plurals>
 
     <!-- Question rows -->

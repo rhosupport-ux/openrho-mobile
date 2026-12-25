@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Qué puede hacer</string>
+    <string name="settings_may_do_every_chat">Cada sesión</string>
+    <string name="settings_may_do_every_chat_footer">Cámbialo en una sesión desde el menú de esa sesión. Para todas las sesiones, cámbialo en tu servidor.</string>
+    <string name="settings_may_do_mode_ask">Pregúntame primero</string>
+    <string name="settings_may_do_mode_big">Preguntar por cosas grandes</string>
+    <string name="settings_may_do_mode_go">Solo adelante</string>
+    <string name="settings_may_do_allowed_header">Siempre permitido</string>
+    <string name="settings_may_do_empty">Nada por ahora. Te pregunta cada vez.</string>
+    <string name="settings_may_do_take_back">Quitar</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Quitar %1$s</string>
+    <string name="settings_may_do_take_back_footer">Quita uno y te volverá a preguntar.</string>
+    <string name="settings_may_do_place_chat">En una sesión</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">En la carpeta %1$s</string>
+    <string name="settings_may_do_place_one_folder">En una carpeta</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">En %1$s</string>
+    <string name="settings_may_do_place_one_server">En un servidor</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Con %1$s</string>
+    <string name="settings_may_do_place_one_connector">Con un conector</string>
+    <string name="settings_may_do_place_everywhere">En todo este servidor</string>
+    <string name="settings_may_do_place_computer">En este servidor</string>
+    <string name="settings_may_do_load_failed_title">No se pudo cargar qué puede hacer</string>
+    <string name="settings_may_do_update_title">Actualiza OpenRho en tu servidor</string>
+    <string name="settings_may_do_update_description">Su versión aún no tiene esta lista.</string>
+</resources>

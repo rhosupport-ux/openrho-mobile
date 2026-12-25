@@ -23,4 +23,5 @@
     <string name="common_settings">设置</string>
     <string name="common_share">分享</string>
     <string name="common_try_again">再试一次</string>
+    <string name="common_sign_in">登录</string>
 </resources>

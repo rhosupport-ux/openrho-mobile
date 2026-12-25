@@ -9,7 +9,11 @@ import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeQueuedInput
 import ai.opencode.server.model.OpenCodeRunError
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * What a transcript row or the list asks the session to do. iOS rows call
@@ -24,10 +28,13 @@ sealed interface TranscriptAction {
     data object ShowEarlierTapped : TranscriptAction
     data class CopyTextTapped(val text: String) : TranscriptAction
     /**
-     * The reply's Listen glyph (OpenRho, spec §13; no iOS counterpart): the session plays the
-     * reply's stored text as audio, switching replies stops the previous one.
+     * The reply's Listen glyph: the phone reads the reply aloud, switching replies stops the
+     * previous one.
      */
     data class ListenTapped(val replyID: String, val texts: List<String>) : TranscriptAction
+    /** The play bar while a reply is read: some seconds on (or back), and the next speed. */
+    data class ListenMoved(val seconds: Int) : TranscriptAction
+    data object ListenSpeedTapped : TranscriptAction
     /** The reply's Report glyph (OpenRho; no iOS counterpart yet): the session opens the report sheet. */
     data class ReportTapped(val replyID: String, val texts: List<String>) : TranscriptAction
     data class QuoteTextTapped(val text: String) : TranscriptAction
@@ -89,8 +96,20 @@ data class NewMessagesPlacement(val entryID: String, val generation: Int) {
     }
 }
 
-/** The Listen glyph's state for one reply (OpenRho, spec §13; no iOS counterpart). */
-enum class ReplyListenState { Idle, Loading, Playing, Paused, Failed, Unavailable }
+/** One reply's Listen button. */
+enum class ReplyListenState { Idle, Loading, Playing, Paused, Failed }
+
+/** The button, why there is no sound or not yet (the words beside it), and how fast it reads. */
+data class ReplyListen(
+    val state: ReplyListenState = ReplyListenState.Idle,
+    @param:StringRes val note: Int? = null,
+    val speed: Float = 1f,
+    /** A maker's own sentence, while this phone's voice reads in its place. */
+    val sentence: String? = null,
+)
+
+/** How much of the reply being read aloud was read, 0 to 1. It moves with every word, so only the play bar collects it. */
+val LocalListenProgress = staticCompositionLocalOf<StateFlow<Float>> { MutableStateFlow(0f) }
 
 /**
  * Everything the list draws (iOS `TranscriptListViewController.Configuration`). The session
@@ -141,9 +160,9 @@ data class TranscriptConfiguration(
     val newMessages: NewMessagesPlacement? = null,
     /** `PerfTimeline`'s revision of the REST snapshot this was made from; null unless measuring. */
     val snapshotRevision: Int? = null,
-    /** Each reply's Listen glyph state (OpenRho, spec §13); absent IDs read as [ReplyListenState.Idle]. */
-    val listenStates: Map<String, ReplyListenState> = emptyMap(),
-    /** The server can read replies aloud; without it a reply has no Listen button. */
+    /** Each reply's Listen button; absent IDs are idle. */
+    val listenStates: Map<String, ReplyListen> = emptyMap(),
+    /** Replies can be read aloud: every session, not the previews and labs that only draw a transcript. */
     val offersListen: Boolean = false,
     /** Replies can be reported: every session, not the previews and labs that only draw a transcript. */
     val offersReport: Boolean = false,

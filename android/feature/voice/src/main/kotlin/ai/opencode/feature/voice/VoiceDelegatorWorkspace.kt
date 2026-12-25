@@ -80,6 +80,8 @@ class VoiceDelegatorWorkspace(
          * send there, as a typed send would apply it.
          */
         val viewingModel: OpenCodeModelRef? = null,
+        /** The message box's pictures: they go with what this request sends. */
+        val pictures: List<OpenCodeOutgoingAttachment> = emptyList(),
         val transcriptDelta: List<String>,
         /** Sessions that already have the long handoff header this call. */
         val explained: Set<String>,
@@ -172,6 +174,8 @@ class VoiceDelegatorWorkspace(
         val switchedModel: suspend (sessionID: String?, model: OpenCodeModelRef) -> Unit = { _, _ -> },
         /** A session's waiting pick went to the server ahead of a prompt. */
         val appliedPick: suspend (sessionID: String, model: OpenCodeModelRef) -> Unit = { _, _ -> },
+        /** A message carried these pictures from the message box. */
+        val picturesSent: suspend (ids: Set<String>) -> Unit = {},
         /**
          * A session this request created couldn't take the draft's model: it
          * waits on the session's screen for the next send.
@@ -437,6 +441,7 @@ class VoiceDelegatorWorkspace(
                     to = session,
                     delivery = delivery,
                     attachCallLog = attachCallLog,
+                    attachments = start.pictures,
                     budget = budget,
                 )
                 val result = linkedMapOf<String, Any?>(
@@ -515,6 +520,17 @@ class VoiceDelegatorWorkspace(
                 val decision = string(arguments, "decision")
                 val reply = permissionReply(decision)
                     ?: throw OpenCodeClientError("decision must be once, always, or reject.")
+                // A misheard yes must not delete, send, publish or pay.
+                if (reply != OpenCodePermissionReply.Reject) {
+                    val request = client.familyPendingRequests(server, listOf(session.id), session.directory).permissions
+                        .firstOrNull { it.id == requestID }
+                        ?: throw OpenCodeClientError("That request no longer waits. Call list_requests.")
+                    if (request.isBigThing) {
+                        throw OpenCodeClientError(
+                            "This is a big thing: only the user's own tap on the card in the session allows it. Tell them what it is and that the card waits. You can still reject it.",
+                        )
+                    }
+                }
                 client.replyPermission(server, session.id, requestID, reply, if (reply == OpenCodePermissionReply.Reject) note(arguments) else null)
                 effects.settledRequest(session.id)
                 effects.note(
@@ -780,7 +796,7 @@ class VoiceDelegatorWorkspace(
             // The session exists and is on screen whatever happens to its first
             // message, so the delegator never creates it again.
             try {
-                send(text, to = session, delivery = OpenCodeDelivery.Steer, isNewSession = true, budget = budget)
+                send(text, to = session, delivery = OpenCodeDelivery.Steer, attachments = start.pictures, isNewSession = true, budget = budget)
             } catch (error: OpenCodeClientError) {
                 result["send_error"] = error.message
                 addUnconfirmed(error, result, key = "send_error")
@@ -969,7 +985,6 @@ class VoiceDelegatorWorkspace(
         val fresh = session.id !in explained
         val files = mutableListOf<OpenCodeFileReference>()
         var inlineCallLog: String? = null
-        var callLogURL: String? = null
         var callLogAttached = false
 
         val log = if (attachCallLog) start.callLogSnapshot() else null
@@ -1017,12 +1032,6 @@ class VoiceDelegatorWorkspace(
                 if (inlineText.isNotEmpty()) inlineCallLog = inlineText
             }
             callLogAttached = files.isNotEmpty() || inlineCallLog != null
-            val uploader = dependency(VoiceLogUploader)
-            if (callLogAttached && uploader.isEnabled() &&
-                RetryBudget.bounded(minOf(start.latency.upload, budget.remaining)) { uploader.upload(log) } == true
-            ) {
-                callLogURL = uploader.url(log.id)
-            }
         }
 
         val text = VoiceHandoff.format(
@@ -1032,10 +1041,9 @@ class VoiceDelegatorWorkspace(
             framing = null,
             header = if (fresh) VoiceHandoff.Header.full else VoiceHandoff.Header.continued,
             callLogAttached = callLogAttached,
-            callLogURL = callLogURL,
             inlineCallLog = inlineCallLog,
             appState = appState,
-            screenshotAttached = attachments.any { it.mime.startsWith("image/") },
+            screenshotAttached = attachments.any { file -> file.mime.startsWith("image/") && start.pictures.none { it.id == file.id } },
             appLogAttached = attachments.any { it.name == VoiceAppLog.fileName },
         )
         // Like a typed send: the session's waiting pick goes just before the
@@ -1057,6 +1065,8 @@ class VoiceDelegatorWorkspace(
             pendingPicks.remove(session.id)
             effects.appliedPick(session.id, pick)
         }
+        val carried = attachments.map { it.id }.toSet() intersect start.pictures.map { it.id }.toSet()
+        if (carried.isNotEmpty()) effects.picturesSent(carried)
         effects.sent(
             session.id,
             VoiceAdmittedPrompt(messageID = promptID, text = text, attachments = attachments, files = files.toList(), delivery = delivery),
@@ -1259,7 +1269,12 @@ class VoiceDelegatorWorkspace(
         fun requests(pending: OpenCodePendingRequests, session: OpenCodeSession): Map<String, Any?> = mapOf(
             "session" to session.title,
             "permissions" to pending.permissions.map {
-                mapOf("request_id" to it.id, "action" to it.action, "resources" to it.resources)
+                buildMap<String, Any> {
+                    put("request_id", it.id)
+                    put("action", it.action)
+                    put("resources", it.resources)
+                    if (it.isBigThing) put("allowed_only_by_tap", true)
+                }
             },
             "questions" to pending.forms.map { form ->
                 mapOf(

@@ -272,6 +272,7 @@ fun DrawerCatchUpFinishedLabel(
     reducedMotion: Boolean,
     cornerRadius: Dp,
     modifier: Modifier = Modifier,
+    isForYou: Boolean = false,
 ) {
     val timeline = remember(reducedMotion) { CatchUpFinishTimeline.current(reducedMotion) }
     val elapsed = remember { mutableDoubleStateOf(0.0) }
@@ -293,7 +294,7 @@ fun DrawerCatchUpFinishedLabel(
 
     val tone = CatchUpMetrics.readColor
     val background = OpenCodeTheme.colors.canvas
-    val catchUpTitle = stringResource(R.string.drawer_catch_up_title)
+    val catchUpTitle = stringResource(if (isForYou) R.string.drawer_for_you_title else R.string.drawer_catch_up_title)
     val allCaughtUp = stringResource(R.string.drawer_catch_up_all_caught_up)
     val shape = RoundedCornerShape(cornerRadius)
     val rollStyle = remember(timeline) { RollingNumberStyle.Native.copy(duration = timeline.roll, bounce = 0.0) }

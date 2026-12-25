@@ -28,6 +28,7 @@ article                             # doc.plaintext
 attach_file                         # paperclip
 auto_awesome                        # sparkles
 autorenew                           # arrow.trianglehead.2.clockwise
+back_hand                           # hand.raised
 back_hand fill                      # hand.raised.fill
 bedtime                             # moon.zzz
 block                               # slash.circle
@@ -69,6 +70,8 @@ construction fill                   # hammer.fill
 content_copy                        # doc.on.doc, square.on.square
 content_paste                       # clipboard, doc.on.clipboard
 create_new_folder                   # folder.badge.plus
+credit_card                         # creditcard
+dark_mode fill                      # moon.fill
 delete                              # trash
 description                         # doc.richtext, doc.text
 desktop_mac                         # macmini, macstudio
@@ -101,6 +104,7 @@ format_list_bulleted mirror         # list.bullet
 format_quote                        # text.quote
 format_size                         # textformat.size
 forum                               # bubble.left.and.bubble.right
+forward_media                       # goforward.15
 function                            # function
 graphic_eq                          # waveform
 grid_view                           # square.grid.2x2
@@ -132,6 +136,7 @@ language                            # globe
 laptop_mac                          # laptopcomputer
 layers                              # square.stack
 left_panel_open                     # sidebar.left
+light_mode fill                     # sun.max.fill
 link                                # link
 list_alt                            # list.bullet.rectangle
 location_on fill                    # mappin.circle.fill
@@ -184,6 +189,7 @@ play_arrow fill                     # play.fill
 post_add                            # text.badge.plus
 power_settings_new                  # power
 priority_high                       # exclamationmark
+psychology                          # brain
 public                              # network
 public_off                          # network.slash
 qr_code                             # qrcode
@@ -191,6 +197,7 @@ qr_code_scanner                     # qrcode.viewfinder
 question_answer                     # bubble.left.and.text.bubble.right
 radio_button_checked                # record.circle, smallcircle.filled.circle
 radio_button_unchecked              # circle
+record_voice_over                   # waveform.and.person.filled
 redeem                              # gift
 redo mirror                         # arrow.uturn.forward
 refresh                             # arrow.clockwise
@@ -208,6 +215,8 @@ share                               # square.and.arrow.up
 signal_disconnected                 # antenna.radiowaves.left.and.right.slash
 signature                           # pencil.and.scribble
 slow_motion_video                   # tortoise.fill
+smartphone                          # iphone
+sms                                 # ellipsis.bubble
 splitscreen                         # rectangle.split.1x2
 square                              # app
 stacks                              # rectangle.stack

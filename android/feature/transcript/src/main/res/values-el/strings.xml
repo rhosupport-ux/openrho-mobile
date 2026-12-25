@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Αναφορά αυτής της απάντησης</string>
     <string name="transcript_reply_listen_description">Ακρόαση απάντησης</string>
-    <string name="transcript_reply_listen_loading">Φόρτωση ήχου απάντησης</string>
     <string name="transcript_reply_listen_pause">Παύση</string>
     <string name="transcript_reply_listen_resume">Συνέχεια</string>
-    <string name="transcript_reply_listen_failed">Δεν ήταν δυνατή η αναπαραγωγή αυτής της απάντησης</string>
-    <string name="transcript_reply_listen_unavailable">Η ακρόαση δεν είναι διαθέσιμη σε αυτόν τον διακομιστή</string>
+    <string name="transcript_reply_listen_stop">Διακοπή ακρόασης</string>
+    <string name="transcript_reply_listen_retry">Ακρόαση ξανά</string>
+    <string name="transcript_listen_back">15 δευτερόλεπτα πίσω</string>
+    <string name="transcript_listen_forward">15 δευτερόλεπτα μπροστά</string>
+    <string name="transcript_listen_speed">Ταχύτητα</string>
+    <string name="transcript_listen_ready">Η φωνή ετοιμάζεται…</string>
+    <string name="transcript_listen_volume">Η ένταση είναι τελείως χαμηλωμένη.</string>
+    <string name="transcript_listen_busy">Μια κλήση χρησιμοποιεί τον ήχο. Πατήστε ! για νέα προσπάθεια.</string>
+    <string name="transcript_listen_no_sound">Δεν υπάρχει ήχος. Πατήστε ! για άλλη φωνή.</string>
+    <string name="transcript_listen_no_voice">Αυτό το τηλέφωνο δεν έχει φωνή για ανάγνωση. Προσθέστε μία στις ρυθμίσεις μετατροπής κειμένου σε ομιλία του Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Σφάλμα αντιγραφής</string>
@@ -143,13 +150,51 @@
     <string name="transcript_tool_group_updates">Ενημερώσεις</string>
     <string name="transcript_thought">Σκέψη</string>
     <string name="transcript_thinking">Σκέψη</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Σκέφτηκε για %1$s</string>
+    <string name="transcript_seconds">%1$d δ</string>
+    <string name="transcript_minutes_seconds">%1$d λ %2$d δ</string>
+    <string name="transcript_thought_not_shared">Αυτό το μοντέλο δεν κοινοποίησε τις σκέψεις του.</string>
+    <string name="transcript_thought_summary">Αυτή είναι μια σύνοψη. Ο κατασκευαστής του μοντέλου δεν στέλνει τις πλήρεις σκέψεις.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d σκέψη</item>
         <item quantity="other">%1$d σκέψεις</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Χρησιμοποιήθηκε %1$d εργαλείο</item>
-        <item quantity="other">Χρησιμοποιήθηκαν %1$d εργαλεία</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s, και άλλα</string>
+    <string name="transcript_tools_searched_web">Ψάχνει στο διαδίκτυο</string>
+    <string name="transcript_tools_searched_files">Ψάχνει στα αρχεία</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Διαβάζει το %1$s</string>
+    <string name="transcript_tools_changed_one">Αλλάζει το %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Διαβάζει %1$d σελίδα</item>
+        <item quantity="other">Διαβάζει %1$d σελίδες</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Διαβάζει %1$d αρχείο</item>
+        <item quantity="other">Διαβάζει %1$d αρχεία</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Αλλάζει %1$d αρχείο</item>
+        <item quantity="other">Αλλάζει %1$d αρχεία</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Τρέχει %1$d εντολή</item>
+        <item quantity="other">Τρέχει %1$d εντολές</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Τρέχει %1$d σενάριο</item>
+        <item quantity="other">Τρέχει %1$d σενάρια</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Ρωτάει %1$d πράκτορα</item>
+        <item quantity="other">Ρωτάει %1$d πράκτορες</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Χρησιμοποιεί %1$s %2$d φορά</item>
+        <item quantity="other">Χρησιμοποιεί %1$s %2$d φορές</item>
     </plurals>
 
     <!-- Question rows -->

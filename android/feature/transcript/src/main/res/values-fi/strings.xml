@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Ilmoita tästä vastauksesta</string>
     <string name="transcript_reply_listen_description">Kuuntele vastausta</string>
-    <string name="transcript_reply_listen_loading">Ladataan vastauksen ääntä</string>
     <string name="transcript_reply_listen_pause">Pysäytä</string>
     <string name="transcript_reply_listen_resume">Jatka</string>
-    <string name="transcript_reply_listen_failed">Tätä vastausta ei voitu toistaa</string>
-    <string name="transcript_reply_listen_unavailable">Kuuntelu ei ole käytettävissä tällä palvelimella</string>
+    <string name="transcript_reply_listen_stop">Lopeta kuuntelu</string>
+    <string name="transcript_reply_listen_retry">Kuuntele uudelleen</string>
+    <string name="transcript_listen_back">15 sekuntia taaksepäin</string>
+    <string name="transcript_listen_forward">15 sekuntia eteenpäin</string>
+    <string name="transcript_listen_speed">Nopeus</string>
+    <string name="transcript_listen_ready">Ääntä valmistellaan…</string>
+    <string name="transcript_listen_volume">Äänenvoimakkuus on nollassa.</string>
+    <string name="transcript_listen_busy">Puhelu käyttää ääntä. Yritä uudelleen napauttamalla !.</string>
+    <string name="transcript_listen_no_sound">Ei ääntä. Kokeile toista ääntä napauttamalla !.</string>
+    <string name="transcript_listen_no_voice">Tässä puhelimessa ei ole lukuääntä. Lisää sellainen Androidin tekstistä puheeksi -asetuksissa.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopioi virhe</string>
@@ -143,13 +150,51 @@
     <string name="transcript_tool_group_updates">Päivitykset</string>
     <string name="transcript_thought">Ajatus</string>
     <string name="transcript_thinking">Ajatellaan</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Ajatteli %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Tämä malli ei jakanut ajatuksiaan.</string>
+    <string name="transcript_thought_summary">Tämä on tiivistelmä. Mallin tekijä ei lähetä täydellisiä ajatuksia.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d ajatus</item>
         <item quantity="other">%1$d ajatusta</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Käytetty %1$d työkalu</item>
-        <item quantity="other">Käytetty %1$d työkalua</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s ja lisää</string>
+    <string name="transcript_tools_searched_web">Etsittiin verkosta</string>
+    <string name="transcript_tools_searched_files">Etsittiin tiedostoja</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Luettiin %1$s</string>
+    <string name="transcript_tools_changed_one">Muokattiin %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Luettiin %1$d sivu</item>
+        <item quantity="other">Luettiin %1$d sivua</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Luettiin %1$d tiedosto</item>
+        <item quantity="other">Luettiin %1$d tiedostoa</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Muokattiin %1$d tiedosto</item>
+        <item quantity="other">Muokattiin %1$d tiedostoa</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Suoritettiin %1$d komento</item>
+        <item quantity="other">Suoritettiin %1$d komentoa</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Ajettiin %1$d skripti</item>
+        <item quantity="other">Ajettiin %1$d skriptiä</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Kysyttiin %1$d agentilta</item>
+        <item quantity="other">Kysyttiin %1$d agentilta</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Käytettiin %1$s %2$d kerta</item>
+        <item quantity="other">Käytettiin %1$s %2$d kertaa</item>
     </plurals>
 
     <!-- Question rows -->

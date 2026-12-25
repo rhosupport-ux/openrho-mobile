@@ -179,7 +179,7 @@ data class VoiceProviderOption(
     val title: String
         get() = when (brand) {
             Brand.openAI -> "OpenAI"
-            Brand.openCode -> "OpenCode"
+            Brand.openCode -> localized(R.string.voice_provider_brand_computer_account)
             Brand.gemini -> "Gemini Live"
             Brand.openAIAccount -> localized(R.string.voice_provider_brand_openai_account)
             Brand.rhobearOmni -> "RHOBEAR Omni"
@@ -282,12 +282,12 @@ data class VoicePick(
 
     companion object {
         /**
-         * Automatic takes the first that can place the call: the connected server, this
-         * phone's key, then the other saved servers. The connected server counts until it's
-         * known it can't (its support check still decides); another server only once it's
-         * known ready. With none ready, the connected server, whose failure says why. A pick
-         * is never swapped; one no longer saved chooses automatically, and so does Automatic
-         * only for OpenAI.
+         * Automatic takes the first that can place the call: OpenAI on the connected server,
+         * this phone's key, Google on the connected server, then the other saved servers. The
+         * connected server counts until it's known it can't (its support check still decides);
+         * another server only once it's known ready. With none ready, the connected server,
+         * whose failure says why. A pick is never swapped; one no longer saved chooses
+         * automatically, and so does Automatic when Google wasn't the pick.
          */
         fun resolve(
             choice: VoiceServerChoice,
@@ -317,9 +317,15 @@ data class VoicePick(
                 return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.openAI, isAutomatic = true)
             }
             if (readiness.hasPhoneKey) return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.openAI, isAutomatic = true)
+            // Only a Google key there: its calls work as well.
+            if (connected != null && readiness.state(connected, ServerVoiceProvider.geminiLive) == VoiceProviderState.ready) {
+                return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.geminiLive, isAutomatic = true)
+            }
             val others = saved.filter { it.persistenceID != connected?.persistenceID }
-            others.firstOrNull { readiness.state(it) == VoiceProviderState.ready }?.let {
-                return VoicePick(VoiceProviderOption.Place.Server(it), ServerVoiceProvider.openAI, isAutomatic = true)
+            for (found in listOf(ServerVoiceProvider.openAI, ServerVoiceProvider.geminiLive)) {
+                others.firstOrNull { readiness.state(it, found) == VoiceProviderState.ready }?.let {
+                    return VoicePick(VoiceProviderOption.Place.Server(it), found, isAutomatic = true)
+                }
             }
             if (connected != null) return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.openAI, isAutomatic = true)
             return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.openAI, isAutomatic = true)
@@ -407,10 +413,11 @@ data class VoiceCallDiagnosis(
             if (reason is VoiceRoute.Reason.MissingPhoneKey) {
                 return VoiceCallDiagnosis(missingKey(reason.engine), VoiceCallFix.setUpOnIPhone, null)
             }
+            if (route == VoiceRoute.OnDevice) return VoiceCallDiagnosis(message, VoiceCallFix.chooseProvider, null)
             if (route is VoiceRoute.Server) {
                 val lowered = message.lowercase()
                 val sentence = when {
-                    lowered.contains("api key") || lowered.contains("sign-in") ->
+                    message == ServerVoiceError.missingKeyNotice || lowered.contains("api key") || lowered.contains("sign-in") ->
                         if (place == null) localized(R.string.voice_diagnosis_your_server_no_key) else localized(R.string.voice_diagnosis_no_key, place)
                     message == RealtimePreflightError.NoConnection.message || lowered.contains("offline") ||
                         lowered.contains("could not connect") || lowered.contains("timed out") ->
@@ -443,6 +450,7 @@ fun voiceFailureDisplayText(message: String): String {
         VoiceAudioError.formatUnavailable.message -> return localized(R.string.voice_error_audio_format_unavailable)
         VoiceAudioError.engineRejectedMessage -> return localized(R.string.voice_error_audio_engine_rejected)
         ServerVoiceError.unsupportedServerNotice -> return localized(R.string.voice_error_server_unsupported)
+        ServerVoiceError.missingKeyNotice -> return localized(R.string.voice_diagnosis_your_server_no_key)
         ServerVoiceError.InvalidServerURL.errorDescription -> return localized(R.string.voice_error_invalid_server_url)
         ServerVoiceError.InvalidResponse.errorDescription -> return localized(R.string.voice_error_invalid_response)
         RealtimePreflightError.RejectedAPIKey.message -> return localized(R.string.voice_error_openai_rejected_key)

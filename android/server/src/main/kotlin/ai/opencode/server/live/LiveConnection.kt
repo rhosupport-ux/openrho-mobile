@@ -6,14 +6,17 @@ import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
 import ai.opencode.server.ServerLinkStore
+import ai.opencode.server.computerName
+import ai.opencode.server.model.OpenCodeAtWorkInfo
+import ai.opencode.server.retry.withRetryPolicy
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Whether this address answers as this server. Probes race every address and the first verified
@@ -23,6 +26,19 @@ import kotlin.time.Duration.Companion.seconds
  * server holds it; without one, an address on someone else's network could be any OpenCode
  * server, so its own address list must include one of ours.
  */
+/** The folder the server was started in (`GET /api/location`); null when it doesn't answer. */
+internal suspend fun requestDefaultDirectory(server: OpenCodeServer): String? {
+    val payload = try {
+        request<DefaultLocationPayload>("/api/location", timeout = 10.seconds, retry = RetryPolicy.once, server = server)
+    } catch (_: OpenCodeClientError) {
+        return null
+    }
+    return payload.directory.takeUnless { it.isEmpty() }
+}
+
+@Serializable
+internal data class DefaultLocationPayload(val directory: String)
+
 internal suspend fun requestHealth(server: OpenCodeServer) {
     val info = request<ServerInfoPayload>(
         "/api/info", timeout = ServerLinkStore.probeTimeout, retry = RetryPolicy.once,
@@ -32,16 +48,70 @@ internal suspend fun requestHealth(server: OpenCodeServer) {
     OpenCodeReadCache.shared.storeServerVersion(info.version, server.persistenceID)
 }
 
+/**
+ * `/api/info`'s health from the first address that answers as this server. Every address is
+ * raced once, as a probe is, and nothing is remembered: a page that watches computers never
+ * moves the one in use.
+ */
+internal suspend fun requestAtWorkInfo(server: OpenCodeServer): OpenCodeAtWorkInfo {
+    val candidates = server.candidateURLs
+    val outcome: Result<OpenCodeAtWorkInfo> = coroutineScope {
+        val results = Channel<Result<OpenCodeAtWorkInfo>>(Channel.UNLIMITED)
+        for (url in candidates) {
+            launch {
+                val candidate = server.at(url)
+                val result = try {
+                    Result.success(
+                        withRetryPolicy(RetryPolicy.once) {
+                            val info = request<ServerInfoPayload>(
+                                "/api/info",
+                                timeout = ServerLinkStore.probeTimeout,
+                                retry = RetryPolicy.once,
+                                followsRedirects = false,
+                                isConnectionProbe = true,
+                                server = candidate,
+                            )
+                            if (!info.identifies(candidate)) {
+                                throw OpenCodeClientError("A different OpenRho server answered at this address.")
+                            }
+                            OpenCodeAtWorkInfo(candidate, info.health?.health())
+                        },
+                    )
+                } catch (error: OpenCodeClientError) {
+                    Result.failure(error)
+                }
+                results.send(result)
+            }
+        }
+        val failures = mutableListOf<OpenCodeClientError>()
+        repeat(candidates.size) {
+            val result = results.receive()
+            if (result.isSuccess) {
+                coroutineContext.cancelChildren()
+                return@coroutineScope result
+            }
+            failures += result.exceptionOrNull() as OpenCodeClientError
+        }
+        val details = failures.flatMap { it.connectionFailures }
+        val failure = failures.firstOrNull { it.statusCode == 401 } ?: failures.lastOrNull()
+            ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+        Result.failure(failure.copy(connectionFailures = details))
+    }
+    return outcome.getOrThrow()
+}
+
 internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeServer {
     // Which address the phone can reach depends on its network, so every listed one is
     // tried at once. The code is single-use: at most one redemption succeeds.
     val candidates = link.redeemOrigins
+    // What the computer's list of paired devices calls this phone.
+    val deviceName = OpenCodeServer.Header("X-OpenCode-Device-Name", encodedDeviceModel)
     val outcome: Result<OpenCodeServer> = coroutineScope {
         val results = Channel<Result<OpenCodeServer>>(Channel.UNLIMITED)
         for (origin in candidates) {
             launch {
                 // The connect route is unauthenticated; the single-use code is the credential.
-                val anonymous = OpenCodeServer(url = origin, username = "opencode", password = "")
+                val anonymous = OpenCodeServer(url = origin, username = "opencode", password = "", headers = listOf(deviceName))
                 val result = try {
                     // The server spends the code as the request arrives, so giving up early leaves
                     // only a used code. A GET, but it spends the code: never sent twice, never redirected.
@@ -71,12 +141,13 @@ internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeSe
     val server = outcome.getOrElse { throw it }
     // Other reachable addresses (LAN, tailnet) let the phone reconnect when it changes
     // networks. The server's own list is optional: an older server without it still pairs.
-    val reported = try { request<InfoPayload>("/api/info", server = server).urls ?: emptyList() } catch (_: OpenCodeClientError) { emptyList() }
+    val info = try { request<InfoPayload>("/api/info", server = server) } catch (_: OpenCodeClientError) { null }
+    val reported = info?.urls ?: emptyList()
     // The code's own addresses are preferred: one `opencode pair --url` named is used whenever
     // it answers, even when the tunnel the server also reports answers sooner.
     val preferred = usableAddresses(candidates)
     val alternates = usableAddresses(candidates + reported).filter { it != server.url }
-    return server.copy(alternateURLs = alternates, preferredURLs = preferred)
+    return server.copy(alternateURLs = alternates, preferredURLs = preferred, reportedHostname = computerName(info?.hostname))
 }
 
 /** Addresses without a trailing slash, loopback or anything that isn't an HTTP(S) address, deduplicated. */
@@ -121,7 +192,7 @@ private data class PushRegisterBody(
     val settings: Settings,
 ) {
     @Serializable
-    data class Settings(val default: String)
+    data class Settings(val default: String, val off: List<String>? = null)
 }
 
 @Serializable
@@ -138,11 +209,12 @@ internal suspend fun requestRegisterPushDevice(
     publicKey: String,
     name: String,
     level: String,
+    off: List<String>,
 ): String {
     val reply = request<PushRegisterReply>(
         "/api/experimental/push/device/$deviceID",
         method = "PUT",
-        body = encodedBody(PushRegisterBody(callbackURL, expiresAt, publicKey, "android", name, PushRegisterBody.Settings(level))),
+        body = encodedBody(PushRegisterBody(callbackURL, expiresAt, publicKey, "android", name, PushRegisterBody.Settings(level, off.ifEmpty { null }))),
         timeout = 3.seconds,
         retry = RetryPolicy.once,
         followsRedirects = false,

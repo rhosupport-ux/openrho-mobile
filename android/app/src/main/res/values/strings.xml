@@ -8,7 +8,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Couldn’t Add Shared Items</string>
-    <string name="app_alert_open_session_failed_title">Couldn’t Open Session</string>
+    <string name="app_alert_open_session_failed_title">Couldn’t Open Chat</string>
     <string name="app_alert_pairing_failed_title">Couldn’t Pair with Server</string>
     <string name="app_pairing_confirm">Pair</string>
 
@@ -20,7 +20,7 @@
     <string name="app_crash_subject">OpenRho crash report</string>
 
     <!-- Connection screen -->
-    <string name="app_servers_title">Servers</string>
+    <string name="app_servers_title">My Servers</string>
     <string name="app_servers_back_description">Back to %1$s</string>
     <string name="app_server_fallback_name">server</string>
     <string name="app_connection_intro_returning">Pick up where you left off, or pair another server.</string>
@@ -32,7 +32,7 @@
     <string name="app_servers_edit_description">Edit %1$s</string>
     <string name="app_servers_remove_description">Remove %1$s</string>
     <string name="app_servers_remove_confirm_title">Remove %1$s?</string>
-    <string name="app_servers_remove_confirm_message">This forgets the address and password on this %1$s. Sessions on the server are not affected.</string>
+    <string name="app_servers_remove_confirm_message">This forgets the address and password on this %1$s. Chats on the server are not affected.</string>
     <string name="app_servers_remove_confirm">Remove Server</string>
 
     <!-- Connection error card -->
@@ -72,7 +72,7 @@
     <string name="app_server_form_name_placeholder">Optional</string>
     <string name="app_connection_progress_pairing">Pairing</string>
     <string name="app_connection_progress_connecting">Connecting</string>
-    <string name="app_connection_progress_loading_sessions">Loading sessions</string>
+    <string name="app_connection_progress_loading_sessions">Loading chats</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Pair with %1$s?</string>
@@ -85,16 +85,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Pair</string>
     <string name="app_error_phase_connect">Connect</string>
-    <string name="app_error_phase_load_sessions">Load sessions</string>
+    <string name="app_error_phase_load_sessions">Load chats</string>
     <string name="app_error_candidate_detail">Candidate %1$d: %2$s</string>
     <string name="app_error_invalid_address">Unavailable (invalid address)</string>
     <string name="app_error_title_pair">Couldn’t Pair</string>
-    <string name="app_error_title_load_sessions">Couldn’t Load Sessions</string>
+    <string name="app_error_title_load_sessions">Couldn’t Load Chats</string>
     <string name="app_error_title_connect">Couldn’t connect to %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Couldn’t Connect to %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
-    <string name="app_resonance_server_fallback_name">Server</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
+    <string name="app_resonance_server_fallback_name">Your Computer</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Name</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -102,19 +102,18 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Your clipboard is empty</string>
     <string name="app_paste_not_a_pairing_link">That isn’t a pairing link</string>
-    <string name="app_server_no_longer_saved">This server is no longer saved on this %1$s. Connect to it again to open the session.</string>
+    <string name="app_server_no_longer_saved">This server is no longer saved on this %1$s. Connect to it again to open the chat.</string>
     <string name="app_session_no_longer_available">It may have been deleted, or the server may be unavailable.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connected to %1$s</string>
-    <string name="app_account_your_servers">Your servers</string>
-    <string name="app_account_sign_in_rhobear">Sign in with RHOBEAR</string>
+    <string name="app_account_your_servers">My Servers</string>
     <string name="app_account_sign_in_hint">Sign in to RHOBEAR to reach the servers on your account from anywhere, no address or password needed.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
-    <string name="app_account_sign_in_apple" translatable="false">Sign in with Apple</string>
-    <string name="app_account_sign_in_google" translatable="false">Sign in with Google</string>
-    <string name="app_account_sign_in_github" translatable="false">Sign in with GitHub</string>
-    <string name="app_account_email_instead">Email me a sign-in link instead</string>
+    <string name="app_account_sign_in_apple" translatable="false">Continue with Apple</string>
+    <string name="app_account_sign_in_google" translatable="false">Continue with Google</string>
+    <string name="app_account_sign_in_github" translatable="false">Continue with GitHub</string>
+    <string name="app_account_email_instead">Email me a link</string>
     <string name="app_account_email_label">Email</string>
     <string name="app_account_email_send">Send the link</string>
     <string name="app_account_email_sent">We sent a sign-in link to %1$s. Open it on this phone.</string>
@@ -133,7 +132,7 @@
     <string name="app_account_delete_sign_in_again">To delete your account, sign out, sign in again, then delete within 5 minutes. This makes sure it’s you.</string>
     <string name="app_account_delete_apple_plan">You have a plan with the App Store. Cancel it there first, then delete your account.</string>
     <string name="app_account_delete_failed">Couldn’t delete your account. Try again, or write to support@rhobear.ai.</string>
-    <string name="app_account_no_servers">No servers on your account yet. Open OpenRho desktop on your server and sign in there with the same account.</string>
+    <string name="app_account_no_servers">No servers on your account yet. Open OpenRho on your computer and sign in there with the same account.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>
     <string name="app_account_no_browser">There’s no browser on this phone to sign in with. Install or turn on a browser, then try again.</string>
@@ -142,16 +141,49 @@
     <string name="app_account_signed_out">Your RHOBEAR sign-in ended. Sign in again to see your servers.</string>
     <string name="app_account_expired">That sign-in took too long and expired. Try again.</string>
     <string name="app_account_failed">Sign-in didn’t finish (%1$s). Try again.</string>
-    <string name="app_pairing_invalid_code">That isn’t an OpenRho pairing code. In OpenRho desktop on your server, open Settings → Pairing, then scan its QR code or copy its link.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plan</string>
+    <string name="app_plans_per_month">%1$s a month</string>
+    <string name="app_plans_get">Get %1$s</string>
+    <string name="app_plans_terms">Renews every month at this price until you cancel in Google Play.</string>
+    <string name="app_plans_credits_left">%1$s of %2$s credits left</string>
+    <string name="app_plans_renews">Renews on %1$s</string>
+    <string name="app_plans_ends">Ends on %1$s</string>
+    <string name="app_plans_manage">Manage in Google Play</string>
+    <string name="app_plans_pending">Google Play is still waiting for your payment. Your plan opens when it arrives.</string>
+    <string name="app_plans_has_one">This account already has a plan.</string>
+    <string name="app_plans_other_account">The plan on this Google account belongs to another RHOBEAR account. Sign in with that one to use it.</string>
+    <string name="app_plans_paid_not_open">You’ve paid, but we couldn’t open your plan yet. You won’t pay twice.</string>
+    <string name="app_plans_failed">Couldn’t get the plan. Try again.</string>
+    <string name="app_plans_you_renews">Renews %1$s</string>
+    <string name="app_plans_you_ends">Ends %1$s</string>
+    <string name="app_plans_you_google">Google holds this plan, so you cancel it on Google’s own page.</string>
+    <string name="app_plans_you_ended">Your plan ends on %1$s. You keep everything until then.</string>
+    <string name="app_plans_cancel_title">Cancel %1$s?</string>
+    <string name="app_plans_cancel_did_since">What you did with it since %1$s</string>
+    <string name="app_plans_cancel_did">What you did with it</string>
+    <string name="app_plans_cancel_until">Your plan runs until %1$s. You keep everything until then. After that the credits from this plan end.</string>
+    <string name="app_plans_cancel_credit">Credit you bought yourself stays yours.</string>
+    <string name="app_plans_cancel_why">Why? Only if you want to say.</string>
+    <string name="app_plans_cancel_why_costs">Costs too much</string>
+    <string name="app_plans_cancel_why_unused">I don’t use it enough</string>
+    <string name="app_plans_cancel_why_missing">Something is missing</string>
+    <string name="app_plans_cancel_why_broken">Something didn’t work</string>
+    <string name="app_plans_cancel_why_once">Only needed it once</string>
+    <string name="app_plans_cancel_keep">Keep my plan</string>
+    <string name="app_plans_cancel_at_google">Cancel at Google</string>
+    <string name="app_plans_delete_first">Google Play still renews your plan. Cancel it there first, then delete your account.</string>
+    <string name="app_pairing_invalid_code">That isn’t an OpenRho pairing code. In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), then scan its QR code or copy its link.</string>
     <string name="app_pairing_unusable_address">Couldn’t use “%1$s” from this pairing code: it %2$s.</string>
-    <string name="app_pairing_loopback">That server only listens on localhost, so this %1$s can’t reach it. Pair from Settings → Pairing in OpenRho desktop instead, which works from any network.</string>
+    <string name="app_pairing_loopback">That server only listens on localhost, so this %1$s can’t reach it. Pair from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing) instead, which works from any network.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">The server you shared to is no longer saved on this device. Connect to it again, then share again.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">last used</string>
-    <string name="app_server_form_hint_new">Paste the pairing link from Settings → Pairing in OpenRho desktop, or use the address and password your OpenRho server runs with.</string>
+    <string name="app_server_form_hint_new">Paste the pairing link from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing), or use the address and password your OpenRho server runs with.</string>
     <string name="app_server_form_hint_edit_paired">Changes are saved once this server connects. This server was paired, so its password is a session token; scan a new pairing code instead of changing it.</string>
     <string name="app_server_form_hint_edit">Changes are saved once this server connects.</string>
+    <string name="app_account_unreachable">Sign-in can’t be reached right now. Check your internet, or connect your computer instead.</string>
 </resources>

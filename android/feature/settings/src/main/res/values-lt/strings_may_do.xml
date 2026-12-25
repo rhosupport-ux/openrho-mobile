@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Ką jis gali daryti</string>
+    <string name="settings_may_do_every_chat">Kiekvienas seansas</string>
+    <string name="settings_may_do_every_chat_footer">Keisti vienam seansui galima to seanso meniu. Visiems seansams keiskite jūsų serveryje.</string>
+    <string name="settings_may_do_mode_ask">Klauskite mane pirmiau</string>
+    <string name="settings_may_do_mode_big">Klausti dėl didelių dalykų</string>
+    <string name="settings_may_do_mode_go">Vykdyti be klausimų</string>
+    <string name="settings_may_do_allowed_header">Visada leista</string>
+    <string name="settings_may_do_empty">Kol kas nieko. Jis klausia kiekvieną kartą.</string>
+    <string name="settings_may_do_take_back">Atimti</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Atimti %1$s</string>
+    <string name="settings_may_do_take_back_footer">Atėmę vieną, vėl gausite jo klausimą.</string>
+    <string name="settings_may_do_place_chat">Viename seanse</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">Aplankoje %1$s</string>
+    <string name="settings_may_do_place_one_folder">Viename aplanke</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Serveryje %1$s</string>
+    <string name="settings_may_do_place_one_server">Viename serveryje</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Su %1$s</string>
+    <string name="settings_may_do_place_one_connector">Su viena sąsaja</string>
+    <string name="settings_may_do_place_everywhere">Visur šiame serveryje</string>
+    <string name="settings_may_do_place_computer">Šiame serveryje</string>
+    <string name="settings_may_do_load_failed_title">Nepavyko įkelti, ką jis gali daryti</string>
+    <string name="settings_may_do_update_title">Atnaujinti OpenRho jūsų serveryje</string>
+    <string name="settings_may_do_update_description">Ši versija dar nepalaiko šio sąrašo.</string>
+</resources>

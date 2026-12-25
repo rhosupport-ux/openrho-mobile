@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">ምን ማድረግ ይችላል</string>
+    <string name="settings_may_do_every_chat">ሁሉም ክፍለ ጊዜ</string>
+    <string name="settings_may_do_every_chat_footer">ለአንድ ክፍለ ጊዜ በዚያ ክፍለ ጊዜ ሜኑ ውስጥ ይቀይሩት። ለሁሉም ክፍለ ጊዜዎች በእርስዎ አገልጋይ ላይ ይቀይሩት።</string>
+    <string name="settings_may_do_mode_ask">መጀመሪያ ጠይቀኝ</string>
+    <string name="settings_may_do_mode_big">ለትልቅ ነገሮች ይጠይቃል</string>
+    <string name="settings_may_do_mode_go">ቀጥታ ቀጥል</string>
+    <string name="settings_may_do_allowed_header">ሁልጊዜ ተፍቅዷል</string>
+    <string name="settings_may_do_empty">ገና ምንም የለም። በየጊዜው ይጠይቅዎታል።</string>
+    <string name="settings_may_do_take_back">አስወግድ</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">%1$sን አስወግድ</string>
+    <string name="settings_may_do_take_back_footer">አንዱን አስወግዱ፣ እንደገና ይጠይቅዎታል።</string>
+    <string name="settings_may_do_place_chat">በአንድ ክፍለ ጊዜ</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">በ%1$s አቃፊ ውስጥ</string>
+    <string name="settings_may_do_place_one_folder">በአንድ አቃፊ ውስጥ</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">በ%1$s ላይ</string>
+    <string name="settings_may_do_place_one_server">በአንድ አገልጋይ ላይ</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">በ%1$s</string>
+    <string name="settings_may_do_place_one_connector">በአንድ አገናኝ</string>
+    <string name="settings_may_do_place_everywhere">በዚህ አገልጋይ ላይ በሁሉም ቦታ</string>
+    <string name="settings_may_do_place_computer">በዚህ አገልጋይ ላይ</string>
+    <string name="settings_may_do_load_failed_title">ምን ማድረግ እንደሚችል መጫን አልተቻለም</string>
+    <string name="settings_may_do_update_title">OpenRhoን በእርስዎ አገልጋይ ላይ ያዘምኑ</string>
+    <string name="settings_may_do_update_description">በአገልጋዩ ላይ ያለው ስሪት ገና ይህን ዝርዝር የለም።</string>
+</resources>

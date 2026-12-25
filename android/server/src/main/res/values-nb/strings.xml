@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Kunne ikke nå OpenRho-serveren</string>
     <string name="server_error_folder_gone">Mappen finnes ikke lenger</string>
     <string name="server_error_uploads_unsupported">Denne serveren støtter ikke filvedlegg. Oppdater OpenRho på serveren din.</string>
+    <string name="server_error_chat_connectors_unsupported">Denne serveren har ikke sesjonstilkoblinger. Oppdater OpenRho på den.</string>
     <string name="server_error_archiving_unsupported">Denne serveren støtter ikke arkivering. Oppdater OpenRho på serveren din.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -202,8 +203,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Av</string>
+    <string name="server_model_variant_on">På</string>
     <string name="server_model_variant_extra_high">Ekstra høy</string>
     <string name="server_model_variant_max">Maks</string>
     <string name="server_delivery_steering">Styring</string>
     <string name="server_delivery_queued">I kø</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Svarer uten internett</string>
 </resources>

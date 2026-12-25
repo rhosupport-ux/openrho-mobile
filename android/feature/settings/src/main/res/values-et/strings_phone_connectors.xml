@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Ühendused: %1$s</string>
+    <string name="settings_phone_connectors_intro">See %1$s räägib ühendusega otse. Mida mudel talle kirjutab, lahkub väljapoole – sinu %1$s. Igal korral küsitakse sind kõigepealt.</string>
+    <string name="settings_phone_connectors_no_model">Ükski siinne mudel ei oska seda veel kasutada. Need, mis oskavad, ütlevad nii lehel enne seda.</string>
+    <string name="settings_phone_connectors_ours">Ühenda RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Meie oma tööriistad. Logid sisse vaid ühe korra.</string>
+    <string name="settings_phone_connectors_ours_footer">Osa selle tööriistadest kasutab sinu RHOBEAR krediiti.</string>
+    <string name="settings_phone_connectors_another">Muu ühendus aadressi järgi</string>
+    <string name="settings_phone_connectors_key">Klahv</string>
+    <string name="settings_phone_connectors_key_show">Mul on sellele klahv</string>
+    <string name="settings_phone_connectors_connect">Ühenda</string>
+    <string name="settings_phone_connectors_another_footer">Iga MCP server sobib. Kui see tahab sisselogimist, avaneb selle leht. Klahv ei lahku seadmest: %1$s.</string>
+    <string name="settings_phone_connectors_pick">Vali selle tööriistad</string>
+    <string name="settings_phone_connectors_on">%1$d / %2$d tööriista sees</string>
+    <string name="settings_phone_connectors_check">Kontrolli uuesti</string>
+    <string name="settings_phone_connectors_remove">Eemalda</string>
+    <string name="settings_phone_connectors_remove_title">Kas eemaldada see ühendus?</string>
+    <string name="settings_phone_connectors_remove_more">Selle %1$s mudelid ei saa enam kasutada %2$s ja sa logisid siit sellest välja.</string>
+    <string name="settings_phone_connectors_keep">Jäta</string>
+    <string name="settings_phone_connectors_footer">Üks mudel peab telefonis kuni %1$d tööriista eraldi. Lülita sisse need, mida vajad.</string>
+</resources>

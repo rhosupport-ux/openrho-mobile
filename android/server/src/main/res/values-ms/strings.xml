@@ -61,6 +61,7 @@
     <string name="server_error_unreachable">Tidak dapat menghubungi pelayan OpenRho</string>
     <string name="server_error_folder_gone">Folder sudah tiada</string>
     <string name="server_error_uploads_unsupported">Pelayan ini tidak menyokong lampiran fail. Kemas kini OpenRho pada pelayan anda.</string>
+    <string name="server_error_chat_connectors_unsupported">Pelayan ini tiada penghubung sesi. Kemas kini OpenRho di pelayan ini.</string>
     <string name="server_error_archiving_unsupported">Pelayan ini tidak menyokong pengarkiban. Kemas kini OpenRho pada pelayan anda.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -189,8 +190,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Dimatikan</string>
+    <string name="server_model_variant_on">Dihidupkan</string>
     <string name="server_model_variant_extra_high">Sangat tinggi</string>
     <string name="server_model_variant_max">Maksimum</string>
     <string name="server_delivery_steering">Mengarah</string>
     <string name="server_delivery_queued">Dalam giliran</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Jawapan tanpa internet</string>
 </resources>

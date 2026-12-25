@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">No s\'ha pogut connectar a %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">No s\'ha pogut connectar amb %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">el servidor</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nom</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connectat a %1$s</string>
     <string name="app_account_your_servers">Els teus servidors</string>
-    <string name="app_account_sign_in_rhobear">Inicia la sessió amb RHOBEAR</string>
     <string name="app_account_sign_in_hint">Inicia la sessió a RHOBEAR per accedir als servidors del teu compte des de qualsevol lloc, sense adreça ni contrasenya.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Envia\'m un enllaç d\'inici de sessió per correu</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">La sessió a RHOBEAR ha finalitzat. Torna a iniciar la sessió per veure els teus servidors.</string>
     <string name="app_account_expired">L\'inici de sessió ha trigat massa i ha caducat. Torna-ho a provar.</string>
     <string name="app_account_failed">L\'inici de sessió no s\'ha completat (%1$s). Torna-ho a provar.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Pla</string>
+    <string name="app_plans_per_month">%1$s al mes</string>
+    <string name="app_plans_get">Obtén %1$s</string>
+    <string name="app_plans_terms">Es renova cada mes a aquest preu fins que el cancel·lis a Google Play.</string>
+    <string name="app_plans_credits_left">Queden %1$s de %2$s crèdits</string>
+    <string name="app_plans_renews">Es renova el %1$s</string>
+    <string name="app_plans_ends">Acaba el %1$s</string>
+    <string name="app_plans_manage">Gestiona a Google Play</string>
+    <string name="app_plans_pending">Google Play encara espera el teu pagament. El pla s’obrirà quan arribi.</string>
+    <string name="app_plans_has_one">Aquest compte ja té un pla.</string>
+    <string name="app_plans_other_account">El pla d’aquest compte de Google és d’un altre compte de RHOBEAR. Inicia-hi la sessió per fer-lo servir.</string>
+    <string name="app_plans_paid_not_open">Has pagat, però encara no hem pogut obrir el teu pla. No pagaràs dues vegades.</string>
+    <string name="app_plans_failed">No s’ha pogut obtenir el pla. Torna-ho a provar.</string>
+    <string name="app_plans_you_renews">Es renova el %1$s</string>
+    <string name="app_plans_you_ends">Acaba el %1$s</string>
+    <string name="app_plans_you_google">Aquest pla el gestiona Google, així que l\'has de cancel·lar a la pàgina de Google.</string>
+    <string name="app_plans_you_ended">El teu pla acaba el %1$s. Ho mantindràs tot fins aleshores.</string>
+    <string name="app_plans_cancel_title">Vols cancel·lar %1$s?</string>
+    <string name="app_plans_cancel_did_since">El que n\'has fet des de %1$s</string>
+    <string name="app_plans_cancel_did">El que n\'has fet</string>
+    <string name="app_plans_cancel_until">El teu pla dura fins al %1$s. Ho mantindràs tot fins aleshores. Després, els crèdits d\'aquest pla s\'acabaran.</string>
+    <string name="app_plans_cancel_credit">El crèdit que hagis comprat tu continuarà sent teu.</string>
+    <string name="app_plans_cancel_why">Per què? Només si ho vols dir.</string>
+    <string name="app_plans_cancel_why_costs">És massa car</string>
+    <string name="app_plans_cancel_why_unused">No el faig servir prou</string>
+    <string name="app_plans_cancel_why_missing">Falta alguna cosa</string>
+    <string name="app_plans_cancel_why_broken">Alguna cosa no ha funcionat</string>
+    <string name="app_plans_cancel_why_once">Només el necessitava una vegada</string>
+    <string name="app_plans_cancel_keep">Mantén el meu pla</string>
+    <string name="app_plans_cancel_at_google">Cancel·la a Google</string>
+    <string name="app_plans_delete_first">Google Play encara renova el teu pla. Primer cancel·la’l allà i després suprimeix el compte.</string>
     <string name="app_pairing_invalid_code">Aquest no és un codi d\'aparellament d\'OpenRho. A l\'OpenRho d\'escriptori del teu servidor, obre Configuració → Aparellament i escaneja\'n el codi QR o copia\'n l\'enllaç.</string>
     <string name="app_pairing_unusable_address">No s\'ha pogut fer servir «%1$s» d\'aquest codi d\'aparellament: %2$s.</string>
     <string name="app_pairing_loopback">Aquest servidor només escolta a localhost, així que aquest %1$s no s\'hi pot connectar. En lloc d\'això, aparella des de Configuració → Aparellament a l\'OpenRho d\'escriptori, que funciona des de qualsevol xarxa.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Enganxa l\'enllaç d\'aparellament de Configuració → Aparellament a l\'OpenRho d\'escriptori, o fes servir l\'adreça i la contrasenya amb què s\'executa el teu servidor OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Els canvis es desen quan es connecta aquest servidor. Com que es va aparellar, la contrasenya és un testimoni de sessió; escaneja un codi d\'aparellament nou en lloc de canviar-la.</string>
     <string name="app_server_form_hint_edit">Els canvis es desen quan es connecta aquest servidor.</string>
+    <string name="app_account_unreachable">No es pot accedir a l\'inici de sessió ara mateix. Comprova que tinguis internet o connecta el teu servidor.</string>
 </resources>

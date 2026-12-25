@@ -1,5 +1,6 @@
 package ai.opencode.server.rhobear
 
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.requestHealth
 import ai.opencode.server.testing.WireFixture
@@ -13,13 +14,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
+import java.time.Instant
 
 /** Signing in to RHOBEAR and listing the account's servers ("Your servers"), as the phone sends it. */
 class RhobearAccountTests {
     @get:Rule val isolation = TestIsolationRule()
 
     private suspend fun <T> withFixture(fixture: WireFixture, block: suspend (RhobearAccountClient) -> T): T =
-        try { block(RhobearAccountClient(baseURL = fixture.url)) } finally { fixture.close() }
+        try { block(RhobearAccountClient(baseURL = fixture.url, phoneName = "Pixel 7")) } finally { fixture.close() }
 
     private suspend fun expectError(block: suspend () -> Unit): RhobearAccountError {
         try {
@@ -53,7 +55,48 @@ class RhobearAccountTests {
             assertEquals("POST /v1/auth/rhobear/start", request.route)
             assertEquals("apple", request.json()["method"]?.jsonPrimitive?.content)
             assertEquals("openrho", request.json()["returnTo"]?.jsonPrimitive?.content)
+            assertEquals("Pixel 7", request.json()["label"]?.jsonPrimitive?.content)
             assertNull("no account token before sign-in", request.header("Authorization"))
+        }
+    }
+
+    @Test
+    fun oneComputerSaysWhyItIsAway() = runTest {
+        var machine = ""
+        val fixture = WireFixture { Reply.Json(200, "{\"machine\":$machine}") }
+        withFixture(fixture) { client ->
+            val server = client.server(RhobearMachine(id = "m1", name = "Studio"), account)
+            suspend fun absence(fields: String): ServerAbsence? {
+                machine = "{\"id\":\"m1\",\"name\":\"S\",$fields}"
+                return client.machine(server).absence
+            }
+            val at = "\"lastSeenAt\":\"2026-12-23T06:00:00.000Z\""
+            val seen = Instant.parse("2026-12-23T06:00:00Z")
+            assertEquals(ServerAbsence(ServerAbsence.Reason.Closed, seen), absence("\"online\":false,\"away\":\"closed\",$at"))
+            assertEquals(ServerAbsence(ServerAbsence.Reason.SwitchedOff, seen), absence("\"online\":false,\"away\":\"switched_off\",$at"))
+            assertEquals(ServerAbsence(ServerAbsence.Reason.Lost, seen), absence("\"online\":false,\"away\":\"lost\",$at"))
+            // An older OpenRho never says why, and a reason this app doesn't know is no reason.
+            assertEquals(ServerAbsence(ServerAbsence.Reason.NotConnected), absence("\"online\":false,\"away\":null"))
+            assertEquals(ServerAbsence(ServerAbsence.Reason.NotConnected), absence("\"online\":false,\"away\":\"moved\""))
+            assertNull(absence("\"online\":true,\"away\":\"closed\",$at"))
+            assertTrue(fixture.requests.all { it.route == "GET /v1/machines/m1" && it.header("Authorization") == "Bearer rho_session_1" })
+        }
+    }
+
+    @Test
+    fun creditIsWhatTheCloudSaysAndNeverAGuess() = runTest {
+        var answer = Reply.Json(200, """{"balanceUsd":4.209,"voice":{"subscribed":false}}""")
+        val fixture = WireFixture { answer }
+        withFixture(fixture) { client ->
+            assertEquals(4.209, client.credit(account), 0.0)
+            assertEquals("GET /v1/inference/credit", fixture.requests.single().route)
+            assertEquals("Bearer rho_session_1", fixture.requests.single().header("Authorization"))
+            for (odd in listOf("""{}""", """{"balanceUsd":null}""", """{"balanceUsd":-1}""")) {
+                answer = Reply.Json(200, odd)
+                assertEquals(odd, "malformed_answer", expectError { client.credit(account) }.code)
+            }
+            answer = Reply.Json(401, """{"error":"unauthorized"}""")
+            assertTrue(expectError { client.credit(account) }.isSignedOut)
         }
     }
 
@@ -163,6 +206,33 @@ class RhobearAccountTests {
             requestHealth(client.server(RhobearMachine(id = "m1", name = "Studio", online = true), account))
             assertEquals(listOf("GET /v1/machines/m1/c/api/info"), fixture.requests.map { it.route })
             assertEquals("Bearer rho_session_1", fixture.requests.single().header("Authorization"))
+        }
+    }
+
+    @Test
+    fun theThinkingChoiceIsReadFromTheAccountAndSentToIt() = runTest {
+        var stored = """{"settings":{"theme":"dark"},"version":3}"""
+        var conflicts = 0
+        val fixture = WireFixture { request ->
+            if (request.route.startsWith("PATCH")) {
+                if (conflicts-- > 0) return@WireFixture Reply.Json(409, """{"conflict":true,"settings":{},"version":9}""")
+                stored = """{"settings":{"thinking":"open"},"version":4}"""
+            }
+            Reply.Json(200, stored)
+        }
+        withFixture(fixture) { client ->
+            val account = RhobearAccount("rho_session_1")
+            assertNull("never chosen", client.syncThinking(account, unsent = null))
+            assertEquals(ThinkingView.Open, client.syncThinking(account, unsent = ThinkingView.Open))
+            val sent = fixture.requests.last()
+            assertEquals("PATCH /v1/account/settings", sent.route)
+            assertEquals("""{"version":3,"settings":{"thinking":"open"}}""", sent.json().toString())
+            assertEquals("already there: nothing more is sent", ThinkingView.Open, client.syncThinking(account, unsent = ThinkingView.Open))
+            assertEquals(4, fixture.requests.size)
+
+            stored = """{"settings":{},"version":9}"""
+            conflicts = 1
+            assertEquals("another device wrote first: read again, then sent", ThinkingView.Open, client.syncThinking(account, unsent = ThinkingView.Open))
         }
     }
 

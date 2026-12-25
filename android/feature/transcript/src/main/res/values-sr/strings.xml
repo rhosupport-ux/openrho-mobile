@@ -54,11 +54,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Пријави овај одговор</string>
     <string name="transcript_reply_listen_description">Слушај одговор</string>
-    <string name="transcript_reply_listen_loading">Учитавање аудио одговора</string>
     <string name="transcript_reply_listen_pause">Пауза</string>
     <string name="transcript_reply_listen_resume">Настави</string>
-    <string name="transcript_reply_listen_failed">Није могуће репродуковати овај одговор</string>
-    <string name="transcript_reply_listen_unavailable">Слушање није доступно на овом серверу</string>
+    <string name="transcript_reply_listen_stop">Заустави слушање</string>
+    <string name="transcript_reply_listen_retry">Слушај поново</string>
+    <string name="transcript_listen_back">15 секунди уназад</string>
+    <string name="transcript_listen_forward">15 секунди унапред</string>
+    <string name="transcript_listen_speed">Брзина</string>
+    <string name="transcript_listen_ready">Глас се припрема…</string>
+    <string name="transcript_listen_volume">Јачина звука је потпуно смањена.</string>
+    <string name="transcript_listen_busy">Позив користи звук. Додирните ! да покушате поново.</string>
+    <string name="transcript_listen_no_sound">Нема звука. Додирните ! за други глас.</string>
+    <string name="transcript_listen_no_voice">Овај телефон нема глас за читање. Додајте га у Android подешавањима за претварање текста у говор.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Копирај грешку</string>
@@ -145,15 +152,16 @@
     <string name="transcript_tool_group_updates">Ажурирања</string>
     <string name="transcript_thought">Мисао</string>
     <string name="transcript_thinking">Размишљање</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Размишљање: %1$s</string>
+    <string name="transcript_seconds">%1$d с</string>
+    <string name="transcript_minutes_seconds">%1$d мин %2$d с</string>
+    <string name="transcript_thought_not_shared">Овај модел није поделио своје мисли.</string>
+    <string name="transcript_thought_summary">Ово је сажетак. Произвођач модела не шаље потпуне мисли.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d мисао</item>
         <item quantity="few">%1$d мисли</item>
         <item quantity="other">%1$d мисли</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Коришћен %1$d алат</item>
-        <item quantity="few">Коришћена %1$d алата</item>
-        <item quantity="other">Коришћено %1$d алата</item>
     </plurals>
 
     <!-- Question rows -->

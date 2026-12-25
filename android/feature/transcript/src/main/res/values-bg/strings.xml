@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Докладване на този отговор</string>
     <string name="transcript_reply_listen_description">Слушане на отговора</string>
-    <string name="transcript_reply_listen_loading">Зарежда аудиото на отговора</string>
     <string name="transcript_reply_listen_pause">Пауза</string>
     <string name="transcript_reply_listen_resume">Продължи</string>
-    <string name="transcript_reply_listen_failed">Този отговор не може да бъде възпроизведен</string>
-    <string name="transcript_reply_listen_unavailable">Слушането не е налично на този сървър</string>
+    <string name="transcript_reply_listen_stop">Спиране на слушането</string>
+    <string name="transcript_reply_listen_retry">Повторно слушане</string>
+    <string name="transcript_listen_back">15 секунди назад</string>
+    <string name="transcript_listen_forward">15 секунди напред</string>
+    <string name="transcript_listen_speed">Скорост</string>
+    <string name="transcript_listen_ready">Гласът се подготвя…</string>
+    <string name="transcript_listen_volume">Силата на звука е намалена докрай.</string>
+    <string name="transcript_listen_busy">Звукът е зает от разговор. Докоснете ! за нов опит.</string>
+    <string name="transcript_listen_no_sound">Няма звук. Докоснете ! за друг глас.</string>
+    <string name="transcript_listen_no_voice">Този телефон няма глас за четене. Добавете в настройките на Android за преобразуване на текст в говор.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Копиране на грешката</string>
@@ -143,13 +150,47 @@
     <string name="transcript_tool_group_updates">Актуализации</string>
     <string name="transcript_thought">Мисъл</string>
     <string name="transcript_thinking">Мислене</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Мисли %1$s</string>
+    <string name="transcript_seconds">%1$d сек</string>
+    <string name="transcript_minutes_seconds">%1$d мин %2$d сек</string>
+    <string name="transcript_thought_not_shared">Този модел не сподели мислите си.</string>
+    <string name="transcript_thought_summary">Това е обобщение. Създателят на модела не изпраща пълните мисли.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d мисъл</item>
         <item quantity="other">%1$d мисли</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Използван %1$d инструмент</item>
-        <item quantity="other">Използвани %1$d инструмента</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s и още</string>
+    <string name="transcript_tools_searched_web">Търси в мрежата</string>
+    <string name="transcript_tools_searched_files">Търси във файловете</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Прочете %1$s</string>
+    <string name="transcript_tools_changed_one">Промени %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Прочете %1$d страница</item>
+        <item quantity="other">Прочете %1$d страници</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Прочете %1$d файл</item>
+        <item quantity="other">Прочете %1$d файла</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Промени %1$d файл</item>
+        <item quantity="other">Промени %1$d файла</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Пусна %1$d команда</item>
+        <item quantity="other">Пусна %1$d команди</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Пусна %1$d скрипт</item>
+        <item quantity="other">Пусна %1$d скрипта</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Попита %1$d агент</item>
+        <item quantity="other">Попита %1$d агенти</item>
     </plurals>
 
     <!-- Question rows -->

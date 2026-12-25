@@ -12,6 +12,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.rhobear.RhobearAccountError
 import ai.opencode.server.rhobear.RhobearMachine
 import ai.opencode.server.rhobear.RhobearPendingSignIn
 import ai.opencode.server.testing.WireFixture
@@ -41,6 +42,7 @@ class AccountSignInTests {
             "POST /v1/auth/rhobear/start" -> Reply.Json(200, """{"handoff":"rho_app_hand_openrho.h1","secret":"rho_app_secret_s1","method":"apple","url":"https://auth.example/apple"}""")
             "POST /v1/auth/rhobear/finish" -> Reply.Json(200, """{"accessToken":"rho_session_1","accountId":"acc_1","signedInWith":"apple","email":"me@example.com"}""")
             "GET /v1/machines" -> Reply.Json(200, machinesJson)
+            "GET /v1/inference/credit" -> Reply.Json(200, """{"balanceUsd":4.2}""")
             else -> Reply.Json(200, """{"ok":true}""")
         }
     }
@@ -82,6 +84,23 @@ class AccountSignInTests {
         assertEquals(listOf("Studio" to true, "Laptop" to false), store.state.account.machines?.map { it.name to it.online })
         assertNull(store.state.pendingSignIn.value)
         assertNull(store.state.account.error)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun creditBelongsToTheAccountThatAsked() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val me = RhobearAccount("rho_session_1", "me@example.com", "apple")
+        val store = store(shared.appState().apply { rhobearAccount.set(me) }, effects)
+        store.send(account(AccountAction.CreditRequested))
+        store.receiveCase<AppFeature.Action.Account>()
+        assertEquals(4.2, store.state.account.credit?.getOrNull())
+
+        store.send(account(AccountAction.CreditLoaded(me.copy(token = "someone_else"), Result.success(99.0))))
+        assertEquals("another account's answer changes nothing", 4.2, store.state.account.credit?.getOrNull())
+
+        store.send(account(AccountAction.CreditLoaded(me, Result.failure(RhobearAccountError("network", 0)))))
+        assertTrue("the old number doesn't stay", store.state.account.credit?.isFailure == true)
         effects.skipInFlightEffects()
     }
 
@@ -230,6 +249,28 @@ class AccountSignInTests {
     }
 
     @Test
+    fun signInOnARefusedServerOpensYourServersAndStaysOpenWhenThePhoneWasSignedOutElsewhere() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val session = RhobearAccount("rho_session_1")
+        val relayed = RhobearAccountClient(baseURL = cloud.url).server(RhobearMachine(id = "m1", name = "Studio"), session)
+        shared.run {
+            shared(ServerSharedKeys.rhobearAccount).set(session)
+            shared(ServerSharedKeys.savedServers).set(listOf(relayed))
+        }
+        val store = store(shared.appState(), effects)
+        store.send(account(AccountAction.Opened))
+        assertTrue(store.state.account.isPresented)
+        store.receiveCase<AppFeature.Action.Account>()
+        store.send(account(AccountAction.MachinesLoaded(Result.failure(RhobearAccountError("unauthorized", 401)))))
+        assertNull(savedAccount)
+        assertTrue("the way back in stays on the screen", store.state.account.isPresented)
+        assertTrue("it says why", store.state.account.error != null)
+        store.send(account(AccountAction.Closed))
+        assertFalse(store.state.account.isPresented)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
     fun aSignOutTheCloudDidNotConfirmSaysThePhoneIsStillSignedIn() = signingOut(503, """{"error":"unavailable"}""") { state, session, text ->
         assertEquals(session, savedAccount)
         assertEquals(text(R.string.app_account_still_signed_in), state.account.error)
@@ -276,9 +317,9 @@ class AccountSignInTests {
         }
     }
 
-    /** Deletes the account against a cloud that answers [status] with [body]; the store after its answer. */
-    private fun deleting(status: Int, body: String, check: (AppFeature.State, WireFixture, (Int) -> String) -> Unit) = runBlocking {
-        val answering = WireFixture { Reply.Json(status, body) }
+    /** Deletes the account against a cloud that answers [code] with [body], and [status] about the plan; the store after its answer. */
+    private fun deleting(code: Int, body: String, status: String = "{}", check: (AppFeature.State, WireFixture, (Int) -> String) -> Unit) = runBlocking {
+        val answering = WireFixture { if (it.route == "GET /v1/plans/status") Reply.Json(200, status) else Reply.Json(code, body) }
         try {
             val effects = detachedScope(coroutineContext)
             shared.run { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount("rho_session_1", "me@example.com")) }
@@ -323,6 +364,23 @@ class AccountSignInTests {
     fun anAppStorePlanIsCancelledWithAppleFirst() = deleting(409, """{"error":"apple_subscription_still_active"}""") { state, _, text ->
         assertEquals("rho_session_1", savedAccount?.token)
         assertEquals(text(R.string.app_account_delete_apple_plan), state.account.error)
+    }
+
+    /** The cloud says which store still renews the plan, so the person is sent to the right one, plans on sale here or not. */
+    @Test
+    fun aStorePlanIsCancelledWhereItIsBilledFirst() {
+        for ((channel, message) in listOf(
+            "google" to R.string.app_plans_delete_first,
+            "apple" to R.string.app_account_delete_apple_plan,
+            // Not known: no store is named rather than the wrong one.
+            null to R.string.app_account_delete_failed,
+            "web" to R.string.app_account_delete_failed,
+        )) {
+            deleting(409, """{"error":"store_plan_still_renewing"}""", status = if (channel == null) """{"active":true}""" else """{"active":true,"channel":"$channel"}""") { state, _, text ->
+                assertEquals("rho_session_1", savedAccount?.token)
+                assertEquals(channel, text(message), state.account.error)
+            }
+        }
     }
 
     @Test

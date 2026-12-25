@@ -1,6 +1,5 @@
 package ai.opencode.feature.session
 
-import ai.opencode.feature.voice.SpeechSupportCache
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.composer.RequestDockFeature
 import ai.opencode.core.store.Effect
@@ -22,6 +21,7 @@ import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import java.time.Instant
 import kotlin.time.Duration
 import ai.opencode.feature.transcript.list.NewMessagesFold
 import ai.opencode.feature.transcript.list.TranscriptScan
@@ -257,7 +257,7 @@ internal fun SessionFeature.reduceStream(
         }
         Reduced(s)
     }
-    is Action.Task -> task(state).let { Reduced(it.state, Effect.merge(it.effect, askForListen(it.state))) }
+    is Action.Task -> task(state)
     is Action.WorkingRunElapsed -> Reduced(state.copy(workingRun = state.workingRun.elapsed(action.id)))
     is Action.PreviewStateReplaced -> Reduced(action.state)
     is Action.FirstContentFrameRendered -> firstContentFrameRendered(state)
@@ -342,7 +342,7 @@ private fun SessionFeature.contentBatch(
     val retune = retunePendingWork(s)
     s = retune.state
     // Streaming text and thoughts survive a refresh through `liveText`; replaying their deltas
-    // afterwards would append them a second time. A thought's start projects no transcript item.
+    // afterwards would append them a second time. A started thought's row is kept while it runs.
     s.refresh?.let { refresh ->
         var raced = refresh.racedEvents + events.filter {
             it !is OpenCodeLiveContentEvent.TextDelta &&
@@ -657,11 +657,10 @@ private fun SessionFeature.visibilityChanged(state: SessionFeature.State, visibl
         val abandoned = abandonRefresh(s)
         val listen = listen
         val listenOwner = state.taskIdentity.toString()
-        val stopOwned = listen.stopOwned
         return Reduced(
             abandoned.state,
             Effect.merge(
-                Effect.run { if (stopOwned != null) stopOwned(listenOwner) else listen.stop() },
+                Effect.run { listen.stop(listenOwner) },
                 Effect.cancel(CancelID.Listen),
                 releaseDictationHold(DictationHoldRelease.Left),
                 Effect.cancel(CancelID.ViewReceipt),
@@ -706,14 +705,6 @@ private fun SessionFeature.resyncDelayElapsed(state: SessionFeature.State, refre
             send(Action.ResyncMinimumElapsed)
         }.cancellable(CancelID.ResyncMinimum, cancelInFlight = true),
     )
-}
-
-/** Listen shows only where the server can speak, so a reply never offers a button that can't work. */
-private fun SessionFeature.askForListen(state: SessionFeature.State): Effect<Action> {
-    if (state.offersListen) return Effect.none()
-    val server = state.server
-    val speech = speech
-    return Effect.run { send -> if (SpeechSupportCache.offersListen(server, speech)) send(Action.ListenOffered) }
 }
 
 private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFeature.State, Action> {
@@ -769,6 +760,7 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
                 stopSessionWork,
                 loadModels.effect,
                 Effect.send(Action.AgentsRequested),
+                if (s.isChatSide) Effect.send(Action.ChatConnectorsRequested) else Effect.none(),
                 commands.effect,
                 outbox.effect,
                 Effect.run<Action> { dictation.prepare() },
@@ -785,6 +777,7 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
         s,
         Effect.merge(
             Effect.concatenate(stopSessionWork, Effect.send(Action.RefreshRequested(RefreshReason.Open))),
+            if (s.isChatSide) Effect.send(Action.ChatConnectorsRequested) else Effect.none(),
             outbox.effect,
         ),
     )
@@ -934,16 +927,27 @@ private fun SessionFeature.applyLiveEvent(event: OpenCodeLiveContentEvent, proje
                     metadata = event.metadata,
                 )
             }
-        is OpenCodeLiveContentEvent.ReasoningEnded ->
-            event.text?.let { text ->
-                val id = "${event.messageID}-reasoning-${event.ordinal}"
-                val insertedID = projection.upsertText(upsertLiveTextChange(id, text, items = projection.items), id)
-                projection.liveText.remove(id)
-                insertedID
+        is OpenCodeLiveContentEvent.ReasoningEnded -> {
+            val id = "${event.messageID}-reasoning-${event.ordinal}"
+            val text = event.text
+            projection.liveText.remove(id)
+            if (text != null) {
+                projection.upsertText(upsertLiveTextChange(id, text, items = projection.items, at = event.at), id)
+            } else {
+                // Hidden: no words of it came, and nothing of it stays.
+                val started = (projection.items.lastOrNull { it.id == id } as? OpenCodeTranscriptItem.Reasoning)?.startedAt
+                if (started != null) projection.upsertText(upsertLiveTextChange(id, "", items = projection.items, at = started), id)
+                null
             }
-        is OpenCodeLiveContentEvent.StepStarted, is OpenCodeLiveContentEvent.StepStreamed, is OpenCodeLiveContentEvent.StepEnded,
-        is OpenCodeLiveContentEvent.ReasoningStarted,
-        -> null
+        }
+        // Its row shows at once and counts, whether or not the model's maker shares a word of it.
+        is OpenCodeLiveContentEvent.ReasoningStarted ->
+            event.at?.let {
+                val id = "${event.messageID}-reasoning-${event.ordinal}"
+                val text = projection.liveText.getOrPut(id) { "" }
+                projection.upsertText(upsertLiveTextChange(id, text, streaming = true, items = projection.items, at = it), id)
+            }
+        is OpenCodeLiveContentEvent.StepStarted, is OpenCodeLiveContentEvent.StepStreamed, is OpenCodeLiveContentEvent.StepEnded -> null
     }
 
 private fun SessionFeature.applyLiveDelta(id: String, delta: String, accumulatedText: String?, projection: LiveProjection): String? {
@@ -975,7 +979,7 @@ internal enum class LiveUpsert { Unchanged, Replaced, Inserted }
 /**
  * [streaming] text is still arriving: a last line holding only a block's marker waits for its first
  * word (`holdingPendingMarker`). The Android item carries its text and the transcript parses it.
- * True when [items] changed.
+ * [at] is when a thought started (streaming) or ended. True when [items] changed.
  */
 internal fun SessionFeature.upsertLiveText(
     id: String,
@@ -990,12 +994,20 @@ internal fun SessionFeature.upsertLiveTextChange(
     text: String,
     streaming: Boolean = false,
     items: MutableList<OpenCodeTranscriptItem>,
+    at: Instant? = null,
 ): LiveUpsert {
     val shown = if (streaming) OpenCodeMarkdownBlock.holdingPendingMarker(text) else text
-    if (shown.isBlank()) return LiveUpsert.Unchanged
+    val isThought = "-reasoning-" in id
+    if (shown.isBlank() && !isThought) return LiveUpsert.Unchanged
     val index = items.indexOfLast { it.id == id }
-    val item = if ("-reasoning-" in id) {
-        OpenCodeTranscriptItem.Reasoning(id, shown.trim(), inProgress = streaming)
+    val item = if (isThought) {
+        val known = items.getOrNull(index) as? OpenCodeTranscriptItem.Reasoning
+        OpenCodeTranscriptItem.Reasoning(
+            id, shown.trim(), inProgress = streaming,
+            startedAt = known?.startedAt ?: at.takeIf { streaming },
+            completedAt = if (streaming) null else at ?: known?.completedAt,
+            model = known?.model,
+        )
     } else {
         OpenCodeTranscriptItem.AssistantMarkdown(id = id, text = shown, inProgress = streaming)
     }

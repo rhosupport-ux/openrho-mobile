@@ -81,7 +81,7 @@
     <string name="composer_request_summary_show_command_action">Тушаалыг бүтнээр нь харуулах</string>
     <string name="composer_request_summary_show_details_action">Дэлгэрэнгүйг бүрэн харуулах</string>
     <string name="composer_request_show_scope_action">Юуг дахин асуухгүйг харуулах</string>
-    <string name="composer_request_allow_once">Нэг удаа зөвшөөрнө үү</string>
+    <string name="composer_request_always">Үргэлж</string>
     <string name="composer_request_sending_description">Илгээж байна</string>
 
     <!-- Request review sheet -->
@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Файлууд</string>
     <string name="composer_attachment_menu_location">Байршил</string>
     <string name="composer_attachment_menu_paste">Буулгах</string>
+    <string name="composer_attachment_menu_connectors">Холбогчууд</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Шинэ сесс</string>
     <string name="composer_autocomplete_skill">Ур чадвар</string>
@@ -192,10 +193,90 @@
     <string name="composer_request_dismiss_failed">Хүсэлтийг хааж чадсангүй</string>
     <string name="composer_request_answer_failed">Хариулт илгээж чадсангүй</string>
     <string name="composer_request_reply_failed">Хариу илгээж чадсангүй</string>
-    <string name="composer_request_deny">Үгүйсгэх</string>
     <string name="composer_request_decline_placeholder">Оронд нь юу хийхийг хэлнэ үү</string>
     <string name="composer_request_reason_description">Шалтгаан</string>
     <string name="composer_request_failed">Хүсэлт амжилтгүй боллоо</string>
+    <string name="composer_guard_title">%1$s %2$s гэж хүсч байна</string>
+    <string name="composer_guard_wipe">%1$s-г цэвэрлэх</string>
+    <string name="composer_guard_delete_folder">%1$s фолдерыг бүхэлд нь устгах</string>
+    <string name="composer_guard_delete_many">%1$s дотор олон файлыг устгах</string>
+    <string name="composer_guard_delete_outside">энэ сессийн фолдероос гадуур %1$s-г устгах</string>
+    <string name="composer_guard_delete_work">git-д хадгалагдаагүй ажлыг хаях</string>
+    <string name="composer_guard_overwrite">энэ сессийн фолдероос гадуур %1$s-г өөрчлөх</string>
+    <string name="composer_guard_send_mail">таны нэрээр мэйл илгээх</string>
+    <string name="composer_guard_send_web">%1$s руу юм илгээх</string>
+    <string name="composer_guard_send_github">таны нэрээр GitHub-д нийтлэх</string>
+    <string name="composer_guard_send_connector">таны нэрээр юм илгээх</string>
+    <string name="composer_guard_publish_main">өөрийн ажлыг %1$s руу тавих</string>
+    <string name="composer_guard_publish_force">бүх хүнд %1$s-г дахин бичих</string>
+    <string name="composer_guard_publish_branch">бүх хүнд %1$s-г устгах</string>
+    <string name="composer_guard_publish_package">бүх хүнд зориулсан пакет нийтлэх</string>
+    <string name="composer_guard_publish_site">шинэ хувилбарыг онлайн тавих</string>
+    <string name="composer_guard_money">мөнгө зарцуулах: %1$s</string>
+    <string name="composer_guard_secret_read">түлхүүр эсвэл нууц үг байдаг %1$s-г унших</string>
+    <string name="composer_guard_secret_write">түлхүүр эсвэл нууц үг байдаг %1$s-г өөрчлөх</string>
+    <string name="composer_guard_install_add">энэ сервер дээр %1$s-г суулгах</string>
+    <string name="composer_guard_install_remove">энэ серверээс %1$s-г арилгах</string>
+    <string name="composer_guard_install_connector">%1$s холбогчийг нэмэх</string>
+    <string name="composer_guard_system_admin">администратороор ажиллах</string>
+    <string name="composer_guard_system_startup">энэ сервер дээр юмыг өөрөө автоматаар эхлүүлэх</string>
+    <string name="composer_guard_system_firewall">галын ханаш эсвэл вирус эсрэг хамгаалалтыг өөрчлөх</string>
+    <string name="composer_guard_system_settings">энэ серверийн тохиргоог өөрчлөх</string>
+    <string name="composer_guard_rules">үүнд өөрөө юу хийж болохыг өөрчлөх</string>
+    <string name="composer_guard_server">өөр нэг сервер болох %1$s рүү орох</string>
+    <string name="composer_guard_server_admin">өөр нэг сервер болох %1$s рүү администратороор орох</string>
+    <string name="composer_guard_hidden">урьд нь хэн ч уншиж чадахгүй юмыг ажиллуулах</string>
+    <string name="composer_guard_change_file">%1$s-г өөрчлөх</string>
+    <string name="composer_guard_change_command">юмыг өөрчилдөг тушаал ажиллуулах</string>
+    <string name="composer_guard_change_tool">%1$s ашиглах</string>
+    <string name="composer_guard_connector_write">%1$s дотор юм өөрчлөх</string>
+    <string name="composer_guard_connector_send">%1$s-ээр юм илгээх</string>
+    <string name="composer_guard_connector_delete">%1$s дотор юм устгах</string>
+    <string name="composer_guard_connector_unmarked">юу өөрчлөх эсэхээ хэлдэггүй %1$s-г ашиглах</string>
+    <string name="composer_guard_where">Хаана</string>
+    <string name="composer_guard_to">Хэд</string>
+    <string name="composer_guard_about">Тухай</string>
+    <string name="composer_guard_says">Хэлсэн</string>
+    <string name="composer_guard_with">Аль аргаар</string>
+    <string name="composer_guard_as">Хэнээр</string>
+    <string name="composer_guard_also">Мөн</string>
+    <string name="composer_guard_why">Яагаад</string>
+    <string name="composer_guard_undo">Буцаах</string>
+    <string name="composer_guard_publish_where">%1$s, үүнийг ашигладаг бүх хүнд</string>
+    <string name="composer_guard_computer_place">%1$s, сервер дээр</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Зөвхөн үзэх</string>
+    <string name="composer_guard_may_change">Юм өөрчлөх боломжтой</string>
+    <string name="composer_guard_scope_chat">Энэ сессэд</string>
+    <string name="composer_guard_scope_folder">Энэ фолдерт</string>
+    <string name="composer_guard_scope_server">Энэ сервер дээр</string>
+    <string name="composer_guard_scope_connector">Энэ холбогчоор</string>
+    <string name="composer_guard_scope_everywhere">Энэ серверийн бүх газарт</string>
+    <string name="composer_guard_level_choice_description">Тэнд юу хийж болох вэ</string>
+    <string name="composer_guard_level_look_stopped">Энэ бол зүгээр үзэхээс илүү: зогсоогдсон бөгөөд %1$s зөвхөн үзнэ гэж сонссон.</string>
+    <string name="composer_guard_level_look">Уншдаг, жагсаалт гаргадаг. Унших тушаал гэж үзээгүй бүх тушаалыг OpenRho зогсооно.</string>
+    <string name="composer_guard_level_live">Энэ сервер Live гэж тэмдэглэгдсэн: хүмүүс яг одоо ашиглаж байна. Тиймээс бүр удаа нь асууна, хэзээ ч Үргэлж биш.</string>
+    <string name="composer_guard_level_change">Тэр дээр өөрчлөх, дахин эхлүүлэх, устгах боломжтой.</string>
+    <string name="composer_guard_waits_since">%1$s-аас хойш хүлээж байна</string>
+    <string name="composer_guard_allowed_from_now">Одооноос зөвшөөрсөн: %1$s. Үүнийг Тохиргооны «Юу хийж чадах вэ» хэсгээр буцаана.</string>
+    <string name="composer_guard_scope_selected">Сонгосон</string>
+    <string name="composer_guard_yes_once">Тийм, нэг удаа</string>
+    <string name="composer_guard_yes_chat">Тийм, энэ сессэд</string>
+    <string name="composer_guard_always">Үргэлж…</string>
+    <string name="composer_guard_asked_each_time">Бүх удаа асууна</string>
+    <string name="composer_guard_always_allow">Үргэлж зөвшөөрөх</string>
+    <string name="composer_guard_yes_add">Тийм, нэмэх</string>
+    <string name="composer_guard_no_description">Үгүй. Мессежийн талбарт бичсэнийг өөр хийх зүйл болгож илгээнэ</string>
+    <string name="composer_guard_undo_publish">Тийм, дээр нь нэг өөрчлөлт нэмээд</string>
+    <string name="composer_guard_undo_yes">Тийм</string>
+    <string name="composer_guard_undo_delete">Үгүй. Хогын сав руу орохгүй</string>
+    <string name="composer_guard_undo_sent">Үгүй. Илгээсэн бол илгээсэн</string>
+    <string name="composer_guard_undo_no">Үгүй</string>
+    <string name="composer_guard_back">Буцах</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d файл</item>
+        <item quantity="other">%1$s. %2$d файл</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">OpenRho-ийн байршилд хандах эрх хаалттай байна. Тохиргооноос идэвхжүүлнэ үү.</string>
     <string name="composer_location_unavailable">Таны байршлыг тогтоож чадсангүй.</string>
@@ -210,4 +291,9 @@
     <string name="composer_model_list_full_description">Бүтэн</string>
     <string name="composer_model_list_half_description">Хагас</string>
     <string name="composer_model_favorite_description">Дуртайд нэмэх</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s контекст</string>
+    <string name="composer_model_sees_pictures_description">Зураг хардаг</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Бодох үйлдэл гаралт шиг тооцогдоно.</string>
 </resources>

@@ -16,6 +16,7 @@
     <string name="common_open_settings">Instellingen openen</string>
     <string name="common_remove">Verwijderen</string>
     <string name="common_rename">Hernoemen</string>
+    <string name="common_loading">Laden</string>
     <string name="common_retry">Opnieuw proberen</string>
     <string name="common_save">Opslaan</string>
     <string name="common_search">Zoeken</string>
@@ -23,4 +24,5 @@
     <string name="common_settings">Instellingen</string>
     <string name="common_share">Delen</string>
     <string name="common_try_again">Opnieuw proberen</string>
+    <string name="common_sign_in">Aanmelden</string>
 </resources>

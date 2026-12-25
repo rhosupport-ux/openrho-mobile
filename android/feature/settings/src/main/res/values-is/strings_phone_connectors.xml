@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Tengingar á þessum %1$s</string>
+    <string name="settings_phone_connectors_intro">Þessi %1$s tengist beint við tengingu. Hvað líkan skrifar til hennar, færst út úr þessum %1$s; þú verður spurnður hverjan sinn</string>
+    <string name="settings_phone_connectors_no_model">Engt líkan hér getur notað tengingu ennþá. Þau sem geta, segja það á síðunni áður</string>
+    <string name="settings_phone_connectors_ours">Tengja RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Eigin verkfæri okkar. Þú skráir þig inn einu sinni</string>
+    <string name="settings_phone_connectors_ours_footer">Nokkur af verkfærum hennar nota RHOBEAR kredít þitt</string>
+    <string name="settings_phone_connectors_another">Annar, með heimilisfangi</string>
+    <string name="settings_phone_connectors_key">Lykill</string>
+    <string name="settings_phone_connectors_key_show">Ég á lykil til þess</string>
+    <string name="settings_phone_connectors_connect">Tengja</string>
+    <string name="settings_phone_connectors_another_footer">Hver MCP-netþjónn virkar. Ef hann vill innskráningu, opnast síða hans. Lykillinn er á þessum %1$s</string>
+    <string name="settings_phone_connectors_pick">Veldu verkfæri hennar</string>
+    <string name="settings_phone_connectors_on">%1$d af %2$d verkfærum virk</string>
+    <string name="settings_phone_connectors_check">Athuga aftur</string>
+    <string name="settings_phone_connectors_remove">Fjarlægja</string>
+    <string name="settings_phone_connectors_remove_title">Fjarlægja þessa tengingu?</string>
+    <string name="settings_phone_connectors_remove_more">Fyrirmyndirnar á þessum %1$s geta ekki lengur notað %2$s, og þú ert skráður út úr henni hér</string>
+    <string name="settings_phone_connectors_keep">Halda það</string>
+    <string name="settings_phone_connectors_footer">Líkan á sími heldur utan um allt að %1$d verkfærum. Sláðu á þeim þú þarft</string>
+</resources>

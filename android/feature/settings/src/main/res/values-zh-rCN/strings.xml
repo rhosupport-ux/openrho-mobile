@@ -52,9 +52,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
     <string name="settings_email_support">发邮件给支持团队</string>
-    <string name="settings_notifications_notify_about">通知内容</string>
-    <string name="settings_notifications_level_all">全部</string>
-    <string name="settings_notifications_level_attention">仅在需要我时</string>
     <string name="settings_notifications_off_footer">会话完成、提出问题或需要权限时接收通知。</string>
     <string name="settings_notifications_blocked_footer">已在 Android 设置中关闭 OpenRho 的通知。</string>
     <string name="settings_notifications_unsupported_footer">此服务器不支持通知。请在你的服务器上更新 OpenRho。</string>
@@ -73,9 +70,12 @@
     <string name="settings_sessions_verbosity_medium">中</string>
     <string name="settings_sessions_verbosity_high">高</string>
     <string name="settings_sessions_verbosity_low_summary">工具调用折叠为一行。</string>
-    <string name="settings_sessions_verbosity_medium_summary">每次工具调用单独占一行。</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell 命令、编辑和思考也会显示详情。</string>
-    <string name="settings_sessions_show_thinking">显示思考过程</string>
+    <string name="settings_sessions_verbosity_medium_summary">智能体工作时，每次工具调用单独占一行。</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell 命令和编辑也会显示详情。</string>
+    <string name="settings_sessions_thinking">思考过程</string>
+    <string name="settings_sessions_thinking_open">始终展开</string>
+    <string name="settings_sessions_thinking_folded">折叠</string>
+    <string name="settings_sessions_thinking_hidden">隐藏</string>
     <string name="settings_sessions_new_sessions_header">新建会话</string>
     <string name="settings_sessions_server_default">服务器默认</string>
     <string name="settings_sessions_default_agent">默认智能体</string>
@@ -88,6 +88,8 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">显示全部 %1$d 台服务器</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">连接</string>
@@ -146,7 +148,6 @@
     <string name="settings_connections_command_note">%1$s 将运行此命令以登录。</string>
     <string name="settings_connections_run_command">运行命令</string>
     <string name="settings_connections_command_waiting">等待命令完成</string>
-    <string name="settings_connections_claude_description">使用你的 Claude 方案或其他 Claude Code 登录信息。请先在 %1$s 上安装 Claude Code 并登录。</string>
     <string name="settings_connections_connected_title">%1$s 已连接</string>
     <string name="settings_connections_loading_models">正在加载模型…</string>
     <string name="settings_connections_choose_model">选择模型</string>
@@ -223,6 +224,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">语音</string>
     <string name="settings_voice_call_setup_header">通话设置</string>
+    <string name="settings_voice_read_aloud_header">朗读</string>
+    <string name="settings_voice_read_aloud_automatic">自动</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android 为您的语言使用的声音</string>
+    <string name="settings_voice_read_aloud_numbered">声音 %1$d</string>
+    <string name="settings_voice_read_aloud_footer">可在 Android 的文字转语音设置中下载更多声音。</string>
+    <string name="settings_voice_read_aloud_sample">你好，我是 Rho。我就是这样朗读回答的。</string>
+    <string name="settings_voice_read_aloud_failed">无法播放这个声音。</string>
     <string name="settings_voice_calls_header">通话</string>
     <string name="settings_voice_raise_to_talk_hint">开启或关闭：在会话中将手机举到耳边时，通过听筒发起通话</string>
     <string name="settings_voice_enable">启用语音</string>

@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Geen</string>
     <string name="core_session_list_grouping_date_title">Datum</string>
     <string name="core_session_list_grouping_project_title">Project</string>
+    <string name="core_session_list_grouping_server_title">Server</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent kiezen</string>
-    <string name="core_experiment_hide_models_title">Ongebruikte modellen verbergen</string>
     <string name="core_experiment_auto_accept_permissions_title">Machtigingen automatisch accepteren</string>
     <string name="core_experiment_background_call_intent_title">Snelkoppeling voor achtergrondoproep</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho-sessiedelegatie</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Systeem</string>
+    <string name="core_theme_graphite_title">Graphiet</string>
+    <string name="core_theme_pink_title">Roze</string>
+    <string name="core_theme_clear_title">Heldere kleuren</string>
     <string name="core_appearance_color_scheme_system_title">Systeem</string>
     <string name="core_appearance_color_scheme_light_title">Licht</string>
     <string name="core_appearance_color_scheme_dark_title">Donker</string>

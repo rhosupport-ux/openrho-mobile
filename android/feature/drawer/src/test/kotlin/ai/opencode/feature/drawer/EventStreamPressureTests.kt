@@ -183,21 +183,20 @@ class EventStreamPressureTests {
                 isEventStreamLive = false,
                 lastKnownActivityDeadline = now.plusMillis(HomeFeature.lastKnownActivityLifetime.inWholeMilliseconds),
                 isRecovering = true,
-                recoveryFailures = 1,
             )
         }
         clock.advance(1.seconds)
         store.receive(HomeConnectionFeature.Action.ServerConnected(server)) {
-            it.copy(isEventStreamLive = true, isRecovering = false, recoveryFailures = 0)
+            it.copy(isEventStreamLive = true, isRecovering = false)
         }
         // Straight away again: the backoff climbs (up to 2 s).
         overflow(1)
         store.receive(HomeConnectionFeature.Action.ConnectionLost) {
-            it.copy(isEventStreamLive = false, isRecovering = true, recoveryFailures = 1)
+            it.copy(isEventStreamLive = false, isRecovering = true)
         }
         clock.advance(2.seconds)
         store.receive(HomeConnectionFeature.Action.ServerConnected(server)) {
-            it.copy(isEventStreamLive = true, isRecovering = false, recoveryFailures = 0)
+            it.copy(isEventStreamLive = true, isRecovering = false)
         }
         // The 2 s advance also reaches the quiet grace. This TestStore reduces an effect's action
         // when it's received, so the grace has already fired; the reconnect settled recovery, so it
@@ -208,11 +207,11 @@ class EventStreamPressureTests {
         clock.advance(HomeConnectionFeature.overflowQuietStretch)
         overflow(2)
         store.receive(HomeConnectionFeature.Action.ConnectionLost) {
-            it.copy(isEventStreamLive = false, isRecovering = true, recoveryFailures = 1)
+            it.copy(isEventStreamLive = false, isRecovering = true)
         }
         clock.advance(1.seconds)
         store.receive(HomeConnectionFeature.Action.ServerConnected(server)) {
-            it.copy(isEventStreamLive = true, isRecovering = false, recoveryFailures = 0)
+            it.copy(isEventStreamLive = true, isRecovering = false)
         }
         assertEquals(4, streams.size)
         store.skipInFlightEffects()

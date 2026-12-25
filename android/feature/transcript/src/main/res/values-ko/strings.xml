@@ -52,11 +52,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">이 답변 신고</string>
     <string name="transcript_reply_listen_description">답변 듣기</string>
-    <string name="transcript_reply_listen_loading">답변 오디오 불러오는 중</string>
     <string name="transcript_reply_listen_pause">일시정지</string>
     <string name="transcript_reply_listen_resume">다시 재생</string>
-    <string name="transcript_reply_listen_failed">이 답변을 재생할 수 없습니다</string>
-    <string name="transcript_reply_listen_unavailable">이 서버에서는 듣기를 사용할 수 없습니다</string>
+    <string name="transcript_reply_listen_stop">듣기 중지</string>
+    <string name="transcript_reply_listen_retry">다시 듣기</string>
+    <string name="transcript_listen_back">15초 뒤로</string>
+    <string name="transcript_listen_forward">15초 앞으로</string>
+    <string name="transcript_listen_speed">속도</string>
+    <string name="transcript_listen_ready">음성을 준비하고 있어요…</string>
+    <string name="transcript_listen_volume">음량이 완전히 내려가 있어요.</string>
+    <string name="transcript_listen_busy">통화에서 소리를 사용 중이에요. !를 탭하여 다시 시도하세요.</string>
+    <string name="transcript_listen_no_sound">소리가 나지 않아요. !를 탭하면 다른 음성을 써요.</string>
+    <string name="transcript_listen_no_voice">이 휴대전화에는 읽어 줄 음성이 없어요. Android의 텍스트 음성 변환 설정에서 추가하세요.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">오류 복사</string>
@@ -141,11 +148,14 @@
     <string name="transcript_tool_group_updates">업데이트</string>
     <string name="transcript_thought">생각</string>
     <string name="transcript_thinking">생각 중</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s 동안 생각함</string>
+    <string name="transcript_seconds">%1$d초</string>
+    <string name="transcript_minutes_seconds">%1$d분 %2$d초</string>
+    <string name="transcript_thought_not_shared">이 모델은 생각한 내용을 공유하지 않았어요.</string>
+    <string name="transcript_thought_summary">요약된 내용이에요. 모델 제작사가 전체 생각을 보내지 않아요.</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">생각 %1$d개</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">도구 %1$d개 사용</item>
     </plurals>
 
     <!-- Question rows -->

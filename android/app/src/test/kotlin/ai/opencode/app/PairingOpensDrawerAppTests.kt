@@ -194,13 +194,13 @@ class PairingOpensDrawerAppTests {
     @Test
     fun aFailedListReadAfterPairingKeepsTodaysFailure() = runTest {
         val gates = Gates()
-        val store = pairingStore(paired = paired, gates = gates) { throw OpenCodeClientError("Couldn’t load projects and sessions") }
+        val store = pairingStore(paired = paired, gates = gates) { throw OpenCodeClientError("Couldn’t load projects and chats") }
         pairUntilListLoads(store, gates)
         store.receiveCase<AppFeature.Action.HomeResponse> {
             it.copy(
                 connectionAttempt = null,
                 connection = AppFeature.State.Connection.Failed(
-                    message = "Couldn’t load projects and sessions",
+                    message = "Couldn’t load projects and chats",
                     context = AppFeature.FailureContext.of(paired, AppFeature.FailureContext.Phase.LoadSessions, 2),
                 ),
             )

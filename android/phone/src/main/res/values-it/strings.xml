@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Download dei modelli</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">In pausa al %1$d%%</string>
+    <string name="phone_download_checking">Controllo il file…</string>
+    <string name="phone_download_ready">Pronto</string>
+    <string name="phone_download_failed">Impossibile scaricare</string>
+    <string name="phone_download_waiting">In attesa</string>
+    <string name="phone_download_pause">Pausa</string>
+</resources>

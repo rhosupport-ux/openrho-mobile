@@ -118,7 +118,7 @@ class SystemEntityQueryTests {
             listOf(SessionEntity.LAST_VIEWED_ID, SessionEntity.NEW_SESSION_ID, "$serverKey:ses_older", "$serverKey:ses_newer", "$serverKey:ses_loose"),
             suggested.map { it.id },
         )
-        assertEquals("Last Viewed Session", suggested[0].title)
+        assertEquals("Last Viewed Chat", suggested[0].title)
         assertEquals("Older work", suggested[0].detail)
         assertEquals("app", suggested[1].detail)
         assertEquals("docs", suggested[2].detail)
@@ -141,7 +141,7 @@ class SystemEntityQueryTests {
             ),
         )
         val resolved = directory.sessionEntities(listOf("$serverKey:ses_newer", "$otherKey:ses_remote", "$serverKey:ses_gone", SessionEntity.NEW_SESSION_ID))
-        assertEquals(listOf("Fix login", "Remote", "New Session"), resolved.map { it.title })
+        assertEquals(listOf("Fix login", "Remote", "New Chat"), resolved.map { it.title })
     }
 
     @Test
@@ -247,7 +247,7 @@ class SessionControlTests {
         assertTrue(server.projects.all { it.directory.isEmpty() })
         assertTrue(server.name.isEmpty())
         // The configuration's suggestions and stored choices still resolve.
-        assertEquals(listOf("Last Viewed Session", "New Session", "Scratch"), copy.suggestedSessionEntities().take(3).map { it.title })
+        assertEquals(listOf("Last Viewed Chat", "New Chat", "Scratch"), copy.suggestedSessionEntities().take(3).map { it.title })
         assertEquals(listOf("Older work"), copy.sessionEntities(listOf("$serverKey:ses_older")).map { it.title })
         assertEquals("app", SessionEntity.newSession(server).detail)
     }
@@ -272,11 +272,11 @@ class SessionControlTests {
         val gone = SessionEntity(id = "$serverKey:ses_gone", title = "Deleted work", detail = null)
         assertEquals("Deleted work", SessionControlValue.of(gone, directory()).title)
 
-        assertEquals("Last Viewed Session", SessionControlValue.of(null, directory()).title)
+        assertEquals("Last Viewed Chat", SessionControlValue.of(null, directory()).title)
         assertNull(SessionControlValue.of(null, directory()).targetID)
-        assertEquals("Last Viewed Session", SessionControlValue.of(SessionEntity.lastViewed(null), SessionDirectory()).title)
+        assertEquals("Last Viewed Chat", SessionControlValue.of(SessionEntity.lastViewed(null), SessionDirectory()).title)
         val new = SessionControlValue.of(SessionEntity.newSession(null), SessionDirectory())
-        assertEquals("New Session", new.title)
+        assertEquals("New Chat", new.title)
         assertTrue(new.isNewSession)
     }
 
@@ -304,6 +304,16 @@ class SystemActionTests {
         assertEquals(SystemAction(serverKey, SystemAction.Destination.Session("ses_newer")), SystemAction.fromUrl("opencode://session/ses_newer?server=$serverKey"))
         assertEquals(SystemAction(destination = SystemAction.Destination.Draft("prj_app")), SystemAction.fromUrl("opencode://new-session?project=prj_app"))
         assertEquals(SystemAction(destination = SystemAction.Destination.LastViewed), SystemAction.fromUrl("opencode://last-session"))
+    }
+
+    @Test
+    fun aPagesWordsAreTypedAndOnlyVisibleOnes() {
+        fun words(query: String) = SystemAction.fromUrl("openrho://new-session?$query")?.destination
+        assertEquals(SystemAction.Destination.Words("Make it blue, please"), words("prompt=Make%20it%20blue%2C%20please&from=make"))
+        assertEquals(SystemAction.Destination.Words("Blue"), words("prompt=Blue%E2%80%AE%00%F3%A0%81%81"))
+        assertEquals(SystemAction.Destination.Draft(null), words("prompt=%20"))
+        assertEquals(SystemAction.Destination.Draft(null), words("prompt=" + "a".repeat(SystemAction.WORDS_LIMIT + 1)))
+        assertNull(SystemAction.fromUrl("openrho://session/ses_x"))
     }
 
     @Test
@@ -387,7 +397,7 @@ class QuickActionTests {
             SystemAction(serverKey, SystemAction.Destination.LastViewed, startsCall = true, origin = SystemActionOrigin.quickAction),
             SystemQuickAction.action("ai.opencode.mobilecode.start-call", mapOf("server" to serverKey)),
         )
-        // The static New Session item carries no user info.
+        // The static New Chat item carries no user info.
         assertEquals(SystemAction(destination = SystemAction.Destination.Draft(null)), SystemQuickAction.action("ai.opencode.mobilecode.new-session", null))
         assertNull(SystemQuickAction.action("ai.opencode.mobilecode.open-session", null))
         assertNull(SystemQuickAction.action("com.example.other", null))
@@ -439,7 +449,7 @@ class SystemPromptSenderTests {
         val result = SystemPromptSender.send("Hi", SessionEntity.NEW_SESSION_ID, OpenCodeDelivery.Steer, directory(), listOf(server), client(sent))
         assertEquals(listOf("/work/app"), sent.created)
         assertEquals(listOf("ses_created"), sent.prompts.map { it.first })
-        assertEquals("Started a new session in app", result.confirmation)
+        assertEquals("Started a new chat in app", result.confirmation)
     }
 
     @Test

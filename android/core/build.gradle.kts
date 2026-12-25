@@ -11,6 +11,9 @@ android {
         // The first Google Play version's switch (LaunchFeatures).
         val firstPlayRelease = providers.environmentVariable("OC_FIRST_PLAY_RELEASE").orNull == "true"
         buildConfigField("boolean", "FIRST_PLAY_RELEASE", firstPlayRelease.toString())
+        // Plans sold in the app through Google Play (LaunchFeatures): off unless a build asks for them.
+        val storePlans = providers.environmentVariable("OC_STORE_PLANS").orNull == "true"
+        buildConfigField("boolean", "STORE_PLANS", storePlans.toString())
     }
 }
 

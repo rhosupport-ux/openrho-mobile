@@ -10,6 +10,8 @@ It exits 1, and prints the commands that fix it, when a language is missing a st
 has a string that's gone from English, has placeholders (%1$s, %d, %%) that differ from the
 English, lacks a plural quantity the language needs, has broken escaping or isn't valid XML.
 Text that looks untranslated (still English, or the wrong script) is only a warning.
+A string named in scripts/translations-pending.txt may be missing: people read it in English until
+it is translated. A name that no language misses any more has to leave that list.
 CI runs `scripts/translations.py all` through scripts/check.sh. It needs only Python 3.
 """
 import re
@@ -18,6 +20,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PENDING = ROOT / "scripts/translations-pending.txt"
 
 # Every translated language: Android folder qualifier, the desktop app's code for it
 # (packages/app/src/runtime/i18n/<code>.ts in github.com/anomalyco/opencode), the language tag dates and
@@ -302,12 +305,20 @@ def list_files():
     print(f"{total:5}  strings to translate")
 
 
+def pending_names():
+    if not PENDING.exists():
+        return set()
+    lines = PENDING.read_text(encoding="utf-8").splitlines()
+    return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+
+
 class Report:
     """What one language's check found."""
 
     def __init__(self, qualifier):
         self.qualifier = qualifier
         self.missing = 0
+        self.pending = set()
         self.removed = 0
         self.broken = []
         self.other = 0
@@ -322,6 +333,7 @@ def check_language(qualifier):
             language_tag = language[2]
             script = language[4]
     report = Report(qualifier)
+    pending = pending_names()
     if qualifier not in app_languages():
         print(f"app/build.gradle.kts: {qualifier} isn't in appLanguages")
         report.other += 1
@@ -330,8 +342,11 @@ def check_language(qualifier):
         path = translated_path(english_path, qualifier)
         relative = path.relative_to(ROOT)
         if not path.exists():
-            print(f"{relative}: file missing ({len(english)} strings)")
-            report.missing += len(english)
+            waiting = pending & english.keys()
+            report.pending |= waiting
+            if len(waiting) < len(english):
+                print(f"{relative}: file missing ({len(english) - len(waiting)} strings)")
+                report.missing += len(english) - len(waiting)
             continue
         try:
             translated = read_strings(path)
@@ -340,6 +355,9 @@ def check_language(qualifier):
             report.other += 1
             continue
         for name in english:
+            if name not in translated and name in pending:
+                report.pending.add(name)
+                continue
             if name not in translated:
                 print(f"{relative}: missing {name}")
                 report.missing += 1
@@ -394,9 +412,11 @@ def main():
         qualifiers = sys.argv[1:]
     failed = []
     warnings = 0
+    waiting = {}
     for qualifier in qualifiers:
         report = check_language(qualifier)
         warnings += report.warnings
+        waiting[qualifier] = report.pending
         problem_count = report.missing + report.removed + len(report.broken) + report.other
         if problem_count:
             failed.append(report)
@@ -406,6 +426,13 @@ def main():
     if failed:
         print_fixes(failed)
         return 1
+    done = pending_names() - set().union(*waiting.values())
+    if sys.argv[1] == "all" and done:
+        print(f"{PENDING.relative_to(ROOT)}: translated everywhere or gone, take out: {' '.join(sorted(done))}")
+        return 1
+    count = sum(len(names) for names in waiting.values())
+    if count:
+        print(f"Still in English until translated ({PENDING.relative_to(ROOT)}): {count} texts.")
     print(f"Translations OK: {len(qualifiers)} language{"" if len(qualifiers) == 1 else "s"}, {warnings} warnings.")
     return 0
 

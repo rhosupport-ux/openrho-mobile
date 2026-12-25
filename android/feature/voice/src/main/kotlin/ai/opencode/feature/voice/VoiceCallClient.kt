@@ -4,7 +4,9 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.sharing.shared
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.OpenCodeLiveContentEvent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import java.time.Instant
@@ -28,6 +30,12 @@ enum class VoiceDelegationCloseReason(val rawValue: String) {
 class VoiceCallClient(
     /** The call's events until it ends: the flow completes, or throws why it dropped. */
     val start: suspend (apiKey: String, config: RealtimeSessionConfig) -> Flow<VoiceCallEvent>,
+    /** The call on this phone alone: no key, no server, no voice model. */
+    val startFree: suspend (atEar: Boolean) -> Flow<VoiceCallEvent> = { emptyFlow() },
+    /** What the free call's session writes, in order. */
+    val hearSession: (List<OpenCodeLiveContentEvent>) -> Unit = { },
+    /** Stops what the free call is saying; it listens again. */
+    val hush: suspend () -> Unit = { },
     val completeFunction: suspend (callID: String, output: String) -> Unit,
     /**
      * What a delegation's work is doing right now, for its spoken "still
@@ -104,12 +112,20 @@ class VoiceCallClient(
         override val liveValue: VoiceCallClient by lazy {
             if (VoiceLabDemo.isEnabled) VoiceLabDemo.call else {
                 val host = VoiceCallHost()
+                val feed = FreeCallFeed()
                 VoiceCallClient(
                     start = { apiKey, config ->
                         withDependenciesSuspending({ this[VoiceAudioLabHooks] = VoiceLabDemo.audioHooks }) {
                             host.start(apiKey, config, dependency(RealtimeClient), dependency(LiveClient), dependency(GeminiLiveClient), dependency(VoiceAudioClient))
                         }
                     },
+                    startFree = { atEar ->
+                        host.startFree(atEar, dependency(VoiceAudioClient), feed, dependency(FreeCallEars), dependency(FreeCallMouth)) {
+                            shared(VoiceSharedKeys.listenVoice).value
+                        }
+                    },
+                    hearSession = feed::send,
+                    hush = host::hush,
                     completeFunction = host::completeFunction,
                     noteProgressActivity = host::noteProgressActivity,
                     stopProgressLine = host::stopProgressLine,

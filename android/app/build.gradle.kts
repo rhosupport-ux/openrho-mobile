@@ -15,6 +15,10 @@ val appLanguages = listOf(
 
 android {
     namespace = "ai.opencode.app"
+    // The phone's own models run in a program of llama.cpp (`:engine`): it must lie on the disk as a file, and this
+    // version's tool takes its debug tables out.
+    ndkVersion = "28.2.13676358"
+    packaging.jniLibs.useLegacyPackaging = true
     defaultConfig {
         applicationId = "ai.rhobear.openrho"
         // CI stamps builds so testers can tell them apart: the version code (each build installs
@@ -50,7 +54,7 @@ android {
     buildFeatures {
         buildConfig = true
     }
-    // The first Google Play version has no voice calls (LaunchFeatures), so their system entries go too.
+    // Without voice calls (LaunchFeatures) their system entries go too.
     if (providers.environmentVariable("OC_FIRST_PLAY_RELEASE").orNull == "true") {
         sourceSets.getByName("release").manifest.srcFile("src/firstPlay/AndroidManifest.xml")
     }
@@ -66,6 +70,7 @@ android {
 dependencies {
     implementation(project(":core"))
     implementation(project(":server"))
+    implementation(project(":local"))
     implementation(project(":feature:session"))
     implementation(project(":feature:transcript"))
     implementation(project(":feature:composer"))
@@ -84,11 +89,15 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.play.billing)
     debugImplementation(libs.compose.ui.tooling)
     // TestIsolationGuard, WireFixture and the network block (see AGENTS.md "Tests").
     testImplementation(testFixtures(project(":server")))
     // AppWideWorkTests: real window stores, whose sends need Android's main looper.
     testImplementation(libs.robolectric)
+    // PhoneModelsWalk: the real app on an ARM phone in Test Lab.
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
     constraints {
         implementation(libs.androidx.fragment) {
             because("Firebase Messaging's Play services pull in fragment 1.1.0, which Google Play flags as outdated")

@@ -15,7 +15,7 @@ import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.feature.settings.SettingsFeature
-import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
+import ai.opencode.feature.settings.serverdetails.ServerCapabilitiesFeature
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.SessionFeature
@@ -71,7 +71,7 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
                 Effect.none()
             }
             val refreshed = familyAndListRefresh(s)
-            return Reduced(refreshed.state, Effect.merge(refreshed.effect, voiceReconnect))
+            return Reduced(refreshed.state, Effect.merge(refreshed.effect, refreshPushedSigns(refreshed.state), voiceReconnect))
         }
 
         is OpenCodeServerEvent.SessionCreated -> {
@@ -259,11 +259,12 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             val refreshed = refreshSnapshot(s)
             s = refreshed.state
             val detail = s.sessionDetail
-            if (detail?.session == null) return Reduced(s, Effect.merge(refreshed.effect, notify))
+            if (detail?.session == null) return Reduced(s, Effect.merge(refreshed.effect, refreshPushedSigns(s), notify))
             return Reduced(
                 s,
                 Effect.merge(
                     refreshed.effect,
+                    refreshPushedSigns(s),
                     if (receivesRunState(detail)) sendToDetail(s, ended) else Effect.none(),
                     notify,
                 ),
@@ -290,6 +291,9 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             }
             return Reduced(s, Effect.merge(sendToDetail(s, renamed), pushed))
         }
+
+        is OpenCodeServerEvent.ForYouChanged ->
+            return Reduced(state.updatingSession(event.sessionID) { it.copy(forYou = event.card) }.reconcilingCatchUp())
 
         is OpenCodeServerEvent.SessionDeleted -> {
             val sessionID = event.sessionID
@@ -393,6 +397,11 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             ),
         )
 
+        is OpenCodeServerEvent.GuardChanged -> return Reduced(
+            state,
+            forwardToScreens(state, SessionFeature.Action.GuardStateRequested) { event.sessionID == null || it.session?.id == event.sessionID },
+        )
+
         OpenCodeServerEvent.CapabilitiesChanged -> return Reduced(state, reloadServerDetails(state))
 
         OpenCodeServerEvent.CommandsChanged ->
@@ -430,7 +439,7 @@ internal fun HomeFeature.sessionMoved(state: State, sessionID: String, directory
 
 private fun reloadServerDetails(state: State): Effect<Action> {
     if (state.settings?.serverDetails == null) return Effect.none()
-    val reload = SettingsFeature.Action.ServerDetails(ServerDetailsFeature.Action.CapabilitiesChanged)
+    val reload = SettingsFeature.Action.ServerDetails(ServerCapabilitiesFeature.Action.CapabilitiesChanged)
     return Effect.send(Action.SettingsScreen(PresentationAction.Presented(reload)))
 }
 

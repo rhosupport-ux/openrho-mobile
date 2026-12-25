@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Uredi strežnik…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Poskusite vprašati</string>
     <string name="session_starter_prompt_pick_label">Vstavi v sporočilo</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Preimenovanje ni uspelo</string>
@@ -144,7 +143,6 @@
     <string name="session_back_to_main_description">Nazaj na glavno sejo</string>
     <string name="session_header_open_from_catch_up_label">Odpri sejo in zapusti pregled novosti</string>
     <string name="session_header_show_details_label">Pokaži podrobnosti seje</string>
-    <string name="session_header_idle_description">Nedejavno</string>
     <string name="session_header_syncing_description">Sinhroniziranje</string>
     <string name="session_header_last_known_description">Zadnje znano stanje</string>
     <string name="session_menu_more_description">Več</string>
@@ -199,7 +197,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Nedejavno</string>
     <string name="session_activity_starting_up">Zaganjanje</string>
     <string name="session_activity_thinking">Razmišljanje</string>
     <string name="session_activity_long_work">Dolgotrajno delo</string>
@@ -211,6 +208,27 @@
     <string name="session_activity_failed">Ni uspelo</string>
     <string name="session_working_stopping">Ustavljanje…</string>
     <string name="session_status_working">Deluje</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Piše odgovor</string>
+    <string name="session_now_waiting">Čaka na model</string>
+    <string name="session_now_words">Besede: %1$s</string>
+    <string name="session_now_silent">Brez besede že %1$s</string>
+    <string name="session_now_checking">Brez besede že %1$s. Preverjanje povezave</string>
+    <string name="session_now_lost">Povezava je prekinjena. Nov poskus</string>
+    <string name="session_now_reading">Bere %1$s</string>
+    <string name="session_now_writing">Piše %1$s</string>
+    <string name="session_now_editing">Ureja %1$s</string>
+    <string name="session_now_searching">Išče »%1$s«</string>
+    <string name="session_now_running">Izvaja %1$s</string>
+    <string name="session_now_asking">Sprašuje: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">pokaži misli</string>
+    <string name="session_now_hide_thoughts">skrij misli</string>
+    <string name="session_thinking_still">Še vedno razmišlja.</string>
+    <string name="session_thinking_answer_now">Odgovori zdaj</string>
+    <string name="session_thinking_less">Razmišljaj manj</string>
+    <string name="session_thinking_keep_going">Nadaljuj</string>
+    <string name="session_thinking_ask_failed">Model ni dosegljiv. Razmišlja naprej</string>
     <string name="session_status_needs_input">Potreben je tvoj vnos</string>
     <string name="session_status_done">Končano</string>
 
@@ -257,6 +275,17 @@
     <string name="session_server_reconnecting">Ponovno povezovanje s strežnikom %1$s…</string>
     <string name="session_server_connect_failed">Povezava s strežnikom %1$s ni uspela</string>
     <string name="session_server_sign_in_failed">Prijava v strežnik %1$s ni uspela</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho je zaprt v računalniku %1$s</string>
+    <string name="session_server_switched_off">Dostop s telefona je izklopljen v računalniku %1$s</string>
+    <string name="session_server_lost">%1$s je izklopljen ali nima interneta</string>
+    <string name="session_server_not_connected">%1$s ni povezan</string>
+    <string name="session_server_no_internet">Nimate interneta</string>
+    <string name="session_server_chats_readable">Vaši klepeti so še vedno tukaj za branje</string>
+    <string name="session_server_maybe_closed">OpenRho je tam morda zaprt</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Nazadnje viden: %1$s</string>
+    <string name="session_server_seen_just_now">Nazadnje viden: pravkar</string>
     <string name="session_server_pair_again">Ponovno seznanjanje</string>
     <string name="session_server_try_again_click_label">poskusi znova</string>
     <string name="session_server_pair_again_click_label">ponovno seznanjanje</string>
@@ -322,9 +351,6 @@
     <string name="session_context_accessibility_value">Porabljeno %1$d%% od %2$s žetonov</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Kaj počne ta projekt?</string>
-    <string name="session_starter_code_tour">Na kratko mi predstavi kodo</string>
-    <string name="session_starter_recent_changes">Kaj se je tu nedavno spremenilo?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Izpisa ni bilo mogoče osvežiti</string>

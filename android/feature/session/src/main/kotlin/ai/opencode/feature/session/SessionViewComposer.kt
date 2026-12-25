@@ -60,10 +60,12 @@ import ai.opencode.feature.voice.ComposerSurface as VoiceComposerSurface
 import ai.opencode.feature.voice.VoiceStoreOf
 import ai.opencode.feature.voice.hiddenUnderFloatingCall
 import ai.opencode.feature.voice.holdsClientToolCard
+import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeQueuedInput
+import ai.opencode.server.model.PushedWork
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.PastedText
 import android.content.res.Configuration
@@ -429,6 +431,7 @@ internal data class ComposerSnapshot(
     /** iOS `draftShape`: only its edges, so typing doesn't recompose the composer ([ComposerInput] reads the text). */
     val draftShape: DraftShape,
     val isDraft: Boolean,
+    val isChatSide: Boolean,
     val isRunning: Boolean,
     val hasPromptContent: Boolean,
     val canSendPrompt: Boolean,
@@ -455,6 +458,7 @@ internal data class ComposerSnapshot(
     val hasSessionOrProject: Boolean,
     val isInterrupting: Boolean,
     val isVoiceAvailable: Boolean,
+    val offersTalk: Boolean,
     val hasCall: Boolean,
     val callOwnsAudio: Boolean,
     val isCovered: Boolean,
@@ -469,6 +473,7 @@ internal data class ComposerSnapshot(
     val goal: OpenCodeGoal.Status?,
     val sideQuestions: SideQuestionSummary?,
     val queuedMessages: List<OpenCodeQueuedInput>,
+    val pushedWork: PushedWork?,
     val settledRequestLoadError: String?,
     val canChooseProject: Boolean,
     val recentProjects: List<OpenCodeProject>,
@@ -488,6 +493,7 @@ internal data class ComposerSnapshot(
             return ComposerSnapshot(
                 draftShape = state.draftShape,
                 isDraft = state.isDraft,
+                isChatSide = state.isChatSide,
                 isRunning = state.isRunning,
                 hasPromptContent = state.hasPromptContent,
                 canSendPrompt = state.canSendPrompt,
@@ -511,6 +517,7 @@ internal data class ComposerSnapshot(
                 hasSessionOrProject = state.session != null || state.draftProject != null,
                 isInterrupting = state.isInterrupting,
                 isVoiceAvailable = state.isVoiceAvailable,
+                offersTalk = state.offersTalk,
                 hasCall = state.voice != null,
                 callOwnsAudio = state.callOwnsAudio,
                 isCovered = state.isCovered,
@@ -525,6 +532,7 @@ internal data class ComposerSnapshot(
                 goal = state.goal?.status,
                 sideQuestions = state.sideQuestions.summary,
                 queuedMessages = state.queuedInputRows.filter { it.waitsInQueuedPill },
+                pushedWork = state.shownPushedWork,
                 settledRequestLoadError = state.settledRequestLoadError,
                 canChooseProject = state.canChooseProject,
                 recentProjects = state.recentProjects,
@@ -558,6 +566,7 @@ fun SessionComposer(
     val snapshot by store.observe { ComposerSnapshot.of(it) }
     val returnKeySends by remember(store) { store.state.returnKeySends.flow }.collectAsState(store.state.returnKeySends.value)
     val agentSelection by remember(store) { store.state.agentSelection.isEnabled.flow }.collectAsState(store.state.agentSelection.isEnabled.value)
+    val isChatSide by store.observe { it.isChatSide }
     val showsMic by remember { shared(SharedKeys.dictation).flow }.collectAsState(shared(SharedKeys.dictation).value)
     val autocomplete by store.observe { it.autocomplete }
     val reducedMotion = rememberReduceMotion()
@@ -576,7 +585,8 @@ fun SessionComposer(
         s = snapshot,
         reducedMotion = reducedMotion,
         returnKeySends = returnKeySends,
-        agentSelection = agentSelection,
+        // A Chat chat runs with the chat agent: there is no agent to pick.
+        agentSelection = agentSelection && !isChatSide,
         showsMic = showsMic,
         autocomplete = autocomplete,
         focus = {
@@ -699,8 +709,8 @@ fun SessionComposer(
 private fun chipLevelLabel(state: SessionFeature.State): String? {
     val model = state.currentModelInfo ?: return null
     if (model.variants.none { it != "default" }) return null
-    val level = state.currentModel?.variant?.takeIf { it != "default" } ?: return localized(R.string.session_model_level_default)
-    return ai.opencode.server.model.ModelVariant.label(level)
+    val level = state.currentModel?.variant?.takeIf { it != "default" } ?: model.defaultVariant ?: return localized(R.string.session_model_level_default)
+    return ai.opencode.server.model.ModelVariant.label(level, model.variants)
 }
 
 /**
@@ -821,7 +831,7 @@ internal class SessionComposerEnv(
                 isRunning = s.isRunning,
                 canSend = canSend,
                 expanded = expanded,
-                canCall = showsVoiceControl && !s.hasPromptContent,
+                canCall = s.offersTalk && !hasCall && !s.hasPromptContent,
                 keepsSendVisible = attachmentMenu != null,
                 isInCall = attachmentMenu != null && callOwnsAudio,
             )
@@ -887,7 +897,8 @@ internal class SessionComposerEnv(
     }
 
     /** iOS `showsDraftProjects`: a draft lists its recent projects above the composer until its first send leaves. */
-    val showsDraftProjects: Boolean get() = s.canChooseProject && !host.isCatchUpCard && !holdsClientToolCard
+    val showsDraftProjects: Boolean
+        get() = (s.canChooseProject || (s.isChatSide && s.isDraft)) && !host.isCatchUpCard && !holdsClientToolCard
 
     /** iOS `showsStarterPrompts`: the first computer's starter prompts stand above the projects until composing. */
     val showsStarterPrompts: Boolean get() = s.starterPrompts.isNotEmpty() && !isComposingDraft
@@ -1089,6 +1100,10 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
                 Modifier.onGloballyPositioned { belowPillsTop = it.boundsInWindow().top },
                 verticalArrangement = Arrangement.spacedBy(pillGap.dp),
             ) {
+                // What the agent pushed stands down while the person writes or answers.
+                OpenCodeNoticePresence(s.pushedWork.takeIf { !messageFieldFocused && !docksRequest && !host.isCatchUpCard }) { work ->
+                    HiddenUnderComposerPanel(host.composerPanelCovers) { PushedCard(work, store::send) }
+                }
                 OpenCodeNoticePresence(s.settledRequestLoadError) { error ->
                     HiddenUnderComposerPanel(host.composerPanelCovers) {
                         OpenCodeNotice(
@@ -1139,6 +1154,9 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
     // It leaves that way only when a draft's own first send creates its session; switching to another
     // existing session or Catch Up card swaps at once so the draft list never ghosts over it.
     val state = store.state
+    // The computers a new chat can start on: the one in use first, only while a second is saved.
+    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val computers = remember(savedServers, state.server) { draftComputers(savedServers, state.server) }
     val animatesExit = !host.isCatchUpCard && (state.session == null || state.session.id == state.draftBecameSessionID)
     val enter = fadeIn(composerColumnAnimation(opening = true))
     val exit = if (!animatesExit) ExitTransition.None else fadeOut(composerColumnAnimation(opening = false))
@@ -1165,25 +1183,32 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
             Layout(
                 content = {
                     HiddenUnderComposerPanel(host.composerPanelCovers || givesWay) {
-                        Column(verticalArrangement = Arrangement.spacedBy(StarterPromptTunables.listGap.dp)) {
-                            AnimatedVisibility(visible = showsStarterPrompts, enter = fadeIn(), exit = fadeOut()) {
-                                StarterPromptList(s.starterPrompts, onPick = { store.send(Action.StarterPromptTapped(it)) })
+                        if (showsStarterPrompts) {
+                            StarterPromptList(s.starterPrompts, onPick = { store.send(Action.StarterPromptTapped(it)) })
+                        } else {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                if (!isComposingDraft && !hasCall) EmptyChatOrb()
+                                DraftProjectList(
+                                    identity = s.taskIdentity,
+                                    projects = s.recentProjects,
+                                    chosen = s.draftProject,
+                                    isComposing = isComposingDraft,
+                                    onPick = { store.send(Action.DraftProjectTapped(it)) },
+                                    onAll = { store.send(Action.ProjectButtonTapped) },
+                                    computers = computers,
+                                    onPickComputer = { store.send(Action.ServerPicked(it)) },
+                                    showsFolders = s.canChooseProject,
+                                )
                             }
-                            DraftProjectList(
-                                identity = s.taskIdentity,
-                                projects = s.recentProjects,
-                                chosen = s.draftProject,
-                                isComposing = isComposingDraft,
-                                onPick = { store.send(Action.DraftProjectTapped(it)) },
-                                onAll = { store.send(Action.ProjectButtonTapped) },
-                            )
                         }
                     }
                 },
                 modifier = Modifier.onGloballyPositioned { listTop = it.positionInWindow().y },
             ) { measurables, constraints ->
                 val list = measurables.single().measure(constraints)
-                layout(list.width, list.height) { if (!givesWay || shown > 0f) list.place(0, 0) }
+                // The first jobs stand in the middle of the page, as the question they are.
+                val raised = if (showsStarterPrompts && listTop.isFinite()) ((listTop - headerBottom) / 2).roundToInt().coerceAtLeast(0) else 0
+                layout(list.width, list.height) { if (!givesWay || shown > 0f) list.place(0, -raised) }
             }
         }
     }
@@ -2253,7 +2278,9 @@ private fun Modifier.composerCardHeight(
  */
 @Composable
 private fun SessionComposerEnv.ComposerInput(expanded: Boolean, recording: Boolean, bar: RequestBar?) {
-    val placeholder = bar?.placeholder ?: stringResource(R.string.session_message_placeholder)
+    val isForYou by store.observe { it.shownForYou != null }
+    val placeholder = bar?.placeholder
+        ?: stringResource(if (!isForYou) R.string.session_message_placeholder else R.string.session_for_you_placeholder)
     // iOS `ComposerFieldScope`: the text is read here alone, so a keystroke recomposes
     // the field and not the composer around it.
     val draft by store.observe { it.draft }

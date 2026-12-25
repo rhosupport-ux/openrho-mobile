@@ -103,6 +103,7 @@
     <string name="voice_provider_state_offline">Van mreže</string>
     <string name="voice_provider_place_phone">Ovaj telefon</string>
     <string name="voice_provider_place_tablet">Ovaj tablet</string>
+    <string name="voice_provider_brand_computer_account">Račun tvog servera</string>
     <string name="voice_provider_brand_openai_account">Tvoj OpenAI račun</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
@@ -132,6 +133,7 @@
     <string name="voice_diagnosis_missing_phone_key">Dodaj svoj %1$s API ključ na ovaj %2$s da možeš zvati.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Ovaj telefon trenutno ne može pretvoriti govor u riječi. Pokušaj ponovo za trenutak.</string>
     <string name="voice_error_microphone_denied">Dozvoli pristup mikrofonu u postavkama za razgovor sa svojom sesijom.</string>
     <string name="voice_error_audio_format_unavailable">Format zvuka koji koristi uređaj nije podržan.</string>
     <string name="voice_error_audio_engine_rejected">Pokretanje zvuka poziva nije uspjelo. Pokušaj ponovo za trenutak.</string>
@@ -194,4 +196,43 @@
     <string name="voice_replay_track_voice">Glas</string>
     <string name="voice_replay_track_delegator">Delegator</string>
     <string name="voice_replay_track_tools">Alati</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Provjeri ključ</string>
+    <string name="voice_maker_problem_add_key">Dodaj ključ na svom serveru</string>
+    <string name="voice_maker_problem_no_credit">Kredit je potrošen</string>
+    <string name="voice_maker_problem_busy">Opterećeno. Pokušaj ponovo za trenutak</string>
+    <string name="voice_maker_problem_too_long">Predugačak za njega</string>
+    <string name="voice_maker_problem_unsupported">Nije moguće s ovim modelom</string>
+    <string name="voice_maker_problem_maker_down">Ne odgovara</string>
+    <string name="voice_maker_says_key_refused">%1$s nije prihvatio ključ na tvom serveru.</string>
+    <string name="voice_maker_says_no_key">%1$s nema ključ na tvom serveru.</string>
+    <string name="voice_maker_says_no_credit">%1$s nema više kredita.</string>
+    <string name="voice_maker_says_busy">%1$s je trenutno opterećen.</string>
+    <string name="voice_maker_says_too_long">%1$s ne može pročitati toliko teksta.</string>
+    <string name="voice_maker_says_unsupported">%1$s ne može čitati s tim glasom.</string>
+    <string name="voice_maker_says_maker_down">%1$s ne odgovara.</string>
+    <string name="voice_maker_says_no_answer">%1$s nije odgovorio.</string>
+    <string name="voice_maker_needs_newer_openrho">Tvoj server treba noviji OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Tvoj %2$s čita ovo.</string>
+    <string name="voice_maker_writes_instead">%1$s Tvoj %2$s je to zapisao.</string>
+    <string name="voice_maker_error_broken">Nije uspio završiti zvuk</string>
+    <string name="voice_maker_error_needs_update">Ažuriraj OpenRho na svom serveru</string>
+    <string name="voice_maker_sample_text">Zdravo, spreman sam pročitati tvoje odgovore.</string>
+    <string name="voice_maker_price_see">Cijena: vidi %1$s</string>
+    <string name="voice_maker_price_free">Besplatno</string>
+    <string name="voice_maker_price_hour">na sat</string>
+    <string name="voice_maker_price_a_unit">%1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ulaz, %2$s izlaz %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit %2$s</item>
+        <item quantity="few">%1$s kredita %2$s</item>
+        <item quantity="other">%1$s kredita %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d glas</item>
+        <item quantity="few">%1$d glasa</item>
+        <item quantity="other">%1$d glasova</item>
+    </plurals>
 </resources>

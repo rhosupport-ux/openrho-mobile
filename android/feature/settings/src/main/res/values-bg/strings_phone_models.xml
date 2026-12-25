@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Модели на този %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Използване на модел на този %1$s</string>
+    <string name="settings_phone_models_chat">Започване на сесия</string>
+    <string name="settings_phone_models_cannot_run">Модели не могат да работят на този %1$s. Нуждаят се от по-нов вид процесор.</string>
+    <string name="settings_phone_models_reading">Проверка какво има на този %1$s</string>
+    <string name="settings_phone_models_no_internet">В момента няма интернет.</string>
+    <string name="settings_phone_models_no_internet_more">Моделите, които вече са тук, пак отговарят. Изтеглянията и търсенето чакат Wi-Fi или мобилни данни.</string>
+    <string name="settings_phone_models_note_ready">%1$s е готов.</string>
+    <string name="settings_phone_models_note_freed">Изтрит %1$s. %2$s е свободен отново.</string>
+    <string name="settings_phone_models_note_deleted">Изтрит %1$s.</string>
+    <string name="settings_phone_models_on_phone">На този %1$s</string>
+    <string name="settings_phone_models_empty">Още няма нищо на този %1$s.</string>
+    <string name="settings_phone_models_empty_offered">Още няма нищо на този %1$s. Моделите от „Работи добре тук“ пасват на него.</string>
+    <string name="settings_phone_models_space_none">Още не е заето място.</string>
+    <string name="settings_phone_models_space_used">%1$s заето.</string>
+    <string name="settings_phone_models_space">%1$s заето, %2$s свободни.</string>
+    <string name="settings_phone_models_runs_well_here">Работи добре тук</string>
+    <string name="settings_phone_models_runs_slowly">Работи, но бавно</string>
+    <string name="settings_phone_models_runs_slowly_more">Тези отговарят тук, но ще чакате по-дълго за всеки.</string>
+    <string name="settings_phone_models_too_big">Твърде голям за този %1$s</string>
+    <string name="settings_phone_models_too_big_more">Тези имат нужда от повече памет, отколкото има. Тук са, за да знаете какво има.</string>
+    <string name="settings_phone_models_fits">Пасва на този %1$s</string>
+    <string name="settings_phone_models_runs_well">Работи добре</string>
+
+    <string name="settings_phone_models_in_use">В употреба</string>
+    <string name="settings_phone_models_ready">Готово</string>
+    <string name="settings_phone_models_paused">На пауза</string>
+    <string name="settings_phone_models_checking">Проверка</string>
+    <string name="settings_phone_models_checking_file">Проверка на файла</string>
+    <string name="settings_phone_models_waits_for">Чака %1$s</string>
+    <string name="settings_phone_models_paused_at">На пауза на %1$s</string>
+    <string name="settings_phone_models_downloading">Изтегляне на %1$s</string>
+    <string name="settings_phone_models_download">Изтегляне</string>
+    <string name="settings_phone_models_pause">Пауза</string>
+    <string name="settings_phone_models_resume">Продължи</string>
+    <string name="settings_phone_models_use">Използване</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s от %2$s</string>
+
+    <string name="settings_phone_models_no_space">Това изисква %1$s, а на този %3$s има %2$s свободни. Освободете малко място и опитайте отново.</string>
+    <string name="settings_phone_models_needs_wifi">Изтеглянията чакат Wi-Fi. Включете Wi-Fi или потвърдете с мобилни данни.</string>
+    <string name="settings_phone_models_offline">В момента няма интернет. Проверете Wi-Fi или мобилните данни и опитайте отново.</string>
+    <string name="settings_phone_models_gated">Hugging Face иска акаунт, приел условията на разработчика, преди да даде този файл. Отворете страницата на модела и ги приемете, после опитайте отново.</string>
+    <string name="settings_phone_models_gone">Разработчикът премахна този файл. Нищо не е запазено. Премахнете го от списъка.</string>
+    <string name="settings_phone_models_wrong_file">Файлът не съвпадна с отпечатъка си, така че беше изхвърлен. Нищо не е запазено. Опитайте отново.</string>
+    <string name="settings_phone_models_use_mobile">Използване на мобилни данни</string>
+    <string name="settings_phone_models_open_page">Отваряне на страницата</string>
+    <string name="settings_phone_models_remove">Премахване</string>
+
+    <string name="settings_phone_models_mobile_title">Да се използват ли мобилни данни?</string>
+    <string name="settings_phone_models_mobile_message">%1$s е с размер %2$s. Вземането му сега използва мобилните ви данни.</string>
+    <string name="settings_phone_models_wait_wifi">Чакане на Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Да се изтрие този модел?</string>
+    <string name="settings_phone_models_delete_message">%1$s ще се върне. Може да го вземете отново по-късно.</string>
+    <string name="settings_phone_models_delete_message_empty">Този модел напуска списъка. Може да го вземете отново по-късно.</string>
+    <string name="settings_phone_models_keep">Запазване</string>
+
+    <string name="settings_phone_models_search">Търсене в Hugging Face</string>
+    <string name="settings_phone_models_search_more">Всеки файл казва как би работил тук, преди да го вземете.</string>
+    <string name="settings_phone_models_search_field">Име на модел или разработчик</string>
+    <string name="settings_phone_models_search_hint">Въведете поне две букви.</string>
+    <string name="settings_phone_models_searching">Търсене</string>
+    <string name="settings_phone_models_search_none">Няма модели, отговарящи на „%1$s“.</string>
+    <string name="settings_phone_models_search_none_more">Опитайте с името на разработчика или с по-малко думи.</string>
+    <string name="settings_phone_models_search_offline">Търсенето има нужда от интернет. Проверете Wi-Fi или мобилните данни и опитайте отново.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face не прие ключа, записан на това %1$s. Поставете нов долу.</string>
+    <string name="settings_phone_models_search_failed">Не може да се потърси в Hugging Face. Опитайте отново.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face иска акаунт, приел условията на разработчика. Отворете страницата на модела.</string>
+    <string name="settings_phone_models_needs_account">Изисква акаунт</string>
+
+    <string name="settings_phone_models_files">Файлове</string>
+    <string name="settings_phone_models_files_more">Всеки файл показва как би работил на това %1$s. Изтеглете този, който искате.</string>
+    <string name="settings_phone_models_files_checking">Проверка на файловете</string>
+    <string name="settings_phone_models_files_none">Този модел няма файл, който това %1$s може да прочете.</string>
+    <string name="settings_phone_models_files_failed">Не може да се покажат файловете на този модел. Опитайте отново.</string>
+    <string name="settings_phone_models_add_failed">Не може да се добави този модел. Опитайте отново.</string>
+    <string name="settings_phone_models_no_check_value">Сайтът не зададе контролна стойност за този файл, затова той не може да се провери.</string>
+    <string name="settings_phone_models_no_version">Сайтът не посочи фиксирана версия. Опитайте отново.</string>
+
+    <string name="settings_phone_models_own_key">Използване на собствен ключ</string>
+    <string name="settings_phone_models_key_title">Вашият ключ за Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Този модел изисква ключ</string>
+    <string name="settings_phone_models_key_field">Вашият ключ за Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Ключ е записан. Поставете друг, за да го смените.</string>
+    <string name="settings_phone_models_key_more">Пази се само на това %1$s и се използва само за модели, които го искат.</string>
+    <string name="settings_phone_models_key_check">Проверка на ключа</string>
+    <string name="settings_phone_models_key_gated">Hugging Face иска акаунт, приел условията на разработчика, преди да даде този файл.</string>
+    <string name="settings_phone_models_key_works">Hugging Face приема този ключ.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face не прие този ключ. Проверете го на страницата и го поставете отново.</string>
+    <string name="settings_phone_models_key_none">Още няма записан ключ. Първо поставете своя.</string>
+    <string name="settings_phone_models_key_offline">Няма интернет, така че ключът не може да се провери сега. Опитайте отново, когато има такъв.</string>
+    <string name="settings_phone_models_key_failed">Не може да се провери ключът. Опитайте отново.</string>
+    <string name="settings_phone_models_key_status">Hugging Face отговори с %1$d. Опитайте отново по-късно.</string>
+
+    <string name="settings_phone_models_line_code">Пише и проверява код.</string>
+    <string name="settings_phone_models_line_questions_code">Отговаря на въпроси и помага с код.</string>
+    <string name="settings_phone_models_line_short_writing">Отговаря на кратки въпроси и изчиства писането ви.</string>
+    <string name="settings_phone_models_line_questions_notes">Отговаря на въпроси и обобщава дълги бележки.</string>
+    <string name="settings_phone_models_line_questions_writing">Отговаря на въпроси и изчиства писането ви.</string>
+    <string name="settings_phone_models_line_short">Отговаря на кратки въпроси.</string>
+    <string name="settings_phone_models_voices">Гласове</string>
+    <string name="settings_phone_models_line_voice">Чете отговорите на глас на английски. Глас: Alba MacKenna, от Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Отговаря бързо на кратки въпроси.</string>
+    <string name="settings_phone_models_line_found">Отговаря на въпроси.</string>
+</resources>

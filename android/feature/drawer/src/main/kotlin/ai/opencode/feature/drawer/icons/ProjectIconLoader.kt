@@ -237,12 +237,6 @@ class ProjectIconLoader(
         priorETag: String?,
     ): ProjectIconResult {
         val source = rawSource.trim()
-        if (source == ProjectMark.OPEN_CODE_FAVICON_URL) {
-            val icon = decodeBytes(ProjectMark.openCodeFaviconSVG)
-            val entry = Entry(icon = icon, expires = cache.now() + immutableLifetime)
-            cache.store(entry, Record.of(icon, expires = entry.expires), key, memoryLimit = MEMORY_LIMIT)
-            return entry.result
-        }
         if (source.lowercase().startsWith("data:image/")) {
             val icon = decodeDataURI(source)
             val lifetime = if (icon == null) missingLifetime else immutableLifetime

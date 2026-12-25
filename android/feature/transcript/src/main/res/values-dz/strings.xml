@@ -52,11 +52,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">ལན་འདི་སྙན་ཞུ་འབད།</string>
     <string name="transcript_reply_listen_description">ལན་ལ་ཉན།</string>
-    <string name="transcript_reply_listen_loading">ལན་གྱི་སྒྲ་འདྲེན་བཞིན་པ།</string>
     <string name="transcript_reply_listen_pause">མཚམས་འཇོག</string>
     <string name="transcript_reply_listen_resume">སླར་འགོ་འཛུགས</string>
-    <string name="transcript_reply_listen_failed">ལན་འདི་བཏོན་མ་ཚུགས།</string>
-    <string name="transcript_reply_listen_unavailable">སར་བར་འདི་ནང་ Listen མི་འཐོབ།</string>
+    <string name="transcript_reply_listen_stop">ཉན་ནི་བཀག།</string>
+    <string name="transcript_reply_listen_retry">ལོག་ཉན།</string>
+    <string name="transcript_listen_back">སྐར་ཆ་༡༥་རྒྱབ་ཁར།</string>
+    <string name="transcript_listen_forward">སྐར་ཆ་༡༥་གདོང་ཁར།</string>
+    <string name="transcript_listen_speed">མགྱོགས་ཚད།</string>
+    <string name="transcript_listen_ready">སྐད་གྲ་སྒྲིག་འབད་དོ…</string>
+    <string name="transcript_listen_volume">སྐད་ཤུགས་ཆ་མཉམ་མར་བཏང་སྟེ་འདུག</string>
+    <string name="transcript_listen_busy">ཁ་པར་གྱིས་སྒྲ་ལག་ལེན་འཐབ་དོ། ལོག་འབད་ནིའི་དོན་ལུ་ ! ཨེབ།</string>
+    <string name="transcript_listen_no_sound">སྒྲ་མིན་འདུག སྐད་གཞན་གྱི་དོན་ལུ་ ! ཨེབ།</string>
+    <string name="transcript_listen_no_voice">འཕྲིན་འདི་ནང་ ལྷག་ནིའི་སྐད་མིན་འདུག Android གི་ ཚིག་ཡིག་ལས་སྐད་ཀྱི་སྒྲིག་སྟངས་ནང་ ཁ་སྐོང་རྐྱབ།</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">འདྲ་བཤུས་འཛོལ་བ།</string>
@@ -141,11 +148,14 @@
     <string name="transcript_tool_group_updates">དུས་མཐུན་ཚུ།</string>
     <string name="transcript_thought">བསམ་བློ།</string>
     <string name="transcript_thinking">བསམ་ཤེས།</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s བསམ་བློ་བཏང་ཡི།</string>
+    <string name="transcript_seconds">སྐར་ཆ་ %1$d</string>
+    <string name="transcript_minutes_seconds">སྐར་མ་ %1$d སྐར་ཆ་ %2$d</string>
+    <string name="transcript_thought_not_shared">དཔེ་འདི་གིས་ རང་གི་བསམ་བློ་ བརྗེ་སོར་མ་འབད།</string>
+    <string name="transcript_thought_summary">འདི་བཅུད་བསྡུས་ཨིན། དཔེ་བཟོ་མི་གིས་ བསམ་བློ་ཆ་ཚང་མི་གཏངམ་ཨིན།</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">བསམ་བློ་ %1$d</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">ལག་ཆ་ %1$d ལག་ལེན་འཐབ་ཡོདཔ།</item>
     </plurals>
 
     <!-- Question rows -->

@@ -3,6 +3,7 @@ package ai.opencode.feature.composer.modelpicker
 import ai.opencode.core.motion.SpringSolver
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.model.OpenCodeModel
+import android.app.Application
 import androidx.compose.ui.geometry.Rect
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -10,6 +11,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.max
@@ -341,4 +345,30 @@ class OnePickerTests {
 
     private fun rect(x: Int, y: Int, width: Int, height: Int): Rect =
         Rect(x.toFloat(), y.toFloat(), (x + width).toFloat(), (y + height).toFloat())
+}
+
+/** A row's words use `CompactDecimalFormat`, which needs Android's ICU (Robolectric). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class)
+class OnePickerRowTests {
+    private val lumen = OpenCodeModel("lumen-r1", "halcyon", "Lumen R1", variants = listOf("low", "high"))
+
+    private fun row(model: OpenCodeModel, provider: String?) = OnePickerRowItem(
+        sectionID = "s", idPrefix = "model-row", model = model, shortName = model.shortName, providerTitle = "Halcyon",
+        providerSubtitle = provider, isCurrent = false, isFavorite = false, inFavoritesSection = false, isAdjustable = true,
+        shownLevel = "low", levelLabel = "Low", hasParsedSearchLevel = false, rowHeight = 50.0, levelAlpha = 1.0,
+    )
+
+    @Test
+    fun aRowSaysHowMuchTheModelReadsAndWhetherItSeesPictures() {
+        val seeing = lumen.copy(contextLimit = 131_072, inputs = setOf("text", "image"))
+        assertEquals("Halcyon · 131K", row(seeing, "Halcyon").subtitle)
+        assertEquals("131K", row(seeing, null).subtitle)
+        assertTrue(row(seeing, null).seesPictures)
+        assertEquals("Halcyon, 131K context, Sees pictures, Low", row(seeing, null).accessibilityValue)
+        // Nothing is claimed for a model the server says nothing about.
+        assertEquals("", row(lumen, null).subtitle)
+        assertFalse(row(lumen, null).seesPictures)
+        assertEquals("", row(lumen.copy(contextLimit = 0), null).subtitle)
+    }
 }

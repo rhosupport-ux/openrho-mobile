@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Penampilan</string>
     <string name="settings_appearance_mode_header">Mod</string>
+    <string name="settings_appearance_mode_menu">Cerah atau Gelap</string>
     <string name="settings_appearance_theme">Tema</string>
 
     <!-- Appearance › Themes -->
@@ -52,9 +53,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notifikasi</string>
     <string name="settings_email_support">E-mel sokongan</string>
-    <string name="settings_notifications_notify_about">Beritahu tentang</string>
-    <string name="settings_notifications_level_all">Semuanya</string>
-    <string name="settings_notifications_level_attention">Hanya apabila perlukan saya</string>
+    <string name="settings_privacy_policy">Dasar Privasi</string>
+    <string name="settings_licenses_title">Lesen sumber terbuka</string>
+    <string name="settings_notifications_kind_needs_you">Ia perlukan anda</string>
+    <string name="settings_notifications_kind_finished">Selesai</string>
+    <string name="settings_notifications_kind_failed">Ada masalah</string>
+    <string name="settings_notifications_kind_other_agents">Claude atau Codex anda bertanya</string>
+    <string name="settings_notifications_hide_words">Sembunyi perkataan pada skrin kunci</string>
+    <string name="settings_notifications_hide_words_summary">Dengan perkataan disembunyi, pemberitahuan hanya menyatakan bahawa ejen anda selesai atau perlukan anda.</string>
     <string name="settings_notifications_off_footer">Terima notifikasi apabila sesi selesai, bertanya soalan atau memerlukan kebenaran.</string>
     <string name="settings_notifications_blocked_footer">Notifikasi dimatikan untuk OpenRho dalam tetapan Android.</string>
     <string name="settings_notifications_unsupported_footer">Pelayan ini tidak menyokong notifikasi. Kemas kini OpenRho pada pelayan anda.</string>
@@ -73,9 +79,12 @@
     <string name="settings_sessions_verbosity_medium">Sederhana</string>
     <string name="settings_sessions_verbosity_high">Tinggi</string>
     <string name="settings_sessions_verbosity_low_summary">Panggilan alat digabungkan menjadi satu baris.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Setiap panggilan alat mempunyai baris sendiri.</string>
-    <string name="settings_sessions_verbosity_high_summary">Arahan shell, suntingan dan pemikiran juga memaparkan butirannya.</string>
-    <string name="settings_sessions_show_thinking">Tunjukkan proses berfikir</string>
+    <string name="settings_sessions_verbosity_medium_summary">Semasa ejen bekerja, setiap panggilan alat mempunyai baris sendiri.</string>
+    <string name="settings_sessions_verbosity_high_summary">Arahan shell dan suntingan juga memaparkan butirannya.</string>
+    <string name="settings_sessions_thinking">Pemikiran</string>
+    <string name="settings_sessions_thinking_open">Sentiasa terbuka</string>
+    <string name="settings_sessions_thinking_folded">Dilipat</string>
+    <string name="settings_sessions_thinking_hidden">Tersembunyi</string>
     <string name="settings_sessions_new_sessions_header">Sesi baharu</string>
     <string name="settings_sessions_server_default">Lalai pelayan</string>
     <string name="settings_sessions_default_agent">Ejen lalai</string>
@@ -88,6 +97,39 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">Tunjuk semua %1$d pelayan</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Biarkan telefon ini tambah kunci</string>
+    <string name="settings_keydoor_let_in">Benarkan telefon ini masuk</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s belum mengenali telefon ini. Benarkannya sekali, kemudian anda nampak penyedianya di sini dan boleh menambah kunci dari mana-mana sahaja.</string>
+    <string name="settings_keydoor_start">Imbas kod</string>
+    <string name="settings_keydoor_hint">Di komputer anda, buka Pelayan dalam OpenRho dan pilih Biarkan telefon tambah kunci.</string>
+    <string name="settings_keydoor_no_camera">Tiada kamera?</string>
+    <string name="settings_keydoor_use_digits">Gunakan nombor sebaliknya</string>
+    <string name="settings_keydoor_without_camera">Di komputer anda, buka Pelayan dalam OpenRho dan pilih Biarkan telefon tambah kunci. Ia juga boleh guna nombor.</string>
+    <string name="settings_keydoor_camera_off">Benarkan akses kamera dalam Tetapan untuk mengimbas kod pada komputer anda, atau gunakan nombor sebaliknya.</string>
+    <string name="settings_keydoor_digits">Di komputer anda, pilih “Tiada kamera?” di bawah kod dan masukkan nombor ini:</string>
+    <string name="settings_keydoor_answer">Kemudian masukkan empat digit yang komputer anda tunjukkan:</string>
+    <string name="settings_keydoor_answer_label">Empat digit</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">Bukan digit yang betul. %1$d cubaan lagi.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Imbas kod sebaliknya</string>
+    <string name="settings_keydoor_connecting">Menyambung ke %1$s…</string>
+    <string name="settings_keydoor_connected">Disambung ke %1$s</string>
+    <string name="settings_keydoor_other_code">Itu kod yang lain. Imbas kod di bawah Biarkan telefon tambah kunci pada komputer anda.</string>
+    <string name="settings_keydoor_unsupported">OpenRho pada %1$s terlalu lama untuk ini. Kemas kini di sana, kemudian cuba lagi.</string>
+    <string name="settings_keydoor_closed">Kod itu sudah tamat. Pilih Biarkan telefon tambah kunci pada komputer anda sekali lagi.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s bukan komputer yang menunjukkan kod itu, jadi tiada apa-apa disambungkan. Tukar ke komputer itu dahulu, kemudian cuba lagi.</string>
+    <string name="settings_keydoor_wrong_digits">Tiga cubaan salah. Mula semula dengan digit baharu.</string>
+    <string name="settings_keydoor_unreachable">Tidak dapat menghubungi %1$s. Pastikan ia hidup dan OpenRho dibuka.</string>
+    <string name="settings_keydoor_other">Itu tidak berjaya. Cuba lagi.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s belum mengenali telefon ini. Benarkannya menambah kunci dahulu.</string>
+    <string name="settings_keydoor_key_gone">Kunci itu sudah tiada pada %1$s.</string>
+    <string name="settings_keydoor_key_format">Itu nampaknya bukan kunci API.</string>
+    <string name="settings_keydoor_key_refused">%1$s tidak dapat menyimpan kunci itu.</string>
+    <string name="settings_keydoor_key_footer">Hanya %1$s boleh membuka kunci itu. Ia disimpan di sana, dan tiada telefon boleh membacanya semula.</string>
+    <string name="settings_keydoor_away_footer">Kunci disimpan pada %1$s. Dari sini anda boleh menambah kunci OpenAI dan Google. Semua yang lain dibuat pada komputer anda.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Sambungan</string>
@@ -146,7 +188,6 @@
     <string name="settings_connections_command_note">%1$s menjalankan arahan ini untuk log masuk.</string>
     <string name="settings_connections_run_command">Jalankan arahan</string>
     <string name="settings_connections_command_waiting">Menunggu arahan selesai</string>
-    <string name="settings_connections_claude_description">Gunakan pelan Claude anda atau log masuk Claude Code yang lain. Pasang Claude Code pada %1$s dan log masuk di sana dahulu.</string>
     <string name="settings_connections_connected_title">%1$s disambungkan</string>
     <string name="settings_connections_loading_models">Memuatkan model…</string>
     <string name="settings_connections_choose_model">Pilih model</string>
@@ -165,6 +206,48 @@
     <string name="settings_connections_sign_out_title">Log keluar daripada %1$s di semua tempat?</string>
     <string name="settings_connections_remove_description">%1$s akan berhenti menggunakan akaun ini pada %2$s.</string>
     <string name="settings_connections_needs_sign_in">Perlu log masuk</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Kemahiran</string>
+    <string name="settings_skills_empty">Belum ada kemahiran pada %1$s. Tambahkannya di sana dalam OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Tidak boleh memuatkan kemahiran</string>
+    <string name="settings_skills_loading">Memuatkan kemahiran</string>
+    <string name="settings_skills_on">Dihidupkan</string>
+    <string name="settings_skills_gone">Kemahiran ini sudah tiada</string>
+    <string name="settings_skills_turn_failed_on">Tidak boleh menghidupkan %1$s</string>
+    <string name="settings_skills_turn_failed_off">Tidak boleh mematikan %1$s</string>
+    <string name="settings_connectors_title">Penyambung</string>
+    <string name="settings_connectors_empty">Belum ada penyambung pada %1$s. Tambahkannya di sana dalam OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Tidak boleh memuatkan penyambung</string>
+    <string name="settings_connectors_loading">Memuatkan penyambung</string>
+    <string name="settings_connectors_state_ready">Sedia</string>
+    <string name="settings_connectors_state_connecting">Menyambung</string>
+    <string name="settings_connectors_state_needs_sign_in">Perlu log masuk</string>
+    <string name="settings_connectors_state_off">Dimatikan</string>
+    <string name="settings_connectors_state_failed">Tidak boleh sambung</string>
+    <string name="settings_connectors_sign_in">Log masuk</string>
+    <string name="settings_connectors_sign_in_on_computer">Log masuk pada %1$s</string>
+    <string name="settings_connectors_change_at_computer">Tukar ini pada %1$s</string>
+    <string name="settings_connectors_try_again">Cuba lagi</string>
+    <string name="settings_connectors_sign_in_failed">Tidak boleh log masuk ke %1$s</string>
+    <string name="settings_connectors_may">Apa yang ejen boleh buat dengan %1$s</string>
+    <string name="settings_connectors_may_allow">Dibenarkan</string>
+    <string name="settings_connectors_may_ask">Tanya</string>
+    <string name="settings_connectors_may_never">Tidak pernah</string>
+    <string name="settings_connectors_may_reads">Baca</string>
+    <string name="settings_connectors_allow_title">Benarkan %1$s?</string>
+    <string name="settings_connectors_allow_away">Ia akan menggunakan %1$s tanpa bertanya kepada anda, pada pelayan anda juga.</string>
+    <string name="settings_connectors_no_lock">Telefon ini tiada kunci skrin. Tetapkan kunci dalam tetapan Android, kemudian pilih Dibenarkan semula.</string>
+    <string name="settings_connectors_may_note">Tanya: ejen bertanya setiap kali sebelum menggunakannya. Dibenarkan: ejen hanya bertanya sebelum menghantar atau memadam. Tidak pernah: tiada ejen menggunakannya. Baca, sehinggalah anda pilih: ejen membaca dengannya dan bertanya sebelum mengubah sesuatu.</string>
+    <string name="settings_connectors_change_failed">Tidak dapat menukar %1$s</string>
+    <string name="settings_connectors_unknown_reason">Pelayan tidak menyatakan apa penyambung ini.</string>
+    <string name="settings_connectors_reason_title">Tidak dapat menyambung %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Tidak dapat capai %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Pastikan ia hidup dan OpenRho dibuka.</string>
+    <string name="settings_capabilities_unreachable">Tidak dapat capai %1$s. Pastikan ia hidup dan OpenRho dibuka.</string>
+    <string name="settings_capabilities_update_title">Kemas kini OpenRho pada %1$s</string>
+    <string name="settings_capabilities_update_description">Versinya belum ada senarai ini.</string>
+    <string name="settings_capabilities_too_old">OpenRho di sana terlalu lama untuk ini. Kemas kininya, kemudian cuba lagi.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Dihidupkan</string>
     <string name="settings_value_off">Dimatikan</string>
@@ -223,6 +306,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Suara</string>
     <string name="settings_voice_call_setup_header">Persediaan panggilan</string>
+    <string name="settings_voice_read_aloud_header">Baca Kuat</string>
+    <string name="settings_voice_read_aloud_automatic">Automatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Suara yang digunakan Android untuk bahasa anda</string>
+    <string name="settings_voice_read_aloud_numbered">Suara %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Muat turun lebih banyak suara dalam tetapan teks kepada pertuturan Android.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Tetapan, Model pada %1$s ini, ada satu lagi: %2$s, untuk bahasa Inggeris.</string>
+    <string name="settings_voice_read_aloud_downloaded">Dimuat turun · membaca bahasa Inggeris</string>
+    <string name="settings_voice_read_aloud_sample">Hai, saya Rho. Beginilah saya membaca jawapan anda.</string>
+    <string name="settings_voice_read_aloud_failed">Suara ini tidak dapat dimainkan.</string>
+    <string name="settings_voice_key_signed_in">Sudah log masuk</string>
     <string name="settings_voice_calls_header">Panggilan</string>
     <string name="settings_voice_raise_to_talk_hint">Togol untuk memulakan panggilan melalui pembesar suara telinga apabila anda mengangkat telefon ke telinga semasa dalam sesi</string>
     <string name="settings_voice_enable">Dayakan suara</string>
@@ -284,6 +377,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Untuk melihat atau mengalih keluar telefon yang boleh capai pelayan, buka Pelayan dalam OpenRho di sana.</string>
     <string name="settings_servers_header">Pelayan</string>
     <string name="settings_servers_edit_server">Sunting %1$s…</string>
     <string name="settings_servers_rename_message">Hanya %1$s ini menggunakan nama ini. Biarkan kosong untuk menggunakan nama pelayan itu sendiri.</string>
@@ -311,4 +405,40 @@
     <string name="settings_pairing_point_camera">Halakan kamera anda ke kod QR</string>
     <string name="settings_pairing_paste_link">Tampal pautan pemasangan</string>
     <string name="settings_pairing_computer_hint">Pada pelayan anda, buka Tetapan → Memasangkan dalam OpenRho desktop, atau jalankan rho pair dalam terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Sedang bekerja</string>
+    <string name="settings_at_work_now_checking">Sedang menyemak…</string>
+    <string name="settings_at_work_now_at_work">Sedang bekerja</string>
+    <string name="settings_at_work_now_quiet">Senyap</string>
+    <string name="settings_at_work_now_off">Dimatikan atau tidak dapat dicapai</string>
+    <string name="settings_at_work_now_sign_in_failed">Log masuk gagal</string>
+    <string name="settings_at_work_now_processor">Pemproses</string>
+    <string name="settings_at_work_now_memory">Memori</string>
+    <string name="settings_at_work_now_disk">Cakera</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% sibuk</string>
+    <string name="settings_at_work_now_free">%1$s bebas</string>
+    <string name="settings_at_work_now_free_of">%1$s daripada %2$s bebas</string>
+    <string name="settings_at_work_now_not_known">Tidak diketahui</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Rendah</string>
+    <string name="settings_at_work_now_update">Kemas kini OpenRho pada pelayan ini untuk melihatnya</string>
+    <string name="settings_at_work_now_add_computer">Tambah pelayan untuk melihat ejennya.</string>
+    <string name="settings_at_work_now_last_seen">Terakhir dilihat %1$s</string>
+    <string name="settings_at_work_now_just_now">sebentar tadi</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d minit lalu</string>
+    <string name="settings_at_work_now_hours_ago">%1$d jam lalu</string>
+    <string name="settings_at_work_now_days_ago">%1$d hari lalu</string>
+    <string name="settings_at_work_now_helper_one">dan 1 penolong</string>
+    <string name="settings_at_work_now_helpers_many">dan %1$d penolong</string>
+    <string name="settings_at_work_now_untitled">Sesi tanpa tajuk</string>
+    <string name="settings_at_work_now_opens">Buka sesi ini</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Rendah</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, dan 1 penolong</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, dan %3$d penolong</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, dan 1 penolong</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, dan %2$d penolong</string>
 </resources>

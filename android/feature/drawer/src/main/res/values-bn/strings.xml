@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">পঠিত হিসেবে\nচিহ্নিত করুন</string>
     <string name="drawer_catch_up_swipe_keep_unread">অপঠিত\nরাখুন</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">আপনার জন্য</string>
+    <string name="drawer_for_you_leave_description">আপনার জন্য ছেড়ে যান</string>
+    <string name="drawer_for_you_later">পরে</string>
+    <string name="drawer_for_you_done">হয়ে গেছে</string>
+    <string name="drawer_for_you_sent">পাঠানো হয়েছে</string>
+    <string name="drawer_for_you_open_action">আপনার এজেন্টগুলো কী দেখায় ও কী জিজ্ঞেস করে দেখুন</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">সেশন তালিকা বন্ধ করুন</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">“%1$s” মুছবেন?</string>
     <string name="drawer_delete_session_message">এতে সেশনটি সব ক্লায়েন্টের জন্য সার্ভার থেকে মুছে যাবে।</string>
     <string name="drawer_new_session">নতুন সেশন</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">সেশন</string>
+    <string name="drawer_side_code">কোড</string>
+    <string name="drawer_side_label">সেশন না কোড</string>
     <string name="drawer_start_voice_call_description">ভয়েস কল শুরু করুন</string>
 
     <!-- Archived page -->
@@ -81,8 +93,6 @@
     <string name="drawer_delete_sessions_message">এতে সেশনগুলো সব ক্লায়েন্টের জন্য সার্ভার থেকে মুছে যাবে।</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">আপনার ইনপুট প্রয়োজন</string>
-    <string name="drawer_inbox_working">কাজ চলছে</string>
     <string name="drawer_inbox_unread">অপঠিত</string>
 
     <!-- Drawer button -->
@@ -130,8 +140,8 @@
     <string name="drawer_row_pinned_state">পিন করা</string>
     <string name="drawer_row_muted_state">মিউট করা</string>
     <string name="drawer_row_hidden_state">লুকানো</string>
-    <string name="drawer_row_needs_input_state">আপনার ইনপুট প্রয়োজন</string>
-    <string name="drawer_row_working_state">কাজ চলছে</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s দ্বারা শুরু হয়েছে</string>
     <string name="drawer_row_unread_state">অপঠিত</string>
     <string name="drawer_row_unsent_failed_state">পাঠানো যায়নি</string>
     <string name="drawer_row_unsent_sending_state">পাঠানো হচ্ছে</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">পাঠ্য আসার সময় স্ক্রলের অবস্থান ধরে রাখুন।</string>
     <string name="drawer_appearance_preview_change_tools">**টুলের অগ্রগতি** এক নজরে বোঝা সহজ করুন।</string>
     <string name="drawer_notifications_change_error">বিজ্ঞপ্তি পরিবর্তন করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="drawer_notifications_needs_newer_openrho">আপনার সার্ভারে আরও নতুন OpenRho প্রয়োজন।</string>
 </resources>

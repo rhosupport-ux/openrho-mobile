@@ -7,6 +7,7 @@ package ai.opencode.app
  */
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.server.R as ServerR
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.coroutineScope
 import androidx.compose.ui.draw.blur
@@ -58,6 +59,7 @@ import ai.opencode.feature.transcript.TranscriptMediaProviders
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.clienttools.ClientTool
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -156,6 +158,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.pointer.pointerInput
 import ai.opencode.feature.settings.onboarding.ResonanceView
 import ai.opencode.feature.settings.onboarding.ResonanceFeature
+import ai.opencode.feature.settings.onboarding.ResonanceOpening
+import ai.opencode.feature.settings.start.StartFeature
 import ai.opencode.feature.settings.onboarding.ResonanceManualEntry
 
 /** The phone's client tools: links and audio always, the screen while its experiment is on. */
@@ -181,6 +185,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val isEditingServer by store.observe { it.isEditingServer }
     val isScanning by store.observe { it.isScanningPairingCode }
     val showsResonance by store.observe { it.showsResonance }
+    val showsAccount by store.observe { it.account.isPresented }
     val reduceMotion = rememberReduceMotion()
     val shareScreenWithAgents by remember { shared(ExperimentalFeature.shareScreenWithAgents.key).flow }.collectAsState()
     val clientTools = clientTools(shareScreenWithAgents)
@@ -199,7 +204,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 // Composed as soon as it loads, under the onboarding's Pairing and Connected beats,
                 // so the onboarding fades off a Home that is already drawn.
                 val covered = if (showsResonance) Modifier.clearAndSetSemantics {} else Modifier
-                Box(covered) {
+                StartTabs(store, hasComputer = true, covered) {
                     // The app's one media root: the fullscreen viewer covers the whole Home.
                     MediaView { HomeView(home) }
                 }
@@ -214,12 +219,14 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 exit = fadeOut(MotionRole.Surface.animation(MotionPhase.Exit, reduceMotion = reduceMotion)),
             ) {
                 ResonanceOverlay(store, isLeaving = !showsResonance)
+                StartOverlay(store)
             }
             // Over Home too: the drawer adds and edits servers without leaving it. The onboarding
             // opens the full form too, when an address it was given fails.
             if (isEditingServer) ServerFormSheet(store)
             // The onboarding draws its own scanner, pairing prompt and pairing errors.
             if (isScanning && !showsResonance) PairingScannerPresenter(store)
+            if (showsAccount) AccountSheet(store) { store.send(AppFeature.Action.Account(AccountAction.Closed)) }
             AppAlerts(store, showsResonance)
         }
         }
@@ -253,6 +260,7 @@ private fun AppAlerts(store: StoreOf<AppFeature.State, AppFeature.Action>, shows
 @Composable
 private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>, isLeaving: Boolean) {
     val current by store.observe { it.resonanceScreen }
+    val isCovered by store.observe { it.showsStart || it.looksAround }
     var shown by remember { mutableStateOf(current) }
     SideEffect { if (!isLeaving) shown = current }
     // Fading out, it keeps the page it left on.
@@ -261,10 +269,6 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
         ResonanceManualEntry(it.serverURL, it.serverName, it.username, it.password, it.headers, it.headerProblem)
     }
     val edited = { store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited)) }
-    var showsAccount by rememberSaveable { mutableStateOf(false) }
-    val accountAction = onboardingAccountAction(store) { showsAccount = true }
-    // The sheet and its button come and go together: once the cloud offers nothing (a failed refresh), never a blank sheet.
-    LaunchedEffect(accountAction == null) { if (accountAction == null) showsAccount = false }
     // Its own touches only: the Home loading under it stays out of reach.
     Box(Modifier.fillMaxSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
         ResonanceView(
@@ -290,10 +294,13 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
             onCopyErrorReport = { store.send(AppFeature.Action.CopyErrorReportTapped) },
             onPasteLink = { store.send(AppFeature.Action.PastePairingCodeTapped) },
             modifier = Modifier.fillMaxSize(),
-            extraAction = accountAction,
+            isCovered = isCovered,
+            opening = ResonanceOpening(
+                onShow = { store.send(AppFeature.Action.Start(StartFeature.Action.Go(StartFeature.Page.Show))) },
+                onSkip = { store.send(AppFeature.Action.Start(StartFeature.Action.Go(StartFeature.Page.Choose))) },
+            ),
         )
     }
-    if (showsAccount && !isLeaving) AccountSheet(store) { showsAccount = false }
 }
 
 @Composable
@@ -474,7 +481,7 @@ private fun SavedServerList(store: StoreOf<AppFeature.State, AppFeature.Action>,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             OpenCodeIcon(
-                                if (server.isSecure) SFSymbol.LockFill else SFSymbol.ServerRack,
+                                if (server.isThisPhone) SFSymbol.Iphone else if (server.isSecure) SFSymbol.LockFill else SFSymbol.ServerRack,
                                 contentDescription = null,
                                 tint = OpenCodeTheme.colors.secondaryText,
                                 size = 20.dp,
@@ -506,7 +513,7 @@ private fun SavedServerList(store: StoreOf<AppFeature.State, AppFeature.Action>,
                                     strokeWidth = 2.dp,
                                 )
                             }
-                        } else {
+                        } else if (!server.isThisPhone) {
                             OpenCodeIconButton(
                                 symbol = SFSymbol.Pencil,
                                 contentDescription = stringResource(R.string.app_servers_edit_description, server.displayName),
@@ -546,6 +553,7 @@ private fun SavedServerList(store: StoreOf<AppFeature.State, AppFeature.Action>,
 
 /** The address when the name doesn't say it, a username other than the default, and whether it's the last used. */
 private fun serverRowDetail(server: OpenCodeServer, lastUsedID: String?): String? {
+    if (server.isThisPhone) return localized(ServerR.string.server_answers_without_internet)
     val parts = mutableListOf<String>()
     if (server.displayName != server.host) parts += server.host
     if (server.username != "opencode") parts += server.username

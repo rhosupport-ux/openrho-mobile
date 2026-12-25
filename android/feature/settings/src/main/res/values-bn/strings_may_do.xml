@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">এটি কী কী করতে পারে</string>
+    <string name="settings_may_do_every_chat">প্রতিটি সেশন</string>
+    <string name="settings_may_do_every_chat_footer">একটি সেশনের জন্য এটি বদলান সেই সেশনের মেনুতে। প্রতিটি সেশনের জন্য বদলান আপনার সার্ভারে।</string>
+    <string name="settings_may_do_mode_ask">আগে আমাকে জিজ্ঞেস করুন</string>
+    <string name="settings_may_do_mode_big">বড় কাজে জিজ্ঞেস করুন</string>
+    <string name="settings_may_do_mode_go">জিজ্ঞেস ছাড়াই চালান</string>
+    <string name="settings_may_do_allowed_header">সবসময় অনুমতি</string>
+    <string name="settings_may_do_empty">এখনও কিছু নেই। প্রতিবার এটি আপনাকে জিজ্ঞেস করবে।</string>
+    <string name="settings_may_do_take_back">ফিরিয়ে নিন</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">%1$s ফিরিয়ে নিন</string>
+    <string name="settings_may_do_take_back_footer">একটি ফিরিয়ে নিলে এটি আবার আপনাকে জিজ্ঞেস করবে।</string>
+    <string name="settings_may_do_place_chat">একটি সেশনে</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">%1$s ফোল্ডারে</string>
+    <string name="settings_may_do_place_one_folder">একটি ফোল্ডারে</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">%1$s-এ</string>
+    <string name="settings_may_do_place_one_server">একটি সার্ভারে</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">%1$s দিয়ে</string>
+    <string name="settings_may_do_place_one_connector">একটি কানেক্টর দিয়ে</string>
+    <string name="settings_may_do_place_everywhere">এই সার্ভারে সর্বত্র</string>
+    <string name="settings_may_do_place_computer">এই সার্ভারে</string>
+    <string name="settings_may_do_load_failed_title">এটি কী কী করতে পারে লোড করা যায়নি</string>
+    <string name="settings_may_do_update_title">আপনার সার্ভারে OpenRho আপডেট করুন</string>
+    <string name="settings_may_do_update_description">এর সংস্করণে এখনও এই তালিকা নেই।</string>
+</resources>

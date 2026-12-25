@@ -15,7 +15,6 @@
     <string name="core_session_list_grouping_project_title">Projekt</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Výber agenta</string>
-    <string name="core_experiment_hide_models_title">Skryť nepoužívané modely</string>
     <string name="core_experiment_auto_accept_permissions_title">Automaticky prijímať povolenia</string>
     <string name="core_experiment_background_call_intent_title">Skratka hovoru na pozadí</string>
     <string name="core_experiment_voice_session_delegator_title">Delegovanie relácií OpenRho</string>

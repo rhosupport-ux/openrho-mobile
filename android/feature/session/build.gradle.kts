@@ -16,6 +16,7 @@ dependencies {
     api(project(":feature:voice"))
     api(project(":feature:media"))
     api(project(":feature:system"))
+    implementation(project(":local"))
     // PredictiveBackHandler / LocalOnBackPressedDispatcherOwner for SessionPageStack's back.
     implementation(libs.androidx.activity.compose)
     // ProviderIcon: OpenCode's provider logos ship, drawn by Coil.

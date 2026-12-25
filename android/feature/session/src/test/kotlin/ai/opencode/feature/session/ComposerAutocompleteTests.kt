@@ -450,7 +450,7 @@ class ComposerAutocompleteTests {
                 this[OpenCodeClient] = this[OpenCodeClient].copy(
                     createSession = { _, directory, id ->
                         createdSessionID.setValue(id)
-                        OpenCodeSession(id = id ?: "ses_fallback", serverTitle = "New Session", projectID = "proj_1", directory = directory, updatedAt = Instant.ofEpochSecond(2_000))
+                        OpenCodeSession(id = id ?: "ses_fallback", serverTitle = "New Chat", projectID = "proj_1", directory = directory, updatedAt = Instant.ofEpochSecond(2_000))
                     },
                     sendCommand = { _, _, _, _, _, _ -> throw OpenCodeClientError(message = "Couldn’t run command", statusCode = 400) },
                 )

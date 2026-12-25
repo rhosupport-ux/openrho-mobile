@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Bez grupisanja</string>
     <string name="core_session_list_grouping_date_title">Datum</string>
     <string name="core_session_list_grouping_project_title">Projekat</string>
+    <string name="core_session_list_grouping_server_title">Server</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Odabir agenta</string>
-    <string name="core_experiment_hide_models_title">Sakrij nekorištene modele</string>
     <string name="core_experiment_auto_accept_permissions_title">Automatski prihvati dozvole</string>
     <string name="core_experiment_background_call_intent_title">Prečica za poziv u pozadini</string>
     <string name="core_experiment_voice_session_delegator_title">Delegator OpenRho sesija</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistem</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Roza</string>
+    <string name="core_theme_clear_title">Čiste boje</string>
     <string name="core_appearance_color_scheme_system_title">Sistem</string>
     <string name="core_appearance_color_scheme_light_title">Svijetlo</string>
     <string name="core_appearance_color_scheme_dark_title">Tamno</string>

@@ -391,14 +391,18 @@ internal fun SessionComposerEnv.AnswerTrailingControls(bar: RequestBar) {
 /** iOS `secondaryMicButton`: dictation beside the call or Stop. */
 @Composable
 internal fun SessionComposerEnv.SecondaryMicButton() {
+    // A For You card is mostly answered by voice: until there are words, the mic is the big button.
+    val isForYou by store.observe { it.shownForYou != null }
+    val leads = isForYou && !canSend
     ComposerHidden(foldsHeldMic) {
         HoldToDictate(label = stringResource(R.string.session_dictate_message_description)) {
             ComposerControlLabel(
                 systemImage = ComposerTunables.micSymbol,
                 showsProgress = false,
-                foreground = OpenCodeTheme.colors.secondaryText,
-                background = Color.Transparent,
-                glyphSize = 22.dp,
+                foreground = if (leads) OpenCodeTheme.colors.sendButtonForeground else OpenCodeTheme.colors.secondaryText,
+                background = if (leads) OpenCodeTheme.colors.sendButtonBackground else Color.Transparent,
+                glyphSize = if (leads) 28.dp else 22.dp,
+                faceDiameter = if (leads) 48f else ComposerTunables.buttonDiameter,
             )
         }
     }

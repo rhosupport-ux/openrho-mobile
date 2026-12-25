@@ -148,7 +148,7 @@ class SessionLinkTests {
     @Test fun longTitlesAreShortened() {
         val title = "a".repeat(60)
         assertEquals(SESSION_LINK_MAXIMUM_TITLE, SessionLinkTarget.Session(title, null).label(ID).length)
-        assertEquals("New Session", SessionLinkTarget.Session(" ", null).label(ID))
+        assertEquals("New Chat", SessionLinkTarget.Session(" ", null).label(ID))
         assertEquals("ses_ea0c…KB2l", SessionLinkTarget.Missing.label(ID))
     }
 
@@ -156,7 +156,7 @@ class SessionLinkTests {
         val url = SessionLink.url(ID, "HOME")
         assertTrue(LinkMenuAction.offers(url))
         assertEquals(listOf(LinkMenuAction.CopySessionID), LinkMenuAction.actions(url, ExperimentalFeatures.testValue))
-        assertEquals("Open session HOME", LinkMenuText.accessibilityName(LinkMenuAction.OpenSession, url, listOf(url)))
+        assertEquals("Open chat HOME", LinkMenuText.accessibilityName(LinkMenuAction.OpenSession, url, listOf(url)))
         assertEquals("Copy ID", LinkMenuText.accessibilityName(LinkMenuAction.CopySessionID, url, listOf(url)))
         val plain = present(InlineText.plain("x"), linkStyle = InlineLinkStyle.Address)
         assertTrue(plain.inlineContent.isEmpty() && plain.edits.isEmpty())

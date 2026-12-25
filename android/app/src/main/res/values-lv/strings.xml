@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Neizdevās pievienoties %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Neizdevās pievienoties %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">serverim</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nosaukums</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Savienojums ar %1$s izveidots</string>
     <string name="app_account_your_servers">Tavi serveri</string>
-    <string name="app_account_sign_in_rhobear">Pierakstīties ar RHOBEAR</string>
     <string name="app_account_sign_in_hint">Pieraksties RHOBEAR, lai no jebkuras vietas piekļūtu sava konta serveriem — nav vajadzīga ne adrese, ne parole.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Tā vietā sūtīt pierakstīšanās saiti</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Tava RHOBEAR pierakstīšanās ir beigusies. Pieraksties vēlreiz, lai redzētu savus serverus.</string>
     <string name="app_account_expired">Pierakstīšanās aizņēma pārāk ilgu laiku un beidzās. Mēģini vēlreiz.</string>
     <string name="app_account_failed">Pierakstīšanās netika pabeigta (%1$s). Mēģini vēlreiz.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plāns</string>
+    <string name="app_plans_per_month">%1$s mēnesī</string>
+    <string name="app_plans_get">Iegūt %1$s</string>
+    <string name="app_plans_terms">Atjaunojas katru mēnesi par šo cenu, līdz to atceļat pakalpojumā Google Play.</string>
+    <string name="app_plans_credits_left">Atlikuši %1$s no %2$s kredītiem</string>
+    <string name="app_plans_renews">Atjaunojas %1$s</string>
+    <string name="app_plans_ends">Beidzas %1$s</string>
+    <string name="app_plans_manage">Pārvaldīt pakalpojumā Google Play</string>
+    <string name="app_plans_pending">Google Play vēl gaida jūsu maksājumu. Plāns atvērsies, kad tas pienāks.</string>
+    <string name="app_plans_has_one">Šim kontam jau ir plāns.</string>
+    <string name="app_plans_other_account">Plāns šajā Google kontā pieder citam RHOBEAR kontam. Lai to lietotu, pierakstieties ar to.</string>
+    <string name="app_plans_paid_not_open">Jūs esat samaksājis, bet mēs vēl nevarējām atvērt jūsu plānu. Divreiz nebūs jāmaksā.</string>
+    <string name="app_plans_failed">Neizdevās iegūt plānu. Mēģiniet vēlreiz.</string>
+    <string name="app_plans_you_renews">Atjaunojas %1$s</string>
+    <string name="app_plans_you_ends">Beidzas %1$s</string>
+    <string name="app_plans_you_google">Šis plāns ir Google kontā, tāpēc to jāatcella Google lapā.</string>
+    <string name="app_plans_you_ended">Tavs plāns beidzas %1$s. Visu paliek pie jums līdz tam.</string>
+    <string name="app_plans_cancel_title">Atcelt %1$s?</string>
+    <string name="app_plans_cancel_did_since">Kā to lietojāt kopš %1$s</string>
+    <string name="app_plans_cancel_did">Kā to lietojāt</string>
+    <string name="app_plans_cancel_until">Tavs plāns darbojās līdz %1$s. Visu paliek pie jums līdz tam. Pēc tam šī plāna kredīti beidzas.</string>
+    <string name="app_plans_cancel_credit">Patiesi nopirktie kredīti paliek pie jums.</string>
+    <string name="app_plans_cancel_why">Kāpēc? Tikai ja vēlaties.</string>
+    <string name="app_plans_cancel_why_costs">Pārāk dallas</string>
+    <string name="app_plans_cancel_why_unused">Pietrūkst lietošanas</string>
+    <string name="app_plans_cancel_why_missing">Kaut kas trūkst</string>
+    <string name="app_plans_cancel_why_broken">Kaut kas neizdevās</string>
+    <string name="app_plans_cancel_why_once">Tikai vienreiz bijā nepieciešams</string>
+    <string name="app_plans_cancel_keep">Palikt pie manā plānā</string>
+    <string name="app_plans_cancel_at_google">Atcelt Google lapā</string>
+    <string name="app_plans_delete_first">Google Play joprojām atjauno jūsu plānu. Vispirms atceliet to tur, pēc tam dzēsiet kontu.</string>
     <string name="app_pairing_invalid_code">Tas nav OpenRho kods savienošanai pārī. Savā serverī atver OpenRho datora lietotnes sadaļu Iestatījumi → Savieno pārī, pēc tam skenē QR kodu vai kopē saiti savienošanai pārī.</string>
     <string name="app_pairing_unusable_address">Neizdevās izmantot adresi “%1$s” no šī pāra izveides koda: tā %2$s.</string>
     <string name="app_pairing_loopback">Šis serveris pieņem savienojumus tikai no localhost, tāpēc šis %1$s nevar tam piekļūt. Tā vietā savieno pārī OpenRho datora lietotnes sadaļā Iestatījumi → Savieno pārī; tas darbojas no jebkura tīkla.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Ielīmē savienošanas saiti no OpenRho datora lietotnes sadaļas Iestatījumi → Savieno pārī vai izmanto adresi un paroli, ar kuru darbojas tavs OpenRho serveris.</string>
     <string name="app_server_form_hint_edit_paired">Izmaiņas tiks saglabātas, kad izdosies pievienoties serverim. Šis serveris tika savienots pārī, tāpēc tā parole ir sesijas pilnvara; paroles maiņas vietā skenē jaunu pāra izveides kodu.</string>
     <string name="app_server_form_hint_edit">Izmaiņas tiks saglabātas, kad izdosies pievienoties serverim.</string>
+    <string name="app_account_unreachable">Pierakstīšanās tagad nav pieejama. Pārbaudiet interneta savienojumu, vai savienojieties ar savu serveri.</string>
 </resources>

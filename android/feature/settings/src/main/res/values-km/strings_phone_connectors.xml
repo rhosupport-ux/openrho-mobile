@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">ឧបករណ៍តភ្ជាប់នៅក្នុង %1$s</string>
+    <string name="settings_phone_connectors_intro">%1$s នេះនិយាយជាមួយឧបករណ៍តភ្ជាប់ដោយផ្ដល់ជូន។ អ្វីដែលម៉ូដែលស្ថិតទៅវើងវិញនេះចូលទៅកាន់ខ្សែនៅក្នុង %1$s។ មួយក្រោយក្រោយ, វាសួរអ្នកជាមុន។</string>
+    <string name="settings_phone_connectors_no_model">មិនមានម៉ូដែលណានៅទីនេះអាចប្រើឧបករណ៍នេះបាននៅពេលនេះ។ ម៉ូដែលអាចប្រើបានមានសារថាអាចប្រើបាននៅទំព័រមុននេះ។</string>
+    <string name="settings_phone_connectors_ours">ភ្ជាប់ RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">ឧបករណ៍ផ្ទាល់ខ្លួនរបស់យើង។ អ្នកចូលគណនីតែម្តង។</string>
+    <string name="settings_phone_connectors_ours_footer">ឧបករណ៍មួយចំនួនរបស់វាប្រើក្រុងប្រាក់ RHOBEAR របស់អ្នក។</string>
+    <string name="settings_phone_connectors_another">មួយក្រោមណាក់ដោយអាសយដ្ឋាន</string>
+    <string name="settings_phone_connectors_key">សោ</string>
+    <string name="settings_phone_connectors_key_show">ខ្ញុំមានសោសម្រាបៜវា។</string>
+    <string name="settings_phone_connectors_connect">ភ្ជាប់</string>
+    <string name="settings_phone_connectors_another_footer">ម៉ាស៊ីនមេ MCP ណាមួយក៏អាចធ្វើបាន។ ប៉ុន្តែប្រសិនវាត្រូវការចូលគណនី, ទំព័ររបស់វានឹងបើក។ សោមួយមាននៅក្នុង %1$s នេះ។</string>
+    <string name="settings_phone_connectors_pick">ជ្រើសរើសឧបករណ៍របស់វា។</string>
+    <string name="settings_phone_connectors_on">%1$d នៃ %2$d ឧបករណ៍ដំណើរការ។</string>
+    <string name="settings_phone_connectors_check">ពិនិត្យម្តងទៀត។</string>
+    <string name="settings_phone_connectors_remove">ដកចេញ</string>
+    <string name="settings_phone_connectors_remove_title">ដកឧបករណ៍តភ្ជាប់នេះចេញ?</string>
+    <string name="settings_phone_connectors_remove_more">ម៉ូដែលនៅក្នុង %1$s មិនអាចប្រើ %2$s ទៅលានៅទៀត, ហើយអ្នកបានចេញគណនីនៅទីនេះ។</string>
+    <string name="settings_phone_connectors_keep">រក្សាទុកវា។</string>
+    <string name="settings_phone_connectors_footer">ម៉ូដែលនៅក្នុងទូរសព្ទអាចរក្សាទុកឧបករណ៍ត្រូវការប៉ុន្តះ %1$d ឧបករណ៍។ ប្ដូរអង្គដែលអ្នកត្រូវការ។</string>
+</resources>

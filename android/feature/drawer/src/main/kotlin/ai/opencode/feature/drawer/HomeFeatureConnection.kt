@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.server.EventStreamFocusClient
 import ai.opencode.feature.session.*
 import ai.opencode.core.dependencies.Clock
@@ -25,10 +26,13 @@ import ai.opencode.feature.system.share.ShareInboxClient
 import ai.opencode.feature.voice.VoiceSessionBoard
 import ai.opencode.feature.voice.VoiceSessionBoardClient
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerLinkClient
+import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.TranscriptCachePersistence
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.ReportedState
 import ai.opencode.server.model.SessionActivity
 import ai.opencode.server.model.keepingFirstPrompts
 import ai.opencode.feature.voice.VoiceFeature
@@ -68,6 +72,8 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
             load.state,
             Effect.merge(
                 load.effect,
+                if (shared(ServerSharedKeys.rhobearAccount).value == null) Effect.none()
+                else Effect.send(Action.Settings(HomeSettingsFeature.Action.ThinkingSyncRequested)),
                 Effect.run<Action> { send -> voiceLiveActivity.commands().collect { send(Action.VoiceCallCommandReceived(it)) } }
                     .cancellable(HomeFeature.CancelID.VoiceCallCommands, cancelInFlight = true),
                 Effect.run<Action> { send -> dictationLiveActivity.commands().collect { send(Action.DictationCommandReceived(it)) } }
@@ -110,6 +116,7 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
         // The share sheet offers this server's sessions and sends with its credentials, as soon
         // as it's connected.
         dependency(ShareInboxClient).publishTargets(s.shareTargets)
+        val client = dependency(OpenCodeClient)
         Reduced(
             s,
             Effect.merge(
@@ -117,6 +124,18 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
                 sendToDetail(s, SessionFeature.Action.EventStreamConnected(server)),
                 forwardToSubagents(s, SessionFeature.Action.EventStreamConnected(server)),
                 registerForPush(server),
+                Effect.run<Action> { send -> send(Action.DefaultDirectoryLoaded(client.defaultDirectory(server))) }
+                    .cancellable(HomeFeature.CancelID.DefaultDirectory, cancelInFlight = true),
+                // Chat beside Code shows as soon as the computer is there: a chat opened at launch has no
+                // agent chip, so nobody else would ask.
+                Effect.run<Action> { send ->
+                    val agents = try {
+                        client.primaryAgents(server, null)
+                    } catch (_: OpenCodeClientError) {
+                        emptyList()
+                    }
+                    if (agents.isNotEmpty()) send(Action.ComputerAgentsLoaded(server.persistenceID, agents))
+                }.cancellable(HomeFeature.CancelID.ComputerAgents, cancelInFlight = true),
             ),
         )
     }
@@ -171,11 +190,14 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
         if (!s.connection.resyncsWhenActive(silence)) Reduced(s, removeStaleNotifications(s)) else refreshSnapshot(s.unsettlingNotices())
     }
 
-    Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed -> Reduced(state)
+    Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed, is Action.AbsenceLearned -> Reduced(state)
 
     is Action.SnapshotRefreshed -> snapshotRefreshed(state, action)
 
     is Action.ActiveAncestryResolved -> activeAncestryResolved(state, action.parents)
+
+    is Action.PushedSignsLoaded ->
+        Reduced(if (state.server.persistenceID == action.serverID) state.copy(pushedSigns = action.signs) else state)
 
     is Action.AttentionRefreshed -> {
         val sessionIDs = action.sessionIDs
@@ -251,7 +273,7 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
             (keepsOlderPages || session.id == openRootID || s.isPinned(session.id) || session.id in adopted)
     }
     // Server copies don't carry the first prompt an unnamed session is shown by; keep what's known.
-    s = s.copy(sessions = snapshotSessions.keepingFirstPrompts(s.sessions) + carried, activeSessionIDs = snapshotActive)
+    s = s.copy(sessions = snapshotSessions.keepingFirstPrompts(s.sessions) + carried, activeSessionIDs = snapshotActive, offersForYou = dependency(OpenCodeClient).offersForYou(s.server))
     if (!keepsOlderPages && !s.sessionPages.older.isLoading) {
         s = s.copy(sessionPages = s.sessionPages.copy(older = s.sessionPages.older.copy(next = incoming.nextCursor, failed = false)))
     }
@@ -363,6 +385,7 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
         Effect.cancel(HomeFeature.CancelID.SnapshotRetry),
         Effect.cancel(HomeFeature.CancelID.LastKnownActivity),
         Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+        Effect.cancel(HomeFeature.CancelID.Absence),
         retry,
     )
     // The open screen hears the server is back, a draft too: a draft that becomes a session in
@@ -456,16 +479,19 @@ internal fun HomeFeature.refreshSnapshot(state: State): HomeReduced {
 /** Upper bound on directories one attention refresh may query. */
 internal const val attentionDirectoryLimit = 8
 
+private val ReportedState.mayAsk get() = name == "works" || name == "needs-you" || name == "sleeps" && reason == "agent"
+
 /**
  * Directories that can actually hold a pending request. Every location-scoped read makes the server
  * boot that directory's full service graph (MCP servers, watchers, plugins) for an hour, so only
- * running roots, roots already flagged and the open session are asked.
+ * running roots, roots already flagged and the open session are asked. A run ends while its command
+ * goes on in the background and may still wait for a yes: the computer then says "works", or that the chat sleeps until its helper is done.
  */
 internal fun HomeFeature.Companion.attentionDirectories(state: State): List<String> {
     val busy = state.busySessionIDs
     val openID = state.sessionDetail?.session?.id
     val hot = state.sessions
-        .filter { it.id in busy || it.id in state.attentionSessionIDs || it.id == openID }
+        .filter { it.id in busy || it.id in state.attentionSessionIDs || it.id == openID || it.reported?.mayAsk == true }
         .sortedByDescending { it.updatedAt }
     val seen = HashSet<String>()
     return hot.mapNotNull { if (seen.add(it.directory)) it.directory else null }.take(attentionDirectoryLimit)
@@ -495,6 +521,22 @@ internal fun HomeFeature.refreshAttention(state: State): Effect<Action> {
             board.attentionRead(server.persistenceID, false)
         }
     }.cancellable(HomeFeature.CancelID.Attention, cancelInFlight = true)
+}
+
+/** Asked when the stream connects and when a run ends, never on a timer. */
+internal fun HomeFeature.refreshPushedSigns(state: State): Effect<Action> {
+    val server = state.server
+    val client = dependency(OpenCodeClient)
+    return Effect.run<Action> { send ->
+        val work = try {
+            client.pushedWork(server, null)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: Exception) {
+            null
+        }
+        if (work != null) send(Action.PushedSignsLoaded(server.persistenceID, work.signs))
+    }.cancellable(HomeFeature.CancelID.PushedSigns, cancelInFlight = true)
 }
 
 /** Leaving the app saves every composer on screen that keeps its draft, then writes at once. */

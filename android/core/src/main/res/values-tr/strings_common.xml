@@ -23,4 +23,5 @@
     <string name="common_settings">Ayarlar</string>
     <string name="common_share">Paylaş</string>
     <string name="common_try_again">Tekrar dene</string>
+    <string name="common_sign_in">Oturum aç</string>
 </resources>

@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Merk som\nlest</string>
     <string name="drawer_catch_up_swipe_keep_unread">Behold som\nulest</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">For deg</string>
+    <string name="drawer_for_you_leave_description">Forlat for deg</string>
+    <string name="drawer_for_you_later">Senere</string>
+    <string name="drawer_for_you_done">Ferdig</string>
+    <string name="drawer_for_you_sent">Sendt</string>
+    <string name="drawer_for_you_open_action">Se hva agenterne viser deg og spør deg</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Lukk sesjonslisten</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">Slette «%1$s»?</string>
     <string name="drawer_delete_session_message">Dette fjerner sesjonen fra serveren for alle klienter.</string>
     <string name="drawer_new_session">Ny sesjon</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sesjon</string>
+    <string name="drawer_side_code">Kode</string>
+    <string name="drawer_side_label">Sesjon eller kode</string>
     <string name="drawer_start_voice_call_description">Start talesamtale</string>
 
     <!-- Archived page -->
@@ -81,8 +93,6 @@
     <string name="drawer_delete_sessions_message">Dette fjerner dem fra serveren for alle klienter.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Trenger svar fra deg</string>
-    <string name="drawer_inbox_working">Arbeider</string>
     <string name="drawer_inbox_unread">Ulest</string>
 
     <!-- Drawer button -->
@@ -130,8 +140,8 @@
     <string name="drawer_row_pinned_state">Festet</string>
     <string name="drawer_row_muted_state">Dempet</string>
     <string name="drawer_row_hidden_state">Skjult</string>
-    <string name="drawer_row_needs_input_state">Trenger svar fra deg</string>
-    <string name="drawer_row_working_state">Arbeider</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Startet av %1$s</string>
     <string name="drawer_row_unread_state">Ulest</string>
     <string name="drawer_row_unsent_failed_state">Kunne ikke sende</string>
     <string name="drawer_row_unsent_sending_state">Sender</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Behold rulleposisjonen mens tekst kommer inn.</string>
     <string name="drawer_appearance_preview_change_tools">Gjør **verktøyfremdriften** lett å få oversikt over.</string>
     <string name="drawer_notifications_change_error">Kunne ikke endre varsler. Prøv igjen.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Serveren din trenger en nyere OpenRho</string>
 </resources>

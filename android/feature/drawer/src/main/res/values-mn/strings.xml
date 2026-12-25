@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Уншсанаар\nтэмдэглэх</string>
     <string name="drawer_catch_up_swipe_keep_unread">Уншаагүй\nхэвээр үлдээх</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Танд</string>
+    <string name="drawer_for_you_leave_description">Тандаас гарах</string>
+    <string name="drawer_for_you_later">Дараа</string>
+    <string name="drawer_for_you_done">Болсон</string>
+    <string name="drawer_for_you_sent">Илгээсэн</string>
+    <string name="drawer_for_you_open_action">Таны агентууд юу харуулж, юу асууж байгааг үзэх</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Сессийн жагсаалтыг хаах</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">“%1$s”-г устгах уу?</string>
     <string name="drawer_delete_session_message">Энэ сессийг серверээс устгаж, бүх клиентээс арилгана.</string>
     <string name="drawer_new_session">Шинэ сесс</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Сесс</string>
+    <string name="drawer_side_code">Код</string>
+    <string name="drawer_side_label">Сесс эсвэл Код</string>
     <string name="drawer_start_voice_call_description">Дуут дуудлага эхлүүлэх</string>
 
     <!-- Archived page -->
@@ -81,8 +93,6 @@
     <string name="drawer_delete_sessions_message">Эдгээр сессийг серверээс устгаж, бүх клиентээс арилгана.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Таны оролцоо хэрэгтэй</string>
-    <string name="drawer_inbox_working">Ажиллаж байна</string>
     <string name="drawer_inbox_unread">Уншаагүй</string>
 
     <!-- Drawer button -->
@@ -130,8 +140,8 @@
     <string name="drawer_row_pinned_state">Бэхэлсэн</string>
     <string name="drawer_row_muted_state">Мэдэгдлийг хаасан</string>
     <string name="drawer_row_hidden_state">Нуусан</string>
-    <string name="drawer_row_needs_input_state">Таны оролцоо хэрэгтэй</string>
-    <string name="drawer_row_working_state">Ажиллаж байна</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s нээсэн</string>
     <string name="drawer_row_unread_state">Уншаагүй</string>
     <string name="drawer_row_unsent_failed_state">Илгээж чадсангүй</string>
     <string name="drawer_row_unsent_sending_state">Илгээж байна</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Текст орж ирэхэд гүйлгэлтийн байрлалыг хадгалах.</string>
     <string name="drawer_appearance_preview_change_tools">**Хэрэгслийн явцыг** харахад хялбар болгох.</string>
     <string name="drawer_notifications_change_error">Мэдэгдлийг өөрчилж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Таны серверт илүү шинэ OpenRho хэрэгтэй.</string>
 </resources>

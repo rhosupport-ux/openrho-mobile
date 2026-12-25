@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Εμφάνιση</string>
     <string name="settings_appearance_mode_header">Λειτουργία</string>
+    <string name="settings_appearance_mode_menu">Φωτεινό ή Σκούρο</string>
     <string name="settings_appearance_theme">Θέμα</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Ειδοποιήσεις</string>
     <string name="settings_email_support">Email στην υποστήριξη</string>
-    <string name="settings_notifications_notify_about">Ειδοποίηση για</string>
-    <string name="settings_notifications_level_all">Τα πάντα</string>
-    <string name="settings_notifications_level_attention">Μόνο όταν με χρειάζεται</string>
+    <string name="settings_privacy_policy">Πολιτική απορρήτου</string>
+    <string name="settings_licenses_title">Άδειες ανοιχτού κώδικα</string>
+    <string name="settings_notifications_kind_needs_you">Σας χρειάζεται</string>
+    <string name="settings_notifications_kind_finished">Ολοκληρώθηκε</string>
+    <string name="settings_notifications_kind_failed">Κάτι πήγε στραβά</string>
+    <string name="settings_notifications_kind_other_agents">Ο δικός σας Claude ή Codex ρωτάει</string>
+    <string name="settings_notifications_hide_words">Απόκρυψη λέξεων στην οθόνη κλειδώματος</string>
+    <string name="settings_notifications_hide_words_summary">Με κρυμμένες λέξεις, μια ειδοποίηση λέει μόνο ότι ο πράκτορας ολοκλήρωσε ή σας χρειάζεται.</string>
     <string name="settings_notifications_off_footer">Λάβετε ειδοποίηση όταν μια συνεδρία ολοκληρωθεί, κάνει μια ερώτηση ή χρειαστεί άδεια.</string>
     <string name="settings_notifications_blocked_footer">Οι ειδοποιήσεις για το OpenRho είναι απενεργοποιημένες στις ρυθμίσεις του Android.</string>
     <string name="settings_notifications_unsupported_footer">Αυτός ο διακομιστής δεν υποστηρίζει ειδοποιήσεις. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Μεσαίο</string>
     <string name="settings_sessions_verbosity_high">Υψηλό</string>
     <string name="settings_sessions_verbosity_low_summary">Οι κλήσεις εργαλείων συμπτύσσονται σε μία γραμμή.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Κάθε κλήση εργαλείου έχει τη δική της γραμμή.</string>
-    <string name="settings_sessions_verbosity_high_summary">Εμφανίζονται επίσης λεπτομέρειες για εντολές κελύφους, επεξεργασίες και σκέψεις.</string>
-    <string name="settings_sessions_show_thinking">Εμφάνιση σκέψης</string>
+    <string name="settings_sessions_verbosity_medium_summary">Όσο εργάζεται ο πράκτορας, κάθε κλήση εργαλείου έχει τη δική της γραμμή.</string>
+    <string name="settings_sessions_verbosity_high_summary">Εμφανίζονται επίσης λεπτομέρειες για εντολές κελύφους και επεξεργασίες.</string>
+    <string name="settings_sessions_thinking">Σκέψη</string>
+    <string name="settings_sessions_thinking_open">Πάντα ανοιχτή</string>
+    <string name="settings_sessions_thinking_folded">Διπλωμένη</string>
+    <string name="settings_sessions_thinking_hidden">Κρυφή</string>
     <string name="settings_sessions_new_sessions_header">Νέες συνεδρίες</string>
     <string name="settings_sessions_server_default">Προεπιλογή διακομιστή</string>
     <string name="settings_sessions_default_agent">Προεπιλεγμένος πράκτορας</string>
@@ -90,6 +99,40 @@
         <item quantity="one">Εμφάνιση του %1$d διακομιστή</item>
         <item quantity="other">Εμφάνιση όλων των %1$d διακομιστών</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Πρόσθεση κλειδιών από αυτό το κινητό</string>
+    <string name="settings_keydoor_let_in">Να επιτρέπεται αυτό το κινητό</string>
+    <string name="settings_keydoor_unknown_phone_description">Το %1$s δεν αναγνωρίζει ακόμα αυτό το κινητό. Επιτρέψτε του το μία φορά και μετά εδώ θα βλέπετε τους παρόχους του και θα μπορείτε να προσθέτετε κλειδιά από παντού.</string>
+    <string name="settings_keydoor_start">Σαρώστε τον κωδικό</string>
+    <string name="settings_keydoor_hint">Στον διακομιστή σας, ανοίξτε τους Διακομιστές στο OpenRho και επιλέξτε Πρόσθεση κλειδιών από κινητό.</string>
+    <string name="settings_keydoor_no_camera">Δεν έχετε κάμερα;</string>
+    <string name="settings_keydoor_use_digits">Χρησιμοποιήστε αριθμό, αντί γι\' αυτό</string>
+    <string name="settings_keydoor_without_camera">Στον διακομιστή σας, ανοίξτε τους Διακομιστές στο OpenRho και επιλέξτε Πρόσθεση κλειδιών από κινητό. Λειτουργεί και με αριθμό.</string>
+    <string name="settings_keydoor_camera_off">Επιτρέψτε την πρόσβαση στην κάμερα στις Ρυθμίσεις για να σαρώσετε τον κωδικό στον διακομιστή σας, ή χρησιμοποιήστε αριθμό, αντί γι\' αυτό.</string>
+    <string name="settings_keydoor_digits">Στον διακομιστή σας, επιλέξτε «Δεν έχετε κάμερα;» κάτω από τον κωδικό και πληκτρολογήστε αυτόν τον αριθμό:</string>
+    <string name="settings_keydoor_answer">Μετά πληκτρολογήστε τα τέσσερα ψηφία που σας δείχνει ο διακομιστής:</string>
+    <string name="settings_keydoor_answer_label">Τέσσερα ψηφία</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Λάθος ψηφία. Απομένει %1$d δοκιμή.</item>
+        <item quantity="other">Λάθος ψηφία. Απομένουν %1$d δοκιμές.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Σαρώστε τον κωδικό, αντί γι\' αυτό</string>
+    <string name="settings_keydoor_connecting">Σύνδεση με το %1$s…</string>
+    <string name="settings_keydoor_connected">Σε σύνδεση με το %1$s</string>
+    <string name="settings_keydoor_other_code">Αυτός είναι άλλος κωδικός. Σαρώστε αυτόν που βρίσκεται κάτω από την Πρόσθεση κλειδιών από κινητό, στον διακομιστή σας.</string>
+    <string name="settings_keydoor_unsupported">Το OpenRho στο %1$s είναι πολύ παλιό γι\' αυτό. Κάντε εκεί την ενημέρωση και δοκιμάστε ξανά.</string>
+    <string name="settings_keydoor_closed">Ο κωδικός αυτός έληξε. Επιλέξτε ξανά Πρόσθεση κλειδιών από κινητό στον διακομιστή σας.</string>
+    <string name="settings_keydoor_not_that_computer">Το %1$s δεν είναι ο διακομιστής που δείχνει τον κωδικό, οπότε δεν έγινε καμία σύνδεση. Πρώτα περάστε σε αυτόν τον διακομιστή και μετά δοκιμάστε ξανά.</string>
+    <string name="settings_keydoor_wrong_digits">Τρεις λάθος δοκιμές. Ξεκινήστε από την αρχή με νέα ψηφία.</string>
+    <string name="settings_keydoor_unreachable">Δεν ήταν δυνατή η πρόσβαση στο %1$s. Ελέγξτε ότι είναι αναμμένο και ότι το OpenRho είναι ανοιχτό.</string>
+    <string name="settings_keydoor_other">Κάτι δεν πήγε καλά. Δοκιμάστε ξανά.</string>
+    <string name="settings_keydoor_unknown_phone">Το %1$s δεν αναγνωρίζει ακόμα αυτό το κινητό. Επιτρέψτε του πρώτα να προσθέτει κλειδιά.</string>
+    <string name="settings_keydoor_key_gone">Αυτό το κλειδί δεν υπάρχει πια στο %1$s.</string>
+    <string name="settings_keydoor_key_format">Δεν μοιάζει με API κλειδί.</string>
+    <string name="settings_keydoor_key_refused">Το %1$s δεν μπόρεσε να αποθηκεύσει αυτό το κλειδί.</string>
+    <string name="settings_keydoor_key_footer">Μόνο το %1$s μπορεί να ανοίξει το κλειδί. Αποθηκεύεται εκεί και κανένα κινητό δεν μπορεί να το διαβάσει ξανά.</string>
+    <string name="settings_keydoor_away_footer">Τα κλειδιά αποθηκεύονται στο %1$s. Από εδώ μπορείτε να προσθέσετε κλειδιά OpenAI και Google. Όλα τα υπόλοιπα γίνονται στον διακομιστή σας.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Συνδέσεις</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">Αυτή η εντολή εκτελείται στο %1$s για τη σύνδεση.</string>
     <string name="settings_connections_run_command">Εκτέλεση εντολής</string>
     <string name="settings_connections_command_waiting">Αναμονή για ολοκλήρωση της εντολής</string>
-    <string name="settings_connections_claude_description">Χρησιμοποιήστε το πρόγραμμά σας στο Claude ή άλλη σύνδεση του Claude Code. Εγκαταστήστε πρώτα το Claude Code στο %1$s και συνδεθείτε εκεί.</string>
     <string name="settings_connections_connected_title">Το %1$s συνδέθηκε</string>
     <string name="settings_connections_loading_models">Φόρτωση μοντέλων…</string>
     <string name="settings_connections_choose_model">Επιλέξτε μοντέλο</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Αποσύνδεση από το %1$s παντού;</string>
     <string name="settings_connections_remove_description">Το %1$s θα σταματήσει να χρησιμοποιεί αυτόν τον λογαριασμό στο %2$s.</string>
     <string name="settings_connections_needs_sign_in">Χρειάζεται σύνδεση</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Ικανότητες</string>
+    <string name="settings_skills_empty">Δεν υπάρχουν ικανότητες στο %1$s ακόμα. Προσθέστε τες στο OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Αποτυχία φόρτωσης ικανοτήτων</string>
+    <string name="settings_skills_loading">Φόρτωση ικανοτήτων</string>
+    <string name="settings_skills_on">Ενεργό</string>
+    <string name="settings_skills_gone">Αυτή η ικανότητα δεν υπάρχει πια</string>
+    <string name="settings_skills_turn_failed_on">Δεν ενεργοποιήθηκε η %1$s</string>
+    <string name="settings_skills_turn_failed_off">Δεν απενεργοποιήθηκε η %1$s</string>
+    <string name="settings_connectors_title">Συνδετήρες</string>
+    <string name="settings_connectors_empty">Δεν υπάρχουν συνδετήρες στο %1$s ακόμα. Προσθέστε τους στο OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Αποτυχία φόρτωσης συνδετήρων</string>
+    <string name="settings_connectors_loading">Φόρτωση συνδετήρων</string>
+    <string name="settings_connectors_state_ready">Έτοιμο</string>
+    <string name="settings_connectors_state_connecting">Σύνδεση</string>
+    <string name="settings_connectors_state_needs_sign_in">Χρειάζεται σύνδεση</string>
+    <string name="settings_connectors_state_off">Ανενεργό</string>
+    <string name="settings_connectors_state_failed">Αποτυχία σύνδεσης</string>
+    <string name="settings_connectors_sign_in">Σύνδεση</string>
+    <string name="settings_connectors_sign_in_on_computer">Σύνδεση στο %1$s</string>
+    <string name="settings_connectors_change_at_computer">Αλλάξτε το στο %1$s</string>
+    <string name="settings_connectors_try_again">Δοκιμάστε ξανά</string>
+    <string name="settings_connectors_sign_in_failed">Αποτυχία σύνδεσης στο %1$s</string>
+    <string name="settings_connectors_may">Τι μπορούν να κάνουν οι πράκτορες με το %1$s</string>
+    <string name="settings_connectors_may_allow">Επιτρέπεται</string>
+    <string name="settings_connectors_may_ask">Ρωτάει</string>
+    <string name="settings_connectors_may_never">Ποτέ</string>
+    <string name="settings_connectors_may_reads">Διαβάζει</string>
+    <string name="settings_connectors_allow_title">Να επιτρέπεται το %1$s;</string>
+    <string name="settings_connectors_allow_away">Θα χρησιμοποιήσει το %1$s χωρίς να σας ρωτά, και στον διακομιστή σας.</string>
+    <string name="settings_connectors_no_lock">Αυτό το κινητό δεν έχει κλείδωμα οθόνης. Ορίστε ένα στις ρυθμίσεις του Android και μετά διαλέξτε ξανά Επιτρέπεται.</string>
+    <string name="settings_connectors_may_note">Ρωτάει: οι πράκτορες ρωτάνε κάθε φορά πριν το χρησιμοποιήσουν. Επιτρέπεται: ρωτάνε μόνο πριν στείλουν ή διαγράψουν. Ποτέ: κανένας πράκτορας δεν το χρησιμοποιεί. Διαβάζει, έως ότου το διαλέξετε: οι πράκτορες διαβάζουν με αυτό και ρωτούν πριν αλλάξουν κάτι.</string>
+    <string name="settings_connectors_change_failed">Δεν ήταν δυνατή η αλλαγή του %1$s</string>
+    <string name="settings_connectors_unknown_reason">Ο διακομιστής δεν είπε τι είναι αυτός ο συνδετήρας.</string>
+    <string name="settings_connectors_reason_title">Δεν ήταν δυνατή η σύνδεση με το %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Δεν είναι προσβάσιμο το %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Ελέγξτε ότι είναι σε λειτουργία και ότι το OpenRho είναι ανοιχτό.</string>
+    <string name="settings_capabilities_unreachable">Δεν είναι προσβάσιμο το %1$s. Ελέγξτε ότι είναι σε λειτουργία και ότι το OpenRho είναι ανοιχτό.</string>
+    <string name="settings_capabilities_update_title">Ενημέρωση του OpenRho σε %1$s</string>
+    <string name="settings_capabilities_update_description">Η έκδοση του δεν έχει ακόμα αυτή τη λίστα.</string>
+    <string name="settings_capabilities_too_old">Το OpenRho εκεί είναι πολύ παλιό γι\' αυτό. Ενημερώστε το και δοκιμάστε ξανά.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Ενεργό</string>
     <string name="settings_value_off">Ανενεργό</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Φωνή</string>
     <string name="settings_voice_call_setup_header">Ρύθμιση κλήσεων</string>
+    <string name="settings_voice_read_aloud_header">Ανάγνωση</string>
+    <string name="settings_voice_read_aloud_automatic">Αυτόματα</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Η φωνή που χρησιμοποιεί το Android για τη γλώσσα σας</string>
+    <string name="settings_voice_read_aloud_numbered">Φωνή %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Κατεβάστε περισσότερες φωνές από τις ρυθμίσεις μετατροπής κειμένου σε ομιλία του Android.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Στις Ρυθμίσεις, Μοντέλα σε αυτό το %1$s, υπάρχει ακόμη ένα: το %2$s, για τα Αγγλικά.</string>
+    <string name="settings_voice_read_aloud_downloaded">Μεταφορτώθηκε · διαβάζει Αγγλικά</string>
+    <string name="settings_voice_read_aloud_sample">Γεια, είμαι ο Rho. Έτσι διαβάζω τις απαντήσεις σας.</string>
+    <string name="settings_voice_read_aloud_failed">Δεν ήταν δυνατή η αναπαραγωγή αυτής της φωνής.</string>
+    <string name="settings_voice_key_signed_in">Συνδεδεμένος</string>
     <string name="settings_voice_calls_header">Κλήσεις</string>
     <string name="settings_voice_raise_to_talk_hint">Ενεργοποίηση ή απενεργοποίηση έναρξης κλήσης μέσω του ακουστικού όταν σηκώνετε το κινητό στο αυτί μέσα σε μια συνεδρία</string>
     <string name="settings_voice_enable">Ενεργοποίηση φωνής</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Για να δείτε ή να αφαιρέσετε τα κινητά που έχουν πρόσβαση σε διακομιστή, ανοίξτε Μηχανές στο OpenRho εκεί.</string>
     <string name="settings_servers_header">Διακομιστές</string>
     <string name="settings_servers_edit_server">Επεξεργασία %1$s…</string>
     <string name="settings_servers_rename_message">Το όνομα ισχύει μόνο για αυτό το %1$s. Αφήστε το πεδίο κενό για να χρησιμοποιείται το όνομα του διακομιστή.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
     <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
     <string name="settings_pairing_computer_hint">Στον διακομιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho στον υπολογιστή ή εκτελέστε rho pair σε τερματικό.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Σε εργασία τώρα</string>
+    <string name="settings_at_work_now_checking">Έλεγχος…</string>
+    <string name="settings_at_work_now_at_work">Σε εργασία</string>
+    <string name="settings_at_work_now_quiet">Ήσυχο</string>
+    <string name="settings_at_work_now_off">Ανενεργό ή μη προσβάσιμο</string>
+    <string name="settings_at_work_now_sign_in_failed">Αποτυχία σύνδεσης</string>
+    <string name="settings_at_work_now_processor">Επεξεργαστής</string>
+    <string name="settings_at_work_now_memory">Μνήμη</string>
+    <string name="settings_at_work_now_disk">Δίσκος</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% σε χρήση</string>
+    <string name="settings_at_work_now_free">%1$s ελεύθερα</string>
+    <string name="settings_at_work_now_free_of">%1$s από %2$s ελεύθερα</string>
+    <string name="settings_at_work_now_not_known">Άγνωστο</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Χαμηλό</string>
+    <string name="settings_at_work_now_update">Ενημερώστε το OpenRho σε αυτόν τον διακομιστή για να δείτε αυτό</string>
+    <string name="settings_at_work_now_add_computer">Προσθέστε έναν διακομιστή για να δείτε τους πράκτορές του.</string>
+    <string name="settings_at_work_now_last_seen">Τελευταία προβολή %1$s</string>
+    <string name="settings_at_work_now_just_now">μόλις τώρα</string>
+    <string name="settings_at_work_now_minutes_ago">πριν από %1$d λεπ.</string>
+    <string name="settings_at_work_now_hours_ago">πριν από %1$d ώρες</string>
+    <string name="settings_at_work_now_days_ago">πριν από %1$d μέρες</string>
+    <string name="settings_at_work_now_helper_one">και 1 βοηθός</string>
+    <string name="settings_at_work_now_helpers_many">και %1$d βοηθοί</string>
+    <string name="settings_at_work_now_untitled">Συνεδρία χωρίς τίτλο</string>
+    <string name="settings_at_work_now_opens">Ανοίγει αυτή τη συνεδρία</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Χαμηλό</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s και 1 βοηθός</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s και %3$d βοηθοί</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s και 1 βοηθός</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s και %2$d βοηθοί</string>
 </resources>

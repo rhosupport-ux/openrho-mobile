@@ -45,7 +45,7 @@ class ComposerSessionMentionTests {
 
         assertTrue(OpenCodeAutocompleteSession.isMentionable(mentionID("DrawerPolish")))
         assertFalse(OpenCodeAutocompleteSession.isMentionable("ses_short"))
-        assertEquals("New Session", OpenCodeAutocompleteSession.of(id = "ses_x", title = "  ", project = "", updatedAt = Instant.MIN).title)
+        assertEquals("New Chat", OpenCodeAutocompleteSession.of(id = "ses_x", title = "  ", project = "", updatedAt = Instant.MIN).title)
         assertEquals("@session:${mentionID("DrawerPolish")}", drawerPolish.sentToken)
 
         // Only the mention already open keeps single spaces in its query.
@@ -96,7 +96,7 @@ class ComposerSessionMentionTests {
         assertEquals("Drawer Polish", sessionRow.title)
         assertEquals("The project is the row's hint", "opencode-ios", sessionRow.label)
         assertEquals("@Drawer Polish", sessionRow.draftToken)
-        assertEquals("Session, Drawer Polish, opencode-ios", sessionRow.accessibilityLabel)
+        assertEquals("Chat, Drawer Polish, opencode-ios", sessionRow.accessibilityLabel)
 
         // Nothing fixed matches: sessions alone. A spaced query: sessions alone.
         val noFixed = AutocompleteFuzzy.displayRows(

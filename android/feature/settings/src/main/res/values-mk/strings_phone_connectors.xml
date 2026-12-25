@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Конектори на овој %1$s</string>
+    <string name="settings_phone_connectors_intro">Овој %1$s зборува директно со еден конектор. Она што моделот му го испраќа ја напушта овој %1$s; секогаш прво ќе те праша.</string>
+    <string name="settings_phone_connectors_no_model">Овде сè уште ниту еден модел не може да користи конектор. Оние што можат, тоа го кажуваат на страницата пред оваа.</string>
+    <string name="settings_phone_connectors_ours">Поврзи RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Наши сопствени алатки. Најавуваш се еднаш.</string>
+    <string name="settings_phone_connectors_ours_footer">Некои од неговите алатки го трошат твојот RHOBEAR кредит.</string>
+    <string name="settings_phone_connectors_another">Друг по адреса</string>
+    <string name="settings_phone_connectors_key">Клуч</string>
+    <string name="settings_phone_connectors_key_show">Имам клуч за него</string>
+    <string name="settings_phone_connectors_connect">Поврзи се</string>
+    <string name="settings_phone_connectors_another_footer">Работи секој MCP сервер. Ако бара најава, ќе се отвори неговата страница. Клучот останува на овој %1$s.</string>
+    <string name="settings_phone_connectors_pick">Избери ги неговите алатки</string>
+    <string name="settings_phone_connectors_on">%1$d од %2$d алатки вклучени</string>
+    <string name="settings_phone_connectors_check">Провери повторно</string>
+    <string name="settings_phone_connectors_remove">Отстрани</string>
+    <string name="settings_phone_connectors_remove_title">Да се отстрани овој конектор?</string>
+    <string name="settings_phone_connectors_remove_more">Моделите на овој %1$s повеќе не можат да го користат %2$s, а тука си одјавен од него.</string>
+    <string name="settings_phone_connectors_keep">Задржи го</string>
+    <string name="settings_phone_connectors_footer">Еден модел на телефон држи најмногу %1$d алатки одделно. Вклучи ги оние што ти трябаат.</string>
+</resources>

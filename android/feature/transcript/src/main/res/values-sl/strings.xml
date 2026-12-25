@@ -55,11 +55,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Prijavi ta odgovor</string>
     <string name="transcript_reply_listen_description">Poslušaj odgovor</string>
-    <string name="transcript_reply_listen_loading">Nalaganje zvoka odgovora</string>
     <string name="transcript_reply_listen_pause">Premor</string>
     <string name="transcript_reply_listen_resume">Nadaljuj</string>
-    <string name="transcript_reply_listen_failed">Tega odgovora ni bilo mogoče predvajati</string>
-    <string name="transcript_reply_listen_unavailable">Poslušanje ni na voljo na tem strežniku</string>
+    <string name="transcript_reply_listen_stop">Ustavi poslušanje</string>
+    <string name="transcript_reply_listen_retry">Poslušaj znova</string>
+    <string name="transcript_listen_back">15 sekund nazaj</string>
+    <string name="transcript_listen_forward">15 sekund naprej</string>
+    <string name="transcript_listen_speed">Hitrost</string>
+    <string name="transcript_listen_ready">Glas se pripravlja…</string>
+    <string name="transcript_listen_volume">Glasnost je povsem znižana.</string>
+    <string name="transcript_listen_busy">Zvok uporablja klic. Tapnite ! za nov poskus.</string>
+    <string name="transcript_listen_no_sound">Ni zvoka. Tapnite ! za drug glas.</string>
+    <string name="transcript_listen_no_voice">Ta telefon nima glasu za branje. Dodajte ga v Androidovih nastavitvah pretvorbe besedila v govor.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopiraj napako</string>
@@ -147,17 +154,17 @@
     <string name="transcript_tool_group_updates">Posodobitve</string>
     <string name="transcript_thought">Misel</string>
     <string name="transcript_thinking">Razmišljanje</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Razmišljanje: %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Ta model svojih misli ni delil.</string>
+    <string name="transcript_thought_summary">To je povzetek. Izdelovalec modela ne pošilja celotnih misli.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d misel</item>
         <item quantity="two">%1$d misli</item>
         <item quantity="few">%1$d misli</item>
         <item quantity="other">%1$d misli</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Uporabljeno %1$d orodje</item>
-        <item quantity="two">Uporabljeni %1$d orodji</item>
-        <item quantity="few">Uporabljena %1$d orodja</item>
-        <item quantity="other">Uporabljenih %1$d orodij</item>
     </plurals>
 
     <!-- Question rows -->

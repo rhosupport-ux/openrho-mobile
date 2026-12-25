@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Serweri redaktirläň…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Sorap görüň</string>
     <string name="session_starter_prompt_pick_label">Habara ýaz</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Adyny üýtgedip bolmady</string>
@@ -140,7 +139,6 @@
     <string name="session_back_to_main_description">Esasy sessiýa dolan</string>
     <string name="session_header_open_from_catch_up_label">Sessiýany açyň we «Habarly bol» bölüminden çykyň</string>
     <string name="session_header_show_details_label">Sessiýanyň maglumatlaryny görkez</string>
-    <string name="session_header_idle_description">Boş</string>
     <string name="session_header_syncing_description">Sinhronlanýar</string>
     <string name="session_header_last_known_description">Soňky belli ýagdaý</string>
     <string name="session_menu_more_description">Has köp</string>
@@ -189,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Boş</string>
     <string name="session_activity_starting_up">Başlanýar</string>
     <string name="session_activity_thinking">Pikir ýöretme</string>
     <string name="session_activity_long_work">Uzak iş</string>
@@ -201,6 +198,27 @@
     <string name="session_activity_failed">Şowsuz</string>
     <string name="session_working_stopping">Duruzylýar…</string>
     <string name="session_status_working">Işleýär</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Jogap ýazylýar</string>
+    <string name="session_now_waiting">Modele garaşylýar</string>
+    <string name="session_now_words">%1$s söz</string>
+    <string name="session_now_silent">%1$s bäri söz gelmedi</string>
+    <string name="session_now_checking">%1$s bäri söz gelmedi. Baglanyşyk barlanýar</string>
+    <string name="session_now_lost">Baglanyşyk kesildi. Täzeden synanyşylýar</string>
+    <string name="session_now_reading">Okalýar: %1$s</string>
+    <string name="session_now_writing">Ýazylýar: %1$s</string>
+    <string name="session_now_editing">Redaktirlenýär: %1$s</string>
+    <string name="session_now_searching">Gözlenýär: “%1$s”</string>
+    <string name="session_now_running">Işledilýär: %1$s</string>
+    <string name="session_now_asking">Soralýar: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">pikirleri görkez</string>
+    <string name="session_now_hide_thoughts">pikirleri gizle</string>
+    <string name="session_thinking_still">Entek pikirlenýär.</string>
+    <string name="session_thinking_answer_now">Häzir jogap ber</string>
+    <string name="session_thinking_less">Az pikirlen</string>
+    <string name="session_thinking_keep_going">Dowam et</string>
+    <string name="session_thinking_ask_failed">Modele ýetip bolmady. Ol pikirlenmegini dowam edýär</string>
     <string name="session_status_needs_input">Jogabyňyz gerek</string>
     <string name="session_status_done">Taýýar</string>
 
@@ -241,6 +259,17 @@
     <string name="session_server_reconnecting">%1$s bilen täzeden birikdirilýär…</string>
     <string name="session_server_connect_failed">%1$s bilen birigip bolmady</string>
     <string name="session_server_sign_in_failed">%1$s serwerine girip bolmady</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho %1$s kompýuterinde ýapyk</string>
+    <string name="session_server_switched_off">Telefon girişi %1$s kompýuterinde öçürilen</string>
+    <string name="session_server_lost">%1$s öçük ýa-da interneti ýok</string>
+    <string name="session_server_not_connected">%1$s birikdirilmedik</string>
+    <string name="session_server_no_internet">Siziň internetiňiz ýok</string>
+    <string name="session_server_chats_readable">Söhbetleriňizi şu ýerde henizem okap bilersiňiz</string>
+    <string name="session_server_maybe_closed">OpenRho ol ýerde ýapyk bolup biler</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Soňky gezek görlen wagty: %1$s</string>
+    <string name="session_server_seen_just_now">Soňky gezek görlen wagty: ýaňyja</string>
     <string name="session_server_pair_again">Täzeden jübütleşdir</string>
     <string name="session_server_try_again_click_label">täzeden synanyş</string>
     <string name="session_server_pair_again_click_label">täzeden jübütleşdir</string>
@@ -302,9 +331,6 @@
     <string name="session_context_accessibility_value">%2$s tokeniň %1$d%%-i ulanyldy</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Bu taslama näme edýär?</string>
-    <string name="session_starter_code_tour">Kody gysgaça düşündir</string>
-    <string name="session_starter_recent_changes">Ýakynda bu ýerde näme üýtgedi?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Netijäni täzeläp bolmady</string>

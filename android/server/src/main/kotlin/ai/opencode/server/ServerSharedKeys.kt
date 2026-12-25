@@ -468,9 +468,15 @@ object ServerSharedKeys {
     /** The RHOBEAR account "Your servers" signs in with; its session is a credential, kept like a password. */
     val rhobearAccount = SharedKey.keychain<ai.opencode.server.rhobear.RhobearAccount?>("rhobear-account", null)
 
+    /** The phone's own key for the key door, and the computers that let it in. Null until the first time. */
+    val keyDoor = SharedKey.keychain<ai.opencode.server.keydoor.KeyDoorKeys?>("key-door", null)
+
     /** A RHOBEAR sign-in that hasn't come back yet, with the secret that finishes it. */
     val rhobearPendingSignIn =
         SharedKey.keychain<ai.opencode.server.rhobear.RhobearPendingSignIn?>("rhobear-pending-sign-in", null)
+
+    /** The first start's answers: what they do, how they want to see it, what it may use. */
+    val startAnswers = SharedKey.fileStorage(FileDirectory.Documents, "start-answers.json", ai.opencode.server.model.StartAnswers())
 
     /** Agent Selection: the primary agents last listed, for Settings › Composer › Default Agent. */
     val knownPrimaryAgents = SharedKey.fileStorage<List<ai.opencode.server.model.OpenCodeAutocompleteAgent>>(
@@ -528,7 +534,7 @@ fun OpenCodeServer.remember(original: OpenCodeServer? = null) {
     var existing = savedServers.value.firstOrNull { it.persistenceID == persistenceID }
     if (existing == null) existing = savedServer.value?.takeIf { it.persistenceID == persistenceID }
     if (existing == null) existing = original?.takeIf { it.persistenceID == persistenceID }
-    val entry = keepingAddressOrder(existing)
+    val entry = keepingAddressOrder(existing).let { it.copy(reportedHostname = it.reportedHostname ?: existing?.reportedHostname) }
     if (installHistory.value != InstallHistory.paired) installHistory.set(InstallHistory.paired)
     if (savedServer.value != entry) savedServer.set(entry)
     if (savedServers.value.firstOrNull() == entry && original == null) return

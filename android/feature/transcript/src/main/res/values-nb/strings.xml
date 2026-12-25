@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Rapporter dette svaret</string>
     <string name="transcript_reply_listen_description">Lytt til svar</string>
-    <string name="transcript_reply_listen_loading">Laster inn lyd for svar</string>
     <string name="transcript_reply_listen_pause">Pause</string>
     <string name="transcript_reply_listen_resume">Fortsett</string>
-    <string name="transcript_reply_listen_failed">Kunne ikke spille av dette svaret</string>
-    <string name="transcript_reply_listen_unavailable">Lytt er ikke tilgjengelig på denne serveren</string>
+    <string name="transcript_reply_listen_stop">Stopp opplesing</string>
+    <string name="transcript_reply_listen_retry">Lytt på nytt</string>
+    <string name="transcript_listen_back">15 sekunder tilbake</string>
+    <string name="transcript_listen_forward">15 sekunder frem</string>
+    <string name="transcript_listen_speed">Hastighet</string>
+    <string name="transcript_listen_ready">Gjør stemmen klar…</string>
+    <string name="transcript_listen_volume">Volumet er skrudd helt ned.</string>
+    <string name="transcript_listen_busy">En samtale bruker lyden. Trykk på ! for å prøve igjen.</string>
+    <string name="transcript_listen_no_sound">Ingen lyd. Trykk på ! for en annen stemme.</string>
+    <string name="transcript_listen_no_voice">Telefonen har ingen stemme for opplesing. Legg til en i Androids innstillinger for tekst til tale.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopier feil</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Oppdateringer</string>
     <string name="transcript_thought">Tanke</string>
     <string name="transcript_thinking">Tenker</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Tenkte i %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Denne modellen delte ikke tankene sine.</string>
+    <string name="transcript_thought_summary">Dette er et sammendrag. Modellens produsent sender ikke de fullstendige tankene.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d tanke</item>
         <item quantity="other">%1$d tanker</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Brukte %1$d verktøy</item>
-        <item quantity="other">Brukte %1$d verktøy</item>
     </plurals>
 
     <!-- Question rows -->

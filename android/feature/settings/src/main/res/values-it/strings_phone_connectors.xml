@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Connettori su questo %1$s</string>
+    <string name="settings_phone_connectors_intro">Questo %1$s parla direttamente con un connettore. Ciò che un modello gli scrive lascia questo %1$s; ogni volta ti chiede il permesso prima.</string>
+    <string name="settings_phone_connectors_no_model">Nessun modello qui può ancora usarne uno. Quelli che possono lo dicono nella pagina precedente.</string>
+    <string name="settings_phone_connectors_ours">Connetti RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">I nostri strumenti. Accedi una volta sola.</string>
+    <string name="settings_phone_connectors_ours_footer">Alcuni dei suoi strumenti usano il tuo credito RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Un altro, con il suo indirizzo</string>
+    <string name="settings_phone_connectors_key">Chiave</string>
+    <string name="settings_phone_connectors_key_show">Ho una chiave per questo</string>
+    <string name="settings_phone_connectors_connect">Connetti</string>
+    <string name="settings_phone_connectors_another_footer">Va bene qualsiasi server MCP. Se richiede l\'accesso, si apre la sua pagina. Una chiave resta su questo %1$s.</string>
+    <string name="settings_phone_connectors_pick">Scegli i suoi strumenti</string>
+    <string name="settings_phone_connectors_on">%1$d strumenti di %2$d attivi</string>
+    <string name="settings_phone_connectors_check">Controlla di nuovo</string>
+    <string name="settings_phone_connectors_remove">Rimuovi</string>
+    <string name="settings_phone_connectors_remove_title">Rimuovere questo connettore?</string>
+    <string name="settings_phone_connectors_remove_more">I modelli su questo %1$s non possono più usare %2$s e da qui l\'accesso viene disattivato.</string>
+    <string name="settings_phone_connectors_keep">Mantieni</string>
+    <string name="settings_phone_connectors_footer">Ogni modello su un telefono tiene separati fino a %1$d strumenti. Attiva quelli che ti servono.</string>
+</resources>

@@ -16,6 +16,7 @@
     <string name="common_open_settings">Otvori postavke</string>
     <string name="common_remove">Ukloni</string>
     <string name="common_rename">Preimenovati</string>
+    <string name="common_loading">Učitavanje</string>
     <string name="common_retry">Pokušaj ponovno</string>
     <string name="common_save">Uštedjeti</string>
     <string name="common_search">Pretraži</string>
@@ -23,4 +24,5 @@
     <string name="common_settings">Postavke</string>
     <string name="common_share">Podijeli</string>
     <string name="common_try_again">Pokušaj ponovno</string>
+    <string name="common_sign_in">Prijava</string>
 </resources>

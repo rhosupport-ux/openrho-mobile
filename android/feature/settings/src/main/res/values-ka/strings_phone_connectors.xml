@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">ინტეგრაციები ამ %1$s-ზე</string>
+    <string name="settings_phone_connectors_intro">ეს %1$s ინტეგრაციას პირდაპირ უკავშირდება. რაც მოდელი მას უწერს, ამ %1$s-ს ტოვებს; ყოველ ჯერზე ჯერ თქვენ ეკითხება.</string>
+    <string name="settings_phone_connectors_no_model">აქ არცერთი მოდელი ჯერ ვერ გამოიყენებს მას. რომლებს შეუძლიათ, ამის წინა გვერდზეა მითითებული.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR-ის დაკავშირება</string>
+    <string name="settings_phone_connectors_ours_more">ჩვენი საკუთარი ხელსაწყოები. შესვლას ერთხელ გაივლით.</string>
+    <string name="settings_phone_connectors_ours_footer">მისი ზოგიერთი ხელსაწყოსთვის თქვენი RHOBEAR კრედიტი იხარჯება.</string>
+    <string name="settings_phone_connectors_another">სხვა ინტეგრაცია მისამართით</string>
+    <string name="settings_phone_connectors_key">გასაღები</string>
+    <string name="settings_phone_connectors_key_show">გასაღები მაქვს</string>
+    <string name="settings_phone_connectors_connect">დაკავშირება</string>
+    <string name="settings_phone_connectors_another_footer">ნებისმიერი MCP სერვერი გამოდგება. თუ შესვლას მოითხოვს, მისი გვერდი გაიხსნება. გასაღები ამ %1$s-ზე დარჩება.</string>
+    <string name="settings_phone_connectors_pick">ხელსაწყოების არჩევა</string>
+    <string name="settings_phone_connectors_on">%2$d ხელსაწყოდან %1$d ჩართულია</string>
+    <string name="settings_phone_connectors_check">ხელახლა შემოწმება</string>
+    <string name="settings_phone_connectors_remove">წაშლა</string>
+    <string name="settings_phone_connectors_remove_title">წაიშალოს ეს ინტეგრაცია?</string>
+    <string name="settings_phone_connectors_remove_more">ამ %1$s-ზე მოდელებს აღარ შეძლებენ %2$s-ის გამოყენებას და აქ მისგან გამოსვლაც მოხდება.</string>
+    <string name="settings_phone_connectors_keep">დატოვება</string>
+    <string name="settings_phone_connectors_footer">ტელეფონზე მოდელი ერთ ინტეგრაციიდან მაქსიმუმ %1$d ხელსაწყოს იყენებს. ჩართეთ თქვენ საჭიროები.</string>
+</resources>

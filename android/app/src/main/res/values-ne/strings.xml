@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$s सँग जडान गर्न सकिएन</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s मा जडान गर्न सकिएन</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">सर्भर</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">नाम</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s सँग जडान भयो</string>
     <string name="app_account_your_servers">तपाईंका सर्भरहरू</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR सँग साइन इन गर्नुहोस्</string>
     <string name="app_account_sign_in_hint">RHOBEAR मा साइन इन गर्नुहोस्, अनि जहाँबाट पनि तपाईंको खाताका सर्भरहरूमा पुग्न सकिन्छ — ठेगाना वा पासवर्ड चाहिँदैन।</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">साइन इन लिङ्क इमेलमा पठाउनुहोस्</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">तपाईंको RHOBEAR साइन इन सकियो। सर्भरहरू हेर्न फेरि साइन इन गर्नुहोस्।</string>
     <string name="app_account_expired">त्यो साइन इन धेरै बेर लागेर समय सकियो। फेरि प्रयास गर्नुहोस्।</string>
     <string name="app_account_failed">साइन इन पूरा भएन (%1$s)। फेरि प्रयास गर्नुहोस्।</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">प्लान</string>
+    <string name="app_plans_per_month">महिनाको %1$s</string>
+    <string name="app_plans_get">%1$s लिनुहोस्</string>
+    <string name="app_plans_terms">तपाईंले Google Play मा रद्द नगरेसम्म हरेक महिना यही मूल्यमा नवीकरण हुन्छ।</string>
+    <string name="app_plans_credits_left">%2$s मध्ये %1$s क्रेडिट बाँकी</string>
+    <string name="app_plans_renews">%1$s मा नवीकरण हुन्छ</string>
+    <string name="app_plans_ends">%1$s मा सकिन्छ</string>
+    <string name="app_plans_manage">Google Play मा व्यवस्थापन गर्नुहोस्</string>
+    <string name="app_plans_pending">Google Play अझै तपाईंको भुक्तानी पर्खिरहेको छ। भुक्तानी आइपुगेपछि तपाईंको प्लान खुल्छ।</string>
+    <string name="app_plans_has_one">यो खातामा पहिले नै प्लान छ।</string>
+    <string name="app_plans_other_account">यो Google खाताको प्लान अर्कै RHOBEAR खाताको हो। प्रयोग गर्न त्यही खाताबाट साइन इन गर्नुहोस्।</string>
+    <string name="app_plans_paid_not_open">तपाईंले भुक्तानी गर्नुभयो, तर हामीले अझै तपाईंको प्लान खोल्न सकेनौं। तपाईंले दुई पटक तिर्नु पर्दैन।</string>
+    <string name="app_plans_failed">प्लान ल्याउन सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="app_plans_you_renews">%1$s मा नवीकरण हुन्छ</string>
+    <string name="app_plans_you_ends">%1$s मा सकिन्छ</string>
+    <string name="app_plans_you_google">यो प्लान Google सँग छ, त्यसैले यसलाई Google को आफ्नै पेजमा रद्द गर्नुहोस्।</string>
+    <string name="app_plans_you_ended">तपाईंको प्लान %1$s मा सकिन्छ। त्यसअघि सबै केही तपाईंको नै हुन्छ।</string>
+    <string name="app_plans_cancel_title">%1$s रद्द गर्ने?</string>
+    <string name="app_plans_cancel_did_since">%1$s देखि तपाईंले यसको के गर्नुभयो</string>
+    <string name="app_plans_cancel_did">तपाईंले यसको के गर्नुभयो</string>
+    <string name="app_plans_cancel_until">तपाईंको प्लान %1$s सम्म चल्छ। त्यसअघि सबै केही तपाईंको नै हुन्छ। त्यसपछि यो प्लानका क्रेडिटहरू सकिन्छन्।</string>
+    <string name="app_plans_cancel_credit">तपाईंले आफैं किन्नुभएको क्रेडिट तपाईंको नै रहन्छ।</string>
+    <string name="app_plans_cancel_why">किन? भन्न चाहनुभए मात्र।</string>
+    <string name="app_plans_cancel_why_costs">धेरै महँगो पर्छ</string>
+    <string name="app_plans_cancel_why_unused">पर्याप्त प्रयोग गर्दिनँ</string>
+    <string name="app_plans_cancel_why_missing">केही छुटेको छ</string>
+    <string name="app_plans_cancel_why_broken">केही काम गरेन</string>
+    <string name="app_plans_cancel_why_once">एक पटक मात्र चाहिन्थ्यो</string>
+    <string name="app_plans_cancel_keep">मेरो प्लान राख्नुहोस्</string>
+    <string name="app_plans_cancel_at_google">Google मा रद्द गर्नुहोस्</string>
+    <string name="app_plans_delete_first">Google Play ले अझै तपाईंको प्लान नवीकरण गर्दैछ। पहिले त्यहाँ रद्द गर्नुहोस्, त्यसपछि आफ्नो खाता मेटाउनुहोस्।</string>
     <string name="app_pairing_invalid_code">यो OpenRho जोड्ने कोड होइन। तपाईंको सर्भरको OpenRho डेस्कटपमा सेटिङहरू → जोड्दै खोल्नुहोस्, अनि त्यसको QR कोड स्क्यान गर्नुहोस् वा लिङ्क प्रतिलिपि गर्नुहोस्।</string>
     <string name="app_pairing_unusable_address">यो जोड्ने कोडको “%1$s” प्रयोग गर्न सकिएन: यो %2$s।</string>
     <string name="app_pairing_loopback">यो सर्भर localhost मा मात्र सुन्छ, त्यसैले यो %1$s ले यसमा पुग्न सक्दैन। यसको सट्टा OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट जोड्नुहोस्, जुन कुनै पनि नेटवर्कबाट काम गर्छ।</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट जोडी लिङ्क टाँस्नुहोस्, वा तपाईंको OpenRho सर्भर चलाउँदा लाग्ने ठेगाना र पासवर्ड प्रयोग गर्नुहोस्।</string>
     <string name="app_server_form_hint_edit_paired">यो सर्भर जडान भएपछि परिवर्तनहरू सुरक्षित हुन्छन्। यो सर्भर कोडबाट जोडिएको थियो, त्यसैले यसको पासवर्ड सत्र टोकन हो; यसलाई बदल्नुको सट्टा नयाँ जोड्ने कोड स्क्यान गर्नुहोस्।</string>
     <string name="app_server_form_hint_edit">यो सर्भर जडान भएपछि परिवर्तनहरू सुरक्षित हुन्छन्।</string>
+    <string name="app_account_unreachable">साइन इन अहिले पुग्न सकेन। इन्टरनेट जाँच्नुहोस्, वा त्यसको सट्टा तपाईंको सर्भर जडान गर्नुहोस्।</string>
 </resources>

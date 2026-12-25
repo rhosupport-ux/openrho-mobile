@@ -28,13 +28,21 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.retry.NetworkPathClient
 import ai.opencode.server.retry.TransportFailure
+import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.rhobear.ServerAbsence
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.test.runTest
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -45,6 +53,7 @@ import java.time.Instant
 import java.util.Collections
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -221,7 +230,6 @@ class ServerLinkConnectionTests {
                 isEventStreamLive = false,
                 lastKnownActivityDeadline = now.plusMillis(HomeFeature.lastKnownActivityLifetime.inWholeMilliseconds),
                 isRecovering = true,
-                recoveryFailures = 1,
             )
         }
         assertEquals(HomeConnectionFeature.State.ConnectionStatus.connected, store.state.displayedStatus)
@@ -234,7 +242,7 @@ class ServerLinkConnectionTests {
                 connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected,
                 isRecovering = false,
                 showsRecovery = false,
-                recoveryFailures = 0,
+                absence = ServerAbsence(ServerAbsence.Reason.NoInternet),
             )
         }
         clock.advance(HomeFeature.lastKnownActivityLifetime)
@@ -325,9 +333,89 @@ class ServerLinkConnectionTests {
         assertEquals("The old failure doesn't greet the return", HomeConnectionFeature.State.ConnectionStatus.connected, store.state.displayedStatus)
         clock.advance(2.5.seconds)
         store.receive(HomeConnectionFeature.Action.ReconnectingGraceElapsed) { it.copy(showsRecovery = true) }
-        clock.advance(9.5.seconds)
-        store.receive(HomeConnectionFeature.Action.OfflineGraceElapsed(pathDown = false)) { it.copy(offlineGraceElapsed = true) }
+        // The stream hangs: not one attempt has failed, and still it ends.
+        clock.advance(2.5.seconds)
+        store.receive(HomeConnectionFeature.Action.OfflineGraceElapsed(pathDown = false)) {
+            it.copy(connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected, isRecovering = false, showsRecovery = false)
+        }
         store.finish()
+    }
+
+    // A signed-in computer that is away
+
+    private val studio = OpenCodeServer(
+        url = "https://api.rhobear.ai/v1/machines/m1/c", username = "", password = "", name = "Studio",
+        headers = listOf(OpenCodeServer.Header("Authorization", "Bearer session")),
+    )
+
+    /** The relay's answer about the one computer; null is no answer. */
+    private fun relay(answer: AtomicReference<String?>) = RhobearAccountClient(
+        http = {
+            OkHttpClient.Builder().addInterceptor { chain ->
+                val machine = answer.get() ?: throw IOException("no answer")
+                Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK")
+                    .body("{\"machine\":$machine}".toResponseBody()).build()
+            }.build()
+        },
+        // On the test's own thread: its clock doesn't wait for another.
+        io = Dispatchers.Unconfined,
+    )
+
+    @Test fun aClosedComputerIsNamedAtOnceAndConnectsTheMomentItIsBack() = runTest {
+        val clock = TestClock()
+        val answer = AtomicReference<String?>("{\"id\":\"m1\",\"name\":\"Studio\",\"online\":false,\"away\":\"closed\",\"lastSeenAt\":\"2026-12-23T06:00:00.250Z\"}")
+        val subscriptions = AtomicInteger(0)
+        val state = HomeConnectionFeature.State(server = studio, isStreaming = true, isEventStreamLive = true)
+        val store = TestStore(state, HomeConnectionFeature(), this) {
+            this[Clock] = clock
+            this[HomeSnapshotDate] = DateClient.constant(Instant.ofEpochSecond(100))
+            this[RhobearAccountClient] = relay(answer)
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(events = {
+                flow {
+                    subscriptions.incrementAndGet()
+                    emit(OpenCodeServerEvent.Connected)
+                    awaitCancellation()
+                }
+            })
+        }
+        val closed = ServerAbsence(ServerAbsence.Reason.Closed, Instant.parse("2026-12-23T06:00:00.250Z"))
+        store.send(HomeConnectionFeature.Action.ConnectionLost) {
+            it.copy(
+                connectionStatus = HomeConnectionFeature.State.ConnectionStatus.reconnecting, isEventStreamLive = false,
+                lastKnownActivityDeadline = Instant.ofEpochSecond(100).plusMillis(HomeFeature.lastKnownActivityLifetime.inWholeMilliseconds),
+                isRecovering = true,
+            )
+        }
+        clock.advance(2.seconds)
+        store.receive(HomeConnectionFeature.Action.ReconnectingGraceElapsed) { it.copy(showsRecovery = true) }
+        store.receive(HomeConnectionFeature.Action.AbsenceLearned(closed)) {
+            it.copy(
+                connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected, absence = closed,
+                isRecovering = false, showsRecovery = false,
+            )
+        }
+        // OpenRho is opened again; the stream doesn't wait out its own backoff.
+        answer.set("{\"id\":\"m1\",\"name\":\"Studio\",\"online\":true,\"away\":null}")
+        clock.advance(HomeConnectionFeature.absenceInterval)
+        store.receive(HomeConnectionFeature.Action.AbsenceLearned(null)) { it.copy(absence = null) }
+        store.receive(HomeConnectionFeature.Action.ServerConnected(studio)) {
+            it.copy(connectionStatus = HomeConnectionFeature.State.ConnectionStatus.reconnecting, hasConnected = true, isEventStreamLive = true)
+        }
+        assertEquals(1, subscriptions.get())
+        store.skipInFlightEffects()
+    }
+
+    @Test fun theInternetComingBackTakesBackYouHaveNoInternet() = runTest {
+        val state = HomeConnectionFeature.State(
+            server = server, connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected,
+            absence = ServerAbsence(ServerAbsence.Reason.NoInternet), isStreaming = true,
+        )
+        val store = TestStore(state, HomeConnectionFeature(), this) {
+            this[Clock] = TestClock()
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(events = { flow { awaitCancellation() } })
+        }
+        store.send(HomeConnectionFeature.Action.NetworkRerouted) { it.copy(absence = null) }
+        store.skipInFlightEffects()
     }
 
     /**
@@ -516,7 +604,6 @@ class ServerLinkConnectionTests {
                     connectionStatus = HomeConnectionFeature.State.ConnectionStatus.reconnecting,
                     lastKnownActivityDeadline = lostAt.plusMillis(HomeFeature.lastKnownActivityLifetime.inWholeMilliseconds),
                     isRecovering = true,
-                    recoveryFailures = 1,
                 ),
             )
         }
@@ -528,25 +615,25 @@ class ServerLinkConnectionTests {
         assertEquals("Reconnecting keeps the last-known state on screen", HomeFeature.State.Indicator.running, store.state.indicator(session))
         clock.advance(2.5.seconds)
         store.receive(HomeFeature.Action.ReconnectingGraceElapsed) { it.copy(connection = it.connection.copy(showsRecovery = true)) }
-        clock.advance(9.5.seconds)
-        // One failure in all: past the grace, but not yet an outage.
-        store.receive(HomeFeature.Action.OfflineGraceElapsed(pathDown = false)) { it.copy(connection = it.connection.copy(offlineGraceElapsed = true)) }
-        // Not forever: two minutes after the stream was live, it's no longer trusted.
-        clock.advance(107.seconds)
-        assertEquals(HomeFeature.State.Indicator.running, store.state.indicator(session))
-        clock.advance(1.seconds)
+        clock.advance(2.5.seconds)
+        // One failure in all: an attempt that hangs must not keep it Reconnecting.
+        val offline = { home: HomeFeature.State ->
+            home.copy(connection = home.connection.copy(connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected, isRecovering = false, showsRecovery = false))
+        }
+        store.receive(HomeFeature.Action.OfflineGraceElapsed(pathDown = false)) { offline(it) }
+        assertEquals("An outage has nothing trustworthy to show", HomeFeature.State.Indicator.none, store.state.indicator(session))
+        clock.advance(HomeFeature.lastKnownActivityLifetime - 5.seconds)
         store.receive(HomeFeature.Action.LastKnownActivityExpired) {
             it.copy(connection = it.connection.copy(lastKnownActivityDeadline = null))
         }
-        assertEquals(HomeFeature.State.Indicator.none, store.state.indicator(session))
         store.send(HomeFeature.Action.RetryConnectionTapped) {
-            it.copy(connection = it.connection.copy(offlineGraceElapsed = false, recoveryFailures = 0))
+            it.copy(connection = it.connection.copy(connectionStatus = HomeConnectionFeature.State.ConnectionStatus.reconnecting, isRecovering = true, showsRecovery = true))
         }
         clock.advance(250.milliseconds)
-        store.receive(HomeFeature.Action.SnapshotFailed) { it.copy(connection = it.connection.copy(recoveryFailures = 1)) }
+        store.receive(HomeFeature.Action.SnapshotFailed)
         store.receive(detail(SessionFeature.Action.RequestsConnectionChanged(false)))
-        clock.advance(12.seconds)
-        store.receive(HomeFeature.Action.OfflineGraceElapsed(pathDown = false)) { it.copy(connection = it.connection.copy(offlineGraceElapsed = true)) }
+        clock.advance(5.seconds)
+        store.receive(HomeFeature.Action.OfflineGraceElapsed(pathDown = false)) { offline(it) }
         assertFalse(store.state.isConnected)
         assertEquals(snapshot.projects, store.state.projects)
         assertEquals(snapshot.sessions, store.state.sessions)
