@@ -9,7 +9,8 @@ def adb(*a, text=True):
     except subprocess.TimeoutExpired: print("PANIC the phone stopped answering at", a[0], a[1], flush=True); sys.exit(1)
 def sh(*a): return adb("shell", *a)
 def nodes(*every):
-    sh("uiautomator", "dump", *every, "/sdcard/ui.xml")
+    # Every window: the call's ball is one of its own over the page.
+    sh("uiautomator", "dump", *every, "--windows", "/sdcard/ui.xml")
     xml = adb("exec-out", "cat", "/sdcard/ui.xml")
     try: root = ET.fromstring(xml)
     except ET.ParseError: return []
