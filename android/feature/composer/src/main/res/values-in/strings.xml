@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Memuat agen…</string>
     <string name="composer_agent_server_default">Bawaan server</string>
     <string name="composer_agent_default_title">Agen bawaan</string>
-    <string name="composer_agent_default_footer">Sesi baru dimulai dengan agen ini. Tiap sesi mengingat agen yang Anda pilih.</string>
+    <string name="composer_agent_default_footer">Obrolan baru dimulai dengan agen ini. Setiap obrolan mengingat agen yang Anda pilih.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Jendela bidik</string>
@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">Periksa ejaan atau coba pencarian lain.</string>
     <string name="composer_model_load_failed_title">Gagal memuat model</string>
     <string name="composer_model_empty_title">Tidak ada model</string>
-    <string name="composer_model_empty_message">Hubungkan penyedia di OpenRho pada server Anda, lalu coba lagi.</string>
+    <string name="composer_model_empty_message">Hubungkan penyedia di OpenRho pada komputer Anda, lalu coba lagi.</string>
     <string name="composer_model_unfavorite">Hapus dari favorit</string>
     <string name="composer_model_favorite">Jadikan favorit</string>
     <string name="composer_model_choose_description">Pilih model</string>
@@ -157,7 +157,7 @@
     <string name="composer_attachment_menu_paste">Tempel</string>
     <string name="composer_attachment_menu_connectors">Konektor</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Sesi baru</string>
+    <string name="composer_autocomplete_new_session">Obrolan baru</string>
     <string name="composer_autocomplete_skill">Keahlian</string>
     <string name="composer_autocomplete_subagent">Subagen</string>
     <string name="composer_autocomplete_command">Perintah</string>
@@ -167,7 +167,7 @@
     <string name="composer_autocomplete_skill_description">Keahlian, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagen, %1$s</string>
     <string name="composer_autocomplete_file_description">Berkas, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sesi, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Obrolan, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Perintah, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Perintah, %1$s, %2$s</string>
     <!-- Send and upload failures -->

@@ -22,7 +22,7 @@
     <string name="voice_unmute">Bunyikan</string>
     <string name="voice_stage_pause">Jeda</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Ucapkan sesuatu ke sesi Anda.</string>
+    <string name="voice_transcript_empty">Katakan sesuatu pada agen Anda.</string>
     <string name="voice_transcript_you">Anda</string>
     <string name="voice_transcript_user_line_description">Anda: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Mendengarkan</string>
     <string name="voice_status_ending">Mengakhiri…</string>
     <string name="voice_status_ended">Berakhir</string>
-    <string name="voice_session_new_title">Sesi baru</string>
+    <string name="voice_session_new_title">Obrolan baru</string>
     <string name="voice_call_note_builtin_fallback">Menggunakan pendelegasi bawaan untuk panggilan ini</string>
 
     <!-- Floating call tag and spoken length -->
@@ -99,7 +99,7 @@
     <string name="voice_provider_state_offline">Luring</string>
     <string name="voice_provider_place_phone">Ponsel ini</string>
     <string name="voice_provider_place_tablet">Tablet ini</string>
-    <string name="voice_provider_brand_computer_account">Akun Server Anda</string>
+    <string name="voice_provider_brand_computer_account">Akun di Komputer Anda</string>
     <string name="voice_provider_brand_openai_account">Akun OpenAI Anda</string>
     <string name="voice_provider_name">%1$s di %2$s</string>
     <string name="voice_provider_subtitle">Di %1$s</string>
@@ -107,10 +107,10 @@
     <string name="voice_provider_key_placeholder">Kunci API %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Kunci di server Anda</string>
+    <string name="voice_key_source_server_row_title">Kunci di Komputer Anda</string>
     <string name="voice_key_source_phone_footer">Panggilan menggunakan kunci OpenAI atau xAI Anda sendiri.</string>
-    <string name="voice_key_source_server_footer">Panggilan menggunakan kunci %1$s di server Anda.</string>
-    <string name="voice_key_source_opencode_footer">Biaya panggilan dibebankan ke ruang kerja OpenRho Console Anda.</string>
+    <string name="voice_key_source_server_footer">Panggilan memakai kunci %1$s di komputer Anda.</string>
+    <string name="voice_key_source_opencode_footer">Panggilan ditagihkan ke akun yang masuk di komputer Anda.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Siapkan di ponsel ini</string>
@@ -118,19 +118,19 @@
     <string name="voice_fix_choose_provider">Pilih penyedia</string>
     <string name="voice_fix_update_opencode">Perbarui OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s memerlukan OpenRho versi lebih baru untuk panggilan suara.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Server Anda memerlukan OpenRho versi lebih baru untuk panggilan suara.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Komputer Anda butuh OpenRho yang lebih baru untuk panggilan suara.</string>
     <string name="voice_diagnosis_no_key">%1$s tidak memiliki kunci untuk panggilan suara.</string>
-    <string name="voice_diagnosis_your_server_no_key">Server Anda tidak memiliki kunci untuk panggilan suara.</string>
+    <string name="voice_diagnosis_your_server_no_key">Komputer Anda tidak punya kunci untuk panggilan suara.</string>
     <string name="voice_diagnosis_unreachable">Gagal menjangkau %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Gagal menjangkau server Anda.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Tidak bisa menghubungi komputer Anda.</string>
     <string name="voice_diagnosis_failed">%1$s gagal memulai panggilan.</string>
-    <string name="voice_diagnosis_your_server_failed">Server Anda gagal memulai panggilan.</string>
+    <string name="voice_diagnosis_your_server_failed">Komputer Anda tidak bisa memulai panggilan.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI tidak menerima kunci di %1$s ini.</string>
     <string name="voice_diagnosis_missing_phone_key">Tambahkan kunci API %1$s Anda untuk melakukan panggilan dari %2$s ini.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Ponsel ini belum bisa mengubah ucapan jadi teks sekarang. Coba lagi sebentar.</string>
-    <string name="voice_error_microphone_denied">Izinkan akses mikrofon di pengaturan untuk berbicara dengan sesi Anda.</string>
+    <string name="voice_error_microphone_denied">Izinkan akses mikrofon di Pengaturan agar bisa bicara dengan agen Anda.</string>
     <string name="voice_error_audio_format_unavailable">Format perangkat keras audio tidak didukung.</string>
     <string name="voice_error_audio_engine_rejected">Gagal memulai audio panggilan. Coba lagi beberapa saat lagi.</string>
     <string name="voice_error_server_unsupported">Server ini memerlukan OpenRho versi lebih baru untuk panggilan suara</string>
@@ -178,9 +178,9 @@
     <string name="voice_open_link_card_title">Buka %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Sesi</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live langsung mendelegasikan ke sesi di layar. Pilih penyedia suara OpenAI untuk menggunakan sesi OpenRho.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s langsung mendelegasikan ke sesi di layar. Ganti model suara ke GPT-Live untuk menggunakan sesi OpenRho.</string>
+    <string name="voice_delegator_session_fallback">Obrolan</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live langsung beralih ke obrolan di layar. Pilih penyedia suara OpenAI untuk memakai obrolan OpenRho.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s langsung beralih ke obrolan di layar. Ganti model suara ke GPT-Live untuk memakai obrolan OpenRho.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d dtk</string>
@@ -209,11 +209,11 @@
     <string name="voice_maker_says_unsupported">%1$s tidak bisa membaca dengan suara itu.</string>
     <string name="voice_maker_says_maker_down">%1$s sedang tidak menjawab.</string>
     <string name="voice_maker_says_no_answer">%1$s tidak menjawab.</string>
-    <string name="voice_maker_needs_newer_openrho">Server Anda butuh OpenRho yang lebih baru.</string>
+    <string name="voice_maker_needs_newer_openrho">Komputer Anda butuh OpenRho yang lebih baru.</string>
     <string name="voice_maker_reads_instead">%1$s %2$s Anda yang membacakan ini.</string>
     <string name="voice_maker_writes_instead">%1$s %2$s Anda menuliskan ini.</string>
     <string name="voice_maker_error_broken">Tidak bisa menyelesaikan suara</string>
-    <string name="voice_maker_error_needs_update">Perbarui OpenRho di server Anda</string>
+    <string name="voice_maker_error_needs_update">Perbarui OpenRho di komputer Anda</string>
     <string name="voice_maker_sample_text">Hai, aku siap membaca jawaban Anda.</string>
     <string name="voice_maker_price_see">Harga: lihat %1$s</string>
     <string name="voice_maker_price_free">Gratis</string>

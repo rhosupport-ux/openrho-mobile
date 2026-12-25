@@ -21,22 +21,22 @@
     <string name="drawer_for_you_open_action">Lihat apa yang agen tunjukkan dan tanyakan kepada Anda</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Tutup daftar sesi</string>
+    <string name="drawer_close_description">Tutup daftar obrolan</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Hapus “%1$s”?</string>
-    <string name="drawer_delete_session_message">Sesi ini akan dihapus dari server untuk semua klien.</string>
-    <string name="drawer_new_session">Sesi baru</string>
+    <string name="drawer_delete_session_message">Ini akan menghapus obrolan dari server untuk semua klien.</string>
+    <string name="drawer_new_session">Obrolan baru</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Sesi</string>
+    <string name="drawer_side_chat">Obrolan</string>
     <string name="drawer_side_code">Kode</string>
-    <string name="drawer_side_label">Sesi atau Kode</string>
+    <string name="drawer_side_label">Obrolan atau Kode</string>
     <string name="drawer_start_voice_call_description">Mulai panggilan suara</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Diarsipkan</string>
     <string name="drawer_archived_search_placeholder">Cari arsip</string>
-    <string name="drawer_archived_empty">Tidak ada sesi yang diarsipkan</string>
+    <string name="drawer_archived_empty">Tidak ada obrolan arsip</string>
     <string name="drawer_no_results">Tidak ada hasil</string>
 
     <!-- Session row actions -->
@@ -62,20 +62,20 @@
     <string name="drawer_section_older">Lebih lama</string>
     <string name="drawer_show_all">Tampilkan semua</string>
     <string name="drawer_all_projects">Semua proyek</string>
-    <string name="drawer_new_session_in_project">Sesi baru di %1$s</string>
+    <string name="drawer_new_session_in_project">Obrolan baru di %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="other">%1$d sesi</item>
+        <item quantity="other">%1$d obrolan</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Geser untuk meninjau sesi yang belum dibaca dan sedang menunggu</string>
+    <string name="drawer_catch_up_open_action">Geser untuk menelusuri obrolan belum dibaca dan menunggu</string>
     <string name="drawer_mark_all_read">Tandai semua sudah dibaca</string>
     <string name="drawer_whats_new">Yang baru</string>
     <string name="drawer_whats_new_hide">Sembunyikan</string>
-    <string name="drawer_empty_title">Tidak ada sesi</string>
-    <string name="drawer_empty_message">Mulai dengan Sesi baru.</string>
+    <string name="drawer_empty_title">Belum ada obrolan</string>
+    <string name="drawer_empty_message">Mulai dengan Obrolan baru.</string>
     <string name="drawer_search_no_results_title">Tidak ada hasil untuk “%1$s”</string>
     <string name="drawer_search_no_results_message">Periksa ejaan atau coba pencarian lain.</string>
-    <string name="drawer_load_more_description">Memuat sesi lainnya</string>
-    <string name="drawer_load_more_failed">Gagal memuat sesi lainnya</string>
+    <string name="drawer_load_more_description">Memuat lebih banyak obrolan</string>
+    <string name="drawer_load_more_failed">Gagal memuat lebih banyak obrolan</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Batalkan pilihan</string>
@@ -84,22 +84,22 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Opsi lainnya</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="other">Hapus %1$d sesi?</item>
+        <item quantity="other">Hapus %1$d obrolan?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Sesi-sesi ini akan dihapus dari server untuk semua klien.</string>
+    <string name="drawer_delete_sessions_message">Ini akan menghapusnya dari server untuk semua klien.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Belum dibaca</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Buka sesi</string>
+    <string name="drawer_button_open_sessions_description">Buka obrolan</string>
     <string name="drawer_button_hide_sidebar_description">Sembunyikan panel samping</string>
     <string name="drawer_button_show_sidebar_description">Tampilkan panel samping</string>
-    <string name="drawer_button_attention_state">Ada sesi yang perlu masukan Anda</string>
-    <string name="drawer_button_unread_state">Sesi belum dibaca</string>
+    <string name="drawer_button_attention_state">Ada obrolan yang butuh masukan Anda</string>
+    <string name="drawer_button_unread_state">Obrolan belum dibaca</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Cari sesi</string>
+    <string name="drawer_search_description">Cari obrolan</string>
     <string name="drawer_search_cancel_description">Batalkan pencarian</string>
 
     <!-- Pin drop zone -->
@@ -145,19 +145,19 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Gagal menghapus “%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="other">Gagal menghapus %1$d sesi</item>
+        <item quantity="other">Gagal menghapus %1$d obrolan</item>
     </plurals>
     <string name="drawer_archive_error">Gagal mengarsipkan “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="other">Gagal mengarsipkan %1$d sesi</item>
+        <item quantity="other">Gagal mengarsipkan %1$d obrolan</item>
     </plurals>
     <string name="drawer_unarchive_error">Gagal mengeluarkan “%1$s” dari arsip</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="other">Gagal mengeluarkan %1$d sesi dari arsip</item>
+        <item quantity="other">Gagal mengeluarkan %1$d obrolan dari arsip</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Sesi baru</string>
+    <string name="drawer_session_activity_new_session">Obrolan baru</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">sekarang</string>
@@ -173,12 +173,12 @@
     <string name="drawer_date_yesterday">Kemarin</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Bantu saya memperbaiki layar sesi. Tunjukkan temuan Anda dan jelaskan perubahannya.</string>
+    <string name="drawer_appearance_preview_user_text">Bantu saya memperbaiki layar obrolan. Tunjukkan apa yang Anda temukan dan jelaskan perubahannya.</string>
     <string name="drawer_appearance_preview_assistant_text">Saya menemukan masalah tata letak di `SessionView.swift`. Transkrip dan kolom pesan berbagi ruang vertikal yang tersedia, jadi keyboard berguna untuk menguji batas tata letaknya.</string>
     <string name="drawer_appearance_preview_changes_heading">Yang akan saya ubah</string>
     <string name="drawer_appearance_preview_change_composer">Jaga kolom pesan tetap di atas keyboard.</string>
     <string name="drawer_appearance_preview_change_scroll">Tahan posisi gulir saat teks masuk.</string>
     <string name="drawer_appearance_preview_change_tools">Buat **progres alat** mudah dibaca.</string>
     <string name="drawer_notifications_change_error">Gagal mengubah notifikasi. Coba lagi.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Server Anda perlu OpenRho yang lebih baru.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Komputer Anda butuh OpenRho yang lebih baru.</string>
 </resources>

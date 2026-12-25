@@ -17,9 +17,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Memuat pesan sebelumnya</string>
-    <string name="transcript_empty_loading_description">Memuat sesi</string>
+    <string name="transcript_empty_loading_description">Memuat obrolan</string>
     <string name="transcript_empty_title">Belum ada pesan</string>
-    <string name="transcript_empty_subtitle">Mulai sesi di bawah</string>
+    <string name="transcript_empty_subtitle">Tulis di bawah untuk mulai</string>
     <string name="transcript_compaction_queued">Peringkasan dalam antrean</string>
 
     <!-- Code blocks -->
@@ -76,7 +76,7 @@
     <string name="transcript_tool_failed">Gagal</string>
     <string name="transcript_tool_running">Berjalan</string>
     <string name="transcript_tool_completed">Selesai</string>
-    <string name="transcript_subagent_open_click_label">Buka sesi subagen</string>
+    <string name="transcript_subagent_open_click_label">Buka obrolan subagen</string>
     <string name="transcript_tool_group_failed_count">%1$d gagal</string>
     <string name="transcript_expanded">Dibentangkan</string>
     <string name="transcript_collapsed">Diciutkan</string>
@@ -211,7 +211,7 @@
     <string name="transcript_failed_send_move_to">Pindahkan ke %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Sesi baru</string>
+    <string name="transcript_session_link_new_session">Obrolan baru</string>
     <string name="transcript_links_to_description">Tautan ke %1$s</string>
     <string name="transcript_link_preview_video">Video</string>
     <string name="transcript_link_preview_post">Postingan</string>
