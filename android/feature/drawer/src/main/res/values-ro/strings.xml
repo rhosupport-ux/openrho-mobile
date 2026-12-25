@@ -15,6 +15,12 @@
     <string name="drawer_catch_up_swipe_keep_unread">Păstrează\nnecitită</string>
 
     <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Pentru tine</string>
+    <string name="drawer_for_you_leave_description">Părăsește Pentru tine</string>
+    <string name="drawer_for_you_later">Mai târziu</string>
+    <string name="drawer_for_you_done">Gata</string>
+    <string name="drawer_for_you_sent">Trimis</string>
+    <string name="drawer_for_you_open_action">Vezi ce îți arată și ce te întreabă agenții tăi</string>
 
     <!-- Drawer container -->
     <string name="drawer_close_description">Închide lista de chat-uri</string>
@@ -25,6 +31,7 @@
     <string name="drawer_new_session">Chat nou</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_side_chat">Chat</string>
+    <string name="drawer_side_code">Cod</string>
     <string name="drawer_side_label">Chat sau Code</string>
     <string name="drawer_start_voice_call_description">Pornește un apel vocal</string>
 
@@ -138,6 +145,7 @@
     <string name="drawer_row_muted_state">Cu notificările oprite</string>
     <string name="drawer_row_hidden_state">Ascunsă</string>
     <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Început de %1$s</string>
     <string name="drawer_row_unread_state">Necitită</string>
     <string name="drawer_row_unsent_failed_state">Trimiterea nu a reușit</string>
     <string name="drawer_row_unsent_sending_state">Se trimite</string>

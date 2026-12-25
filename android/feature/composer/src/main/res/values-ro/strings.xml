@@ -83,6 +83,7 @@
     <string name="composer_request_summary_show_command_action">Arată comanda completă</string>
     <string name="composer_request_summary_show_details_action">Arată toate detaliile</string>
     <string name="composer_request_show_scope_action">Arată pentru ce nu se va mai cere permisiunea</string>
+    <string name="composer_request_always">Mereu</string>
     <string name="composer_request_sending_description">Se trimite</string>
 
     <!-- Request review sheet -->
@@ -160,6 +161,7 @@
     <string name="composer_attachment_menu_files">Fișiere</string>
     <string name="composer_attachment_menu_location">Locația</string>
     <string name="composer_attachment_menu_paste">Lipește</string>
+    <string name="composer_attachment_menu_connectors">Conectori</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Chat nou</string>
     <string name="composer_autocomplete_skill">Abilitate</string>
