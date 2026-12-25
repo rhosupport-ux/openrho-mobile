@@ -19,9 +19,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Caricamento messaggi precedenti</string>
-    <string name="transcript_empty_loading_description">Caricamento sessione</string>
+    <string name="transcript_empty_loading_description">Caricamento chat</string>
     <string name="transcript_empty_title">Ancora nessun messaggio</string>
-    <string name="transcript_empty_subtitle">Avvia la sessione qui sotto</string>
+    <string name="transcript_empty_subtitle">Scrivi qui sotto per iniziare</string>
     <string name="transcript_compaction_queued">Compattazione in coda</string>
 
     <!-- Code blocks -->
@@ -78,7 +78,7 @@
     <string name="transcript_tool_failed">Operazione non riuscita</string>
     <string name="transcript_tool_running">In esecuzione</string>
     <string name="transcript_tool_completed">Completato</string>
-    <string name="transcript_subagent_open_click_label">Apri la sessione del subagente</string>
+    <string name="transcript_subagent_open_click_label">Apri la chat del subagente</string>
     <string name="transcript_tool_group_failed_count">%1$d non riusciti</string>
     <string name="transcript_expanded">Espanso</string>
     <string name="transcript_collapsed">Compresso</string>
@@ -235,7 +235,7 @@
     <string name="transcript_failed_send_move_to">Sposta in %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Nuova sessione</string>
+    <string name="transcript_session_link_new_session">Nuova chat</string>
     <string name="transcript_links_to_description">Rimanda a %1$s</string>
     <string name="transcript_link_preview_video">Video</string>
     <string name="transcript_link_preview_post">Post</string>
