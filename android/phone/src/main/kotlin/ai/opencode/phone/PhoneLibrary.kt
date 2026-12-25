@@ -70,7 +70,7 @@ class PhoneLibrary(
          * How many pieces of a file behind a sign-in are asked for at the same time: their addresses run out,
          * so they are fetched just before use. A free file's pieces are all handed over at once.
          */
-        const val atOnceSignedIn: Int = 3
+        const val atOnce: Int = 3
 
         const val DEFAULT_WHO: String = "phone-library"
 
@@ -333,8 +333,6 @@ class PhoneLibrary(
             }
             toJoin.add(place)
         }
-        // Every missing piece of every file goes to the session in one call, so a free download hands them all over
-        // at once.
         setState(PhoneModelState.Loading(done, card.bytes), card)
         if (missing.isNotEmpty()) fetch(missing, card, part, allowsCellular, token)
         setState(PhoneModelState.Checking, card)
@@ -362,8 +360,8 @@ class PhoneLibrary(
         allowsCellular: Boolean,
         token: String?,
     ) {
-        val width = if (token == null) jobs.size else atOnceSignedIn
-        val workers = minOf(width, jobs.size)
+        // A stop throws unfinished pieces away, so only a few are ever on their way.
+        val workers = minOf(atOnce, jobs.size)
         coroutineScope {
             val next = AtomicInteger(0)
             repeat(workers) {
