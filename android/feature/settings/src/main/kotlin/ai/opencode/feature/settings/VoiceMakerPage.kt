@@ -4,8 +4,8 @@ import ai.opencode.core.ui.LoadingRows
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeShape
-import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTextField
+import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.ThisDevice
@@ -19,6 +19,7 @@ import ai.opencode.feature.voice.VoiceMakerVoice
 import ai.opencode.feature.voice.VoiceMakerVoicesAnswer
 import ai.opencode.feature.voice.VoiceMakerWire
 import ai.opencode.feature.voice.VoiceSpeechModel
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -363,6 +365,7 @@ internal fun VoiceMakerVoicesPage(store: SettingsStore, makerID: String, modelID
                             VoiceRow(
                                 voice = entry,
                                 maker = name,
+                                face = voiceFace(makerID, entry.id),
                                 isPicked = picked?.voice == entry.id,
                                 isPlaying = playing == VoiceMakerSample.key(makerID, modelID, entry.id),
                                 onPick = { pickVoice(entry) },
@@ -376,10 +379,30 @@ internal fun VoiceMakerVoicesPage(store: SettingsStore, makerID: String, modelID
     }
 }
 
+/** One drawn character for each voice of ours. Another maker's voice with the same name is somebody else. */
+internal fun voiceFace(makerID: String, voiceID: String): Int? =
+    if (makerID != "rhobear") {
+        null
+    } else {
+        when (voiceID) {
+            "alba" -> R.drawable.voice_face_alba
+            "michael" -> R.drawable.voice_face_michael
+            "fantine" -> R.drawable.voice_face_fantine
+            "june" -> R.drawable.voice_face_june
+            "rowan" -> R.drawable.voice_face_rowan
+            "wren" -> R.drawable.voice_face_wren
+            "cal" -> R.drawable.voice_face_cal
+            "otis" -> R.drawable.voice_face_otis
+            "rhett" -> R.drawable.voice_face_rhett
+            else -> null
+        }
+    }
+
 @Composable
 private fun VoiceRow(
     voice: VoiceMakerVoice,
     maker: String,
+    face: Int?,
     isPicked: Boolean,
     isPlaying: Boolean,
     onPick: () -> Unit,
@@ -391,6 +414,9 @@ private fun VoiceRow(
             onClick = onPick,
             role = Role.RadioButton,
         ) {
+            face?.let {
+                Image(painterResource(it), contentDescription = null, modifier = Modifier.padding(end = 10.dp).size(28.dp).clip(CircleShape))
+            }
             SettingsRowText(voice.name, voice.detail, Modifier.weight(1f))
             Box(Modifier.size(20.dp)) {
                 if (isPicked) OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 20.dp, tint = OpenCodeTheme.colors.selection)
