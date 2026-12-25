@@ -56,7 +56,7 @@ struct GuardDetails: View {
 
   private var always: some View {
     VStack(alignment: .leading, spacing: 4) {
-      Text("Allowed from now on: \(Text(verbatim: GuardWords.allows(question, level: pick.level(for: question))).bold()). Take it back in Settings, What May It Do.")
+      Text("Allowed from now on: \(Text(verbatim: GuardWords.allows(question, level: pick.level(for: question))).bold()). Take it back in Settings, Permissions.")
         .font(.subheadline)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityIdentifier("guard-allows")

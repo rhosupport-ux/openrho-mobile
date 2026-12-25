@@ -21,11 +21,11 @@
     <string name="settings_start_another">Näita veel ühte</string>
     <string name="settings_start_play">Esita</string>
     <string name="settings_start_pause">Peata</string>
-    <string name="settings_start_models_title">Kasuta mis tahes mudelit: meie oma, sinu klahv või tasuta omad sinu arvutis.</string>
+    <string name="settings_start_models_title">Kasuta mis tahes mudelit: meie oma, sinu võti või tasuta omad sinu arvutis.</string>
     <string name="settings_start_models_intro">Mudel on see, millega ta mõtleb. Muuda teda, millal sa soovid.</string>
     <string name="settings_start_brain_ours">Meie oma</string>
     <string name="settings_start_brain_ours_note">Üks konto, maksad selle eest, mida kasutad</string>
-    <string name="settings_start_brain_key">Sinu oma klahv</string>
+    <string name="settings_start_brain_key">Sinu oma võti</string>
     <string name="settings_start_brain_key_note">Maksad juba OpenAI-le või Anthropicule? Kasuta seda</string>
     <string name="settings_start_brain_here">Tasuta mudel</string>
     <string name="settings_start_brain_here_note">Töötab sinu arvutis ja pole tasuline. Näitame, kuidas</string>
@@ -58,7 +58,7 @@
     <string name="settings_start_choose_sign_in">Logi sisse RHOBEAR\'iga</string>
     <string name="settings_start_choose_sign_in_note">Apple, Google, GitHub või e-post. Ta leiab sinu arvuti iseenesest</string>
     <string name="settings_start_choose_computer">Ühenda minu arvuti</string>
-    <string name="settings_start_choose_computer_note">Tal on juba minu klahv või minu ChatGPT</string>
+    <string name="settings_start_choose_computer_note">Tal on juba minu võti või minu ChatGPT</string>
     <string name="settings_start_sign_in_intro">Esimene kord siin? Samade nuppudega teed ka konto.</string>
     <string name="settings_start_connect_title">Ühenda oma server</string>
     <string name="settings_start_connect_intro">OpenRho töötab sinu serveris. Ühenda see ja saad sellest rääkida ükskõik kust.</string>
@@ -96,7 +96,7 @@
     <string name="settings_start_servers_size">%1$d GB mälu</string>
     <string name="settings_start_servers_size_note">Alates %1$d tuumast ja %2$d GB ketast</string>
     <string name="settings_start_card_skill">Sinu AI õpib selle ära. See töötab sinu serveris.</string>
-    <string name="settings_start_card_model">Vali see mis tahes seansis, oma klahviga või oma paketiga.</string>
+    <string name="settings_start_card_model">Vali see mis tahes seansis, oma võtmega või oma paketiga.</string>
     <string name="settings_start_card_works">Logi sinna sisse üks kord. Sinu AI küsib sind, enne kui midagi saadab, muudab või kustutab.</string>
     <string name="settings_start_card_ours">Sinu AI kasutab seda sinu serverist.</string>
     <string name="settings_start_ask_setup">Palu minu AI-l see seadistada</string>

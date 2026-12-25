@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Neler yapabilir</string>
+    <string name="settings_may_do_title">İzinler</string>
     <string name="settings_may_do_every_chat">Her sohbet</string>
     <string name="settings_may_do_every_chat_footer">Bir sohbet için bunu o sohbetin menüsünden değiştirin. Tüm sohbetler için bilgisayarınızda değiştirin.</string>
     <string name="settings_may_do_mode_ask">Önce bana sor</string>
-    <string name="settings_may_do_mode_big">Önemli işlemlerde sor</string>
-    <string name="settings_may_do_mode_go">Sormadan devam et</string>
+    <string name="settings_may_do_mode_big">Büyük değişikliklerden önce sor</string>
+    <string name="settings_may_do_mode_go">Tam erişim</string>
     <string name="settings_may_do_allowed_header">Her zaman izinli</string>
     <string name="settings_may_do_empty">Henüz bir şey yok. Her seferinde size sorar.</string>
-    <string name="settings_may_do_take_back">Geri al</string>
+    <string name="settings_may_do_take_back">Kaldır</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s iznini geri al</string>
     <string name="settings_may_do_take_back_footer">Birini geri alırsanız size tekrar sorar.</string>

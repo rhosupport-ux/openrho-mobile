@@ -41,7 +41,7 @@
     <string name="server_run_error_quota">U arrit kufiri i përdorimit</string>
     <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
     <string name="server_run_error_no_credit">Të ka mbaruar krediti.</string>
-    <string name="server_run_error_auth">Ofruesi refuzoi tastin API</string>
+    <string name="server_run_error_auth">Ofruesi refuzoi çelësin API</string>
     <string name="server_run_error_invalid_request">Ofruesi refuzoi kërkesën</string>
     <string name="server_run_error_overloaded">Modeli është i mbingarkuar</string>
     <string name="server_run_error_internal">Ofruesi pati një problem</string>

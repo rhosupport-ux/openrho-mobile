@@ -265,7 +265,7 @@
     <string name="composer_guard_level_live">Tämä palvelin on merkitty Live-tilaan: sitä käytetään jo nyt. Joten kysytään joka kerta, ei koskaan Aina.</string>
     <string name="composer_guard_level_change">Siellä se voi muuttaa, käynnistää uudelleen ja poistaa.</string>
     <string name="composer_guard_waits_since">Odotettu %1$s alkaen</string>
-    <string name="composer_guard_allowed_from_now">Sallitaan tästä eteenpäin: %1$s. Voit perua sen asetuksista, kohdasta Mitä se saa tehdä.</string>
+    <string name="composer_guard_allowed_from_now">Sallitaan tästä eteenpäin: %1$s. Voit perua sen asetuksista, kohdasta Käyttöoikeudet.</string>
     <string name="composer_guard_scope_selected">Valittu</string>
     <string name="composer_guard_yes_once">Kyllä, kerran</string>
     <string name="composer_guard_yes_chat">Kyllä, tässä keskustelussa</string>

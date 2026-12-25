@@ -21,11 +21,11 @@
     <string name="settings_start_another">Mostra\'n un altre</string>
     <string name="settings_start_play">Reprodueix</string>
     <string name="settings_start_pause">Pausa</string>
-    <string name="settings_start_models_title">Fes servir qualsevol model: els nostres, la teva tecla, o de gratuïts al teu propi ordinador.</string>
+    <string name="settings_start_models_title">Fes servir qualsevol model: els nostres, la teva clau, o de gratuïts al teu propi ordinador.</string>
     <string name="settings_start_models_intro">El model és amb què pensa. Canvia\'l quan vulguis.</string>
     <string name="settings_start_brain_ours">El nostre</string>
     <string name="settings_start_brain_ours_note">Un compte, pagues pel que fas servir</string>
-    <string name="settings_start_brain_key">La teva pròpia tecla</string>
+    <string name="settings_start_brain_key">La teva pròpia clau</string>
     <string name="settings_start_brain_key_note">Ja pagues OpenAI o Anthropic? Fes servir-la</string>
     <string name="settings_start_brain_here">Un de gratuït</string>
     <string name="settings_start_brain_here_note">S\'executa al teu ordinador i no costa res. T\'ho ensenyem</string>
@@ -58,7 +58,7 @@
     <string name="settings_start_choose_sign_in">Inicia la sessió amb RHOBEAR</string>
     <string name="settings_start_choose_sign_in_note">Apple, Google, GitHub o correu electrònic. Troba el teu ordinador tot sol</string>
     <string name="settings_start_choose_computer">Connecta el meu ordinador</string>
-    <string name="settings_start_choose_computer_note">Ja té la meva tecla o el meu ChatGPT</string>
+    <string name="settings_start_choose_computer_note">Ja té la meva clau o el meu ChatGPT</string>
     <string name="settings_start_sign_in_intro">Nou aquí? Els mateixos botons et creen el compte.</string>
     <string name="settings_start_connect_title">Connecta el teu ordinador</string>
     <string name="settings_start_connect_intro">L\'OpenRho funciona al teu ordinador. Connecta-lo i podràs parlar amb ell des de qualsevol lloc.</string>
@@ -96,7 +96,7 @@
     <string name="settings_start_servers_size">%1$d GB de memòria</string>
     <string name="settings_start_servers_size_note">Des de %1$d nuclis i %2$d GB de disc</string>
     <string name="settings_start_card_skill">La teva IA aprèn això. S\'executa al teu ordinador.</string>
-    <string name="settings_start_card_model">Tria\'l en qualsevol xat, amb la teva tecla o el teu pla.</string>
+    <string name="settings_start_card_model">Tria\'l en qualsevol xat, amb la teva clau o el teu pla.</string>
     <string name="settings_start_card_works">Inicia-hi sessió una vegada. La teva IA pregunta abans d\'enviar, canviar o suprimir res.</string>
     <string name="settings_start_card_ours">La teva IA el fa servir des del teu ordinador.</string>
     <string name="settings_start_ask_setup">Que ho configuri la meva IA</string>
@@ -119,7 +119,7 @@
     <string name="settings_start_you_computers_one">Un connectat</string>
     <string name="settings_start_you_computers_some">%1$d connectats</string>
     <string name="settings_start_you_settings">Configuració</string>
-    <string name="settings_start_you_settings_note">Aparença, llengua, tecles, models i veu</string>
+    <string name="settings_start_you_settings_note">Aparença, llengua, claus, models i veu</string>
     <string name="settings_start_view_title">Com vols veure-ho?</string>
     <string name="settings_start_view_builder">Builder</string>
     <string name="settings_start_view_builder_note">Mostra\'m el codi i les ordres.</string>

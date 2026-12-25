@@ -147,9 +147,9 @@
     <string name="session_menu_thinking_hidden">Rejtve</string>
     <string name="session_guard_menu_title">Milyen szabadon dolgozhat?</string>
     <string name="session_guard_mode_ask">Előbb kérdezzen meg</string>
-    <string name="session_guard_mode_big">Nagy lépéseknél kérdezzen</string>
-    <string name="session_guard_mode_go">Csak dolgozzon</string>
-    <string name="session_guard_go_sign_description">A „Csak dolgozzon” be van kapcsolva. Most nem kérdez semmit. Koppintson, hogy újra kérdezzen a nagy lépéseknél.</string>
+    <string name="session_guard_mode_big">Kérdezzen nagy változtatások előtt</string>
+    <string name="session_guard_mode_go">Teljes hozzáférés</string>
+    <string name="session_guard_go_sign_description">A „Teljes hozzáférés” be van kapcsolva. Semmit sem kérdez. Koppintson, hogy újra kérdezzen a nagy változtatások előtt.</string>
     <string name="session_guard_switch_on_computer">Kapcsolja be a számítógépén</string>
     <string name="session_read_answers_aloud">Válaszok felolvasása</string>
     <string name="session_export">Exportálás</string>

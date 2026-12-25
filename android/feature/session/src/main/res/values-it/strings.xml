@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Fermato: senza credito</string>
     <string name="session_state_stopped_limit">Fermato: limite del piano</string>
     <string name="session_state_stopped_by_you">Fermato: da te</string>
-    <string name="session_state_unknown">Non noto</string>
+    <string name="session_state_unknown">Sconosciuto</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Chiuso</string>
@@ -149,9 +149,9 @@
     <string name="session_menu_thinking_hidden">Nascosto</string>
     <string name="session_guard_menu_title">Quanta autonomia ha?</string>
     <string name="session_guard_mode_ask">Chiedimi prima</string>
-    <string name="session_guard_mode_big">Chiedi per le cose importanti</string>
-    <string name="session_guard_mode_go">Vai pure</string>
-    <string name="session_guard_go_sign_description">Vai pure è attivo. Non viene chiesto nulla. Tocca per essere chiesto di nuovo sulle cose importanti.</string>
+    <string name="session_guard_mode_big">Chiedi prima di grandi modifiche</string>
+    <string name="session_guard_mode_go">Accesso completo</string>
+    <string name="session_guard_go_sign_description">Accesso completo è attivo. Non viene chiesto nulla. Tocca perché chieda di nuovo prima di grandi modifiche.</string>
     <string name="session_guard_switch_on_computer">Attivalo dal tuo computer</string>
     <string name="session_read_answers_aloud">Leggi le risposte ad alta voce</string>
     <string name="session_export">Esporta</string>

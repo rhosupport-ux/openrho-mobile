@@ -71,7 +71,7 @@
     <string name="settings_phone_models_search_none">Valikule “%1$s” vastavaid mudeleid pole.</string>
     <string name="settings_phone_models_search_none_more">Proovi tegija nime või vähem sõnu.</string>
     <string name="settings_phone_models_search_offline">Otsing vajab interneti. Kontrolli Wi-Fi-d või mobiilset andmesidet ja proovi uuesti.</string>
-    <string name="settings_phone_models_search_wrong_key">Hugging Face ei aktsepteerinud siin %1$s salvestatud klahvi. Kleebi allpool uus.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face ei aktsepteerinud siin %1$s salvestatud võtit. Kleebi allpool uus.</string>
     <string name="settings_phone_models_search_failed">Hugging Face\'i otsing ebaõnnestus. Proovi uuesti.</string>
     <string name="settings_phone_models_search_gated">Hugging Face tahab kontot, mis on aktsepteerinud tegija tingimused. Ava mudeli leht.</string>
     <string name="settings_phone_models_needs_account">Vajab kontot</string>
@@ -85,19 +85,19 @@
     <string name="settings_phone_models_no_check_value">Saidil polnud sellel failil kontrollväärtust, nii et seda ei saa kontrollida.</string>
     <string name="settings_phone_models_no_version">Saidil polnud kindlat versiooni nimetatud. Proovi uuesti.</string>
 
-    <string name="settings_phone_models_own_key">Kasuta oma klahvi</string>
-    <string name="settings_phone_models_key_title">Sinu Hugging Face klahv</string>
-    <string name="settings_phone_models_key_asked">See mudel küsib klahvi</string>
-    <string name="settings_phone_models_key_field">Sinu Hugging Face klahv</string>
-    <string name="settings_phone_models_key_saved">Klahv on salvestatud. Vahutamiseks kleebi teine.</string>
-    <string name="settings_phone_models_key_more">Püsib ainult selles %1$s ja on ainult mudelitel, mis klahvi küsivad.</string>
-    <string name="settings_phone_models_key_check">Kontrolli klahv</string>
+    <string name="settings_phone_models_own_key">Kasuta oma võtit</string>
+    <string name="settings_phone_models_key_title">Sinu Hugging Face võti</string>
+    <string name="settings_phone_models_key_asked">See mudel küsib võtit</string>
+    <string name="settings_phone_models_key_field">Sinu Hugging Face võti</string>
+    <string name="settings_phone_models_key_saved">Võti on salvestatud. Vahutamiseks kleebi teine.</string>
+    <string name="settings_phone_models_key_more">Püsib ainult selles %1$s ja on ainult mudelitel, mis võtit küsivad.</string>
+    <string name="settings_phone_models_key_check">Kontrolli võti</string>
     <string name="settings_phone_models_key_gated">Enne kui Hugging Face annab selle faili alla, tahab ta kontot, mis on aktsepteerinud tegija tingimused.</string>
-    <string name="settings_phone_models_key_works">Hugging Face aktsepteerib seda klahvi.</string>
-    <string name="settings_phone_models_key_wrong">Hugging Face ei aktsepteerinud seda klahvi. Kontrolli see lehel ja kleebi uuesti.</string>
-    <string name="settings_phone_models_key_none">Klahve pole veel salvestatud. Kleabi kõigepealt oma klahv.</string>
-    <string name="settings_phone_models_key_offline">Interneti pole, seega ei saa klahvi praegu kontrollida. Proovi uuesti, kui see on tagasi.</string>
-    <string name="settings_phone_models_key_failed">Klahvi ei saanud kontrollida. Proovi uuesti.</string>
+    <string name="settings_phone_models_key_works">Hugging Face aktsepteerib seda võtit.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face ei aktsepteerinud seda võtit. Kontrolli see lehel ja kleebi uuesti.</string>
+    <string name="settings_phone_models_key_none">Võtmeid pole veel salvestatud. Kleabi kõigepealt oma võti.</string>
+    <string name="settings_phone_models_key_offline">Interneti pole, seega ei saa võtit praegu kontrollida. Proovi uuesti, kui see on tagasi.</string>
+    <string name="settings_phone_models_key_failed">Võtit ei saanud kontrollida. Proovi uuesti.</string>
     <string name="settings_phone_models_key_status">Hugging Face vastas: %1$d. Proovi hiljem uuesti.</string>
 
     <string name="settings_phone_models_line_code">Kirjutab koodi ja kontrollib seda.</string>

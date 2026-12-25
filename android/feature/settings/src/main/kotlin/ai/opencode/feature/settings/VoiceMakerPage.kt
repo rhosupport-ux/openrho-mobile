@@ -138,7 +138,7 @@ internal fun VoiceMakerModelsPage(store: SettingsStore, part: VoiceMakerPart, ma
     val voice = rememberVoiceStore(store)
     val state = rememberVoiceState(voice)
     val maker = state.makersAnswer.makers.firstOrNull { it.id == makerID }
-    val name = maker?.name ?: state.makerPick(part)?.takeIf { it.maker == makerID }?.makerName ?: makerID
+    val name = maker?.name ?: "RHOBEAR Voices".takeIf { makerID == "rhobear" } ?: state.makerPick(part)?.takeIf { it.maker == makerID }?.makerName ?: makerID
     LaunchedEffect(makerID) { voice.send(VoiceSettingsFeature.Action.MakerModelsAsked(makerID)) }
     val asking = stringResource(R.string.settings_voice_page_maker_asking, name)
     val footer = stringResource(
@@ -278,7 +278,7 @@ internal fun VoiceMakerVoicesPage(store: SettingsStore, makerID: String, modelID
     val voice = rememberVoiceStore(store)
     val state = rememberVoiceState(voice)
     val maker = state.makersAnswer.makers.firstOrNull { it.id == makerID }
-    val name = maker?.name ?: state.makerPick(VoiceMakerPart.Speaks)?.takeIf { it.maker == makerID }?.makerName ?: makerID
+    val name = maker?.name ?: "RHOBEAR Voices".takeIf { makerID == "rhobear" } ?: state.makerPick(VoiceMakerPart.Speaks)?.takeIf { it.maker == makerID }?.makerName ?: makerID
     val picked = state.makerPick(VoiceMakerPart.Speaks)?.takeIf { it.maker == makerID && it.model == modelID }
     val model = state.makerModels[makerID]?.models?.speech?.firstOrNull { it.id == modelID }
         ?: VoiceSpeechModel(modelID, picked?.modelName ?: modelID)
