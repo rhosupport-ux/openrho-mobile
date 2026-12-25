@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Videz</string>
     <string name="settings_appearance_mode_header">Način</string>
+    <string name="settings_appearance_mode_menu">Svetlo ali temno</string>
     <string name="settings_appearance_theme">Tema</string>
 
     <!-- Appearance › Themes -->
@@ -56,7 +57,13 @@
     <string name="settings_notifications_title">Obvestila</string>
     <string name="settings_email_support">Pišite podpori</string>
     <string name="settings_privacy_policy">Pravilnik o zasebnosti</string>
+    <string name="settings_licenses_title">Odprtokodne licence</string>
+    <string name="settings_notifications_kind_needs_you">Potrebuje vas</string>
+    <string name="settings_notifications_kind_finished">Končano</string>
+    <string name="settings_notifications_kind_failed">Nekaj je šlo narobe</string>
     <string name="settings_notifications_kind_other_agents">Sprašuje vaš Claude ali Codex</string>
+    <string name="settings_notifications_hide_words">Skrij besede na zaklenjenem zaslonu</string>
+    <string name="settings_notifications_hide_words_summary">S skritimi besedami obvestilo samo pove, da je vaš agent končal ali da vas potrebuje.</string>
     <string name="settings_notifications_off_footer">Prejmite obvestilo, ko se seja konča, postavi vprašanje ali potrebuje dovoljenje.</string>
     <string name="settings_notifications_blocked_footer">Obvestila za OpenRho so v nastavitvah sistema Android izklopljena.</string>
     <string name="settings_notifications_unsupported_footer">Ta strežnik ne podpira obvestil. Posodobite OpenRho na svojem strežniku.</string>
@@ -212,6 +219,29 @@
     <string name="settings_connections_remove_description">%1$s na %2$s ne bo več uporabljal tega računa.</string>
     <string name="settings_connections_needs_sign_in">Potrebna prijava</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Veščine</string>
+    <string name="settings_skills_empty">Na %1$s še ni veščin. Dodajte jih tam v OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Veščin ni bilo mogoče naložiti</string>
+    <string name="settings_skills_loading">Nalaganje veščin</string>
+    <string name="settings_skills_on">Vklopljeno</string>
+    <string name="settings_skills_gone">Te veščine ni več</string>
+    <string name="settings_skills_turn_failed_on">%1$s ni bilo mogoče vklopiti</string>
+    <string name="settings_skills_turn_failed_off">%1$s ni bilo mogoče izklopiti</string>
+    <string name="settings_connectors_title">Povezovalniki</string>
+    <string name="settings_connectors_empty">Na %1$s še ni povezovalnikov. Dodajte jih tam v OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Povezovalnikov ni bilo mogoče naložiti</string>
+    <string name="settings_connectors_loading">Nalaganje povezovalnikov</string>
+    <string name="settings_connectors_state_ready">Pripravljeno</string>
+    <string name="settings_connectors_state_connecting">Povezovanje</string>
+    <string name="settings_connectors_state_needs_sign_in">Potrebna je prijava</string>
+    <string name="settings_connectors_state_off">Izklopljeno</string>
+    <string name="settings_connectors_state_failed">Povezava ni uspela</string>
+    <string name="settings_connectors_sign_in">Prijava</string>
+    <string name="settings_connectors_sign_in_on_computer">Prijavite se na %1$s</string>
+    <string name="settings_connectors_change_at_computer">To spremenite na %1$s</string>
+    <string name="settings_connectors_try_again">Poskusi znova</string>
+    <string name="settings_connectors_sign_in_failed">Prijava v %1$s ni uspela</string>
+    <string name="settings_connectors_may">Kaj lahko agenti počnejo z %1$s</string>
     <string name="settings_connectors_may_allow">Dovoljeno</string>
     <string name="settings_connectors_may_ask">Vprašaj</string>
     <string name="settings_connectors_may_never">Nikoli</string>
@@ -220,6 +250,15 @@
     <string name="settings_connectors_allow_away">Uporabljal bo %1$s, ne da bi vas vprašal, tudi v vašem računalniku.</string>
     <string name="settings_connectors_no_lock">Ta telefon nima zaklepanja zaslona. Nastavite ga v nastavitvah za Android, nato znova izberite Dovoljeno.</string>
     <string name="settings_connectors_may_note">Vprašaj: agenti vprašajo vsakič pred uporabo. Dovoljeno: vprašajo le pred pošiljanjem ali brisanjem. Nikoli: noben agent ga ne uporablja. Branje, dokler ne izberete: agenti z njim berejo in vprašajo, preden kaj spremenijo.</string>
+    <string name="settings_connectors_change_failed">%1$s ni bilo mogoče spremeniti</string>
+    <string name="settings_connectors_unknown_reason">Računalnik ni povedal, kaj je ta povezovalnik.</string>
+    <string name="settings_connectors_reason_title">%1$s ni bilo mogoče povezati</string>
+    <string name="settings_capabilities_unreachable_title">%1$s ni bilo mogoče doseči</string>
+    <string name="settings_capabilities_unreachable_description">Preverite, ali je vklopljen in ali je OpenRho odprt.</string>
+    <string name="settings_capabilities_unreachable">%1$s ni bilo mogoče doseči. Preverite, ali je vklopljen in ali je OpenRho odprt.</string>
+    <string name="settings_capabilities_update_title">Posodobite OpenRho na %1$s</string>
+    <string name="settings_capabilities_update_description">Njegova različica še nima tega seznama.</string>
+    <string name="settings_capabilities_too_old">OpenRho tam je za to prestar. Posodobite ga in poskusite znova.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Vklopljeno</string>
@@ -287,8 +326,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Glas, ki ga Android uporablja za vaš jezik</string>
     <string name="settings_voice_read_aloud_numbered">Glas %1$d</string>
     <string name="settings_voice_read_aloud_footer">Več glasov prenesite v nastavitvah Androida za pretvorbo besedila v govor.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Nastavitve, Modeli na tej napravi (%1$s), imajo še enega: %2$s, za angleščino.</string>
+    <string name="settings_voice_read_aloud_downloaded">Preneseno · bere angleško</string>
     <string name="settings_voice_read_aloud_sample">Živjo, jaz sem Rho. Tako berem vaše odgovore.</string>
     <string name="settings_voice_read_aloud_failed">Tega glasu ni bilo mogoče predvajati.</string>
+    <string name="settings_voice_key_signed_in">Prijavljeno</string>
     <string name="settings_voice_calls_header">Klici</string>
     <string name="settings_voice_raise_to_talk_hint">Vklopi ali izklopi začetek klica prek slušalke, ko med ogledom seje telefon približate ušesu</string>
     <string name="settings_voice_enable">Omogoči glasovne pogovore</string>
@@ -381,4 +423,40 @@
     <string name="settings_pairing_point_camera">Usmeri kamero proti kodi QR</string>
     <string name="settings_pairing_paste_link">Prilepi povezavo za seznanjanje</string>
     <string name="settings_pairing_computer_hint">Na svojem strežniku odprite Nastavitve → Seznanjanje v namizni aplikaciji OpenRho, ali zaženite rho pair v terminalu.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Zdaj na delu</string>
+    <string name="settings_at_work_now_checking">Preverjanje …</string>
+    <string name="settings_at_work_now_at_work">Na delu</string>
+    <string name="settings_at_work_now_quiet">Mirno</string>
+    <string name="settings_at_work_now_off">Izklopljeno ali nedosegljivo</string>
+    <string name="settings_at_work_now_sign_in_failed">Prijava ni uspela</string>
+    <string name="settings_at_work_now_processor">Procesor</string>
+    <string name="settings_at_work_now_memory">Pomnilnik</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% zaseden</string>
+    <string name="settings_at_work_now_free">%1$s prostega</string>
+    <string name="settings_at_work_now_free_of">%1$s od %2$s prostega</string>
+    <string name="settings_at_work_now_not_known">Ni znano</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Nizko</string>
+    <string name="settings_at_work_now_update">Posodobite OpenRho na tem računalniku, da to vidite</string>
+    <string name="settings_at_work_now_add_computer">Dodajte računalnik, da vidite njegove agente.</string>
+    <string name="settings_at_work_now_last_seen">Nazadnje viden %1$s</string>
+    <string name="settings_at_work_now_just_now">pravkar</string>
+    <string name="settings_at_work_now_minutes_ago">pred %1$d min</string>
+    <string name="settings_at_work_now_hours_ago">pred %1$d h</string>
+    <string name="settings_at_work_now_days_ago">pred %1$d d</string>
+    <string name="settings_at_work_now_helper_one">in 1 pomočnik</string>
+    <string name="settings_at_work_now_helpers_many">in %1$d pomočnikov</string>
+    <string name="settings_at_work_now_untitled">Nov klepet</string>
+    <string name="settings_at_work_now_opens">Odpre ta klepet</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, nizko</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s in 1 pomočnik</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s in %3$d pomočnikov</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s in 1 pomočnik</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s in %2$d pomočnikov</string>
 </resources>
