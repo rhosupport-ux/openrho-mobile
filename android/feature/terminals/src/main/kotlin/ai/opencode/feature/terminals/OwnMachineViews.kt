@@ -19,9 +19,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -37,9 +39,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
 
 /** What stands between the person and a machine they reach by ssh, and the way on where there is one. */
@@ -96,21 +100,25 @@ internal fun AddMachine(onAdd: (Action.MachineAdded) -> Unit, onClose: () -> Uni
     var key by remember { mutableStateOf<String?>(null) }
     val refused = remember(key) { key?.let { text -> GivenKey.read(text, onRefused = { it }) { null } } }
     val machine = OwnMachine.of(name, address, user)?.takeIf { refused == null }
-    val plain = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri)
+    val plain = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next)
+    fun add() { machine?.let { onAdd(Action.MachineAdded(it, key?.let(::BroughtKey))) } }
     OpenCodeAlertDialog(
         onDismissRequest = onClose,
+        // Add stays above the keyboard.
+        modifier = Modifier.imePadding(),
+        properties = DialogProperties(decorFitsSystemWindows = false),
         title = { Text(stringResource(R.string.terminals_machine_add)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.terminals_machine_add_words))
                 OpenCodeTextField(address, { address = it }, Modifier.fillMaxWidth().testTag("machine-address"), label = stringResource(R.string.terminals_machine_address), singleLine = true, keyboardOptions = plain)
                 OpenCodeTextField(user, { user = it }, Modifier.fillMaxWidth().testTag("machine-user"), label = stringResource(R.string.terminals_machine_user), singleLine = true, keyboardOptions = plain)
-                OpenCodeTextField(name, { name = it }, Modifier.fillMaxWidth().testTag("machine-name"), label = stringResource(R.string.terminals_machine_name), singleLine = true)
+                OpenCodeTextField(name, { name = it }, Modifier.fillMaxWidth().testTag("machine-name"), label = stringResource(R.string.terminals_machine_name), singleLine = true, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { add() }))
                 val brought = key
                 if (brought == null) {
                     TextButton(onClick = { key = "" }) { Text(stringResource(R.string.terminals_machine_own_key)) }
                 } else {
-                    OpenCodeTextField(brought, { key = it }, Modifier.fillMaxWidth().testTag("machine-key"), label = stringResource(R.string.terminals_machine_private_key), maxLines = 4, keyboardOptions = plain)
+                    OpenCodeTextField(brought, { key = it }, Modifier.fillMaxWidth().testTag("machine-key"), label = stringResource(R.string.terminals_machine_private_key), maxLines = 4, keyboardOptions = plain.copy(imeAction = ImeAction.Default))
                     val words = when (refused?.takeIf { brought.isNotBlank() }) {
                         GivenKey.Refused.Unreadable -> R.string.terminals_machine_key_unreadable
                         GivenKey.Refused.HasPassphrase -> R.string.terminals_machine_key_passphrase
@@ -122,7 +130,7 @@ internal fun AddMachine(onAdd: (Action.MachineAdded) -> Unit, onClose: () -> Uni
             }
         },
         confirmButton = {
-            TextButton(enabled = machine != null, onClick = { machine?.let { onAdd(Action.MachineAdded(it, key?.let(::BroughtKey))) } }) { Text(stringResource(ai.opencode.core.R.string.common_add)) }
+            TextButton(enabled = machine != null, onClick = ::add) { Text(stringResource(ai.opencode.core.R.string.common_add)) }
         },
         dismissButton = { TextButton(onClick = onClose) { Text(stringResource(ai.opencode.core.R.string.common_cancel)) } },
     )
