@@ -16,6 +16,7 @@
     <string name="common_open_settings">Отворите подешавања</string>
     <string name="common_remove">Уклони</string>
     <string name="common_rename">Преименуј</string>
+    <string name="common_loading">Учитавање</string>
     <string name="common_retry">Покушај поново</string>
     <string name="common_save">Сачувај</string>
     <string name="common_search">Претражи</string>

@@ -83,6 +83,7 @@
     <string name="composer_request_summary_show_command_action">Прикажи целу команду</string>
     <string name="composer_request_summary_show_details_action">Прикажи све детаље</string>
     <string name="composer_request_show_scope_action">Прикажи за шта више неће тражити дозволу</string>
+    <string name="composer_request_always">Увек</string>
     <string name="composer_request_sending_description">Слање</string>
 
     <!-- Request review sheet -->
@@ -160,6 +161,7 @@
     <string name="composer_attachment_menu_files">Датотеке</string>
     <string name="composer_attachment_menu_location">Локација</string>
     <string name="composer_attachment_menu_paste">Налепи</string>
+    <string name="composer_attachment_menu_connectors">Конектори</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Нова сесија</string>
     <string name="composer_autocomplete_skill">Вештина</string>
