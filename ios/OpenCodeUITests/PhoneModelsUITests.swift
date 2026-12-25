@@ -68,6 +68,33 @@ final class PhoneModelsUITests: FixtureUITestCase {
     saveScreen("ph-L1-iphone-4-answer", into: "phone-models")
   }
 
+  func testTheMailPageSaysWhatIsWrong() async throws {
+    try await openPage()
+    let mail = app.descendants(matching: .any)["models-mail"].firstMatch
+    show(mail)
+    mail.tap()
+    let address = app.textFields["mail-address"]
+    XCTAssertTrue(address.waitForExistence(timeout: 10))
+    try await Task.sleep(for: .seconds(1))
+    saveScreen("ph-L8-iphone-1-mail", into: "phone-models")
+    address.tap()
+    address.typeText("ann@gmail.com")
+    XCTAssertTrue(app.links["How to Make One at Gmail"].waitForExistence(timeout: 5) || app.buttons["How to Make One at Gmail"].exists)
+    saveScreen("ph-L8-iphone-2-gmail", into: "phone-models")
+    address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 9) + "rho.example")
+    let server = app.textFields["mail-server"]
+    XCTAssertTrue(server.waitForExistence(timeout: 5), "a company we don’t know is asked for its server")
+    server.tap()
+    // Nobody has this name, so no password leaves the iPhone.
+    server.typeText("mail.rho.invalid")
+    let password = app.secureTextFields["mail-password"]
+    password.tap()
+    password.typeText("made up\n")
+    XCTAssertTrue(app.descendants(matching: .any)["mail-problem"].waitForExistence(timeout: 60))
+    saveScreen("ph-L8-iphone-3-problem", into: "phone-models")
+    XCTAssertEqual(address.value as? String, "ann@rho.example", "what was typed stays")
+  }
+
   func testTheConnectorsPageSaysWhatIsWrong() async throws {
     try await openPage(appearance: "dark")
     let connectors = app.descendants(matching: .any)["models-connectors"].firstMatch

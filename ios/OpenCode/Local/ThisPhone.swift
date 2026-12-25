@@ -1,6 +1,7 @@
 import Foundation
 import PhoneConnectors
 import PhoneLibrary
+import PhoneMail
 import PhoneModels
 import Sharing
 import UIKit
@@ -27,6 +28,18 @@ nonisolated enum ThisPhone {
   private static let connectorKeys = KeychainStorage.deviceOnly(service: "\(OpenRhoIdentity.keychainService).connector-keys", accessGroup: nil)
   static let connectors = PhoneConnectorBook(
     file: home.appending(path: "Connectors.json"), keys: connectorKeys, reach: .live(keys: connectorKeys), changed: { await server.toolsChanged() }
+  )
+
+  private static let mailPasswords = KeychainStorage.deviceOnly(service: "\(OpenRhoIdentity.keychainService).mail-passwords", accessGroup: nil)
+  static let mail = PhoneMailBook(
+    file: home.appending(path: "Mail.json"),
+    passwords: PhoneMailPasswords(
+      read: { try mailPasswords.read(for: $0).map { String(decoding: $0, as: UTF8.self) } },
+      write: { try mailPasswords.write(Data($1.utf8), for: $0) },
+      remove: { mailPasswords.remove($0) }
+    ),
+    open: { try await SecureLine.open($0, $1) },
+    judge: { try await sorter.judge($0) }
   )
 
   /// Only models that passed our twenty questions get tools. The list in the app decides, not the note beside the file.
@@ -58,6 +71,7 @@ nonisolated enum ThisPhone {
   private static func talk(
     _ model: OpenCodeModelRef?, _ history: [PhoneMessage], _ always: Set<String>, _ ask: @escaping PhoneChat.Ask
   ) async throws -> LocalServer.Talk {
+    await sorter.letGo()
     let files = await library.chatModels()
     let wanted = model?.id ?? inUse
     let loaded: LoadedPhoneModel
@@ -66,8 +80,7 @@ nonisolated enum ThisPhone {
     if let card = files.first(where: { $0.sha256 == wanted }) ?? (wanted == nil ? files.first : nil), let file = await library.path(card) {
       loaded = LoadedPhoneModel(file: file)
       if usesTools(card) { tools = await connectors.tools() }
-      // Qwen thinks for minutes on a phone unless its answer starts after an empty thought.
-      if card.name.lowercased().contains("qwen") { prefill = "<think>\n\n</think>\n\n" }
+      prefill = noThought(card)
     } else if wanted == nil || wanted == appleID, let apple = LoadedPhoneModel.apple() {
       loaded = apple
     } else {
@@ -77,6 +90,35 @@ nonisolated enum ThisPhone {
     }
     let chat = try PhoneChat(model: loaded, instructions: instructions(hasTools: !tools.isEmpty), history: history, tools: tools, always: always, prefill: prefill, ask: ask)
     return { chat.send($0) }
+  }
+
+  /// Qwen thinks for minutes on a phone unless its answer starts after an empty thought.
+  private static func noThought(_ card: PhoneModelCard) -> String? {
+    card.name.lowercased().contains("qwen") ? "<think>\n\n</think>\n\n" : nil
+  }
+
+  // MARK: The mail
+
+  /// Looks for new mail and sorts it. The model leaves memory when it is done.
+  static func checkMail(seen: Bool, sorts: Bool = true) async throws -> PhoneMailNews {
+    defer { Task { await sorter.letGo() } }
+    return try await mail.check(seen: seen, sorts: sorts)
+  }
+
+  static func sortMail() async throws {
+    defer { Task { await sorter.letGo() } }
+    try await mail.sortOnly()
+  }
+
+  /// Apple's own model isn't asked: it was never measured on mails.
+  private static let sorter = PhoneMailSorter {
+    let files = await library.chatModels()
+    guard let card = files.first(where: { $0.sha256 == inUse }) ?? files.first, let file = await library.path(card) else { return nil }
+    // Two models at once don't fit into a phone. A chat that is answering goes first; the mail waits for the next look.
+    guard await server.makeRoom() else { throw PhoneChatError.noAnswer }
+    // iOS refuses the graphics chip to an app that isn't on screen.
+    let onScreen = await UIApplication.shared.applicationState != .background
+    return .init(model: LoadedPhoneModel(file: file, engine: onScreen ? .graphics : .processor), prefill: noThought(card) ?? "", stopsOffScreen: onScreen)
   }
 
   private static func instructions(hasTools: Bool) -> String {
@@ -106,7 +148,10 @@ nonisolated enum ThisPhone {
   @MainActor static func start() {
     guard following == nil else { return }
     _ = NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: nil) { _ in
-      Task { await server.leftTheScreen() }
+      Task {
+        await server.leftTheScreen()
+        await sorter.leftTheScreen()
+      }
     }
     following = Task {
       for await _ in await library.states() { list(canAnswer: await canAnswer) }

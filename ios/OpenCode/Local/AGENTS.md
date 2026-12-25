@@ -9,12 +9,16 @@
 - `PhoneModelsView.swift`: the page, its rows, the mobile data and delete questions, the Hugging Face search, the files sheet where each file says how it would run and has a Download, and the gated model's key field.
 - `PhoneModelsWords.swift`: the page's words, one sentence for every failure and the button that answers it.
 - `PhoneConnectorBook.swift`: the connectors the phone's own models may use: the file, the tools that are on (eight at most), and the live reach through `PhoneConnectors`. `PhoneConnectorsFeature.swift` and `PhoneConnectorsView.swift` are its page. The computer's connectors are another page and another list.
+- `PhoneMailSorter.swift`, `PhoneMailCheck.swift`, `PhoneMailFeature.swift`, `PhoneMailView.swift`: Mail on this iPhone. The mailbox is read and the mails are kept by the package’s `PhoneMail` (tested on Linux too: it needs no engine); here are the model that sorts, the looks iOS allows, the notice and the page.
 - `SignInReturn.swift`: the address on the iPhone a connector's sign-in page comes back to. The sheet is the app's `WebSignInClient`.
 - `HandOver.swift`: "Continue on" a computer: a copy of the chat through `POST /api/experimental/session/import`.
 
 ## Invariants & traps
 
 - A connector's tool runs only for a model in `PhoneModelCard.picked` with `usesTools`, and asks each time until the person says "always" in that chat. Any change of tools takes every "always" back: it was said to a name, and the name can be another tool's.
+- Mail is only read: `MailReader` has no command that changes a mailbox (`EXAMINE`, `BODY.PEEK`), and it never gets one. The model that reads a mail has no tools. The notice shows the mail’s own sender and subject, never the model’s line.
+- The words that ask the model (`MailJudge`) were measured. Change one only with a new measurement.
+- One model in memory at a time: the mail’s model waits while a chat answers, and leaves when a chat begins. In the background it runs on the processor; if iOS ends the app for it once, later looks only count.
 - A sign-in page opens only from the connectors page, never in the middle of an answer. In a chat a connector that needs one says so.
 
 - The files and the downloads belong to `PhoneLibrary`. The page never touches a file or the network; it asks `PhoneModelsClient` and draws the answer.
