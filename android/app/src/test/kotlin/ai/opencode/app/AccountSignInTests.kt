@@ -293,6 +293,27 @@ class AccountSignInTests {
     }
 
     @Test
+    fun aLinkAfterASignInThatEndedSaysSoAndKeepsWaiting() = runBlocking {
+        val ended = WireFixture { Reply.Json(401, """{"error":"unauthorized"}""") }
+        try {
+            val effects = detachedScope(coroutineContext)
+            shared.run { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount("rho_session_old")) }
+            val store = shared.appStore(shared.appState(), effects) {
+                this[RhobearAccountClient] = RhobearAccountClient(baseURL = ended.url)
+            }.apply { exhaustive = false }
+            store.send(AppFeature.Action.SystemActionReceived(chatLink()))
+            store.receive(account(AccountAction.MachinesRequested))
+            store.receiveCase<AppFeature.Action.Account>()
+            assertTrue(store.state.account.isPresented)
+            assertEquals(store.withDependencies { localized(R.string.app_account_signed_out) }, store.state.account.error)
+            assertEquals(chatLink(), store.state.chatLink)
+            effects.skipInFlightEffects()
+        } finally {
+            ended.close()
+        }
+    }
+
+    @Test
     fun aLinkToAnotherAccountsComputerSaysSo() = runBlocking {
         val effects = detachedScope(coroutineContext)
         val store = store(shared.appState().apply { rhobearAccount.set(RhobearAccount("rho_session_1")) }, effects)
@@ -516,26 +537,5 @@ class AccountSignInRouteTests {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("openrho://auth/done?handoff=h&code=c"))
         val back = AppFeature.Action.Account(AccountAction.BrowserReturned("openrho://auth/done?handoff=h&code=c"))
         asFirstPlayRelease { assertEquals(back, MainActivity.route(intent)) }
-    }
-
-    @Test
-    fun aLinkAfterASignInThatEndedSaysSoAndKeepsWaiting() = runBlocking {
-        val ended = WireFixture { Reply.Json(401, """{"error":"unauthorized"}""") }
-        try {
-            val effects = detachedScope(coroutineContext)
-            shared.run { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount("rho_session_old")) }
-            val store = shared.appStore(shared.appState(), effects) {
-                this[RhobearAccountClient] = RhobearAccountClient(baseURL = ended.url)
-            }.apply { exhaustive = false }
-            store.send(AppFeature.Action.SystemActionReceived(chatLink()))
-            store.receive(account(AccountAction.MachinesRequested))
-            store.receiveCase<AppFeature.Action.Account>()
-            assertTrue(store.state.account.isPresented)
-            assertEquals(store.withDependencies { localized(R.string.app_account_signed_out) }, store.state.account.error)
-            assertEquals(chatLink(), store.state.chatLink)
-            effects.skipInFlightEffects()
-        } finally {
-            ended.close()
-        }
     }
 }

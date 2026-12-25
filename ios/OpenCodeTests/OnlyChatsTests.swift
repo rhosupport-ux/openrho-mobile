@@ -44,6 +44,14 @@ struct OnlyChatsTests {
   }
 
   @Test
+  func aYesReachesThisChatAtMost() {
+    #expect(YesReach(onlyChats: false, save: ["rm *"]) == .always)
+    #expect(YesReach(onlyChats: false, save: nil) == .always)
+    #expect(YesReach(onlyChats: true, save: []) == .chat)
+    #expect(YesReach(onlyChats: true, save: ["rm *"]) == .once)
+  }
+
+  @Test
   func theNewestChatOpensInsteadOfANewOne() {
     let state = HomeFeature.State(server: studio, snapshot: snapshot([chat("ses_old"), chat("ses_new", at: 9)]))
     #expect(state.onlyChats && state.sessionDetail?.session?.id == "ses_new")
@@ -68,6 +76,8 @@ struct OnlyChatsTests {
       $0.openCodeClient.familyPendingRequests = { _, _, _ in .init(permissions: [], forms: []) }
       $0.openCodeClient.pendingInputs = { _, _ in [] }
       $0.openCodeClient.runningShells = { _, _ in [] }
+      $0.openCodeClient.runningJobs = { _, _ in [] }
+      $0.openCodeClient.modelCatalog = { _, _ in .init(models: [], defaultModel: nil) }
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.snapshotRefreshed(snapshot([chat("ses_a")])))

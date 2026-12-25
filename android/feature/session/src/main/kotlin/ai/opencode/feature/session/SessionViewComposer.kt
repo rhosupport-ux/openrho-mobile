@@ -1867,7 +1867,7 @@ private fun SessionComposerEnv.RequestPanelContent(isShown: Boolean, cap: Float?
     ) {
         RequestDockView(
             dock = dock,
-            context = context,
+            context = context.copy(onlyChats = host.onlyChats),
             isKeyboardUp = messageFieldFocused,
             send = { store.send(Action.RequestDock(it)) },
             gesture = view.requestPanelGesture,
