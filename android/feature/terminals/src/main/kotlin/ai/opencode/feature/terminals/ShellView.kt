@@ -166,20 +166,20 @@ private fun KeyRow(session: ShellSession, paste: () -> Unit) {
         session.emulator.dispatchCharacter(session.keys.bits, text.code)
         session.keys.clearTransients()
     }
-    Row(
-        Modifier.fillMaxWidth().height(46.dp).background(KeyGround).horizontalScroll(rememberScrollState()).testTag("terminal-keys"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Key("esc", stringResource(R.string.terminals_key_escape)) { press(VTermKey.ESCAPE) }
-        StickyKey("ctrl", stringResource(R.string.terminals_key_control), session.keys.ctrl, session.keys::tapCtrl)
-        StickyKey("alt", stringResource(R.string.terminals_key_alt), session.keys.alt, session.keys::tapAlt)
-        Key("tab", stringResource(R.string.terminals_key_tab)) { press(VTermKey.TAB) }
-        Key("←", stringResource(R.string.terminals_key_left), repeats = true) { press(VTermKey.LEFT) }
-        Key("↓", stringResource(R.string.terminals_key_down), repeats = true) { press(VTermKey.DOWN) }
-        Key("↑", stringResource(R.string.terminals_key_up), repeats = true) { press(VTermKey.UP) }
-        Key("→", stringResource(R.string.terminals_key_right), repeats = true) { press(VTermKey.RIGHT) }
-        for (sign in "/|-~") Key(sign.toString(), sign.toString()) { type(sign) }
-        SymbolKey(SFSymbol.Clipboard, stringResource(R.string.terminals_key_paste), paste)
+    Row(Modifier.fillMaxWidth().height(46.dp).background(KeyGround).testTag("terminal-keys"), verticalAlignment = Alignment.CenterVertically) {
+        // Up to the arrows on most phones, and the edge of the next key says there is more.
+        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+            Key("esc", stringResource(R.string.terminals_key_escape)) { press(VTermKey.ESCAPE) }
+            StickyKey("ctrl", stringResource(R.string.terminals_key_control), session.keys.ctrl, session.keys::tapCtrl)
+            StickyKey("alt", stringResource(R.string.terminals_key_alt), session.keys.alt, session.keys::tapAlt)
+            Key("tab", stringResource(R.string.terminals_key_tab)) { press(VTermKey.TAB) }
+            Key("←", stringResource(R.string.terminals_key_left), repeats = true) { press(VTermKey.LEFT) }
+            Key("↓", stringResource(R.string.terminals_key_down), repeats = true) { press(VTermKey.DOWN) }
+            Key("↑", stringResource(R.string.terminals_key_up), repeats = true) { press(VTermKey.UP) }
+            Key("→", stringResource(R.string.terminals_key_right), repeats = true) { press(VTermKey.RIGHT) }
+            SymbolKey(SFSymbol.Clipboard, stringResource(R.string.terminals_key_paste), paste)
+            for (sign in "/|-~") Key(sign.toString(), sign.toString()) { type(sign) }
+        }
         SymbolKey(SFSymbol.KeyboardChevronCompactDown, stringResource(R.string.terminals_key_hide)) { keyboard?.hide() }
     }
 }
@@ -204,8 +204,8 @@ private fun Key(label: String, name: String, repeats: Boolean = false, action: (
             }
         }
     }
-    Box(Modifier.widthIn(min = 46.dp).fillMaxHeight().then(press).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
-        Text(label, style = OpenCodeTextStyles.subheadline, color = Color.White, modifier = Modifier.padding(horizontal = 10.dp))
+    Box(Modifier.widthIn(min = 44.dp).fillMaxHeight().then(press).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
+        Text(label, style = OpenCodeTextStyles.subheadline, color = Color.White, modifier = Modifier.padding(horizontal = 8.dp))
     }
 }
 
@@ -213,7 +213,7 @@ private fun Key(label: String, name: String, repeats: Boolean = false, action: (
 private fun StickyKey(label: String, name: String, hold: StickyKeys.Hold, onTap: () -> Unit) {
     Box(
         Modifier
-            .widthIn(min = 46.dp)
+            .widthIn(min = 44.dp)
             .fillMaxHeight()
             .background(if (hold == StickyKeys.Hold.Held) KeyHeld else Color.Transparent)
             .clickable(role = Role.Button, onClick = onTap)
@@ -228,14 +228,14 @@ private fun StickyKey(label: String, name: String, hold: StickyKeys.Hold, onTap:
             StickyKeys.Hold.Once -> KeyHeld
             StickyKeys.Hold.Held -> Color.Black
         }
-        Text(label, style = OpenCodeTextStyles.subheadline, color = color, modifier = Modifier.padding(horizontal = 10.dp))
+        Text(label, style = OpenCodeTextStyles.subheadline, color = color, modifier = Modifier.padding(horizontal = 8.dp))
     }
 }
 
 @Composable
 private fun SymbolKey(symbol: SFSymbol, name: String, onTap: () -> Unit) {
     Box(
-        Modifier.widthIn(min = 46.dp).fillMaxHeight().clickable(role = Role.Button, onClick = onTap).semantics { contentDescription = name },
+        Modifier.widthIn(min = 44.dp).fillMaxHeight().clickable(role = Role.Button, onClick = onTap).semantics { contentDescription = name },
         contentAlignment = Alignment.Center,
     ) {
         OpenCodeIcon(symbol, contentDescription = null, tint = Color.White, size = 20.dp)
