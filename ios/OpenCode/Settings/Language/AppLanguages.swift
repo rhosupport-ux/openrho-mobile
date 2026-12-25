@@ -22,14 +22,11 @@ nonisolated struct AppLanguage: Identifiable, Hashable, Sendable {
     return name.prefix(1).uppercased(with: locale) + name.dropFirst()
   }
 
-  /// No native speaker has read these: a machine-made line says so under them.
-  /// Take a language out of the set when someone who speaks it has read it.
-  var madeByMachine: Bool { Self.machineMade.contains(code) }
+  /// Every language but English was written by a machine; the list says so under its name until a person who speaks it
+  /// has read the app. Put a language's code in `readByAPerson` then, and the line goes.
+  var madeByMachine: Bool { code != "en" && !Self.readByAPerson.contains(code) }
 
-  static let machineMade: Set<String> = [
-    "am", "az", "bn", "bs", "dz", "et", "fo", "hy", "id", "is", "ka", "km", "lo", "lt", "lv", "mk", "mn", "ms", "my",
-    "ne", "si", "sl", "sq", "sr", "tg", "tk", "uz",
-  ]
+  static let readByAPerson: Set<String> = []
 
   /// English first in the catalog, then the 56 the Android app speaks.
   static let all: [AppLanguage] = [
