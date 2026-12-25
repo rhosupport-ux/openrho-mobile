@@ -29,6 +29,8 @@ struct VoiceTimeline: Reducer {
       if !state.phase.isTerminal { mark("voice_call_ended", in: state, errorMessage.map { "error=\($0)" }) }
     case let .workAdmitted(callID, promptID, _):
       mark("voice_work_admitted", in: state, "callID=\(callID) promptID=\(promptID)")
+    case let .besideEnded(main, _):
+      mark("voice_beside_ended", in: state, "session=\(main)")
     case let .sessionStarted(callID, session):
       mark("voice_session_created", in: state, "callID=\(callID) session=\(session.id)")
     case let .draftSessionCreated(session):
@@ -105,7 +107,7 @@ struct VoiceTimeline: Reducer {
       break
     case let .callRouteResolved(_, _, _, note):
       if let note { mark("voice_delegator_fallback", in: state, note) }
-    case .startIfNeeded, .tryAgainTapped, .endPressed, .reconnectingShown, .sessionRenamed, .compactionObserved, .delegatorExplained, .delegatorPinned, .delegatorOpenedDraft, .delegatorRequestedEnd, .delegatorSettledRequest, .pendingModelApplied, .picturesChanged, .picturesSettled, .delegatorKeptPick, .sessionDelegatorAutomaticResolved, .sessionDelegatorTools, .sessionDelegatorStreamReconnected, .sessionDelegatorReconciledTools, .sessionDelegatorSessionDeleted, .atEarChanged, .serverVoiceSupportUpdated, .callModelsLoaded, .callPlaceChanged, .callBrokerMoved, .failureFixTapped, .aiConsentNeeded, .aiConsentAnswered, .hushTapped, .sessionContent, .sessionNeedsInput, .besideEnded, .floatingStage, .delegate:
+    case .startIfNeeded, .tryAgainTapped, .endPressed, .reconnectingShown, .sessionRenamed, .compactionObserved, .delegatorExplained, .delegatorPinned, .delegatorOpenedDraft, .delegatorRequestedEnd, .delegatorSettledRequest, .pendingModelApplied, .picturesChanged, .picturesSettled, .delegatorKeptPick, .sessionDelegatorAutomaticResolved, .sessionDelegatorTools, .sessionDelegatorStreamReconnected, .sessionDelegatorReconciledTools, .sessionDelegatorSessionDeleted, .atEarChanged, .serverVoiceSupportUpdated, .callModelsLoaded, .callPlaceChanged, .callBrokerMoved, .failureFixTapped, .aiConsentNeeded, .aiConsentAnswered, .hushTapped, .sessionContent, .sessionNeedsInput, .floatingStage, .delegate:
       break
     }
     return .none
