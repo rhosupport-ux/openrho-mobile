@@ -48,6 +48,11 @@ internal fun MachineAtTheDoor(computer: TerminalsFeature.Computer, send: (Action
     val detail = computer.detail.orEmpty()
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (computer.reach == Reach.NotLetIn) {
+            Text(detail, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText)
+            OpenCodeSecondaryButton(stringResource(R.string.terminals_machine_try), onClick = { send(Action.AskAgainTapped(computer.id)) })
+            return@Column
+        }
         val words = when (computer.reach) {
             Reach.NewServer -> R.string.terminals_machine_new
             Reach.ChangedServer -> R.string.terminals_machine_changed

@@ -215,6 +215,7 @@
     <string name="settings_whatsnew_entry_terminals_detail_1">Each one shows its last lines and how it is doing: Working, Needs you, Done or Stopped.</string>
     <string name="settings_whatsnew_entry_terminals_detail_2">Esc, Ctrl, Tab and the arrows stand above the keyboard. Pinch for larger letters, swipe for the next terminal.</string>
     <string name="settings_whatsnew_entry_terminals_detail_3">What runs there goes on when you put the phone away. The phone asks for your face, finger or code before it opens them.</string>
+    <string name="settings_whatsnew_entry_terminals_detail_4">A computer without OpenRho works too: add it by ssh. Your phone makes its own key, so there is no password.</string>
     <string name="settings_whatsnew_entry_terminals_example">Chats › Terminals</string>
     <string name="settings_whatsnew_entry_at_work_now_title">At Work Now</string>
     <string name="settings_whatsnew_entry_at_work_now_summary">My Servers has a page for every computer you saved: how it is doing, and the chats working on it right now.</string>

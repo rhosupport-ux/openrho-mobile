@@ -19,6 +19,7 @@ internal val WhatsNewShipped.terminals: WhatsNewEntry
             localized(R.string.settings_whatsnew_entry_terminals_detail_1),
             localized(R.string.settings_whatsnew_entry_terminals_detail_2),
             localized(R.string.settings_whatsnew_entry_terminals_detail_3),
+            localized(R.string.settings_whatsnew_entry_terminals_detail_4),
         ),
         example = localized(R.string.settings_whatsnew_entry_terminals_example),
     )

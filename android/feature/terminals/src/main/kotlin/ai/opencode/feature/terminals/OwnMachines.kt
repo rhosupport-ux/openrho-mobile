@@ -2,6 +2,7 @@
 package ai.opencode.feature.terminals
 
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.rhobear.RhobearServer
 import ai.opencode.terminal.SshAddress
 import kotlinx.serialization.Serializable
 
@@ -14,7 +15,14 @@ data class OwnMachine(
     val user: String,
     /** The fingerprint the person said yes to. Any other one is a hard stop. */
     val trusted: String? = null,
+    /** Bought with the person's account, by its ID there: it comes and goes with the account. */
+    val boughtID: String? = null,
+    /** What the account knows of a bought one's fingerprints. */
+    val hostKeys: List<String> = emptyList(),
 ) {
+    /** The account's word goes before the person's: a server set up anew has new keys there. */
+    val fingerprints: Set<String> get() = hostKeys.toSet().ifEmpty { setOfNotNull(trusted) }
+
     val address: SshAddress get() = SshAddress(host, port, user)
 
     /** Stands on the page as any computer does. It is saved nowhere else and never spoken to over HTTP. */
@@ -36,6 +44,13 @@ data class OwnMachine(
             if (!USER.matches(who)) return null
             val host = bracketed.ifEmpty { plain }
             return OwnMachine(name.trim().ifEmpty { host }, host, number, who)
+        }
+
+        /** Null while it can't be reached by ssh. */
+        fun of(server: RhobearServer): OwnMachine? {
+            val host = server.host ?: return null
+            return of(server.name.orEmpty(), (if (':' in host) "[$host]" else host) + ":${server.port}", server.user.orEmpty())
+                ?.copy(boughtID = server.id, hostKeys = server.hostKeys.filter { it.startsWith("SHA256:") })
         }
 
         private val ADDRESS = Regex("""(?:([^@\s]+)@)?(?:\[([0-9A-Fa-f:.%a-z]+)]|([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?|[0-9A-Fa-f]*:[0-9A-Fa-f:]*:[0-9A-Fa-f:.]*))(?::(\d{1,5}))?""")

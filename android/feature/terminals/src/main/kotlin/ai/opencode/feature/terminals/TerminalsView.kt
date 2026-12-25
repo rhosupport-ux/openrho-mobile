@@ -213,7 +213,7 @@ private fun LazyGridScope.computer(computer: TerminalsFeature.Computer, opening:
                 if (opening == computer.id) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 else OpenCodeIconButton(SFSymbol.Plus, contentDescription = stringResource(R.string.terminals_new), onClick = { send(Action.NewTapped(computer.id)) })
             }
-            if (computer.server.isOwnMachine) MachineMenu { send(Action.MachineRemoved(computer.id)) }
+            if (computer.server.isOwnMachine && !computer.isBought) MachineMenu { send(Action.MachineRemoved(computer.id)) }
         }
     }
     val words = when (computer.reach) {
@@ -223,13 +223,14 @@ private fun LazyGridScope.computer(computer: TerminalsFeature.Computer, opening:
         Reach.NotAllowed -> R.string.terminals_not_allowed
         Reach.Unsupported -> R.string.terminals_unsupported
         Reach.SignInFailed -> R.string.terminals_sign_in_failed
-        Reach.NewServer, Reach.ChangedServer, Reach.KeyNotThere -> null
+        Reach.LettingIn -> R.string.terminals_server_letting_in
+        Reach.NewServer, Reach.ChangedServer, Reach.KeyNotThere, Reach.NotLetIn -> null
     }
-    if (computer.reach.waitsForPerson) wide("door ${computer.id}") { MachineAtTheDoor(computer, send) }
+    if (computer.reach.waitsForPerson && computer.reach != Reach.LettingIn) wide("door ${computer.id}") { MachineAtTheDoor(computer, send) }
     if (computer.reach == Reach.Here && !computer.hasTmux && computer.server.isOwnMachine) wide("tmux ${computer.id}") {
         Text(stringResource(R.string.terminals_machine_no_tmux), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText)
     }
-    if (computer.reach == Reach.Waiting) wide("wait ${computer.id}") { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) }
+    if (computer.reach == Reach.Waiting || computer.reach == Reach.LettingIn) wide("wait ${computer.id}") { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) }
     if (words != null) wide("words ${computer.id}") {
         Text(stringResource(words), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText)
     }

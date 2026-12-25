@@ -1,6 +1,7 @@
 // OpenRho origin: new file.
 package ai.opencode.feature.terminals
 
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.SFSymbol
@@ -15,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,8 +40,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -63,6 +67,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.connectbot.terminal.Terminal
 import org.connectbot.terminal.VTermKey
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import ai.opencode.core.R as CoreR
 
 /**
@@ -78,6 +83,7 @@ internal fun ShellView(shell: TerminalsFeature.Shell, onSwipe: (Int) -> Unit, on
         ShellSession(shell.server, shell.terminal.id.orEmpty()) { clipboard.setPrimaryClip(ClipData.newPlainText("", it)) }
     }
     val typeface = remember(context) { ResourcesCompat.getFont(context, CoreR.font.openmono_regular) ?: Typeface.MONOSPACE }
+    var letters by remember { mutableIntStateOf(shared(TerminalsSharedKeys.letterSize).value) }
     val line by session.connection.line.collectAsStateWithLifecycle()
     val paste = { clipboard.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString()?.let(session.emulator::pasteText); Unit }
     LaunchedEffect(session) {
@@ -96,12 +102,12 @@ internal fun ShellView(shell: TerminalsFeature.Shell, onSwipe: (Int) -> Unit, on
             .background(Color.Black)
             .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)),
     ) {
-        Box(Modifier.weight(1f).fillMaxWidth().swipingSideways(onSwipe)) {
+        Box(Modifier.weight(1f).fillMaxWidth().swipingSideways(onSwipe).pinching({ letters }, { letters = it }) { shared(TerminalsSharedKeys.letterSize).set(letters) }) {
             Terminal(
                 terminalEmulator = session.emulator,
                 modifier = Modifier.fillMaxSize().testTag("terminal"),
                 typeface = typeface,
-                initialFontSize = 12.sp,
+                initialFontSize = letters.sp,
                 keyboardEnabled = line !is TerminalConnection.Line.Over,
                 forcedSize = session.foreignSize?.let { it.rows to it.cols },
                 modifierManager = session.keys,
@@ -241,6 +247,29 @@ private fun SymbolKey(symbol: SFSymbol, name: String, onTap: () -> Unit) {
         OpenCodeIcon(symbol, contentDescription = null, tint = Color.White, size = 20.dp)
     }
 }
+
+/** Two fingers set the size of the letters, and it stays. The library's own pinch only holds a glass over them until it is let go. */
+internal fun Modifier.pinching(size: () -> Int, onSize: (Int) -> Unit, onDone: () -> Unit): Modifier = pointerInput(Unit) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        var from: Int? = null
+        var zoom = 1f
+        while (true) {
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            if (event.changes.none { it.pressed }) break
+            if (from == null && event.changes.count { it.pressed } > 1) from = size()
+            // The finger that stays longer is no tap for the terminal either.
+            val start = from ?: continue
+            zoom *= event.calculateZoom()
+            event.changes.forEach { it.consume() }
+            val next = (start * zoom).roundToInt().coerceIn(LETTER_SIZES)
+            if (next != size()) onSize(next)
+        }
+        if (from != null) onDone()
+    }
+}
+
+private val LETTER_SIZES = 6..32
 
 /** One quick finger, clearly sideways; everything else stays the terminal's. */
 private fun Modifier.swipingSideways(onSwipe: (Int) -> Unit): Modifier = pointerInput(onSwipe) {

@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.lock.PhoneLock
+import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
@@ -12,15 +13,24 @@ import ai.opencode.feature.terminals.TerminalsFeature.Lock
 import ai.opencode.feature.terminals.TerminalsFeature.Reach
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccount
+import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.terminals.Terminal
 import ai.opencode.server.terminals.TerminalList
 import ai.opencode.server.terminals.TerminalOpening
 import ai.opencode.server.terminals.TerminalsClient
 import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
+import okhttp3.Interceptor
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -48,12 +58,13 @@ class TerminalsFeatureTests {
     private val opened = mutableListOf<TerminalOpening>()
     private var lists: (OpenCodeServer) -> TerminalList = { TerminalList("ready", listOf(named, window, running)) }
 
-    private fun TestScope.store(vararg saved: OpenCodeServer, clock: TestClock = TestClock()) =
+    private fun TestScope.store(vararg saved: OpenCodeServer, clock: TestClock = TestClock(), cloud: Cloud = Cloud("[]")) =
         TestStore(TerminalsFeature.State.of(studio, listOf(studio) + saved), TerminalsFeature(), this) {
             this[Clock] = clock
+            this[RhobearAccountClient] = RhobearAccountClient(http = { OkHttpClient.Builder().addInterceptor(cloud).build() }, io = Dispatchers.Unconfined, phoneName = "Phone")
             this[DateClient] = DateClient { now }
             this[PhoneLock] = PhoneLock { _, _ -> asked += 1; answer }
-            this[TerminalsClient] = TerminalsClient(
+            val client = TerminalsClient(
                 list = { lists(it) },
                 open = { _, opening ->
                     opened += opening
@@ -65,7 +76,12 @@ class TerminalsFeatureTests {
                 resize = { _, _, _, _ -> },
                 stop = { _, _, _ -> },
             )
+            this[TerminalsClient] = client
+            this[SshTerminals] = client
         }.also { it.exhaustive = false }
+
+    /** As the store sees it: every test store keeps its own shared values. */
+    private fun <T> TestStore<TerminalsFeature.State, Action>.value(key: SharedKey<T>): T = withDependencies { shared(key).value }
 
     private fun id(server: OpenCodeServer, terminal: Terminal) = TerminalsFeature.Tile(server, terminal).id
 
@@ -125,7 +141,7 @@ class TerminalsFeatureTests {
         shut.send(Action.Task)
         shut.receive(matches = { it is Action.LockAnswered })
         shut.send(Action.AsksForLockChanged(false))
-        assertTrue(shared(TerminalsSharedKeys.asksForLock).value)
+        assertTrue(shut.value(TerminalsSharedKeys.asksForLock))
         shut.finish()
 
         answer = PhoneLock.Answer.Opened
@@ -133,7 +149,7 @@ class TerminalsFeatureTests {
         store.send(Action.Task)
         store.receive(matches = { it is Action.Listed })
         store.send(Action.AsksForLockChanged(false))
-        assertFalse(shared(TerminalsSharedKeys.asksForLock).value)
+        assertFalse(store.value(TerminalsSharedKeys.asksForLock))
         store.send(Action.SceneChanged(false))
         now = now.plusSeconds(7_200)
         store.send(Action.SceneChanged(true))
@@ -242,10 +258,10 @@ class TerminalsFeatureTests {
         clock.advance(30.seconds)
         assertEquals(1, reads)
         store.send(Action.MachineTrusted(machine.id, "SHA256:other"))
-        assertNull(shared(TerminalsSharedKeys.ownMachines).value.single().trusted)
+        assertNull(store.value(TerminalsSharedKeys.ownMachines).single().trusted)
         says = { throw OpenCodeClientError("ecdsa-sha2-nistp256 AAAA openrho-phone", 403, refusal = SshTerminals.KEY_NOT_THERE) }
         store.send(Action.MachineTrusted(machine.id, "SHA256:one"))
-        assertEquals("SHA256:one", shared(TerminalsSharedKeys.ownMachines).value.single().trusted)
+        assertEquals("SHA256:one", store.value(TerminalsSharedKeys.ownMachines).single().trusted)
         store.receive(matches = { it is Action.Listed && it.computerID == machine.id })
         assertEquals(Reach.KeyNotThere, store.state.computers.last().reach)
         says = { TerminalList("ready", listOf(window)) }
@@ -253,27 +269,94 @@ class TerminalsFeatureTests {
         store.receive(matches = { it is Action.Listed && it.computerID == machine.id })
         assertEquals(Reach.Here, store.state.computers.last().reach)
         store.send(Action.MachineRemoved(machine.id))
-        assertTrue(shared(TerminalsSharedKeys.ownMachines).value.isEmpty())
+        assertTrue(store.value(TerminalsSharedKeys.ownMachines).isEmpty())
         assertEquals(1, store.state.computers.size)
+        store.send(Action.Disappeared)
+        store.finish()
+    }
+
+    /** RHOBEAR's cloud as far as these tests ask it. */
+    private class Cloud(var servers: String, var letsIn: Pair<Int, String> = 201 to "{}") : Interceptor {
+        val asked = mutableListOf<String>()
+        override fun intercept(chain: Interceptor.Chain): Response {
+            val request = chain.request()
+            asked += request.method
+            val (code, body) = if (request.method == "GET") 200 to "{\"keys\":[],\"servers\":$servers}" else letsIn
+            return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(code).message("").body(body.toResponseBody()).build()
+        }
+    }
+
+    private val bought = """{"id":"s1","name":"Shop server","host":"192.0.2.7","port":22,"user":"space","hostKeys":["SHA256:one","SHA256:two"]}"""
+
+    @Test fun aBoughtServerStandsThereAndLetsThePhoneInByItself() = runTest {
+        val cloud = Cloud("[$bought]")
+        var refusals = 2
+        lists = { server ->
+            if (server.isOwnMachine && refusals-- > 0) throw OpenCodeClientError("ecdsa-sha2-nistp256 AAAA openrho-phone", 403, refusal = SshTerminals.KEY_NOT_THERE)
+            TerminalList("ready", listOf(window))
+        }
+        val clock = TestClock()
+        val store = store(clock = clock, cloud = cloud)
+        store.withDependencies { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount(token = "t")) }
+        store.send(Action.Task)
+        store.receive(matches = { it is Action.ServersRead })
+        val id = store.value(TerminalsSharedKeys.ownMachines).single().also { assertEquals(setOf("SHA256:one", "SHA256:two"), it.fingerprints) }.id
+        assertEquals("Shop server", store.state.computers.last().name)
+        assertTrue(store.state.computers.last().isBought)
+        store.receive(matches = { it is Action.Listed && it.computerID == id })
+        assertEquals(Reach.LettingIn, store.state.computers.last().reach)
+        clock.advance(1.seconds)
+        clock.advance(4.seconds)
+        store.receive(matches = { it is Action.LetIn })
+        assertEquals(Reach.Here, store.state.computers.last().reach)
+        assertEquals(listOf("GET", "POST"), cloud.asked)
+        store.withDependencies { shared(ServerSharedKeys.rhobearAccount).set(null) }
+        store.send(Action.Disappeared)
+        store.send(Action.Task)
+        assertEquals("it goes with the account", listOf("Studio"), store.state.computers.map { it.name })
+        assertTrue(store.value(TerminalsSharedKeys.ownMachines).isEmpty())
+        store.send(Action.Disappeared)
+        store.finish()
+    }
+
+    @Test fun aBoughtServerThatStaysShutSaysSo() = runTest {
+        val own = OwnMachine.of("Mine", "mine", "me")!!
+        val cloud = Cloud("[$bought]", letsIn = 409 to """{"error":"too_many_ssh_keys"}""")
+        lists = { if (it.isOwnMachine) throw OpenCodeClientError("a key", 403, refusal = SshTerminals.KEY_NOT_THERE) else TerminalList() }
+        val clock = TestClock()
+        val store = store(clock = clock, cloud = cloud)
+        store.withDependencies {
+            shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount(token = "t"))
+            shared(TerminalsSharedKeys.ownMachines).set(listOf(own))
+        }
+        store.send(Action.Task)
+        store.receive(matches = { it is Action.LetInFailed })
+        assertEquals(Reach.NotLetIn, store.state.computers.last().reach)
+        cloud.letsIn = 409 to """{"error":"ssh_key_exists"}"""
+        store.send(Action.AskAgainTapped(store.state.computers.last().id))
+        store.receive(matches = { it is Action.Listed && it.computerID == store.state.computers.last().id })
+        repeat(5) { clock.advance(30.seconds) }
+        store.receive(matches = { it is Action.LetIn })
+        assertEquals(Reach.NotLetIn, store.state.computers.last().reach)
+        assertEquals("the person's own machine stays", listOf(own.id), store.value(TerminalsSharedKeys.ownMachines).filter { it.boughtID == null }.map { it.id })
         store.send(Action.Disappeared)
         store.finish()
     }
 
     @Test fun thereIsNoWayPastAChangedMachine() = runTest {
         val machine = OwnMachine.of("Shop", "shop", "me")!!.copy(trusted = "SHA256:one")
-        val given = { shared(TerminalsSharedKeys.givenKeys).value }
         lists = { if (it.isOwnMachine) throw OpenCodeClientError("SHA256:two", 403, refusal = SshTerminals.CHANGED_SERVER) else TerminalList() }
         val store = store()
         store.send(Action.Task)
         store.receive(matches = { it is Action.Listed })
         store.send(Action.MachineAdded(machine, BroughtKey("a key")))
-        assertEquals(mapOf(machine.id to "a key"), given())
+        assertEquals(mapOf(machine.id to "a key"), store.value(TerminalsSharedKeys.givenKeys))
         store.receive(matches = { it is Action.Listed && it.computerID == machine.id })
         assertEquals(Reach.ChangedServer, store.state.computers.last().reach)
         store.send(Action.MachineTrusted(machine.id, "SHA256:two"))
-        assertEquals("SHA256:one", shared(TerminalsSharedKeys.ownMachines).value.single().trusted)
+        assertEquals("SHA256:one", store.value(TerminalsSharedKeys.ownMachines).single().trusted)
         store.send(Action.MachineRemoved(machine.id))
-        assertTrue("the key goes with its computer", given().isEmpty())
+        assertTrue("the key goes with its computer", store.value(TerminalsSharedKeys.givenKeys).isEmpty())
         store.send(Action.Disappeared)
         store.finish()
     }

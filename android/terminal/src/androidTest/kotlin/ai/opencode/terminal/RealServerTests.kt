@@ -47,7 +47,7 @@ class RealServerTests {
     @After fun close() = scope.cancel()
 
     private suspend fun open(command: String?, trusted: String? = File(folder, "trusted").takeIf { it.exists() }?.readText()) =
-        SshShell.open(address(), key, trusted, command, cols = 60, rows = 40)
+        SshShell.open(address(), key, setOfNotNull(trusted), command, cols = 60, rows = 40)
 
     private inner class Shown(val shell: SshShell) {
         val typed = Channel<ByteArray>(Channel.UNLIMITED)
@@ -79,7 +79,7 @@ class RealServerTests {
 
     @Test fun b_theServerDoesNotKnowThisKey() = runBlocking {
         address(); val other = PhoneKey("terminal.test.other")
-        val opened = SshShell.open(address(), other, File(folder, "trusted").readText(), "true", 60, 40)
+        val opened = SshShell.open(address(), other, setOf(File(folder, "trusted").readText()), "true", 60, 40)
         other.forget()
         assertEquals(SshOpened.KeyNotThere, opened)
     }

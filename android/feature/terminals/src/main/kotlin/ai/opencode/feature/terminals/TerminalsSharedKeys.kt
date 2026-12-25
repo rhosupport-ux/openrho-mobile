@@ -10,6 +10,9 @@ object TerminalsSharedKeys {
     /** Off: the phone's own lock is enough, and it is not asked for again here. */
     val asksForLock = SharedKey.appStorage("terminals-ask-for-lock", true)
 
+    /** How large the letters in a terminal are; a pinch sets it. */
+    val letterSize = SharedKey.appStorage("terminal-letter-size", 12)
+
     /** Private keys the person brought for a machine, by its ID; the others use the phone's own. */
     val givenKeys = SharedKey.keychain<Map<String, String>>("terminals-given-keys", emptyMap())
 

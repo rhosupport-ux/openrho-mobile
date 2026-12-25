@@ -97,7 +97,7 @@ private class SshRoad(private val phoneKey: PhoneKey) {
             held.line?.close()
             held.line = null
             val key = shared(TerminalsSharedKeys.givenKeys).value[id]?.let { text -> GivenKey.read(text, onRefused = { null }) { it } } ?: phoneKey
-            when (val opened = SshLine.open(machine.address, key, machine.trusted)) {
+            when (val opened = SshLine.open(machine.address, key, machine.fingerprints)) {
                 is SshOpened.Line -> opened.line.also { held.line = it }
                 is SshOpened.NewServer -> throw OpenCodeClientError(opened.fingerprint, 403, refusal = SshTerminals.NEW_SERVER)
                 is SshOpened.ChangedServer -> throw OpenCodeClientError(opened.fingerprint, 403, refusal = SshTerminals.CHANGED_SERVER)

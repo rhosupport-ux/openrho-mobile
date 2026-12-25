@@ -13,10 +13,15 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
+import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.rhobear.RhobearAccountError
+import ai.opencode.server.rhobear.RhobearServer
 import ai.opencode.server.terminals.Terminal
 import ai.opencode.server.terminals.TerminalList
 import ai.opencode.server.terminals.TerminalOpening
+import ai.opencode.server.terminals.TerminalsClient
 import java.time.Duration
 import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
@@ -43,8 +48,8 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
 
         companion object {
             fun of(current: OpenCodeServer?, saved: List<OpenCodeServer>, machines: List<OwnMachine> = emptyList()): State {
-                val others = (saved.filter { it.persistenceID != current?.persistenceID } + machines.map { it.server }).sortedBy { it.friendlyName.lowercase() }
-                return State((listOfNotNull(current) + others).map(::Computer))
+                val others = saved.filter { it.persistenceID != current?.persistenceID }.map { Computer(it) } + machines.map { standing(it) }
+                return State(listOfNotNull(current).map { Computer(it) } + others.sortedBy { it.name.lowercase() })
             }
         }
     }
@@ -54,8 +59,9 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         val reach: Reach = Reach.Waiting,
         val terminals: List<Terminal> = emptyList(),
         val hasTmux: Boolean = true,
-        /** A fingerprint, or the line for this phone's key: what the words of an ssh [reach] speak of. */
+        /** A fingerprint, the line for this phone's key or why it isn't let in: what the words of an ssh [reach] speak of. */
         val detail: String? = null,
+        val isBought: Boolean = false,
     ) {
         val id: String get() = server.persistenceID
         val name: String get() = server.friendlyName
@@ -69,10 +75,13 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         ChangedServer,
         /** By ssh, and it doesn't know this phone's key yet. */
         KeyNotThere,
+        /** A bought server: the account is putting this phone's key there. */
+        LettingIn,
+        NotLetIn,
         ;
 
         /** Asked again only when the person says so: a server shuts out whoever keeps failing at its door. */
-        val waitsForPerson: Boolean get() = this == NewServer || this == ChangedServer || this == KeyNotThere
+        val waitsForPerson: Boolean get() = this == NewServer || this == ChangedServer || this == KeyNotThere || this == LettingIn || this == NotLetIn
     }
 
     /** [NoLock]: the phone has no screen lock, and without one nobody gets in here. */
@@ -118,11 +127,17 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         data class MachineTrusted(val computerID: String, val fingerprint: String) : Action
         data class MachineRemoved(val computerID: String) : Action
         data class AskAgainTapped(val computerID: String) : Action
+        data class ServersRead(val servers: List<RhobearServer>) : Action
+        /** How a bought server answered with this phone's key on it. */
+        data class LetIn(val computerID: String, val listing: Listing) : Action
+        data class LetInFailed(val computerID: String, val isFull: Boolean) : Action
     }
 
     sealed interface CancelID {
         data object Watch : CancelID
         data object Open : CancelID
+        data object Servers : CancelID
+        data class LetIn(val computerID: String) : CancelID
     }
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
@@ -136,12 +151,12 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         is Action.LockAnswered -> when (action.answer) {
             PhoneLock.Answer.Opened -> {
                 shared(TerminalsSharedKeys.openedAt).set(dependency(DateClient).now().toEpochMilli())
-                watch(state.copy(lock = Lock.Open))
+                entered(state.copy(lock = Lock.Open))
             }
             PhoneLock.Answer.StayedShut -> Reduced(state.copy(lock = Lock.Shut))
             PhoneLock.Answer.NoLock -> Reduced(state.copy(lock = Lock.NoLock))
         }
-        is Action.Listed -> found(
+        is Action.Listed -> letIn(state, action) ?: found(
             state.copy(computers = state.computers.map { if (it.id == action.computerID) it.heard(action.listing) else it }),
             action.computerID,
         )
@@ -175,7 +190,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
             val machine = action.machine
             shared(TerminalsSharedKeys.givenKeys).update { if (action.key == null) it - machine.id else it + (machine.id to action.key.text) }
             shared(TerminalsSharedKeys.ownMachines).update { all -> if (all.any { it.id == machine.id }) all else all + machine }
-            watch(if (state.computers.any { it.id == machine.id }) state else state.copy(computers = state.computers + Computer(machine.server)))
+            watch(if (state.computers.any { it.id == machine.id }) state else state.copy(computers = state.computers + standing(machine)))
         }
         is Action.MachineTrusted -> {
             val computer = state.computers.firstOrNull { it.id == action.computerID }
@@ -190,14 +205,98 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
             watch(state.copy(computers = state.computers.filterNot { it.id == action.computerID && it.server.isOwnMachine }))
         }
         is Action.AskAgainTapped -> again(state, action.computerID)
+        is Action.ServersRead -> bought(state, action.servers)
+        is Action.LetIn -> {
+            val stillNot = (action.listing as? Listing.Failed)?.error?.refusal == SshTerminals.KEY_NOT_THERE
+            if (stillNot) notLetIn(state, action.computerID, R.string.terminals_server_not_yet) else {
+                val next = found(state.copy(computers = state.computers.map { if (it.id == action.computerID) it.heard(action.listing) else it }), action.computerID)
+                val watched = watch(next.state)
+                Reduced(watched.state, Effect.merge(next.effect, watched.effect))
+            }
+        }
+        is Action.LetInFailed -> notLetIn(state, action.computerID, if (action.isFull) R.string.terminals_server_full else R.string.terminals_server_not_yet)
+    }
+
+    /** The page is open: the account says which servers it bought. A phone signed out of it knows none. */
+    private fun entered(state: State): Reduced<State, Action> {
+        val account = shared(ServerSharedKeys.rhobearAccount).value
+        val next = watch(if (account == null) withBought(state, emptyList()) else state)
+        if (account == null) return next
+        val reads = Effect.run<Action> { send ->
+            // What is known stays when the cloud can't be asked.
+            val servers = try { dependency(RhobearAccountClient).servers(account) } catch (_: RhobearAccountError) { null }
+            if (servers != null) send(Action.ServersRead(servers))
+        }.cancellable(CancelID.Servers, cancelInFlight = true)
+        return Reduced(next.state, Effect.merge(next.effect, reads))
+    }
+
+    private fun bought(state: State, servers: List<RhobearServer>): Reduced<State, Action> {
+        val next = withBought(state, servers)
+        return if (next == state) Reduced(state) else watch(next)
+    }
+
+    private fun withBought(state: State, servers: List<RhobearServer>): State {
+        val machines = shared(TerminalsSharedKeys.ownMachines)
+        val before = machines.value.associateBy { it.id }
+        val bought = servers.mapNotNull(OwnMachine::of).distinctBy { it.id }.map { it.copy(trusted = before[it.id]?.trusted) }
+        val now = before.values.filter { own -> own.boughtID == null && bought.none { it.id == own.id } } + bought
+        if (now.toSet() == before.values.toSet()) return state
+        machines.set(now)
+        val left = now.associateBy { it.id }
+        val known = state.computers.mapNotNull { computer ->
+            val machine = left[computer.id]
+            when {
+                !computer.server.isOwnMachine -> computer
+                machine == null -> null
+                machine == before[machine.id] -> computer
+                else -> standing(machine)
+            }
+        }
+        return state.copy(computers = known + now.filter { machine -> known.none { it.id == machine.id } }.map { standing(it) })
+    }
+
+    /** A bought server that doesn't know this phone's key gets it from the account, with nothing for the person to do. */
+    private fun letIn(state: State, heard: Action.Listed): Reduced<State, Action>? {
+        val error = (heard.listing as? Listing.Failed)?.error?.takeIf { it.refusal == SshTerminals.KEY_NOT_THERE } ?: return null
+        val computer = state.computers.firstOrNull { it.id == heard.computerID && it.isBought } ?: return null
+        val account = shared(ServerSharedKeys.rhobearAccount).value ?: return null
+        val clock = dependency(Clock)
+        val client = terminalsClient(computer.server)
+        return Reduced(
+            state.copy(computers = state.computers.map { if (it.id == computer.id) it.copy(reach = Reach.LettingIn, terminals = emptyList(), detail = null) else it }),
+            Effect.run<Action> { send ->
+                try {
+                    dependency(RhobearAccountClient).letIn(account, error.message)
+                } catch (refused: RhobearAccountError) {
+                    send(Action.LetInFailed(computer.id, isFull = refused.code == "too_many_ssh_keys"))
+                    return@run
+                }
+                var listing: Listing = heard.listing
+                for (wait in LET_IN_WAITS) {
+                    clock.sleep(wait)
+                    listing = ask(client, computer.server)
+                    if ((listing as? Listing.Failed)?.error?.refusal != SshTerminals.KEY_NOT_THERE) break
+                }
+                send(Action.LetIn(computer.id, listing))
+            }.cancellable(CancelID.LetIn(computer.id), cancelInFlight = true),
+        )
+    }
+
+    private fun notLetIn(state: State, computerID: String, why: Int): Reduced<State, Action> =
+        found(state.copy(computers = state.computers.map { if (it.id == computerID) it.copy(reach = Reach.NotLetIn, detail = localized(why)) else it }), computerID)
+
+    private suspend fun ask(client: TerminalsClient, server: OpenCodeServer): Listing = try {
+        Listing.Read(client.list(server))
+    } catch (error: OpenCodeClientError) {
+        Listing.Failed(error)
     }
 
     private fun again(state: State, computerID: String): Reduced<State, Action> =
         watch(state.copy(computers = state.computers.map { if (it.id == computerID) it.copy(reach = Reach.Waiting, detail = null) else it }))
 
     private fun enter(state: State): Reduced<State, Action> = when {
-        state.lock == Lock.Open -> watch(state)
-        isFresh() -> watch(state.copy(lock = Lock.Open))
+        state.lock == Lock.Open -> entered(state)
+        isFresh() -> entered(state.copy(lock = Lock.Open))
         state.lock == Lock.Asking -> Reduced(state)
         else -> ask(state)
     }
@@ -230,11 +329,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
             val client = terminalsClient(computer.server)
             Effect.run<Action> { send ->
                 while (true) {
-                    val listing = try {
-                        Listing.Read(client.list(computer.server))
-                    } catch (error: OpenCodeClientError) {
-                        Listing.Failed(error)
-                    }
+                    val listing = ask(client, computer.server)
                     send(Action.Listed(computer.id, listing))
                     if (listing is Listing.Failed && listing.error.sshReach != null) break
                     clock.sleep(LOOK_AGAIN)
@@ -320,5 +415,10 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
     private companion object {
         val STAYS_OPEN: Duration = Duration.ofHours(1)
         val LOOK_AGAIN = 3.seconds
+
+        /** Few and further apart: a server shuts out whoever keeps failing at its door. */
+        val LET_IN_WAITS = listOf(1.seconds, 4.seconds, 10.seconds, 20.seconds, 30.seconds)
+
+        fun standing(machine: OwnMachine) = Computer(machine.server, isBought = machine.boughtID != null)
     }
 }

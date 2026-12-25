@@ -5,7 +5,6 @@ import java.util.Base64
 import org.connectbot.sshlib.AuthHandler
 import org.connectbot.sshlib.AuthPublicKey
 import org.connectbot.sshlib.KeyboardInteractiveCallback
-import org.connectbot.sshlib.SshClient
 import org.connectbot.sshlib.SshKeys
 import org.connectbot.sshlib.SshSigning
 
@@ -45,9 +44,11 @@ class GivenKey private constructor(private val text: String, private val blob: B
             // What a paste loses is the last line break.
             val whole = text.trim() + "\n"
             if ("PRIVATE KEY-----" !in whole) return onRefused(Refused.Unreadable)
-            if (SshClient.isPrivateKeyEncrypted(whole)) return onRefused(Refused.HasPassphrase)
-            val blob = runCatching { SshSigning.encodePublicKeyBlob(SshKeys.decodePemPrivateKey(whole).public) }.getOrNull()
-            return if (blob == null) onRefused(Refused.Unreadable) else onKey(GivenKey(whole, blob))
+            return runCatching { SshSigning.encodePublicKeyBlob(SshKeys.decodePemPrivateKey(whole).public) }.fold(
+                onSuccess = { onKey(GivenKey(whole, it)) },
+                // The library says it in words only.
+                onFailure = { onRefused(if ("passphrase" in it.message.orEmpty()) Refused.HasPassphrase else Refused.Unreadable) },
+            )
         }
     }
 }

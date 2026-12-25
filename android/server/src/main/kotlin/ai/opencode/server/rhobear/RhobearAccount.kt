@@ -54,6 +54,18 @@ data class RhobearMachine(
     val away: String? = null,
 )
 
+/** A server the account bought, with where it is reached by ssh; no [host] while it has no address yet. */
+@Serializable
+data class RhobearServer(
+    val id: String,
+    val name: String? = null,
+    val host: String? = null,
+    val port: Int = 22,
+    val user: String? = null,
+    /** The server's own keys as it told the cloud (`SHA256:…`), any of which is it; none when the cloud doesn't know. */
+    val hostKeys: List<String> = emptyList(),
+)
+
 /** The account's plan (`GET /v1/plans/status`). [channel] says who bills it: web, apple or google. */
 @Serializable
 data class RhobearPlan(
@@ -138,6 +150,25 @@ class RhobearAccountClient(
     suspend fun machines(account: RhobearAccount): List<RhobearMachine> {
         val answer = call(signed(account, url("v1/machines")).get().build())
         return decode { json.decodeFromJsonElement(MachineList.serializer(), answer).machines }
+    }
+
+    /** `GET /v1/account/ssh-keys`: the servers the account bought, none from a cloud that doesn't list them yet. */
+    suspend fun servers(account: RhobearAccount): List<RhobearServer> {
+        val answer = call(signed(account, url("v1/account/ssh-keys")).get().build())
+        return decode { json.decodeFromJsonElement(ServerList.serializer(), answer).servers }
+    }
+
+    /** `POST /v1/account/ssh-keys`: the account's servers let this phone's [publicKey] in. One that is there already is fine. */
+    suspend fun letIn(account: RhobearAccount, publicKey: String) {
+        val body = buildJsonObject {
+            put("publicKey", publicKey)
+            put("label", phoneName?.ifBlank { null } ?: "OpenRho")
+        }
+        try {
+            call(signedPost(account, "v1/account/ssh-keys", body))
+        } catch (error: RhobearAccountError) {
+            if (error.code != "ssh_key_exists") throw error
+        }
     }
 
     /** `GET /v1/inference/credit`: what is left of the account's credit, in US dollars. Never a guess: no number is malformed. */
@@ -295,6 +326,8 @@ class RhobearAccountClient(
     @Serializable private data class Options(val enabled: Boolean = false, val methods: List<String> = emptyList())
 
     @Serializable private data class MachineList(val machines: List<RhobearMachine>)
+
+    @Serializable private data class ServerList(val servers: List<RhobearServer> = emptyList())
 
     @Serializable private data class Credit(val balanceUsd: Double)
 

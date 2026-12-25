@@ -52,7 +52,7 @@ class SshShell internal constructor(private val session: SshSession, private val
 
     companion object {
         /** One terminal with a connection of its own. [command] null is the person's own shell. */
-        suspend fun open(address: SshAddress, key: SshKey, trusted: String?, command: String?, cols: Int, rows: Int): SshOpened =
+        suspend fun open(address: SshAddress, key: SshKey, trusted: Set<String>, command: String?, cols: Int, rows: Int): SshOpened =
             when (val opened = SshLine.open(address, key, trusted)) {
                 is SshOpened.Line -> opened.line.shell(command, cols, rows, onClose = opened.line::close)?.let(SshOpened::Shell)
                     ?: SshOpened.Unreachable(null).also { opened.line.close() }
@@ -104,7 +104,7 @@ class SshLine private constructor(private val client: SshClient) {
 
     companion object {
         /** [SshOpened.Line], or why not. */
-        suspend fun open(address: SshAddress, key: SshKey, trusted: String?): SshOpened {
+        suspend fun open(address: SshAddress, key: SshKey, trusted: Set<String>): SshOpened {
             var seen: String? = null
             val client = SshClient(
                 SshClientConfig {
@@ -116,7 +116,7 @@ class SshLine private constructor(private val client: SshClient) {
                     hostKeyVerifier = object : HostKeyVerifier {
                         override suspend fun verify(key: PublicKey): Boolean {
                             seen = KeyFingerprint.sha256(key.encoded)
-                            return seen == trusted
+                            return seen in trusted
                         }
                     }
                 },
@@ -125,7 +125,7 @@ class SshLine private constructor(private val client: SshClient) {
                 ConnectResult.Success -> Unit
                 is ConnectResult.HostKeyRejected -> {
                     val fingerprint = seen ?: KeyFingerprint.sha256(connected.key.encoded)
-                    return if (trusted == null) SshOpened.NewServer(fingerprint) else SshOpened.ChangedServer(fingerprint)
+                    return if (trusted.isEmpty()) SshOpened.NewServer(fingerprint) else SshOpened.ChangedServer(fingerprint)
                 }
                 is ConnectResult.TransportError -> return SshOpened.Unreachable(connected.cause)
                 is ConnectResult.ProtocolError -> return SshOpened.Unreachable(connected.cause ?: IllegalStateException(connected.message))
