@@ -57,6 +57,8 @@ internal fun PlaceChip(place: ChatPlace, onPick: () -> Unit, onCopy: (String) ->
         ) {
             Row(
                 Modifier
+                    // Two lines in large letters fill the target: the pill still keeps off the path.
+                    .padding(vertical = 4.dp)
                     .background(if (place.isGone) colors.danger.copy(alpha = 0.12f) else colors.text.copy(alpha = 0.07f), CircleShape)
                     .heightIn(min = 34.dp)
                     .padding(horizontal = 12.dp, vertical = 4.dp),
