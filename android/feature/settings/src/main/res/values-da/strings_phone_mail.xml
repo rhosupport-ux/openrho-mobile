@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Den læser kun: intet ændres i din postkasse, og din mail forbliver ulæst. Adgangskoden bliver på denne enhed (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">En app-adgangskode er en, som %1$s laver kun til denne app. Du kan trække den tilbage dér når som helst. Den bliver på denne enhed (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s tager din almindelige adgangskode, når dens mailindstillinger lader andre programmer læse din mail. Den bliver på denne enhed (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Sådan tillader du det hos %1$s</string>
     <string name="settings_phone_mail_make_password">Sådan laver du en hos %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s lukker kun apps ind via sin egen login-side. Det virker ikke her endnu.</string>
+    <string name="settings_phone_mail_opens">Åbner %1$s</string>
     <string name="settings_phone_mail_read_why">Læs hvorfor hos %1$s</string>
     <string name="settings_phone_mail_server_more">Hjælpesiden hos dit mailfirma nævner dets IMAP-server. Porten er næsten altid 993.</string>
     <string name="settings_phone_mail_remove">Fjern</string>

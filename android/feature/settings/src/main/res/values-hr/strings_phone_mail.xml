@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Samo čita: ništa se ne mijenja u vašem sandučiću, a pošta ostaje nepročitana. Zaporka ostaje na ovom uređaju (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Zaporka aplikacije je ona koju %1$s izradi samo za ovu aplikaciju. Možete je tamo opozvati kad god želite. Ostaje na ovom uređaju (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s prihvaća vašu uobičajenu zaporku, kad njegove postavke pošte dopuste drugim programima čitanje vaše pošte. Ostaje na ovom uređaju (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Kako to dopustiti kod %1$s</string>
     <string name="settings_phone_mail_make_password">Kako je izraditi kod %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s pušta aplikacije samo kroz vlastitu stranicu za prijavu. To ovdje još ne radi.</string>
+    <string name="settings_phone_mail_opens">Otvara %1$s</string>
     <string name="settings_phone_mail_read_why">Pročitajte zašto kod %1$s</string>
     <string name="settings_phone_mail_server_more">Stranica pomoći vašeg pružatelja pošte navodi njegov IMAP poslužitelj. Priključak je gotovo uvijek 993.</string>
     <string name="settings_phone_mail_remove">Ukloni</string>

@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">ບັນທຶກກ່ອງເມລນີ້ເທິງ%1$sນີ້ບໍ່ໄດ້. ຍັງມີບ່ອນຫວ່າງບໍ?</string>
     <string name="local_mail_refused_app_password">%1$s ບໍ່ຮັບມັນ. ມັນຕ້ອງການລະຫັດຜ່ານແອັບ, ບໍ່ແມ່ນລະຫັດທີ່ທ່ານໃຊ້ເຂົ້າສູ່ລະບົບ.</string>
+    <string name="local_mail_refused_usual_password">%1$s ບໍ່ຮັບມັນ. ກວດລະຫັດຜ່ານຂອງທ່ານ ແລະ ວ່າການຕັ້ງຄ່າເມລຂອງເຂົາອະນຸຍາດໃຫ້ໂປຣແກຣມອື່ນອ່ານເມລຂອງທ່ານບໍ.</string>
     <string name="local_mail_refused">ເຊີບເວີບໍ່ຮັບທີ່ຢູ່ ແລະ ລະຫັດຜ່ານນີ້. ບາງບໍລິສັດຕ້ອງການລະຫັດຜ່ານແອັບ.</string>
     <string name="local_mail_no_passwords">%1$s ອະນຸຍາດໃຫ້ແອັບເຂົ້າຜ່ານໜ້າເຂົ້າສູ່ລະບົບຂອງຕົນເອງເທົ່ານັ້ນ. ອັນນີ້ຍັງໃຊ້ບໍ່ໄດ້ຢູ່ທີ່ນີ້.</string>
     <string name="local_mail_not_mail">%1$s ບໍ່ຕອບຄືເຊີບເວີເມລ. ກວດຊື່ເຊີບເວີ.</string>

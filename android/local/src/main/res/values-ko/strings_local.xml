@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">이 메일함을 이 %1$s에 저장하지 못했어요. 공간이 남아 있나요?</string>
     <string name="local_mail_refused_app_password">%1$s이(가) 받아들이지 않았어요. 로그인 비밀번호가 아니라 앱 비밀번호가 필요해요.</string>
+    <string name="local_mail_refused_usual_password">%1$s이(가) 받아들이지 않았어요. 비밀번호와, 메일 설정에서 다른 프로그램의 메일 읽기가 허용되어 있는지 확인하세요.</string>
     <string name="local_mail_refused">서버가 이 주소와 비밀번호를 받아들이지 않았어요. 앱 비밀번호를 요구하는 회사도 있어요.</string>
     <string name="local_mail_no_passwords">%1$s은(는) 자체 로그인 페이지를 통해서만 앱을 받아들여요. 여기서는 아직 안 돼요.</string>
     <string name="local_mail_not_mail">%1$s이(가) 메일 서버처럼 응답하지 않았어요. 서버 이름을 확인하세요.</string>

@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Không lưu được hộp thư này trên %1$s này. Còn chỗ trống không?</string>
     <string name="local_mail_refused_app_password">%1$s không nhận. Nó cần mật khẩu ứng dụng, không phải mật khẩu bạn dùng để đăng nhập.</string>
+    <string name="local_mail_refused_usual_password">%1$s không nhận. Hãy kiểm tra mật khẩu của bạn, và xem cài đặt thư của họ có cho phép chương trình khác đọc thư của bạn không.</string>
     <string name="local_mail_refused">Máy chủ không nhận địa chỉ và mật khẩu này. Một số công ty yêu cầu mật khẩu ứng dụng.</string>
     <string name="local_mail_no_passwords">%1$s chỉ cho ứng dụng vào qua trang đăng nhập riêng của họ. Điều đó chưa dùng được ở đây.</string>
     <string name="local_mail_not_mail">%1$s không trả lời như một máy chủ thư. Hãy kiểm tra tên máy chủ.</string>

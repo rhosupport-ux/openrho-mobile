@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Não foi possível salvar esta caixa neste %1$s. Ainda tem espaço?</string>
     <string name="local_mail_refused_app_password">%1$s não aceitou. Ele quer uma senha de app, não a que você usa para entrar.</string>
+    <string name="local_mail_refused_usual_password">%1$s não aceitou. Confira sua senha e se as configurações de e-mail dele deixam outros programas lerem o seu e-mail.</string>
     <string name="local_mail_refused">O servidor não aceitou este endereço e esta senha. Algumas empresas pedem uma senha de app.</string>
     <string name="local_mail_no_passwords">%1$s só deixa os apps entrarem pela própria página de login. Isso ainda não funciona aqui.</string>
     <string name="local_mail_not_mail">%1$s não respondeu como um servidor de e-mail. Confira o nome do servidor.</string>

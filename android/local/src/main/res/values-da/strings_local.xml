@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Kunne ikke gemme denne postkasse på denne enhed (%1$s). Er der plads tilbage?</string>
     <string name="local_mail_refused_app_password">%1$s tog ikke imod den. Den vil have en app-adgangskode, ikke den, du logger ind med.</string>
+    <string name="local_mail_refused_usual_password">%1$s tog ikke imod den. Tjek din adgangskode, og at mailindstillingerne lader andre programmer læse din mail.</string>
     <string name="local_mail_refused">Serveren tog ikke imod denne adresse og adgangskode. Nogle firmaer vil have en app-adgangskode.</string>
     <string name="local_mail_no_passwords">%1$s lukker kun apps ind via sin egen login-side. Det virker ikke her endnu.</string>
     <string name="local_mail_not_mail">%1$s svarede ikke som en mailserver. Tjek serverens navn.</string>

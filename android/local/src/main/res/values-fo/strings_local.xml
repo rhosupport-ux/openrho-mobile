@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Hendan postkassin kundi ikki goymast á hesum tóli (%1$s). Er pláss eftir?</string>
     <string name="local_mail_refused_app_password">%1$s tók ikki ímóti honum. Hann vil hava eitt app-loyniorð, ikki tað, tú ritar inn við.</string>
+    <string name="local_mail_refused_usual_password">%1$s tók ikki við tí. Kanna loyniorðið hjá tær, og um postuppsetingin hjá teimum loyvir øðrum forritum at lesa postin hjá tær.</string>
     <string name="local_mail_refused">Ambætarin tók ikki ímóti hesi adressu og hesum loyniorði. Summar fyritøkur vilja hava eitt app-loyniorð.</string>
     <string name="local_mail_no_passwords">%1$s sleppir bert appum inn gjøgnum sína egnu innritanarsíðu. Tað riggar ikki her enn.</string>
     <string name="local_mail_not_mail">%1$s svaraði ikki sum ein postambætari. Kanna navnið á ambætaranum.</string>

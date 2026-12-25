@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">ይህን የደብዳቤ ሳጥን በዚህ መሣሪያ (%1$s) ላይ ማስቀመጥ አልተቻለም። ቦታ ቀርቷል?</string>
     <string name="local_mail_refused_app_password">%1$s አልተቀበለውም። የሚፈልገው የመተግበሪያ የይለፍ ቃል እንጂ የሚገቡበትን አይደለም።</string>
+    <string name="local_mail_refused_usual_password">%1$s አልተቀበለውም። የይለፍ ቃልዎን፣ እና የደብዳቤ ቅንብሮቹ ሌሎች ፕሮግራሞች ደብዳቤዎን እንዲያነቡ የሚፈቅዱ መሆናቸውን ይፈትሹ።</string>
     <string name="local_mail_refused">አገልጋዩ ይህን አድራሻና የይለፍ ቃል አልተቀበለም። አንዳንድ ኩባንያዎች የመተግበሪያ የይለፍ ቃል ይፈልጋሉ።</string>
     <string name="local_mail_no_passwords">%1$s መተግበሪያዎችን በራሱ የመግቢያ ገጽ በኩል ብቻ ያስገባል። ይህ እዚህ ገና አይሠራም።</string>
     <string name="local_mail_not_mail">%1$s እንደ የደብዳቤ አገልጋይ አልመለሰም። የአገልጋዩን ስም ይፈትሹ።</string>

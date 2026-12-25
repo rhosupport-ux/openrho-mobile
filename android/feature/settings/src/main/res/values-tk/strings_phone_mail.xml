@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Ol diňe okaýar: poçta gutyňyzda hiç zat üýtgemeýär we hatlar okalmadyk galýar. Parol bu enjamda (%1$s) galýar.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Programma paroly — %1$s diňe şu programma üçin ýasaýan parolydyr. Ony şol ýerde islän wagtyňyz yzyna alyp bilersiňiz. Ol bu enjamda (%2$s) galýar.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s poçta sazlamalary beýleki programmalara poçtaňyzy okamaga rugsat berenden soň, adaty parolyňyzy kabul edýär. Ol bu enjamda (%2$s) galýar.</string>
+    <string name="settings_phone_mail_allow_how">%1$s-de oňa nädip rugsat bermeli</string>
     <string name="settings_phone_mail_make_password">%1$s-de ony nädip ýasamaly</string>
     <string name="settings_phone_mail_no_password_here">%1$s programmalary diňe öz giriş sahypasy arkaly goýberýär. Bu ýerde ol entek işlemeýär.</string>
+    <string name="settings_phone_mail_opens">%1$s açylýar</string>
     <string name="settings_phone_mail_read_why">%1$s-de sebäbini okaň</string>
     <string name="settings_phone_mail_server_more">Poçta kompaniýaňyzyň ýardam sahypasynda onuň IMAP serweri görkezilýär. Port diýen ýaly hemişe 993.</string>
     <string name="settings_phone_mail_remove">Aýyr</string>

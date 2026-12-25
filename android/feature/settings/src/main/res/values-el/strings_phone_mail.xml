@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Διαβάζει μόνο: τίποτα δεν αλλάζει στο γραμματοκιβώτιό σας και τα μηνύματα μένουν αδιάβαστα. Ο κωδικός μένει σε αυτή τη συσκευή (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Ο κωδικός εφαρμογής είναι ένας κωδικός που φτιάχνει το %1$s μόνο για αυτή την εφαρμογή. Μπορείτε να τον ανακαλέσετε εκεί οποτεδήποτε. Μένει σε αυτή τη συσκευή (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">Το %1$s δέχεται τον συνήθη κωδικό σας, όταν οι ρυθμίσεις αλληλογραφίας του αφήνουν άλλα προγράμματα να διαβάζουν την αλληλογραφία σας. Μένει σε αυτήν τη συσκευή (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Πώς να το επιτρέψετε στο %1$s</string>
     <string name="settings_phone_mail_make_password">Πώς να φτιάξετε έναν στο %1$s</string>
     <string name="settings_phone_mail_no_password_here">Το %1$s αφήνει τις εφαρμογές να μπουν μόνο από τη δική του σελίδα σύνδεσης. Αυτό δεν λειτουργεί ακόμα εδώ.</string>
+    <string name="settings_phone_mail_opens">Ανοίγει το %1$s</string>
     <string name="settings_phone_mail_read_why">Διαβάστε γιατί στο %1$s</string>
     <string name="settings_phone_mail_server_more">Η σελίδα βοήθειας του παρόχου email σας αναφέρει τον διακομιστή IMAP του. Η θύρα είναι σχεδόν πάντα 993.</string>
     <string name="settings_phone_mail_remove">Αφαίρεση</string>

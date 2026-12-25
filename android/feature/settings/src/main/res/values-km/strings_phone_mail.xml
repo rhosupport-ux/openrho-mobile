@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">វាអានតែប៉ុណ្ណោះ៖ គ្មានអ្វីផ្លាស់ប្តូរក្នុងប្រអប់សាររបស់អ្នកទេ ហើយសារនៅតែមិនទាន់អាន។ ពាក្យសម្ងាត់ស្ថិតនៅលើ%1$sនេះ។</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">ពាក្យសម្ងាត់កម្មវិធីគឺជាពាក្យសម្ងាត់ដែល %1$s បង្កើតសម្រាប់តែកម្មវិធីនេះប៉ុណ្ណោះ។ អ្នកអាចដកវាវិញនៅទីនោះគ្រប់ពេល។ វាស្ថិតនៅលើ%2$sនេះ។</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s ទទួលយកពាក្យសម្ងាត់ធម្មតារបស់អ្នក នៅពេលការកំណត់សាររបស់វាអនុញ្ញាតឱ្យកម្មវិធីផ្សេងអានសាររបស់អ្នក។ វាស្ថិតនៅលើ%2$sនេះ។</string>
+    <string name="settings_phone_mail_allow_how">របៀបអនុញ្ញាតនៅ %1$s</string>
     <string name="settings_phone_mail_make_password">របៀបបង្កើតនៅ %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s អនុញ្ញាតឱ្យកម្មវិធីចូលតាមរយៈទំព័រចូលរបស់ខ្លួនប៉ុណ្ណោះ។ នេះមិនទាន់ដំណើរការនៅទីនេះទេ។</string>
+    <string name="settings_phone_mail_opens">នឹងបើក %1$s</string>
     <string name="settings_phone_mail_read_why">អានមូលហេតុនៅ %1$s</string>
     <string name="settings_phone_mail_server_more">ទំព័រជំនួយរបស់ក្រុមហ៊ុនសារអេឡិចត្រូនិករបស់អ្នកបញ្ជាក់ពីម៉ាស៊ីនមេ IMAP របស់ខ្លួន។ ច្រកស្ទើរតែជា 993 ជានិច្ច។</string>
     <string name="settings_phone_mail_remove">ដកចេញ</string>

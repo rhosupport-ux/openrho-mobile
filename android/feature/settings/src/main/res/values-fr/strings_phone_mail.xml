@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Il ne fait que lire : rien ne change dans votre boîte et vos messages restent non lus. Le mot de passe reste sur cet %1$s.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Un mot de passe d’application est un mot de passe que %1$s crée rien que pour cette app. Vous pouvez le retirer là-bas à tout moment. Il reste sur cet %2$s.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s accepte votre mot de passe habituel, une fois que ses réglages de messagerie laissent d’autres programmes lire votre courrier. Il reste sur cet %2$s.</string>
+    <string name="settings_phone_mail_allow_how">Comment l’autoriser chez %1$s</string>
     <string name="settings_phone_mail_make_password">Comment en créer un chez %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s ne laisse entrer les apps que par sa propre page de connexion. Cela ne marche pas encore ici.</string>
+    <string name="settings_phone_mail_opens">Ouvre %1$s</string>
     <string name="settings_phone_mail_read_why">Lire pourquoi chez %1$s</string>
     <string name="settings_phone_mail_server_more">La page d’aide de votre fournisseur de messagerie indique son serveur IMAP. Le port est presque toujours 993.</string>
     <string name="settings_phone_mail_remove">Retirer</string>

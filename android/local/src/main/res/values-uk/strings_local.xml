@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Не вдалося зберегти цю скриньку на цьому пристрої (%1$s). Чи лишилося місце?</string>
     <string name="local_mail_refused_app_password">%1$s її не прийняв. Йому потрібен пароль застосунку, а не той, яким ви входите.</string>
+    <string name="local_mail_refused_usual_password">%1$s не прийняв його. Перевірте пароль і те, що в налаштуваннях пошти іншим програмам дозволено читати вашу пошту.</string>
     <string name="local_mail_refused">Сервер не прийняв цю адресу й пароль. Деякі компанії вимагають пароль застосунку.</string>
     <string name="local_mail_no_passwords">%1$s пускає застосунки лише через власну сторінку входу. Тут це поки не працює.</string>
     <string name="local_mail_not_mail">%1$s відповів не як поштовий сервер. Перевірте назву сервера.</string>

@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Nu s-a putut salva această căsuță pe acest dispozitiv (%1$s). Mai este loc?</string>
     <string name="local_mail_refused_app_password">%1$s nu a primit-o. Vrea o parolă de aplicație, nu cea cu care te conectezi.</string>
+    <string name="local_mail_refused_usual_password">%1$s nu a acceptat-o. Verifică parola și dacă setările lui de e-mail lasă alte programe să îți citească e-mailul.</string>
     <string name="local_mail_refused">Serverul nu a primit această adresă și parolă. Unele companii vor o parolă de aplicație.</string>
     <string name="local_mail_no_passwords">%1$s lasă aplicațiile să intre doar prin propria pagină de autentificare. Asta nu merge încă aici.</string>
     <string name="local_mail_not_mail">%1$s nu a răspuns ca un server de poștă. Verifică numele serverului.</string>

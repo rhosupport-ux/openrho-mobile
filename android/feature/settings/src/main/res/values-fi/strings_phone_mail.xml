@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Se vain lukee: postilaatikossasi ei muutu mikään, ja postisi pysyy lukemattomana. Salasana pysyy tällä laitteella (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Sovelluksen salasana on salasana, jonka %1$s tekee vain tälle sovellukselle. Voit perua sen siellä milloin vain. Se pysyy tällä laitteella (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s hyväksyy tavallisen salasanasi, kun sen sähköpostiasetukset sallivat muiden ohjelmien lukea postisi. Se pysyy tällä laitteella (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Näin sallit sen palvelussa %1$s</string>
     <string name="settings_phone_mail_make_password">Näin teet sen palvelussa %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s päästää sovellukset sisään vain omalta kirjautumissivultaan. Se ei toimi täällä vielä.</string>
+    <string name="settings_phone_mail_opens">Avaa %1$s</string>
     <string name="settings_phone_mail_read_why">Lue miksi palvelussa %1$s</string>
     <string name="settings_phone_mail_server_more">Sähköpostiyhtiösi ohjesivu kertoo sen IMAP-palvelimen. Portti on lähes aina 993.</string>
     <string name="settings_phone_mail_remove">Poista</string>

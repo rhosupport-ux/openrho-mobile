@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Nó chỉ đọc: không có gì trong hộp thư của bạn thay đổi, và thư vẫn chưa đọc. Mật khẩu ở lại trên %1$s này.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Mật khẩu ứng dụng là mật khẩu mà %1$s tạo riêng cho ứng dụng này. Bạn có thể thu hồi nó ở đó bất cứ lúc nào. Nó ở lại trên %2$s này.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s nhận mật khẩu thường dùng của bạn, khi cài đặt thư của họ cho phép chương trình khác đọc thư của bạn. Nó ở lại trên %2$s này.</string>
+    <string name="settings_phone_mail_allow_how">Cách cho phép ở %1$s</string>
     <string name="settings_phone_mail_make_password">Cách tạo ở %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s chỉ cho ứng dụng vào qua trang đăng nhập riêng của họ. Điều đó chưa dùng được ở đây.</string>
+    <string name="settings_phone_mail_opens">Mở %1$s</string>
     <string name="settings_phone_mail_read_why">Đọc lý do ở %1$s</string>
     <string name="settings_phone_mail_server_more">Trang trợ giúp của công ty thư của bạn nêu máy chủ IMAP của họ. Cổng hầu như luôn là 993.</string>
     <string name="settings_phone_mail_remove">Xóa</string>

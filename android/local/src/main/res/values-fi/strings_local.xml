@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Tätä postilaatikkoa ei voitu tallentaa tälle laitteelle (%1$s). Onko tilaa jäljellä?</string>
     <string name="local_mail_refused_app_password">%1$s ei hyväksynyt sitä. Se haluaa sovelluksen salasanan, ei sitä, jolla kirjaudut.</string>
+    <string name="local_mail_refused_usual_password">%1$s ei hyväksynyt sitä. Tarkista salasanasi ja että sähköpostiasetukset sallivat muiden ohjelmien lukea postisi.</string>
     <string name="local_mail_refused">Palvelin ei hyväksynyt tätä osoitetta ja salasanaa. Jotkin yhtiöt haluavat sovelluksen salasanan.</string>
     <string name="local_mail_no_passwords">%1$s päästää sovellukset sisään vain omalta kirjautumissivultaan. Se ei toimi täällä vielä.</string>
     <string name="local_mail_not_mail">%1$s ei vastannut kuin postipalvelin. Tarkista palvelimen nimi.</string>

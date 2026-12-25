@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Kunne ikke lagre denne postboksen på denne enheten (%1$s). Er det plass igjen?</string>
     <string name="local_mail_refused_app_password">%1$s tok ikke imot det. Den vil ha et app-passord, ikke det du logger inn med.</string>
+    <string name="local_mail_refused_usual_password">%1$s tok ikke imot det. Sjekk passordet ditt, og at e-postinnstillingene lar andre programmer lese e-posten din.</string>
     <string name="local_mail_refused">Serveren tok ikke imot denne adressen og dette passordet. Noen selskaper vil ha et app-passord.</string>
     <string name="local_mail_no_passwords">%1$s slipper bare apper inn via sin egen påloggingsside. Det fungerer ikke her ennå.</string>
     <string name="local_mail_not_mail">%1$s svarte ikke som en e-postserver. Sjekk navnet på serveren.</string>

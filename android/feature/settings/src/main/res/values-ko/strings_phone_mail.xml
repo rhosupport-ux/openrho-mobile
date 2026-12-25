@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">읽기만 해요. 메일함은 아무것도 바뀌지 않고, 메일은 읽지 않음 상태로 남아요. 비밀번호는 이 %1$s에만 남아요.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">앱 비밀번호는 %1$s이(가) 이 앱만을 위해 만드는 비밀번호예요. 언제든 그곳에서 취소할 수 있어요. 이 %2$s에만 남아요.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s의 메일 설정에서 다른 프로그램이 메일을 읽도록 허용하면 평소 비밀번호를 쓸 수 있어요. 비밀번호는 이 %2$s에만 남아요.</string>
+    <string name="settings_phone_mail_allow_how">%1$s에서 허용하는 방법</string>
     <string name="settings_phone_mail_make_password">%1$s에서 만드는 방법</string>
     <string name="settings_phone_mail_no_password_here">%1$s은(는) 자체 로그인 페이지를 통해서만 앱을 받아들여요. 여기서는 아직 안 돼요.</string>
+    <string name="settings_phone_mail_opens">%1$s 열기</string>
     <string name="settings_phone_mail_read_why">%1$s에서 이유 읽기</string>
     <string name="settings_phone_mail_server_more">사용 중인 메일 회사의 도움말 페이지에 IMAP 서버 이름이 나와 있어요. 포트는 거의 항상 993이에요.</string>
     <string name="settings_phone_mail_remove">삭제</string>

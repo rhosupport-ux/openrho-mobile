@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">See ainult loeb: sinu postkastis ei muutu midagi ja kirjad jäävad lugemata. Parool jääb sellesse seadmesse (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Rakenduse parool on parool, mille %1$s teeb ainult selle rakenduse jaoks. Saad selle seal igal ajal tühistada. See jääb sellesse seadmesse (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s võtab vastu sinu tavalise parooli, kui selle posti seaded lubavad teistel programmidel sinu posti lugeda. See jääb sellesse seadmesse (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Kuidas seda teenuses %1$s lubada</string>
     <string name="settings_phone_mail_make_password">Kuidas seda teenuses %1$s teha</string>
     <string name="settings_phone_mail_no_password_here">%1$s laseb rakendused sisse ainult oma sisselogimislehe kaudu. See ei tööta siin veel.</string>
+    <string name="settings_phone_mail_opens">Avab %1$s</string>
     <string name="settings_phone_mail_read_why">Loe põhjust teenuses %1$s</string>
     <string name="settings_phone_mail_server_more">Sinu e-posti pakkuja abileht nimetab tema IMAP-serveri. Port on peaaegu alati 993.</string>
     <string name="settings_phone_mail_remove">Eemalda</string>

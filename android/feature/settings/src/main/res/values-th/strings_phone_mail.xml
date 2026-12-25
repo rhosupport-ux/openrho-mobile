@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">มันอ่านอย่างเดียว: ไม่มีอะไรในกล่องจดหมายของคุณเปลี่ยน และอีเมลยังคงเป็นยังไม่อ่าน รหัสผ่านอยู่บน%1$sนี้เท่านั้น</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">รหัสผ่านแอปคือรหัสผ่านที่ %1$s สร้างให้แอปนี้โดยเฉพาะ คุณเพิกถอนได้ที่นั่นทุกเมื่อ และมันอยู่บน%2$sนี้เท่านั้น</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s รับรหัสผ่านปกติของคุณ เมื่อการตั้งค่าอีเมลของเขาให้โปรแกรมอื่นอ่านอีเมลของคุณได้ รหัสผ่านอยู่บน%2$sนี้เท่านั้น</string>
+    <string name="settings_phone_mail_allow_how">วิธีอนุญาตที่ %1$s</string>
     <string name="settings_phone_mail_make_password">วิธีสร้างที่ %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s ให้แอปเข้าได้เฉพาะผ่านหน้าลงชื่อเข้าใช้ของตัวเอง ซึ่งยังใช้ที่นี่ไม่ได้</string>
+    <string name="settings_phone_mail_opens">เปิด %1$s</string>
     <string name="settings_phone_mail_read_why">อ่านเหตุผลที่ %1$s</string>
     <string name="settings_phone_mail_server_more">หน้าช่วยเหลือของบริษัทอีเมลของคุณระบุเซิร์ฟเวอร์ IMAP ของเขา พอร์ตเกือบทุกครั้งคือ 993</string>
     <string name="settings_phone_mail_remove">ลบ</string>

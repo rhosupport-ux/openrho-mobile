@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Només llegeix: res no canvia a la teva bústia i el correu continua sense llegir. La contrasenya es queda en aquest dispositiu (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Una contrasenya d’aplicació és una que %1$s crea només per a aquesta aplicació. Hi pots renunciar allà quan vulguis. Es queda en aquest dispositiu (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s accepta la teva contrasenya de sempre, quan la seva configuració de correu deixa que altres programes llegeixin el teu correu. Es queda en aquest dispositiu (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Com permetre-ho a %1$s</string>
     <string name="settings_phone_mail_make_password">Com crear-ne una a %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s només deixa entrar les aplicacions per la seva pròpia pàgina d’inici de sessió. Això encara no funciona aquí.</string>
+    <string name="settings_phone_mail_opens">Obre %1$s</string>
     <string name="settings_phone_mail_read_why">Llegeix per què a %1$s</string>
     <string name="settings_phone_mail_server_more">La pàgina d’ajuda del teu proveïdor de correu indica el seu servidor IMAP. El port gairebé sempre és 993.</string>
     <string name="settings_phone_mail_remove">Elimina</string>

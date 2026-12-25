@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Kotak surat ini tidak bisa disimpan di %1$s ini. Apakah masih ada ruang?</string>
     <string name="local_mail_refused_app_password">%1$s tidak menerimanya. Ia meminta kata sandi aplikasi, bukan yang Anda pakai untuk masuk.</string>
+    <string name="local_mail_refused_usual_password">%1$s tidak menerimanya. Periksa kata sandi Anda, dan apakah pengaturan suratnya mengizinkan program lain membaca surel Anda.</string>
     <string name="local_mail_refused">Server tidak menerima alamat dan kata sandi ini. Beberapa perusahaan meminta kata sandi aplikasi.</string>
     <string name="local_mail_no_passwords">%1$s hanya mengizinkan aplikasi masuk lewat halaman masuk miliknya sendiri. Itu belum bisa dipakai di sini.</string>
     <string name="local_mail_not_mail">%1$s tidak menjawab seperti server surel. Periksa nama servernya.</string>

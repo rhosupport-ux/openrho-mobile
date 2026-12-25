@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">ის მხოლოდ კითხულობს: თქვენს საფოსტო ყუთში არაფერი იცვლება და წერილები წაუკითხავი რჩება. პაროლი ამ მოწყობილობაზე (%1$s) რჩება.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">აპის პაროლი არის პაროლი, რომელსაც %1$s მხოლოდ ამ აპისთვის ქმნის. შეგიძლიათ იქ ნებისმიერ დროს გააუქმოთ. ის ამ მოწყობილობაზე (%2$s) რჩება.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s იღებს თქვენს ჩვეულებრივ პაროლს, როცა მისი ფოსტის პარამეტრები სხვა პროგრამებს თქვენი ფოსტის წაკითხვის უფლებას აძლევს. ის ამ მოწყობილობაზე (%2$s) რჩება.</string>
+    <string name="settings_phone_mail_allow_how">როგორ დავრთოთ ნება %1$s-ში</string>
     <string name="settings_phone_mail_make_password">როგორ შევქმნათ %1$s-ში</string>
     <string name="settings_phone_mail_no_password_here">%1$s აპებს მხოლოდ საკუთარი შესვლის გვერდით უშვებს. ეს აქ ჯერ არ მუშაობს.</string>
+    <string name="settings_phone_mail_opens">გაიხსნება %1$s</string>
     <string name="settings_phone_mail_read_why">წაიკითხეთ რატომ %1$s-ში</string>
     <string name="settings_phone_mail_server_more">თქვენი ფოსტის კომპანიის დახმარების გვერდზე მითითებულია მისი IMAP სერვერი. პორტი თითქმის ყოველთვის 993-ია.</string>
     <string name="settings_phone_mail_remove">წაშლა</string>

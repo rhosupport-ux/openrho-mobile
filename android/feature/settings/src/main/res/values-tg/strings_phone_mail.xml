@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Он танҳо мехонад: дар қутии почтаи шумо чизе тағйир намеёбад ва мактубҳо хонданашуда мемонанд. Рамз дар ин дастгоҳ (%1$s) мемонад.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Рамзи барнома рамзест, ки %1$s танҳо барои ин барнома месозад. Шумо онро дар он ҷо ҳар вақт бозпас гирифта метавонед. Он дар ин дастгоҳ (%2$s) мемонад.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s пас аз он ки танзимоти почтаи он ба барномаҳои дигар иҷозат диҳад почтаи шуморо бихонанд, рамзи маъмулии шуморо қабул мекунад. Он дар ин дастгоҳ (%2$s) мемонад.</string>
+    <string name="settings_phone_mail_allow_how">Дар %1$s чӣ тавр иҷозат додан мумкин аст</string>
     <string name="settings_phone_mail_make_password">Дар %1$s онро чӣ тавр сохтан мумкин аст</string>
     <string name="settings_phone_mail_no_password_here">%1$s барномаҳоро танҳо тавассути саҳифаи вурудии худаш медарорад. Ин дар ин ҷо ҳоло кор намекунад.</string>
+    <string name="settings_phone_mail_opens">%1$s кушода мешавад</string>
     <string name="settings_phone_mail_read_why">Дар %1$s сабабро хонед</string>
     <string name="settings_phone_mail_server_more">Саҳифаи кумаки ширкати почтаи шумо сервери IMAP-и онро номбар мекунад. Порт қариб ҳамеша 993 аст.</string>
     <string name="settings_phone_mail_remove">Нест кардан</string>

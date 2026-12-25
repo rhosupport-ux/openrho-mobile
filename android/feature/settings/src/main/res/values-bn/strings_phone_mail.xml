@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">এটি শুধু পড়ে: আপনার মেইলবক্সে কিছুই বদলায় না, আর মেইল অপঠিত থাকে। পাসওয়ার্ড এই ডিভাইসেই (%1$s) থাকে।</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">অ্যাপ পাসওয়ার্ড হলো এমন একটি পাসওয়ার্ড যা %1$s শুধু এই অ্যাপের জন্য তৈরি করে। আপনি সেখানে যেকোনো সময় এটি ফিরিয়ে নিতে পারেন। এটি এই ডিভাইসেই (%2$s) থাকে।</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s-এর মেইল সেটিংস অন্য প্রোগ্রামকে আপনার মেইল পড়তে দিলে সে আপনার সাধারণ পাসওয়ার্ড নেয়। এটি এই ডিভাইসেই (%2$s) থাকে।</string>
+    <string name="settings_phone_mail_allow_how">%1$s-এ কীভাবে অনুমতি দেবেন</string>
     <string name="settings_phone_mail_make_password">%1$s-এ কীভাবে বানাবেন</string>
     <string name="settings_phone_mail_no_password_here">%1$s অ্যাপকে শুধু তাদের নিজের সাইন-ইন পেজ দিয়ে ঢুকতে দেয়। এটি এখানে এখনও কাজ করে না।</string>
+    <string name="settings_phone_mail_opens">%1$s খুলবে</string>
     <string name="settings_phone_mail_read_why">%1$s-এ কারণ পড়ুন</string>
     <string name="settings_phone_mail_server_more">আপনার মেইল কোম্পানির সহায়তা পেজে তাদের IMAP সার্ভারের নাম থাকে। পোর্ট প্রায় সব সময় ৯৯৩।</string>
     <string name="settings_phone_mail_remove">সরান</string>

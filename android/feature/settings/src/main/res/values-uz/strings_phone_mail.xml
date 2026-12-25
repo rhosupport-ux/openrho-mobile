@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">U faqat o‘qiydi: pochta qutingizda hech narsa o‘zgarmaydi, xatlar o‘qilmagan holda qoladi. Parol shu qurilmada (%1$s) qoladi.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Ilova paroli — %1$s faqat shu ilova uchun yaratadigan paroldir. Uni u yerda istalgan vaqt bekor qilishingiz mumkin. U shu qurilmada (%2$s) qoladi.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s pochta sozlamalari boshqa dasturlarga pochtangizni o‘qishga ruxsat bergach, odatdagi parolingizni qabul qiladi. U shu qurilmada (%2$s) qoladi.</string>
+    <string name="settings_phone_mail_allow_how">%1$s da qanday ruxsat berish mumkin</string>
     <string name="settings_phone_mail_make_password">%1$s da uni qanday yaratish mumkin</string>
     <string name="settings_phone_mail_no_password_here">%1$s ilovalarni faqat o‘zining kirish sahifasi orqali kiritadi. Bu bu yerda hali ishlamaydi.</string>
+    <string name="settings_phone_mail_opens">%1$s ochiladi</string>
     <string name="settings_phone_mail_read_why">%1$s da sababini o‘qing</string>
     <string name="settings_phone_mail_server_more">Pochta kompaniyangizning yordam sahifasida uning IMAP serveri ko‘rsatilgan. Port deyarli har doim 993.</string>
     <string name="settings_phone_mail_remove">Olib tashlash</string>

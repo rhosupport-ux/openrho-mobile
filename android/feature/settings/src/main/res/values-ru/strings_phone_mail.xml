@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Оно только читает: в вашем ящике ничего не меняется, письма остаются непрочитанными. Пароль остаётся на этом устройстве (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Пароль приложения — это пароль, который %1$s создаёт только для этого приложения. Вы можете отозвать его там в любой момент. Он остаётся на этом устройстве (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s принимает ваш обычный пароль, если в настройках почты разрешено читать почту другим программам. Он остаётся на этом устройстве (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Как разрешить в %1$s</string>
     <string name="settings_phone_mail_make_password">Как создать его в %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s пускает приложения только через собственную страницу входа. Здесь это пока не работает.</string>
+    <string name="settings_phone_mail_opens">Откроется %1$s</string>
     <string name="settings_phone_mail_read_why">Прочитать, почему, в %1$s</string>
     <string name="settings_phone_mail_server_more">На странице справки вашего почтового сервиса указан его IMAP-сервер. Порт почти всегда 993.</string>
     <string name="settings_phone_mail_remove">Удалить</string>

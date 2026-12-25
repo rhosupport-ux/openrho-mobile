@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Ia hanya membaca: tidak ada yang berubah di kotak surat Anda, dan surel tetap belum dibaca. Kata sandi tetap di %1$s ini.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Kata sandi aplikasi adalah kata sandi yang dibuat %1$s khusus untuk aplikasi ini. Anda bisa mencabutnya di sana kapan saja. Kata sandi itu tetap di %2$s ini.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s menerima kata sandi biasa Anda, setelah pengaturan suratnya mengizinkan program lain membaca surel Anda. Kata sandi itu tetap di %2$s ini.</string>
+    <string name="settings_phone_mail_allow_how">Cara Mengizinkannya di %1$s</string>
     <string name="settings_phone_mail_make_password">Cara Membuatnya di %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s hanya mengizinkan aplikasi masuk lewat halaman masuk miliknya sendiri. Itu belum bisa dipakai di sini.</string>
+    <string name="settings_phone_mail_opens">Membuka %1$s</string>
     <string name="settings_phone_mail_read_why">Baca Alasannya di %1$s</string>
     <string name="settings_phone_mail_server_more">Halaman bantuan perusahaan surel Anda menyebutkan server IMAP-nya. Port-nya hampir selalu 993.</string>
     <string name="settings_phone_mail_remove">Hapus</string>

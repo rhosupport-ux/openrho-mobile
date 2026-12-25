@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Само чита: ништа се не мења у вашем сандучету, а пошта остаје непрочитана. Лозинка остаје на овом уређају (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Лозинка апликације је она коју %1$s направи само за ову апликацију. Можете је тамо опозвати кад год желите. Остаје на овом уређају (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s прихвата вашу уобичајену лозинку, када његова подешавања поште дозволе другим програмима читање ваше поште. Остаје на овом уређају (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Како то дозволити код %1$s</string>
     <string name="settings_phone_mail_make_password">Како је направити код %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s пушта апликације само кроз своју страницу за пријаву. То овде још не ради.</string>
+    <string name="settings_phone_mail_opens">Отвара %1$s</string>
     <string name="settings_phone_mail_read_why">Прочитајте зашто код %1$s</string>
     <string name="settings_phone_mail_server_more">Страница помоћи вашег пружаоца поште наводи његов IMAP сервер. Порт је готово увек 993.</string>
     <string name="settings_phone_mail_remove">Уклони</string>

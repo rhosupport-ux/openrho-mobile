@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Ele só lê: nada muda na sua caixa e seus e-mails continuam não lidos. A senha fica neste %1$s.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Uma senha de app é uma que %1$s cria só para este app. Você pode cancelá-la lá quando quiser. Ela fica neste %2$s.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s aceita a sua senha de sempre, depois que as configurações de e-mail dele deixarem outros programas lerem o seu e-mail. Ela fica neste %2$s.</string>
+    <string name="settings_phone_mail_allow_how">Como permitir no %1$s</string>
     <string name="settings_phone_mail_make_password">Como criar uma no %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s só deixa os apps entrarem pela própria página de login. Isso ainda não funciona aqui.</string>
+    <string name="settings_phone_mail_opens">Abre %1$s</string>
     <string name="settings_phone_mail_read_why">Leia por quê no %1$s</string>
     <string name="settings_phone_mail_server_more">A página de ajuda do seu provedor de e-mail indica o servidor IMAP dele. A porta quase sempre é 993.</string>
     <string name="settings_phone_mail_remove">Remover</string>

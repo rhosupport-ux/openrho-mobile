@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Ин қутии почтаро дар ин дастгоҳ (%1$s) захира кардан муяссар нашуд. Ҷой мондааст?</string>
     <string name="local_mail_refused_app_password">%1$s онро қабул накард. Он рамзи барнома мехоҳад, на он рамзе, ки бо он ворид мешавед.</string>
+    <string name="local_mail_refused_usual_password">%1$s онро қабул накард. Рамзи худро санҷед ва ин ки танзимоти почтаи он ба барномаҳои дигар иҷозат медиҳад почтаи шуморо бихонанд.</string>
     <string name="local_mail_refused">Сервер ин нишонӣ ва рамзро қабул накард. Баъзе ширкатҳо рамзи барнома талаб мекунанд.</string>
     <string name="local_mail_no_passwords">%1$s барномаҳоро танҳо тавассути саҳифаи вурудии худаш медарорад. Ин дар ин ҷо ҳоло кор намекунад.</string>
     <string name="local_mail_not_mail">%1$s ҳамчун сервери почта ҷавоб надод. Номи серверро санҷед.</string>

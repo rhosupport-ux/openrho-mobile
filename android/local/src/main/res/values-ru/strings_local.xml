@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Не удалось сохранить этот ящик на этом устройстве (%1$s). Осталось ли место?</string>
     <string name="local_mail_refused_app_password">%1$s его не принял. Ему нужен пароль приложения, а не тот, которым вы входите.</string>
+    <string name="local_mail_refused_usual_password">%1$s не принял его. Проверьте пароль и то, что в настройках почты другим программам разрешено читать вашу почту.</string>
     <string name="local_mail_refused">Сервер не принял этот адрес и пароль. Некоторые компании требуют пароль приложения.</string>
     <string name="local_mail_no_passwords">%1$s пускает приложения только через собственную страницу входа. Здесь это пока не работает.</string>
     <string name="local_mail_not_mail">%1$s ответил не как почтовый сервер. Проверьте имя сервера.</string>

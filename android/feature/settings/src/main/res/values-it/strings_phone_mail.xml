@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Legge soltanto: nella tua casella non cambia nulla e la posta resta non letta. La password resta su questo %1$s.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Una password per le app è una che %1$s crea solo per questa app. Puoi ritirarla lì quando vuoi. Resta su questo %2$s.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s accetta la tua password di sempre, una volta che le sue impostazioni di posta lasciano leggere la tua posta ad altri programmi. Resta su questo %2$s.</string>
+    <string name="settings_phone_mail_allow_how">Come consentirlo su %1$s</string>
     <string name="settings_phone_mail_make_password">Come crearne una su %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s fa entrare le app solo dalla propria pagina di accesso. Qui non funziona ancora.</string>
+    <string name="settings_phone_mail_opens">Apre %1$s</string>
     <string name="settings_phone_mail_read_why">Leggi perché su %1$s</string>
     <string name="settings_phone_mail_server_more">La pagina di aiuto del tuo fornitore di posta indica il suo server IMAP. La porta è quasi sempre 993.</string>
     <string name="settings_phone_mail_remove">Rimuovi</string>

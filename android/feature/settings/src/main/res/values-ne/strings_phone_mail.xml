@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">यसले पढ्ने मात्र हो: तपाईंको मेलबक्समा केही पनि बदलिँदैन, र मेल नपढिएको नै रहन्छ। पासवर्ड यही उपकरण (%1$s) मा रहन्छ।</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">एप पासवर्ड भनेको %1$s ले यही एपका लागि मात्र बनाउने पासवर्ड हो। तपाईं त्यहाँ जुनसुकै बेला यसलाई फिर्ता लिन सक्नुहुन्छ। यो यही उपकरण (%2$s) मा रहन्छ।</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s को मेल सेटिङले अन्य प्रोग्रामलाई तपाईंको मेल पढ्न दिएपछि उसले तपाईंको सामान्य पासवर्ड लिन्छ। यो यही उपकरण (%2$s) मा रहन्छ।</string>
+    <string name="settings_phone_mail_allow_how">%1$s मा कसरी अनुमति दिने</string>
     <string name="settings_phone_mail_make_password">%1$s मा कसरी बनाउने</string>
     <string name="settings_phone_mail_no_password_here">%1$s ले एपहरूलाई आफ्नै साइन-इन पृष्ठबाट मात्र भित्र आउन दिन्छ। यो यहाँ अहिले काम गर्दैन।</string>
+    <string name="settings_phone_mail_opens">%1$s खुल्छ</string>
     <string name="settings_phone_mail_read_why">%1$s मा किन भनेर पढ्नुहोस्</string>
     <string name="settings_phone_mail_server_more">तपाईंको मेल कम्पनीको सहायता पृष्ठमा उसको IMAP सर्भरको नाम हुन्छ। पोर्ट प्रायः सधैँ ९९३ हुन्छ।</string>
     <string name="settings_phone_mail_remove">हटाउनुहोस्</string>

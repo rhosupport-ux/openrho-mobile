@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">ያነባል ብቻ፦ በደብዳቤ ሳጥንዎ ውስጥ ምንም አይለወጥም፣ ደብዳቤዎችም ሳይነበቡ ይቆያሉ። የይለፍ ቃሉ በዚህ መሣሪያ (%1$s) ላይ ይቆያል።</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">የመተግበሪያ የይለፍ ቃል %1$s ለዚህ መተግበሪያ ብቻ የሚያዘጋጀው የይለፍ ቃል ነው። እዚያ በማንኛውም ጊዜ መሰረዝ ይችላሉ። በዚህ መሣሪያ (%2$s) ላይ ይቆያል።</string>
+    <string name="settings_phone_mail_usual_password_more">የ%1$s የደብዳቤ ቅንብሮች ሌሎች ፕሮግራሞች ደብዳቤዎን እንዲያነቡ ከፈቀዱ በኋላ የተለመደውን የይለፍ ቃልዎን ይቀበላል። በዚህ መሣሪያ (%2$s) ላይ ይቆያል።</string>
+    <string name="settings_phone_mail_allow_how">በ%1$s እንዴት እንደሚፈቀድ</string>
     <string name="settings_phone_mail_make_password">በ%1$s እንዴት እንደሚሠራ</string>
     <string name="settings_phone_mail_no_password_here">%1$s መተግበሪያዎችን በራሱ የመግቢያ ገጽ በኩል ብቻ ያስገባል። ይህ እዚህ ገና አይሠራም።</string>
+    <string name="settings_phone_mail_opens">%1$s ይከፍታል</string>
     <string name="settings_phone_mail_read_why">በ%1$s ምክንያቱን ያንብቡ</string>
     <string name="settings_phone_mail_server_more">የደብዳቤ ኩባንያዎ የእርዳታ ገጽ የIMAP አገልጋዩን ይጠቅሳል። ወደቡ ሁልጊዜ ማለት ይቻላል 993 ነው።</string>
     <string name="settings_phone_mail_remove">አስወግድ</string>

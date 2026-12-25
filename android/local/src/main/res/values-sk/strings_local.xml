@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Túto schránku sa nepodarilo uložiť v tomto zariadení (%1$s). Zostáva miesto?</string>
     <string name="local_mail_refused_app_password">%1$s ho neprijal. Chce heslo aplikácie, nie to, ktorým sa prihlasujete.</string>
+    <string name="local_mail_refused_usual_password">%1$s ho neprijal. Skontrolujte heslo a či nastavenia pošty dovoľujú iným programom čítať vašu poštu.</string>
     <string name="local_mail_refused">Server neprijal túto adresu a heslo. Niektoré firmy chcú heslo aplikácie.</string>
     <string name="local_mail_no_passwords">%1$s púšťa aplikácie len cez vlastnú prihlasovaciu stránku. To tu zatiaľ nefunguje.</string>
     <string name="local_mail_not_mail">%1$s neodpovedal ako poštový server. Skontrolujte názov servera.</string>

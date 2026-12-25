@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Doar citește: nimic nu se schimbă în căsuța ta, iar poșta rămâne necitită. Parola rămâne pe acest dispozitiv (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">O parolă de aplicație este una pe care %1$s o face doar pentru această aplicație. O poți retrage acolo oricând. Rămâne pe acest dispozitiv (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s acceptă parola ta obișnuită, după ce setările lui de e-mail lasă alte programe să îți citească e-mailul. Rămâne pe acest %2$s.</string>
+    <string name="settings_phone_mail_allow_how">Cum permiți la %1$s</string>
     <string name="settings_phone_mail_make_password">Cum faci una la %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s lasă aplicațiile să intre doar prin propria pagină de autentificare. Asta nu merge încă aici.</string>
+    <string name="settings_phone_mail_opens">Deschide %1$s</string>
     <string name="settings_phone_mail_read_why">Citește de ce la %1$s</string>
     <string name="settings_phone_mail_server_more">Pagina de ajutor a furnizorului tău de poștă indică serverul lui IMAP. Portul este aproape mereu 993.</string>
     <string name="settings_phone_mail_remove">Elimină</string>

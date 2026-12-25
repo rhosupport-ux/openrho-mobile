@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Impossible d’enregistrer cette boîte mail sur cet %1$s. Reste-t-il de la place ?</string>
     <string name="local_mail_refused_app_password">%1$s ne l’a pas acceptée. Il veut un mot de passe d’application, pas celui avec lequel vous vous connectez.</string>
+    <string name="local_mail_refused_usual_password">%1$s ne l’a pas accepté. Vérifiez votre mot de passe, et que ses réglages de messagerie laissent d’autres programmes lire votre courrier.</string>
     <string name="local_mail_refused">Le serveur n’a pas accepté cette adresse et ce mot de passe. Certaines entreprises veulent un mot de passe d’application.</string>
     <string name="local_mail_no_passwords">%1$s ne laisse entrer les apps que par sa propre page de connexion. Cela ne marche pas encore ici.</string>
     <string name="local_mail_not_mail">%1$s n’a pas répondu comme un serveur de messagerie. Vérifiez le nom du serveur.</string>

@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Ovaj sandučić nije bilo moguće spremiti na ovaj uređaj (%1$s). Ima li još mjesta?</string>
     <string name="local_mail_refused_app_password">%1$s ga nije prihvatio. Traži zaporku aplikacije, a ne onu kojom se prijavljujete.</string>
+    <string name="local_mail_refused_usual_password">%1$s je nije prihvatio. Provjerite zaporku i dopuštaju li njegove postavke pošte drugim programima čitanje vaše pošte.</string>
     <string name="local_mail_refused">Poslužitelj nije prihvatio ovu adresu i zaporku. Neke tvrtke traže zaporku aplikacije.</string>
     <string name="local_mail_no_passwords">%1$s pušta aplikacije samo kroz vlastitu stranicu za prijavu. To ovdje još ne radi.</string>
     <string name="local_mail_not_mail">%1$s nije odgovorio kao poslužitelj pošte. Provjerite ime poslužitelja.</string>

@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Ia hanya membaca: tiada apa-apa dalam peti mel anda berubah, dan mel kekal belum dibaca. Kata laluan kekal pada peranti ini (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Kata laluan apl ialah kata laluan yang dibuat oleh %1$s khas untuk apl ini. Anda boleh menariknya balik di sana pada bila-bila masa. Ia kekal pada peranti ini (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s menerima kata laluan biasa anda, setelah tetapan melnya membenarkan program lain membaca mel anda. Ia kekal pada peranti ini (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Cara Membenarkannya di %1$s</string>
     <string name="settings_phone_mail_make_password">Cara Membuatnya di %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s hanya membenarkan apl masuk melalui halaman log masuknya sendiri. Itu belum berfungsi di sini.</string>
+    <string name="settings_phone_mail_opens">Membuka %1$s</string>
     <string name="settings_phone_mail_read_why">Baca Sebabnya di %1$s</string>
     <string name="settings_phone_mail_server_more">Halaman bantuan syarikat mel anda menyebut pelayan IMAP-nya. Port hampir selalu 993.</string>
     <string name="settings_phone_mail_remove">Alih Keluar</string>

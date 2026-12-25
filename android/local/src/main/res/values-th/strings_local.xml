@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">บันทึกกล่องจดหมายนี้บน%1$sนี้ไม่ได้ ยังมีที่ว่างเหลือไหม</string>
     <string name="local_mail_refused_app_password">%1$s ไม่รับ มันต้องการรหัสผ่านแอป ไม่ใช่รหัสที่คุณใช้ลงชื่อเข้าใช้</string>
+    <string name="local_mail_refused_usual_password">%1$s ไม่รับ ตรวจสอบรหัสผ่านของคุณ และว่าการตั้งค่าอีเมลของเขาให้โปรแกรมอื่นอ่านอีเมลของคุณได้หรือไม่</string>
     <string name="local_mail_refused">เซิร์ฟเวอร์ไม่รับที่อยู่และรหัสผ่านนี้ บางบริษัทต้องการรหัสผ่านแอป</string>
     <string name="local_mail_no_passwords">%1$s ให้แอปเข้าได้เฉพาะผ่านหน้าลงชื่อเข้าใช้ของตัวเอง ซึ่งยังใช้ที่นี่ไม่ได้</string>
     <string name="local_mail_not_mail">%1$s ไม่ตอบเหมือนเซิร์ฟเวอร์อีเมล ตรวจสอบชื่อเซิร์ฟเวอร์</string>

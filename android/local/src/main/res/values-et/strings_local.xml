@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Seda postkasti ei õnnestunud sellesse seadmesse (%1$s) salvestada. Kas ruumi on veel?</string>
     <string name="local_mail_refused_app_password">%1$s ei võtnud seda vastu. Ta tahab rakenduse parooli, mitte seda, millega sisse logid.</string>
+    <string name="local_mail_refused_usual_password">%1$s ei võtnud seda vastu. Kontrolli oma parooli ja seda, kas selle posti seaded lubavad teistel programmidel sinu posti lugeda.</string>
     <string name="local_mail_refused">Server ei võtnud seda aadressi ja parooli vastu. Mõned ettevõtted tahavad rakenduse parooli.</string>
     <string name="local_mail_no_passwords">%1$s laseb rakendused sisse ainult oma sisselogimislehe kaudu. See ei tööta siin veel.</string>
     <string name="local_mail_not_mail">%1$s ei vastanud nagu postiserver. Kontrolli serveri nime.</string>

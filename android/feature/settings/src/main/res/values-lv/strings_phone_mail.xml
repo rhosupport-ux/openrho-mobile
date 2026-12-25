@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Tā tikai lasa: jūsu pastkastē nekas nemainās, un vēstules paliek nelasītas. Parole paliek šajā ierīcē (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Lietotnes parole ir parole, ko %1$s izveido tikai šai lietotnei. Jūs varat to tur jebkurā brīdī atsaukt. Tā paliek šajā ierīcē (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s pieņem jūsu parasto paroli, kad tā pasta iestatījumi ļauj citām programmām lasīt jūsu pastu. Tā paliek šajā ierīcē (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Kā to atļaut pie %1$s</string>
     <string name="settings_phone_mail_make_password">Kā to izveidot pie %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s ielaiž lietotnes tikai caur savu pieteikšanās lapu. Tas šeit vēl nedarbojas.</string>
+    <string name="settings_phone_mail_opens">Atver %1$s</string>
     <string name="settings_phone_mail_read_why">Izlasiet, kāpēc, pie %1$s</string>
     <string name="settings_phone_mail_server_more">Jūsu pasta uzņēmuma palīdzības lapā ir norādīts tā IMAP serveris. Ports gandrīz vienmēr ir 993.</string>
     <string name="settings_phone_mail_remove">Noņemt</string>

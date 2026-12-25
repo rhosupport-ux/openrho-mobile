@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Bu pochta qutisini shu qurilmaga (%1$s) saqlab bo‘lmadi. Joy qolganmi?</string>
     <string name="local_mail_refused_app_password">%1$s uni qabul qilmadi. U kirish paroli emas, ilova parolini so‘raydi.</string>
+    <string name="local_mail_refused_usual_password">%1$s uni qabul qilmadi. Parolingizni va pochta sozlamalari boshqa dasturlarga pochtangizni o‘qishga ruxsat berishini tekshiring.</string>
     <string name="local_mail_refused">Server bu manzil va parolni qabul qilmadi. Ba’zi kompaniyalar ilova parolini talab qiladi.</string>
     <string name="local_mail_no_passwords">%1$s ilovalarni faqat o‘zining kirish sahifasi orqali kiritadi. Bu bu yerda hali ishlamaydi.</string>
     <string name="local_mail_not_mail">%1$s pochta serveridek javob bermadi. Server nomini tekshiring.</string>

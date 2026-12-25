@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Այն միայն կարդում է․ ձեր փոստարկղում ոչինչ չի փոխվում, և նամակները մնում են չկարդացված։ Գաղտնաբառը մնում է այս սարքում (%1$s)։</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Հավելվածի գաղտնաբառը այն գաղտնաբառն է, որ %1$s-ը ստեղծում է միայն այս հավելվածի համար։ Այն կարող եք ցանկացած ժամանակ չեղարկել այնտեղ։ Այն մնում է այս սարքում (%2$s)։</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s-ը ընդունում է ձեր սովորական գաղտնաբառը, երբ նրա փոստի կարգավորումները թույլ են տալիս այլ ծրագրերին կարդալ ձեր փոստը։ Այն մնում է այս սարքում (%2$s)։</string>
+    <string name="settings_phone_mail_allow_how">Ինչպես թույլատրել %1$s-ում</string>
     <string name="settings_phone_mail_make_password">Ինչպես ստեղծել %1$s-ում</string>
     <string name="settings_phone_mail_no_password_here">%1$s-ը հավելվածներին թույլ է տալիս մտնել միայն իր մուտքի էջով։ Սա այստեղ դեռ չի աշխատում։</string>
+    <string name="settings_phone_mail_opens">Կբացվի %1$s</string>
     <string name="settings_phone_mail_read_why">Կարդացեք պատճառը %1$s-ում</string>
     <string name="settings_phone_mail_server_more">Ձեր փոստային ընկերության օգնության էջը նշում է նրա IMAP սերվերը։ Պորտը գրեթե միշտ 993 է։</string>
     <string name="settings_phone_mail_remove">Հեռացնել</string>

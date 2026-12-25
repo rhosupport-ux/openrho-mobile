@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Tylko czyta: nic w twojej skrzynce się nie zmienia, a poczta zostaje nieprzeczytana. Hasło zostaje na tym urządzeniu (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Hasło aplikacji to hasło, które %1$s tworzy tylko dla tej aplikacji. Możesz je tam w każdej chwili cofnąć. Zostaje na tym urządzeniu (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s przyjmuje Twoje zwykłe hasło, gdy jego ustawienia poczty pozwalają innym programom czytać Twoją pocztę. Zostaje na tym urządzeniu (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Jak na to zezwolić w %1$s</string>
     <string name="settings_phone_mail_make_password">Jak je utworzyć w %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s wpuszcza aplikacje tylko przez własną stronę logowania. To jeszcze tu nie działa.</string>
+    <string name="settings_phone_mail_opens">Otwiera %1$s</string>
     <string name="settings_phone_mail_read_why">Przeczytaj dlaczego w %1$s</string>
     <string name="settings_phone_mail_server_more">Strona pomocy twojego dostawcy poczty podaje jego serwer IMAP. Port to prawie zawsze 993.</string>
     <string name="settings_phone_mail_remove">Usuń</string>

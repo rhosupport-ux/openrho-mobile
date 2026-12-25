@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Peti mel ini tidak dapat disimpan pada peranti ini (%1$s). Masih ada ruang?</string>
     <string name="local_mail_refused_app_password">%1$s tidak menerimanya. Ia mahu kata laluan apl, bukan yang anda gunakan untuk log masuk.</string>
+    <string name="local_mail_refused_usual_password">%1$s tidak menerimanya. Semak kata laluan anda, dan sama ada tetapan melnya membenarkan program lain membaca mel anda.</string>
     <string name="local_mail_refused">Pelayan tidak menerima alamat dan kata laluan ini. Sesetengah syarikat mahukan kata laluan apl.</string>
     <string name="local_mail_no_passwords">%1$s hanya membenarkan apl masuk melalui halaman log masuknya sendiri. Itu belum berfungsi di sini.</string>
     <string name="local_mail_not_mail">%1$s tidak menjawab seperti pelayan mel. Semak nama pelayan.</string>

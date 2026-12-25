@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Yalnızca okur: posta kutunuzda hiçbir şey değişmez ve postanız okunmamış kalır. Parola bu cihazda (%1$s) kalır.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Uygulama parolası, %1$s tarafından yalnızca bu uygulama için oluşturulan paroladır. Onu orada istediğiniz zaman geri alabilirsiniz. Bu cihazda (%2$s) kalır.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s, posta ayarları başka programların postanızı okumasına izin verdiğinde olağan parolanızı kabul eder. Bu cihazda (%2$s) kalır.</string>
+    <string name="settings_phone_mail_allow_how">%1$s\'ta buna nasıl izin verilir</string>
     <string name="settings_phone_mail_make_password">Nasıl oluşturulur: %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s uygulamaları yalnızca kendi oturum açma sayfasından içeri alır. Bu burada henüz çalışmıyor.</string>
+    <string name="settings_phone_mail_opens">%1$s açılır</string>
     <string name="settings_phone_mail_read_why">Nedenini okuyun: %1$s</string>
     <string name="settings_phone_mail_server_more">Posta şirketinizin yardım sayfası IMAP sunucusunu belirtir. Bağlantı noktası neredeyse her zaman 993\'tür.</string>
     <string name="settings_phone_mail_remove">Kaldır</string>

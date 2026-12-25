@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Ezt a postaládát nem sikerült elmenteni ezen az eszközön (%1$s). Maradt hely?</string>
     <string name="local_mail_refused_app_password">A(z) %1$s nem fogadta el. Alkalmazásjelszót kér, nem azt, amellyel bejelentkezik.</string>
+    <string name="local_mail_refused_usual_password">%1$s nem fogadta el. Ellenőrizd a jelszavad, és hogy a levelezési beállításai engedik-e, hogy más programok olvassák a leveleidet.</string>
     <string name="local_mail_refused">A kiszolgáló nem fogadta el ezt a címet és jelszót. Egyes cégek alkalmazásjelszót kérnek.</string>
     <string name="local_mail_no_passwords">A(z) %1$s az alkalmazásokat csak a saját bejelentkezési oldalán engedi be. Ez itt még nem működik.</string>
     <string name="local_mail_not_mail">A(z) %1$s nem úgy válaszolt, mint egy levelezőkiszolgáló. Ellenőrizze a kiszolgáló nevét.</string>

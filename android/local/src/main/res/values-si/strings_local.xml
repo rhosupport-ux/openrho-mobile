@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">මෙම තැපැල් පෙට්ටිය මෙම %1$s මත සුරැකීමට නොහැකි විය. ඉඩ ඉතිරිව තිබේද?</string>
     <string name="local_mail_refused_app_password">%1$s එය පිළිගත්තේ නැත. එයට අවශ්‍ය යෙදුම් මුරපදයක්; ඔබ පිවිසීමට භාවිත කරන එක නොවේ.</string>
+    <string name="local_mail_refused_usual_password">%1$s එය පිළිගත්තේ නැත. ඔබේ මුරපදය සහ එහි තැපැල් සැකසුම් වෙනත් වැඩසටහන්වලට ඔබේ තැපෑල කියවීමට ඉඩ දෙන්නේද යන්න පරීක්ෂා කරන්න.</string>
     <string name="local_mail_refused">සේවාදායකය මෙම ලිපිනය සහ මුරපදය පිළිගත්තේ නැත. සමහර සමාගම්වලට යෙදුම් මුරපදයක් අවශ්‍යයි.</string>
     <string name="local_mail_no_passwords">%1$s යෙදුම් ඇතුළු කරන්නේ තමන්ගේම පිවිසුම් පිටුව හරහා පමණි. මෙය මෙහි තවම ක්‍රියා නොකරයි.</string>
     <string name="local_mail_not_mail">%1$s තැපැල් සේවාදායකයක් ලෙස පිළිතුරු දුන්නේ නැත. සේවාදායකයේ නම පරීක්ෂා කරන්න.</string>

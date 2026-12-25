@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">এই মেইলবক্স এই ডিভাইসে (%1$s) সংরক্ষণ করা গেল না। জায়গা কি বাকি আছে?</string>
     <string name="local_mail_refused_app_password">%1$s এটি নেয়নি। এটি অ্যাপ পাসওয়ার্ড চায়, যেটি দিয়ে আপনি সাইন ইন করেন সেটি নয়।</string>
+    <string name="local_mail_refused_usual_password">%1$s এটি নেয়নি। আপনার পাসওয়ার্ড দেখুন, আর তার মেইল সেটিংস অন্য প্রোগ্রামকে আপনার মেইল পড়তে দেয় কি না দেখুন।</string>
     <string name="local_mail_refused">সার্ভার এই ঠিকানা ও পাসওয়ার্ড নেয়নি। কিছু কোম্পানি অ্যাপ পাসওয়ার্ড চায়।</string>
     <string name="local_mail_no_passwords">%1$s অ্যাপকে শুধু তাদের নিজের সাইন-ইন পেজ দিয়ে ঢুকতে দেয়। এটি এখানে এখনও কাজ করে না।</string>
     <string name="local_mail_not_mail">%1$s মেইল সার্ভারের মতো উত্তর দেয়নি। সার্ভারের নাম পরীক্ষা করুন।</string>

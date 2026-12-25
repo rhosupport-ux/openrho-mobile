@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">它只读取：你的邮箱不会有任何改动，邮件保持未读。密码只保存在这%1$s上。</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">应用专用密码是 %1$s 专为这个应用生成的密码。你随时可以在那里收回。它只保存在这%2$s上。</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s 的邮件设置允许其他程序读取你的邮件后，就可以使用你平时的密码。它只保存在这%2$s上。</string>
+    <string name="settings_phone_mail_allow_how">如何在 %1$s 允许</string>
     <string name="settings_phone_mail_make_password">如何在 %1$s 生成</string>
     <string name="settings_phone_mail_no_password_here">%1$s 只允许应用通过它自己的登录页面进入。这在这里还不能用。</string>
+    <string name="settings_phone_mail_opens">将打开 %1$s</string>
     <string name="settings_phone_mail_read_why">在 %1$s 了解原因</string>
     <string name="settings_phone_mail_server_more">你的邮件服务商的帮助页面会写明它的 IMAP 服务器。端口几乎总是 993。</string>
     <string name="settings_phone_mail_remove">移除</string>

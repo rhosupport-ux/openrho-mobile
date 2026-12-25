@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Het leest alleen: er verandert niets in je postvak en je mail blijft ongelezen. Het wachtwoord blijft op deze %1$s.</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Een app-wachtwoord maakt %1$s alleen voor deze app. Je kunt het daar altijd intrekken. Het blijft op deze %2$s.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s accepteert je gewone wachtwoord, zodra de mailinstellingen andere programma’s je mail laten lezen. Het blijft op deze %2$s.</string>
+    <string name="settings_phone_mail_allow_how">Zo sta je het toe bij %1$s</string>
     <string name="settings_phone_mail_make_password">Zo maak je er een bij %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s laat apps alleen binnen via de eigen inlogpagina. Dat werkt hier nog niet.</string>
+    <string name="settings_phone_mail_opens">Opent %1$s</string>
     <string name="settings_phone_mail_read_why">Lees waarom bij %1$s</string>
     <string name="settings_phone_mail_server_more">De helppagina van je mailbedrijf noemt de IMAP-server. De poort is bijna altijd 993.</string>
     <string name="settings_phone_mail_remove">Verwijderen</string>

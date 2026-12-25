@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">ဤမေးလ်ဘောက်စ်ကို ဤ%1$s ပေါ်တွင် သိမ်း၍မရပါ။ နေရာကျန်သေးလား။</string>
     <string name="local_mail_refused_app_password">%1$s က လက်မခံပါ။ သင်လော့ဂ်အင်ဝင်သည့် စကားဝှက်မဟုတ်ဘဲ အက်ပ်စကားဝှက်ကို လိုချင်သည်။</string>
+    <string name="local_mail_refused_usual_password">%1$s က လက်မခံပါ။ သင့်စကားဝှက်နှင့် ၎င်း၏မေးလ်ဆက်တင်များက အခြားပရိုဂရမ်များ သင့်မေးလ်ကို ဖတ်ခွင့်ပေးထားခြင်း ရှိမရှိ စစ်ဆေးပါ။</string>
     <string name="local_mail_refused">ဆာဗာက ဤလိပ်စာနှင့် စကားဝှက်ကို လက်မခံပါ။ ကုမ္ပဏီအချို့က အက်ပ်စကားဝှက် လိုချင်ကြသည်။</string>
     <string name="local_mail_no_passwords">%1$s သည် အက်ပ်များကို ၎င်း၏ကိုယ်ပိုင် လော့ဂ်အင်စာမျက်နှာမှသာ ဝင်ခွင့်ပြုသည်။ ဤနေရာတွင် ၎င်းမလုပ်နိုင်သေးပါ။</string>
     <string name="local_mail_not_mail">%1$s က မေးလ်ဆာဗာကဲ့သို့ မဖြေပါ။ ဆာဗာအမည်ကို စစ်ဆေးပါ။</string>

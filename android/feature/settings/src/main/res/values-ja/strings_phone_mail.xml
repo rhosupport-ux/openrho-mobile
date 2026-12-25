@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">読むだけです。メールボックスは何も変わらず、メールは未読のままです。パスワードはこの%1$sの中にとどまります。</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">アプリパスワードは、%1$sがこのアプリ専用に作るパスワードです。いつでもそちらで取り消せます。この%2$sの中にとどまります。</string>
+    <string name="settings_phone_mail_usual_password_more">%1$sのメール設定で他のプログラムによるメールの読み取りを許可すると、いつものパスワードが使えます。パスワードはこの%2$sの中にとどまります。</string>
+    <string name="settings_phone_mail_allow_how">%1$sでの許可のしかた</string>
     <string name="settings_phone_mail_make_password">%1$sでの作り方</string>
     <string name="settings_phone_mail_no_password_here">%1$sは、アプリを自社のサインインページからしか受け付けません。ここではまだ使えません。</string>
+    <string name="settings_phone_mail_opens">%1$sを開きます</string>
     <string name="settings_phone_mail_read_why">%1$sで理由を読む</string>
     <string name="settings_phone_mail_server_more">お使いのメール会社のヘルプページに IMAP サーバー名が載っています。ポートはほぼ必ず 993 です。</string>
     <string name="settings_phone_mail_remove">削除</string>

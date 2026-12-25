@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Ово сандуче није било могуће сачувати на овом уређају (%1$s). Има ли још места?</string>
     <string name="local_mail_refused_app_password">%1$s га није прихватио. Тражи лозинку апликације, а не ону којом се пријављујете.</string>
+    <string name="local_mail_refused_usual_password">%1$s је није прихватио. Проверите лозинку и да ли његова подешавања поште дозвољавају другим програмима читање ваше поште.</string>
     <string name="local_mail_refused">Сервер није прихватио ову адресу и лозинку. Неке компаније траже лозинку апликације.</string>
     <string name="local_mail_no_passwords">%1$s пушта апликације само кроз своју страницу за пријаву. То овде још не ради.</string>
     <string name="local_mail_not_mail">%1$s није одговорио као сервер поште. Проверите име сервера.</string>

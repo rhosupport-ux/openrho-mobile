@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Այս փոստարկղը չհաջողվեց պահել այս սարքում (%1$s)։ Տեղ կա՞։</string>
     <string name="local_mail_refused_app_password">%1$s-ը չընդունեց այն։ Նա ուզում է հավելվածի գաղտնաբառ, ոչ թե այն, որով մտնում եք։</string>
+    <string name="local_mail_refused_usual_password">%1$s-ը չընդունեց այն։ Ստուգեք ձեր գաղտնաբառը և արդյոք նրա փոստի կարգավորումները թույլ են տալիս այլ ծրագրերին կարդալ ձեր փոստը։</string>
     <string name="local_mail_refused">Սերվերը չընդունեց այս հասցեն և գաղտնաբառը։ Որոշ ընկերություններ պահանջում են հավելվածի գաղտնաբառ։</string>
     <string name="local_mail_no_passwords">%1$s-ը հավելվածներին թույլ է տալիս մտնել միայն իր մուտքի էջով։ Սա այստեղ դեռ չի աշխատում։</string>
     <string name="local_mail_not_mail">%1$s-ը չպատասխանեց որպես փոստի սերվեր։ Ստուգեք սերվերի անունը։</string>

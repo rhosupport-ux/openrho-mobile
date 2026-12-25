@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Impossibile salvare questa casella su questo %1$s. C’è ancora spazio?</string>
     <string name="local_mail_refused_app_password">%1$s non l’ha accettata. Vuole una password per le app, non quella con cui accedi.</string>
+    <string name="local_mail_refused_usual_password">%1$s non l’ha accettata. Controlla la tua password e che le sue impostazioni di posta lascino leggere la tua posta ad altri programmi.</string>
     <string name="local_mail_refused">Il server non ha accettato questo indirizzo e questa password. Alcune aziende vogliono una password per le app.</string>
     <string name="local_mail_no_passwords">%1$s fa entrare le app solo dalla propria pagina di accesso. Qui non funziona ancora.</string>
     <string name="local_mail_not_mail">%1$s non ha risposto come un server di posta. Controlla il nome del server.</string>

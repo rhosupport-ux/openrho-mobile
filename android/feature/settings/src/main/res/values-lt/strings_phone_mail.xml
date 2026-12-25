@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Jis tik skaito: jūsų dėžutėje niekas nesikeičia, o laiškai lieka neperskaityti. Slaptažodis lieka šiame įrenginyje (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Programos slaptažodis – tai slaptažodis, kurį %1$s sukuria tik šiai programai. Galite jį ten bet kada atšaukti. Jis lieka šiame įrenginyje (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s priima jūsų įprastą slaptažodį, kai jo pašto nustatymai leidžia kitoms programoms skaityti jūsų paštą. Jis lieka šiame įrenginyje (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Kaip tai leisti: %1$s</string>
     <string name="settings_phone_mail_make_password">Kaip jį sukurti: %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s įleidžia programas tik per savo prisijungimo puslapį. Čia tai dar neveikia.</string>
+    <string name="settings_phone_mail_opens">Atidaro %1$s</string>
     <string name="settings_phone_mail_read_why">Skaitykite kodėl: %1$s</string>
     <string name="settings_phone_mail_server_more">Jūsų pašto bendrovės pagalbos puslapyje nurodytas jos IMAP serveris. Prievadas beveik visada 993.</string>
     <string name="settings_phone_mail_remove">Pašalinti</string>

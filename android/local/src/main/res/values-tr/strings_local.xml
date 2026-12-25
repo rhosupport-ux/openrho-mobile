@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Bu posta kutusu bu cihaza (%1$s) kaydedilemedi. Yer kaldı mı?</string>
     <string name="local_mail_refused_app_password">%1$s kabul etmedi. Oturum açtığınız parolayı değil, bir uygulama parolası istiyor.</string>
+    <string name="local_mail_refused_usual_password">%1$s kabul etmedi. Parolanızı ve posta ayarlarının başka programların postanızı okumasına izin verip vermediğini kontrol edin.</string>
     <string name="local_mail_refused">Sunucu bu adresi ve parolayı kabul etmedi. Bazı şirketler uygulama parolası ister.</string>
     <string name="local_mail_no_passwords">%1$s uygulamaları yalnızca kendi oturum açma sayfasından içeri alır. Bu burada henüz çalışmıyor.</string>
     <string name="local_mail_not_mail">%1$s bir posta sunucusu gibi yanıt vermedi. Sunucunun adını kontrol edin.</string>

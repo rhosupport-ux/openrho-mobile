@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">No se pudo guardar este buzón en este %1$s. ¿Queda espacio?</string>
     <string name="local_mail_refused_app_password">%1$s no lo aceptó. Pide una contraseña de aplicación, no la que usas para iniciar sesión.</string>
+    <string name="local_mail_refused_usual_password">%1$s no la aceptó. Revisa tu contraseña y que su configuración de correo deje que otros programas lean tu correo.</string>
     <string name="local_mail_refused">El servidor no aceptó esta dirección y contraseña. Algunas empresas piden una contraseña de aplicación.</string>
     <string name="local_mail_no_passwords">%1$s solo deja entrar a las apps por su propia página de inicio de sesión. Eso aún no funciona aquí.</string>
     <string name="local_mail_not_mail">%1$s no respondió como un servidor de correo. Revisa el nombre del servidor.</string>

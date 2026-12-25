@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Dieses Postfach konnte auf diesem %1$s nicht gespeichert werden. Ist noch Platz?</string>
     <string name="local_mail_refused_app_password">%1$s hat es nicht angenommen. Dort wird ein App-Passwort verlangt, nicht das, mit dem du dich anmeldest.</string>
+    <string name="local_mail_refused_usual_password">%1$s hat es nicht angenommen. Prüfen Sie Ihr Passwort und ob die Mail-Einstellungen andere Programme Ihre Mail lesen lassen.</string>
     <string name="local_mail_refused">Der Server hat diese Adresse und dieses Passwort nicht angenommen. Manche Anbieter wollen ein App-Passwort.</string>
     <string name="local_mail_no_passwords">%1$s lässt Apps nur über die eigene Anmeldeseite hinein. Das geht hier noch nicht.</string>
     <string name="local_mail_not_mail">%1$s hat nicht wie ein Mailserver geantwortet. Prüfe den Namen des Servers.</string>

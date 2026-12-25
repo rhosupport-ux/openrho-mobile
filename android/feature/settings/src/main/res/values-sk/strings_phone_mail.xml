@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Iba číta: vo vašej schránke sa nič nemení a pošta zostáva neprečítaná. Heslo zostáva v tomto zariadení (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Heslo aplikácie je heslo, ktoré %1$s vytvorí len pre túto aplikáciu. Môžete ho tam kedykoľvek odvolať. Zostáva v tomto zariadení (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s prijme vaše obvyklé heslo, keď nastavenia pošty dovolia iným programom čítať vašu poštu. Zostáva v tomto zariadení (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Ako to povoliť u %1$s</string>
     <string name="settings_phone_mail_make_password">Ako ho vytvoriť u %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s púšťa aplikácie len cez vlastnú prihlasovaciu stránku. To tu zatiaľ nefunguje.</string>
+    <string name="settings_phone_mail_opens">Otvorí %1$s</string>
     <string name="settings_phone_mail_read_why">Prečítajte si prečo u %1$s</string>
     <string name="settings_phone_mail_server_more">Stránka pomoci vášho poskytovateľa pošty uvádza jeho server IMAP. Port je takmer vždy 993.</string>
     <string name="settings_phone_mail_remove">Odstrániť</string>

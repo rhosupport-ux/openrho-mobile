@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Hann les bara: einki broytist í postkassanum hjá tær, og postur tín er framvegis ólisin. Loyniorðið verður á hesum tóli (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Eitt app-loyniorð er eitt, sum %1$s ger bara til hetta appið. Tú kanst taka tað aftur har hvørja ferð. Tað verður á hesum tóli (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s tekur við vanliga loyniorðinum hjá tær, tá ið postuppsetingin hjá teimum loyvir øðrum forritum at lesa postin hjá tær. Tað verður á hesum tóli (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Hvussu tú loyvir tí hjá %1$s</string>
     <string name="settings_phone_mail_make_password">Hvussu tú ger eitt hjá %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s sleppir bert appum inn gjøgnum sína egnu innritanarsíðu. Tað riggar ikki her enn.</string>
+    <string name="settings_phone_mail_opens">Opnar %1$s</string>
     <string name="settings_phone_mail_read_why">Les hví hjá %1$s</string>
     <string name="settings_phone_mail_server_more">Hjálparsíðan hjá postfyritøkuni hjá tær nevnir IMAP-ambætaran hjá henni. Portin er næstan altíð 993.</string>
     <string name="settings_phone_mail_remove">Tak burtur</string>

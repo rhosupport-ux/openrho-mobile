@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Samo bere: v vašem predalu se nič ne spremeni, pošta ostane neprebrana. Geslo ostane v tej napravi (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Geslo aplikacije je geslo, ki ga %1$s naredi samo za to aplikacijo. Tam ga lahko kadar koli prekličete. Ostane v tej napravi (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s sprejme vaše običajno geslo, ko njegove nastavitve pošte drugim programom dovolijo branje vaše pošte. Ostane v tej napravi (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Kako to dovolite pri %1$s</string>
     <string name="settings_phone_mail_make_password">Kako ga ustvarite pri %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s spusti aplikacije noter samo prek svoje strani za prijavo. To tu še ne deluje.</string>
+    <string name="settings_phone_mail_opens">Odpre %1$s</string>
     <string name="settings_phone_mail_read_why">Preberite, zakaj, pri %1$s</string>
     <string name="settings_phone_mail_server_more">Stran s pomočjo vašega ponudnika pošte navaja njegov strežnik IMAP. Vrata so skoraj vedno 993.</string>
     <string name="settings_phone_mail_remove">Odstrani</string>

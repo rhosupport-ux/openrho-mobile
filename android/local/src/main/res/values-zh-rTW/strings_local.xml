@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">無法把這個信箱儲存到這%1$s上。還有空間嗎？</string>
     <string name="local_mail_refused_app_password">%1$s 沒有接受。它要的是應用程式密碼，而不是你登入用的密碼。</string>
+    <string name="local_mail_refused_usual_password">%1$s 沒有接受。請檢查你的密碼，以及它的郵件設定是否允許其他程式讀取你的郵件。</string>
     <string name="local_mail_refused">伺服器沒有接受這個地址和密碼。有些公司要求使用應用程式密碼。</string>
     <string name="local_mail_no_passwords">%1$s 只允許應用程式透過它自己的登入頁面進入。這在這裡還不能用。</string>
     <string name="local_mail_not_mail">%1$s 的回應不像郵件伺服器。請檢查伺服器名稱。</string>

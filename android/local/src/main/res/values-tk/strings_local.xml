@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Bu poçta gutusy bu enjamda (%1$s) saklanyp bilinmedi. Ýer galdymy?</string>
     <string name="local_mail_refused_app_password">%1$s ony kabul etmedi. Ol giriş paroly däl-de, programma parolyny soraýar.</string>
+    <string name="local_mail_refused_usual_password">%1$s ony kabul etmedi. Parolyňyzy we poçta sazlamalarynyň beýleki programmalara poçtaňyzy okamaga rugsat berýändigini barlaň.</string>
     <string name="local_mail_refused">Serwer bu salgyny we paroly kabul etmedi. Käbir kompaniýalar programma parolyny talap edýär.</string>
     <string name="local_mail_no_passwords">%1$s programmalary diňe öz giriş sahypasy arkaly goýberýär. Bu ýerde ol entek işlemeýär.</string>
     <string name="local_mail_not_mail">%1$s poçta serweri ýaly jogap bermedi. Serweriň adyny barlaň.</string>

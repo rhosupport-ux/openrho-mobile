@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Tega predala ni bilo mogoče shraniti v tej napravi (%1$s). Je še prostor?</string>
     <string name="local_mail_refused_app_password">%1$s ga ni sprejel. Želi geslo aplikacije, ne tistega, s katerim se prijavljate.</string>
+    <string name="local_mail_refused_usual_password">%1$s ga ni sprejel. Preverite geslo in ali njegove nastavitve pošte drugim programom dovoljujejo branje vaše pošte.</string>
     <string name="local_mail_refused">Strežnik ni sprejel tega naslova in gesla. Nekatera podjetja želijo geslo aplikacije.</string>
     <string name="local_mail_no_passwords">%1$s spusti aplikacije noter samo prek svoje strani za prijavo. To tu še ne deluje.</string>
     <string name="local_mail_not_mail">%1$s ni odgovoril kot poštni strežnik. Preverite ime strežnika.</string>

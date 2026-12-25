@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">No s’ha pogut desar aquesta bústia en aquest dispositiu (%1$s). Queda espai?</string>
     <string name="local_mail_refused_app_password">%1$s no l’ha acceptada. Vol una contrasenya d’aplicació, no la que fas servir per iniciar la sessió.</string>
+    <string name="local_mail_refused_usual_password">%1$s no l’ha acceptada. Revisa la contrasenya i que la seva configuració de correu deixi que altres programes llegeixin el teu correu.</string>
     <string name="local_mail_refused">El servidor no ha acceptat aquesta adreça i contrasenya. Algunes empreses volen una contrasenya d’aplicació.</string>
     <string name="local_mail_no_passwords">%1$s només deixa entrar les aplicacions per la seva pròpia pàgina d’inici de sessió. Això encara no funciona aquí.</string>
     <string name="local_mail_not_mail">%1$s no ha respost com un servidor de correu. Comprova el nom del servidor.</string>

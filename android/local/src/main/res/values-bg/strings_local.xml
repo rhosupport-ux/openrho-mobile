@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Тази кутия не можа да се запише на това устройство (%1$s). Остава ли място?</string>
     <string name="local_mail_refused_app_password">%1$s не я прие. Иска парола за приложение, а не тази, с която влизате.</string>
+    <string name="local_mail_refused_usual_password">%1$s не я прие. Проверете паролата и дали настройките му за поща позволяват на други програми да четат пощата ви.</string>
     <string name="local_mail_refused">Сървърът не прие този адрес и парола. Някои компании искат парола за приложение.</string>
     <string name="local_mail_no_passwords">%1$s пуска приложения само през собствената си страница за вход. Тук това още не работи.</string>
     <string name="local_mail_not_mail">%1$s не отговори като пощенски сървър. Проверете името на сървъра.</string>

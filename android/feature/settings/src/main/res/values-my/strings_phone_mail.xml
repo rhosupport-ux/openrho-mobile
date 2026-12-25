@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">၎င်းသည် ဖတ်ရုံသာဖြစ်သည်- သင့်မေးလ်ဘောက်စ်တွင် ဘာမှ မပြောင်းပါ၊ မေးလ်များ မဖတ်ရသေးသလို ကျန်နေမည်။ စကားဝှက်သည် ဤ%1$s ပေါ်တွင်သာ ရှိနေသည်။</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">အက်ပ်စကားဝှက်ဆိုသည်မှာ %1$s က ဤအက်ပ်အတွက်သာ ပြုလုပ်ပေးသော စကားဝှက်ဖြစ်သည်။ ထိုနေရာတွင် အချိန်မရွေး ပြန်ရုပ်သိမ်းနိုင်သည်။ ၎င်းသည် ဤ%2$s ပေါ်တွင်သာ ရှိနေသည်။</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s ၏ မေးလ်ဆက်တင်များက အခြားပရိုဂရမ်များ သင့်မေးလ်ကို ဖတ်ခွင့်ပေးပြီးနောက် သင်၏ ပုံမှန်စကားဝှက်ကို လက်ခံသည်။ ၎င်းသည် ဤ%2$s ပေါ်တွင်သာ ရှိနေသည်။</string>
+    <string name="settings_phone_mail_allow_how">%1$s တွင် မည်သို့ ခွင့်ပြုရမည်နည်း</string>
     <string name="settings_phone_mail_make_password">%1$s တွင် မည်သို့ပြုလုပ်ရမည်နည်း</string>
     <string name="settings_phone_mail_no_password_here">%1$s သည် အက်ပ်များကို ၎င်း၏ကိုယ်ပိုင် လော့ဂ်အင်စာမျက်နှာမှသာ ဝင်ခွင့်ပြုသည်။ ဤနေရာတွင် ၎င်းမလုပ်နိုင်သေးပါ။</string>
+    <string name="settings_phone_mail_opens">%1$s ကို ဖွင့်မည်</string>
     <string name="settings_phone_mail_read_why">%1$s တွင် အကြောင်းရင်းကို ဖတ်ပါ</string>
     <string name="settings_phone_mail_server_more">သင့်မေးလ်ကုမ္ပဏီ၏ အကူအညီစာမျက်နှာတွင် ၎င်း၏ IMAP ဆာဗာကို ဖော်ပြထားသည်။ ပို့တ်သည် မကြာခဏ 993 ဖြစ်သည်။</string>
     <string name="settings_phone_mail_remove">ဖယ်ရှားပါ</string>

@@ -26,8 +26,11 @@
     <string name="settings_phone_mail_reads_only">Ai vetëm lexon: asgjë nuk ndryshon në kutinë tuaj dhe posta mbetet e palexuar. Fjalëkalimi mbetet në këtë pajisje (%1$s).</string>
     <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
     <string name="settings_phone_mail_app_password_more">Një fjalëkalim aplikacioni është ai që %1$s e bën vetëm për këtë aplikacion. Mund ta tërhiqni atje në çdo kohë. Mbetet në këtë pajisje (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s e pranon fjalëkalimin tuaj të zakonshëm, pasi cilësimet e tij të postës i lënë programet e tjera të lexojnë postën tuaj. Mbetet në këtë pajisje (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Si ta lejoni te %1$s</string>
     <string name="settings_phone_mail_make_password">Si ta bëni te %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s i lë aplikacionet të hyjnë vetëm përmes faqes së vet të hyrjes. Kjo ende nuk funksionon këtu.</string>
+    <string name="settings_phone_mail_opens">Hap %1$s</string>
     <string name="settings_phone_mail_read_why">Lexoni pse te %1$s</string>
     <string name="settings_phone_mail_server_more">Faqja e ndihmës e kompanisë suaj të postës përmend serverin e saj IMAP. Porta është pothuajse gjithmonë 993.</string>
     <string name="settings_phone_mail_remove">Hiq</string>
