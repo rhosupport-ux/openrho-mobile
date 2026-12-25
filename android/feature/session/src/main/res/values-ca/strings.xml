@@ -390,6 +390,20 @@
     <string name="session_move_failed_reason">No s\'ha pogut moure la sessió</string>
     <string name="session_delivery_waiting_to_send">Pendent d\'enviament</string>
     <string name="session_create_failed">No s\'ha pogut crear la sessió.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Actualitza OpenRho en aquest servidor per començar alguna cosa aquí.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">No s\'ha pogut activar %1$s. El missatge espera.</string>
+    <string name="session_chat_connectors_title">Connectors</string>
+    <string name="session_chat_connectors_loading">Carregant…</string>
+    <string name="session_chat_connectors_empty">Aquest servidor no ofereix cap connector.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Utilitza una mica més: %1$s</string>
+    <string name="session_chat_connectors_not_ready">No connectat</string>
+    <string name="session_chat_connectors_connect_hint">Connecta-ho al teu servidor.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Utilitza una mica més en total: %1$s</string>
+    <string name="session_chat_connectors_free">No afegeix res a la resposta.</string>
     <string name="session_switch_agent_failed">No s\'ha pogut canviar d\'agent: %1$s</string>
     <string name="session_switch_model_failed">No s\'ha pogut canviar de model: %1$s</string>
     <string name="session_pending_send_now_failed_details">No s\'ha pogut enviar ara el missatge pendent: %1$s</string>

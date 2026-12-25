@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Σε εξέλιξη</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Ολοκληρώθηκε</string>
+    <string name="session_state_pull_request_open">Ανοιχτό αίτημα ενσωμάτωσης</string>
+    <string name="session_state_merged">Συγχωνεύτηκε</string>
+    <string name="session_state_needs_you">Σας χρειάζεται</string>
+    <string name="session_state_needs_you_sign_in">Σας χρειάζεται: σύνδεση</string>
+    <string name="session_state_working">Εργασία</string>
+    <string name="session_state_waiting">Αναμονή</string>
+    <string name="session_state_waiting_timer">Αναμονή χρονοδιακόπτη</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Αναμονή χρονοδιακόπτη έως %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Αναμονή ορίου</string>
+    <string name="session_state_waiting_limit_until">Αναμονή ορίου έως %1$s</string>
+    <string name="session_state_waiting_agent">Αναμονή πράκτορα</string>
+    <string name="session_state_waiting_agent_until">Αναμονή πράκτορα έως %1$s</string>
+    <string name="session_state_stopped">Σταμάτησε</string>
+    <string name="session_state_stopped_error">Σταμάτησε: σφάλμα</string>
+    <string name="session_state_stopped_credit">Σταμάτησε: δεν υπάρχουν πιστώσεις</string>
+    <string name="session_state_stopped_limit">Σταμάτησε: όριο πακέτου</string>
+    <string name="session_state_stopped_by_you">Σταμάτησε: από εσάς</string>
+    <string name="session_state_unknown">Άγνωστο</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Ζωντανά</string>
+    <string name="session_pushed_closed">Κλειστό</string>
+    <string name="session_pushed_draft">Πρόχειρο</string>
+    <string name="session_pushed_conflict">Σύγκρουση</string>
+    <string name="session_pushed_checks_failed">Αποτυχία ελέγχων</string>
+    <string name="session_pushed_needs_work">Χρειάζεται αλλαγές</string>
+    <string name="session_pushed_checks_running">Έλεγχοι σε εξέλιξη</string>
+    <string name="session_pushed_reviewed">Αναθεωρήθηκε</string>
+    <string name="session_pushed_pushed">Στάλθηκε</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Στάλθηκε απευθείας στο %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d αρχείο, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d αρχεία, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d ακόμη</item>
+        <item quantity="other">%1$d ακόμη</item>
+    </plurals>
+    <string name="session_pushed_open_site">Άνοιγμα ιστότοπου</string>
+    <string name="session_pushed_view_pull_request">Προβολή αιτήματος ενσωμάτωσης</string>
+    <string name="session_pushed_open_pull_request">Άνοιγμα αιτήματος ενσωμάτωσης</string>
+    <string name="session_pushed_sign_in">Συνδεθείτε στο GitHub στον διακομιστή σας για να δείτε εδώ τους ελέγχους.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Εμφάνιση ενεργών υποπρακτόρων, σεναρίων και κελυφών</string>
     <string name="session_background_work_collapsed_description">Συμπτυγμένο</string>
     <string name="session_background_work_expanded_description">Αναπτυγμένο</string>
     <string name="session_background_work_open_subagent_label">Άνοιγμα συνεδρίας του υποπράκτορα</string>
     <string name="session_background_work_show_shell_label">Εμφάνιση εξόδου του κελύφους</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Συνιστάται</string>
+    <string name="session_for_you_placeholder">Πείτε το με δικά σας λόγια</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Εμφάνιση στόχου</string>
     <string name="session_goal_following">Παρακολούθηση στόχου</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">Ουρά</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Επιλέξτε πού ξεκινά η συνεδρία</string>
+    <string name="session_draft_computer_choose">Επιλογή διακομιστή</string>
     <string name="session_project_choose_folder">Επιλογή φακέλου…</string>
     <string name="session_project_all_projects">Όλα τα έργα</string>
     <string name="session_project_selected_description">Επιλεγμένο</string>
@@ -62,9 +113,19 @@
     <string name="session_folder_empty_title">Δεν υπάρχουν φάκελοι</string>
     <string name="session_folder_search_empty_title">Δεν υπάρχουν αποτελέσματα για «%1$s»</string>
     <string name="session_folder_search_empty_message">Ελέγξτε την ορθογραφία ή δοκιμάστε νέα αναζήτηση.</string>
+    <string name="session_files_title">Αρχεία</string>
+    <string name="session_files_search">Αναζήτηση αρχείων</string>
+    <string name="session_files_menu">Περισσότερα</string>
+    <string name="session_files_show_hidden">Εμφάνιση κρυφών αρχείων</string>
+    <string name="session_files_empty">Δεν υπάρχει κάτι σε αυτόν τον φάκελο.</string>
+    <string name="session_files_no_match">Δεν υπάρχει αρχείο με αυτό το όνομα.</string>
+    <string name="session_files_open_failed">Δεν ανοίχθηκε ο φάκελος</string>
+    <string name="session_files_search_failed">Αποτυχία αναζήτησης στον φάκελο</string>
+    <string name="session_files_add_to_message">Προσθήκη στο μήνυμα</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Επεξεργασία διακομιστή…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Τι να κάνουμε πρώτα;</string>
     <string name="session_starter_prompt_pick_label">Εισαγωγή στο μήνυμα</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Αδυναμία μετονομασίας</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">Διακλάδωση</string>
     <string name="session_toggle_on_description">Ενεργό</string>
     <string name="session_toggle_off_description">Ανενεργό</string>
+    <string name="session_menu_thinking">Σκέψη</string>
+    <string name="session_menu_thinking_open">Πάντα ανοιχτή</string>
+    <string name="session_menu_thinking_folded">Διπλωμένη</string>
+    <string name="session_menu_thinking_hidden">Κρυφή</string>
+    <string name="session_guard_menu_title">Πόσο ελεύθερα να εργάζεται;</string>
+    <string name="session_guard_mode_ask">Ρωτάει πρώτα εσάς</string>
+    <string name="session_guard_mode_big">Ρωτάει για τα μεγάλα</string>
+    <string name="session_guard_mode_go">Προχωράει μόνο του</string>
+    <string name="session_guard_go_sign_description">Το «Προχωράει μόνο του» είναι ενεργό. Δεν σας ρωτάει τίποτα. Πατήστε για να ξαναρωτιέται για τα μεγάλα.</string>
+    <string name="session_guard_switch_on_computer">Ενεργοποιήστε το στον διακομιστή σας</string>
+    <string name="session_read_answers_aloud">Ανάγνωση απαντήσεων</string>
     <string name="session_export">Εξαγωγή</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +160,18 @@
     <string name="session_sheet_unknown_description">Άγνωστο</string>
     <string name="session_sheet_context_tokens">%1$s διακριτικά</string>
     <string name="session_sheet_cost">Κόστος</string>
+    <string name="session_timers">Χρονοδιακόπτες</string>
+    <string name="session_timers_every">Κάθε %1$s</string>
+    <string name="session_timers_next">Επόμενο: %1$s</string>
+    <string name="session_timers_waits">Αναμένει %1$s</string>
+    <string name="session_timers_paused">Σε παύση</string>
+    <string name="session_timers_last_failed">Η τελευταία εκτέλεση απέτυχε</string>
+    <string name="session_timers_options">Επιλογές για %1$s</string>
+    <string name="session_timers_pause">Παύση</string>
+    <string name="session_timers_resume">Συνέχεια</string>
+    <string name="session_timers_delete">Διαγραφή χρονοδιακόπτη</string>
+    <string name="session_timers_delete_title">Διαγραφή αυτού του χρονοδιακόπτη;</string>
+    <string name="session_timers_failed">Αποτυχία αλλαγής χρονοδιακόπτη</string>
     <string name="session_sheet_media">Πολυμέσα</string>
     <string name="session_sheet_media_value">Αρχεία και σύνδεσμοι</string>
     <string name="session_delete_session">Διαγραφή συνεδρίας</string>
@@ -150,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Αναπτυγμένο</string>
     <string name="session_menu_export_collapsed_description">Συμπτυγμένο</string>
     <string name="session_info">Πληροφορίες συνεδρίας</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Συνέχεια σε %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Αδυναμία φόρτωσης συνεδρίας</string>
     <string name="session_location_share_failed_title">Αδυναμία κοινοποίησης τοποθεσίας</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Αποστολή μηνύματος</string>
     <string name="session_stop_description">Διακοπή</string>
+    <string name="session_talk_title">Ομιλία με το Rho</string>
+    <string name="session_talk_how">Πείτε τι θέλετε και κάντε παύση: το Rho απαντά προφορικά. Πείτε κάτι πάνω του ή πατήστε τη μπάλα για να το σταματήσετε.</string>
+    <string name="session_talk_stays_here">Δωρεάν, χωρίς κλειδί. Η φωνή σας μένει σε αυτή τη συσκευή· μόνο τα λόγια πάνε σε αυτή τη συνεδρία.</string>
+    <string name="session_talk_leaves">Δεν χρειάζεται κλειδί. Αυτή η συσκευή δεν μπορεί ακόμη μόνη της να μετατρέπει την ομιλία σε κείμενο στη γλώσσα σας, γι\' αυτό το κάνει η υπηρεσία ομιλίας της στους διακομιστές του κατασκευαστή. Τα λόγια πάνε σε αυτή τη συνεδρία.</string>
+    <string name="session_talk_needs_key">Η φωνή που επιλέξατε δεν έχει ακόμη κλειδί. Έως τότε μπορείτε να μιλάτε δωρεάν.</string>
+    <string name="session_talk_needs_update">Η φωνή που επιλέξατε χρειάζεται νεότερο OpenRho στον διακομιστή σας. Έως τότε μπορείτε να μιλάτε δωρεάν.</string>
+    <string name="session_talk_start">Έναρξη ομιλίας</string>
     <string name="session_start_voice_call_description">Έναρξη φωνητικής κλήσης</string>
     <string name="session_model_level_default">Προεπιλογή</string>
 
@@ -287,6 +380,20 @@
     <string name="session_move_failed_reason">Αδυναμία μετακίνησης συνεδρίας</string>
     <string name="session_delivery_waiting_to_send">Αναμονή για αποστολή</string>
     <string name="session_create_failed">Αδυναμία δημιουργίας συνεδρίας.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Ενημερώστε το OpenRho σε αυτόν τον διακομιστή για να ξεκινήσετε κάτι εδώ.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Δεν ήταν δυνατή η ενεργοποίηση του %1$s. Το μήνυμα περιμένει.</string>
+    <string name="session_chat_connectors_title">Συνδετήρες</string>
+    <string name="session_chat_connectors_loading">Φόρτωση…</string>
+    <string name="session_chat_connectors_empty">Αυτός ο διακομιστής δεν προσφέρει συνδετήρες.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Χρησιμοποιεί λίγο παραπάνω: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Δεν είναι συνδεδεμένος</string>
+    <string name="session_chat_connectors_connect_hint">Συνδέστε τον στον διακομιστή σας.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Χρησιμοποιεί λίγο παραπάνω συνολικά: %1$s</string>
+    <string name="session_chat_connectors_free">Δεν προσθέτει κάτι σε μια απάντηση.</string>
     <string name="session_switch_agent_failed">Αδυναμία αλλαγής πράκτορα: %1$s</string>
     <string name="session_switch_model_failed">Αδυναμία αλλαγής μοντέλου: %1$s</string>
     <string name="session_pending_send_now_failed_details">Αδυναμία άμεσης αποστολής του εκκρεμούς μηνύματος: %1$s</string>
@@ -331,6 +438,11 @@
     <string name="session_context_accessibility_value">Χρήση %1$d%% από %2$s διακριτικά</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Ρίξε μια ματιά στα Downloads μου και πες μου τι μπορεί να φύγει. Μην αλλάξεις τίποτα ακόμη.</string>
+    <string name="session_no_models_title">Μένει ένα βήμα, στον διακομιστή σας</string>
+    <string name="session_no_models_note">Το OpenRho εκεί ρωτά με τι να σκεφτεί. Επιλέξτε ένα και θα μπορείτε να του μιλάτε από εδώ.</string>
+    <string name="session_no_models_done">Ολοκληρώθηκε, έναρξη</string>
+    <string name="session_starter_set_up">Βοήθησέ με να ρυθμίσω το %1$s στο OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Αδυναμία ανανέωσης εξόδου</string>

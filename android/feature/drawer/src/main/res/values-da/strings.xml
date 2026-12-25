@@ -28,6 +28,10 @@
     <string name="drawer_delete_session_title">Slet “%1$s”?</string>
     <string name="drawer_delete_session_message">Dette fjerner sessionen fra serveren for alle klienter.</string>
     <string name="drawer_new_session">Ny session</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Session</string>
+    <string name="drawer_side_code">Kode</string>
+    <string name="drawer_side_label">Session eller kode</string>
     <string name="drawer_start_voice_call_description">Start taleopkald</string>
 
     <!-- Archived page -->

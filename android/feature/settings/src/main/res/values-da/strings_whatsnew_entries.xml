@@ -9,4 +9,190 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Send tekst, fotos og filer, eller diktér i stedet for at skrive.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Del fra enhver app direkte til en session.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Åbn sessionslisten, og fortsæt, hvor du slap</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Log ind med RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Nå servere på din konto fra hvor som helst, uden adresse eller adgangskode.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Log ind med Apple, Google, GitHub eller et link sendt på mail.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Dine servere vises, så snart OpenRho desktop er logget ind med samme konto.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Når en server ikke svarer, viser den første skærm nu, hvad du kan prøve.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Indstillinger › Servere › RHOBEAR-konto</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Anmeld et svar</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Fortæl RHOBEAR når et svar er skadeligt eller forkert, uden at forlade appen.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Du ser præcis, hvad der sendes, først: svaret og modellen, der skrev det.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Det virker uden en konto.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Tryk på den sidste knap under et færdigt svar</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Tal fra beskedfeltet</string>
+    <string name="settings_whatsnew_entry_talk_summary">Med en stemmenøgle har det tomme beskedfelt en bølge: tryk på den for at tale med agenten i sessionen.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Skriv noget, så bliver den til Send.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofonen ved siden af skriver stadig det, du siger.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Indstillinger › Stemme bruger din egen OpenAI-nøgle direkte på din telefon. En Google-nøgle lægges på din server.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Indstillinger › Stemme vælger også den stemme, der læser svar op for dig.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Lyt starter med det samme, også på lange svar og med telefonen på lydløs.</string>
+    <string name="settings_whatsnew_entry_talk_example">Tryk på bølgen i et tomt beskedfelt</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Se hvorfor du er offline</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Din telefon fortæller, hvornår OpenRho er lukket på din server, hvornår serveren sidst var der, eller at du ikke har internet. Den forbinder selv, når den er tilbage.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Se hvad den laver</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Mens agenten arbejder, siger sessionens sidste linje hvad der sker lige nu.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Tænker og lange kommandoer tæller sekunderne op.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Den viser navnet på filen den læser eller skriver, siden den åbner og kommandoen den kører.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Når der ikke kommer ord i et stykke tid, eller forbindelsen svigter, siger den det.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Tænker, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Opkald med en Google-nøgle</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">En Google-nøgle på din server er nok til at tale: bølgen starter opkaldet selv.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Mere om hver model</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Modellisten viser, hvor meget hver model kan læse ad gangen, et ikon på dem der kan se billeder, og det tænkeniveau den bruger, indtil du vælger selv.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Læs svar op</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Én kontakt i Indstillinger › Stemme eller i en sessions menu, så bliver hvert færdigt svar læst op for dig.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Se hvad den tænker</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Tryk på linjen der siger Tænker, og læs modellens tanker efterhånden som de kommer.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Når den svarer, folde de sig til én linje, som du kan åbne igen, også i gamle sessioner.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Indstillinger › Sessioner › Tænker holder dem altid åbne, foldede eller skjulte, på alle dine enheder.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Efter tre minutters tænkning kan du vælge Svar nu, Tænk mindre eller Fortsæt.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Når den der har lavet modellen, kun sender et resume eller ingenting, siger den det.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Tænkte i 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Vælg din agent</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Navnet ved siden af modellen er agenten der svarer. Tryk på det for at vælge en anden.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Indstillinger › Modeller skjuler de modeller du aldrig bruger.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Indstillinger › Sessioner har blide lyde, når et svar er færdigt, eller der kommer et spørgsmål. De er slået fra, til du slår dem til.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Spring over og sæt farten op</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Mens et svar bliver læst op, kan du springe 15 sekunder tilbage eller frem og gøre stemmen hurtigere.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Tryk på farten for 1,25, 1,5 eller 2 gange hurtigere. Det bliver ved til næste svar.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Linjen viser hvor meget der er læst.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Lyt, tryk så på 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Ind igen med ét tryk</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Når en server fra din RHOBEAR-konto beder om et nyt login, siger den Log ind og åbner kontoen, ikke parringsscanneren.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Spørgsmål før store ting</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Før en agent sletter, sender, publicerer, betaler eller går ind på en anden server, siger et kort hvad, hvor og om det kan fortrydes.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Et ja gælder én gang eller hele denne session.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Altid viser præcis hvad du tillader, og hvor.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Nej kan tages med en besked: skriv hvad den skal gøre i stedet.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Indstillinger › Hvad må den gør viser alle varige jaer. Tag et tilbage med et tryk.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Kræver OpenRho 2.6 på din server.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Bed agenten om at slette en mappe og se kortet</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Åbn i OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">På rhobear.ai lægger Åbn i OpenRho teksten ind i din beskedboks. Du kan læse den, ændre den og sende den selv.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Hvad hver session laver</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Hver session i din liste siger, hvordan den står, med en lille tegning: Arbejder, Venter og indtil hvornår, Brug for dig, Færdig, eller Stoppet og hvorfor.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Pushet arbejde</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Når en agent pusher en branch eller åbner en pull request, viser et kort over beskedboksen det med sine checks og et link til GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Stemmer fra alle udbydere</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Siden Stemme lister alle udbydere, din server har en nøgle til, som kan læse svar op for dig og skrive ned, hvad du siger.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">En udbyders nøgle bliver på din server: din telefon ser den aldrig.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Afspil en stemme, før du vælger den.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Hvis en udbyder ikke svarer, tager din telefons egen stemme over og siger det.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Åbn Indstillinger, Stemme og derefter Taler, vælg en udbyder, vælg en stemme og tryk på Afspil.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Tilføj forbindelser fra din telefon</string>
+    <string name="settings_whatsnew_entry_keys_summary">Indstillinger › Forbindelser viser, hvilke udbydere af modeller din server har en nøgle til, og tilføjer én herfra. Nøgler gemmes på din server, ikke på denne telefon.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Vælg en udbyder, indsæt dens nøgle og gem.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Flere nøgler for én udbyder? Vælg den, der skal bruges.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Når du er udefra, skal du først give denne telefon adgang til din server én gang.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Den kan tilføje en nøgle og vælge en. Den kan aldrig læse en nøgle.</string>
+    <string name="settings_whatsnew_entry_keys_example">Tilføj en OpenAI-nøgle, og start en session</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Læs din kode på telefonen</string>
+    <string name="settings_whatsnew_entry_files_page_summary">En sessions …-menu har Filer: sin egen mappe, mappe for mappe, på din telefon.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Tryk på en fil for at læse den i farver, Markdown som en side, billeder og PDF\'er som de er.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Søg på navn finder en fil hvor som helst i sessionens mappe og siger, hvilken mappe den ligger i.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Tryk længe på en fil og vælg Tilføj til besked for at lægge den ind i din besked, som et @-nævn.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Vis skjulte filer i …-menuen viser navne, der begynder med et punktum.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Åbn en session, tryk på … og vælg Filer</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Din kredit</string>
+    <string name="settings_whatsnew_entry_credit_summary">Dig viser, hvor meget RHOBEAR-kredit du har tilbage, mens du er logget ind.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, Pink og klare farver</string>
+    <string name="settings_whatsnew_entry_skins_summary">Tre nye look, hver især med egen dag og nat.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Klare farver holder Færdig, Venter og Stoppet adskilt for dig, der ser rødt og grønt ens.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Lys eller Mørk er nu ét tryk væk i øverste højre hjørne i Indstillinger og Dig.</string>
+    <string name="settings_whatsnew_entry_skins_example">Indstillinger › Udseende › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Mine servere</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Hver server, du forbinder til, har ét sted og ét navn, og en besked om én af dem siger, hvilken det er.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Dit abonnement på Dig</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Dig viser det abonnement, du har, og hvornår det fornyes. Annuller abonnement fortæller, hvad du beholder, og åbner derefter Googles egen Play-side.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Én knap, tre former</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Knappen i beskedboksen er en bølge til at tale, en pil til at sende og en firkant til at stoppe, og den skifter fra den ene til den næste.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Notifikationer fra din server</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Din server fortæller denne telefon, når en session er færdig, stiller et spørgsmål eller har brug for tilladelse – for alle de sessioner, den kører.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Indstillinger › Notifikationer: vælg hvad for noget. Når den har brug for dig, når den er færdig, når noget gik galt.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Spørger din egen Claude eller Codex om noget på serveren? Ét tryk åbner appen.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Opdater OpenRho på din server til en build, der sender dem.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Skjul tekst på låseskærmen holder teksten væk fra banneren.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Slå notifikationer til, og kør en session på din server</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Open source-licenser</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Indstillinger viser nu licenserne på alt, hvad OpenRho til Android er bygget af.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Færdigheder og tilslutninger, til eller fra</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Indstillinger har nu en side med Færdigheder og en side med Tilslutninger. Se, hvad din server tilbyder, og skift hver enkelt til eller fra.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Hver række siger, hvad den laver: Klar, Forbinder, Kræver login, Fra eller Kunne ikke forbinde.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">En tilslutning, der kræver login, siger Log ind her, eller hvor du skal gøre det.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Der bliver ikke tilføjet eller fjernet noget på denne telefon.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Åbn Indstillinger › Tilslutninger og slå en fra</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Vis den et billede, mens du taler</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Tilføj et billede til beskedboksen under et opkald og spørg ind til det. Det følger med det næste, du siger.</string>
+    <string name="settings_whatsnew_entry_timers_title">Timere i en sessions detaljer</string>
+    <string name="settings_whatsnew_entry_timers_summary">Se de timere, en session har sat, og hvornår hver af dem kører næste gang. Sæt en på Pause, eller slet den.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">En stemme, der bor på din telefon</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Download Alba én gang, så læser hun svar op for dig på engelsk, uden internet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Intet af det, du hører, forlader din telefon.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Vælg hende i Indstillinger, Stemme, Taler, ved siden af de stemmer, Android har.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Åbn Indstillinger, Modeller på denne telefon, og download Alba under Stemmer</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Session og kode</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Listen har nu to faner: Session til at snakke, timere og din agent, og kode til at bygge ting.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Session starter med få værktøjer. Åbn + for at tænde en connector for én session, og kun den.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kode fungerer som før, med alle værktøjer.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">En server, der endnu ikke har fanen Session, beholder listen, som den var.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Tryk på Session over listen, vælg derefter Unavngiven session</string>
 </resources>

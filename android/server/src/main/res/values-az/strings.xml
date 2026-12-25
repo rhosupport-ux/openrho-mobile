@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho serverinə qoşulmaq alınmadı</string>
     <string name="server_error_folder_gone">Qovluq artıq mövcud deyil</string>
     <string name="server_error_uploads_unsupported">Bu server fayl əlavələrini dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>
+    <string name="server_error_chat_connectors_unsupported">Bu serverdə sessiya konnektorları yoxdur. OpenRho-u orada yeniləyin.</string>
     <string name="server_error_archiving_unsupported">Bu server arxivləşdirməni dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>
 
     <!-- LocalNetworkPermission.kt -->

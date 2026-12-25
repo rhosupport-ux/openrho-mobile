@@ -29,6 +29,10 @@
     <string name="drawer_delete_session_title">Vols suprimir «%1$s»?</string>
     <string name="drawer_delete_session_message">Això suprimeix la sessió del servidor per a tots els clients.</string>
     <string name="drawer_new_session">Nova sessió</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sessió</string>
+    <string name="drawer_side_code">Codi</string>
+    <string name="drawer_side_label">Sessió o Codi</string>
     <string name="drawer_start_voice_call_description">Inicia una trucada de veu</string>
 
     <!-- Archived page -->

@@ -28,6 +28,10 @@
     <string name="drawer_delete_session_title">“%1$s” মুছবেন?</string>
     <string name="drawer_delete_session_message">এতে সেশনটি সব ক্লায়েন্টের জন্য সার্ভার থেকে মুছে যাবে।</string>
     <string name="drawer_new_session">নতুন সেশন</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">সেশন</string>
+    <string name="drawer_side_code">কোড</string>
+    <string name="drawer_side_label">সেশন না কোড</string>
     <string name="drawer_start_voice_call_description">ভয়েস কল শুরু করুন</string>
 
     <!-- Archived page -->

@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Lõikelaud on tühi</string>
     <string name="settings_resonance_link_problem">Sisesta täielik sidumislink OpenRho töölauarakenduse jaotisest Seaded → Sidumine.</string>
     <string name="settings_resonance_scan_code">Skaneeri kood</string>
+    <string name="settings_resonance_scan_hint">Suuna koodile</string>
     <string name="settings_resonance_paste_link">Kleebi link</string>
     <string name="settings_resonance_no_camera_title">Kaamera pole saadaval</string>
     <string name="settings_resonance_camera_off_title">Kaamera ligipääs on väljas</string>
     <string name="settings_resonance_camera_off_message">Luba seadetes kaamera ligipääs, et skaneerida sidumiskoodi, või kleebi selle asemel link.</string>
     <string name="settings_resonance_no_camera_message">Kopeeri sidumislink oma serveri OpenRho töölauarakenduse jaotisest Seaded → Sidumine ja kleebi see siia.</string>
+    <string name="settings_resonance_pairing">Ühendamine…</string>
+    <string name="settings_resonance_connected">Sinu server on ühendatud.</string>
     <string name="settings_resonance_failure_title">Sidumine ebaõnnestus</string>
     <string name="settings_resonance_copy_error_report">Kopeeri veaaruanne</string>
     <string name="settings_resonance_add_server">Lisa server</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Lisa päis</string>
     <string name="settings_resonance_headers_detail">Saadetakse iga päringuga serveri ees olevale puhverserverile, näiteks Cloudflare Accessile.</string>
     <string name="settings_resonance_pair">Seo</string>
+    <string name="settings_resonance_scan_where">OpenRho\'is sinu serveris: Masinad, siis Seo telefon.</string>
+    <string name="settings_resonance_scan_older">Vanemas OpenRho\'is: Seaded, siis Sidumine.</string>
+    <string name="settings_resonance_pairing_note">Sinu telefon ja sinu server\nleidavad teineteist.</string>
+    <string name="settings_resonance_connected_picked">Valitud selleks: %1$s.</string>
 </resources>

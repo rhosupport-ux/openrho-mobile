@@ -28,6 +28,10 @@
     <string name="drawer_delete_session_title">„%1$s“ löschen?</string>
     <string name="drawer_delete_session_message">Die Sitzung wird für alle Clients vom Server entfernt.</string>
     <string name="drawer_new_session">Neue Sitzung</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sitzung</string>
+    <string name="drawer_side_code">Code</string>
+    <string name="drawer_side_label">Sitzung oder Code</string>
     <string name="drawer_start_voice_call_description">Sprachanruf starten</string>
 
     <!-- Archived page -->

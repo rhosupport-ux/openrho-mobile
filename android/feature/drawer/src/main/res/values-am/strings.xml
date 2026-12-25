@@ -28,6 +28,10 @@
     <string name="drawer_delete_session_title">“%1$s” ይሰረዝ?</string>
     <string name="drawer_delete_session_message">ይህ ክፍለ ጊዜውን ከአገልጋዩ ለሁሉም መተግበሪያዎች ያስወግዳል።</string>
     <string name="drawer_new_session">አዲስ ክፍለ ጊዜ</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">ክፍለ ጊዜ</string>
+    <string name="drawer_side_code">ኮድ</string>
+    <string name="drawer_side_label">ክፍለ ጊዜ ወይም ኮድ</string>
     <string name="drawer_start_voice_call_description">የድምፅ ጥሪ ጀምር</string>
 
     <!-- Archived page -->

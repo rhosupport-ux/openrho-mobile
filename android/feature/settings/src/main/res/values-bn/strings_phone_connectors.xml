@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">এই %1$s-এর কানেক্টর</string>
+    <string name="settings_phone_connectors_intro">এই %1$s সরাসরি একটি কানেক্টরের সাথে কথা বলে। মডেল সেখানে যা লেখে তা এই %1$s ছেড়ে বেরিয়ে যায়; তাই প্রতিবার আগে এটি আপনাকে জিজ্ঞেস করবে।</string>
+    <string name="settings_phone_connectors_no_model">এখনও এখানে কোনো মডেল একটি ব্যবহার করতে পারে না। যেগুলো পারে, আগের পাতায় সে কথা বলা আছে।</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR সংযোগ করুন</string>
+    <string name="settings_phone_connectors_ours_more">আমাদের নিজের টুল। আপনি একবার সাইন-ইন করবেন।</string>
+    <string name="settings_phone_connectors_ours_footer">এর কিছু টুল আপনার RHOBEAR ক্রেডিট ব্যবহার করে।</string>
+    <string name="settings_phone_connectors_another">ঠিকানা দিয়ে আরেকটি</string>
+    <string name="settings_phone_connectors_key">কী</string>
+    <string name="settings_phone_connectors_key_show">এটির জন্য আমার কী আছে</string>
+    <string name="settings_phone_connectors_connect">সংযোগ করুন</string>
+    <string name="settings_phone_connectors_another_footer">যেকোনো MCP সার্ভার চলবে। এটি সাইন-ইন চাইলে এর পাতা খুলে যাবে। কীটি এই %1$s-এই থাকে।</string>
+    <string name="settings_phone_connectors_pick">এর টুল বেছে নিন</string>
+    <string name="settings_phone_connectors_on">%2$d-এর মধ্যে %1$dটি টুল চালু</string>
+    <string name="settings_phone_connectors_check">আবার চেক করুন</string>
+    <string name="settings_phone_connectors_remove">সরান</string>
+    <string name="settings_phone_connectors_remove_title">এই কানেক্টরটি সরাবেন?</string>
+    <string name="settings_phone_connectors_remove_more">এই %1$s-এর মডেলগুলো আর %2$s ব্যবহার করতে পারবে না, আর এখানে আপনি এর থেকে সাইন আউট হয়ে যান।</string>
+    <string name="settings_phone_connectors_keep">রাখুন</string>
+    <string name="settings_phone_connectors_footer">ফোনে একটি মডেল একসাথে সর্বোচ্চ %1$dটি টুল রাখতে পারে। আপনার দরকারিগুলো চালু করুন।</string>
+</resources>

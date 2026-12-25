@@ -106,6 +106,8 @@
     <string name="settings_phone_models_line_questions_notes">Beantwortet Fragen und fasst lange Notizen zusammen.</string>
     <string name="settings_phone_models_line_questions_writing">Beantwortet Fragen und überarbeitet Texte.</string>
     <string name="settings_phone_models_line_short">Beantwortet kurze Fragen.</string>
+    <string name="settings_phone_models_voices">Stimmen</string>
+    <string name="settings_phone_models_line_voice">Liest Antworten auf Englisch vor. Gesprochen von Alba MacKenna, erstellt von Kyutai.</string>
     <string name="settings_phone_models_line_quick">Beantwortet kurze Fragen, schnell.</string>
     <string name="settings_phone_models_line_found">Beantwortet Fragen.</string>
 </resources>

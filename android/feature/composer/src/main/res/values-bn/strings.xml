@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">ফাইল</string>
     <string name="composer_attachment_menu_location">অবস্থান</string>
     <string name="composer_attachment_menu_paste">পেস্ট করুন</string>
+    <string name="composer_attachment_menu_connectors">কানেক্টর</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">নতুন সেশন</string>
     <string name="composer_autocomplete_skill">দক্ষতা</string>

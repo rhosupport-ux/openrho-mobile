@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">চেহারা</string>
     <string name="settings_appearance_mode_header">মোড</string>
+    <string name="settings_appearance_mode_menu">আলো বা অন্ধকার</string>
     <string name="settings_appearance_theme">থিম</string>
 
     <!-- Appearance › Themes -->
@@ -53,6 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">বিজ্ঞপ্তি</string>
     <string name="settings_email_support">সহায়তায় ইমেল করুন</string>
+    <string name="settings_privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="settings_licenses_title">ওপেন-সোর্স লাইসেন্স</string>
+    <string name="settings_notifications_kind_needs_you">এটির আপনাকে প্রয়োজন</string>
+    <string name="settings_notifications_kind_finished">শেষ হয়েছে</string>
+    <string name="settings_notifications_kind_failed">কিছু একটা ভুল হয়েছে</string>
+    <string name="settings_notifications_kind_other_agents">আপনার নিজের Claude বা Codex জিজ্ঞেস করে</string>
+    <string name="settings_notifications_hide_words">লক স্ক্রিনে লেখা লুকান</string>
+    <string name="settings_notifications_hide_words_summary">লেখা লুকানো থাকলে নোটিফিকেশনে শুধু জানানো হবে যে আপনার এজেন্ট কাজ শেষ করেছে বা আপনার দরকার।</string>
     <string name="settings_notifications_off_footer">কোনো সেশন শেষ হলে, প্রশ্ন করলে বা অনুমতির প্রয়োজন হলে বিজ্ঞপ্তি পান।</string>
     <string name="settings_notifications_blocked_footer">Android সেটিংসে OpenRho-এর জন্য বিজ্ঞপ্তি বন্ধ করা আছে।</string>
     <string name="settings_notifications_unsupported_footer">এই সার্ভারটি বিজ্ঞপ্তি সমর্থন করে না। আপনার সার্ভারে OpenRho আপডেট করুন।</string>
@@ -92,6 +101,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">এই ফোনকে কী যোগ করতে দিন</string>
+    <string name="settings_keydoor_let_in">এই ফোনকে ঢুকতে দিন</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s এখনো এই ফোনকে চেনে না। একবার ঢুকতে দিন, তারপর এখানে এর প্রদানকারী দেখতে পাবেন এবং যেকোনো জায়গা থেকে কী যোগ করতে পারবেন।</string>
+    <string name="settings_keydoor_start">কোড স্ক্যান করুন</string>
+    <string name="settings_keydoor_hint">কম্পিউটারে OpenRho-তে Machines খুলুন এবং Let a Phone Add Keys বেছে নিন।</string>
+    <string name="settings_keydoor_no_camera">ক্যামেরা নেই?</string>
+    <string name="settings_keydoor_use_digits">পরিবর্তে নম্বর ব্যবহার করুন</string>
+    <string name="settings_keydoor_without_camera">কম্পিউটারে OpenRho-তে Machines খুলে Let a Phone Add Keys বেছে নিন। নম্বর দিয়েও কাজ হবে।</string>
+    <string name="settings_keydoor_camera_off">কম্পিউটারের কোড স্ক্যান করতে সেটিংসে ক্যামেরার অনুমতি দিন, অথবা পরিবর্তে নম্বর ব্যবহার করুন।</string>
+    <string name="settings_keydoor_digits">কম্পিউটারে কোডের নিচে “No camera?” বেছে নিন এবং এই নম্বরটি লিখুন:</string>
+    <string name="settings_keydoor_answer">তারপর কম্পিউটারে দেখানো চারটি সংখ্যা লিখুন:</string>
+    <string name="settings_keydoor_answer_label">চারটি সংখ্যা</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">সঠিক সংখ্যা নয়। আর %1$d চেষ্টা বাকি।</item>
+        <item quantity="other">সঠিক সংখ্যা নয়। আর %1$d চেষ্টা বাকি।</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">পরিবর্তে কোড স্ক্যান করুন</string>
+    <string name="settings_keydoor_connecting">%1$s-এর সাথে সংযোগ করা হচ্ছে…</string>
+    <string name="settings_keydoor_connected">%1$s-এর সাথে সংযুক্ত</string>
+    <string name="settings_keydoor_other_code">এটি অন্য কোড। কম্পিউটারে Let a Phone Add Keys-এর নিচের কোডটি স্ক্যান করুন।</string>
+    <string name="settings_keydoor_unsupported">%1$s-এ OpenRho এই কাজের জন্য অনেক পুরনো। সেটি সেখানে আপডেট করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="settings_keydoor_closed">কোডটির সময় শেষ হয়েছে। কম্পিউটারে আবার Let a Phone Add Keys বেছে নিন।</string>
+    <string name="settings_keydoor_not_that_computer">%1$s সেই কম্পিউটার নয় যেখানে কোডটি দেখানো হচ্ছে, তাই কিছুই সংযুক্ত হয়নি। আগে সেই কম্পিউটারে যান, তারপর আবার চেষ্টা করুন।</string>
+    <string name="settings_keydoor_wrong_digits">তিনবার ভুল হয়েছে। নতুন সংখ্যা দিয়ে আবার শুরু করুন।</string>
+    <string name="settings_keydoor_unreachable">%1$s-এ পৌঁছানো যায়নি। এটি চালু আছে এবং OpenRho খোলা আছে কিনা দেখে নিন।</string>
+    <string name="settings_keydoor_other">এটি কাজ করেনি। আবার চেষ্টা করুন।</string>
+    <string name="settings_keydoor_unknown_phone">%1$s এখনো এই ফোনকে চেনে না। আগে এটিকে কী যোগ করতে দিন।</string>
+    <string name="settings_keydoor_key_gone">সেই কীটি এখন আর %1$s-এ নেই।</string>
+    <string name="settings_keydoor_key_format">এটি API কী মনে হচ্ছে না।</string>
+    <string name="settings_keydoor_key_refused">%1$s সেই কী সংরক্ষণ করতে পারেনি।</string>
+    <string name="settings_keydoor_key_footer">শুধু %1$s কীটি খুলতে পারে। এটি সেখানেই সংরক্ষিত থাকে, কোনো ফোন সেটি আবার পড়তে পারে না।</string>
+    <string name="settings_keydoor_away_footer">কীগুলো %1$s-এ সংরক্ষিত থাকে। এখান থেকে আপনি OpenAI ও Google-এর কী যোগ করতে পারেন। বাকি সব কাজ হয় আপনার কম্পিউটারেই।</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">সংযোগ</string>
@@ -169,6 +210,48 @@
     <string name="settings_connections_sign_out_title">সব জায়গা থেকে %1$s সাইন আউট করবেন?</string>
     <string name="settings_connections_remove_description">%1$s আর %2$s-এ এই অ্যাকাউন্টটি ব্যবহার করবে না।</string>
     <string name="settings_connections_needs_sign_in">সাইন ইন প্রয়োজন</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">দক্ষতা</string>
+    <string name="settings_skills_empty">%1$s-এ এখনো কোনো দক্ষতা নেই। সেখানে OpenRho-তে যোগ করুন।</string>
+    <string name="settings_skills_load_failed_title">দক্ষতা লোড করা যায়নি</string>
+    <string name="settings_skills_loading">দক্ষতা লোড হচ্ছে</string>
+    <string name="settings_skills_on">চালু</string>
+    <string name="settings_skills_gone">এই দক্ষতাটি আর নেই</string>
+    <string name="settings_skills_turn_failed_on">%1$s চালু করা যায়নি</string>
+    <string name="settings_skills_turn_failed_off">%1$s বন্ধ করা যায়নি</string>
+    <string name="settings_connectors_title">কানেক্টর</string>
+    <string name="settings_connectors_empty">%1$s-এ এখনো কোনো কানেক্টর নেই। সেখানে OpenRho-তে যোগ করুন।</string>
+    <string name="settings_connectors_load_failed_title">কানেক্টর লোড করা যায়নি</string>
+    <string name="settings_connectors_loading">কানেক্টর লোড হচ্ছে</string>
+    <string name="settings_connectors_state_ready">প্রস্তুত</string>
+    <string name="settings_connectors_state_connecting">সংযোগ করা হচ্ছে</string>
+    <string name="settings_connectors_state_needs_sign_in">সাইন-ইন দরকার</string>
+    <string name="settings_connectors_state_off">বন্ধ</string>
+    <string name="settings_connectors_state_failed">সংযোগ করা যায়নি</string>
+    <string name="settings_connectors_sign_in">সাইন-ইন করুন</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s-এ সাইন-ইন করুন</string>
+    <string name="settings_connectors_change_at_computer">এটি %1$s-এ পরিবর্তন করুন</string>
+    <string name="settings_connectors_try_again">আবার চেষ্টা করুন</string>
+    <string name="settings_connectors_sign_in_failed">%1$s-এ সাইন-ইন করা যায়নি</string>
+    <string name="settings_connectors_may">এজেন্ট %1$s দিয়ে কী করতে পারে</string>
+    <string name="settings_connectors_may_allow">অনুমতি</string>
+    <string name="settings_connectors_may_ask">জিজ্ঞেস</string>
+    <string name="settings_connectors_may_never">কখনো নয়</string>
+    <string name="settings_connectors_may_reads">শুধু পড়বে</string>
+    <string name="settings_connectors_allow_title">%1$s-এর অনুমতি দেবেন?</string>
+    <string name="settings_connectors_allow_away">এটি আপনার সার্ভারেও আপনাকে জিজ্ঞেস না করেই %1$s ব্যবহার করবে।</string>
+    <string name="settings_connectors_no_lock">এই ফোনে কোনো স্ক্রিন লক নেই। Android-এর সেটিংসে একটি সেট করুন, তারপর আবার অনুমতি বেছে নিন।</string>
+    <string name="settings_connectors_may_note">জিজ্ঞেস: এজেন্ট ব্যবহার করার আগে বারবার জিজ্ঞেস করবে। অনুমতি: পাঠানোর বা মুছে ফেলার আগেই জিজ্ঞেস করবে। কখনো নয়: কোনো এজেন্ট এটি ব্যবহার করবে না। শুধু পড়বে, যতক্ষণ আপনি না বেছে নিন: এজেন্ট দিয়ে পড়বে, কিছু বদলানোর আগে জিজ্ঞেস করবে।</string>
+    <string name="settings_connectors_change_failed">%1$s পরিবর্তন করা যায়নি</string>
+    <string name="settings_connectors_unknown_reason">সার্ভার জানায়নি যে এই কানেক্টরটি কী।</string>
+    <string name="settings_connectors_reason_title">%1$s সংযোগ করা যায়নি</string>
+    <string name="settings_capabilities_unreachable_title">%1$s-এ পৌঁছানো যায়নি</string>
+    <string name="settings_capabilities_unreachable_description">দেখুন এটি চালু আছে এবং OpenRho খোলা আছে।</string>
+    <string name="settings_capabilities_unreachable">%1$s-এ পৌঁছানো যায়নি। দেখুন এটি চালু আছে এবং OpenRho খোলা আছে।</string>
+    <string name="settings_capabilities_update_title">%1$s-এ OpenRho আপডেট করুন</string>
+    <string name="settings_capabilities_update_description">এর সংস্করণে এখনো এই তালিকা নেই।</string>
+    <string name="settings_capabilities_too_old">সেখানকার OpenRho এর জন্য অনেক পুরনো। এটি আপডেট করুন, তারপর আবার চেষ্টা করুন।</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">চালু</string>
     <string name="settings_value_off">বন্ধ</string>
@@ -233,8 +316,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">আপনার ভাষার জন্য Android যে কণ্ঠ ব্যবহার করে</string>
     <string name="settings_voice_read_aloud_numbered">কণ্ঠ %1$d</string>
     <string name="settings_voice_read_aloud_footer">Android-এর টেক্সট-টু-স্পিচ সেটিংসে আরও কণ্ঠ ডাউনলোড করুন।</string>
+    <string name="settings_voice_read_aloud_footer_phone">সেটিংসে, এই %1$s-এর মডেলে আরও একটি আছে: %2$s, ইংরেজির জন্য।</string>
+    <string name="settings_voice_read_aloud_downloaded">ডাউনলোড হয়েছে · ইংরেজি পড়তে পারে</string>
     <string name="settings_voice_read_aloud_sample">হাই, আমি Rho। আমি এভাবেই আপনার উত্তর পড়ি।</string>
     <string name="settings_voice_read_aloud_failed">এই কণ্ঠ চালানো যায়নি।</string>
+    <string name="settings_voice_key_signed_in">সাইন-ইন করা হয়েছে</string>
     <string name="settings_voice_calls_header">কল</string>
     <string name="settings_voice_raise_to_talk_hint">সেশনে থাকাকালীন ফোন কানে তুললে ইয়ারপিসে কল শুরু করা চালু বা বন্ধ করুন</string>
     <string name="settings_voice_enable">ভয়েস সক্রিয় করুন</string>
@@ -297,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d মিলিসেকেন্ড</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">কোন ফোনগুলো একটি সার্ভারে পৌঁছাতে পারে তা দেখতে বা সরাতে, সেখানকার OpenRho-তে Machines খুলুন।</string>
     <string name="settings_servers_header">সার্ভার</string>
     <string name="settings_servers_edit_server">%1$s সম্পাদনা করুন…</string>
     <string name="settings_servers_rename_message">এই নামটি শুধু এই %1$s-এ ব্যবহার করা হয়। সার্ভারের নিজের নাম ব্যবহার করতে এটি খালি রাখুন।</string>
@@ -324,4 +411,40 @@
     <string name="settings_pairing_point_camera">ক্যামেরা QR কোডের দিকে ধরুন</string>
     <string name="settings_pairing_paste_link">পেয়ারিং লিঙ্ক পেস্ট করুন</string>
     <string name="settings_pairing_computer_hint">আপনার সার্ভারে OpenRho ডেস্কটপে সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে rho pair চালান।</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">এখন কাজ করছে</string>
+    <string name="settings_at_work_now_checking">পরীক্ষা করা হচ্ছে…</string>
+    <string name="settings_at_work_now_at_work">কাজ করছে</string>
+    <string name="settings_at_work_now_quiet">শান্ত</string>
+    <string name="settings_at_work_now_off">বন্ধ বা পৌঁছানো যাচ্ছে না</string>
+    <string name="settings_at_work_now_sign_in_failed">সাইন-ইন ব্যর্থ হয়েছে</string>
+    <string name="settings_at_work_now_processor">প্রসেসর</string>
+    <string name="settings_at_work_now_memory">মেমরি</string>
+    <string name="settings_at_work_now_disk">ডিস্ক</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% ব্যস্ত</string>
+    <string name="settings_at_work_now_free">%1$s খালি</string>
+    <string name="settings_at_work_now_free_of">%2$s-এর %1$s খালি</string>
+    <string name="settings_at_work_now_not_known">অজানা</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">কম</string>
+    <string name="settings_at_work_now_update">এটি দেখতে এই সার্ভারে OpenRho আপডেট করুন</string>
+    <string name="settings_at_work_now_add_computer">এর এজেন্ট দেখতে একটি সার্ভার যোগ করুন।</string>
+    <string name="settings_at_work_now_last_seen">সর্বশেষ দেখা %1$s</string>
+    <string name="settings_at_work_now_just_now">এইমাত্র</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d মিনিট আগে</string>
+    <string name="settings_at_work_now_hours_ago">%1$d ঘণ্টা আগে</string>
+    <string name="settings_at_work_now_days_ago">%1$d দিন আগে</string>
+    <string name="settings_at_work_now_helper_one">এবং 1 জন সহকারী</string>
+    <string name="settings_at_work_now_helpers_many">এবং %1$d জন সহকারী</string>
+    <string name="settings_at_work_now_untitled">নামহীন সেশন</string>
+    <string name="settings_at_work_now_opens">এই সেশনটি খুলবে</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, কম</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, এবং 1 জন সহকারী</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, এবং %3$d জন সহকারী</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, এবং 1 জন সহকারী</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, এবং %2$d জন সহকারী</string>
 </resources>

@@ -29,6 +29,10 @@
     <string name="drawer_delete_session_title">Izbrisati „%1$s“?</string>
     <string name="drawer_delete_session_message">Ovim se sesija uklanja sa servera za sve klijente.</string>
     <string name="drawer_new_session">Nova sesija</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sesija</string>
+    <string name="drawer_side_code">Kod</string>
+    <string name="drawer_side_label">Sesija ili kod</string>
     <string name="drawer_start_voice_call_description">Pokreni glasovni poziv</string>
 
     <!-- Archived page -->

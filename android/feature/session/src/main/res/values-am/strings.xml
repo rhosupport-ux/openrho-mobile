@@ -380,6 +380,20 @@
     <string name="session_move_failed_reason">ክፍለ ጊዜውን ማንቀሳቀስ አልተቻለም</string>
     <string name="session_delivery_waiting_to_send">ለመላክ በመጠባበቅ ላይ</string>
     <string name="session_create_failed">ክፍለ ጊዜውን መፍጠር አልተቻለም።</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">የሆነ ነገር እዚህ ለመጀመር በዚህ አገልጋይ ላይ OpenRhoን አዘምን።</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$sን ማንቃት አልተቻለም። መልእክቱ ይጠብቃል።</string>
+    <string name="session_chat_connectors_title">አገናኞች</string>
+    <string name="session_chat_connectors_loading">በመጫን ላይ…</string>
+    <string name="session_chat_connectors_empty">ይህ አገልጋይ ምንም አገናኝ አያቀርብም።</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">ትንሽ ተጨማሪ ይጠቀማል፦ %1$s</string>
+    <string name="session_chat_connectors_not_ready">አልተገናኘም</string>
+    <string name="session_chat_connectors_connect_hint">በእርስዎ አገልጋይ ላይ ያገናኙት።</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">በአጠቃላይ ትንሽ ተጨማሪ ይጠቀማል፦ %1$s</string>
+    <string name="session_chat_connectors_free">ለመልስ ምንም አይጨምርም።</string>
     <string name="session_switch_agent_failed">ወኪሉን መቀየር አልተቻለም፦ %1$s</string>
     <string name="session_switch_model_failed">ሞዴሉን መቀየር አልተቻለም፦ %1$s</string>
     <string name="session_pending_send_now_failed_details">በመጠባበቅ ላይ ያለውን መልእክት አሁን መላክ አልተቻለም፦ %1$s</string>

@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho সার্ভারে সংযোগ করা যায়নি</string>
     <string name="server_error_folder_gone">ফোল্ডারটি আর নেই</string>
     <string name="server_error_uploads_unsupported">এই সার্ভারে ফাইল সংযুক্ত করার সুবিধা নেই। আপনার সার্ভারে OpenRho আপডেট করুন।</string>
+    <string name="server_error_chat_connectors_unsupported">এই সার্ভারে সেশন কানেক্টর নেই। এতে OpenRho আপডেট করুন।</string>
     <string name="server_error_archiving_unsupported">এই সার্ভারে আর্কাইভ করার সুবিধা নেই। আপনার সার্ভারে OpenRho আপডেট করুন।</string>
 
     <!-- LocalNetworkPermission.kt -->

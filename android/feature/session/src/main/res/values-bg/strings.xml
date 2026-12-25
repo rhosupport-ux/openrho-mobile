@@ -380,6 +380,20 @@
     <string name="session_move_failed_reason">Неуспешно преместване на сесията</string>
     <string name="session_delivery_waiting_to_send">Изчаква изпращане</string>
     <string name="session_create_failed">Неуспешно създаване на сесията.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Актуализирайте OpenRho на този компютър, за да започнете нещо тук.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Неуспешно включване на %1$s. Съобщението чака.</string>
+    <string name="session_chat_connectors_title">Конектори</string>
+    <string name="session_chat_connectors_loading">Зареждане…</string>
+    <string name="session_chat_connectors_empty">Този компютър не предлага конектори.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Използва малко повече: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Не е свързан</string>
+    <string name="session_chat_connectors_connect_hint">Свържете го на вашия компютър.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Използва малко повече общо: %1$s</string>
+    <string name="session_chat_connectors_free">Нищо не добавя към отговор.</string>
     <string name="session_switch_agent_failed">Неуспешна смяна на агента: %1$s</string>
     <string name="session_switch_model_failed">Неуспешна смяна на модела: %1$s</string>
     <string name="session_pending_send_now_failed_details">Неуспешно изпращане на чакащото съобщение сега: %1$s</string>

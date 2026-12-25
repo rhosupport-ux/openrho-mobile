@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">Denne telefon</string>
     <string name="voice_provider_place_tablet">Denne tablet</string>
+    <string name="voice_provider_brand_computer_account">Din servers konto</string>
     <string name="voice_provider_brand_openai_account">Din OpenAI-konto</string>
     <string name="voice_provider_name">%1$s på %2$s</string>
     <string name="voice_provider_subtitle">På %1$s</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Tilføj din %1$s API-nøgle for at ringe fra denne %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Denne telefon kan ikke lave tale om til tekst lige nu. Prøv igen om et øjeblik.</string>
     <string name="voice_error_microphone_denied">Tillad adgang til mikrofonen i indstillingerne for at tale med din session.</string>
     <string name="voice_error_audio_format_unavailable">Lydhardwarens format understøttes ikke.</string>
     <string name="voice_error_audio_engine_rejected">Kunne ikke starte opkaldslyden. Prøv igen om lidt.</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Stemme</string>
     <string name="voice_replay_track_delegator">Delegator</string>
     <string name="voice_replay_track_tools">Værktøjer</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Tjek nøgle</string>
+    <string name="voice_maker_problem_add_key">Tilføj en nøgle på din server</string>
+    <string name="voice_maker_problem_no_credit">Kreditten er brugt op</string>
+    <string name="voice_maker_problem_busy">Optaget. Prøv igen om et øjeblik</string>
+    <string name="voice_maker_problem_too_long">For lang for den</string>
+    <string name="voice_maker_problem_unsupported">Ikke muligt med denne model</string>
+    <string name="voice_maker_problem_maker_down">Svarer ikke</string>
+    <string name="voice_maker_says_key_refused">%1$s godtog ikke nøglen på din server.</string>
+    <string name="voice_maker_says_no_key">%1$s har ingen nøgle på din server.</string>
+    <string name="voice_maker_says_no_credit">%1$s har ingen kredit tilbage.</string>
+    <string name="voice_maker_says_busy">%1$s er optaget lige nu.</string>
+    <string name="voice_maker_says_too_long">%1$s kunne ikke læse så meget tekst.</string>
+    <string name="voice_maker_says_unsupported">%1$s kan ikke læse med den stemme.</string>
+    <string name="voice_maker_says_maker_down">%1$s svarer ikke.</string>
+    <string name="voice_maker_says_no_answer">%1$s svarede ikke.</string>
+    <string name="voice_maker_needs_newer_openrho">Din server har brug for en nyere OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Din %2$s læser denne.</string>
+    <string name="voice_maker_writes_instead">%1$s Din %2$s skrev det ned.</string>
+    <string name="voice_maker_error_broken">Kunne ikke færdiggøre lyden</string>
+    <string name="voice_maker_error_needs_update">Opdatér OpenRho på din server</string>
+    <string name="voice_maker_sample_text">Hej, jeg er klar til at læse dine svar.</string>
+    <string name="voice_maker_price_see">Pris: se %1$s</string>
+    <string name="voice_maker_price_free">Gratis</string>
+    <string name="voice_maker_price_hour">pr. time</string>
+    <string name="voice_maker_price_a_unit">pr. %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ind, %2$s ud %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit pr. %2$s</item>
+        <item quantity="other">%1$s kreditter pr. %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d stemme</item>
+        <item quantity="other">%1$d stemmer</item>
+    </plurals>
 </resources>

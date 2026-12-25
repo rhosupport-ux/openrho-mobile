@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Međuspremnik je prazan</string>
     <string name="settings_resonance_link_problem">Unesi cijeli link za uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktopu.</string>
     <string name="settings_resonance_scan_code">Skeniraj kod</string>
+    <string name="settings_resonance_scan_hint">Usmjeri ka kodu</string>
     <string name="settings_resonance_paste_link">Zalijepi link</string>
     <string name="settings_resonance_no_camera_title">Kamera nije dostupna</string>
     <string name="settings_resonance_camera_off_title">Pristup kameri je isključen</string>
     <string name="settings_resonance_camera_off_message">Dozvoli pristup kameri u Postavkama da skeniraš kod za uparivanje ili umjesto toga zalijepi link.</string>
     <string name="settings_resonance_no_camera_message">Kopiraj link za uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktopu na svom serveru, a zatim ga zalijepi ovdje.</string>
+    <string name="settings_resonance_pairing">Povezivanje…</string>
+    <string name="settings_resonance_connected">Tvoj server je povezan.</string>
     <string name="settings_resonance_failure_title">Nije moguće uparivanje</string>
     <string name="settings_resonance_copy_error_report">Kopiraj izvještaj o grešci</string>
     <string name="settings_resonance_add_server">Dodaj server</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Dodaj zaglavlje</string>
     <string name="settings_resonance_headers_detail">Šalju se uz svaki zahtjev, za posrednički server kao što je Cloudflare Access.</string>
     <string name="settings_resonance_pair">Upari</string>
+    <string name="settings_resonance_scan_where">U OpenRho na tvom serveru: Machines, pa Upari telefon.</string>
+    <string name="settings_resonance_scan_older">Stariji OpenRho: Postavke, pa Uparivanje.</string>
+    <string name="settings_resonance_pairing_note">Tvoj telefon i tvoj server\nse međusobno pronalaze.</string>
+    <string name="settings_resonance_connected_picked">Odabran je: %1$s.</string>
 </resources>

@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">Datoteke</string>
     <string name="composer_attachment_menu_location">Lokacija</string>
     <string name="composer_attachment_menu_paste">Zalijepi</string>
+    <string name="composer_attachment_menu_connectors">Konektori</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nova sesija</string>
     <string name="composer_autocomplete_skill">Vještina</string>

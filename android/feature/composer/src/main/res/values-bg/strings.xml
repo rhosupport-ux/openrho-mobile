@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Файлове</string>
     <string name="composer_attachment_menu_location">Местоположение</string>
     <string name="composer_attachment_menu_paste">Поставяне</string>
+    <string name="composer_attachment_menu_connectors">Конектори</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Нова сесия</string>
     <string name="composer_autocomplete_skill">Умение</string>

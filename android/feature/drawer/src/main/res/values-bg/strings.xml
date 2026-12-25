@@ -28,6 +28,10 @@
     <string name="drawer_delete_session_title">Изтриване на „%1$s“?</string>
     <string name="drawer_delete_session_message">Сесията ще бъде премахната от сървъра за всички клиенти.</string>
     <string name="drawer_new_session">Нова сесия</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Сесия</string>
+    <string name="drawer_side_code">Код</string>
+    <string name="drawer_side_label">Сесия или код</string>
     <string name="drawer_start_voice_call_description">Започване на гласово обаждане</string>
 
     <!-- Archived page -->

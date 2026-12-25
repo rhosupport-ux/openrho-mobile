@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">El plan de esta cuenta de Google pertenece a otra cuenta de RHOBEAR. Inicia sesión con ella para usarlo.</string>
     <string name="app_plans_paid_not_open">Has pagado, pero aún no hemos podido abrir tu plan. No pagarás dos veces.</string>
     <string name="app_plans_failed">No se ha podido obtener el plan. Inténtalo de nuevo.</string>
+    <string name="app_plans_you_renews">Se renueva el %1$s</string>
+    <string name="app_plans_you_ends">Termina el %1$s</string>
+    <string name="app_plans_you_google">Google gestiona este plan, así que lo cancelas en su propia página.</string>
+    <string name="app_plans_you_ended">Tu plan termina el %1$s. Conservas todo hasta entonces.</string>
+    <string name="app_plans_cancel_title">¿Cancelar %1$s?</string>
+    <string name="app_plans_cancel_did_since">Lo que hiciste con él desde el %1$s</string>
+    <string name="app_plans_cancel_did">Lo que hiciste con él</string>
+    <string name="app_plans_cancel_until">Tu plan se mantiene hasta el %1$s. Conservas todo hasta entonces. Después se acaban los créditos de este plan.</string>
+    <string name="app_plans_cancel_credit">Los créditos que compraste tú siguen siendo tuyos.</string>
+    <string name="app_plans_cancel_why">¿Por qué? Solo si quieres contararlo.</string>
+    <string name="app_plans_cancel_why_costs">Cuesta demasiado</string>
+    <string name="app_plans_cancel_why_unused">No lo uso suficiente</string>
+    <string name="app_plans_cancel_why_missing">Falta algo</string>
+    <string name="app_plans_cancel_why_broken">Algo no funcionó</string>
+    <string name="app_plans_cancel_why_once">Solo lo necesité una vez</string>
+    <string name="app_plans_cancel_keep">Conservar mi plan</string>
+    <string name="app_plans_cancel_at_google">Cancelar en Google</string>
     <string name="app_plans_delete_first">Google Play aún renueva tu plan. Cancélalo primero allí y luego elimina tu cuenta.</string>
     <string name="app_pairing_invalid_code">Ese no es un código de emparejamiento de OpenRho. En OpenRho para escritorio de tu servidor, abre Ajustes → Emparejamiento y escanea su código QR o copia su enlace.</string>
     <string name="app_pairing_unusable_address">No se pudo usar «%1$s» de este código de emparejamiento: %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Pega el enlace de emparejamiento desde Ajustes → Emparejando en OpenRho de escritorio, o usa la dirección y la contraseña con las que se ejecuta tu servidor de OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Los cambios se guardan al conectarse a este servidor. Este servidor se emparejó, así que su contraseña es un token de sesión; escanea un nuevo código de emparejamiento en vez de cambiarla.</string>
     <string name="app_server_form_hint_edit">Los cambios se guardan al conectarse a este servidor.</string>
+    <string name="app_account_unreachable">El inicio de sesión no está disponible ahora mismo. Revisa tu internet, o conecta tu servidor.</string>
 </resources>

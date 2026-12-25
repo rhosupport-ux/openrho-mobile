@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Το πρόγραμμα σε αυτόν τον Λογαριασμό Google ανήκει σε άλλον λογαριασμό RHOBEAR. Συνδεθείτε με εκείνον για να το χρησιμοποιήσετε.</string>
     <string name="app_plans_paid_not_open">Πληρώσατε, αλλά δεν μπορέσαμε ακόμη να ανοίξουμε το πρόγραμμά σας. Δεν θα πληρώσετε δύο φορές.</string>
     <string name="app_plans_failed">Δεν ήταν δυνατή η λήψη του προγράμματος. Δοκιμάστε ξανά.</string>
+    <string name="app_plans_you_renews">Ανανεώνεται %1$s</string>
+    <string name="app_plans_you_ends">Λήγει %1$s</string>
+    <string name="app_plans_you_google">Η Google διαχειρίζεται αυτό το πακέτο, γι\' αυτό η ακύρωση γίνεται στη δική της σελίδα.</string>
+    <string name="app_plans_you_ended">Το πακέτο σας λήγει στις %1$s. Έχετε τα πάντα μέχρι τότε.</string>
+    <string name="app_plans_cancel_title">Ακύρωση του %1$s;</string>
+    <string name="app_plans_cancel_did_since">Τι κάνετε με αυτό από %1$s</string>
+    <string name="app_plans_cancel_did">Τι κάνετε με αυτό</string>
+    <string name="app_plans_cancel_until">Το πακέτο σας ισχύει μέχρι %1$s. Έχετε τα πάντα μέχρι τότε. Μετά τελειώνουν οι πιστώσεις από αυτό το πακέτο.</string>
+    <string name="app_plans_cancel_credit">Οι πιστώσεις που αγοράσατε μόνοι σας μένουν δικές σας.</string>
+    <string name="app_plans_cancel_why">Γιατί; Μόνο αν θέλετε να το πείτε.</string>
+    <string name="app_plans_cancel_why_costs">Είναι πολύ ακριβό</string>
+    <string name="app_plans_cancel_why_unused">Δεν το χρησιμοποιώ αρκετά</string>
+    <string name="app_plans_cancel_why_missing">Λείπει κάτι</string>
+    <string name="app_plans_cancel_why_broken">Κάτι δεν δούλεψε</string>
+    <string name="app_plans_cancel_why_once">Το χρειάστηκα μόνο μία φορά</string>
+    <string name="app_plans_cancel_keep">Κρατήστε το πακέτο μου</string>
+    <string name="app_plans_cancel_at_google">Ακύρωση στη Google</string>
     <string name="app_plans_delete_first">Το Google Play ανανεώνει ακόμη το πρόγραμμά σας. Ακυρώστε το πρώτα εκεί και μετά διαγράψτε τον λογαριασμό σας.</string>
     <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης OpenRho. Στον διακομιστή σας, ανοίξτε Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές και μετά σαρώστε τον κωδικό QR ή αντιγράψτε τον σύνδεσμο ζευγοποίησης.</string>
     <string name="app_pairing_unusable_address">Αδυναμία χρήσης του «%1$s» από αυτόν τον κωδικό ζευγοποίησης: %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Επικολλήστε τον σύνδεσμο ζευγοποίησης από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστή, ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης με τους οποίους εκτελείται ο διακομιστής OpenRho σας.</string>
     <string name="app_server_form_hint_edit_paired">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής. Έχει γίνει ζευγοποίηση, οπότε ο κωδικός πρόσβασής του είναι διακριτικό συνεδρίας. Σαρώστε νέο κωδικό ζευγοποίησης αντί να τον αλλάξετε.</string>
     <string name="app_server_form_hint_edit">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής.</string>
+    <string name="app_account_unreachable">Δεν είναι δυνατή η σύνδεση αυτή τη στιγμή. Ελέγξτε το ίντερνετ ή συνδέστε τον διακομιστή σας αντί γι\' αυτό.</string>
 </resources>

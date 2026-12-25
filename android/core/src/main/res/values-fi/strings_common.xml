@@ -16,6 +16,7 @@
     <string name="common_open_settings">Avaa asetukset</string>
     <string name="common_remove">Poista</string>
     <string name="common_rename">Nimeä uudelleen</string>
+    <string name="common_loading">Ladataan</string>
     <string name="common_retry">Yritä uudelleen</string>
     <string name="common_save">Tallenna</string>
     <string name="common_search">Etsi</string>

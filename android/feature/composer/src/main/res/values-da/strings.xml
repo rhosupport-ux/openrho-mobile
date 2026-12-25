@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Filer</string>
     <string name="composer_attachment_menu_location">Beliggenhed</string>
     <string name="composer_attachment_menu_paste">Indsæt</string>
+    <string name="composer_attachment_menu_connectors">Connectors</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Ny session</string>
     <string name="composer_autocomplete_skill">Færdighed</string>

@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Няма връзка със сървъра на OpenRho</string>
     <string name="server_error_folder_gone">Папката вече не съществува</string>
     <string name="server_error_uploads_unsupported">Този сървър не поддържа прикачени файлове. Актуализирайте OpenRho на вашия сървър.</string>
+    <string name="server_error_chat_connectors_unsupported">Този компютър няма конектори за сесии. Актуализирайте OpenRho на него.</string>
     <string name="server_error_archiving_unsupported">Този сървър не поддържа архивиране. Актуализирайте OpenRho на вашия сървър.</string>
 
     <!-- LocalNetworkPermission.kt -->

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">መልክ</string>
     <string name="settings_appearance_mode_header">ሁነታ</string>
+    <string name="settings_appearance_mode_menu">ብርሃን ወይም ጨለማ</string>
     <string name="settings_appearance_theme">ገጽታ</string>
 
     <!-- Appearance › Themes -->
@@ -53,6 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">ማሳወቂያዎች</string>
     <string name="settings_email_support">ለድጋፍ ኢሜይል ይላኩ</string>
+    <string name="settings_privacy_policy">የግላዊነት ፖሊሲ</string>
+    <string name="settings_licenses_title">የክፍት ምንጭ ፈቃዶች</string>
+    <string name="settings_notifications_kind_needs_you">እርስዎን ይፈልጋል</string>
+    <string name="settings_notifications_kind_finished">ተጠናቋል</string>
+    <string name="settings_notifications_kind_failed">የሆነ ችግር ተፈጥሯል</string>
+    <string name="settings_notifications_kind_other_agents">የእርስዎው Claude ወይም Codex ይጠይቃል</string>
+    <string name="settings_notifications_hide_words">በመቆለፊያ ስክሪን ላይ ቃላትን ደብቅ</string>
+    <string name="settings_notifications_hide_words_summary">ቃላቱ ሲደብቁ ማሳወቂያው ወኪልዎ ጨርሷል ወይም እርስዎን ይፈልጋል ብቻ ይላል።</string>
     <string name="settings_notifications_off_footer">ክፍለ ጊዜ ሲጠናቀቅ፣ ጥያቄ ሲጠይቅ ወይም ፈቃድ ሲፈልግ ማሳወቂያ ያግኙ።</string>
     <string name="settings_notifications_blocked_footer">በAndroid ቅንብሮች ውስጥ ለOpenRho ማሳወቂያዎች ጠፍተዋል።</string>
     <string name="settings_notifications_unsupported_footer">ይህ አገልጋይ ማሳወቂያዎችን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ።</string>
@@ -92,6 +101,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">ይህ ስልክ ቁልፍ ያክል</string>
+    <string name="settings_keydoor_let_in">ይህን ስልክ ያስገቡ</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ይህን ስልክ አሁን አያውቅም። አንድ ጊዜ ያስገቡት፣ ከዚያ አቅራቢዎቹን እዚህ ያዩታል እና ከየትም ቦታ ቁልፍ መጨመር ይችላሉ።</string>
+    <string name="settings_keydoor_start">ኮድ ቃኝ</string>
+    <string name="settings_keydoor_hint">በእርስዎ ኮምፒውተር ላይ OpenRho ውስጥ ማሽኖችን ክፈት እና “ስልክ ቁልፍ ያክል” የሚለውን ይምረጡ።</string>
+    <string name="settings_keydoor_no_camera">ካሜራ የለም?</string>
+    <string name="settings_keydoor_use_digits">በምትኩ ቁጥር ተጠቀም</string>
+    <string name="settings_keydoor_without_camera">በእርስዎ ኮምፒውተር ላይ OpenRho ውስጥ ማሽኖችን ክፈት እና “ስልክ ቁልፍ ያክል” የሚለውን ይምረጡ። በቁጥርም ይሰራል።</string>
+    <string name="settings_keydoor_camera_off">የኮምፒውተርዎን ኮድ ለመቃኝ በቅንብሮች ውስጥ የካሜራ መዳረሻ ይፍቀዱ፣ ወይም በምትኩ ቁጥር ይጠቀሙ።</string>
+    <string name="settings_keydoor_digits">በእርስዎ ኮምፒውተር ላይ ከኮዱ በታች “ካሜራ የለም?” የሚለውን ይምረጡና ይህን ቁጥር ይተይቡ፦</string>
+    <string name="settings_keydoor_answer">ከዚያ ኮምፒውተርዎ የሚያሳየውን አራት አሃዞች ይተይቡ፦</string>
+    <string name="settings_keydoor_answer_label">አራት አሃዞች</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">ትክክለኛ አሃዞች አይደሉም። %1$d ሙከራ ቀርቷል።</item>
+        <item quantity="other">ትክክለኛ አሃዞች አይደሉም። %1$d ሙከራዎች ቀርተዋል።</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">በምትኩ ኮድ ቃኝ</string>
+    <string name="settings_keydoor_connecting">ከ%1$s ጋር በመገናኘት ላይ…</string>
+    <string name="settings_keydoor_connected">ከ%1$s ጋር ተገናኝቷል</string>
+    <string name="settings_keydoor_other_code">የተለየ ኮድ ነው። በእርስዎ ኮምፒውተር ላይ ከ“ስልክ ቁልፍ ያክል” በታች ያለውን ኮድ ቃኝ።</string>
+    <string name="settings_keydoor_unsupported">በ%1$s ላይ ያለው OpenRho ለዚህ በጣም የተድሶ ነው። እዚያ ያዘምኑት፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="settings_keydoor_closed">ያ ኮድ ጊዜው አልፏል። በእርስዎ ኮምፒውተር ላይ “ስልክ ቁልፍ ያክል” የሚለውን እንደገና ይምረጡ።</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ኮዱን የሚያሳየው ኮምፒውተር አይደለም፤ ስለዚህ ምንም አልተገናኘም። መጀመሪያ ወደ ያ ኮምፒውተር ይቀይሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="settings_keydoor_wrong_digits">ሦስት ጊዜ አሳስተዋል። በአዲስ አሃዞች እንደገና ይጀምሩ።</string>
+    <string name="settings_keydoor_unreachable">%1$sን ማግኘት አልተቻለም። በርቶ መሆኑንና OpenRho ክፍት መሆኑን ያረጋግጡ።</string>
+    <string name="settings_keydoor_other">አልሰራም። እንደገና ይሞክሩ።</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ይህን ስልክ አሁን አያውቅም። መጀመሪያ ቁልፍ እንዲያክል ይፍቀዱት።</string>
+    <string name="settings_keydoor_key_gone">ያ ቁልፍ በ%1$s ላይ አሁን የለም።</string>
+    <string name="settings_keydoor_key_format">እንደ API ቁልፍ አይመስልም።</string>
+    <string name="settings_keydoor_key_refused">%1$s ያ ቁልፍ ማስቀመጥ አልቻለም።</string>
+    <string name="settings_keydoor_key_footer">%1$s ብቻ ነው ቁልፉን መክፈት የሚችለው። እዚያ ተቀምጧል፤ ምንም ስልክ ደግሞ ማንበብ አይችልም።</string>
+    <string name="settings_keydoor_away_footer">ቁልፎች በ%1$s ላይ ተቀምጠዋል። ከእዚህ OpenAI እና Google ቁልፎችን መጨመር ይችላሉ። ሌላው ሁሉ በእርስዎ ኮምፒውተር ላይ ይፈጸማል።</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">ግንኙነቶች</string>
@@ -169,6 +210,48 @@
     <string name="settings_connections_sign_out_title">በሁሉም ቦታ ከ%1$s ይውጡ?</string>
     <string name="settings_connections_remove_description">%1$s በ%2$s ላይ ይህን መለያ መጠቀም ያቆማል።</string>
     <string name="settings_connections_needs_sign_in">መግባት ያስፈልገዋል</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">ክህሎቶች</string>
+    <string name="settings_skills_empty">በ%1$s ላይ እስካሁን ክህሎቶች የሉም። በOpenRho ውስጥ እዚያ ያክሏቸው።</string>
+    <string name="settings_skills_load_failed_title">ክህሎቶችን መጫን አልተቻለም</string>
+    <string name="settings_skills_loading">ክህሎቶችን በመጫን ላይ</string>
+    <string name="settings_skills_on">በርቷል</string>
+    <string name="settings_skills_gone">ይህ ክህሎት አጥፏል</string>
+    <string name="settings_skills_turn_failed_on">%1$sን ማብራት አልተቻለም</string>
+    <string name="settings_skills_turn_failed_off">%1$sን ማጥፋት አልተቻለም</string>
+    <string name="settings_connectors_title">አገናኞች</string>
+    <string name="settings_connectors_empty">በ%1$s ላይ እስካሁን አገናኞች የሉም። በOpenRho ውስጥ እዚያ ያክሏቸው።</string>
+    <string name="settings_connectors_load_failed_title">አገናኞችን መጫን አልተቻለም</string>
+    <string name="settings_connectors_loading">አገናኞችን በመጫን ላይ</string>
+    <string name="settings_connectors_state_ready">ዝግጁ</string>
+    <string name="settings_connectors_state_connecting">በመገናኘት ላይ</string>
+    <string name="settings_connectors_state_needs_sign_in">መግባት ያስፈልገዋል</string>
+    <string name="settings_connectors_state_off">ጠፍቷል</string>
+    <string name="settings_connectors_state_failed">መገናኘት አልተቻለም</string>
+    <string name="settings_connectors_sign_in">ግባ</string>
+    <string name="settings_connectors_sign_in_on_computer">በ%1$s ይግቡ</string>
+    <string name="settings_connectors_change_at_computer">ይህን በ%1$s ይቀይሩ</string>
+    <string name="settings_connectors_try_again">እንደገና ሞክር</string>
+    <string name="settings_connectors_sign_in_failed">ወደ %1$s መግባት አልተቻለም</string>
+    <string name="settings_connectors_may">ወኪሎች በ%1$s ምን ማድረግ ይችላሉ</string>
+    <string name="settings_connectors_may_allow">ተፍቅዷል</string>
+    <string name="settings_connectors_may_ask">ይጠይቃል</string>
+    <string name="settings_connectors_may_never">አይፈቀድም</string>
+    <string name="settings_connectors_may_reads">ያነባል</string>
+    <string name="settings_connectors_allow_title">%1$s ይፈቀድ?</string>
+    <string name="settings_connectors_allow_away">በእርስዎ አገልጋይ ላይም ሆኖ %1$sን ያለእርስዎ ፍቃድ ይጠቀማል።</string>
+    <string name="settings_connectors_no_lock">ይህ ስልክ የስክሪን መቆለፊያ የለውም። በAndroid ቅንብሮች አንድ ያዋቅሩ፣ ከዚያ «ተፍቅዷል» የሚለውን እንደገና ይምረጡ።</string>
+    <string name="settings_connectors_may_note">ይጠይቃል፦ ወኪሎች ከመጠቀም በፊት በየጊዜው ይጠይቃሉ። ተፍቅዷል፦ ከመላክ ወይም ከመሰረዝ በፊት ብቻ ይጠይቃሉ። አይፈቀድም፦ ምንም ወኪል አይጠቀምበትም። ያነባል፣ እርስዎ እስኪምረጡ ድረስ፦ ወኪሎች በእርሱ ያነባሉ እና ማንኛውንም ነገር ከመቀየራቸው በፊት ይጠይቃሉ።</string>
+    <string name="settings_connectors_change_failed">%1$sን መለወጥ አልተሳካም</string>
+    <string name="settings_connectors_unknown_reason">ይህ አገናኝ ምን እንደሆነ አገልጋዩ አላለ።</string>
+    <string name="settings_connectors_reason_title">%1$sን ማገናኘት አልተሳካም</string>
+    <string name="settings_capabilities_unreachable_title">%1$sን ማግኘት አልተሳካም</string>
+    <string name="settings_capabilities_unreachable_description">አብሯል የሚለውን እና OpenRho ክፍት መሆኑን ይፈትሹ።</string>
+    <string name="settings_capabilities_unreachable">%1$sን ማግኘት አልተሳካም። አብሯል የሚለውን እና OpenRho ክፍት መሆኑን ይፈትሹ።</string>
+    <string name="settings_capabilities_update_title">OpenRhoን በ%1$s ያዘምኑ</string>
+    <string name="settings_capabilities_update_description">ስሪቱ ይህን ዝርዝር እስካሁን የለውም።</string>
+    <string name="settings_capabilities_too_old">ያጋ ላይ ያለው OpenRho ለዚህ በጣም የድሮ ነው። አድሰው፣ ከዚያ እንደገና ሞክር።</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">በርቷል</string>
     <string name="settings_value_off">ጠፍቷል</string>
@@ -233,8 +316,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">አንድሮይድ ለቋንቋዎ የሚጠቀመው ድምፅ</string>
     <string name="settings_voice_read_aloud_numbered">ድምፅ %1$d</string>
     <string name="settings_voice_read_aloud_footer">ተጨማሪ ድምፆችን በአንድሮይድ የጽሑፍ-ወደ-ንግግር ቅንብሮች ውስጥ ያውርዱ።</string>
+    <string name="settings_voice_read_aloud_footer_phone">ቅንብሮች፣ በዚህ %1$s ላይ ያሉ ሞዴሎች፣ ለእንግሊዝኛ አንድ ተጨማሪ አላቸው፦ %2$s።</string>
+    <string name="settings_voice_read_aloud_downloaded">ተጭኗል · እንግሊዝኛን ያነባል</string>
     <string name="settings_voice_read_aloud_sample">ሰላም፣ እኔ Rho ነኝ። መልሶችዎን የማነበው እንዲህ ነው።</string>
     <string name="settings_voice_read_aloud_failed">ይህን ድምፅ ማጫወት አልተቻለም።</string>
+    <string name="settings_voice_key_signed_in">ገብቷል</string>
     <string name="settings_voice_calls_header">ጥሪዎች</string>
     <string name="settings_voice_raise_to_talk_hint">በክፍለ ጊዜ ውስጥ ስልክዎን ወደ ጆሮዎ ሲያነሱ በጆሮ ማዳመጫው ጥሪ መጀመርን ያብሩ ወይም ያጥፉ</string>
     <string name="settings_voice_enable">ድምፅ አንቃ</string>
@@ -297,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">አገልጋይ መድረስ የሚችሉትን ስልኮች ለማየት ወይም ለማስወገድ፣ በያ OpenRho ውስጥ Machines ክፈቱ።</string>
     <string name="settings_servers_header">አገልጋዮች</string>
     <string name="settings_servers_edit_server">%1$s አርትዕ…</string>
     <string name="settings_servers_rename_message">ይህ %1$s ብቻ ስሙን ይጠቀማል። የአገልጋዩን ስም ለመጠቀም ባዶ ይተውት።</string>
@@ -324,4 +411,40 @@
     <string name="settings_pairing_point_camera">ካሜራዎን ወደ QR ኮዱ ያነጣጥሩ</string>
     <string name="settings_pairing_paste_link">የማጣመሪያ አገናኝ ለጥፍ</string>
     <string name="settings_pairing_computer_hint">በእርስዎ አገልጋይ ላይ፣ በOpenRho ዴስክቶፕ ውስጥ ቅንብሮች → በማጣመር ላይ ይክፈቱ፣ ወይም rho pair በተርሚናል ውስጥ ያሂዱ።</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">አሁን የሚሠሩ</string>
+    <string name="settings_at_work_now_checking">በማጣራት ላይ…</string>
+    <string name="settings_at_work_now_at_work">በሥራ ላይ</string>
+    <string name="settings_at_work_now_quiet">ጸጥ ያለ</string>
+    <string name="settings_at_work_now_off">ጠፍቷል ወይም አይገኝም</string>
+    <string name="settings_at_work_now_sign_in_failed">መግባት አልተሳካም</string>
+    <string name="settings_at_work_now_processor">ፕሮሰሰር</string>
+    <string name="settings_at_work_now_memory">ማህደረ ትውስታ</string>
+    <string name="settings_at_work_now_disk">ዲስክ</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% በሥራ ላይ</string>
+    <string name="settings_at_work_now_free">%1$s ነጻ</string>
+    <string name="settings_at_work_now_free_of">ከ%2$s ውስጥ %1$s ነጻ</string>
+    <string name="settings_at_work_now_not_known">አይታወቅም</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">ዝቅተኛ</string>
+    <string name="settings_at_work_now_update">ይህን ለማየት በዚህ አገልጋይ ላይ ያለውን OpenRho ያዘምኑ</string>
+    <string name="settings_at_work_now_add_computer">ወኪሎቹን ለማየት አገልጋይ ያክሉ።</string>
+    <string name="settings_at_work_now_last_seen">ለመጨረሻ ጊዜ የታየው %1$s</string>
+    <string name="settings_at_work_now_just_now">አሁን</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d ደቂቃ በፊት</string>
+    <string name="settings_at_work_now_hours_ago">%1$d ሰዓት በፊት</string>
+    <string name="settings_at_work_now_days_ago">%1$d ቀን በፊት</string>
+    <string name="settings_at_work_now_helper_one">እና 1 ረዳት</string>
+    <string name="settings_at_work_now_helpers_many">እና %1$d ረዳቶች</string>
+    <string name="settings_at_work_now_untitled">ርዕስ የሌለው ክፍለ ጊዜ</string>
+    <string name="settings_at_work_now_opens">ይህን ክፍለ ጊዜ ይከፍታል</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, ዝቅተኛ</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, እና 1 ረዳት</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, እና %3$d ረዳቶች</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, እና 1 ረዳት</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, እና %2$d ረዳቶች</string>
 </resources>

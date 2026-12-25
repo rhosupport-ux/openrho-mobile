@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Καμία</string>
     <string name="core_session_list_grouping_date_title">Ημερομηνία</string>
     <string name="core_session_list_grouping_project_title">Έργο</string>
+    <string name="core_session_list_grouping_server_title">Διακομιστής</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Επιλογή πράκτορα</string>
     <string name="core_experiment_auto_accept_permissions_title">Αυτόματη αποδοχή δικαιωμάτων</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Σύστημα</string>
+    <string name="core_theme_graphite_title">Γκράφιτ</string>
+    <string name="core_theme_pink_title">Ροζ</string>
+    <string name="core_theme_clear_title">Καθαρά χρώματα</string>
     <string name="core_appearance_color_scheme_system_title">Σύστημα</string>
     <string name="core_appearance_color_scheme_light_title">Φωτεινό</string>
     <string name="core_appearance_color_scheme_dark_title">Σκούρο</string>

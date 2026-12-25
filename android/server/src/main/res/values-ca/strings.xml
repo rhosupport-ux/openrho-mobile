@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">No s\'ha pogut contactar amb el servidor d\'OpenRho</string>
     <string name="server_error_folder_gone">La carpeta ja no existeix</string>
     <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza OpenRho al teu servidor.</string>
+    <string name="server_error_chat_connectors_unsupported">Aquest servidor no té connectors de sessió. Actualitza OpenRho en ell.</string>
     <string name="server_error_archiving_unsupported">Aquest servidor no admet l\'arxivament. Actualitza OpenRho al teu servidor.</string>
 
     <!-- LocalNetworkPermission.kt -->

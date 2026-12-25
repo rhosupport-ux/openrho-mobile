@@ -168,6 +168,30 @@
     <!-- A file name or a site. -->
     <string name="transcript_tools_read_one">%1$s gelesen</string>
     <string name="transcript_tools_changed_one">%1$s geändert</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">%1$d Seite gelesen</item>
+        <item quantity="other">%1$d Seiten gelesen</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">%1$d Datei gelesen</item>
+        <item quantity="other">%1$d Dateien gelesen</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">%1$d Datei geändert</item>
+        <item quantity="other">%1$d Dateien geändert</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">%1$d Befehl ausgeführt</item>
+        <item quantity="other">%1$d Befehle ausgeführt</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">%1$d Skript ausgeführt</item>
+        <item quantity="other">%1$d Skripte ausgeführt</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">%1$d Agenten gefragt</item>
+        <item quantity="other">%1$d Agenten gefragt</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Frage</string>

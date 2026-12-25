@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">El porta-retalls és buit</string>
     <string name="settings_resonance_link_problem">Introdueix l\'enllaç d\'aparellament complet que trobaràs a Configuració → Aparellament d\'OpenRho d\'escriptori.</string>
     <string name="settings_resonance_scan_code">Escaneja el codi</string>
+    <string name="settings_resonance_scan_hint">Apunta al codi</string>
     <string name="settings_resonance_paste_link">Enganxa l\'enllaç</string>
     <string name="settings_resonance_no_camera_title">Cap càmera disponible</string>
     <string name="settings_resonance_camera_off_title">L\'accés a la càmera està desactivat</string>
     <string name="settings_resonance_camera_off_message">Permet l\'accés a la càmera a Configuració per escanejar un codi d\'aparellament, o enganxa l\'enllaç.</string>
     <string name="settings_resonance_no_camera_message">Al teu servidor, copia l\'enllaç d\'aparellament de Configuració → Aparellament a OpenRho d\'escriptori i enganxa\'l aquí.</string>
+    <string name="settings_resonance_pairing">S\'està connectant…</string>
+    <string name="settings_resonance_connected">El teu servidor està connectat.</string>
     <string name="settings_resonance_failure_title">No s\'ha pogut aparellar</string>
     <string name="settings_resonance_copy_error_report">Copia l\'informe d\'error</string>
     <string name="settings_resonance_add_server">Afegeix servidor</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Afegeix una capçalera</string>
     <string name="settings_resonance_headers_detail">S\'envien amb cada sol·licitud per a un servidor intermediari com Cloudflare Access.</string>
     <string name="settings_resonance_pair">Aparella</string>
+    <string name="settings_resonance_scan_where">A l\'OpenRho del teu servidor: Màquines, i després Aparella un mòbil.</string>
+    <string name="settings_resonance_scan_older">A l\'OpenRho antic: Configuració, i després S\'està aparellant.</string>
+    <string name="settings_resonance_pairing_note">El teu mòbil i el teu servidor\ns\'estan trobant.</string>
+    <string name="settings_resonance_connected_picked">Escollit: %1$s.</string>
 </resources>

@@ -61,6 +61,7 @@
     <string name="server_error_unreachable">OpenRho སར་བར་ལུ་མཐུད་མ་ཚུགས།</string>
     <string name="server_error_folder_gone">སྣོད་འཛིན་འདི་མེདཔ་ཐལ་ནུག།</string>
     <string name="server_error_uploads_unsupported">སར་བར་འདི་གིས་ཡིག་སྣོད་མཉམ་སྦྲགས་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་སར་བར་ནང་ OpenRho དུས་མཐུན་བཟོ།</string>
+    <string name="server_error_chat_connectors_unsupported">སར་བ་འདི་ལུ་ལཱ་ཡུན་མཐུད་མི་མེད། འདི་གུ་ OpenRho དུས་མཐུན་བཟོས།</string>
     <string name="server_error_archiving_unsupported">སར་བར་འདི་གིས་གསོག་ཉར་འབད་ནི་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་སར་བར་ནང་ OpenRho དུས་མཐུན་བཟོ།</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -194,4 +195,6 @@
     <string name="server_model_variant_max">མཐོ་ཤོས།</string>
     <string name="server_delivery_steering">ཁ་ཕྱོགས་སྟོན་དོ།</string>
     <string name="server_delivery_queued">གྱལ་བསྒྲིགས།</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">ཨིན་ཊར་ནེཊ་མེད་པར་ལན་རྐྱབ་པ</string>
 </resources>

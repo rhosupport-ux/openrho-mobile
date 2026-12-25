@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Le forfait de ce compte Google appartient à un autre compte RHOBEAR. Connectez-vous avec celui-ci pour l’utiliser.</string>
     <string name="app_plans_paid_not_open">Vous avez payé, mais nous n’avons pas encore pu ouvrir votre forfait. Vous ne paierez pas deux fois.</string>
     <string name="app_plans_failed">Impossible d’obtenir le forfait. Réessayez.</string>
+    <string name="app_plans_you_renews">Renouvelé le %1$s</string>
+    <string name="app_plans_you_ends">Se termine le %1$s</string>
+    <string name="app_plans_you_google">C’est Google qui gère ce forfait, vous l’annulez donc sur sa propre page.</string>
+    <string name="app_plans_you_ended">Votre forfait se termine le %1$s. Vous conservez tout jusque-là.</string>
+    <string name="app_plans_cancel_title">Annuler %1$s ?</string>
+    <string name="app_plans_cancel_did_since">Ce que vous en avez fait depuis %1$s</string>
+    <string name="app_plans_cancel_did">Ce que vous en avez fait</string>
+    <string name="app_plans_cancel_until">Votre forfait est actif jusqu’au %1$s. Vous conservez tout jusque-là. Ensuite, les crédits de ce forfait s’arrêtent.</string>
+    <string name="app_plans_cancel_credit">Les crédits que vous avez achetés restent les vôtres.</string>
+    <string name="app_plans_cancel_why">Pourquoi ? Seulement si vous voulez.</string>
+    <string name="app_plans_cancel_why_costs">Trop cher</string>
+    <string name="app_plans_cancel_why_unused">Je ne l’utilise pas assez</string>
+    <string name="app_plans_cancel_why_missing">Il manque quelque chose</string>
+    <string name="app_plans_cancel_why_broken">Quelque chose n’a pas fonctionné</string>
+    <string name="app_plans_cancel_why_once">Je n’en avais besoin qu’une fois</string>
+    <string name="app_plans_cancel_keep">Garder mon forfait</string>
+    <string name="app_plans_cancel_at_google">Annuler chez Google</string>
     <string name="app_plans_delete_first">Google Play renouvelle encore votre forfait. Annulez-le d’abord là-bas, puis supprimez votre compte.</string>
     <string name="app_pairing_invalid_code">Ce n’est pas un code de couplage OpenRho. Dans OpenRho pour ordinateur sur votre serveur, ouvrez Paramètres → Couplage, puis scannez son code QR ou copiez son lien.</string>
     <string name="app_pairing_unusable_address">Impossible d’utiliser « %1$s » dans ce code de couplage : l’adresse %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Collez le lien d’appairage depuis Paramètres → Couplage dans OpenRho Bureau, ou utilisez l’adresse et le mot de passe de votre serveur OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Les modifications seront enregistrées une fois le serveur connecté. Ce serveur a été couplé : son mot de passe est un jeton de session. Scannez un nouveau code de couplage au lieu de le modifier.</string>
     <string name="app_server_form_hint_edit">Les modifications seront enregistrées une fois le serveur connecté.</string>
+    <string name="app_account_unreachable">Impossible de joindre la connexion pour l’instant. Vérifiez votre connexion Internet, ou connectez votre serveur à la place.</string>
 </resources>

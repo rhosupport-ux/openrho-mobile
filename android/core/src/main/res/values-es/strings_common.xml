@@ -16,6 +16,7 @@
     <string name="common_open_settings">Abrir ajustes</string>
     <string name="common_remove">Quitar</string>
     <string name="common_rename">Renombrar</string>
+    <string name="common_loading">Cargando</string>
     <string name="common_retry">Reintentar</string>
     <string name="common_save">Guardar</string>
     <string name="common_search">Buscar</string>

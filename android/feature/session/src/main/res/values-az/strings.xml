@@ -380,6 +380,20 @@
     <string name="session_move_failed_reason">Sessiyanı köçürmək mümkün olmadı</string>
     <string name="session_delivery_waiting_to_send">Göndərilmə gözlənilir</string>
     <string name="session_create_failed">Sessiya yaratmaq mümkün olmadı.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Burada bir şey başlatmaq üçün OpenRho-u bu serverdə yeniləyin.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s açmaq mümkün olmadı. Mesaj gözləyir.</string>
+    <string name="session_chat_connectors_title">Konnektorlar</string>
+    <string name="session_chat_connectors_loading">Yüklənir…</string>
+    <string name="session_chat_connectors_empty">Bu serverdə konnektor yoxdur.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Biraz çox istifadə edir: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Qoşulmayıb</string>
+    <string name="session_chat_connectors_connect_hint">Onu serverinizdə qoşun.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Cəmi biraz çox istifadə edir: %1$s</string>
+    <string name="session_chat_connectors_free">Cavaba heç nə əlavə etmir.</string>
     <string name="session_switch_agent_failed">Agenti dəyişmək mümkün olmadı: %1$s</string>
     <string name="session_switch_model_failed">Modeli dəyişmək mümkün olmadı: %1$s</string>
     <string name="session_pending_send_now_failed_details">Gözləyən mesajı indi göndərmək mümkün olmadı: %1$s</string>

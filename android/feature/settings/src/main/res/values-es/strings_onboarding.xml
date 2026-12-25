@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Tu portapapeles está vacío</string>
     <string name="settings_resonance_link_problem">Introduce el enlace de emparejamiento completo de Ajustes → Emparejamiento en OpenRho para escritorio.</string>
     <string name="settings_resonance_scan_code">Escanear código</string>
+    <string name="settings_resonance_scan_hint">Apunta al código</string>
     <string name="settings_resonance_paste_link">Pegar enlace</string>
     <string name="settings_resonance_no_camera_title">Cámara no disponible</string>
     <string name="settings_resonance_camera_off_title">Acceso a la cámara desactivado</string>
     <string name="settings_resonance_camera_off_message">Permite el acceso a la cámara en Ajustes para escanear un código de emparejamiento, o pega el enlace.</string>
     <string name="settings_resonance_no_camera_message">En tu servidor, copia el enlace de emparejamiento de Ajustes → Emparejamiento en OpenRho para escritorio y luego pégalo aquí.</string>
+    <string name="settings_resonance_pairing">Conectando…</string>
+    <string name="settings_resonance_connected">Tu servidor está conectado.</string>
     <string name="settings_resonance_failure_title">No se pudo emparejar</string>
     <string name="settings_resonance_copy_error_report">Copiar informe del error</string>
     <string name="settings_resonance_add_server">Añadir servidor</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Añadir cabecera</string>
     <string name="settings_resonance_headers_detail">Se envían con cada solicitud para acceder a través de un proxy como Cloudflare Access.</string>
     <string name="settings_resonance_pair">Emparejar</string>
+    <string name="settings_resonance_scan_where">En OpenRho en tu servidor: Máquinas, luego Emparejar un teléfono.</string>
+    <string name="settings_resonance_scan_older">OpenRho anterior: Ajustes, luego Emparejando.</string>
+    <string name="settings_resonance_pairing_note">Tu teléfono y tu servidor\nse están buscando.</string>
+    <string name="settings_resonance_connected_picked">Elegido: %1$s.</string>
 </resources>

@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Tämän Google-tilin paketti kuuluu toiselle RHOBEAR-tilille. Kirjaudu sillä sisään käyttääksesi sitä.</string>
     <string name="app_plans_paid_not_open">Olet maksanut, mutta emme voineet vielä avata pakettiasi. Et maksa kahdesti.</string>
     <string name="app_plans_failed">Pakettia ei saatu haettua. Yritä uudelleen.</string>
+    <string name="app_plans_you_renews">Uusiutuu %1$s</string>
+    <string name="app_plans_you_ends">Päättyy %1$s</string>
+    <string name="app_plans_you_google">Google hoitaa tämän tilauksen, joten peruutat sen Googlen omalla sivulla.</string>
+    <string name="app_plans_you_ended">Tilauksesi päättyy %1$s. Sinulla on kaikki käytössä siihen asti.</string>
+    <string name="app_plans_cancel_title">Perutaanko %1$s?</string>
+    <string name="app_plans_cancel_did_since">Mitä teit sillä %1$s jälkeen</string>
+    <string name="app_plans_cancel_did">Mitä teit sillä</string>
+    <string name="app_plans_cancel_until">Tilauksesi jatkuu %1$s asti. Sinulla on kaikki käytössä siihen asti. Tämän tilauksen kredittien käyttö loppuu sen jälkeen.</string>
+    <string name="app_plans_cancel_credit">Omat ostamasi kredittit jäävät sinulle.</string>
+    <string name="app_plans_cancel_why">Miksi? Vain jos haluat kertoa.</string>
+    <string name="app_plans_cancel_why_costs">Liian kallista</string>
+    <string name="app_plans_cancel_why_unused">En käytä sitä tarpeeksi</string>
+    <string name="app_plans_cancel_why_missing">Jotain puuttuu</string>
+    <string name="app_plans_cancel_why_broken">Jokin ei toiminut</string>
+    <string name="app_plans_cancel_why_once">Tarvitsin sitä vain kerran</string>
+    <string name="app_plans_cancel_keep">Säilytä tilaukseni</string>
+    <string name="app_plans_cancel_at_google">Peruuta Googlessa</string>
     <string name="app_plans_delete_first">Google Play uusii yhä pakettiasi. Peruuta se ensin siellä ja poista sitten tilisi.</string>
     <string name="app_pairing_invalid_code">Tuo ei ole OpenRho-pariliitoskoodi. Avaa palvelimellasi OpenRho-työpöytäsovelluksessa Asetukset → Laiteparin muodostus ja skannaa sen QR-koodi tai kopioi linkki.</string>
     <string name="app_pairing_unusable_address">Pariliitoskoodin osoitetta ”%1$s” ei voitu käyttää: se %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Liitä pariliitoslinkki OpenRho-työpöytäsovelluksen Asetukset → Muodostetaan laiteparia -kohdasta tai käytä osoitetta ja salasanaa, joilla OpenRho-palvelimesi toimii.</string>
     <string name="app_server_form_hint_edit_paired">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu. Palvelimeen on muodostettu laitepari, joten sen salasana on istuntotunniste. Skannaa uusi pariliitoskoodi salasanan muuttamisen sijaan.</string>
     <string name="app_server_form_hint_edit">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu.</string>
+    <string name="app_account_unreachable">Kirjautumista ei voi tavoittaa juuri nyt. Tarkista Internet-yhteytesi tai yhdistä palvelin sen sijaan.</string>
 </resources>

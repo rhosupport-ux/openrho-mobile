@@ -161,6 +161,17 @@
     <string name="session_sheet_context_tokens">%1$s tokens</string>
     <string name="session_sheet_cost">Pris</string>
     <string name="session_timers">Timere</string>
+    <string name="session_timers_every">Hver %1$s</string>
+    <string name="session_timers_next">Næste: %1$s</string>
+    <string name="session_timers_waits">Venter på %1$s</string>
+    <string name="session_timers_paused">På pause</string>
+    <string name="session_timers_last_failed">Den sidste kørsel mislykkedes</string>
+    <string name="session_timers_options">Muligheder for %1$s</string>
+    <string name="session_timers_pause">Pause</string>
+    <string name="session_timers_resume">Fortsæt</string>
+    <string name="session_timers_delete">Slet timer</string>
+    <string name="session_timers_delete_title">Slette denne timer?</string>
+    <string name="session_timers_failed">Kunne ikke ændre timern</string>
     <string name="session_sheet_media">Medier</string>
     <string name="session_sheet_media_value">Filer og links</string>
     <string name="session_delete_session">Slet session</string>
@@ -224,6 +235,7 @@
     <string name="session_menu_export_collapsed_description">Foldet sammen</string>
     <string name="session_info">Sessionsinfo</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Fortsæt på %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Kunne ikke indlæse session</string>
     <string name="session_location_share_failed_title">Kunne ikke dele beliggenhed</string>
@@ -326,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Send besked</string>
     <string name="session_stop_description">Stop</string>
+    <string name="session_talk_title">Tal med Rho</string>
+    <string name="session_talk_how">Sig, hvad du vil, og tag en pause: Rho svarer højt. Afbryd med stemmen, eller tryk på bolden, for at standse den.</string>
+    <string name="session_talk_stays_here">Gratis, ingen nøgle nødvendig. Din stemme bliver på denne enhed; kun ordene sendes til denne session.</string>
+    <string name="session_talk_leaves">Ingen nøgle nødvendig. Denne enhed kan endnu ikke selv lave tale om til tekst på dit sprog, så dens taletjeneste gør det på udbyderens servere. Ordene sendes til denne session.</string>
+    <string name="session_talk_needs_key">Den stemme, du valgte, har ingen nøgle endnu. Indtil da kan du tale gratis.</string>
+    <string name="session_talk_needs_update">Den stemme, du valgte, kræver en nyere OpenRho på din computer. Indtil da kan du tale gratis.</string>
+    <string name="session_talk_start">Start at tale</string>
     <string name="session_start_voice_call_description">Start taleopkald</string>
     <string name="session_model_level_default">Standard</string>
 
@@ -361,6 +380,20 @@
     <string name="session_move_failed_reason">Kunne ikke flytte sessionen</string>
     <string name="session_delivery_waiting_to_send">Venter på at sende</string>
     <string name="session_create_failed">Kunne ikke oprette sessionen.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Opdater OpenRho på denne computer for at starte noget her.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Kunne ikke aktivere %1$s. Beskeden venter.</string>
+    <string name="session_chat_connectors_title">Connectors</string>
+    <string name="session_chat_connectors_loading">Indlæser…</string>
+    <string name="session_chat_connectors_empty">Denne computer tilbyder ingen connectors.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Bruger lidt mere: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Ikke forbundet</string>
+    <string name="session_chat_connectors_connect_hint">Forbind den på din computer.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Bruger lidt mere i alt: %1$s</string>
+    <string name="session_chat_connectors_free">Tilføjer ingenting til et svar.</string>
     <string name="session_switch_agent_failed">Kunne ikke skifte agent: %1$s</string>
     <string name="session_switch_model_failed">Kunne ikke skifte model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kunne ikke sende den afventende besked nu: %1$s</string>
@@ -405,6 +438,11 @@
     <string name="session_context_accessibility_value">%1$d%% brugt af %2$s tokens</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Kig i mine Downloads og sig til mig, hvad der kan væk. Ændr ikke noget endnu.</string>
+    <string name="session_no_models_title">Én ting tilbage på din computer</string>
+    <string name="session_no_models_note">OpenRho der spørger, hvilket model det skal bruge. Vælg ét, så kan du tale med det herfra.</string>
+    <string name="session_no_models_done">Færdig, start</string>
+    <string name="session_starter_set_up">Hjælp mig med at sætte %1$s op i OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunne ikke opdatere output</string>

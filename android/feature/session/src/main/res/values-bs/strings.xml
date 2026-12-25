@@ -390,6 +390,20 @@
     <string name="session_move_failed_reason">Premještanje sesije nije uspjelo</string>
     <string name="session_delivery_waiting_to_send">Čekanje na slanje</string>
     <string name="session_create_failed">Kreiranje sesije nije uspjelo.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Ažuriraj OpenRho na ovom serveru da bi tu nešto pokrenuo.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s nije moguće uključiti. Poruka čeka.</string>
+    <string name="session_chat_connectors_title">Konektori</string>
+    <string name="session_chat_connectors_loading">Učitavanje…</string>
+    <string name="session_chat_connectors_empty">Ovaj server ne nudi konektore.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Koristi malo više: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Nije povezano</string>
+    <string name="session_chat_connectors_connect_hint">Poveži ga na svom serveru.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Ukupno koristi malo više: %1$s</string>
+    <string name="session_chat_connectors_free">Ništa ne dodaje odgovoru.</string>
     <string name="session_switch_agent_failed">Promjena agenta nije uspjela: %1$s</string>
     <string name="session_switch_model_failed">Promjena modela nije uspjela: %1$s</string>
     <string name="session_pending_send_now_failed_details">Slanje poruke na čekanju odmah nije uspjelo: %1$s</string>

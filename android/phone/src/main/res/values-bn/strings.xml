@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">মডেল ডাউনলোড</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%%-এ থেমে আছে</string>
+    <string name="phone_download_checking">ফাইল পরীক্ষা করা হচ্ছে…</string>
+    <string name="phone_download_ready">প্রস্তুত</string>
+    <string name="phone_download_failed">ডাউনলোড করা যায়নি</string>
+    <string name="phone_download_waiting">অপেক্ষা করছে</string>
+    <string name="phone_download_pause">বিরতি দিন</string>
+</resources>

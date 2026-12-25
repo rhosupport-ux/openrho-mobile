@@ -14,6 +14,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Marquer comme\nlue</string>
     <string name="drawer_catch_up_swipe_keep_unread">Garder\nnon lue</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Pour vous</string>
+    <string name="drawer_for_you_leave_description">Quitter « Pour vous »</string>
+    <string name="drawer_for_you_later">Plus tard</string>
+    <string name="drawer_for_you_done">Terminé</string>
+    <string name="drawer_for_you_sent">Envoyé</string>
+    <string name="drawer_for_you_open_action">Voir ce que vos agents vous montrent et vous demandent</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Fermer la liste des sessions</string>
 
@@ -21,6 +29,10 @@
     <string name="drawer_delete_session_title">Supprimer « %1$s » ?</string>
     <string name="drawer_delete_session_message">La session sera supprimée du serveur pour tous les clients.</string>
     <string name="drawer_new_session">Nouvelle session</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Session</string>
+    <string name="drawer_side_code">Code</string>
+    <string name="drawer_side_label">Session ou Code</string>
     <string name="drawer_start_voice_call_description">Démarrer un appel vocal</string>
 
     <!-- Archived page -->
@@ -132,6 +144,8 @@
     <string name="drawer_row_pinned_state">Épinglée</string>
     <string name="drawer_row_muted_state">En sourdine</string>
     <string name="drawer_row_hidden_state">Masquée</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Ouverte par %1$s</string>
     <string name="drawer_row_unread_state">Non lue</string>
     <string name="drawer_row_unsent_failed_state">Échec de l’envoi</string>
     <string name="drawer_row_unsent_sending_state">Envoi en cours</string>
@@ -186,4 +200,5 @@
     <string name="drawer_appearance_preview_change_scroll">Maintenir la position de défilement à l’arrivée du texte.</string>
     <string name="drawer_appearance_preview_change_tools">Rendre la **progression des outils** facile à parcourir.</string>
     <string name="drawer_notifications_change_error">Impossible de modifier les notifications. Réessayez.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Votre serveur a besoin d’une version plus récente d’OpenRho.</string>
 </resources>

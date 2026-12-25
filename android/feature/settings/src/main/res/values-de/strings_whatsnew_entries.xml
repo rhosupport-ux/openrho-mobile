@@ -182,4 +182,17 @@
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Füge während eines Anrufs ein Bild ins Nachrichtenfeld ein und frage danach. Es wird mit deiner nächsten Sprachnachricht mitgesendet.</string>
     <string name="settings_whatsnew_entry_timers_title">Timer in den Sitzungsdetails</string>
     <string name="settings_whatsnew_entry_timers_summary">Sieh die Timer einer Sitzung und wann der nächste fällig ist. Pausiere einen Timer oder lösche ihn.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Eine Stimme, die auf deinem Handy lebt</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Lade Alba einmal herunter, dann liest sie dir Antworten auf Englisch vor – ohne Internet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Nichts, was du hörst, verlässt dein Handy.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Wähle sie unter Einstellungen, Stimme, Spricht – neben den Stimmen von Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Öffne Einstellungen, Modelle auf diesem Handy, und lade Alba unter Stimmen herunter</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Sitzung und Code</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Die Liste hat jetzt zwei Tabs: Sitzung für Gespräche, Timer und deinen Agent – und Code zum Bauen.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Sitzung startet mit wenigen Tools. Öffne +, um einen Konnektor für eine Sitzung anzuschalten – und nur für diese.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Code funktioniert wie bisher, mit jedem Tool.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Ein Server, der den Tab Sitzung noch nicht hat, behält die Liste genau wie vorher.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Tippe über der Liste auf Sitzung, dann auf Unbenannte Sitzung</string>
 </resources>

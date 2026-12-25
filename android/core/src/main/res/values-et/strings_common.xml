@@ -16,6 +16,7 @@
     <string name="common_open_settings">Ava seaded</string>
     <string name="common_remove">Eemalda</string>
     <string name="common_rename">Nimeta ümber</string>
+    <string name="common_loading">Laadimine</string>
     <string name="common_retry">Proovi uuesti</string>
     <string name="common_save">Salvesta</string>
     <string name="common_search">Otsi</string>

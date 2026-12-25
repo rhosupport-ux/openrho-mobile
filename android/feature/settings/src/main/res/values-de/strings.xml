@@ -316,6 +316,8 @@
     <string name="settings_voice_read_aloud_automatic_detail">Die Stimme, die Android für deine Sprache nutzt</string>
     <string name="settings_voice_read_aloud_numbered">Stimme %1$d</string>
     <string name="settings_voice_read_aloud_footer">Weitere Stimmen lädst du in den Android-Einstellungen zur Sprachausgabe.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Einstellungen, Modelle auf diesem %1$s, hat noch eines mehr: %2$s, für Englisch.</string>
+    <string name="settings_voice_read_aloud_downloaded">Heruntergeladen · liest Englisch</string>
     <string name="settings_voice_read_aloud_sample">Hi, ich bin Rho. So lese ich dir Antworten vor.</string>
     <string name="settings_voice_read_aloud_failed">Diese Stimme konnte nicht abgespielt werden.</string>
     <string name="settings_voice_key_signed_in">Angemeldet</string>

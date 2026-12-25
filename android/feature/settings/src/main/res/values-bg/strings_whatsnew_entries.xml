@@ -9,4 +9,89 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Изпращайте текст, снимки и файлове или диктувайте вместо да пишете.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Споделяйте от всяко приложение директно в сесия.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Отворете списъка със сесии и продължете оттам, където сте спрели</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Вход с RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Достъпвайте сървърите от акаунта си отвсякъде, без адрес и парола.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Вход с Apple, Google, GitHub или с връзка, изпратена по имейл.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Сървърите ви се показват в списъка, щом OpenRho desktop влезе със същия акаунт.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Когато един сървър не отговаря, първият екран вече казва какво да опитате.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Настройки › Сървъри › Акаунт RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Доклад за отговор</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Кажете на RHOBEAR, когато един отговор е вреден или грешен, без да напускате приложението.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Първо виждате точно какво се изпраща: отговора и модела, който го е написал.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Работи и без акаунт.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Натиснете последния бутон под завършен отговор</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Говорете от полето за съобщения</string>
+    <string name="settings_whatsnew_entry_talk_summary">С гласов ключ празното поле за съобщение има вълна: натиснете я, за да говорите с агента на тази сесия.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Напишете нещо и тя се превръща в „Изпрати“.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Микрофонът до нея пак записва казаното ви като текст.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Настройки › Глас работи с вашия собствен OpenAI ключ, право на телефона. Google ключът отива на компютъра.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Настройки › Глас избира и гласа, който ви чете отговорите.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Слушането започва веднага, дори при дълги отговори и при тих режим на звънеца.</string>
+    <string name="settings_whatsnew_entry_talk_example">Натиснете вълната в празно поле за съобщение</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Разберете защо сте офлайн</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Телефонът ви казва кога OpenRho е затворен на компютъра ви, кога компютърът е бил последно на линия или че нямате интернет. Свързва се сам, като се завърне.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Вижте какво върши</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Докато агентът работи, последният ред в сесията казва какво се случва в момента.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Мисленето и дългите команди броят секундите си.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Казва името на файла, който чете или пише, на сайта, който отваря, и командата, която изпълнява.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Когато няма нищо за по-дълго или връзката се загуби, той го казва.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Мислене, 1 мин 12 с</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Обаждания с Google ключ</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Google ключ на компютъра ви е достатъчен, за да говорите: вълната започва обаждането сама.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Повече за всеки модел</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Списъкът с моделите показва колко четат наведнъж, око при тези, които виждат изображения, и нивото на мислене, което ще се ползва, докато не изберете свое.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Четене на отговори на глас</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Един превключвател в Настройки › Глас или в менюто на сесията, и всеки завършен отговор ви се чете.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Вижте какво мисли</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Натиснете реда, на който пише „Мислене“, и четете мислите на модела, както идват.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Когато отговори, те се сгъват в един ред, който можете да отворите отново, дори в стари сесии.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Настройки › Сесии › Мислене ги държи винаги отворени, сгънати или скрити, на всички ви устройства.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">След три минути мислене можете да кажете Отговори сега, Мисли по-малко или Продължи.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Когато производителят на модела прати само обобщение или нищо, той го казва.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Мисъл за 43 с</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Изберете си агент</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Името до модела е агентът, който отговаря. Натиснете го, за да изберете друг.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Настройки › Модели скрива моделите, които никога не ползвате.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Настройки › Сесии има меки звуци за завършен отговор или за въпрос. Те са изключени, докато не ги включите.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Пропускане и ускоряване</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Докато отговор се чете на глас, скачайте 15 секунди назад или напред и направете гласа по-бърз.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Натиснете скоростта за 1,25, 1,5 или 2 пъти по-бързо. Остава така и за следващия отговор.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Редът показва колко е прочетено.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Слушайте и натиснете 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Обратно с едно натисване</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Когато компютър от RHOBEAR акаунта ви поиска нов вход, бележката му казва „Вход“ и отваря акаунта, а не скенера за сдвояване.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Пита преди големи неща</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Преди агент да изтрие, изпрати, публикува, плати или влезе в друг компютър, една карта казва какво, къде и може ли да се отмени.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Едно „Да“ важи за един път или за цялата тази сесия.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">„Винаги“ показва точно какво разрешавате и къде.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">„Не“ приема и дума: напишете какво да прави вместо това.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Настройки › Какво може да прави изброява всяко трайно „Да“. Вземете го обратно с едно натисване.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Нужен е OpenRho 2.6 на компютъра ви.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Поискайте от агента да изтрие папка и погледнете картата</string>
 </resources>
