@@ -9,9 +9,14 @@ struct LitOrbTests {
   }
 
   private func picture(_ orb: LitOrbModel) -> [Double] {
-    (-9...9).flatMap { y in (-9...9).map { x in (Double(x) / 10, Double(y) / 10) } }
-      .filter { $0.0 * $0.0 + $0.1 * $0.1 < 1 }
-      .map { orb.brightness($0.0, $0.1) }
+    var lit: [Double] = []
+    for row in -9...9 {
+      for column in -9...9 {
+        let x = Double(column) / 10, y = Double(row) / 10
+        if x * x + y * y < 1 { lit.append(orb.brightness(x, y)) }
+      }
+    }
+    return lit
   }
 
   @Test func theVoiceMakesMoreLight() {
