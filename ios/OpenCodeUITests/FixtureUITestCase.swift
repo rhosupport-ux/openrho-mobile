@@ -288,7 +288,7 @@ class FixtureUITestCase: XCTestCase {
   func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
     reveal(element)
     XCTAssertTrue(element.exists || element.waitForExistence(timeout: 5), file: file, line: line)
-    let drawnControl = restsInOpenModelPicker(element) || (!element.isHittable && restsInOpenDrawer(element)) || (!element.isHittable && restsInComposerOrAttachmentMenu(element))
+    let drawnControl = restsInOpenModelPicker(element) || (!element.isHittable && restsInOpenDrawer(element)) || (!element.isHittable && restsInComposerOrAttachmentMenu(element)) || (!element.isHittable && restsInHeader(element))
     XCTAssertTrue(drawnControl || element.isHittable, file: file, line: line)
     XCTAssertTrue(element.isEnabled, file: file, line: line)
     // Audited controls take their centre and corners in turn (TapPoints.swift).
@@ -349,6 +349,14 @@ class FixtureUITestCase: XCTestCase {
     return !frame.isEmpty && window.contains(frame) && !(keyboard.exists && keyboard.frame.intersects(frame))
   }
 
+  /// The header's drawer button with the drawer shut: `connect` meets it at
+  /// launch, and over an open chat XCTest calls it unhittable just the same.
+  /// Its tests assert the drawer it opens.
+  func restsInHeader(_ element: XCUIElement) -> Bool {
+    guard element.exists, element.label == "Open chats", !app.buttons["Close chat list"].exists else { return false }
+    return !element.frame.isEmpty && app.windows.firstMatch.frame.contains(element.frame)
+  }
+
   /// Runs `body` without XCTest waiting for the app to settle around each
   /// action. iOS 27's glass context menu keeps animations open for as long
   /// as it's up, so a hold, a tap inside its menu and the tap that closes it
@@ -384,7 +392,7 @@ class FixtureUITestCase: XCTestCase {
     // hittable; scroll the dock for anything in its column (its scroll
     // view's own accessibility frame is unreliable), the transcript otherwise.
     for _ in 0..<18 {
-      if element.exists && (element.isHittable || restsInOpenModelPicker(element) || restsInOpenDrawer(element) || restsInComposerOrAttachmentMenu(element)) { return }
+      if element.exists && (element.isHittable || restsInOpenModelPicker(element) || restsInOpenDrawer(element) || restsInComposerOrAttachmentMenu(element) || restsInHeader(element)) { return }
       let dock = requestDock
       let inDock = dock.exists && element.exists
         && element.frame.minX >= dock.frame.minX - 1 && element.frame.maxX <= dock.frame.maxX + 1
