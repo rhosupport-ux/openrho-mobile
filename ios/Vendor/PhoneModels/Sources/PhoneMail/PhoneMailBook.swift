@@ -37,6 +37,8 @@ public struct PhoneMailItem: Codable, Equatable, Identifiable, Sendable {
   var told = false
   /// Counted in a notice about mail nobody has sorted yet.
   var counted = false
+  /// How often the model was asked about it, kept in the file: the mail it fails on or runs out of time on sinks, it does not stay first.
+  var tries: Int?
 
   public init(box: String, id: String, sender: String, address: String, subject: String, at: Date, words: String? = nil, matters: Bool? = nil, line: String? = nil) {
     self.box = box
@@ -113,8 +115,6 @@ public actor PhoneMailBook {
   private lazy var mail: PhoneMail = (try? JSONDecoder().decode(PhoneMail.self, from: Data(contentsOf: file))) ?? PhoneMail()
   private var watchers: [UUID: AsyncStream<PhoneMail>.Continuation] = [:]
   private var looking: Task<Void, Never>?
-  /// Mails the model failed on in this run: they wait for the next start, they do not hold up the others.
-  private var gaveUp: Set<String> = []
 
   public init(
     file: URL, passwords: PhoneMailPasswords, open: @escaping @Sendable (String, Int) async throws -> any MailLine,
@@ -219,9 +219,17 @@ public actor PhoneMailBook {
 
   private func sort() async throws {
     var failures = 0
-    for item in mail.items where item.matters == nil && !gaveUp.contains(item.id) {
-      guard let words = item.words else { continue }
+    var asked: Set<String> = []
+    while true {
+      // Fewest tries first, then newest: a mail the model fails on, or runs out of time on, goes to the back at every look.
+      let waiting = mail.items.filter { $0.matters == nil && $0.words != nil && !asked.contains($0.id) }
+      guard let item = waiting.min(by: { ($0.tries ?? 0, $1.at) < ($1.tries ?? 0, $0.at) }), let words = item.words else { return }
+      asked.insert(item.id)
       try Task.checkCancellation()
+      try change { mail in
+        guard let index = mail.items.firstIndex(where: { $0.id == item.id }) else { return }
+        mail.items[index].tries = (mail.items[index].tries ?? 0) + 1
+      }
       let answer: String?
       do {
         answer = try await judge(MailJudge.mail(from: "\(item.sender) <\(item.address)>", subject: item.subject, words: words))
@@ -231,7 +239,6 @@ public actor PhoneMailBook {
         // This one mail failed (too long for the model, or the model went away): the next ones still get their turn.
         // Three failures in a row mean the model is gone: the rest waits for the next look.
         try Task.checkCancellation()
-        gaveUp.insert(item.id)
         failures += 1
         if failures >= 3 { return }
         continue
@@ -306,8 +313,11 @@ public actor PhoneMailBook {
     let maker = MailMaker.at(box.host)
     return switch error as? MailError {
     case .refused:
-      maker.map { "\($0.name) didn’t take it. It wants an app password, not the one you sign in with." }
-        ?? "The server didn’t take this address and password. Some companies want an app password."
+      maker.map {
+        $0.appPassword
+          ? "\($0.name) didn’t take it. It wants an app password, not the one you sign in with."
+          : "\($0.name) didn’t take it. Check your password, and that its mail settings let other programs read your mail."
+      } ?? "The server didn’t take this address and password. Some companies want an app password."
     case .noPasswords: "\(maker?.name ?? box.host) only lets apps in through its own sign-in page. That doesn’t work here yet."
     case .notMail: "\(box.host) didn’t answer like a mail server. Check the server’s name."
     case .notSafe: "\(box.host) couldn’t prove who it is, so your password wasn’t sent."

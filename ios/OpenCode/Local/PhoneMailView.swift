@@ -150,7 +150,7 @@ struct PhoneMailView: View {
         field("Port", store.port, .numberPad, "mail-port") { store.send(.portChanged($0)) }
       }
       if store.takesPassword {
-        SecureField("App password", text: Binding(get: { store.password }, set: { store.send(.passwordChanged($0)) }))
+        SecureField(store.maker?.appPassword == false ? "Password" : "App password", text: Binding(get: { store.password }, set: { store.send(.passwordChanged($0)) }))
           .textInputAutocapitalization(.never)
           .autocorrectionDisabled()
           .submitLabel(.go)
@@ -164,7 +164,10 @@ struct PhoneMailView: View {
       }
       if let maker = store.maker {
         VStack(alignment: .leading, spacing: 2) {
-          Link(maker.takesPassword ? "How to Make One at \(maker.name)" : "Read Why at \(maker.name)", destination: maker.help)
+          Link(
+            !maker.takesPassword ? "Read Why at \(maker.name)" : maker.appPassword ? "How to Make One at \(maker.name)" : "How to Allow It at \(maker.name)",
+            destination: maker.help
+          )
             .font(.subheadline)
           Text("Opens \(maker.helpHost)")
             .font(.footnote)
@@ -187,6 +190,9 @@ struct PhoneMailView: View {
 
   private var footer: String {
     if let maker = store.maker {
+      if maker.takesPassword, !maker.appPassword {
+        return "\(maker.name) takes your usual password, once its mail settings let other programs read your mail. It stays on this iPhone."
+      }
       return maker.takesPassword
         ? "An app password is one \(maker.name) makes just for this app. You can take it back there any time. It stays on this iPhone."
         : "\(maker.name) only lets apps in through its own sign-in page. That doesn’t work here yet."

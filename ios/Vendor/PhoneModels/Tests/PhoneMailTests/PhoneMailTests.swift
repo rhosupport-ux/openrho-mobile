@@ -133,9 +133,10 @@ import Testing
     _ = try await book.check(seen: false)
     let sorted = await book.state().items.filter { $0.matters == true }.map(\.subject)
     #expect(sorted == ["urgent middle", "urgent old"])
-    let before = await asked.all.filter { $0.contains("too long") }.count
+    let before = try #require(await book.state().items.first { $0.subject.contains("too long") }?.tries)
+    #expect(before >= 1, "It was asked, and the count was kept")
     _ = try await book.check(seen: false)
-    #expect(await asked.all.filter { $0.contains("too long") }.count == before, "Not asked again in this run")
+    #expect(await book.state().items.first { $0.subject.contains("too long") }?.tries == before + 1)
   }
 
   @Test func aLookCutShortStillTellsWhatCameIn() async throws {
@@ -301,6 +302,8 @@ import Testing
     #expect(MailMaker.of("a@yahoo.co.uk")?.host == "imap.mail.yahoo.com")
     #expect(MailMaker.of("a@yahoo.co.jp")?.host == "imap.mail.yahoo.co.jp")
     #expect(MailMaker.of("a@gmail.com")?.helpHost == "support.google.com")
+    #expect(MailMaker.of("a@yahoo.co.jp")?.appPassword == false)
+    #expect(MailMaker.of("a@yahoo.com")?.appPassword == true)
     for maker in MailMaker.all { #expect(maker.helpHost.contains("."), "\(maker.name)") }
     #expect(MailMaker.of("a@gmx.de")?.host == "imap.gmx.net")
     #expect(MailMaker.of("a@hotmail.com")?.takesPassword == false)
