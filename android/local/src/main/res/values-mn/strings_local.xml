@@ -35,4 +35,19 @@
     <string name="local_connector_full">%1$d хэрэгсэл асаалттай байна, утсан дээрх загвар илүүг ялгаж чадахгүй. Эхлээд нэгийг унтраана уу.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Энэ төхөөрөмж (%1$s) үүнийг хадгалж чадсангүй. Зай үлдсэн эсэхийг шалгана уу.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Энэ шууданы хайрцаг аль хэдийн энд байна.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Энэ шууданы хайрцгийг энэ төхөөрөмж (%1$s) дээр хадгалж чадсангүй. Зай үлдсэн үү?</string>
+    <string name="local_mail_refused_app_password">%1$s үүнийг хүлээн авсангүй. Тэр нэвтрэх нууц үг биш, аппын нууц үг шаардаж байна.</string>
+    <string name="local_mail_refused">Сервер энэ хаяг болон нууц үгийг хүлээн авсангүй. Зарим компани аппын нууц үг шаарддаг.</string>
+    <string name="local_mail_no_passwords">%1$s аппуудыг зөвхөн өөрийн нэвтрэх хуудсаар оруулдаг. Энэ нь энд хараахан ажилладаггүй.</string>
+    <string name="local_mail_not_mail">%1$s шууданы сервер шиг хариулсангүй. Серверийн нэрийг шалгана уу.</string>
+    <string name="local_mail_not_safe">%1$s өөрийгөө хэн болохыг баталж чадаагүй тул таны нууц үгийг илгээсэнгүй.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Энэ төхөөрөмж (%1$s) дээр одоо интернэт алга.</string>
+    <string name="local_mail_no_server">%1$s нэртэй сервер байхгүй. Түүний нэр болон өөрийн интернэтийг шалгана уу.</string>
+    <string name="local_mail_silent">%1$s хариулсангүй. Хэсэг хугацааны дараа дахин оролдоно уу.</string>
+    <string name="local_mail_broke_off">%1$s-тэй холбоо тасарлаа. Дахин оролдоно уу.</string>
 </resources>

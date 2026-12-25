@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Сессийн ажиллуулалт</string>
     <string name="system_channel_session_updates">Сессийн шинэчлэлтүүд</string>
     <string name="system_channel_shared_items">Хуваалцсан зүйлс</string>
+    <string name="system_channel_mail">Шуудан</string>
     <string name="system_channel_push_attention">Таны оролцоо хэрэгтэй</string>
     <string name="system_channel_push_finished">Дууссан</string>
     <string name="system_channel_push_failed">Амжилтгүй</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Хурал</string>
     <string name="system_share_pinned_header">Бэхэлсэн</string>
     <string name="system_share_recents_header">Сүүлийн</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d захидал танд хэрэгтэй</item>
+        <item quantity="other">%1$d захидал танд хэрэгтэй</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d шинэ захидал</item>
+        <item quantity="other">%1$d шинэ захидал</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Хараахан ангилаагүй. Юу чухал болохыг харахын тулд хуудсыг нээнэ үү.</string>
 </resources>
