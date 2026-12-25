@@ -60,7 +60,7 @@ object LiveUpdateNotifications {
         val call = CallDisplay(content)
         val ended = call.state == VoiceCallActivityAttributes.ContentState.Phase.Ended
         val builder = NotificationCompat.Builder(context, SystemNotificationChannels.VOICE_CALL)
-            .setSmallIcon(R.drawable.ic_opencode_mark)
+            .setSmallIcon(R.drawable.ic_openrho_mark)
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOnlyAlertOnce(true)
@@ -80,7 +80,7 @@ object LiveUpdateNotifications {
         if (!ended) {
             val progress = NotificationCompat.ProgressStyle()
                 .setStyledByProgress(false)
-                .setProgressStartIcon(IconCompat.createWithResource(context, R.drawable.ic_opencode_mark))
+                .setProgressStartIcon(IconCompat.createWithResource(context, R.drawable.ic_openrho_mark))
             if (call.timerStart == null) {
                 progress.setProgressIndeterminate(true)
             } else {

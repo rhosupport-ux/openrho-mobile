@@ -44,7 +44,7 @@ object ShareNotifier {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val notification = NotificationCompat.Builder(context, SystemNotificationChannels.SHARE)
-            .setSmallIcon(R.drawable.ic_opencode_mark)
+            .setSmallIcon(R.drawable.ic_openrho_mark)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
