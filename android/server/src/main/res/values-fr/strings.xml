@@ -76,6 +76,12 @@
     <string name="server_error_chat_connectors_unsupported">Cet ordinateur ne gère pas encore les connecteurs de discussion. Mettez OpenRho à jour dessus.</string>
     <string name="server_error_archiving_unsupported">Cet ordinateur n’archive pas encore. Mettez OpenRho à jour dessus.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Votre dossier personnel</string>
+    <string name="server_place_none">Choisissez un dossier</string>
+    <string name="server_place_gone">Ce dossier n’existe plus. Choisissez-en un autre.</string>
+    <string name="server_place_on">%1$s sur %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho n’a pas l’autorisation d’accéder aux appareils de votre réseau local. Activez « Appareils à proximité » pour OpenRho dans les paramètres, puis réessayez.</string>
 

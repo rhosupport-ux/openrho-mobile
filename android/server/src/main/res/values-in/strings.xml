@@ -64,6 +64,12 @@
     <string name="server_error_chat_connectors_unsupported">Komputer ini belum punya konektor obrolan. Perbarui OpenRho di sana.</string>
     <string name="server_error_archiving_unsupported">Komputer ini belum bisa mengarsipkan. Perbarui OpenRho di sana.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Folder utama Anda</string>
+    <string name="server_place_none">Pilih folder</string>
+    <string name="server_place_gone">Folder ini sudah tidak ada. Pilih yang lain.</string>
+    <string name="server_place_on">%1$s di %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho tidak diizinkan mengakses perangkat di jaringan lokal Anda. Aktifkan Perangkat di sekitar untuk OpenRho di Pengaturan, lalu coba lagi.</string>
 

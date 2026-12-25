@@ -76,6 +76,12 @@
     <string name="server_error_chat_connectors_unsupported">Šim serverim nav sesiju savienotāju. Atjauniniet OpenRho šim serverim.</string>
     <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini OpenRho savā serverī.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Jūsu mājas mape</string>
+    <string name="server_place_none">Izvēlieties mapi</string>
+    <string name="server_place_gone">Šīs mapes vairs nav. Izvēlieties citu.</string>
+    <string name="server_place_on">%1$s datorā %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nav atļauts piekļūt ierīcēm tavā lokālajā tīklā. Iestatījumos atļauj OpenRho piekļūt tuvumā esošajām ierīcēm un mēģini vēlreiz.</string>
 

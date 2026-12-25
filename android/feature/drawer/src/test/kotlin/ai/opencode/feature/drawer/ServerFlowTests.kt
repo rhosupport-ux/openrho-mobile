@@ -147,10 +147,10 @@ class ServerFlowTests {
         assertNull(rows["c"]?.model)
         // What became of its work stands last, and takes the place of the words that say the same.
         val row = rows.getValue("a").copy(state = AgentState(AgentState.Name.Works), sign = PushedSign.NeedsWork)
-        assertEquals(listOf("Working", "Opus 5.5", "Needs Work"), row.detail)
-        assertEquals(listOf("Opus 5.5", "Needs Work"), row.copy(state = AgentState(AgentState.Name.PullRequestOpen)).detail)
+        assertEquals(listOf("Working", "p", "Opus 5.5", "Needs Work"), row.detail)
+        assertEquals(listOf("p", "Opus 5.5", "Needs Work"), row.copy(state = AgentState(AgentState.Name.PullRequestOpen)).detail)
         val opened = row.copy(session = row.session.copy(startedBy = "Shop"), sign = PushedSign.Reviewed)
-        assertEquals(listOf("Working", "Started by Shop", "Opus 5.5", "Reviewed"), opened.detail)
+        assertEquals(listOf("Working", "p", "Started by Shop", "Opus 5.5", "Reviewed"), opened.detail)
     }
 
     @Test

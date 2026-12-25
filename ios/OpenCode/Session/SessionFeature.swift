@@ -389,6 +389,8 @@ struct SessionFeature {
     var sessionSheet: SessionSheetFeature.State?
     /// The server's folders, browsed from the Project sheet; open with it.
     @Presents var folderBrowser: FolderBrowserFeature.State?
+    /// The new chat's folder, when the computer says it isn't there.
+    var goneFolder: String?
     /// The session's own folder, read from the `…` menu's Files.
     @Presents var filesPage: FilesPageFeature.State?
     /// Session Media: what the session shared, open with its sheet
@@ -786,6 +788,10 @@ struct SessionFeature {
     case projectPicked(OpenCodeProject)
     /// A recent project above a draft's composer was tapped.
     case draftProjectTapped(OpenCodeProject)
+    /// The message box shows where the chat will run: asks the computer
+    /// whether the folder is there.
+    case placeShown
+    case placeChecked(directory: String, isGone: Bool)
     /// A new chat's computer row: another saved computer, which takes this Home's place.
     case serverPicked(OpenCodeServer)
     case starterPromptTapped(String)

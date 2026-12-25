@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Tria on comença el xat</string>
     <string name="session_draft_computer_choose">Tria l\'ordinador</string>
+    <string name="session_place_copy">Copia el camí</string>
+    <string name="session_place_whole">Mostra el camí sencer</string>
+    <string name="session_place_search">Cerca o enganxa un camí</string>
+    <string name="session_place_open_path">Obre %1$s</string>
     <string name="session_project_choose_folder">Tria una carpeta…</string>
     <string name="session_project_all_projects">Tots els projectes</string>
     <string name="session_project_selected_description">Seleccionada</string>

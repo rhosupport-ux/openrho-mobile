@@ -76,6 +76,12 @@
     <string name="server_error_chat_connectors_unsupported">Aquest ordinador no té connectors de xat. Actualitza l\'OpenRho que hi ha.</string>
     <string name="server_error_archiving_unsupported">Aquest ordinador encara no desa a l\'arxiu. Actualitza l\'OpenRho que hi ha.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">La teva carpeta personal</string>
+    <string name="server_place_none">Tria una carpeta</string>
+    <string name="server_place_gone">Aquesta carpeta ja no hi és. Tria’n una altra.</string>
+    <string name="server_place_on">%1$s a %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a OpenRho a Configuració i torna-ho a provar.</string>
 

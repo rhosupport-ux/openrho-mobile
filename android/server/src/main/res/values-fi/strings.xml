@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Tällä koneella ei ole keskusteluliitännöitä. Päivitä OpenRho koneella.</string>
     <string name="server_error_archiving_unsupported">Tämä kone ei vielä arkistoi. Päivitä OpenRho koneella.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Kotikansiosi</string>
+    <string name="server_place_none">Valitse kansio</string>
+    <string name="server_place_gone">Tätä kansiota ei enää ole. Valitse toinen.</string>
+    <string name="server_place_on">%1$s koneella %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ei saa muodostaa yhteyttä lähiverkon laitteisiin. Salli OpenRholle lähellä olevien laitteiden käyttö asetuksissa ja yritä uudelleen.</string>
 

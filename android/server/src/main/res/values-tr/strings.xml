@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Bu bilgisayarda sohbet bağlayıcısı yok. OpenRho\'u orada güncelleyin.</string>
     <string name="server_error_archiving_unsupported">Bu bilgisayar henüz arşivlemiyor. OpenRho\'u orada güncelleyin.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Ana klasörünüz</string>
+    <string name="server_place_none">Bir klasör seçin</string>
+    <string name="server_place_gone">Bu klasör artık yok. Başka birini seçin.</string>
+    <string name="server_place_on">%2$s üzerinde %1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho\'un yerel ağınızdaki cihazlara erişim izni yok. Ayarlar\'da OpenRho için Yakındaki cihazlar iznini açıp tekrar deneyin.</string>
 

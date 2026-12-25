@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Ky kompjuter nuk ka lidhës bisede. Përditësoni OpenRho në të.</string>
     <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenRho në serverin tënd.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Dosja juaj kryesore</string>
+    <string name="server_place_none">Zgjidhni një dosje</string>
+    <string name="server_place_gone">Kjo dosje nuk është më. Zgjidhni një tjetër.</string>
+    <string name="server_place_on">%1$s në %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nuk ka leje të lidhet me pajisjet në rrjetin lokal. Aktivizo Pajisjet në afërsi për OpenRho te Cilësimet, pastaj provo sërish.</string>
 

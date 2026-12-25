@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Zgjidh ku të nisë sesioni</string>
     <string name="session_draft_computer_choose">Zgjidh kompjuterin</string>
+    <string name="session_place_copy">Kopjo shtegun</string>
+    <string name="session_place_whole">Shfaq shtegun e plotë</string>
+    <string name="session_place_search">Kërkoni ose ngjitni një shteg</string>
+    <string name="session_place_open_path">Hap %1$s</string>
     <string name="session_project_choose_folder">Zgjidhni dosjen…</string>
     <string name="session_project_all_projects">Të gjitha projektet</string>
     <string name="session_project_selected_description">I zgjedhur</string>
