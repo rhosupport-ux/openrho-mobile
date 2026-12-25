@@ -1,28 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_models_title">Модели на этом %1$s</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Использовать модель на этом %1$s</string>
+    <string name="settings_phone_models_chat">Начать чат</string>
+    <string name="settings_phone_models_intro">Они отвечают без компьютера. Бесплатно, без интернета. Ваши слова остаются на этом %1$s, если только не позволите коннектору их использовать.</string>
+    <string name="settings_phone_models_cannot_run">Чат-модели не могут работать на этом %1$s. Им нужен более новый процессор. А голосовые — могут.</string>
+    <string name="settings_phone_models_reading">Проверяем, что есть на этом %1$s</string>
+    <string name="settings_phone_models_no_internet">Сейчас нет интернета.</string>
+    <string name="settings_phone_models_no_internet_more">Модели, которые уже здесь, отвечают. Загрузки и поиск ждут Wi-Fi или мобильный интернет.</string>
+    <string name="settings_phone_models_note_ready">Готово: %1$s</string>
     <string name="settings_phone_models_note_freed">Удалено: %1$s. Освобождено %2$s.</string>
     <string name="settings_phone_models_note_deleted">Удалено: %1$s.</string>
+    <string name="settings_phone_models_on_phone">На этом %1$s</string>
     <string name="settings_phone_models_empty">На этом %1$s пока ничего нет.</string>
     <string name="settings_phone_models_empty_offered">На этом %1$s пока ничего нет. Сюда подойдут модели из раздела «Хорошо подходят».</string>
+    <string name="settings_phone_models_space_none">Место пока не занято.</string>
+    <string name="settings_phone_models_space_used">Занято %1$s.</string>
+    <string name="settings_phone_models_space">Занято %1$s, свободно %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Хорошо работает здесь</string>
+    <string name="settings_phone_models_runs_slowly">Работает, но медленно</string>
+    <string name="settings_phone_models_runs_slowly_more">Эти модели здесь отвечают, но каждый ответ придётся ждать дольше.</string>
+    <string name="settings_phone_models_too_big">Слишком большая для этого %1$s</string>
+    <string name="settings_phone_models_too_big_more">Им нужно больше памяти, чем есть. Они здесь, чтобы вы знали, что доступно.</string>
+    <string name="settings_phone_models_fits">Подходит для этого %1$s</string>
+    <string name="settings_phone_models_runs_well">Хорошо работает</string>
+
+    <string name="settings_phone_models_in_use">Используется</string>
+    <string name="settings_phone_models_ready">Готово</string>
+    <string name="settings_phone_models_paused">На паузе</string>
+    <string name="settings_phone_models_checking">Проверка</string>
+    <string name="settings_phone_models_checking_file">Проверяем файл</string>
+    <string name="settings_phone_models_waits_for">Ждёт %1$s</string>
+    <string name="settings_phone_models_paused_at">Пауза на %1$s</string>
+    <string name="settings_phone_models_downloading">Загрузка %1$s</string>
+    <string name="settings_phone_models_download">Скачать</string>
+    <string name="settings_phone_models_pause">Пауза</string>
+    <string name="settings_phone_models_resume">Возобновить</string>
+    <string name="settings_phone_models_use">Использовать</string>
     <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s ГБ</string>
+    <string name="settings_phone_models_megabytes">%1$s МБ</string>
+    <string name="settings_phone_models_progress">%1$s из %2$s</string>
+
+    <string name="settings_phone_models_no_space">Нужно %1$s, а на этом %3$s свободно %2$s. Освободите место и попробуйте снова.</string>
+    <string name="settings_phone_models_needs_wifi">Загрузка ждёт Wi-Fi. Включите Wi-Fi или разрешите мобильный интернет.</string>
+    <string name="settings_phone_models_offline">Сейчас нет интернета. Проверьте Wi-Fi или мобильный интернет, затем попробуйте снова.</string>
+    <string name="settings_phone_models_gated">Hugging Face отдаст этот файл только аккаунту, принявшему условия автора. Откройте страницу модели, примите условия и попробуйте снова.</string>
     <string name="settings_phone_models_gone">Автор удалил этот файл. Ничего не сохранено. Удалите его из списка.</string>
     <string name="settings_phone_models_wrong_file">Контрольная сумма файла не совпала, поэтому он был удалён. Ничего не сохранено. Попробуйте снова.</string>
+    <string name="settings_phone_models_use_mobile">Использовать мобильный интернет</string>
+    <string name="settings_phone_models_open_page">Открыть страницу</string>
     <string name="settings_phone_models_remove">Удалить</string>
+
+    <string name="settings_phone_models_mobile_title">Использовать мобильный интернет?</string>
+    <string name="settings_phone_models_mobile_message">%1$s весит %2$s. Сейчас загрузка потратит мобильный интернет.</string>
+    <string name="settings_phone_models_wait_wifi">Подождать Wi-Fi</string>
     <string name="settings_phone_models_delete_title">Удалить эту модель?</string>
+    <string name="settings_phone_models_delete_message">%1$s вернётся в список моделей. Скачать его снова можно будет позже.</string>
     <string name="settings_phone_models_delete_message_empty">Модель будет удалена из списка. Позже её можно загрузить снова.</string>
+    <string name="settings_phone_models_keep">Оставить</string>
+
+    <string name="settings_phone_models_search">Искать в Hugging Face</string>
+    <string name="settings_phone_models_search_more">В каждом файле указано, как он будет работать здесь, ещё до загрузки.</string>
+    <string name="settings_phone_models_search_field">Имя модели или автор</string>
+    <string name="settings_phone_models_search_hint">Введите хотя бы две буквы.</string>
+    <string name="settings_phone_models_searching">Идёт поиск</string>
+    <string name="settings_phone_models_search_none">По запросу «%1$s» моделей не найдено.</string>
+    <string name="settings_phone_models_search_none_more">Попробуйте имя автора или напишите запрос короче.</string>
+    <string name="settings_phone_models_search_offline">Для поиска нужен интернет. Проверьте Wi-Fi или мобильный интернет и попробуйте снова.</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face не принял ключ, сохранённый на этом %1$s. Вставьте новый ниже.</string>
+    <string name="settings_phone_models_search_failed">Не удалось выполнить поиск в Hugging Face. Попробовать снова.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face нужен аккаунт, принявший условия автора. Откройте страницу модели.</string>
+    <string name="settings_phone_models_needs_account">Нужен аккаунт</string>
+
+    <string name="settings_phone_models_files">Файлы</string>
+    <string name="settings_phone_models_files_more">В каждом файле указано, как он будет работать на этом %1$s. Скачайте тот, что нужен.</string>
+    <string name="settings_phone_models_files_checking">Проверяем файлы</string>
     <string name="settings_phone_models_files_none">У этой модели нет файлов, которые может прочитать этот %1$s.</string>
+    <string name="settings_phone_models_files_failed">Не удалось показать файлы этой модели. Попробовать снова.</string>
+    <string name="settings_phone_models_add_failed">Не удалось добавить эту модель. Попробовать снова.</string>
+    <string name="settings_phone_models_no_check_value">Сайт не указал для этого файла контрольную сумму, поэтому проверить его нельзя.</string>
+    <string name="settings_phone_models_no_version">Сайт не назвал фиксированную версию. Попробовать снова.</string>
 
     <string name="settings_phone_models_own_key">Использовать свой ключ</string>
     <string name="settings_phone_models_key_title">Ключ Hugging Face</string>
     <string name="settings_phone_models_key_asked">Для этой модели нужен ключ</string>
     <string name="settings_phone_models_key_field">Ваш ключ Hugging Face</string>
     <string name="settings_phone_models_key_saved">Ключ сохранён. Вставьте другой, чтобы изменить его.</string>
+    <string name="settings_phone_models_key_more">Хранится только на этом %1$s и нужен только моделям, которые его требуют.</string>
     <string name="settings_phone_models_key_check">Проверить ключ</string>
+    <string name="settings_phone_models_key_gated">Hugging Face отдаст этот файл только аккаунту, принявшему условия автора.</string>
     <string name="settings_phone_models_key_works">Hugging Face принимает этот ключ.</string>
     <string name="settings_phone_models_key_wrong">Hugging Face не принял этот ключ. Проверьте его на сайте и вставьте снова.</string>
     <string name="settings_phone_models_key_none">Ключ ещё не сохранён. Сначала вставьте ключ.</string>
     <string name="settings_phone_models_key_offline">Нет интернета, поэтому проверить ключ сейчас нельзя. Попробуйте снова, когда появится сеть.</string>
     <string name="settings_phone_models_key_failed">Не удалось проверить ключ. Попробуйте снова.</string>
+    <string name="settings_phone_models_key_status">Hugging Face ответил %1$d. Попробуйте позже.</string>
+
+    <string name="settings_phone_models_line_code">Пишет и проверяет код.</string>
+    <string name="settings_phone_models_line_questions_code">Отвечает на вопросы и помогает с кодом.</string>
+    <string name="settings_phone_models_line_short_writing">Отвечает на короткие вопросы и правит ваши тексты.</string>
+    <string name="settings_phone_models_line_questions_notes">Отвечает на вопросы и суммирует длинные заметки.</string>
+    <string name="settings_phone_models_line_questions_writing">Отвечает на вопросы и правит ваши тексты.</string>
+    <string name="settings_phone_models_line_short">Отвечает на короткие вопросы.</string>
+    <string name="settings_phone_models_voices">Голоса</string>
+    <string name="settings_phone_models_line_voice">Читает ответы вслух по-английски. Голос: Alba MacKenna, модель: Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Быстро отвечает на короткие вопросы.</string>
+    <string name="settings_phone_models_line_found">Отвечает на вопросы.</string>
 </resources>

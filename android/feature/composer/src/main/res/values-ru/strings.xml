@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Загрузка агентов…</string>
     <string name="composer_agent_server_default">По умолчанию на сервере</string>
     <string name="composer_agent_default_title">Агент по умолчанию</string>
-    <string name="composer_agent_default_footer">Новые сессии начинаются с этим агентом. Каждая сессия запоминает ваш выбор.</string>
+    <string name="composer_agent_default_footer">Новые чаты начинаются с этим агентом. Каждый чат запоминает выбранного вами.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Видоискатель</string>
@@ -85,6 +85,7 @@
     <string name="composer_request_summary_show_command_action">Показать команду целиком</string>
     <string name="composer_request_summary_show_details_action">Показать все подробности</string>
     <string name="composer_request_show_scope_action">Показать, для чего больше не спрашивать</string>
+    <string name="composer_request_always">Всегда</string>
     <string name="composer_request_sending_description">Отправка</string>
 
     <!-- Request review sheet -->
@@ -111,7 +112,7 @@
     <string name="composer_model_no_results_message">Проверьте написание или измените запрос.</string>
     <string name="composer_model_load_failed_title">Не удалось загрузить модели</string>
     <string name="composer_model_empty_title">Нет моделей</string>
-    <string name="composer_model_empty_message">Подключите провайдера в OpenRho на вашем сервере, затем попробуйте снова.</string>
+    <string name="composer_model_empty_message">Подключите провайдера в OpenRho на своём компьютере, затем попробуйте снова.</string>
     <string name="composer_model_unfavorite">Из избранного</string>
     <string name="composer_model_favorite">В избранное</string>
     <string name="composer_model_choose_description">Выбрать модель</string>
@@ -163,8 +164,9 @@
     <string name="composer_attachment_menu_files">Файлы</string>
     <string name="composer_attachment_menu_location">Местоположение</string>
     <string name="composer_attachment_menu_paste">Вставить</string>
+    <string name="composer_attachment_menu_connectors">Коннекторы</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Новая сессия</string>
+    <string name="composer_autocomplete_new_session">Новый чат</string>
     <string name="composer_autocomplete_skill">Навык</string>
     <string name="composer_autocomplete_subagent">Субагент</string>
     <string name="composer_autocomplete_command">Команда</string>
@@ -174,7 +176,7 @@
     <string name="composer_autocomplete_skill_description">Навык, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагент, %1$s</string>
     <string name="composer_autocomplete_file_description">Файл, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Сессия, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Чат, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Команда, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Команда, %1$s, %2$s</string>
     <!-- Send and upload failures -->
