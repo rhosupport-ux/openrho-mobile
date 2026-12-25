@@ -33,6 +33,8 @@ struct RhobearAccountTests {
   func everyRouteStaysUnderTheComputersRelayAddress() throws {
     let server = client([:]).server(studio, account)
     #expect(server.url == "https://api.rhobear.ai/v1/machines/m1/c")
+    // The computer writes this key into its links: sha256 of opencode|https://api.rhobear.ai/v1/machines/m1/c.
+    #expect(SessionDirectory.serverKey(for: server.persistenceID) == "cc4c42e01636")
     #expect(server.endpoint(path: "/api/info")?.absoluteString == "https://api.rhobear.ai/v1/machines/m1/c/api/info")
     #expect(
       server.endpoint(path: "/api/fs/read/a b.png", query: [URLQueryItem(name: "location[directory]", value: "/w")])?.path(percentEncoded: true)

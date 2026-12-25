@@ -11,6 +11,7 @@ import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsClient
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.SystemAction
+import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearAccountError
@@ -75,7 +76,8 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
     fun with(next: AccountFlow) = state.copy(account = next)
     return when (action) {
         AccountAction.Opened ->
-            if (state.rhobearAccount.value == null) Reduced(with(flow.copy(isPresented = true, notice = null, error = localized(R.string.app_account_signed_out))))
+            // Opened for a link, nobody was signed in before: nothing has ended.
+            if (state.rhobearAccount.value == null) Reduced(with(flow.copy(isPresented = true, notice = null, error = if (state.chatLink == null) localized(R.string.app_account_signed_out) else null)))
             else Reduced(with(flow.copy(isPresented = true, notice = null, error = null)), Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)))
         AccountAction.Closed -> Reduced(with(flow.copy(isPresented = false)).copy(chatLink = null))
         AccountAction.OptionsRequested -> {
@@ -242,14 +244,22 @@ internal fun findComputer(link: SystemAction, state: AppFeature.State): Reduced<
     Effect.send(AppFeature.Action.Account(if (state.rhobearAccount.value == null) AccountAction.Opened else AccountAction.MachinesRequested)),
 )
 
+/**
+ * Whether a link's key means this server. A computer makes the key of its own place in the account with the user
+ * `opencode`, as iPhone saves it; Android saves that server without a user.
+ */
+internal fun OpenCodeServer.isNamed(key: String): Boolean =
+    key == SessionDirectory.serverKey(persistenceID) || (relayPath.isNotEmpty() && key == SessionDirectory.serverKey("opencode|$url"))
+
 /** Connects to a waiting link's computer as a tap in the account's list does; the chat opens once its list is there. */
 private fun AppFeature.openChatLink(machines: List<RhobearMachine>, state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     val link = state.chatLink ?: return Reduced(state)
     val account = state.rhobearAccount.value ?: return Reduced(state)
     val client = dependency(RhobearAccountClient)
-    val server = machines.map { client.server(it, account) }.firstOrNull { SessionDirectory.serverKey(it.persistenceID) == link.serverKey }
+    val server = machines.map { client.server(it, account) }.firstOrNull { computer -> link.serverKey?.let(computer::isNamed) == true }
         ?: return Reduced(state.chatLinkFailed(localized(R.string.app_chat_computer_not_in_account)))
-    val next = state.copy(chatLink = null, pendingNotification = null, pendingSystemAction = link, account = state.account.copy(isPresented = false))
+    val pending = link.copy(serverKey = SessionDirectory.serverKey(server.persistenceID))
+    val next = state.copy(chatLink = null, pendingNotification = null, pendingSystemAction = pending, account = state.account.copy(isPresented = false))
     return if (state.home == null) selectServer(server, next, preservingPending = true, pairing = PairingArrival.ofFirst(server, state.knownServers))
     else switchServer(server, next, preservingPending = true)
 }

@@ -902,7 +902,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         LaunchBloomController.completeColdLaunch()
         val key = action.serverKey
         val server = if (key != null) {
-            state.knownServers.firstOrNull { SessionDirectory.serverKey(it.persistenceID) == key }
+            state.knownServers.firstOrNull { it.isNamed(key) }
                 ?: state.knownServers.firstOrNull {
                     dependency(ExperimentalFeatures)(ExperimentalFeature.serverAddressLinks) && it.matchesOrigin(key)
                 }

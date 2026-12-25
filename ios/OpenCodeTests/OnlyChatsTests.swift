@@ -117,6 +117,14 @@ struct OnlyChatsTests {
     await store.skipInFlightEffects(strict: false)
   }
 
+  @Test
+  func theGuardOnlyGoesBackToAsking() {
+    #expect(GuardMode.choices(from: .ask, onlyChats: false) == GuardMode.allCases)
+    #expect(GuardMode.choices(from: .ask, onlyChats: true).isEmpty)
+    #expect(GuardMode.choices(from: .big, onlyChats: true) == [.ask, .big])
+    #expect(GuardMode.choices(from: .go, onlyChats: true) == [.ask, .go])
+  }
+
   /// `/remote-control off` for this chat: its messages are refused, not lost.
   @Test
   func aMessageToAChatNoLongerLetInSaysSo() async {

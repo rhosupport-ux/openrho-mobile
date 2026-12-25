@@ -226,10 +226,36 @@ class AccountSignInTests {
         effects.skipInFlightEffects()
     }
 
-    private fun chatLink(machine: String = "m1") = SystemAction(
-        SessionDirectory.serverKey(RhobearAccountClient(baseURL = cloud.url).server(RhobearMachine(id = machine, name = ""), RhobearAccount("any")).persistenceID),
-        SystemAction.Destination.Session("ses_linked"),
-    )
+    private fun savedComputer(machine: String = "m1") =
+        RhobearAccountClient(baseURL = cloud.url).server(RhobearMachine(id = machine, name = "Studio"), RhobearAccount("any"))
+
+    /** The link as the computer writes it: its key is made with the user `opencode`. */
+    private fun chatLink(machine: String = "m1") =
+        SystemAction(SessionDirectory.serverKey("opencode|${savedComputer(machine).url}"), SystemAction.Destination.Session("ses_linked"))
+
+    /** The same chat under the phone's own name for that computer. */
+    private fun waitingChat() = chatLink().copy(serverKey = SessionDirectory.serverKey(savedComputer().persistenceID))
+
+    @Test
+    fun theComputersOwnKeyFindsIt() {
+        val server = RhobearAccountClient(baseURL = "https://api.rhobear.ai").server(RhobearMachine(id = "m1", name = ""), RhobearAccount("any"))
+        assertTrue("sha256 of opencode|https://api.rhobear.ai/v1/machines/m1/c", server.isNamed("cc4c42e01636"))
+        assertTrue(server.isNamed(SessionDirectory.serverKey(server.persistenceID)))
+        assertFalse("the same words for another computer", server.isNamed("1d098243ba77"))
+        val paired = OpenCodeServer(url = "http://studio.local:4096", username = "", password = "")
+        assertFalse("only a computer of the account", paired.isNamed(SessionDirectory.serverKey("opencode|http://studio.local:4096")))
+    }
+
+    @Test
+    fun aLinkOpensItsChatOnASavedComputer() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(shared.appState().apply { savedServers.set(listOf(savedComputer())) }, effects)
+        store.send(AppFeature.Action.SystemActionReceived(chatLink()))
+        assertEquals(savedComputer().url, store.state.connectionAttempt?.server?.url)
+        assertEquals(waitingChat(), store.state.pendingSystemAction)
+        assertNull(store.state.systemActionError)
+        effects.skipInFlightEffects()
+    }
 
     @Test
     fun aLinkOpensItsChatOnAComputerOnlyTheAccountKnows() = runBlocking {
@@ -240,7 +266,7 @@ class AccountSignInTests {
         store.receiveCase<AppFeature.Action.Account>() // machines requested
         store.receiveCase<AppFeature.Action.Account>() // machines loaded
         assertEquals("${cloud.url.trimEnd('/')}/v1/machines/m1/c", store.state.connectionAttempt?.server?.url)
-        assertEquals("the chat opens once its list is there", chatLink(), store.state.pendingSystemAction)
+        assertEquals("the chat opens once its list is there", waitingChat(), store.state.pendingSystemAction)
         assertNull(store.state.chatLink)
         assertNull(store.state.systemActionError)
         effects.skipInFlightEffects()
@@ -253,11 +279,12 @@ class AccountSignInTests {
         store.send(AppFeature.Action.SystemActionReceived(chatLink()))
         store.receiveCase<AppFeature.Action.Account>() // opened
         assertTrue(store.state.account.isPresented)
+        assertNull("nobody was signed in, so no sign-in has ended", store.state.account.error)
         store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=rho_app_code_c1")))
         repeat(3) { store.receiveCase<AppFeature.Action.Account>() } // finished, machines requested, machines loaded
         assertFalse(store.state.account.isPresented)
         assertEquals("Studio", store.state.connectionAttempt?.server?.name)
-        assertEquals(chatLink(), store.state.pendingSystemAction)
+        assertEquals(waitingChat(), store.state.pendingSystemAction)
 
         val closed = store(shared.appState().copy(chatLink = chatLink()), effects)
         closed.send(account(AccountAction.Closed))

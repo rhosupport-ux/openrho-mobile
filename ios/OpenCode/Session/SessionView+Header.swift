@@ -326,7 +326,7 @@ extension SessionView {
         }
       }
       if showsSessionMenu, let guardState = store.guardState, guardState.now.mode == .go {
-        JustGoSign(ends: guardState.ends) { store.send(.guardChoice(.picked(.big))) }
+        JustGoSign(ends: guardState.ends) { store.send(.guardChoice(.picked(listContext.onlyChats ? .ask : .big))) }
       }
       if showsSessionMenu {
         if hostsSessionMenu {
@@ -416,8 +416,8 @@ extension SessionView {
       }
       .pickerStyle(.menu)
       .accessibilityIdentifier("session-menu-thinking")
-      if let guardState = store.guardState {
-        GuardChoiceMenu(guardState: guardState) { store.send(.guardChoice(.picked($0))) }
+      if let guardState = store.guardState, case let modes = GuardMode.choices(from: guardState.now.mode, onlyChats: listContext.onlyChats), !modes.isEmpty {
+        GuardChoiceMenu(guardState: guardState, modes: modes) { store.send(.guardChoice(.picked($0))) }
       }
     }
     Section {

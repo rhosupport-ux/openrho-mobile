@@ -210,6 +210,8 @@ class SessionComposerHost {
     internal val sendReset = ComposerSendReset()
     /** Server Flow: the server dropped; a pill above the composer says so (iOS `listContext.connection`). */
     var connection: ServerConnectionNotice? by mutableStateOf(null)
+    /** The computer lets in only single chats (iOS `listContext.onlyChats`). */
+    var onlyChats: Boolean by mutableStateOf(false)
     /** iOS `onConnectionAction`: the connection pill was acted on. */
     var onConnectionAction: (ServerConnectionNotice.Action) -> Unit by mutableStateOf({})
     /** iOS `scrollEdgeBridge.showsJumpButton`. */
@@ -585,8 +587,8 @@ fun SessionComposer(
         s = snapshot,
         reducedMotion = reducedMotion,
         returnKeySends = returnKeySends,
-        // A Chat chat runs with the chat agent: there is no agent to pick.
-        agentSelection = agentSelection && !isChatSide,
+        // A Chat chat runs with the chat agent, and a chat let in alone keeps its own: there is no agent to pick.
+        agentSelection = agentSelection && !isChatSide && !host.onlyChats,
         showsMic = showsMic,
         autocomplete = autocomplete,
         focus = {

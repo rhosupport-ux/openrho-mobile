@@ -245,7 +245,7 @@ internal fun SessionHeaderControls(
             model.backToRootID?.let { rootID ->
                 FloatingControl(SFSymbol.ArrowUturnBackward, stringResource(R.string.session_back_to_main_description)) { store.send(Action.FamilyPicked(rootID)) }
             }
-            if (showsSessionMenu) JustGoSign(store)
+            if (showsSessionMenu) JustGoSign(store, endsWith = if (listContext.onlyChats) GuardMode.Ask else GuardMode.Big)
             when {
                 // It fades into the slot a draft kept for it.
                 showsSessionMenu -> AnimatedVisibility(
@@ -411,12 +411,12 @@ private fun HeaderTitle(
 
 /** Stands in the chat's header for as long as nothing is asked; a tap ends it (iOS `JustGoSign`). */
 @Composable
-private fun JustGoSign(store: StoreOf<State, Action>) {
+private fun JustGoSign(store: StoreOf<State, Action>, endsWith: GuardMode) {
     val shown by store.observe { it.guardState?.now?.mode == GuardMode.Go && it.guardStateSessionID == it.session?.id }
     if (!shown) return
     val description = stringResource(R.string.session_guard_go_sign_description)
     TextButton(
-        onClick = { store.send(Action.GuardModeTapped(GuardMode.Big)) },
+        onClick = { store.send(Action.GuardModeTapped(endsWith)) },
         contentPadding = PaddingValues(horizontal = 8.dp),
         colors = ButtonDefaults.textButtonColors(contentColor = OpenCodeTheme.colors.warning),
         modifier = Modifier.testTag("session-just-go").semantics { contentDescription = description },
@@ -610,7 +610,8 @@ private fun SessionMenu(
                 )
             }
         }
-        if (guardState != null) {
+        val guardChoices = guardState?.let { guardChoices(it.now.mode, listContext.onlyChats) }.orEmpty()
+        if (guardState != null && guardChoices.isNotEmpty()) {
             var guardOpen by remember(expanded) { mutableStateOf(false) }
             val mode = guardState.now.mode
             val modeLabel = stringResource(mode.titleRes)
@@ -622,7 +623,7 @@ private fun SessionMenu(
                 modifier = Modifier.testTag("session-menu-guard").semantics { stateDescription = modeLabel },
             )
             if (guardOpen) {
-                GuardMode.entries.forEach { choice ->
+                guardChoices.forEach { choice ->
                     DropdownMenuItem(
                         text = {
                             Column {
@@ -698,6 +699,13 @@ private fun SessionMenu(
 }
 
 private val PaddingWithIndent = PaddingValues(start = 48.dp, end = 12.dp)
+
+/** A computer that lets in only single chats takes nothing wider from the phone, only the way back to asking. */
+internal fun guardChoices(now: GuardMode, onlyChats: Boolean): List<GuardMode> = when {
+    !onlyChats -> GuardMode.entries
+    now == GuardMode.Ask -> emptyList()
+    else -> GuardMode.entries.filter { it == GuardMode.Ask || it == now }
+}
 
 private val GuardMode.titleRes: Int
     get() = when (this) {
