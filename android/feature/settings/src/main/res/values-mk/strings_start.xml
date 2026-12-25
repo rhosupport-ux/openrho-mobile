@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Бесплатен</string>
     <string name="settings_start_brain_here_note">Работи на твојот компјутер и не чини ништо. Ќе ти покажеме како</string>
     <string name="settings_start_keep_title">Твоите сесии и датотеки остануваат кај тебе.</string>
+    <string name="settings_start_keep_note">Тоа што го испраќате оди до моделот што го избирате и до конекторите што ги вклучувате.</string>
     <string name="settings_start_keep_action">Испрати порака и гледај каде отишла</string>
     <string name="settings_start_hands_title">Дај му раце.</string>
     <string name="settings_start_hands_intro">Штиклирај што смее да користи. Може да го смениш подоцна.</string>
@@ -120,6 +121,7 @@
     <string name="settings_start_you_settings">Поставки</string>
     <string name="settings_start_you_settings_note">Изглед, јазик, клучеви, модели и глас</string>
     <string name="settings_start_view_title">Како сакаш да го гледаш?</string>
+    <string name="settings_start_view_builder">Градител</string>
     <string name="settings_start_view_builder_note">Прикажи ми го кодот и наредбите.</string>
     <string name="settings_start_view_results">Резултати</string>
     <string name="settings_start_view_results_note">Прикажи ми го напредокот и што е готово.</string>
