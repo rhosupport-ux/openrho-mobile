@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">编辑 %1$s</string>
     <string name="app_servers_remove_description">移除 %1$s</string>
     <string name="app_servers_remove_confirm_title">移除 %1$s？</string>
-    <string name="app_servers_remove_confirm_message">这会清除此%1$s上保存的地址和密码，不影响服务器上的会话。</string>
+    <string name="app_servers_remove_confirm_message">这会清除这台 %1$s 上保存的地址和密码。服务器上的会话不受影响。</string>
     <string name="app_servers_remove_confirm">移除服务器</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">请检查电脑已开机、OpenRho 已在电脑上打开，并且这部手机连接的是同一个 Wi-Fi。</string>
-    <string name="app_error_check_computer">请检查电脑已开机，并且 OpenRho 已在电脑上打开。</string>
+    <string name="app_error_check_same_network">请确认电脑已开机、电脑上已打开 OpenRho，并且这台手机和它在同一个 Wi-Fi 网络里。</string>
+    <string name="app_error_check_computer">请确认电脑已开机，并且电脑上已打开 OpenRho。</string>
     <string name="app_error_check_address">请检查地址是否有拼写错误。如果以 .ts.net 结尾，请在这部手机上打开 Tailscale。</string>
     <string name="app_error_check_internet">请检查这部手机的互联网连接。</string>
     <string name="app_error_phase">阶段：%1$s</string>
@@ -93,7 +93,7 @@
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">无法连接到 %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">服务器</string>
+    <string name="app_resonance_server_fallback_name">你的电脑</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">名称</string>
     <string name="app_error_announcement">%1$s。%2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">剪贴板为空</string>
     <string name="app_paste_not_a_pairing_link">这不是配对链接</string>
-    <string name="app_server_no_longer_saved">这台 %1$s 上已不再保存此服务器。请重新连接以打开会话。</string>
-    <string name="app_session_no_longer_available">会话可能已被删除，或服务器不可用。</string>
+    <string name="app_server_no_longer_saved">这台 %1$s 上已不再保存该服务器。请重新连接以打开会话。</string>
+    <string name="app_session_no_longer_available">它可能已被删除，或者服务器暂时不可用。</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已连接到 %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">要删除账户，请先退出登录，再重新登录，然后在 5 分钟内删除。这是为了确认是您本人。</string>
     <string name="app_account_delete_apple_plan">您有通过 App Store 订阅的方案。请先在那里取消，再删除账户。</string>
     <string name="app_account_delete_failed">无法删除您的账户。请再试一次，或写信至 support@rhobear.ai。</string>
-    <string name="app_account_no_servers">你的账户中还没有服务器。在你的服务器上打开 OpenRho 桌面端，并使用同一账户登录。</string>
+    <string name="app_account_no_servers">你的账户下还没有服务器。请在电脑上打开 OpenRho，并用同一个账户在那里登录。</string>
     <string name="app_account_server_online">在线</string>
     <string name="app_account_server_offline">离线</string>
     <string name="app_account_no_browser">此手机上没有可用于登录的浏览器。请安装或启用浏览器后再试一次。</string>
@@ -169,16 +169,17 @@
     <string name="app_plans_cancel_keep">保留套餐</string>
     <string name="app_plans_cancel_at_google">前往 Google 取消</string>
     <string name="app_plans_delete_first">Google Play 仍在续订你的套餐。请先在那里取消，再删除账号。</string>
-    <string name="app_pairing_invalid_code">这不是 OpenRho 配对码。在你的服务器上打开 OpenRho 桌面端，进入设置 → 配对，然后扫码或复制其链接。</string>
+    <string name="app_pairing_invalid_code">这不是 OpenRho 配对码。请在电脑上的 OpenRho 中打开“机器 → 配对手机”（旧版本：设置 → 配对），然后扫描它的 QR 码或复制链接。</string>
     <string name="app_pairing_unusable_address">无法使用此配对码中的“%1$s”：它%2$s。</string>
-    <string name="app_pairing_loopback">该服务器只监听 localhost，因此此 %1$s 无法连接它。请改为在 OpenRho 桌面端的设置 → 配对中配对，此方法在任何网络下都可用。</string>
+    <string name="app_pairing_loopback">该服务器只在 localhost 上监听，所以这台 %1$s 访问不到它。请改用电脑上的 OpenRho，从“机器 → 配对手机”配对（旧版本：设置 → 配对），任何网络下都能用。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">此设备上已不再保存你分享内容到的服务器。请重新连接后再分享。</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">上次使用</string>
-    <string name="app_server_form_hint_new">粘贴 OpenRho 桌面端“设置 → 配对”中的配对链接，或使用你的 OpenRho 服务器对应的地址和密码。</string>
+    <string name="app_server_form_hint_new">粘贴电脑上 OpenRho“机器 → 配对手机”中的配对链接（旧版本：设置 → 配对），或者填写你的 OpenRho 服务器运行时所用的地址和密码。</string>
     <string name="app_server_form_hint_edit_paired">连接此服务器后将保存更改。此服务器已通过配对连接，密码是会话令牌；请扫描新的配对码，不要修改密码。</string>
     <string name="app_server_form_hint_edit">连接此服务器后将保存更改。</string>
+    <string name="app_account_unreachable">暂时无法访问登录服务。请检查网络，或者改为连接你的电脑。</string>
 </resources>

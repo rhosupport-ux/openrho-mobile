@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">正在加载智能体…</string>
     <string name="composer_agent_server_default">服务器默认</string>
     <string name="composer_agent_default_title">默认智能体</string>
-    <string name="composer_agent_default_footer">新会话使用此智能体。每个会话都会记住你选择的智能体。</string>
+    <string name="composer_agent_default_footer">新会话从此智能体开始。每个会话都会记住你的选择。</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">取景器</string>
@@ -105,7 +105,7 @@
     <string name="composer_model_no_results_message">请检查拼写或尝试其他搜索词。</string>
     <string name="composer_model_load_failed_title">无法加载模型</string>
     <string name="composer_model_empty_title">暂无模型</string>
-    <string name="composer_model_empty_message">在服务器上的 OpenRho 中连接提供商，然后再试一次。</string>
+    <string name="composer_model_empty_message">在电脑上的 OpenRho 中连接提供商，然后再试一次。</string>
     <string name="composer_model_unfavorite">取消收藏</string>
     <string name="composer_model_favorite">收藏</string>
     <string name="composer_model_choose_description">选择模型</string>

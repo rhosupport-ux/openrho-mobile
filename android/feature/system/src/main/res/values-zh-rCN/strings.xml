@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_new_session">新建会话</string>
+    <string name="system_new_session">新会话</string>
     <string name="system_start_call">发起通话</string>
     <string name="system_open_session">打开会话</string>
 
@@ -16,17 +16,17 @@
     <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">会话</string>
     <string name="system_project_type_name">项目</string>
-    <string name="system_intent_open_session_description">在 OpenRho 中打开会话。</string>
-    <string name="system_intent_new_session_description">在 OpenRho 中新建会话。</string>
+    <string name="system_intent_open_session_description">在 OpenRho 中打开一个会话。</string>
+    <string name="system_intent_new_session_description">在 OpenRho 中新建一个会话。</string>
     <string name="system_intent_start_voice_call_title">发起语音通话</string>
-    <string name="system_intent_start_voice_call_description">在会话中与 OpenRho 进行语音通话。未指定会话时，将在上次查看的会话中发起通话。</string>
+    <string name="system_intent_start_voice_call_description">在会话中与 OpenRho 发起语音通话。未指定会话时，通话会在你上次查看的会话中开始。</string>
     <string name="system_intent_background_call_title">在后台发起语音通话</string>
     <string name="system_intent_background_call_description">无需打开应用，即可与 OpenRho 进行语音通话。通话会显示在状态栏和锁屏上。</string>
     <string name="system_delivery_type_name">发送方式</string>
     <string name="system_delivery_steer">引导</string>
     <string name="system_delivery_queue">加入队列</string>
     <string name="system_ask_title">询问 OpenRho</string>
-    <string name="system_ask_description">无需打开应用，即可向 OpenRho 会话发送消息。</string>
+    <string name="system_ask_description">向 OpenRho 会话发送消息，无需打开应用。</string>
     <string name="system_ask_message_title">消息</string>
     <string name="system_ask_message_placeholder">想让 OpenRho 做什么？</string>
     <string name="system_ask_session_title">会话</string>
@@ -35,7 +35,7 @@
     <string name="system_ask_sent_to">已发送至“%1$s”</string>
     <string name="system_ask_your_session">你的会话</string>
     <string name="system_ask_no_server">请先打开 OpenRho 并连接服务器。</string>
-    <string name="system_ask_no_project">请先打开 OpenRho 并新建会话。</string>
+    <string name="system_ask_no_project">请先打开 OpenRho 并新建一个会话。</string>
     <string name="system_ask_empty_message">没有可发送的内容。</string>
     <!-- The server's error message follows. -->
     <string name="system_ask_send_failed">无法发送至 OpenRho。%1$s</string>
@@ -56,7 +56,7 @@
     <string name="system_recording_stopped">录音已停止</string>
     <string name="system_recording_stop">停止录音</string>
     <string name="system_recording_stop_title">停止录音</string>
-    <string name="system_recording_new_session">新建会话</string>
+    <string name="system_recording_new_session">新会话</string>
 
     <!-- Live Updates: session run -->
     <string name="system_session_working">工作中</string>
@@ -131,14 +131,14 @@
     <string name="system_push_action_open">打开</string>
     <string name="system_push_hint_answer">输入你的答案</string>
     <string name="system_push_hint_reply">回复 OpenRho</string>
-    <string name="system_push_send_failed">发送失败，点击打开会话。</string>
+    <string name="system_push_send_failed">发送失败。点击打开会话。</string>
 
     <!-- Share sheet: notifications -->
     <string name="system_share_continue_notification_body">点击在 OpenRho 中继续</string>
 
     <!-- Share sheet -->
-    <string name="system_share_your_server">你的服务器</string>
-    <string name="system_share_new_session_in_project">新建会话 · %1$s</string>
+    <string name="system_share_your_server">你的电脑</string>
+    <string name="system_share_new_session_in_project">新会话 · %1$s</string>
     <string name="system_share_save_failed_message">再试一次。如果仍然失败，请清理此设备的存储空间。</string>
     <!-- The session's title, then its project. -->
     <string name="system_share_session_chip_description">%1$s，%2$s</string>
@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">无法为 OpenRho 保存内容</string>
     <string name="system_share_continue_description">在 OpenRho 中继续</string>
     <string name="system_share_no_server_title">请先连接服务器</string>
-    <string name="system_share_no_server_message">打开 OpenRho 并连接到你的服务器，然后再次分享。</string>
+    <string name="system_share_no_server_message">打开 OpenRho 并连接到你的电脑，然后再次分享。</string>
     <string name="system_share_send_later">稍后发送</string>
     <string name="system_share_saved_continue">已保存。打开 OpenRho 以继续</string>
     <string name="system_share_loading_description">正在加载分享的内容</string>

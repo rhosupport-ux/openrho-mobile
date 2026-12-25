@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_start_intro">告诉它你想要什么。\n它会在你自己的电脑上把活干完。</string>
+    <string name="settings_start_models_title">想用哪个模型都行：我们的、你自己的密钥，或者你自己电脑上的免费模型。</string>
+    <string name="settings_start_brain_here_note">在你的电脑上运行，不花钱。我们教你怎么做</string>
+    <string name="settings_start_keep_title">你的聊天和文件都留在你这里。</string>
+    <string name="settings_start_server_intro">服务器就是一台一直开着的电脑。你的电脑关着时，智能体会在那边继续干活。</string>
+    <string name="settings_start_choose_sign_in_note">用 Apple、Google、GitHub 或电子邮件登录。它会自动找到你的电脑</string>
+    <string name="settings_start_choose_computer">连接我的电脑</string>
+    <string name="settings_start_connect_title">连接你的电脑</string>
+    <string name="settings_start_connect_intro">OpenRho 在你的电脑上工作。连上之后，你在任何地方都能和它说话。</string>
+    <string name="settings_start_connect_scan">扫描我电脑上的二维码</string>
+    <string name="settings_start_connect_signed_in">电脑上也已登录？那它会自动出现在这里。</string>
+    <string name="settings_start_link_title">在你的电脑上打开这个</string>
+    <string name="settings_start_tab_chat">聊天</string>
+    <string name="settings_start_print_by">由我们的 3D 引擎早先做出。编辑器可以在你的电脑或 iPad 上运行。</string>
+    <string name="settings_start_servers_line">一台一直开着的电脑，你的电脑关了，你的 AI 还在继续干活。</string>
+    <string name="settings_start_card_skill">你的 AI 会学会这个。它在你的电脑上运行。</string>
+    <string name="settings_start_card_model">在任何聊天里都能选它，用自己的密钥或你的套餐。</string>
+    <string name="settings_start_card_ours">你的 AI 会从你的电脑上用它。</string>
+    <string name="settings_start_ask_model">在聊天里选它</string>
+    <string name="settings_start_sample_note">这只是个示例聊天，仅供看看。图片和回答都是真的。</string>
     <string name="settings_start_you_signed_in">已使用 %1$s 登录</string>
     <string name="settings_start_you_sign_in">登录</string>
     <string name="settings_start_you_sign_out">退出登录</string>

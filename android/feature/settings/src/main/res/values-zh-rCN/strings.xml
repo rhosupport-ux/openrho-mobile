@@ -10,7 +10,7 @@
     <string name="settings_themes_search_placeholder">搜索主题</string>
     <string name="settings_themes_no_matches">没有匹配的主题</string>
     <string name="settings_themes_preview_description">对话记录预览</string>
-    <string name="settings_themes_preview_user_message">帮我改进会话界面。告诉我发现了什么，并说明改动。</string>
+    <string name="settings_themes_preview_user_message">帮我改进会话界面。把你发现的问题告诉我，并说明要改什么。</string>
     <string name="settings_themes_preview_reply">我在 %1$s 中找到了布局问题。对话记录和输入框共用可用高度，所以弹出键盘很适合做压力测试。</string>
 
     <!-- Language -->
@@ -54,9 +54,9 @@
     <string name="settings_email_support">发邮件给支持团队</string>
     <string name="settings_privacy_policy">隐私政策</string>
     <string name="settings_notifications_kind_other_agents">你自己的 Claude 或 Codex 提问</string>
-    <string name="settings_notifications_off_footer">会话完成、提出问题或需要权限时接收通知。</string>
+    <string name="settings_notifications_off_footer">会话完成、提问或需要授权时，会收到通知。</string>
     <string name="settings_notifications_blocked_footer">已在 Android 设置中关闭 OpenRho 的通知。</string>
-    <string name="settings_notifications_unsupported_footer">此服务器不支持通知。请在你的服务器上更新 OpenRho。</string>
+    <string name="settings_notifications_unsupported_footer">这台电脑还不能发送通知。请在电脑上更新 OpenRho。</string>
     <string name="settings_notifications_open_android_settings">打开 Android 设置</string>
 
     <!-- Sessions -->
@@ -78,15 +78,15 @@
     <string name="settings_sessions_thinking_open">始终展开</string>
     <string name="settings_sessions_thinking_folded">折叠</string>
     <string name="settings_sessions_thinking_hidden">隐藏</string>
-    <string name="settings_sessions_new_sessions_header">新建会话</string>
+    <string name="settings_sessions_new_sessions_header">新会话</string>
     <string name="settings_sessions_server_default">服务器默认</string>
     <string name="settings_sessions_default_agent">默认智能体</string>
     <string name="settings_sessions_list_header">会话列表</string>
     <string name="settings_sessions_group_by">分组方式</string>
-    <string name="settings_sessions_open_sessions">已打开的会话</string>
-    <string name="settings_sessions_open_sessions_footer">“已打开的会话”会将你打开的会话保留在列表顶部，直到你关闭它们。</string>
-    <string name="settings_sessions_servers_header">显示以下服务器的会话</string>
-    <string name="settings_sessions_servers_footer">会话列表也会显示其他服务器上的会话。打开时会切换到对应的服务器。</string>
+    <string name="settings_sessions_open_sessions">打开的会话</string>
+    <string name="settings_sessions_open_sessions_footer">“打开的会话”会把你打开的会话留在列表顶部，直到你关闭它们。</string>
+    <string name="settings_sessions_servers_header">显示会话来源</string>
+    <string name="settings_sessions_servers_footer">会话列表也会显示其他服务器里的会话。打开某个会话会切换到它所在的服务器。</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">显示全部 %1$d 台服务器</item>
     </plurals>
@@ -208,6 +208,7 @@
     <string name="settings_connectors_allow_away">它会直接使用 %1$s，不再询问你，在你的电脑上也一样。</string>
     <string name="settings_connectors_no_lock">此手机未设置屏幕锁定。请在 Android 设置中进行设置，然后重新选择“允许”。</string>
     <string name="settings_connectors_may_note">“询问”：智能体每次使用前都会询问。“允许”：仅在发送或删除前询问。“从不”：任何智能体都不得使用。“读取”（更改前）：智能体可读取内容，并在修改前询问。</string>
+    <string name="settings_connectors_unknown_reason">电脑没有说明这个连接器是什么。</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">开启</string>
@@ -221,19 +222,19 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">委派器</string>
     <string name="settings_delegator_other_server_note">“%1$s”在另一台服务器上。请选择此服务器上的会话，或切换服务器。</string>
-    <string name="settings_delegator_mode_footer">内置模式通过 OpenAI 运行，无需会话。OpenRho 会话模式在你服务器上的会话中运行。</string>
+    <string name="settings_delegator_mode_footer">内置模式使用 OpenAI 运行，不需要会话。OpenRho Chat 在你电脑的会话里工作。</string>
     <string name="settings_delegator_built_in">内置</string>
     <string name="settings_delegator_opencode_session">OpenRho 会话</string>
-    <string name="settings_delegator_target_header">目标会话</string>
-    <string name="settings_delegator_target_footer">“自动”使用此服务器上的“Voice”会话。“当前会话”使用屏幕上显示的会话。</string>
+    <string name="settings_delegator_target_header">会话目标</string>
+    <string name="settings_delegator_target_footer">“自动”使用这台服务器上的“Voice”会话。“当前会话”使用屏幕上打开的那个。</string>
     <string name="settings_delegator_automatic">自动</string>
     <string name="settings_delegator_viewed_session">当前会话</string>
     <string name="settings_delegator_search_placeholder">搜索会话</string>
     <string name="settings_delegator_sessions_header">选择会话</string>
-    <string name="settings_delegator_sessions_footer">所选会话会保留原有模型。</string>
-    <string name="settings_delegator_no_sessions">此服务器暂无会话</string>
+    <string name="settings_delegator_sessions_footer">选中的会话会保留自己的模型。</string>
+    <string name="settings_delegator_no_sessions">这台服务器上没有会话</string>
     <string name="settings_delegator_no_matching_sessions">没有匹配的会话</string>
-    <string name="settings_delegator_new_session">新建会话</string>
+    <string name="settings_delegator_new_session">新会话</string>
     <string name="settings_delegator_direct">直连</string>
     <string name="settings_delegator_direct_session_unavailable">直连 · 会话不可用</string>
     <string name="settings_delegator_another_server">%1$s · 其他服务器</string>
@@ -275,7 +276,7 @@
     <string name="settings_voice_read_aloud_sample">你好，我是 Rho。我就是这样朗读回答的。</string>
     <string name="settings_voice_read_aloud_failed">无法播放这个声音。</string>
     <string name="settings_voice_calls_header">通话</string>
-    <string name="settings_voice_raise_to_talk_hint">开启或关闭：在会话中将手机举到耳边时，通过听筒发起通话</string>
+    <string name="settings_voice_raise_to_talk_hint">控制把手机举到耳边时，是否在会话中通过听筒发起通话</string>
     <string name="settings_voice_enable">启用语音</string>
     <string name="settings_voice_model">模型</string>
     <string name="settings_voice_model_description">语音模型</string>
@@ -340,7 +341,7 @@
     <string name="settings_servers_edit_server">编辑 %1$s…</string>
     <string name="settings_servers_rename_message">只有此 %1$s 使用此名称。留空则使用服务器自己的名称。</string>
     <string name="settings_servers_remove_title">移除 %1$s？</string>
-    <string name="settings_servers_remove_message">这会清除此 %1$s 上保存的地址和密码。服务器上的会话不受影响。</string>
+    <string name="settings_servers_remove_message">这会忘记这台 %1$s 上的地址和密码。会话仍保留在上面。</string>
     <string name="settings_servers_remove_server">移除服务器</string>
     <string name="settings_servers_current_server_state">当前服务器，%1$s</string>
     <string name="settings_servers_switch_label">切换到此服务器</string>
@@ -355,12 +356,18 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">粘贴</string>
     <string name="settings_pairing_no_camera_title">无可用相机</string>
-    <string name="settings_pairing_no_camera_message">在服务器上的 OpenRho 桌面端中，从「设置 → 配对」复制配对链接，然后粘贴到这里。</string>
+    <string name="settings_pairing_no_camera_message">在电脑上的 OpenRho 中，从“机器 → 配对手机”复制配对链接（旧版本：设置 → 配对），然后粘贴到这里。</string>
     <string name="settings_pairing_camera_off_title">相机权限未开启</string>
     <string name="settings_pairing_camera_off_message">在设置中允许相机权限以扫描 QR 码，或从 OpenRho 桌面端粘贴配对链接。</string>
     <string name="settings_pairing_nothing_to_paste_title">没有可粘贴的内容</string>
-    <string name="settings_pairing_nothing_to_paste_message">剪贴板里没有配对链接。请在 OpenRho 桌面端的「设置 → 配对」中复制，然后再试一次。</string>
+    <string name="settings_pairing_nothing_to_paste_message">剪贴板里没有配对链接。请在电脑上的 OpenRho 中，从“机器 → 配对手机”复制（旧版本：设置 → 配对），然后再试一次。</string>
     <string name="settings_pairing_point_camera">将相机对准二维码</string>
     <string name="settings_pairing_paste_link">粘贴配对链接</string>
-    <string name="settings_pairing_computer_hint">在你的服务器上，打开 OpenRho 桌面端中的设置 → 配对，或在终端中运行 rho pair。</string>
+    <string name="settings_pairing_computer_hint">在电脑上的 OpenRho 中，打开“机器 → 配对手机”（旧版本：设置 → 配对），或在终端中运行 rho pair。</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_update">更新这台电脑上的 OpenRho 后即可看到</string>
+    <string name="settings_at_work_now_add_computer">添加一台电脑，就能看到它的智能体。</string>
+    <string name="settings_at_work_now_untitled">新会话</string>
+    <string name="settings_at_work_now_opens">打开此会话</string>
 </resources>

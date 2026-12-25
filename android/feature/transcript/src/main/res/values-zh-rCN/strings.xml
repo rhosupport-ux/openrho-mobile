@@ -19,7 +19,7 @@
     <string name="transcript_history_loading_description">正在加载更早的消息</string>
     <string name="transcript_empty_loading_description">正在加载会话</string>
     <string name="transcript_empty_title">暂无消息</string>
-    <string name="transcript_empty_subtitle">在下方开始会话</string>
+    <string name="transcript_empty_subtitle">在下方输入即可开始</string>
     <string name="transcript_compaction_queued">压缩排队中</string>
 
     <!-- Code blocks -->
@@ -184,7 +184,7 @@
     <string name="transcript_failed_send_move_to">移至 %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">新建会话</string>
+    <string name="transcript_session_link_new_session">新会话</string>
     <string name="transcript_links_to_description">链接至 %1$s</string>
     <string name="transcript_link_preview_video">视频</string>
     <string name="transcript_link_preview_post">帖子</string>
