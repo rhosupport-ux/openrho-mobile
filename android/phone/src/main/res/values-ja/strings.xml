@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">モデルのダウンロード</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%% で一時停止</string>
+    <string name="phone_download_checking">ファイルを確認中…</string>
+    <string name="phone_download_ready">準備完了</string>
+    <string name="phone_download_failed">ダウンロードできませんでした</string>
+    <string name="phone_download_waiting">待機中</string>
+    <string name="phone_download_pause">一時停止</string>
+</resources>

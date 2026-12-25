@@ -19,9 +19,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Se încarcă mesajele anterioare</string>
-    <string name="transcript_empty_loading_description">Se încarcă sesiunea</string>
+    <string name="transcript_empty_loading_description">Se încarcă chatul</string>
     <string name="transcript_empty_title">Încă niciun mesaj</string>
-    <string name="transcript_empty_subtitle">Începe sesiunea mai jos</string>
+    <string name="transcript_empty_subtitle">Scrie mai jos ca să începi</string>
     <string name="transcript_compaction_queued">Compactare în așteptare</string>
 
     <!-- Code blocks -->
@@ -78,7 +78,7 @@
     <string name="transcript_tool_failed">Eroare</string>
     <string name="transcript_tool_running">Se execută</string>
     <string name="transcript_tool_completed">Finalizat</string>
-    <string name="transcript_subagent_open_click_label">Deschide sesiunea subagentului</string>
+    <string name="transcript_subagent_open_click_label">Deschide chatul subagentului</string>
     <string name="transcript_tool_group_failed_count">%1$d cu eroare</string>
     <string name="transcript_expanded">Extins</string>
     <string name="transcript_collapsed">Restrâns</string>
@@ -163,6 +163,49 @@
         <item quantity="few">%1$d gânduri</item>
         <item quantity="other">%1$d de gânduri</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s și altele</string>
+    <string name="transcript_tools_searched_web">A căutat pe web</string>
+    <string name="transcript_tools_searched_files">A căutat în fișiere</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">A citit %1$s</string>
+    <string name="transcript_tools_changed_one">A modificat %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">A citit %1$d pagină</item>
+        <item quantity="few">A citit %1$d pagini</item>
+        <item quantity="other">A citit %1$d de pagini</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">A citit %1$d fișier</item>
+        <item quantity="few">A citit %1$d fișiere</item>
+        <item quantity="other">A citit %1$d de fișiere</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">A modificat %1$d fișier</item>
+        <item quantity="few">A modificat %1$d fișiere</item>
+        <item quantity="other">A modificat %1$d de fișiere</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">A rulat %1$d comandă</item>
+        <item quantity="few">A rulat %1$d comenzi</item>
+        <item quantity="other">A rulat %1$d de comenzi</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">A rulat %1$d script</item>
+        <item quantity="few">A rulat %1$d scripturi</item>
+        <item quantity="other">A rulat %1$d de scripturi</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">A întrebat %1$d agent</item>
+        <item quantity="few">A întrebat %1$d agenți</item>
+        <item quantity="other">A întrebat %1$d de agenți</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s folosit de %2$d dată</item>
+        <item quantity="few">%1$s folosit de %2$d ori</item>
+        <item quantity="other">%1$s folosit de %2$d de ori</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Întrebare</string>
@@ -192,7 +235,7 @@
     <string name="transcript_failed_send_move_to">Mută în %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Sesiune nouă</string>
+    <string name="transcript_session_link_new_session">Chat nou</string>
     <string name="transcript_links_to_description">Link către %1$s</string>
     <string name="transcript_link_preview_video">Video</string>
     <string name="transcript_link_preview_post">Postare</string>

@@ -3,5 +3,5 @@
     <string name="system_home_widget_ask_description">Ana ekranınızdan OpenRho\'a sorun veya konuşmak için mikrofona dokunun.</string>
     <string name="system_home_widget_ask_placeholder">İstediğinizi sorun…</string>
     <string name="system_home_widget_ask_placeholder_short">Sorun…</string>
-    <string name="system_home_widget_ask_new_session_in">%1$s projesinde yeni oturum</string>
+    <string name="system_home_widget_ask_new_session_in">Yeni sohbet: %1$s</string>
 </resources>

@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Ուղարկեք տեքստ, լուսանկարներ և ֆայլեր կամ գրելու փոխարեն թելադրեք։</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Կիսվեք ցանկացած հավելվածից՝ ուղիղ նիստում։</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Բացեք նիստերի ցուցակը և շարունակեք այնտեղից, որտեղ կանգնել եք</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Մուտք գործեք RHOBEAR-ով</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Հասեք ձեր հաշվի սերվերներին ցանկացած վայրից՝ առանց հասցեի կամ գաղտնաբառի։</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Մուտք գործեք Apple-ով, Google-ով, GitHub-ով կամ էլ. փոստով ուղարկված հղումով։</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Ձեր սերվերները ցուցակագրվում են հենց որ համակարգչի OpenRho-ն մուտք գործի նույն հաշվով։</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Երբ սերվերը չի պատասխանում, առաջին էկրանն այժմ ասում է, թե ինչ փորձել։</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Կարգավորումներ › Սերվերներ › RHOBEAR հաշիվ</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Հաղորդել պատասխանի մասին</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Ասեք RHOBEAR-ին, երբ պատասխանը վնասակար է կամ սխալ, առանց հավելվածից դուրս գալու։</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Դուք նախապես տեսնում եք հենց այն, ինչ ուղարկվում է՝ պատասխանը և այն գրած մոդելը։</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Այն աշխատում է առանց հաշվի։</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Հպեք վերջին կոճակին ավարտուն պատասխանի տակ</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Խոսեք հաղորդագրության դաշտից</string>
+    <string name="settings_whatsnew_entry_talk_summary">Ձայնի բանալիով դատարկ հաղորդագրության դաշտում ալիք է. հպեք դրան՝ այս զրույցի գործակալի հետ խոսելու համար։</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Գրեք ինչ-որ բան, և այն դառնում է Ուղարկել։</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Կողքի խոսափողը շարունակում է գրել ձեր ասածը։</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Կարգավորումներ › Ձայնը ընդունում է ձեր սեփական OpenAI բանալին անմիջապես հեռախոսում։ Google-ի բանալին գնում է ձեր համակարգիչ։</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Կարգավորումներ › Ձայնը նաև ընտրում է այն ձայնը, որը կարդում է պատասխանները ձեզ։</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Լսելը սկսվում է անմիջապես՝ նաև երկար պատասխանների դեպքում և երբ զանգը անձայն է։</string>
+    <string name="settings_whatsnew_entry_talk_example">Հպեք ալիքին դատարկ հաղորդագրության դաշտում</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Իմացեք, թե ինչու եք անցանց</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Ձեր հեռախոսն ասում է, երբ OpenRho-ն ձեր համակարգչում փակ է, երբ վերջին անգամ համակարգիչը հասանելի էր, կամ որ ինտերնետ չունեք։ Վերադառնալիս այն ինքն է կապվում։</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Տեսեք՝ ինչ է այն անում</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Մինչ գործակալն աշխատում է, զրույցի վերջին տողն ասում է՝ ինչ է կատարվում հիմա։</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Մտածելը և երկար հրամանները հաշվում են վայրկյանները։</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Այն նշում է ֆայլը, որը կարդում կամ գրում է, կայքը, որը բացում է, և հրամանը, որը կատարում է։</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Երբ որոշ ժամանակ բառ չի գալիս կամ կապը կտրվում է, այն ասում է դա։</string>
+    <string name="settings_whatsnew_entry_working_line_example">Մտածում է, 1 ր 12 վրկ</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Զանգեր Google-ի բանալիով</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Ձեր համակարգչում Google-ի բանալին բավական է խոսելու համար. ալիքն ինքն է սկսում զանգը։</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Ավելին յուրաքանչյուր մոդելի մասին</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Մոդելների ցանկը ցույց է տալիս՝ յուրաքանչյուր մոդել որքան է կարդում միանգամից, աչք՝ նկար տեսնող մոդելների կողքին, և մտածողության մակարդակը, որը օգտագործում է, մինչև ընտրեք։</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Կարդալ պատասխանները բարձրաձայն</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Մեկ անջատիչ Կարգավորումներում, Ձայն կամ զրույցի ընտրացանկում, և յուրաքանչյուր ավարտուն պատասխան կարդացվում է ձեզ համար։</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Տեսեք՝ ինչ է այն մտածում</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Հպեք «Մտածում է» գրված տողին և կարդացեք մոդելի մտքերը, երբ դրանք գալիս են։</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Երբ այն պատասխանում է, դրանք ծալվում են մեկ տողի մեջ, որը կարելի է նորից բացել՝ նաև հին զրույցներում։</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Կարգավորումներ › Զրույցներ › Մտածողությունը դրանք միշտ պահում է բաց, ծալված կամ թաքնված ձեր բոլոր սարքերում։</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Երեք րոպե մտածելուց հետո կարող եք ասել՝ Պատասխանիր հիմա, Քիչ մտածիր կամ Շարունակիր։</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Երբ մոդելի ստեղծողը ուղարկում է միայն ամփոփում կամ ոչինչ, այն ասում է դա։</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Մտածեց 43 վրկ</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Ընտրեք ձեր գործակալին</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Մոդելի կողքի անունը պատասխանող գործակալն է։ Հպեք դրան՝ մեկ այլ գործակալ ընտրելու համար։</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Կարգավորումներ › Մոդելներ թաքցնում է այն մոդելները, որոնք երբեք չեք օգտագործում։</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Կարգավորումներ › Զրույցներ ունի մեղմ ձայներ ավարտուն պատասխանի կամ հարցի համար։ Դրանք անջատված են, մինչև չմիացնեք։</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Բաց թողնել և արագացնել</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Մինչ պատասխանը բարձրաձայն կարդացվում է, 15 վայրկյան հետ կամ առաջ անցեք և արագացրեք ձայնը։</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Հպեք արագությանը՝ 1,25, 1,5 կամ 2 անգամ արագ ստանալու համար։ Այն այդպես է մնում հաջորդ պատասխանի համար։</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Գիծը ցույց է տալիս՝ որքան է կարդացվել։</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Լսեք, ապա հպեք 1×-ին</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Վերադարձ մեկ հպումով</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Երբ ձեր RHOBEAR հաշվի համակարգիչը նոր մուտք է պահանջում, դրա ծանուցումն ասում է Մուտք գործել և բացում է հաշիվը, ոչ թե զուգավորման սկաները։</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Հարցնում է մեծ բաներից առաջ</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Նախքան գործակալը կջնջի, կուղարկի, կհրապարակի, կվճարի կամ կմտնի այլ համակարգիչ, քարտը ասում է՝ ինչ, որտեղ և հնարավո՞ր է արդյոք չեղարկել։</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Այո-ն հաշվվում է մեկ անգամ կամ այս ամբողջ զրույցի համար։</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Միշտ-ը ճշգրիտ ցույց է տալիս՝ ինչ և որտեղ եք թույլ տալիս։</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Ո՛չ-ը բառ է տանում իր հետ. գրեք՝ փոխարենը ինչ անի։</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Կարգավորումներ › Ինչ կարող է անել թվարկում է յուրաքանչյուր երկարատև այո։ Հետ վերցրեք մեկը մեկ հպումով։</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Ձեր համակարգչում պետք է OpenRho 2.6։</string>
+    <string name="settings_whatsnew_entry_big_things_example">Խնդրեք գործակալին ջնջել պանակ և տեսեք քարտը</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Բացել OpenRho-ում</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai-ում «Բացել OpenRho-ում»-ը բառերը դնում է ձեր հաղորդագրության դաշտում։ Դուք կարդում, փոխում և ուղարկում եք ինքներդ։</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Ինչ է անում յուրաքանչյուր զրույց</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Ձեր ցանկի յուրաքանչյուր զրույց փոքր նկարով ասում է իր վիճակը՝ աշխատում է, սպասում է և մինչև երբ, պետք է ձեզ, ավարտված է կամ կանգնած է և ինչու։</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Ուղարկված աշխատանք</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Երբ գործակալը ճյուղ է ուղարկում կամ pull request բացում, հաղորդագրության դաշտի վերևի քարտը ցույց է տալիս դա ստուգումներով և GitHub-ի հղումով։</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Ձայներ յուրաքանչյուր ստեղծողից</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Ձայնի էջը թվարկում է յուրաքանչյուր ստեղծողի, որի բանալին ունի ձեր համակարգիչը, պատասխանները ձեզ համար կարդալու և ձեր ասածը գրելու համար։</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Ստեղծողի բանալին մնում է ձեր համակարգչում. ձեր հեռախոսը երբեք չի տեսնում այն։</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Նվագարկեք ձայնը՝ նախքան այն ընտրելը։</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Եթե ստեղծողը չի պատասխանում, հեռախոսի սեփական ձայնը զբաղեցնում է նրա տեղը և ասում է դա։</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Բացեք Կարգավորումներ, Ձայն, ապա Խոսում է, ընտրեք ստեղծող, ընտրեք ձայն և հպեք նվագարկել։</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Ավելացրեք բանալիներ ձեր հեռախոսից</string>
+    <string name="settings_whatsnew_entry_keys_summary">Կարգավորումներ › Բանալիներ ցույց է տալիս, թե մոդելների որ ստեղծողների բանալիներն ունի ձեր համակարգիչը, և այստեղից ավելացնում է մեկը։ Բանալիները պահվում են ձեր համակարգչում, ոչ թե այս հեռախոսում։</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Ընտրեք ստեղծող, տեղադրեք նրա բանալին և պահեք։</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Մեկ ստեղծողի մի քանի բանալի՞ ունեք։ Ընտրեք օգտագործելիքը։</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Հեռվից սկզբում մեկ անգամ թույլ տվեք այս հեռախոսին մտնել ձեր համակարգիչ։</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Այն կարող է բանալի ավելացնել և մեկն ընտրել։ Այն երբեք չի կարող բանալի կարդալ։</string>
+    <string name="settings_whatsnew_entry_keys_example">Ավելացրեք OpenAI բանալի, ապա սկսեք զրույց</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Կարդացեք ձեր կոդը հեռախոսում</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Զրույցի … ընտրացանկն ունի Ֆայլեր. իր սեփական պանակը, պանակ առ պանակ, ձեր հեռախոսում։</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Հպեք ֆայլին՝ գույներով կարդալու համար, Markdown՝ որպես էջ, նկարներ և PDF՝ ինչպես որ կան։</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Անունով որոնումը գտնում է ֆայլը զրույցի պանակում ցանկացած տեղ և ասում է՝ որ պանակում է։</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Երկար սեղմեք ֆայլը, և «Ավելացնել հաղորդագրությանը»-ը այն դնում է ձեր հաղորդագրության մեջ որպես @ հիշատակում։</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… ընտրացանկի «Ցույց տալ թաքնված ֆայլերը»-ը ցույց է տալիս կետով սկսվող անունները։</string>
+    <string name="settings_whatsnew_entry_files_page_example">Բացեք զրույց, հպեք …, ապա Ֆայլեր</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Ձեր կրեդիտը</string>
+    <string name="settings_whatsnew_entry_credit_summary">«Դուք»-ը ցույց է տալիս, թե որքան RHOBEAR կրեդիտ է մնացել ձեզ, քանի դեռ մուտք եք գործել։</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Գրաֆիտ, վարդագույն և պարզ գույներ</string>
+    <string name="settings_whatsnew_entry_skins_summary">Երեք նոր տեսք, յուրաքանչյուրն իր օրով և գիշերով։</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Պարզ գույները տարբերակում են ավարտվածը, սպասողը և կանգնածը կարմիրն ու կանաչը նույն կերպ տեսնողների համար։</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Բաց կամ մուգ այժմ մեկ հպում է Կարգավորումների և Դուք-ի վերևի աջ անկյունում։</string>
+    <string name="settings_whatsnew_entry_skins_example">Կարգավորումներ › Տեսք › Թեմա</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Իմ սերվերները</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Ձեր կապակցած յուրաքանչյուր համակարգիչ ունի մեկ տեղ և մեկ անուն, և դրա մասին հաղորդագրությունն ասում է՝ որն է։</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Ձեր պլանը Դուք-ում</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">«Դուք»-ը ցույց է տալիս ձեր ունեցած պլանը և երբ է այն թարմանում։ «Չեղարկել պլանը»-ն ասում է՝ ինչ եք պահում, ապա բացում է Google Play-ի սեփական էջը։</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Մեկ կոճակ, երեք ձև</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Հաղորդագրության դաշտի կոճակը ալիք է խոսելու համար, սլաք՝ ուղարկելու, քառակուսի՝ կանգնեցնելու, և փոխվում է մեկից մյուսի։</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Ծանուցումներ ձեր համակարգչից</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Ձեր համակարգիչը այս հեռախոսին ասում է, երբ զրույցն ավարտվում է, հարց է տալիս կամ թույլտվություն է պետք, ամեն զրույցի համար, որ այն վարում է։</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Կարգավորումներ › Ծանուցումներ. ընտրեք՝ ինչի համար։ Երբ ձեզ պետք են, երբ ավարտվել է, երբ ինչ-որ բան սխալ է ընթացել։</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Ձեր սեփական Claude-ը կամ Codex-ը համակարգչում ինչ-որ բան հարցնո՞ւմ է։ Մեկ հպումը բացում է դրա հավելվածը։</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Թարմացրեք OpenRho-ն ձեր համակարգչում այն տարբերակին, որը դրանք ուղարկում է։</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">«Թաքցնել բառերը կողպէկրանին»-ը բառերը պահում է բաններից հեռու։</string>
+    <string name="settings_whatsnew_entry_notifications_example">Միացրեք ծանուցումները, ապա գործարկեք զրույց ձեր համակարգչում</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Բաց կոդով լիցենզիաներ</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Կարգավորումները այժմ ցույց են տալիս այն ամենի լիցենզիաները, ինչից կառուցված է OpenRho-ն Android-ի համար։</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Հմտություններ և կապակցիչներ, միացված կամ անջատված</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Կարգավորումներում այժմ կա Հմտությունների էջ և Կապակցիչների էջ։ Տեսեք՝ ինչ է առաջարկում ձեր համակարգիչը, և միացրեք կամ անջատեք յուրաքանչյուրը։</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Յուրաքանչյուր տող ասում է՝ ինչ է անում. Պատրաստ է, Կապվում է, Պետք է մուտք գործել, Անջատված է կամ Չհաջողվեց կապակցվել։</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Մուտք պահանջող կապակցիչն այստեղ ասում է Մուտք գործել կամ թե որտեղ դա անել։</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Այս հեռախոսից ոչինչ չի ավելացվում կամ հեռացվում։</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Բացեք Կարգավորումներ › Կապակցիչներ և անջատեք մեկը</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Ցույց տվեք նկար, մինչ խոսում եք</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Զանգի ժամանակ նկար ավելացրեք հաղորդագրության դաշտին և հարցրեք դրա մասին։ Այն գնում է ձեր հաջորդ ասածի հետ։</string>
+    <string name="settings_whatsnew_entry_timers_title">Ժամանակաչափեր զրույցի մանրամասներում</string>
+    <string name="settings_whatsnew_entry_timers_summary">Տեսեք զրույցի դրած ժամանակաչափերը և թե երբ է յուրաքանչյուրը աշխատելու հաջորդ անգամ։ Դադարեցրեք մեկը կամ ջնջեք։</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Ձայն, որը ապրում է ձեր հեռախոսում</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Ներբեռնեք Alba-ին մեկ անգամ, և նա պատասխանները կկարդա ձեզ անգլերեն, առանց ինտերնետի։</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Ձեր լսածից ոչինչ չի լքում ձեր հեռախոսը։</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Ընտրեք նրան Կարգավորումներ, Ձայն, Խոսում է բաժնում, Android-ի ձայների կողքին։</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Բացեք Կարգավորումներ, Մոդելներ այս հեռախոսում և ներբեռնեք Alba-ին Ձայներ բաժնում</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Զրույց և Կոդ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Ցանկն այժմ ունի երկու ներդիր՝ Զրույց՝ խոսելու, ժամանակաչափերի և ձեր գործակալի համար, և Կոդ՝ կառուցելու համար։</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Զրույցը սկսվում է քիչ գործիքներով։ Բացեք +՝ մեկ զրույցի համար կապակցիչ միացնելու, և միայն դրա։</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Կոդն աշխատում է ինչպես առաջ՝ բոլոր գործիքներով։</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Համակարգիչը, որը դեռ չունի Զրույց ներդիրը, ցանկը պահում է ճիշտ այնպես, ինչպես եղել է։</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Հպեք Զրույց ցանկի վերևում, ապա Նոր զրույց</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Ձեզ համար</string>
+    <string name="settings_whatsnew_entry_for_you_summary">«Նայել շուրջը»-ն այժմ «Ձեզ համար» է. զրույցը ցույց է տալիս մեկ արժանի բան և տալիս է մեկ հարց, որն իրեն պետք է։</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Հպեք ընտրանքին կամ գրեք սեփական խոսքերով։ Ձեր պատասխանը այդ զրույցին գնում է որպես սովորական հաղորդագրություն։</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">«Ավելի ուշ»-ը քարտը պահում է հաջորդ անգամվա համար։ «Պատրաստ է»-ը այն մի կողմ է դնում, իսկ «Հետարկել»-ը վերադարձնում է։</string>
+    <string name="settings_whatsnew_entry_for_you_example">Բացեք «Ձեզ համար»-ը ձեր զրույցների վերևում և պատասխանեք առաջին քարտին</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Մոդելներ այս հեռախոսում</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Մոդելները կարող են պատասխանել հենց հեռախոսում՝ անվճար և առանց ինտերնետի։ Ձեր բառերը մնում են այնտեղ, եթե չթույլատրեք կապակցիչին օգտագործել դրանք։</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Ընտրեք հարմար մոդել, տեսեք՝ որքան տեղ է զբաղեցնում, և դադարեցրեք կամ շարունակեք դրա ներբեռնումը։</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Շարունակեք զրույցը ձեր համակարգչում. զրույցի ընտրացանկն ունի «Շարունակել»՝ համակարգչի անունով։</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Բացեք Կարգավորումներ, ապա Մոդելներ այս հեռախոսում</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Հիմա աշխատում է</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">«Իմ սերվերները»-ն ունի էջ յուրաքանչյուր պահված համակարգչի համար. ինչպես է այն և ինչ զրույցներ են հիմա աշխատում դրա վրա։</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Հպեք զրույցին՝ այն բացելու համար, նույնիսկ եթե այն մեկ այլ համակարգչում է. հեռախոսը սկզբում անցնում է այնտեղ։</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Բացեք Դուք, Իմ սերվերները, ապա Հիմա աշխատում է</string>
 </resources>

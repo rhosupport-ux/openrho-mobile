@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Сесії</string>
-    <string name="system_home_widget_sessions_description">Ваші сесії — спершу ті, що потребують вашої уваги</string>
+    <string name="system_home_widget_sessions_title">Чати</string>
+    <string name="system_home_widget_sessions_description">Ваші чати; спершу ті, що потребують вас</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d потребує уваги</item>
         <item quantity="few">%d потребують уваги</item>
@@ -20,7 +20,7 @@
     <string name="system_home_widget_sessions_offline">Не в мережі · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Не в мережі</string>
     <string name="system_home_widget_sessions_refresh">Оновити</string>
-    <string name="system_home_widget_sessions_empty">Сесій ще немає</string>
+    <string name="system_home_widget_sessions_empty">Чатів ще немає</string>
     <string name="system_home_widget_sessions_needs_input">Потрібна ваша відповідь</string>
     <string name="system_home_widget_sessions_working_now">Працює</string>
     <string name="system_home_widget_sessions_last_seen_working">Останній відомий стан: працює</string>

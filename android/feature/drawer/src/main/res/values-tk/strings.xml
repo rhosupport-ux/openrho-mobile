@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Okalan diýip\nbelle</string>
     <string name="drawer_catch_up_swipe_keep_unread">Okalmadyk\ngoý</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Siziň üçin</string>
+    <string name="drawer_for_you_leave_description">“Siziň üçin” bölümini terk et</string>
+    <string name="drawer_for_you_later">Soňrak</string>
+    <string name="drawer_for_you_done">Taýýar</string>
+    <string name="drawer_for_you_sent">Iberildi</string>
+    <string name="drawer_for_you_open_action">Agentleriňiziň size näme görkezýändigini we näme soraýandygyny görüň</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Sessiýa sanawyny ýapyň</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">“%1$s” pozulsynmy?</string>
     <string name="drawer_delete_session_message">Bu sessiýany ähli müşderiler üçin serwerden aýyrýar.</string>
     <string name="drawer_new_session">Täze sessiýa</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Söhbet</string>
+    <string name="drawer_side_code">Kod</string>
+    <string name="drawer_side_label">Söhbet ýa-da kod</string>
     <string name="drawer_start_voice_call_description">Sesli jaňy başlat</string>
 
     <!-- Archived page -->
@@ -128,6 +140,8 @@
     <string name="drawer_row_pinned_state">Berkidilen</string>
     <string name="drawer_row_muted_state">Bildirişleri öçürilen</string>
     <string name="drawer_row_hidden_state">Gizlenen</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Başlan: %1$s</string>
     <string name="drawer_row_unread_state">Okalmadyk</string>
     <string name="drawer_row_unsent_failed_state">Iberip bolmady</string>
     <string name="drawer_row_unsent_sending_state">Iberilýär</string>
@@ -176,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Tekst geldikçe süýşüriş ýerini saklaň.</string>
     <string name="drawer_appearance_preview_change_tools">**Guralyň gidişine** göz gezdirmegi aňsatlaşdyryň.</string>
     <string name="drawer_notifications_change_error">Bildirişleri üýtgedip bolmady. Täzeden synanyş.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Kompýuteriňize has täze OpenRho gerek.</string>
 </resources>

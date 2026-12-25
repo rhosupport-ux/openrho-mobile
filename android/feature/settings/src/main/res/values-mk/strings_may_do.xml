@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Што може да прави</string>
-    <string name="settings_may_do_every_chat">Секоја сесија</string>
-    <string name="settings_may_do_every_chat_footer">Променете ја за една сесија во нејзиното мени. За секоја сесија, променете ја на твојот сервер.</string>
+    <string name="settings_may_do_every_chat">Секој чет</string>
+    <string name="settings_may_do_every_chat_footer">Промени го за еден чет во менито на тој чет. За секој чет, промени го на твојот компјутер.</string>
     <string name="settings_may_do_mode_ask">Прашај ме прво</string>
     <string name="settings_may_do_mode_big">Прашај за големи работи</string>
     <string name="settings_may_do_mode_go">Само напред</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Земи назад %1$s</string>
     <string name="settings_may_do_take_back_footer">Земи една назад и повторно ќе те праша.</string>
-    <string name="settings_may_do_place_chat">Во една сесија</string>
+    <string name="settings_may_do_place_chat">Во еден чет</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">Во папката %1$s</string>
     <string name="settings_may_do_place_one_folder">Во една папка</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Со %1$s</string>
     <string name="settings_may_do_place_one_connector">Со еден конектор</string>
-    <string name="settings_may_do_place_everywhere">Насекаде на овој сервер</string>
-    <string name="settings_may_do_place_computer">На овој сервер</string>
+    <string name="settings_may_do_place_everywhere">Насекаде на овој компјутер</string>
+    <string name="settings_may_do_place_computer">На овој компјутер</string>
     <string name="settings_may_do_load_failed_title">Не успеа вчитувањето на дозволите</string>
-    <string name="settings_may_do_update_title">Ажурирај го OpenRho на твојот сервер</string>
+    <string name="settings_may_do_update_title">Ажурирај го OpenRho на твојот компјутер</string>
     <string name="settings_may_do_update_description">Неговата верзија сè уште не ја има оваа листа.</string>
 </resources>

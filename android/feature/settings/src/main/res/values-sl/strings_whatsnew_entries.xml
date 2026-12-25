@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Pošiljajte besedilo, fotografije in datoteke ali pa namesto tipkanja uporabite narekovanje.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Delite vsebino iz katere koli aplikacije neposredno v sejo.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Odprite seznam sej in nadaljujte, kjer ste ostali</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Prijava z RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Dosežite strežnike svojega računa od koder koli, brez naslova ali gesla.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Prijavite se z Applom, Googlom, GitHubom ali povezavo v e-pošti.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Vaši strežniki se prikažejo, takoj ko je OpenRho na računalniku prijavljen z istim računom.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Ko strežnik ne odgovarja, prvi zaslon zdaj pove, kaj poskusiti.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Nastavitve › Strežniki › Račun RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Prijavi odgovor</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Povejte RHOBEAR, kadar je odgovor škodljiv ali napačen, ne da bi zapustili aplikacijo.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Najprej točno vidite, kaj se pošlje: odgovor in model, ki ga je napisal.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Deluje brez računa.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Dotaknite se zadnjega gumba pod končanim odgovorom</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Govorite iz polja za sporočilo</string>
+    <string name="settings_whatsnew_entry_talk_summary">S ključem za glas je v praznem polju za sporočilo val: dotaknite se ga, da govorite z agentom tega klepeta.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Napišite karkoli in postane Pošlji.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofon zraven še naprej zapisuje, kar rečete.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Nastavitve › Glas sprejme vaš lasten ključ OpenAI neposredno v telefonu. Ključ Google gre na vaš računalnik.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Nastavitve › Glas izbere tudi glas, ki vam bere odgovore.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Poslušanje se začne takoj, tudi pri dolgih odgovorih in ko je zvonjenje utišano.</string>
+    <string name="settings_whatsnew_entry_talk_example">Dotaknite se vala v praznem polju za sporočilo</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Izvedite, zakaj ste brez povezave</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefon vam pove, kdaj je OpenRho na računalniku zaprt, kdaj je bil računalnik nazadnje dosegljiv ali da nimate interneta. Ko se vrne, se poveže sam.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Poglejte, kaj dela</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Medtem ko agent dela, zadnja vrstica klepeta pove, kaj se dogaja zdaj.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Razmišljanje in dolgi ukazi štejejo sekunde.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Navede datoteko, ki jo bere ali piše, spletno mesto, ki ga odpre, in ukaz, ki ga požene.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Ko nekaj časa ne prispe nobena beseda ali se povezava prekine, to pove.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Razmišlja, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Klici s ključem Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Ključ Google na vašem računalniku zadošča za pogovor: val sam začne klic.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Več o vsakem modelu</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Seznam modelov pokaže, koliko vsak model prebere naenkrat, oko ob modelih, ki vidijo slike, in raven razmišljanja, ki jo uporablja, dokler ne izberete.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Beri odgovore na glas</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Eno stikalo v Nastavitvah, Glas ali v meniju klepeta in vsak končan odgovor se vam prebere.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Poglejte, kaj misli</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Dotaknite se vrstice z besedo Razmišlja in berite misli modela, ko prihajajo.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Ko odgovori, se strnejo v eno vrstico, ki jo lahko znova odprete, tudi v starih klepetih.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Nastavitve › Klepeti › Razmišljanje jih na vseh vaših napravah drži vedno odprte, strnjene ali skrite.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Po treh minutah razmišljanja lahko rečete Odgovori zdaj, Manj razmišljaj ali Nadaljuj.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Ko ustvarjalec modela pošlje samo povzetek ali nič, to pove.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Razmišljal 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Izberite svojega agenta</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Ime ob modelu je agent, ki odgovarja. Dotaknite se ga, da izberete drugega.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Nastavitve › Modeli skrije modele, ki jih nikoli ne uporabljate.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Nastavitve › Klepeti imajo nežne zvoke za končan odgovor ali vprašanje. Izklopljeni so, dokler jih ne vklopite.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Preskoči in pohitri</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Med glasnim branjem odgovora skočite 15 sekund nazaj ali naprej in pohitrite glas.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Dotaknite se hitrosti za 1,25-, 1,5- ali 2-krat hitreje. Tako ostane za naslednji odgovor.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Črta kaže, koliko je prebranega.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Poslušajte, nato se dotaknite 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Nazaj z enim dotikom</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Ko računalnik z vašega računa RHOBEAR zahteva novo prijavo, njegovo obvestilo pravi Prijava in odpre račun, ne optičnega bralnika za seznanjanje.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Vpraša pred velikimi stvarmi</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Preden agent izbriše, pošlje, objavi, plača ali vstopi na drug računalnik, kartica pove, kaj, kje in ali se da razveljaviti.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Da velja enkrat ali za ves ta klepet.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Vedno pokaže natanko, kaj dovoljujete in kje.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Ne s seboj odnese besedo: napišite, kaj naj naredi namesto tega.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Nastavitve › Kaj sme početi navede vsak trajni da. Enega prekličete z dotikom.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Na vašem računalniku potrebuje OpenRho 2.6.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Prosite agenta, naj izbriše mapo, in poglejte kartico</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Odpri v OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Na rhobear.ai »Odpri v OpenRho« postavi besede v vaše polje za sporočilo. Vi jih preberete, spremenite in pošljete sami.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Kaj počne vsak klepet</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Vsak klepet na vašem seznamu z majhno sličico pove, kako mu gre: dela, čaka in do kdaj, potrebuje vas, končan ali ustavljen in zakaj.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Potisnjeno delo</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Ko agent potisne vejo ali odpre zahtevek za združitev, ga kartica nad poljem za sporočilo prikaže s preverjanji in povezavo do GitHuba.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Glasovi vsakega ustvarjalca</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Stran Glas našteje vsakega ustvarjalca, katerega ključ ima vaš računalnik, da vam bere odgovore in zapisuje, kar rečete.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Ključ ustvarjalca ostane na vašem računalniku: vaš telefon ga nikoli ne vidi.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Preden glas izberete, ga predvajajte.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Če ustvarjalec ne odgovori, prevzame glas telefona sam in to pove.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Odprite Nastavitve, Glas, nato Govori, izberite ustvarjalca, izberite glas in se dotaknite predvajaj.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Dodajte ključe s telefona</string>
+    <string name="settings_whatsnew_entry_keys_summary">Nastavitve › Ključi pokažejo, katerim ustvarjalcem modelov ima vaš računalnik ključ, in od tu dodajo novega. Ključi se shranijo na vašem računalniku, ne na tem telefonu.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Izberite ustvarjalca, prilepite njegov ključ in shranite.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Več ključev za enega ustvarjalca? Izberite tistega, ki naj se uporabi.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Od daleč najprej enkrat spustite ta telefon na svoj računalnik.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Lahko doda ključ in izbere enega. Ključa ne more nikoli prebrati.</string>
+    <string name="settings_whatsnew_entry_keys_example">Dodajte ključ OpenAI, nato začnite klepet</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Berite svojo kodo v telefonu</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Meni … klepeta ima Datoteke: njegovo lastno mapo, mapo za mapo, v vašem telefonu.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Dotaknite se datoteke, da jo preberete v barvah, Markdown kot stran, slike in PDF takšne, kot so.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Iskanje po imenu najde datoteko kjer koli v mapi klepeta in pove, v kateri mapi je.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Pridržite datoteko in »Dodaj sporočilu« jo vstavi v vaše sporočilo kot omembo z @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">»Pokaži skrite datoteke« v meniju … prikaže imena, ki se začnejo s piko.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Odprite klepet, dotaknite se … nato Datoteke</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Vaš kredit</string>
+    <string name="settings_whatsnew_entry_credit_summary">»Vi« pokaže, koliko kredita RHOBEAR vam ostane, medtem ko ste prijavljeni.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, roza in čiste barve</string>
+    <string name="settings_whatsnew_entry_skins_summary">Trije novi videzi, vsak s svojim dnem in nočjo.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Čiste barve ločijo končano, čakajoče in ustavljeno za ljudi, ki rdečo in zeleno vidijo enako.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Svetlo ali temno je zdaj en dotik v zgornjem desnem kotu Nastavitev in Vi.</string>
+    <string name="settings_whatsnew_entry_skins_example">Nastavitve › Videz › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Moji strežniki</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Vsak računalnik, ki ga povežete, ima eno mesto in eno ime, sporočilo o njem pa pove, kateri je.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Vaš paket pod Vi</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">»Vi« pokaže paket, ki ga imate, in kdaj se obnovi. »Prekliči paket« pove, kaj obdržite, nato odpre Googlovo stran Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">En gumb, tri oblike</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Gumb v polju za sporočilo je val za govor, puščica za pošiljanje in kvadrat za ustavitev ter se spreminja iz enega v drugega.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Obvestila z vašega računalnika</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Vaš računalnik temu telefonu pove, ko se klepet konča, zastavi vprašanje ali potrebuje dovoljenje, za vsak klepet, ki ga vodi.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Nastavitve › Obvestila: izberite, za kaj. Ko vas potrebuje, ko je končano, ko je šlo kaj narobe.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Vaš lasten Claude ali Codex na računalniku nekaj sprašuje? En dotik odpre njegovo aplikacijo.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Posodobite OpenRho na računalniku na različico, ki jih pošilja.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">»Skrij besede na zaklenjenem zaslonu« drži besede stran od pasice.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Vklopite obvestila, nato zaženite klepet na računalniku</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Odprtokodne licence</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Nastavitve zdaj prikažejo licence vsega, iz česar je zgrajen OpenRho za Android.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Veščine in povezovalniki, vklopljeni ali izklopljeni</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Nastavitve imajo zdaj stran Veščine in stran Povezovalniki. Poglejte, kaj ponuja vaš računalnik, in vsakega vklopite ali izklopite.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Vsaka vrstica pove, kaj počne: Pripravljeno, Povezovanje, Potrebna je prijava, Izklopljeno ali Povezava ni uspela.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Povezovalnik, ki potrebuje prijavo, tu pove Prijava ali kje to storiti.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">S tega telefona se nič ne doda ali odstrani.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Odprite Nastavitve › Povezovalniki in enega izklopite</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Pokažite mu sliko med govorjenjem</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Med klicem dodajte sliko v polje za sporočilo in vprašajte o njej. Gre skupaj z naslednjim, kar rečete.</string>
+    <string name="settings_whatsnew_entry_timers_title">Časovniki v podrobnostih klepeta</string>
+    <string name="settings_whatsnew_entry_timers_summary">Poglejte časovnike, ki jih je nastavil klepet, in kdaj se vsak naslednjič zažene. Enega ustavite ali izbrišite.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Glas, ki živi v vašem telefonu</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Enkrat prenesite Albo in vam bo brala odgovore v angleščini, brez interneta.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Nič, kar slišite, ne zapusti vašega telefona.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Izberite jo v Nastavitvah, Glas, Govori, ob glasovih Androida.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Odprite Nastavitve, Modeli na tem telefonu in prenesite Albo pod Glasovi</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Klepet in koda</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Seznam ima zdaj dva zavihka: Klepet za pogovor, časovnike in vašega agenta ter Koda za gradnjo.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Klepet se začne z nekaj orodji. Odprite +, da vklopite povezovalnik za en klepet, in samo zanj.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Koda deluje kot prej, z vsemi orodji.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Računalnik, ki zavihka Klepet še nima, ohrani seznam točno takšen, kot je bil.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Dotaknite se Klepet nad seznamom, nato Nov klepet</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Za vas</string>
+    <string name="settings_whatsnew_entry_for_you_summary">»Poglejte naokoli« je zdaj »Za vas«: klepet pokaže eno stvar, ki je vredna ogleda, in zastavi eno vprašanje, ki ga potrebuje.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Dotaknite se izbire ali pišite s svojimi besedami. Vaš odgovor gre v ta klepet kot običajno sporočilo.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">»Pozneje« kartico obdrži za naslednjič. »Končano« jo odloži, »Razveljavi« pa jo vrne.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Odprite »Za vas« nad svojimi klepeti in odgovorite na prvo kartico</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modeli na tem telefonu</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modeli lahko odgovarjajo kar na telefonu, brezplačno in brez interneta. Vaše besede ostanejo tam, razen če povezovalniku dovolite, da jih uporabi.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Izberite model, ki ustreza, poglejte, koliko prostora zaseda, ter njegov prenos ustavite ali nadaljujte.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Nadaljujte klepet na računalniku: meni klepeta ima »Nadaljuj na« z imenom računalnika.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Odprite Nastavitve, nato Modeli na tem telefonu</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Zdaj na delu</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">»Moji strežniki« imajo stran za vsak shranjen računalnik: kako mu gre in kateri klepeti zdaj delajo na njem.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Dotaknite se klepeta, da ga odprete, tudi na drugem računalniku: telefon najprej preklopi tja.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Odprite Vi, Moji strežniki, nato Zdaj na delu</string>
 </resources>

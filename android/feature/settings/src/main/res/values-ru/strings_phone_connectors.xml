@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Коннекторы на этом %1$s</string>
+    <string name="settings_phone_connectors_intro">Этот %1$s обращается к коннектору напрямую. То, что модель ему передаёт, покидает этот %1$s; каждый раз она сначала спрашивает вас.</string>
+    <string name="settings_phone_connectors_no_model">Здесь пока нет моделей, умеющих с ними работать. Подходящие модели отмечены на предыдущей странице.</string>
+    <string name="settings_phone_connectors_ours">Подключить RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Наши инструменты. Достаточно войти один раз.</string>
+    <string name="settings_phone_connectors_ours_footer">Некоторые инструменты расходуют баланс RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Другой коннектор по адресу</string>
+    <string name="settings_phone_connectors_key">Ключ</string>
+    <string name="settings_phone_connectors_key_show">У меня есть ключ</string>
+    <string name="settings_phone_connectors_connect">Подключиться</string>
+    <string name="settings_phone_connectors_another_footer">Подойдёт любой сервер MCP. Если потребуется вход, откроется его страница. Ключ остаётся на этом %1$s.</string>
+    <string name="settings_phone_connectors_pick">Выбрать инструменты</string>
+    <string name="settings_phone_connectors_on">Включено %1$d из %2$d инструментов</string>
+    <string name="settings_phone_connectors_check">Проверить снова</string>
+    <string name="settings_phone_connectors_remove">Удалить</string>
+    <string name="settings_phone_connectors_remove_title">Удалить этот коннектор?</string>
+    <string name="settings_phone_connectors_remove_more">Модели на этом %1$s больше не смогут использовать %2$s, и вы выйдете из него здесь.</string>
+    <string name="settings_phone_connectors_keep">Оставить</string>
+    <string name="settings_phone_connectors_footer">Модель на телефоне различает до %1$d инструментов. Включите нужные.</string>
+</resources>

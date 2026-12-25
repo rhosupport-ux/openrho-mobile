@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Cosa può fare</string>
-    <string name="settings_may_do_every_chat">Ogni sessione</string>
-    <string name="settings_may_do_every_chat_footer">Modificala per una singola sessione dal menu di quella sessione. Per tutte le sessioni, modificala dal tuo server.</string>
+    <string name="settings_may_do_every_chat">Ogni chat</string>
+    <string name="settings_may_do_every_chat_footer">Modificalo per una chat dal menu di quella chat. Per tutte le chat, modificalo sul tuo computer.</string>
     <string name="settings_may_do_mode_ask">Chiedimi prima</string>
     <string name="settings_may_do_mode_big">Chiedi per le cose importanti</string>
     <string name="settings_may_do_mode_go">Vai pure</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Rimuovi %1$s</string>
     <string name="settings_may_do_take_back_footer">Rimuovine una, e ti chiederà di nuovo.</string>
-    <string name="settings_may_do_place_chat">In una sessione</string>
+    <string name="settings_may_do_place_chat">In una chat</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">Nella cartella %1$s</string>
     <string name="settings_may_do_place_one_folder">In una cartella</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Con %1$s</string>
     <string name="settings_may_do_place_one_connector">Con un connettore</string>
-    <string name="settings_may_do_place_everywhere">Ovunque su questo server</string>
-    <string name="settings_may_do_place_computer">Su questo server</string>
+    <string name="settings_may_do_place_everywhere">Ovunque su questo computer</string>
+    <string name="settings_may_do_place_computer">Su questo computer</string>
     <string name="settings_may_do_load_failed_title">Impossibile caricare cosa può fare</string>
-    <string name="settings_may_do_update_title">Aggiorna OpenRho sul tuo server</string>
+    <string name="settings_may_do_update_title">Aggiorna OpenRho sul tuo computer</string>
     <string name="settings_may_do_update_description">La sua versione non ha ancora questo elenco.</string>
 </resources>

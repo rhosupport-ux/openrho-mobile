@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Les sessions del teu servidor, al mòbil. Llegeix-les mentre treballen i envia el pas següent.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Aparella un servidor amb un codi o la seva adreça, i canvia entre servidors des de la llista de sessions.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Els xats del teu servidor, al teu mòbil. Segueix-los mentre treballen i envia el pas següent.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Aparella un servidor amb un codi o amb la seva adreça, i canvia entre servidors des de la llista de xats.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Envia text, fotos i fitxers, o dicta en lloc d\'escriure.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Comparteix des de qualsevol aplicació directament a una sessió.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Obre la llista de sessions i repren on ho havies deixat</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Comparteix des de qualsevol aplicació directament a un xat.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Obre la llista de xats i continua on ho vas deixar</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">Inicia la sessió amb RHOBEAR</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Parla des de la caixa de missatges</string>
-    <string name="settings_whatsnew_entry_talk_summary">Amb una tecla de veu, la caixa de missatges buida té una ona: toca-la per parlar amb l\'agent d\'aquesta sessió.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Amb una tecla de veu, el camp de missatge buit té una ona: toca-la per parlar amb l\'agent d\'aquest xat.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Escriu alguna cosa i es converteix en Envia.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">El micròfon que en té al costat segueix escrivint el que dius.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">Configuració › Veu accepta la tecla OpenAI que tinguis, directament al mòbil. Una tecla de Google va a l\'ordinador.</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">Mira què està fent</string>
-    <string name="settings_whatsnew_entry_working_line_summary">Mentres l\'agent treballa, l\'última línia de la sessió explica què passa ara mateix.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Mentre l\'agent treballa, l\'última línia del xat diu què passa ara mateix.</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">Pensant i ordres llargues compten els segons.</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">Indica el fitxer que llegeix o escriu, el lloc que obre i l\'ordre que executa.</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">Quan passa una estona sense que surti cap paraula, o es perd la connexió, ho diu.</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">Llegeix les respostes en veu alta</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Amb un interruptor a Configuració, Veu, o al menú d\'una sessió, totes les respostes acabades te les llegeix.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Un interruptor a Configuració, Veu, o al menú d\'un xat, i totes les respostes acabades te les llegiran en veu alta.</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">Mira què pensa</string>
     <string name="settings_whatsnew_entry_thoughts_summary">Toca la línia que diu Pensant i llegeix els pensaments del model a mesura que arriben.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">Quan respon, es pleguen en una línia que pots tornar a obrir, també en sessions antigues.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">Configuració › Sessions › Pensant els manté oberts sempre, plegats o amagats, a tots els teus dispositius.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Quan respon, es pleguen en una línia que pots tornar a obrir, també en xats antics.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Configuració › Xats › Pensant les deixa sempre obertes, plegades o ocultes, a tots els teus dispositius.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">Després de tres minuts pensant pots dir Respon ara, Pensa menys o Continua.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">Quan el creador d\'un model només n\'envia un resum, o res, ho diu.</string>
     <string name="settings_whatsnew_entry_thoughts_example">Pensament de 43 s</string>
@@ -72,8 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">Tria el teu agent</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">El nom que hi ha al costat del model és l\'agent que respon. Toca\'l per triar-ne un d\'altre.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Configuració › Models amaga els models que mai no fas servir.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Configuració › Sessions té sons suaus per a una resposta acabada o una pregunta. Estan desactivats fins que els actives.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Pla ▾</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Configuració › Xats té sons suaus per a una resposta acabada o una pregunta. Estan desactivats fins que els actives.</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Omet i accelera</string>
@@ -89,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">Pregunta abans de coses importants</string>
     <string name="settings_whatsnew_entry_big_things_summary">Abans que un agent suprimeixi, enviï, publiqui, pagui o entri en un altre ordinador, una targeta diu què, on i si es pot desfer.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">Un sí compta una vegada, o per a tota aquesta sessió.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Un «sí» compta una vegada, o per tot aquest xat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Sempre mostra exactament què permetes, i on.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">El «No» s\'acompanya d\'una paraula: escriu què ha de fer en lloc.</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">Configuració › Què pot fer llista tots els sí permanents. Torna\'n un enrere amb un toc.</string>
@@ -101,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">A rhobear.ai, Obre a OpenRho posa les paraules al quadre de missatges. Les llegeixes, les canviess i les envies tu mateix.</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">Què fa cada sessió</string>
-    <string name="settings_whatsnew_entry_true_states_summary">Cada sessió de la llista diu com està, amb un dibuix petit: Treballant, Esperant i fins a quan, Et necessita, Fet o Aturat i per què.</string>
+    <string name="settings_whatsnew_entry_true_states_title">Què està fent cada xat</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Cada xat de la llista diu com està, amb un dibuix petit: Treballant, Esperant i fins quan, Et necessita, Fet, o Aturat i per què.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">Feina pujada</string>
@@ -110,29 +109,29 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Veus de cada fabricant</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">La pàgina Veu llista tots els fabricants per als quals l\'ordinador té una tecla, per llegir-te les respostes i per escriure el que digues.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">La tecla d\'un fabricant es queda a l\'ordinador: el mòbil no la veu mai.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">La pàgina Veu llista tots els fabricants per als quals el teu ordinador té una tecla, per llegir-te les respostes i per escriure el que dius.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">La tecla d\'un fabricant es queda al teu ordinador: el teu mòbil no la veu mai.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Reprodueix una veu abans de triar-la.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Si un fabricant no respon, la veu del propi mòbil agafa el relleu i ho diu.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Obre Configuració, Veu i després Parla, tria un fabricant, tria una veu i prem Reprodueix.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Afegeix connexions des del mòbil</string>
-    <string name="settings_whatsnew_entry_keys_summary">Configuració › Connexions mostra quins fabricants de models tenen tecla a l\'ordinador, i des d\'aquí en pots afegir una. Les tecles es desen a l\'ordinador, no en aquest mòbil.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Configuració › Connexions mostra quins fabricants de models tenen una tecla al teu ordinador, i n\'afegeix una aquí. Les tecles es desen al teu ordinador, no en aquest mòbil.</string>
     <string name="settings_whatsnew_entry_keys_detail_1">Tria un fabricant, enganxa-ne la tecla i desa.</string>
     <string name="settings_whatsnew_entry_keys_detail_2">Diverses tecles per a un fabricant? Tria la que vols fer servir.</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">Des de lluny, primer deixa entrar aquest mòbil a l\'ordinador una vegada.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Des de fora, autoritza primer aquest mòbil una vegada al teu ordinador.</string>
     <string name="settings_whatsnew_entry_keys_detail_4">Pot afegir una tecla i triar-ne una. Mai no pot llegir-ne cap.</string>
-    <string name="settings_whatsnew_entry_keys_example">Afegeix una tecla d\'OpenAI i després inicia una sessió</string>
+    <string name="settings_whatsnew_entry_keys_example">Afegeix una tecla d\'OpenAI i després comença un xat</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Llegeix el teu codi al mòbil</string>
-    <string name="settings_whatsnew_entry_files_page_summary">El menú … d\'una sessió té Fitxers: la seva carpeta, carpeta per carpeta, al teu mòbil.</string>
+    <string name="settings_whatsnew_entry_files_page_summary">El menú … d\'un xat té Fitxers: la seva carpeta, una carpeta per una, al teu mòbil.</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">Prem un fitxer per llegir-lo a color, el Markdown com una pàgina, les imatges i els PDF tal com són.</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">Cerca per nom troba un fitxer a qualsevol lloc de la carpeta de la sessió i diu en quina carpeta és.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">La cerca pel nom troba un fitxer a qualsevol part de la carpeta del xat i diu en quina carpeta és.</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">Mantenir premut un fitxer i prémer Afegeix al missatge el posa al teu missatge, com una menció amb @.</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">L\'opció Mostra els fitxers ocults del menú … fa veure els noms que comencen per un punt.</string>
-    <string name="settings_whatsnew_entry_files_page_example">Obre una sessió, prem … i després Fitxers</string>
+    <string name="settings_whatsnew_entry_files_page_example">Obre un xat, toca … i després Fitxers</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">El teu crèdit</string>
@@ -147,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">Els meus servidors</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">Cada ordinador al qual et connectes té un lloc i un nom propis, i un missatge sobre un d\'ells diu quin és.</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Cada ordinador que connectes té un lloc i un nom propis, i un missatge sobre un d\'ells et diu quin és.</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">El teu pla, a Tu</string>
@@ -159,12 +158,12 @@
 
     <!-- 2026-12-24-13-notifications -->
     <string name="settings_whatsnew_entry_notifications_title">Notificacions del teu ordinador</string>
-    <string name="settings_whatsnew_entry_notifications_summary">L\'ordinador avisa aquest mòbil quan una sessió acaba, fa una pregunta o necessita permís, per a totes les sessions que executa.</string>
+    <string name="settings_whatsnew_entry_notifications_summary">El teu ordinador avisa el mòbil quan un xat s\'acaba, fa una pregunta o necessita permís, per a cada xat que executa.</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">Configuració › Notificacions: tria per a què. Quan et necessita, quan ha acabat, quan alguna cosa ha anat malament.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">El teu Claude o Codex demana alguna cosa a l\'ordinador? Un toc obre l\'aplicació.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_3">Actualitza l\'OpenRho de l\'ordinador a una versió que les enviï.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">El teu Claude o Codex demana alguna cosa a l\'ordinador? Un toc obre la seva aplicació.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Actualitza l\'OpenRho del teu ordinador a una versió que les enviï.</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">L\'opció Amaga paraules a la pantalla de bloqueig deixa les paraules fora del bàner.</string>
-    <string name="settings_whatsnew_entry_notifications_example">Activa les notificacions i després executa una sessió a l\'ordinador</string>
+    <string name="settings_whatsnew_entry_notifications_example">Activa les notificacions i després executa un xat a l\'ordinador</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">Llicències de codi obert</string>
@@ -172,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">Habilitats i connecters, Activat o Desactivat</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Configuració ara té una pàgina d\'Habilitats i una de Connectors. Mira què t\'ofereix l\'ordinador i activar-los o desactivar-los un a un.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Configuració ara té una pàgina d\'Habilitats i una pàgina de Connectors. Mira què t\'ofereix l\'ordinador i activa\'ls o desactiva\'ls un a un.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Cada fila diu què està fent: A punt, Connectant, Cal iniciar sessió, Desactivat o No s\'ha pogut connectar.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Un connector que necessita iniciar sessió diu Inicia la sessió aquí, o on cal fer-ho.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">No s\'afegeix ni se suprimeix res d\'aquest mòbil.</string>
@@ -181,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Mostra-li una imatge mentre parles</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Afegeix una imatge al quadre de missatges durant una trucada i pregunta-li\'n. S\'envia amb el que diguis a continuació.</string>
-    <string name="settings_whatsnew_entry_timers_title">Els temporitzadors als detalls d\'una sessió</string>
-    <string name="settings_whatsnew_entry_timers_summary">Mira quins temporitzadors hi ha configurats en una sessió i quan s\'executa cadascun. Posa\'n un en pausa o suprimeix-lo.</string>
+    <string name="settings_whatsnew_entry_timers_title">Temporitzadors als detalls del xat</string>
+    <string name="settings_whatsnew_entry_timers_summary">Mira els temporitzadors que ha configurat un xat i quan s\'executa cadascun el proper cop. Pausa\'n un o suprimeix-lo.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">Una veu que viu al teu mòbil</string>
@@ -190,10 +189,28 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Res del que escoltes surt del teu mòbil.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Tria-la a Configuració, Veu, Parla, al costat de les veus que té l\'Android.</string>
     <string name="settings_whatsnew_entry_phone_voice_example">Obre Configuració, Models en aquest mòbil, i descarrega l\'Alba a Veus</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">Sessió i Codi</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">La llista ara té dues pestanyes: Sessió per parlar, posar temporitzadors i parlar amb el teu agent, i Codi per crear coses.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Sessió comença amb poques eines. Obre + per activar un connector en una sessió, i només en aquesta.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Xat i Codi</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">La llista ara té dues pestanyes: Xat per parlar, temporitzadors i el teu agent, i Codi per crear coses.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">El Xat comença amb poques eines. Obre + per activar un connector en un xat, i només en aquest.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Codi funciona igual que abans, amb totes les eines.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Un servidor que encara no té la pestanya Sessió manté la llista tal com era.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">Toca Sessió a sobre de la llista, i després Sessió sense títol</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Un ordinador que encara no té la pestanya Xat manté la llista tal com era.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Toca Xat a sobre de la llista i després Xat nou</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Per a tu</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Posa\'t al dia ara és Per a tu: un xat et mostra l\'única cosa que val la pena veure i et fa l\'única pregunta que necessita.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Toca una opció o escriu amb les teves paraules. La teva resposta arriba a aquell xat com un missatge normal.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Més tard guarda la targeta per a la propera vegada. Fet l\'aparta, i Desfés la recupera.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Obre Per a tu sobre els teus xats i respon la primera targeta</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Models en aquest mòbil</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Els models poden respondre al mateix mòbil, gratis i sense internet. Les teves paraules hi queden, tret que deixis que un connector les faci servir.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Tria un model que càpiga, mira quant espai ocupa i posa en pausa o reprèn la baixada.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Continua el xat a l\'ordinador: el menú del xat té Continua a, amb el nom de l\'ordinador.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Obre Configuració i després Models en aquest mòbil</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Treballant ara</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Els meus servidors té una pàgina per a cada ordinador que has desat: com va i quins xats hi treballen ara mateix.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Toca un xat per obrir-lo, fins i tot en un altre ordinador: el mòbil hi canvia primer.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Obre Tu, Els meus servidors i després Treballant ara</string>
 </resources>

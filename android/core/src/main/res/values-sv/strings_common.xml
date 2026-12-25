@@ -16,6 +16,7 @@
     <string name="common_open_settings">Öppna inställningar</string>
     <string name="common_remove">Ta bort</string>
     <string name="common_rename">Byt namn</string>
+    <string name="common_loading">Laddar</string>
     <string name="common_retry">Försök igen</string>
     <string name="common_save">Spara</string>
     <string name="common_search">Sök</string>

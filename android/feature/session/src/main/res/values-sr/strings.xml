@@ -2,12 +2,64 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">У току</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Готово</string>
+    <string name="session_state_pull_request_open">Захтев за спајање је отворен</string>
+    <string name="session_state_merged">Спојено</string>
+    <string name="session_state_needs_you">Потребни сте</string>
+    <string name="session_state_needs_you_sign_in">Потребни сте: пријавите се</string>
+    <string name="session_state_working">Ради</string>
+    <string name="session_state_waiting">Чека</string>
+    <string name="session_state_waiting_timer">Чека тајмер</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Чека тајмер до %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Чека ограничење</string>
+    <string name="session_state_waiting_limit_until">Чека ограничење до %1$s</string>
+    <string name="session_state_waiting_agent">Чека агента</string>
+    <string name="session_state_waiting_agent_until">Чека агента до %1$s</string>
+    <string name="session_state_stopped">Заустављено</string>
+    <string name="session_state_stopped_error">Заустављено: грешка</string>
+    <string name="session_state_stopped_credit">Заустављено: нема кредита</string>
+    <string name="session_state_stopped_limit">Заустављено: ограничење плана</string>
+    <string name="session_state_stopped_by_you">Зауставили сте ви</string>
+    <string name="session_state_unknown">Није познато</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Уживо</string>
+    <string name="session_pushed_closed">Затворено</string>
+    <string name="session_pushed_draft">Нацрт</string>
+    <string name="session_pushed_conflict">Сукоб</string>
+    <string name="session_pushed_checks_failed">Провере нису успеле</string>
+    <string name="session_pushed_needs_work">Потребан је још рад</string>
+    <string name="session_pushed_checks_running">Провере су у току</string>
+    <string name="session_pushed_reviewed">Прегледано</string>
+    <string name="session_pushed_pushed">Послато</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Послато директно на %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d датотека, +%3$d −%4$d</item>
+        <item quantity="few">%1$s, %2$d датотеке, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d датотека, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">још %1$d</item>
+        <item quantity="few">још %1$d</item>
+        <item quantity="other">још %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Отвори сајт</string>
+    <string name="session_pushed_view_pull_request">Прикажи захтев за спајање</string>
+    <string name="session_pushed_open_pull_request">Отвори захтев за спајање</string>
+    <string name="session_pushed_sign_in">Пријавите се на GitHub на свом рачунару да бисте овде видели провере.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Прикажи активне субагенте, скрипте и shell-ове</string>
     <string name="session_background_work_collapsed_description">Скупљено</string>
     <string name="session_background_work_expanded_description">Проширено</string>
     <string name="session_background_work_open_subagent_label">Отвори сесију субагента</string>
     <string name="session_background_work_show_shell_label">Прикажи излаз shell-а</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Препоручено</string>
+    <string name="session_for_you_placeholder">Реците својим речима</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Прикажи циљ</string>
     <string name="session_goal_following">Праћење циља</string>
@@ -49,6 +101,7 @@
     <string name="session_delivery_queue">Стави у ред чекања</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Изаберите где сесија почиње</string>
+    <string name="session_draft_computer_choose">Изабери рачунар</string>
     <string name="session_project_choose_folder">Изаберите фасциклу…</string>
     <string name="session_project_all_projects">Сви пројекти</string>
     <string name="session_project_selected_description">Изабрано</string>
@@ -62,9 +115,19 @@
     <string name="session_folder_empty_title">Нема фасцикли</string>
     <string name="session_folder_search_empty_title">Нема резултата за „%1$s“</string>
     <string name="session_folder_search_empty_message">Проверите правопис или покушајте другу претрагу.</string>
+    <string name="session_files_title">Датотеке</string>
+    <string name="session_files_search">Претражи датотеке</string>
+    <string name="session_files_menu">Више</string>
+    <string name="session_files_show_hidden">Прикажи скривене датотеке</string>
+    <string name="session_files_empty">У овом фолдеру нема ничега.</string>
+    <string name="session_files_no_match">Нема датотеке с тим именом.</string>
+    <string name="session_files_open_failed">Фолдер није могао да се отвори</string>
+    <string name="session_files_search_failed">Претрага овог фолдера није успела</string>
+    <string name="session_files_add_to_message">Додај поруци</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Уреди сервер…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Шта да урадимо прво?</string>
     <string name="session_starter_prompt_pick_label">Унеси у поруку</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Преименовање није успело</string>
@@ -80,6 +143,17 @@
     <string name="session_fork">Нова грана</string>
     <string name="session_toggle_on_description">Укључено</string>
     <string name="session_toggle_off_description">Искључено</string>
+    <string name="session_menu_thinking">Размишљање</string>
+    <string name="session_menu_thinking_open">Увек отворено</string>
+    <string name="session_menu_thinking_folded">Скупљено</string>
+    <string name="session_menu_thinking_hidden">Скривено</string>
+    <string name="session_guard_menu_title">Колико слободно може да ради?</string>
+    <string name="session_guard_mode_ask">Прво ме питај</string>
+    <string name="session_guard_mode_big">Питај за велике ствари</string>
+    <string name="session_guard_mode_go">Само напред</string>
+    <string name="session_guard_go_sign_description">Опција „Само напред“ је укључена. Ништа вас не пита. Додирните да вас поново пита за велике ствари.</string>
+    <string name="session_guard_switch_on_computer">Укључите на свом рачунару</string>
+    <string name="session_read_answers_aloud">Читај одговоре наглас</string>
     <string name="session_export">Извоз</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +162,18 @@
     <string name="session_sheet_unknown_description">Непознат</string>
     <string name="session_sheet_context_tokens">%1$s токена</string>
     <string name="session_sheet_cost">Трошак</string>
+    <string name="session_timers">Тајмери</string>
+    <string name="session_timers_every">На сваких %1$s</string>
+    <string name="session_timers_next">Следеће: %1$s</string>
+    <string name="session_timers_waits">Чека %1$s</string>
+    <string name="session_timers_paused">На паузи</string>
+    <string name="session_timers_last_failed">Последње покретање није успело</string>
+    <string name="session_timers_options">Опције за %1$s</string>
+    <string name="session_timers_pause">Паузирај</string>
+    <string name="session_timers_resume">Настави</string>
+    <string name="session_timers_delete">Избриши тајмер</string>
+    <string name="session_timers_delete_title">Избрисати овај тајмер?</string>
+    <string name="session_timers_failed">Тајмер није могао да се промени</string>
     <string name="session_sheet_media">Медији</string>
     <string name="session_sheet_media_value">Датотеке и везе</string>
     <string name="session_delete_session">Избриши сесију</string>
@@ -152,6 +238,8 @@
     <string name="session_menu_export_expanded_description">Проширено</string>
     <string name="session_menu_export_collapsed_description">Скупљено</string>
     <string name="session_info">Подаци о сесији</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Настави на %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Није могуће учитати сесију</string>
     <string name="session_location_share_failed_title">Није могуће поделити локацију</string>
@@ -260,6 +348,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Пошаљи поруку</string>
     <string name="session_stop_description">Стоп</string>
+    <string name="session_talk_title">Разговор са Rho</string>
+    <string name="session_talk_how">Кажите шта желите и застаните: Rho одговара наглас. Причајте преко њега или додирните лоптицу да га зауставите.</string>
+    <string name="session_talk_stays_here">Бесплатно, кључ није потребан. Ваш глас остаје на овом уређају; само речи иду у овај чет.</string>
+    <string name="session_talk_leaves">Кључ није потребан. Овај уређај још не може сам да претвара говор у речи на вашем језику, па његова гласовна услуга то обавља на серверима произвођача. Речи иду у овај чет.</string>
+    <string name="session_talk_needs_key">Глас који сте изабрали још нема кључ. До тада можете да разговарате бесплатно.</string>
+    <string name="session_talk_needs_update">Глас који сте изабрали захтева новији OpenRho на вашем рачунару. До тада можете да разговарате бесплатно.</string>
+    <string name="session_talk_start">Почни разговор</string>
     <string name="session_start_voice_call_description">Покрени гласовни позив</string>
     <string name="session_model_level_default">Подразумевано</string>
 
@@ -295,6 +390,20 @@
     <string name="session_move_failed_reason">Није могуће преместити сесију</string>
     <string name="session_delivery_waiting_to_send">Чека се слање</string>
     <string name="session_create_failed">Није могуће направити сесију.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Ажурирајте OpenRho на овом рачунару да бисте овде нешто започели.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s није могао да се укључи. Порука чека.</string>
+    <string name="session_chat_connectors_title">Конектори</string>
+    <string name="session_chat_connectors_loading">Учитавање…</string>
+    <string name="session_chat_connectors_empty">Овај рачунар не нуди конекторе.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Чита још мало: %1$s токена</string>
+    <string name="session_chat_connectors_not_ready">Није повезано</string>
+    <string name="session_chat_connectors_connect_hint">Повежите га на свом рачунару.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Оно што је укључено додаје мало сваком одговору: око %1$s токена.</string>
+    <string name="session_chat_connectors_free">Све је искључено. Укључите оно што је потребно овом ћаскању. Сваки додаје мало сваком одговору.</string>
     <string name="session_switch_agent_failed">Није могуће променити агента: %1$s</string>
     <string name="session_switch_model_failed">Није могуће променити модел: %1$s</string>
     <string name="session_pending_send_now_failed_details">Није могуће сада послати поруку на чекању: %1$s</string>
@@ -341,6 +450,11 @@
     <string name="session_context_accessibility_value">Искоришћено %1$d%% од %2$s токена</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Прегледај моје Преузимање и реци ми шта може да се уклони. Још ништа не мењај.</string>
+    <string name="session_no_models_title">Остала је још једна ствар, на вашем рачунару</string>
+    <string name="session_no_models_note">OpenRho тамо пита чиме треба да размишља. Изаберите једно и можете да разговарате одавде.</string>
+    <string name="session_no_models_done">Готово, почни</string>
+    <string name="session_starter_set_up">Помози ми да подесим %1$s у OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Освежавање излаза није успело</string>

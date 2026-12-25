@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modeller på %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Bruk en modell på %1$s</string>
+    <string name="settings_phone_models_chat">Start en chat</string>
+    <string name="settings_phone_models_intro">De svarer uten datamaskin. Gratis, uten Internett. Ordene dine blir på denne %1$s, med mindre du lar en tilkobling bruke dem.</string>
+    <string name="settings_phone_models_cannot_run">Chat-modeller kan ikke kjøre på denne %1$s. De trenger en nyere type processor. Stemmene kan.</string>
+    <string name="settings_phone_models_reading">Sjekker hva som ligger på %1$s</string>
+    <string name="settings_phone_models_no_internet">Det er ikke Internett akkurat nå.</string>
+    <string name="settings_phone_models_no_internet_more">Modellene som allerede er her, svarer fortsatt. Nedlastinger og søk venter på Wi-Fi eller mobildata.</string>
+    <string name="settings_phone_models_note_ready">%1$s er klar.</string>
+    <string name="settings_phone_models_note_freed">Slettet %1$s. %2$s er ledig igjen.</string>
+    <string name="settings_phone_models_note_deleted">Slettet %1$s.</string>
+    <string name="settings_phone_models_on_phone"> På %1$s</string>
+    <string name="settings_phone_models_empty">Det er ingenting på denne %1$s ennå.</string>
+    <string name="settings_phone_models_empty_offered">Det er ingenting på denne %1$s ennå. Modellene under Kjører bra her passer.</string>
+    <string name="settings_phone_models_space_none">Ingen lagringsplass brukt ennå.</string>
+    <string name="settings_phone_models_space_used">%1$s brukt.</string>
+    <string name="settings_phone_models_space">%1$s brukt, %2$s ledig.</string>
+    <string name="settings_phone_models_runs_well_here">Kjører bra her</string>
+    <string name="settings_phone_models_runs_slowly">Kjører, men sakte</string>
+    <string name="settings_phone_models_runs_slowly_more">Disse svarer her, men du venter lenger på hvert svar.</string>
+    <string name="settings_phone_models_too_big">For stort for %1$s</string>
+    <string name="settings_phone_models_too_big_more">De trenger mer minne enn det som er. De står her så du vet hva som fins.</string>
+    <string name="settings_phone_models_fits">Passer på %1$s</string>
+    <string name="settings_phone_models_runs_well">Kjører bra</string>
+
+    <string name="settings_phone_models_in_use">I bruk</string>
+    <string name="settings_phone_models_ready">Klar</string>
+    <string name="settings_phone_models_paused">Satt på pause</string>
+    <string name="settings_phone_models_checking">Sjekker</string>
+    <string name="settings_phone_models_checking_file">Sjekker filen</string>
+    <string name="settings_phone_models_waits_for">Venter på %1$s</string>
+    <string name="settings_phone_models_paused_at">På pause ved %1$s</string>
+    <string name="settings_phone_models_downloading">Laster ned %1$s</string>
+    <string name="settings_phone_models_download">Last ned</string>
+    <string name="settings_phone_models_pause">Pause</string>
+    <string name="settings_phone_models_resume">Fortsett</string>
+    <string name="settings_phone_models_use">Bruk</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s av %2$s</string>
+
+    <string name="settings_phone_models_no_space">Dette krever %1$s, og %3$s har %2$s ledig. Frigjør litt plass, og prøv igjen.</string>
+    <string name="settings_phone_models_needs_wifi">Nedlastinger venter på Wi-Fi. Slå på Wi-Fi, eller si ja til mobildata.</string>
+    <string name="settings_phone_models_offline">Det er ikke Internett akkurat nå. Sjekk Wi-Fi eller mobildata, og prøv igjen.</string>
+    <string name="settings_phone_models_gated">Hugging Face vil ha en konto som har godtatt utgiverens vilkår, før den gir fra seg denne filen. Åpne modellens side og godta dem, og prøv igjen.</string>
+    <string name="settings_phone_models_gone">Skaperen fjernet denne filen. Ingenting ble lagret. Fjern den fra listen.</string>
+    <string name="settings_phone_models_wrong_file">Filen stemte ikke med fingeravtrykket sitt, så den ble forkastet. Ingenting ble beholdt. Prøv igjen.</string>
+    <string name="settings_phone_models_use_mobile">Bruk mobildata</string>
+    <string name="settings_phone_models_open_page">Åpne siden</string>
+    <string name="settings_phone_models_remove">Fjern</string>
+
+    <string name="settings_phone_models_mobile_title">Bruke mobildata?</string>
+    <string name="settings_phone_models_mobile_message">%1$s er %2$s. Å hente den nå bruker mobildataene dine.</string>
+    <string name="settings_phone_models_wait_wifi">Vent på Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Slette denne modellen?</string>
+    <string name="settings_phone_models_delete_message">%1$s kommer tilbake. Du kan hente den igjen senere.</string>
+    <string name="settings_phone_models_delete_message_empty">Denne modellen fjernes fra listen. Du kan hente den igjen senere.</string>
+    <string name="settings_phone_models_keep">Behold den</string>
+
+    <string name="settings_phone_models_search">Søk på Hugging Face</string>
+    <string name="settings_phone_models_search_more">Hver fil sier hvordan den kjører her, før du henter den.</string>
+    <string name="settings_phone_models_search_field">Modellnavn eller utgiver</string>
+    <string name="settings_phone_models_search_hint">Skriv inn minst to bokstaver.</string>
+    <string name="settings_phone_models_searching">Søker</string>
+    <string name="settings_phone_models_search_none">Ingen modeller samsvarer med «%1$s».</string>
+    <string name="settings_phone_models_search_none_more">Prøv navnet på utgiveren, eller færre ord.</string>
+    <string name="settings_phone_models_search_offline">Søk krever Internett. Sjekk Wi-Fi eller mobildata, og prøv igjen.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face godtok ikke nøkkelen som er lagret på denne %1$s. Lim inn en ny nedenfor.</string>
+    <string name="settings_phone_models_search_failed">Kunne ikke søke på Hugging Face. Prøv igjen.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face vil ha en konto som har akseptert utgiverens vilkår. Åpne modellens side.</string>
+    <string name="settings_phone_models_needs_account">Trenger en konto</string>
+
+    <string name="settings_phone_models_files">Filer</string>
+    <string name="settings_phone_models_files_more">Hver fil sier hvordan den kjører på %1$s. Last ned den du vil ha.</string>
+    <string name="settings_phone_models_files_checking">Sjekker filene</string>
+    <string name="settings_phone_models_files_none">Denne modellen har ingen fil denne %1$s kan lese.</string>
+    <string name="settings_phone_models_files_failed">Kunne ikke vise filene til denne modellen. Prøv igjen.</string>
+    <string name="settings_phone_models_add_failed">Kunne ikke legge til denne modellen. Prøv igjen.</string>
+    <string name="settings_phone_models_no_check_value">Nettstedet ga ingen sjekkverdi for denne filen, så den kan ikke sjekkes.</string>
+    <string name="settings_phone_models_no_version">Nettstedet oppgav ikke en fast versjon. Prøv igjen.</string>
+
+    <string name="settings_phone_models_own_key">Bruk min egen nøkkel</string>
+    <string name="settings_phone_models_key_title">Hugging Face-nøkkelen din</string>
+    <string name="settings_phone_models_key_asked">Denne modellen ber om en nøkkel</string>
+    <string name="settings_phone_models_key_field">Hugging Face-nøkkelen din</string>
+    <string name="settings_phone_models_key_saved">En nøkkel er lagret. Lim inn en annen for å endre den.</string>
+    <string name="settings_phone_models_key_more">Lagres bare på %1$s, og brukes bare for modeller som krever det.</string>
+    <string name="settings_phone_models_key_check">Sjekk nøkkel</string>
+    <string name="settings_phone_models_key_gated">Hugging Face krever en konto som har akseptert produsentens vilkår før den gir fra seg filen.</string>
+    <string name="settings_phone_models_key_works">Hugging Face godtar denne nøkkelen.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face godtok ikke den nøkkelen. Sjekk den på nettsiden, og lim den inn på nytt.</string>
+    <string name="settings_phone_models_key_none">Ingen nøkkel er lagret ennå. Lim inn nøkkelen din først.</string>
+    <string name="settings_phone_models_key_offline">Det er ikke internett nå, så nøkkelen kan ikke sjekkes. Prøv igjen når du har nett.</string>
+    <string name="settings_phone_models_key_failed">Kunne ikke sjekke nøkkelen. Prøv igjen.</string>
+    <string name="settings_phone_models_key_status">Hugging Face svarte %1$d. Prøv igjen senere.</string>
+
+    <string name="settings_phone_models_line_code">Skriver og sjekker kode.</string>
+    <string name="settings_phone_models_line_questions_code">Svarer på spørsmål og hjelper med kode.</string>
+    <string name="settings_phone_models_line_short_writing">Svarer på korte spørsmål og forbedrer teksten din.</string>
+    <string name="settings_phone_models_line_questions_notes">Svarer på spørsmål og oppsummerer lange notater.</string>
+    <string name="settings_phone_models_line_questions_writing">Svarer på spørsmål og forbedrer teksten din.</string>
+    <string name="settings_phone_models_line_short">Svarer på korte spørsmål.</string>
+    <string name="settings_phone_models_voices">Stemmer</string>
+    <string name="settings_phone_models_line_voice">Leser svar høyt på engelsk. Stemme av Alba MacKenna, laget av Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Svarer på korte spørsmål, raskt.</string>
+    <string name="settings_phone_models_line_found">Svarer på spørsmål.</string>
+</resources>

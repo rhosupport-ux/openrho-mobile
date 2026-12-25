@@ -48,12 +48,12 @@
     <string name="session_pushed_open_site">Avaa sivusto</string>
     <string name="session_pushed_view_pull_request">Näytä muutospyyntö</string>
     <string name="session_pushed_open_pull_request">Avaa muutospyyntö</string>
-    <string name="session_pushed_sign_in">Kirjaudu GitHubiin palvelimellasi, niin näet tarkistukset täällä.</string>
+    <string name="session_pushed_sign_in">Kirjaudu GitHubiin omalla tietokoneellasi, niin näet tarkastukset täällä.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Näytä käynnissä olevat aliagentit, skriptit ja komentotulkit</string>
     <string name="session_background_work_collapsed_description">Kutistettu</string>
     <string name="session_background_work_expanded_description">Laajennettu</string>
-    <string name="session_background_work_open_subagent_label">Avaa aliagentin istunto</string>
+    <string name="session_background_work_open_subagent_label">Avaa aliagentin keskustelu</string>
     <string name="session_background_work_show_shell_label">Näytä komentotulkin tuloste</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Suositeltu</string>
@@ -98,8 +98,8 @@
     <string name="session_delivery_steer">Ohjaa</string>
     <string name="session_delivery_queue">Lisää jonoon</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Valitse, missä istunto alkaa</string>
-    <string name="session_draft_computer_choose">Valitse palvelin</string>
+    <string name="session_draft_project_choose_label">Valitse, mistä keskustelu alkaa</string>
+    <string name="session_draft_computer_choose">Valitse tietokone</string>
     <string name="session_project_choose_folder">Valitse kansio…</string>
     <string name="session_project_all_projects">Kaikki projektit</string>
     <string name="session_project_selected_description">Valittu</string>
@@ -130,8 +130,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nimeäminen epäonnistui</string>
     <string name="session_sheet_status_description">Tila</string>
-    <string name="session_rename_title">Nimeä istunto uudelleen</string>
-    <string name="session_untitled_title">Istunto</string>
+    <string name="session_rename_title">Nimeä keskustelu uudelleen</string>
+    <string name="session_untitled_title">Keskustelu</string>
     <string name="session_pin">Kiinnitä</string>
     <string name="session_pinned">Kiinnitetty</string>
     <string name="session_unread">Lukematon</string>
@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Kysy isoista asioista</string>
     <string name="session_guard_mode_go">Tee vain</string>
     <string name="session_guard_go_sign_description">Tee vain -tila on päällä. Mitään ei kysytä. Napauta, jos haluat taas kysymykset isoista asioista.</string>
-    <string name="session_guard_switch_on_computer">Ota se käyttöön palvelimellasi</string>
+    <string name="session_guard_switch_on_computer">Kytke se päälle tietokoneellasi</string>
     <string name="session_read_answers_aloud">Lue vastaukset ääneen</string>
     <string name="session_export">Vie</string>
     <string name="session_export_markdown">Markdown</string>
@@ -174,11 +174,11 @@
     <string name="session_timers_failed">Ajastimen muuttaminen ei onnistunut</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Tiedostot ja linkit</string>
-    <string name="session_delete_session">Poista istunto</string>
+    <string name="session_delete_session">Poista keskustelu</string>
     <string name="session_rename_placeholder">Otsikko</string>
     <string name="session_auto_rename">Nimeä automaattisesti</string>
     <string name="session_delete_confirm_title">Poistetaanko ”%1$s”?</string>
-    <string name="session_delete_confirm_message">Tämä poistaa istunnon palvelimelta kaikilta asiakkailta.</string>
+    <string name="session_delete_confirm_message">Tämä poistaa keskustelun palvelimelta kaikilta laitteilta.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Siirrä taustalle</string>
     <string name="session_move_to_background_hint">Jatka työtä taustalla, jotta agentti voi lukea seuraavan viestisi</string>
@@ -220,24 +220,24 @@
     <string name="session_dictation_preparing">Valmistellaan sanelua…</string>
     <string name="session_message_placeholder">Viesti</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Takaisin pääistuntoon</string>
-    <string name="session_header_open_from_catch_up_label">Avaa istunto ja lopeta läpikäynti</string>
-    <string name="session_header_show_details_label">Näytä istunnon tiedot</string>
+    <string name="session_back_to_main_description">Takaisin pääkeskusteluun</string>
+    <string name="session_header_open_from_catch_up_label">Avaa keskustelu ja poistu Käy läpi -näkymästä</string>
+    <string name="session_header_show_details_label">Näytä keskustelun tiedot</string>
     <string name="session_header_syncing_description">Synkronoidaan</string>
     <string name="session_header_last_known_description">Viimeksi tunnettu</string>
     <string name="session_menu_more_description">Lisää</string>
     <string name="session_unpin">Irrota</string>
-    <string name="session_copy_session_id">Kopioi istunnon tunnus</string>
+    <string name="session_copy_session_id">Kopioi keskustelun tunnus</string>
     <string name="session_mark_as_read">Merkitse luetuksi</string>
     <string name="session_mark_as_unread">Merkitse lukemattomaksi</string>
     <string name="session_unmute">Poista mykistys</string>
     <string name="session_menu_export_expanded_description">Laajennettu</string>
     <string name="session_menu_export_collapsed_description">Kutistettu</string>
-    <string name="session_info">Istunnon tiedot</string>
+    <string name="session_info">Keskustelun tiedot</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Jatka kohteessa %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Istunnon lataaminen epäonnistui</string>
+    <string name="session_load_failed_title">Keskustelua ei voitu ladata</string>
     <string name="session_location_share_failed_title">Sijainnin jakaminen epäonnistui</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Pysäytetäänkö komentotulkki?</string>
@@ -340,10 +340,10 @@
     <string name="session_stop_description">Pysäytä</string>
     <string name="session_talk_title">Puhu Rhon kanssa</string>
     <string name="session_talk_how">Sano mitä haluat ja lopeta: Rho vastaa ääneen. Puhu sen päälle tai napauta palloa pysäyttääksesi sen.</string>
-    <string name="session_talk_stays_here">Ilmainen, ei avainta. Äänesi pysyy tässä laitteessa; vain sanat lähtevät tähän istuntoon.</string>
-    <string name="session_talk_leaves">Ei avainta. Tämä laite ei osaa vielä muuntaa puhetta sanoiksi kielelläsi, joten sen puhepalvelu tekee sen valmistajan palvelimilla. Sanat lähtevät tähän istuntoon.</string>
+    <string name="session_talk_stays_here">Ilmainen, avainta ei tarvita. Äänesi pysyy tällä laitteella; vain sanat menevät tähän keskusteluun.</string>
+    <string name="session_talk_leaves">Avainta ei tarvita. Tämä laite ei vielä pysty muuntamaan puhetta sanoiksi itse kielelläsi, joten sen puhepalvelu tekee sen valmistajan palvelimilla. Sanat menevät tähän keskusteluun.</string>
     <string name="session_talk_needs_key">Valitsemassasi äänessä ei ole vielä avainta. Siihen astut voit puhua ilmaiseksi.</string>
-    <string name="session_talk_needs_update">Valitsemaasi ääntä varten tarvitset uudemmän OpenRhon koneellasi. Siihen astut voit puhua ilmaiseksi.</string>
+    <string name="session_talk_needs_update">Valitsemasi ääni tarvitsee uudemman OpenRhon tietokoneellasi. Toistaiseksi voit puhua ilmaiseksi.</string>
     <string name="session_talk_start">Aloita puhuminen</string>
     <string name="session_start_voice_call_description">Aloita äänipuhelu</string>
     <string name="session_model_level_default">Oletus</string>
@@ -358,7 +358,7 @@
     <string name="session_server_lost">%1$s on sammutettu tai ilman nettiä</string>
     <string name="session_server_not_connected">%1$s ei ole yhteydessä</string>
     <string name="session_server_no_internet">Sinulla ei ole nettiyhteyttä</string>
-    <string name="session_server_chats_readable">Keskustelusi ovat yhä luettavissa täällä</string>
+    <string name="session_server_chats_readable">Keskustelusi ovat silti täällä luettavissa</string>
     <string name="session_server_maybe_closed">OpenRho voi olla siellä suljettu</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Viimeksi nähty: %1$s</string>
@@ -377,40 +377,40 @@
     <string name="session_something_went_wrong_sentence">Jotain meni pieleen.</string>
     <string name="session_load_earlier_failed">Aiempien viestien lataaminen epäonnistui</string>
     <string name="session_move_to_background_failed">Taustalle siirtäminen epäonnistui: %1$s</string>
-    <string name="session_move_failed_reason">Istunnon siirtäminen epäonnistui</string>
+    <string name="session_move_failed_reason">Keskustelua ei voitu siirtää</string>
     <string name="session_delivery_waiting_to_send">Odottaa lähetystä</string>
-    <string name="session_create_failed">Istunnon luominen epäonnistui.</string>
+    <string name="session_create_failed">Keskustelua ei voitu luoda.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">Päivitä OpenRho tässä palvelimessa, niin saat aloitettua jotain täällä.</string>
+    <string name="session_chat_needs_newer">Päivitä OpenRho tällä tietokoneella, niin voit aloittaa täällä.</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">%1$s ei saatu päälle. Viesti odottaa.</string>
     <string name="session_chat_connectors_title">Liitännät</string>
     <string name="session_chat_connectors_loading">Ladataan…</string>
-    <string name="session_chat_connectors_empty">Tämä palvelin ei tarjoa liitäntöjä.</string>
+    <string name="session_chat_connectors_empty">Tässä tietokoneessa ei ole liitäntöjä.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Lukee vähän lisää: %1$s tokenia</string>
+    <string name="session_chat_connectors_each">Lukee hieman enemmän: %1$s tokenia</string>
     <string name="session_chat_connectors_not_ready">Ei yhdistetty</string>
-    <string name="session_chat_connectors_connect_hint">Yhdistä se palvelimellasi.</string>
+    <string name="session_chat_connectors_connect_hint">Yhdistä se tietokoneellasi.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_cost">Päällä olevat lisäävät vähän jokaiseen vastaukseen: noin %1$s tokenia.</string>
-    <string name="session_chat_connectors_free">Kaikki pois käytöstä. Kytke päälle, mitä tämä istunto tarvitsee. Jokainen lisää vähän jokaiseen vastaukseen.</string>
+    <string name="session_chat_connectors_cost">Käytössä olevat lisäävät jokaiseen vastaukseen hieman: noin %1$s tokenia.</string>
+    <string name="session_chat_connectors_free">Kaikki pois käytöstä. Kytke päälle, mitä tämä keskustelu tarvitsee. Jokainen lisää jokaiseen vastaukseen hieman.</string>
     <string name="session_switch_agent_failed">Agentin vaihtaminen epäonnistui: %1$s</string>
     <string name="session_switch_model_failed">Mallin vaihtaminen epäonnistui: %1$s</string>
     <string name="session_pending_send_now_failed_details">Odottavan viestin lähettäminen nyt epäonnistui: %1$s</string>
     <string name="session_pending_cancel_failed_details">Odottavan viestin peruuttaminen epäonnistui: %1$s</string>
     <string name="session_pending_queue_failed_details">Odottavan viestin lisääminen jonoon epäonnistui: %1$s</string>
     <string name="session_stopped_before_sent">Keskeytetty ennen lähetystä</string>
-    <string name="session_stop_failed">Istunnon pysäyttäminen epäonnistui</string>
+    <string name="session_stop_failed">Keskustelua ei voitu pysäyttää</string>
     <string name="session_undo_message_failed">Viestin kumoaminen epäonnistui: %1$s</string>
     <string name="session_revert_failed">Palautus epäonnistui</string>
     <string name="session_revert_failed_details">Palautus epäonnistui: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Istunnon nimeäminen epäonnistui</string>
-    <string name="session_sheet_compact_failed_title">Istunnon tiivistys epäonnistui</string>
-    <string name="session_sheet_fork_failed_title">Istunnon haarautus epäonnistui</string>
+    <string name="session_sheet_rename_failed_title">Keskustelua ei voitu nimetä uudelleen</string>
+    <string name="session_sheet_compact_failed_title">Keskustelua ei voitu tiivistää</string>
+    <string name="session_sheet_fork_failed_title">Keskustelua ei voitu haarauttaa</string>
     <string name="session_sheet_save_export_failed">Viennin tallentaminen epäonnistui</string>
-    <string name="session_sheet_export_failed_title">Istunnon vienti epäonnistui</string>
+    <string name="session_sheet_export_failed_title">Keskustelua ei voitu viedä</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Palvelin ei tue tiedostoja</string>
@@ -424,14 +424,14 @@
         <item quantity="other">%1$d tiedoston lisääminen epäonnistui.</item>
     </plurals>
     <string name="session_large_upload_title">Lähetetäänkö %1$s?</string>
-    <string name="session_large_upload_message_one">”%1$s” on suuri tiedosto. Viesti lähetetään, kun tiedosto on siirretty palvelimellesi.</string>
+    <string name="session_large_upload_message_one">”%1$s” on iso tiedosto. Viesti lähetetään, kun lataus tietokoneellesi valmistuu.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d tiedosto on suuri. Viesti lähetetään, kun tiedosto on siirretty palvelimellesi.</item>
-        <item quantity="other">%1$d tiedostoa on suuria. Viesti lähetetään, kun tiedostot on siirretty palvelimellesi.</item>
+        <item quantity="one">%1$d tiedosto on iso. Viesti lähetetään, kun lataus tietokoneellesi valmistuu.</item>
+        <item quantity="other">%1$d tiedostoa on isoja. Viesti lähetetään, kun lataus tietokoneellesi valmistuu.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Uusi istunto</string>
+    <string name="session_new_session_title">Uusi keskustelu</string>
     <string name="session_pasted_text_screen_title">Liitetty teksti</string>
     <string name="session_pasted_text_viewer_screen_title">Liitetyn tekstin katselu</string>
     <string name="session_context_summary">%1$d%% / %2$s</string>
@@ -439,7 +439,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Käy läpi Lataukset-kansioni ja kerro, mitä voi poistaa. Älä muuta vielä mitään.</string>
-    <string name="session_no_models_title">Yksi asia jäljellä palvelimellasi</string>
+    <string name="session_no_models_title">Yksi asia jäljellä, tietokoneellasi</string>
     <string name="session_no_models_note">OpenRho siellä kysyy, millä sen pitäisi ajatella. Valitse yksi, niin pääset puhumaan sen kanssa täältä.</string>
     <string name="session_no_models_done">Valmis, aloita</string>
     <string name="session_starter_set_up">Auta minua ottamaan %1$s käyttöön OpenRhossa.</string>
@@ -450,7 +450,7 @@
     <string name="session_shell_stop_failed">Komentotulkin pysäyttäminen epäonnistui</string>
     <string name="session_quote_remove_description">Poista lainaus</string>
     <string name="session_quote_comment_placeholder">Lisää halutessasi kommentti…</string>
-    <string name="session_media_title">Istunnon media</string>
+    <string name="session_media_title">Keskustelun media</string>
     <string name="session_media_filter_media">Media</string>
     <string name="session_media_filter_files">Tiedostot</string>
     <string name="session_media_filter_links">Linkit</string>
@@ -462,11 +462,11 @@
     <string name="session_media_open_click_label">Avaa</string>
     <string name="session_media_open_link_click_label">Avaa linkki</string>
     <string name="session_media_empty_media_title">Ei mediaa</string>
-    <string name="session_media_empty_media_message">Tässä istunnossa jaetut kuvat, videot ja äänet näkyvät täällä.</string>
+    <string name="session_media_empty_media_message">Tässä keskustelussa jaetut kuvat, videot ja äänet näkyvät täällä.</string>
     <string name="session_media_empty_files_title">Ei tiedostoja</string>
-    <string name="session_media_empty_files_message">Tämän istunnon asiakirjat ja liitetty teksti näkyvät täällä.</string>
+    <string name="session_media_empty_files_message">Tämän keskustelun asiakirjat ja liitetty teksti näkyvät täällä.</string>
     <string name="session_media_empty_links_title">Ei linkkejä</string>
-    <string name="session_media_empty_links_message">Tässä istunnossa jaetut verkkolinkit näkyvät täällä.</string>
+    <string name="session_media_empty_links_message">Tässä keskustelussa jaetut verkkolinkit näkyvät täällä.</string>
     <string name="session_media_earlier_note">Aiempia viestejä ei ole vielä ladattu.</string>
     <string name="session_media_load_earlier">Lataa aiemmat viestit</string>
     <string name="session_media_loading_earlier">Ladataan…</string>

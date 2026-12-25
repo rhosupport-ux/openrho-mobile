@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Oturumlar</string>
-    <string name="system_home_widget_sessions_description">Oturumlarınız, sizi bekleyenler en üstte</string>
+    <string name="system_home_widget_sessions_title">Sohbetler</string>
+    <string name="system_home_widget_sessions_description">Sohbetleriniz, sizi bekleyenler en üstte</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d sizi bekliyor</item>
         <item quantity="other">%d sizi bekliyor</item>
@@ -16,7 +16,7 @@
     <string name="system_home_widget_sessions_offline">Çevrimdışı · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Çevrimdışı</string>
     <string name="system_home_widget_sessions_refresh">Yenile</string>
-    <string name="system_home_widget_sessions_empty">Henüz oturum yok</string>
+    <string name="system_home_widget_sessions_empty">Henüz sohbet yok</string>
     <string name="system_home_widget_sessions_needs_input">Yanıtınız gerekiyor</string>
     <string name="system_home_widget_sessions_working_now">Çalışıyor</string>
     <string name="system_home_widget_sessions_last_seen_working">Son görüldüğünde çalışıyordu</string>

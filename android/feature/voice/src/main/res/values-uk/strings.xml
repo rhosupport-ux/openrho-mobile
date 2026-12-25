@@ -22,7 +22,7 @@
     <string name="voice_unmute">Увімкнути мікрофон</string>
     <string name="voice_stage_pause">Пауза</string>
     <string name="voice_stage_camera">Камера</string>
-    <string name="voice_transcript_empty">Скажіть щось у своїй сесії.</string>
+    <string name="voice_transcript_empty">Скажіть щось своему агенту.</string>
     <string name="voice_transcript_you">Ви</string>
     <string name="voice_transcript_user_line_description">Ви: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Слухає</string>
     <string name="voice_status_ending">Завершення…</string>
     <string name="voice_status_ended">Завершено</string>
-    <string name="voice_session_new_title">Нова сесія</string>
+    <string name="voice_session_new_title">Новий чат</string>
     <string name="voice_call_note_builtin_fallback">Для цього дзвінка використовується вбудований делегатор</string>
 
     <!-- Floating call tag and spoken length -->
@@ -105,6 +105,7 @@
     <string name="voice_provider_state_offline">Не в мережі</string>
     <string name="voice_provider_place_phone">Цей телефон</string>
     <string name="voice_provider_place_tablet">Цей планшет</string>
+    <string name="voice_provider_brand_computer_account">Обліковий запис вашого комп’ютера</string>
     <string name="voice_provider_brand_openai_account">Ваш обліковий запис OpenAI</string>
     <string name="voice_provider_name">%1$s на %2$s</string>
     <string name="voice_provider_subtitle">На %1$s</string>
@@ -112,10 +113,10 @@
     <string name="voice_provider_key_placeholder">Ключ API %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Ключ на вашому сервері</string>
+    <string name="voice_key_source_server_row_title">Ключ на вашому комп’ютері</string>
     <string name="voice_key_source_phone_footer">Для дзвінків використовується ваш ключ OpenAI або xAI.</string>
-    <string name="voice_key_source_server_footer">Для дзвінків використовується ключ %1$s з вашого сервера.</string>
-    <string name="voice_key_source_opencode_footer">Оплата дзвінків стягується з вашого робочого простору OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">Дзвінки використовують ключ %1$s на вашому комп’ютері.</string>
+    <string name="voice_key_source_opencode_footer">Дзвінки оплачуються з облікового запису, у який увійшов ваш комп’ютер.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Налаштувати на цьому телефоні</string>
@@ -123,18 +124,19 @@
     <string name="voice_fix_choose_provider">Вибрати провайдера</string>
     <string name="voice_fix_update_opencode">Оновити OpenRho</string>
     <string name="voice_diagnosis_needs_update">Для голосових дзвінків на %1$s потрібна новіша версія OpenRho.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Для голосових дзвінків на вашому сервері потрібна новіша версія OpenRho.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Вашому комп’ютеру потрібен новіший OpenRho для голосових дзвінків.</string>
     <string name="voice_diagnosis_no_key">На %1$s немає ключа для голосових дзвінків.</string>
-    <string name="voice_diagnosis_your_server_no_key">На вашому сервері немає ключа для голосових дзвінків.</string>
+    <string name="voice_diagnosis_your_server_no_key">На вашому комп’ютері немає ключа для голосових дзвінків.</string>
     <string name="voice_diagnosis_unreachable">Не вдалося підключитися до %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Не вдалося підключитися до вашого сервера.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Не вдалося зв’язатися з комп’ютером.</string>
     <string name="voice_diagnosis_failed">Не вдалося почати дзвінок через %1$s.</string>
-    <string name="voice_diagnosis_your_server_failed">Ваш сервер не зміг почати дзвінок.</string>
+    <string name="voice_diagnosis_your_server_failed">Ваш комп’ютер не зміг розпочати дзвінок.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI не прийняв ключ, доданий на цей %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Додайте свій ключ API %1$s, щоб дзвонити через цей %2$s.</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">Дозвольте доступ до мікрофона в налаштуваннях, щоб розмовляти зі своєю сесією.</string>
+    <string name="voice_free_cannot_hear">Цей телефон зараз не вміє перетворювати мову на текст. Спробуйте ще раз за мить.</string>
+    <string name="voice_error_microphone_denied">Дозвольте доступ до мікрофона в Налаштуваннях, щоб говорити з агентом.</string>
     <string name="voice_error_audio_format_unavailable">Аудіоформат обладнання не підтримується.</string>
     <string name="voice_error_audio_engine_rejected">Не вдалося запустити аудіо дзвінка. Спробуйте ще раз за мить.</string>
     <string name="voice_error_server_unsupported">Для голосових дзвінків на цьому сервері потрібна новіша версія OpenRho</string>
@@ -182,9 +184,9 @@
     <string name="voice_open_link_card_title">Відкрити %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Сесія</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live передає завдання прямо в сесію на екрані. Щоб використовувати сесію OpenRho, виберіть OpenAI як голосового провайдера.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s передає завдання прямо в сесію на екрані. Щоб використовувати сесію OpenRho, змініть голосову модель на GPT-Live.</string>
+    <string name="voice_delegator_session_fallback">Чат</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live передає розмову одразу в чат на екрані. Виберіть голосового провайдера OpenAI, щоб використовувати чат OpenRho.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s передає розмову одразу в чат на екрані. Змініть голосову модель на GPT-Live, щоб використовувати чат OpenRho.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d с</string>
@@ -196,4 +198,45 @@
     <string name="voice_replay_track_voice">Голос</string>
     <string name="voice_replay_track_delegator">Делегатор</string>
     <string name="voice_replay_track_tools">Інструменти</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Перевірити ключ</string>
+    <string name="voice_maker_problem_add_key">Додати ключ на комп\'ютері</string>
+    <string name="voice_maker_problem_no_credit">Кошти вичерпано</string>
+    <string name="voice_maker_problem_busy">Зайнято. Спробуйте ще раз за мить</string>
+    <string name="voice_maker_problem_too_long">Занадто довго</string>
+    <string name="voice_maker_problem_unsupported">Неможливо з цією моделлю</string>
+    <string name="voice_maker_problem_maker_down">Не відповідає</string>
+    <string name="voice_maker_says_key_refused">%1$s не прийняв ключ на вашому комп\'ютері.</string>
+    <string name="voice_maker_says_no_key">Для %1$s немає ключа на вашому комп\'ютері.</string>
+    <string name="voice_maker_says_no_credit">У %1$s закінчилися кошти.</string>
+    <string name="voice_maker_says_busy">%1$s зараз зайнятий.</string>
+    <string name="voice_maker_says_too_long">%1$s не вдалося прочитати стільки тексту.</string>
+    <string name="voice_maker_says_unsupported">%1$s не може читати цим голосом.</string>
+    <string name="voice_maker_says_maker_down">%1$s не відповідає.</string>
+    <string name="voice_maker_says_no_answer">%1$s не відповів.</string>
+    <string name="voice_maker_needs_newer_openrho">Вашому комп’ютеру потрібен новіший OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Ваш %2$s читає це.</string>
+    <string name="voice_maker_writes_instead">%1$s Ваш %2$s записав це.</string>
+    <string name="voice_maker_error_broken">Не вдалося завершити звук</string>
+    <string name="voice_maker_error_needs_update">Оновіть OpenRho на комп’ютері</string>
+    <string name="voice_maker_sample_text">Привіт, я готовий прочитати ваші відповіді.</string>
+    <string name="voice_maker_price_see">Ціна: дивіться %1$s</string>
+    <string name="voice_maker_price_free">Безкоштовно</string>
+    <string name="voice_maker_price_hour">за годину</string>
+    <string name="voice_maker_price_a_unit">за %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s вхід, %2$s вихід %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s кредит за %2$s</item>
+        <item quantity="few">%1$s кредити за %2$s</item>
+        <item quantity="many">%1$s кредитів за %2$s</item>
+        <item quantity="other">%1$s кредиту за %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d голос</item>
+        <item quantity="few">%1$d голоси</item>
+        <item quantity="many">%1$d голосів</item>
+        <item quantity="other">%1$d голосів</item>
+    </plurals>
 </resources>

@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Načítavajú sa agenti…</string>
     <string name="composer_agent_server_default">Predvolené zo servera</string>
     <string name="composer_agent_default_title">Predvolený agent</string>
-    <string name="composer_agent_default_footer">Nové relácie začínajú s týmto agentom. Každá relácia si pamätá váš výber.</string>
+    <string name="composer_agent_default_footer">Nové čety sa začínajú týmto agentom. Každý čet si pamätá toho, koho si vyberiete.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Hľadáčik</string>
@@ -85,6 +85,7 @@
     <string name="composer_request_summary_show_command_action">Zobraziť celý príkaz</string>
     <string name="composer_request_summary_show_details_action">Zobraziť všetky podrobnosti</string>
     <string name="composer_request_show_scope_action">Zobraziť, na čo sa už nebude pýtať</string>
+    <string name="composer_request_always">Vždy</string>
     <string name="composer_request_sending_description">Odosiela sa</string>
 
     <!-- Request review sheet -->
@@ -111,7 +112,7 @@
     <string name="composer_model_no_results_message">Skontrolujte preklepy alebo skúste iné hľadanie.</string>
     <string name="composer_model_load_failed_title">Nepodarilo sa načítať modely</string>
     <string name="composer_model_empty_title">Žiadne modely</string>
-    <string name="composer_model_empty_message">Pripojte poskytovateľa v OpenRho na vašom serveri a potom skúste znova.</string>
+    <string name="composer_model_empty_message">Pripojte poskytovateľa v OpenRho na tomto počítači a skúste to znova.</string>
     <string name="composer_model_unfavorite">Odstrániť z obľúbených</string>
     <string name="composer_model_favorite">Pridať k obľúbeným</string>
     <string name="composer_model_choose_description">Vybrať model</string>
@@ -163,8 +164,9 @@
     <string name="composer_attachment_menu_files">Súbory</string>
     <string name="composer_attachment_menu_location">Umiestnenie</string>
     <string name="composer_attachment_menu_paste">Prilepiť</string>
+    <string name="composer_attachment_menu_connectors">Konektory</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nová relácia</string>
+    <string name="composer_autocomplete_new_session">Nový čet</string>
     <string name="composer_autocomplete_skill">Zručnosť</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Príkaz</string>
@@ -174,7 +176,7 @@
     <string name="composer_autocomplete_skill_description">Zručnosť, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Súbor, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Relácia, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Čet, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Príkaz, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Príkaz, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -200,6 +202,96 @@
     <string name="composer_request_decline_placeholder">Napíšte, čo má urobiť namiesto toho</string>
     <string name="composer_request_reason_description">Dôvod</string>
     <string name="composer_request_failed">Požiadavka zlyhala</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s chce %2$s</string>
+    <string name="composer_guard_wipe">vymazať %1$s</string>
+    <string name="composer_guard_delete_folder">odstrániť celý priečinok %1$s</string>
+    <string name="composer_guard_delete_many">odstrániť veľa súborov v %1$s</string>
+    <string name="composer_guard_delete_outside">odstrániť %1$s mimo priečinka tohto četu</string>
+    <string name="composer_guard_delete_work">zahodiť prácu, ktorá nie je uložená v Git</string>
+    <string name="composer_guard_overwrite">zmeniť %1$s mimo priečinka tohto četu</string>
+    <string name="composer_guard_send_mail">odoslať e-mail vo vašom mene</string>
+    <string name="composer_guard_send_web">odoslať niečo na %1$s</string>
+    <string name="composer_guard_send_github">publikovať na GitHub vo vašom mene</string>
+    <string name="composer_guard_send_connector">odoslať niečo vo vašom mene</string>
+    <string name="composer_guard_publish_main">nahrať vašu prácu na %1$s</string>
+    <string name="composer_guard_publish_force">prepísať %1$s pre všetkých</string>
+    <string name="composer_guard_publish_branch">odstrániť %1$s pre všetkých</string>
+    <string name="composer_guard_publish_package">zverejniť balíček pre všetkých</string>
+    <string name="composer_guard_publish_site">zverejniť novú verziu online</string>
+    <string name="composer_guard_money">minúť peniaze: %1$s</string>
+    <string name="composer_guard_secret_read">čítať %1$s, kde sú kľúče alebo heslá</string>
+    <string name="composer_guard_secret_write">zmeniť %1$s, kde sú kľúče alebo heslá</string>
+    <string name="composer_guard_install_add">nainštalovať %1$s do tohto počítača</string>
+    <string name="composer_guard_install_remove">odstrániť %1$s z tohto počítača</string>
+    <string name="composer_guard_install_connector">pridať konektor %1$s</string>
+    <string name="composer_guard_system_admin">pracovať ako správca</string>
+    <string name="composer_guard_system_startup">spúšťať niečo automaticky na tomto počítači</string>
+    <string name="composer_guard_system_firewall">zmeniť firewall alebo antivírusovú ochranu</string>
+    <string name="composer_guard_system_settings">zmeniť nastavenie tohto počítača</string>
+    <string name="composer_guard_rules">zmeniť to, čo môže samo robiť</string>
+    <string name="composer_guard_server">pripojiť sa k %1$s, inému počítaču</string>
+    <string name="composer_guard_server_admin">pripojiť sa k %1$s, inému počítaču, ako správca</string>
+    <string name="composer_guard_hidden">spustiť niečo, čo sa nedá vopred prečítať</string>
+    <string name="composer_guard_change_file">zmeniť %1$s</string>
+    <string name="composer_guard_change_command">spustiť príkaz, ktorý niečo zmení</string>
+    <string name="composer_guard_change_tool">použiť %1$s</string>
+    <string name="composer_guard_connector_write">zmeniť niečo v %1$s</string>
+    <string name="composer_guard_connector_send">odoslať niečo cez %1$s</string>
+    <string name="composer_guard_connector_delete">odstrániť niečo v %1$s</string>
+    <string name="composer_guard_connector_unmarked">použiť %1$s, pri ktorom nie je uvedené, či niečo mení</string>
+    <string name="composer_guard_private">%1$s si prečíta %2$s cez %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s si prečíta model, ktorý tento počítač nevie pomenovať.</string>
+    <string name="composer_guard_private_mail">Váš e-mail</string>
+    <string name="composer_guard_private_keys">Súbor s kľúčmi</string>
+    <string name="composer_guard_private_server">Obsah servera</string>
+    <string name="composer_guard_private_other">Vaše súkromné údaje</string>
+    <string name="composer_guard_where">Kde</string>
+    <string name="composer_guard_to">Kam</string>
+    <string name="composer_guard_about">O čom</string>
+    <string name="composer_guard_says">Hovorí</string>
+    <string name="composer_guard_with">S čím</string>
+    <string name="composer_guard_as">Ako</string>
+    <string name="composer_guard_also">Tiež</string>
+    <string name="composer_guard_why">Prečo</string>
+    <string name="composer_guard_undo">Späť</string>
+    <string name="composer_guard_publish_where">%1$s, pre všetkých, ktorí to používajú</string>
+    <string name="composer_guard_computer_place">%1$s na počítači</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Iba prezerať</string>
+    <string name="composer_guard_may_change">Môže robiť zmeny</string>
+    <string name="composer_guard_scope_chat">V tomto čete</string>
+    <string name="composer_guard_scope_folder">V tomto priečinku</string>
+    <string name="composer_guard_scope_server">Na tomto serveri</string>
+    <string name="composer_guard_scope_connector">S týmto konektorom</string>
+    <string name="composer_guard_scope_everywhere">Všade na tomto počítači</string>
+    <string name="composer_guard_level_choice_description">Čo tam smie robiť</string>
+    <string name="composer_guard_level_look_stopped">Toto je viac než len prezeranie: akcia je zastavená a %1$s sa dozvie, že smie iba prezerať.</string>
+    <string name="composer_guard_level_look">Číta a prezerá zoznamy. OpenRho zastaví každý príkaz, ktorý nepovažuje za čítanie.</string>
+    <string name="composer_guard_level_live">Tento server je označený ako Live: ľudia ho teraz používajú. Preto sa pýta zakaždým, nikdy nie Vždy.</string>
+    <string name="composer_guard_level_change">Môže tam meniť, reštartovať a mazať.</string>
+    <string name="composer_guard_waits_since">Čaká od %1$s</string>
+    <string name="composer_guard_allowed_from_now">Odteraz povolené: %1$s. Nastavenie môžete vrátiť v sekcii Nastavenia, Čo smie robiť.</string>
+    <string name="composer_guard_scope_selected">Vybrané</string>
+    <string name="composer_guard_yes_once">Áno, raz</string>
+    <string name="composer_guard_yes_chat">Áno, v tomto chate</string>
+    <string name="composer_guard_always">Vždy…</string>
+    <string name="composer_guard_asked_each_time">Pýtať sa zakaždým</string>
+    <string name="composer_guard_always_allow">Vždy povoliť</string>
+    <string name="composer_guard_yes_add">Áno, pridať</string>
+    <string name="composer_guard_no_description">Nie. Odošle obsah z poľa správy ako pokyn, čo spraviť namiesto toho</string>
+    <string name="composer_guard_undo_publish">Áno, s ďalšou zmenou navrch</string>
+    <string name="composer_guard_undo_yes">Áno</string>
+    <string name="composer_guard_undo_delete">Nie. Do koša sa nepresunie</string>
+    <string name="composer_guard_undo_sent">Nie. Odoslané je odoslané</string>
+    <string name="composer_guard_undo_no">Nie</string>
+    <string name="composer_guard_back">Späť</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d súbor</item>
+        <item quantity="few">%1$s. %2$d súbory</item>
+        <item quantity="many">%1$s. %2$d súborov</item>
+        <item quantity="other">%1$s. %2$d súborov</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">Prístup k polohe je pre OpenRho vypnutý. Zapnite ho v nastaveniach.</string>
     <string name="composer_location_unavailable">Nepodarilo sa zistiť vašu polohu.</string>

@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Bu %1$s-dakı modeldən istifadə et</string>
     <string name="settings_phone_models_chat">Sessiya başlat</string>
+    <string name="settings_phone_models_intro">Bunlar kompüter olmadan cavab verir. Pulsuz və internetsiz. Konnektorun istifadə etməsinə icazə verməyincə sözləriniz bu cihazda (%1$s) qalır.</string>
     <string name="settings_phone_models_cannot_run">Modellər bu %1$s-də işləyə bilmir. Daha yeni proessor növü lazımdır.</string>
     <string name="settings_phone_models_reading">Bu %1$s-dakılar yoxlanılır</string>
     <string name="settings_phone_models_no_internet">İndi internet yoxdur.</string>

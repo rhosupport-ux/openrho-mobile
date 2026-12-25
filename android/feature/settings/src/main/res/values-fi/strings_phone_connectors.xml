@@ -7,7 +7,6 @@
     <string name="settings_phone_connectors_ours_more">Omat työkalut. Kirjaudut sisään kerran.</string>
     <string name="settings_phone_connectors_ours_footer">Osa sen työkaluista käyttää RHOBEAR-kredittejäsi.</string>
     <string name="settings_phone_connectors_another">Muu liitäntä, sen osoitteella</string>
-    <string name="settings_phone_connectors_address_hint">https://esimerkki.com/mcp</string>
     <string name="settings_phone_connectors_key">Avain</string>
     <string name="settings_phone_connectors_key_show">Minulla on avain siihen</string>
     <string name="settings_phone_connectors_connect">Yhdistä</string>

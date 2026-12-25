@@ -17,9 +17,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Đang tải tin nhắn trước đó</string>
-    <string name="transcript_empty_loading_description">Đang tải phiên</string>
+    <string name="transcript_empty_loading_description">Đang tải cuộc trò chuyện</string>
     <string name="transcript_empty_title">Chưa có tin nhắn</string>
-    <string name="transcript_empty_subtitle">Bắt đầu phiên bên dưới</string>
+    <string name="transcript_empty_subtitle">Viết bên dưới để bắt đầu</string>
     <string name="transcript_compaction_queued">Đã xếp hàng nén</string>
 
     <!-- Code blocks -->
@@ -76,7 +76,7 @@
     <string name="transcript_tool_failed">Thất bại</string>
     <string name="transcript_tool_running">Đang chạy</string>
     <string name="transcript_tool_completed">Đã hoàn tất</string>
-    <string name="transcript_subagent_open_click_label">Mở phiên của tác nhân phụ</string>
+    <string name="transcript_subagent_open_click_label">Mở cuộc trò chuyện của tác nhân phụ</string>
     <string name="transcript_tool_group_failed_count">%1$d thất bại</string>
     <string name="transcript_expanded">Đã mở rộng</string>
     <string name="transcript_collapsed">Đã thu gọn</string>
@@ -157,6 +157,35 @@
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d suy nghĩ</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s và nhiều hơn</string>
+    <string name="transcript_tools_searched_web">Đã tìm trên web</string>
+    <string name="transcript_tools_searched_files">Đã tìm trong các tệp</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Đã đọc %1$s</string>
+    <string name="transcript_tools_changed_one">Đã sửa %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">Đã đọc %1$d trang</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">Đã đọc %1$d tệp</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">Đã sửa %1$d tệp</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">Đã chạy %1$d lệnh</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">Đã chạy %1$d tập lệnh</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">Đã hỏi %1$d tác nhân</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">%1$s đã dùng %2$d lần</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Câu hỏi</string>
@@ -182,7 +211,7 @@
     <string name="transcript_failed_send_move_to">Chuyển đến %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Phiên mới</string>
+    <string name="transcript_session_link_new_session">Cuộc trò chuyện mới</string>
     <string name="transcript_links_to_description">Liên kết đến %1$s</string>
     <string name="transcript_link_preview_video">Video</string>
     <string name="transcript_link_preview_post">Bài đăng</string>

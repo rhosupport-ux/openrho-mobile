@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Bu %1$s üzerindeki modeller</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Bu %1$s üzerinde bir model kullanın</string>
+    <string name="settings_phone_models_chat">Sohbet başlat</string>
+    <string name="settings_phone_models_intro">Bilgisayar olmadan yanıt verirler. Ücretsiz, internetsiz. Sözleriniz, bir bağlayıcının bunları kullanmasına izin vermedikçe bu %1$s üzerinde kalır.</string>
+    <string name="settings_phone_models_cannot_run">Sohbet modelleri bu %1$s üzerinde çalışamaz. Daha yeni bir tür işlemci gerekir. Sesliler çalışır.</string>
+    <string name="settings_phone_models_reading">Bu %1$s üzerinde neler olduğu denetleniyor</string>
+    <string name="settings_phone_models_no_internet">Şu an internet yok.</string>
+    <string name="settings_phone_models_no_internet_more">Zaten burada olan modeller yanıt vermeye devam eder. İndirmeler ve arama Wi-Fi veya mobil veriyi bekler.</string>
+    <string name="settings_phone_models_note_ready">%1$s hazır.</string>
+    <string name="settings_phone_models_note_freed">%1$s silindi. %2$s alan açıldı.</string>
+    <string name="settings_phone_models_note_deleted">%1$s silindi.</string>
+    <string name="settings_phone_models_on_phone">Bu %1$s üzerinde</string>
+    <string name="settings_phone_models_empty">Bu %1$s üzerinde henüz hiçbir şey yok.</string>
+    <string name="settings_phone_models_empty_offered">Bu %1$s üzerinde henüz hiçbir şey yok. Burada iyi çalışır bölümündeki modeller buna uygundur.</string>
+    <string name="settings_phone_models_space_none">Henüz yer kullanılmadı.</string>
+    <string name="settings_phone_models_space_used">%1$s kullanıldı.</string>
+    <string name="settings_phone_models_space">%1$s kullanıldı, %2$s boş.</string>
+    <string name="settings_phone_models_runs_well_here">Burada iyi çalışır</string>
+    <string name="settings_phone_models_runs_slowly">Çalışır ama yavaş</string>
+    <string name="settings_phone_models_runs_slowly_more">Bunlar burada yanıt verir ama her biri için daha uzun beklersiniz.</string>
+    <string name="settings_phone_models_too_big">Bu %1$s için çok büyük</string>
+    <string name="settings_phone_models_too_big_more">Bunlar mevcut olandan fazla bellek ister. Neyin var olduğunu bilmeniz için buradalar.</string>
+    <string name="settings_phone_models_fits">Bu %1$s\'a uyar</string>
+    <string name="settings_phone_models_runs_well">İyi çalışır</string>
+
+    <string name="settings_phone_models_in_use">Kullanımda</string>
+    <string name="settings_phone_models_ready">Hazır</string>
+    <string name="settings_phone_models_paused">Duraklatıldı</string>
+    <string name="settings_phone_models_checking">Denetleniyor</string>
+    <string name="settings_phone_models_checking_file">Dosya denetleniyor</string>
+    <string name="settings_phone_models_waits_for">%1$s bekler</string>
+    <string name="settings_phone_models_paused_at">%1$s noktasında duraklatıldı</string>
+    <string name="settings_phone_models_downloading">%1$s indiriliyor</string>
+    <string name="settings_phone_models_download">İndir</string>
+    <string name="settings_phone_models_pause">Duraklat</string>
+    <string name="settings_phone_models_resume">Sürdür</string>
+    <string name="settings_phone_models_use">Kullan</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s / %2$s</string>
+
+    <string name="settings_phone_models_no_space">Bunun için %1$s gerekir ve bu %3$s üzerinde %2$s boş yer var. Yer açın, sonra tekrar deneyin.</string>
+    <string name="settings_phone_models_needs_wifi">İndirmeler Wi-Fi\'yi bekler. Wi-Fi\'yi açın veya mobil veriye evet deyin.</string>
+    <string name="settings_phone_models_offline">Şu an internet yok. Wi-Fi veya mobil veriyi kontrol edin, sonra tekrar deneyin.</string>
+    <string name="settings_phone_models_gated">Hugging Face, bu dosyayı vermeden önce yapımcının koşullarını kabul etmiş bir hesap ister. Modelin sayfasını açın, koşulları kabul edin ve tekrar deneyin.</string>
+    <string name="settings_phone_models_gone">Geliştirici bu dosyayı kaldırdı. Hiçbir şey kaydedilmedi. Listeden kaldırın.</string>
+    <string name="settings_phone_models_wrong_file">Dosya parmak iziyle eşleşmediği için atıldı. Hiçbir şey saklanmadı. Tekrar deneyin.</string>
+    <string name="settings_phone_models_use_mobile">Mobil Veri Kullan</string>
+    <string name="settings_phone_models_open_page">Sayfayı Aç</string>
+    <string name="settings_phone_models_remove">Kaldır</string>
+
+    <string name="settings_phone_models_mobile_title">Mobil Veri Kullanılsın mı?</string>
+    <string name="settings_phone_models_mobile_message">%1$s, %2$s. Şimdi almak mobil verinizi kullanır.</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi\'yi Bekle</string>
+    <string name="settings_phone_models_delete_title">Bu model silinsin mi?</string>
+    <string name="settings_phone_models_delete_message">%1$s geri gelir. Sonra tekrar alabilirsiniz.</string>
+    <string name="settings_phone_models_delete_message_empty">Bu model listeden çıkarılır. Daha sonra tekrar alabilirsiniz.</string>
+    <string name="settings_phone_models_keep">Sakla</string>
+
+    <string name="settings_phone_models_search">Hugging Face\'te Ara</string>
+    <string name="settings_phone_models_search_more">Her dosya, siz almadan önce burada nasıl çalışacağını söyler.</string>
+    <string name="settings_phone_models_search_field">Model adı veya yapımcı</string>
+    <string name="settings_phone_models_search_hint">En az iki harf yazın.</string>
+    <string name="settings_phone_models_searching">Aranıyor</string>
+    <string name="settings_phone_models_search_none">“%1$s” ile eşleşen model yok.</string>
+    <string name="settings_phone_models_search_none_more">Yapımcının adını veya daha az sözcük deneyin.</string>
+    <string name="settings_phone_models_search_offline">Arama için internet gerekir. Wi-Fi veya mobil veriyi kontrol edin, sonra tekrar deneyin.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face bu %1$s üzerinde kayıtlı anahtarı kabul etmedi. Aşağıya yeni bir tane yapıştırın.</string>
+    <string name="settings_phone_models_search_failed">Hugging Face\'te aranamadı. Tekrar deneyin.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face, yapımcının koşullarını kabul etmiş bir hesap ister. Modelin sayfasını açın.</string>
+    <string name="settings_phone_models_needs_account">Hesap gerekli</string>
+
+    <string name="settings_phone_models_files">Dosyalar</string>
+    <string name="settings_phone_models_files_more">Her dosya, bu %1$s üzerinde nasıl çalışacağını söyler. İstediğinizi indirin.</string>
+    <string name="settings_phone_models_files_checking">Dosyalar denetleniyor</string>
+    <string name="settings_phone_models_files_none">Bu modelde bu %1$s üzerinde okunabilecek dosya yok.</string>
+    <string name="settings_phone_models_files_failed">Bu modelin dosyaları gösterilemedi. Tekrar deneyin.</string>
+    <string name="settings_phone_models_add_failed">Bu model eklenemedi. Tekrar deneyin.</string>
+    <string name="settings_phone_models_no_check_value">Web sitesi bu dosya için bir denetim değeri vermedi, bu yüzden denetlenemez.</string>
+    <string name="settings_phone_models_no_version">Web sitesi sabit bir sürüm belirtmedi. Tekrar deneyin.</string>
+
+    <string name="settings_phone_models_own_key">Kendi anahtarımı kullan</string>
+    <string name="settings_phone_models_key_title">Hugging Face anahtarınız</string>
+    <string name="settings_phone_models_key_asked">Bu model bir anahtar istiyor</string>
+    <string name="settings_phone_models_key_field">Hugging Face anahtarınız</string>
+    <string name="settings_phone_models_key_saved">Bir anahtar kaydedildi. Değiştirmek için başkasını yapıştırın.</string>
+    <string name="settings_phone_models_key_more">Yalnızca bu %1$s üzerinde saklanır ve yalnızca bunu isteyen modeller için kullanılır.</string>
+    <string name="settings_phone_models_key_check">Anahtarı kontrol et</string>
+    <string name="settings_phone_models_key_gated">Hugging Face, bu dosyayı vermeden önce yapımcının koşullarını kabul etmiş bir hesap ister.</string>
+    <string name="settings_phone_models_key_works">Hugging Face bu anahtarı kabul ediyor.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face bu anahtarı kabul etmedi. Sayfadan kontrol edip tekrar yapıştırın.</string>
+    <string name="settings_phone_models_key_none">Henüz bir anahtar kaydedilmedi. Önce anahtarınızı yapıştırın.</string>
+    <string name="settings_phone_models_key_offline">İnternet olmadığından anahtar şu an kontrol edilemiyor. Bağlantı olduğunda tekrar deneyin.</string>
+    <string name="settings_phone_models_key_failed">Anahtar kontrol edilemedi. Tekrar deneyin.</string>
+    <string name="settings_phone_models_key_status">Hugging Face %1$d yanıtı verdi. Daha sonra tekrar deneyin.</string>
+
+    <string name="settings_phone_models_line_code">Kod yazar ve denetler.</string>
+    <string name="settings_phone_models_line_questions_code">Soruları yanıtlar ve koda yardım eder.</string>
+    <string name="settings_phone_models_line_short_writing">Kısa soruları yanıtlar ve yazınızı toparlar.</string>
+    <string name="settings_phone_models_line_questions_notes">Soruları yanıtlar ve uzun notları özetler.</string>
+    <string name="settings_phone_models_line_questions_writing">Soruları yanıtlar ve yazınızı toparlar.</string>
+    <string name="settings_phone_models_line_short">Kısa soruları yanıtlar.</string>
+    <string name="settings_phone_models_voices">Sesler</string>
+    <string name="settings_phone_models_line_voice">Yanıtları İngilizce sesli okur. Sesi Alba MacKenna, yapımcısı Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Kısa soruları hızlıca yanıtlar.</string>
+    <string name="settings_phone_models_line_found">Soruları yanıtlar.</string>
+</resources>

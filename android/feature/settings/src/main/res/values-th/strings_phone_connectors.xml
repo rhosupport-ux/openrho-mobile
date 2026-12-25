@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">ตัวเชื่อมต่อบน%1$sนี้</string>
+    <string name="settings_phone_connectors_intro">%1$sนี้จะสื่อสารกับตัวเชื่อมต่อโดยตรง สิ่งที่โมเดลส่งไปจะออกจาก%1$sนี้ และจะถามคุณก่อนทุกครั้ง</string>
+    <string name="settings_phone_connectors_no_model">ยังไม่มีโมเดลที่นี่ที่สามารถใช้ได้ โมเดลที่ใช้ได้จะระบุไว้ในหน้าก่อนหน้านี้</string>
+    <string name="settings_phone_connectors_ours">เชื่อมต่อ RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">เครื่องมือของเราเอง ลงชื่อเข้าใช้เพียงครั้งเดียว</string>
+    <string name="settings_phone_connectors_ours_footer">เครื่องมือบางตัวใช้เครดิต RHOBEAR ของคุณ</string>
+    <string name="settings_phone_connectors_another">ตัวอื่น โดยใช้ที่อยู่</string>
+    <string name="settings_phone_connectors_key">คีย์</string>
+    <string name="settings_phone_connectors_key_show">ฉันมีคีย์สำหรับตัวนี้</string>
+    <string name="settings_phone_connectors_connect">เชื่อมต่อ</string>
+    <string name="settings_phone_connectors_another_footer">ใช้เซิร์ฟเวอร์ MCP ใดก็ได้ หากต้องลงชื่อเข้าใช้ หน้าเว็บจะเปิดขึ้น คีย์จะอยู่บน%1$sนี้</string>
+    <string name="settings_phone_connectors_pick">เลือกเครื่องมือ</string>
+    <string name="settings_phone_connectors_on">เปิดใช้ %1$d จาก %2$d เครื่องมือ</string>
+    <string name="settings_phone_connectors_check">ตรวจสอบอีกครั้ง</string>
+    <string name="settings_phone_connectors_remove">เอาออก</string>
+    <string name="settings_phone_connectors_remove_title">เอาตัวเชื่อมต่อนี้ออกไหม?</string>
+    <string name="settings_phone_connectors_remove_more">โมเดลบน%1$sนี้จะไม่สามารถใช้ %2$s ได้อีก และคุณจะลงชื่อออกจากที่นี่</string>
+    <string name="settings_phone_connectors_keep">เก็บไว้</string>
+    <string name="settings_phone_connectors_footer">โมเดลบนมือถือสามารถแยกแยะเครื่องมือได้สูงสุด %1$d ตัว เปิดใช้เฉพาะตัวที่คุณต้องการ</string>
+</resources>

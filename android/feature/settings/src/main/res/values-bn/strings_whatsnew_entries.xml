@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">মডেলের পাশে যে নাম, সেটাই জবাব দেওয়া এজেন্ট। অন্যটা বাছতে সেখানে চাপ দিন।</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">সেটিংস › মডেল থেকে আপনি যা কখনো ব্যবহার করেন না, তা লুকানো থাকে।</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">সেটিংস › সেশনে শেষ হওয়া জাবার বা প্রশ্নের জন্য নরম শব্দ আছে। আপনি চালু করার আগ পর্যন্ত সেগুলো বন্ধ।</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  প্ল্যান ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">এড়িয়ে যান, গতি বাড়ান</string>
@@ -196,4 +195,22 @@
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">কোড আগের মতোই চলে, সব টুল নিয়ে।</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_3">যে সার্ভারে এখনো সেশন ট্যাব নেই, তার তালিকা ঠিক আগের মতোই থাকবে।</string>
     <string name="settings_whatsnew_entry_chat_and_code_example">তালিকার উপরে সেশন ট্যাপ করুন, তারপর নামহীন সেশন</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">আপনার জন্য</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“আপডেট দেখুন” এখন “আপনার জন্য”: চ্যাট আপনাকে দেখার মতো একটি জিনিস দেখায় এবং যে একটি প্রশ্ন দরকার তা করে।</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">একটি বিকল্পে ট্যাপ করুন, অথবা নিজের কথায় লিখুন। আপনার উত্তর সেই চ্যাটে সাধারণ বার্তা হিসেবে যায়।</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“পরে” কার্ডটি পরের বার দেখার জন্য রেখে দেয়। “হয়ে গেছে” সরিয়ে রাখে, আর “পূর্বাবস্থায় ফেরান” ফিরিয়ে আনে।</string>
+    <string name="settings_whatsnew_entry_for_you_example">আপনার চ্যাটের ওপরের “আপনার জন্য” খুলে প্রথম কার্ডে উত্তর দিন</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">এই ফোনের মডেল</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">মডেল ফোনেই উত্তর দিতে পারে, বিনামূল্যে ও ইন্টারনেট ছাড়া। কোনো কানেক্টরকে ব্যবহার করতে না দিলে আপনার কথা ফোনেই থাকে।</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">উপযুক্ত মডেল বেছে নিন, কতটা জায়গা লাগে দেখুন, এবং ডাউনলোড থামান বা আবার চালু করুন।</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">কম্পিউটারে চ্যাট চালিয়ে যান: চ্যাটের মেনুতে কম্পিউটারের নামসহ “চালিয়ে যান” আছে।</string>
+    <string name="settings_whatsnew_entry_phone_models_example">সেটিংস খুলুন, তারপর “এই ফোনের মডেল”</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">এখন কাজ করছে</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">সার্ভার-এ আপনার সংরক্ষিত প্রতিটি কম্পিউটারের জন্য একটি পাতা আছে: সেটি কেমন চলছে এবং এখন তাতে কোন চ্যাট কাজ করছে।</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">চ্যাট খুলতে ট্যাপ করুন, অন্য কম্পিউটারেও: ফোন আগে সেখানে চলে যায়।</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">আপনি খুলুন, তারপর সার্ভার, তারপর “এখন কাজ করছে”</string>
 </resources>

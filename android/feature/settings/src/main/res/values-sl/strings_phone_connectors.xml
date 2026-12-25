@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Povezovalniki na tem %1$s</string>
+    <string name="settings_phone_connectors_intro">Ta %1$s se s povezovalnikom pogovarja neposredno. Vse, kar model vanj zapiše, zapusti ta %1$s; vsakič vas najprej vpraša.</string>
+    <string name="settings_phone_connectors_no_model">Noben model tukaj tega še ne more uporabljati. Tisti, ki to podpirajo, imajo to navedeno na prejšnji strani.</string>
+    <string name="settings_phone_connectors_ours">Poveži RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Naša lastna orodja. Prijavite se enkrat.</string>
+    <string name="settings_phone_connectors_ours_footer">Nekatera orodja porabljajo vaše dobroimetje za RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Drug povezovalnik prek naslova</string>
+    <string name="settings_phone_connectors_key">Ključ</string>
+    <string name="settings_phone_connectors_key_show">Imam ključ zanj</string>
+    <string name="settings_phone_connectors_connect">Poveži</string>
+    <string name="settings_phone_connectors_another_footer">Deluje kateri koli strežnik MCP. Če zahteva prijavo, se odpre njegova stran. Ključ ostane na tem %1$s.</string>
+    <string name="settings_phone_connectors_pick">Izberite njegova orodja</string>
+    <string name="settings_phone_connectors_on">%1$d od %2$d orodij vklopljenih</string>
+    <string name="settings_phone_connectors_check">Preveri znova</string>
+    <string name="settings_phone_connectors_remove">Odstrani</string>
+    <string name="settings_phone_connectors_remove_title">Odstrani ta povezovalnik?</string>
+    <string name="settings_phone_connectors_remove_more">Modeli na tem %1$s ne bodo več mogli uporabljati %2$s, tukaj pa boste odjavljeni.</string>
+    <string name="settings_phone_connectors_keep">Obdrži</string>
+    <string name="settings_phone_connectors_footer">Model na telefonu lahko loči do %1$d orodij. Vklopite tista, ki jih potrebujete.</string>
+</resources>

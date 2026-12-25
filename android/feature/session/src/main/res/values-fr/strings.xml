@@ -50,12 +50,12 @@
     <string name="session_pushed_open_site">Ouvrir le site</string>
     <string name="session_pushed_view_pull_request">Voir la demande de fusion</string>
     <string name="session_pushed_open_pull_request">Ouvrir la demande de fusion</string>
-    <string name="session_pushed_sign_in">Connectez-vous à GitHub sur votre serveur pour voir les contrôles ici.</string>
+    <string name="session_pushed_sign_in">Connectez-vous à GitHub sur votre ordinateur pour voir les vérifications ici.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Afficher les sous-agents, scripts et shells en cours</string>
     <string name="session_background_work_collapsed_description">Réduit</string>
     <string name="session_background_work_expanded_description">Développé</string>
-    <string name="session_background_work_open_subagent_label">Ouvrir la session du sous-agent</string>
+    <string name="session_background_work_open_subagent_label">Ouvrir la discussion du sous-agent</string>
     <string name="session_background_work_show_shell_label">Afficher la sortie du shell</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Recommandé</string>
@@ -100,8 +100,8 @@
     <string name="session_delivery_steer">Orienter</string>
     <string name="session_delivery_queue">Mettre en attente</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Choisir où démarrer la session</string>
-    <string name="session_draft_computer_choose">Choisir un serveur</string>
+    <string name="session_draft_project_choose_label">Choisir où commence la discussion</string>
+    <string name="session_draft_computer_choose">Choisir Ordinateur</string>
     <string name="session_project_choose_folder">Choisir un dossier…</string>
     <string name="session_project_all_projects">Tous les projets</string>
     <string name="session_project_selected_description">Sélectionné</string>
@@ -132,8 +132,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Impossible de renommer</string>
     <string name="session_sheet_status_description">État</string>
-    <string name="session_rename_title">Renommer la session</string>
-    <string name="session_untitled_title">Session</string>
+    <string name="session_rename_title">Renommer la discussion</string>
+    <string name="session_untitled_title">Discussion</string>
     <string name="session_pin">Épingler</string>
     <string name="session_pinned">Épinglée</string>
     <string name="session_unread">Non lue</string>
@@ -152,7 +152,7 @@
     <string name="session_guard_mode_big">Me demander pour les grandes actions</string>
     <string name="session_guard_mode_go">Avancer tout seul</string>
     <string name="session_guard_go_sign_description">« Avancer tout seul » est activé. Rien ne vous est demandé. Appuyez pour être de nouveau consulté sur les grandes actions.</string>
-    <string name="session_guard_switch_on_computer">Activez-le sur votre serveur</string>
+    <string name="session_guard_switch_on_computer">Activez-le sur votre ordinateur</string>
     <string name="session_read_answers_aloud">Lire les réponses à voix haute</string>
     <string name="session_export">Exporter</string>
     <string name="session_export_markdown">Markdown</string>
@@ -176,11 +176,11 @@
     <string name="session_timers_failed">Impossible de modifier le minuteur</string>
     <string name="session_sheet_media">Médias</string>
     <string name="session_sheet_media_value">Fichiers et liens</string>
-    <string name="session_delete_session">Supprimer la session</string>
+    <string name="session_delete_session">Supprimer la discussion</string>
     <string name="session_rename_placeholder">Titre</string>
     <string name="session_auto_rename">Renommer automatiquement</string>
     <string name="session_delete_confirm_title">Supprimer « %1$s » ?</string>
-    <string name="session_delete_confirm_message">La session sera supprimée du serveur pour tous les clients.</string>
+    <string name="session_delete_confirm_message">Cela supprime la discussion du serveur pour tous les clients.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Passer en arrière-plan</string>
     <string name="session_move_to_background_hint">Laissez le travail en cours continuer en arrière-plan pour que l’agent lise votre prochain message</string>
@@ -224,24 +224,24 @@
     <string name="session_dictation_preparing">Préparation de la dictée…</string>
     <string name="session_message_placeholder">Message</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Revenir à la session principale</string>
-    <string name="session_header_open_from_catch_up_label">Ouvrir la session et quitter « Faire le point »</string>
-    <string name="session_header_show_details_label">Afficher les détails de la session</string>
+    <string name="session_back_to_main_description">Retour à la discussion principale</string>
+    <string name="session_header_open_from_catch_up_label">Ouvrir la discussion et quitter Faire le point</string>
+    <string name="session_header_show_details_label">Afficher les détails de la discussion</string>
     <string name="session_header_syncing_description">Synchronisation en cours</string>
     <string name="session_header_last_known_description">Dernier état connu</string>
     <string name="session_menu_more_description">Plus</string>
     <string name="session_unpin">Désépingler</string>
-    <string name="session_copy_session_id">Copier l’ID de la session</string>
+    <string name="session_copy_session_id">Copier l’ID de la discussion</string>
     <string name="session_mark_as_read">Marquer comme lue</string>
     <string name="session_mark_as_unread">Marquer comme non lue</string>
     <string name="session_unmute">Réactiver les notifications</string>
     <string name="session_menu_export_expanded_description">Développé</string>
     <string name="session_menu_export_collapsed_description">Réduit</string>
-    <string name="session_info">Infos de la session</string>
+    <string name="session_info">Infos sur la discussion</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Continuer sur %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Impossible de charger la session</string>
+    <string name="session_load_failed_title">Discussion impossible à charger</string>
     <string name="session_location_share_failed_title">Impossible de partager la position</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Arrêter ce shell ?</string>
@@ -350,10 +350,10 @@
     <string name="session_stop_description">Arrêter</string>
     <string name="session_talk_title">Parler avec Rho</string>
     <string name="session_talk_how">Dites ce que vous voulez et mettez en pause : Rho répond à voix haute. Parlez par-dessus, ou appuyez sur le ballon, pour l’arrêter.</string>
-    <string name="session_talk_stays_here">Gratuit, sans clé. Votre voix reste sur cet appareil ; seuls les mots vont à cette session.</string>
-    <string name="session_talk_leaves">Aucune clé nécessaire. Cet appareil ne sait pas encore convertir la voix en mots dans votre langue tout seul, c’est donc son service vocal qui le fait sur les serveurs du constructeur. Les mots vont à cette session.</string>
+    <string name="session_talk_stays_here">Gratuit, aucune clé nécessaire. Votre voix reste sur cet appareil ; seuls les mots sont envoyés dans cette discussion.</string>
+    <string name="session_talk_leaves">Aucune clé nécessaire. Cet appareil ne peut pas encore transformer la voix en mots lui-même dans votre langue, son service vocal s’en charge donc sur les serveurs du fabricant. Les mots sont envoyés dans cette discussion.</string>
     <string name="session_talk_needs_key">La voix que vous avez choisie n’a pas encore de clé. En attendant, vous pouvez parler gratuitement.</string>
-    <string name="session_talk_needs_update">La voix que vous avez choisie demande une version plus récente d’OpenRho sur votre serveur. En attendant, vous pouvez parler gratuitement.</string>
+    <string name="session_talk_needs_update">La voix que vous avez choisie nécessite une version plus récente d’OpenRho sur votre ordinateur. En attendant, vous pouvez parler gratuitement.</string>
     <string name="session_talk_start">Démarrer la conversation</string>
     <string name="session_start_voice_call_description">Démarrer un appel vocal</string>
     <string name="session_model_level_default">Par défaut</string>
@@ -368,7 +368,7 @@
     <string name="session_server_lost">%1$s est éteint ou n’a pas Internet</string>
     <string name="session_server_not_connected">%1$s n’est pas connecté</string>
     <string name="session_server_no_internet">Vous n’avez pas Internet</string>
-    <string name="session_server_chats_readable">Vos discussions restent lisibles ici</string>
+    <string name="session_server_chats_readable">Vos discussions sont toujours là à lire</string>
     <string name="session_server_maybe_closed">OpenRho y est peut-être fermé</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Vu pour la dernière fois : %1$s</string>
@@ -387,40 +387,40 @@
     <string name="session_something_went_wrong_sentence">Un problème est survenu.</string>
     <string name="session_load_earlier_failed">Impossible de charger les messages précédents</string>
     <string name="session_move_to_background_failed">Impossible de passer en arrière-plan : %1$s</string>
-    <string name="session_move_failed_reason">Impossible de déplacer la session</string>
+    <string name="session_move_failed_reason">Impossible de déplacer la discussion</string>
     <string name="session_delivery_waiting_to_send">En attente d’envoi</string>
-    <string name="session_create_failed">Impossible de créer la session.</string>
+    <string name="session_create_failed">Impossible de créer la discussion.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">Mettez OpenRho à jour sur ce serveur pour lancer quelque chose ici.</string>
+    <string name="session_chat_needs_newer">Mettez à jour OpenRho sur cet ordinateur pour démarrer quelque chose ici.</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">Impossible d’activer %1$s. Le message attend.</string>
     <string name="session_chat_connectors_title">Connecteurs</string>
     <string name="session_chat_connectors_loading">Chargement…</string>
-    <string name="session_chat_connectors_empty">Ce serveur n’offre aucun connecteur.</string>
+    <string name="session_chat_connectors_empty">Cet ordinateur n’offre aucun connecteur.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Utilise un peu plus : %1$s</string>
+    <string name="session_chat_connectors_each">Lit un peu plus : %1$s jetons</string>
     <string name="session_chat_connectors_not_ready">Non connecté</string>
-    <string name="session_chat_connectors_connect_hint">Connectez-le sur votre serveur.</string>
+    <string name="session_chat_connectors_connect_hint">Connectez-le sur votre ordinateur.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_cost">Utilise un peu plus au total : %1$s</string>
-    <string name="session_chat_connectors_free">N’ajoute rien à une réponse.</string>
+    <string name="session_chat_connectors_cost">Ce qui est activé ajoute un peu à chaque réponse : environ %1$s jetons.</string>
+    <string name="session_chat_connectors_free">Tout est désactivé. Activez ce dont cette discussion a besoin. Chacun ajoute un peu à chaque réponse.</string>
     <string name="session_switch_agent_failed">Impossible de changer d’agent : %1$s</string>
     <string name="session_switch_model_failed">Impossible de changer de modèle : %1$s</string>
     <string name="session_pending_send_now_failed_details">Impossible d’envoyer le message en attente maintenant : %1$s</string>
     <string name="session_pending_cancel_failed_details">Impossible d’annuler le message en attente : %1$s</string>
     <string name="session_pending_queue_failed_details">Impossible de mettre le message en file d’attente : %1$s</string>
     <string name="session_stopped_before_sent">Interrompu avant l’envoi</string>
-    <string name="session_stop_failed">Impossible d’arrêter la session</string>
+    <string name="session_stop_failed">Impossible d’arrêter la discussion</string>
     <string name="session_undo_message_failed">Impossible d’annuler le message : %1$s</string>
     <string name="session_revert_failed">Impossible de réinitialiser</string>
     <string name="session_revert_failed_details">Impossible de réinitialiser : %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Impossible de renommer la session</string>
-    <string name="session_sheet_compact_failed_title">Impossible de compacter la session</string>
-    <string name="session_sheet_fork_failed_title">Impossible de bifurquer la session</string>
+    <string name="session_sheet_rename_failed_title">Impossible de renommer la discussion</string>
+    <string name="session_sheet_compact_failed_title">Impossible de compacter la discussion</string>
+    <string name="session_sheet_fork_failed_title">Impossible de bifurquer la discussion</string>
     <string name="session_sheet_save_export_failed">Impossible d’enregistrer l’export</string>
-    <string name="session_sheet_export_failed_title">Impossible d’exporter la session</string>
+    <string name="session_sheet_export_failed_title">Impossible d’exporter la discussion</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Le serveur ne prend pas en charge les fichiers</string>
@@ -435,15 +435,15 @@
         <item quantity="other">%1$d fichiers n’ont pas pu être ajoutés.</item>
     </plurals>
     <string name="session_large_upload_title">Téléverser %1$s ?</string>
-    <string name="session_large_upload_message_one">« %1$s » est volumineux. Le message sera envoyé une fois le téléversement vers votre serveur terminé.</string>
+    <string name="session_large_upload_message_one">« %1$s » est un fichier volumineux. Le message partira une fois le téléversement vers votre ordinateur terminé.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d fichier est volumineux. Le message sera envoyé une fois le téléversement vers votre serveur terminé.</item>
-        <item quantity="many">%1$d fichiers sont volumineux. Le message sera envoyé une fois le téléversement vers votre serveur terminé.</item>
-        <item quantity="other">%1$d fichiers sont volumineux. Le message sera envoyé une fois le téléversement vers votre serveur terminé.</item>
+        <item quantity="one">%1$d fichier est volumineux. Le message partira une fois le téléversement vers votre ordinateur terminé.</item>
+        <item quantity="many">%1$d fichiers sont volumineux. Le message partira une fois le téléversement vers votre ordinateur terminé.</item>
+        <item quantity="other">%1$d fichiers sont volumineux. Le message partira une fois le téléversement vers votre ordinateur terminé.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Nouvelle session</string>
+    <string name="session_new_session_title">Nouvelle discussion</string>
     <string name="session_pasted_text_screen_title">Texte collé</string>
     <string name="session_pasted_text_viewer_screen_title">Visionneuse de texte collé</string>
     <string name="session_context_summary">%1$d %% de %2$s</string>
@@ -451,7 +451,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Parcours mes Téléchargements et dis-moi ce que je peux supprimer. Ne change rien pour l’instant.</string>
-    <string name="session_no_models_title">Une dernière chose, sur votre serveur</string>
+    <string name="session_no_models_title">Il ne reste qu’une chose à faire, sur votre ordinateur</string>
     <string name="session_no_models_note">OpenRho, là-bas, demande avec quoi réfléchir. Choisissez-en un, et vous pourrez lui parler depuis ici.</string>
     <string name="session_no_models_done">C’est fait, tu peux commencer.</string>
     <string name="session_starter_set_up">Aide-moi à configurer %1$s dans OpenRho.</string>
@@ -462,7 +462,7 @@
     <string name="session_shell_stop_failed">Impossible d’arrêter le shell</string>
     <string name="session_quote_remove_description">Supprimer la citation</string>
     <string name="session_quote_comment_placeholder">Ajouter un commentaire optionnel…</string>
-    <string name="session_media_title">Médias de la session</string>
+    <string name="session_media_title">Médias de la discussion</string>
     <string name="session_media_filter_media">Médias</string>
     <string name="session_media_filter_files">Fichiers</string>
     <string name="session_media_filter_links">Liens</string>
@@ -474,11 +474,11 @@
     <string name="session_media_open_click_label">Ouvrir</string>
     <string name="session_media_open_link_click_label">Ouvrir le lien</string>
     <string name="session_media_empty_media_title">Aucun média</string>
-    <string name="session_media_empty_media_message">Les images, vidéos et fichiers audio partagés dans cette session apparaissent ici.</string>
+    <string name="session_media_empty_media_message">Les images, vidéos et audio partagés dans cette discussion apparaissent ici.</string>
     <string name="session_media_empty_files_title">Aucun fichier</string>
-    <string name="session_media_empty_files_message">Les documents et le texte collé de cette session apparaissent ici.</string>
+    <string name="session_media_empty_files_message">Les documents et le texte collé dans cette discussion apparaissent ici.</string>
     <string name="session_media_empty_links_title">Aucun lien</string>
-    <string name="session_media_empty_links_message">Les liens Web partagés dans cette session apparaissent ici.</string>
+    <string name="session_media_empty_links_message">Les liens web partagés dans cette discussion apparaissent ici.</string>
     <string name="session_media_earlier_note">Les messages précédents ne sont pas encore chargés.</string>
     <string name="session_media_load_earlier">Charger les messages précédents</string>
     <string name="session_media_loading_earlier">Chargement…</string>

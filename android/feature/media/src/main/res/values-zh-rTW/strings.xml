@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">繼續繪圖</string>
     <string name="media_drawing_add_failed_title">無法新增繪圖</string>
     <string name="media_drawing_flatten_failed">無法建立圖片，請再試一次。</string>
-    <string name="media_drawing_prompt_unavailable">此工作階段的訊息目前無法新增附件。</string>
+    <string name="media_drawing_prompt_unavailable">這個聊天的訊息現在無法新增附件。</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">白色</string>
@@ -104,7 +104,7 @@
     <string name="media_file_card_open_description">開啟 %1$s</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">返回工作階段</string>
+    <string name="media_browser_back_to_session_description">返回聊天</string>
     <string name="media_browser_ask_description">詢問此頁面的內容</string>
     <string name="media_browser_forward_description">前進</string>
     <string name="media_browser_open_in_browser_description">在瀏覽器中開啟</string>
@@ -112,24 +112,24 @@
     <string name="media_browser_ask_placeholder">詢問此頁面的內容</string>
     <string name="media_browser_reply_needs_input">需要你回應</string>
     <string name="media_browser_reply_working">工作中</string>
-    <string name="media_browser_go_back_to_session_label">返回工作階段</string>
+    <string name="media_browser_go_back_to_session_label">返回聊天</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">回覆已就緒</string>
     <string name="media_browser_reply_back_to_read">· 返回閱讀</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">工作階段</string>
+    <string name="media_link_session_fallback_title">聊天</string>
     <string name="media_link_open_in_app_browser">在應用程式內瀏覽器中開啟</string>
     <string name="media_link_open_in_browser">在瀏覽器中開啟</string>
     <string name="media_link_open_in_app">在應用程式中開啟</string>
     <string name="media_link_copy">複製連結</string>
     <string name="media_link_share">分享…</string>
-    <string name="media_link_open_session">開啟工作階段</string>
+    <string name="media_link_open_session">開啟聊天</string>
     <string name="media_link_copy_session_id">複製 ID</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">複製 %1$s 的 ID</string>
-    <string name="media_link_open_session_named_description">開啟工作階段 %1$s</string>
+    <string name="media_link_open_session_named_description">開啟聊天 %1$s</string>
     <string name="media_link_open_host_in_app_browser_description">在應用程式內瀏覽器中開啟 %1$s</string>
     <string name="media_link_open_host_in_browser_description">在瀏覽器中開啟 %1$s</string>
     <string name="media_link_open_host_in_app_description">在應用程式中開啟 %1$s</string>

@@ -157,6 +157,35 @@
     <plurals name="transcript_thought_count">
         <item quantity="other">အတွေး %1$d ခု</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s နှင့် အခြား</string>
+    <string name="transcript_tools_searched_web">ဝက်ဘ်တွင် ရှာခဲ့သည်</string>
+    <string name="transcript_tools_searched_files">ဖိုင်များတွင် ရှာခဲ့သည်</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s ဖတ်ခဲ့သည်</string>
+    <string name="transcript_tools_changed_one">%1$s ပြောင်းခဲ့သည်</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">စာမျက်နှာ %1$d ခု ဖတ်ခဲ့သည်</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">ဖိုင် %1$d ခု ဖတ်ခဲ့သည်</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">ဖိုင် %1$d ခု ပြောင်းခဲ့သည်</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">ကွန်မန်း %1$d ခု လုပ်ဆောင်ခဲ့သည်</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">စကရစ် %1$d ခု လုပ်ဆောင်ခဲ့သည်</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">အေးဂျင့် %1$d ဦးကို မေးခဲ့သည်</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">%1$s ကို %2$d ကြိမ် သုံးခဲ့သည်</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">မေးခွန်း</string>

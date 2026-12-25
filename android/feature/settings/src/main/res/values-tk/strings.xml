@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Daş görnüşi</string>
     <string name="settings_appearance_mode_header">Režim</string>
+    <string name="settings_appearance_mode_menu">Ýagty ýa-da garaňky</string>
     <string name="settings_appearance_theme">Mowzuk</string>
 
     <!-- Appearance › Themes -->
@@ -20,6 +21,7 @@
     <string name="settings_language_suggested_header">Teklip edilýär</string>
     <string name="settings_language_all_header">Ähli diller</string>
     <string name="settings_language_no_matches">Gabat gelýän dil ýok</string>
+    <string name="settings_language_machine_made">Maşyn tarapyndan edilen. Nämäniň ýalňyşdygyny bize aýdyň.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Synag</string>
@@ -53,6 +55,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirişler</string>
     <string name="settings_email_support">Goldawa e-poçta iberiň</string>
+    <string name="settings_privacy_policy">Gizlinlik syýasaty</string>
+    <string name="settings_licenses_title">Açyk çeşmeli ygtyýarnamalar</string>
+    <string name="settings_notifications_kind_needs_you">Size zerur</string>
+    <string name="settings_notifications_kind_finished">Tamamlandy</string>
+    <string name="settings_notifications_kind_failed">Bir zat ýalňyş boldy</string>
+    <string name="settings_notifications_kind_other_agents">Öz Claude ýa-da Codex soraglaryňyz</string>
+    <string name="settings_notifications_hide_words">Gulplanan ekranda sözleri gizle</string>
+    <string name="settings_notifications_hide_words_summary">Sözler gizlin bolanda, bildiriş diňe agentiňiziň tamamlandygyny ýa-da size zerurdygyny aýdýar.</string>
     <string name="settings_notifications_off_footer">Sessiýa tamamlananda, sorag berende ýa-da rugsat gerek bolanda bildiriş alyň.</string>
     <string name="settings_notifications_blocked_footer">Android sazlamalarynda OpenRho üçin bildirişler öçürilen.</string>
     <string name="settings_notifications_unsupported_footer">Bu serwer bildirişleri goldamaýar. OpenRho-y serweriňizde täzeläň.</string>
@@ -92,6 +102,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Bu telefona açar goşmaga rugsat ber</string>
+    <string name="settings_keydoor_let_in">Bu telefony giriz</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s bu telefony entek tanamaýar. Oňa bir gezek rugsat beriň, soňra bu ýerde onuň üpjün edijilerini görüp, islän ýeriňizden açar goşup bilersiňiz.</string>
+    <string name="settings_keydoor_start">Kody skanirläň</string>
+    <string name="settings_keydoor_hint">Kompýuteriňizde OpenRho-da Machines açyň we «Let a Phone Add Keys» saýlaň.</string>
+    <string name="settings_keydoor_no_camera">Kamera ýokmy?</string>
+    <string name="settings_keydoor_use_digits">Ýerine san ulanyň</string>
+    <string name="settings_keydoor_without_camera">Kompýuteriňizde OpenRho-da Machines açyň we «Let a Phone Add Keys» saýlaň. Ol san bilen hem işleýär.</string>
+    <string name="settings_keydoor_camera_off">Kompýuteriňizdäki kody skanirlemek üçin Sazlamalarda kamera rugsat beriň ýa-da ýerine san ulanyň.</string>
+    <string name="settings_keydoor_digits">Kompýuteriňizde kodyň aşagyndaky «No camera?» saýlaň we şu sany ýazyň:</string>
+    <string name="settings_keydoor_answer">Soňra kompýuteriňiziň görkezýän dört sany belgisini ýazyň:</string>
+    <string name="settings_keydoor_answer_label">Dört belgi</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Dogry belgiler däl. %1$d synanyşyk galdy.</item>
+        <item quantity="other">Dogry belgiler däl. %1$d synanyşyk galdy.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Ýerine kody skanirläň</string>
+    <string name="settings_keydoor_connecting">%1$s bilen birikdirilýär…</string>
+    <string name="settings_keydoor_connected">%1$s bilen birikdirildi</string>
+    <string name="settings_keydoor_other_code">Bu başga kod. Kompýuteriňizdäki «Let a Phone Add Keys» aşagyndakyny skanirläň.</string>
+    <string name="settings_keydoor_unsupported">%1$s enjamyndaky OpenRho muňa gaty köne. Ony şol ýerde täzeläň, soňra täzeden synanyşyň.</string>
+    <string name="settings_keydoor_closed">Ol kodyň wagty gutardy. Kompýuteriňizde ýene «Let a Phone Add Keys» saýlaň.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s kody görkezýän kompýuter däl, şonuň üçin hiç zat birikdirilmedi. Ilki şol kompýutere geçiň, soňra täzeden synanyşyň.</string>
+    <string name="settings_keydoor_wrong_digits">Üç gezek ýalňyş synanyşyldy. Täze belgiler bilen gaýtadan başlaň.</string>
+    <string name="settings_keydoor_unreachable">%1$s bilen aragatnaşyk gurup bolmady. Onuň açykdygyny we OpenRho-nyň işläp durandygyny barlaň.</string>
+    <string name="settings_keydoor_other">Bolmady. Täzeden synanyşyň.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s bu telefony entek tanamaýar. Ilki oňa açar goşmaga rugsat beriň.</string>
+    <string name="settings_keydoor_key_gone">Ol açar indi %1$s kompýuterinde ýok.</string>
+    <string name="settings_keydoor_key_format">Bu API açaryna meňzemeýär.</string>
+    <string name="settings_keydoor_key_refused">%1$s ol açary ýatda saklap bilmedi.</string>
+    <string name="settings_keydoor_key_footer">Açary diňe %1$s açyp bilýär. Ol şol ýerde saklanýar we hiç bir telefon ony yzyna okap bilmeýär.</string>
+    <string name="settings_keydoor_away_footer">Açarlar %1$s enjamynda saklanýar. Bu ýerden OpenAI we Google açarlaryny goşup bilersiňiz. Galan zatlaryň hemmesi kompýuteriňizde edilýär.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Baglanyşyklar</string>
@@ -169,6 +211,48 @@
     <string name="settings_connections_sign_out_title">%1$s hasabyndan ähli ýerde çykylsynmy?</string>
     <string name="settings_connections_remove_description">%1$s bu hasaby %2$s-de ulanmagy bes eder.</string>
     <string name="settings_connections_needs_sign_in">Giriş gerek</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Başarnyklar</string>
+    <string name="settings_skills_empty">%1$s-de entek başarnyk ýok. Olary şol ýerde OpenRho-da goşuň.</string>
+    <string name="settings_skills_load_failed_title">Başarnyklary ýükläp bolmady</string>
+    <string name="settings_skills_loading">Başarnyklar ýüklenýär</string>
+    <string name="settings_skills_on">Açyk</string>
+    <string name="settings_skills_gone">Bu başarnyk indi ýok</string>
+    <string name="settings_skills_turn_failed_on">%1$s-i açyp bolmady</string>
+    <string name="settings_skills_turn_failed_off">%1$s-i ýapyp bolmady</string>
+    <string name="settings_connectors_title">Birikdirijiler</string>
+    <string name="settings_connectors_empty">%1$s-de entek birikdirijiler ýok. Olary şol ýerde OpenRho-da goşuň.</string>
+    <string name="settings_connectors_load_failed_title">Birikdirijileri ýüklänip bolmady</string>
+    <string name="settings_connectors_loading">Birikdirijiler ýüklenýär</string>
+    <string name="settings_connectors_state_ready">Taýýar</string>
+    <string name="settings_connectors_state_connecting">Birikdirilýär</string>
+    <string name="settings_connectors_state_needs_sign_in">Giriş gerek</string>
+    <string name="settings_connectors_state_off">Ýapyk</string>
+    <string name="settings_connectors_state_failed">Birikdirip bolmady</string>
+    <string name="settings_connectors_sign_in">Giriş</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s-de giriň</string>
+    <string name="settings_connectors_change_at_computer">Muny %1$s-de üýtgediň</string>
+    <string name="settings_connectors_try_again">Gaýtadan synanyş</string>
+    <string name="settings_connectors_sign_in_failed">%1$s-e girip bolmady</string>
+    <string name="settings_connectors_may">Agentler %1$s bilen näme edip biler</string>
+    <string name="settings_connectors_may_allow">Rugsat berlen</string>
+    <string name="settings_connectors_may_ask">Sora</string>
+    <string name="settings_connectors_may_never">Hiç haçan</string>
+    <string name="settings_connectors_may_reads">Okaýar</string>
+    <string name="settings_connectors_allow_title">%1$s rugsat berilsinmi?</string>
+    <string name="settings_connectors_allow_away">Ol kompýuteriňizde hem sizden soramazdan %1$s ulanar.</string>
+    <string name="settings_connectors_no_lock">Bu telefonda ekran gulpy ýok. Android sazlamalarynda gurnap goýuň, soňra ýene «Rugsat berlen» saýlaň.</string>
+    <string name="settings_connectors_may_note">Sora: agentler ony ulanmazdan öň her gezek soraýarlar. Rugsat berlen: olar diňe ibermezden ýa-da pozmazdan öň soraýarlar. Hiç haçan: hiç bir agent ony ulanmaýar. Okaýar: siz saýlaýançaňyz, agentler onuň bilen okaýarlar we bir zady üýtgetmezden öň soraýarlar.</string>
+    <string name="settings_connectors_change_failed">%1$s-i üýtgedip bolmady</string>
+    <string name="settings_connectors_unknown_reason">Kompýuter bu birikdirijiniň näme bolandygyny aýtmady.</string>
+    <string name="settings_connectors_reason_title">%1$s-i birikdirip bolmady</string>
+    <string name="settings_capabilities_unreachable_title">%1$s-e ýetip bolmady</string>
+    <string name="settings_capabilities_unreachable_description">Onuň açykdygyny we OpenRho-nyň açykdygyny barlaň.</string>
+    <string name="settings_capabilities_unreachable">%1$s-e ýetip bolmady. Onuň açykdygyny we OpenRho-nyň açykdygyny barlaň.</string>
+    <string name="settings_capabilities_update_title">%1$s-de OpenRho-ny täzeläň</string>
+    <string name="settings_capabilities_update_description">Onuň wersiýasynda bu sanaw entek ýok.</string>
+    <string name="settings_capabilities_too_old">Ol ýerdäki OpenRho muňa juda köne. Ony täzeläň we gaýtadan synanyşyň.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Işledilen</string>
     <string name="settings_value_off">Öçürilen</string>
@@ -233,8 +317,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Android-iň diliňiz üçin ulanýan sesi</string>
     <string name="settings_voice_read_aloud_numbered">Ses %1$d</string>
     <string name="settings_voice_read_aloud_footer">Has köp sesi Android-iň tekstden sese sazlamalaryndan ýükläň.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Sazlamalar, Bu enjamdaky (%1$s) modeller, ýene birine eýe: %2$s, iňlis dili üçin.</string>
+    <string name="settings_voice_read_aloud_downloaded">Ýüklenen · iňlisçe okaýar</string>
     <string name="settings_voice_read_aloud_sample">Salam, men Rho. Jogaplaryňyzy şeýle okaýaryn.</string>
     <string name="settings_voice_read_aloud_failed">Bu sesi oýnadyp bolmady.</string>
+    <string name="settings_voice_key_signed_in">Girilen</string>
     <string name="settings_voice_calls_header">Jaňlar</string>
     <string name="settings_voice_raise_to_talk_hint">Sessiýada telefony gulagyňyza tutanyňyzda gulak dinamigi arkaly jaň başlamagy açyň ýa-da öçüriň</string>
     <string name="settings_voice_enable">Sesi işlet</string>
@@ -297,6 +384,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Kompýutere birigip bilýän telefonlary görmek ýa-da aýyrmak üçin şol ýerde OpenRho-da Machines açyň.</string>
     <string name="settings_servers_header">Serwerler</string>
     <string name="settings_servers_edit_server">%1$s redaktirläň…</string>
     <string name="settings_servers_rename_message">Ady diňe şu %1$s ulanýar. Serweriň öz adyny ulanmak üçin ony boş goýuň.</string>
@@ -324,4 +412,40 @@
     <string name="settings_pairing_point_camera">Kamerany QR koduna gönükdiriň</string>
     <string name="settings_pairing_paste_link">Jübütleşdiriş baglanyşygyny goý</string>
     <string name="settings_pairing_computer_hint">Serweriňizde OpenRho desktop-yň Sazlamalar → Jübütleşdirilýär bölümini açyň ýa-da terminalda rho pair buýrugyny işlediň.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Häzir işde</string>
+    <string name="settings_at_work_now_checking">Barlanylýar…</string>
+    <string name="settings_at_work_now_at_work">Işde</string>
+    <string name="settings_at_work_now_quiet">Rahat</string>
+    <string name="settings_at_work_now_off">Ýapyk ýa-da elýeterli däl</string>
+    <string name="settings_at_work_now_sign_in_failed">Giriş şowsuz boldy</string>
+    <string name="settings_at_work_now_processor">Prosessor</string>
+    <string name="settings_at_work_now_memory">Ýat</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% bände</string>
+    <string name="settings_at_work_now_free">%1$s boş</string>
+    <string name="settings_at_work_now_free_of">%2$s-den %1$s boş</string>
+    <string name="settings_at_work_now_not_known">Belli däl</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Pes</string>
+    <string name="settings_at_work_now_update">Muny görmek üçin şu kompýuterde OpenRho-ny täzeläň</string>
+    <string name="settings_at_work_now_add_computer">Agentlerini görmek üçin kompýuter goşuň.</string>
+    <string name="settings_at_work_now_last_seen">Soňky gezek görüldi: %1$s</string>
+    <string name="settings_at_work_now_just_now">ýaňy</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d min öň</string>
+    <string name="settings_at_work_now_hours_ago">%1$d sagat öň</string>
+    <string name="settings_at_work_now_days_ago">%1$d gün öň</string>
+    <string name="settings_at_work_now_helper_one">we 1 kömekçi</string>
+    <string name="settings_at_work_now_helpers_many">we %1$d kömekçi</string>
+    <string name="settings_at_work_now_untitled">Täze söhbet</string>
+    <string name="settings_at_work_now_opens">Bu söhbeti açýar</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, pes</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s we 1 kömekçi</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s we %3$d kömekçi</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s we 1 kömekçi</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s we %2$d kömekçi</string>
 </resources>

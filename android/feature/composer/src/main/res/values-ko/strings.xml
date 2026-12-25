@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">에이전트 로딩 중…</string>
     <string name="composer_agent_server_default">서버 기본값</string>
     <string name="composer_agent_default_title">기본 에이전트</string>
-    <string name="composer_agent_default_footer">새 세션은 이 에이전트로 시작해요. 세션마다 선택한 에이전트를 기억해요.</string>
+    <string name="composer_agent_default_footer">새 채팅은 이 에이전트로 시작해요. 각 채팅은 고른 에이전트를 기억해요.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">뷰파인더</string>
@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">철자를 확인하거나 다른 검색어를 입력해 주세요.</string>
     <string name="composer_model_load_failed_title">모델을 불러올 수 없어요</string>
     <string name="composer_model_empty_title">모델 없음</string>
-    <string name="composer_model_empty_message">내 서버의 OpenRho에서 프로바이더를 연결한 후 다시 시도해 주세요.</string>
+    <string name="composer_model_empty_message">컴퓨터의 OpenRho에서 프로바이더를 연결한 뒤 다시 시도해 보세요.</string>
     <string name="composer_model_unfavorite">즐겨찾기 해제</string>
     <string name="composer_model_favorite">즐겨찾기</string>
     <string name="composer_model_choose_description">모델 선택</string>
@@ -157,7 +157,7 @@
     <string name="composer_attachment_menu_paste">붙여넣기</string>
     <string name="composer_attachment_menu_connectors">커넥터</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">새 세션</string>
+    <string name="composer_autocomplete_new_session">새 채팅</string>
     <string name="composer_autocomplete_skill">스킬</string>
     <string name="composer_autocomplete_subagent">하위 에이전트</string>
     <string name="composer_autocomplete_command">명령어</string>
@@ -167,7 +167,7 @@
     <string name="composer_autocomplete_skill_description">스킬, %1$s</string>
     <string name="composer_autocomplete_subagent_description">하위 에이전트, %1$s</string>
     <string name="composer_autocomplete_file_description">파일, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">세션, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">채팅, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">명령어, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">명령어, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -193,13 +193,14 @@
     <string name="composer_request_decline_placeholder">대신 할 일을 알려 주세요</string>
     <string name="composer_request_reason_description">이유</string>
     <string name="composer_request_failed">요청이 실패했어요</string>
+    <string name="composer_guard_agent_name">Rho</string>
     <string name="composer_guard_title">%1$s의 요청: %2$s</string>
     <string name="composer_guard_wipe">%1$s 지우기</string>
     <string name="composer_guard_delete_folder">폴더 %1$s 전체 삭제하기</string>
     <string name="composer_guard_delete_many">%1$s의 파일 여러 개 삭제하기</string>
-    <string name="composer_guard_delete_outside">이 세션 폴더 밖의 %1$s 삭제하기</string>
+    <string name="composer_guard_delete_outside">이 채팅 폴더 밖의 %1$s 삭제</string>
     <string name="composer_guard_delete_work">Git에 저장하지 않은 작업 버리기</string>
-    <string name="composer_guard_overwrite">이 세션 폴더 밖의 %1$s 변경하기</string>
+    <string name="composer_guard_overwrite">이 채팅 폴더 밖의 %1$s 변경</string>
     <string name="composer_guard_send_mail">당신 이름으로 메일 보내기</string>
     <string name="composer_guard_send_web">%1$s(으)로 무언가 보내기</string>
     <string name="composer_guard_send_github">당신 이름으로 GitHub에 올리기</string>
@@ -212,16 +213,16 @@
     <string name="composer_guard_money">돈 사용: %1$s</string>
     <string name="composer_guard_secret_read">키나 비밀번호가 있는 %1$s 읽기</string>
     <string name="composer_guard_secret_write">키나 비밀번호가 있는 %1$s 변경하기</string>
-    <string name="composer_guard_install_add">이 컴퓨터에 %1$s 설치하기</string>
-    <string name="composer_guard_install_remove">이 컴퓨터에서 %1$s 제거하기</string>
+    <string name="composer_guard_install_add">이 컴퓨터에 %1$s 설치</string>
+    <string name="composer_guard_install_remove">이 컴퓨터에서 %1$s 제거</string>
     <string name="composer_guard_install_connector">커넥터 %1$s 추가하기</string>
     <string name="composer_guard_system_admin">관리자 권한으로 작업하기</string>
-    <string name="composer_guard_system_startup">이 컴퓨터에서 무언가 저절로 시작하기</string>
+    <string name="composer_guard_system_startup">이 컴퓨터에서 무언가를 자동으로 시작</string>
     <string name="composer_guard_system_firewall">방화벽이나 바이러스 방지 설정 변경하기</string>
-    <string name="composer_guard_system_settings">이 컴퓨터의 설정 변경하기</string>
+    <string name="composer_guard_system_settings">이 컴퓨터의 설정 변경</string>
     <string name="composer_guard_rules">스스로 할 수 있는 일 변경하기</string>
-    <string name="composer_guard_server">다른 컴퓨터 %1$s 안으로 들어가기</string>
-    <string name="composer_guard_server_admin">다른 컴퓨터 %1$s에 관리자로 들어가기</string>
+    <string name="composer_guard_server">다른 컴퓨터인 %1$s에 접속</string>
+    <string name="composer_guard_server_admin">관리자 권한으로 다른 컴퓨터인 %1$s에 접속</string>
     <string name="composer_guard_hidden">아무도 미리 읽을 수 없는 것 실행하기</string>
     <string name="composer_guard_change_file">%1$s 변경하기</string>
     <string name="composer_guard_change_command">무언가를 바꾸는 명령어 실행하기</string>
@@ -230,6 +231,12 @@
     <string name="composer_guard_connector_send">%1$s로 무언가 보내기</string>
     <string name="composer_guard_connector_delete">%1$s에서 무언가 삭제하기</string>
     <string name="composer_guard_connector_unmarked">무언가를 바꾸는지 알 수 없는 %1$s 사용</string>
+    <string name="composer_guard_private">%1$s을(를) %3$s을(를) 통해 %2$s에서 읽게 됩니다.</string>
+    <string name="composer_guard_private_unknown">이 컴퓨터에서 이름을 알 수 없는 모델이 %1$s을(를) 읽게 됩니다.</string>
+    <string name="composer_guard_private_mail">내 메일</string>
+    <string name="composer_guard_private_keys">키 파일</string>
+    <string name="composer_guard_private_server">서버 내용</string>
+    <string name="composer_guard_private_other">내 개인 정보</string>
     <string name="composer_guard_where">위치</string>
     <string name="composer_guard_to">받는 곳</string>
     <string name="composer_guard_about">내용</string>
@@ -240,15 +247,15 @@
     <string name="composer_guard_why">이유</string>
     <string name="composer_guard_undo">실행 취소</string>
     <string name="composer_guard_publish_where">모두가 쓰는 %1$s</string>
-    <string name="composer_guard_computer_place">이 컴퓨터의 %1$s</string>
+    <string name="composer_guard_computer_place">컴퓨터의 %1$s</string>
     <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
     <string name="composer_guard_look_only">읽기만</string>
     <string name="composer_guard_may_change">변경할 수 있음</string>
-    <string name="composer_guard_scope_chat">이 세션에서</string>
+    <string name="composer_guard_scope_chat">이 채팅에서</string>
     <string name="composer_guard_scope_folder">이 폴더에서</string>
     <string name="composer_guard_scope_server">이 서버에서</string>
     <string name="composer_guard_scope_connector">이 커넥터로</string>
-    <string name="composer_guard_scope_everywhere">이 컴퓨터 전체에서</string>
+    <string name="composer_guard_scope_everywhere">이 컴퓨터 전체</string>
     <string name="composer_guard_level_choice_description">거기서 할 수 있는 일</string>
     <string name="composer_guard_level_look_stopped">읽기만은 아니에요: 중지된 상태이고, %1$s는 읽기만 할 수 있다고 알려요.</string>
     <string name="composer_guard_level_look">읽기와 목록 조회를 해요. OpenRho는 읽기라고 볼 수 없는 명령은 모두 막아요.</string>
@@ -258,7 +265,7 @@
     <string name="composer_guard_allowed_from_now">이제부터 허용: %1$s. 설정의 \'무엇을 할 수 있나\'에서 되돌릴 수 있어요.</string>
     <string name="composer_guard_scope_selected">선택됨</string>
     <string name="composer_guard_yes_once">예, 한 번만</string>
-    <string name="composer_guard_yes_chat">예, 이 세션에서</string>
+    <string name="composer_guard_yes_chat">예, 이 채팅에서</string>
     <string name="composer_guard_always">항상…</string>
     <string name="composer_guard_asked_each_time">매번 물어봄</string>
     <string name="composer_guard_always_allow">항상 허용</string>

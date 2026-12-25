@@ -21,22 +21,22 @@
     <string name="drawer_for_you_open_action">エージェントの表示・質問を確認</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">セッション一覧を閉じる</string>
+    <string name="drawer_close_description">チャット一覧を閉じる</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">「%1$s」を削除しますか？</string>
-    <string name="drawer_delete_session_message">サーバーからセッションが削除され、すべてのクライアントで利用できなくなります。</string>
-    <string name="drawer_new_session">新しいセッション</string>
+    <string name="drawer_delete_session_message">サーバーからこのチャットを削除すると、すべてのクライアントから消えます。</string>
+    <string name="drawer_new_session">新しいチャット</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">セッション</string>
+    <string name="drawer_side_chat">チャット</string>
     <string name="drawer_side_code">コード</string>
-    <string name="drawer_side_label">セッションまたはコード</string>
+    <string name="drawer_side_label">チャットまたはコード</string>
     <string name="drawer_start_voice_call_description">音声通話を開始</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">アーカイブ済み</string>
     <string name="drawer_archived_search_placeholder">アーカイブを検索</string>
-    <string name="drawer_archived_empty">アーカイブ済みのセッションはありません</string>
+    <string name="drawer_archived_empty">アーカイブ済みのチャットはありません</string>
     <string name="drawer_no_results">結果なし</string>
 
     <!-- Session row actions -->
@@ -62,20 +62,20 @@
     <string name="drawer_section_older">それ以前</string>
     <string name="drawer_show_all">すべて表示</string>
     <string name="drawer_all_projects">すべてのプロジェクト</string>
-    <string name="drawer_new_session_in_project">%1$sで新しいセッション</string>
+    <string name="drawer_new_session_in_project">%1$sで新しいチャット</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="other">%1$d件のセッション</item>
+        <item quantity="other">%1$d件のチャット</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">未読や入力待ちのセッションをスワイプで確認</string>
+    <string name="drawer_catch_up_open_action">未読と待機中のチャットをスワイプで確認</string>
     <string name="drawer_mark_all_read">すべて既読にする</string>
     <string name="drawer_whats_new">新着情報</string>
     <string name="drawer_whats_new_hide">非表示</string>
-    <string name="drawer_empty_title">セッションがありません</string>
-    <string name="drawer_empty_message">「新しいセッション」から始めましょう。</string>
+    <string name="drawer_empty_title">チャットはまだありません</string>
+    <string name="drawer_empty_message">「新しいチャット」から始めてください。</string>
     <string name="drawer_search_no_results_title">「%1$s」の検索結果はありません</string>
     <string name="drawer_search_no_results_message">入力を確認するか、別の言葉で検索してください。</string>
-    <string name="drawer_load_more_description">セッションをさらに読み込み中</string>
-    <string name="drawer_load_more_failed">セッションを追加で読み込めませんでした</string>
+    <string name="drawer_load_more_description">チャットを追加読み込み中</string>
+    <string name="drawer_load_more_failed">チャットを追加読み込みできませんでした</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">選択をキャンセル</string>
@@ -84,22 +84,22 @@
     </plurals>
     <string name="drawer_selection_more_options_description">その他のオプション</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="other">%1$d件のセッションを削除しますか？</item>
+        <item quantity="other">%1$d件のチャットを削除しますか？</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">サーバーからこれらのセッションが削除され、すべてのクライアントで利用できなくなります。</string>
+    <string name="drawer_delete_sessions_message">サーバーから削除すると、すべてのクライアントから消えます。</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">未読</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">セッション一覧を開く</string>
+    <string name="drawer_button_open_sessions_description">チャットを開く</string>
     <string name="drawer_button_hide_sidebar_description">サイドバーを非表示</string>
     <string name="drawer_button_show_sidebar_description">サイドバーを表示</string>
-    <string name="drawer_button_attention_state">入力が必要なセッションがあります</string>
-    <string name="drawer_button_unread_state">未読のセッション</string>
+    <string name="drawer_button_attention_state">チャットが対応を待っています</string>
+    <string name="drawer_button_unread_state">未読のチャット</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">セッションを検索</string>
+    <string name="drawer_search_description">チャットを検索</string>
     <string name="drawer_search_cancel_description">検索をキャンセル</string>
 
     <!-- Pin drop zone -->
@@ -145,19 +145,19 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">「%1$s」を削除できませんでした</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="other">%1$d件のセッションを削除できませんでした</item>
+        <item quantity="other">%1$d件のチャットを削除できませんでした</item>
     </plurals>
     <string name="drawer_archive_error">「%1$s」をアーカイブできませんでした</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="other">%1$d件のセッションをアーカイブできませんでした</item>
+        <item quantity="other">%1$d件のチャットをアーカイブできませんでした</item>
     </plurals>
     <string name="drawer_unarchive_error">「%1$s」のアーカイブを解除できませんでした</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="other">%1$d件のセッションのアーカイブを解除できませんでした</item>
+        <item quantity="other">%1$d件のチャットのアーカイブを解除できませんでした</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">新しいセッション</string>
+    <string name="drawer_session_activity_new_session">新しいチャット</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">たった今</string>
@@ -173,12 +173,12 @@
     <string name="drawer_date_yesterday">昨日</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">セッション画面の改善を手伝って。気づいた点を教えて、変更内容を説明して。</string>
+    <string name="drawer_appearance_preview_user_text">チャット画面の改善を手伝ってください。見つけたことを示して、変更内容を説明してください。</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift`にレイアウトの問題が見つかりました。会話履歴と入力欄が画面の高さを分け合うため、キーボードを表示するとレイアウトの崩れを確認しやすくなります。</string>
     <string name="drawer_appearance_preview_changes_heading">変更したい点</string>
     <string name="drawer_appearance_preview_change_composer">入力欄をキーボードの上に保つ。</string>
     <string name="drawer_appearance_preview_change_scroll">テキストが届いてもスクロール位置を維持する。</string>
     <string name="drawer_appearance_preview_change_tools">**ツールの進行状況**を見やすくする。</string>
     <string name="drawer_notifications_change_error">通知設定を変更できませんでした。もう一度試してください。</string>
-    <string name="drawer_notifications_needs_newer_openrho">あなたのサーバーには、より新しい OpenRho が必要です</string>
+    <string name="drawer_notifications_needs_newer_openrho">パソコンでは、より新しいOpenRhoが必要です。</string>
 </resources>

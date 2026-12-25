@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Cari tema</string>
     <string name="settings_themes_no_matches">Tidak ada tema yang cocok</string>
     <string name="settings_themes_preview_description">Pratinjau transkrip</string>
-    <string name="settings_themes_preview_user_message">Bantu saya memperbaiki layar sesi. Tunjukkan temuan Anda dan jelaskan perubahannya.</string>
+    <string name="settings_themes_preview_user_message">Bantu saya memperbaiki layar obrolan. Tunjukkan apa yang Anda temukan dan jelaskan perubahannya.</string>
     <string name="settings_themes_preview_reply">Saya menemukan masalah tata letak di %1$s. Transkrip dan kolom pesan berbagi ruang vertikal, jadi keyboard cocok untuk menguji batasnya.</string>
 
     <!-- Language -->
@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Disarankan</string>
     <string name="settings_language_all_header">Semua bahasa</string>
     <string name="settings_language_no_matches">Tidak ada bahasa yang cocok</string>
+    <string name="settings_language_machine_made">Dibuat oleh mesin. Beri tahu kami jika ada yang salah.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimental</string>
@@ -61,13 +62,13 @@
     <string name="settings_notifications_kind_other_agents">Claude atau Codex Anda sendiri bertanya</string>
     <string name="settings_notifications_hide_words">Sembunyikan kata di layar kunci</string>
     <string name="settings_notifications_hide_words_summary">Jika kata disembunyikan, notifikasi hanya memberi tahu bahwa agen Anda sudah selesai atau perlu tindakan Anda.</string>
-    <string name="settings_notifications_off_footer">Dapatkan notifikasi saat sesi selesai, mengajukan pertanyaan, atau memerlukan izin.</string>
+    <string name="settings_notifications_off_footer">Dapat notifikasi saat obrolan selesai, mengajukan pertanyaan, atau butuh izin.</string>
     <string name="settings_notifications_blocked_footer">Notifikasi untuk OpenRho dinonaktifkan di pengaturan Android.</string>
-    <string name="settings_notifications_unsupported_footer">Server ini tidak mendukung notifikasi. Perbarui OpenRho di server Anda.</string>
+    <string name="settings_notifications_unsupported_footer">Komputer ini belum bisa mengirim notifikasi. Perbarui OpenRho di sana.</string>
     <string name="settings_notifications_open_android_settings">Buka pengaturan Android</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sesi</string>
+    <string name="settings_sessions_title">Obrolan</string>
     <string name="settings_sessions_composer_header">Kolom pesan</string>
     <string name="settings_sessions_return_key_sends">Tombol Enter untuk mengirim</string>
     <string name="settings_sessions_dictation">Dikte</string>
@@ -85,15 +86,15 @@
     <string name="settings_sessions_thinking_open">Selalu terbuka</string>
     <string name="settings_sessions_thinking_folded">Dilipat</string>
     <string name="settings_sessions_thinking_hidden">Tersembunyi</string>
-    <string name="settings_sessions_new_sessions_header">Sesi baru</string>
+    <string name="settings_sessions_new_sessions_header">Obrolan baru</string>
     <string name="settings_sessions_server_default">Bawaan server</string>
     <string name="settings_sessions_default_agent">Agen bawaan</string>
-    <string name="settings_sessions_list_header">Daftar sesi</string>
+    <string name="settings_sessions_list_header">Daftar obrolan</string>
     <string name="settings_sessions_group_by">Kelompokkan menurut</string>
-    <string name="settings_sessions_open_sessions">Sesi terbuka</string>
-    <string name="settings_sessions_open_sessions_footer">Sesi terbuka menjaga sesi yang Anda buka tetap di bagian atas daftar sampai Anda menutupnya.</string>
-    <string name="settings_sessions_servers_header">Tampilkan sesi dari</string>
-    <string name="settings_sessions_servers_footer">Daftar sesi juga menampilkan sesi dari server Anda yang lain. Membuka salah satunya akan beralih ke servernya.</string>
+    <string name="settings_sessions_open_sessions">Obrolan terbuka</string>
+    <string name="settings_sessions_open_sessions_footer">Obrolan terbuka menempatkan obrolan yang Anda buka di bagian atas daftar sampai Anda menutupnya.</string>
+    <string name="settings_sessions_servers_header">Tampilkan obrolan dari</string>
+    <string name="settings_sessions_servers_footer">Daftar obrolan juga menampilkan obrolan dari server Anda yang lain. Membuka salah satunya akan beralih ke server itu.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">Tampilkan semua %1$d server</item>
     </plurals>
@@ -103,13 +104,13 @@
     <string name="settings_keydoor_let_in">Izinkan ponsel ini masuk</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s belum mengenal ponsel ini. Izinkan sekali, lalu Anda bisa melihat penyedia di sana di sini dan menambah kunci dari mana saja.</string>
     <string name="settings_keydoor_start">Pindai kode</string>
-    <string name="settings_keydoor_hint">Di server Anda, buka Machines di OpenRho lalu pilih Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_hint">Di komputer Anda, buka Machines di OpenRho dan pilih Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Tidak ada kamera?</string>
     <string name="settings_keydoor_use_digits">Gunakan angka saja</string>
-    <string name="settings_keydoor_without_camera">Di server Anda, buka Machines di OpenRho lalu pilih Let a Phone Add Keys. Bisa juga pakai angka.</string>
-    <string name="settings_keydoor_camera_off">Izinkan akses kamera di Pengaturan untuk memindai kode di server Anda, atau pakai angka saja.</string>
-    <string name="settings_keydoor_digits">Di server Anda, pilih “No camera?” di bawah kode lalu ketik angka ini:</string>
-    <string name="settings_keydoor_answer">Lalu ketik empat digit yang ditampilkan server Anda:</string>
+    <string name="settings_keydoor_without_camera">Di komputer Anda, buka Machines di OpenRho dan pilih Let a Phone Add Keys. Bisa juga dengan angka.</string>
+    <string name="settings_keydoor_camera_off">Izinkan akses kamera di Pengaturan untuk memindai kode di komputer Anda, atau gunakan angka.</string>
+    <string name="settings_keydoor_digits">Di komputer Anda, pilih “Tidak ada kamera?” di bawah kode lalu ketik nomor ini:</string>
+    <string name="settings_keydoor_answer">Lalu ketik empat digit yang ditampilkan komputer Anda:</string>
     <string name="settings_keydoor_answer_label">Empat digit</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="other">Digitnya salah. Sisa %1$d percobaan.</item>
@@ -117,10 +118,10 @@
     <string name="settings_keydoor_scan_instead">Pindai kodenya saja</string>
     <string name="settings_keydoor_connecting">Menghubungkan ke %1$s…</string>
     <string name="settings_keydoor_connected">Terhubung ke %1$s</string>
-    <string name="settings_keydoor_other_code">Itu kode yang berbeda. Pindai kode di bawah Let a Phone Add Keys di server Anda.</string>
+    <string name="settings_keydoor_other_code">Itu kode yang berbeda. Pindai kode di bawah Let a Phone Add Keys di komputer Anda.</string>
     <string name="settings_keydoor_unsupported">OpenRho di %1$s terlalu lama untuk ini. Perbarui di sana, lalu coba lagi.</string>
-    <string name="settings_keydoor_closed">Kode itu sudah kedaluwarsa. Pilih Let a Phone Add Keys lagi di server Anda.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s bukan server yang menampilkan kode itu, jadi tidak ada yang terhubung. Beralih ke server itu dulu, lalu coba lagi.</string>
+    <string name="settings_keydoor_closed">Kode itu sudah kedaluwarsa. Pilih lagi Let a Phone Add Keys di komputer Anda.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s bukan komputer yang menampilkan kode, jadi tidak ada yang terhubung. Beralih ke komputer itu dulu, lalu coba lagi.</string>
     <string name="settings_keydoor_wrong_digits">Tiga kali salah. Mulai lagi dengan digit baru.</string>
     <string name="settings_keydoor_unreachable">Tidak bisa menghubungi %1$s. Pastikan servernya menyala dan OpenRho terbuka.</string>
     <string name="settings_keydoor_other">Itu tidak berhasil. Coba lagi.</string>
@@ -129,7 +130,7 @@
     <string name="settings_keydoor_key_format">Itu sepertinya bukan kunci API.</string>
     <string name="settings_keydoor_key_refused">%1$s tidak bisa menyimpan kunci itu.</string>
     <string name="settings_keydoor_key_footer">Hanya %1$s yang bisa membuka kunci itu. Kunci tersimpan di sana, dan ponsel mana pun tidak bisa membacanya lagi.</string>
-    <string name="settings_keydoor_away_footer">Kunci disimpan di %1$s. Dari sini Anda bisa menambah kunci OpenAI dan Google. Sisanya dikerjakan di server Anda.</string>
+    <string name="settings_keydoor_away_footer">Kunci disimpan di %1$s. Dari sini Anda bisa menambahkan kunci OpenAI dan Google. Selebihnya dilakukan di komputer Anda.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Koneksi</string>
@@ -235,11 +236,11 @@
     <string name="settings_connectors_may_never">Jangan pernah</string>
     <string name="settings_connectors_may_reads">Baca</string>
     <string name="settings_connectors_allow_title">Izinkan %1$s?</string>
-    <string name="settings_connectors_allow_away">Agen akan memakai %1$s tanpa bertanya kepada Anda, termasuk di server Anda.</string>
+    <string name="settings_connectors_allow_away">Ini akan menggunakan %1$s tanpa bertanya kepada Anda, di komputer Anda juga.</string>
     <string name="settings_connectors_no_lock">Ponsel ini tidak punya kunci layar. Atur dulu di pengaturan Android, lalu pilih Diizinkan lagi.</string>
     <string name="settings_connectors_may_note">Tanya: agen bertanya setiap kali sebelum menggunakannya. Diizinkan: agen hanya bertanya sebelum mengirim atau menghapus. Jangan pernah: tidak ada agen yang menggunakannya. Baca, sampai Anda memilih: agen membaca dengan ini dan bertanya sebelum mengubah sesuatu.</string>
     <string name="settings_connectors_change_failed">Tidak bisa mengubah %1$s</string>
-    <string name="settings_connectors_unknown_reason">Server tidak memberi tahu apa konektor ini.</string>
+    <string name="settings_connectors_unknown_reason">Komputer tidak memberi tahu konektor apa ini.</string>
     <string name="settings_connectors_reason_title">Tidak bisa menghubungkan %1$s</string>
     <string name="settings_capabilities_unreachable_title">Tidak bisa menjangkau %1$s</string>
     <string name="settings_capabilities_unreachable_description">Periksa apakah itu aktif dan OpenRho terbuka.</string>
@@ -260,21 +261,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Pendelegasi</string>
     <string name="settings_delegator_other_server_note">“%1$s” ada di server lain. Pilih yang ada di server ini, atau ganti server.</string>
-    <string name="settings_delegator_mode_footer">Bawaan berjalan di OpenAI, tanpa sesi. Sesi OpenRho berjalan dalam sesi di server Anda.</string>
+    <string name="settings_delegator_mode_footer">Bawaan berjalan di OpenAI, tanpa obrolan. OpenRho Chat bekerja di dalam obrolan di komputer Anda.</string>
     <string name="settings_delegator_built_in">Bawaan</string>
-    <string name="settings_delegator_opencode_session">Sesi OpenRho</string>
-    <string name="settings_delegator_target_header">Sesi tujuan</string>
-    <string name="settings_delegator_target_footer">Otomatis memakai sesi “Voice” di server ini. Sesi yang dilihat memakai sesi di layar.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Target obrolan</string>
+    <string name="settings_delegator_target_footer">Otomatis memakai obrolan “Voice” di server ini. Obrolan yang dilihat memakai obrolan yang tampil di layar.</string>
     <string name="settings_delegator_automatic">Otomatis</string>
-    <string name="settings_delegator_viewed_session">Sesi yang dilihat</string>
-    <string name="settings_delegator_search_placeholder">Cari sesi</string>
-    <string name="settings_delegator_sessions_header">Pilih sesi</string>
-    <string name="settings_delegator_sessions_footer">Sesi yang dipilih tetap memakai modelnya.</string>
-    <string name="settings_delegator_no_sessions">Tidak ada sesi di server ini</string>
-    <string name="settings_delegator_no_matching_sessions">Tidak ada sesi yang cocok</string>
-    <string name="settings_delegator_new_session">Sesi baru</string>
+    <string name="settings_delegator_viewed_session">Obrolan yang dilihat</string>
+    <string name="settings_delegator_search_placeholder">Cari obrolan</string>
+    <string name="settings_delegator_sessions_header">Pilih obrolan</string>
+    <string name="settings_delegator_sessions_footer">Obrolan yang dipilih memakai modelnya sendiri.</string>
+    <string name="settings_delegator_no_sessions">Tidak ada obrolan di server ini</string>
+    <string name="settings_delegator_no_matching_sessions">Tidak ada obrolan yang cocok</string>
+    <string name="settings_delegator_new_session">Obrolan baru</string>
     <string name="settings_delegator_direct">Langsung</string>
-    <string name="settings_delegator_direct_session_unavailable">Langsung · Sesi tidak tersedia</string>
+    <string name="settings_delegator_direct_session_unavailable">Langsung · Obrolan tidak tersedia</string>
     <string name="settings_delegator_another_server">%1$s · Server lain</string>
 
     <!-- Voice › Key Editor -->
@@ -317,7 +318,7 @@
     <string name="settings_voice_read_aloud_failed">Suara ini tidak dapat diputar.</string>
     <string name="settings_voice_key_signed_in">Sudah masuk</string>
     <string name="settings_voice_calls_header">Panggilan</string>
-    <string name="settings_voice_raise_to_talk_hint">Atur apakah panggilan dimulai melalui speaker telinga saat Anda mendekatkan ponsel ke telinga dalam sesi</string>
+    <string name="settings_voice_raise_to_talk_hint">Hidup/matikan mulai panggilan lewat earpiece saat Anda mengangkat ponsel ke telinga di dalam obrolan</string>
     <string name="settings_voice_enable">Memungkinkan suara</string>
     <string name="settings_voice_model">Model</string>
     <string name="settings_voice_model_description">Model suara</string>
@@ -377,12 +378,12 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Untuk melihat atau menghapus ponsel yang bisa menjangkau sebuah server, buka Machines di OpenRho di sana.</string>
+    <string name="settings_servers_phones_footer">Untuk melihat atau menghapus ponsel yang dapat terhubung ke komputer, buka Machines di OpenRho di sana.</string>
     <string name="settings_servers_header">Server</string>
     <string name="settings_servers_edit_server">Sunting %1$s…</string>
     <string name="settings_servers_rename_message">Hanya %1$s ini yang memakai nama ini. Kosongkan untuk memakai nama asli server.</string>
     <string name="settings_servers_remove_title">Hapus %1$s?</string>
-    <string name="settings_servers_remove_message">Alamat dan kata sandi akan dihapus dari %1$s ini. Sesi di server tidak terpengaruh.</string>
+    <string name="settings_servers_remove_message">Ini menghapus alamat dan kata sandi di %1$s ini. Obrolan Anda tetap ada di sana.</string>
     <string name="settings_servers_remove_server">Hapus server</string>
     <string name="settings_servers_current_server_state">Server saat ini, %1$s</string>
     <string name="settings_servers_switch_label">Beralih ke server ini</string>
@@ -397,14 +398,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Tempel</string>
     <string name="settings_pairing_no_camera_title">Kamera tidak tersedia</string>
-    <string name="settings_pairing_no_camera_message">Salin tautan pemasangan dari Pengaturan → Memasangkan di OpenRho desktop pada server Anda, lalu tempel di sini.</string>
+    <string name="settings_pairing_no_camera_message">Salin tautan pemasangan dari Machines → Pair a Phone di OpenRho pada komputer Anda (versi lama: Settings → Pairing), lalu tempel di sini.</string>
     <string name="settings_pairing_camera_off_title">Akses kamera nonaktif</string>
     <string name="settings_pairing_camera_off_message">Izinkan akses kamera di Pengaturan untuk memindai kode QR, atau tempel tautan pemasangan dari OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Tidak ada yang bisa ditempel</string>
-    <string name="settings_pairing_nothing_to_paste_message">Papan klip Anda tidak berisi tautan pemasangan. Salin dari Pengaturan → Memasangkan di OpenRho desktop, lalu coba lagi.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Papan klip Anda tidak berisi tautan pemasangan. Salin dari Machines → Pair a Phone di OpenRho pada komputer Anda (versi lama: Settings → Pairing), lalu coba lagi.</string>
     <string name="settings_pairing_point_camera">Arahkan kamera ke kode QR</string>
     <string name="settings_pairing_paste_link">Tempel tautan pemasangan</string>
-    <string name="settings_pairing_computer_hint">Di server Anda, buka Pengaturan → Memasangkan di desktop OpenRho, atau jalankan rho pair di terminal.</string>
+    <string name="settings_pairing_computer_hint">Di OpenRho pada komputer Anda, buka Machines → Pair a Phone (versi lama: Settings → Pairing), atau jalankan rho pair di terminal.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Sedang bekerja</string>
@@ -422,8 +423,8 @@
     <string name="settings_at_work_now_not_known">Tidak diketahui</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Rendah</string>
-    <string name="settings_at_work_now_update">Perbarui OpenRho di server ini untuk melihatnya</string>
-    <string name="settings_at_work_now_add_computer">Tambahkan server untuk melihat agennya.</string>
+    <string name="settings_at_work_now_update">Perbarui OpenRho di komputer ini untuk melihatnya</string>
+    <string name="settings_at_work_now_add_computer">Tambahkan komputer untuk melihat agen di sana.</string>
     <string name="settings_at_work_now_last_seen">Terakhir dilihat %1$s</string>
     <string name="settings_at_work_now_just_now">baru saja</string>
     <string name="settings_at_work_now_minutes_ago">%1$d menit lalu</string>
@@ -431,8 +432,8 @@
     <string name="settings_at_work_now_days_ago">%1$d hari lalu</string>
     <string name="settings_at_work_now_helper_one">dan 1 pembantu</string>
     <string name="settings_at_work_now_helpers_many">dan %1$d pembantu</string>
-    <string name="settings_at_work_now_untitled">Sesi tanpa judul</string>
-    <string name="settings_at_work_now_opens">Membuka sesi ini</string>
+    <string name="settings_at_work_now_untitled">Obrolan baru</string>
+    <string name="settings_at_work_now_opens">Membuka obrolan ini</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Rendah</string>

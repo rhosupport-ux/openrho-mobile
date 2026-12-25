@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Co smí dělat</string>
-    <string name="settings_may_do_every_chat">Všechny relace</string>
-    <string name="settings_may_do_every_chat_footer">Pro jednu relaci to změníte v nabídce této relace. Nastavení pro všechny relace změníte na vašem serveru.</string>
+    <string name="settings_may_do_every_chat">Každý chat</string>
+    <string name="settings_may_do_every_chat_footer">Pro jeden chat to můžete změnit v jeho nabídce. Pro všechny chaty to změňte na svém počítači.</string>
     <string name="settings_may_do_mode_ask">Nejprve se mě zeptejte</string>
     <string name="settings_may_do_mode_big">Zeptat se na velké věci</string>
     <string name="settings_may_do_mode_go">Jedná bez ptaní</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Odebrat %1$s</string>
     <string name="settings_may_do_take_back_footer">Odeberte jednu z nich a znovu se vás zeptá.</string>
-    <string name="settings_may_do_place_chat">V jedné relaci</string>
+    <string name="settings_may_do_place_chat">V jednom chatu</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">Ve složce %1$s</string>
     <string name="settings_may_do_place_one_folder">V jedné složce</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Pomocí %1$s</string>
     <string name="settings_may_do_place_one_connector">Pomocí jednoho konektoru</string>
-    <string name="settings_may_do_place_everywhere">Všude na tomto serveru</string>
-    <string name="settings_may_do_place_computer">Na tomto serveru</string>
+    <string name="settings_may_do_place_everywhere">Všude na tomto počítači</string>
+    <string name="settings_may_do_place_computer">Na tomto počítači</string>
     <string name="settings_may_do_load_failed_title">Nepodařilo se načíst, co smí dělat</string>
-    <string name="settings_may_do_update_title">Aktualizujte OpenRho na svém serveru</string>
+    <string name="settings_may_do_update_title">Aktualizujte OpenRho na svém počítači</string>
     <string name="settings_may_do_update_description">Jeho verze zatím tento seznam nemá.</string>
 </resources>

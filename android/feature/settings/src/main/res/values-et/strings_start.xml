@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Tasuta mudel</string>
     <string name="settings_start_brain_here_note">Töötab sinu arvutis ja pole tasuline. Näitame, kuidas</string>
     <string name="settings_start_keep_title">Sinu seansid ja failid jäävad sulle.</string>
+    <string name="settings_start_keep_note">Saadetu läheb sinu valitud mudelile ja ühendustele, mille sisse lülitad.</string>
     <string name="settings_start_keep_action">Saada sõnum ja vaata, kuhu ta läheb</string>
     <string name="settings_start_hands_title">Anna talle käed.</string>
     <string name="settings_start_hands_intro">Märgi, mida ta võib kasutada. Muudad hiljem.</string>
@@ -108,7 +109,7 @@
     <string name="settings_start_you_sign_in">Logi sisse</string>
     <string name="settings_start_you_sign_out">Logi välja</string>
     <string name="settings_start_you_signed_out">Välja logitud</string>
-    <string name="settings_start_you_signed_out_note">Sinu seansid jäävad sinu serverisse.</string>
+    <string name="settings_start_you_signed_out_note">Sinu vestlused jäävad sinu arvutisse.</string>
     <string name="settings_start_you_about">Sinu teave</string>
     <string name="settings_start_you_about_note">Mida sa teed, kuidas sa tahad seda näha, mida ühendada</string>
     <string name="settings_start_you_credit">RHOBEAR krediit: %1$s järel</string>

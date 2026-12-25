@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Model indirmeleri</string>
+    <string name="phone_download_progress">%%%1$d</string>
+    <string name="phone_download_paused">%%%1$d seviyesinde duraklatıldı</string>
+    <string name="phone_download_checking">Dosya denetleniyor…</string>
+    <string name="phone_download_ready">Hazır</string>
+    <string name="phone_download_failed">İndirilemedi</string>
+    <string name="phone_download_waiting">Bekliyor</string>
+    <string name="phone_download_pause">Duraklat</string>
+</resources>

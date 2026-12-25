@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Vad den får göra</string>
+    <string name="settings_may_do_every_chat">Alla chattar</string>
+    <string name="settings_may_do_every_chat_footer">Ändra för en enskild chatt i chattens meny. För alla chattar ändrar du på din dator.</string>
+    <string name="settings_may_do_mode_ask">Fråga mig först</string>
+    <string name="settings_may_do_mode_big">Fråga vid stora saker</string>
+    <string name="settings_may_do_mode_go">Kör bara</string>
+    <string name="settings_may_do_allowed_header">Alltid tillåtet</string>
+    <string name="settings_may_do_empty">Inget än. Den frågar dig varje gång.</string>
+    <string name="settings_may_do_take_back">Ta tillbaka</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Ta tillbaka %1$s</string>
+    <string name="settings_may_do_take_back_footer">Tar du tillbaka en frågar den dig igen.</string>
+    <string name="settings_may_do_place_chat">I en chatt</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">I mappen %1$s</string>
+    <string name="settings_may_do_place_one_folder">I en mapp</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">På %1$s</string>
+    <string name="settings_may_do_place_one_server">På en server</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Med %1$s</string>
+    <string name="settings_may_do_place_one_connector">Med en koppling</string>
+    <string name="settings_may_do_place_everywhere">Överallt på den här datorn</string>
+    <string name="settings_may_do_place_computer">På den här datorn</string>
+    <string name="settings_may_do_load_failed_title">Kunde inte ladda vad den får göra</string>
+    <string name="settings_may_do_update_title">Uppdatera OpenRho på din dator</string>
+    <string name="settings_may_do_update_description">Den versionen har inte den här listan än.</string>
+</resources>

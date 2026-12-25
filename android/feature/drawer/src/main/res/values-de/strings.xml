@@ -22,22 +22,22 @@
     <string name="drawer_for_you_open_action">Sieh, was deine Agenten dir zeigen und dich fragen</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Sitzungsliste schließen</string>
+    <string name="drawer_close_description">Chatliste schließen</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">„%1$s“ löschen?</string>
-    <string name="drawer_delete_session_message">Die Sitzung wird für alle Clients vom Server entfernt.</string>
-    <string name="drawer_new_session">Neue Sitzung</string>
+    <string name="drawer_delete_session_message">Das entfernt den Chat für alle Clients vom Server.</string>
+    <string name="drawer_new_session">Neuer Chat</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Sitzung</string>
+    <string name="drawer_side_chat">Chat</string>
     <string name="drawer_side_code">Code</string>
-    <string name="drawer_side_label">Sitzung oder Code</string>
+    <string name="drawer_side_label">Chat oder Code</string>
     <string name="drawer_start_voice_call_description">Sprachanruf starten</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Archiviert</string>
     <string name="drawer_archived_search_placeholder">Archiv durchsuchen</string>
-    <string name="drawer_archived_empty">Keine archivierten Sitzungen</string>
+    <string name="drawer_archived_empty">Keine archivierten Chats</string>
     <string name="drawer_no_results">Keine Ergebnisse</string>
 
     <!-- Session row actions -->
@@ -63,21 +63,21 @@
     <string name="drawer_section_older">Älter</string>
     <string name="drawer_show_all">Alle anzeigen</string>
     <string name="drawer_all_projects">Alle Projekte</string>
-    <string name="drawer_new_session_in_project">Neue Sitzung in %1$s</string>
+    <string name="drawer_new_session_in_project">Neuer Chat in %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d Sitzung</item>
-        <item quantity="other">%1$d Sitzungen</item>
+        <item quantity="one">%1$d Chat</item>
+        <item quantity="other">%1$d Chats</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Durch ungelesene und wartende Sitzungen wischen</string>
+    <string name="drawer_catch_up_open_action">Wische durch ungelesene und wartende Chats</string>
     <string name="drawer_mark_all_read">Alle als gelesen markieren</string>
     <string name="drawer_whats_new">Was ist neu</string>
     <string name="drawer_whats_new_hide">Verstecken</string>
-    <string name="drawer_empty_title">Keine Sitzungen</string>
-    <string name="drawer_empty_message">Starte eine mit „Neue Sitzung“.</string>
+    <string name="drawer_empty_title">Noch keine Chats</string>
+    <string name="drawer_empty_message">Starte einen mit „Neuer Chat“.</string>
     <string name="drawer_search_no_results_title">Keine Ergebnisse für „%1$s“</string>
     <string name="drawer_search_no_results_message">Prüfe die Schreibweise oder suche nach etwas anderem.</string>
-    <string name="drawer_load_more_description">Weitere Sitzungen werden geladen</string>
-    <string name="drawer_load_more_failed">Weitere Sitzungen konnten nicht geladen werden</string>
+    <string name="drawer_load_more_description">Weitere Chats werden geladen</string>
+    <string name="drawer_load_more_failed">Weitere Chats konnten nicht geladen werden</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Auswahl abbrechen</string>
@@ -87,23 +87,23 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Weitere Optionen</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">%1$d Sitzung löschen?</item>
-        <item quantity="other">%1$d Sitzungen löschen?</item>
+        <item quantity="one">%1$d Chat löschen?</item>
+        <item quantity="other">%1$d Chats löschen?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Die Sitzungen werden für alle Clients vom Server entfernt.</string>
+    <string name="drawer_delete_sessions_message">Das entfernt sie für alle Clients vom Server.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Ungelesen</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Sitzungen öffnen</string>
+    <string name="drawer_button_open_sessions_description">Chats öffnen</string>
     <string name="drawer_button_hide_sidebar_description">Seitenleiste ausblenden</string>
     <string name="drawer_button_show_sidebar_description">Seitenleiste anzeigen</string>
-    <string name="drawer_button_attention_state">Eine Sitzung benötigt deine Eingabe</string>
-    <string name="drawer_button_unread_state">Ungelesene Sitzungen</string>
+    <string name="drawer_button_attention_state">Ein Chat braucht deine Eingabe</string>
+    <string name="drawer_button_unread_state">Ungelesene Chats</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Sitzungen durchsuchen</string>
+    <string name="drawer_search_description">Chats durchsuchen</string>
     <string name="drawer_search_cancel_description">Suche abbrechen</string>
 
     <!-- Pin drop zone -->
@@ -149,22 +149,22 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">„%1$s“ konnte nicht gelöscht werden</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">%1$d Sitzung konnte nicht gelöscht werden</item>
-        <item quantity="other">%1$d Sitzungen konnten nicht gelöscht werden</item>
+        <item quantity="one">%1$d Chat konnte nicht gelöscht werden</item>
+        <item quantity="other">%1$d Chats konnten nicht gelöscht werden</item>
     </plurals>
     <string name="drawer_archive_error">„%1$s“ konnte nicht archiviert werden</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">%1$d Sitzung konnte nicht archiviert werden</item>
-        <item quantity="other">%1$d Sitzungen konnten nicht archiviert werden</item>
+        <item quantity="one">%1$d Chat konnte nicht archiviert werden</item>
+        <item quantity="other">%1$d Chats konnten nicht archiviert werden</item>
     </plurals>
     <string name="drawer_unarchive_error">„%1$s“ konnte nicht aus dem Archiv geholt werden</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">%1$d Sitzung konnte nicht aus dem Archiv geholt werden</item>
-        <item quantity="other">%1$d Sitzungen konnten nicht aus dem Archiv geholt werden</item>
+        <item quantity="one">%1$d Chat konnte nicht aus dem Archiv geholt werden</item>
+        <item quantity="other">%1$d Chats konnten nicht aus dem Archiv geholt werden</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Neue Sitzung</string>
+    <string name="drawer_session_activity_new_session">Neuer Chat</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">jetzt</string>
@@ -183,12 +183,12 @@
     <string name="drawer_date_yesterday">Gestern</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Hilf mir, die Sitzungsansicht zu verbessern. Zeig mir, was du findest, und erkläre die Änderungen.</string>
+    <string name="drawer_appearance_preview_user_text">Hilf mir, den Chat-Bildschirm zu verbessern. Zeig es mir und erkläre die Änderungen.</string>
     <string name="drawer_appearance_preview_assistant_text">Ich habe das Layoutproblem in `SessionView.swift` gefunden. Transkript und Nachrichteneingabe teilen sich die verfügbare Höhe. Die Tastatur ist daher ein guter Belastungstest.</string>
     <string name="drawer_appearance_preview_changes_heading">Was ich ändern würde</string>
     <string name="drawer_appearance_preview_change_composer">Die Nachrichteneingabe über der Tastatur halten.</string>
     <string name="drawer_appearance_preview_change_scroll">Die Scrollposition beibehalten, während Text eintrifft.</string>
     <string name="drawer_appearance_preview_change_tools">Den **Tool-Fortschritt** übersichtlich gestalten.</string>
     <string name="drawer_notifications_change_error">Benachrichtigungen konnten nicht geändert werden. Versuche es erneut.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Dein Server braucht ein neueres OpenRho.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Dein Computer braucht ein neueres OpenRho.</string>
 </resources>

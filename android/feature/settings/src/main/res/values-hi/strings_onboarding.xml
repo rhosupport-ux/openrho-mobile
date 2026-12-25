@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">नया</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">नया सेशन</string>
+    <string name="settings_whatsnew_action_new_session">नई चैट</string>
     <string name="settings_whatsnew_action_try_it">आज़माएँ</string>
-    <string name="settings_whatsnew_action_try_it_hint">प्रॉम्प्ट भरा हुआ नया सेशन खोलें</string>
+    <string name="settings_whatsnew_action_try_it_hint">प्रॉम्प्ट पहले से टाइप की गई नई चैट खोलें</string>
     <string name="settings_whatsnew_action_choose_model">मॉडल चुनें</string>
     <string name="settings_whatsnew_action_start_call">कॉल शुरू करें</string>
     <string name="settings_whatsnew_action_set_up_voice">वॉइस सेट अप करें</string>
@@ -19,21 +19,21 @@
     <string name="settings_whatsnew_action_open_page">%1$s खोलें</string>
     <string name="settings_whatsnew_page_servers">सर्वर</string>
     <string name="settings_resonance_clipboard_empty">आपका क्लिपबोर्ड खाली है</string>
-    <string name="settings_resonance_link_problem">OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग से पूरा पेयरिंग लिंक दर्ज करें।</string>
+    <string name="settings_resonance_link_problem">अपने कंप्यूटर पर OpenRho में Machines → Pair a Phone से पूरा पेयरिंग लिंक दर्ज करें। (पुराने संस्करण: Settings → Pairing)</string>
     <string name="settings_resonance_scan_code">कोड स्कैन करें</string>
     <string name="settings_resonance_scan_hint">कोड पर इशारा करें</string>
     <string name="settings_resonance_paste_link">लिंक पेस्ट करें</string>
     <string name="settings_resonance_no_camera_title">कोई कैमरा उपलब्ध नहीं</string>
     <string name="settings_resonance_camera_off_title">कैमरा एक्सेस बंद है</string>
     <string name="settings_resonance_camera_off_message">पेयरिंग कोड स्कैन करने के लिए सेटिंग्स में कैमरा एक्सेस की अनुमति दें, या इसके बजाय लिंक पेस्ट करें।</string>
-    <string name="settings_resonance_no_camera_message">अपने सर्वर पर OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग से पेयरिंग लिंक कॉपी करें, फिर उसे यहाँ पेस्ट करें।</string>
+    <string name="settings_resonance_no_camera_message">अपने कंप्यूटर पर OpenRho में Machines → Pair a Phone से पेयरिंग लिंक कॉपी करें (पुराने संस्करण: Settings → Pairing), फिर उसे यहाँ पेस्ट करें।</string>
     <string name="settings_resonance_pairing">कनेक्ट हो रहा है…</string>
-    <string name="settings_resonance_connected">आपका सर्वर कनेक्ट हो गया।</string>
+    <string name="settings_resonance_connected">आपका कंप्यूटर कनेक्ट हो गया।</string>
     <string name="settings_resonance_failure_title">पेयर नहीं हो सका</string>
     <string name="settings_resonance_copy_error_report">त्रुटि रिपोर्ट कॉपी करें</string>
     <string name="settings_resonance_add_server">सर्वर जोड़ें</string>
     <string name="settings_resonance_link_header">पेयरिंग लिंक</string>
-    <string name="settings_resonance_link_hint">इसे OpenRho डेस्कटॉप में **सेटिंग्स → पेयरिंग** से कॉपी करें।</string>
+    <string name="settings_resonance_link_hint">इसे अपने कंप्यूटर पर OpenRho में **Machines → Pair a Phone** से कॉपी करें।</string>
     <string name="settings_resonance_name_header">सर्वर नाम (वैकल्पिक)</string>
     <string name="settings_resonance_name_label">सर्वर नाम</string>
     <string name="settings_resonance_paste">पेस्ट करें</string>
@@ -43,7 +43,7 @@
     <string name="settings_resonance_password_header">पासवर्ड (वैकल्पिक)</string>
     <string name="settings_resonance_hide_password">पासवर्ड छिपाएँ</string>
     <string name="settings_resonance_show_password">पासवर्ड दिखाएँ</string>
-    <string name="settings_resonance_password_hint">अपने OpenRho सर्वर का वही पासवर्ड उपयोग करें जिससे वह सेट अप किया गया था। इसे देखने के लिए उस कंप्यूटर पर rho service get password चलाएँ।</string>
+    <string name="settings_resonance_password_hint">वही पासवर्ड इस्तेमाल करें जिससे आपका OpenRho सर्वर सेट अप हुआ था। उसे देखने के लिए उस कंप्यूटर पर rho service get password चलाएँ।</string>
     <string name="settings_resonance_address_problem">मान्य HTTP या HTTPS सर्वर पता दर्ज करें।</string>
     <string name="settings_resonance_no_link_prompt">पेयरिंग लिंक नहीं है?</string>
     <string name="settings_resonance_enter_address">सर्वर का पता दर्ज करें</string>
@@ -58,8 +58,8 @@
     <string name="settings_resonance_header_add">हेडर जोड़ें</string>
     <string name="settings_resonance_headers_detail">हर अनुरोध के साथ भेजे जाते हैं, सर्वर के आगे मौजूद Cloudflare Access जैसी प्रॉक्सी के लिए।</string>
     <string name="settings_resonance_pair">पेयर करें</string>
-    <string name="settings_resonance_scan_where">अपने सर्वर पर OpenRho में: मशीनें, फिर फ़ोन पेयर करें।</string>
+    <string name="settings_resonance_scan_where">अपने कंप्यूटर पर OpenRho में: Machines, फिर Pair a Phone।</string>
     <string name="settings_resonance_scan_older">पुराने OpenRho: सेटिंग्स, फिर पेयरिंग।</string>
-    <string name="settings_resonance_pairing_note">आपका फ़ोन और आपका सर्वर\nएक-दूसरे को खोज रहे हैं।</string>
+    <string name="settings_resonance_pairing_note">आपका फ़ोन और कंप्यूटर\nएक-दूसरे को ढूँढ रहे हैं।</string>
     <string name="settings_resonance_connected_picked">%1$s के लिए चुना गया।</string>
 </resources>

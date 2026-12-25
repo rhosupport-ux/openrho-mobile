@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">無法新增分享的項目</string>
-    <string name="app_alert_open_session_failed_title">無法開啟工作階段</string>
+    <string name="app_alert_open_session_failed_title">無法開啟聊天</string>
     <string name="app_alert_pairing_failed_title">無法與伺服器配對</string>
     <string name="app_pairing_confirm">配對</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">編輯 %1$s</string>
     <string name="app_servers_remove_description">移除 %1$s</string>
     <string name="app_servers_remove_confirm_title">移除 %1$s？</string>
-    <string name="app_servers_remove_confirm_message">這會清除這台 %1$s 上儲存的位址和密碼，不會影響伺服器上的工作階段。</string>
+    <string name="app_servers_remove_confirm_message">這會移除這台 %1$s 上儲存的位址與密碼。伺服器上的聊天不受影響。</string>
     <string name="app_servers_remove_confirm">移除伺服器</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">請檢查電腦已開機、OpenRho 已在電腦上開啟，而且這支手機連上的是同一個 Wi-Fi。</string>
-    <string name="app_error_check_computer">請檢查電腦已開機，而且 OpenRho 已在電腦上開啟。</string>
+    <string name="app_error_check_same_network">請確認電腦已開機、上面已開啟 OpenRho，而且這台手機和它在同一個 Wi-Fi 上。</string>
+    <string name="app_error_check_computer">請確認電腦已開機、上面已開啟 OpenRho。</string>
     <string name="app_error_check_address">請檢查地址是否有拼字錯誤。如果以 .ts.net 結尾，請在這支手機上開啟 Tailscale。</string>
     <string name="app_error_check_internet">請檢查這支手機的網路連線。</string>
     <string name="app_error_phase">階段：%1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">選填</string>
     <string name="app_connection_progress_pairing">配對中</string>
     <string name="app_connection_progress_connecting">連線中</string>
-    <string name="app_connection_progress_loading_sessions">正在載入工作階段</string>
+    <string name="app_connection_progress_loading_sessions">正在載入聊天</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">與 %1$s 配對？</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">配對</string>
     <string name="app_error_phase_connect">連線</string>
-    <string name="app_error_phase_load_sessions">載入工作階段</string>
+    <string name="app_error_phase_load_sessions">載入聊天</string>
     <string name="app_error_candidate_detail">候選項目 %1$d：%2$s</string>
     <string name="app_error_invalid_address">無法使用（位址無效）</string>
     <string name="app_error_title_pair">無法配對</string>
-    <string name="app_error_title_load_sessions">無法載入工作階段</string>
+    <string name="app_error_title_load_sessions">無法載入聊天</string>
     <string name="app_error_title_connect">無法連線至 %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">無法連線至 %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
-    <string name="app_resonance_server_fallback_name">伺服器</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
+    <string name="app_resonance_server_fallback_name">你的電腦</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">名稱</string>
     <string name="app_error_announcement">%1$s。%2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">剪貼簿是空的</string>
     <string name="app_paste_not_a_pairing_link">這不是配對連結</string>
-    <string name="app_server_no_longer_saved">這台 %1$s 已不再儲存此伺服器。請重新連線以開啟工作階段。</string>
-    <string name="app_session_no_longer_available">工作階段可能已刪除，或伺服器目前無法使用。</string>
+    <string name="app_server_no_longer_saved">這台伺服器已不再儲存在這台 %1$s 上。請重新連線以開啟該聊天。</string>
+    <string name="app_session_no_longer_available">它可能已被刪除，或伺服器無法使用。</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已連線至 %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">若要刪除帳戶，請先登出，再重新登入，然後在 5 分鐘內刪除。這是為了確認是您本人。</string>
     <string name="app_account_delete_apple_plan">您有透過 App Store 訂閱的方案。請先在那裡取消，再刪除帳戶。</string>
     <string name="app_account_delete_failed">無法刪除您的帳戶。請再試一次，或寫信至 support@rhobear.ai。</string>
-    <string name="app_account_no_servers">你的帳戶還沒有伺服器。請在伺服器上開啟 OpenRho 桌面版，並用同一個帳戶登入。</string>
+    <string name="app_account_no_servers">你的帳戶上還沒有伺服器。請在你的電腦上開啟 OpenRho，並用相同的帳戶在那裡登入。</string>
     <string name="app_account_server_online">線上</string>
     <string name="app_account_server_offline">離線</string>
     <string name="app_account_no_browser">這台手機上沒有可用來登入的瀏覽器。請安裝或啟用瀏覽器後再試一次。</string>
@@ -151,17 +151,35 @@
     <string name="app_plans_other_account">這個 Google 帳號上的方案屬於另一個 RHOBEAR 帳號。請用該帳號登入後使用。</string>
     <string name="app_plans_paid_not_open">你已付款，但我們還沒能開通你的方案。你不會被重複收費。</string>
     <string name="app_plans_failed">無法取得方案。請再試一次。</string>
+    <string name="app_plans_you_renews">%1$s 續訂</string>
+    <string name="app_plans_you_ends">%1$s 結束</string>
+    <string name="app_plans_you_google">此方案由 Google 管理，因此請在 Google 頁面取消。</string>
+    <string name="app_plans_you_ended">你的方案將於 %1$s 結束。在此之前所有內容都會保留。</string>
+    <string name="app_plans_cancel_title">取消 %1$s？</string>
+    <string name="app_plans_cancel_did_since">自 %1$s 以來的使用紀錄</string>
+    <string name="app_plans_cancel_did">你的使用紀錄</string>
+    <string name="app_plans_cancel_until">你的方案將持續至 %1$s。在此之前所有權益都會保留。之後此方案的額度將會失效。</string>
+    <string name="app_plans_cancel_credit">你自己購買的額度仍會保留。</string>
+    <string name="app_plans_cancel_why">為什麼想取消？不想說也沒關係。</string>
+    <string name="app_plans_cancel_why_costs">費用太高</string>
+    <string name="app_plans_cancel_why_unused">我不常用</string>
+    <string name="app_plans_cancel_why_missing">缺少我需要的功能</string>
+    <string name="app_plans_cancel_why_broken">有些功能無法運作</string>
+    <string name="app_plans_cancel_why_once">只需要用一次</string>
+    <string name="app_plans_cancel_keep">保留我的方案</string>
+    <string name="app_plans_cancel_at_google">在 Google 取消</string>
     <string name="app_plans_delete_first">Google Play 仍在續訂你的方案。請先在那裡取消，再刪除帳號。</string>
-    <string name="app_pairing_invalid_code">這不是 OpenRho 配對碼。請在你伺服器上的 OpenRho 桌面版開啟「設定」→「配對」，然後掃描 QR 碼或複製連結。</string>
+    <string name="app_pairing_invalid_code">這不是 OpenRho 的配對碼。請在你的電腦上開啟 OpenRho，移至 Machines → 與手機配對（舊版本：設定 → 配對），然後掃描它的 QR 碼或複製連結。</string>
     <string name="app_pairing_unusable_address">無法使用此配對碼中的「%1$s」：該位址%2$s。</string>
-    <string name="app_pairing_loopback">該伺服器只監聽 localhost，所以這台 %1$s 無法連上。請改為從 OpenRho 桌面版的「設定」→「配對」進行配對，在任何網路都能運作。</string>
+    <string name="app_pairing_loopback">這台伺服器只監聽 localhost，所以這台 %1$s 連不上它。請改在你的電腦上開啟 OpenRho，用 Machines → 與手機配對（舊版本：設定 → 配對）來配對，任何網路都可用。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">此裝置已不再儲存你分享內容的目標伺服器。請重新連線後再分享一次。</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">上次使用</string>
-    <string name="app_server_form_hint_new">貼上 OpenRho 桌面版「設定 → 配對」中的配對連結，或使用你的 OpenRho 伺服器執行時的位址與密碼。</string>
+    <string name="app_server_form_hint_new">貼上在你電腦的 OpenRho 中，從 Machines → 與手機配對（舊版本：設定 → 配對）取得的配對連結，或輸入你的 OpenRho 伺服器所用的位址與密碼。</string>
     <string name="app_server_form_hint_edit_paired">連線至此伺服器後才會儲存變更。此伺服器已配對，密碼是工作階段權杖；請掃描新的配對碼，不要直接修改密碼。</string>
     <string name="app_server_form_hint_edit">連線至此伺服器後才會儲存變更。</string>
+    <string name="app_account_unreachable">現在無法使用登入。請檢查你的網際網路，或改為連線你的電腦。</string>
 </resources>

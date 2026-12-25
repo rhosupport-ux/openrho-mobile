@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nie udało się dodać udostępnionych elementów</string>
-    <string name="app_alert_open_session_failed_title">Nie udało się otworzyć sesji</string>
+    <string name="app_alert_open_session_failed_title">Nie udało się otworzyć czatu</string>
     <string name="app_alert_pairing_failed_title">Nie udało się sparować z serwerem</string>
     <string name="app_pairing_confirm">Sparuj</string>
 
@@ -31,7 +31,7 @@
     <string name="app_servers_edit_description">Edytuj %1$s</string>
     <string name="app_servers_remove_description">Usuń %1$s</string>
     <string name="app_servers_remove_confirm_title">Usunąć %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Adres i hasło zostaną usunięte z urządzenia %1$s. Sesje na serwerze pozostaną bez zmian.</string>
+    <string name="app_servers_remove_confirm_message">Adres i hasło na tym urządzeniu (%1$s) zostaną usunięte. Nie wpływa to na czaty na serwerze.</string>
     <string name="app_servers_remove_confirm">Usuń serwer</string>
 
     <!-- Connection error card -->
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Opcjonalnie</string>
     <string name="app_connection_progress_pairing">Parowanie</string>
     <string name="app_connection_progress_connecting">Łączenie</string>
-    <string name="app_connection_progress_loading_sessions">Ładowanie sesji</string>
+    <string name="app_connection_progress_loading_sessions">Ładowanie czatów</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Sparować z %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Parowanie</string>
     <string name="app_error_phase_connect">Połącz</string>
-    <string name="app_error_phase_load_sessions">Wczytaj sesje</string>
+    <string name="app_error_phase_load_sessions">Wczytaj czaty</string>
     <string name="app_error_candidate_detail">Kandydat %1$d: %2$s</string>
     <string name="app_error_invalid_address">Niedostępny (nieprawidłowy adres)</string>
     <string name="app_error_title_pair">Nie udało się sparować</string>
-    <string name="app_error_title_load_sessions">Nie udało się wczytać sesji</string>
+    <string name="app_error_title_load_sessions">Nie udało się wczytać czatów</string>
     <string name="app_error_title_connect">Nie udało się połączyć z %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Nie udało się połączyć z %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">serwerem</string>
+    <string name="app_resonance_server_fallback_name">Twój komputer</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nazwa</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Schowek jest pusty</string>
     <string name="app_paste_not_a_pairing_link">To nie jest link do parowania</string>
-    <string name="app_server_no_longer_saved">Ten serwer nie jest już zapisany na urządzeniu %1$s. Połącz się z nim ponownie, aby otworzyć sesję.</string>
-    <string name="app_session_no_longer_available">Sesja mogła zostać usunięta lub serwer może być niedostępny.</string>
+    <string name="app_server_no_longer_saved">Ten serwer nie jest już zapisany na tym urządzeniu (%1$s). Połącz z nim ponownie, aby otworzyć czat.</string>
+    <string name="app_session_no_longer_available">Być może został usunięty, albo serwer może być niedostępny.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Połączono z %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Aby usunąć konto, wyloguj się, zaloguj ponownie i usuń je w ciągu 5 minut. Dzięki temu wiemy, że to Ty.</string>
     <string name="app_account_delete_apple_plan">Masz plan w App Store. Najpierw anuluj go tam, a potem usuń konto.</string>
     <string name="app_account_delete_failed">Nie udało się usunąć konta. Spróbuj ponownie lub napisz na adres support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Na twoim koncie nie ma jeszcze serwerów. Otwórz OpenRho desktop na swoim serwerze i zaloguj się tam tym samym kontem.</string>
+    <string name="app_account_no_servers">Nie masz jeszcze serwerów na tym koncie. Otwórz OpenRho na swoim komputerze i zaloguj się tam na tym samym koncie.</string>
     <string name="app_account_server_online">Połączono</string>
     <string name="app_account_server_offline">Brak połączenia</string>
     <string name="app_account_no_browser">Na tym telefonie nie ma przeglądarki, w której można się zalogować. Zainstaluj lub włącz przeglądarkę i spróbuj ponownie.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Zachowaj plan</string>
     <string name="app_plans_cancel_at_google">Anuluj w Google</string>
     <string name="app_plans_delete_first">Google Play wciąż odnawia Twój plan. Najpierw anuluj go tam, a potem usuń konto.</string>
-    <string name="app_pairing_invalid_code">To nie jest kod parowania OpenRho. W aplikacji OpenRho desktop na serwerze otwórz Ustawienia → Parowanie, a potem zeskanuj kod QR albo skopiuj link.</string>
+    <string name="app_pairing_invalid_code">To nie jest kod parowania OpenRho. W OpenRho na komputerze otwórz Maszyny → Sparuj telefon (starsze wersje: Ustawienia → Parowanie), a potem zeskanuj jego kod QR albo skopiuj link.</string>
     <string name="app_pairing_unusable_address">Nie można użyć adresu „%1$s” z tego kodu parowania: %2$s.</string>
-    <string name="app_pairing_loopback">Ten serwer nasłuchuje tylko na localhost, więc ten %1$s nie może się z nim połączyć. Sparuj raczej przez Ustawienia → Parowanie w OpenRho desktop — to działa z dowolnej sieci.</string>
+    <string name="app_pairing_loopback">Ten serwer nasłuchuje tylko na localhost, więc to urządzenie (%1$s) nie może się do niego dostać. Zamiast tego sparuj z Maszyny → Sparuj telefon w OpenRho na komputerze (starsze wersje: Ustawienia → Parowanie) — to działa z dowolnej sieci.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serwer, na który udostępniono dane, nie jest już zapisany na tym urządzeniu. Połącz się z nim ponownie i spróbuj udostępnić jeszcze raz.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ostatnio używany</string>
-    <string name="app_server_form_hint_new">Wklej link parowania z Ustawienia → Parowanie w aplikacji OpenRho Desktop albo użyj adresu i hasła, z którymi działa twój serwer OpenRho.</string>
+    <string name="app_server_form_hint_new">Wklej link parowania z Maszyny → Sparuj telefon w OpenRho na komputerze (starsze wersje: Ustawienia → Parowanie) albo użyj adresu i hasła, na których działa twój serwer OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Zmiany zostaną zapisane po połączeniu z tym serwerem. Ten serwer został sparowany, więc jego hasło jest tokenem sesji. Zamiast je zmieniać, zeskanuj nowy kod parowania.</string>
     <string name="app_server_form_hint_edit">Zmiany zostaną zapisane po połączeniu z tym serwerem.</string>
-    <string name="app_account_unreachable">Nie można teraz zalogować. Sprawdź internet lub połącz swój serwer.</string>
+    <string name="app_account_unreachable">Logowanie jest teraz niedostępne. Sprawdź internet albo połącz komputer zamiast tego.</string>
 </resources>

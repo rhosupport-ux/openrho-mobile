@@ -22,7 +22,7 @@
     <string name="voice_unmute">Opphev demping</string>
     <string name="voice_stage_pause">Pause</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Si noe til sesjonen din.</string>
+    <string name="voice_transcript_empty">Si noe til agenten din.</string>
     <string name="voice_transcript_you">Du</string>
     <string name="voice_transcript_user_line_description">Du: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Lytter</string>
     <string name="voice_status_ending">Avslutter…</string>
     <string name="voice_status_ended">Avsluttet</string>
-    <string name="voice_session_new_title">Ny sesjon</string>
+    <string name="voice_session_new_title">Ny chat</string>
     <string name="voice_call_note_builtin_fallback">Bruker innebygd delegering for denne samtalen</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Frakoblet</string>
     <string name="voice_provider_place_phone">Denne telefonen</string>
     <string name="voice_provider_place_tablet">Dette nettbrettet</string>
+    <string name="voice_provider_brand_computer_account">Kontoen på datamaskinen din</string>
     <string name="voice_provider_brand_openai_account">OpenAI-kontoen din</string>
     <string name="voice_provider_name">%1$s på %2$s</string>
     <string name="voice_provider_subtitle">På %1$s</string>
@@ -108,10 +109,10 @@
     <string name="voice_provider_key_placeholder">API-nøkkel for %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Nøkkel på serveren din</string>
+    <string name="voice_key_source_server_row_title">Nøkkel på datamaskinen din</string>
     <string name="voice_key_source_phone_footer">Samtaler bruker din egen OpenAI- eller xAI-nøkkel.</string>
-    <string name="voice_key_source_server_footer">Samtaler bruker serverens %1$s-nøkkel.</string>
-    <string name="voice_key_source_opencode_footer">Samtaler faktureres til arbeidsområdet ditt i OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">Samtalene bruker %1$s-nøkkelen på datamaskinen din.</string>
+    <string name="voice_key_source_opencode_footer">Samtalene faktureres på kontoen datamaskinen din er logget inn på.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Sett opp på denne telefonen</string>
@@ -119,18 +120,19 @@
     <string name="voice_fix_choose_provider">Velg leverandør</string>
     <string name="voice_fix_update_opencode">Oppdater OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s trenger en nyere versjon av OpenRho for talesamtaler.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Serveren din trenger en nyere versjon av OpenRho for talesamtaler.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Datamaskinen din trenger en nyere OpenRho for talesamtaler.</string>
     <string name="voice_diagnosis_no_key">%1$s mangler en nøkkel for talesamtaler.</string>
-    <string name="voice_diagnosis_your_server_no_key">Serveren din mangler en nøkkel for talesamtaler.</string>
+    <string name="voice_diagnosis_your_server_no_key">Datamaskinen din har ingen nøkkel for talesamtaler.</string>
     <string name="voice_diagnosis_unreachable">Kunne ikke nå %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Kunne ikke nå serveren din.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Kunne ikke nå datamaskinen din.</string>
     <string name="voice_diagnosis_failed">%1$s kunne ikke starte samtalen.</string>
-    <string name="voice_diagnosis_your_server_failed">Serveren din kunne ikke starte samtalen.</string>
+    <string name="voice_diagnosis_your_server_failed">Datamaskinen din kunne ikke starte samtalen.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI godtok ikke nøkkelen som er lagret på %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Legg til API-nøkkelen din for %1$s, så kan du ringe fra %2$s.</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">Tillat mikrofontilgang i innstillingene for å snakke med sesjonen din.</string>
+    <string name="voice_free_cannot_hear">Denne telefonen kan ikke gjøre tale om til ord akkurat nå. Prøv igjen om litt.</string>
+    <string name="voice_error_microphone_denied">Tillat mikrofontilgang i Innstillinger for å snakke med agenten din.</string>
     <string name="voice_error_audio_format_unavailable">Lydformatet til maskinvaren støttes ikke.</string>
     <string name="voice_error_audio_engine_rejected">Kunne ikke starte samtalelyden. Prøv igjen om litt.</string>
     <string name="voice_error_server_unsupported">Denne serveren trenger en nyere versjon av OpenRho for talesamtaler</string>
@@ -178,9 +180,9 @@
     <string name="voice_open_link_card_title">Åpne %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Sesjon</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegerer direkte til sesjonen på skjermen. Velg OpenAI som taleleverandør for å bruke en OpenRho-sesjon.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegerer direkte til sesjonen på skjermen. Bytt talemodell til GPT-Live for å bruke en OpenRho-sesjon.</string>
+    <string name="voice_delegator_session_fallback">Chat</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live videresender rett til chatten på skjermen. Velg en OpenAI-taleleverandør for å bruke en OpenRho-chat.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s videresender rett til chatten på skjermen. Bytt talemodellen til GPT-Live for å bruke en OpenRho-chat.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Stemme</string>
     <string name="voice_replay_track_delegator">Delegering</string>
     <string name="voice_replay_track_tools">Verktøy</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Sjekk nøkkelen</string>
+    <string name="voice_maker_problem_add_key">Legg til en nøkkel på datamaskinen din</string>
+    <string name="voice_maker_problem_no_credit">Kreditten er brukt opp</string>
+    <string name="voice_maker_problem_busy">Opptatt. Prøv igjen om litt</string>
+    <string name="voice_maker_problem_too_long">For langt for den</string>
+    <string name="voice_maker_problem_unsupported">Ikke mulig med denne modellen</string>
+    <string name="voice_maker_problem_maker_down">Svarer ikke</string>
+    <string name="voice_maker_says_key_refused">%1$s godtok ikke nøkkelen på datamaskinen din.</string>
+    <string name="voice_maker_says_no_key">%1$s har ingen nøkkel på datamaskinen din.</string>
+    <string name="voice_maker_says_no_credit">%1$s har ingen kreditt igjen.</string>
+    <string name="voice_maker_says_busy">%1$s er opptatt akkurat nå.</string>
+    <string name="voice_maker_says_too_long">%1$s kunne ikke lese så mye tekst.</string>
+    <string name="voice_maker_says_unsupported">%1$s kan ikke lese med den stemmen.</string>
+    <string name="voice_maker_says_maker_down">%1$s svarer ikke.</string>
+    <string name="voice_maker_says_no_answer">%1$s svarte ikke.</string>
+    <string name="voice_maker_needs_newer_openrho">Datamaskinen din trenger en nyere OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Din %2$s leser denne.</string>
+    <string name="voice_maker_writes_instead">%1$s Din %2$s skrev ned dette.</string>
+    <string name="voice_maker_error_broken">Kunne ikke fullføre lyden</string>
+    <string name="voice_maker_error_needs_update">Oppdater OpenRho på datamaskinen din</string>
+    <string name="voice_maker_sample_text">Hei, jeg er klar til å lese opp svarene dine.</string>
+    <string name="voice_maker_price_see">Pris: se %1$s</string>
+    <string name="voice_maker_price_free">Gratis</string>
+    <string name="voice_maker_price_hour">i timen</string>
+    <string name="voice_maker_price_a_unit">per %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s inn, %2$s ut %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kreditt per %2$s</item>
+        <item quantity="other">%1$s kreditter per %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d stemme</item>
+        <item quantity="other">%1$d stemmer</item>
+    </plurals>
 </resources>

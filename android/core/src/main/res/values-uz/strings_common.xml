@@ -7,7 +7,7 @@
     <string name="common_copied">Koʻchirildi</string>
     <string name="common_copy">Nusxalash</string>
     <string name="common_delete">Oʻchirish</string>
-    <string name="common_dismiss">Rad etish</string>
+    <string name="common_dismiss">O‘tkazib yuborish</string>
     <string name="common_done">Tayyor</string>
     <string name="common_edit">Tahrirlash</string>
     <string name="common_next">Keyingi</string>
@@ -16,6 +16,7 @@
     <string name="common_open_settings">Sozlamalarni oching</string>
     <string name="common_remove">Olib tashlash</string>
     <string name="common_rename">Nomini o\'zgartirish</string>
+    <string name="common_loading">Yuklanmoqda</string>
     <string name="common_retry">Qayta urinish</string>
     <string name="common_save">Saqlash</string>
     <string name="common_search">Qidiruv</string>

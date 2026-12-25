@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Modeller på denne %1$s</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Brug en model på denne %1$s</string>
-    <string name="settings_phone_models_chat">Start en session</string>
-    <string name="settings_phone_models_cannot_run">Modeller kan ikke køre på denne %1$s. De skal bruge en nyere type processor.</string>
+    <string name="settings_phone_models_chat">Start en chat</string>
+    <string name="settings_phone_models_intro">De svarer uden en computer. Gratis, uden internet. Dine ord bliver på denne %1$s, medmindre du lader en connector bruge dem.</string>
+    <string name="settings_phone_models_cannot_run">Chatmodeller kan ikke køre på denne %1$s. De skal bruge en nyere type processor. Stemmer kan.</string>
     <string name="settings_phone_models_reading">Tjekker hvad der er på denne %1$s</string>
     <string name="settings_phone_models_no_internet">Der er ikke internet lige nu.</string>
     <string name="settings_phone_models_no_internet_more">Modeller der allerede er her, svarer stadig. Downloads og søgning venter på Wi-Fi eller mobildata.</string>

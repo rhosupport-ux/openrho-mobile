@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Ten telefon</string>
+    <string name="local_this_tablet">Ten tablet</string>
+    <string name="local_chat_gone">Ten czat już nie istnieje</string>
+    <string name="local_chat_delete_failed">Nie udało się usunąć tego czatu</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Nie udało się zapisać tego czatu na tym %1$s</string>
+    <string name="local_still_answering">Wciąż odpowiada. Najpierw zatrzymaj lub poczekaj.</string>
+    <string name="local_answering_elsewhere">Wciąż odpowiada w innym czacie. Najpierw go zatrzymaj lub poczekaj.</string>
+    <string name="local_text_only">Model na tym %1$s odczytuje tylko tekst. Wyślij to na swój komputer.</string>
+    <string name="local_no_words">Model zatrzymał się przed udzieleniem odpowiedzi. Napisz to innymi słowami lub wybierz większy model.</string>
+    <string name="local_model_stopped">Model na tym %1$s zatrzymał się. Wyślij wiadomość ponownie lub wybierz mniejszy model.</string>
+    <string name="local_left_the_app">Odpowiedź zatrzymała się po wyjściu z aplikacji. Model na tym %1$s może odpowiadać tylko wtedy, gdy aplikacja jest otwarta.</string>
+    <string name="local_question_answered">Na to pytanie już odpowiedziano</string>
+    <string name="local_tool_stopped">Zatrzymano</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s nie odpowiedział.</string>
+    <string name="local_hand_over_too_old">%1$s nie może jeszcze przejąć czatu. Zaktualizuj OpenRho tam.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Nie udało się przekazać tego czatu do %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Na tym %1$s nie ma modelu. Wybierz go w Ustawieniach, w Modele.</string>
+    <string name="local_model_gone">Model tego czatu już nie jest na tym %1$s. Wybierz inny.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Logowanie zostało zamknięte, więc nic się nie zmieniło. Dotknij ponownie, gdy będziesz gotowy.</string>
+    <string name="local_connector_sign_in_failed">Logowanie tutaj nie powiodło się. Jeśli twórca konektora dał ci klucz, wklej go i spróbuj ponownie.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Brak odpowiedzi pod tym adresem. Sprawdź go oraz upewnij się, że ten %1$s ma połączenie z internetem.</string>
+    <string name="local_connector_not_a_connector">Ten adres odpowiada, ale nie jak konektor. Sprawdź to z osobą, która go podała.</string>
+    <string name="local_connector_already_here">Ten konektor jest już tutaj.</string>
+    <string name="local_connector_no_tools">Ten konektor nie ma jeszcze narzędzi.</string>
+    <string name="local_connector_bad_address">To nie jest adres. Powinien wyglądać jak https://example.com/mcp.</string>
+    <string name="local_connector_full">Włączonych narzędzi: %1$d, a model w telefonie nie odróżni większej liczby. Najpierw wyłącz jedno.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Nie udało się zapisać tego na %1$s. Sprawdź, czy ma wolne miejsce.</string>
+</resources>

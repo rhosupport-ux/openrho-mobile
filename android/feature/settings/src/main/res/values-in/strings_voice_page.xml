@@ -9,9 +9,9 @@
     <string name="settings_voice_page_hears_note">Gratis. Memakai bahasa ponsel Anda, tidak ada yang perlu diunduh</string>
     <string name="settings_voice_page_hears_footer">Itu mikrofon di kotak pesan. Dalam panggilan suara, AI mendengarkan sendiri: %1$s.</string>
     <string name="settings_voice_page_free_title">Gratis, di %1$s ini</string>
-    <string name="settings_voice_page_free_note">Android mendengar Anda dan berbicara; model milik sesi ini yang menjawab. Tanpa kunci.</string>
+    <string name="settings_voice_page_free_note">Android mendengar Anda dan berbicara; model di chat ini yang menjawab. Tanpa kunci.</string>
     <string name="settings_voice_page_free_footer">Rho berbicara dengan suara yang Anda pilih di bagian Berbicara.</string>
-    <string name="settings_voice_page_free_value">Model sesi Anda</string>
+    <string name="settings_voice_page_free_value">Model obrolan Anda</string>
     <string name="settings_voice_page_own_key_note">Dengan kunci %1$s Anda sendiri</string>
     <string name="settings_voice_page_speaks_talk">Dalam panggilan suara</string>
     <string name="settings_voice_page_speaks_aloud">Membacakan jawaban</string>
@@ -36,24 +36,25 @@
     <string name="settings_voice_page_turns_itself_note">%1$s mengenali sendiri kapan Anda selesai bicara. Tidak ada yang perlu diatur.</string>
     <string name="settings_voice_page_turns_realtime">Atur sendiri, dengan Realtime</string>
     <string name="settings_voice_page_key_header">Kunci untuk panggilan suara</string>
-    <string name="settings_voice_page_key_footer">Hanya model suara Live yang butuh itu. Kunci OpenAI atau xAI tetap di perangkat ini, kunci Google ada di server Anda. Untuk sesi Anda, penyedia mana pun bisa dipakai.</string>
-    <string name="settings_voice_page_key_chats">Kunci untuk sesi Anda</string>
-    <string name="settings_voice_page_key_google">Itu kunci Google. Panggilan Google berjalan lewat server Anda: tambahkan kunci di sana.</string>
+    <string name="settings_voice_page_key_footer">Hanya model suara live yang memerlukannya. Kunci OpenAI atau xAI tetap di perangkat ini, kunci Google ada di komputer Anda. Untuk chat Anda, penyedia mana pun bisa.</string>
+    <string name="settings_voice_page_key_chats">Kunci untuk chat Anda</string>
+    <string name="settings_voice_page_key_google">Itu kunci Google. Percakapan Google berjalan lewat komputer Anda: tambahkan kuncinya di sana.</string>
+    <string name="settings_voice_page_key_chat">Itu kunci %1$s. Suara memerlukan kunci OpenAI.</string>
     <string name="settings_voice_page_read_answers">Bacakan jawaban</string>
-    <string name="settings_voice_page_read_answers_footer">Setiap jawaban yang selesai di sesi yang sedang Anda buka dibacakan otomatis. Ketuk ikon speaker di bawahnya untuk berhenti.</string>
+    <string name="settings_voice_page_read_answers_footer">Setiap jawaban selesai di obrolan yang Anda lihat dibacakan otomatis. Ketuk ikon speaker di bawahnya untuk menghentikannya.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Gratis. Kata-kata Anda dituliskan di %1$s ini.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Gratis. %1$s Anda sudah memiliki suaranya.</string>
-    <string name="settings_voice_page_maker_on_computer">Di server Anda</string>
+    <string name="settings_voice_page_maker_on_computer">Di komputer Anda</string>
     <string name="settings_voice_page_maker_own_address">Alamat Anda sendiri</string>
     <string name="settings_voice_page_maker_add_another">Tambah lainnya</string>
-    <string name="settings_voice_page_maker_needs_key">Butuh kunci di server Anda</string>
+    <string name="settings_voice_page_maker_needs_key">Perlu kunci di komputer Anda</string>
     <string name="settings_voice_page_maker_make_key">Buat kunci di %1$s</string>
     <string name="settings_voice_page_maker_asking">Meminta %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s tidak menjawab.</string>
     <string name="settings_voice_page_maker_try_again">Coba lagi</string>
-    <string name="settings_voice_page_maker_needs_update">Perbarui OpenRho di server Anda untuk melihat apa yang ditawarkan %1$s.</string>
+    <string name="settings_voice_page_maker_needs_update">Perbarui OpenRho di komputer Anda untuk melihat apa yang ditawarkan %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">Memilih model, lalu suara, adalah cara %1$s membacakan jawaban Anda.</string>
     <string name="settings_voice_page_maker_hears_footer">Memilih model adalah cara %1$s menuliskan kata-kata Anda.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s tidak menyebut model apa pun. Tulis model yang Anda mau.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Hentikan %1$s</string>
     <string name="settings_voice_page_maker_playing">Memutar</string>
     <string name="settings_voice_page_maker_play_hint">Memutar satu kalimat dari kredit Anda di %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Saat Anda berhenti bicara, %1$s menuliskan kata-kata Anda, dengan kunci di server Anda. Kalau tidak menjawab, kata-kata pada %2$s ini tetap tersimpan.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Saat Anda berhenti berbicara, %1$s menuliskan kata-kata Anda dengan kunci di komputer Anda. Jika tidak menjawab, kata-kata dari %2$s ini tetap ada.</string>
     <string name="settings_voice_page_maker_who_reads">Yang membacakan</string>
-    <string name="settings_voice_page_maker_reads_footer">Setiap jawaban yang selesai di sesi yang Anda lihat dibacakan otomatis, dengan kunci di server Anda. Kalau pembuatnya tidak menjawab, %1$s Anda yang membacakannya dan memberi tahu.</string>
+    <string name="settings_voice_page_maker_reads_footer">Setiap jawaban yang selesai di chat yang Anda lihat dibacakan otomatis, dengan kunci di komputer Anda. Jika pembuatnya tidak menjawab, %1$s Anda yang membacakannya dan memberi tahu.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Ketuk Dengar di bawah jawaban untuk mendengarnya dibacakan oleh pembuat yang Anda pilih di sini.</string>
     <string name="settings_voice_page_maker_on_this_phone">Di ponsel ini</string>
     <string name="settings_voice_page_maker_on_this_tablet">Di tablet ini</string>

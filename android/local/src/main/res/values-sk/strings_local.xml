@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Tento telefón</string>
+    <string name="local_this_tablet">Tento tablet</string>
+    <string name="local_chat_gone">Tento chat už neexistuje</string>
+    <string name="local_chat_delete_failed">Tento čet sa nepodarilo odstrániť</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Tento chat sa nepodarilo uložiť na tomto %1$s</string>
+    <string name="local_still_answering">Stále odpovedá. Najprv to zastavte alebo počkajte.</string>
+    <string name="local_answering_elsewhere">Stále odpovedá v inom čete. Najprv ho zastavte alebo počkajte.</string>
+    <string name="local_text_only">Model pre tento %1$s číta iba text. Pošlite to do svojho počítača.</string>
+    <string name="local_no_words">Model sa zastavil skôr, ako odpovedal. Povedzte to inými slovami alebo vyberte väčší model.</string>
+    <string name="local_model_stopped">Model pre tento %1$s sa zastavil. Pošlite správu znova alebo vyberte menší model.</string>
+    <string name="local_left_the_app">Odpovedanie sa zastavilo, keď ste odišli z aplikácie. Model pre tento %1$s môže odpovedať, len kým je aplikácia otvorená.</string>
+    <string name="local_question_answered">Na túto otázku sa už odpovedalo</string>
+    <string name="local_tool_stopped">Zastavené</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s neodpovedal.</string>
+    <string name="local_hand_over_too_old">%1$s ešte nemôže prevziať chat. Aktualizujte tam OpenRho.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Nepodarilo sa odovzdať tento chat %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">V tomto zariadení (%1$s) nie je žiadny model. Získajte ho v Nastaveniach, v časti Modely.</string>
+    <string name="local_model_gone">Model tohto chatu už nie je na tomto %1$s. Vyberte iný.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Prihlásenie bolo zatvorené, takže sa nič nezmenilo. Keď budete pripravení, ťuknite znova.</string>
+    <string name="local_connector_sign_in_failed">Prihlásenie sa tu nepodarilo. Ak vám tvorca konektora poskytol kľúč, prilepte ho a skúste to znova.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Na tejto adrese nič neodpovedalo. Skontrolujte ju a uistite sa, že tento %1$s je pripojený k internetu.</string>
+    <string name="local_connector_not_a_connector">Táto adresa odpovedá, ale nie ako konektor. Overte si to u toho, kto vám ju dal.</string>
+    <string name="local_connector_already_here">Tento konektor tu už je.</string>
+    <string name="local_connector_no_tools">Tento konektor zatiaľ nemá žiadne nástroje.</string>
+    <string name="local_connector_bad_address">Toto nie je adresa. Mala by vyzerať ako https://example.com/mcp.</string>
+    <string name="local_connector_full">Zapnutých nástrojov je %1$d a model v telefóne nezvládne rozlíšiť viac. Najprv jeden vypnite.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Toto zariadenie (%1$s) to nedokázalo uložiť. Skontrolujte, či má voľné miesto.</string>
+</resources>

@@ -3,5 +3,5 @@
     <string name="system_home_widget_ask_description">ホーム画面からOpenRhoに質問したり、マイクをタップして話したりできます。</string>
     <string name="system_home_widget_ask_placeholder">何でも質問…</string>
     <string name="system_home_widget_ask_placeholder_short">質問…</string>
-    <string name="system_home_widget_ask_new_session_in">%1$sで新しいセッション</string>
+    <string name="system_home_widget_ask_new_session_in">%1$s で新しいチャット</string>
 </resources>

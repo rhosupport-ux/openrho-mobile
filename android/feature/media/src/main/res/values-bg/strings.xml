@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Продължаване</string>
     <string name="media_drawing_add_failed_title">Неуспешно добавяне на рисунката</string>
     <string name="media_drawing_flatten_failed">Изображението не можа да се създаде. Опитайте отново.</string>
-    <string name="media_drawing_prompt_unavailable">В момента към съобщението в тази сесия не може да се прикачват файлове.</string>
+    <string name="media_drawing_prompt_unavailable">Съобщението в този чат не може да приема прикачени файлове сега.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Бяло</string>
@@ -105,7 +105,7 @@
     <string name="media_file_card_open_description">Отворете %1$s</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Назад към сесията</string>
+    <string name="media_browser_back_to_session_description">Назад към чата</string>
     <string name="media_browser_ask_description">Попитайте за тази страница</string>
     <string name="media_browser_forward_description">Напред</string>
     <string name="media_browser_open_in_browser_description">Отворете в браузър</string>
@@ -113,24 +113,24 @@
     <string name="media_browser_ask_placeholder">Попитайте за тази страница</string>
     <string name="media_browser_reply_needs_input">Изисква се отговор</string>
     <string name="media_browser_reply_working">Работи</string>
-    <string name="media_browser_go_back_to_session_label">Назад към сесията</string>
+    <string name="media_browser_go_back_to_session_label">Върнете се към чата</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Готов отговор</string>
     <string name="media_browser_reply_back_to_read">· Назад към отговора</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Сесия</string>
+    <string name="media_link_session_fallback_title">Чат</string>
     <string name="media_link_open_in_app_browser">Отворете във вградения браузър</string>
     <string name="media_link_open_in_browser">Отворете в браузър</string>
     <string name="media_link_open_in_app">Отворете в приложение</string>
     <string name="media_link_copy">Копиране на връзката</string>
     <string name="media_link_share">Споделяне…</string>
-    <string name="media_link_open_session">Отворете сесията</string>
+    <string name="media_link_open_session">Отваряне на чата</string>
     <string name="media_link_copy_session_id">Копиране на идентификатора</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">Копиране на идентификатора на %1$s</string>
-    <string name="media_link_open_session_named_description">Отворете сесия %1$s</string>
+    <string name="media_link_open_session_named_description">Отваряне на чат %1$s</string>
     <string name="media_link_open_host_in_app_browser_description">Отворете %1$s във вградения браузър</string>
     <string name="media_link_open_host_in_browser_description">Отворете %1$s в браузър</string>
     <string name="media_link_open_host_in_app_description">Отворете %1$s в приложение</string>

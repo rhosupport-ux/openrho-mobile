@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Pulsuz olan</string>
     <string name="settings_start_brain_here_note">Kompyuterinizdə işləyir, pul tutmur. Bunu sizə göstəririk</string>
     <string name="settings_start_keep_title">Sessiyalarınız və fayllarınız sizdə qalır.</string>
+    <string name="settings_start_keep_note">Göndərdikləriniz seçdiyiniz modelə və işə saldığınız konnektorlara gedir.</string>
     <string name="settings_start_keep_action">Mesaj göndərin və hara getdiyinə baxın</string>
     <string name="settings_start_hands_title">Ona əl verin.</string>
     <string name="settings_start_hands_intro">Nələri istifadə edə bilməyini işarələyin. Sonra dəyişə bilərsiniz.</string>
@@ -108,7 +109,7 @@
     <string name="settings_start_you_sign_in">Daxil ol</string>
     <string name="settings_start_you_sign_out">Çıxış</string>
     <string name="settings_start_you_signed_out">Çıxış olunub</string>
-    <string name="settings_start_you_signed_out_note">Sessiyalarınız serverinizdə qalır.</string>
+    <string name="settings_start_you_signed_out_note">Söhbətləriniz kompüterinizdə qalır.</string>
     <string name="settings_start_you_about">Sizin haqqınızda</string>
     <string name="settings_start_you_about_note">Nə iş görürsüz, bunu necə göstərmək istəyirsiz, nə qoşulmalı</string>
     <string name="settings_start_you_credit">RHOBEAR balansı: %1$s qalıb</string>

@@ -22,7 +22,7 @@
     <string name="voice_unmute">Poista mykistys</string>
     <string name="voice_stage_pause">Keskeytä</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Sano jotain istunnollesi.</string>
+    <string name="voice_transcript_empty">Sano jotain agentillesi.</string>
     <string name="voice_transcript_you">Sinä</string>
     <string name="voice_transcript_user_line_description">Sinä: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Kuuntelee</string>
     <string name="voice_status_ending">Lopetetaan…</string>
     <string name="voice_status_ended">Päättynyt</string>
-    <string name="voice_session_new_title">Uusi istunto</string>
+    <string name="voice_session_new_title">Uusi keskustelu</string>
     <string name="voice_call_note_builtin_fallback">Puhelussa käytetään sisäistä delegoijaa</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,7 +101,7 @@
     <string name="voice_provider_state_offline">Ei yhteyttä</string>
     <string name="voice_provider_place_phone">Tämä puhelin</string>
     <string name="voice_provider_place_tablet">Tämä tabletti</string>
-    <string name="voice_provider_brand_computer_account">Palvelimesi tili</string>
+    <string name="voice_provider_brand_computer_account">Oman koneen tili</string>
     <string name="voice_provider_brand_openai_account">OpenAI-tilisi</string>
     <string name="voice_provider_name">%1$s kohteessa %2$s</string>
     <string name="voice_provider_subtitle">Kohteessa %1$s</string>
@@ -109,10 +109,10 @@
     <string name="voice_provider_key_placeholder">%1$s-API-avain</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Avain palvelimellasi</string>
+    <string name="voice_key_source_server_row_title">Avain omalla koneella</string>
     <string name="voice_key_source_phone_footer">Puheluissa käytetään omaa OpenAI- tai xAI-avaintasi.</string>
-    <string name="voice_key_source_server_footer">Puheluissa käytetään palvelimesi %1$s-avainta.</string>
-    <string name="voice_key_source_opencode_footer">Puhelut laskutetaan OpenRho Console -työtililtäsi.</string>
+    <string name="voice_key_source_server_footer">Puhelut käyttävät koneesi %1$s-avainta.</string>
+    <string name="voice_key_source_opencode_footer">Puhelut laskutetaan tilille, jolle koneesi on kirjautunut sisään.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Ota käyttöön tässä puhelimessa</string>
@@ -120,19 +120,19 @@
     <string name="voice_fix_choose_provider">Valitse palveluntarjoaja</string>
     <string name="voice_fix_update_opencode">Päivitä OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s tarvitsee uudemman OpenRho-version äänipuheluihin.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Palvelimesi tarvitsee uudemman OpenRho-version äänipuheluihin.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Koneesi tarvitsee uudemman OpenRhon äänipuheluita varten.</string>
     <string name="voice_diagnosis_no_key">Kohteesta %1$s puuttuu äänipuhelujen avain.</string>
-    <string name="voice_diagnosis_your_server_no_key">Palvelimeltasi puuttuu äänipuhelujen avain.</string>
+    <string name="voice_diagnosis_your_server_no_key">Koneellasi ei ole avainta äänipuheluihin.</string>
     <string name="voice_diagnosis_unreachable">Kohteeseen %1$s ei saatu yhteyttä.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Palvelimeesi ei saatu yhteyttä.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Koneen tavoittaminen epäonnistui.</string>
     <string name="voice_diagnosis_failed">%1$s ei voinut aloittaa puhelua.</string>
-    <string name="voice_diagnosis_your_server_failed">Palvelimesi ei voinut aloittaa puhelua.</string>
+    <string name="voice_diagnosis_your_server_failed">Koneellasi ei voitu aloittaa puhelua.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI ei hyväksynyt avainta, jota tämä %1$s käyttää.</string>
     <string name="voice_diagnosis_missing_phone_key">Lisää %1$s-API-avaimesi, jotta tämä %2$s voi soittaa puheluja.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Tämä puhelin ei saa juuri nyt puheesta tekstiä. Yritä hetken päästä uudelleen.</string>
-    <string name="voice_error_microphone_denied">Salli mikrofonin käyttö asetuksissa, jotta voit puhua istunnollesi.</string>
+    <string name="voice_error_microphone_denied">Salli mikrofonin käyttö asetuksissa, jotta voit puhua agentillesi.</string>
     <string name="voice_error_audio_format_unavailable">Äänilaitteen äänimuotoa ei tueta.</string>
     <string name="voice_error_audio_engine_rejected">Puheluäänen käynnistys epäonnistui. Yritä hetken kuluttua uudelleen.</string>
     <string name="voice_error_server_unsupported">Tämä palvelin tarvitsee uudemman OpenRho-version äänipuheluihin</string>
@@ -180,9 +180,9 @@
     <string name="voice_open_link_card_title">Avataanko %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Istunto</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegoi suoraan näytöllä olevaan istuntoon. Valitse äänipalveluntarjoajaksi OpenAI, jos haluat käyttää OpenRho-istuntoa.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegoi suoraan näytöllä olevaan istuntoon. Vaihda äänimalliksi GPT-Live, jos haluat käyttää OpenRho-istuntoa.</string>
+    <string name="voice_delegator_session_fallback">Keskustelu</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live ohjaa suoraan näkyvissä olevaan keskusteluun. Valitse OpenAI-äänipalveluntarjoaja, jos haluat käyttää OpenRho-keskustelua.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s ohjaa suoraan näkyvissä olevaan keskusteluun. Vaihda äänimalli GPT-Liveen, jos haluat käyttää OpenRho-keskustelua.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
@@ -197,25 +197,25 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Tarkista avain</string>
-    <string name="voice_maker_problem_add_key">Lisää avain palvelimellesi</string>
+    <string name="voice_maker_problem_add_key">Lisää avain tietokoneellasi</string>
     <string name="voice_maker_problem_no_credit">Kreditit loppuivat</string>
     <string name="voice_maker_problem_busy">Käytössä. Yritä hetken päästä uudelleen</string>
     <string name="voice_maker_problem_too_long">Liian pitkä sille</string>
     <string name="voice_maker_problem_unsupported">Ei onnistu tällä mallilla</string>
     <string name="voice_maker_problem_maker_down">Ei vastaa</string>
-    <string name="voice_maker_says_key_refused">%1$s ei hyväksynyt avainta palvelimellasi.</string>
-    <string name="voice_maker_says_no_key">%1$s ei ole avainta palvelimellasi.</string>
+    <string name="voice_maker_says_key_refused">%1$s ei hyväksynyt avainta tietokoneellasi.</string>
+    <string name="voice_maker_says_no_key">Palvelulle %1$s ei ole avainta tietokoneellasi.</string>
     <string name="voice_maker_says_no_credit">%1$s:lla ei ole kredittejä jäljellä.</string>
     <string name="voice_maker_says_busy">%1$s on juuri nyt käytössä.</string>
     <string name="voice_maker_says_too_long">%1$s ei lukenut niin pitkää tekstiä.</string>
     <string name="voice_maker_says_unsupported">%1$s ei lue sillä äänellä.</string>
     <string name="voice_maker_says_maker_down">%1$s ei vastaa.</string>
     <string name="voice_maker_says_no_answer">%1$s ei vastannut.</string>
-    <string name="voice_maker_needs_newer_openrho">Palvelimesi tarvitsee uudemman OpenRho:n.</string>
+    <string name="voice_maker_needs_newer_openrho">Koneesi tarvitsee uudemman OpenRhon.</string>
     <string name="voice_maker_reads_instead">%1$s Tämän lukee sinun %2$s.</string>
     <string name="voice_maker_writes_instead">%1$s Tämän kirjoitti sinun %2$s.</string>
     <string name="voice_maker_error_broken">Äänen luonti epäonnistui</string>
-    <string name="voice_maker_error_needs_update">Päivitä OpenRho palvelimellasi</string>
+    <string name="voice_maker_error_needs_update">Päivitä OpenRho koneellasi</string>
     <string name="voice_maker_sample_text">Hei, olen valmis lukemaan vastauksesi.</string>
     <string name="voice_maker_price_see">Hinta: katso %1$s</string>
     <string name="voice_maker_price_free">Ilmainen</string>

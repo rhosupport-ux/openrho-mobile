@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Šis tālrunis</string>
+    <string name="local_this_tablet">Šis planšetdators</string>
+    <string name="local_chat_gone">Šīs sarunas vairs nav</string>
+    <string name="local_chat_delete_failed">Neizdevās izdzēst šo čatu</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Neizdevās saglabāt šo sarunu šajā ierīcē (%1$s)</string>
+    <string name="local_still_answering">Vēl atbild. Vispirms apturi to vai uzgaidi.</string>
+    <string name="local_answering_elsewhere">Vēl atbild citā čatā. Vispirms apturi to vai uzgaidi.</string>
+    <string name="local_text_only">Modelis šajā %1$s lasa tikai tekstu. Nosūti to uz savu datoru.</string>
+    <string name="local_no_words">Modelis apstājās, pirms atbildēja. Pasaki to citiem vārdiem vai izvēlies lielāku modeli.</string>
+    <string name="local_model_stopped">Modelis šajā %1$s apstājās. Nosūti ziņu vēlreiz vai izvēlies mazāku modeli.</string>
+    <string name="local_left_the_app">Atbildēšana apstājās, kad izgāji no lietotnes. Modelis šajā %1$s var atbildēt tikai tad, kad lietotne ir atvērta.</string>
+    <string name="local_question_answered">Uz šo jautājumu jau atbildēts</string>
+    <string name="local_tool_stopped">Apturēts</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s neatbildēja.</string>
+    <string name="local_hand_over_too_old">%1$s vēl nevar pārņemt sarunu. Atjaunini OpenRho tur.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Neizdevās nodot šo sarunu datoram %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Šajā ierīcē (%1$s) nav modeļa. Iegūsti to Iestatījumos, sadaļā Modeļi.</string>
+    <string name="local_model_gone">Šīs sarunas modeļa šajā ierīcē (%1$s) vairs nav. Izvēlies citu.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Pierakstīšanās tika aizvērta, tāpēc nekas nemainījās. Pieskaries vēlreiz, kad būsi gatavs.</string>
+    <string name="local_connector_sign_in_failed">Pierakstīšanās šeit neizdevās. Ja savienotāja veidotājs tev iedeva atslēgu, ielīmē to un mēģini vēlreiz.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Šajā adresē nekas neatbildēja. Pārbaudi to un vai šis %1$s ir pieslēgts internetam.</string>
+    <string name="local_connector_not_a_connector">Šī adrese atbild, bet ne kā savienotājs. Pārbaudi pie tā, kas tev to iedeva.</string>
+    <string name="local_connector_already_here">Šis savienotājs jau ir šeit.</string>
+    <string name="local_connector_no_tools">Šim savienotājam vēl nav rīku.</string>
+    <string name="local_connector_bad_address">Šī nav adrese. Tā izskatās kā https://example.com/mcp.</string>
+    <string name="local_connector_full">Ieslēgti %1$d rīki, un modelis tālrunī nespēj atšķirt vairāk. Vispirms izslēdz vienu.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Šī ierīce (%1$s) to nevarēja saglabāt. Pārbaudi, vai vēl ir vieta.</string>
+</resources>

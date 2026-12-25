@@ -103,6 +103,7 @@
     <string name="voice_provider_state_offline">Ван мреже</string>
     <string name="voice_provider_place_phone">Овај телефон</string>
     <string name="voice_provider_place_tablet">Овај таблет</string>
+    <string name="voice_provider_brand_computer_account">Налог вашег рачунара</string>
     <string name="voice_provider_brand_openai_account">Ваш OpenAI налог</string>
     <string name="voice_provider_name">%1$s на %2$s</string>
     <string name="voice_provider_subtitle">На %1$s</string>
@@ -132,6 +133,7 @@
     <string name="voice_diagnosis_missing_phone_key">Додајте свој %1$s API кључ на овај %2$s да бисте могли да позивате.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Овај телефон тренутно не може да претвори говор у речи. Покушајте поново за тренутак.</string>
     <string name="voice_error_microphone_denied">Дозволите приступ микрофону у подешавањима да бисте разговарали са својом сесијом.</string>
     <string name="voice_error_audio_format_unavailable">Аудио формат уређаја није подржан.</string>
     <string name="voice_error_audio_engine_rejected">Покретање звука позива није успело. Покушајте поново за тренутак.</string>
@@ -194,4 +196,43 @@
     <string name="voice_replay_track_voice">Глас</string>
     <string name="voice_replay_track_delegator">Делегатор</string>
     <string name="voice_replay_track_tools">Алати</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Провери кључ</string>
+    <string name="voice_maker_problem_add_key">Додај кључ на рачунар</string>
+    <string name="voice_maker_problem_no_credit">Кредит је потрошен</string>
+    <string name="voice_maker_problem_busy">Заузето. Покушајте поново за тренутак</string>
+    <string name="voice_maker_problem_too_long">Предугачко за њега</string>
+    <string name="voice_maker_problem_unsupported">Није могуће са овим моделом</string>
+    <string name="voice_maker_problem_maker_down">Не одговара</string>
+    <string name="voice_maker_says_key_refused">%1$s није прихватио кључ на вашем рачунару.</string>
+    <string name="voice_maker_says_no_key">%1$s нема кључ на вашем рачунару.</string>
+    <string name="voice_maker_says_no_credit">%1$s више нема кредита.</string>
+    <string name="voice_maker_says_busy">%1$s је тренутно заузет.</string>
+    <string name="voice_maker_says_too_long">%1$s није могао да прочита толико текста.</string>
+    <string name="voice_maker_says_unsupported">%1$s не може да чита тим гласом.</string>
+    <string name="voice_maker_says_maker_down">%1$s не одговара.</string>
+    <string name="voice_maker_says_no_answer">%1$s није одговорио.</string>
+    <string name="voice_maker_needs_newer_openrho">Вашем рачунару је потребан новији OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Ваш %2$s чита ово.</string>
+    <string name="voice_maker_writes_instead">%1$s Ваш %2$s је ово записао.</string>
+    <string name="voice_maker_error_broken">Звук није могао да се доврши</string>
+    <string name="voice_maker_error_needs_update">Ажурирајте OpenRho на свом рачунару</string>
+    <string name="voice_maker_sample_text">Здраво, спреман сам да читам ваше одговоре.</string>
+    <string name="voice_maker_price_see">Цена: видите %1$s</string>
+    <string name="voice_maker_price_free">Бесплатно</string>
+    <string name="voice_maker_price_hour">по сату</string>
+    <string name="voice_maker_price_a_unit">по %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s улаз, %2$s излаз %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s кредит по %2$s</item>
+        <item quantity="few">%1$s кредита по %2$s</item>
+        <item quantity="other">%1$s кредита по %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d глас</item>
+        <item quantity="few">%1$d гласа</item>
+        <item quantity="other">%1$d гласова</item>
+    </plurals>
 </resources>

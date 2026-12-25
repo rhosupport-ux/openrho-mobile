@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">สิ่งที่ทำได้</string>
+    <string name="settings_may_do_every_chat">ทุกแชท</string>
+    <string name="settings_may_do_every_chat_footer">เปลี่ยนสำหรับแชทใดแชทหนึ่งได้ในเมนูของแชทนั้น หากต้องการเปลี่ยนสำหรับทุกแชท ให้เปลี่ยนที่คอมพิวเตอร์ของคุณ</string>
+    <string name="settings_may_do_mode_ask">ถามฉันก่อน</string>
+    <string name="settings_may_do_mode_big">ถามเฉพาะเรื่องสำคัญ</string>
+    <string name="settings_may_do_mode_go">ลุยเลย</string>
+    <string name="settings_may_do_allowed_header">อนุญาตเสมอ</string>
+    <string name="settings_may_do_empty">ยังไม่มี จะถามคุณทุกครั้ง</string>
+    <string name="settings_may_do_take_back">ยกเลิกสิทธิ์</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">ยกเลิกสิทธิ์ %1$s</string>
+    <string name="settings_may_do_take_back_footer">หากยกเลิกสิทธิ์ จะถามคุณอีกครั้ง</string>
+    <string name="settings_may_do_place_chat">ในแชทเดียว</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">ในโฟลเดอร์ %1$s</string>
+    <string name="settings_may_do_place_one_folder">ในโฟลเดอร์เดียว</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">บน %1$s</string>
+    <string name="settings_may_do_place_one_server">บนเซิร์ฟเวอร์เดียว</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">ด้วย %1$s</string>
+    <string name="settings_may_do_place_one_connector">ด้วยตัวเชื่อมต่อเดียว</string>
+    <string name="settings_may_do_place_everywhere">ทุกที่บนคอมพิวเตอร์เครื่องนี้</string>
+    <string name="settings_may_do_place_computer">บนคอมพิวเตอร์เครื่องนี้</string>
+    <string name="settings_may_do_load_failed_title">โหลดสิ่งที่ทำได้ไม่ได้</string>
+    <string name="settings_may_do_update_title">อัปเดต OpenRho บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_may_do_update_description">เวอร์ชันนี้ยังไม่มีรายการนี้</string>
+</resources>

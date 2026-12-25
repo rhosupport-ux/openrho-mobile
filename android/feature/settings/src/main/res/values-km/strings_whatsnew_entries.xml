@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">ផ្ញើអត្ថបទ រូបថត និងឯកសារ ឬបញ្ចូលដោយសំឡេងជំនួសការវាយ។</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">ចែករំលែកពីកម្មវិធីណាក៏បាន ចូលទៅក្នុងសម័យដោយផ្ទាល់។</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">បើកបញ្ជីសម័យ ហើយបន្តពីចំណុចដែលអ្នកបានឈប់</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">ចូលគណនីជាមួយ RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">ចូលដល់ម៉ាស៊ីនមេនៅក្នុងគណនីរបស់អ្នកពីគ្រប់ទីកន្លែង ដោយមិនបាច់មានអាសយដ្ឋាន ឬពាក្យសម្ងាត់។</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">ចូលគណនីជាមួយ Apple, Google, GitHub ឬតំណដែលផ្ញើតាមអ៊ីមែល។</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">ម៉ាស៊ីនមេរបស់អ្នកត្រូវបានចុះបញ្ជីភ្លាមៗ ពេល OpenRho ដែសថប ចូលគណនីដោយប្រើគណនីដូចគ្នា។</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">នៅពេលម៉ាស៊ីនមេមិនឆ្លើយ អេក្រង់ដំបូងឥឡូវនេះប្រាប់អ្វីដែលអាចសាកល្បង។</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">ការកំណត់ › ម៉ាស៊ីនមេ › គណនី RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">រាយការណ៍ចម្លើយ</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">ប្រាប់ RHOBEAR នៅពេលចម្លើយមានគ្រោះថ្នាក់ ឬខុស ដោយមិនចាំបាច់ចាកចេញពីកម្មវិធី។</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">អ្នកឃើញច្បាស់ពីអ្វីដែលត្រូវផ្ញើជាមុន៖ ចម្លើយ និងម៉ូដែលដែលបានសរសេរវា។</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">វាដំណើរការដោយមិនត្រូវការគណនី។</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">ប៉ះប៊ូតុងចុងក្រោយនៅក្រោមចម្លើយដែលបានចប់</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">និយាយពីប្រអប់សារ</string>
+    <string name="settings_whatsnew_entry_talk_summary">ជាមួយសោសំឡេង ប្រអប់សារទទេមានរលក៖ ប៉ះវាដើម្បីនិយាយជាមួយភ្នាក់ងារនៃការជជែកនេះ។</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">សរសេរអ្វីមួយ ហើយវាប្តូរទៅជា ផ្ញើ។</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">មីក្រូហ្វូនក្បែរនោះនៅតែសរសេរអ្វីដែលអ្នកនិយាយ។</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">ការកំណត់ › សំឡេង ទទួលសោ OpenAI ផ្ទាល់ខ្លួនរបស់អ្នក ដោយផ្ទាល់នៅលើទូរសព្ទ។ សោ Google ទៅលើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">ការកំណត់ › សំឡេង ក៏ជ្រើសរើសសំឡេងដែលអានចម្លើយឱ្យអ្នកដែរ។</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">ស្តាប់ចាប់ផ្តើមភ្លាមៗ ទាំងចម្លើយវែង និងពេលកណ្តឹងស្ថិតក្នុងស្ងាត់។</string>
+    <string name="settings_whatsnew_entry_talk_example">ប៉ះរលកក្នុងប្រអប់សារទទេ</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">ដឹងពីមូលហេតុដែលអ្នកគ្មានអ៊ីនធឺណិត</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">ទូរសព្ទរបស់អ្នកប្រាប់នៅពេល OpenRho ត្រូវបានបិទនៅលើកុំព្យូទ័ររបស់អ្នក ពេលកុំព្យូទ័រនៅទីនោះចុងក្រោយ ឬថាអ្នកគ្មានអ៊ីនធឺណិត។ វាភ្ជាប់ដោយខ្លួនឯងពេលវាត្រឡប់មកវិញ។</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">មើលអ្វីដែលវាកំពុងធ្វើ</string>
+    <string name="settings_whatsnew_entry_working_line_summary">ពេលភ្នាក់ងារធ្វើការ បន្ទាត់ចុងក្រោយនៃការជជែកប្រាប់អ្វីដែលកំពុងកើតឡើងឥឡូវនេះ។</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">ការគិត និងពាក្យបញ្ជាវែងរាប់វិនាទីរបស់វា។</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">វាដាក់ឈ្មោះឯកសារដែលវាអាន ឬសរសេរ គេហទំព័រដែលវាបើក និងពាក្យបញ្ជាដែលវាដំណើរការ។</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">នៅពេលគ្មានពាក្យអ្វីមកមួយរយៈ ឬការតភ្ជាប់បាត់ វាប្រាប់ឱ្យដឹង។</string>
+    <string name="settings_whatsnew_entry_working_line_example">កំពុងគិត ១ នាទី ១២ វិ.</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">ការហៅជាមួយសោ Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">សោ Google នៅលើកុំព្យូទ័ររបស់អ្នកគ្រប់គ្រាន់ដើម្បីនិយាយ៖ រលកចាប់ផ្តើមការហៅដោយខ្លួនឯង។</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">បន្ថែមអំពីម៉ូដែលនីមួយៗ</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">បញ្ជីម៉ូដែលបង្ហាញថាម៉ូដែលនីមួយៗអានបានប៉ុន្មានក្នុងពេលតែមួយ ភ្នែកលើម៉ូដែលដែលមើលរូបភាព និងកម្រិតនៃការគិតដែលវាប្រើ រហូតដល់អ្នកជ្រើសរើស។</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">អានចម្លើយឮៗ</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">កុងតាក់មួយនៅក្នុងការកំណត់ សំឡេង ឬក្នុងម៉ឺនុយនៃការជជែក ហើយរាល់ចម្លើយដែលបានចប់ត្រូវបានអានឱ្យអ្នក។</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">មើលអ្វីដែលវាគិត</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">ប៉ះបន្ទាត់ដែលសរសេរថា កំពុងគិត ហើយអានគំនិតរបស់ម៉ូដែលនៅពេលវាមកដល់។</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">ពេលវាឆ្លើយ វាបត់ជាបន្ទាត់មួយដែលអាចបើកម្តងទៀត ក៏ក្នុងការជជែកចាស់ៗដែរ។</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">ការកំណត់ › ការជជែក › ការគិត រក្សាវាបើកជានិច្ច បត់ ឬលាក់ នៅលើឧបករណ៍ទាំងអស់របស់អ្នក។</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">បន្ទាប់ពីគិតបីនាទី អ្នកអាចនិយាយថា ឆ្លើយឥឡូវនេះ គិតតិចជាង ឬបន្តទៅមុខ។</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">នៅពេលអ្នកផលិតម៉ូដែលផ្ញើតែសេចក្តីសង្ខេប ឬគ្មានអ្វីសោះ វាប្រាប់ឱ្យដឹង។</string>
+    <string name="settings_whatsnew_entry_thoughts_example">បានគិត ៤៣ វិ.</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">ជ្រើសរើសភ្នាក់ងាររបស់អ្នក</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">ឈ្មោះក្បែរម៉ូដែលគឺជាភ្នាក់ងារដែលឆ្លើយ។ ប៉ះវាដើម្បីជ្រើសរើសមួយផ្សេងទៀត។</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">ការកំណត់ › ម៉ូដែល លាក់ម៉ូដែលដែលអ្នកមិនដែលប្រើ។</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">ការកំណត់ › ការជជែក មានសំឡេងទន់ៗសម្រាប់ចម្លើយដែលបានចប់ ឬសំណួរ។ វាបិទរហូតដល់អ្នកបើក។</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">រំលង និងបង្កើនល្បឿន</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">ពេលចម្លើយត្រូវបានអានឮៗ លោតថយក្រោយ ឬទៅមុខ ១៥ វិនាទី ហើយធ្វើឱ្យសំឡេងលឿនជាងមុន។</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">ប៉ះល្បឿនដើម្បីបាន ១,២៥ ១,៥ ឬ ២ ដងលឿនជាង។ វានៅដដែលសម្រាប់ចម្លើយបន្ទាប់។</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">បន្ទាត់បង្ហាញថាបានអានប៉ុន្មាន។</string>
+    <string name="settings_whatsnew_entry_play_bar_example">ស្តាប់ បន្ទាប់មកប៉ះ ១×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">ត្រឡប់ចូលវិញដោយការប៉ះមួយ</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">ពេលកុំព្យូទ័រពីគណនី RHOBEAR របស់អ្នកស្នើឱ្យចូលគណនីថ្មី កំណត់ចំណាំរបស់វាសរសេរថា ចូលគណនី ហើយបើកគណនី មិនមែនម៉ាស៊ីនស្កេនផ្គូផ្គងទេ។</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">សួរមុនរឿងធំ</string>
+    <string name="settings_whatsnew_entry_big_things_summary">មុនពេលភ្នាក់ងារលុប ផ្ញើ បោះពុម្ព បង់ប្រាក់ ឬចូលកុំព្យូទ័រផ្សេង កាតមួយប្រាប់ថាអ្វី ទីណា និងថាតើអាចមិនធ្វើវិញបានឬអត់។</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">ចម្លើយបាទ/ចាស រាប់តែម្តង ឬសម្រាប់ការជជែកទាំងមូលនេះ។</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">ជានិច្ច បង្ហាញច្បាស់ពីអ្វីដែលអ្នកអនុញ្ញាត និងនៅទីណា។</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">ទេ យកពាក្យមួយទៅជាមួយ៖ សរសេរអ្វីដែលវាគួរធ្វើជំនួស។</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">ការកំណត់ › អ្វីដែលវាអាចធ្វើ រាយរាល់ការអនុញ្ញាតដែលនៅជាប់ជានិច្ច។ ដកមួយវិញដោយការប៉ះមួយ។</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">ត្រូវការ OpenRho 2.6 នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="settings_whatsnew_entry_big_things_example">សុំភ្នាក់ងារលុបថតមួយ ហើយមើលកាតនោះ</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">បើកក្នុង OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">នៅលើ rhobear.ai “បើកក្នុង OpenRho” ដាក់ពាក្យទៅក្នុងប្រអប់សាររបស់អ្នក។ អ្នកអានវា ផ្លាស់ប្តូរវា ហើយផ្ញើវាដោយខ្លួនឯង។</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">អ្វីដែលការជជែកនីមួយៗកំពុងធ្វើ</string>
+    <string name="settings_whatsnew_entry_true_states_summary">រាល់ការជជែកក្នុងបញ្ជីរបស់អ្នកប្រាប់ពីស្ថានភាពរបស់វាដោយគំនូរតូចមួយ៖ កំពុងធ្វើការ កំពុងរង់ចាំ និងដល់ពេលណា ត្រូវការអ្នក រួចរាល់ ឬបានបញ្ឈប់ និងមូលហេតុ។</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">ការងារដែលបានរុញ</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">ពេលភ្នាក់ងាររុញសាខា ឬបើក pull request កាតមួយនៅលើប្រអប់សារបង្ហាញវា ជាមួយការត្រួតពិនិត្យ និងតំណទៅ GitHub។</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">សំឡេងពីអ្នកផលិតគ្រប់គ្នា</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">ទំព័រសំឡេងរាយឈ្មោះអ្នកផលិតគ្រប់គ្នាដែលកុំព្យូទ័ររបស់អ្នកមានសោ ដើម្បីអានចម្លើយឱ្យអ្នក និងសរសេរអ្វីដែលអ្នកនិយាយ។</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">សោរបស់អ្នកផលិតស្ថិតនៅលើកុំព្យូទ័ររបស់អ្នក៖ ទូរសព្ទរបស់អ្នកមិនដែលឃើញវាទេ។</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">ចាក់សំឡេងមុនពេលអ្នកជ្រើសរើសវា។</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">ប្រសិនបើអ្នកផលិតមិនឆ្លើយ សំឡេងរបស់ទូរសព្ទផ្ទាល់ខ្លួនទទួលជំនួស ហើយប្រាប់ឱ្យដឹង។</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">បើកការកំណត់ សំឡេង បន្ទាប់មក និយាយ ជ្រើសរើសអ្នកផលិត ជ្រើសរើសសំឡេង ហើយប៉ះចាក់។</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">បន្ថែមសោពីទូរសព្ទរបស់អ្នក</string>
+    <string name="settings_whatsnew_entry_keys_summary">ការកំណត់ › សោ បង្ហាញថាអ្នកផលិតម៉ូដែលណាដែលកុំព្យូទ័ររបស់អ្នកមានសោ ហើយបន្ថែមមួយពីទីនេះ។ សោត្រូវបានរក្សាទុកនៅលើកុំព្យូទ័ររបស់អ្នក មិនមែននៅលើទូរសព្ទនេះទេ។</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">ជ្រើសរើសអ្នកផលិត បិទភ្ជាប់សោរបស់វា ហើយរក្សាទុក។</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">មានសោច្រើនសម្រាប់អ្នកផលិតតែមួយ? ជ្រើសរើសមួយដែលត្រូវប្រើ។</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">ពីចម្ងាយ សូមអនុញ្ញាតឱ្យទូរសព្ទនេះចូលម្តងនៅលើកុំព្យូទ័ររបស់អ្នកជាមុនសិន។</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">វាអាចបន្ថែមសោ និងជ្រើសរើសមួយ។ វាមិនអាចអានសោបានទេ។</string>
+    <string name="settings_whatsnew_entry_keys_example">បន្ថែមសោ OpenAI ហើយចាប់ផ្តើមការជជែក</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">អានកូដរបស់អ្នកលើទូរសព្ទ</string>
+    <string name="settings_whatsnew_entry_files_page_summary">ម៉ឺនុយ … នៃការជជែកមាន ឯកសារ៖ ថតរបស់វា ថតមួយៗ នៅលើទូរសព្ទរបស់អ្នក។</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">ប៉ះឯកសារដើម្បីអានជាពណ៌ Markdown ជាទំព័រ រូបភាព និង PDF តាមដែលវាជា។</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">ស្វែងរកតាមឈ្មោះ រកឃើញឯកសារនៅកន្លែងណាក៏បានក្នុងថតនៃការជជែក ហើយប្រាប់ថាថតណាមាន។</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">ចុចឯកសារជាប់ ហើយ បន្ថែមទៅសារ ដាក់វាក្នុងសាររបស់អ្នក ដូចជាការលើកឡើង @។</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">បង្ហាញឯកសារដែលបានលាក់ ក្នុងម៉ឺនុយ … បង្ហាញឈ្មោះដែលចាប់ផ្តើមដោយចុច។</string>
+    <string name="settings_whatsnew_entry_files_page_example">បើកការជជែក ប៉ះ … បន្ទាប់មក ឯកសារ</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">ក្រេឌីតរបស់អ្នក</string>
+    <string name="settings_whatsnew_entry_credit_summary">“អ្នក” បង្ហាញថាអ្នកនៅសល់ក្រេឌីត RHOBEAR ប៉ុន្មាន ពេលអ្នកចូលគណនី។</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">ក្រាហ្វីត ផ្កាឈូក និងពណ៌ច្បាស់</string>
+    <string name="settings_whatsnew_entry_skins_summary">រូបរាងថ្មីបី ម្នាក់ៗមានថ្ងៃ និងយប់ផ្ទាល់ខ្លួន។</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">ពណ៌ច្បាស់ ញែករួចរាល់ កំពុងរង់ចាំ និងបានបញ្ឈប់ ចេញពីគ្នា សម្រាប់អ្នកដែលមើលឃើញក្រហម និងបៃតងដូចគ្នា។</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">ភ្លឺ ឬងងឹត ឥឡូវនេះគ្រាន់តែប៉ះមួយនៅខាងលើស្តាំនៃការកំណត់ និងអ្នក។</string>
+    <string name="settings_whatsnew_entry_skins_example">ការកំណត់ › រូបរាង › ស្បែក</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">ម៉ាស៊ីនមេរបស់ខ្ញុំ</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">កុំព្យូទ័រនីមួយៗដែលអ្នកភ្ជាប់មានទីតាំងមួយ និងឈ្មោះមួយ ហើយសារអំពីវាប្រាប់ថាមួយណា។</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">ផែនការរបស់អ្នកនៅលើ អ្នក</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“អ្នក” បង្ហាញផែនការដែលអ្នកមាន និងពេលវាបន្តអាយុ។ “បោះបង់ផែនការ” ប្រាប់អ្វីដែលអ្នករក្សា បន្ទាប់មកបើកទំព័ររបស់ Google Play ផ្ទាល់។</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">ប៊ូតុងមួយ រូបរាងបី</string>
+    <string name="settings_whatsnew_entry_message_button_summary">ប៊ូតុងក្នុងប្រអប់សារគឺជារលកសម្រាប់និយាយ ព្រួញសម្រាប់ផ្ញើ និងការ៉េសម្រាប់ឈប់ ហើយប្តូរពីមួយទៅមួយ។</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">ការជូនដំណឹងពីកុំព្យូទ័ររបស់អ្នក</string>
+    <string name="settings_whatsnew_entry_notifications_summary">កុំព្យូទ័ររបស់អ្នកប្រាប់ទូរសព្ទនេះពេលការជជែកចប់ សួរសំណួរ ឬត្រូវការការអនុញ្ញាត សម្រាប់រាល់ការជជែកដែលវាដំណើរការ។</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">ការកំណត់ › ការជូនដំណឹង៖ ជ្រើសរើសសម្រាប់អ្វី។ ពេលវាត្រូវការអ្នក ពេលវាចប់ ពេលមានអ្វីខុស។</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude ឬ Codex ផ្ទាល់ខ្លួនរបស់អ្នកសួរអ្វីមួយនៅលើកុំព្យូទ័រ? ការប៉ះមួយបើកកម្មវិធីរបស់វា។</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">ធ្វើបច្ចុប្បន្នភាព OpenRho នៅលើកុំព្យូទ័ររបស់អ្នកទៅកំណែដែលផ្ញើវា។</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">លាក់ពាក្យលើអេក្រង់ចាក់សោ រក្សាពាក្យចេញពីបដា។</string>
+    <string name="settings_whatsnew_entry_notifications_example">បើកការជូនដំណឹង បន្ទាប់មកដំណើរការការជជែកលើកុំព្យូទ័ររបស់អ្នក</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">អាជ្ញាប័ណ្ណប្រភពចំហ</string>
+    <string name="settings_whatsnew_entry_licenses_summary">ការកំណត់ឥឡូវនេះបង្ហាញអាជ្ញាប័ណ្ណនៃអ្វីៗទាំងអស់ដែល OpenRho សម្រាប់ Android ត្រូវបានសាងសង់ពី។</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">ជំនាញ និងឧបករណ៍តភ្ជាប់ បើក ឬបិទ</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">ការកំណត់ឥឡូវនេះមានទំព័រ ជំនាញ និងទំព័រ ឧបករណ៍តភ្ជាប់។ មើលអ្វីដែលកុំព្យូទ័ររបស់អ្នកផ្តល់ជូន ហើយបើក ឬបិទមួយៗ។</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">ជួរនីមួយៗប្រាប់អ្វីដែលវាកំពុងធ្វើ៖ រួចរាល់ កំពុងភ្ជាប់ ត្រូវការចូលគណនី បិទ ឬមិនអាចភ្ជាប់។</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">ឧបករណ៍តភ្ជាប់ដែលត្រូវការចូលគណនីសរសេរថា ចូលគណនី នៅទីនេះ ឬកន្លែងដែលត្រូវធ្វើ។</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">គ្មានអ្វីត្រូវបានបន្ថែម ឬយកចេញពីទូរសព្ទនេះទេ។</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">បើកការកំណត់ › ឧបករណ៍តភ្ជាប់ ហើយបិទមួយ</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">បង្ហាញរូបភាពឱ្យវា ពេលអ្នកនិយាយ</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">បន្ថែមរូបភាពទៅប្រអប់សារក្នុងអំឡុងការហៅ ហើយសួរអំពីវា។ វាទៅជាមួយអ្វីដែលអ្នកនិយាយបន្ទាប់។</string>
+    <string name="settings_whatsnew_entry_timers_title">កម្មវិធីកំណត់ម៉ោងក្នុងព័ត៌មានលម្អិតនៃការជជែក</string>
+    <string name="settings_whatsnew_entry_timers_summary">មើលកម្មវិធីកំណត់ម៉ោងដែលការជជែកបានកំណត់ និងពេលដែលនីមួយៗដំណើរការបន្ទាប់។ ផ្អាកមួយ ឬលុបវា។</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">សំឡេងដែលរស់នៅលើទូរសព្ទរបស់អ្នក</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">ទាញយក Alba ម្តង ហើយនាងអានចម្លើយជាភាសាអង់គ្លេសឱ្យអ្នក ដោយគ្មានអ៊ីនធឺណិត។</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">គ្មានអ្វីដែលអ្នកឮចាកចេញពីទូរសព្ទរបស់អ្នកទេ។</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">ជ្រើសរើសនាងក្នុងការកំណត់ សំឡេង និយាយ ក្បែរសំឡេងដែល Android មាន។</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">បើកការកំណត់ ម៉ូដែលនៅលើទូរសព្ទនេះ ហើយទាញយក Alba នៅក្រោមសំឡេង</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">ការជជែក និងកូដ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">បញ្ជីឥឡូវនេះមានផ្ទាំងពីរ៖ ការជជែកសម្រាប់និយាយ កម្មវិធីកំណត់ម៉ោង និងភ្នាក់ងាររបស់អ្នក និងកូដសម្រាប់សាងសង់អ្វីមួយ។</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">ការជជែកចាប់ផ្តើមដោយឧបករណ៍តិចតួច។ បើក + ដើម្បីបើកឧបករណ៍តភ្ជាប់សម្រាប់ការជជែកមួយ និងតែមួយនោះប៉ុណ្ណោះ។</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">កូដដំណើរការដូចមុន ជាមួយឧបករណ៍គ្រប់យ៉ាង។</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">កុំព្យូទ័រដែលមិនទាន់មានផ្ទាំងការជជែក រក្សាបញ្ជីដូចដែលវាជាដដែល។</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">ប៉ះការជជែកខាងលើបញ្ជី បន្ទាប់មកការជជែកថ្មី</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">សម្រាប់អ្នក</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“មើលជុំវិញ” ឥឡូវជា “សម្រាប់អ្នក”៖ ការជជែកបង្ហាញអ្វីមួយដែលគួរមើល ហើយសួរសំណួរតែមួយដែលវាត្រូវការ។</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">ប៉ះជម្រើស ឬសរសេរដោយពាក្យរបស់អ្នកផ្ទាល់។ ចម្លើយរបស់អ្នកទៅការជជែកនោះជាសារធម្មតា។</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“ពេលក្រោយ” រក្សាកាតសម្រាប់លើកក្រោយដែលអ្នកមើល។ “រួចរាល់” ដាក់វាចោល ហើយ “មិនធ្វើវិញ” នាំវាត្រឡប់មកវិញ។</string>
+    <string name="settings_whatsnew_entry_for_you_example">បើក “សម្រាប់អ្នក” ខាងលើការជជែករបស់អ្នក ហើយឆ្លើយកាតដំបូង</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">ម៉ូដែលនៅលើទូរសព្ទនេះ</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">ម៉ូដែលអាចឆ្លើយនៅលើទូរសព្ទផ្ទាល់ ឥតគិតថ្លៃ និងគ្មានអ៊ីនធឺណិត។ ពាក្យរបស់អ្នកស្ថិតនៅលើវា លុះត្រាតែអ្នកអនុញ្ញាតឱ្យឧបករណ៍តភ្ជាប់ប្រើវា។</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">ជ្រើសរើសម៉ូដែលដែលសមរម្យ មើលថាវាចាប់យកទំហំប៉ុនណា ហើយផ្អាក ឬបន្តការទាញយករបស់វា។</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">បន្តការជជែកនៅលើកុំព្យូទ័ររបស់អ្នក៖ ម៉ឺនុយនៃការជជែកមាន បន្តលើ ជាមួយឈ្មោះកុំព្យូទ័រ។</string>
+    <string name="settings_whatsnew_entry_phone_models_example">បើកការកំណត់ បន្ទាប់មកម៉ូដែលនៅលើទូរសព្ទនេះ</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">កំពុងធ្វើការឥឡូវនេះ</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">ម៉ាស៊ីនមេរបស់ខ្ញុំមានទំព័រសម្រាប់កុំព្យូទ័រនីមួយៗដែលអ្នកបានរក្សាទុក៖ វាដំណើរការយ៉ាងណា និងការជជែកដែលកំពុងធ្វើការលើវាឥឡូវនេះ។</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">ប៉ះការជជែកដើម្បីបើកវា ទោះនៅលើកុំព្យូទ័រផ្សេងក៏ដោយ៖ ទូរសព្ទប្តូរទៅទីនោះជាមុន។</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">បើកអ្នក ម៉ាស៊ីនមេរបស់ខ្ញុំ បន្ទាប់មកកំពុងធ្វើការឥឡូវនេះ</string>
 </resources>

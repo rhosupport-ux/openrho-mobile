@@ -3,5 +3,5 @@
     <string name="system_home_widget_ask_description">ถาม OpenRho จากหน้าจอหลัก หรือแตะไมค์เพื่อพูด</string>
     <string name="system_home_widget_ask_placeholder">ถามอะไรก็ได้…</string>
     <string name="system_home_widget_ask_placeholder_short">ถาม…</string>
-    <string name="system_home_widget_ask_new_session_in">เซสชันใหม่ใน %1$s</string>
+    <string name="system_home_widget_ask_new_session_in">แชทใหม่ใน %1$s</string>
 </resources>

@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">ነጻ ነው። በስልክዎ ቋንቋ ይሰማል፣ ምንም ማውረድ አያስፈልግም</string>
     <string name="settings_voice_page_hears_footer">ያ ሚክሮፎን በመልእክት ሳጥኑ ውስጥ ያለው ነው። በቀጥታ ጥሪ AI ራሱ ይሰማል፦ %1$s።</string>
     <string name="settings_voice_page_free_title">ነጻ ነው፣ በዚህ %1$s ላይ</string>
-    <string name="settings_voice_page_free_note">Android ይሰማልና ይናገራል፤ የዚህ ክፍለ ጊዜ ራሱ ሞዴል መልሱን ይሰጣል። ቁልፍ የለም።</string>
+    <string name="settings_voice_page_free_note">Android እርስዎን ይሰማል እንዲሁም ይናገራል፤ የዚህ ቻት የራሱ ሞዴል ይመልሳል። ቁልፍ የለም።</string>
     <string name="settings_voice_page_free_footer">Rho በ«ይናገራል» ስር የመረጡትን ድምፅ ተጠቅሞ ይናገራል።</string>
     <string name="settings_voice_page_free_value">የእርስዎ ክፍለ ጊዜ ሞዴል</string>
     <string name="settings_voice_page_own_key_note">በራስዎ የ%1$s ቁልፍ</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s እንደተጠናቀቁ ራሱ ይሰማል። ምንም ማስተካከያ የለም።</string>
     <string name="settings_voice_page_turns_realtime">በራሴ አስተካክል፣ ከRealtime ጋር</string>
     <string name="settings_voice_page_key_header">ለቀጥታ ጥሪ ቁልፎች</string>
-    <string name="settings_voice_page_key_footer">ቀጥታ የድምፅ ሞዴል ብቻ ነው ቁልፍ የሚፈልገው። የOpenAI ወይም የxAI ቁልፍ በዚህ መሣሪያ ላይ ይቆያል፣ የGoogle ቁልፍ ግን በአገልጋይዎ ላይ ይደረጋል። ለክፍለ ጊዜዎችዎ ማንኛውም አቅራቢ ይሰራል።</string>
-    <string name="settings_voice_page_key_chats">የክፍለ ጊዜዎቹ ቁልፎች</string>
-    <string name="settings_voice_page_key_google">የGoogle ቁልፍ ነው። የGoogle ጥሪዎች በአገልጋይዎ በኩል ይሰራሉ፦ ቁልፉን ያክሉት።</string>
+    <string name="settings_voice_page_key_footer">የሚያስፈልገው የቀጥታ ድምፅ ሞዴል ብቻ ነው። የOpenAI ወይም xAI ቁልፍ በዚህ መሣሪያ ላይ ይቀራል፣ የGoogle ቁልፍ በኮምፒውተርዎ ላይ ይቀመጣል። ለቻቶችዎ ማንኛውም አቅራቢ ይሠራል።</string>
+    <string name="settings_voice_page_key_chats">ለቻቶችዎ ቁልፎች</string>
+    <string name="settings_voice_page_key_google">ያ የGoogle ቁልፍ ነው። የGoogle ንግግሮች በኮምፒውተርዎ በኩል ይሰራሉ፦ ቁልፉን እዚያ ያክሉ።</string>
+    <string name="settings_voice_page_key_chat">ያ የ%1$s ቁልፍ ነው። ድምፅ የOpenAI ቁልፍ ይፈልጋል።</string>
     <string name="settings_voice_page_read_answers">መልሶችን ጮክ ብሎ አንብብ</string>
     <string name="settings_voice_page_read_answers_footer">በከፈተውት ክፍለ ጊዜ ውስጥ ያለው የተጠናቀቀ መልስ ራሱ ተነብቶ ይሰማል። ከታች ያለውን ስፒከር መታት ያቆመዋል።</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">በአገልጋይዎ ላይ</string>
     <string name="settings_voice_page_maker_own_address">የራስዎ አድራሻ</string>
     <string name="settings_voice_page_maker_add_another">ሌላ አክል</string>
-    <string name="settings_voice_page_maker_needs_key">በአገልጋይዎ ላይ ቁልፍ ያስፈልጋል</string>
+    <string name="settings_voice_page_maker_needs_key">በኮምፒውተርዎ ላይ ቁልፍ ያስፈልገዋል</string>
     <string name="settings_voice_page_maker_make_key">በ%1$s ቁልፍ ይሥሩ</string>
     <string name="settings_voice_page_maker_asking">%1$sን በመጠየቅ ላይ…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s መልስ አልሰጠም።</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">%1$s አቁም</string>
     <string name="settings_voice_page_maker_playing">በመጫወት ላይ</string>
     <string name="settings_voice_page_maker_play_hint">በ%1$s አንድ ሐረግን በእርስዎ ክሬዲት ያጫዋል</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">እርስዎ መናገር ሲያቆሙ %1$s ቃሎችዎን ይጽፋል፣ ቁልፉ በእርስዎ አገልጋይ ላይ ነው። መልስ ካላሰጠ የዚህ %2$s ቃላት ይቀራሉ።</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">መናገር ሲያቆሙ፣ %1$s በኮምፒውተርዎ ላይ ባለው ቁልፍ ቃላትዎን ይጽፋል። መልስ ካልሰጠ፣ የዚህ %2$s ቃላት እንዳሉ ይቆያሉ።</string>
     <string name="settings_voice_page_maker_who_reads">ማን ያነባል</string>
-    <string name="settings_voice_page_maker_reads_footer">በሚመለከቱት ክፍለ ጊዜ ውስጥ ያለ እያንዳንዱ የተጠናቀቀ መልስ ራሱ ይነበባል፤ ቁልፉ በእርስዎ አገልጋይ ላይ ነው። አቅራቢው መልስ ካላሰጠ፣ %1$sዎ ያነባልና ይላል።</string>
+    <string name="settings_voice_page_maker_reads_footer">በሚመለከቱት ቻት ውስጥ ያለ እያንዳንዱ የተጠናቀቀ መልስ በኮምፒውተርዎ ላይ ባለው ቁልፍ ራሱ በራሱ ይነበባል። ሰሪው መልስ ካልሰጠ፣ የእርስዎ %1$s ያነበዋል እንዲሁም ያሳውቃል።</string>
     <string name="settings_voice_page_maker_reads_tap_footer">በመልስ ስር «አዳምጥ» የሚለውን ይንኩ፤ እዚህ ከመረጡት አቅራቢ ይነበባል።</string>
     <string name="settings_voice_page_maker_on_this_phone">በዚህ ስልክ ላይ</string>
     <string name="settings_voice_page_maker_on_this_tablet">በዚህ ታብሌት ላይ</string>

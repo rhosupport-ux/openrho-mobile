@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Какво може да прави</string>
-    <string name="settings_may_do_every_chat">Всяка сесия</string>
-    <string name="settings_may_do_every_chat_footer">Променете я за една сесия в менюто на тази сесия. За всяка сесия я променете на вашия компютър.</string>
+    <string name="settings_may_do_every_chat">Всеки чат</string>
+    <string name="settings_may_do_every_chat_footer">Променете го за един чат от менюто на този чат. За всеки чат го променете на компютъра си.</string>
     <string name="settings_may_do_mode_ask">Първо ме питай</string>
     <string name="settings_may_do_mode_big">Питай за големите неща</string>
     <string name="settings_may_do_mode_go">Просто действай</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Премахни %1$s</string>
     <string name="settings_may_do_take_back_footer">Премахнете едно и той ще ви пита отново.</string>
-    <string name="settings_may_do_place_chat">В една сесия</string>
+    <string name="settings_may_do_place_chat">В един чат</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">В папката %1$s</string>
     <string name="settings_may_do_place_one_folder">В една папка</string>
@@ -26,6 +26,6 @@
     <string name="settings_may_do_place_everywhere">Навсякъде на този компютър</string>
     <string name="settings_may_do_place_computer">На този компютър</string>
     <string name="settings_may_do_load_failed_title">Неуспешно зареждане на какво може да прави</string>
-    <string name="settings_may_do_update_title">Актуализирайте OpenRho на вашия компютър</string>
+    <string name="settings_may_do_update_title">Актуализирайте OpenRho на компютъра ви</string>
     <string name="settings_may_do_update_description">Тази версия все още няма този списък.</string>
 </resources>

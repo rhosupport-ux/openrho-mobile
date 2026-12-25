@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Модели на овом уређају (%1$s)</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Користи модел на овом уређају (%1$s)</string>
+    <string name="settings_phone_models_chat">Започни ћаскање</string>
+    <string name="settings_phone_models_intro">Они одговарају без рачунара. Бесплатно, без интернета. Ваше речи остају на овом уређају (%1$s), осим ако конектору не дозволите да их користи.</string>
+    <string name="settings_phone_models_cannot_run">Модели за ћаскање не раде на овом уређају (%1$s). Потребна им је новија врста процесора. Гласови раде.</string>
+    <string name="settings_phone_models_reading">Провера шта је на овом уређају (%1$s)</string>
+    <string name="settings_phone_models_no_internet">Тренутно нема интернета.</string>
+    <string name="settings_phone_models_no_internet_more">Модели који су већ овде и даље одговарају. Преузимања и претрага чекају Wi-Fi или мобилне податке.</string>
+    <string name="settings_phone_models_note_ready">%1$s је спреман.</string>
+    <string name="settings_phone_models_note_freed">Избрисан је %1$s. %2$s је поново слободно.</string>
+    <string name="settings_phone_models_note_deleted">Избрисан је %1$s.</string>
+    <string name="settings_phone_models_on_phone">На овом уређају (%1$s)</string>
+    <string name="settings_phone_models_empty">На овом %1$s још нема ничега.</string>
+    <string name="settings_phone_models_empty_offered">На овом %1$s још нема ничега. Модели под „Добро ради овде“ му одговарају.</string>
+    <string name="settings_phone_models_space_none">Простор још није искоришћен.</string>
+    <string name="settings_phone_models_space_used">Искоришћено: %1$s.</string>
+    <string name="settings_phone_models_space">Искоришћено: %1$s, слободно: %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Овде ради добро</string>
+    <string name="settings_phone_models_runs_slowly">Ради, али споро</string>
+    <string name="settings_phone_models_runs_slowly_more">Ови одговарају овде, али ћете дуже чекати на сваки.</string>
+    <string name="settings_phone_models_too_big">Превелик за овај уређај (%1$s)</string>
+    <string name="settings_phone_models_too_big_more">Овима треба више меморије него што је има. Ту су да знате шта постоји.</string>
+    <string name="settings_phone_models_fits">Одговара овом уређају (%1$s)</string>
+    <string name="settings_phone_models_runs_well">Ради добро</string>
+
+    <string name="settings_phone_models_in_use">У употреби</string>
+    <string name="settings_phone_models_ready">Спремно</string>
+    <string name="settings_phone_models_paused">На паузи</string>
+    <string name="settings_phone_models_checking">Провера</string>
+    <string name="settings_phone_models_checking_file">Провера датотеке</string>
+    <string name="settings_phone_models_waits_for">Чека %1$s</string>
+    <string name="settings_phone_models_paused_at">На паузи код %1$s</string>
+    <string name="settings_phone_models_downloading">Преузимање: %1$s</string>
+    <string name="settings_phone_models_download">Преузми</string>
+    <string name="settings_phone_models_pause">Паузирај</string>
+    <string name="settings_phone_models_resume">Настави</string>
+    <string name="settings_phone_models_use">Користи</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s од %2$s</string>
+
+    <string name="settings_phone_models_no_space">Ово захтева %1$s, а на овом уређају (%3$s) је слободно %2$s. Ослободите простор и покушајте поново.</string>
+    <string name="settings_phone_models_needs_wifi">Преузимања чекају Wi-Fi. Укључите Wi-Fi или дозволите мобилне податке.</string>
+    <string name="settings_phone_models_offline">Тренутно нема интернета. Проверите Wi-Fi или мобилне податке и покушајте поново.</string>
+    <string name="settings_phone_models_gated">Hugging Face пре предаје ове датотеке захтева налог који је прихватио услове произвођача. Отворите страницу модела, прихватите их и покушајте поново.</string>
+    <string name="settings_phone_models_gone">Аутор је уклонио ову датотеку. Ништа није сачувано. Уклоните је са листе.</string>
+    <string name="settings_phone_models_wrong_file">Датотека се није поклопила са отиском, па је одбачена. Ништа није сачувано. Покушајте поново.</string>
+    <string name="settings_phone_models_use_mobile">Користи мобилне податке</string>
+    <string name="settings_phone_models_open_page">Отвори страницу</string>
+    <string name="settings_phone_models_remove">Уклони</string>
+
+    <string name="settings_phone_models_mobile_title">Користити мобилне податке?</string>
+    <string name="settings_phone_models_mobile_message">%1$s је %2$s. Преузимање сада троши ваше мобилне податке.</string>
+    <string name="settings_phone_models_wait_wifi">Сачекај Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Избрисати овај модел?</string>
+    <string name="settings_phone_models_delete_message">%1$s се враћа. Касније га можете преузети поново.</string>
+    <string name="settings_phone_models_delete_message_empty">Овај модел се уклања са листе. Можете га поново преузети касније.</string>
+    <string name="settings_phone_models_keep">Задржи</string>
+
+    <string name="settings_phone_models_search">Претражи Hugging Face</string>
+    <string name="settings_phone_models_search_more">Свака датотека каже како би овде радила пре него што је преузмете.</string>
+    <string name="settings_phone_models_search_field">Назив модела или произвођач</string>
+    <string name="settings_phone_models_search_hint">Унесите најмање два слова.</string>
+    <string name="settings_phone_models_searching">Претрага</string>
+    <string name="settings_phone_models_search_none">Ниједан модел не одговара „%1$s“.</string>
+    <string name="settings_phone_models_search_none_more">Пробајте име произвођача или мање речи.</string>
+    <string name="settings_phone_models_search_offline">Претрага захтева интернет. Проверите Wi-Fi или мобилне податке и покушајте поново.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face није прихватио кључ сачуван на овом %1$s. Налепите нови испод.</string>
+    <string name="settings_phone_models_search_failed">Претрага Hugging Face није успела. Покушајте поново.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face захтева налог који је прихватио услове произвођача. Отворите страницу модела.</string>
+    <string name="settings_phone_models_needs_account">Потребан је налог</string>
+
+    <string name="settings_phone_models_files">Датотеке</string>
+    <string name="settings_phone_models_files_more">Свака датотека каже како би радила на овом уређају (%1$s). Преузмите ону коју желите.</string>
+    <string name="settings_phone_models_files_checking">Провера датотека</string>
+    <string name="settings_phone_models_files_none">Овај модел нема датотеку коју овај %1$s може да прочита.</string>
+    <string name="settings_phone_models_files_failed">Датотеке овог модела нису могле да се прикажу. Покушајте поново.</string>
+    <string name="settings_phone_models_add_failed">Овај модел није могао да се дода. Покушајте поново.</string>
+    <string name="settings_phone_models_no_check_value">Сајт није дао контролну вредност за ову датотеку, па она не може да се провери.</string>
+    <string name="settings_phone_models_no_version">Сајт није навео фиксну верзију. Покушајте поново.</string>
+
+    <string name="settings_phone_models_own_key">Користи свој кључ</string>
+    <string name="settings_phone_models_key_title">Ваш Hugging Face кључ</string>
+    <string name="settings_phone_models_key_asked">Овај модел захтева кључ</string>
+    <string name="settings_phone_models_key_field">Ваш Hugging Face кључ</string>
+    <string name="settings_phone_models_key_saved">Кључ је сачуван. Налепите други да га промените.</string>
+    <string name="settings_phone_models_key_more">Чува се само на овом уређају (%1$s) и користи се само за моделе који га траже.</string>
+    <string name="settings_phone_models_key_check">Провери кључ</string>
+    <string name="settings_phone_models_key_gated">Hugging Face пре предаје ове датотеке захтева налог који је прихватио услове произвођача.</string>
+    <string name="settings_phone_models_key_works">Hugging Face прихвата овај кључ.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face није прихватио тај кључ. Проверите га на страници, па га поново налепите.</string>
+    <string name="settings_phone_models_key_none">Кључ још није сачуван. Прво налепите свој кључ.</string>
+    <string name="settings_phone_models_key_offline">Нема интернета, па се кључ сада не може проверити. Покушајте поново када га буде било.</string>
+    <string name="settings_phone_models_key_failed">Провера кључа није успела. Покушајте поново.</string>
+    <string name="settings_phone_models_key_status">Hugging Face је одговорио %1$d. Покушајте касније.</string>
+
+    <string name="settings_phone_models_line_code">Пише и проверава код.</string>
+    <string name="settings_phone_models_line_questions_code">Одговара на питања и помаже са кодом.</string>
+    <string name="settings_phone_models_line_short_writing">Одговара на кратка питања и уређује ваш текст.</string>
+    <string name="settings_phone_models_line_questions_notes">Одговара на питања и сажима дугачке белешке.</string>
+    <string name="settings_phone_models_line_questions_writing">Одговара на питања и уређује ваш текст.</string>
+    <string name="settings_phone_models_line_short">Одговара на кратка питања.</string>
+    <string name="settings_phone_models_voices">Гласови</string>
+    <string name="settings_phone_models_line_voice">Чита одговоре наглас на енглеском. Говори Alba MacKenna, направио Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Брзо одговара на кратка питања.</string>
+    <string name="settings_phone_models_line_found">Одговара на питања.</string>
+</resources>

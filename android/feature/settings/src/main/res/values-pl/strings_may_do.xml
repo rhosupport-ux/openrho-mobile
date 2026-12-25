@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Co może robić</string>
+    <string name="settings_may_do_every_chat">Każdy czat</string>
+    <string name="settings_may_do_every_chat_footer">Zmień to dla danego czatu w jego menu. Dla wszystkich czatów zmień to na swoim komputerze.</string>
+    <string name="settings_may_do_mode_ask">Najpierw pytaj</string>
+    <string name="settings_may_do_mode_big">Pytaj o ważne rzeczy</string>
+    <string name="settings_may_do_mode_go">Działaj bez pytań</string>
+    <string name="settings_may_do_allowed_header">Zawsze dozwolone</string>
+    <string name="settings_may_do_empty">Jeszcze nic. Zapyta za każdym razem.</string>
+    <string name="settings_may_do_take_back">Cofnij</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Cofnij: %1$s</string>
+    <string name="settings_may_do_take_back_footer">Cofnij zgodę, a zapyta ponownie.</string>
+    <string name="settings_may_do_place_chat">W jednym czacie</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">W folderze %1$s</string>
+    <string name="settings_may_do_place_one_folder">W jednym folderze</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Na %1$s</string>
+    <string name="settings_may_do_place_one_server">Na jednym serwerze</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Za pomocą %1$s</string>
+    <string name="settings_may_do_place_one_connector">Za pomocą jednego łącznika</string>
+    <string name="settings_may_do_place_everywhere">Wszędzie na tym komputerze</string>
+    <string name="settings_may_do_place_computer">Na tym komputerze</string>
+    <string name="settings_may_do_load_failed_title">Nie udało się wczytać uprawnień</string>
+    <string name="settings_may_do_update_title">Zaktualizuj OpenRho na komputerze</string>
+    <string name="settings_may_do_update_description">Ta wersja nie ma jeszcze tej listy.</string>
+</resources>

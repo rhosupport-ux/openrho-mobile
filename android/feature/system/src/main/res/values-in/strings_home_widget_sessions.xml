@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Sesi</string>
-    <string name="system_home_widget_sessions_description">Sesi Anda, dimulai dari yang perlu tindakan Anda</string>
+    <string name="system_home_widget_sessions_title">Obrolan</string>
+    <string name="system_home_widget_sessions_description">Obrolan Anda, dengan yang perlu tindakan Anda lebih dulu</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="other">%d perlu tindakan</item>
     </plurals>
@@ -14,7 +14,7 @@
     <string name="system_home_widget_sessions_offline">Luring · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Luring</string>
     <string name="system_home_widget_sessions_refresh">Segarkan</string>
-    <string name="system_home_widget_sessions_empty">Belum ada sesi</string>
+    <string name="system_home_widget_sessions_empty">Belum ada obrolan</string>
     <string name="system_home_widget_sessions_needs_input">Perlu masukan Anda</string>
     <string name="system_home_widget_sessions_working_now">Bekerja</string>
     <string name="system_home_widget_sessions_last_seen_working">Terakhir terlihat bekerja</string>

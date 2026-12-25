@@ -157,6 +157,35 @@
     <plurals name="transcript_thought_count">
         <item quantity="other">គំនិត %1$d</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s និងច្រើនទៀត</string>
+    <string name="transcript_tools_searched_web">បានស្វែងរកលើអ៊ីនធឺណិត</string>
+    <string name="transcript_tools_searched_files">បានស្វែងរកក្នុងឯកសារ</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">បានអាន %1$s</string>
+    <string name="transcript_tools_changed_one">បានផ្លាស់ប្តូរ %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">បានអាន %1$d ទំព័រ</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">បានអាន %1$d ឯកសារ</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">បានផ្លាស់ប្តូរ %1$d ឯកសារ</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">បានដំណើរការ %1$d ពាក្យបញ្ជា</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">បានដំណើរការ %1$d ស្គ្រីប</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">បានសួរភ្នាក់ងារ %1$d</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">បានប្រើ %1$s %2$d ដង</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">សំណួរ</string>

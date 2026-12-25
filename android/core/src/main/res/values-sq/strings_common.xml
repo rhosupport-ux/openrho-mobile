@@ -7,7 +7,7 @@
     <string name="common_copied">E kopjuar</string>
     <string name="common_copy">Kopjo</string>
     <string name="common_delete">Fshi</string>
-    <string name="common_dismiss">Largoje</string>
+    <string name="common_dismiss">Kapërcejë</string>
     <string name="common_done">U krye</string>
     <string name="common_edit">Redakto</string>
     <string name="common_next">Tjetra</string>
@@ -16,6 +16,7 @@
     <string name="common_open_settings">Hap cilësimet</string>
     <string name="common_remove">Hiq</string>
     <string name="common_rename">Riemërto</string>
+    <string name="common_loading">Duke u ngarkuar</string>
     <string name="common_retry">Provo sërish</string>
     <string name="common_save">Ruaj</string>
     <string name="common_search">Kërko</string>

@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Matn, surat va fayllar yuboring yoki yozish o‘rniga ovozli kiritishdan foydalaning.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Istalgan ilovadan to‘g‘ridan-to‘g‘ri sessiyaga ulashing.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Sessiyalar ro‘yxatini oching va to‘xtagan joyingizdan davom eting</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR bilan kiring</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Hisobingiz serverlariga istalgan joydan, manzil yoki parolsiz yeting.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple, Google, GitHub yoki elektron pochtadagi havola bilan kiring.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Kompyuterdagi OpenRho shu hisob bilan kirishi bilanoq serverlaringiz ro‘yxatga olinadi.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Server javob bermasa, birinchi ekran endi nimani sinab ko‘rishni aytadi.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Sozlamalar › Serverlar › RHOBEAR hisobi</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Javob haqida xabar berish</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Javob zararli yoki noto‘g‘ri bo‘lsa, ilovadan chiqmasdan RHOBEAR’ga ayting.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Avval nima yuborilishini aniq ko‘rasiz: javob va uni yozgan model.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">U hisobsiz ham ishlaydi.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Tugallangan javob ostidagi oxirgi tugmani bosing</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Xabar maydonidan gapiring</string>
+    <string name="settings_whatsnew_entry_talk_summary">Ovoz kaliti bilan bo‘sh xabar maydonida to‘lqin bor: shu suhbat agenti bilan gaplashish uchun unga bosing.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Biror narsa yozing va u Yuborish’ga aylanadi.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Yondagi mikrofon aytganingizni yozishda davom etadi.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Sozlamalar › Ovoz o‘zingizning OpenAI kalitingizni to‘g‘ridan-to‘g‘ri telefonda qabul qiladi. Google kaliti kompyuteringizga boradi.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Sozlamalar › Ovoz javoblarni sizga o‘qiydigan ovozni ham tanlaydi.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Tinglash darhol boshlanadi, uzun javoblarda va qo‘ng‘iroq ovozi o‘chiq bo‘lganda ham.</string>
+    <string name="settings_whatsnew_entry_talk_example">Bo‘sh xabar maydonidagi to‘lqinga bosing</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Nega oflayn ekanligingizni bilib oling</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Kompyuteringizda OpenRho yopilganda, kompyuter oxirgi marta qachon mavjud bo‘lganda yoki internetingiz yo‘qligini telefoningiz aytadi. Qaytganda u o‘zi ulanadi.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Nima qilayotganini ko‘ring</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Agent ishlayotganda suhbatning oxirgi qatori hozir nima bo‘layotganini aytadi.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">O‘ylash va uzun buyruqlar soniyalarni sanaydi.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">U o‘qiyotgan yoki yozayotgan faylni, ochayotgan saytni va bajarayotgan buyruqni nomlaydi.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Bir muddat so‘z kelmasa yoki aloqa uzilsa, u buni aytadi.</string>
+    <string name="settings_whatsnew_entry_working_line_example">O‘ylamoqda, 1 daq 12 soniya</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google kaliti bilan qo‘ng‘iroqlar</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Kompyuteringizdagi Google kaliti gaplashish uchun yetarli: to‘lqin qo‘ng‘iroqni o‘zi boshlaydi.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Har bir model haqida ko‘proq</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Modellar ro‘yxati har bir model bir vaqtda qancha o‘qishini, rasmlarni ko‘radigan modellar yonidagi ko‘zni va siz tanlamaguncha ishlatadigan o‘ylash darajasini ko‘rsatadi.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Javoblarni ovoz chiqarib o‘qish</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Sozlamalar, Ovoz yoki suhbat menyusidagi bitta o‘tkazgich, va har bir tugallangan javob siz uchun o‘qiladi.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Nima o‘ylayotganini ko‘ring</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">“O‘ylamoqda” deb yozilgan qatorga bosing va model fikrlarini kelishi bilan o‘qing.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">U javob berganda ular bitta qatorga yig‘iladi, uni qayta ochish mumkin, eski suhbatlarda ham.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Sozlamalar › Suhbatlar › O‘ylash ularni barcha qurilmalaringizda doim ochiq, yig‘ilgan yoki yashirin saqlaydi.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Uch daqiqa o‘ylagandan keyin Hozir javob ber, Kamroq o‘yla yoki Davom et deyishingiz mumkin.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Model yaratuvchisi faqat xulosa yuborsa yoki hech narsa yubormasa, u buni aytadi.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">43 soniya o‘yladi</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Agentingizni tanlang</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Model yonidagi ism javob beradigan agent. Boshqasini tanlash uchun unga bosing.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Sozlamalar › Modellar hech qachon ishlatmaydigan modellaringizni yashiradi.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Sozlamalar › Suhbatlar tugallangan javob yoki savol uchun yumshoq tovushlarga ega. Siz yoqmaguningizcha ular o‘chiq.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">O‘tkazib yuborish va tezlashtirish</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Javob ovoz chiqarib o‘qilayotganda 15 soniya orqaga yoki oldinga sakrang va ovozni tezlashtiring.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">1,25, 1,5 yoki 2 baravar tezroq uchun tezlikka bosing. U keyingi javob uchun shunday qoladi.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Chiziq qancha o‘qilganini ko‘rsatadi.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Tinglang, so‘ng 1× ga bosing</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Bir bosishda qayta kirish</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">RHOBEAR hisobingizdagi kompyuter yangi kirishni so‘raganda, uning bildirishnomasida Kirish deyiladi va u juftlash skanerini emas, hisobni ochadi.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Katta narsalardan oldin so‘raydi</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Agent o‘chirish, yuborish, e’lon qilish, to‘lash yoki boshqa kompyuterga kirishdan oldin karta nima, qayerda va qaytarish mumkinligini aytadi.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Ha bir marta yoki shu butun suhbat uchun hisoblanadi.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Doim nimaga va qayerda ruxsat berayotganingizni aniq ko‘rsatadi.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Yo‘q so‘zni o‘zi bilan olib ketadi: uning o‘rniga nima qilishini yozing.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Sozlamalar › Nima qila oladi har bir doimiy “ha”ni sanab beradi. Birini bir bosishda qaytarib oling.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Kompyuteringizda OpenRho 2.6 kerak.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Agentdan jildni o‘chirishni so‘rang va kartani ko‘ring</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho’da ochish</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai’da “OpenRho’da ochish” so‘zlarni xabar maydoningizga qo‘yadi. Siz ularni o‘qiysiz, o‘zgartirasiz va o‘zingiz yuborasiz.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Har bir suhbat nima qilmoqda</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Ro‘yxatingizdagi har bir suhbat kichik rasm bilan holatini aytadi: ishlayapti, kutmoqda va qachongacha, sizga kerak, tugadi yoki to‘xtadi va nega.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Yuborilgan ish</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Agent tarmoqni yuborganda yoki pull request ochganda xabar maydoni ustidagi karta buni tekshiruvlar va GitHub havolasi bilan ko‘rsatadi.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Har bir yaratuvchidan ovozlar</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Ovoz sahifasi kompyuteringizda kaliti bor har bir yaratuvchini sanab beradi, javoblarni o‘qib berish va aytganingizni yozish uchun.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Yaratuvchi kaliti kompyuteringizda qoladi: telefoningiz uni hech qachon ko‘rmaydi.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Ovozni tanlashdan oldin ijro eting.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Yaratuvchi javob bermasa, telefonning o‘z ovozi uning o‘rnini oladi va buni aytadi.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Sozlamalar, Ovoz, so‘ng Gapiradi ni oching, yaratuvchini tanlang, ovozni tanlang va ijro etishga bosing.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Kalitlarni telefoningizdan qo‘shing</string>
+    <string name="settings_whatsnew_entry_keys_summary">Sozlamalar › Kalitlar kompyuteringizda qaysi model yaratuvchilarining kaliti borligini ko‘rsatadi va shu yerdan birini qo‘shadi. Kalitlar bu telefonda emas, kompyuteringizda saqlanadi.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Yaratuvchini tanlang, uning kalitini qo‘ying va saqlang.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Bir yaratuvchida bir nechta kalit bormi? Ishlatiladiganini tanlang.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Uzoqdan avval shu telefonni bir marta kompyuteringizga kiriting.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">U kalit qo‘sha oladi va birini tanlay oladi. U kalitni hech qachon o‘qiy olmaydi.</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI kalitini qo‘shing, so‘ng suhbat boshlang</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Kodingizni telefonda o‘qing</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Suhbatning … menyusida Fayllar bor: uning o‘z jildi, jildma-jild, telefoningizda.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Faylni ranglarda o‘qish uchun bosing, Markdown sahifa sifatida, rasmlar va PDF o‘z holicha.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Nom bo‘yicha qidiruv suhbat jildining istalgan joyidagi faylni topadi va qaysi jildda ekanini aytadi.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Faylni bosib turing va “Xabarga qo‘shish” uni xabaringizga @ eslatma sifatida qo‘yadi.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… menyusidagi “Yashirin fayllarni ko‘rsatish” nuqta bilan boshlanadigan nomlarni ko‘rsatadi.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Suhbatni oching, … ga bosing, so‘ng Fayllar</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Kreditingiz</string>
+    <string name="settings_whatsnew_entry_credit_summary">“Siz” kirgan paytingizda qancha RHOBEAR krediti qolganini ko‘rsatadi.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, pushti va aniq ranglar</string>
+    <string name="settings_whatsnew_entry_skins_summary">Uchta yangi ko‘rinish, har birining o‘z kuni va kechasi bor.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Aniq ranglar qizil va yashilni bir xil ko‘radiganlar uchun tugallangan, kutayotgan va to‘xtaganni ajratadi.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Yorug‘ yoki qorong‘i endi Sozlamalar va Siz ning yuqori o‘ng burchagidagi bitta bosish.</string>
+    <string name="settings_whatsnew_entry_skins_example">Sozlamalar › Ko‘rinish › Mavzu</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Mening serverlarim</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Siz ulagan har bir kompyuterning bitta joyi va bitta nomi bor, u haqidagi xabar esa qaysi ekanini aytadi.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">“Siz”dagi tarifingiz</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“Siz” sizdagi tarifni va qachon yangilanishini ko‘rsatadi. “Tarifni bekor qilish” nimani saqlab qolishingizni aytadi, so‘ng Google Play’ning o‘z sahifasini ochadi.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Bitta tugma, uch shakl</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Xabar maydonidagi tugma gapirish uchun to‘lqin, yuborish uchun o‘q va to‘xtatish uchun kvadrat bo‘lib, biridan boshqasiga o‘zgaradi.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Kompyuteringizdan bildirishnomalar</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Kompyuteringiz u yuritayotgan har bir suhbat uchun suhbat tugaganda, savol berganda yoki ruxsat kerak bo‘lganda bu telefonga aytadi.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Sozlamalar › Bildirishnomalar: nima uchun ekanini tanlang. Sizga kerak bo‘lganda, tugaganda, nimadir xato ketganda.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">O‘zingizning Claude yoki Codex’ingiz kompyuterda nimadir so‘rayaptimi? Bir bosish uning ilovasini ochadi.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Kompyuteringizdagi OpenRho’ni ularni yuboradigan versiyaga yangilang.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“Qulf ekranida so‘zlarni yashirish” so‘zlarni bannerdan uzoqda saqlaydi.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Bildirishnomalarni yoqing, so‘ng kompyuteringizda suhbatni ishga tushiring</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Ochiq manbali litsenziyalar</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Sozlamalar endi Android uchun OpenRho qurilgan hamma narsaning litsenziyalarini ko‘rsatadi.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Ko‘nikmalar va ulagichlar, yoqilgan yoki o‘chirilgan</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Sozlamalarda endi Ko‘nikmalar sahifasi va Ulagichlar sahifasi bor. Kompyuteringiz nimani taklif qilishini ko‘ring va har birini yoqing yoki o‘chiring.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Har bir qator nima qilayotganini aytadi: Tayyor, Ulanmoqda, Kirish kerak, O‘chiq yoki Ulanib bo‘lmadi.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Kirish kerak bo‘lgan ulagich shu yerda Kirish yoki buni qayerda qilishni aytadi.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Bu telefondan hech narsa qo‘shilmaydi yoki olib tashlanmaydi.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Sozlamalar › Ulagichlar ni oching va birini o‘chiring</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Gapirayotganda unga rasm ko‘rsating</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Qo‘ng‘iroq paytida xabar maydoniga rasm qo‘shing va u haqida so‘rang. U keyingi aytganingiz bilan birga ketadi.</string>
+    <string name="settings_whatsnew_entry_timers_title">Suhbat tafsilotlaridagi taymerlar</string>
+    <string name="settings_whatsnew_entry_timers_summary">Suhbat qo‘ygan taymerlarni va har biri keyingi safar qachon ishlashini ko‘ring. Birini to‘xtating yoki o‘chiring.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Telefoningizda yashaydigan ovoz</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba’ni bir marta yuklab oling va u javoblarni sizga inglizcha, internetsiz o‘qib beradi.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Eshitganingizdan hech narsa telefoningizni tark etmaydi.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Uni Sozlamalar, Ovoz, Gapiradi da Android ovozlari yonida tanlang.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Sozlamalar, Bu telefondagi modellar ni oching va Alba’ni Ovozlar ostidan yuklab oling</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Suhbat va kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Ro‘yxatda endi ikkita yorliq bor: gaplashish, taymerlar va agentingiz uchun Suhbat hamda qurish uchun Kod.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Suhbat bir nechta vosita bilan boshlanadi. Bitta suhbat uchun ulagichni yoqish uchun + ni oching, va faqat o‘shanisi uchun.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod avvalgidek, barcha vositalar bilan ishlaydi.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Suhbat yorlig‘i hali yo‘q kompyuter ro‘yxatni aynan avvalgidek saqlaydi.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Ro‘yxat ustidagi Suhbat ga, so‘ng Yangi suhbat ga bosing</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Siz uchun</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“Atrofga qarang” endi “Siz uchun”: suhbat ko‘rishga arziydigan bitta narsani ko‘rsatadi va unga kerak bo‘lgan bitta savol beradi.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Variantga bosing yoki o‘z so‘zlaringiz bilan yozing. Javobingiz o‘sha suhbatga oddiy xabar sifatida boradi.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“Keyinroq” kartani keyingi safarga saqlaydi. “Tayyor” uni chetga qo‘yadi, “Bekor qilish” esa qaytaradi.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Suhbatlaringiz ustidagi “Siz uchun” ni oching va birinchi kartaga javob bering</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Bu telefondagi modellar</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modellar telefonning o‘zida, bepul va internetsiz javob bera oladi. Ulagichga ruxsat bermasangiz, so‘zlaringiz o‘sha yerda qoladi.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Mos modelni tanlang, u qancha joy egallashini ko‘ring va uni yuklab olishni to‘xtating yoki davom ettiring.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Suhbatni kompyuteringizda davom ettiring: suhbat menyusida kompyuter nomi bilan “Davom ettirish” bor.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Sozlamalar ni, so‘ng Bu telefondagi modellar ni oching</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Hozir ishda</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“Mening serverlarim”da har bir saqlangan kompyuter uchun sahifa bor: u qanday ekani va hozir unda qaysi suhbatlar ishlayotgani.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Suhbatni ochish uchun bosing, boshqa kompyuterda bo‘lsa ham: telefon avval o‘sha yerga o‘tadi.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Siz, Mening serverlarim, so‘ng Hozir ishda ni oching</string>
 </resources>

@@ -9,9 +9,9 @@
     <string name="settings_voice_page_hears_note">Gratuït. A la llengua del teu mòbil, sense descarregar res</string>
     <string name="settings_voice_page_hears_footer">És el micròfon del quadre de missatges. En una trucada en directe la IA escolta per si mateixa: %1$s.</string>
     <string name="settings_voice_page_free_title">Gratuït, en aquest %1$s</string>
-    <string name="settings_voice_page_free_note">L\'Android t\'escolta i parla; el model de la sessió respon. Sense tecla.</string>
+    <string name="settings_voice_page_free_note">Android t\'escolta i parla; respon el propi model d\'aquest xat. Sense tecla.</string>
     <string name="settings_voice_page_free_footer">Rho parla amb la veu que tries a «Parla».</string>
-    <string name="settings_voice_page_free_value">El model de la teva sessió</string>
+    <string name="settings_voice_page_free_value">El model del teu xat</string>
     <string name="settings_voice_page_own_key_note">Amb la teva tecla %1$s</string>
     <string name="settings_voice_page_speaks_talk">En una trucada en directe</string>
     <string name="settings_voice_page_speaks_aloud">Llegeix les respostes en veu alta</string>
@@ -36,24 +36,25 @@
     <string name="settings_voice_page_turns_itself_note">%1$s escolta per si sol quan has acabat. No hi ha res a configurar.</string>
     <string name="settings_voice_page_turns_realtime">Ho configuro jo, amb Realtime</string>
     <string name="settings_voice_page_key_header">Tecles per a trucades en directe</string>
-    <string name="settings_voice_page_key_footer">Només un model de veu en directe en necessita una. Una tecla d\'OpenAI o xAI es queda en aquest dispositiu; una tecla de Google va al teu servidor. Per a les teves sessions val qualsevol proveïdor.</string>
-    <string name="settings_voice_page_key_chats">Tecles per a les teves sessions</string>
-    <string name="settings_voice_page_key_google">Aquesta és una tecla de Google. Les trucades de Google passen pel teu servidor: afegeix la tecla allà.</string>
+    <string name="settings_voice_page_key_footer">Només en necessita un model de veu en directe. Una tecla d\'OpenAI o xAI es queda en aquest dispositiu, una de Google va al teu ordinador. Per als teus xats, funciona qualsevol proveïdor.</string>
+    <string name="settings_voice_page_key_chats">Tecles per als teus xats</string>
+    <string name="settings_voice_page_key_google">Això és una tecla de Google. Les converses de Google passen pel teu ordinador: afegeix-hi la tecla.</string>
+    <string name="settings_voice_page_key_chat">Això és una tecla de %1$s. La veu necessita una tecla d\'OpenAI.</string>
     <string name="settings_voice_page_read_answers">Llegeix les respostes en veu alta</string>
-    <string name="settings_voice_page_read_answers_footer">Cada resposta acabada de la sessió que estàs mirant es llegeix tota sola. Un toc a l\'altaveu de sota l\'atura.</string>
+    <string name="settings_voice_page_read_answers_footer">Cada resposta acabada del xat que estàs mirant es llegeix per si sola. Un toc a l\'altaveu de sota l\'atura.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Gratuït. Les teves paraules s\'anoten en aquest %1$s.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Gratuït. El teu %1$s ja té les veus.</string>
-    <string name="settings_voice_page_maker_on_computer">Al teu servidor</string>
+    <string name="settings_voice_page_maker_on_computer">Al teu ordinador</string>
     <string name="settings_voice_page_maker_own_address">La teva pròpia adreça</string>
     <string name="settings_voice_page_maker_add_another">Afegeix-ne un altre</string>
-    <string name="settings_voice_page_maker_needs_key">Necessita una tecla al teu servidor</string>
+    <string name="settings_voice_page_maker_needs_key">Necessita una tecla al teu ordinador</string>
     <string name="settings_voice_page_maker_make_key">Crea una tecla a %1$s</string>
     <string name="settings_voice_page_maker_asking">Demanant a %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s no ha respost.</string>
     <string name="settings_voice_page_maker_try_again">Torna-ho a provar</string>
-    <string name="settings_voice_page_maker_needs_update">Actualitza OpenRho al teu servidor per veure què ofereix %1$s.</string>
+    <string name="settings_voice_page_maker_needs_update">Actualitza OpenRho al teu ordinador per veure què t\'ofereix %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">Triar un model i després una veu és com %1$s llegeix les teves respostes.</string>
     <string name="settings_voice_page_maker_hears_footer">Triar un model és com %1$s anota les teves paraules.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s no llista models. Escriu el que vulguis.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Atura %1$s</string>
     <string name="settings_voice_page_maker_playing">S\'està reproduint</string>
     <string name="settings_voice_page_maker_play_hint">Reprodueix una frase i et cobra dels teus crèdits a %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Quan deixes de parlar, %1$s escriu les teves paraules, amb la tecla al teu ordinador. Si no respon, les paraules d\'aquest %2$s es queden.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Quan deixes de parlar, %1$s escriu les teves paraules, amb la tecla del teu ordinador. Si no respon, es mantenen les paraules d\'aquest %2$s.</string>
     <string name="settings_voice_page_maker_who_reads">Qui ho llegeix</string>
-    <string name="settings_voice_page_maker_reads_footer">Cada resposta acabada de la sessió que mires la llegeix per si sola, amb la tecla al teu ordinador. Si el fabricant no respon, la teva %1$s la llegeix i ho diu.</string>
+    <string name="settings_voice_page_maker_reads_footer">Cada resposta acabada al xat que mires es llegeix per si sola, amb la tecla del teu ordinador. Si el creador no respon, el teu %1$s la llegeix i ho diu.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Toca Escolta sota una resposta per sentir-la llegida pel fabricant que triïs aquí.</string>
     <string name="settings_voice_page_maker_on_this_phone">En aquest mòbil</string>
     <string name="settings_voice_page_maker_on_this_tablet">En aquesta tauleta</string>

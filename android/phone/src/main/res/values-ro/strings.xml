@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Descărcări de modele</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">În pauză la %1$d%%</string>
+    <string name="phone_download_checking">Se verifică fișierul…</string>
+    <string name="phone_download_ready">Gata</string>
+    <string name="phone_download_failed">Nu s-a putut descărca</string>
+    <string name="phone_download_waiting">În așteptare</string>
+    <string name="phone_download_pause">Pauză</string>
+</resources>

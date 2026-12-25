@@ -3,5 +3,5 @@
     <string name="system_home_widget_ask_description">Pergunte ao OpenRho na tela inicial ou toque no microfone para falar.</string>
     <string name="system_home_widget_ask_placeholder">Pergunte qualquer coisa…</string>
     <string name="system_home_widget_ask_placeholder_short">Pergunte…</string>
-    <string name="system_home_widget_ask_new_session_in">Nova sessão em %1$s</string>
+    <string name="system_home_widget_ask_new_session_in">Nova conversa em %1$s</string>
 </resources>

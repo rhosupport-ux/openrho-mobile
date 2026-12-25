@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Ótengdur</string>
     <string name="voice_provider_place_phone">Þessi sími</string>
     <string name="voice_provider_place_tablet">Þessi spjaldtölva</string>
+    <string name="voice_provider_brand_computer_account">Reikningur tölvunnar þinnar</string>
     <string name="voice_provider_brand_openai_account">OpenAI reikningurinn þinn</string>
     <string name="voice_provider_name">%1$s á %2$s</string>
     <string name="voice_provider_subtitle">Á %1$s</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Bættu við %1$s API lyklinum þínum svo þessi %2$s geti hringt.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Þessi sími getur ekki breytt tali í orð núna. Reyndu aftur eftir smástund.</string>
     <string name="voice_error_microphone_denied">Leyfðu aðgang að hljóðnema í stillingum til að tala við setuna þína.</string>
     <string name="voice_error_audio_format_unavailable">Hljóðsnið tækisins er ekki stutt.</string>
     <string name="voice_error_audio_engine_rejected">Ekki tókst að ræsa símtalshljóð. Reyndu aftur eftir smástund.</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Rödd</string>
     <string name="voice_replay_track_delegator">Verkúthlutari</string>
     <string name="voice_replay_track_tools">Verkfæri</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Athuga lykilinn</string>
+    <string name="voice_maker_problem_add_key">Bæta við lykli á tölvunni þinni</string>
+    <string name="voice_maker_problem_no_credit">Inneign búin</string>
+    <string name="voice_maker_problem_busy">Upptekið. Reyndu aftur eftir smástund</string>
+    <string name="voice_maker_problem_too_long">Of langt fyrir það</string>
+    <string name="voice_maker_problem_unsupported">Ekki hægt með þessu líkani</string>
+    <string name="voice_maker_problem_maker_down">Svarar ekki</string>
+    <string name="voice_maker_says_key_refused">%1$s tók ekki við lyklinum á tölvunni þinni.</string>
+    <string name="voice_maker_says_no_key">%1$s er ekki með lykil á tölvunni þinni.</string>
+    <string name="voice_maker_says_no_credit">%1$s á enga inneign eftir.</string>
+    <string name="voice_maker_says_busy">%1$s er upptekið núna.</string>
+    <string name="voice_maker_says_too_long">%1$s gat ekki lesið svona mikinn texta.</string>
+    <string name="voice_maker_says_unsupported">%1$s getur ekki lesið með þessari rödd.</string>
+    <string name="voice_maker_says_maker_down">%1$s svarar ekki.</string>
+    <string name="voice_maker_says_no_answer">%1$s svaraði ekki.</string>
+    <string name="voice_maker_needs_newer_openrho">Tölvan þín þarf nýrri OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s hjá þér les þetta.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s þín skrifaði þetta niður.</string>
+    <string name="voice_maker_error_broken">Tókst ekki að klára hljóðið</string>
+    <string name="voice_maker_error_needs_update">Uppfærðu OpenRho á tölvunni þinni</string>
+    <string name="voice_maker_sample_text">Halló, ég er tilbúinn að lesa svörin þín.</string>
+    <string name="voice_maker_price_see">Verð: sjá %1$s</string>
+    <string name="voice_maker_price_free">Ókeypis</string>
+    <string name="voice_maker_price_hour">á klukkustund</string>
+    <string name="voice_maker_price_a_unit">á %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s inn, %2$s út %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit á %2$s</item>
+        <item quantity="other">%1$s kredit á %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d rödd</item>
+        <item quantity="other">%1$d raddir</item>
+    </plurals>
 </resources>

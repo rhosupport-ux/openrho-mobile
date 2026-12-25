@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Овој телефон</string>
+    <string name="local_this_tablet">Овој таблет</string>
+    <string name="local_chat_gone">Овој разговор го нема</string>
+    <string name="local_chat_delete_failed">Не можеше да се избрише овој чет</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Не успеа да се зачува овој разговор на овој уред (%1$s)</string>
+    <string name="local_still_answering">Сѐ уште одговара. Прво запри го или почекај.</string>
+    <string name="local_answering_elsewhere">Сѐ уште одговара во друг чет. Прво запри го тој или почекај.</string>
+    <string name="local_text_only">Моделот на овој %1$s чита само текст. Испрати го ова на твојот компјутер.</string>
+    <string name="local_no_words">Моделот запре пред да одговори. Кажи го со други зборови или избери поголем модел.</string>
+    <string name="local_model_stopped">Моделот на овој %1$s запре. Испрати ја пораката повторно или избери помал модел.</string>
+    <string name="local_left_the_app">Одговорот запре кога излезе од апликацијата. Модел на овој %1$s може да одговара само додека апликацијата е отворена.</string>
+    <string name="local_question_answered">На ова прашање веќе беше одговорено</string>
+    <string name="local_tool_stopped">Запрено</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s не одговори.</string>
+    <string name="local_hand_over_too_old">%1$s сè уште не може да преземе разговор. Ажурирајте го OpenRho таму.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Не успеа да се предаде овој разговор на %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Нема модел на овој уред (%1$s). Добијте еден во Поставки, под Модели.</string>
+    <string name="local_model_gone">Моделот на овој разговор повеќе не е на овој уред (%1$s). Изберете друг.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Најавата беше затворена, па ништо не се смени. Допри повторно кога ќе бидеш подготвен.</string>
+    <string name="local_connector_sign_in_failed">Најавувањето тука не успеа. Ако создавачот на конекторот ти даде клуч, залепи го и обиди се повторно.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Ништо не одговори на оваа адреса. Провери ја и дали овој %1$s има интернет.</string>
+    <string name="local_connector_not_a_connector">Оваа адреса одговара, но не како конектор. Проверете кај оној што ви ја дал.</string>
+    <string name="local_connector_already_here">Овој конектор веќе е тука.</string>
+    <string name="local_connector_no_tools">Овој конектор сè уште нема алатки.</string>
+    <string name="local_connector_bad_address">Ова не е адреса. Изгледа како https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d алатки се вклучени, а моделот на телефон не може да задржи повеќе одвоено. Прво исклучете една.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Овој уред (%1$s) не можеше да го зачува ова. Проверете дали има слободен простор.</string>
+</resources>

@@ -160,6 +160,42 @@
         <item quantity="one">%1$d ta fikr</item>
         <item quantity="other">%1$d ta fikr</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s va boshqalar</string>
+    <string name="transcript_tools_searched_web">Veb’da qidirildi</string>
+    <string name="transcript_tools_searched_files">Fayllarda qidirildi</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s o‘qildi</string>
+    <string name="transcript_tools_changed_one">%1$s o‘zgartirildi</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">%1$d sahifa o‘qildi</item>
+        <item quantity="other">%1$d sahifa o‘qildi</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">%1$d fayl o‘qildi</item>
+        <item quantity="other">%1$d fayl o‘qildi</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">%1$d fayl o‘zgartirildi</item>
+        <item quantity="other">%1$d fayl o‘zgartirildi</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">%1$d buyruq bajarildi</item>
+        <item quantity="other">%1$d buyruq bajarildi</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">%1$d skript bajarildi</item>
+        <item quantity="other">%1$d skript bajarildi</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">%1$d agentdan so‘raldi</item>
+        <item quantity="other">%1$d agentdan so‘raldi</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s %2$d marta ishlatildi</item>
+        <item quantity="other">%1$s %2$d marta ishlatildi</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Savol</string>

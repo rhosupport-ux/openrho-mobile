@@ -13,21 +13,21 @@
     <string name="core_session_list_grouping_none_title">Ingen</string>
     <string name="core_session_list_grouping_date_title">Dato</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
-    <string name="core_session_list_grouping_server_title">Server</string>
+    <string name="core_session_list_grouping_server_title">Computer</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Valg af agent</string>
     <string name="core_experiment_auto_accept_permissions_title">Accepter tilladelser automatisk</string>
     <string name="core_experiment_background_call_intent_title">Genvej til baggrundsopkald</string>
-    <string name="core_experiment_voice_session_delegator_title">Delegering af OpenRho-sessioner</string>
+    <string name="core_experiment_voice_session_delegator_title">OpenRho chat-delegator</string>
     <string name="core_experiment_share_screen_with_agents_title">Del skærm med agenter</string>
     <string name="core_experiment_inbox_sidebar_title">Sidepanel med indbakke</string>
-    <string name="core_experiment_session_list_title">Muligheder for sessionslisten</string>
-    <string name="core_experiment_session_live_activity_title">Liveopdateringer fra sessioner</string>
+    <string name="core_experiment_session_list_title">Muligheder for chatliste</string>
+    <string name="core_experiment_session_live_activity_title">Chat-liveopdateringer</string>
     <string name="core_experiment_sound_effects_title">Lydeffekter</string>
     <string name="core_experiment_server_address_links_title">Åbn links ud fra serveradresse</string>
     <string name="core_experiment_in_app_browser_title">Browser i appen</string>
     <string name="core_experiment_since_you_left_title">Siden sidst</string>
-    <string name="core_experiment_session_switcher_title">Sessionsskifter</string>
+    <string name="core_experiment_session_switcher_title">Chat-skifter</string>
     <string name="core_experiment_server_title_switch_title">Skift via titlen</string>
     <string name="core_experiment_group_composer_title">Skrivefelt</string>
     <string name="core_experiment_group_calls_title">Opkald</string>

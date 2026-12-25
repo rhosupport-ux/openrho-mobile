@@ -78,21 +78,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nepodařilo se spojit se serverem OpenRho</string>
     <string name="server_error_folder_gone">Složka už neexistuje</string>
-    <string name="server_error_uploads_unsupported">Tento server nepodporuje přílohy. Aktualizujte OpenRho na svém serveru.</string>
-    <string name="server_error_chat_connectors_unsupported">Tento server nemá connectory relací. Aktualizujte na něm OpenRho.</string>
-    <string name="server_error_archiving_unsupported">Tento server nepodporuje archivaci. Aktualizujte OpenRho na svém serveru.</string>
+    <string name="server_error_uploads_unsupported">Tento počítač zatím soubory nepřijímá. Aktualizujte na něm OpenRho.</string>
+    <string name="server_error_chat_connectors_unsupported">Tento počítač nemá konektory chatů. Aktualizujte na něm OpenRho.</string>
+    <string name="server_error_archiving_unsupported">Tento počítač zatím neumí archivovat. Aktualizujte na něm OpenRho.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nemá povolený přístup k zařízením v místní síti. V nastavení povolte pro OpenRho oprávnění Zařízení v okolí a zkuste to znovu.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Relace bez názvu</string>
+    <string name="server_session_title_untitled">Nový chat</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell byl násilně ukončen</string>
     <string name="server_tool_shell_exit_code">Příkaz skončil s kódem %1$d</string>
-    <string name="server_notice_session_update">Aktualizace relace</string>
+    <string name="server_notice_session_update">Aktualizace chatu</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Připojení se nezdařilo</string>
@@ -115,8 +115,8 @@
     <string name="server_pairing_origin_path">obsahuje cestu, ale server musí být v kořeni adresy</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Váš počítač</string>
+    <string name="server_friendly_name_numbered">Počítač %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Spojení se po odeslání zprávy přerušilo, takže zpráva možná dorazila.</string>
@@ -127,8 +127,8 @@
     <string name="server_error_load_server_details">Nepodařilo se načíst podrobnosti o serveru</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Tento párovací kód vypršel nebo už byl použit. Vytvořte nový v OpenRho na desktopu (Nastavení → Párování).</string>
-    <string name="server_error_pairing_unsupported">Tento server nepodporuje párovací odkazy. Aktualizujte OpenRho na svém serveru nebo server přidejte ručně.</string>
+    <string name="server_error_pairing_expired">Tento párovací kód vypršel nebo už byl použit. Vytvořte nový v OpenRho na svém počítači: Počítače → Spárovat telefon (starší verze: Nastavení → Párování).</string>
+    <string name="server_error_pairing_unsupported">Tento počítač zatím nezná párovací odkazy. Aktualizujte na něm OpenRho, nebo zadejte jeho adresu sami.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Zadejte platnou URL serveru s HTTP nebo HTTPS.</string>
@@ -143,9 +143,9 @@
     <string name="server_error_list_folder">Server nemohl vypsat obsah této složky</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Nepodařilo se načíst projekty a relace</string>
-    <string name="server_error_load_session_family">Nepodařilo se načíst skupinu souvisejících relací</string>
-    <string name="server_error_load_session_ancestry">Nepodařilo se načíst nadřazené relace aktivní relace</string>
+    <string name="server_error_load_projects_and_sessions">Nepodařilo se načíst projekty a chaty</string>
+    <string name="server_error_load_session_family">Nepodařilo se načíst pomocníky chatu</string>
+    <string name="server_error_load_session_ancestry">Nepodařilo se načíst aktivní chat</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Již zodpovězeno jinde</string>

@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">サーバー上のセッションを、スマホで。作業の進行を確認しながら、次のステップを送信できます。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">コードまたはアドレスでサーバーをペアリングし、セッション一覧からサーバーを切り替えられます。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">サーバーにあるチャットを、スマホで。作業の様子を読みながら、次のステップを送れます。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">コードまたはアドレスでサーバーをペアリングし、チャット一覧からサーバーを切り替えられます。</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">テキスト、写真、ファイルを送信できます。文字入力の代わりに音声入力も使えます。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">どのアプリからでも、セッションに直接共有できます。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">セッション一覧を開いて、前回の続きから再開</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">どのアプリからでも、そのままチャットに共有できます。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">チャット一覧を開いて、中断したところから再開</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEARでサインイン</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">メッセージボックスから話す</string>
-    <string name="settings_whatsnew_entry_talk_summary">音声キーを使うと、空のメッセージボックスに波形アイコンが表示されます。タップするとこのセッションのエージェントと話せます。</string>
+    <string name="settings_whatsnew_entry_talk_summary">声のキーを設定すると、空のメッセージボックスに波形が出ます。タップして、このチャットのエージェントと話せます。</string>
     <string name="settings_whatsnew_entry_talk_detail_1">何かを書くと、送信ボタンに変わります。</string>
     <string name="settings_whatsnew_entry_talk_detail_2">隣のマイクは、話した内容をそのまま文字に起こします。</string>
     <string name="settings_whatsnew_entry_talk_detail_3">設定 › 音声では、スマホにご自身のOpenAIキーを入力できます。Googleキーはサーバーに設定します。</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">現在の処理を確認</string>
-    <string name="settings_whatsnew_entry_working_line_summary">エージェントが作業中、セッションの最後の行に現在の処理が表示されます。</string>
+    <string name="settings_whatsnew_entry_working_line_summary">エージェントが作業中は、チャットの最終行にいま何をしているかが表示されます。</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">思考と長いコマンドは秒数で表示されます。</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">読み書きするファイル、開くサイト、実行するコマンドの名前が表示されます。</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">しばらく文字が表示されない場合や、接続が切れた場合もその旨が表示されます。</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">回答を読み上げる</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">設定、音声、またはセッションのメニューのスイッチを1つオンにするだけで、すべての完了した回答が読み上げられます。</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">設定 › 声、またはチャットのメニューでひとつ切り替えるだけで、完了した回答をすべて読み上げます。</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">思考内容を確認</string>
     <string name="settings_whatsnew_entry_thoughts_summary">「思考中」の行をタップすると、モデルの思考内容が順に読めます。</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">回答が返ると1行に折りたたまれ、古いセッションでも再び開けます。</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">設定 › セッション › 思考中で、すべてのデバイスで常に開く／折りたたむ／非表示を選べます。</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">回答すると、思考は開ける1行に折りたたまれます。古いチャットでも同じです。</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">設定 › チャット › 思考 で、常に開く・折りたたむ・非表示をすべての端末に設定できます。</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">3分間思考した後、「今すぐ回答」「考える量を減らす」「続ける」を選べます。</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">モデルの開発元が概要のみ、または何も送信しない場合も、その旨が表示されます。</string>
     <string name="settings_whatsnew_entry_thoughts_example">思考時間: 43秒</string>
@@ -72,7 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">エージェントを選ぶ</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">モデルの横にある名前が回答するエージェントです。タップすると別のエージェントを選べます。</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">設定 › モデルで、使わないモデルを非表示にできます。</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">設定 › セッションでは、完了した返信や質問に柔らかい効果音がつきます。オンにするまで無音です。</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">設定 › チャット に、返信完了や質問のときの静かなサウンドがあります。オンにするまでオフです。</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">スキップと速度変更</string>
@@ -88,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">重要な操作の前に確認</string>
     <string name="settings_whatsnew_entry_big_things_summary">エージェントが削除、送信、公開、支払い、他のサーバーへのアクセスを行う前に、カードで何を、どこで、元に戻せるかが表示されます。</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">はいは1回限り、またはこのセッション全体で有効です。</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">はいは1回だけの承認か、このチャット全体での承認を選べます。</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">常に、許可する内容とその場所を正確に表示します。</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">いいえを選ぶと、代わりに何をすべきかを書き添えられます。</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">設定 › 許可する操作で、すべての継続的な許可を確認できます。タップで取り消せます。</string>
@@ -100,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.aiで「OpenRhoで開く」を使うと、文章がメッセージボックスに入ります。自分で読み、変更して送信してください。</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">各セッションの状態</string>
-    <string name="settings_whatsnew_entry_true_states_summary">リスト内の各セッションは、小さなアイコンで状態を示します。作業中、待機中と終了時刻、対応が必要、完了、停止中とその理由などです。</string>
+    <string name="settings_whatsnew_entry_true_states_title">各チャットの状態</string>
+    <string name="settings_whatsnew_entry_true_states_summary">一覧の各チャットに、小さなイラスト付きで状態が表示されます。作業中、いつまでか表示される待機中、要対応、完了、停止と理由まで。</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">プッシュ済みの作業</string>
@@ -109,29 +109,29 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">すべてのメーカーの音声</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">音声ページには、お使いのサーバーがキーを持つすべてのメーカーが一覧表示されます。回答を読み上げたり、あなたの発言を書き留めたりできます。</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">メーカーのキーはお使いのサーバーに残ります。スマホでは決して見られません。</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">声のページには、パソコンにキーがある各社が並びます。回答の読み上げも、話した内容の文字起こしもできます。</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">各社のキーはパソコン上に残ります。スマホが visible になることはありません。</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">選ぶ前に音声を再生してみてください。</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">メーカーが応答しない場合は、スマホ自身の音声が代わりにその旨を読み上げます。</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">設定を開き、音声、読み上げの順に進み、メーカーと音声を選んで再生をタップします。</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">スマホからキーを追加</string>
-    <string name="settings_whatsnew_entry_keys_summary">設定 › キーで、お使いのサーバーがキーを持つモデルメーカーを確認し、ここから追加できます。キーはこのスマホではなくサーバーに保存されます。</string>
+    <string name="settings_whatsnew_entry_keys_summary">設定 › 接続 に、パソコンにキーがあるモデルの提供元が一覧で表示され、ここで追加もできます。キーはパソコンに保存され、このスマホには保存されません。</string>
     <string name="settings_whatsnew_entry_keys_detail_1">メーカーを選び、キーを貼り付けて保存します。</string>
     <string name="settings_whatsnew_entry_keys_detail_2">1つのメーカーに複数のキーがある場合は、使うものを選びます。</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">遠隔から初めて使う場合は、まずサーバーでこのスマホを一度許可してください。</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">外から使うときは、まずパソコンでこのスマホを一度許可してください。</string>
     <string name="settings_whatsnew_entry_keys_detail_4">スマホはキーを追加し、選ぶことはできます。しかしキーを読み取ることは決してできません。</string>
-    <string name="settings_whatsnew_entry_keys_example">OpenAIキーを追加し、セッションを開始します。</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAIのキーを追加して、チャットを開始</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">スマホでコードを読む</string>
-    <string name="settings_whatsnew_entry_files_page_summary">セッションの「…」メニューに「ファイル」があります。スマホ上で、そのセッション専用のフォルダーをフォルダーごとに閲覧できます。</string>
+    <string name="settings_whatsnew_entry_files_page_summary">チャットの…メニューにファイルがあります。そのチャットのフォルダが、スマホにフォルダごとに並びます。</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">ファイルをタップすると、色付きで読めます。Markdownはページとして、画像やPDFはそのまま表示されます。</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">名前で検索すると、セッションのフォルダー内のどこにあるファイルでも見つかり、どのフォルダーに入っているか表示されます。</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">名前で検索すると、フォルダ内のどこにあるファイルでも見つかり、入っているフォルダもわかります。</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">ファイルを長押しして「メッセージに追加」を選ぶと、メッセージに挿入されます。@メンションのように扱えます。</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">「…」メニューの「非表示ファイルを表示」で、ドットで始まる名前を表示できます。</string>
-    <string name="settings_whatsnew_entry_files_page_example">セッションを開き、「…」をタップして「ファイル」を選びます。</string>
+    <string name="settings_whatsnew_entry_files_page_example">チャットを開いて…をタップし、ファイル</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">クレジット</string>
@@ -146,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">マイサーバー</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">接続したサーバーはそれぞれ1つの場所と1つの名前を持ち、通知でどのサーバーか分かります。</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">接続するパソコンにはアドレスと名前が1つずつあり、メッセージにもどちらのパソコンかが表示されます。</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">「あなた」のプラン</string>
@@ -157,13 +157,13 @@
     <string name="settings_whatsnew_entry_message_button_summary">メッセージボックスのボタンは、音声通話を開始する波形、送信する矢印、停止する四角に変わります。</string>
 
     <!-- 2026-12-24-13-notifications -->
-    <string name="settings_whatsnew_entry_notifications_title">サーバーからの通知</string>
-    <string name="settings_whatsnew_entry_notifications_summary">サーバーは、実行中の各セッションについて、終了、質問、許可が必要なときにこのスマホに通知します。</string>
+    <string name="settings_whatsnew_entry_notifications_title">パソコンからの通知</string>
+    <string name="settings_whatsnew_entry_notifications_summary">パソコンで動いているチャットの完了、質問、権限の要求を、このスマホに知らせてくれます。</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">設定 › 通知で通知対象を選びます。対応が必要なとき、終了したとき、エラーが発生したときなどです。</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">お使いのサーバーでClaudeやCodexが質問を表示したら、タップでそのアプリを開けます。</string>
-    <string name="settings_whatsnew_entry_notifications_detail_3">それらを送信するビルドに、サーバー上のOpenRhoをアップデートしてください。</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">パソコン上のClaudeやCodexが何か聞いてきた？タップでそのアプリを開けます。</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">パソコンのOpenRhoを、通知を送れるバージョンに更新してください。</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">「ロック画面に言葉を表示しない」をオンにすると、通知バナーに言葉が表示されなくなります。</string>
-    <string name="settings_whatsnew_entry_notifications_example">通知をオンにしてから、サーバーでセッションを実行してください。</string>
+    <string name="settings_whatsnew_entry_notifications_example">通知をオンにして、パソコンでチャットを実行</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">オープンソースライセンス</string>
@@ -171,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">スキルとコネクタ、オン/オフ</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">設定に「スキル」ページと「コネクタ」ページが追加されました。サーバーで提供されている内容を確認し、それぞれをオン/オフできます。</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">設定にスキルのページとコネクタのページが加わりました。パソコンで使えるものを確認し、それぞれオン・オフできます。</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">各行の状態は、準備完了、接続中、サインインが必要、オフ、接続不可のいずれかです。</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">サインインが必要なコネクタは、ここで「サインイン」と表示されるか、サインイン先が示されます。</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">このスマホに何かを追加または削除することはありません。</string>
@@ -180,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">通話中に画像を表示する</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">通話中にメッセージボックスに画像を追加して質問できます。次に言う内容と一緒に送られます。</string>
-    <string name="settings_whatsnew_entry_timers_title">セッションのタイマー</string>
-    <string name="settings_whatsnew_entry_timers_summary">セッションで設定されたタイマーと、それぞれの次回実行時刻を確認できます。一時停止または削除も可能です。</string>
+    <string name="settings_whatsnew_entry_timers_title">チャットの詳細にあるタイマー</string>
+    <string name="settings_whatsnew_entry_timers_summary">チャットに設定されたタイマーと、次に動く時刻を確認できます。一時停止も削除もできます。</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">スマホに住む音声</string>
@@ -189,12 +189,12 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">聞こえる音はすべて、スマホに残ります。</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">設定の「声」「読み上げ」で、Android の音声の隣から Alba を選んでください。</string>
     <string name="settings_whatsnew_entry_phone_voice_example">設定を開き、「このスマホのモデル」の「音声」から Alba をダウンロードしてください。</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">セッションとコード</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">リストに2つのタブができました。話し合いやタイマー、エージェントは「セッション」、作るものは「コード」です。</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">セッションは最初、使えるツールが少なめです。「+」から、そのセッションだけコネクタをオンにできます。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">チャットとコード</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">一覧にタブが2つできました。話す・タイマー・エージェント用のチャットと、ものを作るためのコードです。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">チャットはツールを最小限に開始します。+ を開くと、そのチャットだけのコネクタをオンにできます。</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">コードはこれまで通り、すべてのツールを使えます。</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">まだ「セッション」タブを持っていないサーバーでは、リストはこれまでどおりのままです。</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">リスト上の「セッション」をタップし、「無題のセッション」を選んでください。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">まだチャットタブのないパソコンでは、一覧は従来どおりのままです。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">一覧上のチャットをタップし、新規チャット</string>
 
     <!-- 2026-12-24-18-for-you -->
     <string name="settings_whatsnew_entry_for_you_title">あなたへ</string>
@@ -204,6 +204,7 @@
     <string name="settings_whatsnew_entry_for_you_example">セッションの上にある「あなたへ」を開き、最初のカードに答えてください。</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">このスマホのモデル</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">モデルはスマホ上で、無料で、ネットなしで答えられます。コネクタに使わせない限り、あなたの言葉はスマホの外に出ません。</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">合うモデルを選び、占める容量を確認し、ダウンロードを一時停止または再開できます。</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">サーバーでのセッションを続けられます。セッションのメニューに、サーバー名付きの「続行」があります。</string>
     <string name="settings_whatsnew_entry_phone_models_example">設定を開き、「このスマホのモデル」を選んでください。</string>

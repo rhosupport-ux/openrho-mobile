@@ -12,9 +12,11 @@
     <string name="settings_phone_connectors_connect">Savienot</string>
     <string name="settings_phone_connectors_another_footer">Darbojas jebkurs MCP serveris. Ja tas vēlas pierakstīties, atveras tās lapa. Atslēga paliek šim %1$s.</string>
     <string name="settings_phone_connectors_pick">Izvēlies tās instrumentus.</string>
+    <string name="settings_phone_connectors_on">%1$d no %2$d instrumentiem ieslēgti</string>
     <string name="settings_phone_connectors_check">Pārbaudīt vēlreiz</string>
     <string name="settings_phone_connectors_remove">Noņemt</string>
     <string name="settings_phone_connectors_remove_title">Noņemt šo savienotāju?</string>
     <string name="settings_phone_connectors_remove_more">Modeļi šim %1$s vairs nevar lietot %2$s, un tu esi izrakstīts no tā šeit.</string>
     <string name="settings_phone_connectors_keep">Atstāt to</string>
+    <string name="settings_phone_connectors_footer">Modelis tālrunī spēj atšķirt līdz %1$d instrumentiem. Ieslēdz tos, kas tev vajadzīgi.</string>
 </resources>

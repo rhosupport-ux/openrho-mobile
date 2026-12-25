@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Sesiones</string>
-    <string name="system_home_widget_sessions_description">Tus sesiones, con las que te necesitan primero</string>
+    <string name="system_home_widget_sessions_title">Chats</string>
+    <string name="system_home_widget_sessions_description">Tus chats, con los que te necesitan primero</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d te necesita</item>
         <item quantity="many">%d te necesitan</item>
@@ -18,7 +18,7 @@
     <string name="system_home_widget_sessions_offline">Sin conexión · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Sin conexión</string>
     <string name="system_home_widget_sessions_refresh">Actualizar</string>
-    <string name="system_home_widget_sessions_empty">Aún no hay sesiones</string>
+    <string name="system_home_widget_sessions_empty">Aún no hay chats</string>
     <string name="system_home_widget_sessions_needs_input">Necesita tu respuesta</string>
     <string name="system_home_widget_sessions_working_now">Trabajando</string>
     <string name="system_home_widget_sessions_last_seen_working">Último estado: trabajando</string>

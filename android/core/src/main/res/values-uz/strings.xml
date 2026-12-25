@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Yo‘q</string>
     <string name="core_session_list_grouping_date_title">Sana</string>
     <string name="core_session_list_grouping_project_title">Loyiha</string>
+    <string name="core_session_list_grouping_server_title">Kompyuter</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent tanlash</string>
     <string name="core_experiment_auto_accept_permissions_title">Ruxsatlarni avtomatik qabul qilish</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Tizim</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Pushti</string>
+    <string name="core_theme_clear_title">Aniq ranglar</string>
     <string name="core_appearance_color_scheme_system_title">Tizim</string>
     <string name="core_appearance_color_scheme_light_title">Nur</string>
     <string name="core_appearance_color_scheme_dark_title">Qorong\'i</string>

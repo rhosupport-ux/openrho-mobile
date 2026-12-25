@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 ../motion/test_pinned.py
 python3 scripts/translations.py all
+python3 scripts/dialog_buttons.py
 # macOS defaults to Homebrew's JDK 17; elsewhere Gradle runs on the `java` on PATH and
 # provisions the JDK 17 toolchain itself.
 if [[ "$(uname -s)" == Darwin ]]; then

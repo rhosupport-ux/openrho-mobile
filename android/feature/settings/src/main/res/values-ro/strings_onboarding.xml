@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Nou</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Sesiune nouă</string>
+    <string name="settings_whatsnew_action_new_session">Chat nou</string>
     <string name="settings_whatsnew_action_try_it">Încearcă</string>
-    <string name="settings_whatsnew_action_try_it_hint">Deschide o sesiune nouă cu solicitarea deja introdusă</string>
+    <string name="settings_whatsnew_action_try_it_hint">Deschide un chat nou cu solicitarea deja scrisă</string>
     <string name="settings_whatsnew_action_choose_model">Alege modelul</string>
     <string name="settings_whatsnew_action_start_call">Pornește un apel</string>
     <string name="settings_whatsnew_action_set_up_voice">Configurează vocea</string>
@@ -19,18 +19,21 @@
     <string name="settings_whatsnew_action_open_page">Deschide %1$s</string>
     <string name="settings_whatsnew_page_servers">Servere</string>
     <string name="settings_resonance_clipboard_empty">Clipboardul este gol</string>
-    <string name="settings_resonance_link_problem">Introdu un link de asociere complet din Setări → Se asociază în OpenRho desktop.</string>
+    <string name="settings_resonance_link_problem">Introdu un link de asociere complet din Machines → Pair a Phone în OpenRho de pe computerul tău (în versiunile mai vechi: Setări → Se asociază).</string>
     <string name="settings_resonance_scan_code">Scanează codul</string>
+    <string name="settings_resonance_scan_hint">Îndreaptă spre cod</string>
     <string name="settings_resonance_paste_link">Lipește linkul</string>
     <string name="settings_resonance_no_camera_title">Nicio cameră disponibilă</string>
     <string name="settings_resonance_camera_off_title">Accesul la cameră este dezactivat</string>
     <string name="settings_resonance_camera_off_message">Permite accesul la cameră din Setări pentru a scana un cod de asociere sau lipește linkul.</string>
-    <string name="settings_resonance_no_camera_message">Copiază linkul de asociere din Setări → Se asociază în OpenRho desktop pe serverul tău, apoi lipește-l aici.</string>
+    <string name="settings_resonance_no_camera_message">Copiază linkul de asociere din Machines → Pair a Phone în OpenRho de pe computerul tău (în versiunile mai vechi: Setări → Se asociază), apoi lipește-l aici.</string>
+    <string name="settings_resonance_pairing">Se conectează…</string>
+    <string name="settings_resonance_connected">Computerul tău este conectat.</string>
     <string name="settings_resonance_failure_title">Asocierea nu a reușit</string>
     <string name="settings_resonance_copy_error_report">Copiază raportul de eroare</string>
     <string name="settings_resonance_add_server">Adaugă server</string>
     <string name="settings_resonance_link_header">Link de asociere</string>
-    <string name="settings_resonance_link_hint">Copiază-l din **Setări → Se asociază** în OpenRho desktop.</string>
+    <string name="settings_resonance_link_hint">Copiază-l din **Machines → Pair a Phone** în OpenRho de pe computerul tău.</string>
     <string name="settings_resonance_name_header">Nume server (opțional)</string>
     <string name="settings_resonance_name_label">Nume server</string>
     <string name="settings_resonance_paste">Lipește</string>
@@ -40,7 +43,7 @@
     <string name="settings_resonance_password_header">Parolă (opțional)</string>
     <string name="settings_resonance_hide_password">Ascunde parola</string>
     <string name="settings_resonance_show_password">Arată parola</string>
-    <string name="settings_resonance_password_hint">Folosește parola cu care a fost configurat serverul tău OpenRho. Pentru a o vedea, rulează rho service get password pe acel computer.</string>
+    <string name="settings_resonance_password_hint">Folosește parola cu care a fost configurat serverul tău OpenRho. Ca să o vezi, rulează rho service get password pe acel computer.</string>
     <string name="settings_resonance_address_problem">Introdu o adresă de server HTTP sau HTTPS validă.</string>
     <string name="settings_resonance_no_link_prompt">Nu ai link de asociere?</string>
     <string name="settings_resonance_enter_address">Introdu adresa unui server</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Adaugă antet</string>
     <string name="settings_resonance_headers_detail">Trimise cu fiecare solicitare, pentru un proxy din fața serverului, precum Cloudflare Access.</string>
     <string name="settings_resonance_pair">Asociază</string>
+    <string name="settings_resonance_scan_where">În OpenRho de pe computerul tău: Machines, apoi Pair a Phone.</string>
+    <string name="settings_resonance_scan_older">OpenRho mai vechi: Setări, apoi Asociere.</string>
+    <string name="settings_resonance_pairing_note">Telefonul tău și computerul\ntău se găsesc unul pe altul.</string>
+    <string name="settings_resonance_connected_picked">Ales pentru el: %1$s.</string>
 </resources>

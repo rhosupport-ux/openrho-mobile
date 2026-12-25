@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Körs</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Klart</string>
+    <string name="session_state_pull_request_open">Pull request öppen</string>
+    <string name="session_state_merged">Sammanslagen</string>
+    <string name="session_state_needs_you">Behöver dig</string>
+    <string name="session_state_needs_you_sign_in">Behöver dig: logga in</string>
+    <string name="session_state_working">Arbetar</string>
+    <string name="session_state_waiting">Väntar</string>
+    <string name="session_state_waiting_timer">Väntar på en timer</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Väntar på en timer till %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Väntar på gränsen</string>
+    <string name="session_state_waiting_limit_until">Väntar på gränsen till %1$s</string>
+    <string name="session_state_waiting_agent">Väntar på en agent</string>
+    <string name="session_state_waiting_agent_until">Väntar på en agent till %1$s</string>
+    <string name="session_state_stopped">Stoppad</string>
+    <string name="session_state_stopped_error">Stoppad: ett fel</string>
+    <string name="session_state_stopped_credit">Stoppad: inget saldo</string>
+    <string name="session_state_stopped_limit">Stoppad: abonnemangsgräns</string>
+    <string name="session_state_stopped_by_you">Stoppad: av dig</string>
+    <string name="session_state_unknown">Okänt</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Live</string>
+    <string name="session_pushed_closed">Stängd</string>
+    <string name="session_pushed_draft">Utkast</string>
+    <string name="session_pushed_conflict">Konflikt</string>
+    <string name="session_pushed_checks_failed">Kontroller misslyckades</string>
+    <string name="session_pushed_needs_work">Kräver arbete</string>
+    <string name="session_pushed_checks_running">Kontroller körs</string>
+    <string name="session_pushed_reviewed">Granskad</string>
+    <string name="session_pushed_pushed">Pushad</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Pushad direkt till %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d fil, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d filer, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d till</item>
+        <item quantity="other">%1$d till</item>
+    </plurals>
+    <string name="session_pushed_open_site">Öppna webbplats</string>
+    <string name="session_pushed_view_pull_request">Visa pull request</string>
+    <string name="session_pushed_open_pull_request">Öppna pull request</string>
+    <string name="session_pushed_sign_in">Logga in på GitHub på din dator för att se kontrollerna här.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Visa underagenter, skript och skal som körs</string>
     <string name="session_background_work_collapsed_description">Hopfälld</string>
     <string name="session_background_work_expanded_description">Utfälld</string>
-    <string name="session_background_work_open_subagent_label">Öppna underagentens session</string>
+    <string name="session_background_work_open_subagent_label">Öppna underagentens chatt</string>
     <string name="session_background_work_show_shell_label">Visa skalets utdata</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Rekommenderad</string>
+    <string name="session_for_you_placeholder">Säg det med egna ord</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Visa målet</string>
     <string name="session_goal_following">Följer målet</string>
@@ -48,7 +98,8 @@
     <string name="session_delivery_steer">Styr</string>
     <string name="session_delivery_queue">Lägg i kö</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Välj var sessionen ska starta</string>
+    <string name="session_draft_project_choose_label">Välj där chatten startar</string>
+    <string name="session_draft_computer_choose">Välj Dator</string>
     <string name="session_project_choose_folder">Välj mapp…</string>
     <string name="session_project_all_projects">Alla projekt</string>
     <string name="session_project_selected_description">Vald</string>
@@ -62,15 +113,25 @@
     <string name="session_folder_empty_title">Inga mappar</string>
     <string name="session_folder_search_empty_title">Inga resultat för ”%1$s”</string>
     <string name="session_folder_search_empty_message">Kontrollera stavningen eller prova en ny sökning.</string>
+    <string name="session_files_title">Filer</string>
+    <string name="session_files_search">Sök filer</string>
+    <string name="session_files_menu">Mer</string>
+    <string name="session_files_show_hidden">Visa dolda filer</string>
+    <string name="session_files_empty">Inget i den här mappen.</string>
+    <string name="session_files_no_match">Ingen fil med det namnet.</string>
+    <string name="session_files_open_failed">Kunde inte öppna mappen</string>
+    <string name="session_files_search_failed">Kunde inte söka i den här mappen</string>
+    <string name="session_files_add_to_message">Lägg till i meddelandet</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Redigera server…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Vad ska vi göra först?</string>
     <string name="session_starter_prompt_pick_label">Infoga i meddelandet</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Kunde inte byta namn</string>
     <string name="session_sheet_status_description">Status</string>
-    <string name="session_rename_title">Byt namn på sessionen</string>
-    <string name="session_untitled_title">Session</string>
+    <string name="session_rename_title">Byt namn på chatten</string>
+    <string name="session_untitled_title">Chatt</string>
     <string name="session_pin">Fäst</string>
     <string name="session_pinned">Fäst</string>
     <string name="session_unread">Oläst</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">Förgrena</string>
     <string name="session_toggle_on_description">På</string>
     <string name="session_toggle_off_description">Av</string>
+    <string name="session_menu_thinking">Tänker</string>
+    <string name="session_menu_thinking_open">Alltid öppet</string>
+    <string name="session_menu_thinking_folded">Hopfällt</string>
+    <string name="session_menu_thinking_hidden">Dolt</string>
+    <string name="session_guard_menu_title">Hur fritt får den arbeta?</string>
+    <string name="session_guard_mode_ask">Fråga mig först</string>
+    <string name="session_guard_mode_big">Fråga vid stora saker</string>
+    <string name="session_guard_mode_go">Kör bara</string>
+    <string name="session_guard_go_sign_description">Kör bara är på. Inga frågor ställs. Tryck för att bli tillfrågad om stora saker igen.</string>
+    <string name="session_guard_switch_on_computer">Slå på det på din dator</string>
+    <string name="session_read_answers_aloud">Läs upp svaren</string>
     <string name="session_export">Exportera</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,13 +160,25 @@
     <string name="session_sheet_unknown_description">okänd</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Kostnad</string>
+    <string name="session_timers">Timers</string>
+    <string name="session_timers_every">Varje %1$s</string>
+    <string name="session_timers_next">Nästa: %1$s</string>
+    <string name="session_timers_waits">Väntar på %1$s</string>
+    <string name="session_timers_paused">Pausat</string>
+    <string name="session_timers_last_failed">Den senaste körningen misslyckades</string>
+    <string name="session_timers_options">Alternativ för %1$s</string>
+    <string name="session_timers_pause">Pausa</string>
+    <string name="session_timers_resume">Fortsätt</string>
+    <string name="session_timers_delete">Ta bort timer</string>
+    <string name="session_timers_delete_title">Ta bort den här timern?</string>
+    <string name="session_timers_failed">Kunde inte ändra timern</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Filer och länkar</string>
-    <string name="session_delete_session">Ta bort session</string>
+    <string name="session_delete_session">Radera chatten</string>
     <string name="session_rename_placeholder">Titel</string>
     <string name="session_auto_rename">Byt namn automatiskt</string>
     <string name="session_delete_confirm_title">Radera ”%1$s”?</string>
-    <string name="session_delete_confirm_message">Sessionen tas bort från servern för alla klienter.</string>
+    <string name="session_delete_confirm_message">Detta tar bort chatten från servern för alla klienter.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Flytta till bakgrunden</string>
     <string name="session_move_to_background_hint">Låt arbetet fortsätta i bakgrunden så att agenten kan läsa ditt nästa meddelande</string>
@@ -136,22 +220,24 @@
     <string name="session_dictation_preparing">Förbereder diktering…</string>
     <string name="session_message_placeholder">Meddelande</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Tillbaka till huvudsessionen</string>
-    <string name="session_header_open_from_catch_up_label">Öppna sessionen och avsluta Läs ikapp</string>
-    <string name="session_header_show_details_label">Visa sessionsdetaljer</string>
+    <string name="session_back_to_main_description">Tillbaka till huvudchatten</string>
+    <string name="session_header_open_from_catch_up_label">Öppna chatten och lämna Läs ikapp</string>
+    <string name="session_header_show_details_label">Visa chattens detaljer</string>
     <string name="session_header_syncing_description">Synkroniserar</string>
     <string name="session_header_last_known_description">Senast kända</string>
     <string name="session_menu_more_description">Mer</string>
     <string name="session_unpin">Lossa</string>
-    <string name="session_copy_session_id">Kopiera sessions-ID</string>
+    <string name="session_copy_session_id">Kopiera chatt-ID</string>
     <string name="session_mark_as_read">Markera som läst</string>
     <string name="session_mark_as_unread">Markera som oläst</string>
     <string name="session_unmute">Slå på aviseringar</string>
     <string name="session_menu_export_expanded_description">Utfälld</string>
     <string name="session_menu_export_collapsed_description">Hopfälld</string>
-    <string name="session_info">Sessionsinfo</string>
+    <string name="session_info">Chattinfo</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Fortsätt på %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Kunde inte ladda sessionen</string>
+    <string name="session_load_failed_title">Kunde inte öppna chatten</string>
     <string name="session_location_share_failed_title">Kunde inte dela platsen</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Stoppa det här skalet?</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Skicka meddelande</string>
     <string name="session_stop_description">Stoppa</string>
+    <string name="session_talk_title">Prata med Rho</string>
+    <string name="session_talk_how">Säg vad du vill och pausa: Rho svarar högt. Prata i mun på den, eller tryck på bollen, för att stoppa den.</string>
+    <string name="session_talk_stays_here">Gratis, ingen nyckel behövs. Din röst stannar på den här enheten; bara orden skickas till den här chatten.</string>
+    <string name="session_talk_leaves">Ingen nyckel behövs. Den här enheten kan ännu inte omvandla tal till ord på ditt språk själv, så dess taltjänst gör det på tillverkarens servrar. Orden skickas till den här chatten.</string>
+    <string name="session_talk_needs_key">Rösten du valde har ingen nyckel än. Tills dess kan du prata gratis.</string>
+    <string name="session_talk_needs_update">Rösten du valde behöver en nyare OpenRho på din dator. Tills dess kan du prata gratis.</string>
+    <string name="session_talk_start">Börja prata</string>
     <string name="session_start_voice_call_description">Starta röstsamtal</string>
     <string name="session_model_level_default">Standard</string>
 
@@ -265,7 +358,7 @@
     <string name="session_server_lost">%1$s är avstängd eller saknar internet</string>
     <string name="session_server_not_connected">%1$s är inte ansluten</string>
     <string name="session_server_no_internet">Du har inget internet</string>
-    <string name="session_server_chats_readable">Dina chattar går fortfarande att läsa här</string>
+    <string name="session_server_chats_readable">Dina chattar finns kvar att läsa här</string>
     <string name="session_server_maybe_closed">OpenRho kan vara stängt där</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Senast sedd: %1$s</string>
@@ -284,26 +377,40 @@
     <string name="session_something_went_wrong_sentence">Något gick fel.</string>
     <string name="session_load_earlier_failed">Kunde inte ladda tidigare meddelanden</string>
     <string name="session_move_to_background_failed">Kunde inte flytta till bakgrunden: %1$s</string>
-    <string name="session_move_failed_reason">Kunde inte flytta sessionen</string>
+    <string name="session_move_failed_reason">Kunde inte flytta chatten</string>
     <string name="session_delivery_waiting_to_send">Väntar på att skickas</string>
-    <string name="session_create_failed">Kunde inte skapa sessionen.</string>
+    <string name="session_create_failed">Kunde inte skapa chatten.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Uppdatera OpenRho på den här datorn för att börja något här.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Kunde inte aktivera %1$s. Meddelandet väntar.</string>
+    <string name="session_chat_connectors_title">Kopplingar</string>
+    <string name="session_chat_connectors_loading">Laddar…</string>
+    <string name="session_chat_connectors_empty">Den här datorn har inga anslutningar.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Läser lite mer: %1$s token</string>
+    <string name="session_chat_connectors_not_ready">Inte ansluten</string>
+    <string name="session_chat_connectors_connect_hint">Anslut den på din dator.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Det som är på lägger lite till varje svar: ungefär %1$s token.</string>
+    <string name="session_chat_connectors_free">Alla av. Sätt på det den här chatten behöver. Var och en lägger lite till varje svar.</string>
     <string name="session_switch_agent_failed">Kunde inte byta agent: %1$s</string>
     <string name="session_switch_model_failed">Kunde inte byta modell: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kunde inte skicka det väntande meddelandet nu: %1$s</string>
     <string name="session_pending_cancel_failed_details">Kunde inte avbryta det väntande meddelandet: %1$s</string>
     <string name="session_pending_queue_failed_details">Kunde inte lägga det väntande meddelandet i kö: %1$s</string>
     <string name="session_stopped_before_sent">Avbröts innan det skickades</string>
-    <string name="session_stop_failed">Kunde inte stoppa sessionen</string>
+    <string name="session_stop_failed">Kunde inte stoppa chatten</string>
     <string name="session_undo_message_failed">Kunde inte ångra meddelandet: %1$s</string>
     <string name="session_revert_failed">Kunde inte återställa</string>
     <string name="session_revert_failed_details">Kunde inte återställa: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Kunde inte byta namn på sessionen</string>
-    <string name="session_sheet_compact_failed_title">Kunde inte komprimera sessionen</string>
-    <string name="session_sheet_fork_failed_title">Kunde inte förgrena sessionen</string>
+    <string name="session_sheet_rename_failed_title">Kunde inte byta namn på chatten</string>
+    <string name="session_sheet_compact_failed_title">Kunde inte kompaktera chatten</string>
+    <string name="session_sheet_fork_failed_title">Kunde inte förgrena chatten</string>
     <string name="session_sheet_save_export_failed">Kunde inte spara exporten</string>
-    <string name="session_sheet_export_failed_title">Kunde inte exportera sessionen</string>
+    <string name="session_sheet_export_failed_title">Kunde inte exportera chatten</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Servern stöder inte filer</string>
@@ -317,20 +424,25 @@
         <item quantity="other">%1$d filer kunde inte läggas till.</item>
     </plurals>
     <string name="session_large_upload_title">Ladda upp %1$s?</string>
-    <string name="session_large_upload_message_one">”%1$s” är en stor fil. Meddelandet skickas när uppladdningen till din server är klar.</string>
+    <string name="session_large_upload_message_one">”%1$s” är en stor fil. Meddelandet skickas när uppladdningen till din dator är klar.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d fil är stor. Meddelandet skickas när uppladdningen till din server är klar.</item>
-        <item quantity="other">%1$d filer är stora. Meddelandet skickas när uppladdningen till din server är klar.</item>
+        <item quantity="one">%1$d fil är stor. Meddelandet skickas när uppladdningen till din dator är klar.</item>
+        <item quantity="other">%1$d filer är stora. Meddelandet skickas när uppladdningen till din dator är klar.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Ny session</string>
+    <string name="session_new_session_title">Ny chatt</string>
     <string name="session_pasted_text_screen_title">Inklistrad text</string>
     <string name="session_pasted_text_viewer_screen_title">Visare för inklistrad text</string>
     <string name="session_context_summary">%1$d%% av %2$s</string>
     <string name="session_context_accessibility_value">%1$d%% av %2$s token används</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Titta i mappen Nedladdningar och säg vad som kan bort. Ändra inget än.</string>
+    <string name="session_no_models_title">En sak kvar på din dator</string>
+    <string name="session_no_models_note">OpenRho frågar där vilket den ska tänka med. Välj ett, så kan du prata med det härifrån.</string>
+    <string name="session_no_models_done">Klart, starta</string>
+    <string name="session_starter_set_up">Hjälp mig att konfigurera %1$s i OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunde inte uppdatera utdata</string>
@@ -338,7 +450,7 @@
     <string name="session_shell_stop_failed">Kunde inte stoppa skalet</string>
     <string name="session_quote_remove_description">Ta bort citat</string>
     <string name="session_quote_comment_placeholder">Lägg till en kommentar (valfritt)…</string>
-    <string name="session_media_title">Sessionsmedia</string>
+    <string name="session_media_title">Chattmedia</string>
     <string name="session_media_filter_media">Media</string>
     <string name="session_media_filter_files">Filer</string>
     <string name="session_media_filter_links">Länkar</string>
@@ -350,11 +462,11 @@
     <string name="session_media_open_click_label">Öppna</string>
     <string name="session_media_open_link_click_label">Öppna länk</string>
     <string name="session_media_empty_media_title">Inga media</string>
-    <string name="session_media_empty_media_message">Bilder, videor och ljud som delas i den här sessionen visas här.</string>
+    <string name="session_media_empty_media_message">Bilder, videos och ljud som delas i den här chatten visas här.</string>
     <string name="session_media_empty_files_title">Inga filer</string>
-    <string name="session_media_empty_files_message">Dokument och inklistrad text från den här sessionen visas här.</string>
+    <string name="session_media_empty_files_message">Dokument och inklistrad text från den här chatten visas här.</string>
     <string name="session_media_empty_links_title">Inga länkar</string>
-    <string name="session_media_empty_links_message">Webblänkar som delas i den här sessionen visas här.</string>
+    <string name="session_media_empty_links_message">Webblänkar som delas i den här chatten visas här.</string>
     <string name="session_media_earlier_note">Tidigare meddelanden har inte lästs in ännu.</string>
     <string name="session_media_load_earlier">Ladda tidigare meddelanden</string>
     <string name="session_media_loading_earlier">Laddar…</string>

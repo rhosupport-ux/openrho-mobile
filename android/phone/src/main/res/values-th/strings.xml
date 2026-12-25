@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">ดาวน์โหลดโมเดล</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">หยุดชั่วคราวที่ %1$d%%</string>
+    <string name="phone_download_checking">กำลังตรวจสอบไฟล์…</string>
+    <string name="phone_download_ready">พร้อม</string>
+    <string name="phone_download_failed">ดาวน์โหลดไม่ได้</string>
+    <string name="phone_download_waiting">กำลังรอ</string>
+    <string name="phone_download_pause">หยุดชั่วคราว</string>
+</resources>

@@ -148,7 +148,7 @@
     <string name="session_guard_mode_big">ཆེ་བའི་ལཱ་ཚུ་ལུ་འདྲི།</string>
     <string name="session_guard_mode_go">ཐད་ཀར་ལཱ་འབད།</string>
     <string name="session_guard_go_sign_description">ཐད་ཀར་ལཱ་འབད་འདི་བཀུམ་ཡོདཔ་ཨིན། ག་ཡང་མི་འདྲིཝ་མེད། ཆེ་བའི་ལཱ་ཚུ་ལུ་ལོག་འདྲི་འབད་ནི་ལུ་ཨེབ།</string>
-    <string name="session_guard_switch_on_computer">ཁྱོད་ཀྱི་སར་བ་ནང་འདི་བཀུམ་འབད།</string>
+    <string name="session_guard_switch_on_computer">ཁྱོད་ཀྱི་གློག་རིག་གུ་ ཨཱོན་འབད།</string>
     <string name="session_read_answers_aloud">ལན་ཚུ་སྐད་ཤུགས་སྦེ་ལྷག་ནི།</string>
     <string name="session_export">ཕྱིར་བཙོང</string>
     <string name="session_export_markdown">Markdown</string>
@@ -330,8 +330,8 @@
     <string name="session_stop_description">བཀག་པ</string>
     <string name="session_talk_title">Rho དང་སྐད་བརྡ་འབད།</string>
     <string name="session_talk_how">ཁྱོད་ལུ་ག་ཅི་དགོཔ་བཤད་དེ་ཐེངས་ཅིག་བཀག་: Rho གིས་སྐད་ཐོག་ལས་ལན་ཨིན། ཁྱོད་རང་སླབ་བརྗོད་འབད་བ་ཅིན་འགག་, ཡང་ན་གུར་འདི་ལུ་ཨེབ།</string>
-    <string name="session_talk_stays_here">རི་མེན། ལྡེ་མིག་དགོ་མི་མེན། ཁྱོད་ཀྱི་སྐད་འདི་འགྲུལ་འཕྲིན་འདི་གུ་ར་ཨིན་; མིང་ཚིག་རྐྱངམ་ཅིག་ལཱ་ཡུན་འདི་ནང་འགྱོཝ་ཨིན།</string>
-    <string name="session_talk_leaves">ལྡེ་མིག་དགོ་མི་མེན། འགྲུལ་འཕྲིན་འདི་གིས་ཁྱོད་ཀྱི་སྐད་ཡིག་ནང་སྐད་བརྗོད་ལས་མིང་ཚིག་རང་འགྱུར་བཏང་མི་ཚུགས། དེ་ཡང་འགྲུལ་འཕྲིན་འདི་གི་སྐད་ཀྱི་ཞབས་ཏོག་འདི་གིས་བཟོ་བཀོད་པའི་སར་བར་ཚུ་གུ་འབདཝ་ཨིན། མིང་ཚིག་འདི་ལཱ་ཡུན་འདི་ནང་འགྱོཝ་ཨིན།</string>
+    <string name="session_talk_stays_here">རིན་མེད། ལྡེ་མིག་མི་དགོ། ཁྱོད་ཀྱི་སྐད་ ཐབས་འཕྲུལ་འདི་གུ་ར་སྡོདཔ་ཨིན། ཚིག་ཚུ་རྐྱངམ་ཅིག་ གླེང་མོལ་འདི་ནང་འགྱོཝ་ཨིན།</string>
+    <string name="session_talk_leaves">ལྡེ་མིག་མི་དགོ། ཐབས་འཕྲུལ་འདི་གིས་ ཁྱོད་ཀྱི་སྐད་ཡིག་ནང་ སྐད་འདི་རང་བཞིན་གྱིས་ ཚིག་ལུ་བསྒྱུར་མི་ཚུགས་པས། དེ་འབདཝ་ལས་ དེའི་སྐད་ཀྱི་ཞབས་ཏོག་གིས་ བཟོ་མིའི་སར་བར་ཚུ་གུ་འབདཝ་ཨིན། ཚིག་ཚུ་ གླེང་མོལ་འདི་ནང་འགྱོཝ་ཨིན།</string>
     <string name="session_talk_needs_key">ཁྱོད་ཀྱིས་གདམ་ཁ་རྐྱབས་པའི་སྐད་ལུ་ད་རེས་བྱིན་ལྡེ་མིག་མེད། ད་ལྟོ་ཁྱོད་རི་མེན་ཐོག་ལས་སླབ་ཚུགས།</string>
     <string name="session_talk_needs_update">ཁྱོད་ཀྱིས་གདམ་ཁ་རྐྱབས་པའི་སྐད་འདི་ལུ་ཁྱོད་ཀྱི་སར་བ་གུ་ OpenRho གསརཔ་དགོ། ད་ལྟོ་ཁྱོད་རི་མེན་ཐོག་ལས་སླབ་ཚུགས།</string>
     <string name="session_talk_start">སླབ་བརྗོད་འགོ་བཙུགས།</string>
@@ -378,12 +378,12 @@
     <string name="session_chat_connectors_loading">མངོན་གསལ་འབད་དོ།</string>
     <string name="session_chat_connectors_empty">སར་བ་འདི་གུ་མཐུད་འབྲེལ་ཚུ་མེད།</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">ཧེ་མ་ལས་ཅིག་སྦེ་ལག་ལེན་འཐབཝ: %1$s</string>
+    <string name="session_chat_connectors_each">དུམ་དྲག་ཅིག་མང་སུ་ལྷགཔ་ཨིན: ཊོ་ཀེན་ %1$s</string>
     <string name="session_chat_connectors_not_ready">མཐུད་མེདཔ།</string>
     <string name="session_chat_connectors_connect_hint">ཁྱོད་ཀྱི་སར་བ་གུ་མཐུད།</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">ཆ་མཉམ་ཧེ་མ་ལས་ཅིག་སྦེ་ལག་ལེན་འཐབཝ: %1$s</string>
-    <string name="session_chat_connectors_free">ལན་གུ་ཅིག་ཁར་ཡང་ཁ་སྐོང་འབད་མི་མེན།</string>
+    <string name="session_chat_connectors_free">ག་ར་ཁ་བསྡམས་ཏེ་ཡོད། ཁ་བཤད་འདི་ལུ་དགོཔ་ཡོད་མི་ ཁ་ཕྱེ། ཅིག་ཅིག་རེ་གིས་ ལན་ག་ར་ལུ་ཅུང་ཟད་ཅིག་སྣོན་འབདཝ་ཨིན།</string>
     <string name="session_switch_agent_failed">ལས་ཚབ་སོར་མ་ཚུགས། %1$s</string>
     <string name="session_switch_model_failed">དཔེ་ཚད་སོར་མ་ཚུགས། %1$s</string>
     <string name="session_pending_send_now_failed_details">བསྒུག་ཡོད་པའི་འཕྲིན་དོན་ད་ལྟོ་གཏང་མ་ཚུགས། %1$s</string>

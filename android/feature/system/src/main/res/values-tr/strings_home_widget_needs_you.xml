@@ -4,8 +4,8 @@
     <string name="system_home_widget_needs_you_description">İzinlere ve sorulara ana ekranınızdan yanıt verin.</string>
     <string name="system_home_widget_needs_you_caught_up">Hepsi gözden geçirildi</string>
     <plurals name="system_home_widget_needs_you_working">
-        <item quantity="one">%1$d oturum çalışıyor</item>
-        <item quantity="other">%1$d oturum çalışıyor</item>
+        <item quantity="one">%1$d sohbet çalışıyor</item>
+        <item quantity="other">%1$d sohbet çalışıyor</item>
     </plurals>
     <string name="system_home_widget_needs_you_position">%1$d/%2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Bir kez izin ver</string>

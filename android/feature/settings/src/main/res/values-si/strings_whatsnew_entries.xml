@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">පෙළ, ඡායාරූප සහ ගොනු යවන්න, නැතහොත් ටයිප් කිරීම වෙනුවට කතා කරන්න.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">ඕනෑම යෙදුමකින් කෙලින්ම සැසියකට බෙදාගන්න.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">සැසි ලැයිස්තුව විවෘත කර, නැවතුණු තැනින් දිගටම කරගෙන යන්න</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR සමඟ පිවිසෙන්න</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">ලිපිනයක් හෝ මුරපදයක් නොමැතිව, ඕනෑම තැනක සිට ඔබේ ගිණුමේ සේවාදායකවලට ළඟා වන්න.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple, Google, GitHub හෝ ඊමේල් සබැඳියකින් පිවිසෙන්න.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">පරිගණකයේ OpenRho එම ගිණුමෙන්ම පිවිසුණු විගස ඔබේ සේවාදායක ලැයිස්තුගත වේ.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">සේවාදායකයක් පිළිතුරු නොදෙන විට, පළමු තිරය දැන් උත්සාහ කළ යුතු දේ පවසයි.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">සැකසුම් › සේවාදායක › RHOBEAR ගිණුම</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">පිළිතුරක් වාර්තා කරන්න</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">පිළිතුරක් හානිකර හෝ වැරදි විට යෙදුමෙන් පිට නොවී RHOBEAR ට කියන්න.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">යවන්නේ කුමක්දැයි ඔබ මුලින්ම හරියටම දකී: පිළිතුර සහ එය ලියූ ආකෘතිය.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">එය ගිණුමකින් තොරව ක්‍රියා කරයි.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">සම්පූර්ණ පිළිතුරක් යටින් ඇති අවසාන බොත්තම තට්ටු කරන්න</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">පණිවිඩ ක්ෂේත්‍රයෙන් කතා කරන්න</string>
+    <string name="settings_whatsnew_entry_talk_summary">හඬ යතුරක් සමඟ හිස් පණිවිඩ ක්ෂේත්‍රයේ රැල්ලක් ඇත: මෙම කතාබහේ නියෝජිතයා සමඟ කතා කිරීමට එය තට්ටු කරන්න.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">යමක් ටයිප් කරන්න, එවිට එය යවන්න බවට පත් වේ.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">ළඟ ඇති මයික්‍රෆෝනය ඔබ කියන දේ ලියමින් සිටී.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">සැකසුම් › හඬ ඔබේම OpenAI යතුර දුරකථනයේම පිළිගනී. Google යතුර ඔබේ පරිගණකයට යයි.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">සැකසුම් › හඬ ඔබට පිළිතුරු කියවන හඬද තෝරයි.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">සවන් දීම වහාම ආරම්භ වේ, දිගු පිළිතුරුවලදීත්, නාද නිශ්ශබ්ද කර ඇති විටත්.</string>
+    <string name="settings_whatsnew_entry_talk_example">හිස් පණිවිඩ ක්ෂේත්‍රයේ රැල්ල තට්ටු කරන්න</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">ඔබ නොබැඳි වන්නේ ඇයිදැයි දැනගන්න</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">ඔබේ පරිගණකයේ OpenRho වසා ඇති විට, පරිගණකය අවසන් වරට ළඟා විය හැකි වූ විට, හෝ ඔබට අන්තර්ජාලය නැති විට ඔබේ දුරකථනය කියයි. ආපසු ආ විට එය තනිවම සම්බන්ධ වේ.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">එය කරන්නේ කුමක්දැයි බලන්න</string>
+    <string name="settings_whatsnew_entry_working_line_summary">නියෝජිතයා වැඩ කරන අතරතුර, කතාබහේ අවසාන පේළිය දැන් සිදුවන දේ පවසයි.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">සිතීම සහ දිගු විධාන තත්පර ගණන් කරයි.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">එය කියවන හෝ ලියන ගොනුව, විවෘත කරන අඩවිය සහ ක්‍රියාත්මක කරන විධානය නම් කරයි.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">යම් වේලාවක් වචනයක් නොඑන විට හෝ සම්බන්ධතාව බිඳෙන විට, එය එය කියයි.</string>
+    <string name="settings_whatsnew_entry_working_line_example">සිතමින්, මිනිත්තු 1 තත්පර 12</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google යතුරක් සමඟ ඇමතුම්</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">ඔබේ පරිගණකයේ Google යතුරක් කතා කිරීමට ප්‍රමාණවත්: රැල්ල ඇමතුම තනිවම ආරම්භ කරයි.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">එක් එක් ආකෘතිය ගැන වැඩි විස්තර</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">ආකෘති ලැයිස්තුව එක් එක් ආකෘතිය එකවර කොපමණ කියවයිද, රූප දකින ආකෘති අසල ඇසක්, සහ ඔබ තෝරන තුරු එය භාවිත කරන සිතීමේ මට්ටම පෙන්වයි.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">පිළිතුරු හඬ නගා කියවන්න</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">සැකසුම්, හඬ හෝ කතාබහ මෙනුවේ එක් ස්විචයක්, එවිට සෑම සම්පූර්ණ පිළිතුරක්ම ඔබට කියවනු ලැබේ.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">එය සිතන්නේ කුමක්දැයි බලන්න</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">සිතමින් යනුවෙන් ඇති පේළිය තට්ටු කර ආකෘතියේ සිතුවිලි ඒවා පැමිණෙන විට කියවන්න.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">එය පිළිතුරු දෙන විට, ඒවා නැවත විවෘත කළ හැකි එක් පේළියකට නැවේ, පැරණි කතාබහවලද.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">සැකසුම් › කතාබහ › සිතීම ඒවා ඔබේ සියලු උපාංගවල සැමවිට විවෘතව, නැවූ ලෙස හෝ සැඟවූව තබයි.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">සිතීමෙන් මිනිත්තු තුනකට පසු ඔබට දැන් පිළිතුරු දෙන්න, අඩුවෙන් සිතන්න හෝ දිගටම කරන්න යැයි කිව හැක.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">ආකෘතියේ නිෂ්පාදකයා සාරාංශයක් පමණක් හෝ කිසිවක් නොයවන විට, එය එය කියයි.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">තත්පර 43ක් සිතුවා</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">ඔබේ නියෝජිතයා තෝරන්න</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">ආකෘතිය අසල ඇති නම පිළිතුරු දෙන නියෝජිතයායි. වෙනත් එකක් තේරීමට එය තට්ටු කරන්න.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">සැකසුම් › ආකෘති ඔබ කිසිදා භාවිත නොකරන ආකෘති සඟවයි.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">සැකසුම් › කතාබහ සම්පූර්ණ පිළිතුරක් හෝ ප්‍රශ්නයක් සඳහා මෘදු හඬ ඇත. ඔබ ක්‍රියාත්මක කරන තුරු ඒවා අක්‍රියයි.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">මඟ හැර වේගවත් කරන්න</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">පිළිතුරක් හඬ නගා කියවන අතරතුර, තත්පර 15ක් ආපසු හෝ ඉදිරියට පැන හඬ වේගවත් කරන්න.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">1.25, 1.5 හෝ 2 ගුණයක් වේගවත් කිරීමට වේගය තට්ටු කරන්න. එය ඊළඟ පිළිතුර සඳහා එලෙසම පවතී.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">රේඛාව කොපමණ කියවා ඇත්දැයි පෙන්වයි.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">සවන් දෙන්න, ඉන්පසු 1× තට්ටු කරන්න</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">එක් තට්ටුවකින් නැවත ඇතුළු වන්න</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">ඔබේ RHOBEAR ගිණුමේ පරිගණකයක් නව පිවිසුමක් ඉල්ලන විට, එහි දැනුම්දීමේ පිවිසෙන්න යැයි ඇති අතර එය ගිණුම විවෘත කරයි, යුගල කිරීමේ ස්කෑනරය නොවේ.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">විශාල දේවලට පෙර අහයි</string>
+    <string name="settings_whatsnew_entry_big_things_summary">නියෝජිතයෙකු මකා දැමීමට, යැවීමට, ප්‍රකාශයට පත් කිරීමට, ගෙවීමට හෝ වෙනත් පරිගණකයකට ඇතුළු වීමට පෙර, කාඩ්පත කුමක්ද, කොතැනද, සහ ආපසු හැරවිය හැකිදැයි කියයි.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">ඔව් එක් වරක් හෝ මෙම මුළු කතාබහටම ගණන් ගනී.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">සැමවිට ඔබ අවසර දෙන්නේ කුමකටද සහ කොතැනදැයි හරියටම පෙන්වයි.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">නැහැ වචනයක් රැගෙන යයි: ඒ වෙනුවට එය කළ යුතු දේ ලියන්න.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">සැකසුම් › එයට කළ හැකි දේ සෑම දිගුකාලීන ඔව් එකක්ම ලැයිස්තුගත කරයි. එකක් තට්ටු කිරීමකින් ආපසු ගන්න.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">ඔබේ පරිගණකයේ OpenRho 2.6 අවශ්‍යයි.</string>
+    <string name="settings_whatsnew_entry_big_things_example">ෆෝල්ඩරයක් මැකීමට නියෝජිතයාගෙන් ඉල්ලා කාඩ්පත බලන්න</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho හි විවෘත කරන්න</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai හි “OpenRho හි විවෘත කරන්න” වචන ඔබේ පණිවිඩ ක්ෂේත්‍රයේ තබයි. ඔබ ඒවා කියවා, වෙනස් කර, ඔබම යවයි.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">සෑම කතාබහක්ම කරන්නේ කුමක්ද</string>
+    <string name="settings_whatsnew_entry_true_states_summary">ඔබේ ලැයිස්තුවේ සෑම කතාබහක්ම කුඩා රූපයකින් එහි තත්ත්වය කියයි: වැඩ කරමින්, රැඳී සිටී සහ කොපමණ කාලයක්, ඔබ අවශ්‍යයි, අවසන්, හෝ නැවතී ඇත සහ ඇයි.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">තල්ලු කළ වැඩ</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">නියෝජිතයෙකු ශාඛාවක් තල්ලු කරන විට හෝ pull request එකක් විවෘත කරන විට, පණිවිඩ ක්ෂේත්‍රයට ඉහළින් ඇති කාඩ්පත පරීක්ෂා සහ GitHub සබැඳියක් සමඟ එය පෙන්වයි.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">සෑම නිෂ්පාදකයෙකුගෙන්ම හඬ</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">හඬ පිටුව ඔබේ පරිගණකයට යතුරක් ඇති සෑම නිෂ්පාදකයෙකුම ලැයිස්තුගත කරයි, ඔබට පිළිතුරු කියවීමට සහ ඔබ කියන දේ ලිවීමට.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">නිෂ්පාදකයාගේ යතුර ඔබේ පරිගණකයේම පවතී: ඔබේ දුරකථනය එය කිසිදා නොදකී.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">හඬක් තෝරන්නට පෙර එය වාදනය කරන්න.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">නිෂ්පාදකයෙකු පිළිතුරු නොදෙන්නේ නම්, දුරකථනයේම හඬ ඒ ස්ථානය ගෙන එය කියයි.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">සැකසුම්, හඬ, ඉන්පසු කතා කරයි විවෘත කරන්න, නිෂ්පාදකයෙකු තෝරන්න, හඬක් තෝරා වාදනය තට්ටු කරන්න.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">ඔබේ දුරකථනයෙන් යතුරු එක් කරන්න</string>
+    <string name="settings_whatsnew_entry_keys_summary">සැකසුම් › යතුරු ඔබේ පරිගණකයට යතුරු ඇති ආකෘති නිෂ්පාදකයන් පෙන්වා මෙතැනින් එකක් එක් කරයි. යතුරු ගබඩා වන්නේ ඔබේ පරිගණකයේ මිස මෙම දුරකථනයේ නොවේ.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">නිෂ්පාදකයෙකු තෝරන්න, එහි යතුර අලවා සුරකින්න.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">එක් නිෂ්පාදකයෙකුට යතුරු කිහිපයක්ද? භාවිත කළ යුත්ත තෝරන්න.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">දුරස්ථව නම්, මුලින්ම මෙම දුරකථනයට ඔබේ පරිගණකයට එක් වරක් ඇතුළු වීමට ඉඩ දෙන්න.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">එයට යතුරක් එක් කර එකක් තෝරා ගත හැක. එයට යතුරක් කිසිදා කියවිය නොහැක.</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI යතුරක් එක් කර, ඉන්පසු කතාබහක් ආරම්භ කරන්න</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">ඔබේ කේතය දුරකථනයෙන් කියවන්න</string>
+    <string name="settings_whatsnew_entry_files_page_summary">කතාබහේ … මෙනුවේ ගොනු ඇත: එහිම ෆෝල්ඩරය, ෆෝල්ඩරයෙන් ෆෝල්ඩරය, ඔබේ දුරකථනයේ.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">වර්ණවලින් කියවීමට ගොනුවක් තට්ටු කරන්න, Markdown පිටුවක් ලෙස, රූප සහ PDF ඒවා පවතින ආකාරයෙන්.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">නමින් සෙවීම කතාබහේ ෆෝල්ඩරයේ ඕනෑම තැනක ඇති ගොනුවක් සොයා එය ඇති ෆෝල්ඩරය කියයි.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">ගොනුවක් අල්ලාගෙන සිටින්න, “පණිවිඩයට එක් කරන්න” එය ඔබේ පණිවිඩයේ @ සඳහනක් ලෙස තබයි.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… මෙනුවේ “සැඟවූ ගොනු පෙන්වන්න” තිත්කින් ආරම්භ වන නම් පෙන්වයි.</string>
+    <string name="settings_whatsnew_entry_files_page_example">කතාබහක් විවෘත කර, … තට්ටු කර, ඉන්පසු ගොනු</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">ඔබේ ණය</string>
+    <string name="settings_whatsnew_entry_credit_summary">“ඔබ” පිවිසී සිටින විට ඔබට RHOBEAR ණය කොපමණ ඉතිරිද යන්න පෙන්වයි.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">ග්‍රැෆයිට්, රෝස සහ පැහැදිලි වර්ණ</string>
+    <string name="settings_whatsnew_entry_skins_summary">නව පෙනුම් තුනක්, ඒ සෑම එකකටම තමන්ගේම දවසක් සහ රාත්‍රියක් ඇත.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">පැහැදිලි වර්ණ රතු සහ කොළ එක ලෙස දකින අයට අවසන්, රැඳී සිටින සහ නැවතූ දේ වෙන් කරයි.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">ආලෝක හෝ අඳුරු දැන් සැකසුම් සහ ඔබ හි ඉහළ දකුණු කෙළවරේ එක් තට්ටුවකි.</string>
+    <string name="settings_whatsnew_entry_skins_example">සැකසුම් › පෙනුම › තේමාව</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">මගේ සේවාදායක</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">ඔබ සම්බන්ධ කරන සෑම පරිගණකයකටම එක් තැනක් සහ එක් නමක් ඇති අතර, ඒ ගැන පණිවිඩය කුමක්දැයි කියයි.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">“ඔබ” හි ඔබේ සැලසුම</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“ඔබ” ඔබට ඇති සැලසුම සහ එය අලුත් වන්නේ කවදාදැයි පෙන්වයි. “සැලසුම අවලංගු කරන්න” ඔබ තබා ගන්නා දේ කියා, ඉන්පසු Google Play හි පිටුවම විවෘත කරයි.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">එක් බොත්තමක්, හැඩ තුනක්</string>
+    <string name="settings_whatsnew_entry_message_button_summary">පණිවිඩ ක්ෂේත්‍රයේ බොත්තම කතා කිරීමට රැල්ලක්, යැවීමට ඊතලයක් සහ නැවැත්වීමට හතරැස් ලකුණක් වන අතර, එකකින් අනෙකට වෙනස් වේ.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">ඔබේ පරිගණකයෙන් දැනුම්දීම්</string>
+    <string name="settings_whatsnew_entry_notifications_summary">ඔබේ පරිගණකය ධාවනය කරන සෑම කතාබහක් සඳහාම, කතාබහ අවසන් වන විට, ප්‍රශ්නයක් අසන විට හෝ අවසරයක් අවශ්‍ය වන විට මෙම දුරකථනයට කියයි.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">සැකසුම් › දැනුම්දීම්: කුමක් සඳහාදැයි තෝරන්න. ඔබ අවශ්‍ය වන විට, අවසන් වූ විට, යමක් වැරදුණු විට.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">ඔබේම Claude හෝ Codex පරිගණකයේ යමක් අහනවාද? එක් තට්ටුවකින් එහි යෙදුම විවෘත වේ.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">ඒවා යවන අනුවාදයකට ඔබේ පරිගණකයේ OpenRho යාවත්කාලීන කරන්න.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“අගුළු තිරයේ වචන සඟවන්න” වචන බැනරයෙන් ඈත් කරයි.</string>
+    <string name="settings_whatsnew_entry_notifications_example">දැනුම්දීම් ක්‍රියාත්මක කර, ඉන්පසු ඔබේ පරිගණකයේ කතාබහක් ධාවනය කරන්න</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">විවෘත මූලාශ්‍ර බලපත්‍ර</string>
+    <string name="settings_whatsnew_entry_licenses_summary">සැකසුම් දැන් Android සඳහා OpenRho සාදා ඇති සියල්ලේ බලපත්‍ර පෙන්වයි.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">කුසලතා සහ සම්බන්ධක, සක්‍රිය හෝ අක්‍රිය</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">සැකසුම්වල දැන් කුසලතා පිටුවක් සහ සම්බන්ධක පිටුවක් ඇත. ඔබේ පරිගණකය ඉදිරිපත් කරන දේ බලා, එක් එක්ක සක්‍රිය හෝ අක්‍රිය කරන්න.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">සෑම පේළියක්ම කරන දේ කියයි: සූදානම්, සම්බන්ධ වෙමින්, පිවිසීම අවශ්‍යයි, අක්‍රියයි හෝ සම්බන්ධ විය නොහැකි විය.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">පිවිසීම අවශ්‍ය සම්බන්ධකයක් මෙහි පිවිසෙන්න හෝ එය කළ යුතු තැන කියයි.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">මෙම දුරකථනයෙන් කිසිවක් එක් කරන හෝ ඉවත් කරන්නේ නැත.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">සැකසුම් › සම්බන්ධක විවෘත කර එකක් අක්‍රිය කරන්න</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">ඔබ කතා කරන අතරතුර එයට රූපයක් පෙන්වන්න</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">ඇමතුමක් අතරතුර පණිවිඩ ක්ෂේත්‍රයට රූපයක් එක් කර ඒ ගැන අසන්න. එය ඔබ ඊළඟට කියන දේ සමඟ යයි.</string>
+    <string name="settings_whatsnew_entry_timers_title">කතාබහ විස්තරවල ටයිමර</string>
+    <string name="settings_whatsnew_entry_timers_summary">කතාබහක් සකසා ඇති ටයිමර සහ එක් එක්ක ඊළඟට ධාවනය වන්නේ කවදාදැයි බලන්න. එකක් විරාම කරන්න හෝ මකන්න.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">ඔබේ දුරකථනයේ ජීවත් වන හඬක්</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba එක් වරක් බාගන්න, එවිට ඇය ඔබට පිළිතුරු ඉංග්‍රීසියෙන්, අන්තර්ජාලයෙන් තොරව කියවයි.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">ඔබට ඇසෙන කිසිවක් ඔබේ දුරකථනය හැර නොයයි.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">ඇය සැකසුම්, හඬ, කතා කරයි හි Android හඬ අසල තෝරන්න.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">සැකසුම්, මෙම දුරකථනයේ ආකෘති විවෘත කර හඬ යටතේ Alba බාගන්න</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">කතාබහ සහ කේතය</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">ලැයිස්තුවේ දැන් ටැබ් දෙකක් ඇත: කතා කිරීමට, ටයිමර සහ ඔබේ නියෝජිතයා සඳහා කතාබහ සහ ගොඩනැගීමට කේතය.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">කතාබහ ආරම්භ වන්නේ මෙවලම් කිහිපයකිනි. එක් කතාබහකට පමණක් සම්බන්ධකයක් ක්‍රියාත්මක කිරීමට + විවෘත කරන්න.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">කේතය පෙර පරිදිම සියලු මෙවලම් සමඟ ක්‍රියා කරයි.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">තවම කතාබහ ටැබ් නැති පරිගණකයක් ලැයිස්තුව පැවති ආකාරයටම තබයි.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">ලැයිස්තුවට ඉහළින් ඇති කතාබහ තට්ටු කර, ඉන්පසු නව කතාබහ</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">ඔබ වෙනුවෙන්</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“වටපිට බලන්න” දැන් “ඔබ වෙනුවෙන්” වී ඇත: කතාබහ බැලීමට වටින එක දෙයක් පෙන්වා එයට අවශ්‍ය එක ප්‍රශ්නයක් අසයි.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">තේරීමක් තට්ටු කරන්න හෝ ඔබේම වචනවලින් ලියන්න. ඔබේ පිළිතුර එම කතාබහට සාමාන්‍ය පණිවිඩයක් ලෙස යයි.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“පසුව” කාඩ්පත ඊළඟ වාරයට තබයි. “අවසන්” එය පසෙකලයි, “පසුගමනය” එය ආපසු ගෙන එයි.</string>
+    <string name="settings_whatsnew_entry_for_you_example">ඔබේ කතාබහට ඉහළින් ඇති “ඔබ වෙනුවෙන්” විවෘත කර පළමු කාඩ්පතට පිළිතුරු දෙන්න</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">මෙම දුරකථනයේ ආකෘති</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">ආකෘතිවලට දුරකථනයේම, නොමිලේ සහ අන්තර්ජාලයෙන් තොරව පිළිතුරු දිය හැක. සම්බන්ධකයකට ඒවා භාවිත කිරීමට ඔබ ඉඩ දෙන්නේ නැති නම්, ඔබේ වචන එහිම පවතී.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">ගැලපෙන ආකෘතියක් තෝරන්න, එය ගන්නා ඉඩ බලන්න, එහි බාගැනීම විරාම කරන්න හෝ දිගටම කරන්න.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">ඔබේ පරිගණකයේ කතාබහ දිගටම කරන්න: කතාබහ මෙනුවේ පරිගණකයේ නම සමඟ “මෙහි දිගටම කරන්න” ඇත.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">සැකසුම් විවෘත කර, ඉන්පසු මෙම දුරකථනයේ ආකෘති</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">දැන් වැඩ කරමින්</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“මගේ සේවාදායක” හි ඔබ සුරැකි සෑම පරිගණකයක් සඳහාම පිටුවක් ඇත: එය කෙසේද සහ දැන් එහි ක්‍රියාත්මක වන කතාබහ මොනවාද.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">කතාබහක් විවෘත කිරීමට එය තට්ටු කරන්න, වෙනත් පරිගණකයක වුවද: දුරකථනය මුලින් එතැනට මාරු වේ.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">ඔබ, මගේ සේවාදායක, ඉන්පසු දැන් වැඩ කරමින් විවෘත කරන්න</string>
 </resources>

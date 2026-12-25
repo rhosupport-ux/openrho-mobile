@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Новое</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Новая сессия</string>
+    <string name="settings_whatsnew_action_new_session">Новый чат</string>
     <string name="settings_whatsnew_action_try_it">Попробовать</string>
-    <string name="settings_whatsnew_action_try_it_hint">Открыть новую сессию с готовым запросом</string>
+    <string name="settings_whatsnew_action_try_it_hint">Открыть новый чат с уже введённым запросом</string>
     <string name="settings_whatsnew_action_choose_model">Выбрать модель</string>
     <string name="settings_whatsnew_action_start_call">Начать звонок</string>
     <string name="settings_whatsnew_action_set_up_voice">Настроить голосовой режим</string>
@@ -19,18 +19,21 @@
     <string name="settings_whatsnew_action_open_page">Открыть %1$s</string>
     <string name="settings_whatsnew_page_servers">Серверы</string>
     <string name="settings_resonance_clipboard_empty">Буфер обмена пуст</string>
-    <string name="settings_resonance_link_problem">Введите полную ссылку сопряжения из «Настройки → Сопряжение» в OpenRho desktop.</string>
+    <string name="settings_resonance_link_problem">Введите полную ссылку сопряжения из Machines → Pair a Phone в OpenRho на компьютере (в старых версиях: Settings → Pairing).</string>
     <string name="settings_resonance_scan_code">Сканировать код</string>
+    <string name="settings_resonance_scan_hint">Наведите камеру на код</string>
     <string name="settings_resonance_paste_link">Вставить ссылку</string>
     <string name="settings_resonance_no_camera_title">Камера недоступна</string>
     <string name="settings_resonance_camera_off_title">Доступ к камере отключён</string>
     <string name="settings_resonance_camera_off_message">Разрешите доступ к камере в Настройках, чтобы сканировать код сопряжения, или вставьте ссылку.</string>
-    <string name="settings_resonance_no_camera_message">Скопируйте ссылку сопряжения из «Настройки → Сопряжение» в OpenRho desktop на вашем сервере и вставьте её здесь.</string>
+    <string name="settings_resonance_no_camera_message">Скопируйте ссылку сопряжения из Machines → Pair a Phone в OpenRho на компьютере (в старых версиях: Settings → Pairing) и вставьте её сюда.</string>
+    <string name="settings_resonance_pairing">Подключение…</string>
+    <string name="settings_resonance_connected">Ваш компьютер подключён.</string>
     <string name="settings_resonance_failure_title">Не удалось создать пару</string>
     <string name="settings_resonance_copy_error_report">Копировать отчёт об ошибке</string>
     <string name="settings_resonance_add_server">Добавить сервер</string>
     <string name="settings_resonance_link_header">Ссылка сопряжения</string>
-    <string name="settings_resonance_link_hint">Скопируйте её из **«Настройки → Сопряжение»** в OpenRho desktop.</string>
+    <string name="settings_resonance_link_hint">Скопируйте её из **Machines → Pair a Phone** в OpenRho на компьютере.</string>
     <string name="settings_resonance_name_header">Имя сервера (необязательно)</string>
     <string name="settings_resonance_name_label">Имя сервера</string>
     <string name="settings_resonance_paste">Вставить</string>
@@ -40,7 +43,7 @@
     <string name="settings_resonance_password_header">Пароль (необязательно)</string>
     <string name="settings_resonance_hide_password">Скрыть пароль</string>
     <string name="settings_resonance_show_password">Показать пароль</string>
-    <string name="settings_resonance_password_hint">Используйте пароль, заданный при настройке вашего сервера OpenRho. Чтобы увидеть его, выполните команду rho service get password на компьютере, где запущен сервер.</string>
+    <string name="settings_resonance_password_hint">Используйте пароль, который задали при настройке вашего сервера OpenRho. Увидеть его можно командой rho service get password на этом компьютере.</string>
     <string name="settings_resonance_address_problem">Введите корректный HTTP- или HTTPS-адрес сервера.</string>
     <string name="settings_resonance_no_link_prompt">Нет ссылки сопряжения?</string>
     <string name="settings_resonance_enter_address">Ввести адрес сервера</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Добавить заголовок</string>
     <string name="settings_resonance_headers_detail">Отправляются с каждым запросом для прокси перед сервером, например Cloudflare Access.</string>
     <string name="settings_resonance_pair">Создать пару</string>
+    <string name="settings_resonance_scan_where">В OpenRho на компьютере: Machines, затем Pair a Phone.</string>
+    <string name="settings_resonance_scan_older">В старом OpenRho: Настройки, затем Сопряжение.</string>
+    <string name="settings_resonance_pairing_note">Ваш телефон и компьютер\nищут друг друга.</string>
+    <string name="settings_resonance_connected_picked">Выбрано для него: %1$s.</string>
 </resources>

@@ -3,12 +3,12 @@
     <string name="local_this_phone">See telefon</string>
     <string name="local_this_tablet">See tahvelarvuti</string>
     <string name="local_chat_gone">See seanss on kadunud</string>
-    <string name="local_chat_delete_failed">Seda seanssi ei saanud kustutada</string>
+    <string name="local_chat_delete_failed">Seda vestlust ei õnnestunud kustutada</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Seda seanssi ei saanud salvestada sellel %1$s-l</string>
     <string name="local_still_answering">Vastab edasi. Peata see esmalt, või oota.</string>
-    <string name="local_answering_elsewhere">Vastab edasi teises seansis. Peata see teine esmalt, või oota.</string>
-    <string name="local_text_only">Mudel sellel %1$s-l loeb ainult teksti. Saada see oma serverisse.</string>
+    <string name="local_answering_elsewhere">Vastab veel teises vestluses. Peata see enne või oota.</string>
+    <string name="local_text_only">Selle %1$s mudel loeb ainult teksti. Saada see oma arvutisse.</string>
     <string name="local_no_words">Mudel peatub enne vastust. Ünne selle teistel sõnadega, või vali suurem mudel.</string>
     <string name="local_model_stopped">Mudel sellel %1$s-l peatub. Saada sõnum uuesti, või vali väiksem mudel.</string>
     <string name="local_left_the_app">Vastus katkesi, kui lahkusid sovellust. Mudel sellel %1$s-l vastab ainult siis, kui sovellus on avatud.</string>

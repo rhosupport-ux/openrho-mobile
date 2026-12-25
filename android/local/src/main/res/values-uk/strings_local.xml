@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Цей телефон</string>
+    <string name="local_this_tablet">Цей планшет</string>
+    <string name="local_chat_gone">Цього чату більше немає</string>
+    <string name="local_chat_delete_failed">Не вдалося видалити цей чат</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Не вдалося зберегти цей чат на цьому %1$s</string>
+    <string name="local_still_answering">Ще відповідає. Спершу зупиніть або зачекайте.</string>
+    <string name="local_answering_elsewhere">Ще відповідає в іншому чаті. Спершу зупиніть той чи зачекайте.</string>
+    <string name="local_text_only">Модель на цьому пристрої (%1$s) розуміє лише текст. Надішліть це на свій комп\'ютер.</string>
+    <string name="local_no_words">Модель зупинилася до того, як відповіла. Сформулюйте інакше або виберіть більшу модель.</string>
+    <string name="local_model_stopped">Модель на цьому пристрої (%1$s) зупинилася. Надішліть повідомлення ще раз або виберіть меншу модель.</string>
+    <string name="local_left_the_app">Відповідь зупинилася, коли ви вийшли із застосунку. Модель на цьому пристрої (%1$s) може відповідати лише тоді, коли застосунок відкритий.</string>
+    <string name="local_question_answered">На це запитання вже відповіли</string>
+    <string name="local_tool_stopped">Зупинено</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s не відповів.</string>
+    <string name="local_hand_over_too_old">%1$s ще не може перейняти чат. Оновіть там OpenRho.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Не вдалося передати цей чат %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">На цьому %1$s немає моделі. Обрати її можна в налаштуваннях, у розділі «Моделі».</string>
+    <string name="local_model_gone">Моделі цього чату більше немає на цьому %1$s. Виберіть іншу.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Вхід було закрито, тому нічого не змінилося. Торкніться знову, коли будете готові.</string>
+    <string name="local_connector_sign_in_failed">Увійти тут не вдалося. Якщо розробник конектора надав вам ключ, вставте його та спробуйте знову.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">За цією адресою немає відповіді. Перевірте її та переконайтеся, що цей пристрій (%1$s) підключено до інтернету.</string>
+    <string name="local_connector_not_a_connector">Ця адреса відповідає, але не як конектор. Уточніть це в того, хто її дав.</string>
+    <string name="local_connector_already_here">Цей конектор уже тут.</string>
+    <string name="local_connector_no_tools">У цього конектора ще немає інструментів.</string>
+    <string name="local_connector_bad_address">Це не адреса. Вона має вигляд https://example.com/mcp.</string>
+    <string name="local_connector_full">Увімкнено %1$d інструментів, а модель на телефоні більше не зможе їх розрізняти. Спершу вимкніть один.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Цей %1$s не зміг це зберегти. Перевірте, чи лишилося вільне місце.</string>
+</resources>

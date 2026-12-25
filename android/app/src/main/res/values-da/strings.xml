@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Kunne ikke tilføje delte elementer</string>
-    <string name="app_alert_open_session_failed_title">Kunne ikke åbne sessionen</string>
+    <string name="app_alert_open_session_failed_title">Kunne ikke åbne chat</string>
     <string name="app_alert_pairing_failed_title">Kunne ikke parre med serveren</string>
     <string name="app_pairing_confirm">Par</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Rediger %1$s</string>
     <string name="app_servers_remove_description">Fjern %1$s</string>
     <string name="app_servers_remove_confirm_title">Fjern %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Dette fjerner den gemte adresse og adgangskode på denne %1$s. Sessioner på serveren påvirkes ikke.</string>
+    <string name="app_servers_remove_confirm_message">Dette glemmer adressen og adgangskoden på denne %1$s. Chats på serveren påvirkes ikke.</string>
     <string name="app_servers_remove_confirm">Fjern server</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Tjek, at computeren er tændt, at OpenRho er åbent på den, og at denne telefon er på samme Wi-Fi.</string>
-    <string name="app_error_check_computer">Tjek, at computeren er tændt, og at OpenRho er åbent på den.</string>
+    <string name="app_error_check_same_network">Tjek at computeren er tændt, at OpenRho er åbnet på den, og at denne telefon er på det samme Wi-Fi.</string>
+    <string name="app_error_check_computer">Tjek at computeren er tændt, og at OpenRho er åbnet på den.</string>
     <string name="app_error_check_address">Tjek adressen for tastefejl. Hvis den ender på .ts.net, så slå Tailscale til på denne telefon.</string>
     <string name="app_error_check_internet">Tjek denne telefons internetforbindelse.</string>
     <string name="app_error_phase">Fase: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Valgfrit</string>
     <string name="app_connection_progress_pairing">Parrer</string>
     <string name="app_connection_progress_connecting">Opretter forbindelse</string>
-    <string name="app_connection_progress_loading_sessions">Indlæser sessioner</string>
+    <string name="app_connection_progress_loading_sessions">Indlæser chats</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Par med %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Parring</string>
     <string name="app_error_phase_connect">Forbind</string>
-    <string name="app_error_phase_load_sessions">Indlæs sessioner</string>
+    <string name="app_error_phase_load_sessions">Indlæs chats</string>
     <string name="app_error_candidate_detail">Kandidat %1$d: %2$s</string>
     <string name="app_error_invalid_address">Ikke tilgængelig (ugyldig adresse)</string>
     <string name="app_error_title_pair">Kunne ikke parre</string>
-    <string name="app_error_title_load_sessions">Kunne ikke indlæse sessioner</string>
+    <string name="app_error_title_load_sessions">Kunne ikke indlæse chats</string>
     <string name="app_error_title_connect">Kunne ikke forbinde til %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Kunne ikke forbinde til %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">serveren</string>
+    <string name="app_resonance_server_fallback_name">Din computer</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Navn</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Din udklipsholder er tom</string>
     <string name="app_paste_not_a_pairing_link">Det er ikke et parringslink</string>
-    <string name="app_server_no_longer_saved">Denne server er ikke længere gemt på denne %1$s. Forbind til den igen for at åbne sessionen.</string>
-    <string name="app_session_no_longer_available">Den kan være slettet, eller serveren er måske ikke tilgængelig.</string>
+    <string name="app_server_no_longer_saved">Denne server er ikke længere gemt på denne %1$s. Forbind til den igen for at åbne chatten.</string>
+    <string name="app_session_no_longer_available">Den er måske slettet, eller serveren er måske ikke tilgængelig.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Forbundet til %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">For at slette din konto skal du logge ud, logge ind igen og slette den inden for 5 minutter. Så ved vi, at det er dig.</string>
     <string name="app_account_delete_apple_plan">Du har et abonnement via App Store. Opsig det dér først, og slet derefter din konto.</string>
     <string name="app_account_delete_failed">Din konto kunne ikke slettes. Prøv igen, eller skriv til support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Der er endnu ingen servere på din konto. Åbn OpenRho desktop på din server og log ind dér med samme konto.</string>
+    <string name="app_account_no_servers">Ingen servere på din konto endnu. Åbn OpenRho på din computer, og log ind der med den samme konto.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>
     <string name="app_account_no_browser">Der er ingen browser på denne telefon til at logge ind med. Installér eller aktivér en browser, og prøv igen.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Behold mit abonnement</string>
     <string name="app_plans_cancel_at_google">Opsig hos Google</string>
     <string name="app_plans_delete_first">Google Play fornyer stadig dit abonnement. Opsig det først der, og slet så din konto.</string>
-    <string name="app_pairing_invalid_code">Det er ikke en OpenRho-parringskode. Åbn Indstillinger → Parrer i OpenRho desktop på din server, og scan derefter QR-koden eller kopier linket.</string>
+    <string name="app_pairing_invalid_code">Det er ikke en OpenRho-parringskode. Åbn OpenRho på din computer, og gå til Maskiner → Par en telefon (ældre versioner: Indstillinger → Parrer), og scan dens QR-kode, eller kopier dens link.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruge “%1$s” fra denne parringskode, fordi den %2$s.</string>
-    <string name="app_pairing_loopback">Den server lytter kun på localhost, så denne %1$s kan ikke få forbindelse til den. Par i stedet via Indstillinger → Parrer i OpenRho desktop, som virker fra ethvert netværk.</string>
+    <string name="app_pairing_loopback">Den server lytter kun på localhost, så denne %1$s kan ikke nå den. Par i stedet fra Maskiner → Par en telefon i OpenRho på din computer (ældre versioner: Indstillinger → Parrer), hvilket virker fra ethvert netværk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveren, du delte til, er ikke længere gemt på denne enhed. Forbind til den igen, og del igen.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sidst brugt</string>
-    <string name="app_server_form_hint_new">Indsæt parringslinket fra Indstillinger → Parrer i OpenRho desktop, eller brug den adresse og adgangskode, din OpenRho-server kører med.</string>
+    <string name="app_server_form_hint_new">Indsæt parringslinket fra Maskiner → Par en telefon i OpenRho på din computer (ældre versioner: Indstillinger → Parrer), eller brug den adresse og adgangskode, din OpenRho-server kører med.</string>
     <string name="app_server_form_hint_edit_paired">Ændringer gemmes, når serveren forbindes. Denne server blev parret, så adgangskoden er et sessionstoken. Scan en ny parringskode i stedet for at ændre den.</string>
     <string name="app_server_form_hint_edit">Ændringer gemmes, når serveren forbindes.</string>
-    <string name="app_account_unreachable">Kan ikke få forbindelse til login lige nu. Tjek dit internet, eller forbind din server i stedet.</string>
+    <string name="app_account_unreachable">Login kan ikke nås lige nu. Tjek dit internet, eller forbind din computer i stedet.</string>
 </resources>

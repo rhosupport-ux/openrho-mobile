@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Çalışıyor</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Bitti</string>
+    <string name="session_state_pull_request_open">Çekme isteği açık</string>
+    <string name="session_state_merged">Birleştirildi</string>
+    <string name="session_state_needs_you">Sizi bekliyor</string>
+    <string name="session_state_needs_you_sign_in">Sizi bekliyor: oturum açın</string>
+    <string name="session_state_working">Çalışıyor</string>
+    <string name="session_state_waiting">Bekliyor</string>
+    <string name="session_state_waiting_timer">Bir zamanlayıcı bekleniyor</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">%1$s saatine kadar bir zamanlayıcı bekleniyor</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Sınır bekleniyor</string>
+    <string name="session_state_waiting_limit_until">%1$s saatine kadar sınır bekleniyor</string>
+    <string name="session_state_waiting_agent">Bir ajan bekleniyor</string>
+    <string name="session_state_waiting_agent_until">%1$s saatine kadar bir ajan bekleniyor</string>
+    <string name="session_state_stopped">Durduruldu</string>
+    <string name="session_state_stopped_error">Durduruldu: hata oluştu</string>
+    <string name="session_state_stopped_credit">Durduruldu: kredi yok</string>
+    <string name="session_state_stopped_limit">Durduruldu: plan sınırı</string>
+    <string name="session_state_stopped_by_you">Durduruldu: siz durdurdunuz</string>
+    <string name="session_state_unknown">Bilinmiyor</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Canlı</string>
+    <string name="session_pushed_closed">Kapalı</string>
+    <string name="session_pushed_draft">Taslak</string>
+    <string name="session_pushed_conflict">Çakışma</string>
+    <string name="session_pushed_checks_failed">Kontroller Başarısız</string>
+    <string name="session_pushed_needs_work">Çalışma Gerekli</string>
+    <string name="session_pushed_checks_running">Kontroller Çalışıyor</string>
+    <string name="session_pushed_reviewed">İncelendi</string>
+    <string name="session_pushed_pushed">Gönderildi</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Doğrudan %1$s dalına gönderildi</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d dosya, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d dosya, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d tane daha</item>
+        <item quantity="other">%1$d tane daha</item>
+    </plurals>
+    <string name="session_pushed_open_site">Siteyi Aç</string>
+    <string name="session_pushed_view_pull_request">Çekme İsteğini Görüntüle</string>
+    <string name="session_pushed_open_pull_request">Çekme İsteğini Aç</string>
+    <string name="session_pushed_sign_in">Kontrolleri burada görmek için bilgisayarınızda GitHub\'da oturum açın.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Çalışan alt temsilcileri, betikleri ve kabukları göster</string>
     <string name="session_background_work_collapsed_description">Daraltıldı</string>
     <string name="session_background_work_expanded_description">Genişletildi</string>
-    <string name="session_background_work_open_subagent_label">Alt temsilcinin oturumunu aç</string>
+    <string name="session_background_work_open_subagent_label">Alt temsilcinin sohbetini aç</string>
     <string name="session_background_work_show_shell_label">Kabuğun çıktısını göster</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Önerilen</string>
+    <string name="session_for_you_placeholder">Kendi sözlerinizle söyleyin</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Hedefi göster</string>
     <string name="session_goal_following">Hedef takip ediliyor</string>
@@ -48,7 +98,8 @@
     <string name="session_delivery_steer">Yönlendir</string>
     <string name="session_delivery_queue">Sıraya al</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Oturumun nerede başlayacağını seçin</string>
+    <string name="session_draft_project_choose_label">Sohbetin nerede başlayacağını seçin</string>
+    <string name="session_draft_computer_choose">Bilgisayar seçin</string>
     <string name="session_project_choose_folder">Klasör seç…</string>
     <string name="session_project_all_projects">Tüm projeler</string>
     <string name="session_project_selected_description">Seçili</string>
@@ -62,15 +113,25 @@
     <string name="session_folder_empty_title">Klasör yok</string>
     <string name="session_folder_search_empty_title">“%1$s” için sonuç bulunamadı</string>
     <string name="session_folder_search_empty_message">Yazımı kontrol edin veya başka bir arama yapın.</string>
+    <string name="session_files_title">Dosyalar</string>
+    <string name="session_files_search">Dosyalarda Ara</string>
+    <string name="session_files_menu">Daha fazla</string>
+    <string name="session_files_show_hidden">Gizli Dosyaları Göster</string>
+    <string name="session_files_empty">Bu klasörde hiçbir şey yok.</string>
+    <string name="session_files_no_match">Bu adda dosya yok.</string>
+    <string name="session_files_open_failed">Klasör Açılamadı</string>
+    <string name="session_files_search_failed">Bu Klasörde Aranamadı</string>
+    <string name="session_files_add_to_message">İletiye Ekle</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Sunucuyu düzenle…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Önce ne yapalım?</string>
     <string name="session_starter_prompt_pick_label">Mesaja ekle</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Yeniden adlandırılamadı</string>
     <string name="session_sheet_status_description">Durum</string>
-    <string name="session_rename_title">Oturumu yeniden adlandır</string>
-    <string name="session_untitled_title">Oturum</string>
+    <string name="session_rename_title">Sohbeti yeniden adlandır</string>
+    <string name="session_untitled_title">Sohbet</string>
     <string name="session_pin">Sabitle</string>
     <string name="session_pinned">Sabitlendi</string>
     <string name="session_unread">Okunmamış</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">Dallandır</string>
     <string name="session_toggle_on_description">Açık</string>
     <string name="session_toggle_off_description">Kapalı</string>
+    <string name="session_menu_thinking">Düşünüyor</string>
+    <string name="session_menu_thinking_open">Her Zaman Açık</string>
+    <string name="session_menu_thinking_folded">Katlandı</string>
+    <string name="session_menu_thinking_hidden">Gizli</string>
+    <string name="session_guard_menu_title">Ne kadar serbest çalışabilir?</string>
+    <string name="session_guard_mode_ask">Önce bana sor</string>
+    <string name="session_guard_mode_big">Önemli şeyleri sor</string>
+    <string name="session_guard_mode_go">Sormadan devam et</string>
+    <string name="session_guard_go_sign_description">Sormadan devam et açık. Hiçbir şey sorulmaz. Önemli şeylerin yeniden sorulması için dokunun.</string>
+    <string name="session_guard_switch_on_computer">Sunucunuzda açın</string>
+    <string name="session_read_answers_aloud">Yanıtları sesli oku</string>
     <string name="session_export">Dışa aktar</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,13 +160,25 @@
     <string name="session_sheet_unknown_description">Bilinmiyor</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Maliyet</string>
+    <string name="session_timers">Zamanlayıcılar</string>
+    <string name="session_timers_every">Her %1$s</string>
+    <string name="session_timers_next">Sonraki: %1$s</string>
+    <string name="session_timers_waits">%1$s bekler</string>
+    <string name="session_timers_paused">Duraklatıldı</string>
+    <string name="session_timers_last_failed">Son çalıştırma başarısız oldu</string>
+    <string name="session_timers_options">%1$s için seçenekler</string>
+    <string name="session_timers_pause">Duraklat</string>
+    <string name="session_timers_resume">Sürdür</string>
+    <string name="session_timers_delete">Zamanlayıcıyı sil</string>
+    <string name="session_timers_delete_title">Bu zamanlayıcı silinsin mi?</string>
+    <string name="session_timers_failed">Zamanlayıcı Değiştirilemedi</string>
     <string name="session_sheet_media">Medya</string>
     <string name="session_sheet_media_value">Dosyalar ve bağlantılar</string>
-    <string name="session_delete_session">Oturumu sil</string>
+    <string name="session_delete_session">Sohbeti sil</string>
     <string name="session_rename_placeholder">Başlık</string>
     <string name="session_auto_rename">Otomatik adlandır</string>
     <string name="session_delete_confirm_title">“%1$s” silinsin mi?</string>
-    <string name="session_delete_confirm_message">Bu işlem, oturumu tüm istemciler için sunucudan kaldırır.</string>
+    <string name="session_delete_confirm_message">Bu, sohbeti sunucudaki tüm istemciler için kaldırır.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Arka plana taşı</string>
     <string name="session_move_to_background_hint">Ajanın sonraki mesajınızı okuyabilmesi için devam eden işi arka planda sürdürün</string>
@@ -136,22 +220,24 @@
     <string name="session_dictation_preparing">Sesle yazma hazırlanıyor…</string>
     <string name="session_message_placeholder">Mesaj</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Ana oturuma dön</string>
-    <string name="session_header_open_from_catch_up_label">Oturumu aç ve gözden geçirmeyi kapat</string>
-    <string name="session_header_show_details_label">Oturum ayrıntılarını göster</string>
+    <string name="session_back_to_main_description">Ana sohbete geri dön</string>
+    <string name="session_header_open_from_catch_up_label">Sohbeti aç ve Gözden Geçir\'den çık</string>
+    <string name="session_header_show_details_label">Sohbet ayrıntılarını göster</string>
     <string name="session_header_syncing_description">Eşitleniyor</string>
     <string name="session_header_last_known_description">Son bilinen</string>
     <string name="session_menu_more_description">Daha fazla</string>
     <string name="session_unpin">Sabitlemeyi kaldır</string>
-    <string name="session_copy_session_id">Oturum kimliğini kopyala</string>
+    <string name="session_copy_session_id">Sohbet kimliğini kopyala</string>
     <string name="session_mark_as_read">Okundu olarak işaretle</string>
     <string name="session_mark_as_unread">Okunmadı olarak işaretle</string>
     <string name="session_unmute">Sessizden çıkar</string>
     <string name="session_menu_export_expanded_description">Genişletildi</string>
     <string name="session_menu_export_collapsed_description">Daraltıldı</string>
-    <string name="session_info">Oturum bilgileri</string>
+    <string name="session_info">Sohbet bilgileri</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s üzerinde devam et</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Oturum yüklenemedi</string>
+    <string name="session_load_failed_title">Sohbet yüklenemedi</string>
     <string name="session_location_share_failed_title">Konum paylaşılamadı</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Bu kabuk durdurulsun mu?</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Mesaj gönder</string>
     <string name="session_stop_description">Durdur</string>
+    <string name="session_talk_title">Rho ile Konuş</string>
+    <string name="session_talk_how">İstediğinizi söyleyip duraklayın: Rho sesli yanıt verir. Durdurmak için araya girin veya topa dokunun.</string>
+    <string name="session_talk_stays_here">Ücretsiz, anahtar gerekmez. Sesiniz bu cihazda kalır; yalnızca sözler bu oturuma gider.</string>
+    <string name="session_talk_leaves">Anahtar gerekmez. Bu cihaz henüz sizin dilinizde konuşmayı kendi başına yazıya çeviremiyor, bu yüzden konuşma hizmeti bunu üreticinin sunucularında yapıyor. Sözler bu oturuma gider.</string>
+    <string name="session_talk_needs_key">Seçtiğiniz sesin henüz anahtarı yok. O zamana kadar ücretsiz konuşabilirsiniz.</string>
+    <string name="session_talk_needs_update">Seçtiğiniz sesin çalışması için bilgisayarınızda daha yeni bir OpenRho gerekiyor. O zamana kadar ücretsiz sesli arayabilirsiniz.</string>
+    <string name="session_talk_start">Konuşmaya Başla</string>
     <string name="session_start_voice_call_description">Sesli arama başlat</string>
     <string name="session_model_level_default">Varsayılan</string>
 
@@ -265,7 +358,7 @@
     <string name="session_server_lost">%1$s kapalı veya internete bağlı değil</string>
     <string name="session_server_not_connected">%1$s bağlı değil</string>
     <string name="session_server_no_internet">İnternet bağlantınız yok</string>
-    <string name="session_server_chats_readable">Sohbetlerinizi burada okumaya devam edebilirsiniz</string>
+    <string name="session_server_chats_readable">Sohbetleriniz okumak için hâlâ burada</string>
     <string name="session_server_maybe_closed">OpenRho orada kapalı olabilir</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Son görülme: %1$s</string>
@@ -284,26 +377,40 @@
     <string name="session_something_went_wrong_sentence">Bir şeyler yanlış gitti.</string>
     <string name="session_load_earlier_failed">Önceki mesajlar yüklenemedi</string>
     <string name="session_move_to_background_failed">Arka plana taşınamadı: %1$s</string>
-    <string name="session_move_failed_reason">Oturum taşınamadı</string>
+    <string name="session_move_failed_reason">Sohbet taşınamadı</string>
     <string name="session_delivery_waiting_to_send">Gönderilmeyi bekliyor</string>
-    <string name="session_create_failed">Oturum oluşturulamadı.</string>
+    <string name="session_create_failed">Sohbet oluşturulamadı.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Burada bir şey başlatmak için bu bilgisayardaki OpenRho\'yu güncelleyin.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s açılamadı. İleti bekliyor.</string>
+    <string name="session_chat_connectors_title">Bağlayıcılar</string>
+    <string name="session_chat_connectors_loading">Yükleniyor…</string>
+    <string name="session_chat_connectors_empty">Bu bilgisayarda bağlayıcı yok.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Okuma biraz daha fazla: %1$s token</string>
+    <string name="session_chat_connectors_not_ready">Bağlı değil</string>
+    <string name="session_chat_connectors_connect_hint">Onu bilgisayarınızda bağlayın.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Açık olanlar her yanıtı biraz arttırıyor: yaklaşık %1$s token.</string>
+    <string name="session_chat_connectors_free">Hepsi kapalı. Bu sohbet için gerekenleri açın. Her biri her yanıtı biraz arttırıyor.</string>
     <string name="session_switch_agent_failed">Ajan değiştirilemedi: %1$s</string>
     <string name="session_switch_model_failed">Model değiştirilemedi: %1$s</string>
     <string name="session_pending_send_now_failed_details">Bekleyen mesaj şimdi gönderilemedi: %1$s</string>
     <string name="session_pending_cancel_failed_details">Bekleyen mesaj iptal edilemedi: %1$s</string>
     <string name="session_pending_queue_failed_details">Bekleyen mesaj sıraya alınamadı: %1$s</string>
     <string name="session_stopped_before_sent">Gönderilmeden önce kesildi</string>
-    <string name="session_stop_failed">Oturum durdurulamadı</string>
+    <string name="session_stop_failed">Sohbet durdurulamadı</string>
     <string name="session_undo_message_failed">Mesaj geri alınamadı: %1$s</string>
     <string name="session_revert_failed">Bu noktaya sıfırlanamadı</string>
     <string name="session_revert_failed_details">Bu noktaya sıfırlanamadı: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Oturum yeniden adlandırılamadı</string>
-    <string name="session_sheet_compact_failed_title">Oturum sıkıştırılamadı</string>
-    <string name="session_sheet_fork_failed_title">Oturum dallandırılamadı</string>
+    <string name="session_sheet_rename_failed_title">Sohbet yeniden adlandırılamadı</string>
+    <string name="session_sheet_compact_failed_title">Sohbet kompaktlaştırılamadı</string>
+    <string name="session_sheet_fork_failed_title">Sohbet dallandırılamadı</string>
     <string name="session_sheet_save_export_failed">Dışa aktarılan dosya kaydedilemedi</string>
-    <string name="session_sheet_export_failed_title">Oturum dışa aktarılamadı</string>
+    <string name="session_sheet_export_failed_title">Sohbet dışa aktarılamadı</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Sunucu dosyaları desteklemiyor</string>
@@ -317,20 +424,25 @@
         <item quantity="other">%1$d dosya eklenemedi.</item>
     </plurals>
     <string name="session_large_upload_title">%1$s yüklensin mi?</string>
-    <string name="session_large_upload_message_one">“%1$s” büyük bir dosya. Sunucunuza yükleme tamamlanınca mesaj gönderilir.</string>
+    <string name="session_large_upload_message_one">“%1$s” büyük bir dosya. Mesaj, bilgisayarınıza yüklemesi bitince gönderilir.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d dosya büyük. Sunucunuza yükleme tamamlanınca mesaj gönderilir.</item>
-        <item quantity="other">%1$d dosya büyük. Sunucunuza yükleme tamamlanınca mesaj gönderilir.</item>
+        <item quantity="one">%1$d dosya büyük. Mesaj, bilgisayarınıza yüklemesi bitince gönderilir.</item>
+        <item quantity="other">%1$d dosya büyük. Mesaj, bilgisayarınıza yüklemesi bitince gönderilir.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Yeni oturum</string>
+    <string name="session_new_session_title">Yeni sohbet</string>
     <string name="session_pasted_text_screen_title">Yapıştırılan metin</string>
     <string name="session_pasted_text_viewer_screen_title">Yapıştırılan metin görüntüleyici</string>
     <string name="session_context_summary">%2$s kapasitenin %%%1$d kadarı</string>
     <string name="session_context_accessibility_value">%2$s tokenın %%%1$d kadarı kullanıldı</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">İndirilenler klasörüme bak ve nelerin gidebileceğini söyle. Henüz hiçbir şeyi değiştirme.</string>
+    <string name="session_no_models_title">Bilgisayarınızda tek bir şey kaldı</string>
+    <string name="session_no_models_note">Oradaki OpenRho neyle düşüneceğini soruyor. Birini seçin, buradan onunla konuşabilirsiniz.</string>
+    <string name="session_no_models_done">Bitti, başla</string>
+    <string name="session_starter_set_up">OpenRho\'da %1$s kurulumuna yardım et.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Çıktı yenilenemedi</string>
@@ -338,7 +450,7 @@
     <string name="session_shell_stop_failed">Kabuk durdurulamadı</string>
     <string name="session_quote_remove_description">Alıntıyı kaldır</string>
     <string name="session_quote_comment_placeholder">İsteğe bağlı bir yorum ekleyin…</string>
-    <string name="session_media_title">Oturum medyası</string>
+    <string name="session_media_title">Sohbet medyası</string>
     <string name="session_media_filter_media">Medya</string>
     <string name="session_media_filter_files">Dosyalar</string>
     <string name="session_media_filter_links">Bağlantılar</string>
@@ -350,11 +462,11 @@
     <string name="session_media_open_click_label">Aç</string>
     <string name="session_media_open_link_click_label">Bağlantıyı aç</string>
     <string name="session_media_empty_media_title">Medya yok</string>
-    <string name="session_media_empty_media_message">Bu oturumda paylaşılan görseller, videolar ve sesler burada görünür.</string>
+    <string name="session_media_empty_media_message">Bu sohbette paylaşılan görseller, videolar ve sesler burada görünür.</string>
     <string name="session_media_empty_files_title">Dosya yok</string>
-    <string name="session_media_empty_files_message">Bu oturumdaki belgeler ve yapıştırılan metinler burada görünür.</string>
+    <string name="session_media_empty_files_message">Bu sohbetteki belgeler ve yapıştırılan metinler burada görünür.</string>
     <string name="session_media_empty_links_title">Bağlantı yok</string>
-    <string name="session_media_empty_links_message">Bu oturumda paylaşılan web bağlantıları burada görünür.</string>
+    <string name="session_media_empty_links_message">Bu sohbette paylaşılan web bağlantıları burada görünür.</string>
     <string name="session_media_earlier_note">Önceki mesajlar henüz yüklenmedi.</string>
     <string name="session_media_load_earlier">Önceki mesajları yükle</string>
     <string name="session_media_loading_earlier">Yükleniyor…</string>

@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Μοντέλα σε αυτό το %1$s</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Χρήση μοντέλου σε αυτό το %1$s</string>
-    <string name="settings_phone_models_chat">Έναρξη συνεδρίας</string>
-    <string name="settings_phone_models_cannot_run">Τα μοντέλα δεν μπορούν να τρέξουν σε αυτό το %1$s. Χρειάζονται νεότερο τύπο επεξεργαστή.</string>
+    <string name="settings_phone_models_chat">Έναρξη συνομιλίας</string>
+    <string name="settings_phone_models_intro">Απαντούν χωρίς υπολογιστή. Δωρεάν, χωρίς Διαδίκτυο. Οι λέξεις σας μένουν σε αυτό το %1$s, εκτός αν επιτρέψετε σε έναν συνδετήρα να τις χρησιμοποιήσει.</string>
+    <string name="settings_phone_models_cannot_run">Τα μοντέλα συνομιλίας δεν μπορούν να τρέξουν σε αυτό το %1$s. Χρειάζονται νεότερης γενιάς επεξεργαστή. Οι φωνές μπορούν.</string>
     <string name="settings_phone_models_reading">Έλεγχος τι υπάρχει σε αυτό το %1$s</string>
     <string name="settings_phone_models_no_internet">Δεν υπάρχει internet τώρα.</string>
     <string name="settings_phone_models_no_internet_more">Τα μοντέλα που είναι εδώ απαντούν κανένα. Οι λήψεις και η αναζήτηση περιμένουν Wi-Fi ή δεδομένα κινητής.</string>

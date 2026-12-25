@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">ཡིག་གུ་དང་པར་ཚུ་ ཡིག་སྣོད་ཚུ་གཏང་བའམ་ ཡིག་གུ་མ་རྐྱབས་པར་ཁ་ཐོག་ལས་བཤད་ཆོག</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">གློག་རིམ་གང་རུང་ལས་ ལཱ་ཡུན་ནང་ཐད་སྦེ་བགོ་བཤའ་རྐྱབ་ཆོག</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">ལཱ་ཡུན་ཐོ་ཁ་ཕྱེ་ཞིནམ་ལས་ ཁྱོད་ཀྱིས་ལཱ་བཞག་ས་ལས་མུ་མཐུད་འབད</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR དང་བཅས་ ནང་བསྐྱོད་འབད།</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">ཁྱོད་ཀྱི་རྩིས་ཐོའི་སར་བར་ཚུ་ ཁ་བྱང་དང་ གསང་ཚིག་མེདཔ་ར་ ས་གནས་གང་ནས་ཀྱང་ མཐོང་ནི།</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple, Google, GitHub ཡང་ན་ གློག་འཕྲིན་གྱི་འབྲེལ་ལམ་ཅིག་དང་བཅས་ ནང་བསྐྱོད་འབད།</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">OpenRho གློག་ཀླད་གུ་ རྩིས་ཐོ་གཅིག་པ་དང་བཅས་ ནང་བསྐྱོད་འབད་བའི་སྐབས་ ཁྱོད་ཀྱི་སར་བར་ཚུ་ ཐོ་བཀོད་འབད་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">སར་བར་ཅིག་གིས་ ལན་མི་འབདཝ་སྐབས་ དང་པོའི་གསལ་གྱི་ཐོག་ལུ་ ཚོད་ལྟ་འབད་ནི་ གསལ་སྟོན་འབདཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">སྒྲིག་སྟངས་ › སར་བར་ཚུ་ › RHOBEAR རྩིས་ཐོ།</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">ལན་ལུ་སྙན་ཞུ་འབད།</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">ལན་ཅིག་གིས་ གནོད་པ་ཡོད་པ་ ཡང་ན་ ནོར་བ་ཡོད་པ་ཅིན་ ཨེབ་རྟགས་ལས་མ་ཐོན་པར་ RHOBEAR ལུ་ ཞུ།</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">ཁྱོད་ཀྱིས་ ཧེ་མར་ ག་ཅི་གཏང་ནི་ཨིན་ན་ ངེས་པར་དུ་མཐོང་ནི་ཨིན། ལན་དང་ དེ་བྲིསཔ་གི་དཔེ་ཚད།</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">རྩིས་ཐོ་མེདཔ་ར་ ལཱ་འབདཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">ལན་གྲུབ་ཚར་བའི་འོག་ལུ་ མཇུག་གི་ཁ་བྱང་ལུ་རྡེབ།</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">འཕྲིན་སྒྲོམ་ལས་ ཁ་བརྡ་འབད།</string>
+    <string name="settings_whatsnew_entry_talk_summary">སྐད་ལྡེ་མིག་དང་བཅས་ འཕྲིན་སྒྲོམ་སྟོངམ་ལུ་ རླབས་ཅིག་ཡོད། དེ་ལུ་རྡེབ་ཏེ་ ཁ་བརྡའི་ལས་ཚབ་དང་ ཁ་བརྡ་འབད།</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">ག་ཅི་རུང་བྲི་པ་ཅིན་ གཏང་ནི་ལུ་འགྱུར།</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">དེ་གི་ཟུར་ལུ་ཡོད་པའི་ སྐད་འཛིན་འཕྲུལ་ཆས་གིས་ ཁྱོད་ཀྱིས་སླབ་མི་འདི་ ད་ལྟོ་ཡང་ བྲིསཔ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">སྒྲིག་སྟངས་ › སྐད་ གིས་ ཁྱོད་རང་གི་ OpenAI ལྡེ་མིག་ ཁྱོད་ཀྱི་ཁ་པར་གུ་ཐད་ཀར་ལེན་ནི་ཨིན། Google ལྡེ་མིག་ཁྱོད་ཀྱི་གློག་ཀླད་ལུ་འགྱོ།</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">སྒྲིག་སྟངས་ › སྐད་ གིས་ ཁྱོད་ལུ་ལན་ཀློགས་མི་སྐད་ཡང་ སེལ་འཐུ་འབདཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">ཉན་ནི་འདི་ འཕྲལ་དུ་འགོ་བཙུགསཔ་ཨིན། ལན་རིང་པོ་ཚུ་ཡང་ དེ་བཟུམ་ དེ་ལས་ སྒྲ་སྐད་ཁ་བསྡམས་པའི་སྐབས་ཡང་།</string>
+    <string name="settings_whatsnew_entry_talk_example">འཕྲིན་སྒྲོམ་སྟོངམ་ནང་ རླབས་ལུ་རྡེབ།</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">ཁྱོད་ཡོངས་འབྲེལ་ལས་ཕྱིར་ཡོད་པའི་རྒྱུ་མཚན་ཤེས།</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">OpenRho ཁྱོད་ཀྱི་གློག་ཀླད་གུ་ཁ་བསྡམས་ཡོད་པའི་སྐབས་ དེ་དང་ གློག་ཀླད་དེ་མཇུག་གི་ཐེངས་ ག་དུས་ཡོད་མི་ ཡང་ན་ ཁྱོད་ལུ་ཡོངས་འབྲེལ་མེད་པའི་སྐོར་ ཁྱོད་ཀྱི་ཁ་པར་གྱིས་སླབ་ནི་ཨིན། ལོག་འོང་པའི་སྐབས་ རང་བཞིན་གྱིས་མཐུདཔ་ཨིན།</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">དེ་གིས་ག་ཅི་འབད་དོ་མཐོངས།</string>
+    <string name="settings_whatsnew_entry_working_line_summary">ལས་ཚབ་གིས་ལཱ་འབད་བའི་སྐབས་ ཁ་བརྡའི་མཇུག་གི་གྲལ་ཐིག་གིས་ ད་ལྟོ་ ག་ཅི་འབྱུང་དོ་སླབ་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">བསམ་བློ་གཏང་བ་དང་ བཀའ་བརྡ་རིང་པོ་ཚུ་གིས་ སྐར་ཆ་ཚུ་གྲངས་འཛིན་འབདཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">དེ་གིས་ ཀློགས་ཡོད་པའི་ ཡང་ན་ བྲིས་ཡོད་པའི་ཡིག་སྣོད་དང་ ཁ་ཕྱེ་མི་དྲ་ཚིགས་ དེ་ལས་ གཡོག་བཀོལ་མི་བཀའ་བརྡ་ཚུ་ མིང་བཏགས་ཏེ་སླབ་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">ཐུན་ཅིག་གི་རིང་ ཚིག་གང་ཡང་མ་འོང་པ་ ཡང་ན་ མཐུད་ལམ་ཆད་པ་ཅིན་ དེ་སླབ་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_working_line_example">བསམ་བློ་གཏང་བཞིན་ཡོད། སྐར་མ་ ༡ དང་སྐར་ཆ་ ༡༢</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google ལྡེ་མིག་དང་བཅས་ འབོད་བརྡ།</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">ཁྱོད་ཀྱི་གློག་ཀླད་གུ་ Google ལྡེ་མིག་གཅིག་གིས་ ཁ་བརྡ་འབད་ནི་ལུ་ འདང་ནི་ཨིན། རླབས་ཀྱིས་ རང་བཞིན་གྱིས་ འབོད་བརྡ་འགོ་བཙུགསཔ་ཨིན།</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">དཔེ་ཚད་རེ་རེའི་སྐོར་ལས་ མང་བ།</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">དཔེ་ཚད་ཀྱི་ཐོ་ཡིག་གིས་ དཔེ་ཚད་རེ་རེ་གིས་ ཐེངས་གཅིག་ལུ་ ག་དེམ་ཅིག་ཀློགས་དོ་ དེ་ལས་ པར་མཐོང་མི་ཚུ་གི་ཟུར་ལུ་མིག་ཅིག་ དེ་ལས་ ཁྱོད་ཀྱིས་མ་འདེམས་ཚུན་ བཀོལ་སྤྱོད་འབད་མི་ བསམ་བློ་གཏང་བའི་རིམ་པ་ སྟོནམ་ཨིན།</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">ལན་ཚུ་སྐད་སྐྱེལ་གྱིས་ཀློགས།</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">སྒྲིག་སྟངས་ ནང་ སྐད་ ལུ་ ཡང་ན་ ཁ་བརྡའི་ཐོ་ཡིག་ནང་ སྒོ་འབྱེད་གཅིག་གིས་ ལན་གྲུབ་ཚར་བ་ག་ར་ ཁྱོད་ལུ་ཀློགས་ནི་ཨིན།</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">དེ་གིས་ག་ཅི་བསམ་དོ་མཐོངས།</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">“བསམ་བློ་གཏང་བཞིན་” ཟེར་མི་གྲལ་ཐིག་ལུ་རྡེབ་ཏེ་ དཔེ་ཚད་ཀྱི་བསམ་བློ་ཚུ་ འོང་བའི་སྐབས་ཀློགས།</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">ལན་བཏབ་པའི་སྐབས་ དེ་ཚུ་ ལོག་ཁ་ཕྱེ་ཚུགས་པའི་གྲལ་ཐིག་གཅིག་ནང་ བསྡམས་ནི་ཨིན། ཁ་བརྡ་རྙིངམ་ཚུ་ནང་ཡང་།</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">སྒྲིག་སྟངས་ › ཁ་བརྡ་ཚུ་ › བསམ་བློ་གཏང་བ། གིས་ ཁྱོད་ཀྱི་ཐབས་འཕྲུལ་ག་ར་ཐོག་ལུ་ རྒྱུན་ཁ་ཕྱེ་ཡོད་པ་ བསྡམས་ཡོད་པ་ ཡང་ན་ སྦ་བཞག་ཡོད་པ་བཞག་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">སྐར་མ་ ༣ གི་རིང་ བསམ་བློ་བཏང་པའི་ཤུལ་ལས་ “ད་ལྟོ་ལན་འདེབས་” “བསམ་བློ་ཉུང་ཉུང་” ཡང་ན་ “མུ་མཐུད་” ཟེར་ཚུགས།</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">དཔེ་ཚད་ཀྱི་བཟོ་མི་གིས་ བསྡུས་དོན་རྐྱངམ་ཅིག་ ཡང་ན་ ཅི་ཡང་མ་གཏང་པ་ཅིན་ དེ་སླབ་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_thoughts_example">སྐར་ཆ་ ༤༣ བསམ་བློ་བཏང་།</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">ཁྱོད་ཀྱི་ལས་ཚབ་འདེམས།</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">དཔེ་ཚད་ཀྱི་ཟུར་ལུ་ཡོད་པའི་མིང་འདི་ ལན་འདེབས་མི་ལས་ཚབ་ཨིན། གཞན་འདེམས་ནི་ལུ་ དེ་ལུ་རྡེབ།</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">སྒྲིག་སྟངས་ › དཔེ་ཚད་ཚུ་ གིས་ ཁྱོད་ཀྱིས་ནམ་ཡང་མི་ལག་ལེན་འཐབ་མི་ དཔེ་ཚད་ཚུ་ སྦ་བཞགཔ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">སྒྲིག་སྟངས་ › ཁ་བརྡ་ཚུ་ ནང་ ལན་ཚར་བའམ་ དྲིས་ལན་གྱི་དོན་ལུ་ སྒྲ་འཇམ་པོ་ཡོད། ཁྱོད་ཀྱིས་མ་ཚུགས་ཚུན་ ཁ་བསྡམས་ཡོད།</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">མཚམས་ལྟ་དང་མགྱོགས་བསྐྱེད།</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">ལན་ཅིག་ཀློགས་བཞིན་པའི་སྐབས་ སྐར་ཆ་ ༡༥ ཤུལ་ལུ་ ཡང་ན་ གདོང་ལུ་མཆོངས་ཏེ་ སྐད་འདི་མགྱོགས་བསྐྱེད་འབད།</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">མགྱོགས་ཚད་ལུ་རྡེབ་ཏེ་ ༡.༢༥ ༡.༥ ཡང་ན་ ༢ ཚད་མགྱོགས་པ་ཚུ་འཐོབ། ཤུལ་མའི་ལན་གྱི་དོན་ལུ་ དེ་བཟུམ་སྦེ་སྡོད་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">གྲལ་ཐིག་གིས་ ག་དེམ་ཅིག་ཀློགས་ཚར་མི་ སྟོནམ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_play_bar_example">ཉན། དེ་ལས་ ༡× ལུ་རྡེབ།</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">རྡེབ་པ་གཅིག་གིས་ ལོག་ནང་བསྐྱོད།</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">ཁྱོད་ཀྱི་ RHOBEAR རྩིས་ཐོའི་གློག་ཀླད་ཅིག་གིས་ ནང་བསྐྱོད་གསརཔ་ཞུ་བའི་སྐབས་ དེ་གི་དྲན་ཐོ་ནང་ “ནང་བསྐྱོད་” ཟེར་ཡོད་ དེ་གིས་ མཐུད་ཀྱི་བརྟག་ཆས་མེན་པར་ རྩིས་ཐོ་ཁ་ཕྱེཝ་ཨིན།</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">ཆེ་བའི་དོན་དངོས་ཀྱི་ཧེ་མར་ འདྲི།</string>
+    <string name="settings_whatsnew_entry_big_things_summary">ལས་ཚབ་ཅིག་གིས་ བཏོན་གཏང་ནི་ གཏང་ནི་ དཔེ་སྐྲུན་འབད་ནི་ འཇལ་ནི་ ཡང་ན་ གློག་ཀླད་གཞན་ཅིག་ནང་འགྱོ་ནི་གི་ཧེ་མར་ ཁྱོད་ལུ་ ག་ཅི་ ག་ཡོད་ དེ་ལས་ ལོག་བཤོལ་འབད་ཚུགས་ག་མི་ཚུགས་ཀྱི་ཁྲ་མ་ཅིག་གིས་སླབ་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">ཨིན་ཟེར་བའི་ལན་འདི་ ཐེངས་གཅིག་ཡང་ན་ ཁ་བརྡ་འདི་ཧྲིལ་བུའི་དོན་ལུ་ གྲངས་འཛིན་འབདཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">རྒྱུན་ལུ་ གིས་ ཁྱོད་ཀྱིས་ ག་ཅི་དང་ ག་ཡོད་ ཆོག་པའི་སྐོར་ ཏག་ཏག་སྟོནམ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">མེན་ཟེར་བ་འདི་ཚིག་གཅིག་ཁྱེར་འགྱོ། དེ་གི་ཚབ་ལུ་ག་ཅི་འབད་ནི་ཨིན་ན་ བྲི།</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">སྒྲིག་སྟངས་ › ག་ཅི་འབད་ཆོག ཟེར་བ་གིས་ གནས་བརྟན་ཨིན་པའི་ལན་ག་ར་ ཐོ་བཀོད་འབདཝ་ཨིན། རྡེབ་པ་གཅིག་གིས་ ལོག་ལེན།</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">ཁྱོད་ཀྱི་གློག་ཀླད་གུ་ OpenRho ༢.༦ དགོ།</string>
+    <string name="settings_whatsnew_entry_big_things_example">ལས་ཚབ་ལུ་ ཡིག་སྣོད་ཅིག་བཏོན་གཏང་ནི་ལུ་ ཞུ་ཞིནམ་ལས་ ཁྲ་མ་འདི་མཐོང་།</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho ནང་ ཁ་ཕྱེ།</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai ནང་ “OpenRho ནང་ ཁ་ཕྱེ” གིས་ ཚིག་ཚུ་ ཁྱོད་ཀྱི་འཕྲིན་སྒྲོམ་ནང་ བཙུགསཔ་ཨིན། ཁྱོད་ཀྱིས་ དེ་ཚུ་ཀློགས་ བསྒྱུར་བཅོས་འབད་ དེ་ལས་ རང་ཉིད་ཀྱིས་གཏང་ནི་ཨིན།</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">ཁ་བརྡ་རེ་རེ་གིས་ ག་ཅི་འབད་དོ།</string>
+    <string name="settings_whatsnew_entry_true_states_summary">ཁྱོད་ཀྱི་ཐོ་ཡིག་ནང་ཡོད་པའི་ ཁ་བརྡ་རེ་རེ་གིས་ པར་ཆུང་ཀུ་ཅིག་དང་བཅས་ རང་གི་གནས་སྟངས་སླབ་ནི་ཨིན། ལཱ་འབད་བཞིན་ཡོད། ག་དུས་ཚུན་ བསྒུག་སྡོད་ཡོད། ཁྱོད་དགོ། གྲུབ་ཚར། ཡང་ན་ བཀག་ཡོད་དེ་དང་ རྒྱུ་མཚན།</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">བཏུད་ཡོད་པའི་ལཱ།</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">ལས་ཚབ་ཅིག་གིས་ ཡན་ལག་ཅིག་ཐོན་བཏོན་ཡང་ན་ pull request ཅིག་ཁ་ཕྱེ་བའི་སྐབས་ འཕྲིན་སྒྲོམ་གྱི་སྟེང་གི་ཁྲ་མ་ཅིག་གིས་ དེ་སྟོན་ནི་ཨིན། དེ་དང་ ཞིབ་བརྟག་དང་ GitHub ལུ་འབྲེལ་ལམ།</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">བཟོ་མི་རེ་རེ་ལས་ཀྱི་སྐད།</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">སྐད་ཀྱི་ཤོག་ངོས་གིས་ ཁྱོད་ཀྱི་གློག་ཀླད་ལུ་ ལྡེ་མིག་ཡོད་པའི་བཟོ་མི་ག་ར་ཐོ་བཀོད་འབདཝ་ཨིན། ལན་ཚུ་ཀློགས་ཏེ་ ཁྱོད་ཀྱིས་སླབ་མི་ བྲིས་ནི་ལུ།</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">བཟོ་མི་ཅིག་གི་ལྡེ་མིག་ཁྱོད་ཀྱི་གློག་ཀླད་གུ་སྡོད་ནི་ཨིན། ཁྱོད་ཀྱི་ཁ་པར་གྱིས་ནམ་ཡང་མི་མཐོང་།</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">སྐད་ཅིག་གདམ་ཁ་མ་འབད་བའི་ཧེ་མར་ རྩེ།</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">བཟོ་མི་ཅིག་གིས་ ལན་མི་བཏབ་པ་ཅིན་ ཁྱོད་ཀྱི་ཁ་པར་གྱི་རང་གི་སྐད་གིས་ ལེན་ཏེ་ དེ་སླབ་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">སྒྲིག་སྟངས་ སྐད་ དེ་ལས་ སླབ་མི་ ཁ་ཕྱེ། བཟོ་མི་ཅིག་འདེམས། སྐད་ཅིག་འདེམས། དེ་ལས་ རྩེ་ལུ་རྡེབ།</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">ཁྱོད་ཀྱི་ཁ་པར་ལས་ ལྡེ་མིག་ཁ་སྣོན་འབད།</string>
+    <string name="settings_whatsnew_entry_keys_summary">སྒྲིག་སྟངས་ › ལྡེ་མིག་ཚུ་ གིས་ ཁྱོད་ཀྱི་གློག་ཀླད་ལུ་ དཔེ་ཚད་བཟོ་མི་ག་འདི་གི་ལྡེ་མིག་ཡོད་ མཐོངས་ དེ་ལས་ འདི་ལས་གཅིག་ཁ་སྣོན་འབདཝ་ཨིན། ལྡེ་མིག་ཚུ་ ཁྱོད་ཀྱི་གློག་ཀླད་གུ་ བསྐྱང་དོ། ཁ་པར་འདི་གུ་མེན།</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">བཟོ་མི་ཅིག་འདེམས། དེ་གི་ལྡེ་མིག་འདྲ་བཤུས་བཀོད། དེ་ལས་ ཉར་ཚགས་འབད།</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">བཟོ་མི་གཅིག་གི་ལྡེ་མིག་མང་པོ་ཡོད་ག། བཀོལ་སྤྱོད་འབད་ནི་འདི་ འདེམས།</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">ཐག་རིང་ལས། ཧེ་མར་ ཁ་པར་འདི་ ཁྱོད་ཀྱི་གློག་ཀླད་ལུ་ ཐེངས་གཅིག་འཇུག་བཅུག།</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">དེ་གིས་ ལྡེ་མིག་ཅིག་ཁ་སྣོན་དང་ གཅིག་འདེམས་ཚུགས། ལྡེ་མིག་ནམ་ཡང་ཀློག་མི་ཚུགས།</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI ལྡེ་མིག་ཅིག་ཁ་སྣོན་འབད། དེ་ལས་ ཁ་བརྡ་ཅིག་འགོ་བཙུགས།</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">ཁྱོད་ཀྱི་ཚིག་ཡིག་ ཁ་པར་གུ་ཀློག</string>
+    <string name="settings_whatsnew_entry_files_page_summary">ཁ་བརྡ་ཅིག་གི་ … ཐོ་ཡིག་ནང་ ཡིག་སྣོད་ཚུ་ ཡོད། དེ་གི་རང་གི་ཡིག་སྣོད་ ཡིག་སྣོད་རེ་རེ་ལས་ ཁྱོད་ཀྱི་ཁ་པར་གུ།</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">ཡིག་སྣོད་ཅིག་ལུ་རྡེབ་ཏེ་ ཚོན་མདོག་ནང་ཀློག Markdown ཤོག་ངོས་སྦེ། པར་དང་ PDF ཚུ་ཡོད་སྒོ་ལས།</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">མིང་གིས་འཚོལ་བ་གིས་ ཁ་བརྡའི་ཡིག་སྣོད་ནང་ ག་ཏེ་ཡང་ཡིག་སྣོད་ཅིག་འཚོལ་ཏེ་ ཡིག་སྣོད་ག་འདི་ནང་ཡོད་མི་སླབ་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">ཡིག་སྣོད་ཅིག་ཟུངས་ཏེ་ “འཕྲིན་དོན་ལུ་སྣོན” གིས་ @ གྲོས་ཆོད་བཟུམ་སྦེ་ ཁྱོད་ཀྱི་འཕྲིན་དོན་ནང་ བཙུགསཔ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… ཐོ་ཡིག་ནང་ “སྦ་བཞག་ཡིག་སྣོད་སྟོན” གིས་ ཚེག་གིས་འགོ་བཙུགས་མི་མིང་ཚུ་སྟོནམ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_files_page_example">ཁ་བརྡ་ཅིག་ཁ་ཕྱེ། … ལུ་རྡེབ་ དེ་ལས་ ཡིག་སྣོད་ཚུ།</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">ཁྱོད་ཀྱི་གྲོལ་འཇུག</string>
+    <string name="settings_whatsnew_entry_credit_summary">“ཁྱོད” གིས་ ཁྱོད་ནང་བསྐྱོད་འབད་ཡོད་པའི་སྐབས་ RHOBEAR གྲོལ་འཇུག་ ག་དེམ་ཅིག་ལྷག་ཡོད་མི་སྟོནམ་ཨིན།</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">གྲ་ཕའིཊ། ཕོ་ཙིར། དེ་ལས་ གསལ་བའི་ཚོན་མདོག།</string>
+    <string name="settings_whatsnew_entry_skins_summary">རྣམ་པ་གསརཔ་གསུམ། རེ་རེ་ལུ་རང་གི་ཉིན་མོ་དང་ མཚན་མོ་ཡོད།</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">གསལ་བའི་ཚོན་མདོག་གིས་ གྲུབ་ཚར་ བསྒུག་སྡོད་ཡོད། དེ་ལས་ བཀག་ཡོད་ཚུ་ དམར་པོ་དང་ལྗང་ཁུ་ འདྲ་བཟུམ་མཐོང་མི་ཚུ་གི་དོན་ལུ་ སོ་སོར་བཞགཔ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">སྣང་ཆུང་ ཡང་ན་ གནག་ཅན་འདི་ ད་ལྟོ་ སྒྲིག་སྟངས་དང་ ཁྱོད་ཀྱི་གཡས་ཟུར་གྱི་སྟེང་ལུ་ རྡེབ་པ་གཅིག་ནང་ཡོད།</string>
+    <string name="settings_whatsnew_entry_skins_example">སྒྲིག་སྟངས་ › བལྟ་སྟངས་ › བརྗོད་གཞི།</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">ངའི་སར་བར་ཚུ།</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">ཁྱོད་ཀྱིས་མཐུདཔ་མི་གློག་ཀླད་རེ་རེ་ལུ་ ས་གནས་གཅིག་དང་ མིང་གཅིག་ཡོད། དེ་གི་སྐོར་གྱི་འཕྲིན་དོན་ཅིག་གིས་ གང་ཨིན་ན་སླབ་ནི་ཨིན།</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">“ཁྱོད” ནང་ཡོད་པའི་ ཁྱོད་ཀྱི་འཆར་གཞི།</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“ཁྱོད” གིས་ ཁྱོད་ཀྱི་འཆར་གཞི་དང་ དེ་ག་དུས་གསར་བཅོས་འབད་ནི་མི་སྟོནམ་ཨིན། “འཆར་གཞི་འདི་ཆ་མེད་བཟོ” གིས་ ཁྱོད་ཀྱིས་ག་ཅི་བཞག་མི་སླབ་ཞིནམ་ལས་ Google Play གི་རང་གི་ཤོག་ངོས་ཁ་ཕྱེཝ་ཨིན།</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">ཨེབ་རྟགས་གཅིག་ རྣམ་པ་གསུམ།</string>
+    <string name="settings_whatsnew_entry_message_button_summary">འཕྲིན་སྒྲོམ་ནང་གི་ཨེབ་རྟགས་འདི་ ཁ་བརྡ་འབད་ནི་ལུ་ རླབས་གཅིག་ གཏང་ནི་ལུ་མདའ་གཅིག་ དེ་ལས་ བཀག་ནི་ལུ་གྲུ་བཞི་གཅིག་ཨིན། དེ་ཚུ་གཅིག་ལས་གཅིག་ལུ་འགྱུར།</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">ཁྱོད་ཀྱི་གློག་ཀླད་ལས་ བརྡ་བསྐུལ།</string>
+    <string name="settings_whatsnew_entry_notifications_summary">ཁ་བརྡ་ཅིག་མཇུག་བསྡུ་བའི་སྐབས་ དྲི་བ་ཅིག་འདྲིས་པའི་སྐབས་ ཡང་ན་ ཆོག་མཆན་དགོ་པའི་སྐབས་ ཁྱོད་ཀྱི་གློག་ཀླད་གིས་ ཁ་པར་འདི་ལུ་ སླབ་ནི་ཨིན། དེ་གིས་གཡོག་བཀོལ་མི་ཁ་བརྡ་ག་ར་གི་དོན་ལུ།</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">སྒྲིག་སྟངས་ › བརྡ་བསྐུལ་ཚུ་། ག་ཅི་གི་དོན་ལུ་ འདེམས། ཁྱོད་དགོ་པའི་སྐབས། མཇུག་བསྡུ་པའི་སྐབས། ག་ཅི་རུང་ནོར་བའི་སྐབས།</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">ཁྱོད་རང་གི་ Claude ཡང་ན་ Codex གིས་ གློག་ཀླད་གུ་ ག་ཅི་རུང་འདྲི་ག། རྡེབ་པ་གཅིག་གིས་ དེ་གི་གློག་རིམ་ཁ་ཕྱེཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">ཁྱོད་ཀྱི་གློག་ཀླད་གུ་ OpenRho དེ་ གཏང་མི་བཟོ་བཅོས་ཅིག་ལུ་ དུས་མཐུན་བཟོ།</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“ཟྭ་ཤེལ་གུ་ཚིག་སྦ་” གིས་ ཚིག་ཚུ་ བརྡ་བསྐུལ་གྱི་རྒྱན་ལས་ ཕྱིར་བཞགཔ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_notifications_example">བརྡ་བསྐུལ་ཚུ་ཁ་ཕྱེ། དེ་ལས་ ཁྱོད་ཀྱི་གློག་ཀླད་གུ་ ཁ་བརྡ་ཅིག་གཡོག་བཀོལ།</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">རྩ་ཁུངས་ཁ་ཕྱེ་ཡོད་པའི་ཆོག་མཆན།</string>
+    <string name="settings_whatsnew_entry_licenses_summary">སྒྲིག་སྟངས་གིས་ ད་ལྟོ་ Android གི་དོན་ལུ་ OpenRho བཟོ་མི་ག་ར་གི་ཆོག་མཆན་ཚུ་སྟོནམ་ཨིན།</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">རིག་རྩལ་དང་ མཐུད་འབྲེལ་ཚུ། ཁ་ཕྱེ་ཡང་ན་ བསྡམས།</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">སྒྲིག་སྟངས་ནང་ ད་ལྟོ་ རིག་རྩལ་གྱི་ཤོག་ངོས་དང་ མཐུད་འབྲེལ་གྱི་ཤོག་ངོས་ཡོད། ཁྱོད་ཀྱི་གློག་ཀླད་གིས་ག་ཅི་བྱིནམ་ལྟ་ དེ་ལས་ རེ་རེ་ཁ་ཕྱེ་ ཡང་ན་ བསྡམས།</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">གྲལ་རེ་རེ་གིས་ ག་ཅི་འབད་དོ་སླབ་ནི་ཨིན། གྲ་སྒྲིག ཐུག་བཞིན། ནང་བསྐྱོད་དགོ། ཁ་བསྡམས། ཡང་ན་ མཐུད་མ་ཚུགས།</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">ནང་བསྐྱོད་དགོ་པའི་མཐུད་འབྲེལ་གྱིས་ འདི་ནང་ “ནང་བསྐྱོད་” ཟེར་ཡང་ན་ ག་ཏེ་འབད་ནི་ཨིན་ན་སླབ་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">ཁ་པར་འདི་ལུ་ ཅི་ཡང་ཁ་སྣོན་ཡང་ན་ བཏོན་གཏང་ནི་མེད།</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">སྒྲིག་སྟངས་ › མཐུད་འབྲེལ་ཚུ་ ཁ་ཕྱེ་ དེ་ལས་ གཅིག་བསྡམས།</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">ཁྱོད་ཀྱིས་ཁ་བརྡ་འབད་བའི་སྐབས་ པར་ཅིག་སྟོན།</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">འབོད་བརྡའི་སྐབས་ འཕྲིན་སྒྲོམ་ནང་ པར་ཅིག་སྣོན་ཞིནམ་ལས་ དེ་གི་སྐོར་འདྲི། ཁྱོད་ཀྱིས་སླབ་པའི་ཤུལ་མའི་ཚིག་དང་གཅིག་ཁར་འགྱོཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_timers_title">ཁ་བརྡའི་ཁ་གསལ་ནང་གི་དུས་ཚོད་གྲངས་འཛིན།</string>
+    <string name="settings_whatsnew_entry_timers_summary">ཁ་བརྡ་ཅིག་གིས་གཞི་སྒྲིག་འབད་མི་ དུས་ཚོད་གྲངས་འཛིན་ཚུ་དང་ རེ་རེ་ག་དུས་ཤུལ་མ་གཡོག་བཀོལ་ནི་མི་ ལྟ། གཅིག་ཐུན་ཅིག་བཀག ཡང་ན་ བཏོན་གཏང་།</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">ཁྱོད་ཀྱི་ཁ་པར་གུ་སྡོད་མི་སྐད།</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba ཐེངས་གཅིག་ཕབ་ལེན་འབད་པ་ཅིན་ ཡོངས་འབྲེལ་མེདཔ་ར་ དེ་གིས་ ལན་ཚུ་ ཨིང་ལིཤ་སྐད་ནང་ ཁྱོད་ལུ་ཀློགས་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">ཁྱོད་ཀྱིས་ཉན་མི་ག་ཅི་ཡང་ ཁྱོད་ཀྱི་ཁ་པར་ལས་ཕྱིར་མི་འགྱོ།</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">སྒྲིག་སྟངས་ སྐད་ སླབ་མི་ ནང་ Android ལུ་ཡོད་པའི་སྐད་ཚུ་གི་ཟུར་ལུ་ དེ་འདེམས།</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">སྒྲིག་སྟངས་ཁ་ཕྱེ། ཁ་པར་འདི་གུ་ཡོད་པའི་དཔེ་ཚད་ཚུ། དེ་ལས་ སྐད་ཚུ་གི་འོག་ལས་ Alba ཕབ་ལེན་འབད།</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">ཁ་བརྡ་དང་ ཚིག་ཡིག།</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">ཐོ་ཡིག་ནང་ ད་ལྟོ་ ཤོག་ངོས་གཉིས་ཡོད། ཁ་བརྡ་འབད་ནི་དང་ དུས་ཚོད་གྲངས་འཛིན་ ཁྱོད་ཀྱི་ལས་ཚབ་གི་དོན་ལུ་ ཁ་བརྡ། དེ་ལས་ ཅ་ཆས་བཟོ་ནི་ལུ་ ཚིག་ཡིག།</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">ཁ་བརྡ་འདི་ ལག་ཆ་ཉུང་ཉུང་དང་བཅསཔ་ལས་འགོ་བཙུགསཔ་ཨིན། ཁ་བརྡ་གཅིག་གི་དོན་ལུ་ མཐུད་འབྲེལ་ཅིག་ཁ་ཕྱེ་ནི་ལུ་ + ཁ་ཕྱེ། དེ་འབདཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">ཚིག་ཡིག་འདི་ ཧེ་མ་བཟུམ་སྦེ་ ལག་ཆ་ག་ར་དང་བཅསཔ་ལས་ གཡོག་བཀོལཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">ཁ་བརྡའི་ཤོག་ངོས་མེད་མི་གློག་ཀླད་གིས་ ཐོ་ཡིག་འདི་ ཧེ་མ་བཟུམ་ཏག་ཏག་བཞགཔ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">ཐོ་ཡིག་གི་སྟེང་ལུ་ ཁ་བརྡ་ལུ་རྡེབ། དེ་ལས་ ཁ་བརྡ་གསར་པ།</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">ཁྱོད་ཀྱི་དོན་ལུ།</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“ལྟ་སྐོར་” འདི་ ད་ལྟོ་ “ཁྱོད་ཀྱི་དོན་ལུ་” ཨིན། ཁ་བརྡ་གིས་ ཁྱོད་ལུ་ མཐོང་ནི་ཁག་ཅན་གྱི་ དོན་དངོས་གཅིག་སྟོན་ཞིནམ་ལས་ ཁོ་ལུ་དགོ་པའི་ དྲི་བ་གཅིག་འདྲི་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">གདམ་ཁ་ཅིག་ལུ་རྡེབ། ཡང་ན་ ཁྱོད་རང་གི་ཚིག་ནང་བྲི། ཁྱོད་ཀྱི་ལན་འདི་ ཁ་བརྡ་དེ་ལུ་ སྤྱིར་བཏང་གི་འཕྲིན་དོན་སྦེ་འགྱོཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“ཤུལ་ལས་” གིས་ ཁྱོད་ཀྱི་ཤུལ་མའི་ལྟ་སྐབས་ཀྱི་དོན་ལུ་ ཁྲ་མ་བཞགཔ་ཨིན། “འབད་ཚར།” གིས་ བཀོ་བཞག་པའི་ “འབད་བཤོལ་འབད།” གིས་ ལོག་སླར་འོང་དོ།</string>
+    <string name="settings_whatsnew_entry_for_you_example">ཁྱོད་ཀྱི་ཁ་བརྡ་ཚུ་གི་སྟེང་ལུ་ “ཁྱོད་ཀྱི་དོན་ལུ་” ཁ་ཕྱེ་ དེ་ལས་ ཁྲ་མ་དང་པོ་ལུ་ ལན་འདེབས།</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">ཁ་པར་འདི་གུ་ཡོད་པའི་དཔེ་ཚད་ཚུ།</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">དཔེ་ཚད་ཚུ་གིས་ ཁ་པར་ཁོ་ར་རང་གུ་ རིན་མེད་དང་ ཡོངས་འབྲེལ་མེདཔ་ར་ ལན་འདེབས་འབད་ཚུགས། མཐུད་འབྲེལ་ཅིག་གིས་བཀོལ་སྤྱོད་འབད་བཅུག་པ་ཅིན་མ་གཏོགས་ ཁྱོད་ཀྱི་ཚིག་ཚུ་ དེ་ཁར་སྡོད་ནི་ཨིན།</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">འཚམས་པའི་དཔེ་ཚད་ཅིག་འདེམས། དེ་གིས་ག་དེམ་ཅིག་གི་ས་སྟོང་ལེནམ་ཨིན་ན་ལྟ། དེ་ལས་ ཕབ་ལེན་འདི་ཐེངས་ཅིག་བཀག་ ཡང་ན་ མུ་མཐུད།</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">ཁྱོད་ཀྱི་གློག་ཀླད་གུ་ ཁ་བརྡ་འདི་མུ་མཐུད། ཁ་བརྡའི་ཐོ་ཡིག་ནང་ གློག་ཀླད་ཀྱི་མིང་དང་བཅས་ “ལུ་མུ་མཐུད” ཡོད།</string>
+    <string name="settings_whatsnew_entry_phone_models_example">སྒྲིག་སྟངས་ཁ་ཕྱེ། དེ་ལས་ ཁ་པར་འདི་གུ་ཡོད་པའི་དཔེ་ཚད་ཚུ།</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">ད་ལྟོ་ལཱ་ཐོག་ལུ།</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“ངའི་སར་བར་ཚུ་” ལུ་ ཁྱོད་ཀྱིས་ཉར་ཚགས་འབད་མི་གློག་ཀླད་རེ་རེ་གི་དོན་ལུ་ ཤོག་ངོས་ཅིག་ཡོད། དེ་ག་དེ་སྦེ་ཡོད་ དེ་ལས་ ད་ལྟོ་ དེ་གུ་ལཱ་འབད་བཞིན་ཡོད་པའི་ཁ་བརྡ་ཚུ།</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">ཁ་བརྡ་ཅིག་ཁ་ཕྱེ་ནི་ལུ་ རྡེབ། གློག་ཀླད་གཞན་ཅིག་ལུ་ཡང་། ཁ་པར་གིས་ ཧེ་མར་ དེ་ཁར་བསྒྱུར།</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">“ཁྱོད” ཁ་ཕྱེ། དེ་ལས་ “ངའི་སར་བར་ཚུ་” དེ་ལས་ “ད་ལྟོ་ལཱ་ཐོག་ལུ།”</string>
 </resources>

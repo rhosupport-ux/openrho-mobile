@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">ආකෘති බාගැනීම්</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%% හිදී විරාමයක</string>
+    <string name="phone_download_checking">ගොනුව පරීක්ෂා කරමින්…</string>
+    <string name="phone_download_ready">සූදානම්</string>
+    <string name="phone_download_failed">බාගත කළ නොහැකි විය</string>
+    <string name="phone_download_waiting">රැඳී සිටී</string>
+    <string name="phone_download_pause">විරාමය</string>
+</resources>

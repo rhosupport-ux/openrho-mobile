@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Dicadangkan</string>
     <string name="settings_language_all_header">Semua bahasa</string>
     <string name="settings_language_no_matches">Tiada bahasa sepadan</string>
+    <string name="settings_language_machine_made">Dibuat oleh mesin. Beritahu kami jika ada yang tidak kena.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimen</string>
@@ -103,13 +104,13 @@
     <string name="settings_keydoor_let_in">Benarkan telefon ini masuk</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s belum mengenali telefon ini. Benarkannya sekali, kemudian anda nampak penyedianya di sini dan boleh menambah kunci dari mana-mana sahaja.</string>
     <string name="settings_keydoor_start">Imbas kod</string>
-    <string name="settings_keydoor_hint">Di komputer anda, buka Pelayan dalam OpenRho dan pilih Biarkan telefon tambah kunci.</string>
+    <string name="settings_keydoor_hint">Pada komputer anda, buka Mesin dalam OpenRho dan pilih Benarkan Telefon Tambah Kunci.</string>
     <string name="settings_keydoor_no_camera">Tiada kamera?</string>
     <string name="settings_keydoor_use_digits">Gunakan nombor sebaliknya</string>
-    <string name="settings_keydoor_without_camera">Di komputer anda, buka Pelayan dalam OpenRho dan pilih Biarkan telefon tambah kunci. Ia juga boleh guna nombor.</string>
-    <string name="settings_keydoor_camera_off">Benarkan akses kamera dalam Tetapan untuk mengimbas kod pada komputer anda, atau gunakan nombor sebaliknya.</string>
-    <string name="settings_keydoor_digits">Di komputer anda, pilih “Tiada kamera?” di bawah kod dan masukkan nombor ini:</string>
-    <string name="settings_keydoor_answer">Kemudian masukkan empat digit yang komputer anda tunjukkan:</string>
+    <string name="settings_keydoor_without_camera">Pada komputer anda, buka Mesin dalam OpenRho dan pilih Benarkan Telefon Tambah Kunci. Ia juga berfungsi dengan nombor.</string>
+    <string name="settings_keydoor_camera_off">Benarkan akses kamera dalam Tetapan untuk mengimbas kod pada komputer anda, atau gunakan nombor sebagai ganti.</string>
+    <string name="settings_keydoor_digits">Pada komputer anda, pilih “Tiada kamera?” di bawah kod dan taip nombor ini:</string>
+    <string name="settings_keydoor_answer">Kemudian taip empat digit yang ditunjukkan oleh komputer anda:</string>
     <string name="settings_keydoor_answer_label">Empat digit</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="other">Bukan digit yang betul. %1$d cubaan lagi.</item>
@@ -117,10 +118,10 @@
     <string name="settings_keydoor_scan_instead">Imbas kod sebaliknya</string>
     <string name="settings_keydoor_connecting">Menyambung ke %1$s…</string>
     <string name="settings_keydoor_connected">Disambung ke %1$s</string>
-    <string name="settings_keydoor_other_code">Itu kod yang lain. Imbas kod di bawah Biarkan telefon tambah kunci pada komputer anda.</string>
+    <string name="settings_keydoor_other_code">Itu kod yang berbeza. Imbas kod di bawah Benarkan Telefon Tambah Kunci pada komputer anda.</string>
     <string name="settings_keydoor_unsupported">OpenRho pada %1$s terlalu lama untuk ini. Kemas kini di sana, kemudian cuba lagi.</string>
-    <string name="settings_keydoor_closed">Kod itu sudah tamat. Pilih Biarkan telefon tambah kunci pada komputer anda sekali lagi.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s bukan komputer yang menunjukkan kod itu, jadi tiada apa-apa disambungkan. Tukar ke komputer itu dahulu, kemudian cuba lagi.</string>
+    <string name="settings_keydoor_closed">Kod itu telah tamat tempoh. Pilih Benarkan Telefon Tambah Kunci pada komputer anda sekali lagi.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s bukan komputer yang menunjukkan kod tersebut, jadi tiada apa yang disambungkan. Beralih ke komputer itu dahulu, kemudian cuba lagi.</string>
     <string name="settings_keydoor_wrong_digits">Tiga cubaan salah. Mula semula dengan digit baharu.</string>
     <string name="settings_keydoor_unreachable">Tidak dapat menghubungi %1$s. Pastikan ia hidup dan OpenRho dibuka.</string>
     <string name="settings_keydoor_other">Itu tidak berjaya. Cuba lagi.</string>
@@ -129,7 +130,7 @@
     <string name="settings_keydoor_key_format">Itu nampaknya bukan kunci API.</string>
     <string name="settings_keydoor_key_refused">%1$s tidak dapat menyimpan kunci itu.</string>
     <string name="settings_keydoor_key_footer">Hanya %1$s boleh membuka kunci itu. Ia disimpan di sana, dan tiada telefon boleh membacanya semula.</string>
-    <string name="settings_keydoor_away_footer">Kunci disimpan pada %1$s. Dari sini anda boleh menambah kunci OpenAI dan Google. Semua yang lain dibuat pada komputer anda.</string>
+    <string name="settings_keydoor_away_footer">Kunci disimpan pada %1$s. Dari sini anda boleh tambah kunci OpenAI dan Google. Semua yang lain dilakukan pada komputer anda.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Sambungan</string>
@@ -235,7 +236,7 @@
     <string name="settings_connectors_may_never">Tidak pernah</string>
     <string name="settings_connectors_may_reads">Baca</string>
     <string name="settings_connectors_allow_title">Benarkan %1$s?</string>
-    <string name="settings_connectors_allow_away">Ia akan menggunakan %1$s tanpa bertanya kepada anda, pada pelayan anda juga.</string>
+    <string name="settings_connectors_allow_away">Ia akan menggunakan %1$s tanpa bertanya kepada anda, pada komputer anda juga.</string>
     <string name="settings_connectors_no_lock">Telefon ini tiada kunci skrin. Tetapkan kunci dalam tetapan Android, kemudian pilih Dibenarkan semula.</string>
     <string name="settings_connectors_may_note">Tanya: ejen bertanya setiap kali sebelum menggunakannya. Dibenarkan: ejen hanya bertanya sebelum menghantar atau memadam. Tidak pernah: tiada ejen menggunakannya. Baca, sehinggalah anda pilih: ejen membaca dengannya dan bertanya sebelum mengubah sesuatu.</string>
     <string name="settings_connectors_change_failed">Tidak dapat menukar %1$s</string>
@@ -377,7 +378,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Untuk melihat atau mengalih keluar telefon yang boleh capai pelayan, buka Pelayan dalam OpenRho di sana.</string>
+    <string name="settings_servers_phones_footer">Untuk melihat atau mengalih keluar telefon yang boleh mencapai komputer, buka Mesin dalam OpenRho di sana.</string>
     <string name="settings_servers_header">Pelayan</string>
     <string name="settings_servers_edit_server">Sunting %1$s…</string>
     <string name="settings_servers_rename_message">Hanya %1$s ini menggunakan nama ini. Biarkan kosong untuk menggunakan nama pelayan itu sendiri.</string>

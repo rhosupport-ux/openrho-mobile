@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">მოდელის გამოყენება ამ %1$s-ზე</string>
     <string name="settings_phone_models_chat">სესიის დაწყება</string>
+    <string name="settings_phone_models_intro">ისინი კომპიუტერის გარეშე პასუხობენ. უფასოდ, ინტერნეტის გარეშე. თქვენი სიტყვები ამ მოწყობილობაზე (%1$s) რჩება, თუ ინტეგრაციას არ მისცემთ მათი გამოყენების უფლებას.</string>
     <string name="settings_phone_models_cannot_run">მოდელები ვერ გაიშვება ამ %1$s-ზე. საჭიროა უფრო ახალი ტიპის პროცესორი.</string>
     <string name="settings_phone_models_reading">შემოწმება: რაა ამ %1$s-ზე</string>
     <string name="settings_phone_models_no_internet">ახლა ინტერნეტი არ არის.</string>

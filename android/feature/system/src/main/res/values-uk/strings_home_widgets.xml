@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_not_paired">Підключіться до вашого сервера</string>
+    <string name="system_home_widget_not_paired">Підключитися до вашого комп’ютера</string>
     <string name="system_home_widget_pair">Сполучити OpenRho</string>
 </resources>

@@ -12,6 +12,7 @@
     <string name="settings_phone_connectors_connect">Připojit</string>
     <string name="settings_phone_connectors_another_footer">Funguje libovolný server MCP. Pokud vyžaduje přihlášení, otevře se jeho stránka. Klíč zůstává na tomto %1$s.</string>
     <string name="settings_phone_connectors_pick">Vyberte její nástroje</string>
+    <string name="settings_phone_connectors_on">%1$d z %2$d nástrojů zapnuto</string>
     <string name="settings_phone_connectors_check">Zkontrolovat znovu</string>
     <string name="settings_phone_connectors_remove">Odebrat</string>
     <string name="settings_phone_connectors_remove_title">Odebrat tento konektor?</string>

@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Ładowanie agentów…</string>
     <string name="composer_agent_server_default">Domyślny serwera</string>
     <string name="composer_agent_default_title">Domyślny agent</string>
-    <string name="composer_agent_default_footer">Nowe sesje zaczynają się z tym agentem. Każda sesja zapamiętuje twój wybór.</string>
+    <string name="composer_agent_default_footer">Nowe czaty zaczynają się od tego agenta. Każdy czat pamięta tego, którego wybierzesz.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Wizjer</string>
@@ -85,6 +85,7 @@
     <string name="composer_request_summary_show_command_action">Pokaż całe polecenie</string>
     <string name="composer_request_summary_show_details_action">Pokaż wszystkie szczegóły</string>
     <string name="composer_request_show_scope_action">Pokaż, o co nie zapyta ponownie</string>
+    <string name="composer_request_always">Zawsze</string>
     <string name="composer_request_sending_description">Wysyłanie</string>
 
     <!-- Request review sheet -->
@@ -111,7 +112,7 @@
     <string name="composer_model_no_results_message">Sprawdź pisownię lub poszukaj czegoś innego.</string>
     <string name="composer_model_load_failed_title">Nie udało się wczytać modeli</string>
     <string name="composer_model_empty_title">Brak modeli</string>
-    <string name="composer_model_empty_message">Połącz dostawcę w OpenRho na twoim serwerze, a potem spróbuj ponownie.</string>
+    <string name="composer_model_empty_message">Połącz dostawcę w OpenRho na swoim komputerze, a potem spróbuj ponownie.</string>
     <string name="composer_model_unfavorite">Usuń z ulubionych</string>
     <string name="composer_model_favorite">Dodaj do ulubionych</string>
     <string name="composer_model_choose_description">Wybierz model</string>
@@ -163,8 +164,9 @@
     <string name="composer_attachment_menu_files">Pliki</string>
     <string name="composer_attachment_menu_location">Lokalizacja</string>
     <string name="composer_attachment_menu_paste">Wklej</string>
+    <string name="composer_attachment_menu_connectors">Konektory</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nowa sesja</string>
+    <string name="composer_autocomplete_new_session">Nowy czat</string>
     <string name="composer_autocomplete_skill">Umiejętność</string>
     <string name="composer_autocomplete_subagent">Podagent</string>
     <string name="composer_autocomplete_command">Polecenie</string>
@@ -174,7 +176,7 @@
     <string name="composer_autocomplete_skill_description">Umiejętność, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Podagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Plik, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sesja, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Czat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Polecenie, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Polecenie, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -200,6 +202,96 @@
     <string name="composer_request_decline_placeholder">Napisz, co zrobić zamiast tego</string>
     <string name="composer_request_reason_description">Powód</string>
     <string name="composer_request_failed">Żądanie nie powiodło się</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s chce %2$s</string>
+    <string name="composer_guard_wipe">wyczyścić %1$s</string>
+    <string name="composer_guard_delete_folder">usunąć cały folder %1$s</string>
+    <string name="composer_guard_delete_many">usunąć wiele plików w %1$s</string>
+    <string name="composer_guard_delete_outside">usunąć %1$s, poza folderem tego czatu</string>
+    <string name="composer_guard_delete_work">odrzucić pracę niezapisaną w Git</string>
+    <string name="composer_guard_overwrite">zmienić %1$s, poza folderem tego czatu</string>
+    <string name="composer_guard_send_mail">wysłać e-mail w Twoim imieniu</string>
+    <string name="composer_guard_send_web">wysłać coś do %1$s</string>
+    <string name="composer_guard_send_github">opublikować wpis na GitHubie w Twoim imieniu</string>
+    <string name="composer_guard_send_connector">wysłać coś w Twoim imieniu</string>
+    <string name="composer_guard_publish_main">umieścić Twoją pracę w %1$s</string>
+    <string name="composer_guard_publish_force">nadpisać %1$s dla wszystkich</string>
+    <string name="composer_guard_publish_branch">usunąć %1$s dla wszystkich</string>
+    <string name="composer_guard_publish_package">opublikować pakiet dla wszystkich</string>
+    <string name="composer_guard_publish_site">umieścić nową wersję w sieci</string>
+    <string name="composer_guard_money">wydać pieniądze: %1$s</string>
+    <string name="composer_guard_secret_read">odczytać %1$s, gdzie znajdują się klucze lub hasła</string>
+    <string name="composer_guard_secret_write">zmienić %1$s, gdzie znajdują się klucze lub hasła</string>
+    <string name="composer_guard_install_add">zainstalować %1$s na tym komputerze</string>
+    <string name="composer_guard_install_remove">usunąć %1$s z tego komputera</string>
+    <string name="composer_guard_install_connector">dodać konektor %1$s</string>
+    <string name="composer_guard_system_admin">działać jako administrator</string>
+    <string name="composer_guard_system_startup">uruchomić coś automatycznie na tym komputerze</string>
+    <string name="composer_guard_system_firewall">zmienić zaporę sieciową lub ochronę antywirusową</string>
+    <string name="composer_guard_system_settings">zmienić ustawienie tego komputera</string>
+    <string name="composer_guard_rules">zmienić to, co może robić samodzielnie</string>
+    <string name="composer_guard_server">połączyć się z %1$s, innym komputerem</string>
+    <string name="composer_guard_server_admin">połączyć się z %1$s, innym komputerem, jako administrator</string>
+    <string name="composer_guard_hidden">uruchomić coś, czego nikt nie może wcześniej przeczytać</string>
+    <string name="composer_guard_change_file">zmienić %1$s</string>
+    <string name="composer_guard_change_command">uruchomić polecenie, które coś zmienia</string>
+    <string name="composer_guard_change_tool">użyć %1$s</string>
+    <string name="composer_guard_connector_write">zmienić coś w %1$s</string>
+    <string name="composer_guard_connector_send">wysłać coś za pomocą %1$s</string>
+    <string name="composer_guard_connector_delete">usunąć coś w %1$s</string>
+    <string name="composer_guard_connector_unmarked">użyć %1$s, bez określenia, czy coś zmienia</string>
+    <string name="composer_guard_private">%1$s zostanie odczytane przez %2$s za pośrednictwem %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s zostanie odczytane przez model, którego ten komputer nie potrafi nazwać.</string>
+    <string name="composer_guard_private_mail">Twoja poczta</string>
+    <string name="composer_guard_private_keys">Plik z kluczami</string>
+    <string name="composer_guard_private_server">Zawartość serwera</string>
+    <string name="composer_guard_private_other">Twoje prywatne dane</string>
+    <string name="composer_guard_where">Gdzie</string>
+    <string name="composer_guard_to">Do</string>
+    <string name="composer_guard_about">Temat</string>
+    <string name="composer_guard_says">Treść</string>
+    <string name="composer_guard_with">Za pomocą</string>
+    <string name="composer_guard_as">Jako</string>
+    <string name="composer_guard_also">Również</string>
+    <string name="composer_guard_why">Dlaczego</string>
+    <string name="composer_guard_undo">Cofnij</string>
+    <string name="composer_guard_publish_where">%1$s, dla każdego użytkownika</string>
+    <string name="composer_guard_computer_place">%1$s, na komputerze</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Tylko podgląd</string>
+    <string name="composer_guard_may_change">Może wprowadzać zmiany</string>
+    <string name="composer_guard_scope_chat">W tym czacie</string>
+    <string name="composer_guard_scope_folder">W tym folderze</string>
+    <string name="composer_guard_scope_server">Na tym serwerze</string>
+    <string name="composer_guard_scope_connector">Z tym konektorem</string>
+    <string name="composer_guard_scope_everywhere">Wszędzie na tym komputerze</string>
+    <string name="composer_guard_level_choice_description">Co może tam robić</string>
+    <string name="composer_guard_level_look_stopped">To coś więcej niż podgląd: działanie zostało zatrzymane, a %1$s otrzymuje informację, że może tylko przeglądać.</string>
+    <string name="composer_guard_level_look">Odczytuje i wyświetla listy. OpenRho zatrzymuje każde polecenie, którego nie rozpoznaje jako odczyt.</string>
+    <string name="composer_guard_level_live">Ten serwer jest oznaczony jako Live: jest teraz używany, więc pytanie pojawia się za każdym razem, nigdy „Zawsze”.</string>
+    <string name="composer_guard_level_change">Może tam wprowadzać zmiany, restartować i usuwać.</string>
+    <string name="composer_guard_waits_since">Czeka od %1$s</string>
+    <string name="composer_guard_allowed_from_now">Zezwolono od teraz: %1$s. Możesz to cofnąć w: Ustawienia, Co może robić.</string>
+    <string name="composer_guard_scope_selected">Wybrana</string>
+    <string name="composer_guard_yes_once">Tak, raz</string>
+    <string name="composer_guard_yes_chat">Tak, w tym czacie</string>
+    <string name="composer_guard_always">Zawsze…</string>
+    <string name="composer_guard_asked_each_time">Pytaj za każdym razem</string>
+    <string name="composer_guard_always_allow">Zezwalaj zawsze</string>
+    <string name="composer_guard_yes_add">Tak, dodaj</string>
+    <string name="composer_guard_no_description">Nie. Wysyła treść pola wiadomości jako instrukcję, co zrobić zamiast tego</string>
+    <string name="composer_guard_undo_publish">Tak, wprowadzając kolejną zmianę</string>
+    <string name="composer_guard_undo_yes">Tak</string>
+    <string name="composer_guard_undo_delete">Nie. Nie trafia do kosza</string>
+    <string name="composer_guard_undo_sent">Nie. Wysłane to wysłane</string>
+    <string name="composer_guard_undo_no">Nie</string>
+    <string name="composer_guard_back">Wstecz</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d plik</item>
+        <item quantity="few">%1$s. %2$d pliki</item>
+        <item quantity="many">%1$s. %2$d plików</item>
+        <item quantity="other">%1$s. %2$d pliku</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">Dostęp do lokalizacji dla OpenRho jest wyłączony. Włącz go w ustawieniach.</string>
     <string name="composer_location_unavailable">Nie udało się ustalić twojej lokalizacji.</string>

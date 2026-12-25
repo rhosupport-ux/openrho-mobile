@@ -3,5 +3,5 @@
     <string name="system_home_widget_ask_description">Hỏi OpenRho từ màn hình chính, hoặc chạm mic để nói.</string>
     <string name="system_home_widget_ask_placeholder">Hỏi bất cứ điều gì…</string>
     <string name="system_home_widget_ask_placeholder_short">Hỏi…</string>
-    <string name="system_home_widget_ask_new_session_in">Phiên mới trong %1$s</string>
+    <string name="system_home_widget_ask_new_session_in">Cuộc trò chuyện mới trong %1$s</string>
 </resources>

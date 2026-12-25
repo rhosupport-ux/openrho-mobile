@@ -7,7 +7,7 @@
     <string name="common_copied">Kopirano</string>
     <string name="common_copy">Kopiraj</string>
     <string name="common_delete">Izbriši</string>
-    <string name="common_dismiss">Odpusti</string>
+    <string name="common_dismiss">Opusti</string>
     <string name="common_done">Končano</string>
     <string name="common_edit">Uredi</string>
     <string name="common_next">Naprej</string>
@@ -16,6 +16,7 @@
     <string name="common_open_settings">Odprite nastavitve</string>
     <string name="common_remove">Odstrani</string>
     <string name="common_rename">Preimenuj</string>
+    <string name="common_loading">Nalaganje</string>
     <string name="common_retry">Poskusi znova</string>
     <string name="common_save">Shrani</string>
     <string name="common_search">Išči</string>

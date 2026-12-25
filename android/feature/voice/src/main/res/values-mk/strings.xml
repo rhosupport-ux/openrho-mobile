@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Нема врска</string>
     <string name="voice_provider_place_phone">Овој телефон</string>
     <string name="voice_provider_place_tablet">Овој таблет</string>
+    <string name="voice_provider_brand_computer_account">Сметката на вашиот компјутер</string>
     <string name="voice_provider_brand_openai_account">Твојата сметка на OpenAI</string>
     <string name="voice_provider_name">%1$s на %2$s</string>
     <string name="voice_provider_subtitle">На %1$s</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Додај го својот клуч API за %1$s за повици од овој %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Овој телефон не може сега да претвора говор во зборови. Обидете се повторно за момент.</string>
     <string name="voice_error_microphone_denied">Дозволи пристап до микрофонот во Поставки за да разговараш со твојата сесија.</string>
     <string name="voice_error_audio_format_unavailable">Аудиоформатот на хардверот не е поддржан.</string>
     <string name="voice_error_audio_engine_rejected">Не успеа вклучувањето на аудиото за повикот. Обиди се повторно за кратко.</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Глас</string>
     <string name="voice_replay_track_delegator">Делегатор</string>
     <string name="voice_replay_track_tools">Алатки</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Провери го клучот</string>
+    <string name="voice_maker_problem_add_key">Додај клуч на твојот компјутер</string>
+    <string name="voice_maker_problem_no_credit">Потрошен кредит</string>
+    <string name="voice_maker_problem_busy">Зафатено. Обидете се повторно за момент</string>
+    <string name="voice_maker_problem_too_long">Премногу долго за него</string>
+    <string name="voice_maker_problem_unsupported">Не е можно со овој модел</string>
+    <string name="voice_maker_problem_maker_down">Не одговара</string>
+    <string name="voice_maker_says_key_refused">%1$s не го прифати клучот на твојот компјутер.</string>
+    <string name="voice_maker_says_no_key">%1$s нема клуч на твојот компјутер.</string>
+    <string name="voice_maker_says_no_credit">%1$s нема повеќе кредит.</string>
+    <string name="voice_maker_says_busy">%1$s е зафатен во моментов.</string>
+    <string name="voice_maker_says_too_long">%1$s не можеше да прочита толку многу текст.</string>
+    <string name="voice_maker_says_unsupported">%1$s не може да чита со тој глас.</string>
+    <string name="voice_maker_says_maker_down">%1$s не одговара.</string>
+    <string name="voice_maker_says_no_answer">%1$s не одговори.</string>
+    <string name="voice_maker_needs_newer_openrho">На вашиот компјутер му треба понов OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Твојот %2$s го чита ова.</string>
+    <string name="voice_maker_writes_instead">%1$s Вашиот %2$s го запиша ова.</string>
+    <string name="voice_maker_error_broken">Не успеа да се заврши звукот</string>
+    <string name="voice_maker_error_needs_update">Ажурирајте го OpenRho на компјутерот</string>
+    <string name="voice_maker_sample_text">Здраво, подготвен сум да ви ги читам одговорите.</string>
+    <string name="voice_maker_price_see">Цена: видете %1$s</string>
+    <string name="voice_maker_price_free">Бесплатно</string>
+    <string name="voice_maker_price_hour">на час</string>
+    <string name="voice_maker_price_a_unit">за %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s внесување, %2$s излез %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s кредит по %2$s</item>
+        <item quantity="other">%1$s кредити по %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d глас</item>
+        <item quantity="other">%1$d гласови</item>
+    </plurals>
 </resources>

@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Mühüm işlərdə soruş</string>
     <string name="session_guard_mode_go">Sadəcə icra et</string>
     <string name="session_guard_go_sign_description">Sadəcə icra et aktivdir. Heç nə soruşulmur. Mühüm işlərdə yenidən soruşulması üçün toxunun.</string>
-    <string name="session_guard_switch_on_computer">Serverinizdə aktivləşdirin</string>
+    <string name="session_guard_switch_on_computer">Kompüterinizdə aktivləşdirin</string>
     <string name="session_read_answers_aloud">Cavabları səsli oxu</string>
     <string name="session_export">İxrac et</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Dayandır</string>
     <string name="session_talk_title">Rho ilə danış</string>
     <string name="session_talk_how">İstədiyinizi deyin və fasilə verin: Rho səsli cavab verəcək. Dayandırmaq üçün sözünü kəsin və ya topa toxunun.</string>
-    <string name="session_talk_stays_here">Pulsuzdur, açar tələb olunmur. Səsiniz bu cihazda qalır; bu sessiyaya yalnız sözlər göndərilir.</string>
-    <string name="session_talk_leaves">Açar tələb olunmur. Bu cihaz hələlik nitqi dilinizdə müstəqil olaraq sözə çevirə bilmir, buna görə də nitq xidməti bunu istehsalçının serverlərində edir. Sözlər bu sessiyaya göndərilir.</string>
+    <string name="session_talk_stays_here">Pulsuzdur, açar lazım deyil. Səsiniz bu cihazda qalır; bu çata yalnız sözlər gedir.</string>
+    <string name="session_talk_leaves">Açar lazım deyil. Bu cihaz hələ dilinizdə nitqi özü sözlərə çevirə bilmir, ona görə də nitq xidməti bunu istehsalçının serverlərində edir. Sözlər bu çata gedir.</string>
     <string name="session_talk_needs_key">Seçdiyiniz səs üçün hələ açar yoxdur. O vaxta qədər pulsuz danışa bilərsiniz.</string>
     <string name="session_talk_needs_update">Seçdiyiniz səs üçün serverinizdə daha yeni OpenRho lazımdır. O vaxta qədər pulsuz danışa bilərsiniz.</string>
     <string name="session_talk_start">Danışmağa başla</string>
@@ -388,12 +388,12 @@
     <string name="session_chat_connectors_loading">Yüklənir…</string>
     <string name="session_chat_connectors_empty">Bu serverdə konnektor yoxdur.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Biraz çox istifadə edir: %1$s</string>
+    <string name="session_chat_connectors_each">Bir az daha çox oxuyur: %1$s token</string>
     <string name="session_chat_connectors_not_ready">Qoşulmayıb</string>
     <string name="session_chat_connectors_connect_hint">Onu serverinizdə qoşun.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Cəmi biraz çox istifadə edir: %1$s</string>
-    <string name="session_chat_connectors_free">Cavaba heç nə əlavə etmir.</string>
+    <string name="session_chat_connectors_free">Hamısı söndürülüb. Bu söhbətin lazım olanını yandırın. Hər biri hər cavaba bir az əlavə edir.</string>
     <string name="session_switch_agent_failed">Agenti dəyişmək mümkün olmadı: %1$s</string>
     <string name="session_switch_model_failed">Modeli dəyişmək mümkün olmadı: %1$s</string>
     <string name="session_pending_send_now_failed_details">Gözləyən mesajı indi göndərmək mümkün olmadı: %1$s</string>

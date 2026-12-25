@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Palvelimesi istunnot puhelimessasi. Seuraa niiden työskentelyä ja lähetä seuraava vaihe.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Muodosta laitepari palvelimen kanssa koodilla tai sen osoitteella ja vaihda palvelimien välillä istuntoluettelossa.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Palvelimesi keskustelut puhelimessasi. Lue mukana, kun ne työskentelevät, ja lähetä seuraava vaihe.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Muodosta palvelimen kanssa laitepari koodilla tai sen osoitteella ja vaihda palvelinten välillä keskustelulistasta.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Lähetä tekstiä, valokuvia ja tiedostoja tai sanelle kirjoittamisen sijaan.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Jaa mistä tahansa sovelluksesta suoraan istuntoon.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Avaa istuntoluettelo ja jatka siitä, mihin jäit</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Jaa mistä tahansa sovelluksesta suoraan keskusteluun.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Avaa keskustelulista ja jatka siitä, mihin jäit</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">Kirjaudu RHOBEARilla</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Puhelu viestikentästä</string>
-    <string name="settings_whatsnew_entry_talk_summary">Kun ääniavain on käytössä, tyhjä viestikenttä saa aallon: napauta sitä ja puhu istunnon agentille.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Ääniavaimella tyhjä viestikenttä näyttää aallon: napauta sitä ja puhu tämän keskustelun agentin kanssa.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Kirjoita jotain, niin se muuttuu Lähetä-painikkeeksi.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">Sen vieressä oleva mikrofoni kirjoittaa edelleen sanomasi.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">Asetukset › Ääni käyttää omaa OpenAI-avaintasi suoraan puhelimessa. Google-avain laitetaan palvelimelle.</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">Näe, mitä se tekee</string>
-    <string name="settings_whatsnew_entry_working_line_summary">Kun agentti työskentelee, istunnon viimeinen rivi kertoo, mitä juuri nyt tapahtuu.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Kun agentti työskentelee, keskustelun viimeinen rivi kertoo, mitä tapahtuu juuri nyt.</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">Ajattelu ja pitkät komennot laskevat sekunteja.</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">Se kertoo tiedoston, jonka lukee tai kirjoittaa, sivuston, jonka avaa, ja komennon, jonka ajaa.</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">Kun viestiä ei tule hetkeen tai yhteys katkeaa, se kertoo sen.</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">Lue vastaukset ääneen</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Yksi kytkin asetuksissa, kohdassa Ääni, tai istunnon valikossa, niin jokainen valmis vastaus luetaan sinulle.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Yksi kytkin asetuksissa, kohdassa Ääni, tai keskustelun valikossa, ja jokainen valmis vastaus luetaan sinulle.</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">Näe, mitä se ajattelee</string>
     <string name="settings_whatsnew_entry_thoughts_summary">Napauta riviä, jossa lukee Ajatellaan, ja lue mallin ajatukset sitä tullessa.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">Kun vastaus tulee, ne supistuvat yhdelle riville, jonka voi avata uudelleen, myös vanhoissa istunnoissa.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">Asetukset › Istunnot › Ajattelu pitää ne aina auki, supistettuina tai piilotettuina, kaikilla laitteillasi.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Vastatessaan ne supistuvat yhdeksi riviksi, jonka avaa uudelleen – myös vanhoissa keskusteluissa.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Asetukset › Keskustelut › Ajattelu pitää ne aina auki, supistettuina tai piilotettuna, kaikilla laitteillasi.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">Kolme minuuttia ajattelemisen jälkeen voit sanoa Vastaa nyt, Ajattele vähemmän tai Jatka.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">Kun mallin tekijä lähettää vain tiivistelmän tai ei mitään, se kertoo sen.</string>
     <string name="settings_whatsnew_entry_thoughts_example">Ajatteli 43 s</string>
@@ -72,8 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">Valitse agenttisi</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Nimi mallin vieressä on agentti, joka vastaa. Napauta sitä ja valitse toinen.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Asetukset › Mallit piilottaa mallit, joita et käytä.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Asetukset › Istunnot sisältää pehmeät äänet valmiille vastaukselle tai kysymykselle. Ne ovat pois käytöstä, kunnes otat ne käyttöön.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Paketti ▾</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Kohdassa Asetukset › Keskustelut on pehmeät äänet valmiille vastaukselle ja kysymykselle. Ne ovat pois käytöstä, kunnes otat ne käyttöön.</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Ohita ja nopeuta</string>
@@ -89,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">Kysyy ennen isoja tekoja</string>
     <string name="settings_whatsnew_entry_big_things_summary">Ennen kuin agentti poistaa, lähettää, julkaisee, maksaa tai siirtyy toiselle palvelimelle, kortti kertoo mitä, missä ja voiko sen perua.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">Kyllä lasketaan kerran tai koko tämän istunnon ajaksi.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Kyllä lasketaan kerraksi tai koko tämän keskustelun ajaksi.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Aina näyttää tarkalleen mihin annat luvan ja missä.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Ei saa lisäsanoman: kirjoita, mitä sen pitäisi tehdä sen sijaan.</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">Asetukset › Mitä se saa tehdä listaa jokaisen pysyvän luvan. Ota yksi takaisin napautuksella.</string>
@@ -101,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">Sivustolla rhobear.ai painike Avaa OpenRho-sovelluksessa vie sanat viestikenttääsi. Luet ne, muokkaat niitä ja lähetät itse.</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">Mitä kukin istunto tekee</string>
-    <string name="settings_whatsnew_entry_true_states_summary">Jokainen luettelon istunto kertoo millä on pienellä kuvakkeella: työskentelee, odottaa ja milloin, tarvitsee sinua, valmis tai pysäytetty ja miksi.</string>
+    <string name="settings_whatsnew_entry_true_states_title">Mitä kukin keskustelu tekee</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Jokainen listasi keskustelu kertoo statuksensa pienellä kuvalla: työskennellään, odotellaan ja milloin seuraavaksi, vaatii huomiota, valmis, tai pysäytetty ja miksi.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">Lähetetty työ</string>
@@ -110,29 +109,29 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Äänet kaikilta valmistajilta</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Ääni-sivu listaa kaikki valmistajat, joista palvelimellasi on avain. Ne lukevat vastaukset sinulle ja kirjoittavat ylös mitä sanot.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Valmistajan avain pysyy palvelimellasi: puhelimesi ei näe sitä koskaan.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Ääni-sivulla luetellaan jokainen valmistaja, jolle tietokoneellasi on avain; ne lukevat vastaukset sinulle ja kirjoittavat ylös mitä sanot.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Valmistajan avain pysyy tietokoneellasi: puhelin ei näe sitä koskaan.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Toista ääni ennen kuin valitset sen.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Jos valmistaja ei vastaa, puhelimesi oma ääni jatkaa ja sanoo niin.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Avaa Asetukset, Ääni ja sitten Puhuu, valitse valmistaja, valitse ääni ja napauta Toista.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Lisää yhteyksiä puhelimesta</string>
-    <string name="settings_whatsnew_entry_keys_summary">Asetukset › Yhteydet näyttää, minkä valmistajien malleihin palvelimellasi on avain, ja lisää uuden täältä. Yhteydet tallentuvat palvelimellesi, ei tähän puhelimeen.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Kohta Asetukset › Yhteydet näyttää, mistä malleista tietokoneellasi on avain, ja lisää avaimen täältä. Avaimet tallentuvat tietokoneellesi, eivät tähän puhelimelle.</string>
     <string name="settings_whatsnew_entry_keys_detail_1">Valitse valmistaja, liitä sen avain ja tallenna.</string>
     <string name="settings_whatsnew_entry_keys_detail_2">Useita avaimia yhdeltä valmistajalta? Valitse, jota käytetään.</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">Jos olet etänä, salli puhelimesi pääsy palvelimellesi ensin kerran.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Käytätkö kaukaa? Salli ensin tämän puhelimen pääsy tietokoneellesi kerraksi.</string>
     <string name="settings_whatsnew_entry_keys_detail_4">Se voi lisätä avaimen ja valita käytettävän. Avainta se ei koske lue.</string>
-    <string name="settings_whatsnew_entry_keys_example">Lisää OpenAI-avain ja aloita istunto</string>
+    <string name="settings_whatsnew_entry_keys_example">Lisää OpenAI-avain ja aloita keskustelu</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Lue koodisi puhelimellasi</string>
-    <string name="settings_whatsnew_entry_files_page_summary">Istunnon …-valikossa on Tiedostot: sen oma kansio, kansio kerrallaan, puhelimellasi.</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Keskustelun …-valikosta löytyy Tiedostot: sen oma kansio, kansio kerrallaan, puhelimessasi.</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">Napauta tiedostoa nähdäksesi sen väreinä: Markdown näkyy sivuna, kuvat ja PDF:t sellaisenaan.</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">Nimellä haku löytää tiedoston mistä tahansa istunnon kansiosta ja näyttää, missä kansiossa se on.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Nimellä haku löytää tiedoston mistä tahansa keskustelun kansiosta ja näyttää, missä kansiossa se on.</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">Paina tiedostoa pohjassa ja valitse Lisää viestiin — se tulee viestiin kuten @-maininta.</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">…-valikon Näytä piilotetut tiedostot näyttää nimet, jotka alkavat pisteellä.</string>
-    <string name="settings_whatsnew_entry_files_page_example">Avaa istunto, napauta … ja sitten Tiedostot</string>
+    <string name="settings_whatsnew_entry_files_page_example">Avaa keskustelu, napauta … ja sitten Tiedostot</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">Sinun RHOBEAR-kredittisi</string>
@@ -147,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">Omat palvelimet</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">Jokainen palvelin, johon yhdistät, on yksi paikka ja yksi nimi, ja viesti kertoo kummasta on kyse.</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Jokaista yhdistämääsi konetta vastaa yksi paikka ja yksi nimi, ja viesti kertoo, kumpainen on kyseessä.</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">Sinun pakettisi Sinä-sivulla</string>
@@ -158,13 +157,13 @@
     <string name="settings_whatsnew_entry_message_button_summary">Viestikentän painike on aalto puheelle, nuoli lähetykseen ja neliö pysäytykseen, ja se vaihtuu yksi toiseensa.</string>
 
     <!-- 2026-12-24-13-notifications -->
-    <string name="settings_whatsnew_entry_notifications_title">Ilmoitukset palvelimeltasi</string>
-    <string name="settings_whatsnew_entry_notifications_summary">Palvelimesi kertoo tälle puhelimelle, kun istunto valmistuu, esittää kysymyksen tai tarvitsee lupaa — jokaisesta istunnosta, mitä se ajaa.</string>
+    <string name="settings_whatsnew_entry_notifications_title">Ilmoitukset tietokoneeltasi</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Tietokoneesi kertoo tälle puhelimelle, kun keskustelu valmistuu, esittää kysymyksen tai tarvitsee lupaa – kaikissa käynnistämässään keskusteluissa.</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">Asetukset › Ilmoitukset: valitse mihin. Kun istunto tarvitsee sinua, kun se valmistui, kun jotain meni pieleen.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">Oma Claude tai Codex kysyy jotain palvelimella? Yksi napautus avaa sen sovelluksen.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_3">Päivitä OpenRho palvelimellasi versioon, joka lähettää niitä.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude tai Codex kysyy jotain koneellasi? Yksi napautus avaa sen sovelluksen.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Päivitä OpenRho tietokoneellesi versioksi, joka lähettää niitä.</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">Valinta Piilota sanat lukitusnäytössä pitää sanat poissa bannerista.</string>
-    <string name="settings_whatsnew_entry_notifications_example">Ota ilmoitukset käyttöön ja aja sitten istunto palvelimellasi</string>
+    <string name="settings_whatsnew_entry_notifications_example">Ota ilmoitukset käyttöön ja käynnistä keskustelu tietokoneellasi</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">Avoimen lähdekoodin lisenssit</string>
@@ -172,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">Taidot ja liitännät, päällä tai pois</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Asetuksissa on nyt Taidot-sivu ja Liitännät-sivu. Katso mitä palvelimesi tarjoaa ja kytke jokainen päälle tai pois.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Asetuksissa on nyt Taidot-sivu ja Liitännät-sivu. Katso, mitä tietokoneesi tarjoaa, ja kytke jokainen päälle tai pois.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Jokainen rivi kertoo millä on: Valmis, Yhdistetään, Tarvitsee kirjautumisen, Pois käytöstä tai Ei voitu yhdistää.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Liitäntä, joka vaatii kirjautumisen, näyttää tässä Kirjaudu tai kertoo missä se tehdään.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Tähän puhelimeen ei lisätä tai poista mitään.</string>
@@ -181,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Näytä sille kuvaa puheen aikana</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Lisää kuva viestikenttään puhelun aikana ja kysy siitä. Se menee mukaan seuraavaan sanomaasi.</string>
-    <string name="settings_whatsnew_entry_timers_title">Ajastimet istunnon tiedoissa</string>
-    <string name="settings_whatsnew_entry_timers_summary">Näet istunnon asettamat ajastimet ja milloin kukin käynnistyy seuraavan kerran. Keskeytä yksi tai poista se.</string>
+    <string name="settings_whatsnew_entry_timers_title">Ajastimet keskustelun tiedoissa</string>
+    <string name="settings_whatsnew_entry_timers_summary">Näet keskustelun asettamat ajastimet ja milloin kukin käynnistyy seuraavan kerran. Keskeytä yksi tai poista se.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">Ääni, joka asuu puhelimessasi</string>
@@ -190,12 +189,12 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Mikään kuulemasi ei lähde puhimestasi.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Valitse se kohdasta Asetukset, Ääni, Puhuu – Androidin omien änten rinnalle.</string>
     <string name="settings_whatsnew_entry_phone_voice_example">Avaa Asetukset, Mallit tässä puhelimessa, ja lataa Alba kohdasta Äänet</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">Istunto ja koodi</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">Luettelossa on nyt kaksi välilehteä: Istunto puheisiin, ajastimiin ja agenttiisi sekä Koodi juttujen rakentamiseen.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Istunnossa on vähän työkaluja. Avaa + ja ota liitäntä käyttöön yhdessä istunnossa, vain siinä.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Keskustelu ja koodi</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Listassa on nyt kaksi välilehteä: Keskustelu puheeseen, ajastimiin ja agenttiisi sekä Koodi juttujen rakentamiseen.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Keskustelussa on aluksi vähän työkaluja. Avaa + ja kytke liitäntä päälle yhdessä keskustelussa, vain siinä.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Koodi toimii kuten ennenkin, kaikilla työkaluilla.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Palvelin, jossa Istunto-välilehteä ei vielä ole, pitää luettelon täsmälleen samana kuin ennen.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">Napauta Istuntoa luettelon yläpuolelta, sitten Nimetön istunto</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Kone, jossa Keskustelu-välilehteä ei vielä ole, pitää listan täsmälleen ennallaan.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Napauta Keskustelaa listan ylälaidasta ja sitten Uusi keskustelu</string>
 
     <!-- 2026-12-24-18-for-you -->
     <string name="settings_whatsnew_entry_for_you_title">Sinulle</string>
@@ -205,6 +204,7 @@
     <string name="settings_whatsnew_entry_for_you_example">Avaa Sinulle istuntojesi yläpuolelta ja vastaa ensimmäiseen korttiin</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Mallit tässä puhelimessa</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Mallit voivat vastata itse puhelimessa, ilmaiseksi ja ilman Internetiä. Sanojesi pysyvät siellä, ellet päästä liitäntää käyttämään niitä.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Valitse sopiva malli, katso paljonko tilaa se vie, ja keskeytä tai jatka sen latausta.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Jatka istuntoa omalla palvelimellasi: istunnon valikossa on Jatka, palvelimen nimellä.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Avaa Asetukset, sitten Mallit tässä puhelimessa</string>

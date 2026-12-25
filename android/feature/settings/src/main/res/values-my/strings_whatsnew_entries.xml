@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">စာသား၊ ဓာတ်ပုံများနှင့် ဖိုင်များကို ပို့နိုင်ပြီး ရိုက်စရာမလိုဘဲ အသံဖြင့် ပြောနိုင်ပါသည်။</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">မည်သည့်အက်ပ်မှမဆို စက်ရှင်ထဲသို့ တိုက်ရိုက် မျှဝေနိုင်ပါသည်။</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">စက်ရှင်စာရင်းကို ဖွင့်ပြီး ရပ်ခဲ့သည့်နေရာမှ ဆက်လုပ်ပါ</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR ဖြင့် ဝင်ရောက်ပါ</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">လိပ်စာ သို့မဟုတ် စကားဝှက်မလိုဘဲ သင့်အကောင့်၏ ဆာဗာများကို မည်သည့်နေရာမှမဆို ရောက်ပါ။</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple၊ Google၊ GitHub သို့မဟုတ် အီးမေးလ်ဖြင့် ပို့သော လင့်ခ်ဖြင့် ဝင်ပါ။</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">ကွန်ပျူတာရှိ OpenRho က တူညီသောအကောင့်ဖြင့် ဝင်ပြီးသည်နှင့် သင့်ဆာဗာများကို စာရင်းပြသည်။</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">ဆာဗာမဖြေသောအခါ ပထမမျက်နှာပြင်က ယခု ဘာကို စမ်းရမည်ကို ပြောပြသည်။</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">ဆက်တင်များ › ဆာဗာများ › RHOBEAR အကောင့်</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">အဖြေကို သတင်းပို့ပါ</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">အဖြေ အန္တရာယ်ရှိ သို့မဟုတ် မှားနေလျှင် အက်ပ်မှမထွက်ဘဲ RHOBEAR ကို ပြောပါ။</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">ဘာပို့မည်ကို ဦးစွာ အတိအကျမြင်ရသည်: အဖြေနှင့် ၎င်းကိုရေးသော မော်ဒယ်။</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">အကောင့်မလိုဘဲ အလုပ်လုပ်သည်။</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">အဖြေပြည့်စုံပြီးနောက် နောက်ဆုံးခလုတ်ကို ထိပါ</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">မက်ဆေ့ချ်အကွက်မှ ပြောပါ</string>
+    <string name="settings_whatsnew_entry_talk_summary">အသံသော့ဖြင့် အလွတ်မက်ဆေ့ချ်အကွက်တွင် လှိုင်းရှိသည်: ဤချတ်၏အေးဂျင့်နှင့် ပြောရန် ထိပါ။</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">တစ်ခုခုရိုက်လိုက်လျှင် ပို့ရန် ဖြစ်သွားသည်။</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">ဘေးရှိ မိုက်က သင်ပြောသည်ကို ဆက်ရေးသည်။</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">ဆက်တင်များ › အသံသည် သင့်ကိုယ်ပိုင် OpenAI သော့ကို ဖုန်းပေါ်တွင် တိုက်ရိုက်လက်ခံသည်။ Google သော့သည် သင့်ကွန်ပျူတာထဲသို့ သွားသည်။</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">ဆက်တင်များ › အသံသည် အဖြေများကို ဖတ်ပေးသော အသံကိုလည်း ရွေးသည်။</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">နားထောင်ခြင်း ချက်ချင်းစသည်၊ အဖြေရှည်များနှင့် ဖုန်းမြည်သံ ပိတ်ထားချိန်တွင်ပင်။</string>
+    <string name="settings_whatsnew_entry_talk_example">အလွတ်မက်ဆေ့ချ်အကွက်ရှိ လှိုင်းကို ထိပါ</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">အော့ဖ်လိုင်းဖြစ်ရခြင်းအကြောင်း သိပါ</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">သင့်ကွန်ပျူတာတွင် OpenRho ပိတ်ထားလျှင်၊ ကွန်ပျူတာ နောက်ဆုံးရရှိနိုင်သည့်အချိန်၊ သို့မဟုတ် အင်တာနက်မရှိလျှင် သင့်ဖုန်းက ပြောသည်။ ပြန်လာသည့်အခါ ကိုယ်တိုင်ချိတ်ဆက်သည်။</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">၎င်းဘာလုပ်နေသည်ကို ကြည့်ပါ</string>
+    <string name="settings_whatsnew_entry_working_line_summary">အေးဂျင့် အလုပ်လုပ်နေစဉ် ချတ်၏ နောက်ဆုံးစာကြောင်းက ယခုဖြစ်နေသည်ကို ပြောသည်။</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">စဉ်းစားခြင်းနှင့် ကွန်မန်းရှည်များက စက္ကန့်များကို ရေတွက်သည်။</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">၎င်းဖတ်သော သို့မဟုတ် ရေးသောဖိုင်၊ ဖွင့်သောဆိုက်နှင့် လုပ်ဆောင်သော ကွန်မန်းကို အမည်ပေးသည်။</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">စကားလုံးမရောက်တာ အချိန်ကြာလျှင် သို့မဟုတ် ချိတ်ဆက်မှုပြတ်လျှင် ၎င်းပြောသည်။</string>
+    <string name="settings_whatsnew_entry_working_line_example">စဉ်းစားနေသည်၊ ၁ မိနစ် ၁၂ စက္ကန့်</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google သော့ဖြင့် ဖုန်းခေါ်ခြင်း</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">သင့်ကွန်ပျူတာရှိ Google သော့သည် စကားပြောရန် လုံလောက်သည်: လှိုင်းက ဖုန်းခေါ်မှုကို ကိုယ်တိုင်စသည်။</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">မော်ဒယ်တစ်ခုချင်းစီအကြောင်း ပိုမို</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">မော်ဒယ်စာရင်းက မော်ဒယ်တစ်ခုချင်းစီ တစ်ကြိမ်တည်း ဘယ်လောက်ဖတ်နိုင်သည်၊ ပုံကြည့်နိုင်သော မော်ဒယ်များနားရှိ မျက်လုံးနှင့် သင်မရွေးမချင်း သုံးသော စဉ်းစားမှုအဆင့်ကို ပြသည်။</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">အဖြေများကို အသံထွက်ဖတ်ပါ</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">ဆက်တင်များ၊ အသံ သို့မဟုတ် ချတ်မီနူးရှိ ခလုတ်တစ်ခုတည်း၊ ထို့နောက် အဖြေပြည့်စုံတိုင်းကို သင့်အတွက် ဖတ်ပေးသည်။</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">၎င်းဘာစဉ်းစားသည်ကို ကြည့်ပါ</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">စဉ်းစားနေသည် ဟုရေးထားသောစာကြောင်းကို ထိပြီး မော်ဒယ်၏အတွေးများကို ရောက်လာသည်နှင့်အမျှ ဖတ်ပါ။</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">၎င်းဖြေသောအခါ အတွေးများသည် ပြန်ဖွင့်နိုင်သော စာကြောင်းတစ်ကြောင်းအဖြစ် ခေါက်သွားသည်၊ ချတ်ဟောင်းများတွင်ပင်။</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">ဆက်တင်များ › ချတ်များ › စဉ်းစားမှုက ၎င်းတို့ကို သင့်စက်အားလုံးတွင် အမြဲဖွင့်ထား၊ ခေါက်ထား သို့မဟုတ် ဝှက်ထားသည်။</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">စဉ်းစားပြီး သုံးမိနစ်ကြာလျှင် အခုဖြေပါ၊ နည်းနည်းစဉ်းစားပါ သို့မဟုတ် ဆက်လုပ်ပါ ဟု ပြောနိုင်သည်။</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">မော်ဒယ်ဖန်တီးသူက အနှစ်ချုပ်သာ သို့မဟုတ် ဘာမှမပို့လျှင် ၎င်းပြောသည်။</string>
+    <string name="settings_whatsnew_entry_thoughts_example">၄၃ စက္ကန့် စဉ်းစားခဲ့သည်</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">သင့်အေးဂျင့်ကို ရွေးပါ</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">မော်ဒယ်ဘေးရှိ အမည်သည် ဖြေသောအေးဂျင့်ဖြစ်သည်။ အခြားတစ်ခုရွေးရန် ထိပါ။</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">ဆက်တင်များ › မော်ဒယ်များသည် သင်ဘယ်တော့မှမသုံးသော မော်ဒယ်များကို ဝှက်ထားသည်။</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">ဆက်တင်များ › ချတ်များတွင် အဖြေပြည့်စုံခြင်း သို့မဟုတ် မေးခွန်းအတွက် ညင်သာသောအသံများ ရှိသည်။ သင်မဖွင့်မချင်း ပိတ်ထားသည်။</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">ကျော်ပြီး မြန်စေပါ</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">အဖြေကို အသံထွက်ဖတ်နေစဉ် ၁၅ စက္ကန့် နောက်ပြန် သို့မဟုတ် ရှေ့သို့ ခုန်ပြီး အသံကို မြန်စေပါ။</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">၁.၂၅၊ ၁.၅ သို့မဟုတ် ၂ ဆ မြန်ရန် အမြန်နှုန်းကို ထိပါ။ နောက်အဖြေအတွက်လည်း ထိုအတိုင်းရှိနေမည်။</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">မျဉ်းက ဘယ်လောက်ဖတ်ပြီးပြီကို ပြသည်။</string>
+    <string name="settings_whatsnew_entry_play_bar_example">နားထောင်ပြီး 1× ကို ထိပါ</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">တစ်ချက်ထိ၍ ပြန်ဝင်ပါ</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">သင့် RHOBEAR အကောင့်ရှိ ကွန်ပျူတာက ဝင်ရောက်မှုအသစ်တောင်းလျှင် ၎င်း၏ သတိပေးချက်တွင် ဝင်ရောက်ရန် ဟုရေးထားပြီး အကောင့်ကို ဖွင့်သည်၊ တွဲချိတ်စကင်နာကို မဖွင့်ပါ။</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">အရေးကြီးသောအရာများမပြုမီ မေးသည်</string>
+    <string name="settings_whatsnew_entry_big_things_summary">အေးဂျင့်က ဖျက်ခြင်း၊ ပို့ခြင်း၊ ထုတ်ဝေခြင်း၊ ပေးချေခြင်း သို့မဟုတ် အခြားကွန်ပျူတာထဲဝင်ခြင်းမပြုမီ ကတ်က ဘာ၊ ဘယ်မှာ၊ နောက်ပြန်ရနိုင်သလားကို ပြောသည်။</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">ဟုတ်ကဲ့ သည် တစ်ကြိမ် သို့မဟုတ် ဤချတ်တစ်ခုလုံးအတွက် ရေတွက်သည်။</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">အမြဲ က သင်ခွင့်ပြုသည်များကို ဘယ်မှာဆိုတာနှင့်တကွ အတိအကျ ပြသည်။</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">မဟုတ်ပါ က စကားတစ်ခွန်းယူသွားသည်: ၎င်းအစား ဘာလုပ်သင့်သည်ကို ရေးပါ။</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">ဆက်တင်များ › ၎င်းဘာလုပ်နိုင်သလဲ တွင် ရေရှည် ဟုတ်ကဲ့ တစ်ခုချင်းစီကို စာရင်းပြသည်။ တစ်ချက်ထိ၍ တစ်ခုကို ပြန်ရုပ်သိမ်းပါ။</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">သင့်ကွန်ပျူတာတွင် OpenRho 2.6 လိုသည်။</string>
+    <string name="settings_whatsnew_entry_big_things_example">အေးဂျင့်ကို ဖိုင်တွဲတစ်ခုဖျက်ခိုင်းပြီး ကတ်ကို ကြည့်ပါ</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho တွင် ဖွင့်ပါ</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai တွင် “OpenRho တွင် ဖွင့်ပါ” က စကားလုံးများကို သင့်မက်ဆေ့ချ်အကွက်တွင် ထည့်ပေးသည်။ သင်ကိုယ်တိုင် ဖတ်၊ ပြင်၊ ပို့ပါ။</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">ချတ်တစ်ခုချင်းစီ ဘာလုပ်နေသည်</string>
+    <string name="settings_whatsnew_entry_true_states_summary">သင့်စာရင်းရှိ ချတ်တစ်ခုချင်းစီက ပုံငယ်ဖြင့် အခြေအနေကို ပြောသည်: အလုပ်လုပ်နေ၊ စောင့်နေ (ဘယ်အချိန်ထိ)၊ သင့်ကို လိုအပ်၊ ပြီးပြီ၊ သို့မဟုတ် ရပ်သွားပြီး ဘာကြောင့်။</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">တင်လိုက်သောအလုပ်</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">အေးဂျင့်က ဘရန့်ချ်တင်ခြင်း သို့မဟုတ် pull request ဖွင့်ခြင်းလုပ်သောအခါ မက်ဆေ့ချ်အကွက်အပေါ်ရှိ ကတ်က စစ်ဆေးမှုများနှင့် GitHub လင့်ခ်ဖြင့် ပြသည်။</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">ဖန်တီးသူတိုင်းထံမှ အသံများ</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">အသံစာမျက်နှာက သင့်ကွန်ပျူတာတွင် သော့ရှိသော ဖန်တီးသူတိုင်းကို စာရင်းပြပြီး အဖြေများကို ဖတ်ပေးကာ သင်ပြောသည်ကို ရေးချပေးသည်။</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">ဖန်တီးသူ၏သော့သည် သင့်ကွန်ပျူတာပေါ်တွင်သာ ရှိနေသည်: သင့်ဖုန်းက ဘယ်တော့မှ မမြင်ရပါ။</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">မရွေးမီ အသံကို ဖွင့်ကြည့်ပါ။</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">ဖန်တီးသူမဖြေလျှင် ဖုန်းကိုယ်ပိုင်အသံက အစားထိုးပြီး ၎င်းပြောသည်။</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">ဆက်တင်များ၊ အသံ၊ ထို့နောက် ပြောသည် ကိုဖွင့်ပါ၊ ဖန်တီးသူရွေးပါ၊ အသံရွေးပြီး ဖွင့်ရန်ကို ထိပါ။</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">သင့်ဖုန်းမှ သော့များ ထည့်ပါ</string>
+    <string name="settings_whatsnew_entry_keys_summary">ဆက်တင်များ › သော့များက သင့်ကွန်ပျူတာတွင် မော်ဒယ်ဖန်တီးသူ မည်သူ့သော့ရှိသည်ကို ပြပြီး ဤနေရာမှ တစ်ခုထည့်သည်။ သော့များကို ဤဖုန်းတွင်မဟုတ်ဘဲ သင့်ကွန်ပျူတာတွင် သိမ်းသည်။</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">ဖန်တီးသူတစ်ဦးရွေးပါ၊ ၎င်း၏သော့ကို ကူးထည့်ပြီး သိမ်းပါ။</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">ဖန်တီးသူတစ်ဦးတည်းတွင် သော့များစွာရှိလား? သုံးမည့်တစ်ခုကို ရွေးပါ။</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">အဝေးမှဆိုလျှင် ဤဖုန်းကို သင့်ကွန်ပျူတာသို့ တစ်ကြိမ် ဦးစွာ ဝင်ခွင့်ပေးပါ။</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">၎င်းက သော့တစ်ခု ထည့်ပြီး တစ်ခုရွေးနိုင်သည်။ သော့ကို ဘယ်တော့မှ မဖတ်နိုင်ပါ။</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI သော့ထည့်ပြီး ချတ်စတင်ပါ</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">သင့်ကုဒ်ကို ဖုန်းပေါ်တွင် ဖတ်ပါ</string>
+    <string name="settings_whatsnew_entry_files_page_summary">ချတ်၏ … မီနူးတွင် ဖိုင်များ ရှိသည်: ၎င်း၏ကိုယ်ပိုင်ဖိုင်တွဲ၊ ဖိုင်တွဲလိုက်၊ သင့်ဖုန်းပေါ်တွင်။</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">ဖိုင်ကို အရောင်ဖြင့်ဖတ်ရန် ထိပါ၊ Markdown ကို စာမျက်နှာအဖြစ်၊ ပုံများနှင့် PDF ကို မူလအတိုင်း။</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">အမည်ဖြင့်ရှာခြင်းက ချတ်၏ဖိုင်တွဲထဲ မည်သည့်နေရာမှမဆို ဖိုင်ကိုတွေ့ပြီး ဘယ်ဖိုင်တွဲထဲရှိသည်ကို ပြောသည်။</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">ဖိုင်ကို ဖိထားပြီး “မက်ဆေ့ချ်သို့ ထည့်ပါ” က ၎င်းကို သင့်မက်ဆေ့ချ်တွင် @ ရည်ညွှန်းမှုအဖြစ် ထည့်သည်။</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… မီနူးရှိ “ဝှက်ထားသောဖိုင်များ ပြပါ” က အစက်ဖြင့်စသော အမည်များကို ပြသည်။</string>
+    <string name="settings_whatsnew_entry_files_page_example">ချတ်ဖွင့်ပါ၊ … ကိုထိပြီး ဖိုင်များ</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">သင့်ခရက်ဒစ်</string>
+    <string name="settings_whatsnew_entry_credit_summary">“သင်” က ဝင်ထားစဉ် RHOBEAR ခရက်ဒစ် ဘယ်လောက်ကျန်သည်ကို ပြသည်။</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">ဂရပ်ဖိုက်၊ ပန်းရောင်နှင့် ထင်ရှားသောအရောင်များ</string>
+    <string name="settings_whatsnew_entry_skins_summary">အသွင်အပြင်အသစ် သုံးမျိုး၊ တစ်ခုချင်းစီတွင် ကိုယ်ပိုင်နေ့နှင့်ညရှိသည်။</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">ထင်ရှားသောအရောင်များက အနီနှင့်အစိမ်းကို တူညီစွာမြင်သူများအတွက် ပြီးပြီ၊ စောင့်နေ၊ ရပ်ထား ကို ခွဲခြားပေးသည်။</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">အလင်း သို့မဟုတ် အမှောင်သည် ယခု ဆက်တင်များနှင့် သင် ၏ ညာဘက်အပေါ်ထောင့်ရှိ တစ်ချက်ထိခြင်းဖြစ်သည်။</string>
+    <string name="settings_whatsnew_entry_skins_example">ဆက်တင်များ › အသွင်အပြင် › အပြင်အဆင်</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">ကျွန်ုပ်၏ ဆာဗာများ</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">သင်ချိတ်ဆက်သော ကွန်ပျူတာတိုင်းတွင် နေရာတစ်ခုနှင့် အမည်တစ်ခုရှိပြီး ၎င်းအကြောင်း မက်ဆေ့ချ်က ဘယ်ဟာဆိုတာ ပြောသည်။</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">သင်၌ သင့်အစီအစဉ်</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“သင်” က သင့်တွင်ရှိသော အစီအစဉ်နှင့် ဘယ်အချိန် သက်တမ်းတိုးမည်ကို ပြသည်။ “အစီအစဉ်ပယ်ဖျက်ပါ” က ဘာကို ဆက်ထားမည်ကို ပြောပြီး Google Play ၏ ကိုယ်ပိုင်စာမျက်နှာကို ဖွင့်သည်။</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">ခလုတ်တစ်ခု၊ ပုံသဏ္ဍာန်သုံးခု</string>
+    <string name="settings_whatsnew_entry_message_button_summary">မက်ဆေ့ချ်အကွက်ရှိ ခလုတ်သည် ပြောရန်လှိုင်း၊ ပို့ရန်မြား၊ ရပ်ရန်လေးထောင့်ဖြစ်ပြီး တစ်ခုမှတစ်ခုသို့ ပြောင်းသည်။</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">သင့်ကွန်ပျူတာမှ သတိပေးချက်များ</string>
+    <string name="settings_whatsnew_entry_notifications_summary">ချတ်ပြီးသောအခါ၊ မေးခွန်းမေးသောအခါ သို့မဟုတ် ခွင့်ပြုချက်လိုသောအခါ သင့်ကွန်ပျူတာက ၎င်းလည်ပတ်သော ချတ်တိုင်းအတွက် ဤဖုန်းကို ပြောသည်။</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">ဆက်တင်များ › သတိပေးချက်များ: ဘာအတွက်ဆိုတာ ရွေးပါ။ သင့်ကိုလိုအပ်သောအခါ၊ ပြီးသောအခါ၊ တစ်ခုခုမှားသောအခါ။</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">သင့်ကိုယ်ပိုင် Claude သို့မဟုတ် Codex က ကွန်ပျူတာပေါ်တွင် တစ်ခုခုမေးနေလား? တစ်ချက်ထိလျှင် ၎င်း၏အက်ပ်ကို ဖွင့်သည်။</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">၎င်းတို့ကိုပို့သော ဗားရှင်းသို့ သင့်ကွန်ပျူတာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“လော့ခ်မျက်နှာပြင်ပေါ်တွင် စကားလုံးများဝှက်ပါ” က စကားလုံးများကို ဘန်နာမှ ဖယ်ထားသည်။</string>
+    <string name="settings_whatsnew_entry_notifications_example">သတိပေးချက်များဖွင့်ပြီး သင့်ကွန်ပျူတာပေါ်တွင် ချတ်တစ်ခုလည်ပတ်ပါ</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">ပွင့်လင်းရင်းမြစ်လိုင်စင်များ</string>
+    <string name="settings_whatsnew_entry_licenses_summary">ဆက်တင်များက Android အတွက် OpenRho တည်ဆောက်ထားသည့် အရာအားလုံး၏ လိုင်စင်များကို ယခုပြသည်။</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">ကျွမ်းကျင်မှုများနှင့် ချိတ်ဆက်ကိရိယာများ၊ ဖွင့် သို့မဟုတ် ပိတ်</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">ဆက်တင်များတွင် ကျွမ်းကျင်မှုစာမျက်နှာနှင့် ချိတ်ဆက်ကိရိယာစာမျက်နှာ ယခုရှိသည်။ သင့်ကွန်ပျူတာ ပေးသည်များကို ကြည့်ပြီး တစ်ခုချင်းစီကို ဖွင့် သို့မဟုတ် ပိတ်ပါ။</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">အတန်းတစ်ခုချင်းစီက ၎င်းဘာလုပ်နေသည်ကို ပြောသည်: အဆင်သင့်၊ ချိတ်ဆက်နေသည်၊ ဝင်ရောက်ရန်လိုသည်၊ ပိတ်ထားသည် သို့မဟုတ် မချိတ်ဆက်နိုင်ပါ။</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">ဝင်ရောက်ရန်လိုသော ချိတ်ဆက်ကိရိယာက ဤနေရာတွင် ဝင်ရောက်ရန် သို့မဟုတ် ဘယ်မှာလုပ်ရမည်ကို ပြောသည်။</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">ဤဖုန်းမှ ဘာမှ ထည့်သည်ဖြစ်စေ ဖယ်သည်ဖြစ်စေ မလုပ်ပါ။</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">ဆက်တင်များ › ချိတ်ဆက်ကိရိယာများကို ဖွင့်ပြီး တစ်ခုပိတ်ပါ</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">စကားပြောနေစဉ် ပုံတစ်ပုံပြပါ</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">ခေါ်ဆိုမှုအတွင်း မက်ဆေ့ချ်အကွက်သို့ ပုံထည့်ပြီး ၎င်းအကြောင်းမေးပါ။ သင့်နောက်ပြောစကားနှင့်အတူ သွားသည်။</string>
+    <string name="settings_whatsnew_entry_timers_title">ချတ်အသေးစိတ်ရှိ အချိန်တိုင်းကိရိယာများ</string>
+    <string name="settings_whatsnew_entry_timers_summary">ချတ်က သတ်မှတ်ထားသော အချိန်တိုင်းကိရိယာများနှင့် တစ်ခုချင်းစီ နောက်ထပ်ဘယ်အချိန်လည်ပတ်မည်ကို ကြည့်ပါ။ တစ်ခုကို ခေတ္တရပ်ပါ သို့မဟုတ် ဖျက်ပါ။</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">သင့်ဖုန်းထဲတွင် နေထိုင်သော အသံ</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba ကို တစ်ကြိမ်ဒေါင်းလုဒ်လုပ်ပါ၊ သူမက အင်တာနက်မလိုဘဲ အင်္ဂလိပ်လို အဖြေများကို ဖတ်ပေးမည်။</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">သင်ကြားသမျှ ဘာမှ သင့်ဖုန်းမှ မထွက်ပါ။</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">ဆက်တင်များ၊ အသံ၊ ပြောသည် တွင် Android အသံများဘေးမှာ သူမကို ရွေးပါ။</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">ဆက်တင်များ၊ ဤဖုန်းပေါ်ရှိ မော်ဒယ်များကိုဖွင့်ပြီး အသံများ အောက်တွင် Alba ကို ဒေါင်းလုဒ်လုပ်ပါ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">ချတ်နှင့် ကုဒ်</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">စာရင်းတွင် ယခု တက်ဘ်နှစ်ခုရှိသည်: စကားပြောရန်၊ အချိန်တိုင်းကိရိယာများနှင့် သင့်အေးဂျင့်အတွက် ချတ်နှင့် တည်ဆောက်ရန် ကုဒ်။</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">ချတ်သည် ကိရိယာအနည်းငယ်ဖြင့် စသည်။ ချတ်တစ်ခုအတွက်သာ ချိတ်ဆက်ကိရိယာဖွင့်ရန် + ကိုဖွင့်ပါ။</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">ကုဒ်သည် ယခင်ကကဲ့သို့ ကိရိယာအားလုံးဖြင့် အလုပ်လုပ်သည်။</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">ချတ်တက်ဘ် မရှိသေးသော ကွန်ပျူတာသည် စာရင်းကို ယခင်အတိုင်း ထားသည်။</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">စာရင်းအပေါ်ရှိ ချတ် ကိုထိပြီး ချတ်အသစ်</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">သင့်အတွက်</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“ဝန်းကျင်ကြည့်ပါ” သည် ယခု “သင့်အတွက်” ဖြစ်သည်: ချတ်က ကြည့်သင့်သောအရာတစ်ခုကို ပြပြီး လိုအပ်သော မေးခွန်းတစ်ခုမေးသည်။</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">ရွေးချယ်မှုကို ထိပါ သို့မဟုတ် ကိုယ်ပိုင်စကားလုံးဖြင့် ရေးပါ။ သင့်အဖြေသည် ထိုချတ်သို့ ပုံမှန်မက်ဆေ့ချ်အဖြစ် သွားသည်။</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“နောက်မှ” က ကတ်ကို နောက်တစ်ကြိမ်အတွက် သိမ်းထားသည်။ “ပြီးပြီ” က ဘေးဖယ်ထားပြီး “နောက်ပြန်ရုပ်သိမ်း” က ပြန်ယူသည်။</string>
+    <string name="settings_whatsnew_entry_for_you_example">သင့်ချတ်များအပေါ်ရှိ “သင့်အတွက်” ကိုဖွင့်ပြီး ပထမကတ်ကို ဖြေပါ</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">ဤဖုန်းပေါ်ရှိ မော်ဒယ်များ</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">မော်ဒယ်များသည် ဖုန်းပေါ်တွင်ပင် အခမဲ့နှင့် အင်တာနက်မလိုဘဲ ဖြေနိုင်သည်။ ချိတ်ဆက်ကိရိယာကို မသုံးခွင့်ပြုလျှင် သင့်စကားလုံးများ ထိုနေရာတွင်သာ ရှိနေမည်။</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">သင့်လျော်သောမော်ဒယ်ကိုရွေးပါ၊ နေရာဘယ်လောက်ယူသည်ကိုကြည့်ပြီး ၎င်း၏ဒေါင်းလုဒ်ကို ခေတ္တရပ် သို့မဟုတ် ဆက်လုပ်ပါ။</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">သင့်ကွန်ပျူတာပေါ်တွင် ချတ်ကို ဆက်လုပ်ပါ: ချတ်မီနူးတွင် ကွန်ပျူတာအမည်ပါသော “ဆက်လုပ်ရန်” ရှိသည်။</string>
+    <string name="settings_whatsnew_entry_phone_models_example">ဆက်တင်များကိုဖွင့်ပြီး ဤဖုန်းပေါ်ရှိ မော်ဒယ်များ</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">ယခု အလုပ်လုပ်နေသည်</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“ကျွန်ုပ်၏ ဆာဗာများ” တွင် သိမ်းထားသော ကွန်ပျူတာတိုင်းအတွက် စာမျက်နှာရှိသည်: ၎င်းအခြေအနေနှင့် ယခုအချိန်တွင် ၎င်းပေါ်၌ လည်ပတ်နေသော ချတ်များ။</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">ချတ်ကို ဖွင့်ရန် ထိပါ၊ အခြားကွန်ပျူတာပေါ်တွင်ရှိလျှင်ပင်: ဖုန်းက ဦးစွာ ထိုနေရာသို့ ပြောင်းသည်။</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">သင်၊ ကျွန်ုပ်၏ ဆာဗာများ၊ ထို့နောက် ယခုအလုပ်လုပ်နေသည် ကိုဖွင့်ပါ</string>
 </resources>

@@ -16,6 +16,7 @@
     <string name="common_open_settings">Відкрити налаштування</string>
     <string name="common_remove">Видалити</string>
     <string name="common_rename">Перейменувати</string>
+    <string name="common_loading">Завантаження</string>
     <string name="common_retry">Повторити</string>
     <string name="common_save">Зберегти</string>
     <string name="common_search">Пошук</string>

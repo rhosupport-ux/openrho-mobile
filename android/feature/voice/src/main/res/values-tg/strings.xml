@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Офлайн</string>
     <string name="voice_provider_place_phone">Ин телефон</string>
     <string name="voice_provider_place_tablet">Ин планшет</string>
+    <string name="voice_provider_brand_computer_account">Ҳисоби компютери шумо</string>
     <string name="voice_provider_brand_openai_account">Ҳисоби OpenAI-и шумо</string>
     <string name="voice_provider_name">%1$s дар %2$s</string>
     <string name="voice_provider_subtitle">Дар %1$s</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Барои занг задан аз ин %2$s, API калиди %1$s-и худро илова кунед.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Ин телефон ҳоло гуфторро ба калимаҳо табдил дода наметавонад. Баъд аз лаҳзае боз кӯшиш кунед.</string>
     <string name="voice_error_microphone_denied">Барои суҳбат бо сессия дар танзимот дастрасӣ ба микрофонро иҷозат диҳед.</string>
     <string name="voice_error_audio_format_unavailable">Формати аудиои дастгоҳ дастгирӣ намешавад.</string>
     <string name="voice_error_audio_engine_rejected">Аудиои занг оғоз нашуд. Каме баъд аз нав кӯшиш кунед.</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Овоз</string>
     <string name="voice_replay_track_delegator">Супоранда</string>
     <string name="voice_replay_track_tools">Абзорҳо</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Калидро санҷед</string>
+    <string name="voice_maker_problem_add_key">Дар компютери худ калид илова кунед</string>
+    <string name="voice_maker_problem_no_credit">Маблағ тамом шуд</string>
+    <string name="voice_maker_problem_busy">Банд. Баъд аз лаҳзае боз кӯшиш кунед</string>
+    <string name="voice_maker_problem_too_long">Барои он хеле дароз</string>
+    <string name="voice_maker_problem_unsupported">Бо ин модел имконнопазир аст</string>
+    <string name="voice_maker_problem_maker_down">Ҷавоб намедиҳад</string>
+    <string name="voice_maker_says_key_refused">%1$s калидро дар компютери шумо қабул накард.</string>
+    <string name="voice_maker_says_no_key">%1$s дар компютери шумо калид надорад.</string>
+    <string name="voice_maker_says_no_credit">Дар %1$s маблағ намондааст.</string>
+    <string name="voice_maker_says_busy">%1$s ҳоло банд аст.</string>
+    <string name="voice_maker_says_too_long">%1$s ин қадар матнро хонда натавонист.</string>
+    <string name="voice_maker_says_unsupported">%1$s бо ин овоз хонда наметавонад.</string>
+    <string name="voice_maker_says_maker_down">%1$s ҷавоб намедиҳад.</string>
+    <string name="voice_maker_says_no_answer">%1$s ҷавоб надод.</string>
+    <string name="voice_maker_needs_newer_openrho">Компютери шумо ба OpenRho-и навтар ниёз дорад.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s-и шумо инро мехонад.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s-и шумо инро навишт.</string>
+    <string name="voice_maker_error_broken">Садоро ба анҷом расонидан муяссар нашуд</string>
+    <string name="voice_maker_error_needs_update">OpenRho-ро дар компютери худ навсозӣ кунед</string>
+    <string name="voice_maker_sample_text">Салом, ман барои хондани ҷавобҳои шумо омодаам.</string>
+    <string name="voice_maker_price_see">Нарх: %1$s-ро бинед</string>
+    <string name="voice_maker_price_free">Ройгон</string>
+    <string name="voice_maker_price_hour">дар як соат</string>
+    <string name="voice_maker_price_a_unit">барои %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s вуруд, %2$s хуруҷ %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s кредит барои %2$s</item>
+        <item quantity="other">%1$s кредит барои %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d овоз</item>
+        <item quantity="other">%1$d овоз</item>
+    </plurals>
 </resources>

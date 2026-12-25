@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">अफलाइन</string>
     <string name="voice_provider_place_phone">यो फोन</string>
     <string name="voice_provider_place_tablet">यो ट्याब्लेट</string>
+    <string name="voice_provider_brand_computer_account">तपाईंको कम्प्युटरको खाता</string>
     <string name="voice_provider_brand_openai_account">तपाईंको OpenAI खाता</string>
     <string name="voice_provider_name">%2$s मा %1$s</string>
     <string name="voice_provider_subtitle">%1$s मा</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">यो %2$sबाट कल गर्न आफ्नो %1$s API कुञ्जी थप्नुहोस्।</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">यो फोनले अहिले बोली शब्दमा बदल्न सक्दैन। केही बेरमा फेरि प्रयास गर्नुहोस्।</string>
     <string name="voice_error_microphone_denied">आफ्नो सत्रसँग कुरा गर्न सेटिङहरूमा माइक्रोफोन प्रयोग गर्ने अनुमति दिनुहोस्।</string>
     <string name="voice_error_audio_format_unavailable">अडियो हार्डवेयरको ढाँचा समर्थित छैन।</string>
     <string name="voice_error_audio_engine_rejected">कलको अडियो सुरु गर्न सकिएन। केही बेरमा फेरि प्रयास गर्नुहोस्।</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">आवाज</string>
     <string name="voice_replay_track_delegator">काम सुम्पने एजेन्ट</string>
     <string name="voice_replay_track_tools">उपकरणहरू</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">कुञ्जी जाँच्नुहोस्</string>
+    <string name="voice_maker_problem_add_key">तपाईंको कम्प्युटरमा कुञ्जी थप्नुहोस्</string>
+    <string name="voice_maker_problem_no_credit">क्रेडिट सकियो</string>
+    <string name="voice_maker_problem_busy">व्यस्त छ। केही बेरमा फेरि प्रयास गर्नुहोस्</string>
+    <string name="voice_maker_problem_too_long">यसका लागि धेरै लामो</string>
+    <string name="voice_maker_problem_unsupported">यो मोडेलसँग सम्भव छैन</string>
+    <string name="voice_maker_problem_maker_down">जवाफ दिँदैन</string>
+    <string name="voice_maker_says_key_refused">%1$s ले तपाईंको कम्प्युटरको कुञ्जी स्वीकार गरेन।</string>
+    <string name="voice_maker_says_no_key">%1$s को तपाईंको कम्प्युटरमा कुञ्जी छैन।</string>
+    <string name="voice_maker_says_no_credit">%1$s मा कुनै क्रेडिट बाँकी छैन।</string>
+    <string name="voice_maker_says_busy">%1$s अहिले व्यस्त छ।</string>
+    <string name="voice_maker_says_too_long">%1$s ले त्यति धेरै पाठ पढ्न सकेन।</string>
+    <string name="voice_maker_says_unsupported">%1$s ले त्यो आवाजमा पढ्न सक्दैन।</string>
+    <string name="voice_maker_says_maker_down">%1$s ले जवाफ दिँदैन।</string>
+    <string name="voice_maker_says_no_answer">%1$s ले जवाफ दिएन।</string>
+    <string name="voice_maker_needs_newer_openrho">तपाईंको कम्प्युटरलाई नयाँ OpenRho चाहिन्छ।</string>
+    <string name="voice_maker_reads_instead">%1$s तपाईंको %2$s ले यो पढ्छ।</string>
+    <string name="voice_maker_writes_instead">%1$s तपाईंको %2$s ले यो लेख्यो।</string>
+    <string name="voice_maker_error_broken">ध्वनि पूरा गर्न सकिएन</string>
+    <string name="voice_maker_error_needs_update">आफ्नो कम्प्युटरमा OpenRho अद्यावधिक गर्नुहोस्</string>
+    <string name="voice_maker_sample_text">नमस्ते, म तपाईंका जवाफ पढ्न तयार छु।</string>
+    <string name="voice_maker_price_see">मूल्य: %1$s हेर्नुहोस्</string>
+    <string name="voice_maker_price_free">निःशुल्क</string>
+    <string name="voice_maker_price_hour">प्रति घण्टा</string>
+    <string name="voice_maker_price_a_unit">प्रति %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s भित्र, %2$s बाहिर %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">प्रति %2$s %1$s क्रेडिट</item>
+        <item quantity="other">प्रति %2$s %1$s क्रेडिट</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d आवाज</item>
+        <item quantity="other">%1$d आवाज</item>
+    </plurals>
 </resources>

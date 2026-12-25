@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Энэ төхөөрөмж (%1$s) дээрх загварууд</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Энэ төхөөрөмж (%1$s) дээрх загварыг ашиглах</string>
+    <string name="settings_phone_models_chat">Чат эхлүүлэх</string>
+    <string name="settings_phone_models_intro">Эдгээр нь компьютергүйгээр хариулдаг. Үнэгүй, интернетгүй. Холбогчид ашиглахыг зөвшөөрөхгүй бол таны үгс энэ төхөөрөмж (%1$s) дээр л үлдэнэ.</string>
+    <string name="settings_phone_models_cannot_run">Чатын загварууд энэ төхөөрөмж (%1$s) дээр ажиллахгүй. Тэдэнд илүү шинэ төрлийн процессор хэрэгтэй. Дуу хоолой ажиллана.</string>
+    <string name="settings_phone_models_reading">Энэ төхөөрөмж (%1$s) дээр юу байгааг шалгаж байна</string>
+    <string name="settings_phone_models_no_internet">Одоогоор интернет байхгүй байна.</string>
+    <string name="settings_phone_models_no_internet_more">Аль хэдийн байгаа загварууд хариулсаар байна. Татаж авалт болон хайлт Wi-Fi эсвэл мобайл дата хүлээнэ.</string>
+    <string name="settings_phone_models_note_ready">%1$s бэлэн боллоо.</string>
+    <string name="settings_phone_models_note_freed">%1$s-г устгалаа. %2$s дахин суларлаа.</string>
+    <string name="settings_phone_models_note_deleted">%1$s-г устгалаа.</string>
+    <string name="settings_phone_models_on_phone">Энэ төхөөрөмж (%1$s) дээр</string>
+    <string name="settings_phone_models_empty">Энэ %1$s дээр одоогоор юу ч алга.</string>
+    <string name="settings_phone_models_empty_offered">Энэ %1$s дээр одоогоор юу ч алга. «Энд сайн ажиллана» хэсгийн загварууд тохирно.</string>
+    <string name="settings_phone_models_space_none">Зай хараахан ашиглагдаагүй байна.</string>
+    <string name="settings_phone_models_space_used">Ашигласан: %1$s.</string>
+    <string name="settings_phone_models_space">Ашигласан: %1$s, сул: %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Энд сайн ажиллана</string>
+    <string name="settings_phone_models_runs_slowly">Ажиллана, гэхдээ удаан</string>
+    <string name="settings_phone_models_runs_slowly_more">Эдгээр энд хариулна, гэхдээ хариулт бүрийг илүү удаан хүлээнэ.</string>
+    <string name="settings_phone_models_too_big">Энэ төхөөрөмжид (%1$s) хэт том</string>
+    <string name="settings_phone_models_too_big_more">Эдгээрт байгаа санах ойгоос илүү хэрэгтэй. Юу байдгийг мэдэхийн тулд энд байна.</string>
+    <string name="settings_phone_models_fits">Энэ төхөөрөмжид (%1$s) тохирно</string>
+    <string name="settings_phone_models_runs_well">Сайн ажиллана</string>
+
+    <string name="settings_phone_models_in_use">Ашиглаж байна</string>
+    <string name="settings_phone_models_ready">Бэлэн</string>
+    <string name="settings_phone_models_paused">Түр зогссон</string>
+    <string name="settings_phone_models_checking">Шалгаж байна</string>
+    <string name="settings_phone_models_checking_file">Файлыг шалгаж байна</string>
+    <string name="settings_phone_models_waits_for">%1$s хүлээж байна</string>
+    <string name="settings_phone_models_paused_at">%1$s дээр түр зогссон</string>
+    <string name="settings_phone_models_downloading">Татаж байна: %1$s</string>
+    <string name="settings_phone_models_download">Татах</string>
+    <string name="settings_phone_models_pause">Түр зогсоох</string>
+    <string name="settings_phone_models_resume">Үргэлжлүүлэх</string>
+    <string name="settings_phone_models_use">Ашиглах</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s ГБ</string>
+    <string name="settings_phone_models_megabytes">%1$s МБ</string>
+    <string name="settings_phone_models_progress">%2$s-аас %1$s</string>
+
+    <string name="settings_phone_models_no_space">Үүнд %1$s хэрэгтэй, харин энэ төхөөрөмжид (%3$s) %2$s сул байна. Зай чөлөөлөөд дахин оролдоно уу.</string>
+    <string name="settings_phone_models_needs_wifi">Татаж авалт Wi-Fi хүлээнэ. Wi-Fi-г асаах эсвэл мобайл датад зөвшөөрнө үү.</string>
+    <string name="settings_phone_models_offline">Одоогоор интернет байхгүй байна. Wi-Fi эсвэл мобайл датагаа шалгаад дахин оролдоно уу.</string>
+    <string name="settings_phone_models_gated">Hugging Face энэ файлыг өгөхөөсөө өмнө үйлдвэрлэгчийн нөхцөлийг зөвшөөрсөн бүртгэл шаарддаг. Загварын хуудсыг нээж, нөхцөлийг зөвшөөрөөд дахин оролдоно уу.</string>
+    <string name="settings_phone_models_gone">Бүтээгч энэ файлыг устгасан байна. Юу ч хадгалагдаагүй. Жагсаалтаас арилгана уу.</string>
+    <string name="settings_phone_models_wrong_file">Файл хурууны хээтэйгээ таараагүй тул устгагдлаа. Юу ч хадгалагдаагүй. Дахин оролдоно уу.</string>
+    <string name="settings_phone_models_use_mobile">Мобайл дата ашиглах</string>
+    <string name="settings_phone_models_open_page">Хуудсыг нээх</string>
+    <string name="settings_phone_models_remove">Арилгах</string>
+
+    <string name="settings_phone_models_mobile_title">Мобайл дата ашиглах уу?</string>
+    <string name="settings_phone_models_mobile_message">%1$s нь %2$s. Одоо авах нь таны мобайл датаг ашиглана.</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi хүлээх</string>
+    <string name="settings_phone_models_delete_title">Энэ загварыг устгах уу?</string>
+    <string name="settings_phone_models_delete_message">%1$s буцаж ирнэ. Дараа нь дахин авч болно.</string>
+    <string name="settings_phone_models_delete_message_empty">Энэ загвар жагсаалтаас хасагдана. Та дараа нь дахин авах боломжтой.</string>
+    <string name="settings_phone_models_keep">Хадгалах</string>
+
+    <string name="settings_phone_models_search">Hugging Face-аас хайх</string>
+    <string name="settings_phone_models_search_more">Файл бүр авахаас өмнө энд хэрхэн ажиллахыг хэлнэ.</string>
+    <string name="settings_phone_models_search_field">Загварын нэр эсвэл үйлдвэрлэгч</string>
+    <string name="settings_phone_models_search_hint">Дор хаяж хоёр үсэг бичнэ үү.</string>
+    <string name="settings_phone_models_searching">Хайж байна</string>
+    <string name="settings_phone_models_search_none">“%1$s”-тэй таарах загвар алга.</string>
+    <string name="settings_phone_models_search_none_more">Үйлдвэрлэгчийн нэрийг эсвэл цөөн үг оролдоно уу.</string>
+    <string name="settings_phone_models_search_offline">Хайлтад интернет хэрэгтэй. Wi-Fi эсвэл мобайл датагаа шалгаад дахин оролдоно уу.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face энэ %1$s дээр хадгалсан түлхүүрийг зөвшөөрсөнгүй. Шинэ түлхүүр доор буулгана уу.</string>
+    <string name="settings_phone_models_search_failed">Hugging Face-аас хайж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face үйлдвэрлэгчийн нөхцөлийг зөвшөөрсөн бүртгэл шаарддаг. Загварын хуудсыг нээнэ үү.</string>
+    <string name="settings_phone_models_needs_account">Бүртгэл хэрэгтэй</string>
+
+    <string name="settings_phone_models_files">Файлууд</string>
+    <string name="settings_phone_models_files_more">Файл бүр энэ төхөөрөмж (%1$s) дээр хэрхэн ажиллахыг хэлнэ. Хүссэнээ татаж аваарай.</string>
+    <string name="settings_phone_models_files_checking">Файлуудыг шалгаж байна</string>
+    <string name="settings_phone_models_files_none">Энэ загварт энэ %1$s уншиж чадах файл алга.</string>
+    <string name="settings_phone_models_files_failed">Энэ загварын файлуудыг харуулж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="settings_phone_models_add_failed">Энэ загварыг нэмж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="settings_phone_models_no_check_value">Вэбсайт энэ файлд шалгах утга өгөөгүй тул шалгах боломжгүй.</string>
+    <string name="settings_phone_models_no_version">Вэбсайт тогтсон хувилбарыг нэрлээгүй. Дахин оролдоно уу.</string>
+
+    <string name="settings_phone_models_own_key">Өөрийн түлхүүрийг ашиглах</string>
+    <string name="settings_phone_models_key_title">Таны Hugging Face түлхүүр</string>
+    <string name="settings_phone_models_key_asked">Энэ загварт түлхүүр шаардлагатай</string>
+    <string name="settings_phone_models_key_field">Таны Hugging Face түлхүүр</string>
+    <string name="settings_phone_models_key_saved">Түлхүүр хадгалагдсан. Өөрчлөхийн тулд өөрийг буулгана уу.</string>
+    <string name="settings_phone_models_key_more">Зөвхөн энэ төхөөрөмж (%1$s) дээр хадгалагдаж, зөвхөн түүнийг шаарддаг загваруудад ашиглагдана.</string>
+    <string name="settings_phone_models_key_check">Түлхүүр шалгах</string>
+    <string name="settings_phone_models_key_gated">Hugging Face энэ файлыг өгөхөөсөө өмнө үйлдвэрлэгчийн нөхцөлийг зөвшөөрсөн бүртгэл шаарддаг.</string>
+    <string name="settings_phone_models_key_works">Hugging Face энэ түлхүүрийг зөвшөөрлөө.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face тэр түлхүүрийг зөвшөөрсөнгүй. Хуудсан дээр шалгаад дахин буулгана уу.</string>
+    <string name="settings_phone_models_key_none">Одоогоор түлхүүр хадгалагдаагүй байна. Эхлээд түлхүүрээ буулгана уу.</string>
+    <string name="settings_phone_models_key_offline">Интернэт холболтгүй тул түлхүүрийг одоо шалгах боломжгүй. Холболттой үед дахин оролдоно уу.</string>
+    <string name="settings_phone_models_key_failed">Түлхүүрийг шалгаж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="settings_phone_models_key_status">Hugging Face %1$d гэж хариулав. Дараа дахин оролдоно уу.</string>
+
+    <string name="settings_phone_models_line_code">Код бичиж, шалгана.</string>
+    <string name="settings_phone_models_line_questions_code">Асуултад хариулж, кодонд тусална.</string>
+    <string name="settings_phone_models_line_short_writing">Богино асуултад хариулж, бичвэрийг тань цэгцэлнэ.</string>
+    <string name="settings_phone_models_line_questions_notes">Асуултад хариулж, урт тэмдэглэлийг хураангуйлна.</string>
+    <string name="settings_phone_models_line_questions_writing">Асуултад хариулж, бичвэрийг тань цэгцэлнэ.</string>
+    <string name="settings_phone_models_line_short">Богино асуултад хариулна.</string>
+    <string name="settings_phone_models_voices">Дуу хоолой</string>
+    <string name="settings_phone_models_line_voice">Хариултыг англиар чанга уншина. Alba MacKenna-гийн хоолой, Kyutai бүтээсэн.</string>
+    <string name="settings_phone_models_line_quick">Богино асуултад хурдан хариулна.</string>
+    <string name="settings_phone_models_line_found">Асуултад хариулна.</string>
+</resources>

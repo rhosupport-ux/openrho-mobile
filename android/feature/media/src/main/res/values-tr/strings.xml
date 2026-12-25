@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Çizime devam et</string>
     <string name="media_drawing_add_failed_title">Çizim eklenemedi</string>
     <string name="media_drawing_flatten_failed">Görsel oluşturulamadı. Tekrar deneyin.</string>
-    <string name="media_drawing_prompt_unavailable">Bu oturumun mesajına şu anda ek eklenemiyor.</string>
+    <string name="media_drawing_prompt_unavailable">Bu sohbette mesajlara şu anda ek eklenemiyor.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Beyaz</string>
@@ -105,7 +105,7 @@
     <string name="media_file_card_open_description">%1$s dosyasını aç</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Oturuma dön</string>
+    <string name="media_browser_back_to_session_description">Sohbete dön</string>
     <string name="media_browser_ask_description">Bu sayfa hakkında sor</string>
     <string name="media_browser_forward_description">İleri</string>
     <string name="media_browser_open_in_browser_description">Tarayıcıda aç</string>
@@ -113,24 +113,24 @@
     <string name="media_browser_ask_placeholder">Bu sayfa hakkında sorun</string>
     <string name="media_browser_reply_needs_input">Yanıtınız gerekiyor</string>
     <string name="media_browser_reply_working">Çalışma</string>
-    <string name="media_browser_go_back_to_session_label">Oturuma dön</string>
+    <string name="media_browser_go_back_to_session_label">Sohbete geri dön</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Yanıt hazır</string>
     <string name="media_browser_reply_back_to_read">· Okumak için geri dön</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Oturum</string>
+    <string name="media_link_session_fallback_title">Sohbet</string>
     <string name="media_link_open_in_app_browser">Uygulama içi tarayıcıda aç</string>
     <string name="media_link_open_in_browser">Tarayıcıda aç</string>
     <string name="media_link_open_in_app">Uygulamada aç</string>
     <string name="media_link_copy">Bağlantıyı kopyala</string>
     <string name="media_link_share">Paylaş…</string>
-    <string name="media_link_open_session">Oturumu aç</string>
+    <string name="media_link_open_session">Sohbeti aç</string>
     <string name="media_link_copy_session_id">Kimliği kopyala</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">%1$s kimliğini kopyala</string>
-    <string name="media_link_open_session_named_description">%1$s oturumunu aç</string>
+    <string name="media_link_open_session_named_description">Sohbet %1$s aç</string>
     <string name="media_link_open_host_in_app_browser_description">%1$s bağlantısını uygulama içi tarayıcıda aç</string>
     <string name="media_link_open_host_in_browser_description">%1$s bağlantısını tarayıcıda aç</string>
     <string name="media_link_open_host_in_app_description">%1$s bağlantısını uygulamada aç</string>

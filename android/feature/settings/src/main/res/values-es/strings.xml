@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Buscar temas</string>
     <string name="settings_themes_no_matches">No hay temas coincidentes</string>
     <string name="settings_themes_preview_description">Vista previa de la transcripción</string>
-    <string name="settings_themes_preview_user_message">Ayúdame a mejorar la pantalla de sesión. Muéstrame lo que encuentres y explica los cambios.</string>
+    <string name="settings_themes_preview_user_message">Ayúdame a mejorar la pantalla del chat. Muéstrame lo que encuentres y explica los cambios.</string>
     <string name="settings_themes_preview_reply">Encontré el problema de diseño en %1$s. La transcripción y el redactor comparten la altura disponible, así que el teclado sirve para ponerlos a prueba.</string>
 
     <!-- Language -->
@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Sugerido</string>
     <string name="settings_language_all_header">Todos los idiomas</string>
     <string name="settings_language_no_matches">No hay idiomas coincidentes</string>
+    <string name="settings_language_machine_made">Hecho por una máquina. Dinos qué está mal.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Experimental</string>
@@ -63,13 +64,13 @@
     <string name="settings_notifications_kind_other_agents">Tu propio Claude o Codex pregunta</string>
     <string name="settings_notifications_hide_words">Ocultar palabras en la pantalla de bloqueo</string>
     <string name="settings_notifications_hide_words_summary">Con las palabras ocultas, la notificación solo dice que tu agente terminó o te necesita.</string>
-    <string name="settings_notifications_off_footer">Recibe una notificación cuando una sesión termine, haga una pregunta o necesite permiso.</string>
+    <string name="settings_notifications_off_footer">Recibe una notificación cuando un chat termine, haga una pregunta o necesite permiso.</string>
     <string name="settings_notifications_blocked_footer">Las notificaciones de OpenRho están desactivadas en los ajustes de Android.</string>
-    <string name="settings_notifications_unsupported_footer">Este servidor no admite notificaciones. Actualiza OpenRho en tu servidor.</string>
+    <string name="settings_notifications_unsupported_footer">Este ordenador aún no envía notificaciones. Actualiza OpenRho en él.</string>
     <string name="settings_notifications_open_android_settings">Abrir ajustes de Android</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sesiones</string>
+    <string name="settings_sessions_title">Chats</string>
     <string name="settings_sessions_composer_header">Redactor</string>
     <string name="settings_sessions_return_key_sends">Enviar con Intro</string>
     <string name="settings_sessions_dictation">Dictado</string>
@@ -87,15 +88,15 @@
     <string name="settings_sessions_thinking_open">Siempre abierto</string>
     <string name="settings_sessions_thinking_folded">Plegado</string>
     <string name="settings_sessions_thinking_hidden">Oculto</string>
-    <string name="settings_sessions_new_sessions_header">Nuevas sesiones</string>
+    <string name="settings_sessions_new_sessions_header">Chats nuevos</string>
     <string name="settings_sessions_server_default">Predeterminado del servidor</string>
     <string name="settings_sessions_default_agent">Agente predeterminado</string>
-    <string name="settings_sessions_list_header">Lista de sesiones</string>
+    <string name="settings_sessions_list_header">Lista de chats</string>
     <string name="settings_sessions_group_by">Agrupar por</string>
-    <string name="settings_sessions_open_sessions">Sesiones abiertas</string>
-    <string name="settings_sessions_open_sessions_footer">Sesiones abiertas mantiene las sesiones que abres al principio de la lista hasta que las cierras.</string>
-    <string name="settings_sessions_servers_header">Mostrar sesiones de</string>
-    <string name="settings_sessions_servers_footer">La lista de sesiones también muestra sesiones de tus otros servidores. Al abrir una, se cambia a su servidor.</string>
+    <string name="settings_sessions_open_sessions">Chats abiertos</string>
+    <string name="settings_sessions_open_sessions_footer">Chats abiertos mantiene los chats que abres arriba de la lista hasta que los cierres.</string>
+    <string name="settings_sessions_servers_header">Mostrar chats de</string>
+    <string name="settings_sessions_servers_footer">La lista de chats también muestra chats de tus otros servidores. Al abrir uno, cambia a su servidor.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Mostrar %1$d servidor</item>
         <item quantity="many">Mostrar los %1$d servidores</item>
@@ -107,13 +108,13 @@
     <string name="settings_keydoor_let_in">Dejar entrar este teléfono</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s aún no conoce este teléfono. Déjalo entrar una vez y luego verás sus proveedores aquí y podrás añadir claves desde cualquier sitio.</string>
     <string name="settings_keydoor_start">Escanear el código</string>
-    <string name="settings_keydoor_hint">En tu servidor, abre Máquinas en OpenRho y elige Que un teléfono añada claves.</string>
+    <string name="settings_keydoor_hint">En tu ordenador, abre Máquinas en OpenRho y elige Permitir que un teléfono añada claves.</string>
     <string name="settings_keydoor_no_camera">¿Sin cámara?</string>
     <string name="settings_keydoor_use_digits">Usar un número en su lugar</string>
-    <string name="settings_keydoor_without_camera">En tu servidor, abre Máquinas en OpenRho y elige Que un teléfono añada claves. También funciona con un número.</string>
-    <string name="settings_keydoor_camera_off">Permite el acceso a la cámara en Ajustes para escanear el código de tu servidor, o usa un número en su lugar.</string>
-    <string name="settings_keydoor_digits">En tu servidor, elige “¿Sin cámara?” bajo el código y escribe este número:</string>
-    <string name="settings_keydoor_answer">Luego escribe los cuatro dígitos que muestra tu servidor:</string>
+    <string name="settings_keydoor_without_camera">En tu ordenador, abre Máquinas en OpenRho y elige Permitir que un teléfono añada claves. También funciona con un número.</string>
+    <string name="settings_keydoor_camera_off">Permite el acceso a la cámara en Ajustes para escanear el código en tu ordenador, o usa un número en su lugar.</string>
+    <string name="settings_keydoor_digits">En tu ordenador, elige «¿Sin cámara?» debajo del código y escribe este número:</string>
+    <string name="settings_keydoor_answer">Luego escribe los cuatro dígitos que muestra tu ordenador:</string>
     <string name="settings_keydoor_answer_label">Cuatro dígitos</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Esos dígitos no son correctos. Queda %1$d intento.</item>
@@ -123,10 +124,10 @@
     <string name="settings_keydoor_scan_instead">Escanear el código en su lugar</string>
     <string name="settings_keydoor_connecting">Conectando a %1$s…</string>
     <string name="settings_keydoor_connected">Conectado a %1$s</string>
-    <string name="settings_keydoor_other_code">Ese es un código distinto. Escanea el que está bajo Que un teléfono añada claves en tu servidor.</string>
+    <string name="settings_keydoor_other_code">Ese código es diferente. Escanea el que aparece debajo de Permitir que un teléfono añada claves en tu ordenador.</string>
     <string name="settings_keydoor_unsupported">OpenRho en %1$s es demasiado antiguo para esto. Actualízalo allí y luego vuelve a intentarlo.</string>
-    <string name="settings_keydoor_closed">Ese código ha caducado. Elige Que un teléfono añada claves en tu servidor otra vez.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s no es el servidor que muestra el código, así que no se conectó nada. Cambia a ese servidor primero y luego vuelve a intentarlo.</string>
+    <string name="settings_keydoor_closed">Ese código ha caducado. Vuelve a elegir Permitir que un teléfono añada claves en tu ordenador.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s no es el ordenador que muestra el código, así que no se ha conectado nada. Cambia primero a ese ordenador y vuelve a intentarlo.</string>
     <string name="settings_keydoor_wrong_digits">Tres intentos fallidos. Empieza de nuevo con otros dígitos.</string>
     <string name="settings_keydoor_unreachable">No se pudo conectar con %1$s. Comprueba que esté encendido y que OpenRho esté abierto.</string>
     <string name="settings_keydoor_other">No funcionó. Vuelve a intentarlo.</string>
@@ -135,7 +136,7 @@
     <string name="settings_keydoor_key_format">Eso no parece una clave API.</string>
     <string name="settings_keydoor_key_refused">%1$s no pudo guardar esa clave.</string>
     <string name="settings_keydoor_key_footer">Solo %1$s puede abrir la clave. Se guarda allí y ningún teléfono puede volver a leerla.</string>
-    <string name="settings_keydoor_away_footer">Las claves se guardan en %1$s. Desde aquí puedes añadir claves de OpenAI y Google. Todo lo demás se hace en tu servidor.</string>
+    <string name="settings_keydoor_away_footer">Las claves se guardan en %1$s. Desde aquí puedes añadir claves de OpenAI y Google. Todo lo demás se hace en tu ordenador.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Conexiones</string>
@@ -243,11 +244,11 @@
     <string name="settings_connectors_may_never">Nunca</string>
     <string name="settings_connectors_may_reads">Solo leer</string>
     <string name="settings_connectors_allow_title">¿Permitir %1$s?</string>
-    <string name="settings_connectors_allow_away">Usará %1$s sin preguntarte, también en tu servidor.</string>
+    <string name="settings_connectors_allow_away">Usará %1$s sin preguntarte, también en tu ordenador.</string>
     <string name="settings_connectors_no_lock">Este teléfono no tiene bloqueo de pantalla. Configura uno en los ajustes de Android y vuelve a elegir Permitido.</string>
     <string name="settings_connectors_may_note">Preguntar: los agentes preguntan cada vez antes de usarlo. Permitido: solo preguntan antes de enviar o eliminar. Nunca: ningún agente lo usa. Solo leer, hasta que elijas: los agentes leen y preguntan antes de cambiar algo.</string>
     <string name="settings_connectors_change_failed">No se pudo cambiar %1$s</string>
-    <string name="settings_connectors_unknown_reason">El servidor no dijo qué es este conector.</string>
+    <string name="settings_connectors_unknown_reason">El ordenador no dijo qué es este conector.</string>
     <string name="settings_connectors_reason_title">No se pudo conectar %1$s</string>
     <string name="settings_capabilities_unreachable_title">No se pudo acceder a %1$s</string>
     <string name="settings_capabilities_unreachable_description">Comprueba que esté encendido y que OpenRho esté abierto.</string>
@@ -268,21 +269,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegador</string>
     <string name="settings_delegator_other_server_note">«%1$s» está en otro servidor. Elige uno de este servidor o cambia de servidor.</string>
-    <string name="settings_delegator_mode_footer">El modo integrado usa OpenAI, sin sesión. El modo Sesión de OpenRho usa una sesión en tu servidor.</string>
+    <string name="settings_delegator_mode_footer">Integrado funciona con OpenAI, sin chat. OpenRho Chat funciona en un chat de tu ordenador.</string>
     <string name="settings_delegator_built_in">Integrado</string>
-    <string name="settings_delegator_opencode_session">Sesión de OpenRho</string>
-    <string name="settings_delegator_target_header">Sesión de destino</string>
-    <string name="settings_delegator_target_footer">Automático usa una sesión “Voice” en este servidor. Sesión en pantalla usa la que estás viendo.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Destino del chat</string>
+    <string name="settings_delegator_target_footer">Automática usa un chat «Voz» en este servidor. Chat visto usa el que está en pantalla.</string>
     <string name="settings_delegator_automatic">Automático</string>
-    <string name="settings_delegator_viewed_session">Sesión en pantalla</string>
-    <string name="settings_delegator_search_placeholder">Buscar sesiones</string>
-    <string name="settings_delegator_sessions_header">Elige una sesión</string>
-    <string name="settings_delegator_sessions_footer">La sesión elegida conserva su modelo.</string>
-    <string name="settings_delegator_no_sessions">No hay sesiones en este servidor</string>
-    <string name="settings_delegator_no_matching_sessions">No hay sesiones coincidentes</string>
-    <string name="settings_delegator_new_session">Nueva sesión</string>
+    <string name="settings_delegator_viewed_session">Chat visto</string>
+    <string name="settings_delegator_search_placeholder">Buscar chats</string>
+    <string name="settings_delegator_sessions_header">Elige un chat</string>
+    <string name="settings_delegator_sessions_footer">Un chat elegido conserva su modelo.</string>
+    <string name="settings_delegator_no_sessions">No hay chats en este servidor</string>
+    <string name="settings_delegator_no_matching_sessions">No hay chats que coincidan</string>
+    <string name="settings_delegator_new_session">Chat nuevo</string>
     <string name="settings_delegator_direct">Directo</string>
-    <string name="settings_delegator_direct_session_unavailable">Directo · Sesión no disponible</string>
+    <string name="settings_delegator_direct_session_unavailable">Directo · Chat no disponible</string>
     <string name="settings_delegator_another_server">%1$s · Otro servidor</string>
 
     <!-- Voice › Key Editor -->
@@ -327,7 +328,7 @@
     <string name="settings_voice_read_aloud_failed">No se pudo reproducir esta voz.</string>
     <string name="settings_voice_key_signed_in">Sesión iniciada</string>
     <string name="settings_voice_calls_header">Llamadas</string>
-    <string name="settings_voice_raise_to_talk_hint">Activa o desactiva el inicio de llamadas por el auricular al acercar el teléfono al oído en una sesión</string>
+    <string name="settings_voice_raise_to_talk_hint">Activa o desactiva iniciar una llamada por el auricular al acercar el teléfono a la oreja en un chat</string>
     <string name="settings_voice_enable">Activar voz</string>
     <string name="settings_voice_model">Modelo</string>
     <string name="settings_voice_model_description">Modelo de voz</string>
@@ -389,12 +390,12 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Para ver o quitar los teléfonos que pueden acceder a un servidor, abre Máquinas en OpenRho allí.</string>
+    <string name="settings_servers_phones_footer">Para ver o quitar los teléfonos que pueden acceder a un ordenador, abre Máquinas en OpenRho allí.</string>
     <string name="settings_servers_header">Servidores</string>
     <string name="settings_servers_edit_server">Editar %1$s…</string>
     <string name="settings_servers_rename_message">Solo este %1$s usa el nombre. Déjalo en blanco para usar el nombre del servidor.</string>
     <string name="settings_servers_remove_title">¿Quitar %1$s?</string>
-    <string name="settings_servers_remove_message">Se olvidarán la dirección y la contraseña en este %1$s. Las sesiones del servidor no se verán afectadas.</string>
+    <string name="settings_servers_remove_message">Esto olvida la dirección y la contraseña de este %1$s. Tus chats se quedan en él.</string>
     <string name="settings_servers_remove_server">Quitar servidor</string>
     <string name="settings_servers_current_server_state">Servidor actual, %1$s</string>
     <string name="settings_servers_switch_label">Cambiar a este servidor</string>
@@ -409,14 +410,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Pegar</string>
     <string name="settings_pairing_no_camera_title">No hay cámara disponible</string>
-    <string name="settings_pairing_no_camera_message">En tu servidor, copia el enlace de emparejamiento desde Ajustes → Emparejamiento en OpenRho de escritorio y pégalo aquí.</string>
+    <string name="settings_pairing_no_camera_message">Copia el enlace de emparejamiento desde Máquinas → Emparejar un teléfono en OpenRho de tu ordenador (versiones anteriores: Ajustes → Emparejamiento) y pégalo aquí.</string>
     <string name="settings_pairing_camera_off_title">Acceso a la cámara desactivado</string>
     <string name="settings_pairing_camera_off_message">Permite el acceso a la cámara en Ajustes para escanear el código QR o pega el enlace de emparejamiento de OpenRho de escritorio.</string>
     <string name="settings_pairing_nothing_to_paste_title">No hay nada que pegar</string>
-    <string name="settings_pairing_nothing_to_paste_message">El portapapeles no tiene ningún enlace de emparejamiento. Cópialo desde Ajustes → Emparejamiento en OpenRho de escritorio y vuelve a intentarlo.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Tu portapapeles no tiene ningún enlace de emparejamiento. Cópialo desde Máquinas → Emparejar un teléfono en OpenRho de tu ordenador (versiones anteriores: Ajustes → Emparejamiento) y vuelve a intentarlo.</string>
     <string name="settings_pairing_point_camera">Apunta la cámara al código QR</string>
     <string name="settings_pairing_paste_link">Pegar enlace de emparejamiento</string>
-    <string name="settings_pairing_computer_hint">En tu servidor, abre Ajustes → Emparejamiento en OpenRho de escritorio, o ejecuta rho pair en una terminal.</string>
+    <string name="settings_pairing_computer_hint">En OpenRho de tu ordenador, abre Máquinas → Emparejar un teléfono (versiones anteriores: Ajustes → Emparejamiento), o ejecuta rho pair en un terminal.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Trabajando ahora</string>
@@ -434,8 +435,8 @@
     <string name="settings_at_work_now_not_known">Desconocido</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Bajo</string>
-    <string name="settings_at_work_now_update">Actualiza OpenRho en este servidor para ver esto</string>
-    <string name="settings_at_work_now_add_computer">Añade un servidor para ver sus agentes.</string>
+    <string name="settings_at_work_now_update">Actualiza OpenRho en este ordenador para verlo</string>
+    <string name="settings_at_work_now_add_computer">Añade un ordenador para ver sus agentes.</string>
     <string name="settings_at_work_now_last_seen">Visto %1$s</string>
     <string name="settings_at_work_now_just_now">ahora</string>
     <string name="settings_at_work_now_minutes_ago">hace %1$d min</string>
@@ -443,8 +444,8 @@
     <string name="settings_at_work_now_days_ago">hace %1$d d</string>
     <string name="settings_at_work_now_helper_one">y 1 ayudante</string>
     <string name="settings_at_work_now_helpers_many">y %1$d ayudantes</string>
-    <string name="settings_at_work_now_untitled">Sesión sin título</string>
-    <string name="settings_at_work_now_opens">Abre esta sesión</string>
+    <string name="settings_at_work_now_untitled">Chat nuevo</string>
+    <string name="settings_at_work_now_opens">Abre este chat</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Bajo</string>

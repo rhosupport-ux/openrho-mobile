@@ -16,6 +16,7 @@ CI runs `scripts/translations.py all` through scripts/check.sh. It needs only Py
 """
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -142,6 +143,7 @@ SCRIPT_RANGES = {
 # Names and terms that stay as written in every language, so text made only of them may match
 # the English.
 KEEP_TERMS = [
+    "OpenRho", "RHOBEAR", "Rho", "ChatGPT", "Codex", "OpenAI", "Hugging Face", "xAI",
     "OpenCode", "opencode pair --remote", "opencode", "Claude", "GPT", "Gemini", "macOS", "Linux",
     "Windows", "Android", "iOS", "Tailscale", "Wi-Fi", "GitHub", "Git", "MCP", "LSP", "SSH",
     "HTTP", "HTTPS", "URL", "QR", "API", "CLI", "TUI", "OAuth", "JSON", "Markdown", "Webview",
@@ -241,6 +243,25 @@ def english_words(text):
     return [word for word in re.findall(r"[A-Za-z]{3,}", strip_kept(text)) if not word.isupper()]
 
 
+# The Unicode script names (the first word of a letter's name) a language may write besides Latin.
+OWN_SCRIPTS = {
+    "Han": {"CJK"}, "Japanese": {"CJK", "HIRAGANA", "KATAKANA", "KATAKANA-HIRAGANA", "HALFWIDTH", "FULLWIDTH"},
+    "Hangul": {"HANGUL", "CJK"}, "Cyrillic": {"CYRILLIC"},
+}
+ALWAYS_OK = {"LATIN", "MODIFIER", "MICRO", "FEMININE", "MASCULINE", "FULLWIDTH"}
+
+
+def letter_script(character):
+    return unicodedata.name(character, "?").split()[0] if character.isalpha() else None
+
+
+def foreign_letters(text, script, english_text):
+    """The scripts of letters in `text` that neither the language nor the English text writes."""
+    allowed = ALWAYS_OK | OWN_SCRIPTS.get(script, {script.upper()})
+    allowed |= {letter_script(character) for character in english_text}
+    return sorted({found for found in (letter_script(c) for c in text) if found and found not in allowed})
+
+
 def uses_script(text, script):
     for character in text:
         for start, end in SCRIPT_RANGES[script]:
@@ -276,6 +297,13 @@ def problems(english, translated, qualifier, script):
             errors.append(f"has a % that isn't a placeholder (write %%): {text}")
         if re.search(r"(?<!\\)['\"]", text):
             errors.append(f"has an unescaped quote (write \\' or \\\"): {text}")
+        if "\ufffd" in text:
+            errors.append(f"has a broken character (U+FFFD): {text}")
+        if re.match(r"\s*[.,;:!?)]", text) and not re.match(r"\s*[.,;:!?)]", english_text):
+            errors.append(f"starts with a mark that the English doesn't start with: {text}")
+        foreign = foreign_letters(text, script, english_text)
+        if foreign:
+            errors.append(f"has letters of another script in it ({', '.join(foreign)}): {text}")
         if text.startswith("@") or text.startswith("?"):
             errors.append(f"starts with an unescaped @ or ? (write \\@ or \\?): {text}")
         if not words:

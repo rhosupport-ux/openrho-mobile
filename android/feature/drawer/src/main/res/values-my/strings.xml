@@ -29,6 +29,7 @@
     <string name="drawer_new_session">စက်ရှင်အသစ်</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_side_chat">အပိုင်း</string>
+    <string name="drawer_side_code">ကုဒ်</string>
     <string name="drawer_side_label">အပိုင်း သို့မဟုတ် Code</string>
     <string name="drawer_start_voice_call_description">အသံခေါ်ဆိုမှု စတင်ပါ</string>
 

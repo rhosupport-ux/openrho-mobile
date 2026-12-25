@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">මෙම %1$s හි සම්බන්ධක</string>
+    <string name="settings_phone_connectors_intro">මෙම %1$s සෘජුවම සම්බන්ධකයක් සමඟ ක්‍රියා කරයි. ආකෘතියක් ඊට යවන දේ මෙම %1$s වෙතින් බැහැරට යයි; ඒ සෑම අවස්ථාවකදීම, එය පළමුව ඔබෙන් අසයි.</string>
+    <string name="settings_phone_connectors_no_model">මෙහි ඇති කිසිදු ආකෘතියකට තවම එකක් භාවිත කළ නොහැක. භාවිත කළ හැකි ආකෘති මීට පෙර පිටුවේ දක්වා ඇත.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR සම්බන්ධ කරන්න</string>
+    <string name="settings_phone_connectors_ours_more">අපගේම මෙවලම්. ඔබ එක් වරක් පුරනය වන්න.</string>
+    <string name="settings_phone_connectors_ours_footer">එහි සමහර මෙවලම් ඔබේ RHOBEAR ක්‍රෙඩිට් භාවිත කරයි.</string>
+    <string name="settings_phone_connectors_another">ලිපිනය මඟින් තවත් එකක්</string>
+    <string name="settings_phone_connectors_key">යතුර</string>
+    <string name="settings_phone_connectors_key_show">මා සතුව ඒ සඳහා යතුරක් ඇත</string>
+    <string name="settings_phone_connectors_connect">සම්බන්ධ කරන්න</string>
+    <string name="settings_phone_connectors_another_footer">ඕනෑම MCP සේවාදායකයක් ක්‍රියා කරයි. ඊට පුරනය වීමක් අවශ්‍ය නම්, එහි පිටුව විවෘත වේ. යතුර මෙම %1$s තුළම සුරැකේ.</string>
+    <string name="settings_phone_connectors_pick">එහි මෙවලම් තෝරන්න</string>
+    <string name="settings_phone_connectors_on">මෙවලම් %2$d කින් %1$d ක් ක්‍රියාත්මකයි</string>
+    <string name="settings_phone_connectors_check">නැවත පරීක්ෂා කරන්න</string>
+    <string name="settings_phone_connectors_remove">ඉවත් කරන්න</string>
+    <string name="settings_phone_connectors_remove_title">මෙම සම්බන්ධකය ඉවත් කරන්නද?</string>
+    <string name="settings_phone_connectors_remove_more">මෙම %1$s හි ඇති ආකෘතිවලට තවදුරටත් %2$s භාවිත කළ නොහැකි අතර, ඔබ මෙහිදී එයින් පිටවනු ඇත.</string>
+    <string name="settings_phone_connectors_keep">එය තබා ගන්න</string>
+    <string name="settings_phone_connectors_footer">දුරකථනයක ඇති ආකෘතියකට මෙවලම් %1$d ක් දක්වා වෙන් වෙන්ව තබාගත හැක. ඔබට අවශ්‍ය ඒවා ක්‍රියාත්මක කරන්න.</string>
+</resources>

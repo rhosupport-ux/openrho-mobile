@@ -197,14 +197,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Açar yoxlayın</string>
-    <string name="voice_maker_problem_add_key">Serverinizdə açar əlavə edin</string>
+    <string name="voice_maker_problem_add_key">Kompüterinizdə açar əlavə edin</string>
     <string name="voice_maker_problem_no_credit">Kredit bitib</string>
     <string name="voice_maker_problem_busy">Yüklənib. Bir az sonra yenidən cəhd edin</string>
     <string name="voice_maker_problem_too_long">Mətn çox uzundur</string>
     <string name="voice_maker_problem_unsupported">Bu modeldə mümkün deyil</string>
     <string name="voice_maker_problem_maker_down">Cavab vermir</string>
-    <string name="voice_maker_says_key_refused">%1$s serverinizdəki açarı qəbul etmədi.</string>
-    <string name="voice_maker_says_no_key">Serverinizdə %1$s üçün açar yoxdur.</string>
+    <string name="voice_maker_says_key_refused">%1$s kompüterinizdəki açarı qəbul etmədi.</string>
+    <string name="voice_maker_says_no_key">%1$s üçün kompüterinizdə açar yoxdur.</string>
     <string name="voice_maker_says_no_credit">Serverinizdə %1$s krediti qalmayıb.</string>
     <string name="voice_maker_says_busy">%1$s indi yüklənib.</string>
     <string name="voice_maker_says_too_long">%1$s bu qədər mətni oxuya bilmədi.</string>

@@ -15,6 +15,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Označi kot\nprebrano</string>
     <string name="drawer_catch_up_swipe_keep_unread">Pusti\nneprebrano</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Za vas</string>
+    <string name="drawer_for_you_leave_description">Zapusti Za vas</string>
+    <string name="drawer_for_you_later">Pozneje</string>
+    <string name="drawer_for_you_done">Končano</string>
+    <string name="drawer_for_you_sent">Poslano</string>
+    <string name="drawer_for_you_open_action">Poglejte, kaj vam kažejo in kaj vas sprašujejo vaši agenti</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Zapri seznam sej</string>
 
@@ -22,6 +30,10 @@
     <string name="drawer_delete_session_title">Izbrišem »%1$s«?</string>
     <string name="drawer_delete_session_message">S tem bo seja odstranjena s strežnika za vse odjemalce.</string>
     <string name="drawer_new_session">Nova seja</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Klepet</string>
+    <string name="drawer_side_code">Koda</string>
+    <string name="drawer_side_label">Klepet ali koda</string>
     <string name="drawer_start_voice_call_description">Začni glasovni klic</string>
 
     <!-- Archived page -->
@@ -136,6 +148,8 @@
     <string name="drawer_row_pinned_state">Pripeta</string>
     <string name="drawer_row_muted_state">Utišano</string>
     <string name="drawer_row_hidden_state">Skriti</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Začel(a): %1$s</string>
     <string name="drawer_row_unread_state">Neprebrano</string>
     <string name="drawer_row_unsent_failed_state">Pošiljanje ni uspelo</string>
     <string name="drawer_row_unsent_sending_state">Pošiljanje</string>
@@ -196,4 +210,5 @@
     <string name="drawer_appearance_preview_change_scroll">Zadrži položaj drsenja, ko prihaja besedilo.</string>
     <string name="drawer_appearance_preview_change_tools">Naj bo **napredek orodij** hitro pregleden.</string>
     <string name="drawer_notifications_change_error">Obvestil ni bilo mogoče spremeniti. Poskusi znova.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Vaš računalnik potrebuje novejši OpenRho.</string>
 </resources>

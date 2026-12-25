@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Bu telefon</string>
+    <string name="local_this_tablet">Bu planshet</string>
+    <string name="local_chat_gone">Bu suhbat endi yo‘q</string>
+    <string name="local_chat_delete_failed">Bu sessiyani o‘chirib bo‘lmadi</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Bu suhbatni shu qurilmada (%1$s) saqlab bo‘lmadi</string>
+    <string name="local_still_answering">Javob berish davom etmoqda. Avval uni to‘xtating yoki kuting.</string>
+    <string name="local_answering_elsewhere">Boshqa sessiyada javob berish davom etmoqda. Avval o‘shani to‘xtating yoki kuting.</string>
+    <string name="local_text_only">Bu %1$s dagi model faqat matnni o‘qiydi. Buni kompyuteringizga yuboring.</string>
+    <string name="local_no_words">Model javob bermasdan to‘xtadi. Buni boshqa so‘zlar bilan ayting yoki kattaroq model tanlang.</string>
+    <string name="local_model_stopped">Bu %1$s dagi model to‘xtadi. Xabarni qayta yuboring yoki kichikroq model tanlang.</string>
+    <string name="local_left_the_app">Siz ilovani tarkatganda javob to‘xtadi. Bu %1$s dagi model faqat ilova ochiq turganda javob bera oladi.</string>
+    <string name="local_question_answered">Bu savolga allaqachon javob berilgan</string>
+    <string name="local_tool_stopped">To‘xtatildi</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s javob bermadi.</string>
+    <string name="local_hand_over_too_old">%1$s suhbatni hali qabul qila olmaydi. U yerda OpenRho’ni yangilang.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Bu suhbatni %1$s ga topshirib bo‘lmadi. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Bu qurilmada (%1$s) model yo‘q. Uni Sozlamalar, Modellar ostidan oling.</string>
+    <string name="local_model_gone">Bu suhbat modeli endi bu qurilmada (%1$s) yo‘q. Boshqasini tanlang.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Kirish yopildi, shuning uchun hech narsa o‘zgarmadi. Tayyor bo‘lganingizda yana bosing.</string>
+    <string name="local_connector_sign_in_failed">Bu yerda kirish muvaffaqiyatli bo‘lmadi. Agar ulagichning yaratuvchisi sizga kalit bergan bo‘lsa, uni joylashtiring va qayta urinib ko‘ring.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Bu manzildan hech narsa javob bermadi. Manzilni va bu %1$s internetda ekanini tekshiring.</string>
+    <string name="local_connector_not_a_connector">Bu manzil javob beradi, lekin ulagich sifatida emas. Uni bergan odamdan tekshiring.</string>
+    <string name="local_connector_already_here">Bu ulagich allaqachon shu yerda.</string>
+    <string name="local_connector_no_tools">Bu ulagichda hali vositalar yo‘q.</string>
+    <string name="local_connector_bad_address">Bu manzil emas. U https://example.com/mcp ga o‘xshashi kerak.</string>
+    <string name="local_connector_full">%1$d ta vosita yoqilgan va telefondagi model ko‘prog‘ini ajrata olmaydi. Avval birini o‘chiring.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Bu qurilma (%1$s) buni saqlay olmadi. Joy qolganini tekshiring.</string>
+</resources>

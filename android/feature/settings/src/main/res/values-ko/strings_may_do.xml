@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">무엇을 할 수 있나요</string>
-    <string name="settings_may_do_every_chat">모든 세션</string>
-    <string name="settings_may_do_every_chat_footer">해당 세션 메뉴에서 하나씩 바꿀 수 있어요. 모든 세션은 서버에서 변경하세요.</string>
+    <string name="settings_may_do_every_chat">모든 채팅</string>
+    <string name="settings_may_do_every_chat_footer">특정 채팅은 해당 채팅 메뉴에서 변경하세요. 모든 채팅은 컴퓨터에서 변경하세요.</string>
     <string name="settings_may_do_mode_ask">먼저 물어보기</string>
     <string name="settings_may_do_mode_big">큰 작업만 물어보기</string>
     <string name="settings_may_do_mode_go">바로 진행</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s 거두기</string>
     <string name="settings_may_do_take_back_footer">하나를 거두면 다시 물어볼 거예요.</string>
-    <string name="settings_may_do_place_chat">한 세션에서</string>
+    <string name="settings_may_do_place_chat">한 채팅에서</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">%1$s 폴더에서</string>
     <string name="settings_may_do_place_one_folder">한 폴더에서</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">%1$s와(과)</string>
     <string name="settings_may_do_place_one_connector">한 커넥터와(과)</string>
-    <string name="settings_may_do_place_everywhere">이 서버 전체에서</string>
-    <string name="settings_may_do_place_computer">이 서버에서</string>
+    <string name="settings_may_do_place_everywhere">이 컴퓨터 전체에서</string>
+    <string name="settings_may_do_place_computer">이 컴퓨터에서</string>
     <string name="settings_may_do_load_failed_title">할 수 있는 작업을 불러올 수 없어요</string>
-    <string name="settings_may_do_update_title">서버의 OpenRho 업데이트</string>
+    <string name="settings_may_do_update_title">컴퓨터에서 OpenRho 업데이트</string>
     <string name="settings_may_do_update_description">그 버전에는 이 목록이 아직 없어요.</string>
 </resources>

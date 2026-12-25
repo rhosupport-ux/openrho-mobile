@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Tilkoblinger på denne %1$s</string>
+    <string name="settings_phone_connectors_intro">Denne %1$s snakker direkte med en tilkobling. Det en modell skriver til den, forlater denne %1$s; den spør deg først hver gang.</string>
+    <string name="settings_phone_connectors_no_model">Ingen modeller her kan bruke en ennå. De som kan det, oppgir det på forrige side.</string>
+    <string name="settings_phone_connectors_ours">Koble til RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Våre egne verktøy. Du logger inn én gang.</string>
+    <string name="settings_phone_connectors_ours_footer">Noen av verktøyene bruker RHOBEAR-kreditten din.</string>
+    <string name="settings_phone_connectors_another">En annen, etter adresse</string>
+    <string name="settings_phone_connectors_key">Nøkkel</string>
+    <string name="settings_phone_connectors_key_show">Jeg har en nøkkel til den</string>
+    <string name="settings_phone_connectors_connect">Koble til</string>
+    <string name="settings_phone_connectors_another_footer">Alle MCP-servere fungerer. Hvis den krever pålogging, åpnes nettsiden dens. Nøkkelen blir værende på denne %1$s.</string>
+    <string name="settings_phone_connectors_pick">Velg verktøy</string>
+    <string name="settings_phone_connectors_on">%1$d av %2$d verktøy på</string>
+    <string name="settings_phone_connectors_check">Sjekk på nytt</string>
+    <string name="settings_phone_connectors_remove">Fjern</string>
+    <string name="settings_phone_connectors_remove_title">Fjerne denne tilkoblingen?</string>
+    <string name="settings_phone_connectors_remove_more">Modellene på denne %1$s kan ikke lenger bruke %2$s, og du logges ut fra den her.</string>
+    <string name="settings_phone_connectors_keep">Behold den</string>
+    <string name="settings_phone_connectors_footer">En modell på en telefon kan skille mellom opptil %1$d verktøy. Slå på de du trenger.</string>
+</resources>

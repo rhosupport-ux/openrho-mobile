@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$sga ulanib bo‘lmadi</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s bilan ulanib bo‘lmadi</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">Server</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nomi</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Bu Google hisobidagi tarif boshqa RHOBEAR hisobiga tegishli. Foydalanish uchun o‘sha hisob bilan kiring.</string>
     <string name="app_plans_paid_not_open">Siz to‘ladingiz, lekin tarifingizni hali ocha olmadik. Ikki marta to‘lamaysiz.</string>
     <string name="app_plans_failed">Tarifni olib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="app_plans_you_renews">%1$s yangilanadi</string>
+    <string name="app_plans_you_ends">%1$s tugaydi</string>
+    <string name="app_plans_you_google">Bu tarif Google orqali boshqariladi, shuning uchun uni Google’ning o‘z sahifasida bekor qilasiz.</string>
+    <string name="app_plans_you_ended">Tarifingiz %1$s kuni tugaydi. Ungacha hamma narsa sizda qoladi.</string>
+    <string name="app_plans_cancel_title">%1$s bekor qilinsinmi?</string>
+    <string name="app_plans_cancel_did_since">%1$s dan beri u bilan nimalar qildingiz</string>
+    <string name="app_plans_cancel_did">U bilan nimalar qildingiz</string>
+    <string name="app_plans_cancel_until">Tarifingiz %1$s gacha amal qiladi. Ungacha hamma narsa sizda qoladi. Shundan so‘ng bu tarifdagi kreditlar tugaydi.</string>
+    <string name="app_plans_cancel_credit">O‘zingiz sotib olgan kreditlar sizda qoladi.</string>
+    <string name="app_plans_cancel_why">Nega? Faqat xohlasangiz ayting.</string>
+    <string name="app_plans_cancel_why_costs">Juda qimmat</string>
+    <string name="app_plans_cancel_why_unused">Yetarlicha foydalanmayman</string>
+    <string name="app_plans_cancel_why_missing">Nimadir yetishmayapti</string>
+    <string name="app_plans_cancel_why_broken">Nimadir ishlamadi</string>
+    <string name="app_plans_cancel_why_once">Faqat bir marta kerak bo‘ldi</string>
+    <string name="app_plans_cancel_keep">Tarifimni saqlab qolish</string>
+    <string name="app_plans_cancel_at_google">Google’da bekor qilish</string>
     <string name="app_plans_delete_first">Google Play tarifingizni hali yangilayapti. Avval uni o‘sha yerda bekor qiling, keyin hisobingizni o‘chiring.</string>
     <string name="app_pairing_invalid_code">Bu OpenRho juftlash kodi emas. Serveringizdagi OpenRho desktop ilovasida Sozlamalar → Juftlash bo\'limini oching, so\'ng QR kodini skanerlang yoki havolasini nusxalang.</string>
     <string name="app_pairing_unusable_address">Bu juftlash kodidagi “%1$s” manzilidan foydalanib bo‘lmadi: u %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRho desktop ilovasidagi Sozlamalar → Juftlanmoqda bo‘limidan ulash havolasini joylashtiring, yoki OpenRho serveringiz ishlaydigan manzil va paroldan foydalaning.</string>
     <string name="app_server_form_hint_edit_paired">O‘zgarishlar serverga ulangach saqlanadi. Bu server juftlangan, shuning uchun uning paroli sessiya tokenidir; uni o‘zgartirish o‘rniga yangi juftlash kodini skanerlang.</string>
     <string name="app_server_form_hint_edit">O‘zgarishlar serverga ulangach saqlanadi.</string>
+    <string name="app_account_unreachable">Kirish hozir mavjud emas. Internetni tekshiring yoki kompyuteringizni ulang.</string>
 </resources>

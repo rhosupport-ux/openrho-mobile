@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Sessioner</string>
-    <string name="system_home_widget_sessions_description">Dine sessioner, med dem der har brug for dig først</string>
+    <string name="system_home_widget_sessions_title">Chats</string>
+    <string name="system_home_widget_sessions_description">Dine chats, med dem der har brug for dig først</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d har brug for dig</item>
         <item quantity="other">%d har brug for dig</item>
@@ -16,7 +16,7 @@
     <string name="system_home_widget_sessions_offline">Offline · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Offline</string>
     <string name="system_home_widget_sessions_refresh">Opdater</string>
-    <string name="system_home_widget_sessions_empty">Ingen sessioner endnu</string>
+    <string name="system_home_widget_sessions_empty">Ingen chats endnu</string>
     <string name="system_home_widget_sessions_needs_input">Afventer dit input</string>
     <string name="system_home_widget_sessions_working_now">Arbejder</string>
     <string name="system_home_widget_sessions_last_seen_working">Sidst set i arbejde</string>

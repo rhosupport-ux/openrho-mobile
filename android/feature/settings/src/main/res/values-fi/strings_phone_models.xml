@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Mallit tässä %1$s:ssä</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Käytä mallia tässä %1$s:ssä</string>
-    <string name="settings_phone_models_chat">Aloita istunto</string>
-    <string name="settings_phone_models_cannot_run">Mallit eivät toimi tässä %1$s:ssä. Ne tarvitsevat uudemman suorittimen.</string>
+    <string name="settings_phone_models_chat">Aloita keskustelu</string>
+    <string name="settings_phone_models_intro">Ne vastaavat ilman tietokonetta. Ilmaisia, ilman internetiä. Sanasi pysyvät tässä %1$s:ssä, ellet salli liitännän käyttää niitä.</string>
+    <string name="settings_phone_models_cannot_run">Keskustelumallit eivät toimi tässä %1$s:ssä. Niissä tarvitaan uudempaa prosessoria. Äänet kyllä.</string>
     <string name="settings_phone_models_reading">Tarkistetaan, mitä tässä %1$s:ssä on</string>
     <string name="settings_phone_models_no_internet">Ei internet-yhteyttä juuri nyt.</string>
     <string name="settings_phone_models_no_internet_more">Täällä olevat mallit vastaavat silti. Lataukset ja haku odottavat Wi-Fi:tä tai mobiilidataa.</string>

@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Models en aquest %1$s</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Fes servir un model en aquest %1$s</string>
-    <string name="settings_phone_models_chat">Comença una sessió</string>
-    <string name="settings_phone_models_cannot_run">Els models no poden funcionar en aquest %1$s. Necessiten un processador més recent.</string>
+    <string name="settings_phone_models_chat">Inicia un xat</string>
+    <string name="settings_phone_models_intro">Responen sense ordinador. Gratuït, sense internet. Les teves paraules es queden en aquest %1$s, llevat que deixis que un connector les faci servir.</string>
+    <string name="settings_phone_models_cannot_run">Els models de xat no poden funcionar en aquest %1$s. Necessiten un tipus de processador més nou. Les veus sí.</string>
     <string name="settings_phone_models_reading">S\'està comprovant què hi ha en aquest %1$s</string>
     <string name="settings_phone_models_no_internet">Ara mateix no hi ha internet.</string>
     <string name="settings_phone_models_no_internet_more">Els models que ja hi són responen igualment. Les descàrregues i la cerca esperen el Wi-Fi o les dades mòbils.</string>
