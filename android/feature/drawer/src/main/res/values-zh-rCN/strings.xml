@@ -13,6 +13,12 @@
     <string name="drawer_catch_up_swipe_keep_unread">保持\n未读</string>
 
     <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">为你推荐</string>
+    <string name="drawer_for_you_leave_description">离开“为你推荐”</string>
+    <string name="drawer_for_you_later">稍后</string>
+    <string name="drawer_for_you_done">完成</string>
+    <string name="drawer_for_you_sent">已发送</string>
+    <string name="drawer_for_you_open_action">看看你的智能体向你展示了什么、问了你什么</string>
 
     <!-- Drawer container -->
     <string name="drawer_close_description">关闭会话列表</string>
@@ -23,6 +29,7 @@
     <string name="drawer_new_session">新建会话</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_side_chat">会话</string>
+    <string name="drawer_side_code">代码</string>
     <string name="drawer_side_label">会话或 Code</string>
     <string name="drawer_start_voice_call_description">开始语音通话</string>
 
@@ -130,6 +137,7 @@
     <string name="drawer_row_muted_state">已静音</string>
     <string name="drawer_row_hidden_state">已隐藏</string>
     <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">由 %1$s 发起</string>
     <string name="drawer_row_unread_state">未读</string>
     <string name="drawer_row_unsent_failed_state">发送失败</string>
     <string name="drawer_row_unsent_sending_state">正在发送</string>

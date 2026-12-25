@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">这部手机</string>
+    <string name="local_this_tablet">这台平板</string>
     <string name="local_chat_gone">此会话已不存在</string>
     <string name="local_chat_delete_failed">无法删除此会话</string>
     <!-- %1$s is “phone” or “tablet”. -->
@@ -10,12 +12,15 @@
     <string name="local_no_words">模型在回答前就停了。换个说法再说一遍，或选一个更大的模型。</string>
     <string name="local_model_stopped">此 %1$s 上的模型已停止。重新发送这条消息，或选一个更小的模型。</string>
     <string name="local_left_the_app">你离开应用后，回答就停了。此 %1$s 上的模型只有在应用打开时才能回答。</string>
+    <string name="local_question_answered">这个问题已经回答过了</string>
     <string name="local_tool_stopped">已停止</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s 没有回应。</string>
     <string name="local_hand_over_too_old">%1$s 还不能接管会话。请在那台电脑上更新 OpenRho。</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
     <string name="local_hand_over_failed">无法把这个会话交给 %1$s。%2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">这台%1$s上还没有模型。请在“设置”的“模型”中获取。</string>
     <string name="local_model_gone">此会话的模型已不在此%1$s上。请换一个模型。</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
@@ -23,4 +28,11 @@
     <string name="local_connector_sign_in_failed">在这里登录没成功。如果连接器的提供方给了你密钥，把它粘贴进来再试一次。</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">这个地址没有响应。请检查地址，以及此 %1$s 是否连着互联网。</string>
+    <string name="local_connector_not_a_connector">这个地址有回应，但不像连接器。请向提供地址的人确认。</string>
+    <string name="local_connector_already_here">这个连接器已经添加过了。</string>
+    <string name="local_connector_no_tools">这个连接器还没有任何工具。</string>
+    <string name="local_connector_bad_address">这不是有效的地址，应类似 https://example.com/mcp。</string>
+    <string name="local_connector_full">已开启 %1$d 个工具，手机上的模型无法再区分更多。请先关闭一个。</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">这台%1$s无法保存。请检查剩余空间。</string>
 </resources>

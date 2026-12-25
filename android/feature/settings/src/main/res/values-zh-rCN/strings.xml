@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">外观</string>
     <string name="settings_appearance_mode_header">模式</string>
+    <string name="settings_appearance_mode_menu">浅色或深色</string>
     <string name="settings_appearance_theme">主题</string>
 
     <!-- Appearance › Themes -->
@@ -53,7 +54,13 @@
     <string name="settings_notifications_title">通知</string>
     <string name="settings_email_support">发邮件给支持团队</string>
     <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_licenses_title">开源许可证</string>
+    <string name="settings_notifications_kind_needs_you">需要你</string>
+    <string name="settings_notifications_kind_finished">已完成</string>
+    <string name="settings_notifications_kind_failed">出了点问题</string>
     <string name="settings_notifications_kind_other_agents">你自己的 Claude 或 Codex 提问</string>
+    <string name="settings_notifications_hide_words">在锁屏上隐藏文字</string>
+    <string name="settings_notifications_hide_words_summary">隐藏文字后，通知只会说你的智能体已完成或需要你。</string>
     <string name="settings_notifications_off_footer">会话完成、提问或需要授权时，会收到通知。</string>
     <string name="settings_notifications_blocked_footer">已在 Android 设置中关闭 OpenRho 的通知。</string>
     <string name="settings_notifications_unsupported_footer">这台电脑还不能发送通知。请在电脑上更新 OpenRho。</string>
@@ -200,6 +207,29 @@
     <string name="settings_connections_remove_description">%1$s 将停止在 %2$s 上使用此账户。</string>
     <string name="settings_connections_needs_sign_in">需要登录</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">技能</string>
+    <string name="settings_skills_empty">%1$s 上还没有技能。请在那边的 OpenRho 里添加。</string>
+    <string name="settings_skills_load_failed_title">无法加载技能</string>
+    <string name="settings_skills_loading">正在加载技能</string>
+    <string name="settings_skills_on">开</string>
+    <string name="settings_skills_gone">这个技能已不存在</string>
+    <string name="settings_skills_turn_failed_on">无法开启 %1$s</string>
+    <string name="settings_skills_turn_failed_off">无法关闭 %1$s</string>
+    <string name="settings_connectors_title">连接器</string>
+    <string name="settings_connectors_empty">%1$s 上还没有连接器。请在那边的 OpenRho 里添加。</string>
+    <string name="settings_connectors_load_failed_title">无法加载连接器</string>
+    <string name="settings_connectors_loading">正在加载连接器</string>
+    <string name="settings_connectors_state_ready">已就绪</string>
+    <string name="settings_connectors_state_connecting">正在连接</string>
+    <string name="settings_connectors_state_needs_sign_in">需要登录</string>
+    <string name="settings_connectors_state_off">关闭</string>
+    <string name="settings_connectors_state_failed">无法连接</string>
+    <string name="settings_connectors_sign_in">登录</string>
+    <string name="settings_connectors_sign_in_on_computer">在 %1$s 上登录</string>
+    <string name="settings_connectors_change_at_computer">在 %1$s 上更改</string>
+    <string name="settings_connectors_try_again">重试</string>
+    <string name="settings_connectors_sign_in_failed">无法登录 %1$s</string>
+    <string name="settings_connectors_may">智能体可以用 %1$s 做什么</string>
     <string name="settings_connectors_may_allow">允许</string>
     <string name="settings_connectors_may_ask">询问</string>
     <string name="settings_connectors_may_never">从不</string>
@@ -208,7 +238,15 @@
     <string name="settings_connectors_allow_away">它会直接使用 %1$s，不再询问你，在你的电脑上也一样。</string>
     <string name="settings_connectors_no_lock">此手机未设置屏幕锁定。请在 Android 设置中进行设置，然后重新选择“允许”。</string>
     <string name="settings_connectors_may_note">“询问”：智能体每次使用前都会询问。“允许”：仅在发送或删除前询问。“从不”：任何智能体都不得使用。“读取”（更改前）：智能体可读取内容，并在修改前询问。</string>
+    <string name="settings_connectors_change_failed">无法更改 %1$s</string>
     <string name="settings_connectors_unknown_reason">电脑没有说明这个连接器是什么。</string>
+    <string name="settings_connectors_reason_title">无法连接 %1$s</string>
+    <string name="settings_capabilities_unreachable_title">无法连接 %1$s</string>
+    <string name="settings_capabilities_unreachable_description">请确认它已开机且 OpenRho 已打开。</string>
+    <string name="settings_capabilities_unreachable">无法连接 %1$s。请确认它已开机且 OpenRho 已打开。</string>
+    <string name="settings_capabilities_update_title">更新 %1$s 上的 OpenRho</string>
+    <string name="settings_capabilities_update_description">它的版本还没有这个列表。</string>
+    <string name="settings_capabilities_too_old">那边的 OpenRho 版本太旧。请更新后再试。</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">开启</string>
@@ -273,8 +311,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Android 为您的语言使用的声音</string>
     <string name="settings_voice_read_aloud_numbered">声音 %1$d</string>
     <string name="settings_voice_read_aloud_footer">可在 Android 的文字转语音设置中下载更多声音。</string>
+    <string name="settings_voice_read_aloud_footer_phone">设置里的“这%1$s上的模型”还有一个：%2$s，用于英语。</string>
+    <string name="settings_voice_read_aloud_downloaded">已下载 · 读英语</string>
     <string name="settings_voice_read_aloud_sample">你好，我是 Rho。我就是这样朗读回答的。</string>
     <string name="settings_voice_read_aloud_failed">无法播放这个声音。</string>
+    <string name="settings_voice_key_signed_in">已登录</string>
     <string name="settings_voice_calls_header">通话</string>
     <string name="settings_voice_raise_to_talk_hint">控制把手机举到耳边时，是否在会话中通过听筒发起通话</string>
     <string name="settings_voice_enable">启用语音</string>
@@ -366,8 +407,38 @@
     <string name="settings_pairing_computer_hint">在电脑上的 OpenRho 中，打开“机器 → 配对手机”（旧版本：设置 → 配对），或在终端中运行 rho pair。</string>
 
     <!-- At Work Now -->
+    <string name="settings_at_work_now_title">正在工作</string>
+    <string name="settings_at_work_now_checking">检查中…</string>
+    <string name="settings_at_work_now_at_work">工作中</string>
+    <string name="settings_at_work_now_quiet">安静</string>
+    <string name="settings_at_work_now_off">已关机或无法连接</string>
+    <string name="settings_at_work_now_sign_in_failed">登录失败</string>
+    <string name="settings_at_work_now_processor">处理器</string>
+    <string name="settings_at_work_now_memory">内存</string>
+    <string name="settings_at_work_now_disk">磁盘</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% 繁忙</string>
+    <string name="settings_at_work_now_free">%1$s 可用</string>
+    <string name="settings_at_work_now_free_of">%2$s 中 %1$s 可用</string>
+    <string name="settings_at_work_now_not_known">未知</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">低</string>
     <string name="settings_at_work_now_update">更新这台电脑上的 OpenRho 后即可看到</string>
     <string name="settings_at_work_now_add_computer">添加一台电脑，就能看到它的智能体。</string>
+    <string name="settings_at_work_now_last_seen">上次在线：%1$s</string>
+    <string name="settings_at_work_now_just_now">刚刚</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d 分钟前</string>
+    <string name="settings_at_work_now_hours_ago">%1$d 小时前</string>
+    <string name="settings_at_work_now_days_ago">%1$d 天前</string>
+    <string name="settings_at_work_now_helper_one">和 1 个助手</string>
+    <string name="settings_at_work_now_helpers_many">和 %1$d 个助手</string>
     <string name="settings_at_work_now_untitled">新会话</string>
     <string name="settings_at_work_now_opens">打开此会话</string>
+    <string name="settings_at_work_now_header">%1$s，%2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s，%2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s，%2$s，低</string>
+    <string name="settings_at_work_now_session_row">%1$s，%2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s，%2$s，和 1 个助手</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s，%2$s，和 %3$d 个助手</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s，和 1 个助手</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s，和 %2$d 个助手</string>
 </resources>
