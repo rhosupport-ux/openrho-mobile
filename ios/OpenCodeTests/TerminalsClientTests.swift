@@ -7,7 +7,7 @@ import Testing
 /// The person's own terminals on the wire (rho `packages/protocol/src/groups/terminals.ts`). The same as Android's TerminalsClientTests.kt.
 struct TerminalsClientTests {
   private let client = TerminalsClient.liveValue
-  private static let tile = #"{"key":"tmux:claude-a","id":"pty_1","name":"claude-a","title":"claude","program":"claude","folder":"/work/shop","state":"needs_you","stateAt":1766671200000,"lines":["one","two"],"cols":120,"rows":40,"tmux":{"session":"claude-a","window":"main","index":0},"lastSeq":8,"phones":[],"more":1}"#
+  nonisolated private static let tile = #"{"key":"tmux:claude-a","id":"pty_1","name":"claude-a","title":"claude","program":"claude","folder":"/work/shop","state":"needs_you","stateAt":1766671200000,"lines":["one","two"],"cols":120,"rows":40,"tmux":{"session":"claude-a","window":"main","index":0},"lastSeq":8,"phones":[],"more":1}"#
 
   private func heard(_ fixture: WireFixture, after: Int64?) async -> (events: [TerminalEvent], end: OpenCodeClientError?) {
     let events = LockIsolated<[TerminalEvent]>([])

@@ -137,7 +137,8 @@ struct TerminalsFeatureTests {
     var other = running
     other.key = "pty:d"
     other.id = "pty_d"
-    lists.setValue([studio.persistenceID: .success([running, other])])
+    let second = other
+    lists.setValue([studio.persistenceID: .success([running, second])])
     let store = store()
     await store.send(.task)
     await store.receive(\.listed)

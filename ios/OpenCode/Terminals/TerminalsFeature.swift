@@ -83,7 +83,7 @@ struct TerminalsFeature {
     case troubleSeen
   }
 
-  private enum CancelID { case watch, open }
+  nonisolated private enum CancelID: Hashable, Sendable { case watch, open }
 
   @Dependency(\.terminalsClient) private var client
   @Dependency(\.phoneLock) private var phoneLock
