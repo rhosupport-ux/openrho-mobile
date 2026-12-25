@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">သင့်ကလစ်ဘုတ်တွင် ဘာမှမရှိပါ</string>
     <string name="settings_resonance_link_problem">OpenRho ဒက်စ်တော့ရှိ ဆက်တင်များ → တွဲချိတ်ခြင်းမှ Pairing လင့်ခ် အပြည့်အစုံကို ရိုက်ထည့်ပါ။</string>
     <string name="settings_resonance_scan_code">ကုဒ် စကင်ဖတ်ပါ</string>
+    <string name="settings_resonance_scan_hint">ကုဒ်ဆီသို့ ညွှန်ပါ</string>
     <string name="settings_resonance_paste_link">လင့်ခ် ကူးထည့်ပါ</string>
     <string name="settings_resonance_no_camera_title">ကင်မရာ မရရှိနိုင်ပါ</string>
     <string name="settings_resonance_camera_off_title">ကင်မရာ ခွင့်ပြုချက် ပိတ်ထားသည်</string>
     <string name="settings_resonance_camera_off_message">တွဲချိတ်ကုဒ်ကို စကင်ဖတ်ရန် ဆက်တင်များတွင် ကင်မရာ ခွင့်ပြုချက်ပေးပါ၊ သို့မဟုတ် လင့်ခ်ကို ကူးထည့်ပါ။</string>
     <string name="settings_resonance_no_camera_message">သင့်ဆာဗာပေါ်ရှိ OpenRho ဒက်စ်တော့၏ ဆက်တင်များ → တွဲချိတ်ခြင်းမှ Pairing လင့်ခ်ကို ကူးယူပြီး ဤနေရာတွင် ကူးထည့်ပါ။</string>
+    <string name="settings_resonance_pairing">ချိတ်ဆက်နေသည်…</string>
+    <string name="settings_resonance_connected">သင့်ကွန်ပျူတာ ချိတ်ဆက်ပြီးပြီ။</string>
     <string name="settings_resonance_failure_title">မတွဲချိတ်နိုင်ပါ</string>
     <string name="settings_resonance_copy_error_report">အမှားအစီရင်ခံစာကို ကူးယူပါ</string>
     <string name="settings_resonance_add_server">ဆာဗာထည့်ပါ။</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">ခေါင်းစီးထည့်ပါ</string>
     <string name="settings_resonance_headers_detail">ဆာဗာရှေ့ရှိ Cloudflare Access ကဲ့သို့သော ပရောက်စီအတွက် တောင်းဆိုချက်တိုင်းနှင့်အတူ ပို့ပါသည်။</string>
     <string name="settings_resonance_pair">တွဲချိတ်ခြင်း</string>
+    <string name="settings_resonance_scan_where">သင့်ကွန်ပျူတာရှိ OpenRho တွင်: Machines၊ ထို့နောက် Pair a Phone။</string>
+    <string name="settings_resonance_scan_older">OpenRho ဗားရှင်းဟောင်း: Settings၊ ထို့နောက် Pairing။</string>
+    <string name="settings_resonance_pairing_note">သင့်ဖုန်းနှင့် သင့်ကွန်ပျူတာ\\nတစ်ခုကို တစ်ခု ရှာနေကြသည်။</string>
+    <string name="settings_resonance_connected_picked">၎င်းအတွက် ရွေးထားသည်: %1$s။</string>
 </resources>

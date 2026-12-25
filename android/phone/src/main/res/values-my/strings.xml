@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">မော်ဒယ်ဒေါင်းလုဒ်များ</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%% တွင် ရပ်ထားသည်</string>
+    <string name="phone_download_checking">ဖိုင်ကို စစ်ဆေးနေသည်…</string>
+    <string name="phone_download_ready">အဆင်သင့်</string>
+    <string name="phone_download_failed">ဒေါင်းလုဒ်မရပါ</string>
+    <string name="phone_download_waiting">စောင့်နေသည်</string>
+    <string name="phone_download_pause">ခေတ္တရပ်ပါ</string>
 </resources>
