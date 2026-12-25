@@ -30,8 +30,9 @@ jobs:
           set +e
           cd $APP/android; t='./gradlew --no-daemon :feature:voice:testDebugUnitTest --console=plain'
           $t --tests '*FloatingCall*' > green.log 2>&1; g=$?; echo "CURE exit $g"; [ $g = 0 ] || grep -E "FAILED|Error|e: " green.log | head -20
+          fails(){ python3 -c "import glob,xml.etree.ElementTree as E; [print(c.get('classname').split('.')[-1], c.get('name'), '|', f.get('message','')[:300], '|', ' '.join(l.strip() for l in (f.text or '').split(chr(10)) if 'ai.opencode' in l)[:500]) for x in glob.glob('feature/voice/build/test-results/testDebugUnitTest/*.xml') for c in E.parse(x).getroot().iter('testcase') for f in c.iter('failure')]"; }; fails
           git checkout -q e29ce70e0cf74f48f556ce293409c32a576e0a2f^{commit} -- feature/voice/src/main
-          $t --tests '*FloatingCallControlsTests*' > red.log 2>&1; r=$?; echo "OLD CARD exit $r"; grep -E "FAILED|AssertionError|ComparisonFailure|expected" red.log | head -6
+          $t --tests '*FloatingCallControlsTests*' > red.log 2>&1; r=$?; echo "OLD CARD exit $r"; fails
           git checkout -q HEAD -- feature/voice/src/main
           [ $g = 0 ] && [ $r != 0 ] && grep -q FloatingCallControlsTests red.log
       - name: Boot an Android phone
@@ -53,7 +54,7 @@ jobs:
         if: always()
         run: |
           set +e
-          python3 $APP/ios/scripts/session-lab.py serve > fixture.log 2>&1 &
+          python3 ios/scripts/session-lab.py serve > fixture.log 2>&1 &
           adb install -g "$(find $APP/android/app/build/outputs/apk -name '*.apk' | head -1)"
           export STORE_ACTIVITY=$(adb shell cmd package resolve-activity --brief $PKG | tail -1 | tr -d '\r'); echo "$STORE_ACTIVITY"
           for c in "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" "network -e mobile hide" "network -e wifi show -e level 4 -e fully true" "notifications -e visible false"; do adb shell am broadcast -a com.android.systemui.demo -e command $c > /dev/null; done
@@ -67,40 +68,3 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: "android-${{ matrix.app }}", path: shots, retention-days: 2 }
-  iphone:
-    strategy: { fail-fast: false, matrix: { app: [cured] } }
-    runs-on: macos-26
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { persist-credentials: false }
-      - if: matrix.app == 'cured'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: 3cbd5a3c0e2f6ad7616af7202ea3fb02e17609c0, path: theirs, persist-credentials: false }
-      - name: Compile
-        run: |
-          set +e
-          APP=$([ '${{ matrix.app }}' = ours ] && echo . || echo theirs); cp callfilm/CallFilmTests.swift $APP/ios/OpenCodeUITests/; cd $APP; echo "APP=$APP" >> "$GITHUB_ENV"
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcodebuild -version
-          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
-          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
-          ios/scripts/ensure-project.sh > $GITHUB_WORKSPACE/project.log 2>&1 || tail -30 $GITHUB_WORKSPACE/project.log
-          sim=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(sorted((d['name']!='iPhone 17 Pro', d['udid']) for r,l in json.load(sys.stdin)['devices'].items() if 'iOS-26' in r for d in l if d['name'].startswith('iPhone'))[0][1])"); echo "SIM=$sim" >> "$GITHUB_ENV"
-          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration Debug -destination "id=$sim" -derivedDataPath $GITHUB_WORKSPACE/dd ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > $GITHUB_WORKSPACE/dd.log 2>&1; c=$?
-          [ $c = 0 ] && echo "BUILT for $(uname -m)" || grep -E "error:|ld: |Undefined symbols" $GITHUB_WORKSPACE/dd.log | sort -u | cut -c1-300 | head -60
-          exit $c
-      - name: Film
-        run: |
-          set +e
-          cd $APP; python3 ios/scripts/session-lab.py serve > $GITHUB_WORKSPACE/fixture.log 2>&1 &
-          cd $GITHUB_WORKSPACE/$APP; mkdir -p $GITHUB_WORKSPACE/shots; xcrun simctl boot $SIM; xcrun simctl bootstatus $SIM > /dev/null
-          xcrun simctl status_bar $SIM override --time 9:41 --batteryState charged --batteryLevel 100
-          for t in Night Day; do
-            xcrun simctl io $SIM recordVideo --codec h264 --force $GITHUB_WORKSPACE/shots/call-$t.mp4 > rec.log 2>&1 & r=$!
-            xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -derivedDataPath $GITHUB_WORKSPACE/dd -destination "id=$SIM" -parallel-testing-enabled NO -only-testing:OpenCodeUITests/CallFilmTests/test$t > $GITHUB_WORKSPACE/ui-$t.log 2>&1
-            echo "$t exit $?"; kill -INT $r; wait $r; grep -E "error:|Test Case.*(passed|failed)" $GITHUB_WORKSPACE/ui-$t.log | sort -u | cut -c1-400 | head
-          done
-          cp -R ios/.lab-output/call-film/. $GITHUB_WORKSPACE/shots/; ls $GITHUB_WORKSPACE/shots
-      - if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with: { name: "iphone-${{ matrix.app }}", path: "shots\n*.log", retention-days: 2 }
