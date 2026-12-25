@@ -517,7 +517,7 @@ private struct FloatingCallSurface: View {
   private static let fieldAbove: CGFloat = 220
   private static let fieldHeight: CGFloat = 720
 
-  /// The orb grown with the shape: centred near the card's top, then smaller
+  /// The orb grown with the shape: centred near the card's top, then larger
   /// and higher as the sheet fills, fading out above the transcript. The view
   /// keeps one size while the shape grows and moves with the bloom.
   private func bloomField(frame: CGRect, geometry: FloatingCallStageGeometry, grown: CGFloat, full: CGFloat, isHidden: Bool) -> some View {

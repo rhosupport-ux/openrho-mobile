@@ -1339,7 +1339,7 @@ private fun FloatingCallSurface(store: VoiceStoreOf, screen: Size, safeArea: Flo
                 val contentMounted = look.isContentMounted
 
                 if (model.bloomMounted) {
-                    // The orb's dot field grown with the shape: one disc near the card's top, smaller
+                    // The orb's dot field grown with the shape: one disc near the card's top, larger
                     // and higher as the sheet fills. It keeps one size and moves with the bloom.
                     RhoOrbView(
                         orbConfig,

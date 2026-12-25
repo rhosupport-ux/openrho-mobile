@@ -193,7 +193,7 @@ internal class LitOrbInk(accent: Color, red: Double) {
  * does and the voice that speaks; muted, all of it is red.
  *
  * @param level how loud the voice is now, 0 to 1. Asked once per picture, so a call does not recompose.
- * @param still the phone's animations are off, or the call is over: one still picture.
+ * @param still the phone's animations are off: one still picture. After the end the light runs on until the window goes.
  */
 @Composable
 internal fun LitOrb(work: RhoOrbWork, muted: Boolean, accent: Color, placed: () -> RhoOrbBloom, still: Boolean, level: () -> Double, modifier: Modifier = Modifier) {

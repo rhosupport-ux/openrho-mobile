@@ -305,7 +305,7 @@ class FloatingCallStageTests {
         val card = geometry.bloom(geometry.frame(1.0))
         assertTrue(card.centerY == 360.0 + 166 && card.radius == 96.0)
         val sheet = geometry.bloom(geometry.frame(2.0))
-        assertTrue(sheet.centerY == 70.0 + 150 && sheet.radius == 76.0)
+        assertTrue(sheet.centerY == 70.0 + 184 && sheet.radius == 112.0)
     }
 
     @Test fun aReleaseSettlesOnTheNearestStageAndAFlickSkipsAhead() {
