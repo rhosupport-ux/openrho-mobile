@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -5,12 +7,17 @@ import Testing
 
 @MainActor
 struct AppFeatureTests {
+  /// An install that has paired before: its first computer is `FirstComputerPairingTests`.
+  init() {
+    @Shared(.installHistory) var history
+    $history.withLock { $0 = .paired }
+  }
 
   @Test
   func notificationForRemovedServerDoesNotConnect() async {
     let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
     await store.send(.notificationOpened(.init(serverKey: "removed", sessionID: "ses_missing"))) {
-      $0.notificationError = "This server is no longer saved on this iPhone. Connect to it again to open the session."
+      $0.notificationError = "This server is no longer saved on this iPhone. Connect to it again to open the chat."
     }
     #expect(store.state.home == nil)
     await store.finish()
@@ -265,14 +272,16 @@ struct AppFeatureTests {
       snapshot: .init(projects: [], sessions: [], activeSessionIDs: [])
     ))
 
-    // A session cached before Always Notify has no `alwaysNotify`.
-    let beforeAlwaysNotify = Data(#"{"serverID":"kit|https://saved.example","snapshot":{"projects":[],"sessions":[{"id":"ses_1","title":"Release","projectID":"global","directory":"/tmp","updatedAt":800000000,"cost":0.5}],"activeSessionIDs":[]}}"#.utf8)
-    let session = try #require(try JSONDecoder().decode(CachedHomeSnapshot.self, from: beforeAlwaysNotify).snapshot.sessions.first)
+    // A session cached by a build that wrote `alwaysNotify` still decodes; the
+    // key it no longer reads is left out.
+    let withAlwaysNotify = Data(#"{"serverID":"kit|https://saved.example","snapshot":{"projects":[],"sessions":[{"id":"ses_1","title":"Release","projectID":"global","directory":"/tmp","updatedAt":800000000,"cost":0.5,"alwaysNotify":true}],"activeSessionIDs":[]}}"#.utf8)
+    let session = try #require(try JSONDecoder().decode(CachedHomeSnapshot.self, from: withAlwaysNotify).snapshot.sessions.first)
     #expect(session == OpenCodeSession(
       id: "ses_1", title: "Release", projectID: "global", directory: "/tmp",
       updatedAt: Date(timeIntervalSinceReferenceDate: 800000000), cost: 0.5
     ))
-    #expect(!session.alwaysNotify)
+    let plain = Data(#"{"serverID":"kit|https://saved.example","snapshot":{"projects":[],"sessions":[{"id":"ses_1","title":"Release","projectID":"global","directory":"/tmp","updatedAt":800000000,"cost":0.5}],"activeSessionIDs":[]}}"#.utf8)
+    #expect(try JSONDecoder().decode(CachedHomeSnapshot.self, from: plain).snapshot.sessions == [session])
   }
 
   @Test
@@ -605,7 +614,7 @@ struct AppFeatureTests {
     state.load(paired)
     #expect(state.credentialNamePrompt == "Old Mac")
     state.serverURL = "http://10.0.0.5:4096"
-    #expect(state.credentialNamePrompt == "Server 5")
+    #expect(state.credentialNamePrompt == "Computer 5")
   }
 
   @Test
@@ -630,7 +639,7 @@ struct AppFeatureTests {
     #expect(pathForm == .init(origin: "https://mini-trial.taila8e7c7.ts.net:4196", code: "Ab3_x-9Q"))
 
     let roundTrip = try #require(multiple?.deepLinkURL)
-    #expect(roundTrip.scheme == "opencode-ios")
+    #expect(roundTrip.scheme == "openrho-ios")
     #expect(OpenCodePairingLink.decode(roundTrip.absoluteString) == multiple)
     #expect(OpenCodePairingLink.shouldHandleOpenURL(roundTrip))
   }
@@ -672,7 +681,7 @@ struct AppFeatureTests {
       $0.isEditingServer = false
     }
     #expect(store.state.errorPhase == .pair)
-    #expect(store.state.errorMessage?.contains("That isn’t an OpenCode pairing code.") == true)
+    #expect(store.state.errorMessage?.contains("That isn’t an OpenRho pairing code.") == true)
     #expect(store.state.errorMessage?.contains("synthetic-pw") == false)
     #expect(store.state.savedServers.isEmpty)
   }
@@ -698,6 +707,10 @@ struct AppFeatureTests {
     // First redemption consumes the single-use code.
     let firstServer = try await OpenCodeClient.liveValue.redeemPairing(link)
     #expect(firstServer.password == "1790000000.synthetic_token_signature")
+    #expect(firstServer.headers.isEmpty, "The device's name goes along with the code only")
+    for header in ["X-OpenCode-Device-Name", "X-OpenRho-Device-Model"] {
+      #expect(fixture.requests.first?.headers[header]?.hasPrefix("iP") == true)
+    }
     #expect(fixture.requests.filter { $0.path == "/auth/connect/synth_code_1" }.count == 1)
 
     // A second attempt (e.g. after a browser preview consumed the code) fails once with 401 and no retry.
@@ -705,8 +718,15 @@ struct AppFeatureTests {
       try await OpenCodeClient.liveValue.redeemPairing(link)
     }
     #expect(error?.statusCode == 401)
-    #expect(error?.message == "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Settings › Pairing in OpenRho desktop to make a fresh code.")
+    #expect(error?.message == "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing) to make a fresh code.")
     #expect(fixture.requests.filter { $0.path == "/auth/connect/synth_code_1" }.count == 2)
+  }
+
+  @Test
+  func aComputersListNamesThePhoneByItsModel() {
+    #expect(PairedDeviceName.title(model: "iPhone18,1") == "iPhone 17 Pro")
+    #expect(PairedDeviceName.title(model: "iPhone99,1") == "iPhone")
+    #expect(PairedDeviceName.title(model: "iPad16,3") == "iPad")
   }
 
   @Test
@@ -827,7 +847,7 @@ struct AppFeatureTests {
     #expect(firstPending.title == "Pair with mini-trial.taila8e7c7.ts.net:4196?")
     #expect(
       firstPending.message
-        == "OpenCode will pair with mini-trial.taila8e7c7.ts.net:4196 and switch to it. Saved credentials for Mini Trial may be replaced."
+        == "OpenRho will pair with mini-trial.taila8e7c7.ts.net:4196 and switch to it. Saved credentials for Mini Trial may be replaced."
     )
 
     let freshPending = AppFeature.State.PendingPairing(
@@ -836,7 +856,7 @@ struct AppFeatureTests {
       replacedServerNames: []
     )
     #expect(freshPending.title == "Pair with opencode.abc123.opentunnel.xyz?")
-    #expect(freshPending.message == "OpenCode will pair with opencode.abc123.opentunnel.xyz and switch to it.")
+    #expect(freshPending.message == "OpenRho will pair with opencode.abc123.opentunnel.xyz and switch to it.")
 
     let freshMultiPending = AppFeature.State.PendingPairing(
       id: UUID(100),
@@ -850,7 +870,7 @@ struct AppFeatureTests {
     #expect(freshMultiPending.title == "Pair with 100.64.0.3:4096?")
     #expect(
       freshMultiPending.message
-        == "OpenCode will try 100.64.0.3:4096, 192.168.1.10:4096, and box.local:4096 and switch to the first that answers."
+        == "OpenRho will try 100.64.0.3:4096, 192.168.1.10:4096, and box.local:4096 and switch to the first that answers."
     )
 
     // Redemption deduplicates by (scheme, hostname, effective port) so http://box (80) and https://box (443)
@@ -868,7 +888,7 @@ struct AppFeatureTests {
     )
     #expect(dualSchemePending.hosts == ["box.example.com"])
     #expect(dualSchemePending.title == "Pair with box.example.com?")
-    #expect(dualSchemePending.message == "OpenCode will try box.example.com and switch to the first address that answers.")
+    #expect(dualSchemePending.message == "OpenRho will try box.example.com and switch to the first address that answers.")
 
     // 1. Tapping a pairing link in a transcript stages confirmation without redeeming or leaving Home.
     await store.send(.home(.sessionDetail(.presented(.linkTapped(tailnetPairing))))) {
@@ -912,7 +932,7 @@ struct AppFeatureTests {
     #expect(expectedMultiPending.title == "Pair with 100.64.0.3:4096?")
     #expect(
       expectedMultiPending.message
-        == "OpenCode will try 100.64.0.3:4096 and 192.168.1.10:4096 and switch to the first that answers. Saved credentials for Box Tailnet, Box LAN may be replaced."
+        == "OpenRho will try 100.64.0.3:4096 and 192.168.1.10:4096 and switch to the first that answers. Saved credentials for Box Tailnet, Box LAN may be replaced."
     )
     await store.send(.pairingURLOpened(multiOriginPairing)) {
       $0.pendingPairing = expectedMultiPending
@@ -1609,7 +1629,7 @@ struct AppFeatureTests {
     await store.send(.homeResponse(attemptID: firstID, .failure(.init(message: "A snapshot failed"))))
     #expect(store.state.home == nil)
     #expect(store.state.connection == .loadingHome(second))
-    #expect(store.state.connectionProgressLabel == "Loading sessions")
+    #expect(store.state.connectionProgressLabel == "Loading chats")
     #expect(store.state.connectingServerID == second.id)
 
     await store.send(.homeResponse(attemptID: secondID, .success(secondHome)))

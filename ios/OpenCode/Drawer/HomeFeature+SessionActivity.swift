@@ -74,7 +74,7 @@ extension HomeFeature {
   /// created) starts following its run, replacing any run before.
   func startSessionActivity(_ state: inout State, sessionID: String) -> Effect<Action> {
     guard experimentalFeatures(.sessionLiveActivity) else { return .none }
-    let title = state.sessionActivityTitle(for: sessionID, fallback: "New session")
+    let title = state.sessionActivityTitle(for: sessionID, fallback: "New Chat")
     let attributes = SessionActivityAttributes(
       serverKey: SessionDirectory.serverKey(for: state.server.persistenceID),
       sessionID: sessionID
@@ -108,7 +108,7 @@ extension HomeFeature {
     let backgroundTask = backgroundTask
     let clock = clock
     return .run { send in
-      let end = await backgroundTask.begin("Session activity")
+      let end = await backgroundTask.begin("Chat activity")
       defer { end() }
       let idle = await withTaskGroup(of: Bool.self) { group in
         group.addTask { (try? await openCodeClient.waitForIdle(server, sessionID)) != nil }

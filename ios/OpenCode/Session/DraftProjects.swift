@@ -71,6 +71,11 @@ struct DraftProjectList: View {
   var isComposing: Bool
   var onPick: (OpenCodeProject) -> Void
   var onAll: () -> Void
+  /// The saved computers, the one in use first: with a second, the list leads with it.
+  var computers: [OpenCodeServer] = []
+  var onPickComputer: (OpenCodeServer) -> Void = { _ in }
+  /// A Chat chat has no folder to pick: only the computer row shows.
+  var showsFolders = true
   @Namespace private var highlight
   @State private var order = DraftProjectOrder()
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
@@ -82,6 +87,42 @@ struct DraftProjectList: View {
     let chosenIndex = projects.firstIndex(where: isChosen)
     // Folded, the chosen row stays; without one, All Projects (the last) does.
     let kept = chosenIndex ?? projects.count
+    VStack(spacing: 0) {
+    // The computer the chat starts on, above the folders: another one's folders
+    // and models come with it.
+    if computers.count > 1, let current = computers.first {
+      Menu {
+        ForEach(Array(computers.dropFirst()), id: \.persistenceID) { server in
+          Button(server.friendlyName) { onPickComputer(server) }
+        }
+      } label: {
+        HStack(spacing: 12) {
+          Image(systemName: current.isThisPhone ? "iphone" : "desktopcomputer")
+            .font(.body)
+            .foregroundStyle(.secondary)
+            .frame(width: iconWidth)
+            .accessibilityHidden(true)
+          Text(current.friendlyName)
+            .font(.body)
+            .foregroundStyle(.primary)
+            .lineLimit(1)
+          Spacer(minLength: 0)
+          Image(systemName: "chevron.down")
+            .font(.caption2)
+            .foregroundStyle(.tertiary)
+            .accessibilityHidden(true)
+        }
+        .padding(.leading, 17)
+        .padding(.trailing, 16)
+        .frame(minHeight: 44)
+        .contentShape(.rect)
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel(current.friendlyName)
+      .accessibilityHint("Chooses the computer")
+      .accessibilityIdentifier("draft-computer-row")
+    }
+    if showsFolders {
     DraftProjectStack(folded: isComposing ? kept : nil) {
       // Keep the layout slots alive while an old folder fades out: putting
       // the transition directly under Layout temporarily adds a sixth row.
@@ -98,7 +139,7 @@ struct DraftProjectList: View {
             .buttonStyle(.plain)
             .accessibilityLabel(project.name)
             .accessibilityAddTraits(isChosen ? .isSelected : [])
-            .accessibilityHint(isComposing ? "Chooses where the session starts" : "")
+            .accessibilityHint(isComposing ? "Chooses where the chat starts" : "")
             .accessibilityIdentifier("draft-project-row")
             .id(project.directory)
             .transition(.opacity)
@@ -134,6 +175,8 @@ struct DraftProjectList: View {
     .onChange(of: chosen) { _, chosen in order.update(self.projects, chosen: chosen, identity: identity) }
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("draft-projects")
+    }
+    }
   }
 
   private var visibleProjects: [OpenCodeProject] {
@@ -408,7 +451,7 @@ struct FolderBrowserView: View {
   @ViewBuilder private var state: some View {
     switch store.listings[route] {
     case nil, .loading?:
-      ProgressView()
+      LoadingPage()
     case let .failed(message)?:
       ContentUnavailableView {
         Label("Couldn’t Open Folder", systemImage: "exclamationmark.triangle")

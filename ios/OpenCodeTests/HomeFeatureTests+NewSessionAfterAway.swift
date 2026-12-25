@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import OpenCode
 
-/// Under Open at Launch's New Session, coming back after
+/// Under Open at Launch's New Chat, coming back after
 /// `HomeFeature.newSessionAfterAway` opens a new session; a shorter absence
 /// returns to the session that was open. (Last Session, the default, never
 /// switches: HomeFeatureTests+OpenAtLaunch.)

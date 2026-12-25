@@ -144,6 +144,41 @@ struct AppearanceSettingsView: View {
   }
 }
 
+/// Light or dark, one tap away on Settings and on You.
+struct AppearanceModeMenu: View {
+  let pick: (AppearanceColorScheme) -> Void
+
+  @Shared(.appearanceColorScheme) private var mode = .system
+  @Environment(\.colorScheme) private var colorScheme
+
+  var body: some View {
+    Menu {
+      Picker("Light or Dark", selection: Binding(get: { mode }, set: { pick($0) })) {
+        ForEach(AppearanceColorScheme.allCases) { mode in
+          Label(mode.title, systemImage: mode.symbol).tag(mode)
+        }
+      }
+    } label: {
+      Image(systemName: colorScheme == .dark ? "moon.fill" : "sun.max.fill")
+        .frame(minWidth: 44, minHeight: 44)
+        .contentShape(.rect)
+    }
+    .accessibilityLabel("Light or Dark")
+    .accessibilityValue(mode.title)
+    .accessibilityIdentifier("appearance-mode-menu")
+  }
+}
+
+private extension AppearanceColorScheme {
+  var symbol: String {
+    switch self {
+    case .system: "iphone"
+    case .light: "sun.max"
+    case .dark: "moon"
+    }
+  }
+}
+
 /// Settings → Appearance → Themes (D-109 Split + D-110 Palette Dots):
 /// top session canvas is edge-to-edge in the theme's own background while the
 /// curated theme list scrolls independently below across a soft scroll edge.
@@ -434,7 +469,7 @@ private struct AppearanceTranscriptPreview: View {
       items: [
         .userText(
           id: "msg_preview_user",
-          text: "Help me improve the session screen. Show me what you find and explain the changes."
+          text: "Help me improve the chat screen. Show me what you find and explain the changes."
         )
       ],
       startsTurn: false

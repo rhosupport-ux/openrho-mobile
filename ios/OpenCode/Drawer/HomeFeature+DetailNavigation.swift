@@ -15,6 +15,7 @@ extension HomeFeature.State {
     now: @autoclosure () -> Date = Date()
   ) -> SessionFeature.State {
     let transition = beginDetailTransition(defaultReason: reason, now: now())
+    let openedSide = chatSideAfterOpening(session)
     var detail = SessionFeature.State(
       server: server,
       session: session,
@@ -25,6 +26,7 @@ extension HomeFeature.State {
       navigationID: transition.navID,
       visit: transition.visit
     )
+    detail.chatSide = openedSide
     seedSessionSnapshot(into: &detail)
     detail.streamIsHealthy = isEventStreamLive
     let pending = pendingOpenReadState.removeValue(forKey: session.id)
@@ -38,15 +40,22 @@ extension HomeFeature.State {
     voice?.retarget(to: session, reason: transition.reason, endedAt: now())
     finishDetailTransition(&detail, activeVoice: voice, keepsIdentity: transition.keepsIdentity)
     restorePersistedDraft(into: &detail)
+    // A chat opened from a push, a link or For You moves the drawer to its side.
+    if let openedSide { chatSide = openedSide }
     if cachedItems != nil { touchCachedTranscript(for: session) }
     return detail
   }
 
-  mutating func makeDraft(directory: String? = nil, reason: String = "you started a new session") -> SessionFeature.State {
+  mutating func makeDraft(
+    directory: String? = nil,
+    reason: String = "you started a new chat",
+    chatSide: ChatSide? = nil,
+    chatHome: String? = nil
+  ) -> SessionFeature.State {
     let transition = beginDetailTransition(defaultReason: reason, targetIsDraft: true)
     var projects = projectsByRecency
     // The voice agent can ask for a draft in a particular project, or in
-    // a folder no project holds yet. Otherwise Settings › Sessions ›
+    // a folder no project holds yet. Otherwise Settings › Chats ›
     // Start In decides.
     let start = directory ?? newSessionDirectory
     if let start, let index = projects.firstIndex(where: { $0.directory == start }) {
@@ -54,12 +63,14 @@ extension HomeFeature.State {
     }
     var draft = SessionFeature.State(
       server: server,
-      draftProject: start.map { OpenCodeProject.folder($0, among: projects) } ?? projects.first,
+      draftProject: chatSide == .chat ? nil : (start.map { OpenCodeProject.folder($0, among: projects) } ?? projects.first),
       projects: projects,
       lastSessionModel: sessions.lastUsedModel,
       navigationID: transition.navID,
       visit: transition.visit
     )
+    draft.chatSide = chatSide
+    draft.chatHome = chatHome
     var voice = transition.activeVoice
     if let currentVoice = voice {
       let directory = draft.draftProject?.directory ?? sessionDetail?.session?.directory ?? currentVoice.target.directory
@@ -67,6 +78,8 @@ extension HomeFeature.State {
     }
     finishDetailTransition(&draft, activeVoice: voice, keepsIdentity: transition.keepsIdentity)
     restorePersistedDraft(into: &draft, preservesExplicitProject: directory != nil)
+    // A persisted draft never hands a Chat chat a folder to pick.
+    if chatSide == .chat { draft.draftProject = nil }
     return draft
   }
 

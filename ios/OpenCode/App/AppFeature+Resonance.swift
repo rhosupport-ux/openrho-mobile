@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -9,7 +11,7 @@ import Foundation
 extension AppFeature {
   var resonanceRequests: some Reducer<State, Action> {
     Reduce { state, action in
-      if case .resonance(.appeared) = action, state.savedServers.isEmpty {
+      if case .resonance(.appeared) = action, state.hasNoComputer {
         // It leads until this pairing lands, though the server is saved before its sessions load.
         state.resonance.isFirstRun = true
       }
@@ -159,10 +161,20 @@ extension AppFeature {
 }
 
 extension AppFeature.State {
-  /// The onboarding leads the app: no server yet, or this launch's first
+  /// No computer saved yet. The phone's own entry stands in the list as soon
+  /// as a model is ready, and counts once the person chats with it.
+  var hasNoComputer: Bool {
+    savedServers.allSatisfy(\.isThisPhone) && savedServer?.isThisPhone != true
+  }
+
+  /// The phone's own chats are on their way in: nothing is paired, so the
+  /// onboarding has no beats for it.
+  private var isOpeningThisPhone: Bool { connectingServerID == OpenCodeServer.thisPhone.id }
+
+  /// The onboarding leads the app: no computer yet, or this launch's first
   /// pairing is still on its way in (its Pairing and Connected beats).
   var showsResonance: Bool {
-    resonance.landing != .none || (home == nil && (savedServers.isEmpty || resonance.isFirstRun))
+    resonance.landing != .none || (home == nil && ((hasNoComputer && !isOpeningThisPhone) || resonance.isFirstRun))
   }
 
   /// What the pairing flow is doing, as the onboarding mirrors it; nil while it isn't showing.
@@ -184,7 +196,7 @@ extension AppFeature.State {
   /// What the onboarding shows, from the real flow.
   var resonanceScreen: ResonanceScreen {
     var screen = ResonanceScreen()
-    screen.mode = resonance.mode
+    screen.picked = start.answers.hands
     screen.camera = resonance.camera
     screen.isLocked = resonance.lockedCode != nil
     screen.isManualOpen = resonance.isManualOpen
@@ -205,7 +217,7 @@ extension AppFeature.State {
     switch resonance.landing {
     case .connected:
       screen.page = .connected
-      screen.computerName = home?.server.friendlyName
+      screen.computerName = home?.server.ownName
       screen.host = home?.server.host
       return screen
     case .pairing(_, homeReady: true):
@@ -227,7 +239,9 @@ extension AppFeature.State {
       screen.host = server.host
     case let .failed(message, _, _):
       screen.page = .failure
-      screen.failureMessage = message
+      // Only when nothing answered: a server that did says itself what is wrong.
+      let answered = errorContext?.details.contains { $0.statusCode != nil } ?? true
+      screen.failureMessage = [message, answered ? nil : diagnosis?.advice].compactMap { $0 }.joined(separator: "\n")
       screen.canCopyErrorReport = true
       screen.failureTitle = failureTitle(defaultPhase: .pair)
     default:
@@ -247,8 +261,8 @@ extension AppFeature.State {
   func failureTitle(defaultPhase: AppFeature.FailureContext.Phase) -> String {
     switch errorPhase ?? defaultPhase {
     case .pair: "Couldn’t Pair"
-    case .connect: "Couldn’t Connect to \(errorContext?.friendlyName ?? "Server")"
-    case .loadSessions: "Couldn’t Load Sessions"
+    case .connect: "Couldn’t Connect to \(errorContext?.friendlyName ?? "Your Computer")"
+    case .loadSessions: "Couldn’t Load Chats"
     }
   }
 }

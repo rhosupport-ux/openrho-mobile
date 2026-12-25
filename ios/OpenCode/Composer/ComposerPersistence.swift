@@ -966,7 +966,9 @@ private nonisolated final class ComposerPersistenceWriter: Sendable {
       model: pending.model,
       page: pending.page,
       mentions: pending.mentions,
-      chips: pending.chips
+      chips: pending.chips,
+      connectors: pending.connectors,
+      chatHome: pending.chatHome
     )
   }
 
@@ -1005,7 +1007,9 @@ private nonisolated final class ComposerPersistenceWriter: Sendable {
       model: record.model,
       page: record.page,
       mentions: record.mentions,
-      chips: record.chips
+      chips: record.chips,
+      connectors: record.connectors,
+      chatHome: record.chatHome
     )
   }
 

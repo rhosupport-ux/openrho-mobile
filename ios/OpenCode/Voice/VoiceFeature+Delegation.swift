@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -13,12 +15,13 @@ extension VoiceFeature {
       return delegateToDelegator(&state, callID: callID, rawFraming: rawFraming)
     }
     let isClientDelegation = state.activeEngine == .gptLive
+    let isFree = state.activeRoute == .onDevice
     // One request creates a draft's session; a second one spoken while it is
     // being created would make another.
     if state.isOnDraft, state.pendingWork.contains(where: state.isHere) {
       return completeFunction(
         callID: callID,
-        output: VoiceHandoff.failure("The new session is still starting. Say that again in a moment.")
+        output: VoiceHandoff.failure("The new chat is still starting. Say that again in a moment.")
       )
     }
     let capture = callID.hasPrefix("client_verify_") ? .empty : state.tail.capture()
@@ -45,14 +48,17 @@ extension VoiceFeature {
     state.pendingWork.append(State.PendingWork(callID: callID, capture: capture, explainsHeader: explainsHeader, target: state.target, move: state.moves))
     let text = VoiceHandoff.format(
       instruction: resolvedInstruction,
-      transcriptDelta: capture.lines,
+      // On this device alone both sides are already in the session.
+      transcriptDelta: isFree ? [] : capture.lines,
       context: isClientDelegation ? state.appContextSummary : nil,
       framing: framing,
-      header: explainsHeader ? .full : .continued
+      header: !explainsHeader ? .continued : isFree ? .free : .full
     )
     var submission = state.target
     submission.model = state.pendingModel
     submission.newSessionID = state.isOnDraft ? state.draftSessionID : nil
+    submission.pictures = state.takePictures()
+    let pictureIDs = Set(submission.pictures.map(\.id))
     let target = submission
     let outbox = promptOutbox
     return .run { send in
@@ -61,12 +67,13 @@ extension VoiceFeature {
         admission = try await voiceWork.submit(target, text)
       } catch {
         guard !Task.isCancelled else { return }
+        if !pictureIDs.isEmpty { await send(.picturesSettled(pictureIDs, sent: false)) }
         await send(.workFailed(callID: callID, message: error.message))
         return
       }
       if let promptID = admission.promptID, let sessionID = admission.createdSession?.id ?? target.sessionID {
         await Self.recordAdmission(
-          SessionFeature.PendingPrompt(messageID: promptID, text: text, attachments: [], requestEpoch: 0),
+          SessionFeature.PendingPrompt(messageID: promptID, text: text, attachments: target.pictures, requestEpoch: 0),
           sessionID: sessionID,
           serverKey: target.server.persistenceID, outbox: outbox, send: send
         )
@@ -75,6 +82,7 @@ extension VoiceFeature {
       // the session; nothing is left to adopt, wait for, or speak.
       guard !Task.isCancelled else { return }
       if let created = admission.createdSession { await send(.sessionStarted(callID: callID, created)) }
+      if !pictureIDs.isEmpty { await send(.picturesSettled(pictureIDs, sent: admission.promptID != nil)) }
       // Refused, the model stays waiting on the session (a draft's, on the
       // one it just created) and nothing was sent.
       if let error = admission.modelError {
@@ -150,6 +158,7 @@ extension VoiceFeature {
       draftModel: state.isOnDraft ? state.pendingModel : nil,
       draftSessionID: state.isOnDraft ? state.draftSessionID : nil,
       viewingModel: state.isOnDraft ? nil : state.pendingModel,
+      pictures: state.waitingPictures,
       transcriptDelta: capture.lines,
       explained: explained,
       pinned: Set(pinnedOrder),
@@ -202,6 +211,7 @@ extension VoiceFeature {
         openDraft: { directory in await send(.delegatorOpenedDraft(directory)) },
         switchedModel: { sessionID, model in await send(.delegatorSwitchedModel(sessionID: sessionID, model)) },
         appliedPick: { sessionID, model in await send(.pendingModelApplied(sessionID: sessionID, model)) },
+        picturesSent: { ids in await send(.picturesSettled(ids, sent: true)) },
         keptPick: { sessionID, model in await send(.delegatorKeptPick(sessionID: sessionID, model)) },
         settledRequest: { sessionID in await send(.delegatorSettledRequest(sessionID: sessionID)) },
         endCall: { await send(.delegatorRequestedEnd) },

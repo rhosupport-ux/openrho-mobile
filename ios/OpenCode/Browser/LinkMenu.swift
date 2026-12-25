@@ -25,7 +25,7 @@ nonisolated enum LinkMenuAction: String, CaseIterable, Equatable, Sendable {
     case .openInApp: "Open in App"
     case .copy: "Copy Link"
     case .share: "Share…"
-    case .openSession: "Open Session"
+    case .openSession: "Open Chat"
     case .copySessionID: "Copy ID"
     }
   }
@@ -297,7 +297,7 @@ nonisolated enum LinkMenuText {
       let name = SessionLink.title(from: url) ?? SessionLink.shortID(id)
       switch action {
       case .copySessionID: return links.count > 1 ? "Copy ID of \(name)" : "Copy ID"
-      default: return "Open session \(name)"
+      default: return "Open chat \(name)"
       }
     }
     guard links.count > 1 else { return action.title.replacingOccurrences(of: "…", with: "") }
@@ -317,6 +317,7 @@ nonisolated enum LinkMenuText {
 /// Text's typesetter) to find which link, if any, is under a point.
 @MainActor
 final class LinkHitLayout {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let storage = NSTextStorage()
   private let layoutManager = NSLayoutManager()
   private let container = NSTextContainer()
@@ -486,6 +487,7 @@ private struct LinkMenuOverlay: UIViewRepresentable {
 
 @MainActor
 final class LinkMenuView: UIView, UIContextMenuInteractionDelegate, UIDragInteractionDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var text = AttributedString()
   var textStyle: UIFont.TextStyle = .body
   var font: UIFont?
@@ -663,6 +665,7 @@ enum LinkMenuConfiguration {
 /// The menu's preview: the site and the address, like Safari's link preview
 /// without loading the page.
 final class LinkPreviewCardController: UIHostingController<LinkPreviewCardContent> {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   init(url: URL) {
     super.init(rootView: LinkPreviewCardContent(url: url))
     let size = sizeThatFits(in: CGSize(width: 320, height: 200))
@@ -685,7 +688,7 @@ struct LinkPreviewCardContent: View {
         .frame(width: 32, height: 32)
       VStack(alignment: .leading, spacing: 3) {
         if let sessionID {
-          Text(SessionLink.title(from: url) ?? "Session").font(.headline).lineLimit(2)
+          Text(SessionLink.title(from: url) ?? "Chat").font(.headline).lineLimit(2)
           Text(sessionID).font(.footnote.monospaced()).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
         } else {
           Text(LinkMenuText.displayHost(for: url)).font(.headline).lineLimit(1)

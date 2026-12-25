@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import XCTest
 
 /// Responsiveness gauntlet: the real app against a fixture that moves on a
@@ -74,7 +76,7 @@ final class GauntletTests: GauntletUITestCase {
   }
 
   override func openDrawer(timeout: TimeInterval = 10) async throws {
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     XCTAssertTrue(openSessions.waitForExistence(timeout: timeout))
     let deadline = Date().addingTimeInterval(min(timeout, 2.0))
     while Date() < deadline, !(openSessions.isHittable && openSessions.isEnabled) {
@@ -131,7 +133,7 @@ final class GauntletTests: GauntletUITestCase {
     if transcriptDiskCacheEnabled { environment["OPENCODE_LAB_DISABLE_TRANSCRIPT_DISK_CACHE"] = nil }
     if resetTranscriptDiskCache { environment["OPENCODE_LAB_RESET_TRANSCRIPT_CACHE"] = "1" }
     launch(environment: environment)
-    XCTAssertTrue(app.buttons["Open sessions"].waitForExistence(timeout: 15))
+    XCTAssertTrue(app.buttons["Open chats"].waitForExistence(timeout: 15))
     try await Task.sleep(for: .seconds(1))
   }
 
@@ -374,15 +376,15 @@ final class GauntletTests: GauntletUITestCase {
   func testDrawerButtonBadgesSessionsElsewhere() async throws {
     try await connectDrawer()
     tap(drawerRow(id(1)))
-    let drawer = button("Open sessions")
+    let drawer = button("Open chats")
     try await waitUntil(timeout: 5) { drawer.exists && self.app.frame.contains(drawer.frame) && !self.firstDrawerRow.isHittable }
     // Another session is unread: blue.
-    try await waitUntil(timeout: 3) { (drawer.value as? String) == "Unread sessions" }
+    try await waitUntil(timeout: 3) { (drawer.value as? String) == "Unread chats" }
     try await Task.sleep(for: .milliseconds(600))
     capture("drawer-badge-unread")
     // Another needs input: orange wins.
     try await act("ask", ["sessionID": id(5)])
-    try await waitUntil(timeout: 4) { (drawer.value as? String) == "A session needs your input" }
+    try await waitUntil(timeout: 4) { (drawer.value as? String) == "A chat needs your input" }
     try await Task.sleep(for: .milliseconds(600))
     capture("drawer-badge-attention")
     try await act("resolve", ["sessionID": id(5)])
@@ -422,7 +424,7 @@ final class GauntletTests: GauntletUITestCase {
     let remaining = app.staticTexts["catch-up-remaining"]
     XCTAssertTrue(remaining.waitForExistence(timeout: 5))
     XCTAssertTrue(title.label.contains(Self.gauntletTitles[4]), "waiting sessions come first")
-    XCTAssertFalse(button("Open sessions").exists, "the card hides the drawer button")
+    XCTAssertFalse(button("Open chats").exists, "the card hides the drawer button")
     XCTAssertFalse(app.buttons["catch-up-done"].exists, "the duplicate header checkmark is removed")
     // What was already waiting docks in the card's composer place, so the
     // stack stays in view; no sheet opens over it.
@@ -529,7 +531,7 @@ final class GauntletTests: GauntletUITestCase {
     let row = app.buttons["drawer-catch-up"]
     try await waitUntil(timeout: 5) { (row.value as? String)?.hasSuffix("sessions") == true }
     // Session rows may reorder as the fixture's runs finish; these don't.
-    let fixed = [row, app.buttons["New Session"].firstMatch, button("Settings")]
+    let fixed = [row, app.buttons["New Chat"].firstMatch, button("Settings")]
     try await waitUntilStill(fixed)
     let frames = fixed.map(\.frame)
     XCTAssertTrue(drawerRow(id(1)).isSelected)
@@ -543,7 +545,7 @@ final class GauntletTests: GauntletUITestCase {
     try await waitUntilStill(fixed)
     XCTAssertEqual(fixed.map(\.frame), frames, "the drawer comes back exactly as it was")
     XCTAssertTrue(drawerRow(id(1)).isSelected)
-    XCTAssertFalse(button("Open sessions").exists, "the session waits under the open drawer")
+    XCTAssertFalse(button("Open chats").exists, "the session waits under the open drawer")
     capture("catch-up-left-to-drawer")
 
     tap(row)
@@ -569,7 +571,7 @@ final class GauntletTests: GauntletUITestCase {
     row.tap()
     XCTAssertTrue(leave.waitForExistence(timeout: 5), "Catch Up opened again mid-return")
     XCTAssertTrue(app.staticTexts["catch-up-remaining"].exists)
-    XCTAssertFalse(button("Open sessions").isHittable, "the card is the stack's, not a session under the drawer")
+    XCTAssertFalse(button("Open chats").isHittable, "the card is the stack's, not a session under the drawer")
     try await Task.sleep(for: .milliseconds(600))
     tap(leave)
     try await waitUntil(timeout: 3) { !leave.exists && row.isHittable }
@@ -592,7 +594,7 @@ final class GauntletTests: GauntletUITestCase {
     tap(markAll)
 
     // The waiting session keeps its request, and with it the row.
-    try await waitUntil(timeout: 5) { row.value as? String == "1 session" }
+    try await waitUntil(timeout: 5) { row.value as? String == "1 chat" }
     try await waitUntil(timeout: 5) { !self.status(self.id(8)).contains("Unread") }
     XCTAssertFalse(status(id(6)).contains("Unread"))
     XCTAssertTrue(status(id(5)).contains("Needs your input"))
@@ -604,7 +606,7 @@ final class GauntletTests: GauntletUITestCase {
     capture("catch-up-card-title")
 
     tap(title)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5), "back in the session, with the drawer button")
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5), "back in the session, with the drawer button")
     XCTAssertFalse(app.buttons["Leave Catch Up"].exists)
     XCTAssertTrue(title.label.contains(Self.gauntletTitles[4]))
     capture("catch-up-opened-session")
@@ -668,7 +670,7 @@ final class GauntletTests: GauntletUITestCase {
       thenHoldForDuration: 0.2
     )
     try await waitUntil(timeout: 3) { first.frame.minY < third.frame.minY && third.frame.minY < second.frame.minY }
-    XCTAssertFalse(button("Open sessions").exists, "The drawer stayed open")
+    XCTAssertFalse(button("Open chats").exists, "The drawer stayed open")
 
     // Both sections use the same hold-to-open menu; no trailing dots.
     XCTAssertFalse(app.buttons["drawer-session-actions-\(id(6))"].exists)
@@ -801,7 +803,7 @@ final class GauntletTests: GauntletUITestCase {
       _ = element.waitForExistence(timeout: 5)
       element.tap()
     }
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     try await connectDrawer()
     try await act("start", ["sessionID": id(3)])
     try await act("start", ["sessionID": id(4)])
@@ -1003,7 +1005,7 @@ final class GauntletTests: GauntletUITestCase {
         // from accessibility (see `testSessionSwitchChromeTiming`). Read
         // the capsule from that boundary, still well inside the 1.6 s round
         // trip; the first-frame marks below cover the paint itself.
-        try await waitUntil(timeout: 2) { self.button("Open sessions").exists }
+        try await waitUntil(timeout: 2) { self.button("Open chats").exists }
         if index >= 8, !baseline {
           try await waitUntil(timeout: 0.4) { capsule.exists }
         }
@@ -1074,7 +1076,7 @@ final class GauntletTests: GauntletUITestCase {
       case 9: return app.buttons["background-activity"].exists && app.buttons["background-activity"].label == "1 subagent · 1 shell"
       // Session 8's context seeding is asserted through the lab marks below.
       case 8: return app.buttons["queued-messages"].exists
-      case 7: return app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch.exists
+      case 7: return app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch.exists
       default: return requestDock.exists
       }
     }
@@ -1093,7 +1095,7 @@ final class GauntletTests: GauntletUITestCase {
         // The drawer's display-link spring outlives XCTest's tap. Until it
         // closes, UIKit hides the entire session from accessibility. Wait
         // for that boundary, not for the chrome we're testing to arrive.
-        try await waitUntil(timeout: 2) { self.button("Open sessions").exists }
+        try await waitUntil(timeout: 2) { self.button("Open chats").exists }
         if !baseline {
           try await waitUntil(timeout: 0.4) { ready(index) }
         }
@@ -1220,7 +1222,7 @@ final class GauntletTests: GauntletUITestCase {
     XCTAssertTrue(status(sessionID).contains("Unread"))
 
     tap(drawerRow(sessionID))
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
     try await openDrawer()
 
     XCTAssertTrue(drawerRow(sessionID).waitForExistence(timeout: 3))
@@ -1235,10 +1237,10 @@ final class GauntletTests: GauntletUITestCase {
     let newest = drawerRow("ses_gauntlet_new_91")
     XCTAssertTrue(newest.waitForExistence(timeout: 5))
     tap(newest)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
 
     let started = ContinuousClock.now
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitUntil(timeout: 2) { newest.isHittable }
     XCTAssertLessThan(started.duration(to: .now), .seconds(2), "A hundred rows must keep drawer reopening prompt")
   }
@@ -1317,7 +1319,7 @@ final class GauntletTests: GauntletUITestCase {
     let code = text(containing: "struct TourBeat")
     for _ in 0..<6 where !code.isHittable { transcriptList.swipeUp() }
     XCTAssertTrue(code.isHittable)
-    let menu = button("Open sessions")
+    let menu = button("Open chats")
     let restingX = menu.frame.minX
     // The accessibility frame belongs to the full wide Text and extends past
     // the viewport, so use visible screen coordinates at the code row's Y.
@@ -1362,7 +1364,7 @@ final class GauntletTests: GauntletUITestCase {
   func testDrawerGestureArbitratesWithTranscriptScrolling() async throws {
     try await connectDrawer()
     open(id(1))
-    let menu = button("Open sessions")
+    let menu = button("Open chats")
     let restingX = menu.frame.minX
 
     // This long vertical movement must be awarded to the transcript scroll,
@@ -1469,7 +1471,7 @@ final class GauntletTests: GauntletUITestCase {
     XCTAssertTrue(message.waitForExistence(timeout: 5))
 
     try await openDrawer()
-    let cover = app.buttons["Close session list"]
+    let cover = app.buttons["Close chat list"]
     XCTAssertTrue(cover.waitForExistence(timeout: 3))
     XCTAssertTrue(cover.isHittable)
     capture("gauntlet-drawer-dimmed-card-\(appearance)")
@@ -1477,7 +1479,7 @@ final class GauntletTests: GauntletUITestCase {
     // Tap near the composer to prove the cover consumes the touch instead of
     // focusing the text field underneath it.
     cover.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.9)).tap()
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 3))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 3))
     XCTAssertFalse(app.keyboards.firstMatch.exists)
     XCTAssertFalse(drawerRow(id(1)).isHittable)
 
@@ -1492,7 +1494,7 @@ final class GauntletTests: GauntletUITestCase {
     let last = (1...8).reversed().map { drawerRow(id($0)) }.first { $0.exists }
     XCTAssertNotNil(last)
     guard let last else { return }
-    XCTAssertLessThan(last.frame.maxY, button("New Session").frame.minY, "The final drawer row must clear the floating controls")
+    XCTAssertLessThan(last.frame.maxY, button("New Chat").frame.minY, "The final drawer row must clear the floating controls")
     capture("gauntlet-drawer-bottom-clear")
   }
 
@@ -1528,7 +1530,7 @@ final class GauntletTests: GauntletUITestCase {
   func testNewSessionCardConfiguresFolderAndModelThenSends() async throws {
     try await connectDrawer()
     try await link("tailscale")
-    tap(button("New Session"))
+    tap(button("New Chat"))
     let api = app.buttons["Gauntlet api"]
     XCTAssertTrue(api.waitForExistence(timeout: 5), "A new session lists its recent projects above the composer")
     XCTAssertTrue(app.buttons["All Projects"].exists)

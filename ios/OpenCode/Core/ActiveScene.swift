@@ -125,6 +125,7 @@ nonisolated extension DependencyValues {
 /// Notes the window a touch lands in, then fails at once: it never claims,
 /// delays or cancels a touch, so every other gesture sees it as before.
 final class ActiveSceneTracker: UIGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   init() {
     super.init(target: nil, action: nil)
     cancelsTouchesInView = false

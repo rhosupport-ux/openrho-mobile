@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -56,7 +58,7 @@ nonisolated struct ServerLinkTests {
 
   @Test(arguments: [
     OpenCodeClientError(message: "The server returned HTTP 302.", statusCode: 302),
-    OpenCodeClientError(message: "The server response does not match the current OpenCode V2 contract."),
+    OpenCodeClientError(message: "The server response does not match the current OpenRho V2 contract."),
     OpenCodeClientError(message: "The server rejected these credentials.", statusCode: 401),
     OpenCodeClientError(message: "A different OpenRho server answered at this address."),
   ])

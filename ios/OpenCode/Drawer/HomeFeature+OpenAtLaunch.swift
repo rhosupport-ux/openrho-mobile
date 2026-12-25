@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import Foundation
 
-/// Settings › Sessions › Open at Launch: what the app shows when it opens,
+/// Settings › Chats › Open at Launch: what the app shows when it opens,
 /// or comes back after `HomeFeature.newSessionAfterAway`. One per server.
 /// Anything opened on the way in (a notification, a link, an intent) wins
 /// over every choice.
@@ -79,11 +79,11 @@ extension HomeFeature.State {
 
   func isOpenAtLaunch(_ sessionID: String) -> Bool { openAtLaunch.sessionID == sessionID }
 
-  /// The chosen session's title, for Settings › Sessions.
+  /// The chosen session's title, for Settings › Chats.
   var openAtLaunchTitle: String? {
     guard let id = openAtLaunch.sessionID else { return nil }
     let title = sessions.first { $0.id == id }?.title ?? ""
-    return title.isEmpty ? "Session" : title
+    return title.isEmpty ? "Chat" : title
   }
 
   mutating func setOpenAtLaunch(_ next: OpenAtLaunch) {

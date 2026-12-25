@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 /// What asked for a call. Each start logs one `Call trigger: …` line in the
@@ -7,6 +9,8 @@ nonisolated enum CallTrigger: Equatable, Sendable {
   case raiseToTalk
   /// The drawer's Call button.
   case drawer
+  /// The empty composer's wave.
+  case composer
   /// What’s New's Try It on the call.
   case whatsNew
   /// A dropped call's Rejoin.
@@ -20,6 +24,7 @@ nonisolated enum CallTrigger: Equatable, Sendable {
     switch self {
     case .raiseToTalk: "Raise to Talk"
     case .drawer: "drawer call button"
+    case .composer: "composer wave"
     case .whatsNew: "What’s New Try It"
     case .rejoin: "rejoin"
     case .tryAgain: "try again"

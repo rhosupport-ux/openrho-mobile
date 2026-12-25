@@ -8,7 +8,7 @@ final class DrawerAlignmentLabTests: SessionLabUITestCase {
     var environment = launchEnvironment
     environment["OPENCODE_LAB_SERVER_NAME"] = "My Mac"
     launch(arguments: interfaceStyleArguments(LabCompare.appearance ?? "dark"), environment: environment)
-    let phone = button("Open sessions")
+    let phone = button("Open chats")
     let showSidebar = app.buttons["Show sidebar"]
     let hideSidebar = app.buttons["Hide sidebar"]
     try await waitUntil(timeout: 20) { phone.exists || showSidebar.exists || hideSidebar.exists }
@@ -39,7 +39,7 @@ final class DrawerAlignmentLabTests: SessionLabUITestCase {
     try await markSyncPoint()
     tap(toggle)
     let search = app.buttons["drawer-search"]
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     let settings = app.buttons["Settings"]
     XCTAssertTrue(search.waitForExistence(timeout: 5))
     try await waitUntilStill([search, newSession, settings])
@@ -65,7 +65,7 @@ final class DrawerAlignmentLabTests: SessionLabUITestCase {
     }
     try await Task.sleep(for: .seconds(1))
     try await markSyncPoint()
-    tap(isSidebar ? hideSidebar : app.buttons["Close session list"])
+    tap(isSidebar ? hideSidebar : app.buttons["Close chat list"])
     try await waitUntilStill([toggle, plus])
     XCTAssertEqual(toggle.frame.midY, headerFrame.midY, accuracy: 1)
     XCTAssertEqual(plus.frame.midY, plusFrame.midY, accuracy: 1)

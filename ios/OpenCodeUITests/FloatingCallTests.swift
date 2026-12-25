@@ -18,7 +18,7 @@ final class FloatingCallTests: SessionLabUITestCase {
   func testFloatingCallCompare() async throws {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments(LabCompare.appearance ?? "dark"))
     _ = try await fixture(path: "/lab/other-session", body: ["action": "unread", "count": 2])
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     XCTAssertTrue(drawerCallButton.waitForExistence(timeout: 8))
     try await waitUntilStill([drawerCallButton])
     try await Task.sleep(for: .seconds(1))
@@ -40,7 +40,7 @@ final class FloatingCallTests: SessionLabUITestCase {
     try await Task.sleep(for: .seconds(1.5))
 
     try await markSyncPoint()
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await Task.sleep(for: .seconds(1.8))
 
     let other = drawerRow("ses_lab_other_upload")
@@ -75,7 +75,7 @@ final class FloatingCallTests: SessionLabUITestCase {
     for appearance in ["dark", "light"] {
       try await start(mode: "markdown", launchArguments: interfaceStyleArguments(appearance))
       _ = try await fixture(path: "/lab/other-session", body: ["action": "unread", "count": 2])
-      tap(button("Open sessions"))
+      tap(button("Open chats"))
       XCTAssertTrue(drawerCallButton.waitForExistence(timeout: 8))
       try await waitUntilStill([drawerCallButton])
       let callFrame = drawerCallButton.frame
@@ -124,7 +124,7 @@ final class FloatingCallTests: SessionLabUITestCase {
       tap(button("Minimize"))
       try await waitUntilStill([orb])
 
-      tap(button("Open sessions"))
+      tap(button("Open chats"))
       try await Task.sleep(for: .seconds(0.8))
       XCTAssertTrue(orb.isHittable, "The orb stays over the open drawer")
       capture("floating-call-drawer-\(appearance)")
@@ -137,7 +137,7 @@ final class FloatingCallTests: SessionLabUITestCase {
       XCTAssertTrue(end.waitForExistence(timeout: 3))
       tap(end)
       XCTAssertTrue(orb.waitForNonExistence(timeout: 5), "End takes the orb away")
-      tap(button("Open sessions"))
+      tap(button("Open chats"))
       XCTAssertTrue(drawerCallButton.waitForExistence(timeout: 5))
       try await waitUntil(timeout: 5) { self.drawerCallButton.label == "Start Call" }
       closeSessionDrawer()
@@ -194,11 +194,11 @@ final class FloatingCallTests: SessionLabUITestCase {
   func testFloatingCallMotionTour() async throws {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments(LabCompare.appearance ?? "dark"))
     let message = point(app.textViews.firstMatch.frame)
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     XCTAssertTrue(drawerCallButton.waitForExistence(timeout: 8))
     try await waitUntilStill([drawerCallButton])
     let callAt = point(drawerCallButton.frame)
-    let card = app.buttons["Close session list"]
+    let card = app.buttons["Close chat list"]
     XCTAssertTrue(card.exists)
     let cardAt = card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
     try await Task.sleep(for: .seconds(1))

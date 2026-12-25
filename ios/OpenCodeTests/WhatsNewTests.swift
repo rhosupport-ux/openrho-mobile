@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import SwiftUI
@@ -460,13 +462,26 @@ struct WhatsNewTests {
   }
 
   @Test
+  func whatThisBuildWasMadeWithoutIsNotNews() {
+    let hidden: Set = ["notifications", "your-plan"]
+    #expect(WhatsNewEntry.offered(notifications: true, plans: true) == WhatsNewEntry.all)
+    let without = WhatsNewEntry.offered(notifications: false, plans: false)
+    #expect(without == WhatsNewEntry.all.filter { !hidden.contains($0.id) })
+#if !APP_STORE
+    #expect(without.count == WhatsNewEntry.all.count - hidden.count, "Both notes still carry these IDs")
+#endif
+  }
+
+  @Test
   func shippedEntriesAreWellFormed() {
     let entries = WhatsNewEntry.all
     #expect(Set(entries.map(\.id)).count == entries.count, "IDs are unique")
     let dates = entries.compactMap { Calendar.current.date(from: $0.day) }
     #expect(dates.count == entries.count)
     #expect(dates == dates.sorted(by: >), "Newest first")
+#if !APP_STORE
     #expect(entries.contains { $0.id == "openrho-1-0" && $0.kind == .feature }, "OpenRho's own notes start at 1.0")
+#endif
     #expect(WhatsNewEntry.features.count + WhatsNewEntry.developerFeatures.count + WhatsNewEntry.smallerChanges.count == entries.count)
     #expect(!entries.contains { $0.id == "problem-reports" }, "Report a Problem is gone from the app")
     for entry in entries {
@@ -482,8 +497,8 @@ struct WhatsNewTests {
         #expect(!text.contains(stale), "\(entry.id) names \(stale), which no longer exists")
       }
       #expect(!text.contains("OpenCode"), "\(entry.id) names OpenCode; these are OpenRho's notes")
-      #expect(text.range(of: "\\bchat\\b", options: [.regularExpression, .caseInsensitive]) == nil,
-              "\(entry.id) says “chat”; the app says “session”")
+      #expect(text.range(of: "\\bsessions?\\b", options: [.regularExpression, .caseInsensitive]) == nil,
+              "\(entry.id) says “session”; the app says “chat”")
       switch entry.kind {
       case .feature:
         #expect(!entry.details.isEmpty, "\(entry.id) has details for its page")
@@ -712,6 +727,6 @@ struct WhatsNewTryItTests {
 
     let left = replacing(keepsSettings: false)
     #expect(left.home?.whatsNew.isPresented == false)
-    #expect(seenIDs.isSuperset(of: WhatsNewEntry.all.map(\.id)), "Read, then taken away: seen")
+    #expect(seenIDs.isSuperset(of: WhatsNewEntry.offered.map(\.id)), "Read, then taken away: seen")
   }
 }

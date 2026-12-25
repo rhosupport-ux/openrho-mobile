@@ -424,7 +424,7 @@ struct TranscriptEmptyView: View {
                 isHidden: pulsePaused
               )
               .accessibilityElement(children: .ignore)
-              .accessibilityLabel("Loading session")
+              .accessibilityLabel("Loading chat")
               .accessibilityHidden(!isLoading)
             } else {
               Image(systemName: "bubble.left.and.bubble.right")
@@ -432,7 +432,7 @@ struct TranscriptEmptyView: View {
                 .foregroundStyle(.secondary)
                 .scaleEffect(sample.glyphScale)
                 .opacity(sample.glyphOpacity)
-                .accessibilityLabel("Loading session")
+                .accessibilityLabel("Loading chat")
                 .accessibilityHidden(!isLoading)
             }
           }
@@ -448,7 +448,7 @@ struct TranscriptEmptyView: View {
                 rise: Motion.entranceRise.value
               )
 
-            Text("Start the session below")
+            Text("Write below to start")
               .font(.subheadline)
               .foregroundStyle(.secondary)
               .multilineTextAlignment(.center)

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import AVFoundation
 import ComposableArchitecture
 import Foundation
@@ -295,6 +297,14 @@ struct AgentFileLoadingTests {
     #expect(StreamingFileLoader.rangeHeader(offset: 0, length: 2, toEnd: false) == "bytes=0-1")
     #expect(StreamingFileLoader.rangeHeader(offset: 1000, length: 500, toEnd: false) == "bytes=1000-1499")
     #expect(StreamingFileLoader.rangeHeader(offset: 1000, length: 500, toEnd: true) == "bytes=1000-")
+  }
+
+  @Test func aClosedStreamStartsNoMoreRequests() {
+    let request = URLRequest(url: URL(string: "https://box.local:4096/api/fs/read/a.mp4")!)
+    let loader = StreamingFileLoader(request: request, mime: "video/mp4", fileName: "a.mp4")
+    #expect(loader.task(for: request) != nil)
+    loader.invalidate()
+    #expect(loader.task(for: request) == nil)
   }
 
   @Test func errorsReadAsUserFacingCopy() async {
@@ -712,7 +722,7 @@ struct ToolSummaryTests {
     let tools = Array(repeating: tool("read"), count: 9) + [tool("shell"), tool("shell")]
       + Array(repeating: tool("opencode_image_edit"), count: 6) + [tool("opencode_image_edit", .error), tool("grep")]
     let header = InlineToolGroupHeader(tools)
-    #expect(header.title == "Used 19 tools")
+    #expect(header.title == "Read 9 files, ran 2 commands, and more")
     #expect(header.failed == 1)
     #expect(header.cue == nil)
     #expect(TranscriptEntryView.toolGroupFailedNotices(tools) == nil)
@@ -754,7 +764,7 @@ struct ToolSummaryTests {
     ("Explore finished · Find the header", false, "Explore finished"),
     ("Subagent interrupted · Review", false, "Subagent interrupted"),
     ("Shell failed · swift test", true, "Shell failed"),
-    ("Session update · Rebased", false, "Session update"),
+    ("Chat update · Rebased", false, "Chat update"),
   ])
   func aLoneNoticeSaysWhatItWas(text: String, isError: Bool, label: String) {
     let notice = OpenCodeTranscriptItem.notice(id: "n", text: text, isError: isError)
@@ -781,14 +791,14 @@ struct ToolSummaryTests {
     let failed = OpenCodeTranscriptItem.notice(id: "n2", text: "Explore failed · Review", isError: true, kind: .init(source: .subagent, outcome: .failed))
     let other = OpenCodeTranscriptItem.notice(id: "n3", text: "Shell finished · swift build", kind: .init(source: .shell, outcome: .finished))
     #expect(label([finished, failed, other]) == "Updates · Explore failed")
-    let updates = (1...2).map { OpenCodeTranscriptItem.notice(id: "u\($0)", text: "Session update · Rebased") }
+    let updates = (1...2).map { OpenCodeTranscriptItem.notice(id: "u\($0)", text: "Chat update · Rebased") }
     #expect(label(updates) == "Updates", "Only shells and subagents are counted")
   }
 
-  @Test func groupsWithToolsKeepTheUsedWording() {
+  @Test func groupsWithToolsSayWhatTheyDid() {
     let notice = OpenCodeTranscriptItem.notice(id: "n", text: "Shell failed · swift test", isError: true)
-    #expect(label([tool("shell"), notice]) == "Used 1 tool · Shell failed")
-    #expect(label([tool("read"), tool("read")]) == "Used 2 tools")
+    #expect(label([tool("shell"), notice]) == "Ran a command · Shell failed")
+    #expect(label([tool("read"), tool("read")]) == "Read 2 files")
   }
 
   /// Like the TUI and desktop, a subagent's notice names its agent.

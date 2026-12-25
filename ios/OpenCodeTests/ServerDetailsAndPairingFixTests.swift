@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Sharing
@@ -273,15 +275,15 @@ struct ServerDetailsAndPairingFixTests {
 
   @Test func pairingErrorCopyNamesOpenRhoDesktopWithCurlyApostrophes() {
     #expect(invalidPairingCodeMessage.contains("That isn’t an OpenRho pairing code."))
-    #expect(invalidPairingCodeMessage.contains("Settings › Pairing"))
-    #expect(invalidPairingCodeMessage.contains("OpenRho desktop"))
+    #expect(invalidPairingCodeMessage.contains("Machines › Pair a Phone"))
+    #expect(invalidPairingCodeMessage.contains("OpenRho on your computer"))
     #expect(!invalidPairingCodeMessage.contains("opencode pair"))
     #expect(!invalidPairingCodeMessage.contains("'"))
     #expect(!invalidPairingCodeMessage.contains("`"))
 
     #expect(loopbackPairingMessage.contains("only listens on localhost"))
-    #expect(loopbackPairingMessage.contains("Settings › Pairing"))
-    #expect(loopbackPairingMessage.contains("OpenRho desktop"))
+    #expect(loopbackPairingMessage.contains("Machines › Pair a Phone"))
+    #expect(loopbackPairingMessage.contains("OpenRho on your computer"))
     #expect(!loopbackPairingMessage.contains("opencode pair"))
     #expect(!loopbackPairingMessage.contains("'"))
     #expect(!loopbackPairingMessage.contains("`"))
@@ -292,8 +294,8 @@ struct ServerDetailsAndPairingFixTests {
     #expect(expired.statusCode == 401)
     #expect(expired.message.hasPrefix("Couldn’t pair"))
     #expect(expired.message.contains("expired"))
-    #expect(expired.message.contains("Settings › Pairing"))
-    #expect(expired.message.contains("OpenRho desktop"))
+    #expect(expired.message.contains("Machines › Pair a Phone"))
+    #expect(expired.message.contains("OpenRho on your computer"))
     #expect(!expired.message.contains("opencode pair"))
     #expect(!expired.message.contains("'"))
     #expect(!expired.message.contains("`"))
@@ -303,7 +305,7 @@ struct ServerDetailsAndPairingFixTests {
     ])
     #expect(unsupported.statusCode == 404)
     #expect(unsupported.message.hasPrefix("Couldn’t pair"))
-    #expect(unsupported.message.contains("OpenCode Desktop or CLI"))
+    #expect(unsupported.message.contains("Update OpenRho on it"))
     #expect(!unsupported.message.contains("'"))
   }
 

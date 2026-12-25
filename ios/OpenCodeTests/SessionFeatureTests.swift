@@ -834,7 +834,8 @@ struct SessionFeatureTests {
 
     await store.send(.task)
     await store.send(.visibilityChanged(true))
-    #expect(calls.value.isEmpty)
+    // Subagents and what waits on them are read with the navigation; the rest waits for the first frame.
+    #expect(Set(calls.value).isDisjoint(with: ["models", "metadata"]))
 
     await store.send(.firstContentFrameRendered)
     for _ in 0..<10 where calls.value.count < 5 { await Task.yield() }

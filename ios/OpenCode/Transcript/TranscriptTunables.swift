@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 
@@ -12,7 +14,7 @@ nonisolated enum TranscriptTunables {
 
   // MARK: Arrivals
   static let textFadeDuration = Tunable<Double>("transcript.textReveal.duration", "Reveal duration (s)", default: 0.2, in: 0.05...0.8, step: 0.01)
-  static let workingFinale = Tunable<Double>("transcript.arrivals.workingFinale", "Working finale flash", default: 0.55, in: 0.15...1.4, step: 0.05)
+  static let workingFinale = Tunable<Double>("transcript.arrivals.workingFinale", "Working finale flash", default: 1, in: 0.15...1.4, step: 0.05)
   static let workingHandoff = Tunable<Double>("transcript.arrivals.workingHandoff", "Working → Copy handoff", default: 0.34, in: 0.1...1.0, step: 0.02)
 
   // MARK: Growth
@@ -106,8 +108,8 @@ nonisolated enum TranscriptTunables {
   static let cardPresets: [TuningPresets] = [
     TuningPresets("transcript.arrivals.presets", "Arrivals", resetting: [textFadeDuration.descriptor, workingFinale.descriptor, workingHandoff.descriptor], [
       TuningPreset("Native"),
-      TuningPreset("Snappy", textFadeDuration.preset(0.14), workingFinale.preset(0.4), workingHandoff.preset(0.24)),
-      TuningPreset("Gentle", textFadeDuration.preset(0.26), workingFinale.preset(0.65), workingHandoff.preset(0.4)),
+      TuningPreset("Snappy", textFadeDuration.preset(0.14), workingFinale.preset(0.85), workingHandoff.preset(0.24)),
+      TuningPreset("Gentle", textFadeDuration.preset(0.26), workingFinale.preset(1.2), workingHandoff.preset(0.4)),
     ]),
     TuningPresets("transcript.growth.presets", "Growth", resetting: [growthMinDuration.descriptor, growthMaxDuration.descriptor, growthMaxFrameChange.descriptor, growthSoftEdge.descriptor], [
       TuningPreset("Native"),

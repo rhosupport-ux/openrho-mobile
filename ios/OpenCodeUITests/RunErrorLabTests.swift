@@ -130,7 +130,7 @@ final class RunErrorLabTests: SessionLabUITestCase {
       ("run-error-content-filter", "Safety filter blocked the reply", "Edit"),
       ("run-error-rate-limit", "Rate limit reached", "Try Again"),
       ("run-error-network", "Connection to the model dropped", "Try Again"),
-      ("run-error-context", "Session too long for this model", "Compact"),
+      ("run-error-context", "Chat too long for this model", "Compact"),
       ("run-error-no-route", "This model isn’t available", "Switch Model"),
       ("run-error-stopped", "Interrupted", nil),
     ]
@@ -213,7 +213,7 @@ final class RunErrorLabTests: SessionLabUITestCase {
   func testEditMessagesCompare() async throws {
     let isBefore = ProcessInfo.processInfo.environment["LAB_COMPARE_SIDE"] == "before"
     try await start(mode: "run-error-stopped", launchArguments: interfaceStyleArguments("dark"))
-    let firstBubble = text(containing: "Help me improve the session screen")
+    let firstBubble = text(containing: "Help me improve the chat screen")
     let secondBubble = text(containing: "Tighten the drawer")
     let messageField = answerField(named: "Message")
     XCTAssertTrue(firstBubble.waitForExistence(timeout: 15))
@@ -296,7 +296,7 @@ final class RunErrorLabTests: SessionLabUITestCase {
   /// Moment clip for Revert to Here → draft → Undo (`scripts/record-moment.sh RunErrorLabTests/testRevertToHereAndUndoMoment`).
   func testRevertToHereAndUndoMoment() async throws {
     try await start(mode: "run-error-stopped", launchArguments: interfaceStyleArguments("dark"))
-    let firstBubble = text(containing: "Help me improve the session screen")
+    let firstBubble = text(containing: "Help me improve the chat screen")
     let secondBubble = text(containing: "Tighten the drawer")
     let messageField = answerField(named: "Message")
     XCTAssertTrue(firstBubble.waitForExistence(timeout: 15))

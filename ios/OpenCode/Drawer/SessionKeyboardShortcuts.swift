@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Sharing
 import SwiftUI
@@ -90,7 +92,7 @@ enum SessionKeyboardShortcuts {
     let cleaned = rawTitle
       .split(whereSeparator: \.isWhitespace)
       .joined(separator: " ")
-    guard !cleaned.isEmpty else { return "Untitled Session" }
+    guard !cleaned.isEmpty else { return "Untitled Chat" }
     guard cleaned.count > maxTitleLength else { return cleaned }
     let prefix = String(cleaned.prefix(maxTitleLength)).trimmingCharacters(in: .whitespaces)
     return prefix + "…"
@@ -122,7 +124,7 @@ enum SessionKeyboardShortcuts {
       return true
     }
     #if !APP_STORE
-    if state.traces.report != nil || state.traces.teamSheet != nil {
+    if state.traces.report != nil {
       return true
     }
     #endif
@@ -138,6 +140,7 @@ enum SessionKeyboardShortcuts {
       screen.activePicker != nil
         || screen.folderBrowser != nil
         || screen.shellOutput != nil
+        || screen.replyReport != nil
         || screen.browser.isOpen
         || screen.voice?.pendingAIConsent != nil
     }
@@ -258,6 +261,7 @@ struct SessionKeyboardShortcutsModifier: ViewModifier {
   /// when `Equatable` skips a `SessionNavigationCommands` rebuild.
   @MainActor
   private final class LiveBridge {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var window: UIWindow?
     var isBlockedByAppOverlay = false
     var onSelectSession: (String) -> Void = { _ in }
@@ -358,6 +362,7 @@ private struct ShortcutWindowProbe: UIViewRepresentable {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onWindow: ((UIWindow?) -> Void)?
 
     override func didMoveToWindow() {
@@ -374,14 +379,14 @@ struct SessionNavigationCommands: Commands {
   @FocusedValue(\.sessionKeyboardShortcuts) private var scene
 
   var body: some Commands {
-    CommandMenu("Sessions") {
-      Button("New Session") {
+    CommandMenu("Chats") {
+      Button("New Chat") {
         scene?.startNewSession()
       }
       .keyboardShortcut("n", modifiers: [.command, .shift])
       .disabled(scene?.snapshot.canStartNewSession != true)
 
-      Button("Search Sessions") {
+      Button("Search Chats") {
         scene?.focusSearch()
       }
       .keyboardShortcut("f", modifiers: .command)
@@ -389,13 +394,13 @@ struct SessionNavigationCommands: Commands {
 
       Divider()
 
-      Button("Previous Session") {
+      Button("Previous Chat") {
         scene?.selectRelative(.previous)
       }
       .keyboardShortcut(.upArrow, modifiers: [.command, .option])
       .disabled(scene?.snapshot.relativeTarget(.previous) == nil)
 
-      Button("Next Session") {
+      Button("Next Chat") {
         scene?.selectRelative(.next)
       }
       .keyboardShortcut(.downArrow, modifiers: [.command, .option])

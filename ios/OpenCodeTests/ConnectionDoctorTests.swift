@@ -295,7 +295,7 @@ struct ConnectionDoctorTests {
     )
     #expect(diag503.cause == .serverError)
     #expect(diag503.cause != .authRejected)
-    #expect(diag503.headline == "Server returned HTTP 503")
+    #expect(diag503.headline == "\(server.friendlyName) returned HTTP 503", "The machine goes by its own name")
   }
 
   @Test func lanHostUnreachableDoesNotMisclassifyAsLocalNetworkDenied() {
@@ -331,7 +331,7 @@ struct ConnectionDoctorTests {
     #expect(diag.cause == .pairingCodeExpired)
     #expect(diag.checks.first?.title == "iPad")
     #expect(diag.checks.first?.status.spokenLabel == "Passed")
-    let serverRow = diag.checks.first(where: { $0.title == "Server" })
+    let serverRow = diag.checks.first(where: { $0.title == "OpenRho" })
     #expect(serverRow?.detail.contains("Pairing code expired") == true)
     #expect(serverRow?.status == .warn)
   }

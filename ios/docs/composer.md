@@ -67,7 +67,8 @@ extra attempts; the identity is observational only (network-resilience.md).
   where there's no home indicator it stops at the screen's edge, and in Catch Up's
   card, which ignores the window's safe area and keeps 12 pt below the composer, it
   stays at 0 (`SessionView.composerSafeBottom`); opening the card lands the composer
-  at the session's resting gap (`CatchUpMetrics.composerLandingTop`). Bottom Spacing
+  at the session's resting gap (`CatchUpMetrics.composerLandingTop`). Over the tabs
+  (`StartTabs`) the session's composer rests 8 pt above them (`gapAboveTabs`). Bottom Spacing
   presets: Today, Previous (34 pt, 10), Tight (16 pt, 4).
 - Expanded composer top padding and programmatic draft text (`store.draft` from Quote, Share,
   dictation, or restored drafts) are synchronized in `ComposerTextInput.sizeThatFits` before
@@ -262,16 +263,23 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## Trailing control
 
-- The composer never offers a call, Voice set up or not: calling isn't a composer
-  action, dictation is (Ryan, Simon and Sebastian, #mooey). Calls start from the
-  drawer's Call button ([drawer-and-settings.md](drawer-and-settings.md)), Siri,
-  controls and the quick action (voice.md). `ComposerControls.make` has no call
-  control:
-  - Empty and idle: a dimmed Send in its slot with dictation beside it (the layout
-    people without Voice always had); typing lights the same Send in place.
+- OpenRho differs from upstream here: the same box in every one of our apps. The
+  empty composer's trailing control is Talk (a wave on Send's disc; `MessageButton.swift` draws
+  wave, arrow and square as five bars that move, the house's one message button), two-way voice
+  with this chat's agent (`TalkSetup.swift`, `ComposerControls.Talk`):
+  - Empty and idle: dictation · Talk. Any words, picture or file turn the wave into
+    Send's arrow in place; emptied again, it turns back. An attachment that failed or
+    a call still landing holds a dimmed Send there instead.
+  - No voice to call (`talkState`, from what the computer said of its voices; one that
+    hasn't said is asked once): Talk opens one short sheet, Talk with Rho, which says
+    what to do now; never an error. Add Your Key opens the phone's own
+    OpenAI key page (docs/voice.md#engines-and-settings). With a voice, the tap turns
+    Voice on and calls.
+  - On a call: End in the same place (Stop too gives way to it). The call holds the
+    microphone, so dictation leaves until it ends.
   - During a run: mic · Stop, Stop in Send's place. Typing swaps Send in.
   - Dictating: the recording's controls.
-- Stop only ever stops, on a tap (`ComposerStopButton`; a press held past
+- Stop only ever stops, on a tap (`ComposerTapButton`, as Talk and End; a press held past
   `ComposerCallPress.tapWindow` does nothing on release, so a resting thumb can't
   stop a run). It has no hold and no second VoiceOver action.
 - The Send/Stop circle scales with Dynamic Type and the tuned diameter, but the
@@ -300,7 +308,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 - + opens the Plus Menu below (OC-354; the older menu above the composer is gone). The
   + turns 45° into a × labelled Close. Nothing covers the composer, so the × stays
   reachable.
-- Rows: Camera, Photos, Files (when the server takes uploads), Location (one at a time),
+- Rows: Camera, Photos, Files (dimmed on a server too old for uploads, where a tap says to update it and offers Try Again), Location (one at a time),
   Paste (when the pasteboard has an image). Tap opens; touch-and-hold (`composer.plusMenu.holdDuration`,
   or move) opens under the finger, slide highlights, release chooses. Releasing away
   leaves it open; back on the × closes. Paste takes taps only.
@@ -676,7 +684,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## Dictation
 
-- **Send Voice as Audio** in Settings › Sessions is off by default. With it on, a
+- **Send Voice as Audio** in Settings › Chats is off by default. With it on, a
   direct send (release, Send or Queue) gives a compatible model the recording as
   `voice.wav` and any text typed before it. The full transcript stays in
   `metadata.displayText` for the conversation. Stop to edit, request answers and
@@ -796,6 +804,14 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## Model picker
 
+- Under a model's name stand its provider (where a section mixes them), its context
+  (`limit.context`, “131K”) and an eye when it reads pictures (`capabilities.input`).
+  What the server doesn't say isn't shown.
+- A model whose default level the server names (`defaultVariant`) says that level until the
+  person picks one, and has no stop called Default (`ModelLevelScale`). One that only switches
+  thinking off or on (`none`, `high`) reads Off and On. The level menu says that thinking is
+  billed as output.
+
 - Provider labels in the picker and Settings, including search, come from
   `/api/provider` for the same directory as `/api/model`. Preserve workspace
   names such as “Anomaly / OpenCode”. If the read fails or a name is missing,
@@ -841,7 +857,7 @@ extra attempts; the identity is observational only (network-resilience.md).
   point (composer chip, Session Info sheet's Model row, What's New, and send-without-model).
   - **Composer chip** (`OnePickerChip`): one 44 pt tap area reading `[ProviderMark] <Short name> <Level>`
     (plain level word dimmed in the same font and weight with no arc or dot separator by
-    default; no word at the model's default level, and the word drops (`ViewThatFits`) rather
+    default; no word at a default level the server doesn't name, and the word drops (`ViewThatFits`) rather
     than truncate the model name, judged on the model's longest level word
     (`LevelWordFit`) so it stays shown or dropped across all its levels, so the name keeps the room, while VoiceOver still
     reads the level; VoiceOver adjustable action steps levels). When only the level changes, the
@@ -938,8 +954,8 @@ extra attempts; the identity is observational only (network-resilience.md).
     (`openAndCloseRedrawOnlyLeavesNotSessionComposerOrCatalogPerFrame`, which also holds
     an open and a close to zero catalog builds). The perf harness measures the open and the
     close as `picker_open` and `picker_close` (`PerfTransitionWindow`).
-- **Hide Unused Models** experiment (`hideModels`, OC-510; testers asked to hide models
-  and providers they never use). See [below](#hide-unused-models-experimental-hidemodels-oc-510).
+- **Hide Unused Models** (OC-510; testers asked to hide models
+  and providers they never use). See [below](#hide-unused-models-oc-510).
 - **Applying picks**: each send and compaction applies the waiting pick
   (`pendingModel`) with `POST …/model` just before its request, until an admitted send
   carries it (`modelApplied`). A queued mid-run send applies nothing; its pick
@@ -949,12 +965,11 @@ extra attempts; the identity is observational only (network-resilience.md).
   (“Couldn’t switch model: …”). A call applies it inside its `RetryBudget`; a session
   it creates with a refused model gets nothing sent (`pickWaiting`).
 
-## Agent Selection (experimental `agentSelection`, OC-511)
+## Agent Selection (OC-511)
 
-- Only its own switch turns it on: All Experiments leaves it out
-  ([experiments.md](experiments.md#all-experiments-p217)), so the row shows only the model
-  chip unless someone asks for agents.
-- Off, the composer is unchanged. On, an agent chip (the agent's name and a chevron,
+- On for everyone. With one agent the chip still stands there and names it. The
+  `agentSelection` case stays for tests (`ExperimentalFeature.isShipped`).
+- An agent chip (the agent's name and a chevron,
   `ComposerAgentChip`, `Composer/AgentPicker.swift`) sits before the model chip in the
   accessory row. It's a stock `Menu`: one Agent section of checkmark toggles, the server's
   primary agents (`GET /api/agent` for the session's directory, `mode` primary or all, not
@@ -978,7 +993,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 - A queued send mid-run never switches the run it waits behind: its agent waits in
   `queuedAgentPicks` and applies when its message starts, or at once on Send Now, if it's
   still the waiting pick; Move to Queue takes a waiting pick along (as `queuedPicks`).
-- **Settings › Sessions › Default Agent** (`defaultAgentID`, empty is Server Default)
+- **Settings › Chats › Default Agent** (`defaultAgentID`, empty is Server Default)
   lists the primary agents last seen (`knownPrimaryAgents`); new sessions start with it.
 
 ## Composer Autocomplete (OC-441)
@@ -1052,6 +1067,14 @@ extra attempts; the identity is observational only (network-resilience.md).
   heights, slots, and the highlight. `ComposerAutocompleteTests`, `ComposerAutocompleteMotionTests`, and
   `ComposerAutocompleteLabTests` pin the reducer, payload mapping, and per-frame glass trace.
 
+## Pushed work (the card above the composer)
+
+- When the open session is quiet and its agent pushed a branch, `PushedCard` stands in the
+  composer's pill stack: the branch or pull request, its checks, and one button to GitHub or
+  the live site. The computer answers `GET /api/vcs/pushed`; one without that call shows
+  nothing. Only https links open. Closing it hides that state of the branch; a later push or
+  a changed pull request shows again (`SessionFeature+Pushed.swift`, `OpenCodePushed.swift`).
+
 ## Pending requests (request dock, D-31 B)
 
 - A pending request grows out of the composer on its glass: `RequestDockView` above the
@@ -1077,17 +1100,27 @@ extra attempts; the identity is observational only (network-resilience.md).
   stay unclipped and multiline dictation settles on the first layout pass. Disabled
   `Send`/`Next` uses `secondaryLabel` over `secondarySystemFill` so the circle stays
   legible in light mode.
+- A big thing (`metadata.guard`, OpenRho 2.6.0: delete, send, publish, pay, another computer) has its own card,
+  `GuardDetails` and `GuardButtons` in `GuardPanel.swift`, words in `GuardWords.swift`: what the agent wants, the
+  command, where, why, whether it can be undone, and since when it waits. Yes, Once; Yes, in This Chat; Always… (a
+  second view with exactly what is allowed and where; the button reads Asked Each Time where the computer offers no
+  Always); No, which sends the bar's text as what to do instead. `allowGuarded` sends only a scope the card offers.
+  A pick belongs to one request ID: when a file changes while the question waits, the computer asks again under a new one.
+- How freely an agent works (`GuardMode`: ask, big, go) is picked in the session's menu (`GuardChoiceMenu`,
+  `SessionFeature+Guard.swift`), read when the session and its menu open and on `guard.updated`. While “Just Go” is on, `JustGoSign` stands in the
+  header; a tap ends it. The phone can end “Just Go”, never switch it on: the computer
+  refuses it from away. A computer without the choice answers 404 and the menu has no such row.
 - Permissions name the action from the tool call's `description` and fold what's asked
   to a one- or two-line summary (`PermissionSummary`: the command on one line, or the
   file and `+N −M`); tapping it (`request-summary`) shows the whole command or diff, which
-  resets with each request. Allow Once (secondary) and Always Allow (primary) sit side by
+  resets with each request. The words are the computer’s: Yes, Once (secondary) and Always (primary) sit side by
   side at one regular size with 14 pt corners (`RequestTunables`), stacking when they
-  don't fit. Tapping Always Allow sends `decision: "always"` immediately with no second
+  don't fit. Tapping Always sends `decision: "always"` immediately with no second
   confirmation popover; the scope remains the button's accessibility value
-  (`request-always`). Deny (`RequestBar.decline(.deny)`) sits
-  beside “Tell it what to do instead” and stays `Deny` when a reason is typed or
+  (`request-always`). No (`RequestBar.decline(.deny)`) sits
+  beside “Tell it what to do instead” and stays `No` when a reason is typed or
   dictated, sending `decision: "reject"` with the bar's text as `message` (since
-  `Allow Once` and `Always Allow` sit in the panel above and the V2 permission reply
+  `Yes, Once` and `Always` sit in the panel above and the V2 permission reply
   route only accepts a `message` on `"reject"`). `RequestReviewView` handles multi-field
   or external steps (Dismiss, not Cancel). Global and MCP elicitation forms
   (`sessionID == "global"`) pass the active session's `location[directory]` when replying
@@ -1112,7 +1145,7 @@ extra attempts; the identity is observational only (network-resilience.md).
   proposes it the cap, and its scrolling parts (`requestPanelPart`) give up the
   difference in priority order: the command, or the choices then the question, each down
   to a floor. Past the floors (a small phone at accessibility sizes) `RequestPanelFallback`
-  makes the rest one scroll view capped at the room, with Allow Once and Always Allow
+  makes the rest one scroll view capped at the room, with Yes, Once and Always
   pinned below it (capped at the first accessibility size so both fit). All in layout, so
   nothing is measured and fed back. The room the session keeps for the panel is its
   measured height clamped to the same cap in the same pass (`RequestPanelFit.room`), and a
@@ -1176,7 +1209,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## New session (draft)
 
-- The header capsule reads **New Session** over its project; the draft and the session
+- The header capsule reads **New Chat** over its project; the draft and the session
   it becomes share that view, and the draft keeps the menu's 44 pt slot
   (`holdsSessionMenuSlot`), so the first send moves nothing. The transcript and screen
   task (`taskIdentity`) continue into the session (`draftBecameSessionID`), while a new
@@ -1408,7 +1441,7 @@ extra attempts; the identity is observational only (network-resilience.md).
   last 30 s, every 3 s once all have sat unchanged, and stops with the glyph: the
   capsule's glyphs and probe hold while the session isn't drawn (`DrawnProbe`: a
   pushed subagent or web page at rest, Catch Up, Settings). `shell-glyph` checkpoint.
-- **Subagent orb** (`AgentActivityGlyph`, `ActivityGyro`, `GyroPhosphor`): states morph
+- **Subagent orb** (`AgentActivityGlyph`, which draws our `RhoOrbAtWork`): states morph
   with momentum and never double back; Done and Failed stop once settled; still under
   Reduce Motion (`AgentRevealAndOrbModelTests`). State is derived in the view layer
   (`SubagentActivity`) from app state and `AgentActivityLedger`.
@@ -1428,9 +1461,9 @@ extra attempts; the identity is observational only (network-resilience.md).
   silent and not retried. Voice steers do the same via
   `OpenCodeClient.moveToBackgroundBeforeSteer`.
 
-## Hide Unused Models (experimental `hideModels`, OC-510)
+## Hide Unused Models (OC-510)
 
-- **Settings › Models** (shown only with the experiment on, after Composer) lists the
+- **Settings › Models** (after Sessions) lists the
   server's providers (`GET /api/model` with no directory) with a summary (“All”, “4 of
   12”, “Hidden”). A provider's page has **Show <Provider>** and a searchable switch per
   model. A segmented choice at the top picks **Hide** (switch off what you never use) or
@@ -1447,4 +1480,4 @@ extra attempts; the identity is observational only (network-resilience.md).
   (`OnePickerShowAllCell`), which lists everything until the picker closes
   (`showsAllModels`, then **Show Fewer Models**). While any model is hidden it shows that
   row instead of **No Models** or the search empty state, even with nothing left to list.
-  Voice still lists the whole catalog. Off, it reads `models` exactly as before.
+  Voice still lists the whole catalog. With nothing chosen it reads `models` as they are.

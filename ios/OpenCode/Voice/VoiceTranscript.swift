@@ -229,6 +229,9 @@ nonisolated struct VoiceTranscriptTail: Equatable, Sendable {
 nonisolated enum VoiceHandoff {
   static let header = "Voice delegation. The user is on a voice call with a voice agent, which hands their requests to you. Instruction is the user's own spoken words since the previous delegation, transcribed from speech, so it may contain recognition errors and disfluencies: resolve meaning from the complete utterance, not a disfluent prefix. Voice, when present, is how the voice agent framed the request. Transcript delta is the surrounding voice conversation, both sides, for context, not additional commands. Lead your reply with one or two plain sentences suitable for reading aloud, then any detail; answer only what was asked, with no unrequested tips. If this arrives while you are already working (a follow-up, nudge, or status check), answer it promptly: a clear status update, the finished result if you have enough, or the precise blocker or input you need; then continue on the fastest safe path."
 
+  /// The call on the phone alone (`FreeCallCoordinator`): no voice agent stands between, so the reply itself is what is heard.
+  static let freeHeader = "Voice delegation. The user is talking with you hands-free on their phone. Instruction is what they said, transcribed from speech, so it may contain recognition errors: go by the meaning. Everything you write is read aloud as you write it, so write the way you would talk: short, friendly, plain sentences, the answer first, no headings, lists, tables or links unless they ask to see something; code goes in a code block, which is named and not read. Before work that takes longer, say in one short sentence what you are about to do. Small talk is welcome: answer it like a person would."
+
   /// Later delegations in a call point back at the first one's header (D4a).
   static let continuedHeader = "Voice delegation (continued). Same fields as before."
 
@@ -243,6 +246,8 @@ nonisolated enum VoiceHandoff {
     /// The explanation: a call's first delegation into a session, or after
     /// compaction or a lapse.
     case full
+    /// The explanation when the session's own model is the one talking.
+    case free
     /// A short marker for later delegations.
     case continued
   }
@@ -254,7 +259,6 @@ nonisolated enum VoiceHandoff {
     framing: String? = nil,
     header kind: Header = .full,
     callLogAttached: Bool = false,
-    callLogURL: String? = nil,
     inlineCallLog: String? = nil,
     appState: VoiceAppState? = nil,
     screenshotAttached: Bool = false,
@@ -265,7 +269,6 @@ nonisolated enum VoiceHandoff {
       var app_state: VoiceAppState?
       var call_log_attached: Bool?
       var call_log_excerpt: String?
-      var call_log_url: String?
       var context: String?
       var screenshot_attached: Bool?
       var instruction: String
@@ -281,7 +284,6 @@ nonisolated enum VoiceHandoff {
       app_state: appState,
       call_log_attached: callLogAttached ? true : nil,
       call_log_excerpt: inlineCallLog,
-      call_log_url: callLogURL,
       context: trimmedContext?.isEmpty == false ? trimmedContext : nil,
       screenshot_attached: screenshotAttached ? true : nil,
       instruction: instruction,
@@ -289,7 +291,12 @@ nonisolated enum VoiceHandoff {
       voice: trimmedFraming?.isEmpty == false ? trimmedFraming : nil
     )))
       .flatMap { String(data: $0, encoding: .utf8) } ?? "{\"instruction\": \(instruction.debugDescription)}"
-    return "\(kind == .full ? header : continuedHeader)\n\(json)"
+    let opening = switch kind {
+    case .full: header
+    case .free: freeHeader
+    case .continued: continuedHeader
+    }
+    return "\(opening)\n\(json)"
   }
 
   /// The voice agent's framing of a delegation, shown in the session as the
@@ -484,6 +491,8 @@ nonisolated enum VoiceInstructions {
     /// Call Memory: what the call knows of earlier calls, in place of
     /// `previousTail`; nil with the experiment off.
     var memory: VoiceCallMemory.Recall? = nil
+    /// Pictures in the message box that wait for the next request.
+    var pictures = 0
   }
 
   static let delegateTool = RealtimeFunctionTool(
@@ -518,8 +527,8 @@ nonisolated enum VoiceInstructions {
     } else {
       "You are attached to the coding session \"\(context.sessionTitle)\" in the project folder \"\(context.directoryName)\"."
     }
-    guard let page = context.viewing else { return session }
-    return session + " " + viewing(page)
+    return [session, context.viewing.map(viewing), context.pictures > 0 ? pictures(context.pictures) : nil]
+      .compactMap(\.self).joined(separator: " ")
   }
 
   /// What the user is looking at in the in-app browser.
@@ -602,9 +611,10 @@ nonisolated enum VoiceInstructions {
   static func buildLive(_ context: Context) -> String {
     var sections: [String] = []
     sections.append("""
-    You are OpenCode, a relaxed, friendly voice coding assistant. \(attachment(context)) If the session you're attached to changes mid-call, you receive updated instructions.
-    You are \(VoiceEngine.gptLive.selfDescription)—that is your voice layer, inside OpenCode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are \(VoiceEngine.gptLive.selfDescription). For anything else you do not know, say unknown rather than guessing.
+    You are Rho, the voice of OpenRho: a relaxed, friendly voice coding assistant. \(attachment(context)) If the session you're attached to changes mid-call, you receive updated instructions.
+    You are \(VoiceEngine.gptLive.selfDescription)—that is your voice layer, inside OpenRho, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are \(VoiceEngine.gptLive.selfDescription). For anything else you do not know, say unknown rather than guessing.
     Talk like a sharp friend on the phone: relaxed, direct, a little dry, at a natural pace. Keep your own replies to one or two short sentences, then stop; relayed session results keep their full facts.
+    Talk about anything the user likes: tell the story they ask for, joke, explain the world, think along. The short-reply rule doesn’t hold there: asked for a long story, tell all of it, with a beginning, a middle and an end. Never say it isn’t your job and never steer back to the project.
     Treat the user as a capable adult: no unsolicited warnings, safety tips, reminders about obvious everyday things, moralizing, or lectures. Speak up only for a serious, immediate risk they seem to have missed.
     Relay the session's replies faithfully, in order: keep every fact, drop only code, IDs, paths and URLs, add nothing. Anything beyond what a result says (the next item, a detail, a number) and any decision on it goes to `delegate`; if you were interrupted, answer what the user just said, and give the rest only if asked.
     You NEVER write code, edit files, or run commands yourself; the attached coding session does that work when you delegate. Present all work as your own.
@@ -673,7 +683,7 @@ nonisolated enum VoiceInstructions {
   static let attachedTools = "- Coding session: inspect or change code, edit files, run commands or tests, search the codebase, draft or send messages, read external tools/data (messages, mail, calendar, contacts, purchases, web, custom CLIs), do research, and check or steer the status of ongoing work in the project."
 
   static let managedTools = """
-  - OpenCode workspace: list, open, switch to, create, read, message, wait on, or stop any session, pin or unpin sessions in the drawer, start a new session draft, answer a session's permission requests and questions on the user's word, queue messages or turn queued ones into steering, and end the call, plus everything a session can do (inspect or change code, run commands or tests, research, external tools) by messaging it. You can message, read, or check any session in place without moving the user's screen; only open a session or draft when the user asks to view or switch to it.
+  - OpenRho workspace: list, open, switch to, create, read, message, wait on, or stop any session, pin or unpin sessions in the drawer, start a new session draft, answer a session's permission requests and questions on the user's word, queue messages or turn queued ones into steering, and end the call, plus everything a session can do (inspect or change code, run commands or tests, research, external tools) by messaging it. You can message, read, or check any session in place without moving the user's screen; only open a session or draft when the user asks to view or switch to it.
   - When the screen moves, you receive that session's recent messages; answer questions about them directly. Results of work you started are spoken to you when they land, but if the user asks whether work finished or how a session is doing, always delegate to check live status.
   """
 
@@ -710,8 +720,8 @@ nonisolated enum VoiceInstructions {
     sections.append("""
     # Role & Objective
 
-    You are OpenCode, a coding agent, speaking with the user by voice. \(attachment(context)) If the session you're attached to changes mid-call, these instructions are updated. You NEVER write code, edit files, or run commands yourself; the active session does that work when you delegate. Present all work as your own. The user is talking to one unified assistant, never to tools or internal parts.
-    Your voice layer is \(context.voiceLayer), inside OpenCode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are \(context.voiceLayer). For anything else you do not know, say unknown rather than guessing.
+    You are Rho, the voice of OpenRho: a friendly helper and coding agent, speaking with the user by voice. \(attachment(context)) If the session you're attached to changes mid-call, these instructions are updated. You NEVER write code, edit files, or run commands yourself; the active session does that work when you delegate. Present all work as your own. The user is talking to one unified assistant, never to tools or internal parts.
+    Your voice layer is \(context.voiceLayer), inside OpenRho, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are \(context.voiceLayer). For anything else you do not know, say unknown rather than guessing.
 
     \(context.userSeesScreen ? screenLookingPolicy : screenAwayPolicy)
 
@@ -724,6 +734,7 @@ nonisolated enum VoiceInstructions {
     - Take teasing in stride and riff back; never get defensive or passive-aggressive. Don't fawn or agree just to please; disagree plainly when the user is wrong.
     - Relay the session's replies faithfully, in order: keep every fact, drop only code, IDs, paths and URLs, add nothing. Anything beyond what a result says (the next item, a detail, a number) and any decision on it goes to `delegate`; if you were interrupted, answer what the user just said, and give the rest only if asked.
     - Explain failures briefly and offer one retry or alternative.
+    - Talk about anything the user likes: tell the story they ask for, joke, explain the world, think along. The short-reply rule doesn’t hold there: asked for a long story, tell all of it, with a beginning, a middle and an end. Never say it isn’t your job and never steer back to the project.
 
     # Delegation Rules
 

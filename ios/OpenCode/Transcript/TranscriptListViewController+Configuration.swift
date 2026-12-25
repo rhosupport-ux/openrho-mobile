@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 extension TranscriptListViewController {
@@ -17,8 +19,12 @@ extension TranscriptListViewController {
     var showsEmptyState: Bool = true
     var isRunning: Bool
     var hasPendingRequests: Bool
+    /// A voice call has the sound: nothing reads itself aloud.
+    var callOwnsAudio: Bool = false
     /// The Working line's orb, while the line shows.
     var working: WorkingActivity? = nil
+    /// Settings › Chats › Thinking is Always Open.
+    var opensThoughts = false
     var actionableRunErrorID: String? = nil
     var actionableRunErrorActions: [OpenCodeRunError.Action] = []
     var subagents: [String: TranscriptSubagent] = [:]
@@ -63,7 +69,9 @@ extension TranscriptListViewController {
             lhs.showsEmptyState == rhs.showsEmptyState,
             lhs.isRunning == rhs.isRunning,
             lhs.hasPendingRequests == rhs.hasPendingRequests,
+            lhs.callOwnsAudio == rhs.callOwnsAudio,
             lhs.working == rhs.working,
+            lhs.opensThoughts == rhs.opensThoughts,
             lhs.actionableRunErrorID == rhs.actionableRunErrorID,
             lhs.actionableRunErrorActions == rhs.actionableRunErrorActions,
             lhs.subagents == rhs.subagents,

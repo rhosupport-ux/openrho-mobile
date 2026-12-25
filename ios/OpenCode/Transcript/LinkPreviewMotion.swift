@@ -4,6 +4,7 @@ import SwiftUI
 /// must neither replay an arrival nor lose the height from before metadata landed.
 @MainActor
 final class LinkPreviewRowPresentation {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   struct Layer {
     let preview: LinkPreview
     let opacity: Double

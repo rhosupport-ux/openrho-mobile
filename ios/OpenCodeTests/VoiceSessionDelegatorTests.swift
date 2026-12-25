@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Sharing
@@ -49,6 +51,11 @@ struct VoiceSessionDelegatorTests {
     @Shared(.voiceTranscripts) var transcripts: [String: VoiceTranscriptRecord]
     @Shared(.pinnedSessionKeys) var pinnedSessionKeys: [String]
 
+    // The App Store build asks before a call; these calls start after the yes.
+    @Shared(.voiceAIConsent(.openAI)) var consent
+    let oldConsent = consent
+    $consent.withLock { $0 = true }
+
     let oldExperiment = sessionDelegatorExperiment
     let oldSavedServer = savedServer
     let oldSavedServers = savedServers
@@ -76,6 +83,7 @@ struct VoiceSessionDelegatorTests {
     $pinnedSessionKeys.withLock { $0 = [] }
 
     return {
+      $consent.withLock { $0 = oldConsent }
       prefs.$enabled.withLock { $0 = enabled }
       prefs.$engine.withLock { $0 = engine }
       prefs.$openAIKey.withLock { $0 = openAI }
@@ -160,10 +168,10 @@ struct VoiceSessionDelegatorTests {
     settings.$serverVoiceSupportByServer.withLock { $0[server.persistenceID] = .supported }
     settings.$voiceDelegatorChoice.withLock { $0 = .viewedSession }
     #expect(settings.delegatorRouteAvailability == .available)
-    #expect(settings.delegatorRowValue == "Viewed Session")
+    #expect(settings.delegatorRowValue == "Viewed Chat")
     settings.$serverVoiceProvider.withLock { $0 = .geminiLive }
     #expect(settings.delegatorRouteAvailability == .geminiLive)
-    #expect(settings.delegatorRowValue == "Direct · Session unavailable")
+    #expect(settings.delegatorRowValue == "Direct · Chat unavailable")
   }
 
   @Test func startSupportsSessionDelegatorOnServerVoiceAndPhoneKeyGPTLive() async {
@@ -1034,6 +1042,7 @@ struct VoiceSessionDelegatorTests {
     await staleStore.send(.callEvent(.functionCall(callID: "del_recover", name: "delegate", arguments: .object([:]))))
     await staleStore.skipReceivedActions(strict: false)
     #expect(staleStore.state.voiceDelegatorSessionIDs[serverKey] == "ses_fresh_voice")
+    await eventually(timeout: .seconds(5), step: .milliseconds(5), wallClock: true) { !completed.value.isEmpty }
     #expect(completed.value.first?.1 == "[COMPLETE] Recovered onto a new Voice session.")
 
     // 3. Active delegator session deleted mid-turn via SSE cancels the wait and reports deletion.
@@ -1069,8 +1078,9 @@ struct VoiceSessionDelegatorTests {
     await deleteStore.skipReceivedActions(strict: false)
     #expect(deleteStore.state.voiceDelegatorSessionIDs[serverKey] == nil)
     #expect(deleteStore.state.sessionDelegator.turns.isEmpty)
+    await eventually(timeout: .seconds(5), step: .milliseconds(5), wallClock: true) { !completed.value.isEmpty }
     #expect(completed.value.count == 1)
-    #expect(completed.value[0].1.contains("The delegator session was deleted."))
+    #expect(completed.value.first?.1.contains("The delegator session was deleted.") == true)
 
     waitStream.continuation.finish()
   }

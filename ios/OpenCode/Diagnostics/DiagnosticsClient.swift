@@ -66,18 +66,11 @@ nonisolated extension DiagnosticsClient: DependencyKey {
     },
     isMotionWatchActive: { MotionWatch.shared.isActive },
     setMotionWatchEnabled: { MotionWatch.shared.setEnabled($0) },
-    developerModeChanged: { on in
+    developerModeChanged: { _ in
 #if !APP_STORE
       TuningOverlay.shared.accessChanged()
 #endif
       MotionWatch.shared.accessChanged()
-      if on {
-        @Dependency(\.voiceCallLog) var voiceCallLog
-        let saved = voiceCallLog.list()
-        Task.detached(priority: .utility) {
-          for log in saved { await DeveloperMode.upload(log) }
-        }
-      }
     },
     isTouchProbeActive: { TouchProbe.isActive },
     setTouchProbeEnabled: { TouchProbe.setEnabled($0) },

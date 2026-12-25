@@ -1,27 +1,26 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
 extension SessionFeature.State {
-    /// This server's model visibility while Hide Unused Models is on; nil
-    /// leaves every picker listing the whole catalog.
-    var modelVisibility: ModelVisibility? {
-      guard ExperimentalFeature.hideModels.isActive(hideModelsExperiment) else { return nil }
-      return modelVisibilityByServer[server.persistenceID] ?? ModelVisibility()
+    /// This server's Settings › Models; with nothing chosen every picker lists the whole catalog.
+    var modelVisibility: ModelVisibility {
+      modelVisibilityByServer[server.persistenceID] ?? ModelVisibility()
     }
 
     /// The models the Today and Sheet pickers list: the visible ones and the
     /// current model, or all of them after Show All.
     var pickerModels: [OpenCodeModel] {
-      guard let visibility = modelVisibility, !showsAllModels else { return models }
-      return visibility.visible(models, keeping: currentModelInfo?.id)
+      guard !showsAllModels else { return models }
+      return modelVisibility.visible(models, keeping: currentModelInfo?.id)
     }
 
     /// How many models Show All adds; zero hides the button. While any are
     /// hidden the pickers keep Show All instead of an empty state, so hiding
     /// every model never strands the picker.
     var hiddenModelCount: Int {
-      guard let visibility = modelVisibility else { return 0 }
-      return models.count - visibility.visible(models, keeping: currentModelInfo?.id).count
+      models.count - modelVisibility.visible(models, keeping: currentModelInfo?.id).count
     }
 
     var isFilteringModels: Bool {
@@ -52,7 +51,7 @@ extension SessionFeature.State {
     /// A draft's project can change until its first send leaves: from then on
     /// that send (and any retry) goes to the session it creates in it.
     /// A call started here creates the session in it straight away.
-    var canChooseProject: Bool { session == nil && outboxDraftID == nil && callSessionID == nil && items.isEmpty }
+    var canChooseProject: Bool { session == nil && outboxDraftID == nil && callSessionID == nil && items.isEmpty && !isChatSide }
 
     static let recentProjectLimit = 5
 }

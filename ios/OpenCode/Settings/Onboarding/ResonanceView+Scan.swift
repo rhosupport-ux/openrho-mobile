@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 
 /// The finder's measurements, in the design's points (the `.finder` rule and
@@ -116,7 +118,7 @@ struct ResonanceScanPage: View {
       }
     } actions: {
       if hasCameraLayout {
-        Text(screen.scanProblem ?? "Point at the code on your server")
+        Text(hint)
           .resonanceText(.body)
           .foregroundStyle(screen.scanProblem == nil ? palette.fg2 : palette.problem)
           .multilineTextAlignment(.center)
@@ -204,7 +206,7 @@ struct ResonanceScanPage: View {
         .accessibilityLabel("Scan the Code on the Clipboard")
         .position(x: finderCenter.x, y: finderCenter.y)
       }
-      Text(screen.scanProblem ?? "Point at the code on your server")
+      Text(hint)
         .resonanceText(.body)
         .foregroundStyle(screen.scanProblem == nil ? palette.fg2 : palette.problem)
         .multilineTextAlignment(.center)
@@ -229,6 +231,15 @@ struct ResonanceScanPage: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
+  /// Why Paste Link didn't pair, or where the code is.
+  private var hint: String {
+    screen.scanProblem ?? """
+      Point at the code
+      In OpenRho on your computer: Machines, then Pair a Phone.
+      Older OpenRho: Settings, then Pairing.
+      """
+  }
+
   private var noCameraTitle: String {
     screen.camera == .unavailable ? "No Camera Available" : "Camera Access Is Off"
   }
@@ -242,6 +253,6 @@ struct ResonanceScanPage: View {
     guard screen.camera == .unavailable else {
       return AttributedString("Allow camera access in Settings to scan a pairing code, or paste the link instead.")
     }
-    return AttributedString("Copy the pairing link from Settings → Pairing in OpenRho desktop on your server, then paste it here.")
+    return AttributedString("Copy the pairing link from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), then paste it here.")
   }
 }

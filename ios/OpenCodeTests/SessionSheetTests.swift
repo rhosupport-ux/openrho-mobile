@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -63,7 +65,7 @@ struct SessionSheetTests {
   @Test(arguments: [(0.3, "neutral"), (0.79, "neutral"), (0.85, "orange"), (0.97, "red"), (1.2, "red")])
   func contextRingTintTracksTheThresholds(_ fraction: Double, _ expected: String) {
     let tint = SessionContextRing.tint(for: fraction)
-    let name = tint == .red ? "red" : tint == .orange ? "orange" : "neutral"
+    let name = tint == ThemePalette.stopped ? "red" : tint == ThemePalette.waiting ? "orange" : "neutral"
     #expect(name == expected)
   }
 
@@ -473,7 +475,7 @@ struct SessionSheetTests {
     }
     await store.receive(\.sessionSheet.renameFinished) {
       $0.sessionSheet?.operation = nil
-      $0.sessionSheet?.failure = .init(title: "Couldn’t Rename Session", message: "Offline")
+      $0.sessionSheet?.failure = .init(title: "Couldn’t Rename Chat", message: "Offline")
     }
     #expect(store.state.session?.title == "Sheet")
     await store.send(.sessionSheet(.failureDismissed)) { $0.sessionSheet?.failure = nil }
@@ -546,7 +548,7 @@ struct SessionSheetTests {
     await store.send(.sessionSheet(.compactTapped)) { $0.sessionSheet?.operation = .compacting }
     await store.receive(\.sessionSheet.compactFinished) {
       $0.sessionSheet?.operation = nil
-      $0.sessionSheet?.failure = .init(title: "Couldn’t Compact Session", message: "Nothing to compact")
+      $0.sessionSheet?.failure = .init(title: "Couldn’t Compact Chat", message: "Nothing to compact")
     }
     #expect(store.state.activePicker == .session)
   }
@@ -578,7 +580,7 @@ struct SessionSheetTests {
     await store.send(.sessionSheet(.forkTapped)) { $0.sessionSheet?.operation = .forking }
     await store.receive(\.sessionSheet.forkFinished) {
       $0.sessionSheet?.operation = nil
-      $0.sessionSheet?.failure = .init(title: "Couldn’t Fork Session", message: "Session not found")
+      $0.sessionSheet?.failure = .init(title: "Couldn’t Fork Chat", message: "Session not found")
     }
   }
 
@@ -632,7 +634,7 @@ struct SessionSheetTests {
       await store.send(.sessionSheet(.exportTapped(.markdown, title: "Sheet"))) { $0.sessionSheet?.operation = .exporting(.markdown) }
       await store.receive(\.sessionSheet.exportFinished) {
         $0.sessionSheet?.operation = nil
-        $0.sessionSheet?.failure = .init(title: "Couldn’t Export Session", message: message)
+        $0.sessionSheet?.failure = .init(title: "Couldn’t Export Chat", message: message)
       }
       await store.send(.sessionSheet(.failureDismissed)) { $0.sessionSheet?.failure = nil }
     }
@@ -768,128 +770,6 @@ struct SessionSheetTests {
     #expect(requests[4].queryValue("limit") == "8")
   }
 
-  @Test func alwaysNotifyMergesIntoTheSessionsMetadataAndDecodes() async throws {
-    let current = #"{"data":{"id":"ses_1","projectID":"prj","time":{"created":1,"updated":2},"location":{"directory":"/w"},"metadata":{"anomaly.session":{"originSessionID":"ses_0"},"notification":{"always":true,"callbackURL":"https://old"}}}}"#
-    let fixture = WireFixture { request in
-      switch request.route {
-      case "GET /api/session/ses_1": .json(status: 200, body: current)
-      case "PATCH /api/session/ses_1": .status(204)
-      default: .status(404)
-      }
-    }
-    defer { fixture.close() }
-    let client = OpenCodeClient.liveValue
-
-    try await client.setAlwaysNotify(fixture.server, "ses_1", URL(string: "https://relay/v1/notify/abc"))
-    try await client.setAlwaysNotify(fixture.server, "ses_1", nil)
-
-    let patches = fixture.requests.filter { $0.route == "PATCH /api/session/ses_1" }
-    #expect(try patches[0].json() == ["metadata": [
-      "anomaly.session": ["originSessionID": "ses_0"],
-      "notification": ["always": true, "callbackURL": "https://relay/v1/notify/abc"],
-    ]] as NSDictionary)
-    #expect(try patches[1].json() == ["metadata": ["anomaly.session": ["originSessionID": "ses_0"]]] as NSDictionary)
-    let forked = #"{"id":"ses_f","projectID":"p","time":{"created":1,"updated":2},"location":{"directory":"/w"},"metadata":{"notification":{"always":true}}}"#
-    let odd = #"{"id":"ses_g","projectID":"p","time":{"created":1,"updated":2},"location":{"directory":"/w"},"metadata":{"notification":"yes"}}"#
-    let forkFixture = WireFixture { request in
-      switch request.route {
-      case "POST /api/session/ses_1/fork": .json(status: 200, body: #"{"data":\#(forked)}"#)
-      case "POST /api/session/ses_2/fork": .json(status: 200, body: #"{"data":\#(odd)}"#)
-      default: .status(404)
-      }
-    }
-    defer { forkFixture.close() }
-    #expect(try await client.forkSession(forkFixture.server, "ses_1").alwaysNotify)
-    #expect(try await client.forkSession(forkFixture.server, "ses_2").alwaysNotify == false)
-  }
-
-  @Test func alwaysNotifyNeedsNotificationsAndUpdatesTheSession() async {
-    let written = LockIsolated<[URL?]>([])
-    let callback = LockIsolated<URL?>(nil)
-    let store = TestStore(initialState: SessionFeature.State(server: server, session: session(), cachedItems: [])) {
-      SessionFeature()
-    } withDependencies: {
-      $0.openCodeClient.setAlwaysNotify = { _, id, url in
-        #expect(id == "ses_sheet")
-        written.withValue { $0.append(url) }
-      }
-      $0.sessionNotifications.callbackURL = { _ in callback.value }
-    }
-    await openSheet(store)
-
-    // Notifications off: nothing is written and the sheet says why.
-    await store.send(.sessionSheet(.alwaysNotifyToggled(true))) { $0.sessionSheet?.alwaysNotifyPending = true }
-    await store.receive(\.sessionSheet.alwaysNotifyFinished) {
-      $0.sessionSheet?.alwaysNotifyPending = nil
-      $0.sessionSheet?.failure = .init(title: "Couldn’t Turn On Always Notify", message: "Turn on notifications in Settings first.")
-    }
-    #expect(written.value.isEmpty)
-    await store.send(.sessionSheet(.failureDismissed)) { $0.sessionSheet?.failure = nil }
-
-    callback.setValue(URL(string: "https://relay/v1/notify/abc"))
-    await store.send(.sessionSheet(.alwaysNotifyToggled(true))) { $0.sessionSheet?.alwaysNotifyPending = true }
-    await store.receive(\.sessionSheet.alwaysNotifyFinished) { $0.sessionSheet?.alwaysNotifyPending = nil }
-    await store.receive(\.sessionSheet.delegate.alwaysNotifyChanged) {
-      $0.session?.alwaysNotify = true
-      $0.familySessions[0].alwaysNotify = true
-    }
-
-    await store.send(.sessionSheet(.alwaysNotifyToggled(false))) { $0.sessionSheet?.alwaysNotifyPending = false }
-    await store.receive(\.sessionSheet.alwaysNotifyFinished) { $0.sessionSheet?.alwaysNotifyPending = nil }
-    await store.receive(\.sessionSheet.delegate.alwaysNotifyChanged) {
-      $0.session?.alwaysNotify = false
-      $0.familySessions[0].alwaysNotify = false
-    }
-    #expect(written.value == [URL(string: "https://relay/v1/notify/abc"), nil])
-  }
-
-  @Test func alwaysNotifyAsksForNotificationsWhenNeverAsked() async {
-    // Until the app asks, iOS Settings has no Notifications row to turn on,
-    // so "Turn on notifications in Settings first" would be a dead end.
-    let permission = LockIsolated(NotificationPermission.notDetermined)
-    let requests = LockIsolated(0)
-    let written = LockIsolated<[URL?]>([])
-    let store = TestStore(initialState: SessionFeature.State(server: server, session: session(), cachedItems: [])) {
-      SessionFeature()
-    } withDependencies: {
-      $0.openCodeClient.setAlwaysNotify = { _, _, url in written.withValue { $0.append(url) } }
-      $0.notificationPermission.status = { permission.value }
-      $0.notificationPermission.request = {
-        requests.withValue { $0 += 1 }
-        permission.setValue(.enabled)
-        return .enabled
-      }
-      $0.sessionNotifications.callbackURL = { _ in
-        permission.value == .enabled ? URL(string: "https://relay/v1/notify/abc") : nil
-      }
-    }
-    await openSheet(store)
-
-    await store.send(.sessionSheet(.alwaysNotifyToggled(true))) { $0.sessionSheet?.alwaysNotifyPending = true }
-    await store.receive(\.sessionSheet.alwaysNotifyFinished) { $0.sessionSheet?.alwaysNotifyPending = nil }
-    await store.receive(\.sessionSheet.delegate.alwaysNotifyChanged) {
-      $0.session?.alwaysNotify = true
-      $0.familySessions[0].alwaysNotify = true
-    }
-    #expect(requests.value == 1)
-    #expect(written.value == [URL(string: "https://relay/v1/notify/abc")])
-
-    // Already decided: never prompts again.
-    await store.send(.sessionSheet(.alwaysNotifyToggled(false))) { $0.sessionSheet?.alwaysNotifyPending = false }
-    await store.receive(\.sessionSheet.alwaysNotifyFinished) { $0.sessionSheet?.alwaysNotifyPending = nil }
-    await store.receive(\.sessionSheet.delegate.alwaysNotifyChanged) {
-      $0.session?.alwaysNotify = false
-      $0.familySessions[0].alwaysNotify = false
-    }
-    permission.setValue(.disabled)
-    await store.send(.sessionSheet(.alwaysNotifyToggled(true))) { $0.sessionSheet?.alwaysNotifyPending = true }
-    await store.receive(\.sessionSheet.alwaysNotifyFinished) {
-      $0.sessionSheet?.alwaysNotifyPending = nil
-      $0.sessionSheet?.failure = .init(title: "Couldn’t Turn On Always Notify", message: "Turn on notifications in Settings first.")
-    }
-    #expect(requests.value == 1)
-  }
-
   @Test func copySessionIDMenuActionWritesToPasteboard() async {
     let copied = LockIsolated<[String]>([])
     let store = TestStore(initialState: SessionFeature.State(server: server, session: session("ses_copy_target"), cachedItems: [])) {
@@ -909,15 +789,16 @@ struct SessionSheetTests {
     let fixture = WireFixture { request in
       switch request.path {
       case "/api/model":
-        .json(status: 200, body: #"{"data":[{"id":"alias","modelID":"api-model","providerID":"p","name":"Model","enabled":true,"status":"active","limit":{"context":400000,"output":32000}},{"id":"same","modelID":"same","providerID":"p","name":"Same","enabled":true,"status":"active","limit":{"context":0,"output":1}}]}"#)
+        .json(status: 200, body: #"{"data":[{"id":"alias","modelID":"api-model","providerID":"p","name":"Model","enabled":true,"status":"active","limit":{"context":400000,"output":32000}},{"id":"same","modelID":"same","providerID":"p","name":"Same","enabled":true,"status":"active","limit":{"context":0,"output":1}},{"id":"thinks","modelID":"thinks","providerID":"p","name":"Thinks","enabled":true,"status":"active","variants":[{"id":"low"},{"id":"high"}],"defaultVariant":"low"},{"id":"odd","modelID":"odd","providerID":"p","name":"Odd","enabled":true,"status":"active","variants":[{"id":"low"}],"defaultVariant":"max"}]}"#)
       default:
         .json(status: 200, body: #"{"data":null}"#)
       }
     }
     defer { fixture.close() }
     let catalog = try await OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
-    #expect(catalog.models.map(\.contextLimit) == [400_000, nil])
-    #expect(catalog.models.map(\.catalogID) == ["alias", nil])
+    #expect(catalog.models.map(\.contextLimit) == [400_000, nil, nil, nil])
+    #expect(catalog.models.map(\.catalogID) == ["alias", nil, nil, nil])
+    #expect(catalog.models.map(\.defaultVariant) == [nil, nil, "low", nil], "A default it doesn't offer is no default")
     #expect(catalog.models[0].matches(.init(id: "alias", providerID: "p")))
     #expect(!catalog.models[0].matches(.init(id: "api-model", providerID: "p")))
     #expect(catalog.models.model(for: .init(id: "api-model", providerID: "p")) == nil)

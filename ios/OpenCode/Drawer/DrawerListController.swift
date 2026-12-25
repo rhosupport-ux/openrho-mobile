@@ -106,8 +106,11 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
 
   @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
 
-  isolated deinit {
-    release?.link.stop()
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      release?.link.stop()
+    }
   }
 
   override func viewDidLoad() {
@@ -136,7 +139,7 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
     view.addSubview(collectionView)
     self.collectionView = collectionView
 
-    // New Session and Settings are SwiftUI over the list; this transparent
+    // New Chat and Settings are SwiftUI over the list; this transparent
     // band under them tells the scroll view where its bottom soft edge runs.
     edgeContainer.isUserInteractionEnabled = false
     let edge = UIScrollEdgeElementContainerInteraction()
@@ -402,7 +405,18 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
     }
     let ghostRegistration = UICollectionView.CellRegistration<DrawerListGhostCell, Int> { [weak self] cell, _, index in
       guard let self else { return }
-      cell.configure(index: index, style: self.model.style, reducedMotion: self.inputs.reducedMotion)
+      cell.configure(index: index, style: self.model.style, reducedMotion: self.inputs.reducedMotion, waits: self.model.ghostsWait)
+    }
+    let titledHeaderRegistration = UICollectionView.CellRegistration<DrawerListTitledHeaderCell, DrawerListItem> { [weak self] cell, _, item in
+      guard let self else { return }
+      switch item {
+      case let .computerHeader(serverID, name):
+        cell.configure(name: name, identifier: "drawer-computer-\(serverID)", style: self.model.style)
+      case let .projectHeader(projectID, name):
+        cell.configure(name: name, identifier: "drawer-project-\(projectID)", style: self.model.style)
+      default:
+        break
+      }
     }
     let hostedRegistration = UICollectionView.CellRegistration<DrawerListHostedCell, DrawerListItem> { [weak self] cell, _, item in
       guard let self else { return }
@@ -417,6 +431,8 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
         collectionView.dequeueConfiguredReusableCell(using: headerRegistration, for: indexPath, item: kind)
       case let .ghost(index):
         collectionView.dequeueConfiguredReusableCell(using: ghostRegistration, for: indexPath, item: index)
+      case .computerHeader, .projectHeader:
+        collectionView.dequeueConfiguredReusableCell(using: titledHeaderRegistration, for: indexPath, item: item)
       case .catchUp, .whatsNew, .deletionError, .empty, .footer, .archived, .serverNote:
         collectionView.dequeueConfiguredReusableCell(using: hostedRegistration, for: indexPath, item: item)
       }
@@ -467,7 +483,7 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
       return UIHostingConfiguration {
         DrawerServerNoteRow(note: note, style: style) { _ = store.send(.serverSwitchNoteActionTapped) }
       }.margins(.all, 0)
-    case .header, .session, .ghost:
+    case .header, .session, .ghost, .computerHeader, .projectHeader:
       return UIListContentConfiguration.cell()
     }
   }
@@ -478,10 +494,37 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
     let session = row.session
     let isPinned = row.isPinnedSection
     let unread = row.unread
+    // Session List Options: another computer's chat opens by switching there,
+    // and nothing changes it from here.
+    if row.remote {
+      return DrawerListRowActions(
+        select: { [weak self] in self?.actions.selectOnServer(row.server, id) },
+        pressed: {},
+        menu: { UIMenu(children: []) },
+        beginDrag: { _, _ in },
+        lifted: { _ in },
+        togglePin: {},
+        rename: {},
+        toggleRead: {},
+        unhide: nil,
+        archive: {},
+        delete: {},
+        movePinUp: {},
+        movePinDown: {}
+      )
+    }
     return DrawerListRowActions(
       select: { [weak self] in self?.actions.select(id) },
       pressed: { store.send(.drawerRowPressed(id)) },
-      menu: { [weak self] in self?.actions.menu(session, isPinned) ?? UIMenu(children: []) },
+      menu: { [weak self] in
+        guard let self else { return UIMenu(children: []) }
+        let menu = self.actions.menu(session, isPinned)
+        guard row.closable else { return menu }
+        let close = UIAction(title: String(localized: "Close"), image: UIImage(systemName: "xmark")) { _ in
+          self.actions.closeSession(row.server, id)
+        }
+        return menu.replacingChildren(menu.children + [close])
+      },
       beginDrag: { [weak self] dragSession, source in self?.beginPinDrag(id, dragSession: dragSession, source: source) },
       lifted: { [weak self] in self?.setLifted($0) },
       togglePin: { store.send(.togglePin(id)) },
@@ -491,7 +534,8 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
       archive: { store.send(.inboxSidebar(.archiveTapped(sessionID: id, title: session.title))) },
       delete: { store.send(.deleteSessionTapped(id)) },
       movePinUp: { store.send(.movePinUp(id)) },
-      movePinDown: { store.send(.movePinDown(id)) }
+      movePinDown: { store.send(.movePinDown(id)) },
+      close: row.closable ? { [weak self] in self?.actions.closeSession(row.server, id) } : nil
     )
   }
 
@@ -968,13 +1012,14 @@ extension DrawerListController: UIGestureRecognizerDelegate {
   }
 }
 
-/// The drawer's list. Rows scrolled under New Session, Call and Settings never
+/// The drawer's list. Rows scrolled under New Chat, Call and Settings never
 /// take a touch there: the band their controls cover (`footerBand`, the bar's
 /// safe area plus the controls' raised reach) is outside the list, so a tap
 /// aimed at a button — or catching a margin, gap, corner or disabled button —
 /// can't open the session beneath it, wherever the SwiftUI controls' own hit
 /// regions happen to end.
 final class DrawerListCollectionView: UICollectionView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var footerBand: CGFloat = 0
   var suppressesFooterHits: () -> Bool = { true }
   var onFocusUpdateSettled: (() -> Void)?
@@ -1081,5 +1126,6 @@ struct DrawerListView: UIViewControllerRepresentable {
 /// under the status bar would also pad itself by UIKit's and grow, pushing
 /// every row below it back down.
 final class DrawerListHostedCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   override var safeAreaInsets: UIEdgeInsets { .zero }
 }

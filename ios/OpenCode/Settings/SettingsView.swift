@@ -22,6 +22,8 @@ struct SessionSettingsView: View {
   /// Opened from a failed call's card: Voice, and the page under it, are
   /// pushed at once.
   var voicePage: VoiceSettingsPage? = nil
+  /// Opened from an empty chat's Add a Key: Keys is pushed at once.
+  var keysPage = false
   /// Nil when this build offers no notifications.
   var notifications: StoreOf<HomeFeature>? = nil
   /// Home, for What’s New and the pages its features try.
@@ -35,11 +37,13 @@ struct SessionSettingsView: View {
 #if !APP_STORE
   @Shared(.developerMode) private var developerMode = false
 #endif
-  @Shared(.experimental(.hideModels)) private var hideModelsExperiment = false
   @State private var renamingServer: ServerRenamePrompt?
   /// A failed call's card opens Settings at Voice.
   @State private var showsVoice = false
   @State private var openedVoicePage = false
+  /// An empty chat's Add a Key opens Settings at Keys.
+  @State private var showsKeys = false
+  @State private var openedKeysPage = false
 
   var body: some View {
     NavigationStack {
@@ -48,6 +52,9 @@ struct SessionSettingsView: View {
           ToolbarItem(placement: .topBarLeading) {
             Button("Back", systemImage: "chevron.backward", action: onClose)
               .accessibilityIdentifier("BackButton")
+          }
+          ToolbarItem(placement: .topBarTrailing) {
+            AppearanceModeMenu { home.send(.settings(.appearanceColorSchemeChanged($0))) }
           }
         }
         .background { SettingsNavigationReader(navigator: navigator).frame(width: 0, height: 0) }
@@ -84,7 +91,7 @@ struct SessionSettingsView: View {
       ServerDetailsSettingsSection(server: server)
 #endif
 
-      // Preferences: Appearance, Sessions, Voice, and Notifications; then What’s New.
+      // Preferences: Appearance, Sessions, Models, Voice, Models on this iPhone, and Notifications; then What’s New.
       Section {
         NavigationLink {
           AppearanceSettingsView { home.send(.settings($0)) }
@@ -99,35 +106,59 @@ struct SessionSettingsView: View {
             openAtLaunchTitle: home.openAtLaunchTitle
           ) { home.send(.settings($0)) }
         } label: {
-          SettingsRow("Sessions", symbol: "bubble.left.fill", color: .blue)
+          SettingsRow("Chats", symbol: "bubble.left.fill", color: .blue)
         }
         .accessibilityIdentifier("settings-sessions")
-        if ExperimentalFeature.hideModels.isActive(hideModelsExperiment) {
-          NavigationLink {
-            ModelVisibilitySettingsView(server: home.server)
-          } label: {
-            SettingsRow("Models", symbol: "cpu", color: .teal)
-          }
-          .accessibilityIdentifier("settings-models")
+        NavigationLink {
+          ModelVisibilitySettingsView(server: home.server)
+        } label: {
+          SettingsRow("Models", symbol: "cpu", color: .teal)
         }
+        .accessibilityIdentifier("settings-models")
+        NavigationLink {
+          KeysView(server: home.server) { home.send(.settingsKeysSaved) }
+        } label: {
+          SettingsRow("Keys", symbol: "key.fill", color: .brown)
+        }
+        .accessibilityIdentifier("settings-keys")
+        NavigationLink {
+          WhatMayItDoView(server: home.server)
+        } label: {
+          SettingsRow("What May It Do", symbol: "hand.raised.fill", color: .orange)
+        }
+        .accessibilityIdentifier("settings-what-may-it-do")
+        NavigationLink {
+          SkillsView(server: home.server)
+        } label: {
+          SettingsRow("Skills", symbol: "book.closed", color: .purple)
+        }
+        .accessibilityIdentifier("settings-skills")
+        NavigationLink {
+          ConnectorsView(server: home.server)
+        } label: {
+          SettingsRow("Connectors", symbol: "server.rack", color: .teal)
+        }
+        .accessibilityIdentifier("settings-connectors")
         NavigationLink {
           VoiceSettingsView(server: home.server, sessions: home.sessions) { home.send(.settings($0)) }
         } label: {
           SettingsRow("Voice", symbol: "waveform", color: .indigo, value: voiceModeEnabled ? "On" : "Off")
         }
         .accessibilityIdentifier("settings-voice")
+        NavigationLink {
+          PhoneModelsView()
+        } label: {
+          SettingsRow("Models on this iPhone", symbol: "iphone.gen3", color: .mint)
+        }
+        .accessibilityIdentifier("settings-phone-models")
         if let notifications {
           NavigationLink {
             NotificationSettingsView(store: notifications)
           } label: {
             SettingsRow("Notifications", symbol: "bell.badge.fill", color: .red,
-                        value: notifications.notificationPermission == .enabled ? "On" : "Off")
+                        value: notifications.isNotificationsOn ? "On" : "Off")
           }
           .accessibilityIdentifier("settings-notifications")
-        } else if !SessionNotifications.isAvailable {
-          // This build has no notification relay (Project.swift NOTIFY_RELAY_URL): say so, not hide it.
-          SettingsRow("Notifications", symbol: "bell.badge.fill", color: .gray, value: "Not available yet")
-            .accessibilityIdentifier("settings-notifications-unavailable")
         }
       }
 #if APP_STORE
@@ -156,6 +187,7 @@ struct SessionSettingsView: View {
         }
         .foregroundStyle(.primary)
         .accessibilityIdentifier("settings-privacy-policy")
+        LicensesRow()
       } footer: {
         Text(AppVersion.current.label)
           .font(.footnote.monospacedDigit())
@@ -186,6 +218,7 @@ struct SessionSettingsView: View {
           SettingsRow("What’s New", symbol: "sparkles", color: .orange)
         }
         .accessibilityIdentifier("settings-whats-new")
+        LicensesRow()
         ControlsAndShortcutsSettingsRow()
         if FeedbackConfiguration.isAvailable {
           Button {
@@ -233,10 +266,18 @@ struct SessionSettingsView: View {
     .navigationDestination(isPresented: $showsVoice) {
       VoiceSettingsView(server: home.server, sessions: home.sessions, opensPage: voicePage) { home.send(.settings($0)) }
     }
+    .navigationDestination(isPresented: $showsKeys) {
+      KeysView(server: home.server) { home.send(.settingsKeysSaved) }
+    }
     .onAppear {
       guard voicePage != nil, !openedVoicePage else { return }
       openedVoicePage = true
       showsVoice = true
+    }
+    .onChange(of: keysPage, initial: true) { _, keys in
+      guard keys, !openedKeysPage else { return }
+      openedKeysPage = true
+      showsKeys = true
     }
   }
 }

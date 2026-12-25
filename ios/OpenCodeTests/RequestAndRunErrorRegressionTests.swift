@@ -188,6 +188,13 @@ struct RequestAndRunErrorRegressionTests {
       #expect(item.action == .switchModel)
     }
 
+    // RHOBEAR's empty balance is money, not a limit that resets; it reads as it does on the desktop.
+    let credit = OpenCodeRunError(type: "provider.quota", message: "Your RHOBEAR balance has run out. Add credit at https://api.rhobear.ai/buy/api")
+    #expect(credit.line == "You’re out of credit")
+    #expect(credit.action == .switchModel)
+    #expect(credit.details == "provider.quota\nYour RHOBEAR balance has run out.", "Details and Copy leave the shop's address out too")
+    #expect(OpenCodeRunError(type: "provider.quota", message: "Insufficient balance").line == "Usage limit reached")
+
     // Unmapped error surfaces cleaned human-readable message instead of generic "The run stopped with an error".
     let unmappedPlain = OpenCodeRunError(type: "unknown", message: "Error: Custom provider daily quota exceeded.")
     #expect(unmappedPlain.line == "Custom provider daily quota exceeded")

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -113,6 +115,80 @@ struct ServerFlowTests {
     #expect(store.state.home?.serverSwitchNote?.action == "Try Again")
   }
 
+
+  /// Session List Options: a switch that goes back on its own leaves the draft
+  /// where it was written.
+  @Test
+  func aSwitchThatGoesBackKeepsTheDraftOnTheComputerItCameFrom() async {
+    let clock = TestClock()
+    var state = connectedState()
+    state.home?.sessionDetail = SessionFeature.State(server: laptop, draftProject: nil, projects: [])
+    state.home?.sessionDetail?.draft = "Half typed"
+    let store = store(state, clock: clock) {
+      $0.health = { _ in
+        try? await Task.sleep(for: .seconds(3600))
+      }
+    }
+    await switchToStudio(store)
+    await clock.advance(by: .seconds(ServerFlowTunables.timeout.value))
+    await store.receive(\.serverSwitchTimedOut) {
+      self.switchedBack(&$0, reason: .timedOut(ServerFlowTunables.timeout.value))
+    }
+    #expect(store.state.home?.server.persistenceID == laptop.persistenceID)
+    #expect(store.state.home?.sessionDetail?.draft == "Half typed", "The draft is still there on the computer it came from")
+  }
+
+  /// A new chat's other computer: the new chat waits for the switch, and is
+  /// forgotten when the switch goes back.
+  @Test
+  func aNewChatOnAnotherComputerIsForgottenWhenTheSwitchGoesBack() async {
+    let clock = TestClock()
+    let store = store(connectedState(), clock: clock) {
+      $0.health = { _ in
+        try? await Task.sleep(for: .seconds(3600))
+      }
+    }
+    await store.send(.home(.newSessionOnServerTapped(studio))) {
+      $0.pendingSystemAction = SystemAction(serverKey: SessionDirectory.serverKey(for: self.studio.persistenceID), destination: .draft(projectID: nil))
+      $0.returnServer = self.laptop
+      $0.home?.switchingTo = self.studio
+      $0.load(self.studio)
+      $0.connection = .connecting
+      $0.connectionGeneration = 1
+      $0.connectionAttempt = .init(id: 1, server: self.studio, switchesBack: true)
+    }
+    await clock.advance(by: .seconds(ServerFlowTunables.timeout.value))
+    await store.receive(\.serverSwitchTimedOut) {
+      self.switchedBack(&$0, reason: .timedOut(ServerFlowTunables.timeout.value))
+      $0.pendingSystemAction = nil
+    }
+  }
+
+  /// Session List Options: a new chat's computer row switches with the existing
+  /// switch, and the draft is saved on the computer it leaves.
+  @Test
+  func aNewChatsComputerRowSavesTheDraftOnTheComputerItLeaves() async {
+    let persistence = ComposerPersistence.inMemory(debounce: .seconds(60))
+    await withDependencies {
+      $0.defaultAppStorage = .inMemory
+      $0.defaultFileStorage = .inMemory
+    } operation: {
+      var state = HomeFeature.State(server: laptop, snapshot: snapshot)
+      state.sessionDetail = SessionFeature.State(server: laptop, draftProject: nil, projects: [])
+      state.sessionDetail?.draft = "Half typed"
+      let store = TestStore(initialState: state) {
+        HomeFeature()
+      } withDependencies: {
+        $0.composerPersistence = persistence
+      }
+      store.exhaustivity = .off(showSkippedAssertions: false)
+      await store.send(.sessionDetail(.presented(.delegate(.switchServer(studio)))))
+      await store.receive(\.newSessionOnServerTapped, studio)
+      await store.skipInFlightEffects(strict: false)
+      #expect(persistence.loadDraft(serverID: laptop.persistenceID, sessionID: nil)?.draft.text == "Half typed")
+      #expect(persistence.loadDraft(serverID: studio.persistenceID, sessionID: nil) == nil, "Nothing is written on the other computer")
+    }
+  }
   @Test
   func anUnreachableServerGoesBackAndIsMarkedInTheMenu() async {
     let store = store(connectedState()) {
@@ -293,19 +369,115 @@ struct ServerFlowTests {
     failedApp.connection = .failed(message: "Offline", context: .init(server: studio, phase: .connect, attempt: 1))
     #expect(failedApp.failureTitle(defaultPhase: .connect) == "Couldn’t Connect to Studio")
     failedApp.connection = .failed(message: "Offline", context: nil)
-    #expect(failedApp.connectFailureTitle == "Couldn’t Connect to Server")
+    #expect(failedApp.connectFailureTitle == "Couldn’t Connect to Your Computer")
     failedApp.connection = .failed(message: "Offline", phase: .pair, context: nil)
     #expect(failedApp.failureTitle(defaultPhase: .connect) == "Couldn’t Pair")
     #expect(AppFeature.State().failureTitle(defaultPhase: .pair) == "Couldn’t Pair")
+
+    let now = Date(timeIntervalSince1970: 1_000_000)
+    func away(_ reason: ServerAbsence.Reason, seen: TimeInterval? = 7_200, rejected: Bool = false) -> ServerConnectionNotice? {
+      ServerConnectionNotice(
+        status: .disconnected, credentialsRejected: rejected, errorMessage: nil, server: studio, isSwitching: false,
+        absence: ServerAbsence(reason: reason, lastSeen: seen.map { now.addingTimeInterval(-$0) }), now: now
+      )
+    }
+    #expect(away(.closed)?.title == "OpenRho is closed on Studio")
+    #expect(away(.closed)?.detail == "Last seen 2 hours ago")
+    #expect(away(.closed, seen: -3)?.detail == "Last seen just now")
+    #expect(away(.switchedOff)?.title == "Phone access is off on Studio")
+    #expect(away(.lost)?.title == "Studio is off or has no internet")
+    #expect(away(.notConnected, seen: nil)?.title == "Studio isn’t connected")
+    #expect(away(.notConnected, seen: nil)?.detail == "OpenRho may be closed there")
+    #expect(away(.noInternet)?.title == "You have no internet")
+    #expect(away(.noInternet)?.detail == "Your chats are still here to read")
+    #expect(away(.closed)?.action == "Try Again")
+    #expect(away(.closed)?.primary == .retry)
+    #expect(away(.closed, rejected: true)?.kind == .signInFailed, "a refused sign-in comes first")
 
     let signIn = notice(.disconnected, rejected: true, error: "Unauthorized")
     #expect(signIn?.title == "Couldn’t sign in to Studio")
     #expect(signIn?.detail == nil)
     #expect(signIn?.action == "Pair Again")
     #expect(signIn?.primary == .pairAgain)
+
+    let account = OpenCodeServer(
+      url: "https://cloud.test/v1/machines/m1/c",
+      username: "",
+      password: "",
+      headers: [.init(name: "Authorization", value: "Bearer rho_session_1")]
+    )
+    let refused = ServerConnectionNotice(
+      status: .disconnected,
+      credentialsRejected: true,
+      errorMessage: "Unauthorized",
+      server: account,
+      isSwitching: false
+    )
+    #expect(refused?.action == "Sign In", "a computer from the account has nothing to pair")
+    #expect(refused?.primary == .signIn)
+    #expect(ServerSwitchNote(server: account, returnedTo: "Laptop", reason: .signInFailed).action == "Sign In")
+    #expect(ServerSwitchNote(server: account, returnedTo: "Laptop", reason: .unreachable).action == "Try Again")
   }
 
   // MARK: Drawer list
+
+  @Test
+  func aRowNamesItsModelAsTheComputerDoesOrFromItsID() {
+    func chat(_ id: String, _ model: OpenCodeModelRef?) -> OpenCodeSession {
+      OpenCodeSession(id: id, title: id, projectID: "p", directory: "/p", updatedAt: .distantPast, model: model)
+    }
+    var filled = snapshot
+    filled.sessions = [
+      chat("a", OpenCodeModelRef(id: "claude-opus-5-5", providerID: "anthropic", variant: "high")),
+      chat("b", OpenCodeModelRef(id: "gpt-5-6-luna", providerID: "openai")),
+      chat("c", nil),
+    ]
+    let inputs = DrawerListInputs(
+      selectedSessionID: nil, reducedMotion: false, increasedContrast: false,
+      isDrawerVisible: true, customBottom: false, hardBottomEdge: false, topGap: 0, bottomGap: 0,
+      style: DrawerListStyle(),
+      modelNamesByServer: [laptop.persistenceID: ModelDisplayNames(models: [OpenCodeModel(modelID: "claude-opus-5-5", providerID: "anthropic", name: "Claude Opus 5.5")])]
+    )
+    var rows = DrawerListModel.build(
+      state: HomeFeature.State(server: laptop, snapshot: filled), inputs: inputs,
+      liftedID: nil, catchUpMounted: false, whatsNewMounted: false
+    ).rows
+    #expect(rows["a"]?.model == "Opus 5.5")
+    #expect(rows["b"]?.model == "GPT 5.6 Luna")
+    #expect(rows["c"]?.model == nil)
+    rows["a"]?.state = .works
+    #expect(rows["a"]?.detail == "Working · Opus 5.5")
+    // What became of its work stands last, and takes the place of the words that say the same.
+    rows["a"]?.sign = .needsWork
+    #expect(rows["a"]?.detail == "Working · Opus 5.5 · Needs Work")
+    rows["a"]?.state = AgentState(name: .pullRequestOpen)
+    #expect(rows["a"]?.detail == "Opus 5.5 · Needs Work")
+    rows["a"]?.session.startedBy = "Shop"
+    #expect(rows["a"]?.detail == "Started by Shop · Opus 5.5 · Needs Work")
+    var home = HomeFeature.State(server: laptop, snapshot: filled)
+    home.pushedSigns = ["b": .merged]
+    let merged = DrawerListModel.build(state: home, inputs: inputs, liftedID: nil, catchUpMounted: false, whatsNewMounted: false).rows["b"]
+    #expect(merged?.detail == "GPT 5.6 Luna · Merged")
+  }
+
+  @Test
+  func aServerReadForTheFirstTimeShowsGreyRowsUntilItAnswersOrIsOutOfReach() {
+    var home = HomeFeature.State(server: laptop, snapshot: snapshot, loaded: false)
+    let inputs = DrawerListInputs(
+      selectedSessionID: nil, reducedMotion: false, increasedContrast: false,
+      isDrawerVisible: true, customBottom: false, hardBottomEdge: false, topGap: 0, bottomGap: 0,
+      style: DrawerListStyle()
+    )
+    func recents() -> [DrawerListItem]? {
+      DrawerListModel.build(state: home, inputs: inputs, liftedID: nil, catchUpMounted: false, whatsNewMounted: false).sections[.recents]
+    }
+    #expect(recents() == (0..<DrawerListModel.ghostCount).map(DrawerListItem.ghost))
+    home.connection.connectionStatus = .disconnected
+    #expect(recents()?.contains(where: \.isGhost) != true, "nothing is coming")
+    home.connection.connectionStatus = .connected
+    home.snapshotLoaded = true
+    #expect(recents()?.first == .empty)
+  }
 
   @Test
   func ghostRowsHoldTheListUntilTheServerAnswers() {

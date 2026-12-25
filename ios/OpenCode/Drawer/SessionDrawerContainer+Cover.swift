@@ -65,6 +65,7 @@ extension SessionDrawerViewController {
 }
 
 final class DrawerCoverView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onActivate: () -> Void = {}
 
   override func accessibilityActivate() -> Bool {

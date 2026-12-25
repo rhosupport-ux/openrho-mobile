@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -127,7 +129,7 @@ extension SessionView {
       addLibraryPhotos(plusPhotos.picks)
     case let .sheetStepLevel(steps):
       guard store.activePicker == .model, let model = store.currentModelInfo else { return }
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       guard scale.isAdjustable else { return }
       store.send(.modelLevelPicked(model, scale.stepped(from: store.rememberedLevel(for: model), by: steps)))
     case .sheetPickCurrent:
@@ -146,7 +148,7 @@ extension SessionView {
           // Its label grows over the title.
           .zIndex(1)
       }
-      // One capsule from the draft on: New Session over its project, then
+      // One capsule from the draft on: New Chat over its project, then
       // the session's title, in place.
       headerTitle
       .background {
@@ -182,14 +184,15 @@ extension SessionView {
     }
   }
 
-  /// What the header capsule reads: a draft's New Session, and once its
+  /// What the header capsule reads: a draft's New Chat, and once its
   /// session exists the session's title. The server's placeholder title
   /// reads the same as the draft's, so the first send changes nothing here;
   /// a real title blur-replaces it in the same capsule.
   private var headerTitleText: String? {
-    guard let session = store.session else { return store.isDraft ? "New Session" : nil }
+    let untitled = "New Chat"
+    guard let session = store.session else { return store.isDraft ? untitled : nil }
     let title = session.title.trimmingCharacters(in: .whitespacesAndNewlines)
-    if title.isEmpty || title.caseInsensitiveCompare("New session") == .orderedSame { return "New Session" }
+    if ["", "new session", "untitled session"].contains(title.lowercased()) { return untitled }
     return session.title
   }
 
@@ -211,9 +214,9 @@ extension SessionView {
       let project = headerProjectName
       let projectStyle = Self.headerProjectColor(for: colorSchemeContrast)
       let isDraft = store.isDraft
-      // A session just made from this draft reads New Session as the draft
+      // A session just made from this draft reads New Chat as the draft
       // did, without a resync's breathing.
-      let isSyncing = !isDraft && !(store.session?.id == store.draftBecameSessionID && latestTitle == "New Session")
+      let isSyncing = !isDraft && !(store.session?.id == store.draftBecameSessionID && latestTitle == "New Chat")
         && (store.isResyncing || store.sessionSheet?.operation == .autoRenaming)
       // Auto Rename's new title waits for the breath to ease back to full;
       // another session switched in place shows its own title at once.
@@ -268,12 +271,12 @@ extension SessionView {
           if let onCatchUpOpen {
             Button(action: onCatchUpOpen) { titleView.openCodeTapTarget() }
               .buttonStyle(.plain)
-              .accessibilityHint("Opens the session and leaves Catch Up")
+              .accessibilityHint("Opens the chat and leaves Catch Up")
           } else {
             // A draft's capsule chooses its project; a session's shows its details.
             Button { if isDraft { store.send(.projectButtonTapped) } else { showSessionInfo() } } label: { titleView.openCodeTapTarget() }
               .buttonStyle(.plain)
-              .accessibilityHint(isDraft ? (store.canChooseProject ? "Chooses where the session starts" : "") : "Shows session details")
+              .accessibilityHint(isDraft ? (store.canChooseProject ? "Chooses where the chat starts" : "") : "Shows chat details")
           }
         }
         .accessibilityLabel(
@@ -291,7 +294,7 @@ extension SessionView {
         }
         .accessibilityIdentifier(isDraft ? "draft-title" : "session-title")
         .accessibilityValue(
-          isDraft ? "" : [store.isBusy ? "Running" : "Idle", store.isResyncing ? "Syncing" : store.refreshFailed ? "Last known" : nil]
+          isDraft ? "" : [store.isBusy ? "Running" : nil, store.isResyncing ? "Syncing" : store.refreshFailed ? "Last known" : nil]
             .compactMap { $0 }.joined(separator: ", ")
         )
       }
@@ -318,9 +321,12 @@ extension SessionView {
     let size = HeaderBlurTunables.buttonSize.value
     return HStack(spacing: 8) {
       if let rootID = store.familyRootID, rootID != store.session?.id {
-        floatingControl("arrow.uturn.backward", label: "Back to main session") {
+        floatingControl("arrow.uturn.backward", label: "Back to main chat") {
           store.send(.familyPicked(rootID))
         }
+      }
+      if showsSessionMenu, let guardState = store.guardState, guardState.now.mode == .go {
+        JustGoSign(ends: guardState.ends) { store.send(.guardChoice(.picked(.big))) }
       }
       if showsSessionMenu {
         if hostsSessionMenu {
@@ -363,11 +369,14 @@ extension SessionView {
       Label("More", systemImage: "ellipsis")
     }
     .accessibilityIdentifier("session-menu")
+    .task(id: "\(store.session?.id ?? "") \(store.isBusy) \(store.isResyncing)") { store.send(.pushed(.asked)) }
+    // Again after a lost connection: the computer may have changed the choice meanwhile.
+    .task(id: "\(store.session?.id ?? "") \(store.isResyncing)") { store.send(.guardChoice(.shown)) }
   }
 
   @ViewBuilder
   private var sessionMenuItems: some View {
-    let title = store.session?.title ?? "Session"
+    let title = store.session?.title ?? "Chat"
     Section {
       if let isPinned = listContext.isPinned {
         Button(isPinned ? "Unpin" : "Pin", systemImage: isPinned ? "pin.slash" : "pin") {
@@ -377,7 +386,9 @@ extension SessionView {
       Button("Rename", systemImage: "pencil") {
         store.send(.sessionMenu(.renameTapped(currentTitle: title)))
       }
-      Button("Copy Session ID", systemImage: "square.on.square") {
+      // Each time the menu opens: the computer may have changed the choice.
+      .onAppear { store.send(.guardChoice(.shown)) }
+      Button("Copy Chat ID", systemImage: "square.on.square") {
         store.send(.sessionMenu(.copySessionIDTapped))
       }
       if listContext.isPinned != nil {
@@ -396,17 +407,35 @@ extension SessionView {
         ))
         .accessibilityIdentifier("session-menu-open-at-launch")
       }
+      Toggle("Read Answers Aloud", systemImage: "speaker.wave.2", isOn: Binding($readsAnswersAloud))
+        .accessibilityIdentifier("session-menu-read-answers")
+      Picker(selection: Binding(get: { store.thinkingView }, set: { store.send(.thinkingViewChanged($0)) })) {
+        ForEach(ThinkingView.allCases, id: \.self) { Text($0.title).tag($0) }
+      } label: {
+        Label("Thinking", systemImage: "brain")
+      }
+      .pickerStyle(.menu)
+      .accessibilityIdentifier("session-menu-thinking")
+      if let guardState = store.guardState {
+        GuardChoiceMenu(guardState: guardState) { store.send(.guardChoice(.picked($0))) }
+      }
     }
     Section {
-      Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }
-      Button("Fork", systemImage: "arrow.triangle.branch") { store.send(.sessionMenu(.forkTapped)) }
-      Menu("Export", systemImage: "square.and.arrow.up") {
-        Button("Markdown") { store.send(.sessionMenu(.exportTapped(.markdown, title: title))) }
-        Button("JSON") { store.send(.sessionMenu(.exportTapped(.json, title: title))) }
+      if store.server.isThisPhone {
+        if let id = store.session?.id { HandOverMenu(sessionID: id).disabled(store.isRunning) }
+      } else {
+        Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }
+        Button("Fork", systemImage: "arrow.triangle.branch") { store.send(.sessionMenu(.forkTapped)) }
+        Menu("Export", systemImage: "square.and.arrow.up") {
+          Button("Markdown") { store.send(.sessionMenu(.exportTapped(.markdown, title: title))) }
+          Button("JSON") { store.send(.sessionMenu(.exportTapped(.json, title: title))) }
+        }
+        Button("Files", systemImage: "folder") { store.send(.filesPageTapped) }
+          .accessibilityIdentifier("session-menu-files")
+        Button("Media", systemImage: "photo.on.rectangle") { store.send(.sessionMediaTapped) }
+          .accessibilityIdentifier("session-menu-media")
       }
-      Button("Media", systemImage: "photo.on.rectangle") { store.send(.sessionMediaTapped) }
-        .accessibilityIdentifier("session-menu-media")
-      Button("Session Info", systemImage: "info.circle") { showSessionInfo() }
+      Button("Chat Info", systemImage: "info.circle") { showSessionInfo() }
       if FeedbackConfiguration.isAvailable {
         Button("Send Feedback", systemImage: "text.bubble") { store.send(.sendFeedbackTapped) }
           .accessibilityIdentifier("session-menu-feedback")
@@ -426,7 +455,7 @@ extension SessionView {
           store.send(.sessionMenu(.archiveTapped))
         }
         .accessibilityIdentifier("session-menu-archive")
-        Button("Delete Session", systemImage: "trash", role: .destructive) {
+        Button("Delete Chat", systemImage: "trash", role: .destructive) {
           store.send(.sessionMenu(.deleteTapped))
         }
       }
@@ -469,7 +498,7 @@ extension SessionView {
         .buttonStyle(.plain)
         .keyboardShortcut(KeyboardShortcut("s", modifiers: [.command, .control]))
         .accessibilityLabel(sidebarShown == true ? "Hide sidebar" : "Show sidebar")
-        .accessibilityValue(badge == .attention ? "A session needs your input" : badge == .unread ? "Unread sessions" : "")
+        .accessibilityValue(badge == .attention ? "A chat needs your input" : badge == .unread ? "Unread chats" : "")
         .accessibilityShowsLargeContentViewer {
           Label(sidebarShown == true ? "Hide sidebar" : "Show sidebar", systemImage: "sidebar.left")
         }

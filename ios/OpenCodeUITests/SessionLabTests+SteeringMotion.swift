@@ -94,7 +94,7 @@ extension SessionLabTests {
       _ = try await fixture(path: "/lab/other-session", body: ["action": "add"])
       try await Task.sleep(for: .seconds(1))
       for (session, arrives) in [("ses_lab_other_upload", true), ("ses_approval_root", false)] {
-        tap(button("Open sessions"))
+        tap(button("Open chats"))
         let row = drawerRow(session)
         try await waitUntil(timeout: 8) { row.exists && row.isHittable }
         try await waitUntilStill([row])

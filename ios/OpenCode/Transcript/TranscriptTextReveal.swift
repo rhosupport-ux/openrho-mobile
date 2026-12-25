@@ -65,6 +65,7 @@ nonisolated enum TextRevealTunables {
 /// a session, scrolling back) is history and appears at once.
 @MainActor
 final class TranscriptTextReveal {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// Short enough to keep up with a fast stream.
   nonisolated static var duration: TimeInterval { TranscriptTunables.textFadeDuration.value }
 

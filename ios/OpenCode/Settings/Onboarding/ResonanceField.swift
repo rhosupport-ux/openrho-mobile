@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import MetalKit
 import SwiftUI
@@ -15,6 +17,8 @@ struct ResonanceFieldView: View {
 
   var scene: ResonanceFieldScene
   var input: ResonanceFieldInput
+  /// Something lies over it: it rests.
+  var isCovered = false
 
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.colorScheme) private var colorScheme
@@ -24,7 +28,7 @@ struct ResonanceFieldView: View {
       state: scene,
       fps: 120,
       isStill: false,
-      isPaused: scenePhase != .active,
+      isPaused: isCovered || scenePhase != .active,
       isDark: colorScheme == .dark,
       makeRenderer: ResonanceFieldRenderer.make
     ) { renderer in
@@ -79,6 +83,7 @@ private struct ResonanceFieldTouches: ViewModifier {
 /// its next frame.
 @MainActor
 final class ResonanceFieldInput {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// A ripple or wake sample waiting for the renderer to stamp it.
   enum Pending {
     case ripple(CGPoint, amplitude: Double)
@@ -305,6 +310,7 @@ nonisolated struct ResonanceCell: Equatable, Sendable {
 /// Springs the field's channels toward the scene and draws it: `resonanceCells`
 /// lights the lattice on the GPU, then `resonanceFragment` rasterises it.
 final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRenderer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private struct Uniforms {
     var res: SIMD4<Float>       // w, h (px), k (px per pt), time (s)
     var mark: SIMD4<Float>      // mark x, y, radius, dark
@@ -355,8 +361,6 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
   private static let tau = 2 * Double.pi
 
   private let kernel: MTLComputePipelineState
-  /// Rho, a still of the orb, premultiplied.
-  private let orb: MTLTexture
 
   /// The scene's state whose weight is 1, and when each state began.
   private var state = ResonanceFieldState.idle
@@ -429,34 +433,13 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
   nonisolated private static let kernel = DotScopeMetalShared.makeCompute(kernel: "resonanceCells")
 
   static func make() -> ResonanceFieldRenderer? {
-    guard let pipeline, let kernel, let orb = makeOrb(device: pipeline.device) else { return nil }
-    return ResonanceFieldRenderer(pipeline, kernel: kernel.pipeline, orb: orb)
+    guard let pipeline, let kernel else { return nil }
+    return ResonanceFieldRenderer(pipeline, kernel: kernel.pipeline)
   }
 
-  static func makeOrb(device: MTLDevice) -> MTLTexture? {
-    guard let image = UIImage(named: "ResonanceOrb")?.cgImage else { return nil }
-    let width = image.width, height = image.height
-    let info = CGImageAlphaInfo.premultipliedLast.rawValue
-    guard let space = CGColorSpace(name: CGColorSpace.sRGB),
-          let context = CGContext(
-            data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
-            space: space, bitmapInfo: info
-          ) else { return nil }
-    context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
-    let descriptor = MTLTextureDescriptor.texture2DDescriptor(
-      pixelFormat: .rgba8Unorm, width: width, height: height, mipmapped: false
-    )
-    guard let bytes = context.data, let texture = device.makeTexture(descriptor: descriptor) else { return nil }
-    texture.replace(
-      region: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0, withBytes: bytes, bytesPerRow: width * 4
-    )
-    return texture
-  }
-
-  private init(_ shared: DotScopeMetalShared, kernel: MTLComputePipelineState, orb: MTLTexture) {
+  private init(_ shared: DotScopeMetalShared, kernel: MTLComputePipelineState) {
     self.shared = shared
     self.kernel = kernel
-    self.orb = orb
     super.init()
   }
 
@@ -508,7 +491,7 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
       )
       encoder.endEncoding()
     }
-    shared.encodeTriangle(in: view, commands: commands, uniforms: uniforms, buffer: cells, texture: orb)
+    shared.encodeTriangle(in: view, commands: commands, uniforms: uniforms, buffer: cells)
   }
 
   /// Applies the scene and steps the simulation by the frame's time.
@@ -588,8 +571,8 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
     let live = scene.isLive
     vis.target = live ? 0 : 1
     over.target = live ? 1 : 0
-    bx.target = live ? 56 : Self.markRadius
-    by.target = live ? 56 : Self.markRadius
+    bx.target = live ? 56 : Double(scene.orb)
+    by.target = live ? 56 : Double(scene.orb)
     fin.target = live ? 124 : 0
     dir = live ? -1 : 1
     other.target = scene.showsComputer ? 1 : 0
@@ -715,7 +698,7 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
     var uniforms = Uniforms(
       res: [Float(pixels.width), Float(pixels.height), Float(scale), Float(clock * calm)],
       mark: [
-        Float(mkX.value), Float(mkY.value), Float(Self.markRadius), Float(min(max(theme.value, 0), 1)),
+        Float(mkX.value), Float(mkY.value), Float(bx.value), Float(min(max(theme.value, 0), 1)),
       ],
       st: [Float(weights[0].value), Float(weights[1].value), Float(weights[2].value), Float(weights[3].value)],
       ev: [

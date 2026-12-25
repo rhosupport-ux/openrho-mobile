@@ -62,6 +62,11 @@ struct SessionFeature {
     @ObservationStateIgnored var newMessagesFolded: NewMessagesFold?
     /// False for a catch-up card: the reader's swipe decides whether it was read.
     var readsOnView = true
+    /// What the agent chose to show, drawn in place of the transcript while
+    /// the session is a For You card.
+    var forYou: ForYouCard?
+    /// The card a message was just sent for: Home flies it away.
+    var answeredForYouID: String?
     /// Whether a pending-request snapshot has arrived for this screen yet.
     var hasLoadedPendingRequests = false
     var viewedIdle: [String: Int64] = [:]
@@ -69,9 +74,17 @@ struct SessionFeature {
     /// nil while drafting a new session; set once the first message creates it.
     var session: OpenCodeSession?
     var draftProject: OpenCodeProject?
+    /// Chat when this screen is a chat of the Chat side; nil is Code, as the app always was.
+    var chatSide: ChatSide?
+    /// The home folder a Chat chat's own folder is made under, once its session has an ID.
+    var chatHome: String?
+    /// The Chat side's connectors: what this chat has, the choices kept before its first message, and a failure.
+    var chatConnectors = ChatConnectorsState()
     var projects: [OpenCodeProject] = []
     /// Prompts offered above an empty draft (the first computer's session).
     var starterPrompts: [String] = []
+    /// The first session's computer has nothing to think with yet: OpenRho there still asks.
+    var lacksModels = false
     var items: [OpenCodeTranscriptItem] {
       didSet { itemsRevision = TranscriptItemsRevision() }
     }
@@ -164,6 +177,13 @@ struct SessionFeature {
     var isBackgrounded = false
     /// The Working line's run, for its orb and finale; purely visual.
     var workingRun = WorkingRun()
+    /// The thought arriving on the stream, for the Working line.
+    var liveThought: LiveThought?
+    /// Its words, for whoever opened it.
+    var thoughtWords: ThoughtWords?
+    var thoughtChoice: ThoughtChoice?
+    /// What a long thought was offered, and whether it was answered.
+    var thinkingOffer: ThinkingOffer?
     var dictation = DictationFeature.State()
     /// The scene is active. A held mic's touch that ends while it isn't (the
     /// app leaving, Control Center) was taken by the system, not let go.
@@ -277,11 +297,14 @@ struct SessionFeature {
     /// Bumped when something asks for the keyboard in this composer (a
     /// share continued in the app); the view focuses the field on a change.
     var composerFocusRequest = 0
+    /// Files put a file in the message: the field takes the keyboard once
+    /// the sheet has gone.
+    var focusComposerAfterFilesPage = false
     /// A Send Later share the composer took while empty: Home sends it
     /// (`sharedSendRequested`) once it lands here.
     var sharedSend: SharedComposerDraft.Send?
     /// The IDs the shared send goes under: the ones the share sheet already
-    /// tried (its message, and a New Session it may have created), so a try
+    /// tried (its message, and a New Chat it may have created), so a try
     /// that reached the server can't land twice. Only that send takes them:
     /// they're forgotten whenever it doesn't go (`forgetSharedSend`).
     var sharedMessageID: String?
@@ -330,7 +353,6 @@ struct SessionFeature {
     var sessionLinks: [String: SessionLinkTarget] = [:]
     @Shared(.favoriteModelIDs) var favoriteModelIDs: Set<String>
     @Shared(.modelVisibilityByServer) var modelVisibilityByServer: [String: ModelVisibility]
-    @Shared(.experimental(.hideModels)) var hideModelsExperiment = false
     @Shared(.recentModelIDs) var recentModelIDs: [String] = []
     @Shared(.modelVariants) var modelVariants: [String: String] = [:]
     @Shared(.modelDisplayNamesByServer) var modelDisplayNamesByServer: [String: ModelDisplayNames] = [:]
@@ -342,13 +364,20 @@ struct SessionFeature {
     @Shared(.voiceServerChoice) var voiceServer
     /// Rho Omni's availability inputs, so `voiceRoute` agrees with the call's
     /// own start (`VoiceFeature+Start`) on whether Rho can take it.
-    @Shared(.rhoVoiceCredential) var rhoVoiceCredential
-    @Shared(.rhoVoiceCatalogAnswer) var rhoVoiceCatalogAnswer: RhoVoiceCatalogAnswer?
-    @Shared(.rhoVoiceEntitlement) var rhoVoiceEntitlement: RhoVoiceEntitlement?
+    @Shared(.talkWay) var talkWay
+    @Shared(.talkIntroduced) var talkIntroduced
     @Shared(.serverVoiceSupportByServer) var serverVoiceSupportByServer: [String: ServerVoiceSupport]
     @Shared(.voiceModelsByServer) var voiceModelsByServer: [String: ServerVoiceModelsAnswer]
     @Shared(.uploadUnsupportedServerIDs) var uploadUnsupportedServerIDs: Set<String>
     @Shared(.returnKeySends) var returnKeySends = false
+    @Shared(.thinkingView) var thinkingView = .folded
+    /// How freely this chat's agent works, as the computer last said; nil where it has no such choice.
+    var guardState: GuardState?
+    var guardSessionID: String?
+    /// What this chat's agent pushed, as the computer last said.
+    var pushedWork: PushedWork?
+    /// The newest item when the person put the card away; a newer one shows it again.
+    var closedPushed: PushedBranch?
     @Shared(.sendVoiceAsAudio) var sendVoiceAsAudio = false
 
     /// Plain optional, not `@Presents`: the Session sheet's state outlives the sheet
@@ -360,6 +389,8 @@ struct SessionFeature {
     var sessionSheet: SessionSheetFeature.State?
     /// The server's folders, browsed from the Project sheet; open with it.
     @Presents var folderBrowser: FolderBrowserFeature.State?
+    /// The session's own folder, read from the `…` menu's Files.
+    @Presents var filesPage: FilesPageFeature.State?
     /// Session Media: what the session shared, open with its sheet
     /// (`activePicker == .media`).
     @Presents var sessionMedia: SessionMediaFeature.State?
@@ -520,13 +551,25 @@ struct SessionFeature {
 
     /// The live output sheet for one shell.
     @Presents var shellOutput: ShellOutputFeature.State?
+    /// The report sheet for one reply (OpenRho).
+    @Presents var replyReport: ReplyReportFeature.State?
+    /// Talk with no voice to call: the sheet that says what to do now.
+    var talkNeed: TalkNeed?
+    /// Its button was tapped: what it does waits until the sheet has gone.
+    var continuesTalkSetup = false
+    /// Start Talking was tapped: the call begins once the sheet has gone.
+    var talksAfterSetup = false
+    /// Talk was tapped and the computer is being asked whether it has a voice.
+    var isCheckingTalk = false
+    /// Where Talk was last tapped, kept for the sheet's Try Again.
+    var talkTrigger = CallTrigger.composer
 
     /// Something the person opened over this session: a picker or sheet
     /// (model, project, requests, session), a call, folders, a shell's
     /// output, the in-app browser, or an answer to a request.
     var presentsOverSession: Bool {
-      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil
-        || browser.isOpen || requestDock.isAnswering
+      activePicker != nil || voice != nil || folderBrowser != nil || filesPage != nil || shellOutput != nil
+        || replyReport != nil || talkNeed != nil || browser.isOpen || requestDock.isAnswering
     }
 
     /// Only the transcript's tail can hold the run's current tool.
@@ -627,6 +670,15 @@ struct SessionFeature {
     /// Home paused or resumed this screen's timed reads (`isPollingPaused`).
     case pollingPauseChanged(Bool)
     case voiceTapped
+    /// The empty composer's wave: a call, or how to get one (`+Talk`).
+    case talkTapped(CallTrigger)
+    /// What the computer that would run the call says it has.
+    case talkChecked(serverID: String, epoch: Int, ServerVoiceModelsAnswer)
+    /// The sheet's button, and the sheet gone.
+    case talkSetupTapped
+    /// Start Talking: the call on this device alone.
+    case talkFreeTapped
+    case talkSetupClosed
     /// Dictation let go of the audio session: the call it waited for starts.
     case callAudioYielded(atEar: Bool)
     /// Raise to Talk: the phone came up to the user's ear.
@@ -634,6 +686,17 @@ struct SessionFeature {
     /// Raise to Talk: the phone is at the ear, or left it.
     case atEarChanged(Bool)
     case copyTextTapped(String)
+    /// The Working line, while the model thinks: opens or closes its thoughts.
+    case thoughtTapped
+    /// The session menu's Thinking.
+    case thinkingViewChanged(ThinkingView)
+    case guardChoice(GuardChoiceAction)
+    case pushed(PushedAction)
+    /// One thought has gone on for `ThinkingOffer.after`.
+    case thinkingRanLong(thoughtID: String)
+    /// Nil is Keep Going.
+    case thinkingAskTapped(thoughtID: String, OpenCodeThinkingAsk?)
+    case thinkingAskFailed(sessionID: String, thoughtID: String)
     /// Selected text in an assistant reply quoted into the composer draft.
     case quoteTextTapped(String)
     case voiceExitFinished
@@ -712,12 +775,19 @@ struct SessionFeature {
     case agentsRequested
     case agentsResponse(Result<[OpenCodeAutocompleteAgent], OpenCodeClientError>)
     case agentPicked(String)
+    /// The Chat side's connectors (`SessionFeature+ChatSides.swift`).
+    case chatConnectorsRequested
+    case chatConnectorsResponse(Result<ChatConnectors, OpenCodeClientError>)
+    case chatConnectorToggled(server: String, on: Bool)
+    case chatConnectorSet(server: String, on: Bool, error: OpenCodeClientError?)
     case projectButtonTapped
     /// The Project sheet finished sliding away.
     case projectPickerDismissed
     case projectPicked(OpenCodeProject)
     /// A recent project above a draft's composer was tapped.
     case draftProjectTapped(OpenCodeProject)
+    /// A new chat's computer row: another saved computer, which takes this Home's place.
+    case serverPicked(OpenCodeServer)
     case starterPromptTapped(String)
     /// Swaps the family member on screen in place (Catch Up, a member that
     /// went away). Opening a subagent from its card pushes it instead.
@@ -745,6 +815,9 @@ struct SessionFeature {
     case stopFinished(id: String, failure: String?)
     case shellOutputTapped(String)
     case shellOutput(PresentationAction<ShellOutputFeature.Action>)
+    /// The Report button under a finished reply (`TranscriptEntry.replyEnd`).
+    case reportReplyTapped(entryID: String, text: String)
+    case replyReport(PresentationAction<ReplyReportFeature.Action>)
     case moveToBackgroundFinished(sessionID: String, key: String, OpenCodeClientError?)
     /// A send's delivery ended: its claim, if it never moved the work, lapses.
     case autoBackgroundClaimLapsed(messageID: String, requestEpoch: Int)
@@ -753,6 +826,9 @@ struct SessionFeature {
     case composerSwipedUp
     /// Send a failed message again, with its ID and delivery.
     case failedSendRetryTapped(String)
+    /// One of the For You card's own answers: sent to its session as the
+    /// person's message.
+    case forYouChoiceTapped(ForYouCard.Choice)
     /// Put a failed message's text and attachments back in the composer.
     case failedSendEditTapped(String)
     case failedSendDeleteTapped(String)
@@ -799,10 +875,15 @@ struct SessionFeature {
     case sessionInfoTapped
     case reportProblemTapped
     case sendFeedbackTapped
+    /// The empty chat's Add a Key: Settings at Keys, where a key can be added.
+    case addKeyTapped
     /// A header-menu item: the Session sheet's action without opening it.
     case sessionMenu(SessionSheetFeature.Action)
     case sessionSheet(SessionSheetFeature.Action)
     case folderBrowser(PresentationAction<FolderBrowserFeature.Action>)
+    case filesPage(PresentationAction<FilesPageFeature.Action>)
+    /// Files in the `…` menu: the session's own folder.
+    case filesPageTapped
     /// Opens Session Media, from the Session sheet or the header's `…` menu.
     case sessionMediaTapped
     case sessionMedia(PresentationAction<SessionMediaFeature.Action>)
@@ -821,6 +902,10 @@ struct SessionFeature {
       case openSessionLink(String)
       /// A pushed subagent's call button: the root starts the call here.
       case callRequested
+      /// Talk needs a key first: Settings, on that page.
+      case openVoiceSettings(VoiceSettingsPage)
+      /// A chat with no models: Settings at Keys, where a key can be added.
+      case openKeysSettings
       case togglePin(String)
       /// From the voice agent: pin or unpin, not toggle.
       case setPinned(OpenCodeSession, Bool)
@@ -837,6 +922,8 @@ struct SessionFeature {
       case reportProblem
       /// Send Feedback, from the header's menu: Home opens the form.
       case sendFeedback
+      /// A new chat's computer row: switch to that computer, keeping this draft.
+      case switchServer(OpenCodeServer)
     }
 
     static var micTapped: Self { .dictation(.micTapped) }
@@ -902,6 +989,7 @@ struct SessionFeature {
       .composerAttachments(.fileUploadFinished(id: id, result))
     }
     static func fileRetryTapped(_ id: UUID) -> Self { .composerAttachments(.fileRetryTapped(id)) }
+    static var fileSupportRetried: Self { .composerAttachments(.fileSupportRetried) }
     static func fileRemoved(_ id: UUID) -> Self { .composerAttachments(.fileRemoved(id)) }
     static var locationTapped: Self { .composerAttachments(.locationTapped) }
     static func locationResponse(_ result: Result<SharedLocation, LocationClientError>) -> Self {
@@ -924,7 +1012,6 @@ struct SessionFeature {
   @Dependency(\.composerPersistence) var composerPersistence
   @Dependency(\.undeliveredPrompts) var undeliveredPrompts
   @Dependency(\.promptOutbox) var promptOutbox
-  @Dependency(\.sessionNotifications) var sessionNotifications
   @Dependency(\.haptics) var haptics
   @Dependency(\.soundEffects) var soundEffects
   @Dependency(\.sceneWindow) var sceneWindow

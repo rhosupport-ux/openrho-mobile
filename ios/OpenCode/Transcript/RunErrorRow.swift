@@ -46,12 +46,19 @@ struct RunErrorRow: View {
       glyph
         .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + capHeight / 2 }
         .accessibilityHidden(true)
-      Text(shown)
-        .foregroundStyle(.secondary)
-        .fixedSize(horizontal: false, vertical: true)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(shown)
+          .foregroundStyle(.secondary)
+          .fixedSize(horizontal: false, vertical: true)
+        if let refusedBy = error.refusedBy {
+          Text(verbatim: refusedBy)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+      }
     }
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel(shown)
+    .accessibilityLabel([shown, error.refusedBy].compactMap { $0 }.joined(separator: ", "))
     .accessibilityActions {
       ForEach(actions.dropFirst(), id: \.self) { action in Button(menuTitle(action)) { perform(action) } }
       Button("Copy Error") { copy(error.details) }

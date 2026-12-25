@@ -638,6 +638,7 @@ struct ResolvedTranscriptDrag {
 }
 
 final class TranscriptDragAnchorView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var payload: TranscriptDragPayload?
   var cornerRadius: CGFloat = TranscriptMetrics.cardCornerRadius
   var surfaceStyle: TranscriptDragSurfaceStyle = .card
@@ -783,7 +784,9 @@ final class TranscriptDragAnchorView: UIView {
 /// Coordinates `UIDragInteraction` across a transcript cell's hosting views
 /// without intercepting hit-testing, scrolling, text selection, or menus.
 final class TranscriptCellDragCoordinator: NSObject, UIDragInteractionDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private final class ActiveDrag {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var anchor: TranscriptDragAnchorView?
     let resolved: ResolvedTranscriptDrag
 

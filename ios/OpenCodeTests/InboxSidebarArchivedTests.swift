@@ -67,8 +67,8 @@ struct InboxSidebarArchivedTests {
     #expect(store.state.inboxSidebarArchivedCount == "2+")
     #expect(store.state.inboxSidebarArchivedRows().map(\.id) == ["alpha", "beta"])
     #expect(store.state.inboxSidebarArchivedRows().allSatisfy { $0.project == "opencode" && !$0.unread && $0.line == .none })
-    #expect(InboxSidebarArchivedRow.spokenCount("2+") == "More than 2 sessions")
-    #expect(InboxSidebarArchivedRow.spokenCount("1") == "1 session")
+    #expect(InboxSidebarArchivedRow.spokenCount("2+") == "More than 2 chats")
+    #expect(InboxSidebarArchivedRow.spokenCount("1") == "1 chat")
     // Archived sessions stay out of the inbox and Catch Up.
     #expect(store.state.inboxSidebarRows().map(\.id) == ["live", "older"])
   }

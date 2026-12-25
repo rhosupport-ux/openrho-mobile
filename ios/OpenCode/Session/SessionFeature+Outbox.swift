@@ -239,7 +239,7 @@ extension SessionFeature {
     return submit(
       messageID: failed.id, text: pending.text, attachments: attachments, files: pending.files,
       delivery: pending.delivery, page: pending.page, mentions: pending.mentions, chips: pending.chips,
-      isRetry: true, in: &state
+      connectors: pending.connectors, isRetry: true, in: &state
     )
   }
 

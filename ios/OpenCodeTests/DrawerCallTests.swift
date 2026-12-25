@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -182,21 +184,26 @@ struct DrawerCallTests {
     voiceSetUp(false)
     var state = home()
     state.sessionDetail = SessionFeature.State(server: server, session: newer, cachedItems: [])
-    #expect(!state.drawerShowsCallButton)
     var voice = VoiceFeature.State(server: server, session: newer)
     voice.phase = .live
     state.sessionDetail?.voice = voice
     #expect(state.drawerShowsCallButton)
   }
 
-  @Test func theButtonOnlyShowsWithVoiceSetUp() async {
+  /// Known that nothing could answer a call: no button, until this phone can talk by itself.
+  @Test func theButtonGoesWhereNothingCouldAnswer() {
     voiceSetUp(false)
+    let probe = SessionFeature.State(server: server, session: newer, cachedItems: [])
+    probe.$voiceModelsByServer.withLock {
+      $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)])
+    }
+    defer { probe.$voiceModelsByServer.withLock { $0[server.persistenceID] = nil } }
     var state = home()
     state.sessionDetail = SessionFeature.State(server: server, session: newer, cachedItems: [])
     #expect(!state.drawerShowsCallButton)
-    voiceSetUp(true)
-    defer { voiceSetUp(false) }
-    #expect(state.drawerShowsCallButton)
+    withDependencies { $0.freeTalk.isOffered = { true } } operation: {
+      #expect(state.drawerShowsCallButton)
+    }
   }
 
   @Test func itDoesNothingWhileDisconnected() async {

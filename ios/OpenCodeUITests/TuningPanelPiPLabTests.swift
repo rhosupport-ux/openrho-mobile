@@ -99,7 +99,7 @@ final class TuningPanelPiPLabTests: GauntletUITestCase {
     try await beat(1)
     tap(app.buttons["tuning-all"])
     try await waitUntil(timeout: 3) { !self.group("drawer").exists }
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitUntil(timeout: 4) { self.title.label == "Drawer" && self.group("drawer").exists }
     try await beat(1)
 

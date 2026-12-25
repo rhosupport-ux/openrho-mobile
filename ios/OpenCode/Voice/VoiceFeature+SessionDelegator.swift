@@ -223,6 +223,8 @@ extension VoiceFeature {
     let serverPersistenceID = server.persistenceID
     let targetDirectory = state.target.directory
     let draftModel = state.isOnDraft ? state.pendingModel : nil
+    let pictures = state.takePictures()
+    let pictureIDs = Set(pictures.map(\.id))
     let preferredVoiceModel = state.pendingModel
     let lastContextBySession = state.sessionDelegator.lastContextBySession
     let deletedSessionIDs = state.sessionDelegator.deletedSessionIDs
@@ -239,6 +241,7 @@ extension VoiceFeature {
         draftDirectory: targetDirectory,
         draftModel: draftModel,
         draftSessionID: draftSessionIDSnapshot,
+        pictures: pictures,
         preferredVoiceModel: preferredVoiceModel,
         cachedAutomaticSessionID: cachedAutomatic,
         provisionalAutomaticSessionID: provisionalAutomaticIDSnapshot,
@@ -265,6 +268,7 @@ extension VoiceFeature {
         admission = try await delegatorClient.submit(submission)
       } catch {
         guard !Task.isCancelled else { return }
+        if !pictureIDs.isEmpty { await send(.picturesSettled(pictureIDs, sent: false)) }
         await send(.sessionDelegatorAdmissionFailed(callID: callID, error))
         return
       }
@@ -272,7 +276,7 @@ extension VoiceFeature {
         SessionFeature.PendingPrompt(
           messageID: admission.promptID,
           text: admission.promptText,
-          attachments: [],
+          attachments: pictures,
           requestEpoch: 0
         ),
         sessionID: admission.sessionID,
@@ -281,6 +285,7 @@ extension VoiceFeature {
         send: send
       )
       guard !Task.isCancelled else { return }
+      if !pictureIDs.isEmpty { await send(.picturesSettled(pictureIDs, sent: true)) }
       await send(.sessionDelegatorAdmitted(callID: callID, admission))
     }
     .cancellable(id: CancelID.workAdmission(callID), cancelInFlight: true)

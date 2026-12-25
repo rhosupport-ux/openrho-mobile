@@ -60,7 +60,7 @@ final class DrawerDemoTests: GauntletUITestCase {
 
     // Search opens, filters, and closes.
     let searchButton = app.buttons["drawer-search"]
-    let field = app.textFields["Search sessions"]
+    let field = app.textFields["Search chats"]
     try await markSyncPoint()
     if searchButton.exists { tap(searchButton) } else { tap(field) }
     XCTAssertTrue(field.waitForExistence(timeout: 3))

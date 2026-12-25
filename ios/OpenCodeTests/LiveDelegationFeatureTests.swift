@@ -554,7 +554,7 @@ struct LiveDelegationFeatureTests {
     store.exhaustivity = .off(showSkippedAssertions: false)
 
     // 1. First request on a draft creates `ses_created` (initially "Untitled session") and adopts it:
-    // uses "New session" instead of "Untitled session", and tells the voice agent it is now attached
+    // uses "New Chat" instead of "Untitled session", and tells the voice agent it is now attached
     // without treating adoption as a user retarget ("Session changed.").
     await store.send(.sessionDetail(.presented(.voice(.presented(.callEvent(.userTranscript(itemID: "live-u-1", text: "Start the build.", final: true)))))))
     await store.send(.sessionDetail(.presented(.voice(.presented(.callEvent(.functionCall(callID: "del_draft", name: "delegate", arguments: .object([:]))))))))
@@ -562,11 +562,11 @@ struct LiveDelegationFeatureTests {
     await store.receive(\.sessionDetail.presented.voice.presented.workAdmitted)
     try? await Task.sleep(for: .milliseconds(40))
     #expect(store.state.sessionDetail?.voice?.target.sessionID == "ses_created")
-    #expect(store.state.sessionDetail?.voice?.sessionTitle == "New session")
+    #expect(store.state.sessionDetail?.voice?.sessionTitle == "New Chat")
     #expect(updatedInstructions.value.count == 1)
     #expect(updatedInstructions.value.first?.full.contains("has not started yet") == false)
-    #expect(updatedInstructions.value.first?.full.contains("You are attached to the coding session \"New session\" in the project folder \"project\".") == true)
-    #expect(updatedInstructions.value.first?.delta == "You are attached to the coding session \"New session\" in the project folder \"project\".")
+    #expect(updatedInstructions.value.first?.full.contains("You are attached to the coding session \"New Chat\" in the project folder \"project\".") == true)
+    #expect(updatedInstructions.value.first?.delta == "You are attached to the coding session \"New Chat\" in the project folder \"project\".")
 
     // 2. When the server's generated title arrives, the call and the voice agent pick it up.
     await store.send(.serverEvent(.sessionRenamed(sessionID: "ses_created", title: "Build pipeline")))

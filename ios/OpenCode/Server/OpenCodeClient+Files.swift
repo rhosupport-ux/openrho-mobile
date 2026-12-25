@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import UIKit
@@ -45,8 +47,10 @@ nonisolated extension OpenCodeClient {
           let requestURL = request.url
     else { return nil }
     let isExternalURL = URL(string: source).map { ["http", "https"].contains($0.scheme?.lowercased() ?? "") } ?? false
-    let isMachineRead = requestURL.path == OpenCodeServer.machineFileReadPath
-    let isServerRead = !isExternalURL && (requestURL.path.hasPrefix("/api/fs/read/") || isMachineRead) && server.matchesOrigin(of: requestURL)
+    // Under a signed-in computer's address, the route follows its relay path.
+    let route = requestURL.path(percentEncoded: true).dropFirst(isExternalURL ? 0 : server.relayPath.count)
+    let isMachineRead = route == OpenCodeServer.machineFileReadPath
+    let isServerRead = !isExternalURL && (route.hasPrefix("/api/fs/read/") || isMachineRead) && server.matchesOrigin(of: requestURL)
     let contact = server.persistenceID
     @Dependency(\.openCodeTransport) var transport
     // Spelled out piece by piece: Xcode 26.6's Debug build crashed type-checking this as one call.
@@ -288,20 +292,25 @@ nonisolated extension OpenCodeClient {
   }
 
   /// Entry paths are relative to the location, so they resolve against it.
-  /// Folders sort by name, hidden ones after the rest.
+  /// Entries sort by name, hidden ones after the rest.
   nonisolated static func directoryListing(location: String, path: String?, entries: [(path: String, type: String)]) -> OpenCodeDirectoryListing {
     let resolve = { (relative: String) in ServerPath.resolve(relative, against: location) }
     let directory = resolve(path ?? location)
-    let folders = entries.filter { $0.type == "directory" }
-      .map { resolve($0.path) }
-      .filter { $0 != directory }
     let name = ServerPath.name(of:)
-    let sorted = Array(Set(folders)).sorted {
-      let (a, b) = (name($0), name($1))
-      if a.hasPrefix(".") != b.hasPrefix(".") { return !a.hasPrefix(".") }
-      return a.localizedStandardCompare(b) == .orderedAscending
+    func sorted(_ paths: [String]) -> [String] {
+      Array(Set(paths)).sorted {
+        let (a, b) = (name($0), name($1))
+        if a.hasPrefix(".") != b.hasPrefix(".") { return !a.hasPrefix(".") }
+        return a.localizedStandardCompare(b) == .orderedAscending
+      }
     }
-    return OpenCodeDirectoryListing(directory: directory, folders: sorted)
+    let folders = sorted(
+      entries.filter { $0.type == "directory" }
+        .map { resolve($0.path) }
+        .filter { $0 != directory }
+    )
+    let files = sorted(entries.filter { $0.type == "file" }.map { resolve($0.path) })
+    return OpenCodeDirectoryListing(directory: directory, folders: folders, files: files)
   }
 
   private static func directoryListing(_ payload: DirectoryListingPayload, path: String?) -> OpenCodeDirectoryListing {

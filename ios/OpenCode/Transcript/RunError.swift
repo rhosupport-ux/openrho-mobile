@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json and provenance/ledger.json.
 import Foundation
 
 /// A run that ended early: an assistant message's `error`, or an `idle`
@@ -14,6 +16,8 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
   var beforeReply = false
   var retryAfterMs: Int? = nil
   var resetAt: Date? = nil
+  /// The provider whose model was answering; none when the run failed before a model was asked.
+  var providerID: String? = nil
 
   /// What to do about it, by what went wrong.
   enum Action: String, Equatable, Codable, Sendable, CaseIterable {
@@ -53,14 +57,14 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
     case "permission.rejected": "Interrupted after a denied request"
     case "provider.content-filter": "Safety filter blocked the reply"
     case "provider.rate-limit": "Rate limit reached"
-    case "provider.quota": "Usage limit reached"
+    case "provider.quota": isRhobearCreditOut ? "You’re out of credit" : "Usage limit reached"
     case "provider.free-limit": "Free usage limit reached"
     case "provider.go-limit": "Usage limit reached"
     case "provider.budget-limit": "Workspace usage limit reached"
     case "provider.model-budget-limit": "Model spend limit reached"
     case "provider.chatgpt-limit", "provider.chatgpt-workspace-limit": "ChatGPT usage limit reached"
     case "provider.auth": "The provider rejected its key"
-    case "provider.invalid-request": isContextOverflow ? "Session too long for this model" : "The provider rejected the request"
+    case "provider.invalid-request": isContextOverflow ? "Chat too long for this model" : "The provider rejected the request"
     case "provider.internal": isOverloaded ? "The model is overloaded" : "The provider had a problem"
     case "provider.transport": "Connection to the model dropped"
     case "provider.timeout": "The model took too long to reply"
@@ -76,6 +80,13 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
   func displayLine(at now: Date = .now) -> String {
     guard !isStop, let remaining = remainingResetText(at: now) else { return line }
     return "\(line) · resets in \(remaining)"
+  }
+
+  /// Who refused, and their code: “Anthropic · 429”, under the line. A stop, or a tool that failed, is nobody's refusal.
+  var refusedBy: String? {
+    guard !isStop, type.hasPrefix("provider.") else { return nil }
+    let parts = [providerID.map(ModelProviderGroup.canonicalVendorTitle), status.map(String.init)].compactMap { $0 }
+    return parts.isEmpty ? nil : parts.joined(separator: " · ")
   }
 
   /// Human-readable countdown while `resetAt` is still in the future.
@@ -121,6 +132,9 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
     }
     return summary
   }
+
+  /// RHOBEAR's own balance is empty (the desktop's `outOfCredit`): money, not a limit that resets.
+  private var isRhobearCreditOut: Bool { type == "provider.quota" && message.localizedCaseInsensitiveContains("RHOBEAR balance") }
 
   private static func unwrapErrorMessage(_ raw: String) -> String {
     var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -177,7 +191,9 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
   /// The raw type and the provider's message, for Details and Copy.
   var details: String {
     let code = status.map { "\(type) · \($0)" } ?? type
-    return message.isEmpty ? code : "\(code)\n\(message)"
+    // The server's sentence goes on with the shop's address, which has no place in a store app.
+    let text = isRhobearCreditOut ? String(message.prefix(upTo: message.range(of: " Add credit")?.lowerBound ?? message.endIndex)) : message
+    return text.isEmpty ? code : "\(code)\n\(text)"
   }
 
   /// V2 classifies an overflowing prompt as an invalid request; its message

@@ -486,8 +486,8 @@ struct SessionSwitchTests {
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.firstContentFrameRendered)
-    await store.receive(\.shellsResponse)
-    if age >= 5 { await store.receive(\.familyResponse) }
+    // The reads answer in no fixed order.
+    await store.takeAnswers { _ in shells.value == 1 && families.value == (age < 5 ? 0 : 1) }
     #expect(families.value == (age < 5 ? 0 : 1))
     #expect(shells.value == 1)
     await store.skipInFlightEffects()
@@ -588,6 +588,7 @@ struct SessionSwitchTests {
       snapshot: .init(projects: [], sessions: [session("root"), target], activeSessionIDs: [])
     )
     let store = TestStore(initialState: initial) { HomeFeature() } withDependencies: {
+      $0.openCodeClient.answerOpeningReads()
       $0.continuousClock = ImmediateClock()
       $0.date.now = Date(timeIntervalSince1970: 100)
       $0.openCodeClient.beginTranscript = { _, sessionID, _, _ in
@@ -700,6 +701,8 @@ struct SessionSwitchTests {
       cachedItems: [.userText(id: "c1", text: "Cached")]
     )
     let store = TestStore(initialState: detail) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
+      $0.openCodeClient.answerOpeningReads()
       $0.continuousClock = ImmediateClock()
       $0.dictation.releaseHold = { _ in
         for await _ in releaseStream { break }

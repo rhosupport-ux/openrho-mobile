@@ -39,7 +39,7 @@ final class HomeInboxDemoTests: FixtureUITestCase {
     tap(button("request-send"))
     try await waitUntil(timeout: 15) { !self.requestDock.exists }
     // The session screen has no navigation bar; the drawer carries status.
-    tap(app.buttons["Open sessions"])
+    tap(app.buttons["Open chats"])
     let row = drawerRow(id)
     XCTAssertTrue(row.waitForExistence(timeout: 10))
     try await waitUntil(timeout: 15) { (row.value as? String)?.contains("Needs your input") == false }

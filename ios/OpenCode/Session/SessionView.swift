@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -48,6 +50,8 @@ struct SessionView: View {
   @Environment(\.motionXRay) var motionXRay
 #endif
   @Dependency(\.liveSocketWarmer) private var liveSocketWarmer
+  /// The saved computers, the one in use first: a new chat may start on another.
+  @Shared(.savedServers) var savedServers: [OpenCodeServer]
   @Dependency(\.sessionNotifications) var sessionNotifications
   @Dependency(\.diagnostics) private var diagnostics
   /// The header controls' laid-out height; the backdrop and pocket follow it.
@@ -65,12 +69,15 @@ struct SessionView: View {
   @State var imageImporter = ComposerImageImporter()
   @State var fileImporter = ComposerFileImporter()
   @State var showsFileImporter = false
+  @State var showsFilesNeedUpdate = false
+  @State var showsChatConnectors = false
   @State var showsAllPhotos = false
   @State var allPhotosSelection: [PhotosPickerItem] = []
   @State var allPhotosSeedIDs: Set<String> = []
   @State var isImageDropTargeted = false
   @State var largeUpload: LargeUpload?
   @State var messageFieldFocused = false
+  @State var messageButtonFace = MessageButtonFace()
   /// The last `composerFocusRequest` acted on, and on which screen.
   @State private var handledFocusRequest: ComposerFocusRequest?
   /// Counts the proximity sensor covered: each restarts the warm window.
@@ -135,6 +142,7 @@ struct SessionView: View {
   @Shared(.raiseToTalk) private var raiseToTalk = false
   @Shared(.voiceEngine) private var voiceEngine = .gptLive
   @Shared(.developerMode) var developerMode = false
+  @Shared(.readsAnswersAloud) var readsAnswersAloud
   @State var autocompleteController = AutocompleteMotionController()
   @State var autocompleteBridge = ComposerAutocompleteTextBridge()
   @State var showsAttachmentCamera = false
@@ -222,9 +230,10 @@ struct SessionView: View {
 
   /// The bottom safe area the composer's resting gap may reach into: none in
   /// Catch Up's card, which ignores the window's and keeps its own 12 pt
-  /// clearance below the composer; nil reads the window's.
-  var composerSafeBottom: CGFloat? {
-    onCatchUpOpen == nil ? nil : 0
+  /// clearance below the composer; elsewhere the tabs stand below it, and it
+  /// keeps its gap to them.
+  var composerSafeBottom: CGFloat {
+    onCatchUpOpen == nil ? -ComposerTunables.gapAboveTabs : 0
   }
 
   /// The composer's side margins with the keyboard up: wider, like the
@@ -272,13 +281,28 @@ struct SessionView: View {
     Group {
       if let message = store.errorMessage {
         ContentUnavailableView {
-          Label("Couldn’t Load Session", systemImage: "exclamationmark.triangle")
+          Label("Couldn’t Load Chat", systemImage: "exclamationmark.triangle")
         } description: {
           Text(message)
         } actions: {
           Button("Try Again") { store.send(.task) }
             .openCodeSecondaryButton()
         }
+      } else if let card = store.shownForYou {
+        ForYouCardView(
+          store: store,
+          card: card,
+          top: resolvedHeader.transcriptTop.contentTop,
+          showsChoices: !messageFieldFocused,
+          onPreviewImage: { preview in
+            endTextFocus()
+            presentViewer(preview)
+          },
+          onOpenFile: { file in
+            endTextFocus()
+            presentViewer(.init(file: file, server: store.server, directory: store.session?.directory))
+          }
+        )
       } else {
         // Separate child view so composer keystrokes (draft changes) don't
         // re-evaluate the whole transcript render tree.
@@ -395,6 +419,15 @@ struct SessionView: View {
     }
     .onChange(of: headerEnvironment, initial: true) { diagnostics.recordHeader(headerEnvironment, resolvedHeader) }
     .onChange(of: resolvedHeader) { diagnostics.recordHeader(headerEnvironment, resolvedHeader) }
+    .modifier(ReplyReportSheet(store: store))
+    .modifier(TalkSetupSheet(store: store))
+    .sheet(isPresented: $showsChatConnectors) {
+      ChatConnectorsSheet(store: store)
+    }
+    .modifier(FilesNeedUpdateAlert(isPresented: $showsFilesNeedUpdate) {
+      store.send(.fileSupportRetried)
+      showsFileImporter = true
+    })
     .sheet(item: activeSheetPicker, onDismiss: {
       store.send(.projectPickerDismissed)
       sessionSheetDismissing = false
@@ -412,6 +445,12 @@ struct SessionView: View {
       case .project: projectPicker
       case .requests: RequestReviewView(store: store)
       case .session: SessionSheetView(store: store, context: listContext)
+      case .files:
+        if let files = store.scope(state: \.filesPage, action: \.filesPage.presented) {
+          FilesPageView(store: files) { reference in
+            presentViewer(.init(file: reference, server: store.server, directory: store.session?.directory))
+          }
+        }
       case .media:
         if let media = store.scope(state: \.sessionMedia, action: \.sessionMedia.presented) {
           SessionMediaView(
@@ -493,6 +532,17 @@ struct SessionView: View {
       .onChange(of: callRows, initial: true) { _, rows in
         callRowsPanel.update(rows, reduceMotion: reducedMotion)
       }
+      }
+    }
+    .overlay {
+      if store.lacksModels {
+        OneThingLeft(
+          isAsking: store.isLoadingModels,
+          onStart: { store.send(.catalogChanged(.models)) },
+          onAddKey: { store.send(.addKeyTapped) }
+        )
+        .padding(.top, headerHeight)
+        .transition(.opacity)
       }
     }
     .onGeometryChange(for: CGFloat.self) { $0.size.height.rounded() } action: { room in

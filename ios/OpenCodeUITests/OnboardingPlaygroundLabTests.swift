@@ -131,11 +131,11 @@ final class OnboardingPlaygroundLabTests: SessionLabUITestCase {
 
       // Interrupted: back from the session mid-wipe, then a new wait cut short.
       mark("\(variant)-interrupt-start")
-      tap(app.buttons["Open Sessions"])
+      tap(app.buttons["Open Chats"])
       try await Task.sleep(for: .milliseconds(250))
       tap(app.buttons["onboarding-start-session"])
       try await Task.sleep(for: .milliseconds(400))
-      tap(app.buttons["Open Sessions"])
+      tap(app.buttons["Open Chats"])
       try await Task.sleep(for: .seconds(1))
       tap(app.buttons["Pair Again"])
       try await Task.sleep(for: .seconds(1.2))

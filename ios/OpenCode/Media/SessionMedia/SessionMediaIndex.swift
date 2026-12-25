@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 /// One thing a session shared, as a card in Session Media: an attached
@@ -165,7 +167,7 @@ nonisolated enum SessionMediaIndex {
       }
       return result
 
-    case .compaction, .info, .modelSwitch, .notice, .sendFailure, .runError, .runRetry, .undone:
+    case .thought, .compaction, .info, .modelSwitch, .notice, .sendFailure, .runError, .runRetry, .undone:
       return []
     }
   }

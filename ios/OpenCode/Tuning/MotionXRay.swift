@@ -29,6 +29,7 @@ nonisolated struct MotionXRayCaptureWire: Codable, Equatable, Sendable {
 
 @MainActor
 final class MotionXRay {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = MotionXRay()
 
   struct SpringSpec: Codable, Equatable, Sendable {
@@ -895,6 +896,7 @@ final class MotionXRay {
 
 @MainActor
 private final class SyncFlashOverlay {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var window: UIWindow?
   private let flashLayer = CALayer()
   private let heartbeatLayer = CALayer()

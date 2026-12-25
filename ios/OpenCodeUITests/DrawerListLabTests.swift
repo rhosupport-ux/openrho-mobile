@@ -291,7 +291,7 @@ final class DrawerListCompareTests: SessionLabUITestCase {
   private func openDrawerUnpinned(_ title: String) async throws -> XCUIElement {
     try await start(mode: "intro")
     _ = try await fixture(path: "/lab/other-session", body: ["action": "unread", "count": 12])
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'drawer-session-row-' AND label BEGINSWITH %@", title)).firstMatch
     XCTAssertTrue(row.waitForExistence(timeout: 8))
     // Pins outlive the app, so the other build's run may have left it pinned.

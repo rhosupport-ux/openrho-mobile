@@ -168,9 +168,11 @@ nonisolated struct PersistedComposerState: Codable, Equatable, Sendable {
     var page: PageShareRequest?
     var mentions: OpenCodeAutocompleteMentions?
     var chips: [ComposerAutocompleteChip] = []
+    var connectors: [String] = []
+    var chatHome: String?
 
     private enum CodingKeys: String, CodingKey {
-      case messageID, text, attachments, files, wasRunning, delivery, requestEpoch, model, page, mentions, chips
+      case messageID, text, attachments, files, wasRunning, delivery, requestEpoch, model, page, mentions, chips, connectors, chatHome
     }
 
     init(
@@ -184,7 +186,9 @@ nonisolated struct PersistedComposerState: Codable, Equatable, Sendable {
       model: OpenCodeModelRef?,
       page: PageShareRequest?,
       mentions: OpenCodeAutocompleteMentions? = nil,
-      chips: [ComposerAutocompleteChip] = []
+      chips: [ComposerAutocompleteChip] = [],
+      connectors: [String] = [],
+      chatHome: String? = nil
     ) {
       self.messageID = messageID
       self.text = text
@@ -197,6 +201,8 @@ nonisolated struct PersistedComposerState: Codable, Equatable, Sendable {
       self.page = page
       self.mentions = mentions
       self.chips = chips
+      self.connectors = connectors
+      self.chatHome = chatHome
     }
 
     init(from decoder: any Decoder) throws {
@@ -212,6 +218,8 @@ nonisolated struct PersistedComposerState: Codable, Equatable, Sendable {
       page = try container.decodeIfPresent(PageShareRequest.self, forKey: .page)
       mentions = try container.decodeIfPresent(OpenCodeAutocompleteMentions.self, forKey: .mentions)
       chips = try container.decodeIfPresent([ComposerAutocompleteChip].self, forKey: .chips) ?? []
+      connectors = try container.decodeIfPresent([String].self, forKey: .connectors) ?? []
+      chatHome = try container.decodeIfPresent(String.self, forKey: .chatHome)
     }
   }
 

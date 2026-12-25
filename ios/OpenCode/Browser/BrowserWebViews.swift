@@ -57,6 +57,7 @@ nonisolated extension DependencyValues {
 /// other links go to the system. Media waits for a tap.
 @MainActor
 final class BrowserWebViews {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = BrowserWebViews()
 
   /// The page reader's own JavaScript world: page scripts can't see or
@@ -67,6 +68,7 @@ final class BrowserWebViews {
   private var entries: [UUID: Entry] = [:]
 
   private final class Entry {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     let webView: WKWebView
     let delegate: Delegate
     var observations: [NSKeyValueObservation] = []
@@ -197,6 +199,7 @@ final class BrowserWebViews {
   }
 
   private final class Delegate: NSObject, WKNavigationDelegate, WKUIDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onEvent: ((BrowserFeature.Action) -> Void)?
     var sceneID: String?
 

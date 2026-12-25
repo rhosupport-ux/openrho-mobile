@@ -25,6 +25,7 @@ protocol TranscriptMotionTraceSource: AnyObject {
 /// wakes before the next snapshot apply, scroll, drawer move, or sheet.
 @MainActor
 final class TranscriptMotionTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   nonisolated static let isLabTraceEnabled: Bool = {
 #if DEBUG
     ProcessInfo.processInfo.arguments.contains("-lab-motion-trace")

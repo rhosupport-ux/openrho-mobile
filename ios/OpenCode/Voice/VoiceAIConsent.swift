@@ -13,6 +13,22 @@ nonisolated enum VoiceAIConsent {
     return given
   }
 
+  /// Automatic moved a starting call to a provider the person hasn't agreed to.
+  nonisolated struct Needed: Error {
+    let provider: ServerVoiceProvider
+  }
+
+  /// Right before a call connects: its provider can differ from the one the
+  /// sheet asked about when the call began.
+  static func require(for route: VoiceRoute) throws {
+#if APP_STORE
+    if case .unavailable = route { return }
+    // Nobody outside this device hears it.
+    if route == .onDevice { return }
+    guard isGiven(route.provider) else { throw Needed(provider: route.provider) }
+#endif
+  }
+
   /// Only from a reducer (`VoiceFeature`'s `aiConsentAnswered`).
   static func record(_ provider: ServerVoiceProvider) {
     @Shared(.voiceAIConsent(provider)) var given
@@ -60,6 +76,22 @@ struct VoiceAIConsentSheet: View {
 
   private var company: String { VoiceAIConsent.company(provider) }
 
+  /// How the audio gets there. The answer covers every later call to this
+  /// provider, and the route can change with the Voice settings or with what
+  /// the server turns out to offer, so OpenAI's names both ways and claims
+  /// neither. Google's key is only ever on the computer.
+  static func way(_ provider: ServerVoiceProvider) -> String {
+    provider == .openAI
+      ? "It goes straight from this \(ThisDevice.name) or through OpenRho on your computer, depending on your Voice settings."
+      : "It goes through OpenRho on your computer."
+  }
+
+  /// What a call is, for someone who has never made one. The Talk sheet says it too.
+  static let liveAudio = """
+  This is live audio: you talk, it answers, and you can cut in. Your agents keep working while you talk. \
+  It uses more than typing: listening, speaking and the AI.
+  """
+
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
@@ -72,12 +104,12 @@ struct VoiceAIConsentSheet: View {
         Text("Voice Calls Use \(company)")
           .font(.title2.weight(.bold))
           .accessibilityAddTraits(.isHeader)
-        // Rho Omni reaches RHOBEAR's own voice gateway directly; every other
-        // provider is brokered through the connected OpenCode server.
+        Text(Self.liveAudio)
+        // Rho Omni reaches RHOBEAR's own voice gateway directly.
         if provider == .rhobear {
           Text("Voice calls send your microphone audio to your configured RHOBEAR voice gateway, so it can hear you and answer. RHOBEAR handles it under its own privacy policy.")
         } else {
-          Text("Voice calls send your microphone audio to \(company) through your OpenRho server, so it can hear you and answer. \(company) handles it under its own privacy policy.")
+          Text("Voice calls send your microphone audio to \(company), so it can hear you and answer. \(Self.way(provider)) \(company) handles it under its own privacy policy.")
         }
         Text("Dictation stays on this \(ThisDevice.name). You can turn Voice off in Settings at any time.")
           .foregroundStyle(.secondary)
@@ -106,7 +138,7 @@ struct VoiceAIConsentSheet: View {
       .padding(.horizontal, 24)
       .padding(.bottom, 8)
     }
-    .presentationDetents([.fraction(0.62), .large])
+    .presentationDetents([.fraction(0.75), .large])
     .screenName("Voice Consent")
   }
 }

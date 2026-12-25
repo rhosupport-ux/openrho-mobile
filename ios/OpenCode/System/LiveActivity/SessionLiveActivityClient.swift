@@ -156,6 +156,7 @@ nonisolated extension DependencyValues {
 /// held step.
 @MainActor
 final class SessionActivityStepThrottle {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   typealias Content = SessionActivityAttributes.ContentState
   typealias Send = @MainActor (Content?, SessionActivityAttributes?) async -> Void
 
@@ -231,6 +232,7 @@ final class SessionActivityStepThrottle {
 /// app is suspended nothing updates it until the app runs again.
 @MainActor
 final class LiveSessionActivity {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   typealias Content = SessionActivityAttributes.ContentState
 
   fileprivate static let shared = LiveSessionActivity()
@@ -330,7 +332,7 @@ final class LiveSessionActivity {
     runner.stopHeartbeat()
     guard pendingEnd == nil else { return }
     if backgroundTask == .invalid {
-      backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "Session activity") { [weak self] in
+      backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "Chat activity") { [weak self] in
         self?.endBackgroundTask()
       }
     }

@@ -140,13 +140,13 @@ actor OpenCodeReadCache {
     operation: @escaping @Sendable () async -> Result<OpenCodeSession?, OpenCodeClientError>
   ) async -> Result<OpenCodeSession?, OpenCodeClientError> {
     if Task.isCancelled {
-      return .failure(OpenCodeClientError(message: "Couldn’t load active session ancestry"))
+      return .failure(OpenCodeClientError(message: "Couldn’t load the active chat"))
     }
     let waiterID = UUID()
     return await withTaskCancellationHandler {
       await withCheckedContinuation { continuation in
         if Task.isCancelled {
-          continuation.resume(returning: .failure(OpenCodeClientError(message: "Couldn’t load active session ancestry")))
+          continuation.resume(returning: .failure(OpenCodeClientError(message: "Couldn’t load the active chat")))
           return
         }
         if var existing = inFlightSessionLookups[server]?[sessionID] {
@@ -187,7 +187,7 @@ actor OpenCodeReadCache {
     } else {
       inFlightSessionLookups[server, default: [:]][sessionID] = existing
     }
-    continuation.resume(returning: .failure(OpenCodeClientError(message: "Couldn’t load active session ancestry")))
+    continuation.resume(returning: .failure(OpenCodeClientError(message: "Couldn’t load the active chat")))
   }
 
   private func completeSessionLookup(

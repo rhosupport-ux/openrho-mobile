@@ -372,10 +372,10 @@ struct ConnectionHealthTests {
   @Test func theCardNamesTheMachineNotItsAddress() {
     let direct = OpenCodeServer(url: "http://100.101.102.103:4096", username: "opencode", password: "")
     #expect(ServerCardName.lookupAddress(direct) == "100.101.102.103")
-    #expect(ServerCardName.name(for: direct, resolved: nil) == "Server 103")
+    #expect(ServerCardName.name(for: direct, resolved: nil) == "Computer 103")
     #expect(ServerCardName.name(for: direct, resolved: "my-mac") == "My Mac")
     let loopback = OpenCodeServer(url: "http://127.0.0.1:4117", username: "opencode", password: "")
-    #expect(ServerCardName.name(for: loopback, resolved: nil) == "Server 1")
+    #expect(ServerCardName.name(for: loopback, resolved: nil) == "Computer 1")
     var named = direct
     named.name = "Work"
     #expect(ServerCardName.name(for: named, resolved: "my-mac") == "Work", "The user's name wins")

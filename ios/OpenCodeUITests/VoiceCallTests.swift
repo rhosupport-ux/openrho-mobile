@@ -153,7 +153,7 @@ final class VoiceCallTests: SessionLabUITestCase {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments("dark") + ["-lab-haptic-caption"])
     func beat(_ seconds: Double = 1.6) async throws { try await Task.sleep(for: .seconds(seconds)) }
     // The drawer stays open under the call: its Call button starts each one.
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     let call = drawerCallButton
     XCTAssertTrue(call.waitForExistence(timeout: 5))
     try await beat()
@@ -215,7 +215,7 @@ final class VoiceCallTests: SessionLabUITestCase {
       app.textViews.firstMatch.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 30))
       try await waitUntil(timeout: 3) { !send.isEnabled }
       // The call starts from the drawer's Call button, the one in the app.
-      tap(button("Open sessions"))
+      tap(button("Open chats"))
       XCTAssertTrue(drawerCallButton.waitForExistence(timeout: 5))
       XCTAssertEqual(drawerCallButton.label, "Start Call")
       XCTAssertGreaterThanOrEqual(drawerCallButton.frame.height, 44)
@@ -239,11 +239,11 @@ final class VoiceCallTests: SessionLabUITestCase {
       grip.press(forDuration: 0.05, thenDragTo: grip.withOffset(CGVector(dx: 0, dy: 90)))
       try await waitUntil(timeout: 5) { !self.app.keyboards.firstMatch.exists }
 
-      // New Session keeps the call: it moves to the draft.
-      tap(button("Open sessions"))
-      tap(button("New Session"))
+      // New Chat keeps the call: it moves to the draft.
+      tap(button("Open chats"))
+      tap(button("New Chat"))
       XCTAssertTrue(app.buttons["All Projects"].waitForExistence(timeout: 5))
-      XCTAssertTrue(callOrb.waitForExistence(timeout: 2), "New Session must not end the call")
+      XCTAssertTrue(callOrb.waitForExistence(timeout: 2), "New Chat must not end the call")
       try await Task.sleep(for: .seconds(1))
       capture("voice-draft-\(appearance)")
       endVoiceCall()
@@ -280,8 +280,8 @@ final class VoiceCallTests: SessionLabUITestCase {
   /// empty session in the chosen project, and the call goes on there.
   func testCallStartsFromANewSession() async throws {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments("dark"))
-    tap(button("Open sessions"))
-    tap(button("New Session"))
+    tap(button("Open chats"))
+    tap(button("New Chat"))
     let allProjects = app.buttons["All Projects"]
     XCTAssertTrue(allProjects.waitForExistence(timeout: 5))
     let sessionsBefore = try await reportSessions().count
@@ -357,7 +357,7 @@ final class VoiceCallTests: SessionLabUITestCase {
         environment: environment
       )
       // The drawer stays open: its Call button starts the call and takes it back.
-      tap(button("Open sessions"))
+      tap(button("Open chats"))
       let call = drawerCallButton
       XCTAssertTrue(call.waitForExistence(timeout: 10))
       try await waitUntilStill([call])
@@ -493,7 +493,7 @@ final class VoiceCallTests: SessionLabUITestCase {
       let dismissReport = app.buttons["Dismiss report banner"]
       if dismissReport.exists { dismissReport.tapDrawn() }
 
-      tap(button("Open sessions"))
+      tap(button("Open chats"))
       let call = drawerCallButton
       XCTAssertTrue(call.waitForExistence(timeout: 10))
       try await Task.sleep(for: .milliseconds(300))

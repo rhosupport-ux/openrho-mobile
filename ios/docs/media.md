@@ -5,6 +5,38 @@ Full-screen media, the file viewer, and reply link previews. Read before touchin
 Tool images in the transcript are in [transcript.md](transcript.md#row-types); link
 preview layout and metadata sources in [link-previews.md](link-previews.md).
 
+## Reading the session's folder (Files)
+
+The session's `…` menu has **Files**: a sheet on the session's own folder, read only,
+for reading code on the phone. `FilesPageFeature` (reducer) and `FilesPageView` (sheet)
+live in `OpenCode/Media/Files/`.
+
+- One `GET /api/fs/list` per folder opened (`OpenCodeClient.listDirectory`, the same call
+  the Project sheet's folder browser makes). `OpenCodeDirectoryListing` carries the
+  folder's `folders` and `files`; entries sort by name with hidden ones last. Nothing is
+  read ahead: the root reads when the sheet opens, a folder when it is opened.
+- The root is the session's `directory`. The sheet's `NavigationStack` starts there and
+  only pushes folders inside it (`FilesPageFeature.isInside`); `routesChanged` drops
+  anything else, so Back stops at the session's folder.
+- Folders first, then files, by name, with the name only (never a path). A name that
+  begins with a dot is behind **Show Hidden Files** in the page's `…` menu, off by
+  default. A tap on a folder opens it; a tap on a file opens the existing viewer
+  (`presentViewer`, so code, Markdown, pictures, PDFs, too-large and unreadable files
+  behave exactly as from the transcript).
+- The search field on the root reads files by name in the session's folder with
+  `GET /api/fs/find` (`OpenCodeClient.findFiles`, the composer's `@` search). It waits
+  250 ms after the last letter, keeps the last results while a newer query is on its
+  way, and a generation number drops any older answer. A hit shows its folder under its
+  name.
+- Loading shows nothing for 300 ms, then the app's quiet `ProgressView`. An empty folder
+  says "Nothing in this folder."; a search with no hit says "No file with that name.";
+  a failure shows the server's own words (for an unreachable computer, "Couldn’t reach
+  the OpenRho server") with Try Again. Nothing is editable, deletable or uploaded.
+- A long press on a file offers **Add to Message**: it closes the sheet and puts the file
+  in the message field as the `@` list does, a `ComposerAutocompleteChip` for the file
+  whose sent mention carries its path (`SessionFeature.addFileMention`), with the
+  keyboard returning after the sheet has gone.
+
 ## Files the agent names (`FullscreenViewer`)
 
 One reducer selects a page, owns document navigation and presents the drawing editor.

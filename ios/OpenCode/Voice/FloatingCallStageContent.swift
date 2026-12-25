@@ -173,7 +173,7 @@ struct FloatingCallTranscript: View {
     let lines = reveal.lines.filter { !$0.revealedAt.isEmpty }.suffix(16)
     return VStack(alignment: .leading, spacing: 10) {
       if lines.isEmpty {
-        Text("Say something to your session.")
+        Text("Say something to your agent.")
           .foregroundStyle(.secondary)
       }
       ForEach(lines) { line in

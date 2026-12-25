@@ -34,13 +34,13 @@ nonisolated enum VoiceDelegatorChoice: RawRepresentable, Hashable, Sendable {
       self.init(
         serverID: VoiceDelegatorWorkspace.serverID(server),
         sessionID: session.id,
-        title: VoiceFeature.State.usableTitle(session.title) ?? "New session",
+        title: VoiceFeature.State.usableTitle(session.title) ?? "New Chat",
         projectName: folder.isEmpty || folder == "/" ? nil : folder
       )
     }
 
     var displayTitle: String {
-      VoiceFeature.State.usableTitle(title) ?? "Session"
+      VoiceFeature.State.usableTitle(title) ?? "Chat"
     }
   }
 
@@ -115,9 +115,9 @@ nonisolated enum VoiceDelegatorRouteAvailability: Equatable, Sendable {
     case .available:
       return nil
     case .geminiLive:
-      return "Gemini Live delegates straight to the session on screen. Choose an OpenAI Voice Provider to use an OpenRho session."
+      return "Gemini Live delegates straight to the chat on screen. Choose an OpenAI Voice Provider to use an OpenRho chat."
     case let .unsupportedEngine(engine):
-      return "\(engine.title) delegates straight to the session on screen. Switch Voice Model to GPT-Live to use an OpenRho session."
+      return "\(engine.title) delegates straight to the chat on screen. Switch Voice Model to GPT-Live to use an OpenRho chat."
     }
   }
 

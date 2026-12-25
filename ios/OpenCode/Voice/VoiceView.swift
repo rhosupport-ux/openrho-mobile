@@ -499,7 +499,7 @@ struct VoiceCallFailure: View {
       HStack(alignment: .firstTextBaseline) {
         Label("Couldn’t Connect Voice", systemImage: "exclamationmark.triangle.fill")
           .font(.subheadline.weight(.semibold))
-          .foregroundStyle(.orange)
+          .foregroundStyle(ThemePalette.waiting)
         Spacer(minLength: 0)
         VoiceFailureCloseButton { store.send(.endPressed) }
       }
@@ -530,15 +530,9 @@ struct VoiceCallFailure: View {
         .openCodeSecondaryButton()
         .frame(minHeight: 44)
     } else {
-#if APP_STORE
-      Button("Voice Settings") { store.send(.failureFixTapped(.chooseProvider)) }
-        .openCodeSecondaryButton()
-        .frame(minHeight: 44)
-#else
       Button("Check API Key") { store.send(.failureFixTapped(.setUpOnIPhone)) }
         .openCodeSecondaryButton()
         .frame(minHeight: 44)
-#endif
     }
     Button("Try Again") { store.send(.tryAgainTapped) }
       .openCodePrimaryButton()

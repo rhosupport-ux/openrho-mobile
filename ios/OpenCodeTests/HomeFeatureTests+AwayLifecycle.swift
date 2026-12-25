@@ -7,7 +7,7 @@ import Testing
 /// actions a phone really sends: a shorter absence, however it happens,
 /// returns to the session that was open; a longer one opens the new session
 /// on the way in (`sceneWillEnterForeground`), before the app is active.
-/// All under Open at Launch's New Session; Last Session never switches.
+/// All under Open at Launch's New Chat; Last Session never switches.
 nonisolated private let awayStart = Date(timeIntervalSince1970: 50_000)
 
 extension HomeFeatureTests {

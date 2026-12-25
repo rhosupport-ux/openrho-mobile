@@ -14,7 +14,7 @@ extension SessionFeature {
   /// A message whose send failed. Retry reuses its ID, which the server
   /// admits at most once, so a send that did land is never duplicated.
   nonisolated struct FailedSend: Equatable, Sendable, Identifiable {
-    static let moveFailedReason = "Couldn’t move session"
+    static let moveFailedReason = "Couldn’t move the chat"
     var pending: PendingPrompt
     var reason: String
     var id: String { pending.messageID }
@@ -52,7 +52,6 @@ extension SessionFeature {
     clock: any Clock<Duration>,
     networkPath: NetworkPathClient,
     undeliveredPrompts: UndeliveredPrompts,
-    sessionNotifications: SessionNotificationsClient,
     pageReader: PageReaderClient
   ) -> PromptOutbox.Job {
     let deliver: PromptOutbox.Job = { handle in
@@ -196,9 +195,9 @@ extension SessionFeature {
       let sessionID: String
       var created: OpenCodeSession?
       switch (handle.createdSessionID, target) {
-      case let (id?, _), let (nil, .existing(id)):
+      case let (id?, _), let (nil, .existing(id, _)):
         sessionID = id
-      case let (nil, .newSession(directory)):
+      case let (nil, .newSession(directory, chatHome, chatDay)):
         creating: while true {
           switch handle.begin() {
           case .cancelled, .superseded: return .withdrawn(sessionID: nil, created: nil)
@@ -209,19 +208,56 @@ extension SessionFeature {
           }
           attemptStarting()
           log.info("\(sendID) creating \(handle.newSessionID), attempt \(attempts)")
+          let folder = chatHome.map {
+            ChatSideModel.chatFolder(home: $0, day: chatDay ?? Date(), id: handle.newSessionID)
+          }
           do throws(OpenCodeClientError) {
-            let session = try await openCodeClient.createSession(server, directory, handle.newSessionID)
+            let session = try await openCodeClient.createTabsSession(
+              server,
+              folder ?? directory,
+              handle.newSessionID,
+              chatHome == nil ? nil : ChatSideModel.chatAgent
+            )
             created = session
             handle.created(session)
             skippedLastWait = false
             break creating
           } catch {
-            guard await waitToRetry(error) else { return failed(nil, nil, error) }
+            let said = chatRefusalMessage(error).map {
+              OpenCodeClientError(message: $0, statusCode: error.statusCode, refusal: error.refusal)
+            } ?? error
+            guard await waitToRetry(said) else { return failed(nil, nil, said) }
             handle.networkOperation.retried()
           }
         }
-        guard let session = created else { return failed(nil, nil, OpenCodeClientError(message: "Couldn’t create the session.")) }
+        guard let session = created else { return failed(nil, nil, OpenCodeClientError(message: "Couldn’t create the chat.")) }
         sessionID = session.id
+      }
+      // The Chat side's choices go on before the message does: one the computer refuses leaves it
+      // waiting, naming it.
+      let connectorDirectory: String?
+      if case let .newSession(_, chatHome, chatDay) = target, let chatHome {
+        connectorDirectory = created?.directory
+          ?? ChatSideModel.chatFolder(home: chatHome, day: chatDay ?? Date(), id: sessionID)
+      } else if case let .existing(_, directory) = target {
+        connectorDirectory = directory
+      } else {
+        connectorDirectory = created?.directory
+      }
+      for name in handle.current().connectors {
+        do throws(OpenCodeClientError) {
+          try await openCodeClient.setChatConnector(server, connectorDirectory, sessionID, name, true)
+        } catch {
+          return failed(
+            sessionID,
+            created,
+            OpenCodeClientError(
+              message: "Couldn’t turn on \(name). The message waits.",
+              statusCode: error.statusCode,
+              refusal: error.refusal
+            )
+          )
+        }
       }
       let messageID = handle.current().messageID
       if reconcileFirst, await serverHas(messageID, sessionID: sessionID, server: server, client: openCodeClient) {
@@ -241,9 +277,6 @@ extension SessionFeature {
         log.info("\(sendID) already on the server")
         return await admitted(sessionID, created, appliedModel: applied)
       }
-      // Only sends from this phone carry a callback: the run that follows
-      // notifies this phone when it ends, through the server's notify plugin.
-      let callbackURL = await sessionNotifications.callbackURL(server)
       // The page is read now, once: never while browsing, never for a
       // message that didn't come from it.
       let first = handle.current()
@@ -309,15 +342,13 @@ extension SessionFeature {
         await moveBackgroundWorkIfNeeded(sessionID)
         attemptStarting()
         log.info("\(sendID) posting to \(sessionID), attempt \(attempts), \(pending.delivery.rawValue)")
-        let posted: Result<Void, OpenCodeClientError> = await PromptNotification.$callbackURL.withValue(callbackURL) {
-          await PromptPageContext.$current.withValue(page) {
-            await PromptAutocompleteMentions.$current.withValue(pending.mentions) {
-              do throws(OpenCodeClientError) {
-                try await openCodeClient.sendPrompt(server, sessionID, pending.text, attachments, pending.files.compactMap(\.reference), pending.messageID, pending.delivery)
-                return .success(())
-              } catch {
-                return .failure(error)
-              }
+        let posted: Result<Void, OpenCodeClientError> = await PromptPageContext.$current.withValue(page) {
+          await PromptAutocompleteMentions.$current.withValue(pending.mentions) {
+            do throws(OpenCodeClientError) {
+              try await openCodeClient.sendPrompt(server, sessionID, pending.text, attachments, pending.files.compactMap(\.reference), pending.messageID, pending.delivery)
+              return .success(())
+            } catch {
+              return .failure(error)
             }
           }
         }

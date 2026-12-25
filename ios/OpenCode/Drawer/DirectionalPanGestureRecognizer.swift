@@ -3,6 +3,7 @@ import UIKit
 import UIKit.UIGestureRecognizerSubclass
 
 class DirectionalPanGestureRecognizer: UIPanGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   enum TouchOrigin: Equatable {
     case drawerRow
     case drawerList

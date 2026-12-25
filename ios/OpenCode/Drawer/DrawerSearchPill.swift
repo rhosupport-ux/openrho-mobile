@@ -193,14 +193,14 @@ struct DrawerSearchPill: View {
     // No branching here: one view in both states, or the glass couldn't
     // morph. At rest it's the button; opened, the field.
     .accessibilityElement(children: isSearching ? .contain : .ignore)
-    .accessibilityLabel(isSearching ? "" : "Search sessions")
+    .accessibilityLabel(isSearching ? "" : "Search chats")
     .accessibilityAddTraits(isSearching ? [] : .isButton)
     .accessibilityAction { if !isSearching { begin() } }
     .accessibilityIdentifier(isSearching ? "drawer-search-pill" : "drawer-search")
     // Same view in both states (no branching modifier), so the glass morphs.
     .accessibilityShowsLargeContentViewer {
       if !isSearching {
-        Label("Search sessions", systemImage: "magnifyingglass")
+        Label("Search chats", systemImage: "magnifyingglass")
       }
     }
   }
@@ -269,7 +269,7 @@ private struct DrawerSearchField: View {
         onEscape()
         return .handled
       }
-      .accessibilityLabel("Search sessions")
+      .accessibilityLabel("Search chats")
   }
 }
 

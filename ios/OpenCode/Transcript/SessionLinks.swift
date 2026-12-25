@@ -157,7 +157,7 @@ nonisolated enum SessionLinkTarget: Equatable, Sendable {
   func label(for id: String) -> String {
     guard case let .session(title, _) = self else { return SessionLink.shortID(id) }
     let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-    if trimmed.isEmpty { return "New Session" }
+    if trimmed.isEmpty { return "New Chat" }
     return trimmed.count > Self.maximumTitle ? String(trimmed.prefix(Self.maximumTitle - 1)) + "…" : trimmed
   }
 

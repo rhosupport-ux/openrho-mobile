@@ -161,7 +161,7 @@ struct SessionKeyboardShortcutsTests {
     #expect(snapshot.orderedSessionIDs.count == 12)
     #expect(snapshot.directEntries.count == 9)
     #expect(snapshot.directEntries.map(\.slot) == Array(1...9))
-    #expect(snapshot.directEntries[0].title == "Untitled Session")
+    #expect(snapshot.directEntries[0].title == "Untitled Chat")
     #expect(snapshot.directEntries[1].title.hasSuffix("…"))
     #expect(!snapshot.directEntries[1].title.contains("\n"))
     #expect(snapshot.directEntries[1].title.count <= SessionKeyboardShortcuts.maxTitleLength + 1)

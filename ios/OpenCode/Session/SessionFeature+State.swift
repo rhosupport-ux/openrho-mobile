@@ -59,7 +59,7 @@ extension SessionFeature.State {
       case loading(cursor: String?, reachedLoadedItems: Bool)
       case exhausted
     }
-    var effectiveDirectory: String? { session?.directory ?? draftProject?.directory }
+    var effectiveDirectory: String? { session?.directory ?? draftProject?.directory ?? chatHome }
 
     /// Where a session whose folder is gone (a removed worktree, say) can
     /// move: its project's own folder, when that's somewhere else.
@@ -215,21 +215,32 @@ extension SessionFeature.State {
     /// Voice is an opt-in feature (Settings → Voice): calls go through a
     /// server that brokers them, or the user's own key for the chosen engine;
     /// without either, the call button stays hidden.
-    var voiceRoute: VoiceRoute {
-      let hasOpenAIKey = !(openAIAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      let broker = VoiceBroker(
-        choice: voiceServer, provider: serverVoiceProvider, connected: server, saved: VoiceFeature.savedServers,
-        readiness: VoiceReadiness(
-          answers: voiceModelsByServer, support: serverVoiceSupportByServer, hasPhoneKey: hasOpenAIKey, engine: voiceEngine
-        )
-      )
+    var voiceRoute: VoiceRoute { talksFree ? .onDevice : voiceRoute(hasOpenAIKey: hasOpenAIKey) }
+
+    /// Calls run on this device alone, without a key.
+    var talksFree: Bool { TalkWay.isFree(talkWay, hasPhoneKey: hasOpenAIKey, voiceServer: voiceServer) }
+
+    /// The route a call on the person's own key would take with, or without, an OpenAI key on this phone.
+    func voiceRoute(hasOpenAIKey: Bool) -> VoiceRoute {
+      let broker = voiceBroker(hasOpenAIKey: hasOpenAIKey).broker
       return broker.route(
         engine: voiceEngine, support: broker.support(in: serverVoiceSupportByServer), hasOpenAIKey: hasOpenAIKey,
-        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-        rhoVoiceReady: RhoVoiceAvailability.resolve(
-          gateway: rhoVoiceCredential.gateway, token: rhoVoiceCredential.token,
-          answer: rhoVoiceCatalogAnswer, entitlement: rhoVoiceEntitlement
-        ).isReady
+        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+      )
+    }
+
+    /// Who would run a call from here, and what is known of every candidate.
+    var voiceBroker: (broker: VoiceBroker, readiness: VoiceReadiness) { voiceBroker(hasOpenAIKey: hasOpenAIKey) }
+
+    private var hasOpenAIKey: Bool {
+      !(openAIAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func voiceBroker(hasOpenAIKey: Bool) -> (broker: VoiceBroker, readiness: VoiceReadiness) {
+      VoiceBroker.resolve(
+        choice: voiceServer, provider: serverVoiceProvider, connected: server, saved: VoiceFeature.savedServers,
+        answers: voiceModelsByServer, support: serverVoiceSupportByServer,
+        hasOpenAIKey: hasOpenAIKey, engine: voiceEngine
       )
     }
 
@@ -241,7 +252,7 @@ extension SessionFeature.State {
     }
 
     enum ActivePicker: String, Identifiable, Equatable {
-      case model, project, requests, session, media
+      case model, project, requests, session, media, files
       var id: String { rawValue }
     }
 
@@ -650,6 +661,12 @@ extension SessionFeature.State {
       return completedCompactionMark
     }
 
+    /// The pictures in the message box while a call is on this session or draft; nil without one.
+    var voicePictures: [OpenCodeOutgoingAttachment]? {
+      guard let voice, voice.target.sessionID == session?.id else { return nil }
+      return pendingAttachments.filter { $0.mime.hasPrefix("image/") }
+    }
+
     /// Projects this screen's (or `targetScreen`'s) model pick, pending
     /// request state, and finished compaction onto the active call when the
     /// call targets that screen.
@@ -676,6 +693,10 @@ extension SessionFeature.State {
 
     /// Some request dock is (or should be) replacing the composer.
     var hasPendingRequests: Bool { requestDock.hasPendingRequests }
+
+    /// The card in place of the transcript. A request the session waits on
+    /// comes first: it's answered in the chat.
+    var shownForYou: ForYouCard? { readsOnView || hasPendingRequests ? nil : forYou }
 
     var reviewRequestIDs: [String] { requestDock.reviewRequestIDs }
 

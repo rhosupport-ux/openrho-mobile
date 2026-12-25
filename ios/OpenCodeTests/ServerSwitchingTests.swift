@@ -20,18 +20,31 @@ struct ServerSwitchingTests {
     #expect(server("http://192.168.1.20:4096", ["http://my-mac.local:4096"]) == "My Mac")
     #expect(server("https://devbox.example.com", []) == "Devbox")
     // IPv4, with and without a port.
-    #expect(server("http://192.168.1.20:4096", []) == "Server 20")
-    #expect(server("http://10.0.0.4", []) == "Server 4")
+    #expect(server("http://192.168.1.20:4096", []) == "Computer 20")
+    #expect(server("http://10.0.0.4", []) == "Computer 4")
     // IPv6, bracketed with a port, bracketed without, and with a zone.
-    #expect(server("http://[fd7a:115c:a1e0::1]:4096", []) == "Server 1")
-    #expect(server("http://[::1]", []) == "Server 1")
-    #expect(OpenCodeServer.friendlyName(host: "fe80::1c2d%en0") == "Server 1c2d")
-    #expect(OpenCodeServer.friendlyName(host: "[fd7a:115c::5]:4096") == "Server 5")
+    #expect(server("http://[fd7a:115c:a1e0::1]:4096", []) == "Computer 1")
+    #expect(server("http://[::1]", []) == "Computer 1")
+    #expect(OpenCodeServer.friendlyName(host: "fe80::1c2d%en0") == "Computer 1c2d")
+    #expect(OpenCodeServer.friendlyName(host: "[fd7a:115c::5]:4096") == "Computer 5")
     #expect(OpenCodeServer.friendlyName(host: "studio:4096") == "Studio")
     // The user's own name always wins.
     var named = OpenCodeServer(url: "http://192.168.1.20:4096", username: "opencode", password: "")
     named.name = "Kit’s Studio"
     #expect(named.friendlyName == "Kit’s Studio")
+  }
+
+  /// A page that names the computer says its own name, or nothing: never a tunnel's random words.
+  @Test
+  func aTunnelsWordsAreNobodysName() {
+    var server = OpenCodeServer(url: "https://decreased-metal-consisting.trycloudflare.com", username: "opencode", password: "")
+    #expect(server.ownName == nil)
+    server.reportedHostname = "Kitchen-Mac"
+    #expect(server.ownName == "Kitchen-Mac")
+    server.name = "Kitchen"
+    #expect(server.ownName == "Kitchen")
+    let home = OpenCodeServer(url: "http://my-mac.local:4096", username: "opencode", password: "")
+    #expect(home.ownName == "My Mac")
   }
 
   @Test
@@ -52,21 +65,21 @@ struct ServerSwitchingTests {
     #expect(OpenCodeServer(url: "https://devbox.example.com", username: "opencode", password: "").displayName == "devbox")
 
     // Ephemeral OpenTunnel hosts prefer readable alternates (.exe.xyz, custom domains)
-    // and fall back to "OpenRho Server" instead of exposing a random hex subdomain.
+    // and fall back to "Your Computer" instead of exposing a random hex subdomain.
     let tunnelOnly = OpenCodeServer(
       url: "https://18272ed1b352d8aa.opentunnel.xyz", username: "opencode", password: ""
     )
-    #expect(tunnelOnly.defaultName == "OpenRho Server")
-    #expect(tunnelOnly.friendlyName == "OpenRho Server")
-    #expect(OpenCodeServer.machineName("3383b70c52f321fe.r7anizd3zqwm.opentunnel.xyz:443") == "OpenRho Server")
-    #expect(OpenCodeServer.friendlyName(host: "https://18272ed1b352d8aa.opentunnel.xyz") == "OpenRho Server")
+    #expect(tunnelOnly.defaultName == "Your Computer")
+    #expect(tunnelOnly.friendlyName == "Your Computer")
+    #expect(OpenCodeServer.machineName("3383b70c52f321fe.r7anizd3zqwm.opentunnel.xyz:443") == "Your Computer")
+    #expect(OpenCodeServer.friendlyName(host: "https://18272ed1b352d8aa.opentunnel.xyz") == "Your Computer")
 
     let tunnelWithIP = OpenCodeServer(
       url: "https://18272ed1b352d8aa.opentunnel.xyz", username: "opencode", password: "",
       alternateURLs: ["http://192.168.1.20:4096"]
     )
-    #expect(tunnelWithIP.defaultName == "OpenRho Server")
-    #expect(tunnelWithIP.friendlyName == "OpenRho Server")
+    #expect(tunnelWithIP.defaultName == "Your Computer")
+    #expect(tunnelWithIP.friendlyName == "Your Computer")
 
     let tunnelWithExe = OpenCodeServer(
       url: "https://18272ed1b352d8aa.opentunnel.xyz", username: "opencode", password: "",

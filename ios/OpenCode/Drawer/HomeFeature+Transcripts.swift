@@ -83,7 +83,7 @@ extension HomeFeature {
           } catch let error as OpenCodeClientError {
             throw error
           } catch {
-            throw OpenCodeClientError(message: "Couldn’t load active session ancestry")
+            throw OpenCodeClientError(message: "Couldn’t load the active chat")
           }
         }
       ),

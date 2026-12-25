@@ -1,6 +1,5 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 // The change record lives in provenance/ios.json.
-#if !APP_STORE
 import ComposableArchitecture
 import SwiftUI
 
@@ -8,7 +7,6 @@ import SwiftUI
 /// Grok's xAI Key row, and on Your OpenAI Account.
 struct VoiceKeyEditor: View {
   let store: StoreOf<VoiceSettingsFeature>
-  var send: (HomeFeature.SettingsAction) -> Void
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   var body: some View {
@@ -67,7 +65,7 @@ struct VoiceKeyEditor: View {
       if let error = store.keyVerificationError {
         Label(error, systemImage: "exclamationmark.circle.fill")
           .font(.footnote)
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
           .textSelection(.enabled)
           .accessibilityIdentifier("voice-key-error")
       }
@@ -75,21 +73,9 @@ struct VoiceKeyEditor: View {
   }
 
   private var apiKeyBinding: Binding<String> {
-    let provider = store.activeProvider
-    return Binding(
-      get: { store.voiceEngine.apiKey(openAI: store.openAIAPIKey, xAI: store.xaiAPIKey) ?? "" },
-      set: { value in
-        store.send(.apiKeyEdited(value))
-        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        let saved = trimmed.isEmpty ? nil : trimmed
-        switch provider {
-        case .openAI: send(.openAIAPIKeyChanged(saved))
-        case .xAI: send(.xaiAPIKeyChanged(saved))
-        // Rho Omni has no phone key: its account lives in RHOBEAR Omni settings.
-        case .rhobear: break
-        }
-      }
+    Binding(
+      get: { store.keyEngine.apiKey(openAI: store.openAIAPIKey, xAI: store.xaiAPIKey) ?? "" },
+      set: { store.send(.apiKeyEdited($0)) }
     )
   }
 }
-#endif

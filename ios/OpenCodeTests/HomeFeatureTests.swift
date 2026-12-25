@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import Synchronization
 import Testing
 import UIKit
 @testable import OpenCode
@@ -7,8 +8,8 @@ import UIKit
 @MainActor
 struct HomeFeatureTests {
 
-  /// Notifications need a server plugin most people won't have yet, so a send
-  /// never interrupts with an offer: they're turned on in Settings.
+  /// Notifications are turned on in Settings: a send never interrupts with a
+  /// question about them.
   @Test
   func sendingNeverOffersNotificationSetup() async {
     await withDependencies {
@@ -33,26 +34,61 @@ struct HomeFeatureTests {
     }
   }
 
-  @Test(arguments: [
-    (OpenCodeNotifyPluginStatus?.some(.active), HomeFeature.State.NotifyPluginCheck.checked(.active)),
-    (.some(.missing), .checked(.missing)),
-    (.some(.inactive), .checked(.inactive)),
-    (nil, .failed),
-  ])
-  func notifyPluginCheckReportsTheServersPlugin(status: OpenCodeNotifyPluginStatus?, expected: HomeFeature.State.NotifyPluginCheck) async {
-    let server = OpenCodeServer(url: "https://saved.example", username: "kit", password: "test")
-    let state = HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
-    let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
-      $0.openCodeClient.notifyPluginStatus = { requested throws(OpenCodeClientError) in
-        #expect(requested == server)
-        guard let status else { throw OpenCodeClientError(message: "offline") }
-        return status
-      }
-    }
-    await store.send(.notifyPluginCheckRequested) { $0.notifyPlugin = .checking }
-    await store.receive(.notifyPluginChecked(status)) { $0.notifyPlugin = expected }
-  }
 
+  /// Session List Options: a second saved computer's chats are read when the
+  /// drawer opens, without the experiment; a computer that doesn't answer
+  /// keeps its last read chats, and isn't asked again inside the fresh window.
+  @Test
+  func otherComputersChatsAreReadForTheDrawerWithoutTheExperiment() async {
+    let server = OpenCodeServer(url: "https://saved.example", username: "kit", password: "test")
+    let other = OpenCodeServer(url: "https://other.example", username: "kit", password: "test")
+    let mine = OpenCodeSession(id: "ses_mine", title: "Mine", projectID: "p", directory: "/work", updatedAt: Date(timeIntervalSince1970: 20))
+    let theirs = OpenCodeSession(id: "ses_theirs", title: "Theirs", projectID: "p", directory: "/work", updatedAt: Date(timeIntervalSince1970: 10))
+    await withDependencies {
+      $0.defaultAppStorage = .inMemory
+      $0.defaultFileStorage = .inMemory
+      $0.keychainStorage = KeychainStorage.inMemory()
+    } operation: {
+      @Shared(.savedServers) var savedServers
+      $savedServers.withLock { $0 = [server, other] }
+      @Shared(.cachedHomeSnapshots) var cachedHomeSnapshots
+      $cachedHomeSnapshots.withLock {
+        $0[other.persistenceID] = CachedHomeSnapshot(
+          serverID: other.persistenceID,
+          snapshot: .init(projects: [], sessions: [theirs], activeSessionIDs: []),
+          capturedAt: Date(timeIntervalSince1970: 0)
+        )
+      }
+      let reads = Mutex(0)
+      let store = TestStore(
+        initialState: HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [mine], activeSessionIDs: []))
+      ) {
+        HomeFeature()
+      } withDependencies: {
+        $0.date.now = Date(timeIntervalSince1970: 1_000)
+        $0.homeSnapshotDate = .constant(Date(timeIntervalSince1970: 1_000))
+        $0.openCodeClient.homeSnapshot = { (asked: OpenCodeServer) async throws(OpenCodeClientError) in
+          reads.withLock { $0 += 1 }
+          #expect(asked == other)
+          throw OpenCodeClientError(message: "Offline")
+        }
+        // The drawer reads its newest chats ahead; that is not what this is about.
+        $0.openCodeClient.transcript = { _, _, _ in [] }
+      }
+      store.exhaustivity = .off(showSkippedAssertions: false)
+
+      await store.send(.sessionDrawerArrived(isOpen: true))
+      await store.skipInFlightEffects(strict: false)
+      #expect(reads.withLock { $0 } == 1, "A second saved computer is enough; no experiment needed")
+      #expect(cachedHomeSnapshots[other.persistenceID]?.snapshot.sessions.map(\.id) == ["ses_theirs"], "Its last read chats stay")
+      #expect(store.state.otherServerReads[other.persistenceID] == Date(timeIntervalSince1970: 1_000))
+
+      await store.send(.sessionDrawerArrived(isOpen: true))
+      await store.skipInFlightEffects(strict: false)
+      #expect(reads.withLock { $0 } == 1, "Not asked again inside the fresh window")
+      #expect(store.state.recentSessions.map(\.id) == ["ses_mine"], "The rest of the list still works")
+    }
+  }
   /// The drawer's Settings pushes Settings over the drawer rather than
   /// presenting a sheet, and Back (the binding) returns to it.
   @Test
@@ -68,22 +104,6 @@ struct HomeFeatureTests {
       $0.isSettingsShown = false
       $0.syncTranscriptCover()
     }
-  }
-
-  @Test
-  func notifyPluginSetUpOpensADraftAskingOpenCodeToInstallIt() async {
-    let server = OpenCodeServer(url: "https://saved.example", username: "kit", password: "test")
-    var state = HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
-    state.isSettingsShown = true
-    state.notifyPlugin = .checked(.missing)
-    let store = TestStore(initialState: state) { HomeFeature() }
-    store.exhaustivity = .off(showSkippedAssertions: false)
-    await store.send(.notifyPluginSetUpTapped)
-    #expect(store.state.isSettingsShown == false)
-    let draft = try? #require(store.state.sessionDetail)
-    #expect(draft?.session == nil)
-    #expect(draft?.draft.contains(OpenCodeNotifyPluginStatus.packageEntry) == true)
-    #expect(draft?.draft.contains(OpenCodeNotifyPluginStatus.pluginID) == true)
   }
 
   @Test
@@ -114,31 +134,55 @@ struct HomeFeatureTests {
     }
   }
 
-  @Test(arguments: [NotificationPermission.enabled, .disabled, .notDetermined])
-  func notificationSetupHandlesPermissionDecision(permission: NotificationPermission) async {
+  @Test func grantingPermissionSignsThisPhoneUp() async {
     let server = OpenCodeServer(url: "https://saved.example", username: "kit", password: "test")
     var state = HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
     state.notificationPermission = .notDetermined
-    let prepared = LockIsolated<[OpenCodeServer]>([])
+    let registered = LockIsolated<[OpenCodeServer]>([])
     let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
-      $0.notificationPermission.request = { permission }
-      $0.sessionNotifications.prepare = { server in prepared.withValue { $0.append(server) } }
+      $0.sessionNotifications.register = { requested in registered.withValue { $0.append(requested) } }
     }
-    await store.send(.enableNotificationsTapped) { $0.isRequestingNotifications = true }
-    await store.receive(.notificationPermissionRequested(permission)) {
-      $0.isRequestingNotifications = false
-      if permission == .notDetermined { $0.notificationSetupError = "Couldn’t request permission. Try again." }
-    }
-    if permission == .notDetermined {
-      await store.receive(.notificationPermissionLoaded(permission))
-    } else {
-      await store.receive(.notificationPermissionLoaded(permission)) {
-        $0.notificationPermission = permission
-      }
+    await store.send(.notificationPermissionLoaded(.enabled)) {
+      $0.notificationPermission = .enabled
     }
     await store.finish()
-    // Granting permission mints the callback ahead of the next send.
-    #expect(prepared.value == (permission == .enabled ? [server] : []))
+    #expect(registered.value == [server])
+  }
+
+  @Test func grantingPermissionInTheSettingsPageSignsThisPhoneUp() async {
+    let server = OpenCodeServer(url: "https://saved.example", username: "kit", password: "test")
+    var state = HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
+    state.notificationPermission = .notDetermined
+    let registered = LockIsolated(0)
+    let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+      $0.sessionNotifications.register = { _ in registered.withValue { $0 += 1 } }
+    }
+    await store.send(.notificationsChanged(.enabled, PushSetting(), nil)) {
+      $0.notificationPermission = .enabled
+      $0.notificationState.setting = PushSetting()
+    }
+    await store.finish()
+    #expect(registered.value == 1)
+  }
+
+  @Test func mutingAChatTellsTheComputer() async {
+    let server = OpenCodeServer(url: "https://saved.example", username: "kit", password: "test")
+    let session = testSession(id: "ses_mute")
+    let state = HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [session], activeSessionIDs: []))
+    let key = state.sessionKey(session.id)
+    let synced = LockIsolated(0)
+    let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+      $0.sessionNotifications.syncMuted = { requested in
+        #expect(requested == server)
+        synced.withValue { $0 += 1 }
+      }
+    }
+    defer { store.state.$mutedSessionKeys.withLock { $0 = [] } }
+    await store.send(.toggleMute(session.id)) {
+      $0.$mutedSessionKeys.withLock { _ = $0.insert(key) }
+    }
+    await store.finish()
+    #expect(synced.value == 1)
   }
 
   @Test
@@ -149,11 +193,12 @@ struct HomeFeatureTests {
     let opened = LockIsolated(false)
     let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
       $0.notificationPermission.openSettings = { opened.setValue(true); return true }
-      $0.notificationPermission.request = { Issue.record("Denied permission must use Settings, not ask again"); return .disabled }
       $0.notificationPermission.status = { .enabled }
     }
-    await store.send(.enableNotificationsTapped) { $0.isRequestingNotifications = true }
-    await store.receive(.notificationSettingsOpened(true)) { $0.isRequestingNotifications = false }
+    // The page also reads what the phone is told; the two answers come in no fixed order.
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.openNotificationSettingsTapped)
+    await store.receive(.notificationSettingsOpened(true))
     #expect(opened.value)
     await store.send(.notificationSettingsRequested)
     await store.receive(.notificationPermissionLoaded(.enabled)) {
@@ -487,6 +532,16 @@ struct HomeFeatureTests {
     swarm.activeSessionIDs = Set(roots.map(\.id))
     #expect(HomeFeature.attentionDirectories(swarm).count == HomeFeature.attentionDirectoryLimit)
     #expect(HomeFeature.attentionDirectories(HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: roots, activeSessionIDs: []))).isEmpty)
+
+    // A run that ended while its command waits in the background: only the computer still says so.
+    var background = roots
+    for index in background.indices { background[index].reported = ReportedState(name: "done") }
+    background[9].reported = ReportedState(name: "works")
+    background[8].reported = ReportedState(name: "sleeps", reason: "agent")
+    background[5].reported = ReportedState(name: "sleeps", reason: "timer")
+    #expect(HomeFeature.attentionDirectories(
+      HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: background, activeSessionIDs: []))
+    ) == ["/projects/dir9", "/projects/dir8"])
   }
 
   @Test func deletingSessionHidesTheRowThenPurgesLocalStateOnceConfirmed() async {
@@ -854,6 +909,7 @@ struct HomeFeatureTests {
       HomeFeature()
     } withDependencies: {
       $0.continuousClock = ImmediateClock()
+      $0.date.now = Date(timeIntervalSince1970: 1_000)
       $0.openCodeClient.transcript = { _, _, _ in
         requests.withValue { $0 += 1 }
         for await _ in gate.stream { break }

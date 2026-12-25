@@ -6,6 +6,7 @@ import UIKit
 /// sections. Carries `DrawerSectionHeaderTag`'s marker so `DrawerPinDrag`
 /// moves it with the rows.
 final class DrawerListHeaderCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let label = UILabel()
   private let hairline = UIView()
   private let marker = DrawerSectionHeaderTag.MarkerView()
@@ -34,8 +35,21 @@ final class DrawerListHeaderCell: UICollectionViewCell {
 
   func configure(kind: DrawerSectionHeaderKind, style: DrawerListStyle) {
     self.style = style
-    marker.kind = kind
-    title = kind == .pinned ? String(localized: "Pinned") : String(localized: "Recents")
+    // Only Pinned and Recents move with a pin drag; other sections' headers stand still.
+    if kind == .pinned || kind == .recents {
+      marker.kind = kind
+      if marker.superview == nil { contentView.addSubview(marker) }
+    } else {
+      marker.removeFromSuperview()
+    }
+    title = switch kind {
+    case .pinned: String(localized: "Pinned")
+    case .recents: String(localized: "Recents")
+    case .open: String(localized: "Open")
+    case .today: String(localized: "Today")
+    case .yesterday: String(localized: "Yesterday")
+    case .older: String(localized: "Older")
+    }
     asHeader = style.sectionBreak == .header
     isHairline = style.sectionBreak == .hairline
     label.isHidden = !asHeader
@@ -43,7 +57,14 @@ final class DrawerListHeaderCell: UICollectionViewCell {
     hairline.backgroundColor = ThemePalette.uiBorder
     label.textColor = style.sectionTone.uiColor
     accessibilityLabel = title
-    accessibilityIdentifier = kind == .pinned ? "drawer-section-pinned" : "drawer-section-recents"
+    accessibilityIdentifier = switch kind {
+    case .pinned: "drawer-section-pinned"
+    case .recents: "drawer-section-recents"
+    case .open: "drawer-section-open"
+    case .today: "drawer-section-today"
+    case .yesterday: "drawer-section-yesterday"
+    case .older: "drawer-section-older"
+    }
     applyFont()
   }
 
@@ -96,6 +117,74 @@ final class DrawerListHeaderCell: UICollectionViewCell {
   }
 }
 
+
+/// Session List Options: a computer's or a project's name over its chats. The
+/// name always shows, whatever the section break does: it is what tells the
+/// groups apart.
+final class DrawerListTitledHeaderCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
+  private let label = UILabel()
+  private var style = DrawerListStyle()
+  private var title = ""
+
+  override init(frame: CGRect) {
+    super.init(frame: frame)
+    label.numberOfLines = 1
+    contentView.addSubview(label)
+    isAccessibilityElement = true
+    accessibilityTraits = .header
+    registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitLegibilityWeight.self]) { (cell: Self, _) in
+      cell.applyFont()
+    }
+  }
+
+  @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
+
+  func configure(name: String, identifier: String, style: DrawerListStyle) {
+    self.style = style
+    title = name
+    label.textColor = style.sectionTone.uiColor
+    accessibilityLabel = name
+    accessibilityIdentifier = identifier
+    applyFont()
+  }
+
+  private func applyFont() {
+    var font = DrawerListFonts.heading(style.sectionFont, weight: style.headerWeight, traits: traitCollection)
+    if style.headerCase == .smallCaps {
+      let settings: [[UIFontDescriptor.FeatureKey: Int]] = [[.type: kLowerCaseType, .selector: kLowerCaseSmallCapsSelector]]
+      font = UIFont(descriptor: font.fontDescriptor.addingAttributes([.featureSettings: settings]), size: font.pointSize)
+    }
+    let text = style.headerCase == .uppercase ? title.uppercased() : title
+    var attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: style.sectionTone.uiColor]
+    if style.headerTracking > 0 { attributes[.kern] = style.headerTracking }
+    label.attributedText = NSAttributedString(string: text, attributes: attributes)
+    setNeedsLayout()
+  }
+
+  static func height(style: DrawerListStyle, traits: UITraitCollection) -> CGFloat {
+    let font = DrawerListFonts.heading(style.sectionFont, weight: style.headerWeight, traits: traits)
+    return style.sectionAbove + max(max(20, style.sectionHeight), ceil(font.lineHeight)) + style.sectionBelow
+  }
+
+  override func preferredLayoutAttributesFitting(_ attributes: UICollectionViewLayoutAttributes) -> UICollectionViewLayoutAttributes {
+    let fitted = attributes.copy() as! UICollectionViewLayoutAttributes
+    fitted.size.height = Self.height(style: style, traits: traitCollection)
+    return fitted
+  }
+
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    let bounds = contentView.bounds
+    let leading = style.rowEdge + style.textInset
+    let width = max(0, bounds.width - leading - style.rowEdge)
+    let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
+    let x = rtl ? style.rowEdge : leading
+    let size = label.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+    label.frame = CGRect(x: x, y: bounds.height - style.sectionBelow - ceil(size.height), width: width, height: ceil(size.height))
+    label.textAlignment = rtl ? .right : .left
+  }
+}
 /// Catch Up or What’s New above the sections, collapsing on the drawer's
 /// shortcut spring (`DrawerShortcutMotion`): height, insets, scale and blur. Hosted SwiftUI (`RollingNumber`,
 /// the hold menus); the row reads the motion itself, so the spring never
@@ -134,7 +223,8 @@ struct DrawerListShortcutRow: View {
             start: motion.finishStart,
             fromCount: count,
             reducedMotion: reducedMotion,
-            cornerRadius: style.cornerRadius
+            cornerRadius: style.cornerRadius,
+            isForYou: shortcuts.isForYou
           )
         } else {
           catchUpButton(count: count, canMarkAllRead: canMarkAllRead)
@@ -154,7 +244,7 @@ struct DrawerListShortcutRow: View {
 
   private func catchUpButton(count: Int, canMarkAllRead: Bool) -> some View {
     Button(action: openCatchUp) {
-      DrawerShortcutLabel(title: "Catch Up", systemImage: "rectangle.stack") {
+      DrawerShortcutLabel(title: shortcuts.isForYou ? "For You" : "Catch Up", systemImage: "rectangle.stack") {
         RollingNumber(
           count,
           font: .textStyle(DrawerTunables.countFont.value.uiTextStyle, monospacedDigits: true),
@@ -169,12 +259,12 @@ struct DrawerListShortcutRow: View {
     .modifier(RecentRowMenu(enabled: canMarkAllRead) {
       Button("Mark All as Read", systemImage: "envelope.open", action: markAllRead)
     })
-    .accessibilityLabel("Catch Up")
+    .accessibilityLabel(shortcuts.isForYou ? "For You" : "Catch Up")
     .accessibilityActions {
       if canMarkAllRead { Button("Mark All as Read", action: markAllRead) }
     }
-    .accessibilityValue(count == 1 ? "1 session" : "\(count) sessions")
-    .accessibilityHint("Swipe through unread and waiting sessions")
+    .accessibilityValue(count == 1 ? "1 chat" : "\(count) chats")
+    .accessibilityHint(shortcuts.isForYou ? "See what your agents show you and ask you" : "Swipe through unread and waiting chats")
     .accessibilityIdentifier("drawer-catch-up")
   }
 
@@ -208,9 +298,9 @@ struct DrawerListEmptyRow: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
       if search.isEmpty {
-        Text("No Sessions")
+        Text("No Chats Yet")
           .font(.headline)
-        Text("Start one with New Session.")
+        Text("Start one with New Chat.")
           .foregroundStyle(.secondary)
       } else {
         Text("No Results for “\(search)”")
@@ -241,11 +331,11 @@ struct DrawerListFooterRow: View {
       case .loading:
         ProgressView()
           .frame(maxWidth: .infinity)
-          .accessibilityLabel("Loading more sessions")
+          .accessibilityLabel("Loading more chats")
           .accessibilityIdentifier("drawer-load-more")
       case .failed:
         HStack(spacing: 8) {
-          Text("Couldn’t load more sessions")
+          Text("Couldn’t load more chats")
             .font(.footnote)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -275,7 +365,7 @@ struct DrawerListDeletionErrorRow: View {
     }
     .padding(.leading, style.textInset)
     .font(.footnote)
-    .foregroundStyle(.red)
+    .foregroundStyle(ThemePalette.stopped)
     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
     .padding(.horizontal, style.rowEdge)
     .accessibilityIdentifier("drawer-deletion-error")
@@ -302,7 +392,7 @@ struct DrawerListArchivedRow: View {
     .padding(.horizontal, style.rowEdge)
     .padding(.vertical, 8)
     .accessibilityLabel("Archived")
-    .accessibilityHint("Shows archived sessions")
+    .accessibilityHint("Shows archived chats")
     .accessibilityIdentifier("drawer-archived")
   }
 }

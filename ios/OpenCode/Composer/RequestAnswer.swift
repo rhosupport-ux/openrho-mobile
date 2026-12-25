@@ -237,6 +237,8 @@ struct RequestDockFeature {
 
   enum Action: Equatable {
     case permissionReplyTapped(String, OpenCodePermissionReply, message: String? = nil)
+    /// A yes to a big thing (`GuardPanel`).
+    case guardAllowTapped(String, OpenCodePermissionReply, GuardAnswer)
     case responseFinished(sessionID: String, requestID: String, OpenCodeClientError?, dismissal: Bool = false)
     case reviewRequestSelected(String)
     /// Opens the form in the review sheet instead of the dock.
@@ -285,6 +287,7 @@ struct RequestDockFeature {
         return .none
 
       case .permissionReplyTapped,
+           .guardAllowTapped,
            .responseFinished,
            .sheetTapped,
            .refreshTapped,
@@ -307,12 +310,12 @@ enum RequestBar: Equatable {
   case answer(multiple: Bool, isLast: Bool, ready: Bool, isCustom: Bool)
   /// Only the choices answer; the bar's text goes with × as a reason.
   case choose(isLast: Bool, ready: Bool)
-  /// Deny (a permission) or Dismiss (a form for the sheet), carrying the
+  /// No (a permission) or Dismiss (a form for the sheet), carrying the
   /// bar's text as what to do instead.
   case decline(Verb)
 
   enum Verb: String, Equatable {
-    case deny = "Deny"
+    case deny = "No"
     case dismiss = "Dismiss"
   }
 
