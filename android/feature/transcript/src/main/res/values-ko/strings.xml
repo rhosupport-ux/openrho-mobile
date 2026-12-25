@@ -158,7 +158,34 @@
         <item quantity="other">생각 %1$d개</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s 외</string>
+    <string name="transcript_tools_searched_web">웹 검색함</string>
+    <string name="transcript_tools_searched_files">파일 검색함</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s 읽음</string>
+    <string name="transcript_tools_changed_one">%1$s 변경함</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">페이지 %1$d개 읽음</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">파일 %1$d개 읽음</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">파일 %1$d개 변경함</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">명령 %1$d개 실행함</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">스크립트 %1$d개 실행함</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">에이전트 %1$d개에게 물어봄</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">%1$s %2$d번 사용함</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">질문</string>
