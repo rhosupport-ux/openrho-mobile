@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Impossibile connettersi a %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Impossibile connettersi a %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">Server</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nome</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Il piano di questo account Google appartiene a un altro account RHOBEAR. Accedi con quello per usarlo.</string>
     <string name="app_plans_paid_not_open">Hai pagato, ma non siamo ancora riusciti ad aprire il tuo piano. Non pagherai due volte.</string>
     <string name="app_plans_failed">Impossibile ottenere il piano. Riprova.</string>
+    <string name="app_plans_you_renews">Rinnovo %1$s</string>
+    <string name="app_plans_you_ends">Termina %1$s</string>
+    <string name="app_plans_you_google">Questo piano è gestito da Google, quindi lo annulli sulla pagina di Google.</string>
+    <string name="app_plans_you_ended">Il piano termina il %1$s. Tieni tutto fino ad allora.</string>
+    <string name="app_plans_cancel_title">Annulla %1$s?</string>
+    <string name="app_plans_cancel_did_since">Cosa ne hai fatto dal %1$s</string>
+    <string name="app_plans_cancel_did">Cosa ne hai fatto</string>
+    <string name="app_plans_cancel_until">Il piano dura fino al %1$s. Tieni tutto fino ad allora. Dopodiché i crediti di questo piano terminano.</string>
+    <string name="app_plans_cancel_credit">I crediti che hai acquistato restano tuoi.</string>
+    <string name="app_plans_cancel_why">Perché? Solo se vuoi dirlo.</string>
+    <string name="app_plans_cancel_why_costs">Costa troppo</string>
+    <string name="app_plans_cancel_why_unused">Non lo uso abbastanza</string>
+    <string name="app_plans_cancel_why_missing">Manca qualcosa</string>
+    <string name="app_plans_cancel_why_broken">Qualcosa non ha funzionato</string>
+    <string name="app_plans_cancel_why_once">Mi è servito solo una volta</string>
+    <string name="app_plans_cancel_keep">Tieni il mio piano</string>
+    <string name="app_plans_cancel_at_google">Annulla su Google</string>
     <string name="app_plans_delete_first">Google Play rinnova ancora il tuo piano. Prima annullalo lì, poi elimina il tuo account.</string>
     <string name="app_pairing_invalid_code">Non è un codice di associazione OpenRho. In OpenRho desktop sul tuo server, apri Impostazioni → Associazione, quindi scansiona il codice QR o copia il link.</string>
     <string name="app_pairing_unusable_address">Impossibile usare “%1$s” da questo codice di associazione: %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Incolla il link di abbinamento da Impostazioni → Associazione in OpenRho desktop, oppure usa l\'indirizzo e la password con cui viene eseguito il tuo server OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Le modifiche vengono salvate quando il server si connette. Questo server è stato associato, quindi la password è un token di sessione: scansiona un nuovo codice di associazione anziché modificarla.</string>
     <string name="app_server_form_hint_edit">Le modifiche vengono salvate quando il server si connette.</string>
+    <string name="app_account_unreachable">Accesso non disponibile al momento. Controlla internet, oppure connetti il tuo server.</string>
 </resources>

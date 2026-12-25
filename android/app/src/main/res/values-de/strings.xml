@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Verbindung mit %1$s fehlgeschlagen</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Verbindung zu %1$s fehlgeschlagen</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">Server</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Name</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Der Tarif in diesem Google-Konto gehört zu einem anderen RHOBEAR-Konto. Melde dich damit an, um ihn zu nutzen.</string>
     <string name="app_plans_paid_not_open">Du hast bezahlt, aber wir konnten deinen Tarif noch nicht öffnen. Du zahlst nicht doppelt.</string>
     <string name="app_plans_failed">Der Tarif konnte nicht geholt werden. Versuch es noch einmal.</string>
+    <string name="app_plans_you_renews">Verlängert sich am %1$s</string>
+    <string name="app_plans_you_ends">Endet am %1$s</string>
+    <string name="app_plans_you_google">Dieser Tarif läuft über Google, du kündigst ihn also direkt bei Google.</string>
+    <string name="app_plans_you_ended">Dein Tarif endet am %1$s. Bis dahin behältst du alles.</string>
+    <string name="app_plans_cancel_title">%1$s kündigen?</string>
+    <string name="app_plans_cancel_did_since">Was du seit %1$s damit gemacht hast</string>
+    <string name="app_plans_cancel_did">Was du damit gemacht hast</string>
+    <string name="app_plans_cancel_until">Dein Tarif läuft bis %1$s. Bis dahin behältst du alles. Danach verfällt das Guthaben aus diesem Tarif.</string>
+    <string name="app_plans_cancel_credit">Selbst gekauftes Guthaben behältst du.</string>
+    <string name="app_plans_cancel_why">Warum? Nur wenn du möchtest.</string>
+    <string name="app_plans_cancel_why_costs">Kostet zu viel</string>
+    <string name="app_plans_cancel_why_unused">Ich nutze es zu wenig</string>
+    <string name="app_plans_cancel_why_missing">Es fehlt etwas</string>
+    <string name="app_plans_cancel_why_broken">Etwas hat nicht funktioniert</string>
+    <string name="app_plans_cancel_why_once">Nur einmal gebraucht</string>
+    <string name="app_plans_cancel_keep">Meinen Tarif behalten</string>
+    <string name="app_plans_cancel_at_google">Bei Google kündigen</string>
     <string name="app_plans_delete_first">Google Play verlängert deinen Tarif noch. Kündige ihn zuerst dort und lösche dann dein Konto.</string>
     <string name="app_pairing_invalid_code">Das ist kein OpenRho-Kopplungscode. Öffne in OpenRho Desktop auf deinem Server Einstellungen → Kopplung und scanne dann den QR-Code oder kopiere den Link.</string>
     <string name="app_pairing_unusable_address">„%1$s“ aus diesem Kopplungscode konnte nicht verwendet werden: Die Adresse %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Füge den Kopplungslink aus Einstellungen → Kopplung in OpenRho Desktop ein, oder verwende die Adresse und das Passwort, mit denen dein OpenRho-Server läuft.</string>
     <string name="app_server_form_hint_edit_paired">Änderungen werden gespeichert, sobald die Verbindung steht. Dieser Server wurde gekoppelt, daher ist sein Passwort ein Sitzungstoken. Scanne einen neuen Kopplungscode, statt es zu ändern.</string>
     <string name="app_server_form_hint_edit">Änderungen werden gespeichert, sobald die Verbindung steht.</string>
+    <string name="app_account_unreachable">Die Anmeldung ist gerade nicht erreichbar. Prüfe dein Internet oder verbinde stattdessen deinen Server.</string>
 </resources>

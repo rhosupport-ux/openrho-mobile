@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Модели на овој %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Користи модел на овој %1$s</string>
+    <string name="settings_phone_models_chat">Започни сесија</string>
+    <string name="settings_phone_models_intro">Тие одговараат без сервер. Бесплатно, без интернет, и ништо од она што го пишуваш не го напушта овој %1$s.</string>
+    <string name="settings_phone_models_cannot_run">Моделите не можат да работат на овој %1$s. Треба нов вид процесор.</string>
+    <string name="settings_phone_models_reading">Се проверува што има на овој %1$s</string>
+    <string name="settings_phone_models_no_internet">Нема интернет во моментов.</string>
+    <string name="settings_phone_models_no_internet_more">Моделите што се тука сè уште одговараат. Преземањата и пребарувањето чекаат Wi-Fi или мобилни податоци.</string>
+    <string name="settings_phone_models_note_ready">%1$s е подготвен.</string>
+    <string name="settings_phone_models_note_freed">Ги избришав %1$s. %2$s е повторно слободен.</string>
+    <string name="settings_phone_models_note_deleted">Ги избришав %1$s.</string>
+    <string name="settings_phone_models_on_phone">На овој %1$s</string>
+    <string name="settings_phone_models_empty">Сè уште ништо не е на овој %1$s.</string>
+    <string name="settings_phone_models_empty_offered">Сè уште ништо не е на овој %1$s. Модели од „Добро работи тука“ му одговараат.</string>
+    <string name="settings_phone_models_space_none">Сè уште не е зафатено место.</string>
+    <string name="settings_phone_models_space_used">%1$s зафатено.</string>
+    <string name="settings_phone_models_space">%1$s зафатено, %2$s слободно.</string>
+    <string name="settings_phone_models_runs_well_here">Добро работи тука</string>
+    <string name="settings_phone_models_runs_slowly">Работи, но бавно</string>
+    <string name="settings_phone_models_runs_slowly_more">Овие одговараат тука, но ќе чекаш подолго за секој.</string>
+    <string name="settings_phone_models_too_big">Преголеми за овој %1$s</string>
+    <string name="settings_phone_models_too_big_more">Овие бараат повеќе меморија отколку што има. Тука се за да знаеш што постои.</string>
+    <string name="settings_phone_models_fits">Одговара на овој %1$s</string>
+    <string name="settings_phone_models_runs_well">Добро работи</string>
+
+    <string name="settings_phone_models_in_use">Во употреба</string>
+    <string name="settings_phone_models_ready">Подготвено</string>
+    <string name="settings_phone_models_paused">Паузирано</string>
+    <string name="settings_phone_models_checking">Се проверува</string>
+    <string name="settings_phone_models_checking_file">Се проверува датотеката</string>
+    <string name="settings_phone_models_waits_for">Чека %1$s</string>
+    <string name="settings_phone_models_paused_at">Паузирано на %1$s</string>
+    <string name="settings_phone_models_downloading">Се презема %1$s</string>
+    <string name="settings_phone_models_download">Преземи</string>
+    <string name="settings_phone_models_pause">Паузирај</string>
+    <string name="settings_phone_models_resume">Продолжи</string>
+    <string name="settings_phone_models_use">Користи</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s од %2$s</string>
+
+    <string name="settings_phone_models_no_space">Ова бара %1$s, а овој %3$s има %2$s слободно. Ослободи малку место, па обиди се повторно.</string>
+    <string name="settings_phone_models_needs_wifi">Преземањата чекаат Wi-Fi. Вклучи Wi-Fi или прифати мобилни податоци.</string>
+    <string name="settings_phone_models_offline">Нема интернет во моментов. Провери Wi-Fi или мобилни податоци, па обиди се повторно.</string>
+    <string name="settings_phone_models_gated">Hugging Face бара сметка што ги прифатила условите на творецот пред да ја даде оваа датотека. Отвори ја страницата на моделот и прифати ги, па обиди се повторно.</string>
+    <string name="settings_phone_models_gone">Творецот ја отстрани оваа датотека. Ништо не е зачувано. Отстрани ја од списокот.</string>
+    <string name="settings_phone_models_wrong_file">Датотеката не ја совпадна својата отпечаток, па е фрлена. Ништо не е зачувано. Обиди се повторно.</string>
+    <string name="settings_phone_models_use_mobile">Користи мобилни податоци</string>
+    <string name="settings_phone_models_open_page">Отвори ја страницата</string>
+    <string name="settings_phone_models_remove">Отстрани</string>
+
+    <string name="settings_phone_models_mobile_title">Да се користат мобилни податоци?</string>
+    <string name="settings_phone_models_mobile_message">%1$s е %2$s. Ако се земе сега, ќе се користат мобилни податоци.</string>
+    <string name="settings_phone_models_wait_wifi">Чекај Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Да се избрише овој модел?</string>
+    <string name="settings_phone_models_delete_message">%1$s се враќа. Може повторно да се земе подоцна.</string>
+    <string name="settings_phone_models_delete_message_empty">Овој модел ќе се отстрани од списокот. Може повторно да се земе подоцна.</string>
+    <string name="settings_phone_models_keep">Задржи го</string>
+
+    <string name="settings_phone_models_search">Пребарај на Hugging Face</string>
+    <string name="settings_phone_models_search_more">Секоја датотека покажува како би работела тука, пред да се преземе.</string>
+    <string name="settings_phone_models_search_field">Име на модел или творец</string>
+    <string name="settings_phone_models_search_hint">Внеси најмалку две букви.</string>
+    <string name="settings_phone_models_searching">Пребарување</string>
+    <string name="settings_phone_models_search_none">Нема модели што одговараат на „%1$s“.</string>
+    <string name="settings_phone_models_search_none_more">Пробај го името на создавачот, или помалку зборови.</string>
+    <string name="settings_phone_models_search_offline">За пребарување треба интернет. Провери го Wi-Fi или мобилните податоци, па обиди се повторно.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face не го прифати клучот зачуван на овој %1$s. Залепи нов подолу.</string>
+    <string name="settings_phone_models_search_failed">Не можеше да се пребара Hugging Face. Обиди се повторно.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face бара сметка што ги прифати условите на создавачот. Отвори ја страницата на моделот.</string>
+    <string name="settings_phone_models_needs_account">Бара сметка</string>
+
+    <string name="settings_phone_models_files">Датотеки</string>
+    <string name="settings_phone_models_files_more">Секоја датотека кажува како би работела на овој %1$s. Преземи ја онаа што сакаш.</string>
+    <string name="settings_phone_models_files_checking">Се проверуваат датотеките</string>
+    <string name="settings_phone_models_files_none">Овој модел нема датотека што овој %1$s може да ја прочита.</string>
+    <string name="settings_phone_models_files_failed">Не можеа да се прикажат датотеките на овој модел. Обиди се повторно.</string>
+    <string name="settings_phone_models_add_failed">Не можеше да се додаде овој модел. Обиди се повторно.</string>
+    <string name="settings_phone_models_no_check_value">Сајтот не наведе вредност за проверка за оваа датотека, па не може да се провери.</string>
+    <string name="settings_phone_models_no_version">Сајтот не наведе фиксна верзија. Обиди се повторно.</string>
+
+    <string name="settings_phone_models_own_key">Користи свој клуч</string>
+    <string name="settings_phone_models_key_title">Твојот клуч за Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Овој модел бара клуч</string>
+    <string name="settings_phone_models_key_field">Твојот клуч за Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Клучот е зачуван. Залепи друг за да го смениш.</string>
+    <string name="settings_phone_models_key_more">Се чува само на овој %1$s и се користи само за модели што бараат клуч.</string>
+    <string name="settings_phone_models_key_check">Провери клуч</string>
+    <string name="settings_phone_models_key_gated">Hugging Face бара сметка што ги прифати условите на создавачот пред да ја даде оваа датотека.</string>
+    <string name="settings_phone_models_key_works">Hugging Face го прифаќа овој клуч.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face не го прифати тој клуч. Провери го на страницата, па залепи го повторно.</string>
+    <string name="settings_phone_models_key_none">Сè уште нема зачуван клуч. Прво залепи го твојот клуч.</string>
+    <string name="settings_phone_models_key_offline">Нема интернет, па клучот не може да се провери сега. Обиди се повторно кога ќе има.</string>
+    <string name="settings_phone_models_key_failed">Не можеше да се провери клучот. Обиди се повторно.</string>
+    <string name="settings_phone_models_key_status">Hugging Face одговори со %1$d. Обиди се подоцна.</string>
+
+    <string name="settings_phone_models_line_code">Пишува и проверува код.</string>
+    <string name="settings_phone_models_line_questions_code">Одговара на прашања и помага со код.</string>
+    <string name="settings_phone_models_line_short_writing">Одговара на кратки прашања и уредува ги твоите текстови.</string>
+    <string name="settings_phone_models_line_questions_notes">Одговара на прашања и прави резиме на долги белешки.</string>
+    <string name="settings_phone_models_line_questions_writing">Одговара на прашања и уредува ги твоите текстови.</string>
+    <string name="settings_phone_models_line_short">Одговара на кратки прашања.</string>
+    <string name="settings_phone_models_voices">Гласови</string>
+    <string name="settings_phone_models_line_voice">Чита одговори на глас на англиски. Глас: Alba MacKenna, изработка: Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Одговара на кратки прашања, брзо.</string>
+    <string name="settings_phone_models_line_found">Одговара на прашања.</string>
+</resources>

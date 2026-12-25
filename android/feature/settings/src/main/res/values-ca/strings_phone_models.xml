@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Models en aquest %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Fes servir un model en aquest %1$s</string>
+    <string name="settings_phone_models_chat">Comença una sessió</string>
+    <string name="settings_phone_models_intro">Responen sense servidor. Gratuïts, sense internet, i res del que escrius surt d\'aquest %1$s.</string>
+    <string name="settings_phone_models_cannot_run">Els models no poden funcionar en aquest %1$s. Necessiten un processador més recent.</string>
+    <string name="settings_phone_models_reading">S\'està comprovant què hi ha en aquest %1$s</string>
+    <string name="settings_phone_models_no_internet">Ara mateix no hi ha internet.</string>
+    <string name="settings_phone_models_no_internet_more">Els models que ja hi són responen igualment. Les descàrregues i la cerca esperen el Wi-Fi o les dades mòbils.</string>
+    <string name="settings_phone_models_note_ready">%1$s està a punt.</string>
+    <string name="settings_phone_models_note_freed">S\'ha suprimit %1$s. %2$s torna a estar lliure.</string>
+    <string name="settings_phone_models_note_deleted">S\'ha suprimit %1$s.</string>
+    <string name="settings_phone_models_on_phone">En aquest %1$s</string>
+    <string name="settings_phone_models_empty">Encara no hi ha res en aquest %1$s.</string>
+    <string name="settings_phone_models_empty_offered">Encara no hi ha res en aquest %1$s. Els models de «Funciona bé aquí» hi caben.</string>
+    <string name="settings_phone_models_space_none">Encara no s\'ha fet servir espai.</string>
+    <string name="settings_phone_models_space_used">%1$s ocupats.</string>
+    <string name="settings_phone_models_space">%1$s ocupats, %2$s lliures.</string>
+    <string name="settings_phone_models_runs_well_here">Funciona bé aquí</string>
+    <string name="settings_phone_models_runs_slowly">Funciona, però lent</string>
+    <string name="settings_phone_models_runs_slowly_more">Responen aquí, però cada resposta triga més.</string>
+    <string name="settings_phone_models_too_big">Massa gran per a aquest %1$s</string>
+    <string name="settings_phone_models_too_big_more">Necessiten més memòria de la que hi ha. Són aquí perquè sàpigues què hi ha.</string>
+    <string name="settings_phone_models_fits">Hi caben en aquest %1$s</string>
+    <string name="settings_phone_models_runs_well">Funciona bé</string>
+
+    <string name="settings_phone_models_in_use">En ús</string>
+    <string name="settings_phone_models_ready">A punt</string>
+    <string name="settings_phone_models_paused">En pausa</string>
+    <string name="settings_phone_models_checking">Comprovant</string>
+    <string name="settings_phone_models_checking_file">S\'està comprovant el fitxer</string>
+    <string name="settings_phone_models_waits_for">Espera %1$s</string>
+    <string name="settings_phone_models_paused_at">En pausa al %1$s</string>
+    <string name="settings_phone_models_downloading">S\'està descarregant %1$s</string>
+    <string name="settings_phone_models_download">Descarrega</string>
+    <string name="settings_phone_models_pause">Pausa</string>
+    <string name="settings_phone_models_resume">Reprèn</string>
+    <string name="settings_phone_models_use">Fes servir</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s de %2$s</string>
+
+    <string name="settings_phone_models_no_space">Això necessita %1$s i aquest %3$s només en té %2$s de lliures. Allibera espai i torna-ho a provar.</string>
+    <string name="settings_phone_models_needs_wifi">Les descàrregues esperen el Wi-Fi. Activa el Wi-Fi o digues que sí per fer servir dades mòbils.</string>
+    <string name="settings_phone_models_offline">Ara mateix no hi ha internet. Comprova el Wi-Fi o les dades mòbils i torna-ho a provar.</string>
+    <string name="settings_phone_models_gated">Hugging Face vol un compte que hagi acceptat les condicions del creador abans de lliurar aquest fitxer. Obre la pàgina del model i accepta-les, i torna-ho a provar.</string>
+    <string name="settings_phone_models_gone">El creador ha tret aquest fitxer. No s\'ha desat res. Elimina\'l de la llista.</string>
+    <string name="settings_phone_models_wrong_file">El fitxer no coincidia amb la seva empremta, així que s\'ha descartat. No s\'ha desat res. Torna-ho a provar.</string>
+    <string name="settings_phone_models_use_mobile">Fes servir dades mòbils</string>
+    <string name="settings_phone_models_open_page">Obre la pàgina</string>
+    <string name="settings_phone_models_remove">Elimina</string>
+
+    <string name="settings_phone_models_mobile_title">Vols fer servir dades mòbils?</string>
+    <string name="settings_phone_models_mobile_message">%1$s ocupa %2$s. Si el descarregues ara, farà servir les teves dades mòbils.</string>
+    <string name="settings_phone_models_wait_wifi">Espera el Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Vols suprimir aquest model?</string>
+    <string name="settings_phone_models_delete_message">%1$s tornarà a estar disponible per descarregar. El pots tornar a obtenir més tard.</string>
+    <string name="settings_phone_models_delete_message_empty">Aquest model surt de la llista. El pots tornar a obtenir més tard.</string>
+    <string name="settings_phone_models_keep">Conserva\'l</string>
+
+    <string name="settings_phone_models_search">Cerca a Hugging Face</string>
+    <string name="settings_phone_models_search_more">Cada fitxer diu com funcionaria aquí abans de descarregar-lo.</string>
+    <string name="settings_phone_models_search_field">Nom del model o del creador</string>
+    <string name="settings_phone_models_search_hint">Escriu almenys dues lletres.</string>
+    <string name="settings_phone_models_searching">Cercant</string>
+    <string name="settings_phone_models_search_none">Cap model coincideix amb “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Prova amb el nom del creador, o amb menys paraules.</string>
+    <string name="settings_phone_models_search_offline">La cerca necessita Internet. Comprova el Wi-Fi o les dades mòbils i torna-ho a provar.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face no ha acceptat la tecla desada en aquest %1$s. Enganxa\'n una de nova a sota.</string>
+    <string name="settings_phone_models_search_failed">No s\'ha pogut cercar a Hugging Face. Torna-ho a provar.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face vol un compte que hagi acceptat les condicions del creador. Obre la pàgina del model.</string>
+    <string name="settings_phone_models_needs_account">Necessita un compte</string>
+
+    <string name="settings_phone_models_files">Fitxers</string>
+    <string name="settings_phone_models_files_more">Cada fitxer diu com s\'executaria en aquest %1$s. Descarrega el que vulguis.</string>
+    <string name="settings_phone_models_files_checking">Comprovant els fitxers</string>
+    <string name="settings_phone_models_files_none">Aquest model no té cap fitxer que aquest %1$s pugui llegir.</string>
+    <string name="settings_phone_models_files_failed">No s\'han pogut mostrar els fitxers d\'aquest model. Torna-ho a provar.</string>
+    <string name="settings_phone_models_add_failed">No s\'ha pogut afegir aquest model. Torna-ho a provar.</string>
+    <string name="settings_phone_models_no_check_value">El lloc web no ha indicat cap valor de comprovació per a aquest fitxer, així que no es pot comprovar.</string>
+    <string name="settings_phone_models_no_version">El lloc web no ha indicat cap versió fixa. Torna-ho a provar.</string>
+
+    <string name="settings_phone_models_own_key">Fes servir la meva tecla</string>
+    <string name="settings_phone_models_key_title">La teva tecla d\'Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Aquest model demana una tecla</string>
+    <string name="settings_phone_models_key_field">La teva tecla d\'Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Hi ha una tecla desada. Enganxa\'n una altra per canviar-la.</string>
+    <string name="settings_phone_models_key_more">Es desa només en aquest %1$s, i només s\'usa per a models que en demanin una.</string>
+    <string name="settings_phone_models_key_check">Comprova la tecla</string>
+    <string name="settings_phone_models_key_gated">Hugging Face vol un compte que hagi acceptat les condicions del creador abans de lliurar aquest fitxer.</string>
+    <string name="settings_phone_models_key_works">Hugging Face accepta aquesta tecla.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face no ha acceptat aquesta tecla. Comprova-la a la pàgina i torna-la a enganxar.</string>
+    <string name="settings_phone_models_key_none">Encara no hi ha cap tecla desada. Enganxa primer la teva tecla.</string>
+    <string name="settings_phone_models_key_offline">No hi ha Internet, així que ara no es pot comprovar la tecla. Torna-ho a provar quan n\'hi hagi.</string>
+    <string name="settings_phone_models_key_failed">No s\'ha pogut comprovar la tecla. Torna-ho a provar.</string>
+    <string name="settings_phone_models_key_status">Hugging Face ha respost %1$d. Torna-ho a provar més tard.</string>
+
+    <string name="settings_phone_models_line_code">Escriu i comprova codi.</string>
+    <string name="settings_phone_models_line_questions_code">Respon preguntes i ajuda amb el codi.</string>
+    <string name="settings_phone_models_line_short_writing">Respon preguntes breus i polirà els teus textos.</string>
+    <string name="settings_phone_models_line_questions_notes">Respon preguntes i resumeix notes llargues.</string>
+    <string name="settings_phone_models_line_questions_writing">Respon preguntes i polirà els teus textos.</string>
+    <string name="settings_phone_models_line_short">Respon preguntes breus.</string>
+    <string name="settings_phone_models_voices">Veus</string>
+    <string name="settings_phone_models_line_voice">Llegeix les respostes en veu alta en anglès. Veu d\'Alba MacKenna, fet per Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Respon preguntes breus, de pressa.</string>
+    <string name="settings_phone_models_line_found">Respon preguntes.</string>
+</resources>

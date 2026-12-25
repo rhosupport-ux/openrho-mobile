@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Preuzimanje modela</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Pauzirano u %1$d%%</string>
+    <string name="phone_download_checking">Provjera datoteke…</string>
+    <string name="phone_download_ready">Spremno</string>
+    <string name="phone_download_failed">Nije moguće preuzeti</string>
+    <string name="phone_download_waiting">Čekanje</string>
+    <string name="phone_download_pause">Pauziraj</string>
+</resources>

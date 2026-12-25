@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">অফলাইন</string>
     <string name="voice_provider_place_phone">এই ফোন</string>
     <string name="voice_provider_place_tablet">এই ট্যাবলেট</string>
+    <string name="voice_provider_brand_computer_account">আপনার সার্ভারের অ্যাকাউন্ট</string>
     <string name="voice_provider_brand_openai_account">আপনার OpenAI অ্যাকাউন্ট</string>
     <string name="voice_provider_name">%2$s-এ %1$s</string>
     <string name="voice_provider_subtitle">%1$s-এ</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">এই %2$s থেকে কল করতে আপনার %1$s API কী যোগ করুন।</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">এই ফোন এখন কথা শব্দে বদলাতে পারছে না। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="voice_error_microphone_denied">আপনার সেশনে কথা বলতে সেটিংসে মাইক্রোফোন ব্যবহারের অনুমতি দিন।</string>
     <string name="voice_error_audio_format_unavailable">অডিও হার্ডওয়্যারের ফরম্যাট সমর্থিত নয়।</string>
     <string name="voice_error_audio_engine_rejected">কলের অডিও চালু করা যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">কণ্ঠস্বর</string>
     <string name="voice_replay_track_delegator">ডেলিগেটর</string>
     <string name="voice_replay_track_tools">টুল</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">কী পরীক্ষা করুন</string>
+    <string name="voice_maker_problem_add_key">আপনার সার্ভারে একটি কী যোগ করুন</string>
+    <string name="voice_maker_problem_no_credit">ক্রেডিট শেষ</string>
+    <string name="voice_maker_problem_busy">ব্যস্ত। একটু পরে আবার চেষ্টা করুন</string>
+    <string name="voice_maker_problem_too_long">এটার জন্য অনেক লম্বা</string>
+    <string name="voice_maker_problem_unsupported">এই মডেলে সম্ভব নয়</string>
+    <string name="voice_maker_problem_maker_down">উত্তর দিচ্ছে না</string>
+    <string name="voice_maker_says_key_refused">%1$s আপনার সার্ভারের কী গ্রহণ করেনি।</string>
+    <string name="voice_maker_says_no_key">%1$s-এর কোনো কী আপনার সার্ভারে নেই।</string>
+    <string name="voice_maker_says_no_credit">%1$s-এর আর ক্রেডিট নেই।</string>
+    <string name="voice_maker_says_busy">%1$s এখন ব্যস্ত।</string>
+    <string name="voice_maker_says_too_long">%1$s এতটা পাঠ্য পড়তে পারেনি।</string>
+    <string name="voice_maker_says_unsupported">%1$s ওই ভয়েসে পড়তে পারে না।</string>
+    <string name="voice_maker_says_maker_down">%1$s উত্তর দিচ্ছে না।</string>
+    <string name="voice_maker_says_no_answer">%1$s উত্তর দেয়নি।</string>
+    <string name="voice_maker_needs_newer_openrho">আপনার সার্ভারে নতুন OpenRho দরকার।</string>
+    <string name="voice_maker_reads_instead">%1$s আপনার %2$s এটি পড়বে।</string>
+    <string name="voice_maker_writes_instead">%1$s আপনার %2$s এটি লিখে রেখেছে।</string>
+    <string name="voice_maker_error_broken">শব্দ শেষ করা যায়নি</string>
+    <string name="voice_maker_error_needs_update">আপনার সার্ভারে OpenRho আপডেট করুন</string>
+    <string name="voice_maker_sample_text">হাই, আপনার উত্তর পড়তে আমি প্রস্তুত।</string>
+    <string name="voice_maker_price_see">দাম: দেখুন %1$s</string>
+    <string name="voice_maker_price_free">বিনামূল্যে</string>
+    <string name="voice_maker_price_hour">প্রতি ঘণ্টা</string>
+    <string name="voice_maker_price_a_unit">প্রতি %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ইন, %2$s আউট %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s ক্রেডিট প্রতি %2$s</item>
+        <item quantity="other">%1$s ক্রেডিট প্রতি %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$dটি ভয়েস</item>
+        <item quantity="other">%1$dটি ভয়েস</item>
+    </plurals>
 </resources>

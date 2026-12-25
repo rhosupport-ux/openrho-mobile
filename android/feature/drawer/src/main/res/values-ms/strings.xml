@@ -12,6 +12,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Tandakan sebagai\nsudah dibaca</string>
     <string name="drawer_catch_up_swipe_keep_unread">Kekalkan\nbelum dibaca</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Untuk anda</string>
+    <string name="drawer_for_you_leave_description">Keluar daripada Untuk anda</string>
+    <string name="drawer_for_you_later">Kemudian</string>
+    <string name="drawer_for_you_done">Selesai</string>
+    <string name="drawer_for_you_sent">Dihantar</string>
+    <string name="drawer_for_you_open_action">Lihat apa yang ejen anda tunjukkan dan tanya anda</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Tutup senarai sesi</string>
 
@@ -19,6 +27,10 @@
     <string name="drawer_delete_session_title">Padam “%1$s”?</string>
     <string name="drawer_delete_session_message">Ini mengalih keluar sesi daripada pelayan untuk semua klien.</string>
     <string name="drawer_new_session">Sesi baharu</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sesi</string>
+    <string name="drawer_side_code">Kod</string>
+    <string name="drawer_side_label">Sesi atau kod</string>
     <string name="drawer_start_voice_call_description">Mulakan panggilan suara</string>
 
     <!-- Archived page -->
@@ -124,6 +136,8 @@
     <string name="drawer_row_pinned_state">Disematkan</string>
     <string name="drawer_row_muted_state">Disenyapkan</string>
     <string name="drawer_row_hidden_state">Tersembunyi</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Dimulakan oleh %1$s</string>
     <string name="drawer_row_unread_state">Belum dibaca</string>
     <string name="drawer_row_unsent_failed_state">Tidak dapat menghantar</string>
     <string name="drawer_row_unsent_sending_state">Menghantar</string>
@@ -166,4 +180,5 @@
     <string name="drawer_appearance_preview_change_scroll">Kekalkan kedudukan tatalan semasa teks masuk.</string>
     <string name="drawer_appearance_preview_change_tools">Jadikan **kemajuan alat** mudah diimbas.</string>
     <string name="drawer_notifications_change_error">Tidak dapat mengubah notifikasi. Cuba lagi.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Pelayan anda memerlukan OpenRho yang lebih baharu.</string>
 </resources>

@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho सर्वर से संपर्क नहीं हो सका</string>
     <string name="server_error_folder_gone">फ़ोल्डर अब मौजूद नहीं है</string>
     <string name="server_error_uploads_unsupported">यह सर्वर फ़ाइल अटैचमेंट सपोर्ट नहीं करता है। अपने सर्वर पर OpenRho अपडेट करें।</string>
+    <string name="server_error_chat_connectors_unsupported">इस सर्वर पर सेशन कनेक्टर नहीं हैं। इस पर OpenRho अपडेट करें।</string>
     <string name="server_error_archiving_unsupported">यह सर्वर आर्काइविंग सपोर्ट नहीं करता है। अपने सर्वर पर OpenRho अपडेट करें।</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">अधिकतम</string>
     <string name="server_delivery_steering">दिशा देना</string>
     <string name="server_delivery_queued">कतारबद्ध</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">इंटरनेट के बिना जवाब देता है</string>
 </resources>

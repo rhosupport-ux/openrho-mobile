@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Nem sikerült csatlakozni: %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Nem sikerült csatlakozni: %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">kiszolgáló</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Név</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Az ezen a Google-fiókon lévő csomag egy másik RHOBEAR-fiókhoz tartozik. A használatához azzal jelentkezzen be.</string>
     <string name="app_plans_paid_not_open">Kifizette, de még nem tudtuk megnyitni a csomagját. Nem fog kétszer fizetni.</string>
     <string name="app_plans_failed">Nem sikerült lekérni a csomagot. Próbálja újra.</string>
+    <string name="app_plans_you_renews">Megújul: %1$s</string>
+    <string name="app_plans_you_ends">Lejár: %1$s</string>
+    <string name="app_plans_you_google">A Google kezeli ezt a csomagot, így ott kell lemondania a Google saját oldalán.</string>
+    <string name="app_plans_you_ended">A csomagja lejár: %1$s. Addig mindent megtarthat.</string>
+    <string name="app_plans_cancel_title">%1$s lemondása?</string>
+    <string name="app_plans_cancel_did_since">Amit vele végzett %1$s óta</string>
+    <string name="app_plans_cancel_did">Amit vele végzett</string>
+    <string name="app_plans_cancel_until">A csomagja %1$s-ig fut. Addig mindent megtarthat. Utána a csomagja kreditei járnak le.</string>
+    <string name="app_plans_cancel_credit">A saját vásárolt kreditje az Öné marad.</string>
+    <string name="app_plans_cancel_why">Miért? Csak ha szeretné elmondani.</string>
+    <string name="app_plans_cancel_why_costs">Túl drága</string>
+    <string name="app_plans_cancel_why_unused">Nem használom eleget</string>
+    <string name="app_plans_cancel_why_missing">Valami hiányzik</string>
+    <string name="app_plans_cancel_why_broken">Valami nem működött</string>
+    <string name="app_plans_cancel_why_once">Csak egyszer kellett</string>
+    <string name="app_plans_cancel_keep">Megtartom a csomagomat</string>
+    <string name="app_plans_cancel_at_google">Lemondás a Google-nél</string>
     <string name="app_plans_delete_first">A Google Play még megújítja a csomagját. Előbb mondja le ott, majd törölje a fiókját.</string>
     <string name="app_pairing_invalid_code">Ez nem OpenRho-párosítási kód. Az Ön kiszolgálóján futó OpenRho asztali alkalmazásban nyissa meg a Beállítások → Párosítás részt, majd olvassa be a QR-kódot, vagy másolja a párosítási linket.</string>
     <string name="app_pairing_unusable_address">A párosítási kódban lévő „%1$s” nem használható: %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Illessze be a párosítási linket az OpenRho asztali alkalmazás Beállítások → Párosítás menüjéből, vagy használja a címet és a jelszót, amellyel az Ön OpenRho-kiszolgálója fut.</string>
     <string name="app_server_form_hint_edit_paired">A módosításokat a kiszolgálóhoz való csatlakozáskor mentjük. Ez párosított kiszolgáló, így a jelszava egy munkamenettoken; módosítás helyett olvasson be új párosítási kódot.</string>
     <string name="app_server_form_hint_edit">A módosításokat a kiszolgálóhoz való csatlakozáskor mentjük.</string>
+    <string name="app_account_unreachable">A bejelentkezés most nem érhető el. Ellenőrizze az internetet, vagy inkább csatlakoztassa a kiszolgálóját.</string>
 </resources>

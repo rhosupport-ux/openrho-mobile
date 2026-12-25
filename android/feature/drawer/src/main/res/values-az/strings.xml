@@ -28,6 +28,10 @@
     <string name="drawer_delete_session_title">“%1$s” silinsin?</string>
     <string name="drawer_delete_session_message">Bu sessiya bütün müştərilər üçün serverdən silinəcək.</string>
     <string name="drawer_new_session">Yeni sessiya</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sessiya</string>
+    <string name="drawer_side_code">Kod</string>
+    <string name="drawer_side_label">Sessiya və ya kod</string>
     <string name="drawer_start_voice_call_description">Səsli zəng başlat</string>
 
     <!-- Archived page -->
@@ -136,6 +140,8 @@
     <string name="drawer_row_pinned_state">Bərkidilmiş</string>
     <string name="drawer_row_muted_state">Səssizə alınmış</string>
     <string name="drawer_row_hidden_state">Gizlədilib</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s tərəfindən başladılıb</string>
     <string name="drawer_row_unread_state">Oxunmamış</string>
     <string name="drawer_row_unsent_failed_state">Göndərmək mümkün olmadı</string>
     <string name="drawer_row_unsent_sending_state">Göndərilir</string>
@@ -184,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Mətn gəldikcə sürüşdürmə mövqeyini qorumaq.</string>
     <string name="drawer_appearance_preview_change_tools">**Alət gedişatını** asan oxunan etmək.</string>
     <string name="drawer_notifications_change_error">Bildirişləri dəyişmək mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Serverinizə daha yeni OpenRho lazımdır.</string>
 </resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Συνδετήρες σε αυτό το %1$s</string>
+    <string name="settings_phone_connectors_intro">Αυτό το %1$s μιλάει απευθείας με έναν συνδετήρα. Ό,τι γράφει ένα μοντέλο σε αυτόν φεύγει από αυτό το %1$s· κάθε φορά, σας ρωτάει πρώτα.</string>
+    <string name="settings_phone_connectors_no_model">Κανένα μοντέλο εδώ δεν μπορεί ακόμη να χρησιμοποιήσει έναν. Αυτά που μπορούν το λένε στη σελίδα πριν από αυτήν.</string>
+    <string name="settings_phone_connectors_ours">Σύνδεση με RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Τα δικά μας εργαλεία. Συνδέεστε μία φορά.</string>
+    <string name="settings_phone_connectors_ours_footer">Μερικά από τα εργαλεία του χρησιμοποιούν πίστωση RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Άλλος ένας, με τη διεύθυνσή του</string>
+    <string name="settings_phone_connectors_key">Κλειδί</string>
+    <string name="settings_phone_connectors_key_show">Έχω κλειδί γι\' αυτόν</string>
+    <string name="settings_phone_connectors_connect">Σύνδεση</string>
+    <string name="settings_phone_connectors_another_footer">Λειτουργεί οποιαδήποτε διακομιστής MCP. Αν θέλει σύνδεση, ανοίγει η σελίδα του. Το κλειδί μένει σε αυτό το %1$s.</string>
+    <string name="settings_phone_connectors_pick">Επιλέξτε τα εργαλεία του</string>
+    <string name="settings_phone_connectors_on">%1$d από %2$d εργαλεία ενεργά</string>
+    <string name="settings_phone_connectors_check">Έλεγχος ξανά</string>
+    <string name="settings_phone_connectors_remove">Αφαίρεση</string>
+    <string name="settings_phone_connectors_remove_title">Αφαίρεση του συνδετήρα;</string>
+    <string name="settings_phone_connectors_remove_more">Τα μοντέλα σε αυτό το %1$s δεν μπορούν πλέον να χρησιμοποιήσουν το %2$s και εδώ αποσυνδέεστε από αυτό.</string>
+    <string name="settings_phone_connectors_keep">Κρατήστε το</string>
+    <string name="settings_phone_connectors_footer">Ένα μοντέλο σε κινητό κρατά ξεχωριστά έως %1$d εργαλεία. Ενεργοποιήστε όσα σας χρειάζονται.</string>
+</resources>

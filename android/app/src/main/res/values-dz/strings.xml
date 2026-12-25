@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$s ལུ་མཐུད་མ་ཚུགས།</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s ལུ་མཐུད་མ་ཚུགས།</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">སར་བར</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">མིང་།</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Google རྩིས་ཐོ་འདི་ནང་གི་འཆར་གཞི་འདི་ RHOBEAR རྩིས་ཐོ་གཞན་ཅིག་གི་ཨིན། ལག་ལེན་འཐབ་ནིའི་དོན་ལུ་ རྩིས་ཐོ་དེ་གིས་ ནང་བསྐྱོད་འབད།</string>
     <string name="app_plans_paid_not_open">ཁྱོད་ཀྱིས་ དངུལ་སྤྲོད་ཡི་ དེ་འབདཝ་ད་ ང་བཅས་ཀྱིས་ ཁྱོད་ཀྱི་འཆར་གཞི་ ད་ལྟོ་ཡང་ ཁ་ཕྱེ་མ་ཚུགས། ཁྱོད་ཀྱིས་ ཚར་གཉིས་ སྤྲོད་མི་དགོ།</string>
     <string name="app_plans_failed">འཆར་གཞི་འདི་ ལེན་མ་ཚུགས། ལོག་སྟེ་ འབད་རྩོལ་བསྐྱེད།</string>
+    <string name="app_plans_you_renews">%1$s ལུ་ བསྐྱར་གསོ་འབདཝ་ཨིན།</string>
+    <string name="app_plans_you_ends">%1$s ལུ་ མཇུག་བསྡུཝ་ཨིན།</string>
+    <string name="app_plans_you_google">Google གིས་འཆར་གཞི་འདི་འཛིནམ་ལས། Google རང་གི་ཤོག་ངོས་ནང་ ཁྱོད་ཀྱིས་ཆ་མེད་བཏང་དགོ།</string>
+    <string name="app_plans_you_ended">ཁྱོད་ཀྱི་འཆར་གཞི་འདི %1$s ལུ་མཇུག་བསྡུཝ་ཨིན། དེ་ཚུན་ཆ་མཉམ་ཁྱོད་ཀྱི་རང་ཨིན།</string>
+    <string name="app_plans_cancel_title">%1$s ཆ་མེད་བཏང་ནི་ཨིན་ན?</string>
+    <string name="app_plans_cancel_did_since">%1$s ཞིནམ་ལས་ ཁྱོད་ཀྱིས་འདི་གི་ཐོག་ལས་ག་ཅི་འབད་ནུག?</string>
+    <string name="app_plans_cancel_did">ཁྱོད་ཀྱིས་འདི་གི་ཐོག་ལས་ག་ཅི་འབད་ནུག?</string>
+    <string name="app_plans_cancel_until">ཁྱོད་ཀྱི་འཆར་གཞི་འདི %1$s ཚུན་བོདཔ་ཨིན། དེ་ཚུན་ཆ་མཉམ་ཁྱོད་ཀྱི་རང་ཨིན། དེ་ཤུལ་ལས་འཆར་གཞི་འདི་གི་ཀྲེ་ཌིཊི་ཚུ་མཇུག་བསྡུཝ་ཨིན།</string>
+    <string name="app_plans_cancel_credit">ཁྱོད་རང་གིས་སྒོ་འབྒེབས་འབད་ཡོད་པའི་ཀྲེ་ཌིཊི་འདི་ཁྱོད་རང་གི་རང་ཨིན།</string>
+    <string name="app_plans_cancel_why">འདྲེ་ག་ཅིག? ཁྱོད་སླབ་དགོཔ་འདུག་ཅིན་རྐྱངམ་ཅིག།</string>
+    <string name="app_plans_cancel_why_costs">ཟད་འགྲོ་སྦོམ་དྲགས།</string>
+    <string name="app_plans_cancel_why_unused">ང་གིས་འདི་ལེ་ཤ་སྦེ་ལག་ལེན་འཐབ་མ་ཚུགས།</string>
+    <string name="app_plans_cancel_why_missing">ག་ཅི་ཅིག་མེདཔ་ཨིན།</string>
+    <string name="app_plans_cancel_why_broken">ག་ཅི་ཅིག་ལཱ་མ་ཚུགས།</string>
+    <string name="app_plans_cancel_why_once">ཚར་གཅིག་རྐྱངམ་ཅིག་དགོ་ཡོདཔ།</string>
+    <string name="app_plans_cancel_keep">ངའི་འཆར་གཞི་བཞག</string>
+    <string name="app_plans_cancel_at_google">Google ནང་ཆ་མེད་བཏང་།</string>
     <string name="app_plans_delete_first">Google Play གིས་ ཁྱོད་ཀྱི་འཆར་གཞི་ ད་ལྟོ་ཡང་ བསྐྱར་གསོ་འབདཝ་ཨིན། དང་པ་ ཕར་ལུ་ ཆ་མེད་གཏང་སྟེ་ དེ་ལས་ ཁྱོད་ཀྱི་རྩིས་ཐོ་ བཏོན་གཏང་།</string>
     <string name="app_pairing_invalid_code">དེ་ OpenRho གི་ཆ་སྒྲིག་ཨང་རྟགས་མེན། ཁྱོད་ཀྱི་སར་བར་ནང་གི་ OpenRho ཌེཀསི་ཊོཔ་ནང་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ཁ་ཕྱེ། དེ་ལས་དེ་གི་ QR ཨང་རྟགས་པར་བཤུས་འབད། ཡང་ན་དེ་གི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད།</string>
     <string name="app_pairing_unusable_address">ཆ་སྒྲིག་ཨང་རྟགས་འདི་ནང་གི་ “%1$s” ལག་ལེན་འཐབ་མ་ཚུགས། རྒྱུ་མཚན་: %2$s</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRho ཌེཀསི་ཊོཔ་ནང་སྒྲིག་སྟངས་ཚུ → ཆ་སྒྲིག་འབད་དོ་ལས་ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར། ཡང་ན་ཁྱོད་ཀྱི་ OpenRho སར་བར་གཡོག་བཀོལ་སའི་ཁ་བྱང་དང་ཆོག་ཡིག་ལག་ལེན་འཐབ།</string>
     <string name="app_server_form_hint_edit_paired">སར་བར་འདི་མཐུདཔ་ད་ བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འོང་། སར་བར་འདི་ཆ་སྒྲིག་འབད་ཡོདཔ་ལས་ དེའི་ཆོག་ཡིག་འདི་ལཱ་ཡུན་གྱི་ངོས་འཛིན་རྟགས་ཨིན། འདི་མ་སོར་བར་ ཆ་སྒྲིག་ཨང་རྟགས་གསརཔ་པར་བཤུས།</string>
     <string name="app_server_form_hint_edit">སར་བར་འདི་མཐུདཔ་ད་ བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འོང་།</string>
+    <string name="app_account_unreachable">ད་ལྟོ་ནང་བསྐྱོད་འབད་མི་ལུ་མ་ལེན་ཏོ། ཁྱོད་ཀྱི་ཨིན་ཊར་ནེཊ་ཞིབ་དཔྱད་འབད། ཡང་ན་ཁྱོད་ཀྱི་སར་བར་མཐུད།</string>
 </resources>

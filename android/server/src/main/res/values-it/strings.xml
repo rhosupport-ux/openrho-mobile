@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">Impossibile raggiungere il server OpenRho</string>
     <string name="server_error_folder_gone">La cartella non esiste più</string>
     <string name="server_error_uploads_unsupported">Questo server non supporta gli allegati. Aggiorna OpenRho sul tuo server.</string>
+    <string name="server_error_chat_connectors_unsupported">Questo server non ha connettori per sessioni. Aggiorna OpenRho su di esso.</string>
     <string name="server_error_archiving_unsupported">Questo server non supporta l’archiviazione. Aggiorna OpenRho sul tuo server.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -220,4 +221,6 @@
     <string name="server_model_variant_max">Massimo</string>
     <string name="server_delivery_steering">Guida</string>
     <string name="server_delivery_queued">In coda</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Risponde senza internet</string>
 </resources>

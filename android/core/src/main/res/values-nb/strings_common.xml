@@ -16,6 +16,7 @@
     <string name="common_open_settings">Åpne innstillinger</string>
     <string name="common_remove">Fjern</string>
     <string name="common_rename">Gi nytt navn</string>
+    <string name="common_loading">Laster</string>
     <string name="common_retry">Prøv igjen</string>
     <string name="common_save">Lagre</string>
     <string name="common_search">Søk</string>

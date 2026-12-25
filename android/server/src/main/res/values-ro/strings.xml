@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">Nu s-a putut contacta serverul OpenRho</string>
     <string name="server_error_folder_gone">Folderul nu mai există</string>
     <string name="server_error_uploads_unsupported">Acest server nu acceptă atașamente de fișiere. Actualizează OpenRho pe serverul tău.</string>
+    <string name="server_error_chat_connectors_unsupported">Acest server nu are conectori de sesiuni. Actualizează OpenRho pe el.</string>
     <string name="server_error_archiving_unsupported">Acest server nu acceptă arhivarea. Actualizează OpenRho pe serverul tău.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -220,4 +221,6 @@
     <string name="server_model_variant_max">Maxim</string>
     <string name="server_delivery_steering">Ghidare</string>
     <string name="server_delivery_queued">În așteptare</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Răspunsuri fără internet</string>
 </resources>

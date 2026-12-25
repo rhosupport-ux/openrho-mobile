@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Kunne ikke koble til %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Kunne ikke koble til %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">serveren</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Navn</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Abonnementet på denne Google-kontoen tilhører en annen RHOBEAR-konto. Logg på med den for å bruke det.</string>
     <string name="app_plans_paid_not_open">Du har betalt, men vi kunne ikke åpne abonnementet ennå. Du betaler ikke to ganger.</string>
     <string name="app_plans_failed">Kunne ikke hente abonnementet. Prøv igjen.</string>
+    <string name="app_plans_you_renews">Fornyes %1$s</string>
+    <string name="app_plans_you_ends">Avsluttes %1$s</string>
+    <string name="app_plans_you_google">Google har dette abonnementet, så du sier det opp på Googles egen side.</string>
+    <string name="app_plans_you_ended">Abonnementet avsluttes %1$s. Du beholder alt til da.</string>
+    <string name="app_plans_cancel_title">Si opp %1$s?</string>
+    <string name="app_plans_cancel_did_since">Hva du gjorde med det siden %1$s</string>
+    <string name="app_plans_cancel_did">Hva du gjorde med det</string>
+    <string name="app_plans_cancel_until">Abonnementet gjelder til %1$s. Du beholder alt til da. Etter det stopper kreditene fra dette abonnementet.</string>
+    <string name="app_plans_cancel_credit">Kreditt du har kjøpt selv, eier du fortsatt.</string>
+    <string name="app_plans_cancel_why">Hvorfor? Bare hvis du vil svare.</string>
+    <string name="app_plans_cancel_why_costs">For dyrt</string>
+    <string name="app_plans_cancel_why_unused">Jeg bruker det ikke nok</string>
+    <string name="app_plans_cancel_why_missing">Noe mangler</string>
+    <string name="app_plans_cancel_why_broken">Noe fungerte ikke</string>
+    <string name="app_plans_cancel_why_once">Trengte bare én gang</string>
+    <string name="app_plans_cancel_keep">Behold abonnementet mitt</string>
+    <string name="app_plans_cancel_at_google">Si opp hos Google</string>
     <string name="app_plans_delete_first">Google Play fornyer fortsatt abonnementet ditt. Si det opp der først, og slett deretter kontoen.</string>
     <string name="app_pairing_invalid_code">Det er ikke en OpenRho-paringskode. Åpne Innstillinger → Sammenkobling i OpenRho-skrivebordsappen på serveren din, og skann deretter QR-koden eller kopier lenken.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Lim inn paringslenken fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen, eller bruk adressen og passordet OpenRho-serveren din kjører med.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
+    <string name="app_account_unreachable">Får ikke kontakt med påloggingen akkurat nå. Sjekk internettet, eller koble til serveren din i stedet.</string>
 </resources>

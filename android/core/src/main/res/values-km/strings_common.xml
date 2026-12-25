@@ -16,6 +16,7 @@
     <string name="common_open_settings">បើកការកំណត់</string>
     <string name="common_remove">ដកចេញ</string>
     <string name="common_rename">ប្តូរឈ្មោះ</string>
+    <string name="common_loading">កំពុងផ្ទុក</string>
     <string name="common_retry">ព្យាយាមម្តងទៀត</string>
     <string name="common_save">រក្សាទុក</string>
     <string name="common_search">ស្វែងរក</string>

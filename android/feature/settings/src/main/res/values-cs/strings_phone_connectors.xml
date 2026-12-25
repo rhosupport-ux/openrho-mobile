@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Konektory na tomto %1$s</string>
+    <string name="settings_phone_connectors_intro">Tento %1$s komunikuje přímo s konektorem. Všechno, co do něj model zapíše, opustí toto %1$s; pokaždé se vás předtím zeptá.</string>
+    <string name="settings_phone_connectors_no_model">Žádný model zde zatím konektor nepoužije. Modely, které to umí, o tom píší na předchozí stránce.</string>
+    <string name="settings_phone_connectors_ours">Připojit RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Naše vlastní nástroje. Přihlásíte se jednou.</string>
+    <string name="settings_phone_connectors_ours_footer">Některé nástroje RHOBEAR používají váš kredit.</string>
+    <string name="settings_phone_connectors_another">Další konektor podle adresy</string>
+    <string name="settings_phone_connectors_key">Klíč</string>
+    <string name="settings_phone_connectors_key_show">Mám pro něj klíč</string>
+    <string name="settings_phone_connectors_connect">Připojit</string>
+    <string name="settings_phone_connectors_another_footer">Funguje libovolný server MCP. Pokud vyžaduje přihlášení, otevře se jeho stránka. Klíč zůstává na tomto %1$s.</string>
+    <string name="settings_phone_connectors_pick">Vyberte její nástroje</string>
+    <string name="settings_phone_connectors_check">Zkontrolovat znovu</string>
+    <string name="settings_phone_connectors_remove">Odebrat</string>
+    <string name="settings_phone_connectors_remove_title">Odebrat tento konektor?</string>
+    <string name="settings_phone_connectors_remove_more">Modely na tomto %1$s už %2$s nepoužijí, a jste odhlášeni.</string>
+    <string name="settings_phone_connectors_keep">Ponechat</string>
+    <string name="settings_phone_connectors_footer">Model v telefonu najednou zvládne až %1$d nástrojů. Zapněte ty, které potřebujete.</string>
+</resources>

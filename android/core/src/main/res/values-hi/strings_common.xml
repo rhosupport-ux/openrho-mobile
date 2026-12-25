@@ -16,6 +16,7 @@
     <string name="common_open_settings">सेटिंग्स खोलें</string>
     <string name="common_remove">हटाएँ</string>
     <string name="common_rename">नाम बदलें</string>
+    <string name="common_loading">लोड हो रहा है</string>
     <string name="common_retry">पुनः प्रयास करें</string>
     <string name="common_save">सहेजें</string>
     <string name="common_search">खोज</string>

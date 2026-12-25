@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Не може да се пристапи до серверот OpenRho</string>
     <string name="server_error_folder_gone">Папката повеќе не постои</string>
     <string name="server_error_uploads_unsupported">Овој сервер не поддржува прикачување датотеки. Ажурирај го OpenRho на твојот сервер.</string>
+    <string name="server_error_chat_connectors_unsupported">Овој сервер нема конектори за сесии. Ажурирај го OpenRho на него.</string>
     <string name="server_error_archiving_unsupported">Овој сервер не поддржува архивирање. Ажурирај го OpenRho на твојот сервер.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">Максимално</string>
     <string name="server_delivery_steering">Насочување</string>
     <string name="server_delivery_queued">Во редица</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Одговори без интернет</string>
 </resources>

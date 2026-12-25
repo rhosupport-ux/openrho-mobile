@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Kører</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Færdig</string>
+    <string name="session_state_pull_request_open">Pull request åben</string>
+    <string name="session_state_merged">Flettet</string>
+    <string name="session_state_needs_you">Har brug for dig</string>
+    <string name="session_state_needs_you_sign_in">Har brug for dig: log ind</string>
+    <string name="session_state_working">Arbejder</string>
+    <string name="session_state_waiting">Venter</string>
+    <string name="session_state_waiting_timer">Venter på en timer</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Venter på en timer indtil %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Venter på grænsen</string>
+    <string name="session_state_waiting_limit_until">Venter på grænsen indtil %1$s</string>
+    <string name="session_state_waiting_agent">Venter på en agent</string>
+    <string name="session_state_waiting_agent_until">Venter på en agent indtil %1$s</string>
+    <string name="session_state_stopped">Stoppet</string>
+    <string name="session_state_stopped_error">Stoppet: en fejl</string>
+    <string name="session_state_stopped_credit">Stoppet: ingen kredit</string>
+    <string name="session_state_stopped_limit">Stoppet: abonnementsgrænse</string>
+    <string name="session_state_stopped_by_you">Stoppet: af dig</string>
+    <string name="session_state_unknown">Ukendt</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Live</string>
+    <string name="session_pushed_closed">Lukket</string>
+    <string name="session_pushed_draft">Kladde</string>
+    <string name="session_pushed_conflict">Konflikt</string>
+    <string name="session_pushed_checks_failed">Tjek mislykkedes</string>
+    <string name="session_pushed_needs_work">Kræver arbejde</string>
+    <string name="session_pushed_checks_running">Tjek kører</string>
+    <string name="session_pushed_reviewed">Gennemgået</string>
+    <string name="session_pushed_pushed">Pushet</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Pushet direkte til %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d fil, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d filer, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d mere</item>
+        <item quantity="other">%1$d flere</item>
+    </plurals>
+    <string name="session_pushed_open_site">Åbn side</string>
+    <string name="session_pushed_view_pull_request">Vis pull request</string>
+    <string name="session_pushed_open_pull_request">Åbn pull request</string>
+    <string name="session_pushed_sign_in">Log ind på GitHub på din server for at se tjek her.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Vis kørende underagenter, scripts og shells</string>
     <string name="session_background_work_collapsed_description">Foldet sammen</string>
     <string name="session_background_work_expanded_description">Udvidet</string>
     <string name="session_background_work_open_subagent_label">Åbn underagentens session</string>
     <string name="session_background_work_show_shell_label">Vis shellens output</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Anbefalet</string>
+    <string name="session_for_you_placeholder">Sig det med dine egne ord</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Vis målet</string>
     <string name="session_goal_following">Følger målet</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">Sæt i kø</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vælg, hvor sessionen starter</string>
+    <string name="session_draft_computer_choose">Vælg server</string>
     <string name="session_project_choose_folder">Vælg mappe…</string>
     <string name="session_project_all_projects">Alle projekter</string>
     <string name="session_project_selected_description">Valgt</string>
@@ -62,9 +113,19 @@
     <string name="session_folder_empty_title">Ingen mapper</string>
     <string name="session_folder_search_empty_title">Ingen resultater for “%1$s”</string>
     <string name="session_folder_search_empty_message">Tjek stavningen, eller prøv en ny søgning.</string>
+    <string name="session_files_title">Filer</string>
+    <string name="session_files_search">Søg i filer</string>
+    <string name="session_files_menu">Mere</string>
+    <string name="session_files_show_hidden">Vis skjulte filer</string>
+    <string name="session_files_empty">Intet i denne mappe.</string>
+    <string name="session_files_no_match">Ingen fil med det navn.</string>
+    <string name="session_files_open_failed">Kunne ikke åbne mappe</string>
+    <string name="session_files_search_failed">Kunne ikke søge i denne mappe</string>
+    <string name="session_files_add_to_message">Tilføj til besked</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Rediger server…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Hvad skal vi gøre først?</string>
     <string name="session_starter_prompt_pick_label">Indsæt i beskeden</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Kunne ikke omdøbe</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">Forgren</string>
     <string name="session_toggle_on_description">Til</string>
     <string name="session_toggle_off_description">Fra</string>
+    <string name="session_menu_thinking">Tænker</string>
+    <string name="session_menu_thinking_open">Altid åben</string>
+    <string name="session_menu_thinking_folded">Foldet</string>
+    <string name="session_menu_thinking_hidden">Skjult</string>
+    <string name="session_guard_menu_title">Hvor frit må den arbejde?</string>
+    <string name="session_guard_mode_ask">Spørg mig først</string>
+    <string name="session_guard_mode_big">Spørg ved store ting</string>
+    <string name="session_guard_mode_go">Bare kør</string>
+    <string name="session_guard_go_sign_description">Bare kør er slået til. Der bliver ikke spurgt om noget. Tryk for at blive spurgt om store ting igen.</string>
+    <string name="session_guard_switch_on_computer">Slå det til på din server</string>
+    <string name="session_read_answers_aloud">Læs svar højt</string>
     <string name="session_export">Eksportér</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +160,18 @@
     <string name="session_sheet_unknown_description">Ukendt</string>
     <string name="session_sheet_context_tokens">%1$s tokens</string>
     <string name="session_sheet_cost">Pris</string>
+    <string name="session_timers">Timere</string>
+    <string name="session_timers_every">Hver %1$s</string>
+    <string name="session_timers_next">Næste: %1$s</string>
+    <string name="session_timers_waits">Venter på %1$s</string>
+    <string name="session_timers_paused">På pause</string>
+    <string name="session_timers_last_failed">Den sidste kørsel mislykkedes</string>
+    <string name="session_timers_options">Muligheder for %1$s</string>
+    <string name="session_timers_pause">Pause</string>
+    <string name="session_timers_resume">Fortsæt</string>
+    <string name="session_timers_delete">Slet timer</string>
+    <string name="session_timers_delete_title">Slette denne timer?</string>
+    <string name="session_timers_failed">Kunne ikke ændre timern</string>
     <string name="session_sheet_media">Medier</string>
     <string name="session_sheet_media_value">Filer og links</string>
     <string name="session_delete_session">Slet session</string>
@@ -150,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Udvidet</string>
     <string name="session_menu_export_collapsed_description">Foldet sammen</string>
     <string name="session_info">Sessionsinfo</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Fortsæt på %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Kunne ikke indlæse session</string>
     <string name="session_location_share_failed_title">Kunne ikke dele beliggenhed</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Send besked</string>
     <string name="session_stop_description">Stop</string>
+    <string name="session_talk_title">Tal med Rho</string>
+    <string name="session_talk_how">Sig, hvad du vil, og tag en pause: Rho svarer højt. Afbryd med stemmen, eller tryk på bolden, for at standse den.</string>
+    <string name="session_talk_stays_here">Gratis, ingen nøgle nødvendig. Din stemme bliver på denne enhed; kun ordene sendes til denne session.</string>
+    <string name="session_talk_leaves">Ingen nøgle nødvendig. Denne enhed kan endnu ikke selv lave tale om til tekst på dit sprog, så dens taletjeneste gør det på udbyderens servere. Ordene sendes til denne session.</string>
+    <string name="session_talk_needs_key">Den stemme, du valgte, har ingen nøgle endnu. Indtil da kan du tale gratis.</string>
+    <string name="session_talk_needs_update">Den stemme, du valgte, kræver en nyere OpenRho på din computer. Indtil da kan du tale gratis.</string>
+    <string name="session_talk_start">Start at tale</string>
     <string name="session_start_voice_call_description">Start taleopkald</string>
     <string name="session_model_level_default">Standard</string>
 
@@ -287,6 +380,20 @@
     <string name="session_move_failed_reason">Kunne ikke flytte sessionen</string>
     <string name="session_delivery_waiting_to_send">Venter på at sende</string>
     <string name="session_create_failed">Kunne ikke oprette sessionen.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Opdater OpenRho på denne computer for at starte noget her.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Kunne ikke aktivere %1$s. Beskeden venter.</string>
+    <string name="session_chat_connectors_title">Connectors</string>
+    <string name="session_chat_connectors_loading">Indlæser…</string>
+    <string name="session_chat_connectors_empty">Denne computer tilbyder ingen connectors.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Bruger lidt mere: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Ikke forbundet</string>
+    <string name="session_chat_connectors_connect_hint">Forbind den på din computer.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Bruger lidt mere i alt: %1$s</string>
+    <string name="session_chat_connectors_free">Tilføjer ingenting til et svar.</string>
     <string name="session_switch_agent_failed">Kunne ikke skifte agent: %1$s</string>
     <string name="session_switch_model_failed">Kunne ikke skifte model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kunne ikke sende den afventende besked nu: %1$s</string>
@@ -331,6 +438,11 @@
     <string name="session_context_accessibility_value">%1$d%% brugt af %2$s tokens</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Kig i mine Downloads og sig til mig, hvad der kan væk. Ændr ikke noget endnu.</string>
+    <string name="session_no_models_title">Én ting tilbage på din computer</string>
+    <string name="session_no_models_note">OpenRho der spørger, hvilket model det skal bruge. Vælg ét, så kan du tale med det herfra.</string>
+    <string name="session_no_models_done">Færdig, start</string>
+    <string name="session_starter_set_up">Hjælp mig med at sætte %1$s op i OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunne ikke opdatere output</string>

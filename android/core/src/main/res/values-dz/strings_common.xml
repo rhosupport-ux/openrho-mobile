@@ -16,6 +16,7 @@
     <string name="common_open_settings">སྒྲིག་སྟངས་ཁ་ཕྱེ།</string>
     <string name="common_remove">རྩ་བསྐྲད་གཏང་།</string>
     <string name="common_rename">མིང་བསྒྱུར།</string>
+    <string name="common_loading">མངོན་གསལ་འབད་དོ།</string>
     <string name="common_retry">བསྐྱར་དུ་ཚོད་ལྟ་</string>
     <string name="common_save">སྲུང༌སྐྱོབས༌འབད༌བ</string>
     <string name="common_search">འཚོལ༌ནི</string>

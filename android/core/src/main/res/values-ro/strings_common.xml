@@ -16,6 +16,7 @@
     <string name="common_open_settings">Deschide setările</string>
     <string name="common_remove">Elimină</string>
     <string name="common_rename">Redenumește</string>
+    <string name="common_loading">Se încarcă</string>
     <string name="common_retry">Reîncercați</string>
     <string name="common_save">Salvează</string>
     <string name="common_search">Caută</string>

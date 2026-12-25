@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">የዚህ %1$s አገናኞች</string>
+    <string name="settings_phone_connectors_intro">ይህ %1$s ከአገናኝ ጋር በቀጥታ ይነጋገራል። ሞዴሉ ለአገናኙ የሚጽፈው ከዚህ %1$s ወጥቶ ይሄዳል፤ በየጊዜው እርስዎን መጀመሪያ ይጠይቃል።</string>
+    <string name="settings_phone_connectors_no_model">እዚህ ያለ ምንም ሞዴል ገና መጠቀም አይችልም። መጠቀም የሚችሉት ግን ከዚህ ቀደም ባለው ገጽ ላይ ይታያሉ።</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR አገናኝ</string>
+    <string name="settings_phone_connectors_ours_more">የራሳችን መሳሪያዎች። አንድ ጊዜ ብቻ መግባት ያስፈልጋል።</string>
+    <string name="settings_phone_connectors_ours_footer">የመሳሪያዎቹ አንዳንዶች የእርስዎን የRHOBEAR ክሬዲት ይጠቀማሉ።</string>
+    <string name="settings_phone_connectors_another">ሌላ አገናኝ፣ በአድራሻው</string>
+    <string name="settings_phone_connectors_key">ቁልፍ</string>
+    <string name="settings_phone_connectors_key_show">ለዚያ ቁልፍ አለኝ</string>
+    <string name="settings_phone_connectors_connect">አገናኝ</string>
+    <string name="settings_phone_connectors_another_footer">ማንኛውም MCP አገልጋይ ይሠራል። መግባት የፈለገ ከሆነ ገጹ ይከፈታል። ቁልፉ በዚህ %1$s ላይ ብቻ ይቆያል።</string>
+    <string name="settings_phone_connectors_pick">መሳሪያዎቹን ምረጥ</string>
+    <string name="settings_phone_connectors_on">ከ%2$d መሳሪያዎች %1$d ንቁ</string>
+    <string name="settings_phone_connectors_check">እንደገና ፈትሽ</string>
+    <string name="settings_phone_connectors_remove">አስወግድ</string>
+    <string name="settings_phone_connectors_remove_title">ይህ አገናኝ ይወገድ?</string>
+    <string name="settings_phone_connectors_remove_more">በዚህ %1$s ላይ ያሉ ሞዴሎች %2$sን መጠቀም አይችሉም፤ እዚህ ከእሱ መለያም ወጥተዋል።</string>
+    <string name="settings_phone_connectors_keep">አቆይ</string>
+    <string name="settings_phone_connectors_footer">በስልክ ላይ ያለ እያንዳንዱ ሞዴል እስከ %1$d መሳሪያዎችን ለብቻው ይይዛል። የሚፈልጋቸውን ያንጡ።</string>
+</resources>

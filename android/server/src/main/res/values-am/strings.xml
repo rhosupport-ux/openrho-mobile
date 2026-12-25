@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">የOpenRho አገልጋይን ማግኘት አልተቻለም</string>
     <string name="server_error_folder_gone">አቃፊው ከእንግዲህ የለም</string>
     <string name="server_error_uploads_unsupported">ይህ አገልጋይ የፋይል አባሪዎችን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ።</string>
+    <string name="server_error_chat_connectors_unsupported">ይህ አገልጋይ የክፍለ ጊዜ አገናኞች የሉትም። OpenRho በእሱ ላይ ያዘምኑት።</string>
     <string name="server_error_archiving_unsupported">ይህ አገልጋይ ማህደረ መቃኘትን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ።</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">ከፍተኛው</string>
     <string name="server_delivery_steering">አቅጣጫ መስጠት</string>
     <string name="server_delivery_queued">ወረፋ ላይ</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">ያለ በይነመረብ ይመልሳል</string>
 </resources>

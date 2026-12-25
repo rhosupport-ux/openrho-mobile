@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">မရှိ</string>
     <string name="core_session_list_grouping_date_title">ရက်စွဲ</string>
     <string name="core_session_list_grouping_project_title">ပရောဂျက်</string>
+    <string name="core_session_list_grouping_server_title">ဆာဗာ</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">အေးဂျင့် ရွေးချယ်မှု</string>
     <string name="core_experiment_auto_accept_permissions_title">ခွင့်ပြုချက်များကို အလိုအလျောက် လက်ခံခြင်း</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">စနစ်</string>
+    <string name="core_theme_graphite_title">ဂရပ်ဖိုက်</string>
+    <string name="core_theme_pink_title">ပန်းရောင်</string>
+    <string name="core_theme_clear_title">အရောင်ရှင်း</string>
     <string name="core_appearance_color_scheme_system_title">စနစ်</string>
     <string name="core_appearance_color_scheme_light_title">အလင်း</string>
     <string name="core_appearance_color_scheme_dark_title">အမှောင်</string>

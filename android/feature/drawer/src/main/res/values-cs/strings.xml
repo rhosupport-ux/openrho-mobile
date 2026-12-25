@@ -15,6 +15,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Označit jako\npřečtené</string>
     <string name="drawer_catch_up_swipe_keep_unread">Ponechat\nnepřečtené</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Pro vás</string>
+    <string name="drawer_for_you_leave_description">Opustit Pro vás</string>
+    <string name="drawer_for_you_later">Později</string>
+    <string name="drawer_for_you_done">Hotovo</string>
+    <string name="drawer_for_you_sent">Odesláno</string>
+    <string name="drawer_for_you_open_action">Podívejte se, co vám agenti ukazují a na co se vás ptají</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Zavřít seznam relací</string>
 
@@ -22,6 +30,10 @@
     <string name="drawer_delete_session_title">Odstranit „%1$s“?</string>
     <string name="drawer_delete_session_message">Relace se odstraní ze serveru pro všechny klienty.</string>
     <string name="drawer_new_session">Nová relace</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Relace</string>
+    <string name="drawer_side_code">Kód</string>
+    <string name="drawer_side_label">Relace nebo kód</string>
     <string name="drawer_start_voice_call_description">Zahájit hlasový hovor</string>
 
     <!-- Archived page -->
@@ -136,6 +148,8 @@
     <string name="drawer_row_pinned_state">Připnuté</string>
     <string name="drawer_row_muted_state">Ztlumené</string>
     <string name="drawer_row_hidden_state">Skryté</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Zahájeno z %1$s</string>
     <string name="drawer_row_unread_state">Nepřečtené</string>
     <string name="drawer_row_unsent_failed_state">Nepodařilo se odeslat</string>
     <string name="drawer_row_unsent_sending_state">Odesílání</string>
@@ -196,4 +210,5 @@
     <string name="drawer_appearance_preview_change_scroll">Zachovat pozici posuvu, když přibývá text.</string>
     <string name="drawer_appearance_preview_change_tools">Zpřehlednit **průběh nástrojů**.</string>
     <string name="drawer_notifications_change_error">Nepodařilo se změnit oznámení. Zkuste to znovu.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Váš server potřebuje novější OpenRho.</string>
 </resources>

@@ -61,6 +61,7 @@
     <string name="server_error_unreachable">OpenRho 서버에 연결할 수 없어요</string>
     <string name="server_error_folder_gone">폴더가 더 이상 없어요</string>
     <string name="server_error_uploads_unsupported">이 서버는 파일 첨부를 지원하지 않아요. 서버의 OpenRho를 업데이트해 주세요.</string>
+    <string name="server_error_chat_connectors_unsupported">이 서버에는 세션 커넥터가 없어요. OpenRho를 업데이트해 주세요.</string>
     <string name="server_error_archiving_unsupported">이 서버는 보관 기능을 지원하지 않아요. 서버의 OpenRho를 업데이트해 주세요.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -194,4 +195,6 @@
     <string name="server_model_variant_max">최대</string>
     <string name="server_delivery_steering">방향 조정</string>
     <string name="server_delivery_queued">대기열에 추가됨</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">인터넷 없이 답변</string>
 </resources>

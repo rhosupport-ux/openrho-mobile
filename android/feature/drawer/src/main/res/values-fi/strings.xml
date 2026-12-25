@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Merkitse\nluetuksi</string>
     <string name="drawer_catch_up_swipe_keep_unread">Pidä\nlukemattomana</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Sinulle</string>
+    <string name="drawer_for_you_leave_description">Poistu Sinulle-näkymästä</string>
+    <string name="drawer_for_you_later">Myöhemmin</string>
+    <string name="drawer_for_you_done">Valmis</string>
+    <string name="drawer_for_you_sent">Lähetetty</string>
+    <string name="drawer_for_you_open_action">Katso, mitä agenttisi näyttävät ja kysyvät sinulta</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Sulje istuntoluettelo</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">Poistetaanko ”%1$s”?</string>
     <string name="drawer_delete_session_message">Istunto poistetaan palvelimelta kaikilta asiakkailta.</string>
     <string name="drawer_new_session">Uusi istunto</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Istunto</string>
+    <string name="drawer_side_code">Koodi</string>
+    <string name="drawer_side_label">Istunto tai koodi</string>
     <string name="drawer_start_voice_call_description">Aloita äänipuhelu</string>
 
     <!-- Archived page -->
@@ -128,6 +140,8 @@
     <string name="drawer_row_pinned_state">Kiinnitetty</string>
     <string name="drawer_row_muted_state">Mykistetty</string>
     <string name="drawer_row_hidden_state">Piilotettu</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Käynnisti %1$s</string>
     <string name="drawer_row_unread_state">Lukematon</string>
     <string name="drawer_row_unsent_failed_state">Lähetys epäonnistui</string>
     <string name="drawer_row_unsent_sending_state">Lähetetään</string>
@@ -176,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Säilytä vierityskohta tekstin saapuessa.</string>
     <string name="drawer_appearance_preview_change_tools">Tee **työkalujen etenemisestä** helposti silmäiltävää.</string>
     <string name="drawer_notifications_change_error">Ilmoitusasetusten muuttaminen epäonnistui. Yritä uudelleen.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Palvelimesi tarvitsee uudemman OpenRho-version.</string>
 </resources>

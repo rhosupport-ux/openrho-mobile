@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">चल रहा है</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">हो गया</string>
+    <string name="session_state_pull_request_open">पुल रिक्वेस्ट खुली</string>
+    <string name="session_state_merged">मर्ज किया गया</string>
+    <string name="session_state_needs_you">आपकी ज़रूरत है</string>
+    <string name="session_state_needs_you_sign_in">आपकी ज़रूरत है: साइन इन करें</string>
+    <string name="session_state_working">कार्य जारी है</string>
+    <string name="session_state_waiting">इंतज़ार</string>
+    <string name="session_state_waiting_timer">टाइमर का इंतज़ार</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">%1$s तक टाइमर का इंतज़ार</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">सीमा का इंतज़ार</string>
+    <string name="session_state_waiting_limit_until">%1$s तक सीमा का इंतज़ार</string>
+    <string name="session_state_waiting_agent">एजेंट का इंतज़ार</string>
+    <string name="session_state_waiting_agent_until">%1$s तक एजेंट का इंतज़ार</string>
+    <string name="session_state_stopped">बंद</string>
+    <string name="session_state_stopped_error">बंद: त्रुटि</string>
+    <string name="session_state_stopped_credit">बंद: क्रेडिट नहीं</string>
+    <string name="session_state_stopped_limit">बंद: प्लान सीमा</string>
+    <string name="session_state_stopped_by_you">बंद: आपने रोका</string>
+    <string name="session_state_unknown">अज्ञात</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">लाइव</string>
+    <string name="session_pushed_closed">बंद</string>
+    <string name="session_pushed_draft">ड्राफ़्ट</string>
+    <string name="session_pushed_conflict">संघर्ष</string>
+    <string name="session_pushed_checks_failed">जाँचें असफल</string>
+    <string name="session_pushed_needs_work">काम की ज़रूरत है</string>
+    <string name="session_pushed_checks_running">जाँचें चल रही हैं</string>
+    <string name="session_pushed_reviewed">समीक्षित</string>
+    <string name="session_pushed_pushed">पुश किया गया</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">%1$s पर सीधे पुश किया गया</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d फ़ाइल, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d फ़ाइलें, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d और</item>
+        <item quantity="other">%1$d और</item>
+    </plurals>
+    <string name="session_pushed_open_site">साइट खोलें</string>
+    <string name="session_pushed_view_pull_request">पुल रिक्वेस्ट देखें</string>
+    <string name="session_pushed_open_pull_request">पुल रिक्वेस्ट खोलें</string>
+    <string name="session_pushed_sign_in">अपने कंप्यूटर पर GitHub में साइन इन करें।</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">चल रहे सबएजेंट, स्क्रिप्ट और शेल दिखाएँ</string>
     <string name="session_background_work_collapsed_description">संक्षिप्त</string>
     <string name="session_background_work_expanded_description">विस्तृत</string>
     <string name="session_background_work_open_subagent_label">सबएजेंट का सेशन खोलें</string>
     <string name="session_background_work_show_shell_label">शेल का आउटपुट दिखाएँ</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">अनुशंसित</string>
+    <string name="session_for_you_placeholder">अपने शब्दों में कहें</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">लक्ष्य दिखाएँ</string>
     <string name="session_goal_following">लक्ष्य पर काम जारी</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">कतार में रखें</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">चुनें कि सेशन कहाँ शुरू हो</string>
+    <string name="session_draft_computer_choose">सर्वर चुनें</string>
     <string name="session_project_choose_folder">फ़ोल्डर चुनें…</string>
     <string name="session_project_all_projects">सभी प्रोजेक्ट</string>
     <string name="session_project_selected_description">चुना हुआ</string>
@@ -62,9 +113,19 @@
     <string name="session_folder_empty_title">कोई फ़ोल्डर नहीं</string>
     <string name="session_folder_search_empty_title">“%1$s” के लिए कोई परिणाम नहीं</string>
     <string name="session_folder_search_empty_message">वर्तनी जाँचें या कुछ और खोजें।</string>
+    <string name="session_files_title">फ़ाइलें</string>
+    <string name="session_files_search">फ़ाइलें खोजें</string>
+    <string name="session_files_menu">और</string>
+    <string name="session_files_show_hidden">छिपी फ़ाइलें दिखाएँ</string>
+    <string name="session_files_empty">इस फ़ोल्डर में कुछ नहीं है।</string>
+    <string name="session_files_no_match">उस नाम की कोई फ़ाइल नहीं।</string>
+    <string name="session_files_open_failed">फ़ोल्डर नहीं खुला</string>
+    <string name="session_files_search_failed">इस फ़ोल्डर में खोज नहीं हो सकी</string>
+    <string name="session_files_add_to_message">संदेश में जोड़ें</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">सर्वर संपादित करें…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">पहले क्या करें?</string>
     <string name="session_starter_prompt_pick_label">इसे संदेश में लिखें</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">नाम नहीं बदला जा सका</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">फ़ोर्क करें</string>
     <string name="session_toggle_on_description">चालू</string>
     <string name="session_toggle_off_description">बंद</string>
+    <string name="session_menu_thinking">सोच रहा है</string>
+    <string name="session_menu_thinking_open">हमेशा खुला</string>
+    <string name="session_menu_thinking_folded">मोड़ा हुआ</string>
+    <string name="session_menu_thinking_hidden">छिपा हुआ</string>
+    <string name="session_guard_menu_title">यह कितनी स्वतंत्रता से काम करे?</string>
+    <string name="session_guard_mode_ask">पहले मुझसे पूछें</string>
+    <string name="session_guard_mode_big">बड़ी चीज़ों के लिए पूछें</string>
+    <string name="session_guard_mode_go">बस शुरू करें</string>
+    <string name="session_guard_go_sign_description">Just Go चालू है। कुछ नहीं पूछा जाता। बड़ी चीज़ों के बारे में फिर से पूछने के लिए टैप करें।</string>
+    <string name="session_guard_switch_on_computer">अपने कंप्यूटर पर इसे चालू करें</string>
+    <string name="session_read_answers_aloud">उत्तर ज़ोर से पढ़ें</string>
     <string name="session_export">निर्यात करें</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +160,18 @@
     <string name="session_sheet_unknown_description">अज्ञात</string>
     <string name="session_sheet_context_tokens">%1$s टोकन</string>
     <string name="session_sheet_cost">लागत</string>
+    <string name="session_timers">टाइमर</string>
+    <string name="session_timers_every">हर %1$s</string>
+    <string name="session_timers_next">अगला: %1$s</string>
+    <string name="session_timers_waits">%1$s का इंतज़ार</string>
+    <string name="session_timers_paused">रुका हुआ है</string>
+    <string name="session_timers_last_failed">पिछली बार असफल हुआ</string>
+    <string name="session_timers_options">%1$s के विकल्प</string>
+    <string name="session_timers_pause">रोकें</string>
+    <string name="session_timers_resume">जारी रखें</string>
+    <string name="session_timers_delete">टाइमर हटाएँ</string>
+    <string name="session_timers_delete_title">इस टाइमर को हटाएँ?</string>
+    <string name="session_timers_failed">टाइमर नहीं बदला जा सका</string>
     <string name="session_sheet_media">मीडिया</string>
     <string name="session_sheet_media_value">फ़ाइलें और लिंक</string>
     <string name="session_delete_session">सेशन हटाएं</string>
@@ -150,6 +234,8 @@
     <string name="session_menu_export_expanded_description">विस्तृत</string>
     <string name="session_menu_export_collapsed_description">संक्षिप्त</string>
     <string name="session_info">सेशन की जानकारी</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s पर जारी रखें</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">सेशन लोड नहीं कर सके</string>
     <string name="session_location_share_failed_title">जगह शेयर नहीं कर सके</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">संदेश भेजें</string>
     <string name="session_stop_description">रोकें</string>
+    <string name="session_talk_title">Rho से बात करें</string>
+    <string name="session_talk_how">जो कहना हो बोलें और रुकें: Rho ज़ोर से जवाब देगा। इसे रोकने के लिए बीच में बात करें या बॉल पर टैप करें।</string>
+    <string name="session_talk_stays_here">मुफ़्त, कोई कुंजी नहीं। आपकी आवाज़ इसी डिवाइस पर रहती है; केवल शब्द इस सेशन में जाते हैं।</string>
+    <string name="session_talk_leaves">कोई कुंजी नहीं। यह डिवाइस आपकी भाषा में आवाज़ को शब्दों में नहीं बदल पाता, इसलिए स्पीच सर्विस निर्माता के सर्वर पर ऐसा करती है। शब्द इस सेशन में जाते हैं।</string>
+    <string name="session_talk_needs_key">आपने चुनी आवाज़ की अभी कोई कुंजी नहीं है। तब तक मुफ़्त में बात कर सकते हैं।</string>
+    <string name="session_talk_needs_update">आपने चुनी आवाज़ को आपके सर्वर पर नए OpenRho की ज़रूरत है। तब तक मुफ़्त में बात कर सकते हैं।</string>
+    <string name="session_talk_start">बात शुरू करें</string>
     <string name="session_start_voice_call_description">वॉइस कॉल शुरू करें</string>
     <string name="session_model_level_default">डिफ़ॉल्ट</string>
 
@@ -287,6 +380,20 @@
     <string name="session_move_failed_reason">सेशन नहीं ले जा सके</string>
     <string name="session_delivery_waiting_to_send">भेजने की प्रतीक्षा है</string>
     <string name="session_create_failed">सेशन नहीं बन सका।</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">यहाँ शुरू करने के लिए इस सर्वर पर OpenRho अपडेट करें।</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s चालू नहीं हो सका। संदेश प्रतीक्षा कर रहा है।</string>
+    <string name="session_chat_connectors_title">कनेक्टर</string>
+    <string name="session_chat_connectors_loading">लोड हो रहा है…</string>
+    <string name="session_chat_connectors_empty">इस सर्वर पर कोई कनेक्टर नहीं है।</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">थोड़ा और पढ़ता है: %1$s टोकन</string>
+    <string name="session_chat_connectors_not_ready">कनेक्ट नहीं है</string>
+    <string name="session_chat_connectors_connect_hint">अपने सर्वर पर इसे कनेक्ट करें।</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">चालू चीज़ें हर जवाब में थोड़ा जोड़ती हैं: लगभग %1$s टोकन।</string>
+    <string name="session_chat_connectors_free">सब बंद है। इस सेशन को जिसकी ज़रूरत है उसे चालू करें। हर एक हर जवाब में थोड़ा जोड़ता है।</string>
     <string name="session_switch_agent_failed">एजेंट नहीं बदला जा सका: %1$s</string>
     <string name="session_switch_model_failed">मॉडल नहीं बदला जा सका: %1$s</string>
     <string name="session_pending_send_now_failed_details">लंबित संदेश अभी नहीं भेजा जा सका: %1$s</string>
@@ -331,6 +438,11 @@
     <string name="session_context_accessibility_value">%2$s टोकन में से %1$d%% इस्तेमाल हुए</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">मेरे Downloads देखें और बताएं कि क्या हटाया जा सकता है। अभी कुछ न बदलें।</string>
+    <string name="session_no_models_title">आपके सर्वर पर एक काम बचा है</string>
+    <string name="session_no_models_note">वहाँ OpenRho पूछता है कि वह किसके साथ सोचे। एक चुनें, और आप यहाँ से उससे बात कर सकते हैं।</string>
+    <string name="session_no_models_done">हो गया, शुरू करें</string>
+    <string name="session_starter_set_up">OpenRho में %1$s सेट अप करने में मेरी मदद करें।</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">आउटपुट रीफ़्रेश नहीं किया जा सका</string>

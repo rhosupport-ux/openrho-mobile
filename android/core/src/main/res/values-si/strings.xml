@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">කිසිවක් නැත</string>
     <string name="core_session_list_grouping_date_title">දිනය</string>
     <string name="core_session_list_grouping_project_title">ව්‍යාපෘතිය</string>
+    <string name="core_session_list_grouping_server_title">සේවාදායකය</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">නියෝජිතයා තේරීම</string>
     <string name="core_experiment_auto_accept_permissions_title">අවසර ස්වයංක්‍රීයව පිළිගන්න</string>

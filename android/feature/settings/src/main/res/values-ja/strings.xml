@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">外観</string>
     <string name="settings_appearance_mode_header">モード</string>
+    <string name="settings_appearance_mode_menu">ライトまたはダーク</string>
     <string name="settings_appearance_theme">テーマ</string>
 
     <!-- Appearance › Themes -->
@@ -52,6 +53,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
     <string name="settings_email_support">サポートにメール</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_licenses_title">オープンソースライセンス</string>
+    <string name="settings_notifications_kind_needs_you">要対応</string>
+    <string name="settings_notifications_kind_finished">完了</string>
+    <string name="settings_notifications_kind_failed">問題が発生しました</string>
+    <string name="settings_notifications_kind_other_agents">自分のClaudeやCodexからの質問</string>
+    <string name="settings_notifications_hide_words">ロック画面で本文を非表示</string>
+    <string name="settings_notifications_hide_words_summary">本文を非表示にすると、通知にはエージェントの完了や要対応だけが表示されます。</string>
     <string name="settings_notifications_off_footer">セッションが完了したときや、質問・許可が必要なときに通知を受け取ります。</string>
     <string name="settings_notifications_blocked_footer">Androidの設定でOpenRhoの通知がオフになっています。</string>
     <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。サーバー上のOpenRhoを更新してください。</string>
@@ -90,6 +99,37 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">このスマホにキーの追加を許可</string>
+    <string name="settings_keydoor_let_in">このスマホを許可する</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$sはこのスマホをまだ認識していません。一度許可すれば、プロバイダーがここに表示され、どこからでもキーを追加できます。</string>
+    <string name="settings_keydoor_start">コードをスキャン</string>
+    <string name="settings_keydoor_hint">パソコンのOpenRhoで「Machines」を開き、「Let a Phone Add Keys」を選んでください。</string>
+    <string name="settings_keydoor_no_camera">カメラがない？</string>
+    <string name="settings_keydoor_use_digits">代わりに番号を使う</string>
+    <string name="settings_keydoor_without_camera">パソコンのOpenRhoで「Machines」を開き、「Let a Phone Add Keys」を選んでください。番号でも使えます。</string>
+    <string name="settings_keydoor_camera_off">設定でカメラの使用を許可してパソコンのコードをスキャンするか、代わりに番号を使ってください。</string>
+    <string name="settings_keydoor_digits">パソコンで、コードの下にある「No camera?」を選び、この番号を入力してください：</string>
+    <string name="settings_keydoor_answer">次に、パソコンに表示される4桁の番号を入力してください：</string>
+    <string name="settings_keydoor_answer_label">4桁の番号</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">番号が違います。残り%1$d回試せます。</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">代わりにコードをスキャン</string>
+    <string name="settings_keydoor_connecting">%1$sに接続中…</string>
+    <string name="settings_keydoor_connected">%1$sに接続済み</string>
+    <string name="settings_keydoor_other_code">別のコードです。パソコンで「Let a Phone Add Keys」の下にあるコードをスキャンしてください。</string>
+    <string name="settings_keydoor_unsupported">%1$sのOpenRhoはこの対応ができません。そちらで更新してから、もう一度試してください。</string>
+    <string name="settings_keydoor_closed">このコードの有効期限が切れました。パソコンで再度「Let a Phone Add Keys」を選んでください。</string>
+    <string name="settings_keydoor_not_that_computer">%1$sはコードを表示しているサーバーではないため、接続されませんでした。まずそのサーバーに切り替えて、もう一度試してください。</string>
+    <string name="settings_keydoor_wrong_digits">3回間違えました。新しい番号で最初からやり直してください。</string>
+    <string name="settings_keydoor_unreachable">%1$sに接続できませんでした。電源が入いていて、OpenRhoが開いているか確認してください。</string>
+    <string name="settings_keydoor_other">できませんでした。もう一度試してください。</string>
+    <string name="settings_keydoor_unknown_phone">%1$sはこのスマホをまだ認識していません。先にキーの追加を許可してください。</string>
+    <string name="settings_keydoor_key_gone">そのキーは%1$sにありません。</string>
+    <string name="settings_keydoor_key_format">APIキーではないようです。</string>
+    <string name="settings_keydoor_key_refused">%1$sはそのキーを保存できませんでした。</string>
+    <string name="settings_keydoor_key_footer">キーを読み取れるのは%1$sだけです。キーはそこに保存され、どのスマホからも読み取れません。</string>
+    <string name="settings_keydoor_away_footer">キーは%1$sに保存されます。ここから追加できるのはOpenAIとGoogleのキーです。それ以外はパソコンで行ってください。</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">接続</string>
@@ -166,6 +206,48 @@
     <string name="settings_connections_sign_out_title">すべての環境で%1$sからサインアウトしますか？</string>
     <string name="settings_connections_remove_description">%1$sは%2$sでこのアカウントを使わなくなります。</string>
     <string name="settings_connections_needs_sign_in">サインインが必要</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">スキル</string>
+    <string name="settings_skills_empty">%1$sにはまだスキルがありません。OpenRhoで追加してください。</string>
+    <string name="settings_skills_load_failed_title">スキルを読み込めません</string>
+    <string name="settings_skills_loading">スキルを読み込み中</string>
+    <string name="settings_skills_on">オン</string>
+    <string name="settings_skills_gone">このスキルは削除されました</string>
+    <string name="settings_skills_turn_failed_on">%1$sをオンにできませんでした</string>
+    <string name="settings_skills_turn_failed_off">%1$sをオフにできませんでした</string>
+    <string name="settings_connectors_title">コネクタ</string>
+    <string name="settings_connectors_empty">%1$sにはまだコネクタがありません。OpenRhoで追加してください。</string>
+    <string name="settings_connectors_load_failed_title">コネクタを読み込めません</string>
+    <string name="settings_connectors_loading">コネクタを読み込み中</string>
+    <string name="settings_connectors_state_ready">準備完了</string>
+    <string name="settings_connectors_state_connecting">接続中</string>
+    <string name="settings_connectors_state_needs_sign_in">サインインが必要</string>
+    <string name="settings_connectors_state_off">オフ</string>
+    <string name="settings_connectors_state_failed">接続できませんでした</string>
+    <string name="settings_connectors_sign_in">サインイン</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$sでサインイン</string>
+    <string name="settings_connectors_change_at_computer">%1$sで変更してください</string>
+    <string name="settings_connectors_try_again">もう一度試す</string>
+    <string name="settings_connectors_sign_in_failed">%1$sにサインインできませんでした</string>
+    <string name="settings_connectors_may">エージェントが%1$sでできること</string>
+    <string name="settings_connectors_may_allow">許可</string>
+    <string name="settings_connectors_may_ask">尋ねる</string>
+    <string name="settings_connectors_may_never">使用しない</string>
+    <string name="settings_connectors_may_reads">読み取り</string>
+    <string name="settings_connectors_allow_title">%1$sを許可しますか？</string>
+    <string name="settings_connectors_allow_away">あなたのサーバーでも、確認なしに%1$sを使います。</string>
+    <string name="settings_connectors_no_lock">このスマホに画面ロックがありません。Androidの設定で設定し、もう一度「許可」を選んでください。</string>
+    <string name="settings_connectors_may_note">尋ねる：使うたびに尋ねます。許可：送信・削除の前だけ尋ねます。使用しない：どのエージェントも使いません。読み取り：読み取りは行い、変更前に尋ねます。</string>
+    <string name="settings_connectors_change_failed">%1$sを変更できませんでした</string>
+    <string name="settings_connectors_unknown_reason">サーバーがこのコネクタについて教えてくれませんでした。</string>
+    <string name="settings_connectors_reason_title">%1$sに接続できませんでした</string>
+    <string name="settings_capabilities_unreachable_title">%1$sに接続できませんでした</string>
+    <string name="settings_capabilities_unreachable_description">電源が入っていて、OpenRhoが開いているか確認してください。</string>
+    <string name="settings_capabilities_unreachable">%1$sに接続できませんでした。電源が入っていて、OpenRhoが開いているか確認してください。</string>
+    <string name="settings_capabilities_update_title">%1$sのOpenRhoをアップデート</string>
+    <string name="settings_capabilities_update_description">このバージョンにはまだこのリストがありません。</string>
+    <string name="settings_capabilities_too_old">そこにあるOpenRhoが古すぎます。アップデートしてからもう一度お試しください。</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">オン</string>
     <string name="settings_value_off">オフ</string>
@@ -229,8 +311,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Android がお使いの言語に使う音声</string>
     <string name="settings_voice_read_aloud_numbered">音声 %1$d</string>
     <string name="settings_voice_read_aloud_footer">Android のテキスト読み上げの設定で、ほかの音声をダウンロードできます。</string>
+    <string name="settings_voice_read_aloud_footer_phone">%1$sのモデル設定に、英語用の%2$sがあります。</string>
+    <string name="settings_voice_read_aloud_downloaded">ダウンロード済み · 英語を読み上げ</string>
     <string name="settings_voice_read_aloud_sample">こんにちは、Rho です。回答はこのように読み上げます。</string>
     <string name="settings_voice_read_aloud_failed">この音声を再生できませんでした。</string>
+    <string name="settings_voice_key_signed_in">サインイン済み</string>
     <string name="settings_voice_calls_header">通話</string>
     <string name="settings_voice_raise_to_talk_hint">セッション画面でスマホを耳に近づけたとき、受話口での通話を開始するかを切り替えます</string>
     <string name="settings_voice_enable">音声を有効にする</string>
@@ -292,6 +377,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">そのサーバーにアクセスできるスマホを表示・削除するには、そちらのOpenRhoで「マシン」を開いてください。</string>
     <string name="settings_servers_header">サーバー</string>
     <string name="settings_servers_edit_server">%1$sを編集…</string>
     <string name="settings_servers_rename_message">この名前はこの%1$sでのみ使用されます。空欄にすると、サーバー側の名前を使用します。</string>
@@ -319,4 +405,40 @@
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
     <string name="settings_pairing_computer_hint">あなたのサーバー上で、OpenRhoデスクトップの「設定 → ペアリング」を開くか、ターミナルでrho pairを実行してください。</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">現在の作業状況</string>
+    <string name="settings_at_work_now_checking">確認中…</string>
+    <string name="settings_at_work_now_at_work">作業中</string>
+    <string name="settings_at_work_now_quiet">静か</string>
+    <string name="settings_at_work_now_off">オフ、または接続不可</string>
+    <string name="settings_at_work_now_sign_in_failed">サインインに失敗しました</string>
+    <string name="settings_at_work_now_processor">プロセッサー</string>
+    <string name="settings_at_work_now_memory">メモリ</string>
+    <string name="settings_at_work_now_disk">ディスク</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%%使用中</string>
+    <string name="settings_at_work_now_free">%1$s空き</string>
+    <string name="settings_at_work_now_free_of">%1$s空き（%2$s中）</string>
+    <string name="settings_at_work_now_not_known">不明</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">低</string>
+    <string name="settings_at_work_now_update">このサーバーのOpenRhoをアップデートすると表示されます</string>
+    <string name="settings_at_work_now_add_computer">サーバーを追加すると、そのエージェントが表示されます</string>
+    <string name="settings_at_work_now_last_seen">最終確認：%1$s</string>
+    <string name="settings_at_work_now_just_now">つい先ほど</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d分前</string>
+    <string name="settings_at_work_now_hours_ago">%1$d時間前</string>
+    <string name="settings_at_work_now_days_ago">%1$d日前</string>
+    <string name="settings_at_work_now_helper_one">1人のヘルパー</string>
+    <string name="settings_at_work_now_helpers_many">%1$d人のヘルパーと共に</string>
+    <string name="settings_at_work_now_untitled">無題のセッション</string>
+    <string name="settings_at_work_now_opens">このセッションを開く</string>
+    <string name="settings_at_work_now_header">%1$s、%2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s、%2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s、%2$s、低</string>
+    <string name="settings_at_work_now_session_row">%1$s、%2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s、%2$s、そして1人のヘルパー</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s、%2$s、そして%3$d人のヘルパー</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s、そして1人のヘルパー</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s、そして%2$d人のヘルパー</string>
 </resources>

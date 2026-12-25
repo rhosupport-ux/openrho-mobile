@@ -16,6 +16,7 @@
     <string name="common_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string name="common_remove">Αφαίρεση</string>
     <string name="common_rename">Μετονομασία</string>
+    <string name="common_loading">Φόρτωση</string>
     <string name="common_retry">Επανάληψη</string>
     <string name="common_save">Αποθήκευση</string>
     <string name="common_search">Αναζήτηση</string>

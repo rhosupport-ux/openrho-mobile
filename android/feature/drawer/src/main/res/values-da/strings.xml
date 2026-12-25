@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Markér som\nlæst</string>
     <string name="drawer_catch_up_swipe_keep_unread">Behold som\nulæst</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Til dig</string>
+    <string name="drawer_for_you_leave_description">Forlad Til dig</string>
+    <string name="drawer_for_you_later">Senere</string>
+    <string name="drawer_for_you_done">Færdig</string>
+    <string name="drawer_for_you_sent">Sendt</string>
+    <string name="drawer_for_you_open_action">Se, hvad dine agenter viser og spørger dig om</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Luk sessionslisten</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">Slet “%1$s”?</string>
     <string name="drawer_delete_session_message">Dette fjerner sessionen fra serveren for alle klienter.</string>
     <string name="drawer_new_session">Ny session</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Session</string>
+    <string name="drawer_side_code">Kode</string>
+    <string name="drawer_side_label">Session eller kode</string>
     <string name="drawer_start_voice_call_description">Start taleopkald</string>
 
     <!-- Archived page -->
@@ -128,6 +140,8 @@
     <string name="drawer_row_pinned_state">Fastgjort</string>
     <string name="drawer_row_muted_state">Lydløs</string>
     <string name="drawer_row_hidden_state">Skjult</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Startet af %1$s</string>
     <string name="drawer_row_unread_state">Ulæst</string>
     <string name="drawer_row_unsent_failed_state">Kunne ikke sende</string>
     <string name="drawer_row_unsent_sending_state">Sender</string>
@@ -176,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Bevar rullepositionen, mens der kommer tekst.</string>
     <string name="drawer_appearance_preview_change_tools">Gør **værktøjets fremdrift** let at overskue.</string>
     <string name="drawer_notifications_change_error">Kunne ikke ændre meddelelser. Prøv igen.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Din server har brug for en nyere OpenRho.</string>
 </resources>

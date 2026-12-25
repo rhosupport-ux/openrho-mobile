@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Võrguühenduseta</string>
     <string name="voice_provider_place_phone">See telefon</string>
     <string name="voice_provider_place_tablet">See tahvelarvuti</string>
+    <string name="voice_provider_brand_computer_account">Sinu serveri konto</string>
     <string name="voice_provider_brand_openai_account">Sinu OpenAI konto</string>
     <string name="voice_provider_name">%1$s (%2$s)</string>
     <string name="voice_provider_subtitle">Asukoht: %1$s</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Lisa oma %1$s API klahv, et see %2$s saaks helistada.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">See telefon ei saa praegu kõnet sõnaks teisendada. Proovi uuesti varsti.</string>
     <string name="voice_error_microphone_denied">Seansiga rääkimiseks luba seadetes juurdepääs mikrofonile.</string>
     <string name="voice_error_audio_format_unavailable">Heliseadme vormingut ei toetata.</string>
     <string name="voice_error_audio_engine_rejected">Kõne heli ei saanud käivitada. Proovi hetke pärast uuesti.</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Hääl</string>
     <string name="voice_replay_track_delegator">Delegeerija</string>
     <string name="voice_replay_track_tools">Tööriistad</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Kontrolli klahvi</string>
+    <string name="voice_maker_problem_add_key">Lisa klahv serverisse.</string>
+    <string name="voice_maker_problem_no_credit">Krediit on lopu.</string>
+    <string name="voice_maker_problem_busy">Koormatud. Proovi uuesti varsti.</string>
+    <string name="voice_maker_problem_too_long">Liiga pikk.</string>
+    <string name="voice_maker_problem_unsupported">Ei ole võimalik selle mudeliga.</string>
+    <string name="voice_maker_problem_maker_down">Ei vasta.</string>
+    <string name="voice_maker_says_key_refused">%1$s ei vastu võtnud klahvi serveris.</string>
+    <string name="voice_maker_says_no_key">%1$s pole serveris klahvi.</string>
+    <string name="voice_maker_says_no_credit">%1$s pole krediiti jäänud.</string>
+    <string name="voice_maker_says_busy">%1$s on koormatud praegu.</string>
+    <string name="voice_maker_says_too_long">%1$s ei saanud seda palju teksti lugeda.</string>
+    <string name="voice_maker_says_unsupported">%1$s ei saa seda häälega lugeda.</string>
+    <string name="voice_maker_says_maker_down">%1$s ei vasta.</string>
+    <string name="voice_maker_says_no_answer">%1$s ei vastanud.</string>
+    <string name="voice_maker_needs_newer_openrho">Sinu serveril on vaja uuemat OpenRho\'t.</string>
+    <string name="voice_maker_reads_instead">%1$s Sinu %2$s loeb selle.</string>
+    <string name="voice_maker_writes_instead">%1$s Sinu %2$s kirjutas selle üles.</string>
+    <string name="voice_maker_error_broken">Hääle lõpetamine ei õnnestunud.</string>
+    <string name="voice_maker_error_needs_update">Uuenda OpenRho\'t serveris.</string>
+    <string name="voice_maker_sample_text">Tere, olen valmis lugema sinu vastusi.</string>
+    <string name="voice_maker_price_see">Hind: vaata %1$s</string>
+    <string name="voice_maker_price_free">Tasuta</string>
+    <string name="voice_maker_price_hour">tunnis</string>
+    <string name="voice_maker_price_a_unit">%1$s kohta</string>
+    <string name="voice_maker_price_per">%1$s %2$s kohta</string>
+    <string name="voice_maker_price_in_out">%1$s sisse, %2$s välja %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s krediit %2$s kohta</item>
+        <item quantity="other">%1$s krediiti %2$s kohta</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d hääl</item>
+        <item quantity="other">%1$d hääli</item>
+    </plurals>
 </resources>

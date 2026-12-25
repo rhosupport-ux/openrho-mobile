@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">Nije moguće pristupiti OpenRho serveru</string>
     <string name="server_error_folder_gone">Fascikla više ne postoji</string>
     <string name="server_error_uploads_unsupported">Ovaj server ne podržava priloge datoteka. Ažuriraj OpenRho na svom serveru.</string>
+    <string name="server_error_chat_connectors_unsupported">Ovaj server nema konektore za sesije. Ažuriraj OpenRho na njemu.</string>
     <string name="server_error_archiving_unsupported">Ovaj server ne podržava arhiviranje. Ažuriraj OpenRho na svom serveru.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -220,4 +221,6 @@
     <string name="server_model_variant_max">Maksimalno</string>
     <string name="server_delivery_steering">Usmjeravanje</string>
     <string name="server_delivery_queued">Na čekanju</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Odgovara bez interneta</string>
 </resources>

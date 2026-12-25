@@ -2,12 +2,64 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">En execució</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Fet</string>
+    <string name="session_state_pull_request_open">Sol·licitud d\'extracció oberta</string>
+    <string name="session_state_merged">Fusionat</string>
+    <string name="session_state_needs_you">Et necessita</string>
+    <string name="session_state_needs_you_sign_in">Et necessita: inicia la sessió</string>
+    <string name="session_state_working">Treballant</string>
+    <string name="session_state_waiting">Esperant</string>
+    <string name="session_state_waiting_timer">Esperant un temporitzador</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Esperant un temporitzador fins a %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Esperant el límit</string>
+    <string name="session_state_waiting_limit_until">Esperant el límit fins a %1$s</string>
+    <string name="session_state_waiting_agent">Esperant un agent</string>
+    <string name="session_state_waiting_agent_until">Esperant un agent fins a %1$s</string>
+    <string name="session_state_stopped">Aturat</string>
+    <string name="session_state_stopped_error">Aturat: hi ha un error</string>
+    <string name="session_state_stopped_credit">Aturat: sense crèdit</string>
+    <string name="session_state_stopped_limit">Aturat: límit del pla</string>
+    <string name="session_state_stopped_by_you">Aturat: per tu</string>
+    <string name="session_state_unknown">Desconegut</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">En directe</string>
+    <string name="session_pushed_closed">Tancat</string>
+    <string name="session_pushed_draft">Esborrany</string>
+    <string name="session_pushed_conflict">Conflicte</string>
+    <string name="session_pushed_checks_failed">Comprovacions fallades</string>
+    <string name="session_pushed_needs_work">Requereix canvis</string>
+    <string name="session_pushed_checks_running">Comprovacions en curs</string>
+    <string name="session_pushed_reviewed">Revisat</string>
+    <string name="session_pushed_pushed">Pujat</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Pujat directament a %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d fitxer, +%3$d −%4$d</item>
+        <item quantity="many">%1$s, %2$d fitxers, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d fitxers, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d més</item>
+        <item quantity="many">%1$d més</item>
+        <item quantity="other">%1$d més</item>
+    </plurals>
+    <string name="session_pushed_open_site">Obre el lloc</string>
+    <string name="session_pushed_view_pull_request">Mostra la sol·licitud d\'extracció</string>
+    <string name="session_pushed_open_pull_request">Obre la sol·licitud d\'extracció</string>
+    <string name="session_pushed_sign_in">Inicia la sessió a GitHub al teu servidor per veure les comprovacions aquí.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Mostra els subagents, scripts i intèrprets d\'ordres en execució</string>
     <string name="session_background_work_collapsed_description">Replegat</string>
     <string name="session_background_work_expanded_description">Desplegat</string>
     <string name="session_background_work_open_subagent_label">Obre la sessió del subagent</string>
     <string name="session_background_work_show_shell_label">Mostra la sortida de l\'intèrpret d\'ordres</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Recomanat</string>
+    <string name="session_for_you_placeholder">Digues-ho amb les teves paraules</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Mostra l\'objectiu</string>
     <string name="session_goal_following">Seguint l\'objectiu</string>
@@ -49,6 +101,7 @@
     <string name="session_delivery_queue">Posa a la cua</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Tria on comença la sessió</string>
+    <string name="session_draft_computer_choose">Tria un servidor</string>
     <string name="session_project_choose_folder">Tria una carpeta…</string>
     <string name="session_project_all_projects">Tots els projectes</string>
     <string name="session_project_selected_description">Seleccionada</string>
@@ -62,9 +115,19 @@
     <string name="session_folder_empty_title">No hi ha carpetes</string>
     <string name="session_folder_search_empty_title">No hi ha resultats per a «%1$s»</string>
     <string name="session_folder_search_empty_message">Comprova l\'ortografia o prova una altra cerca.</string>
+    <string name="session_files_title">Fitxers</string>
+    <string name="session_files_search">Cerca fitxers</string>
+    <string name="session_files_menu">Més</string>
+    <string name="session_files_show_hidden">Mostra els fitxers ocults</string>
+    <string name="session_files_empty">No hi ha res en aquesta carpeta.</string>
+    <string name="session_files_no_match">No hi ha cap fitxer amb aquest nom.</string>
+    <string name="session_files_open_failed">No s\'ha pogut obrir la carpeta</string>
+    <string name="session_files_search_failed">No s\'ha pogut cercar en aquesta carpeta</string>
+    <string name="session_files_add_to_message">Afegeix al missatge</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Edita el servidor…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Què fem primer?</string>
     <string name="session_starter_prompt_pick_label">Escriu-ho al missatge</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">No s\'ha pogut canviar el nom</string>
@@ -80,6 +143,17 @@
     <string name="session_fork">Bifurca</string>
     <string name="session_toggle_on_description">Activat</string>
     <string name="session_toggle_off_description">Desactivat</string>
+    <string name="session_menu_thinking">Pensant</string>
+    <string name="session_menu_thinking_open">Sempre obert</string>
+    <string name="session_menu_thinking_folded">Plegat</string>
+    <string name="session_menu_thinking_hidden">Ocult</string>
+    <string name="session_guard_menu_title">Amb quanta llibertat pot treballar?</string>
+    <string name="session_guard_mode_ask">Pregunta\'m primer</string>
+    <string name="session_guard_mode_big">Pregunta per a coses importants</string>
+    <string name="session_guard_mode_go">Endavant</string>
+    <string name="session_guard_go_sign_description">«Endavant» està activat. No es demana res. Toca per tornar a rebre preguntes sobre coses importants.</string>
+    <string name="session_guard_switch_on_computer">Activa-ho al teu servidor</string>
+    <string name="session_read_answers_aloud">Llegeix les respostes en veu alta</string>
     <string name="session_export">Exporta</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +162,18 @@
     <string name="session_sheet_unknown_description">Desconegut</string>
     <string name="session_sheet_context_tokens">%1$s tokens</string>
     <string name="session_sheet_cost">Cost</string>
+    <string name="session_timers">Temporitzadors</string>
+    <string name="session_timers_every">Cada %1$s</string>
+    <string name="session_timers_next">Següent: %1$s</string>
+    <string name="session_timers_waits">Espera %1$s</string>
+    <string name="session_timers_paused">En pausa</string>
+    <string name="session_timers_last_failed">L\'última execució ha fallat</string>
+    <string name="session_timers_options">Opcions de %1$s</string>
+    <string name="session_timers_pause">Pausa</string>
+    <string name="session_timers_resume">Reprèn</string>
+    <string name="session_timers_delete">Suprimeix el temporitzador</string>
+    <string name="session_timers_delete_title">Vols suprimir aquest temporitzador?</string>
+    <string name="session_timers_failed">No s\'ha pogut modificar el temporitzador</string>
     <string name="session_sheet_media">Multimèdia</string>
     <string name="session_sheet_media_value">Fitxers i enllaços</string>
     <string name="session_delete_session">Suprimeix la sessió</string>
@@ -152,6 +238,8 @@
     <string name="session_menu_export_expanded_description">Desplegat</string>
     <string name="session_menu_export_collapsed_description">Replegat</string>
     <string name="session_info">Informació de la sessió</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Continua a %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">No s\'ha pogut carregar la sessió</string>
     <string name="session_location_share_failed_title">No s\'ha pogut compartir la ubicació</string>
@@ -260,6 +348,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Envia el missatge</string>
     <string name="session_stop_description">Atureu-vos</string>
+    <string name="session_talk_title">Parla amb Rho</string>
+    <string name="session_talk_how">Digues el que vulguis i fes una pausa: Rho et respondrà en veu alta. Parla-li a sobre o toca la bola per aturar-lo.</string>
+    <string name="session_talk_stays_here">Gratuït, no cal cap tecla. La teva veu es queda en aquest dispositiu; només les paraules van a aquesta sessió.</string>
+    <string name="session_talk_leaves">No cal cap tecla. Aquest dispositiu encara no pot convertir la veu en paraules pel seu compte en la teva llengua; el servei de veu ho fa als servidors del fabricant. Les paraules van a aquesta sessió.</string>
+    <string name="session_talk_needs_key">La veu que has triat encara no té cap tecla. Mentrestant, pots parlar de franc.</string>
+    <string name="session_talk_needs_update">La veu que has triat necessita una versió més nova d\'OpenRho al teu ordinador. Mentrestant, pots parlar de franc.</string>
+    <string name="session_talk_start">Comença a parlar</string>
     <string name="session_start_voice_call_description">Inicia una trucada de veu</string>
     <string name="session_model_level_default">Per defecte</string>
 
@@ -295,6 +390,20 @@
     <string name="session_move_failed_reason">No s\'ha pogut moure la sessió</string>
     <string name="session_delivery_waiting_to_send">Pendent d\'enviament</string>
     <string name="session_create_failed">No s\'ha pogut crear la sessió.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Actualitza OpenRho en aquest servidor per començar alguna cosa aquí.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">No s\'ha pogut activar %1$s. El missatge espera.</string>
+    <string name="session_chat_connectors_title">Connectors</string>
+    <string name="session_chat_connectors_loading">Carregant…</string>
+    <string name="session_chat_connectors_empty">Aquest servidor no ofereix cap connector.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Utilitza una mica més: %1$s</string>
+    <string name="session_chat_connectors_not_ready">No connectat</string>
+    <string name="session_chat_connectors_connect_hint">Connecta-ho al teu servidor.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Utilitza una mica més en total: %1$s</string>
+    <string name="session_chat_connectors_free">No afegeix res a la resposta.</string>
     <string name="session_switch_agent_failed">No s\'ha pogut canviar d\'agent: %1$s</string>
     <string name="session_switch_model_failed">No s\'ha pogut canviar de model: %1$s</string>
     <string name="session_pending_send_now_failed_details">No s\'ha pogut enviar ara el missatge pendent: %1$s</string>
@@ -341,6 +450,11 @@
     <string name="session_context_accessibility_value">S\'ha utilitzat el %1$d%% de %2$s tokens</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Revisa la carpeta de baixades i digues-me què es pot suprimir. Encara no canviïs res.</string>
+    <string name="session_no_models_title">Una última cosa, al teu ordinador</string>
+    <string name="session_no_models_note">OpenRho et demana allà amb què ha de pensar. Tria\'n un i podràs parlar-hi des d\'aquí.</string>
+    <string name="session_no_models_done">Fet, comença</string>
+    <string name="session_starter_set_up">Ajuda\'m a configurar %1$s a OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">No s\'ha pogut actualitzar la sortida</string>

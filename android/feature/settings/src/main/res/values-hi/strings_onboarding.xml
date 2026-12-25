@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">आपका क्लिपबोर्ड खाली है</string>
     <string name="settings_resonance_link_problem">OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग से पूरा पेयरिंग लिंक दर्ज करें।</string>
     <string name="settings_resonance_scan_code">कोड स्कैन करें</string>
+    <string name="settings_resonance_scan_hint">कोड पर इशारा करें</string>
     <string name="settings_resonance_paste_link">लिंक पेस्ट करें</string>
     <string name="settings_resonance_no_camera_title">कोई कैमरा उपलब्ध नहीं</string>
     <string name="settings_resonance_camera_off_title">कैमरा एक्सेस बंद है</string>
     <string name="settings_resonance_camera_off_message">पेयरिंग कोड स्कैन करने के लिए सेटिंग्स में कैमरा एक्सेस की अनुमति दें, या इसके बजाय लिंक पेस्ट करें।</string>
     <string name="settings_resonance_no_camera_message">अपने सर्वर पर OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग से पेयरिंग लिंक कॉपी करें, फिर उसे यहाँ पेस्ट करें।</string>
+    <string name="settings_resonance_pairing">कनेक्ट हो रहा है…</string>
+    <string name="settings_resonance_connected">आपका सर्वर कनेक्ट हो गया।</string>
     <string name="settings_resonance_failure_title">पेयर नहीं हो सका</string>
     <string name="settings_resonance_copy_error_report">त्रुटि रिपोर्ट कॉपी करें</string>
     <string name="settings_resonance_add_server">सर्वर जोड़ें</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">हेडर जोड़ें</string>
     <string name="settings_resonance_headers_detail">हर अनुरोध के साथ भेजे जाते हैं, सर्वर के आगे मौजूद Cloudflare Access जैसी प्रॉक्सी के लिए।</string>
     <string name="settings_resonance_pair">पेयर करें</string>
+    <string name="settings_resonance_scan_where">अपने सर्वर पर OpenRho में: मशीनें, फिर फ़ोन पेयर करें।</string>
+    <string name="settings_resonance_scan_older">पुराने OpenRho: सेटिंग्स, फिर पेयरिंग।</string>
+    <string name="settings_resonance_pairing_note">आपका फ़ोन और आपका सर्वर\nएक-दूसरे को खोज रहे हैं।</string>
+    <string name="settings_resonance_connected_picked">%1$s के लिए चुना गया।</string>
 </resources>

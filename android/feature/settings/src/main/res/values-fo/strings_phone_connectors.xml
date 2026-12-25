@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Sambindingar á henda %1$s</string>
+    <string name="settings_phone_connectors_intro">Henda %1$s tosar beinleiðis við ein sambinding. Tað, ið ein modell skrivar til hana, fer burtur úr henda %1$s. Hvørjaferð skalt tú samtykkja.</string>
+    <string name="settings_phone_connectors_no_model">Onnin modell her kann brúka eina enn. Teir, ið kunnu tað, siga tað á fyrra síðuni.</string>
+    <string name="settings_phone_connectors_ours">Set samband við RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Okkara egnu tól. Tú ritar inn einaferð.</string>
+    <string name="settings_phone_connectors_ours_footer">Nøkkur tól kunnu brúka RHOBEAR-kredit tín.</string>
+    <string name="settings_phone_connectors_another">Ein annar, við adressuna</string>
+    <string name="settings_phone_connectors_key">Lykil</string>
+    <string name="settings_phone_connectors_key_show">Eg havi lykil til hana</string>
+    <string name="settings_phone_connectors_connect">Set samband</string>
+    <string name="settings_phone_connectors_another_footer">Allir MCP ambætarar virka. Hevur han brúk fyri innritan, opnast síðan hansara. Ein lykil verður goymdur á henda %1$s.</string>
+    <string name="settings_phone_connectors_pick">Vel tølini hjá henni</string>
+    <string name="settings_phone_connectors_on">%1$d av %2$d tølum tendrað</string>
+    <string name="settings_phone_connectors_check">Kanna aftur</string>
+    <string name="settings_phone_connectors_remove">Tak burtur</string>
+    <string name="settings_phone_connectors_remove_title">Tak hesa sambinding burtur?</string>
+    <string name="settings_phone_connectors_remove_more">Modellirnir á henda %1$s kunnu ikki lengur brúka %2$s, og tú ert her ritað út frá honum.</string>
+    <string name="settings_phone_connectors_keep">Halda hana</string>
+    <string name="settings_phone_connectors_footer">Ein modell á telefonini kann halda %1$d tøl sundur. Tendra tey, i tú hevur brúk fyri.</string>
+</resources>

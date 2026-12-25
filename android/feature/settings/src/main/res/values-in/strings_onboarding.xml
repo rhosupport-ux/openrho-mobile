@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Papan klip Anda kosong</string>
     <string name="settings_resonance_link_problem">Masukkan tautan pemasangan lengkap dari Pengaturan → Memasangkan di OpenRho desktop.</string>
     <string name="settings_resonance_scan_code">Pindai kode</string>
+    <string name="settings_resonance_scan_hint">Arahkan ke kode</string>
     <string name="settings_resonance_paste_link">Tempel tautan</string>
     <string name="settings_resonance_no_camera_title">Kamera tidak tersedia</string>
     <string name="settings_resonance_camera_off_title">Akses kamera nonaktif</string>
     <string name="settings_resonance_camera_off_message">Izinkan akses kamera di Pengaturan untuk memindai kode pemasangan, atau tempel tautannya.</string>
     <string name="settings_resonance_no_camera_message">Di server Anda, buka Pengaturan → Memasangkan di OpenRho desktop, salin tautan pemasangan, lalu tempel di sini.</string>
+    <string name="settings_resonance_pairing">Menghubungkan…</string>
+    <string name="settings_resonance_connected">Server Anda terhubung.</string>
     <string name="settings_resonance_failure_title">Gagal memasangkan</string>
     <string name="settings_resonance_copy_error_report">Salin laporan kesalahan</string>
     <string name="settings_resonance_add_server">Tambah server</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Tambah header</string>
     <string name="settings_resonance_headers_detail">Dikirim bersama setiap permintaan, untuk proksi di depan server seperti Cloudflare Access.</string>
     <string name="settings_resonance_pair">Pasangkan</string>
+    <string name="settings_resonance_scan_where">Di OpenRho pada server Anda: Mesin, lalu Pasangkan ponsel.</string>
+    <string name="settings_resonance_scan_older">OpenRho versi lama: Pengaturan, lalu Memasangkan.</string>
+    <string name="settings_resonance_pairing_note">Ponsel Anda dan server Anda\nsaling mencari.</string>
+    <string name="settings_resonance_connected_picked">Dipilih untuk itu: %1$s.</string>
 </resources>

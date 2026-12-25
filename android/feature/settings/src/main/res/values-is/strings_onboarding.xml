@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Klemmuspjaldið þitt er tómt</string>
     <string name="settings_resonance_link_problem">Sláðu inn fullan pörunartengil úr Stillingar → Parar í OpenRho-tölvuforritinu.</string>
     <string name="settings_resonance_scan_code">Skanna kóða</string>
+    <string name="settings_resonance_scan_hint">Skoða kóðann</string>
     <string name="settings_resonance_paste_link">Líma tengil</string>
     <string name="settings_resonance_no_camera_title">Engin myndavél tiltæk</string>
     <string name="settings_resonance_camera_off_title">Slökkt á aðgangi að myndavél</string>
     <string name="settings_resonance_camera_off_message">Leyfðu aðgang að myndavél í Stillingum til að skanna pörunarkóða, eða límdu tengilinn í staðinn.</string>
     <string name="settings_resonance_no_camera_message">Afritaðu pörunartengilinn úr Stillingar → Parar í OpenRho-tölvuforritinu á netþjóni þínum og límðu hann síðan hér.</string>
+    <string name="settings_resonance_pairing">Tengist…</string>
+    <string name="settings_resonance_connected">Netþjóninn þinn er tengdur.</string>
     <string name="settings_resonance_failure_title">Ekki tókst að para</string>
     <string name="settings_resonance_copy_error_report">Afrita villuskýrslu</string>
     <string name="settings_resonance_add_server">Bæta við netþjóni</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Bæta við haus</string>
     <string name="settings_resonance_headers_detail">Sendir með hverri beiðni, fyrir milliþjón á borð við Cloudflare Access sem er fyrir framan netþjóninn.</string>
     <string name="settings_resonance_pair">Para</string>
+    <string name="settings_resonance_scan_where">Í OpenRho á netþjóninum þínum: netþjónar, síðan para síma.</string>
+    <string name="settings_resonance_scan_older">Eldri OpenRho: stillingar, síðan parar.</string>
+    <string name="settings_resonance_pairing_note">Sími þinn og netþjóninn þinn\nfinna hvern annan.</string>
+    <string name="settings_resonance_connected_picked">Valið fyrir það: %1$s.</string>
 </resources>

@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho সার্ভারে সংযোগ করা যায়নি</string>
     <string name="server_error_folder_gone">ফোল্ডারটি আর নেই</string>
     <string name="server_error_uploads_unsupported">এই সার্ভারে ফাইল সংযুক্ত করার সুবিধা নেই। আপনার সার্ভারে OpenRho আপডেট করুন।</string>
+    <string name="server_error_chat_connectors_unsupported">এই সার্ভারে সেশন কানেক্টর নেই। এতে OpenRho আপডেট করুন।</string>
     <string name="server_error_archiving_unsupported">এই সার্ভারে আর্কাইভ করার সুবিধা নেই। আপনার সার্ভারে OpenRho আপডেট করুন।</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">সর্বোচ্চ</string>
     <string name="server_delivery_steering">দিকনির্দেশ</string>
     <string name="server_delivery_queued">সারিবদ্ধ</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">ইন্টারনেট ছাড়াই উত্তর দেয়</string>
 </resources>

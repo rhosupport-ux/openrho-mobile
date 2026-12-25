@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">გარეგნობა</string>
     <string name="settings_appearance_mode_header">რეჟიმი</string>
+    <string name="settings_appearance_mode_menu">ღია ან მუქი</string>
     <string name="settings_appearance_theme">თემა</string>
 
     <!-- Appearance › Themes -->
@@ -53,6 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">შეტყობინებები</string>
     <string name="settings_email_support">მიწერეთ მხარდაჭერას</string>
+    <string name="settings_privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
+    <string name="settings_licenses_title">ღია კოდის ლიცენზიები</string>
+    <string name="settings_notifications_kind_needs_you">საჭიროებს ყურადღებას</string>
+    <string name="settings_notifications_kind_finished">დასრულდა</string>
+    <string name="settings_notifications_kind_failed">რაღაც შეცდომა მოხდა</string>
+    <string name="settings_notifications_kind_other_agents">თქვენი საკუთარი Claude ან Codex გკითხავთ</string>
+    <string name="settings_notifications_hide_words">ტექსტის დამალვა სახელურ ეკრანზე</string>
+    <string name="settings_notifications_hide_words_summary">დამალული ტექსტის დროს შეტყობინება მხოლოდ იმას ამბობს, რომ თქვენი აგენტი დასრულდა ან საჭიროებს ყურადღებას.</string>
     <string name="settings_notifications_off_footer">მიიღეთ შეტყობინება, როცა სესია დასრულდება, კითხვას დასვამს ან ნებართვა დასჭირდება.</string>
     <string name="settings_notifications_blocked_footer">OpenRho-ის შეტყობინებები გამორთულია Android-ის პარამეტრებში.</string>
     <string name="settings_notifications_unsupported_footer">ეს სერვერი შეტყობინებებს არ უჭერს მხარს. განაახლეთ OpenRho თქვენს სერვერზე.</string>
@@ -92,6 +101,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">ამ ტელეფონით გასაღებების დამატება</string>
+    <string name="settings_keydoor_let_in">დაუშვეთ ეს ტელეფონი</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ჯერ არ ცნობს ამ ტელეფონს. ერთხელ დაშვების შემდეგ აქ დაინახავთ მის პროვაიდერებს და გასაღებების დამატება ნებისმიერი ადგილიდან შეძლებთ.</string>
+    <string name="settings_keydoor_start">კოდის სკანირება</string>
+    <string name="settings_keydoor_hint">სერვერზე OpenRho-ში გახსენით Machines და აირჩიეთ Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_no_camera">კამერა არ გაქვთ?</string>
+    <string name="settings_keydoor_use_digits">ნომერის გამოყენება</string>
+    <string name="settings_keydoor_without_camera">სერვერზე OpenRho-ში გახსენით Machines და აირჩიეთ Let a Phone Add Keys. ნომერითაც მუშაობს.</string>
+    <string name="settings_keydoor_camera_off">პარამეტრებში დაშვით კამერაზე წვდომა, რომ სერვერზე ნაჩვენები კოდი დაასკანოროთ, ან გამოიყენეთ ნომერი.</string>
+    <string name="settings_keydoor_digits">სერვერზე კოდის ქვეშ აირჩიეთ „No camera?“ და შეიყვანეთ ეს ნომერი:</string>
+    <string name="settings_keydoor_answer">შემდეგ შეიყვანეთ ოთხი ციფრი, რომელსაც სერვერი გიჩვენებთ:</string>
+    <string name="settings_keydoor_answer_label">ოთხი ციფრი</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">ციფრები არასწორია. დარჩენილია %1$d ცდა.</item>
+        <item quantity="other">ციფრები არასწორია. დარჩენილია %1$d ცდა.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">სკანირებაზე გადასვლა</string>
+    <string name="settings_keydoor_connecting">%1$s-თან დაკავშირება…</string>
+    <string name="settings_keydoor_connected">%1$s-თან დაკავშირებულია</string>
+    <string name="settings_keydoor_other_code">ეს სხვა კოდია. სერვერზე, Let a Phone Add Keys-ის ქვეშ ნაჩვენები კოდი დაასკანოროთ.</string>
+    <string name="settings_keydoor_unsupported">%1$s-ზე OpenRho ძალიან ძველია ამისთვის. განაახლეთ იქ, შემდეგ კი სცადეთ ხელახლა.</string>
+    <string name="settings_keydoor_closed">ამ კოდის ვადა ამოიწურა. სერვერზე კვლავ აირჩიეთ Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s არ არის სერვერი, რომელზეც კოდი ჩანს, ამიტომ დაკავშირება არ მომხდარა. ჯერ გადადით იმ სერვერზე, შემდეგ სცადეთ ხელახლა.</string>
+    <string name="settings_keydoor_wrong_digits">სამი არასწორი ცდა. თავიდან დაიწყეთ ახალი ციფრებით.</string>
+    <string name="settings_keydoor_unreachable">ვერ დავუკავშირდი %1$s-ს. შეამოწმეთ, რომ ჩართულია და OpenRho ღიაა.</string>
+    <string name="settings_keydoor_other">ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ჯერ არ ცნობს ამ ტელეფონს. ჯერ მისი გასაღებების დამატების დაშვებაა საჭირო.</string>
+    <string name="settings_keydoor_key_gone">ეს გასაღები უკვე აღარ არის %1$s-ზე.</string>
+    <string name="settings_keydoor_key_format">ამას API გასაღები არ ჰგავს.</string>
+    <string name="settings_keydoor_key_refused">%1$s-მ ვერ შეინახა ის გასაღები.</string>
+    <string name="settings_keydoor_key_footer">გასაღების გახსნა მხოლოდ %1$s შეუძლია. ის იქ ინახება და არცერთი ტელეფონი ვერ წაიკითხავს უკან.</string>
+    <string name="settings_keydoor_away_footer">გასაღებები %1$s-ზე ინახება. აქედან OpenAI-ისა და Google-ის გასაღებების დამატება შეგიძლიათ. დანარჩენი სერვერზე ხდება.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">კავშირები</string>
@@ -169,6 +210,48 @@
     <string name="settings_connections_sign_out_title">გამოხვიდეთ %1$s-დან ყველგან?</string>
     <string name="settings_connections_remove_description">%1$s აღარ გამოიყენებს ამ ანგარიშს %2$s-ზე.</string>
     <string name="settings_connections_needs_sign_in">საჭიროებს შესვლას</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">უნარები</string>
+    <string name="settings_skills_empty">%1$s-ზე ჯერ უნარები არ არის. დაამატეთ ისინი იქ, OpenRho-ში.</string>
+    <string name="settings_skills_load_failed_title">უნარების ჩატვირთვა ვერ მოხერხდა</string>
+    <string name="settings_skills_loading">იტვირთება უნარები</string>
+    <string name="settings_skills_on">ჩართული</string>
+    <string name="settings_skills_gone">ეს უნარი უკვე აღარ არის</string>
+    <string name="settings_skills_turn_failed_on">%1$s-ის ჩართვა ვერ მოხერხდა</string>
+    <string name="settings_skills_turn_failed_off">%1$s-ის გამორთვა ვერ მოხერხდა</string>
+    <string name="settings_connectors_title">ინტეგრაციები</string>
+    <string name="settings_connectors_empty">%1$s-ზე ჯერ ინტეგრაციები არ არის. დაამატეთ ისინი იქ, OpenRho-ში.</string>
+    <string name="settings_connectors_load_failed_title">ინტეგრაციების ჩატვირთვა ვერ მოხერხდა</string>
+    <string name="settings_connectors_loading">ინტეგრაციები იტვირთება</string>
+    <string name="settings_connectors_state_ready">მზად არის</string>
+    <string name="settings_connectors_state_connecting">მიმდინარეობს დაკავშირება</string>
+    <string name="settings_connectors_state_needs_sign_in">საჭიროებს შესვლას</string>
+    <string name="settings_connectors_state_off">გამორთული</string>
+    <string name="settings_connectors_state_failed">დაკავშირება ვერ მოხერხდა</string>
+    <string name="settings_connectors_sign_in">შესვლა</string>
+    <string name="settings_connectors_sign_in_on_computer">შედით %1$s-ზე</string>
+    <string name="settings_connectors_change_at_computer">%1$s-ზე შეცვალეთ</string>
+    <string name="settings_connectors_try_again">ხელახლა ცდა</string>
+    <string name="settings_connectors_sign_in_failed">%1$s-ში შესვლა ვერ მოხერხდა</string>
+    <string name="settings_connectors_may">რა შეიძლება აგენტებმა %1$s-ით</string>
+    <string name="settings_connectors_may_allow">ნებადართული</string>
+    <string name="settings_connectors_may_ask">ჰკითხოს</string>
+    <string name="settings_connectors_may_never">არასდროს</string>
+    <string name="settings_connectors_may_reads">კითხულობს</string>
+    <string name="settings_connectors_allow_title">ნება მიეცეს %1$s-ს?</string>
+    <string name="settings_connectors_allow_away">აგენტი გამოიყენებს %1$s თქვენი თანხმობის გარეშე — თქვენს სერვერზეც კი.</string>
+    <string name="settings_connectors_no_lock">ამ ტელეფონს ეკრანის ბლოკი არ აქვს. დააყენეთ Android-ის პარამეტრებში, მერე კვლავ აირჩიეთ ნებადართული.</string>
+    <string name="settings_connectors_may_note">ჰკითხოს: აგენტები ყოველ ჯერზე გიკითხავენ გამოყენებამდე. ნებადართული: გიკითხავენ მხოლოდ გაგზავნის ან წაშლის წინ. არასდროს: არცერთი აგენტი არ გამოიყენებს მას. კითხულობს, სანამ არ აირჩევთ: აგენტები კითხულობენ მის საშუალებით და რამის შეცვლამდე გიკითხავენ.</string>
+    <string name="settings_connectors_change_failed">%1$s-ის შეცვლა ვერ შედგა</string>
+    <string name="settings_connectors_unknown_reason">სერვერმა არ თქვა, რა ინტეგრაციაა ეს.</string>
+    <string name="settings_connectors_reason_title">%1$s-თან დაკავშირება ვერ შედგა</string>
+    <string name="settings_capabilities_unreachable_title">%1$s მიუწვდომელია</string>
+    <string name="settings_capabilities_unreachable_description">შეამოწმეთ, რომ ჩართულია და OpenRho ღიაა.</string>
+    <string name="settings_capabilities_unreachable">%1$s მიუწვდომელია. შეამოწმეთ, რომ ჩართულია და OpenRho ღიაა.</string>
+    <string name="settings_capabilities_update_title">განაახლეთ OpenRho %1$s-ზე</string>
+    <string name="settings_capabilities_update_description">მის ვერსიაში ეს სია ჯერ არ არის.</string>
+    <string name="settings_capabilities_too_old">OpenRho იქ ამისთვის ძველია. განაახლეთ და ხელახლა სცადეთ.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ჩართული</string>
     <string name="settings_value_off">გამორთული</string>
@@ -233,8 +316,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">ხმა, რომელსაც Android თქვენი ენისთვის იყენებს</string>
     <string name="settings_voice_read_aloud_numbered">ხმა %1$d</string>
     <string name="settings_voice_read_aloud_footer">სხვა ხმები ჩამოტვირთეთ Android-ის ტექსტის გახმოვანების პარამეტრებში.</string>
+    <string name="settings_voice_read_aloud_footer_phone">პარამეტრებში, მოდელები ამ %1$s-ზე, კიდევ ერთია: %2$s, ინგლისურისთვის.</string>
+    <string name="settings_voice_read_aloud_downloaded">ჩამოტვირთული · კითხულობს ინგლისურად</string>
     <string name="settings_voice_read_aloud_sample">გამარჯობა, მე Rho ვარ. ასე ვკითხულობ თქვენს პასუხებს.</string>
     <string name="settings_voice_read_aloud_failed">ამ ხმის დაკვრა ვერ მოხერხდა.</string>
+    <string name="settings_voice_key_signed_in">შესულია</string>
     <string name="settings_voice_calls_header">ზარები</string>
     <string name="settings_voice_raise_to_talk_hint">ჩართეთ ან გამორთეთ სესიის დროს ტელეფონის ყურთან მიტანით ზარის დაწყება ყურის დინამიკით</string>
     <string name="settings_voice_enable">ხმის ჩართვა</string>
@@ -297,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d მწმ</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">რომ დაინახოთ ან წაშალოთ ტელეფონები, რომლებსაც სერვერამდე წვდომა აქვთ, გახსენით Machines OpenRho-ში, იქ.</string>
     <string name="settings_servers_header">სერვერები</string>
     <string name="settings_servers_edit_server">%1$s-ის რედაქტირება…</string>
     <string name="settings_servers_rename_message">მხოლოდ ეს %1$s იყენებს ამ სახელს. დატოვეთ ცარიელი, რომ სერვერის საკუთარი სახელი გამოიყენოთ.</string>
@@ -324,4 +411,40 @@
     <string name="settings_pairing_point_camera">მიმართეთ კამერა QR კოდისკენ</string>
     <string name="settings_pairing_paste_link">დაწყვილების ბმულის ჩასმა</string>
     <string name="settings_pairing_computer_hint">თქვენს სერვერზე გახსენით პარამეტრები → დაწყვილება OpenRho-ის დესკტოპში, ან გაუშვით rho pair ტერმინალში.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">ამჟამად მუშაობს</string>
+    <string name="settings_at_work_now_checking">შემოწმება…</string>
+    <string name="settings_at_work_now_at_work">მუშაობს</string>
+    <string name="settings_at_work_now_quiet">მშვიდად</string>
+    <string name="settings_at_work_now_off">გამორთული ან მიუწვდომელი</string>
+    <string name="settings_at_work_now_sign_in_failed">შესვლა ვერ შედგა</string>
+    <string name="settings_at_work_now_processor">პროცესორი</string>
+    <string name="settings_at_work_now_memory">მეხსიერება</string>
+    <string name="settings_at_work_now_disk">დისკი</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% დატვირთული</string>
+    <string name="settings_at_work_now_free">%1$s თავისუფალი</string>
+    <string name="settings_at_work_now_free_of">%1$s / %2$s თავისუფალი</string>
+    <string name="settings_at_work_now_not_known">უცნობია</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">დაბალი</string>
+    <string name="settings_at_work_now_update">განაახლეთ OpenRho ამ სერვერზე, რომ ეს იხილოთ</string>
+    <string name="settings_at_work_now_add_computer">დაამატეთ სერვერი, რომ მისი აგენტები იხილოთ.</string>
+    <string name="settings_at_work_now_last_seen">ბოლოს ნანახია %1$s</string>
+    <string name="settings_at_work_now_just_now">ახლახან</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d წუთის წინ</string>
+    <string name="settings_at_work_now_hours_ago">%1$d საათის წინ</string>
+    <string name="settings_at_work_now_days_ago">%1$d დღის წინ</string>
+    <string name="settings_at_work_now_helper_one">და 1 დამხმარე</string>
+    <string name="settings_at_work_now_helpers_many">და %1$d დამხმარე</string>
+    <string name="settings_at_work_now_untitled">უსათაურო სესია</string>
+    <string name="settings_at_work_now_opens">ამ სესიის გახსნა</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, დაბალი</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s და 1 დამხმარე</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s და %3$d დამხმარე</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s და 1 დამხმარე</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s და %2$d დამხმარე</string>
 </resources>

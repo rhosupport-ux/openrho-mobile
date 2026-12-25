@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">ག་ཅི་འབད་ཆོག</string>
+    <string name="settings_may_do_every_chat">ལཱ་ཡུན་ག་ར་</string>
+    <string name="settings_may_do_every_chat_footer">ལཱ་ཡུན་གཅིག་གི་དོན་ལུ་ དེ་གི་ལཱ་ཡུན་མེནུ་ནང་ལས་ཞུན་དག་འབད། ལཱ་ཡུན་ག་ར་གི་དོན་ལུ་ ཁྱོད་ཀྱི་སར་བར་གུ་ཞུན་དག་འབད།</string>
+    <string name="settings_may_do_mode_ask">ང་ལུ་ཧེ་མ་འདྲི།</string>
+    <string name="settings_may_do_mode_big">ཆེ་བའི་ལཱ་ཚུ་ལུ་ཧེ་མ་འདྲི།</string>
+    <string name="settings_may_do_mode_go">ཐད་ཀར་ལཱ་འབད།</string>
+    <string name="settings_may_do_allowed_header">ཨ་རྟག་ར་གནང་ཡོདཔ།</string>
+    <string name="settings_may_do_empty">ད་ལྟོ་མེད། རེ་རེའི་སྐབས་ཁྱོད་ལུ་འདྲིཝ་ཨིན།</string>
+    <string name="settings_may_do_take_back">ལོག་བསྡུ་འབད།</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">%1$s ལོག་བསྡུ་འབད།</string>
+    <string name="settings_may_do_take_back_footer">གཅིག་ལོག་བསྡུ་བཏང་པ་ཅིན་ ལོག་ཁྱོད་ལུ་འདྲིཝ་ཨིན།</string>
+    <string name="settings_may_do_place_chat">ལཱ་ཡུན་གཅིག་ནང་</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">སྣོད་འཛིན་ %1$s ནང་</string>
+    <string name="settings_may_do_place_one_folder">སྣོད་འཛིན་གཅིག་ནང་</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">%1$s གུ།</string>
+    <string name="settings_may_do_place_one_server">སར་བར་གཅིག་གུ།</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">%1$s དང་།</string>
+    <string name="settings_may_do_place_one_connector">མཐུད་འབྲེལ་གཅིག་དང་།</string>
+    <string name="settings_may_do_place_everywhere">སར་བ་འདི་གུ་ཀུན་ལུ།</string>
+    <string name="settings_may_do_place_computer">སར་བ་འདི་གུ།</string>
+    <string name="settings_may_do_load_failed_title">ག་ཅི་འབད་ཆོག་མངོན་གསལ་འབད་མ་ཚུགས།</string>
+    <string name="settings_may_do_update_title">ཁྱོད་ཀྱི་སར་བར་ལུ་ OpenRho དུས་མཐུན་འབད།</string>
+    <string name="settings_may_do_update_description">དེ་གི་ཐོན་རིམ་ནང་ཐོ་དེ་མི་འདུག།</string>
+</resources>

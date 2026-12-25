@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Merk sum\nlisið</string>
     <string name="drawer_catch_up_swipe_keep_unread">Lat vera\nólisið</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Fyrir tær</string>
+    <string name="drawer_for_you_leave_description">Far frá Fyrir tær</string>
+    <string name="drawer_for_you_later">Seinni</string>
+    <string name="drawer_for_you_done">Liðugt</string>
+    <string name="drawer_for_you_sent">Sent</string>
+    <string name="drawer_for_you_open_action">Higga hvat agentarnir vísa tær og spyrja tær um</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Lat setulistan aftur</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">Strika „%1$s“?</string>
     <string name="drawer_delete_session_message">Hetta strikar setuna av ambætaranum fyri øll forrit.</string>
     <string name="drawer_new_session">Nýggj setan</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Seta</string>
+    <string name="drawer_side_code">Kodi</string>
+    <string name="drawer_side_label">Seta ella Kodi</string>
     <string name="drawer_start_voice_call_description">Byrja røddarsamrøðu</string>
 
     <!-- Archived page -->
@@ -128,6 +140,8 @@
     <string name="drawer_row_pinned_state">Fest</string>
     <string name="drawer_row_muted_state">Fráboðanir sløktar</string>
     <string name="drawer_row_hidden_state">Goymd</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Byrjað av %1$s</string>
     <string name="drawer_row_unread_state">Ólisið</string>
     <string name="drawer_row_unsent_failed_state">Kundi ikki senda</string>
     <string name="drawer_row_unsent_sending_state">Sendir</string>
@@ -176,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Varðveit rullustøðuna, meðan tekstur kemur.</string>
     <string name="drawer_appearance_preview_change_tools">Ger **framgongd hjá tólum** lætta at yvirskoða.</string>
     <string name="drawer_notifications_change_error">Kundi ikki broyta fráboðanir. Royn aftur.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Tín ambætari hevur brúk fyri nýggjari OpenRho.</string>
 </resources>

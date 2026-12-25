@@ -12,6 +12,14 @@
     <string name="drawer_catch_up_swipe_mark_read">읽음으로\n표시</string>
     <string name="drawer_catch_up_swipe_keep_unread">읽지 않은\n상태로 유지</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">추천</string>
+    <string name="drawer_for_you_leave_description">추천 나가기</string>
+    <string name="drawer_for_you_later">나중에</string>
+    <string name="drawer_for_you_done">완료</string>
+    <string name="drawer_for_you_sent">전송됨</string>
+    <string name="drawer_for_you_open_action">에이전트가 보여주고 묻는 내용 보기</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">세션 목록 닫기</string>
 
@@ -19,6 +27,10 @@
     <string name="drawer_delete_session_title">“%1$s” 세션을 삭제할까요?</string>
     <string name="drawer_delete_session_message">서버에서 세션이 삭제되어 모든 클라이언트에서 사라져요.</string>
     <string name="drawer_new_session">새 세션</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">세션</string>
+    <string name="drawer_side_code">코드</string>
+    <string name="drawer_side_label">세션 또는 코드</string>
     <string name="drawer_start_voice_call_description">음성 통화 시작</string>
 
     <!-- Archived page -->
@@ -124,6 +136,8 @@
     <string name="drawer_row_pinned_state">고정됨</string>
     <string name="drawer_row_muted_state">알림 꺼짐</string>
     <string name="drawer_row_hidden_state">숨김</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s가 시작함</string>
     <string name="drawer_row_unread_state">읽지 않음</string>
     <string name="drawer_row_unsent_failed_state">보낼 수 없어요</string>
     <string name="drawer_row_unsent_sending_state">보내는 중</string>
@@ -166,4 +180,5 @@
     <string name="drawer_appearance_preview_change_scroll">텍스트가 들어와도 스크롤 위치를 고정해요.</string>
     <string name="drawer_appearance_preview_change_tools">**도구 진행 상황**을 한눈에 보기 쉽게 만들어요.</string>
     <string name="drawer_notifications_change_error">알림 설정을 변경할 수 없어요. 다시 시도해 주세요.</string>
+    <string name="drawer_notifications_needs_newer_openrho">서버에 더 새로운 OpenRho가 필요해요.</string>
 </resources>

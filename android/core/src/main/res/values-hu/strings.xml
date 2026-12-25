@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Nincs</string>
     <string name="core_session_list_grouping_date_title">Dátum</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
+    <string name="core_session_list_grouping_server_title">Kiszolgáló</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Ügynök kiválasztása</string>
     <string name="core_experiment_auto_accept_permissions_title">Engedélyek automatikus elfogadása</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Rendszer</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Rózsaszín</string>
+    <string name="core_theme_clear_title">Tiszta színek</string>
     <string name="core_appearance_color_scheme_system_title">Rendszer</string>
     <string name="core_appearance_color_scheme_light_title">Világos</string>
     <string name="core_appearance_color_scheme_dark_title">Sötét</string>

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Apparence</string>
     <string name="settings_appearance_mode_header">Mode</string>
+    <string name="settings_appearance_mode_menu">Clair ou Sombre</string>
     <string name="settings_appearance_theme">Thème</string>
 
     <!-- Appearance › Themes -->
@@ -54,6 +55,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notifications</string>
     <string name="settings_email_support">Écrire à l’assistance</string>
+    <string name="settings_privacy_policy">Politique de confidentialité</string>
+    <string name="settings_licenses_title">Licences open source</string>
+    <string name="settings_notifications_kind_needs_you">A besoin de vous</string>
+    <string name="settings_notifications_kind_finished">Terminé</string>
+    <string name="settings_notifications_kind_failed">Un problème est survenu</string>
+    <string name="settings_notifications_kind_other_agents">Votre Claude ou Codex vous demande</string>
+    <string name="settings_notifications_hide_words">Masquer les mots sur l’écran de verrouillage</string>
+    <string name="settings_notifications_hide_words_summary">Avec les mots masqués, une notification indique seulement que votre agent a terminé ou a besoin de vous.</string>
     <string name="settings_notifications_off_footer">Recevez une notification quand une session se termine, pose une question ou demande une autorisation.</string>
     <string name="settings_notifications_blocked_footer">Les notifications sont désactivées pour OpenRho dans les paramètres Android.</string>
     <string name="settings_notifications_unsupported_footer">Ce serveur ne prend pas en charge les notifications. Mettez à jour OpenRho sur votre serveur.</string>
@@ -94,6 +103,39 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Autoriser ce téléphone à ajouter des clés</string>
+    <string name="settings_keydoor_let_in">Autoriser ce téléphone</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ne connaît pas encore ce téléphone. Autorisez-le une fois, puis vous verrez ses fournisseurs ici et pourrez ajouter des clés de n’importe où.</string>
+    <string name="settings_keydoor_start">Scanner le code</string>
+    <string name="settings_keydoor_hint">Sur votre ordinateur, ouvrez Machines dans OpenRho puis choisissez Autoriser un téléphone à ajouter des clés.</string>
+    <string name="settings_keydoor_no_camera">Pas de caméra ?</string>
+    <string name="settings_keydoor_use_digits">Utiliser un numéro à la place</string>
+    <string name="settings_keydoor_without_camera">Sur votre ordinateur, ouvrez Machines dans OpenRho puis choisissez Autoriser un téléphone à ajouter des clés. Un numéro fonctionne aussi.</string>
+    <string name="settings_keydoor_camera_off">Autorisez l’accès à la caméra dans les Paramètres pour scanner le code sur votre ordinateur, ou utilisez un numéro.</string>
+    <string name="settings_keydoor_digits">Sur votre ordinateur, choisissez « Pas de caméra ? » sous le code et saisissez ce numéro :</string>
+    <string name="settings_keydoor_answer">Puis saisissez les quatre chiffres affichés par votre ordinateur :</string>
+    <string name="settings_keydoor_answer_label">Quatre chiffres</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Mauvais chiffres. %1$d essai restant.</item>
+        <item quantity="many">Mauvais chiffres. %1$d essais restants.</item>
+        <item quantity="other">Mauvais chiffres. %1$d essais restants.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Scanner le code à la place</string>
+    <string name="settings_keydoor_connecting">Connexion à %1$s…</string>
+    <string name="settings_keydoor_connected">Connecté à %1$s</string>
+    <string name="settings_keydoor_other_code">Ce n’est pas le bon code. Scannez celui sous Autoriser un téléphone à ajouter des clés, sur votre ordinateur.</string>
+    <string name="settings_keydoor_unsupported">OpenRho sur %1$s est trop ancien pour ça. Mettez-le à jour là-bas, puis réessayez.</string>
+    <string name="settings_keydoor_closed">Ce code a expiré. Choisissez de nouveau Autoriser un téléphone à ajouter des clés sur votre ordinateur.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s n’est pas l’ordinateur qui affiche le code, rien n’a donc été connecté. Sélectionnez d’abord cet ordinateur, puis réessayez.</string>
+    <string name="settings_keydoor_wrong_digits">Trois essais infructueux. Recommencez avec de nouveaux chiffres.</string>
+    <string name="settings_keydoor_unreachable">Impossible de joindre %1$s. Vérifiez qu’il est allumé et qu’OpenRho est ouvert.</string>
+    <string name="settings_keydoor_other">Cela n’a pas marché. Réessayez.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ne connaît pas encore ce téléphone. Autorisez-le d’abord à ajouter des clés.</string>
+    <string name="settings_keydoor_key_gone">Cette clé n’est plus sur %1$s.</string>
+    <string name="settings_keydoor_key_format">Cela ne ressemble pas à une clé API.</string>
+    <string name="settings_keydoor_key_refused">%1$s n’a pas pu enregistrer cette clé.</string>
+    <string name="settings_keydoor_key_footer">Seul %1$s peut ouvrir la clé. Elle y est enregistrée, et aucun téléphone ne peut la relire.</string>
+    <string name="settings_keydoor_away_footer">Les clés sont enregistrées sur %1$s. De là, vous pouvez ajouter des clés OpenAI et Google. Tout le reste se fait sur votre ordinateur.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Connexions</string>
@@ -172,6 +214,48 @@
     <string name="settings_connections_sign_out_title">Se déconnecter de %1$s partout ?</string>
     <string name="settings_connections_remove_description">%1$s n’utilisera plus ce compte sur %2$s.</string>
     <string name="settings_connections_needs_sign_in">Connexion requise</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Compétences</string>
+    <string name="settings_skills_empty">Aucune compétence sur %1$s pour l’instant. Ajoutez-les là-bas dans OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Impossible de charger les compétences</string>
+    <string name="settings_skills_loading">Chargement des compétences</string>
+    <string name="settings_skills_on">Activé</string>
+    <string name="settings_skills_gone">Cette compétence a disparu</string>
+    <string name="settings_skills_turn_failed_on">Impossible d’activer %1$s</string>
+    <string name="settings_skills_turn_failed_off">Impossible de désactiver %1$s</string>
+    <string name="settings_connectors_title">Connecteurs</string>
+    <string name="settings_connectors_empty">Aucun connecteur sur %1$s pour l’instant. Ajoutez-les là-bas dans OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Impossible de charger les connecteurs</string>
+    <string name="settings_connectors_loading">Chargement des connecteurs</string>
+    <string name="settings_connectors_state_ready">Prêt</string>
+    <string name="settings_connectors_state_connecting">Connexion en cours</string>
+    <string name="settings_connectors_state_needs_sign_in">Connexion nécessaire</string>
+    <string name="settings_connectors_state_off">Désactivé</string>
+    <string name="settings_connectors_state_failed">Connexion impossible</string>
+    <string name="settings_connectors_sign_in">Se connecter</string>
+    <string name="settings_connectors_sign_in_on_computer">Se connecter sur %1$s</string>
+    <string name="settings_connectors_change_at_computer">Modifiez cela sur %1$s</string>
+    <string name="settings_connectors_try_again">Réessayer</string>
+    <string name="settings_connectors_sign_in_failed">Impossible de vous connecter à %1$s</string>
+    <string name="settings_connectors_may">Ce que les agents peuvent faire avec %1$s</string>
+    <string name="settings_connectors_may_allow">Autorisé</string>
+    <string name="settings_connectors_may_ask">Demander</string>
+    <string name="settings_connectors_may_never">Jamais</string>
+    <string name="settings_connectors_may_reads">Lecture</string>
+    <string name="settings_connectors_allow_title">Autoriser %1$s ?</string>
+    <string name="settings_connectors_allow_away">Il l’utilisera %1$s sans vous demander, sur votre serveur aussi.</string>
+    <string name="settings_connectors_no_lock">Ce téléphone n’a aucun verrouillage d’écran. En réglez un dans les paramètres d’Android, puis choisissez de nouveau Autorisé.</string>
+    <string name="settings_connectors_may_note">Demander : les agents demandent à chaque fois avant de l’utiliser. Autorisé : ils ne demandent que avant d’envoyer ou de supprimer. Jamais : aucun agent ne l’utilise. Lecture, tant que vous n’avez pas choisi : les agents lisent avec, et demandent avant de modifier quoi que ce soit.</string>
+    <string name="settings_connectors_change_failed">Impossible de modifier %1$s</string>
+    <string name="settings_connectors_unknown_reason">Le serveur n’a pas indiqué ce qu’est ce connecteur.</string>
+    <string name="settings_connectors_reason_title">Impossible de connecter %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Impossible de joindre %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Vérifiez qu’il est allumé et qu’OpenRho est ouvert.</string>
+    <string name="settings_capabilities_unreachable">Impossible de joindre %1$s. Vérifiez qu’il est allumé et qu’OpenRho est ouvert.</string>
+    <string name="settings_capabilities_update_title">Mettre à jour OpenRho sur %1$s</string>
+    <string name="settings_capabilities_update_description">Sa version n’a pas encore cette liste.</string>
+    <string name="settings_capabilities_too_old">OpenRho sur ce serveur est trop ancien pour ça. Mettez-le à jour, puis réessayez.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Activé</string>
     <string name="settings_value_off">Désactivé</string>
@@ -237,8 +321,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">La voix qu’Android utilise pour votre langue</string>
     <string name="settings_voice_read_aloud_numbered">Voix %1$d</string>
     <string name="settings_voice_read_aloud_footer">Téléchargez d’autres voix dans les réglages de synthèse vocale d’Android.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Dans Paramètres, Modèles sur ce %1$s, il y en a un de plus : %2$s, pour l’anglais.</string>
+    <string name="settings_voice_read_aloud_downloaded">Téléchargé · lit l’anglais</string>
     <string name="settings_voice_read_aloud_sample">Bonjour, je suis Rho. Voici comment je lis vos réponses.</string>
     <string name="settings_voice_read_aloud_failed">Impossible de lire cette voix.</string>
+    <string name="settings_voice_key_signed_in">Connecté</string>
     <string name="settings_voice_calls_header">Appels</string>
     <string name="settings_voice_raise_to_talk_hint">Activer ou désactiver le lancement d’un appel via l’écouteur en portant le téléphone à l’oreille dans une session</string>
     <string name="settings_voice_enable">Activer la voix</string>
@@ -302,6 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Pour voir ou supprimer les téléphones qui peuvent joindre un serveur, ouvrez Machines dans OpenRho sur ce serveur.</string>
     <string name="settings_servers_header">Serveurs</string>
     <string name="settings_servers_edit_server">Modifier %1$s…</string>
     <string name="settings_servers_rename_message">Ce nom n’est utilisé que sur %1$s. Laissez le champ vide pour utiliser celui du serveur.</string>
@@ -329,4 +417,40 @@
     <string name="settings_pairing_point_camera">Pointez la caméra vers le code QR</string>
     <string name="settings_pairing_paste_link">Coller le lien de couplage</string>
     <string name="settings_pairing_computer_hint">Sur votre serveur, ouvrez Paramètres → Couplage dans OpenRho pour ordinateur, ou exécutez rho pair dans un terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">En activité</string>
+    <string name="settings_at_work_now_checking">Vérification…</string>
+    <string name="settings_at_work_now_at_work">Au travail</string>
+    <string name="settings_at_work_now_quiet">Au repos</string>
+    <string name="settings_at_work_now_off">Éteint ou inaccessible</string>
+    <string name="settings_at_work_now_sign_in_failed">Échec de la connexion</string>
+    <string name="settings_at_work_now_processor">Processeur</string>
+    <string name="settings_at_work_now_memory">Mémoire</string>
+    <string name="settings_at_work_now_disk">Disque</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% occupé</string>
+    <string name="settings_at_work_now_free">%1$s libre</string>
+    <string name="settings_at_work_now_free_of">%1$s libre sur %2$s</string>
+    <string name="settings_at_work_now_not_known">Inconnu</string>
+    <string name="settings_at_work_now_gigabytes">%1$s Go</string>
+    <string name="settings_at_work_now_low">Faible</string>
+    <string name="settings_at_work_now_update">Mettez à jour OpenRho sur ce serveur pour voir ça</string>
+    <string name="settings_at_work_now_add_computer">Ajoutez un serveur pour voir ses agents.</string>
+    <string name="settings_at_work_now_last_seen">Vu %1$s</string>
+    <string name="settings_at_work_now_just_now">à l’instant</string>
+    <string name="settings_at_work_now_minutes_ago">il y a %1$d min</string>
+    <string name="settings_at_work_now_hours_ago">il y a %1$d h</string>
+    <string name="settings_at_work_now_days_ago">il y a %1$d j</string>
+    <string name="settings_at_work_now_helper_one">et 1 assistant</string>
+    <string name="settings_at_work_now_helpers_many">et %1$d assistants</string>
+    <string name="settings_at_work_now_untitled">Session sans titre</string>
+    <string name="settings_at_work_now_opens">Ouvre cette session</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Faible</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s et 1 assistant</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s et %3$d assistants</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s et 1 assistant</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s et %2$d assistants</string>
 </resources>

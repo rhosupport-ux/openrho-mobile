@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modellen op deze %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Gebruik een model op deze %1$s</string>
+    <string name="settings_phone_models_chat">Start een sessie</string>
+    <string name="settings_phone_models_intro">Ze antwoorden zonder server. Gratis, zonder internet, en niets wat je schrijft verlaat deze %1$s.</string>
+    <string name="settings_phone_models_cannot_run">Modellen kunnen niet draaien op deze %1$s. Hiervoor is een nieuwer type processor nodig.</string>
+    <string name="settings_phone_models_reading">Controleren wat er op deze %1$s staat</string>
+    <string name="settings_phone_models_no_internet">Er is nu geen internet.</string>
+    <string name="settings_phone_models_no_internet_more">Modellen die hier al staan, antwoorden nog. Downloads en zoeken wachten op Wi-Fi of mobiele data.</string>
+    <string name="settings_phone_models_note_ready">%1$s is klaar.</string>
+    <string name="settings_phone_models_note_freed">%1$s verwijderd. %2$s is weer vrij.</string>
+    <string name="settings_phone_models_note_deleted">%1$s verwijderd.</string>
+    <string name="settings_phone_models_on_phone">Op deze %1$s</string>
+    <string name="settings_phone_models_empty">Er staat nog niets op deze %1$s.</string>
+    <string name="settings_phone_models_empty_offered">Er staat nog niets op deze %1$s. De modellen onder Loopt hier goed passen erop.</string>
+    <string name="settings_phone_models_space_none">Nog geen ruimte gebruikt.</string>
+    <string name="settings_phone_models_space_used">%1$s gebruikt.</string>
+    <string name="settings_phone_models_space">%1$s gebruikt, %2$s vrij.</string>
+    <string name="settings_phone_models_runs_well_here">Loopt hier goed</string>
+    <string name="settings_phone_models_runs_slowly">Loopt, maar traag</string>
+    <string name="settings_phone_models_runs_slowly_more">Deze antwoorden hier ook, maar je wacht langer op elk antwoord.</string>
+    <string name="settings_phone_models_too_big">Te groot voor deze %1$s</string>
+    <string name="settings_phone_models_too_big_more">Deze hebben meer geheugen nodig dan er is. Ze staan er alleen zodat je weet wat er bestaat.</string>
+    <string name="settings_phone_models_fits">Past op deze %1$s</string>
+    <string name="settings_phone_models_runs_well">Loopt goed</string>
+
+    <string name="settings_phone_models_in_use">In gebruik</string>
+    <string name="settings_phone_models_ready">Klaar</string>
+    <string name="settings_phone_models_paused">Gepauzeerd</string>
+    <string name="settings_phone_models_checking">Controleren</string>
+    <string name="settings_phone_models_checking_file">Bestand controleren</string>
+    <string name="settings_phone_models_waits_for">Wacht op %1$s</string>
+    <string name="settings_phone_models_paused_at">Gepauzeerd bij %1$s</string>
+    <string name="settings_phone_models_downloading">%1$s downloaden</string>
+    <string name="settings_phone_models_download">Downloaden</string>
+    <string name="settings_phone_models_pause">Pauzeren</string>
+    <string name="settings_phone_models_resume">Hervatten</string>
+    <string name="settings_phone_models_use">Gebruiken</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s van %2$s</string>
+
+    <string name="settings_phone_models_no_space">Dit heeft %1$s nodig en deze %3$s heeft %2$s vrij. Maak ruimte vrij en probeer het opnieuw.</string>
+    <string name="settings_phone_models_needs_wifi">Downloads wachten op Wi-Fi. Zet Wi-Fi aan, of ga akkoord met mobiele data.</string>
+    <string name="settings_phone_models_offline">Er is nu geen internet. Controleer Wi-Fi of mobiele data en probeer het opnieuw.</string>
+    <string name="settings_phone_models_gated">Hugging Face wil een account dat de voorwaarden van de maker heeft geaccepteerd voordat het dit bestand levert. Open de pagina van het model en accepteer ze, probeer het daarna opnieuw.</string>
+    <string name="settings_phone_models_gone">De maker heeft dit bestand verwijderd. Er is niets opgeslagen. Verwijder het uit de lijst.</string>
+    <string name="settings_phone_models_wrong_file">Het bestand kwam niet overeen met zijn handtekening, dus is het weggegooid. Er is niets bewaard gebleven. Probeer het opnieuw.</string>
+    <string name="settings_phone_models_use_mobile">Mobiele data gebruiken</string>
+    <string name="settings_phone_models_open_page">Open de pagina</string>
+    <string name="settings_phone_models_remove">Verwijderen</string>
+
+    <string name="settings_phone_models_mobile_title">Mobiele data gebruiken?</string>
+    <string name="settings_phone_models_mobile_message">%1$s is %2$s. Nu nemen gebruikt je mobiele data.</string>
+    <string name="settings_phone_models_wait_wifi">Wachten op Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Dit model verwijderen?</string>
+    <string name="settings_phone_models_delete_message">%1$s komt terug. Je kunt het later weer nemen.</string>
+    <string name="settings_phone_models_delete_message_empty">Dit model verdwijnt uit de lijst. Je kunt het later weer nemen.</string>
+    <string name="settings_phone_models_keep">Bewaren</string>
+
+    <string name="settings_phone_models_search">Hugging Face doorzoeken</string>
+    <string name="settings_phone_models_search_more">Bij elk bestand staat hoe het hier zou lopen, voordat je het neemt.</string>
+    <string name="settings_phone_models_search_field">Modelnaam of maker</string>
+    <string name="settings_phone_models_search_hint">Typ minstens twee letters.</string>
+    <string name="settings_phone_models_searching">Zoeken</string>
+    <string name="settings_phone_models_search_none">Geen modellen gevonden voor “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Probeer de naam van de maker, of minder woorden.</string>
+    <string name="settings_phone_models_search_offline">Zoeken heeft internet nodig. Controleer Wi-Fi of mobiele data en probeer het opnieuw.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face accepteerde de sleutel die op deze %1$s staat niet. Plak hieronder een nieuwe.</string>
+    <string name="settings_phone_models_search_failed">Kan Hugging Face niet doorzoeken. Probeer het opnieuw.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face wil een account dat de voorwaarden van de maker heeft geaccepteerd. Open de pagina van het model.</string>
+    <string name="settings_phone_models_needs_account">Heeft een account nodig</string>
+
+    <string name="settings_phone_models_files">Bestanden</string>
+    <string name="settings_phone_models_files_more">Elk bestand geeft aan hoe het op deze %1$s zou draaien. Download het bestand dat je wilt.</string>
+    <string name="settings_phone_models_files_checking">Bestanden controleren</string>
+    <string name="settings_phone_models_files_none">Dit model heeft geen bestand dat deze %1$s kan lezen.</string>
+    <string name="settings_phone_models_files_failed">Kan de bestanden van dit model niet tonen. Probeer het opnieuw.</string>
+    <string name="settings_phone_models_add_failed">Kan dit model niet toevoegen. Probeer het opnieuw.</string>
+    <string name="settings_phone_models_no_check_value">De website gaf geen controlewaarde voor dit bestand, dus het kan niet gecontroleerd worden.</string>
+    <string name="settings_phone_models_no_version">De website gaf geen vaste versie op. Probeer het opnieuw.</string>
+
+    <string name="settings_phone_models_own_key">Eigen sleutel gebruiken</string>
+    <string name="settings_phone_models_key_title">Je Hugging Face-sleutel</string>
+    <string name="settings_phone_models_key_asked">Dit model vraagt om een sleutel</string>
+    <string name="settings_phone_models_key_field">Je Hugging Face-sleutel</string>
+    <string name="settings_phone_models_key_saved">Er is een sleutel opgeslagen. Plak een andere om hem te wijzigen.</string>
+    <string name="settings_phone_models_key_more">Staat alleen op deze %1$s en wordt alleen gebruikt voor modellen die er een vragen.</string>
+    <string name="settings_phone_models_key_check">Sleutel controleren</string>
+    <string name="settings_phone_models_key_gated">Hugging Face wil een account dat de voorwaarden van de maker heeft geaccepteerd, voordat het dit bestand levert.</string>
+    <string name="settings_phone_models_key_works">Hugging Face accepteert deze sleutel.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face accepteerde die sleutel niet. Controleer hem op de pagina en plak hem opnieuw.</string>
+    <string name="settings_phone_models_key_none">Er is nog geen sleutel opgeslagen. Plak eerst je sleutel.</string>
+    <string name="settings_phone_models_key_offline">Er is geen internet, dus de sleutel kan nu niet gecontroleerd worden. Probeer het opnieuw zodra er weer een is.</string>
+    <string name="settings_phone_models_key_failed">Kan de sleutel niet controleren. Probeer het opnieuw.</string>
+    <string name="settings_phone_models_key_status">Hugging Face antwoordde met %1$d. Probeer het later opnieuw.</string>
+
+    <string name="settings_phone_models_line_code">Schrijft en controleert code.</string>
+    <string name="settings_phone_models_line_questions_code">Beantwoordt vragen en helpt met code.</string>
+    <string name="settings_phone_models_line_short_writing">Beantwoordt korte vragen en maakt je teksten netjes.</string>
+    <string name="settings_phone_models_line_questions_notes">Beantwoordt vragen en vat lange notities samen.</string>
+    <string name="settings_phone_models_line_questions_writing">Beantwoordt vragen en maakt je teksten netjes.</string>
+    <string name="settings_phone_models_line_short">Beantwoordt korte vragen.</string>
+    <string name="settings_phone_models_voices">Stemmen</string>
+    <string name="settings_phone_models_line_voice">Leest antwoorden voor in het Engels. Gesproken door Alba MacKenna, gemaakt door Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Beantwoordt korte vragen, snel.</string>
+    <string name="settings_phone_models_line_found">Beantwoordt vragen.</string>
+</resources>

@@ -163,6 +163,49 @@
         <item quantity="many">%1$d pensamientos</item>
         <item quantity="other">%1$d pensamientos</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s y más</string>
+    <string name="transcript_tools_searched_web">Buscó en la web</string>
+    <string name="transcript_tools_searched_files">Buscó en los archivos</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Leyó %1$s</string>
+    <string name="transcript_tools_changed_one">Cambió %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Leyó %1$d página</item>
+        <item quantity="many">Leyó %1$d páginas</item>
+        <item quantity="other">Leyó %1$d páginas</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Leyó %1$d archivo</item>
+        <item quantity="many">Leyó %1$d archivos</item>
+        <item quantity="other">Leyó %1$d archivos</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Cambió %1$d archivo</item>
+        <item quantity="many">Cambió %1$d archivos</item>
+        <item quantity="other">Cambió %1$d archivos</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Ejecutó %1$d comando</item>
+        <item quantity="many">Ejecutó %1$d comandos</item>
+        <item quantity="other">Ejecutó %1$d comandos</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Ejecutó %1$d script</item>
+        <item quantity="many">Ejecutó %1$d scripts</item>
+        <item quantity="other">Ejecutó %1$d scripts</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Preguntó a %1$d agente</item>
+        <item quantity="many">Preguntó a %1$d agentes</item>
+        <item quantity="other">Preguntó a %1$d agentes</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Usó %1$s %2$d vez</item>
+        <item quantity="many">Usó %1$s %2$d veces</item>
+        <item quantity="other">Usó %1$s %2$d veces</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Pregunta</string>

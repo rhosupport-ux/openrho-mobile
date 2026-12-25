@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">არცერთი</string>
     <string name="core_session_list_grouping_date_title">თარიღი</string>
     <string name="core_session_list_grouping_project_title">პროექტი</string>
+    <string name="core_session_list_grouping_server_title">სერვერი</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">აგენტის არჩევა</string>
     <string name="core_experiment_auto_accept_permissions_title">ნებართვების ავტომატური მიღება</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">სისტემა</string>
+    <string name="core_theme_graphite_title">გრაფიტი</string>
+    <string name="core_theme_pink_title">ვარდისფერი</string>
+    <string name="core_theme_clear_title">სუფთა ფერები</string>
     <string name="core_appearance_color_scheme_system_title">სისტემა</string>
     <string name="core_appearance_color_scheme_light_title">ღია</string>
     <string name="core_appearance_color_scheme_dark_title">მუქი</string>

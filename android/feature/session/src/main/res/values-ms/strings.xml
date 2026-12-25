@@ -2,12 +2,60 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Berjalan</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Selesai</string>
+    <string name="session_state_pull_request_open">Permintaan tarik dibuka</string>
+    <string name="session_state_merged">Digabungkan</string>
+    <string name="session_state_needs_you">Perlukan anda</string>
+    <string name="session_state_needs_you_sign_in">Perlukan anda: log masuk</string>
+    <string name="session_state_working">Sedang bekerja</string>
+    <string name="session_state_waiting">Menunggu</string>
+    <string name="session_state_waiting_timer">Menunggu pemasa</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Menunggu pemasa hingga %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Menunggu had</string>
+    <string name="session_state_waiting_limit_until">Menunggu had hingga %1$s</string>
+    <string name="session_state_waiting_agent">Menunggu ejen</string>
+    <string name="session_state_waiting_agent_until">Menunggu ejen hingga %1$s</string>
+    <string name="session_state_stopped">Dihentikan</string>
+    <string name="session_state_stopped_error">Dihentikan: ralat</string>
+    <string name="session_state_stopped_credit">Dihentikan: tiada kredit</string>
+    <string name="session_state_stopped_limit">Dihentikan: had pelan</string>
+    <string name="session_state_stopped_by_you">Dihentikan: oleh anda</string>
+    <string name="session_state_unknown">Tidak diketahui</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Disiarkan</string>
+    <string name="session_pushed_closed">Ditutup</string>
+    <string name="session_pushed_draft">Draf</string>
+    <string name="session_pushed_conflict">Konflik</string>
+    <string name="session_pushed_checks_failed">Semakan gagal</string>
+    <string name="session_pushed_needs_work">Perlu kerja</string>
+    <string name="session_pushed_checks_running">Semakan berjalan</string>
+    <string name="session_pushed_reviewed">Disemak</string>
+    <string name="session_pushed_pushed">Ditolak</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Ditolak terus ke %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="other">%1$s, %2$d fail, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="other">%1$d lagi</item>
+    </plurals>
+    <string name="session_pushed_open_site">Buka laman</string>
+    <string name="session_pushed_view_pull_request">Lihat permintaan tarik</string>
+    <string name="session_pushed_open_pull_request">Buka permintaan tarik</string>
+    <string name="session_pushed_sign_in">Log masuk ke GitHub pada pelayan anda untuk melihat semakan di sini.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Tunjukkan subagen, skrip dan shell yang berjalan</string>
     <string name="session_background_work_collapsed_description">Diruntuhkan</string>
     <string name="session_background_work_expanded_description">Dikembangkan</string>
     <string name="session_background_work_open_subagent_label">Buka sesi subagen</string>
     <string name="session_background_work_show_shell_label">Tunjukkan keluaran shell</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Disyorkan</string>
+    <string name="session_for_you_placeholder">Nyatakan dengan ayat anda sendiri</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Tunjukkan matlamat</string>
     <string name="session_goal_following">Mengikuti matlamat</string>
@@ -49,6 +97,7 @@
     <string name="session_delivery_queue">Baris gilir</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Pilih tempat sesi bermula</string>
+    <string name="session_draft_computer_choose">Pilih pelayan</string>
     <string name="session_project_choose_folder">Pilih folder…</string>
     <string name="session_project_all_projects">Semua projek</string>
     <string name="session_project_selected_description">Dipilih</string>
@@ -62,9 +111,19 @@
     <string name="session_folder_empty_title">Tiada folder</string>
     <string name="session_folder_search_empty_title">Tiada hasil untuk “%1$s”</string>
     <string name="session_folder_search_empty_message">Semak ejaan atau cuba carian baharu.</string>
+    <string name="session_files_title">Fail</string>
+    <string name="session_files_search">Cari fail</string>
+    <string name="session_files_menu">Lagi</string>
+    <string name="session_files_show_hidden">Tunjukkan fail tersembunyi</string>
+    <string name="session_files_empty">Tiada apa dalam folder ini.</string>
+    <string name="session_files_no_match">Tiada fail dengan nama itu.</string>
+    <string name="session_files_open_failed">Tidak boleh buka folder</string>
+    <string name="session_files_search_failed">Tidak boleh cari folder ini</string>
+    <string name="session_files_add_to_message">Tambah ke mesej</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Edit pelayan…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Apa kita buat dahulu?</string>
     <string name="session_starter_prompt_pick_label">Taipkannya ke dalam mesej</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Tidak dapat menukar nama</string>
@@ -80,6 +139,17 @@
     <string name="session_fork">Cabang</string>
     <string name="session_toggle_on_description">Dihidupkan</string>
     <string name="session_toggle_off_description">Dimatikan</string>
+    <string name="session_menu_thinking">Berfikir</string>
+    <string name="session_menu_thinking_open">Sentiasa terbuka</string>
+    <string name="session_menu_thinking_folded">Dilipat</string>
+    <string name="session_menu_thinking_hidden">Tersembunyi</string>
+    <string name="session_guard_menu_title">Seberapa bebasnya ia bekerja?</string>
+    <string name="session_guard_mode_ask">Tanya saya dahulu</string>
+    <string name="session_guard_mode_big">Tanya untuk benda besar</string>
+    <string name="session_guard_mode_go">Teruskan sahaja</string>
+    <string name="session_guard_go_sign_description">Teruskan sahaja sedang aktif. Tiada apa-apa ditanya. Ketik supaya ejen bertanya tentang benda besar semula.</string>
+    <string name="session_guard_switch_on_computer">Aktifkannya pada pelayan anda</string>
+    <string name="session_read_answers_aloud">Baca jawapan kuat</string>
     <string name="session_export">Eksport</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +158,18 @@
     <string name="session_sheet_unknown_description">Tidak diketahui</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Kos</string>
+    <string name="session_timers">Pemasa</string>
+    <string name="session_timers_every">Setiap %1$s</string>
+    <string name="session_timers_next">Seterusnya: %1$s</string>
+    <string name="session_timers_waits">Menunggu %1$s</string>
+    <string name="session_timers_paused">Dijeda</string>
+    <string name="session_timers_last_failed">Pelaksanaan terakhir gagal</string>
+    <string name="session_timers_options">Pilihan untuk %1$s</string>
+    <string name="session_timers_pause">Jeda</string>
+    <string name="session_timers_resume">Sambung</string>
+    <string name="session_timers_delete">Padam pemasa</string>
+    <string name="session_timers_delete_title">Padam pemasa ini?</string>
+    <string name="session_timers_failed">Tidak boleh tukar pemasa</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fail dan pautan</string>
     <string name="session_delete_session">Padam sesi</string>
@@ -148,6 +230,8 @@
     <string name="session_menu_export_expanded_description">Dikembangkan</string>
     <string name="session_menu_export_collapsed_description">Diruntuhkan</string>
     <string name="session_info">Maklumat sesi</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Teruskan pada %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Tidak dapat memuatkan sesi</string>
     <string name="session_location_share_failed_title">Tidak dapat berkongsi lokasi</string>
@@ -244,6 +328,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Hantar mesej</string>
     <string name="session_stop_description">Henti</string>
+    <string name="session_talk_title">Berbual dengan Rho</string>
+    <string name="session_talk_how">Sebut apa yang anda mahu dan jeda: Rho menjawab dengan kuat. Bercakap ke atasnya, atau ketik bola, untuk menghentikannya.</string>
+    <string name="session_talk_stays_here">Percuma, tiada kunci diperlukan. Suara anda kekal pada peranti ini; hanya perkataan sahaja pergi ke sesi ini.</string>
+    <string name="session_talk_leaves">Tiada kunci diperlukan. Peranti ini belum dapat menukar ucapan kepada perkataan sendiri dalam bahasa anda, jadi perkhidmatan ucapannya berbuat begitu pada pelayan pembuatnya. Perkataan itu pergi ke sesi ini.</string>
+    <string name="session_talk_needs_key">Suara yang anda pilih belum ada kunci. Sehingga itu, anda boleh berbual secara percuma.</string>
+    <string name="session_talk_needs_update">Suara yang anda pilih memerlukan OpenRho yang lebih baharu pada pelayan anda. Sehingga itu, anda boleh berbual secara percuma.</string>
+    <string name="session_talk_start">Mula berbual</string>
     <string name="session_start_voice_call_description">Mulakan panggilan suara</string>
     <string name="session_model_level_default">Lalai</string>
 
@@ -279,6 +370,20 @@
     <string name="session_move_failed_reason">Tidak dapat memindahkan sesi</string>
     <string name="session_delivery_waiting_to_send">Menunggu untuk dihantar</string>
     <string name="session_create_failed">Tidak dapat mencipta sesi.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Kemas kini OpenRho pada pelayan ini untuk memulakan sesuatu di sini.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Tidak boleh hidupkan %1$s. Mesej menunggu.</string>
+    <string name="session_chat_connectors_title">Penyambung</string>
+    <string name="session_chat_connectors_loading">Memuatkan…</string>
+    <string name="session_chat_connectors_empty">Pelayan ini tidak menawarkan penyambung.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Baca sedikit lebih banyak: %1$s token</string>
+    <string name="session_chat_connectors_not_ready">Tidak disambungkan</string>
+    <string name="session_chat_connectors_connect_hint">Sambungkannya pada pelayan anda.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Apa yang dihidupkan menambah sedikit pada setiap jawapan: lebih kurang %1$s token.</string>
+    <string name="session_chat_connectors_free">Semua dimatikan. Hidupkan apa yang sesi ini perlukan. Setiap satu menambah sedikit pada setiap jawapan.</string>
     <string name="session_switch_agent_failed">Tidak dapat menukar ejen: %1$s</string>
     <string name="session_switch_model_failed">Tidak dapat menukar model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Tidak dapat menghantar mesej tertunda sekarang: %1$s</string>
@@ -321,6 +426,11 @@
     <string name="session_context_accessibility_value">%1$d%% daripada %2$s token digunakan</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Lihat folder Downloads saya dan beritahu apa yang boleh dibuang. Jangan tukar apa-apa dahulu.</string>
+    <string name="session_no_models_title">Satu perkara lagi, pada pelayan anda</string>
+    <string name="session_no_models_note">OpenRho di sana bertanya apa yang patut ia pakai untuk berfikir. Pilih satu, dan anda boleh berbual dengannya dari sini.</string>
+    <string name="session_no_models_done">Selesai, mulakan</string>
+    <string name="session_starter_set_up">Bantu saya sediakan %1$s dalam OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Tidak dapat menyegarkan output</string>

@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">ບໍ່ມີ</string>
     <string name="core_session_list_grouping_date_title">ວັນທີ</string>
     <string name="core_session_list_grouping_project_title">ໂຄງການ</string>
+    <string name="core_session_list_grouping_server_title">ເຊີບເວີ</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">ການເລືອກຕົວແທນ</string>
     <string name="core_experiment_auto_accept_permissions_title">ຍອມຮັບການອະນຸຍາດອັດຕະໂນມັດ</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">ລະບົບ</string>
+    <string name="core_theme_graphite_title">ກຣາໂຟງ</string>
+    <string name="core_theme_pink_title">ສີກຸ້ມ</string>
+    <string name="core_theme_clear_title">ສີສว่ັນ</string>
     <string name="core_appearance_color_scheme_system_title">ລະບົບ</string>
     <string name="core_appearance_color_scheme_light_title">ແສງສະຫວ່າງ</string>
     <string name="core_appearance_color_scheme_dark_title">ມືດ</string>

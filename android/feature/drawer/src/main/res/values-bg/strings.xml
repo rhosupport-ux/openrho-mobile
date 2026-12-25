@@ -28,6 +28,10 @@
     <string name="drawer_delete_session_title">Изтриване на „%1$s“?</string>
     <string name="drawer_delete_session_message">Сесията ще бъде премахната от сървъра за всички клиенти.</string>
     <string name="drawer_new_session">Нова сесия</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Сесия</string>
+    <string name="drawer_side_code">Код</string>
+    <string name="drawer_side_label">Сесия или код</string>
     <string name="drawer_start_voice_call_description">Започване на гласово обаждане</string>
 
     <!-- Archived page -->
@@ -136,6 +140,8 @@
     <string name="drawer_row_pinned_state">Закачена</string>
     <string name="drawer_row_muted_state">Заглушена</string>
     <string name="drawer_row_hidden_state">Скрити</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Стартирано от %1$s</string>
     <string name="drawer_row_unread_state">Непрочетена</string>
     <string name="drawer_row_unsent_failed_state">Неуспешно изпращане</string>
     <string name="drawer_row_unsent_sending_state">Изпращане</string>
@@ -184,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Позицията на превъртане да се запазва, докато пристига текст.</string>
     <string name="drawer_appearance_preview_change_tools">**Напредъкът на инструментите** да е лесен за преглед.</string>
     <string name="drawer_notifications_change_error">Неуспешна промяна на известията. Опитайте отново.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Вашият сървър се нуждае от по-нов OpenRho.</string>
 </resources>

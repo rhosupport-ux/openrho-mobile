@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Αυτό το κινητό</string>
+    <string name="local_this_tablet">Αυτό το τάμπλετ</string>
+    <string name="local_chat_gone">Αυτή η συνεδρία δεν υπάρχει πια.</string>
+    <string name="local_chat_delete_failed">Δεν μπόρεσε να διαγραφεί αυτή η συνεδρία.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Δεν μπόρεσε να αποθηκευτεί αυτή η συνεδρία σε αυτό το %1$s</string>
+    <string name="local_still_answering">Ακόμα απαντά. Σταμάτησέ το πρώτα ή περίμενε.</string>
+    <string name="local_answering_elsewhere">Ακόμα απαντά σε άλλη συνεδρία. Σταμάτησε εκείνη πρώτα ή περίμενε.</string>
+    <string name="local_text_only">Το μοντέλο σε αυτό το %1$s διαβάζει μόνο κείμενο. Στείλε το στον διακομιστή σου.</string>
+    <string name="local_no_words">Το μοντέλο σταμάτησε πριν απαντήσει. Πες το με άλλα λόγια, ή διάλεξε ένα μεγαλύτερο μοντέλο.</string>
+    <string name="local_model_stopped">Το μοντέλο σε αυτό το %1$s σταμάτησε. Στείλε ξανά το μήνυμα, ή διάλεξε ένα μικρότερο μοντέλο.</string>
+    <string name="local_left_the_app">Η απάντηση σταμάτησε όταν φύγες από την εφαρμογή. Ένα μοντέλο σε αυτό το %1$s μπορεί να απαντά μόνο ενώ η εφαρμογή είναι ανοιχτή.</string>
+    <string name="local_question_answered">Αυτή η ερώτηση έχει ήδη απαντηθεί.</string>
+    <string name="local_tool_stopped">Σταμάτησε</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">Ο %1$s δεν απάντησε.</string>
+    <string name="local_hand_over_too_old">Ο %1$s δεν μπορεί να αναλάβει αυτή τη συνεδρία ακόμη. Ενημέρωσε τον OpenRho εκεί.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Δεν μπορεί να παραδοθεί αυτή η συνεδρία στον %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Δεν υπάρχει μοντέλο σε αυτό το %1$s. Λάβε ένα στις Ρυθμίσεις, στις Μοντέλα.</string>
+    <string name="local_model_gone">Το μοντέλο αυτής της συνεδρίας δεν είναι πια σε αυτό το %1$s. Επιλέξτε ένα άλλο.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Η σύνδεση κλείστηκε, οπότε τίποτα δεν άλλαξε. Δοκιμάστε ξανά όταν είστε έτοιμοι.</string>
+    <string name="local_connector_sign_in_failed">Η σύνδεση εδώ δεν λειτουργεί. Αν σου έχει δοθεί κλειδί από τον δημιουργό του συνδετήρα, επικόλλησε το και δοκιμάστε ξανά.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Τίποτα δεν απάντησε σε αυτήν τη διεύθυνση. Έλεγξε την, και ότι αυτό το %1$s είναι στο διαδίκτυο.</string>
+    <string name="local_connector_not_a_connector">Αυτή η διεύθυνση απαντά, αλλά όχι ως συνδετήρας. Έλεγξε την με τον οποίο σου την έδωσε.</string>
+    <string name="local_connector_already_here">Αυτός ο συνδετήρας είναι ήδη εδώ.</string>
+    <string name="local_connector_no_tools">Αυτός ο συνδετήρας δεν έχει ακόμη εργαλεία.</string>
+    <string name="local_connector_bad_address">Αυτό δεν είναι διεύθυνση. Μοιάζει με https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d εργαλεία είναι ενεργά, και ένα μοντέλο στο κινητό δεν μπορεί να διαχειριστεί περισσότερα. Κλείσε ένα πρώτα.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Αυτό το %1$s δεν μπορεί να αποθηκεύσει αυτό. Έλεγξε αν έχει ελεύθερο χώρο.</string>
+</resources>

@@ -12,6 +12,14 @@
     <string name="drawer_catch_up_swipe_mark_read">ໝາຍວ່າ\nອ່ານແລ້ວ</string>
     <string name="drawer_catch_up_swipe_keep_unread">ເກັບໄວ້ເປັນ\nຍັງບໍ່ອ່ານ</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">ສຳລັບເຈົ້າ</string>
+    <string name="drawer_for_you_leave_description">ອອກຈາກສຳລັບເຈົ້າ</string>
+    <string name="drawer_for_you_later">ພາຍຫຼັງ</string>
+    <string name="drawer_for_you_done">ສຳເລັດ</string>
+    <string name="drawer_for_you_sent">ສົ່ງແລ້ວ</string>
+    <string name="drawer_for_you_open_action">ເບິ່ງສິ່ງທີ່ຕົວແທນຂອງເຈົ້າສະແດງໃຫ້ເບິ່ງ ແລະ ຖາມເຈົ້າ</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">ປິດລາຍການເຊດຊັນ</string>
 
@@ -19,6 +27,9 @@
     <string name="drawer_delete_session_title">ລຶບ “%1$s” ບໍ?</string>
     <string name="drawer_delete_session_message">ຈະລຶບເຊດຊັນນີ້ອອກຈາກເຊີບເວີສຳລັບທຸກແອັບທີ່ເຊື່ອມຕໍ່.</string>
     <string name="drawer_new_session">ເຊດຊັນໃໝ່</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">ເຊດຊັນ</string>
+    <string name="drawer_side_label">ເຊດຊັນ ຫຼື Code</string>
     <string name="drawer_start_voice_call_description">ເລີ່ມການໂທດ້ວຍສຽງ</string>
 
     <!-- Archived page -->
@@ -124,6 +135,8 @@
     <string name="drawer_row_pinned_state">ປັກໝຸດໄວ້</string>
     <string name="drawer_row_muted_state">ປິດສຽງໄວ້</string>
     <string name="drawer_row_hidden_state">ຫລົບຊ່ອນແລ້ວ</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">ເປີດໂດຍ %1$s</string>
     <string name="drawer_row_unread_state">ຍັງບໍ່ອ່ານ</string>
     <string name="drawer_row_unsent_failed_state">ສົ່ງບໍ່ໄດ້</string>
     <string name="drawer_row_unsent_sending_state">ກຳລັງສົ່ງ</string>
@@ -166,4 +179,5 @@
     <string name="drawer_appearance_preview_change_scroll">ຮັກສາຕຳແໜ່ງການເລື່ອນໄວ້ເມື່ອມີຂໍ້ຄວາມເຂົ້າມາ.</string>
     <string name="drawer_appearance_preview_change_tools">ເຮັດໃຫ້ **ຄວາມຄືບໜ້າຂອງເຄື່ອງມື** ອ່ານງ່າຍ.</string>
     <string name="drawer_notifications_change_error">ປ່ຽນການແຈ້ງເຕືອນບໍ່ໄດ້. ລອງໃໝ່.</string>
+    <string name="drawer_notifications_needs_newer_openrho">ເຊີບເວີຂອງເຈົ້າຕ້ອງໃຊ້ OpenRho ລຸ້ນໃໝ່ກວ່າ</string>
 </resources>

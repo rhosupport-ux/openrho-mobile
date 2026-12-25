@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">Neizdevās sasniegt OpenRho serveri</string>
     <string name="server_error_folder_gone">Mape vairs nepastāv</string>
     <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini OpenRho savā serverī.</string>
+    <string name="server_error_chat_connectors_unsupported">Šim serverim nav sesiju savienotāju. Atjauniniet OpenRho šim serverim.</string>
     <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini OpenRho savā serverī.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -220,4 +221,6 @@
     <string name="server_model_variant_max">Maksimāls</string>
     <string name="server_delivery_steering">Virzīšana</string>
     <string name="server_delivery_queued">Rindā</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Atbildes bez interneta</string>
 </resources>

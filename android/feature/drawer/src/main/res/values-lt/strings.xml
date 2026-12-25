@@ -15,6 +15,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Pažymėti kaip\nperskaitytą</string>
     <string name="drawer_catch_up_swipe_keep_unread">Palikti\nneperskaitytą</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Jums</string>
+    <string name="drawer_for_you_leave_description">Išeiti iš Jums</string>
+    <string name="drawer_for_you_later">Vėliau</string>
+    <string name="drawer_for_you_done">Atlikta</string>
+    <string name="drawer_for_you_sent">Išsiųsta</string>
+    <string name="drawer_for_you_open_action">Žiūrėkite, ką jūsų agentai rodo ir klausia</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Uždaryti seansų sąrašą</string>
 
@@ -22,6 +30,10 @@
     <string name="drawer_delete_session_title">Ištrinti „%1$s“?</string>
     <string name="drawer_delete_session_message">Seansas bus pašalintas iš serverio visoms kliento programoms.</string>
     <string name="drawer_new_session">Naujas seansas</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Seansas</string>
+    <string name="drawer_side_code">Kodas</string>
+    <string name="drawer_side_label">Seansas ar kodas</string>
     <string name="drawer_start_voice_call_description">Pradėti balso skambutį</string>
 
     <!-- Archived page -->
@@ -136,6 +148,8 @@
     <string name="drawer_row_pinned_state">Prisegtas</string>
     <string name="drawer_row_muted_state">Nutildytas</string>
     <string name="drawer_row_hidden_state">Paslėpti</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Pradėjo %1$s</string>
     <string name="drawer_row_unread_state">Neperskaitytas</string>
     <string name="drawer_row_unsent_failed_state">Nepavyko išsiųsti</string>
     <string name="drawer_row_unsent_sending_state">Siunčiama</string>
@@ -196,4 +210,5 @@
     <string name="drawer_appearance_preview_change_scroll">Išlaikyti slinkimo padėtį atsirandant tekstui.</string>
     <string name="drawer_appearance_preview_change_tools">Padaryti **įrankių eigą** lengvai peržvelgiamą.</string>
     <string name="drawer_notifications_change_error">Nepavyko pakeisti pranešimų nustatymų. Bandykite dar kartą.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Jūsų serveriui reikia naujesnio OpenRho.</string>
 </resources>

@@ -61,6 +61,7 @@
     <string name="server_error_unreachable">OpenRho ဆာဗာကို မချိတ်ဆက်နိုင်ပါ</string>
     <string name="server_error_folder_gone">ဖိုင်တွဲ မရှိတော့ပါ</string>
     <string name="server_error_uploads_unsupported">ဤဆာဗာသည် ပူးတွဲဖိုင်များကို မပံ့ပိုးပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <string name="server_error_chat_connectors_unsupported">ဤဆာဗာတွင် စက်ရှင် connector မရှိပါ။ ၎င်းပေါ်တွင် OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
     <string name="server_error_archiving_unsupported">ဤဆာဗာသည် မော်ကွန်းသိမ်းဆည်းခြင်းကို မပံ့ပိုးပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -194,4 +195,6 @@
     <string name="server_model_variant_max">အမြင့်ဆုံး</string>
     <string name="server_delivery_steering">လမ်းညွှန်ခြင်း</string>
     <string name="server_delivery_queued">တန်းစီထားသည်။</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">အင်တာနက်မရှိဘဲ အဖြေပေးသည်</string>
 </resources>

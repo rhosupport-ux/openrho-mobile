@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">វាអាចធ្វើអ្វី</string>
+    <string name="settings_may_do_every_chat">គ្រាប់សម័យ</string>
+    <string name="settings_may_do_every_chat_footer">កែសម្រួលសម័យមួយក្នុងម៉ឺនុយសម័យនោះ។ សម្រាប់គ្រាប់សម័យ កែវិញលើម៉ាស៊ីនមេរបស់អ្នក។</string>
+    <string name="settings_may_do_mode_ask">សួរខ្ញុំជាមុន</string>
+    <string name="settings_may_do_mode_big">សួរមុនធ្វើវ័យធំ</string>
+    <string name="settings_may_do_mode_go">ធ្វើតែម្តង</string>
+    <string name="settings_may_do_allowed_header">អនុញ្ញាតជានិច្ច</string>
+    <string name="settings_may_do_empty">មិនមានអ្វីទេ។ វាសួរអ្នកទាំងអស់វេីវិញ។</string>
+    <string name="settings_may_do_take_back">នាំចូលមុន</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">នាំចូលមុន %1$s</string>
+    <string name="settings_may_do_take_back_footer">នាំចូលមុមួយនេះ វានឹងសួរអ្នកម្តងទៀត។</string>
+    <string name="settings_may_do_place_chat">ក្នុងសម័យមួយ</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">ក្នុងថត %1$s</string>
+    <string name="settings_may_do_place_one_folder">ក្នុងថតមួយ</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">លើ %1$s</string>
+    <string name="settings_may_do_place_one_server">លើម៉ាស៊ីនមេមួយ</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">ជាមួយ %1$s</string>
+    <string name="settings_may_do_place_one_connector">ជាមួយឧបករណ៍តភ្ជាប់មួយ</string>
+    <string name="settings_may_do_place_everywhere">ទាំងអស់លើម៉ាស៊ីនមេនេះ</string>
+    <string name="settings_may_do_place_computer">លើម៉ាស៊ីនមេនេះ</string>
+    <string name="settings_may_do_load_failed_title">មិនអាចផ្ទុកអ្វីដែលវាអាចធ្វើបានទេ</string>
+    <string name="settings_may_do_update_title">ណែនាំ OpenRho លើម៉ាស៊ីនមេរបស់អ្នក</string>
+    <string name="settings_may_do_update_description">កំណែរបស់វាមិនមានបញ្ជីនេះទេ។</string>
+</resources>

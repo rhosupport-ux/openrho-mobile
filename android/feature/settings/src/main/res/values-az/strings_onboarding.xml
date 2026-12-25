@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Buferiniz boşdur</string>
     <string name="settings_resonance_link_problem">OpenRho masaüstü tətbiqində Tənzimləmələr → Cütləşdirmə bölməsindəki tam cütləşdirmə linkini daxil edin.</string>
     <string name="settings_resonance_scan_code">Kodu skan et</string>
+    <string name="settings_resonance_scan_hint">Kodu kameraya tut</string>
     <string name="settings_resonance_paste_link">Linki yapışdır</string>
     <string name="settings_resonance_no_camera_title">Kamera mövcud deyil</string>
     <string name="settings_resonance_camera_off_title">Kamera icazəsi bağlıdır</string>
     <string name="settings_resonance_camera_off_message">Cütləşdirmə kodunu skan etmək üçün Tənzimləmələrdə kamera icazəsi verin və ya əvəzində linki yapışdırın.</string>
     <string name="settings_resonance_no_camera_message">Serverinizdəki OpenRho masaüstü tətbiqində Tənzimləmələr → Cütləşdirmə bölməsindən cütləşdirmə linkini kopyalayıb buraya yapışdırın.</string>
+    <string name="settings_resonance_pairing">Qoşulur…</string>
+    <string name="settings_resonance_connected">Serveriniz qoşulub.</string>
     <string name="settings_resonance_failure_title">Cütləşdirmək mümkün olmadı</string>
     <string name="settings_resonance_copy_error_report">Xəta hesabatını kopyala</string>
     <string name="settings_resonance_add_server">Server əlavə et</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Başlıq əlavə et</string>
     <string name="settings_resonance_headers_detail">Cloudflare Access kimi serverin qarşısında işləyən proksi üçün hər sorğu ilə göndərilir.</string>
     <string name="settings_resonance_pair">Cütləşdir</string>
+    <string name="settings_resonance_scan_where">Serverinizdəki OpenRho-da: əvvəl Cihazlar, sonra Telefonu cütləşdir.</string>
+    <string name="settings_resonance_scan_older">Daha əvvəlki OpenRho: Tənzimləmələr, sonra Cütləşdirilir.</string>
+    <string name="settings_resonance_pairing_note">Telefonunuz və serveriniz\nbir-birini tapır.</string>
+    <string name="settings_resonance_connected_picked">Onun üçün seçilən: %1$s.</string>
 </resources>

@@ -16,6 +16,7 @@
     <string name="common_open_settings">Opna stillingar</string>
     <string name="common_remove">Fjarlægja</string>
     <string name="common_rename">Endurnefna</string>
+    <string name="common_loading">Hleðsla</string>
     <string name="common_retry">Reyndu aftur</string>
     <string name="common_save">Vista</string>
     <string name="common_search">Leita</string>

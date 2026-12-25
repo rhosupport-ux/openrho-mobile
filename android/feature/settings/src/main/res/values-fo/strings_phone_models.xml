@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modellar á hesum %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Brúka ein modell á hesum %1$s</string>
+    <string name="settings_phone_models_chat">Byrja setu</string>
+    <string name="settings_phone_models_intro">Teir svara uttan ambætara. Ókeypis, uttan internet, og einki, tú skrivar, fer ikki burtur úr hesum %1$s.</string>
+    <string name="settings_phone_models_cannot_run">Modellar kunnu ikki koyra á hesum %1$s. Teir tørva nýggjari prosessori.</string>
+    <string name="settings_phone_models_reading">Kanna, hvat er á hesum %1$s</string>
+    <string name="settings_phone_models_no_internet">Tað er einki internet nú.</string>
+    <string name="settings_phone_models_no_internet_more">Modellar, sum longu eru her, svara enn. Niðurhaling og leita bíða eftir Wi-Fi ella mobildata.</string>
+    <string name="settings_phone_models_note_ready">%1$s er klárt.</string>
+    <string name="settings_phone_models_note_freed">Strikaði %1$s. %2$s er aftur ledigt.</string>
+    <string name="settings_phone_models_note_deleted">Strikaði %1$s.</string>
+    <string name="settings_phone_models_on_phone">Á hesum %1$s</string>
+    <string name="settings_phone_models_empty">Einki er á hesum %1$s enn.</string>
+    <string name="settings_phone_models_empty_offered">Einki er á hesum %1$s enn. Modellar undir Koyra væl her passa til tað.</string>
+    <string name="settings_phone_models_space_none">Einki pláss er brúkt enn.</string>
+    <string name="settings_phone_models_space_used">%1$s brúkt.</string>
+    <string name="settings_phone_models_space">%1$s brúkt, %2$s ledigt.</string>
+    <string name="settings_phone_models_runs_well_here">Koyra væl her</string>
+    <string name="settings_phone_models_runs_slowly">Koyra, men tregt</string>
+    <string name="settings_phone_models_runs_slowly_more">Hesir svara her, men tú bíðar longri eftir hvørjum.</string>
+    <string name="settings_phone_models_too_big">Ov stór til %1$s</string>
+    <string name="settings_phone_models_too_big_more">Hesir tørva meira minni enn tað er. Teir eru her, so tú kanst síggja, hvat er at fáa.</string>
+    <string name="settings_phone_models_fits">Passar til %1$s</string>
+    <string name="settings_phone_models_runs_well">Koyra væl</string>
+
+    <string name="settings_phone_models_in_use">Í nýtslu</string>
+    <string name="settings_phone_models_ready">Klárt</string>
+    <string name="settings_phone_models_paused">Steðgað fyribils</string>
+    <string name="settings_phone_models_checking">Kanna</string>
+    <string name="settings_phone_models_checking_file">Kanna skrána</string>
+    <string name="settings_phone_models_waits_for">Bíður eftir %1$s</string>
+    <string name="settings_phone_models_paused_at">Steðgað fyribils við %1$s</string>
+    <string name="settings_phone_models_downloading">Tekur niður %1$s</string>
+    <string name="settings_phone_models_download">Tak niður</string>
+    <string name="settings_phone_models_pause">Steðga fyribils</string>
+    <string name="settings_phone_models_resume">Halt fram</string>
+    <string name="settings_phone_models_use">Brúka</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s av %2$s</string>
+
+    <string name="settings_phone_models_no_space">Hetta kravir %1$s, og hesum %3$s eru %2$s ledigt. Ger pláss, og royn aftur.</string>
+    <string name="settings_phone_models_needs_wifi">Niðurhalingar bíða eftir Wi-Fi. Tendra Wi-Fi á, ella siga ja til mobildata.</string>
+    <string name="settings_phone_models_offline">Tað er einki internet nú. Kanna Wi-Fi ella mobildata, og royn aftur.</string>
+    <string name="settings_phone_models_gated">Hugging Face vil hava ein kontu, sum samtykt hevur skilmálar framleiðarans, áðrenn hon leverir hesa skrána. Opna modellssíðuna og samtykk teir, og royn aftur.</string>
+    <string name="settings_phone_models_gone">Framleiðarin tók hesa skrána niður. Einki var goymt. Tak hana burtur úr listanum.</string>
+    <string name="settings_phone_models_wrong_file">Skráin passaði ikki fingramerkið sítt, so hon var tikin burtur. Einki var goymt. Royn aftur.</string>
+    <string name="settings_phone_models_use_mobile">Brúka mobildata</string>
+    <string name="settings_phone_models_open_page">Opna síðuna</string>
+    <string name="settings_phone_models_remove">Tak burtur</string>
+
+    <string name="settings_phone_models_mobile_title">Brúka mobildata?</string>
+    <string name="settings_phone_models_mobile_message">%1$s er %2$s. Fær tú tað nú, brúkar tað mobildata.</string>
+    <string name="settings_phone_models_wait_wifi">Bíða eftir Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Strika modellin?</string>
+    <string name="settings_phone_models_delete_message">%1$s kemur aftur. Tú kanst fáa tað aftur seinni.</string>
+    <string name="settings_phone_models_delete_message_empty">Modellin fer av listanum. Tú kanst fáa tað aftur seinni.</string>
+    <string name="settings_phone_models_keep">Halda hana</string>
+
+    <string name="settings_phone_models_search">Leita á Hugging Face</string>
+    <string name="settings_phone_models_search_more">Hvør skrá sigur, hvussu hon fór at koyra her, áðrenn tú fáur hana.</string>
+    <string name="settings_phone_models_search_field">Modellnavn ella framleiðari</string>
+    <string name="settings_phone_models_search_hint">Skriv í minsta lagi tvær stafir.</string>
+    <string name="settings_phone_models_searching">Leita</string>
+    <string name="settings_phone_models_search_none">Ongir modell passa ikki til “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Royn navnið á framleiðaranum, ella færri orð.</string>
+    <string name="settings_phone_models_search_offline">Leita hevur brúk fyri interneti. Kanna Wi-Fi ella mobile data, og royn aftur.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face tók ikki í móti lyklinum, ið er goymdur á henda %1$s. Set ein nýggjan inn niðanfyri.</string>
+    <string name="settings_phone_models_search_failed">Kundi ikki leitað í Hugging Face. Royn aftur.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face vil hava ein kontu, ið samtykti treytirnar hjá framleiðaranum. Opna síðuna hjá modellinum.</string>
+    <string name="settings_phone_models_needs_account">Hevur brúk fyri kontu</string>
+
+    <string name="settings_phone_models_files">Fílur</string>
+    <string name="settings_phone_models_files_more">Hver fílur sigur, hvussu hon koyrir á henda %1$s. Tak niður ta, ið tú vilt.</string>
+    <string name="settings_phone_models_files_checking">Kanna fílurnar</string>
+    <string name="settings_phone_models_files_none">Hesin modellin hevur inga fílu, ið henda %1$s kann lesa.</string>
+    <string name="settings_phone_models_files_failed">Kundi ikki víst fílurnar hjá hesum modellinum. Royn aftur.</string>
+    <string name="settings_phone_models_add_failed">Kundi ikki lagt hesan modell afturat. Royn aftur.</string>
+    <string name="settings_phone_models_no_check_value">Heimasíðan gav hesari fílu onki kontrollvirði, so hon kann ikki kontrollerast.</string>
+    <string name="settings_phone_models_no_version">Heimasíðan nevndi ikki eina fasta útgávu. Royn aftur.</string>
+
+    <string name="settings_phone_models_own_key">Brúka mín egna lykil</string>
+    <string name="settings_phone_models_key_title">Tín Hugging Face lykil</string>
+    <string name="settings_phone_models_key_asked">Hesin modellin spyr um lykil</string>
+    <string name="settings_phone_models_key_field">Tín Hugging Face lykil</string>
+    <string name="settings_phone_models_key_saved">Ein lykil er goymdur. Set ein annann inn at broyta hann.</string>
+    <string name="settings_phone_models_key_more">Verur bert goymdur á henda %1$s, og bert brúktur til modell, ið spyrja um ein.</string>
+    <string name="settings_phone_models_key_check">Kanna lykil</string>
+    <string name="settings_phone_models_key_gated">Hugging Face vil hava ein kontu, ið samtykti treytirnar hjá framleiðaranum, áðrenn hon leverir hesa fílu.</string>
+    <string name="settings_phone_models_key_works">Hugging Face góðttekur hesan lykil.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face tók ikki í móti hesum lykli. Kanna hann á síðuni, og set hann inn aftur.</string>
+    <string name="settings_phone_models_key_none">Eingin lykil er goymdur enn. Set lykil tín inn fyrst.</string>
+    <string name="settings_phone_models_key_offline">Internet er ikki, so lykilin kann ikki kontrollerast nú. Royn aftur, tá ið tað er.</string>
+    <string name="settings_phone_models_key_failed">Kundi ikki kannað lykilin. Royn aftur.</string>
+    <string name="settings_phone_models_key_status">Hugging Face svaraði %1$d. Royn aftur seinni.</string>
+
+    <string name="settings_phone_models_line_code">Skrivar og kannar kodu.</string>
+    <string name="settings_phone_models_line_questions_code">Svarar spurningum og hjálpir við kodu.</string>
+    <string name="settings_phone_models_line_short_writing">Svarar stuttum spurningum og rettar tekstin tín.</string>
+    <string name="settings_phone_models_line_questions_notes">Svarar spurningum og ger samandrátt av langum nótum.</string>
+    <string name="settings_phone_models_line_questions_writing">Svarar spurningum og rettar tekstin tín.</string>
+    <string name="settings_phone_models_line_short">Svarar stuttum spurningum.</string>
+    <string name="settings_phone_models_voices">Røddir</string>
+    <string name="settings_phone_models_line_voice">Les svar upp á enskum. Talt av Alba MacKenna, gjørt av Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Svarar stuttum spurningum, skjótt.</string>
+    <string name="settings_phone_models_line_found">Svarar spurningum.</string>
+</resources>

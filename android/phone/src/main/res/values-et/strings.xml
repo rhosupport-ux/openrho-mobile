@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Mudelite allalaadimine</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Peatatud: %1$d%%</string>
+    <string name="phone_download_checking">Kontrollin faili…</string>
+    <string name="phone_download_ready">Valmis</string>
+    <string name="phone_download_failed">Allalaadimine ebaõnnestus</string>
+    <string name="phone_download_waiting">Ootab</string>
+    <string name="phone_download_pause">Peata</string>
+</resources>

@@ -16,6 +16,7 @@
     <string name="common_open_settings">Atvērt iestatījumus</string>
     <string name="common_remove">Noņemt</string>
     <string name="common_rename">Pārdēvēt</string>
+    <string name="common_loading">Ielādējas</string>
     <string name="common_retry">Mēģināt vēlreiz</string>
     <string name="common_save">Saglabāt</string>
     <string name="common_search">Meklēt</string>

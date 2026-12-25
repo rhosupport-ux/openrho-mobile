@@ -61,6 +61,7 @@
     <string name="server_error_unreachable">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេ OpenRho បាន</string>
     <string name="server_error_folder_gone">ថតនេះលែងមានហើយ</string>
     <string name="server_error_uploads_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រឯកសារភ្ជាប់ទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើម៉ាស៊ីនមេរបស់អ្នក។</string>
+    <string name="server_error_chat_connectors_unsupported">ម៉ាស៊ីនមេនេះគ្មានឧបករណ៍ភ្ជាប់សម័យទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើវា។</string>
     <string name="server_error_archiving_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រការដាក់បណ្ណសារទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើម៉ាស៊ីនមេរបស់អ្នក។</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -194,4 +195,6 @@
     <string name="server_model_variant_max">អតិបរមា</string>
     <string name="server_delivery_steering">ការណែនាំទិសដៅ</string>
     <string name="server_delivery_queued">នៅក្នុងជួរ</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">ឆ្លើយដោយគ្មានអ៊ីនធឺណិត</string>
 </resources>

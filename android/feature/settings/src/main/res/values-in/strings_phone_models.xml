@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Model di %1$s ini</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Gunakan model di %1$s ini</string>
+    <string name="settings_phone_models_chat">Mulai sesi</string>
+    <string name="settings_phone_models_intro">Model ini menjawab tanpa server. Gratis, tanpa internet, dan tidak ada yang Anda tulis keluar dari %1$s ini.</string>
+    <string name="settings_phone_models_cannot_run">Model tidak bisa berjalan di %1$s ini. Butuh jenis prosesor yang lebih baru.</string>
+    <string name="settings_phone_models_reading">Memeriksa apa yang ada di %1$s ini</string>
+    <string name="settings_phone_models_no_internet">Tidak ada internet saat ini.</string>
+    <string name="settings_phone_models_no_internet_more">Model yang sudah ada di sini tetap bisa menjawab. Unduhan dan pencarian menunggu Wi-Fi atau data seluler.</string>
+    <string name="settings_phone_models_note_ready">%1$s siap.</string>
+    <string name="settings_phone_models_note_freed">%1$s dihapus. %2$s kembali kosong.</string>
+    <string name="settings_phone_models_note_deleted">%1$s dihapus.</string>
+    <string name="settings_phone_models_on_phone">Di %1$s ini</string>
+    <string name="settings_phone_models_empty">Belum ada apa pun di %1$s ini.</string>
+    <string name="settings_phone_models_empty_offered">Belum ada apa pun di %1$s ini. Model di bagian Berjalan baik di sini cocok untuknya.</string>
+    <string name="settings_phone_models_space_none">Belum ada ruang yang terpakai.</string>
+    <string name="settings_phone_models_space_used">%1$s terpakai.</string>
+    <string name="settings_phone_models_space">%1$s terpakai, %2$s tersedia.</string>
+    <string name="settings_phone_models_runs_well_here">Berjalan baik di sini</string>
+    <string name="settings_phone_models_runs_slowly">Berjalan, tapi lambat</string>
+    <string name="settings_phone_models_runs_slowly_more">Model ini bisa menjawab di sini, tapi Anda akan menunggu lebih lama untuk setiap jawaban.</string>
+    <string name="settings_phone_models_too_big">Terlalu besar untuk %1$s ini</string>
+    <string name="settings_phone_models_too_big_more">Model ini butuh memori lebih besar daripada yang ada. Ditampilkan supaya Anda tahu apa yang ada di luar sana.</string>
+    <string name="settings_phone_models_fits">Cocok untuk %1$s ini</string>
+    <string name="settings_phone_models_runs_well">Berjalan baik</string>
+
+    <string name="settings_phone_models_in_use">Sedang dipakai</string>
+    <string name="settings_phone_models_ready">Siap</string>
+    <string name="settings_phone_models_paused">Dijeda</string>
+    <string name="settings_phone_models_checking">Memeriksa</string>
+    <string name="settings_phone_models_checking_file">Memeriksa berkas</string>
+    <string name="settings_phone_models_waits_for">Menunggu %1$s</string>
+    <string name="settings_phone_models_paused_at">Dijeda di %1$s</string>
+    <string name="settings_phone_models_downloading">Mengunduh %1$s</string>
+    <string name="settings_phone_models_download">Unduh</string>
+    <string name="settings_phone_models_pause">Jeda</string>
+    <string name="settings_phone_models_resume">Lanjutkan</string>
+    <string name="settings_phone_models_use">Gunakan</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s dari %2$s</string>
+
+    <string name="settings_phone_models_no_space">Ini butuh %1$s, tapi %3$s ini hanya menyisakan %2$s. Kosongkan sedikit ruang, lalu coba lagi.</string>
+    <string name="settings_phone_models_needs_wifi">Unduhan menunggu Wi-Fi. Nyalakan Wi-Fi, atau setujui pemakaian data seluler.</string>
+    <string name="settings_phone_models_offline">Tidak ada internet saat ini. Periksa Wi-Fi atau data seluler, lalu coba lagi.</string>
+    <string name="settings_phone_models_gated">Hugging Face minta akun yang sudah menyetujui syarat dari pembuatnya sebelum memberi berkas ini. Buka halaman model itu dan setujui syaratnya, lalu coba lagi.</string>
+    <string name="settings_phone_models_gone">Pembuatnya sudah menurunkan berkas ini. Tidak ada yang tersimpan. Hapus dari daftar.</string>
+    <string name="settings_phone_models_wrong_file">Berkas ini tidak cocok dengan sidik jarinya, jadi dibuang. Tidak ada yang tersimpan. Coba lagi.</string>
+    <string name="settings_phone_models_use_mobile">Gunakan data seluler</string>
+    <string name="settings_phone_models_open_page">Buka halaman</string>
+    <string name="settings_phone_models_remove">Hapus</string>
+
+    <string name="settings_phone_models_mobile_title">Gunakan data seluler?</string>
+    <string name="settings_phone_models_mobile_message">%1$s berukuran %2$s. Mengunduhnya sekarang akan memakai data seluler Anda.</string>
+    <string name="settings_phone_models_wait_wifi">Tunggu Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Hapus model ini?</string>
+    <string name="settings_phone_models_delete_message">%1$s akan diunduh kembali. Anda bisa mengambilnya lagi nanti.</string>
+    <string name="settings_phone_models_delete_message_empty">Model ini keluar dari daftar. Anda bisa mengambilnya lagi nanti.</string>
+    <string name="settings_phone_models_keep">Pertahankan</string>
+
+    <string name="settings_phone_models_search">Cari di Hugging Face</string>
+    <string name="settings_phone_models_search_more">Setiap berkas memberi tahu bagaimana model itu berjalan di sini sebelum Anda mengunduhnya.</string>
+    <string name="settings_phone_models_search_field">Nama model atau pembuat</string>
+    <string name="settings_phone_models_search_hint">Ketik minimal dua huruf.</string>
+    <string name="settings_phone_models_searching">Mencari</string>
+    <string name="settings_phone_models_search_none">Tidak ada model yang cocok dengan “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Coba nama pembuatnya, atau kata yang lebih sedikit.</string>
+    <string name="settings_phone_models_search_offline">Pencarian butuh internet. Periksa Wi-Fi atau data seluler, lalu coba lagi.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face tidak menerima kunci yang tersimpan di %1$s ini. Tempel kunci baru di bawah.</string>
+    <string name="settings_phone_models_search_failed">Tidak bisa mencari di Hugging Face. Coba lagi.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face minta akun yang sudah menyetujui ketentuan pembuatnya. Buka halaman model itu.</string>
+    <string name="settings_phone_models_needs_account">Butuh akun</string>
+
+    <string name="settings_phone_models_files">Berkas</string>
+    <string name="settings_phone_models_files_more">Setiap berkas menjelaskan cara menjalankannya di %1$s ini. Unduh yang Anda mau.</string>
+    <string name="settings_phone_models_files_checking">Memeriksa berkas</string>
+    <string name="settings_phone_models_files_none">Model ini tidak punya berkas yang bisa dibaca %1$s ini.</string>
+    <string name="settings_phone_models_files_failed">Tidak bisa menampilkan berkas model ini. Coba lagi.</string>
+    <string name="settings_phone_models_add_failed">Tidak bisa menambahkan model ini. Coba lagi.</string>
+    <string name="settings_phone_models_no_check_value">Situs ini tidak memberi nilai pemeriksaan untuk berkas itu, jadi berkasnya tidak bisa diperiksa.</string>
+    <string name="settings_phone_models_no_version">Situs ini tidak menyebutkan versi tertentu. Coba lagi.</string>
+
+    <string name="settings_phone_models_own_key">Gunakan Kunci Sendiri</string>
+    <string name="settings_phone_models_key_title">Kunci Hugging Face Anda</string>
+    <string name="settings_phone_models_key_asked">Model Ini Meminta Kunci</string>
+    <string name="settings_phone_models_key_field">Kunci Hugging Face Anda</string>
+    <string name="settings_phone_models_key_saved">Kunci sudah tersimpan. Tempel yang lain untuk menggantinya.</string>
+    <string name="settings_phone_models_key_more">Hanya disimpan di %1$s ini, dan hanya dipakai untuk model yang memintanya.</string>
+    <string name="settings_phone_models_key_check">Periksa kunci</string>
+    <string name="settings_phone_models_key_gated">Hugging Face minta akun yang sudah menyetujui ketentuan pembuatnya sebelum memberikan berkas ini.</string>
+    <string name="settings_phone_models_key_works">Hugging Face menerima kunci ini.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face tidak menerima kunci itu. Periksa kunci di halaman itu, lalu tempel lagi.</string>
+    <string name="settings_phone_models_key_none">Belum ada kunci yang tersimpan. Tempel kunci Anda dulu.</string>
+    <string name="settings_phone_models_key_offline">Tidak ada internet, jadi kunci tidak bisa diperiksa sekarang. Coba lagi saat sudah ada.</string>
+    <string name="settings_phone_models_key_failed">Tidak bisa memeriksa kunci. Coba lagi.</string>
+    <string name="settings_phone_models_key_status">Hugging Face menjawab %1$d. Coba lagi nanti.</string>
+
+    <string name="settings_phone_models_line_code">Menulis dan memeriksa kode.</string>
+    <string name="settings_phone_models_line_questions_code">Menjawab pertanyaan dan membantu dengan kode.</string>
+    <string name="settings_phone_models_line_short_writing">Menjawab pertanyaan singkat dan merapikan tulisan Anda.</string>
+    <string name="settings_phone_models_line_questions_notes">Menjawab pertanyaan dan merangkum catatan panjang.</string>
+    <string name="settings_phone_models_line_questions_writing">Menjawab pertanyaan dan merapikan tulisan Anda.</string>
+    <string name="settings_phone_models_line_short">Menjawab pertanyaan singkat.</string>
+    <string name="settings_phone_models_voices">Suara</string>
+    <string name="settings_phone_models_line_voice">Membacakan jawaban dalam bahasa Inggris. Disuarakan oleh Alba MacKenna, dibuat oleh Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Menjawab pertanyaan singkat dengan cepat.</string>
+    <string name="settings_phone_models_line_found">Menjawab pertanyaan.</string>
+</resources>

@@ -16,6 +16,7 @@
     <string name="common_open_settings">Opna innstillingar</string>
     <string name="common_remove">Tak burtur</string>
     <string name="common_rename">Umnevna</string>
+    <string name="common_loading">Innlesing</string>
     <string name="common_retry">Royn aftur</string>
     <string name="common_save">Goym</string>
     <string name="common_search">Leita</string>

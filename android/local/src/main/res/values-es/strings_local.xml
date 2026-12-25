@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Este teléfono</string>
+    <string name="local_this_tablet">Esta tableta</string>
+    <string name="local_chat_gone">Esta sesión ya no existe</string>
+    <string name="local_chat_delete_failed">No se pudo eliminar esta sesión</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">No se pudo guardar esta sesión en tu %1$s</string>
+    <string name="local_still_answering">Sigue respondiendo. Detenla primero o espera.</string>
+    <string name="local_answering_elsewhere">Sigue respondiendo en otra sesión. Deten esa primero o espera.</string>
+    <string name="local_text_only">El modelo de tu %1$s solo lee texto. Envía esto a tu servidor.</string>
+    <string name="local_no_words">El modelo se detuvo antes de responder. Dilo con otras palabras o elige un modelo más grande.</string>
+    <string name="local_model_stopped">El modelo de tu %1$s se detuvo. Envía el mensaje otra vez o elige un modelo más pequeño.</string>
+    <string name="local_left_the_app">La respuesta se detuvo cuando saliste de la aplicación. Un modelo en tu %1$s solo puede responder mientras la aplicación esté abierta.</string>
+    <string name="local_question_answered">Esta pregunta ya se respondió</string>
+    <string name="local_tool_stopped">Detenida</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s no respondió.</string>
+    <string name="local_hand_over_too_old">%1$s todavía no puede hacerse cargo de una sesión. Actualiza OpenRho allí.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">No se pudo pasar esta sesión a %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">No hay ningún modelo en tu %1$s. Obtén uno en Ajustes, en Modelos.</string>
+    <string name="local_model_gone">El modelo de esta sesión ya no está en tu %1$s. Elige otro.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Se cerró el inicio de sesión, así que no cambió nada. Toca otra vez cuando quieras.</string>
+    <string name="local_connector_sign_in_failed">Iniciar sesión aquí no funcionó. Si el creador del conector te dio una clave, pégala y vuelve a intentar.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Nada respondió en esta dirección. Revísala y comprueba que tu %1$s esté en Internet.</string>
+    <string name="local_connector_not_a_connector">Esta dirección responde, pero no como un conector. Consúltalo con quien te la dio.</string>
+    <string name="local_connector_already_here">Este conector ya está aquí.</string>
+    <string name="local_connector_no_tools">Este conector todavía no tiene herramientas.</string>
+    <string name="local_connector_bad_address">Esto no es una dirección. Se parece a https://example.com/mcp.</string>
+    <string name="local_connector_full">Hay %1$d herramientas activas, y un modelo en un teléfono no puede distinguir más. Desactiva una primero.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Tu %1$s no pudo guardar esto. Comprueba que tenga espacio libre.</string>
+</resources>

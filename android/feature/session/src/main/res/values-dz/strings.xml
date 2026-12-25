@@ -2,12 +2,60 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">གཡོག་བཀོལ་དོ།</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">འབད་ཚར།</string>
+    <string name="session_state_pull_request_open">བསྒྱུར་བཅོས་བསྲེ་ནིའི་ཞུ་བ་ཁ་ཕྱེ་ཡོདཔ།</string>
+    <string name="session_state_merged">བསྲེ་ཡོདཔ།</string>
+    <string name="session_state_needs_you">ཁྱོད་དགོ</string>
+    <string name="session_state_needs_you_sign_in">ཁྱོད་དགོ: ནང་བསྐྱོད་འབད།</string>
+    <string name="session_state_working">ལཱ་འབད་དོ།</string>
+    <string name="session_state_waiting">སྒུག་བཞག་ཡོདཔ།</string>
+    <string name="session_state_waiting_timer">དུས་ཚོད་སྒུག་བཞག་ཡོདཔ།</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">དུས་ཚོད་ %1$s ལུ་སྒུག་བཞག་ཡོདཔ།</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">མཐའ་ཚད་སྒུག་བཞག་ཡོདཔ།</string>
+    <string name="session_state_waiting_limit_until">མཐའ་ཚད་ %1$s ལུ་སྒུག་བཞག་ཡོདཔ།</string>
+    <string name="session_state_waiting_agent">ལས་ཚབ་སྒུག་བཞག་ཡོདཔ།</string>
+    <string name="session_state_waiting_agent_until">ལས་ཚབ་ %1$s ལུ་སྒུག་བཞག་ཡོདཔ།</string>
+    <string name="session_state_stopped">འགག་བཞག་ཡོདཔ།</string>
+    <string name="session_state_stopped_error">འགག་བཞག: འཛོལ་བ།</string>
+    <string name="session_state_stopped_credit">འགག་བཞག: ཚད་གུ་མེད།</string>
+    <string name="session_state_stopped_limit">འགག་བཞག: འཆར་གཞིའི་མཐའ་ཚད།</string>
+    <string name="session_state_stopped_by_you">འགག་བཞག: ཁྱོད་ཀྱིས་ཨིན།</string>
+    <string name="session_state_unknown">ཤེས་མ་ཚུགས།</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">ཐད་ཀར།</string>
+    <string name="session_pushed_closed">ཁ་བསྡམས་ཡོདཔ།</string>
+    <string name="session_pushed_draft">ཟིན་བྲིས།</string>
+    <string name="session_pushed_conflict">དོ་འགལ།</string>
+    <string name="session_pushed_checks_failed">ཞིབ་དཔྱད་མཐར་མ་འཁྱོལ།</string>
+    <string name="session_pushed_needs_work">ལཱ་འབད་དགོཔ།</string>
+    <string name="session_pushed_checks_running">ཞིབ་དཔྱད་གཡོག་བཀོལ་དོ།</string>
+    <string name="session_pushed_reviewed">ཞིབ་དཔྱད་འབད་ཚར།</string>
+    <string name="session_pushed_pushed">བཏང་ཡོདཔ།</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">%1$s ལུ་ཐད་ཀར་བཏང་ཡོདཔ།</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="other">%1$s, ཡིག་སྣོད་ %2$d, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="other">ད་རུང་ %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">དྲ་ཚིགས་ཁ་ཕྱེ།</string>
+    <string name="session_pushed_view_pull_request">བསྒྱུར་བཅོས་བསྲེ་ནིའི་ཞུ་བ་སྟོན།</string>
+    <string name="session_pushed_open_pull_request">བསྒྱུར་བཅོས་བསྲེ་ནིའི་ཞུ་བ་ཁ་ཕྱེ།</string>
+    <string name="session_pushed_sign_in">འདིར་ཞིབ་དཔྱད་ཚུ་ལྟོ་ནིའི་དོ་ལཱ་ལུ། ཁྱོད་ཀྱི་སར་བ་ནང་ GitHub ལུ་ནང་བསྐྱོད་འབད།</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">གཡོག་བཀོལ་མི་ཡན་ལག་ལས་ཚབ་ཚུ་དང་ ཡིག་ཚུགས་ཚུ་ ཤལ་ཚུ་སྟོན།</string>
     <string name="session_background_work_collapsed_description">བརྡིབས་ཡོདཔ།</string>
     <string name="session_background_work_expanded_description">རྒྱ་བསྐྱེད་ཡོདཔ།</string>
     <string name="session_background_work_open_subagent_label">ཡན་ལག་ལས་ཚབ་ཀྱི་ལཱ་ཡུན་ཁ་ཕྱེ།</string>
     <string name="session_background_work_show_shell_label">ཤལ་གྱི་གྲུབ་འབྲས་སྟོན།</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">རྒྱབ་སྣོན་འབད་ཡི</string>
+    <string name="session_for_you_placeholder">ཁྱོད་རང་གི་ཁ་ཚིག་ནང་བཤད།</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">དམིགས་ཡུལ་སྟོན།</string>
     <string name="session_goal_following">དམིགས་ཡུལ་རྗེས་འབྲང་འབད་དོ།</string>
@@ -49,6 +97,7 @@
     <string name="session_delivery_queue">བསྒུག་ཐོ་ནང་བཙུགས།</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">ལཱ་ཡུན་ག་ཏེ་ལས་འགོ་བཙུགས་ནི་ཨིན་ན་གདམ།</string>
+    <string name="session_draft_computer_choose">སར་བ་གདམ་ཁ་རྐྱབས།</string>
     <string name="session_project_choose_folder">སྣོད་འཛིན་གདམ་ཁ་རྐྱབས…</string>
     <string name="session_project_all_projects">ལས་གཞི་ཆ་མཉམ།</string>
     <string name="session_project_selected_description">སེལ་འཐུ་འབད་ཡོདཔ།</string>
@@ -62,9 +111,19 @@
     <string name="session_folder_empty_title">སྣོད་འཛིན་མེད།</string>
     <string name="session_folder_search_empty_title">“%1$s” གི་གྲུབ་འབྲས་མེད།</string>
     <string name="session_folder_search_empty_message">ཡིག་སྡེབ་ཞིབ་དཔྱད་འབད་ ཡང་ན་གསརཔ་འཚོལ་ཞིབ་འབད།</string>
+    <string name="session_files_title">ཡིག་སྣོད་ཚུ།</string>
+    <string name="session_files_search">ཡིག་སྣོད་ཚུ་འཚོལ༌ནི།</string>
+    <string name="session_files_menu">མང་སུ།</string>
+    <string name="session_files_show_hidden">སྦ་བཞག་ཡིག་སྣོད་ཚུ་སྟོན།</string>
+    <string name="session_files_empty">སྣོད་འཛིན་འདི་ནང་ག་ཡང་མེད།</string>
+    <string name="session_files_no_match">མིང་དེ་ཡོད་པའི་ཡིག་སྣོད་མེད།</string>
+    <string name="session_files_open_failed">སྣོད་འཛིན་ཁ་ཕྱེ་མ་ཚུགས།</string>
+    <string name="session_files_search_failed">སྣོད་འཛིན་འདི་འཚོལ་མ་ཚུགས།</string>
+    <string name="session_files_add_to_message">འཕྲིན་དོན་ལུ་ཁ་སྐོང་འབད།</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">སར་བར་ཞུན་དག་འབད…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">ཐོག་མར་ག་ཅི་འབད་ནི་ཨིན་ན?</string>
     <string name="session_starter_prompt_pick_label">འཕྲིན་དོན་ནང་ཡིག་དཔར་རྐྱབས།</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">མིང་བསྒྱུར་མ་ཚུགས།</string>
@@ -80,6 +139,17 @@
     <string name="session_fork">ཕོརཀ།</string>
     <string name="session_toggle_on_description">ཨཱོན།</string>
     <string name="session_toggle_off_description">ཨོཕ།</string>
+    <string name="session_menu_thinking">བསམ་ཤེས།</string>
+    <string name="session_menu_thinking_open">ཨ་རྟག་རང་ ཁ་ཕྱེ།</string>
+    <string name="session_menu_thinking_folded">བལྟབ།</string>
+    <string name="session_menu_thinking_hidden">སྦ་བཞག</string>
+    <string name="session_guard_menu_title">ལས་ཚབ་འདི་ག་དེ་སྦེ་ལཱ་འབད་ཆོག?</string>
+    <string name="session_guard_mode_ask">ང་ལུ་ཧེ་མ་འདྲི།</string>
+    <string name="session_guard_mode_big">ཆེ་བའི་ལཱ་ཚུ་ལུ་འདྲི།</string>
+    <string name="session_guard_mode_go">ཐད་ཀར་ལཱ་འབད།</string>
+    <string name="session_guard_go_sign_description">ཐད་ཀར་ལཱ་འབད་འདི་བཀུམ་ཡོདཔ་ཨིན། ག་ཡང་མི་འདྲིཝ་མེད། ཆེ་བའི་ལཱ་ཚུ་ལུ་ལོག་འདྲི་འབད་ནི་ལུ་ཨེབ།</string>
+    <string name="session_guard_switch_on_computer">ཁྱོད་ཀྱི་སར་བ་ནང་འདི་བཀུམ་འབད།</string>
+    <string name="session_read_answers_aloud">ལན་ཚུ་སྐད་ཤུགས་སྦེ་ལྷག་ནི།</string>
     <string name="session_export">ཕྱིར་བཙོང</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +158,18 @@
     <string name="session_sheet_unknown_description">མ་ཤེསཔ་</string>
     <string name="session_sheet_context_tokens">ཊོ་ཀེན་ %1$s</string>
     <string name="session_sheet_cost">ཟད་འགྲོ།</string>
+    <string name="session_timers">དུས་ཚོད་ཚུ།</string>
+    <string name="session_timers_every">%1$s ལུ་རེ།</string>
+    <string name="session_timers_next">ཤུལ་མའི: %1$s</string>
+    <string name="session_timers_waits">%1$s ཚུན་སྒུགཝ།</string>
+    <string name="session_timers_paused">ཐེངས་ཅིག་བཀག་ཡོདཔ།</string>
+    <string name="session_timers_last_failed">མཇུག་གི་གཡོག་བཀོལ་མཐར་མ་འཁྱོལ།</string>
+    <string name="session_timers_options">%1$s གི་དོན་ལུ་གདམ་ཁ་ཚུ།</string>
+    <string name="session_timers_pause">ཐེངས་ཅིག་བཀག</string>
+    <string name="session_timers_resume">སླར་འགོ་འཛུགས</string>
+    <string name="session_timers_delete">དུས་ཚོད་བཏོན་གཏང་།</string>
+    <string name="session_timers_delete_title">དུས་ཚོད་འདི་བཏོན་གཏང་ནི་ཨིན་ླྀ?</string>
+    <string name="session_timers_failed">དུས་ཚོད་ཞུན་དག་འབད་མ་ཚུགས།</string>
     <string name="session_sheet_media">བརྡ་བརྒྱུད།</string>
     <string name="session_sheet_media_value">ཡིག་སྣོད་དང་འབྲེལ་མཐུད་ཚུ།</string>
     <string name="session_delete_session">ལཱ་ཡུན་བཏོན་གཏང་།</string>
@@ -148,6 +230,8 @@
     <string name="session_menu_export_expanded_description">རྒྱ་བསྐྱེད་ཡོདཔ།</string>
     <string name="session_menu_export_collapsed_description">བརྡིབས་ཡོདཔ།</string>
     <string name="session_info">ལཱ་ཡུན་གྱི་བརྡ་དོན།</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s གུ་འཕྲོ་མཐུད།</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">ལཱ་ཡུན་མངོན་གསལ་འབད་མ་ཚུགས།</string>
     <string name="session_location_share_failed_title">ས་གནས་བགོ་བཤའ་རྐྱབ་མ་ཚུགས།</string>
@@ -244,6 +328,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">འཕྲིན་དོན་གཏང་།</string>
     <string name="session_stop_description">བཀག་པ</string>
+    <string name="session_talk_title">Rho དང་སྐད་བརྡ་འབད།</string>
+    <string name="session_talk_how">ཁྱོད་ལུ་ག་ཅི་དགོཔ་བཤད་དེ་ཐེངས་ཅིག་བཀག་: Rho གིས་སྐད་ཐོག་ལས་ལན་ཨིན། ཁྱོད་རང་སླབ་བརྗོད་འབད་བ་ཅིན་འགག་, ཡང་ན་གུར་འདི་ལུ་ཨེབ།</string>
+    <string name="session_talk_stays_here">རི་མེན། ལྡེ་མིག་དགོ་མི་མེན། ཁྱོད་ཀྱི་སྐད་འདི་འགྲུལ་འཕྲིན་འདི་གུ་ར་ཨིན་; མིང་ཚིག་རྐྱངམ་ཅིག་ལཱ་ཡུན་འདི་ནང་འགྱོཝ་ཨིན།</string>
+    <string name="session_talk_leaves">ལྡེ་མིག་དགོ་མི་མེན། འགྲུལ་འཕྲིན་འདི་གིས་ཁྱོད་ཀྱི་སྐད་ཡིག་ནང་སྐད་བརྗོད་ལས་མིང་ཚིག་རང་འགྱུར་བཏང་མི་ཚུགས། དེ་ཡང་འགྲུལ་འཕྲིན་འདི་གི་སྐད་ཀྱི་ཞབས་ཏོག་འདི་གིས་བཟོ་བཀོད་པའི་སར་བར་ཚུ་གུ་འབདཝ་ཨིན། མིང་ཚིག་འདི་ལཱ་ཡུན་འདི་ནང་འགྱོཝ་ཨིན།</string>
+    <string name="session_talk_needs_key">ཁྱོད་ཀྱིས་གདམ་ཁ་རྐྱབས་པའི་སྐད་ལུ་ད་རེས་བྱིན་ལྡེ་མིག་མེད། ད་ལྟོ་ཁྱོད་རི་མེན་ཐོག་ལས་སླབ་ཚུགས།</string>
+    <string name="session_talk_needs_update">ཁྱོད་ཀྱིས་གདམ་ཁ་རྐྱབས་པའི་སྐད་འདི་ལུ་ཁྱོད་ཀྱི་སར་བ་གུ་ OpenRho གསརཔ་དགོ། ད་ལྟོ་ཁྱོད་རི་མེན་ཐོག་ལས་སླབ་ཚུགས།</string>
+    <string name="session_talk_start">སླབ་བརྗོད་འགོ་བཙུགས།</string>
     <string name="session_start_voice_call_description">སྐད་ཀྱི་འབོད་བརྡ་འགོ་བཙུགས།</string>
     <string name="session_model_level_default">འཐུས་ཤོར</string>
 
@@ -279,6 +370,20 @@
     <string name="session_move_failed_reason">ལཱ་ཡུན་སྤོ་མ་ཚུགས།</string>
     <string name="session_delivery_waiting_to_send">གཏང་ནི་ལུ་བསྒུག་དོ།</string>
     <string name="session_create_failed">ལཱ་ཡུན་བཟོ་མ་ཚུགས།</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">འདི་ནང་འགོ་བཙུགས་ནི་ལུ་སར་བ་འདི་གུ་ OpenRho དུས་མཐུན་འབད།</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s ཨོན་འབད་མ་ཚུགས། འཕྲིན་དོན་འདི་བསྒུག་དོ།</string>
+    <string name="session_chat_connectors_title">མཐུད་འབྲེལ་ཚུ།</string>
+    <string name="session_chat_connectors_loading">མངོན་གསལ་འབད་དོ།</string>
+    <string name="session_chat_connectors_empty">སར་བ་འདི་གུ་མཐུད་འབྲེལ་ཚུ་མེད།</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">ཧེ་མ་ལས་ཅིག་སྦེ་ལག་ལེན་འཐབཝ: %1$s</string>
+    <string name="session_chat_connectors_not_ready">མཐུད་མེདཔ།</string>
+    <string name="session_chat_connectors_connect_hint">ཁྱོད་ཀྱི་སར་བ་གུ་མཐུད།</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">ཆ་མཉམ་ཧེ་མ་ལས་ཅིག་སྦེ་ལག་ལེན་འཐབཝ: %1$s</string>
+    <string name="session_chat_connectors_free">ལན་གུ་ཅིག་ཁར་ཡང་ཁ་སྐོང་འབད་མི་མེན།</string>
     <string name="session_switch_agent_failed">ལས་ཚབ་སོར་མ་ཚུགས། %1$s</string>
     <string name="session_switch_model_failed">དཔེ་ཚད་སོར་མ་ཚུགས། %1$s</string>
     <string name="session_pending_send_now_failed_details">བསྒུག་ཡོད་པའི་འཕྲིན་དོན་ད་ལྟོ་གཏང་མ་ཚུགས། %1$s</string>
@@ -321,6 +426,11 @@
     <string name="session_context_accessibility_value">ཊོ་ཀེན་ %2$s གི་ %1$d%% ལག་ལེན་འཐབ་ཡོདཔ།</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">ངའི་ Downloads ལུ་ལྟ་ཞིབ་འབད་དེ་ག་ཅི་བཏོན་གཏང་བཏུབ་ཨིན་ན་བཤད། ད་ཚུན་ག་ནི་ཡང་མི་བཏང་།</string>
+    <string name="session_no_models_title">ལཱ་གཅིག་གུ་ལུས་, ཁྱོད་ཀྱི་སར་བ་གུ།</string>
+    <string name="session_no_models_note">སར་བ་དེ་གུ་ OpenRho གིས་ག་ཅི་ཐོག་ལས་མནོ་བསམ་བསྒོམ་ན་བཤདཝ་ཨིན། གཅིག་གདམ་ཁ་རྐྱབས་, དེ་འཕྲལ་ཁྱོད་འདི་ལས་དེ་དང་སླབ་ཚུགས།</string>
+    <string name="session_no_models_done">འབད་ཚར་, འགོ་བཙུགས།</string>
+    <string name="session_starter_set_up">OpenRho ནང་ %1$s གཞི་སྒྲིག་འབད་ནི་ལུ་ང་ལུ་གྲོགས་འབད།</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ཐོན་འབྲས་ཡང་བསྐྱར་མངོན་གསལ་འབད་མ་ཚུགས།</string>

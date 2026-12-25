@@ -16,6 +16,7 @@
     <string name="common_open_settings">Tənzimləmələri aç</string>
     <string name="common_remove">Sil</string>
     <string name="common_rename">Adını dəyiş</string>
+    <string name="common_loading">Yüklənir</string>
     <string name="common_retry">Yenidən cəhd et</string>
     <string name="common_save">Saxla</string>
     <string name="common_search">Axtar</string>

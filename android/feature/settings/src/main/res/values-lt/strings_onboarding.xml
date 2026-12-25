@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Jūsų mainų sritis tuščia</string>
     <string name="settings_resonance_link_problem">Įveskite visą susiejimo nuorodą iš OpenRho darbalaukio skilties Nustatymai → Susiejama.</string>
     <string name="settings_resonance_scan_code">Nuskaityti kodą</string>
+    <string name="settings_resonance_scan_hint">Nukreipkite į kodą</string>
     <string name="settings_resonance_paste_link">Įklijuoti nuorodą</string>
     <string name="settings_resonance_no_camera_title">Kamera nepasiekiama</string>
     <string name="settings_resonance_camera_off_title">Prieiga prie kameros išjungta</string>
     <string name="settings_resonance_camera_off_message">Leiskite prieigą prie kameros nustatymuose, kad galėtumėte nuskaityti susiejimo kodą, arba įklijuokite nuorodą.</string>
     <string name="settings_resonance_no_camera_message">Nukopijuokite susiejimo nuorodą iš OpenRho darbalaukio jūsų serveryje, skilties Nustatymai → Susiejama, tada įklijuokite ją čia.</string>
+    <string name="settings_resonance_pairing">Jungiamasi…</string>
+    <string name="settings_resonance_connected">Jūsų serveris prisijungė.</string>
     <string name="settings_resonance_failure_title">Nepavyko susieti</string>
     <string name="settings_resonance_copy_error_report">Kopijuoti klaidos ataskaitą</string>
     <string name="settings_resonance_add_server">Pridėti serverį</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Pridėti antraštę</string>
     <string name="settings_resonance_headers_detail">Siunčiamos su kiekviena užklausa tarpiniam serveriui, pvz., Cloudflare Access.</string>
     <string name="settings_resonance_pair">Susieti</string>
+    <string name="settings_resonance_scan_where">OpenRho jūsų serveryje: serveriai, tada susieti telefoną.</string>
+    <string name="settings_resonance_scan_older">Senesnis OpenRho: nustatymai, tada susiejama.</string>
+    <string name="settings_resonance_pairing_note">Jūsų telefonas ir jūsų serveris\nranda vieni kitus.</string>
+    <string name="settings_resonance_connected_picked">Pasirinkta serveriui: %1$s.</string>
 </resources>

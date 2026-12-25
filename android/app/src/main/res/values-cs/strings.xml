@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Nepodařilo se připojit k %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Nepodařilo se připojit k %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">serveru</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Název</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Tarif na tomto účtu Google patří jinému účtu RHOBEAR. Chcete-li ho používat, přihlaste se jím.</string>
     <string name="app_plans_paid_not_open">Zaplatili jste, ale tarif se nám zatím nepodařilo otevřít. Dvakrát platit nebudete.</string>
     <string name="app_plans_failed">Tarif se nepodařilo získat. Zkuste to znovu.</string>
+    <string name="app_plans_you_renews">Obnoví se %1$s</string>
+    <string name="app_plans_you_ends">Končí %1$s</string>
+    <string name="app_plans_you_google">Tento tarif spravuje Google, takže ho zrušíte na stránkách Google.</string>
+    <string name="app_plans_you_ended">Váš tarif končí %1$s. Do té doby vám všechno zůstane.</string>
+    <string name="app_plans_cancel_title">Zrušit %1$s?</string>
+    <string name="app_plans_cancel_did_since">Co jste s ním udělali od %1$s</string>
+    <string name="app_plans_cancel_did">Co jste s ním udělali</string>
+    <string name="app_plans_cancel_until">Váš tarif platí do %1$s. Do té doby vám všechno zůstane. Poté kredity z tohoto tarifu vyprší.</string>
+    <string name="app_plans_cancel_credit">Kredit, který jste si sami koupili, vám zůstane.</string>
+    <string name="app_plans_cancel_why">Proč? Jen pokud nám to chcete říct.</string>
+    <string name="app_plans_cancel_why_costs">Příliš drahé</string>
+    <string name="app_plans_cancel_why_unused">Nevyužívám ho dostatečně</string>
+    <string name="app_plans_cancel_why_missing">Něco mi chybí</string>
+    <string name="app_plans_cancel_why_broken">Něco nefungovalo</string>
+    <string name="app_plans_cancel_why_once">Potřeboval jsem ho jen jednou</string>
+    <string name="app_plans_cancel_keep">Ponechat tarif</string>
+    <string name="app_plans_cancel_at_google">Zrušit u Googlu</string>
     <string name="app_plans_delete_first">Google Play váš tarif stále obnovuje. Nejdřív ho zrušte tam, potom smažte účet.</string>
     <string name="app_pairing_invalid_code">Toto není párovací kód OpenRho. V desktopové aplikaci OpenRho na vašem serveru otevřete Nastavení → Párování a naskenujte QR kód nebo zkopírujte odkaz.</string>
     <string name="app_pairing_unusable_address">Adresu „%1$s“ z tohoto párovacího kódu nelze použít: %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Vložte párovací odkaz z Nastavení → Párování v desktopové aplikaci OpenRho, nebo použijte adresu a heslo, se kterými váš OpenRho server běží.</string>
     <string name="app_server_form_hint_edit_paired">Změny se uloží po připojení k serveru. Tento server byl spárován, takže jeho heslo je token relace. Místo změny hesla naskenujte nový párovací kód.</string>
     <string name="app_server_form_hint_edit">Změny se uloží po připojení k serveru.</string>
+    <string name="app_account_unreachable">Přihlášení teď není dostupné. Zkontrolujte internet, nebo místo toho připojte svůj server.</string>
 </resources>

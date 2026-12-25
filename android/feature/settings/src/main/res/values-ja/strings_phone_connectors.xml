@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">この%1$sのコネクタ</string>
+    <string name="settings_phone_connectors_intro">この%1$sはコネクタと直接やり取りします。モデルからの書き込みはこの%1$sの外に出ます。毎回、あなたに確認を求めます。</string>
+    <string name="settings_phone_connectors_no_model">ここではコネクタを使えるモデルはまだありません。使えるモデルは前の画面にあります。</string>
+    <string name="settings_phone_connectors_ours">RHOBEARと接続</string>
+    <string name="settings_phone_connectors_ours_more">当社のツールです。サインインは一度だけです。</string>
+    <string name="settings_phone_connectors_ours_footer">一部のツールではRHOBEARクレジットを使用します。</string>
+    <string name="settings_phone_connectors_another">アドレスで追加</string>
+    <string name="settings_phone_connectors_key">キー</string>
+    <string name="settings_phone_connectors_key_show">キーを持っている</string>
+    <string name="settings_phone_connectors_connect">接続</string>
+    <string name="settings_phone_connectors_another_footer">どのMCPサーバーでも利用できます。サインインが必要な場合はそのページが開きます。キーはこの%1$sに保存されます。</string>
+    <string name="settings_phone_connectors_pick">使用するツールを選択</string>
+    <string name="settings_phone_connectors_on">%2$d個中%1$d個のツールがオン</string>
+    <string name="settings_phone_connectors_check">再確認</string>
+    <string name="settings_phone_connectors_remove">削除</string>
+    <string name="settings_phone_connectors_remove_title">このコネクタを削除しますか？</string>
+    <string name="settings_phone_connectors_remove_more">この%1$sのモデルは%2$sを使用できなくなり、ここでのサインインも解除されます。</string>
+    <string name="settings_phone_connectors_keep">そのままにする</string>
+    <string name="settings_phone_connectors_footer">スマホ上のモデルは最大%1$d個のツールを同時に扱えます。必要なものをオンにしてください。</string>
+</resources>

@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Verbinden met %1$s mislukt</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Verbinden met %1$s mislukt</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">server</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Naam</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Het abonnement op dit Google-account hoort bij een ander RHOBEAR-account. Log daarmee in om het te gebruiken.</string>
     <string name="app_plans_paid_not_open">Je hebt betaald, maar we konden je abonnement nog niet openen. Je betaalt niet dubbel.</string>
     <string name="app_plans_failed">Kon het abonnement niet ophalen. Probeer het opnieuw.</string>
+    <string name="app_plans_you_renews">Wordt verlengd op %1$s</string>
+    <string name="app_plans_you_ends">Eindigt op %1$s</string>
+    <string name="app_plans_you_google">Google beheert dit abonnement, dus je annuleert het op Googles eigen pagina.</string>
+    <string name="app_plans_you_ended">Je abonnement eindigt op %1$s. Tot dan houd je alles.</string>
+    <string name="app_plans_cancel_title">%1$s annuleren?</string>
+    <string name="app_plans_cancel_did_since">Wat je er sinds %1$s mee hebt gedaan</string>
+    <string name="app_plans_cancel_did">Wat je er mee hebt gedaan</string>
+    <string name="app_plans_cancel_until">Je abonnement loopt door tot %1$s. Tot dan houd je alles. Daarna vervallen de credits uit dit abonnement.</string>
+    <string name="app_plans_cancel_credit">Credits die je zelf kocht, blijven van je.</string>
+    <string name="app_plans_cancel_why">Waarom? Alleen als je het wil zeggen.</string>
+    <string name="app_plans_cancel_why_costs">Te duur</string>
+    <string name="app_plans_cancel_why_unused">Ik gebruik het te weinig</string>
+    <string name="app_plans_cancel_why_missing">Er ontbreekt iets</string>
+    <string name="app_plans_cancel_why_broken">Er werkte iets niet</string>
+    <string name="app_plans_cancel_why_once">Ik had het maar één keer nodig</string>
+    <string name="app_plans_cancel_keep">Abonnement houden</string>
+    <string name="app_plans_cancel_at_google">Annuleren bij Google</string>
     <string name="app_plans_delete_first">Google Play verlengt je abonnement nog. Zeg het daar eerst op en verwijder dan je account.</string>
     <string name="app_pairing_invalid_code">Dat is geen OpenRho-koppelingscode. Open in OpenRho desktop op je server Instellingen → Koppelen en scan de QR-code of kopieer de link.</string>
     <string name="app_pairing_unusable_address">‘%1$s’ uit deze koppelcode kan niet worden gebruikt: het %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Plak de koppelingslink uit Instellingen → Koppelen in OpenRho desktop, of gebruik het adres en wachtwoord waarmee je OpenRho-server draait.</string>
     <string name="app_server_form_hint_edit_paired">Wijzigingen worden opgeslagen zodra deze server verbinding maakt. Deze server is gekoppeld, dus het wachtwoord is een sessietoken. Scan een nieuwe koppelcode in plaats van het te wijzigen.</string>
     <string name="app_server_form_hint_edit">Wijzigingen worden opgeslagen zodra deze server verbinding maakt.</string>
+    <string name="app_account_unreachable">Aanmelden is nu niet bereikbaar. Controleer je internet, of verbind je server.</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Konektori na ovom %1$s</string>
+    <string name="settings_phone_connectors_intro">Ovaj %1$s direktno govori s konektorom. Što model upiše u njega, napušta ovaj %1$s; svaki put te pitaju prvo.</string>
+    <string name="settings_phone_connectors_no_model">Nijedan model ovdje još ne može koristiti konektor. Modele koji to mogu, označavaju na prethodnoj stranici.</string>
+    <string name="settings_phone_connectors_ours">Poveži RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Naši alati. Prijavi se jednom.</string>
+    <string name="settings_phone_connectors_ours_footer">Neki od alata RHOBEAR-a koriste tvoj kredit.</string>
+    <string name="settings_phone_connectors_another">Još jedan, po adresi</string>
+    <string name="settings_phone_connectors_address_hint">https://primjer.hr/mcp</string>
+    <string name="settings_phone_connectors_key">Ključ</string>
+    <string name="settings_phone_connectors_key_show">Imam ključ</string>
+    <string name="settings_phone_connectors_connect">Poveži se</string>
+    <string name="settings_phone_connectors_another_footer">Bilo koji MCP poslužitelj radi. Ako traži prijavu, otvara se njegova stranica. Ključ ostaje na ovom %1$s.</string>
+    <string name="settings_phone_connectors_pick">Odaberi alate</string>
+    <string name="settings_phone_connectors_on">%1$d od %2$d alata je uključeno</string>
+    <string name="settings_phone_connectors_check">Provjeri ponovno</string>
+    <string name="settings_phone_connectors_remove">Ukloni</string>
+    <string name="settings_phone_connectors_remove_title">Ukloniti ovaj konektor?</string>
+    <string name="settings_phone_connectors_remove_more">Modele na ovom %1$s više ne mogu koristiti %2$s, a odjavljeni ste s njime ovdje.</string>
+    <string name="settings_phone_connectors_keep">Ostavi ga</string>
+    <string name="settings_phone_connectors_footer">Model na telefonu može imati do %1$d alata. Uključi one koje ti trebaju.</string>
+</resources>

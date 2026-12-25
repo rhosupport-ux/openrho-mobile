@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Λήψεις μοντέλων</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Σε παύση στο %1$d%%</string>
+    <string name="phone_download_checking">Έλεγχος αρχείου…</string>
+    <string name="phone_download_ready">Έτοιμο</string>
+    <string name="phone_download_failed">Αδυναμία λήψης</string>
+    <string name="phone_download_waiting">Αναμονή</string>
+    <string name="phone_download_pause">Παύση</string>
+</resources>

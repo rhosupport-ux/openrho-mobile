@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Nessuno</string>
     <string name="core_session_list_grouping_date_title">Data</string>
     <string name="core_session_list_grouping_project_title">Progetto</string>
+    <string name="core_session_list_grouping_server_title">Server</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Selezione agente</string>
     <string name="core_experiment_auto_accept_permissions_title">Accetta automaticamente le autorizzazioni</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistema</string>
+    <string name="core_theme_graphite_title">Grafite</string>
+    <string name="core_theme_pink_title">Rosa</string>
+    <string name="core_theme_clear_title">Colori chiari</string>
     <string name="core_appearance_color_scheme_system_title">Sistema</string>
     <string name="core_appearance_color_scheme_light_title">Chiaro</string>
     <string name="core_appearance_color_scheme_dark_title">Scuro</string>
