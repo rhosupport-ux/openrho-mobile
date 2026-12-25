@@ -61,6 +61,8 @@ data class PhoneMailItem(
     val told: Boolean = false,
     /** Counted in a notice about mail nobody has sorted yet. */
     val counted: Boolean = false,
+    /** How often the model was asked about it, kept in the file: the mail it fails on or runs out of time on sinks, it does not stay first. */
+    val tries: Int = 0,
 )
 
 @Serializable
@@ -170,21 +172,23 @@ class PhoneMailBook(
         change { it.with(box.id, fetched) }
     }
 
-    /** Mails the model failed on in this run: they wait for the next start, they do not hold up the others. */
-    private val gaveUp = mutableSetOf<String>()
-
     private suspend fun sort() {
         var failures = 0
-        for (item in kept.value.items) {
-            if (item.matters != null || item.words == null || item.id in gaveUp) continue
+        val asked = mutableSetOf<String>()
+        while (true) {
+            // Fewest tries first, then newest: a mail the model fails on, or runs out of time on, goes to the back at every look.
+            val item = kept.value.items
+                .filter { it.matters == null && it.words != null && it.id !in asked }
+                .minWithOrNull(compareBy<PhoneMailItem> { it.tries }.thenByDescending { it.at }) ?: return
+            asked += item.id
+            change { mail -> mail.copy(items = mail.items.map { if (it.id == item.id) it.copy(tries = it.tries + 1) else it }) }
             val answer = try {
-                judge(MailJudge.mail("${item.sender} <${item.address}>", item.subject, item.words))
+                judge(MailJudge.mail("${item.sender} <${item.address}>", item.subject, item.words!!))
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
                 // This one mail failed (too long for the model, or the model went away): the next ones still get their turn.
                 // Three failures in a row mean the model is gone: the rest waits for the next look.
-                gaveUp += item.id
                 if (++failures >= 3) return
                 continue
             } ?: return
@@ -266,7 +270,11 @@ class PhoneMailBook(
         val maker = MailMaker.at(box.host)
         return when (error) {
             is MailError.Refused ->
-                if (maker != null) localized(R.string.local_mail_refused_app_password, maker.name) else localized(R.string.local_mail_refused)
+                when {
+                    maker == null -> localized(R.string.local_mail_refused)
+                    maker.appPassword -> localized(R.string.local_mail_refused_app_password, maker.name)
+                    else -> localized(R.string.local_mail_refused_usual_password, maker.name)
+                }
             is MailError.NoPasswords -> localized(R.string.local_mail_no_passwords, maker?.name ?: box.host)
             is MailError.NotMail -> localized(R.string.local_mail_not_mail, box.host)
             is SSLException -> localized(R.string.local_mail_not_safe, box.host)

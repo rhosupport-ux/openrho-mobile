@@ -225,6 +225,7 @@ private fun Add(state: State, send: (Action) -> Unit) {
         header = stringResource(R.string.settings_phone_mail_add),
         footer = when {
             maker?.takesPassword == false -> footerText(stringResource(R.string.settings_phone_mail_no_password_here, maker.name))
+            maker != null && !maker.appPassword -> footerText(stringResource(R.string.settings_phone_mail_usual_password_more, maker.name, ThisDevice.name))
             maker != null -> footerText(stringResource(R.string.settings_phone_mail_app_password_more, maker.name, ThisDevice.name))
             state.asksServer -> footerText(stringResource(R.string.settings_phone_mail_server_more))
             else -> footerText(stringResource(R.string.settings_phone_mail_reads_only, ThisDevice.name))
@@ -237,13 +238,20 @@ private fun Add(state: State, send: (Action) -> Unit) {
                 Field(state.port, R.string.settings_phone_mail_port, KeyboardType.Number) { send(Action.PortChanged(it)) }
             }
             if (state.takesPassword) {
-                Field(state.password, R.string.settings_phone_mail_app_password, KeyboardType.Password, go = { send(Action.AddTapped) }) { send(Action.PasswordChanged(it)) }
+                Field(state.password, if (maker?.appPassword == false) R.string.settings_resonance_password_header else R.string.settings_phone_mail_app_password, KeyboardType.Password, go = { send(Action.AddTapped) }) { send(Action.PasswordChanged(it)) }
             }
             state.problem?.let { Text(it, style = SettingsText.summary, color = OpenCodeTheme.colors.destructive) }
             maker?.let {
                 TextButton(onClick = { runCatching { links.openUri(it.help) } }) {
                     Text(
-                        stringResource(if (it.takesPassword) R.string.settings_phone_mail_make_password else R.string.settings_phone_mail_read_why, it.name),
+                        stringResource(
+                            when {
+                                !it.takesPassword -> R.string.settings_phone_mail_read_why
+                                !it.appPassword -> R.string.settings_phone_mail_allow_how
+                                else -> R.string.settings_phone_mail_make_password
+                            },
+                            it.name,
+                        ),
                         style = SettingsText.summary,
                     )
                 }

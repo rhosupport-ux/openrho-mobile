@@ -147,6 +147,7 @@ local_mail_not_safe
 local_mail_offline
 local_mail_refused
 local_mail_refused_app_password
+local_mail_refused_usual_password
 local_mail_save_failed
 local_mail_silent
 local_model_gone
@@ -411,6 +412,7 @@ settings_phone_connectors_remove_title
 settings_phone_connectors_title
 settings_phone_mail_add
 settings_phone_mail_address
+settings_phone_mail_allow_how
 settings_phone_mail_app_password
 settings_phone_mail_app_password_more
 settings_phone_mail_boxes
@@ -429,8 +431,8 @@ settings_phone_mail_no_notices
 settings_phone_mail_no_password_here
 settings_phone_mail_no_sender
 settings_phone_mail_no_subject
-settings_phone_mail_port
 settings_phone_mail_opens
+settings_phone_mail_port
 settings_phone_mail_read_why
 settings_phone_mail_reads_only
 settings_phone_mail_remove
@@ -441,6 +443,7 @@ settings_phone_mail_server
 settings_phone_mail_server_more
 settings_phone_mail_title
 settings_phone_mail_unsorted
+settings_phone_mail_usual_password_more
 settings_phone_models_add_failed
 settings_phone_models_button_for
 settings_phone_models_cannot_run

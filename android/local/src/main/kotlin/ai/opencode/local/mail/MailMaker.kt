@@ -11,6 +11,8 @@ data class MailMaker(
     val help: String,
     /** False where an app can't get in with any password. */
     val takesPassword: Boolean = true,
+    /** False where the usual password goes in, once the company's mail settings allow other programs (Yahoo Japan). */
+    val appPassword: Boolean = true,
     private val domains: List<String>,
     /** `yahoo.` stands for yahoo.com, yahoo.de and the others. */
     private val starts: List<String> = emptyList(),
@@ -26,7 +28,7 @@ data class MailMaker(
             MailMaker("Gmail", "imap.gmail.com", "https://support.google.com/accounts/answer/185833", domains = listOf("gmail.com", "googlemail.com")),
             MailMaker("iCloud", "imap.mail.me.com", "https://support.apple.com/en-us/102654", domains = listOf("icloud.com", "me.com", "mac.com")),
             // Yahoo Japan is another company with its own server: it must come before "yahoo." below.
-            MailMaker("Yahoo Japan", "imap.mail.yahoo.co.jp", "https://support.yahoo-net.jp/PccMail/s/", domains = listOf("yahoo.co.jp")),
+            MailMaker("Yahoo Japan", "imap.mail.yahoo.co.jp", "https://support.yahoo-net.jp/PccMail/s/", appPassword = false, domains = listOf("yahoo.co.jp")),
             MailMaker(
                 "Yahoo", "imap.mail.yahoo.com", "https://help.yahoo.com/kb/SLN15241.html",
                 domains = listOf("ymail.com", "rocketmail.com"), starts = listOf("yahoo."),

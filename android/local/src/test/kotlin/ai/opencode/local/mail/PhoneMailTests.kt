@@ -109,9 +109,12 @@ class PhoneMailTests {
         book.addMine()
         book.check(seen = false)
         assertEquals(listOf("urgent middle", "urgent old"), book.state.value.items.filter { it.matters == true }.map { it.subject })
+        val before = book.state.value.items.single { "too long" in it.subject }.tries
+        assertTrue("It was asked, and the count was kept", before >= 1)
         asked.clear()
         book.check(seen = false)
-        assertTrue("The mail it failed on is not asked again in this run", asked.none { "too long" in it })
+        assertTrue("Only the one nobody could sort is asked again", asked.size <= 1)
+        assertEquals(before + 1, book.state.value.items.single { "too long" in it.subject }.tries)
     }
 
     @Test fun aMailCantEndItsFrame() = runBlocking {
@@ -254,6 +257,8 @@ class PhoneMailTests {
         assertEquals("imap.mail.yahoo.com", MailMaker.of("a@yahoo.co.uk")?.host)
         assertEquals("imap.mail.yahoo.co.jp", MailMaker.of("a@yahoo.co.jp")?.host)
         assertEquals("support.google.com", MailMaker.of("a@gmail.com")?.helpHost)
+        assertEquals(false, MailMaker.of("a@yahoo.co.jp")?.appPassword)
+        assertEquals(true, MailMaker.of("a@yahoo.com")?.appPassword)
         for (maker in MailMaker.all) assertTrue(maker.name, maker.helpHost.contains("."))
         assertEquals("imap.gmx.net", MailMaker.of("a@gmx.de")?.host)
         assertEquals(false, MailMaker.of("a@hotmail.com")?.takesPassword)
