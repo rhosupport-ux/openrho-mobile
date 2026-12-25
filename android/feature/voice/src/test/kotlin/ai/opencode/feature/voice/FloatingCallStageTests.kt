@@ -689,7 +689,7 @@ class FloatingCallControlsTests {
             }
             idle(100)
 
-            assertEquals(listOf("Minimize", "Mute", "End voice call"), buttons(view).map { it.name() })
+            assertEquals(listOf("Settings", "Minimize", "Mute", "End voice call"), buttons(view).map { it.name() })
             for (button in buttons(view)) {
                 assertNull("${button.name()} can be pressed", button.config.getOrNull(SemanticsProperties.Disabled))
                 val before = store.sent.size + minimized
@@ -697,9 +697,9 @@ class FloatingCallControlsTests {
                 assertEquals("${button.name()} does something", before + 1, store.sent.size + minimized)
             }
             assertEquals(1, minimized)
-            assertEquals(listOf(VoiceFeature.Action.MuteTapped, VoiceFeature.Action.EndPressed), store.sent)
+            assertEquals(listOf(VoiceFeature.Action.SettingsTapped, VoiceFeature.Action.MuteTapped, VoiceFeature.Action.EndPressed), store.sent)
 
-            val (mute, end) = buttons(view).filter { it.name() != "Minimize" }.map { it.boundsInRoot }
+            val (mute, end) = buttons(view).filter { it.name() == "Mute" || it.name() == "End voice call" }.map { it.boundsInRoot }
             assertEquals("One row", mute.top, end.top, 1f)
             assertEquals("The same size", mute.width, end.width, 1f)
             assertTrue("Easy to hit", mute.height >= 48 * view.resources.displayMetrics.density)
