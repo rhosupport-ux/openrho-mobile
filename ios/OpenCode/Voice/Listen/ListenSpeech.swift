@@ -53,10 +53,10 @@ nonisolated extension SpeechClient: DependencyKey {
         @Dependency(\.computerSpeech) var computerSpeech
         return MakerReading(
           pieces: pieces, pick: pick, server: server, speed: speed, client: computerSpeech,
-          fallback: { rest, speed in SystemReading(pieces: rest, voice: voice, speed: speed).start() }
+          fallback: { rest, speed in onPhone(rest, voice: voice, speed: speed) }
         ).start()
       }
-      return SystemReading(pieces: pieces, voice: voice, speed: speed).start()
+      return onPhone(pieces, voice: voice, speed: speed)
     },
     another: { voice in
       if !voice.isEmpty { return "" }
@@ -65,6 +65,19 @@ nonisolated extension SpeechClient: DependencyKey {
     },
     isSilenced: { AVAudioSession.sharedInstance().outputVolume == 0 }
   )
+
+  /// This device reads: with the voice the person downloaded, or one of iOS's.
+  @MainActor
+  static func onPhone(
+    _ pieces: [String], voice: String, speed: Double, client: ComputerSpeechClient = PhoneVoice.live,
+    makeSound: @escaping MakerReading.MakeSound = ClipSound.make
+  ) -> Reading {
+    guard voice == PhoneVoice.id else { return SystemReading(pieces: pieces, voice: voice, speed: speed).start() }
+    return MakerReading(
+      pieces: pieces, pick: PhoneVoice.pick, server: PhoneVoice.phone, speed: speed, client: client, makeSound: makeSound,
+      fallback: { rest, speed in SystemReading(pieces: rest, voice: "", speed: speed).start() }
+    ).start()
+  }
 
   static let testValue = Self(
     read: { _, _, _ in Reading(events: AsyncThrowingStream { $0.finish() }, pause: {}, resume: {}) }

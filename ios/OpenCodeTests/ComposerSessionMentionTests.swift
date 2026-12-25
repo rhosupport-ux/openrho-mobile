@@ -71,7 +71,7 @@ extension ComposerAutocompleteTests {
     #expect(sessionRow.title == "Drawer Polish")
     #expect(sessionRow.label == "opencode-ios", "The project is the row's hint")
     #expect(sessionRow.draftToken == "@Drawer Polish")
-    #expect(sessionRow.accessibilityLabel == "Session, Drawer Polish, opencode-ios")
+    #expect(sessionRow.accessibilityLabel == "Chat, Drawer Polish, opencode-ios")
 
     // Nothing fixed matches: sessions alone. A spaced query: sessions alone.
     let noFixed = AutocompleteFuzzy.displayRows(

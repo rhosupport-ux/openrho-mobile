@@ -436,9 +436,10 @@ private struct PhoneModelRow: View {
   let store: StoreOf<PhoneModelsFeature>
   let offer: PhoneModelOffer
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+  @Shared(.listenVoice) private var listenVoice
 
   private var state: PhoneModelState { store.state.stateOf(offer.id) }
-  private var isInUse: Bool { store.inUse == offer.id }
+  private var isInUse: Bool { offer.isVoice ? listenVoice == PhoneVoice.id : store.inUse == offer.id }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
@@ -571,8 +572,10 @@ private struct PhoneModelRow: View {
     case .checking:
       EmptyView()
     case .ready:
-      if !isInUse, !offer.isVoice {
-        actionButton("Use") { store.send(.useTapped(offer.id)) }
+      if !isInUse {
+        actionButton("Use") {
+          if offer.isVoice { $listenVoice.withLock { $0 = PhoneVoice.id } } else { store.send(.useTapped(offer.id)) }
+        }
           .accessibilityLabel("Use \(offer.card.name)")
       }
     case let .failed(failure):

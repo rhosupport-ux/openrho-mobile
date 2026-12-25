@@ -126,6 +126,33 @@ struct VoiceMakerTests {
     #expect(isTrue(), "\(what)")
   }
 
+  /// The downloaded voice reads through the same player, made on the phone; no computer is asked.
+  @Test func theDownloadedVoiceReadsOnThePhone() async throws {
+    let sounds = FakeSounds(), asked = LockIsolated<[String]>([])
+    let client = PhoneVoice.client { text in
+      asked.withValue { $0.append(text) }
+      return VoiceSpeechClip(audio: Data(text.utf8), format: "mp3", sampleRate: 24_000, channels: 1)
+    }
+    let reading = SpeechClient.onPhone(
+      ["One.", "Two."], voice: PhoneVoice.id, speed: 1.25, client: client, makeSound: { sounds.make($0, $1) }
+    )
+    let over = Task { for try await _ in reading.events {} }
+    await until("The first sounds") { sounds.heard == ["One."] }
+    #expect(sounds.rate == 1.25)
+    sounds.ended?(true)
+    await until("The second sounds") { sounds.heard == ["One.", "Two."] }
+    sounds.ended?(true)
+    try await over.value
+    #expect(asked.value == ["One.", "Two."])
+  }
+
+  @Test func theDownloadedVoicesSoundIsSixteenBitPCMOfItsOwnRate() {
+    let clip = PhoneVoice.clip([0, 1, -1, 2], sampleRate: 24_000)
+    #expect(clip.format == "pcm" && clip.sampleRate == 24_000 && clip.channels == 1)
+    #expect(clip.audio == Data([0, 0, 0xFF, 0x7F, 0x01, 0x80, 0xFF, 0x7F]))
+    #expect(ListenVoice(id: PhoneVoice.id, name: PhoneVoice.name, language: "en", isDownloaded: true).detail() == "Downloaded · reads English")
+  }
+
   /// Every sentence once, in order, at the play bar's speed, and then it is over.
   @Test func aMakerReadsTheWholeReplyAndAsksOnceForEachSentence() async throws {
     let sounds = FakeSounds(), asked = LockIsolated<[String]>([])

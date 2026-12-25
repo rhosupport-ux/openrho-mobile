@@ -99,10 +99,9 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
     )
   }
 
-  /// The page and the chat share one library and one downloader, both `ThisPhone`'s. No voice is offered until a
-  /// sentence was heard from it on an iPhone; then this gets `voices: PhoneModelCard.voices`.
+  /// The page and the chat share one library and one downloader, both `ThisPhone`'s.
   fileprivate static let shared = PhoneModelsLiveLibrary(
-    folder: ThisPhone.models, session: ThisPhone.downloads, library: ThisPhone.library
+    folder: ThisPhone.models, session: ThisPhone.downloads, library: ThisPhone.library, voices: PhoneModelCard.voices
   )
 
   // MARK: - What the page shows
