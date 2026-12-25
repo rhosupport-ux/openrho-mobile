@@ -336,8 +336,9 @@ struct TerminalsFeatureTests {
   }
 
   @Test func thereIsNoWayPastAChangedMachine() async throws {
-    var machine = try #require(OwnMachine(name: "Shop", address: "shop", user: "me"))
-    machine.trusted = "SHA256:one"
+    var known = try #require(OwnMachine(name: "Shop", address: "shop", user: "me"))
+    known.trusted = "SHA256:one"
+    let machine = known
     @Shared(.ownMachines) var machines
     @Shared(.givenKeys) var givenKeys
     let store = store()

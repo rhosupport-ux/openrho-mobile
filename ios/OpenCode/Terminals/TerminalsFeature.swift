@@ -80,7 +80,7 @@ struct TerminalsFeature: Reducer {
     }
   }
 
-  enum Reach: Equatable, Sendable {
+  nonisolated enum Reach: Equatable, Sendable {
     case waiting, here, off, notAllowed, unsupported, signInFailed
     /// By ssh, never seen before: nothing goes there until the person said yes to its fingerprint.
     case newServer
@@ -366,7 +366,7 @@ struct TerminalsFeature: Reducer {
   }
 
   /// Few and further apart: a server shuts out whoever keeps failing at its door.
-  private static let letInWaits: [Duration] = [.seconds(1), .seconds(4), .seconds(10), .seconds(20), .seconds(30)]
+  private nonisolated static let letInWaits: [Duration] = [.seconds(1), .seconds(4), .seconds(10), .seconds(20), .seconds(30)]
 
   /// A bought server that doesn’t know this iPhone’s key gets it from the account, with nothing for the person to do.
   private func letIn(_ state: inout State, _ index: Int, _ error: OpenCodeClientError) -> Effect<Action>? {
