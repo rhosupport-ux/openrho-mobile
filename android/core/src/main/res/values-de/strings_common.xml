@@ -16,6 +16,7 @@
     <string name="common_open_settings">Einstellungen öffnen</string>
     <string name="common_remove">Entfernen</string>
     <string name="common_rename">Umbenennen</string>
+    <string name="common_loading">Wird geladen</string>
     <string name="common_retry">Erneut versuchen</string>
     <string name="common_save">Speichern</string>
     <string name="common_search">Suchen</string>

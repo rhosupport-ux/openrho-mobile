@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Plan na ovom Google računu pripada drugom RHOBEAR računu. Prijavite se njime da ga koristite.</string>
     <string name="app_plans_paid_not_open">Platili ste, ali još nismo uspjeli otvoriti vaš plan. Nećete platiti dva puta.</string>
     <string name="app_plans_failed">Plan nije moguće dobiti. Pokušajte ponovo.</string>
+    <string name="app_plans_you_renews">Obnavlja se %1$s</string>
+    <string name="app_plans_you_ends">Završava %1$s</string>
+    <string name="app_plans_you_google">Google upravlja ovim planom, pa ga otkazuješ na Googleovoj stranici.</string>
+    <string name="app_plans_you_ended">Tvoj plan završava %1$s. Zadržavaš sve do tada.</string>
+    <string name="app_plans_cancel_title">Otkazati %1$s?</string>
+    <string name="app_plans_cancel_did_since">Šta si uradio s njim od %1$s</string>
+    <string name="app_plans_cancel_did">Šta si uradio s njim</string>
+    <string name="app_plans_cancel_until">Tvoj plan traje do %1$s. Zadržavaš sve do tada. Nakon toga krediti iz ovog plana ističu.</string>
+    <string name="app_plans_cancel_credit">Kredit koji si sam kupio ostaje tvoj.</string>
+    <string name="app_plans_cancel_why">Zašto? Samo ako želiš reći.</string>
+    <string name="app_plans_cancel_why_costs">Previše košta</string>
+    <string name="app_plans_cancel_why_unused">Ne koristim ga dovoljno</string>
+    <string name="app_plans_cancel_why_missing">Nešto nedostaje</string>
+    <string name="app_plans_cancel_why_broken">Nešto nije radilo</string>
+    <string name="app_plans_cancel_why_once">Trebalo mi je samo jednom</string>
+    <string name="app_plans_cancel_keep">Zadrži moj plan</string>
+    <string name="app_plans_cancel_at_google">Otkaži na Googleu</string>
     <string name="app_plans_delete_first">Google Play još obnavlja vaš plan. Prvo ga otkažite tamo, a zatim izbrišite račun.</string>
     <string name="app_pairing_invalid_code">To nije OpenRho kod za uparivanje. U OpenRho desktop aplikaciji na svom serveru otvori Postavke → Uparivanje, pa skeniraj QR kod ili kopiraj link.</string>
     <string name="app_pairing_unusable_address">Nije moguće koristiti „%1$s” iz ovog koda za uparivanje jer %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Zalijepi link za uparivanje iz Postavke → Uparivanje u OpenRho desktopu, ili koristi adresu i lozinku s kojima radi tvoj OpenRho server.</string>
     <string name="app_server_form_hint_edit_paired">Promjene se čuvaju kad se ovaj server poveže. Server je uparen, pa je njegova lozinka token sesije; umjesto izmjene lozinke skeniraj novi kod za uparivanje.</string>
     <string name="app_server_form_hint_edit">Promjene se čuvaju kad se ovaj server poveže.</string>
+    <string name="app_account_unreachable">Prijava trenutno nije dostupna. Provjeri internet ili umjesto toga poveži svoj server.</string>
 </resources>

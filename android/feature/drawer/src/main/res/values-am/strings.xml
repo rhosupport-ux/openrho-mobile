@@ -136,6 +136,8 @@
     <string name="drawer_row_pinned_state">የተሰኩ</string>
     <string name="drawer_row_muted_state">ድምፀ ከል የተደረገ</string>
     <string name="drawer_row_hidden_state">የተደበቁ</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">በ%1$s የተጀመረ</string>
     <string name="drawer_row_unread_state">ያልተነበቡ</string>
     <string name="drawer_row_unsent_failed_state">መላክ አልተቻለም</string>
     <string name="drawer_row_unsent_sending_state">በመላክ ላይ</string>
@@ -184,4 +186,5 @@
     <string name="drawer_appearance_preview_change_scroll">ጽሑፍ ሲመጣ የማሸብለያ ቦታውን መጠበቅ።</string>
     <string name="drawer_appearance_preview_change_tools">**የመሳሪያ ሂደትን** ለማየት ቀላል ማድረግ።</string>
     <string name="drawer_notifications_change_error">ማሳወቂያዎችን መቀየር አልተቻለም። እንደገና ሞክር።</string>
+    <string name="drawer_notifications_needs_newer_openrho">የእርስዎ አገልጋይ አዲስ OpenRho ይፈልጋል።</string>
 </resources>

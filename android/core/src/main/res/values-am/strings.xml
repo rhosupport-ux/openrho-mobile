@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">ምንም</string>
     <string name="core_session_list_grouping_date_title">ቀን</string>
     <string name="core_session_list_grouping_project_title">ፕሮጀክት</string>
+    <string name="core_session_list_grouping_server_title">አገልጋይ</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">የወኪል ምርጫ</string>
     <string name="core_experiment_auto_accept_permissions_title">ፍቃዶችን በራስ-ሰር ተቀበል</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">ስርዓት</string>
+    <string name="core_theme_graphite_title">ግራፋይት</string>
+    <string name="core_theme_pink_title">ሮዝ</string>
+    <string name="core_theme_clear_title">ግልጽ ቀለሞች</string>
     <string name="core_appearance_color_scheme_system_title">ስርዓት</string>
     <string name="core_appearance_color_scheme_light_title">ብርሃን</string>
     <string name="core_appearance_color_scheme_dark_title">ጨለማ</string>

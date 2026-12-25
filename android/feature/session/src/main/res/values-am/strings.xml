@@ -2,6 +2,53 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">እየሠራ ነው</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">ተጠናቋል</string>
+    <string name="session_state_pull_request_open">የማዋሃድ ጥያቄ ክፍት</string>
+    <string name="session_state_merged">ተዋህዷል</string>
+    <string name="session_state_needs_you">እርስዎን ይፈልጋል</string>
+    <string name="session_state_needs_you_sign_in">እርስዎን ይፈልጋል፦ ግባ</string>
+    <string name="session_state_working">በመስራት ላይ</string>
+    <string name="session_state_waiting">በመጠባበቅ ላይ</string>
+    <string name="session_state_waiting_timer">ሰዓት ቆጣሪ በመጠባበቅ ላይ</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">እስከ %1$s ድረስ ሰዓት ቆጣሪ በመጠባበቅ ላይ</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">ገደቡን በመጠባበቅ ላይ</string>
+    <string name="session_state_waiting_limit_until">እስከ %1$s ድረስ ገደቡን በመጠባበቅ ላይ</string>
+    <string name="session_state_waiting_agent">ወኪል በመጠባበቅ ላይ</string>
+    <string name="session_state_waiting_agent_until">እስከ %1$s ድረስ ወኪል በመጠባበቅ ላይ</string>
+    <string name="session_state_stopped">ቆሟል</string>
+    <string name="session_state_stopped_error">ቆሟል፦ ስህተት</string>
+    <string name="session_state_stopped_credit">ቆሟል፦ ክሬዲት የለም</string>
+    <string name="session_state_stopped_limit">ቆሟል፦ የዕቅድ ገደብ</string>
+    <string name="session_state_stopped_by_you">ቆሟል፦ በእርስዎ</string>
+    <string name="session_state_unknown">አይታወቅም</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">ቀጥታ</string>
+    <string name="session_pushed_closed">ተዘግቷል</string>
+    <string name="session_pushed_draft">ረቂቅ</string>
+    <string name="session_pushed_conflict">ግጭት</string>
+    <string name="session_pushed_checks_failed">ፍተሻዎች አልተሳኩም</string>
+    <string name="session_pushed_needs_work">ሥራ ያስፈልገዋል</string>
+    <string name="session_pushed_checks_running">ፍተሻዎች በመካሄድ ላይ</string>
+    <string name="session_pushed_reviewed">ተገምግሟል</string>
+    <string name="session_pushed_pushed">ተልኳል</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">በቀጥታ ወደ %1$s ተልኳል</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s፣ %2$d ፋይል፣ +%3$d −%4$d</item>
+        <item quantity="other">%1$s፣ %2$d ፋይሎች፣ +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">ተጨማሪ %1$d</item>
+        <item quantity="other">ተጨማሪ %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">ጣቢያውን ክፈት</string>
+    <string name="session_pushed_view_pull_request">የማዋሃድ ጥያቄውን ይመልከቱ</string>
+    <string name="session_pushed_open_pull_request">የማዋሃድ ጥያቄውን ክፈት</string>
+    <string name="session_pushed_sign_in">ፍተሻዎችን እዚህ ለማየት በአገልጋይዎ ላይ ወደ GitHub ይግቡ።</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">እየሠሩ ያሉ ንዑስ ወኪሎችን፣ ስክሪፕቶችንና ሼሎችን አሳይ</string>
     <string name="session_background_work_collapsed_description">ተሰብስቧል</string>
@@ -52,6 +99,7 @@
     <string name="session_delivery_queue">ወረፋ</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">ክፍለ ጊዜው የሚጀምርበትን ቦታ ምረጥ</string>
+    <string name="session_draft_computer_choose">አገልጋይ ይምረጡ</string>
     <string name="session_project_choose_folder">አቃፊ ምረጥ…</string>
     <string name="session_project_all_projects">ሁሉም ፕሮጀክቶች</string>
     <string name="session_project_selected_description">ተመርጧል</string>
@@ -65,6 +113,15 @@
     <string name="session_folder_empty_title">አቃፊዎች የሉም</string>
     <string name="session_folder_search_empty_title">ለ“%1$s” ምንም ውጤቶች የሉም</string>
     <string name="session_folder_search_empty_message">አጻጻፉን ያረጋግጡ ወይም አዲስ ፍለጋ ይሞክሩ።</string>
+    <string name="session_files_title">ፋይሎች</string>
+    <string name="session_files_search">ፋይሎችን ፈልግ</string>
+    <string name="session_files_menu">ተጨማሪ</string>
+    <string name="session_files_show_hidden">የተደበቁ ፋይሎችን አሳይ</string>
+    <string name="session_files_empty">በዚህ አቃፊ ውስጥ ምንም የለም።</string>
+    <string name="session_files_no_match">በዚህ ስም ምንም ፋይል የለም።</string>
+    <string name="session_files_open_failed">አቃፊውን መክፈት አልተቻለም</string>
+    <string name="session_files_search_failed">ይህን አቃፊ መፈለግ አልተቻለም</string>
+    <string name="session_files_add_to_message">ወደ መልእክት አክል</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">አገልጋይ አርትዕ…</string>
     <!-- Starter prompts -->
@@ -88,6 +145,12 @@
     <string name="session_menu_thinking_open">ሁልጊዜ ክፍት</string>
     <string name="session_menu_thinking_folded">የታጠፈ</string>
     <string name="session_menu_thinking_hidden">የተደበቀ</string>
+    <string name="session_guard_menu_title">ምን ያህል በነጻነት ይስራ?</string>
+    <string name="session_guard_mode_ask">መጀመሪያ ጠይቀኝ</string>
+    <string name="session_guard_mode_big">ለትላልቅ ነገሮች ጠይቅ</string>
+    <string name="session_guard_mode_go">ቀጥታ ቀጥል</string>
+    <string name="session_guard_go_sign_description">«ቀጥታ ቀጥል» በርቷል። ምንም ነገር አይጠየቅም። ስለ ትላልቅ ነገሮች እንደገና እንዲጠየቁ መታ ያድርጉ።</string>
+    <string name="session_guard_switch_on_computer">በአገልጋይዎ ላይ ያብሩት</string>
     <string name="session_read_answers_aloud">መልሶችን ጮክ ብለህ አንብብ</string>
     <string name="session_export">ላክ</string>
     <string name="session_export_markdown">Markdown</string>
@@ -97,6 +160,18 @@
     <string name="session_sheet_unknown_description">ያልታወቀ</string>
     <string name="session_sheet_context_tokens">%1$s ቶከኖች</string>
     <string name="session_sheet_cost">ወጪ</string>
+    <string name="session_timers">ሰዓት ቆጣሪዎች</string>
+    <string name="session_timers_every">በየ%1$s</string>
+    <string name="session_timers_next">ቀጣይ፦ %1$s</string>
+    <string name="session_timers_waits">%1$sን ይጠብቃል</string>
+    <string name="session_timers_paused">ለአፍታ ቆሟል</string>
+    <string name="session_timers_last_failed">የመጨረሻው ሂደት አልተሳካም</string>
+    <string name="session_timers_options">የ%1$s አማራጮች</string>
+    <string name="session_timers_pause">ለአፍታ አቁም</string>
+    <string name="session_timers_resume">መቀጠል</string>
+    <string name="session_timers_delete">ሰዓት ቆጣሪ ሰርዝ</string>
+    <string name="session_timers_delete_title">ይህ ሰዓት ቆጣሪ ይሰረዝ?</string>
+    <string name="session_timers_failed">ሰዓት ቆጣሪውን መለወጥ አልተቻለም</string>
     <string name="session_sheet_media">ሚዲያ</string>
     <string name="session_sheet_media_value">ፋይሎች እና አገናኞች</string>
     <string name="session_delete_session">ክፍለ ጊዜን ሰርዝ</string>
@@ -159,6 +234,8 @@
     <string name="session_menu_export_expanded_description">ተዘርግቷል</string>
     <string name="session_menu_export_collapsed_description">ተሰብስቧል</string>
     <string name="session_info">የክፍለ ጊዜ መረጃ</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">በ%1$s ላይ ቀጥል</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">ክፍለ ጊዜውን መጫን አልተቻለም</string>
     <string name="session_location_share_failed_title">አካባቢን ማጋራት አልተቻለም</string>
@@ -261,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">መልእክት ላክ</string>
     <string name="session_stop_description">አቁም</string>
+    <string name="session_talk_title">ከRho ጋር ያውሩ</string>
+    <string name="session_talk_how">የሚፈልጉትን ይናገሩና ለአፍታ ያቁሙ፦ Rho በድምፅ ይመልሳል። ለማቆም አቋርጠው ይናገሩ ወይም ኳሱን መታ ያድርጉ።</string>
+    <string name="session_talk_stays_here">ነፃ ነው፣ ቁልፍ አያስፈልግም። ድምፅዎ በዚህ መሣሪያ ላይ ይቆያል፤ ቃላቱ ብቻ ወደዚህ ክፍለ ጊዜ ይሄዳሉ።</string>
+    <string name="session_talk_leaves">ቁልፍ አያስፈልግም። ይህ መሣሪያ እስካሁን ንግግርን በቋንቋዎ በራሱ ወደ ቃላት መለወጥ አይችልም፣ ስለዚህ የንግግር አገልግሎቱ ይህንን በአምራቹ አገልጋዮች ላይ ያደርጋል። ቃላቱ ወደዚህ ክፍለ ጊዜ ይሄዳሉ።</string>
+    <string name="session_talk_needs_key">የመረጡት ድምፅ እስካሁን ቁልፍ የለውም። እስከዚያ ድረስ በነፃ ማውራት ይችላሉ።</string>
+    <string name="session_talk_needs_update">የመረጡት ድምፅ በእርስዎ አገልጋይ ላይ አዲስ OpenRho ይፈልጋል። እስከዚያ ድረስ በነፃ ማውራት ይችላሉ።</string>
+    <string name="session_talk_start">ማውራት ጀምር</string>
     <string name="session_start_voice_call_description">የድምፅ ጥሪ ጀምር</string>
     <string name="session_model_level_default">ነባሪ</string>
 

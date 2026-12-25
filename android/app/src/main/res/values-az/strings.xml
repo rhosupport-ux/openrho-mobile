@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Bu Google hesabındakı plan başqa RHOBEAR hesabına aiddir. İstifadə etmək üçün həmin hesabla daxil olun.</string>
     <string name="app_plans_paid_not_open">Ödəniş etdiniz, amma planınızı hələ aça bilmədik. İki dəfə ödəməyəcəksiniz.</string>
     <string name="app_plans_failed">Planı almaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="app_plans_you_renews">%1$s tarixində yenilənir</string>
+    <string name="app_plans_you_ends">%1$s tarixində bitir</string>
+    <string name="app_plans_you_google">Bu plan Google-a bağlıdır, ona görə də onu Google-un öz səhifəsində ləğv edin.</string>
+    <string name="app_plans_you_ended">Planınız %1$s tarixində bitir. O vaxta qədər hər şey sizdə qalır.</string>
+    <string name="app_plans_cancel_title">%1$s ləğv edilsin?</string>
+    <string name="app_plans_cancel_did_since">%1$s tarixindən bəri onunla gördüyünüz işlər</string>
+    <string name="app_plans_cancel_did">Onunla gördüyünüz işlər</string>
+    <string name="app_plans_cancel_until">Planınız %1$s tarixinədək qüvvədədir. O vaxta qədər hər şey sizdə qalır. Sonra isə bu plandakı kreditlər bitir.</string>
+    <string name="app_plans_cancel_credit">Öz aldığınız kreditlər sizdə qalır.</string>
+    <string name="app_plans_cancel_why">Niyə? Yalnız bölüşmək istəsəniz.</string>
+    <string name="app_plans_cancel_why_costs">Çox bahadır</string>
+    <string name="app_plans_cancel_why_unused">Kifayət qədər istifadə etmirəm</string>
+    <string name="app_plans_cancel_why_missing">Nəsə çatışmır</string>
+    <string name="app_plans_cancel_why_broken">Nəsə işləmədi</string>
+    <string name="app_plans_cancel_why_once">Yalnız bir dəfə lazım oldu</string>
+    <string name="app_plans_cancel_keep">Planımı saxla</string>
+    <string name="app_plans_cancel_at_google">Google-da ləğv et</string>
     <string name="app_plans_delete_first">Google Play planınızı hələ yeniləyir. Əvvəlcə onu orada ləğv edin, sonra hesabınızı silin.</string>
     <string name="app_pairing_invalid_code">Bu OpenRho cütləşdirmə kodu deyil. Serverinizdəki OpenRho masaüstü tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın, sonra QR kodunu skan edin və ya linkini kopyalayın.</string>
     <string name="app_pairing_unusable_address">Bu cütləşdirmə kodundakı “%1$s” istifadə edilə bilmədi: bu ünvan %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRho masaüstündə Tənzimləmələr → Cütləşdirmə bölməsindəki cütləşdirmə linkini yapışdırın, ya da OpenRho serverinizin işlədiyi ünvan və şifrədən istifadə edin.</string>
     <string name="app_server_form_hint_edit_paired">Dəyişikliklər serverə qoşulduqda saxlanılır. Bu server cütləşdirilib, ona görə də parolu sessiya tokenidir; onu dəyişmək əvəzinə yeni cütləşdirmə kodunu skan edin.</string>
     <string name="app_server_form_hint_edit">Dəyişikliklər serverə qoşulduqda saxlanılır.</string>
+    <string name="app_account_unreachable">Hazırda giriş etmək mümkün deyil. İnternetinizi yoxlayın və ya əvəzinə serverinizi qoşun.</string>
 </resources>

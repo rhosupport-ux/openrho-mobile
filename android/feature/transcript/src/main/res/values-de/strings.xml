@@ -160,6 +160,14 @@
         <item quantity="one">%1$d Gedanke</item>
         <item quantity="other">%1$d Gedanken</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s und mehr</string>
+    <string name="transcript_tools_searched_web">Im Web gesucht</string>
+    <string name="transcript_tools_searched_files">Dateien durchsucht</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s gelesen</string>
+    <string name="transcript_tools_changed_one">%1$s geändert</string>
 
     <!-- Question rows -->
     <string name="transcript_question">Frage</string>
