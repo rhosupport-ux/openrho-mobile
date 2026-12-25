@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Ingyen, ezen a %1$s-en.</string>
     <string name="settings_voice_page_free_note">Az Android hallja Önt és beszél; e csevegés saját modellje válaszol. Nincs kulcs.</string>
     <string name="settings_voice_page_free_footer">A Rho azzal a hanggal beszél, amelyet a Beszélnél választ.</string>
-    <string name="settings_voice_page_free_value">Az Ön munkamenetének modellje.</string>
+    <string name="settings_voice_page_free_value">A csevegés modellje</string>
     <string name="settings_voice_page_own_key_note">Saját %1$s-kulccsal.</string>
     <string name="settings_voice_page_speaks_talk">Élő beszélgetésben.</string>
     <string name="settings_voice_page_speaks_aloud">Válaszok felolvasása.</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">Ez egy Google-kulcs. A Google-beszélgetések a számítógépén keresztül futnak: ott adja hozzá a kulcsot.</string>
     <string name="settings_voice_page_key_chat">Ez egy %1$s-kulcs. A hanghoz OpenAI-kulcs szükséges.</string>
     <string name="settings_voice_page_read_answers">Válaszok felolvasása.</string>
-    <string name="settings_voice_page_read_answers_footer">A megtekintett munkamenet minden befejezett válasa automatikusan felolvasásra kerül. A válasz alatt lévő hangikonomra koppintva a felolvasás leállítható.</string>
+    <string name="settings_voice_page_read_answers_footer">A csevegésben, amit néz, minden befejeződött választ magától felolvasunk. A válasz alatti hangszóró megérintése leállítja.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Ingyen. A szavait ezen a %1$s-en írják le.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Ingyen. A %1$s már rendelkezik a hangokkal.</string>
-    <string name="settings_voice_page_maker_on_computer">A számítógépen.</string>
+    <string name="settings_voice_page_maker_on_computer">Az Ön számítógépén</string>
     <string name="settings_voice_page_maker_own_address">Saját címe.</string>
     <string name="settings_voice_page_maker_add_another">Egy másik hozzáadása.</string>
     <string name="settings_voice_page_maker_needs_key">Kulcs szükséges a számítógépén</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Kérdezi a %1$s-t…</string>
     <string name="settings_voice_page_maker_didnt_answer">A %1$s nem válaszolt.</string>
     <string name="settings_voice_page_maker_try_again">Próbálja újra.</string>
-    <string name="settings_voice_page_maker_needs_update">Frissítse az OpenRhot a számítógépen, hogy lássa, mit kínál a %1$s.</string>
+    <string name="settings_voice_page_maker_needs_update">Frissítse az OpenRho-t az Ön számítógépén, hogy lássa, mit kínál %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">A %1$s a modell és a hang kiválasztásával olvassa fel a válaszait.</string>
     <string name="settings_voice_page_maker_hears_footer">A %1$s a modell választásával írja le a szavait.</string>
     <string name="settings_voice_page_maker_names_no_models">A %1$s nem ad meg modellek. Írja be a kívántat.</string>
