@@ -299,6 +299,7 @@ extension VoiceFeatureTests {
         return events
       }
       $0.voiceCall.completeFunction = { id, output in answers.withValue { $0.append("\(id) \(output)") } }
+      $0.openCodeClient.modelCatalog = { _, _ in .init(models: [], defaultModel: nil) }
       $0.openCodeClient.createSession = { _, directory, _ in
         calls.withValue { $0.append("create") }
         return OpenCodeSession(id: "ses_new", title: "", projectID: "p", directory: directory, updatedAt: .distantPast)

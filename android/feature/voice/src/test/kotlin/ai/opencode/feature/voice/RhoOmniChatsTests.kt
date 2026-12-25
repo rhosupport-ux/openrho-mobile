@@ -1,6 +1,9 @@
 // OpenRho origin: new test file for OpenRho's rhobear-omni voice engine.
 package ai.opencode.feature.voice
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.DateClient
+import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.LockIsolated
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.append
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.copy
@@ -9,6 +12,8 @@ import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceCall
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceTest
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.model.OpenCodeModelCatalog
+import java.time.Instant
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -111,7 +116,10 @@ class RhoOmniChatsTests {
             VoiceFeature.State(server, draftDirectory = "/front", model = null).copy(activeRoute = VoiceRoute.serverRhoOmni)
         }.withPhase(VoiceFeature.State.Phase.Live)
         val store = h.store(state) {
+            this[DateClient] = DateClient.constant(Instant.EPOCH)
+            this[Clock] = ImmediateClock()
             this[OpenCodeClient] = this[OpenCodeClient].copy(
+                modelCatalog = { _, _ -> OpenCodeModelCatalog(models = emptyList(), defaultModel = null) },
                 createSession = { _, directory, _ -> calls.append("create $directory"); made },
                 getSession = { _, _ -> made },
                 sendDeliveredPrompt = { _, sessionID, _, _ -> calls.append("prompt $sessionID"); "msg_1" },
