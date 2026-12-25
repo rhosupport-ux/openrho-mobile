@@ -2,16 +2,20 @@
 <resources>
     <string name="settings_voice_page_hears_footer">那是訊息框裡的麥克風。即時通話時由 AI 自己聽：%1$s。</string>
     <string name="settings_voice_page_free_note">Android 負責聽你說話並唸出來，這個工作階段的模型負責回答。不需要金鑰。</string>
+    <string name="settings_voice_page_free_value">你的聊天模型</string>
     <string name="settings_voice_page_own_key_note">用你自己的 %1$s 金鑰</string>
     <string name="settings_voice_page_key_header">即時通話用的金鑰</string>
     <string name="settings_voice_page_key_footer">只有即時語音模型需要。OpenAI 或 xAI 的金鑰留在這台裝置上，Google 的金鑰要放在你的電腦上。工作階段用哪家提供者都行。</string>
     <string name="settings_voice_page_key_chats">工作階段用的金鑰</string>
     <string name="settings_voice_page_key_google">這是 Google 的金鑰。Google 的通話是透過你的電腦跑的：請在電腦上新增這個金鑰。</string>
     <string name="settings_voice_page_key_chat">這是 %1$s 的金鑰。語音需要 OpenAI 金鑰。</string>
+    <string name="settings_voice_page_read_answers_footer">你檢視的聊天中，每個已完成的回答都會自行朗讀。點一下下方的喇叭即可停止。</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_on_computer">在你的電腦上</string>
     <string name="settings_voice_page_maker_needs_key">需要在你的電腦上放金鑰</string>
     <string name="settings_voice_page_maker_make_key">在 %1$s 建立金鑰</string>
+    <string name="settings_voice_page_maker_needs_update">在你的電腦上更新 OpenRho，即可查看 %1$s 提供的內容。</string>
     <string name="settings_voice_page_maker_speaks_footer">先選模型、再選聲音，%1$s 就這樣念出你的答案。</string>
     <string name="settings_voice_page_maker_paid_play_footer">播放按鈕會唸一句話，大約 %1$d 個字，用你在 %2$s 的額度播放。</string>
     <string name="settings_voice_page_maker_stop">停止 %1$s</string>

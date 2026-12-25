@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">工作階段</string>
-    <string name="system_home_widget_sessions_description">你的工作階段，優先顯示需要你處理的項目</string>
+    <string name="system_home_widget_sessions_title">聊天</string>
+    <string name="system_home_widget_sessions_description">你的聊天，需要你處理的會排在前面</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="other">%d 個需要你處理</item>
     </plurals>
@@ -14,7 +14,7 @@
     <string name="system_home_widget_sessions_offline">離線 · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">離線</string>
     <string name="system_home_widget_sessions_refresh">重新整理</string>
-    <string name="system_home_widget_sessions_empty">尚無工作階段</string>
+    <string name="system_home_widget_sessions_empty">尚無聊天</string>
     <string name="system_home_widget_sessions_needs_input">需要你回應</string>
     <string name="system_home_widget_sessions_working_now">工作中</string>
     <string name="system_home_widget_sessions_last_seen_working">上次查看時仍在工作中</string>

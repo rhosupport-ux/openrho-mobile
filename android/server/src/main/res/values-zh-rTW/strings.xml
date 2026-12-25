@@ -60,20 +60,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">無法連線至 OpenRho 伺服器</string>
     <string name="server_error_folder_gone">資料夾已不存在</string>
-    <string name="server_error_uploads_unsupported">此伺服器不支援檔案附件。請更新伺服器上的 OpenRho。</string>
-    <string name="server_error_archiving_unsupported">此伺服器不支援封存。請更新伺服器上的 OpenRho。</string>
+    <string name="server_error_uploads_unsupported">這台電腦還不支援接收檔案。請更新這台電腦上的 OpenRho。</string>
+    <string name="server_error_chat_connectors_unsupported">這台電腦沒有聊天連接器。請更新這台電腦上的 OpenRho。</string>
+    <string name="server_error_archiving_unsupported">這台電腦還不能封存。請更新這台電腦上的 OpenRho。</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho 未獲准存取區域網路上的裝置。請在設定中開啟 OpenRho 的「附近的裝置」權限，然後再試一次。</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">未命名工作階段</string>
+    <string name="server_session_title_untitled">新聊天</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell 已被強制終止</string>
     <string name="server_tool_shell_exit_code">命令已結束，結束代碼為 %1$d</string>
-    <string name="server_notice_session_update">工作階段更新</string>
+    <string name="server_notice_session_update">聊天更新</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">連線失敗</string>
@@ -96,8 +97,8 @@
     <string name="server_pairing_origin_path">包含路徑，但伺服器必須位於網址的根目錄</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">伺服器</string>
-    <string name="server_friendly_name_numbered">伺服器 %1$s</string>
+    <string name="server_friendly_name_fallback">你的電腦</string>
+    <string name="server_friendly_name_numbered">電腦 %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">訊息送出後連線中斷，訊息可能已送達。</string>
@@ -108,8 +109,8 @@
     <string name="server_error_load_server_details">無法載入伺服器詳細資訊</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">此配對碼已過期或已被使用。請在 OpenRho 桌面版建立新的配對碼（設定 → 配對）。</string>
-    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新伺服器上的 OpenRho，或手動新增伺服器。</string>
+    <string name="server_error_pairing_expired">這個配對碼已過期或已被使用。請到電腦上的 OpenRho 重新取得一組：機器 → 配對手機（舊版本：設定 → 配對）。</string>
+    <string name="server_error_pairing_unsupported">這台電腦還不支援配對連結。請更新這台電腦上的 OpenRho，或自行輸入它的位址。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">請輸入有效的 HTTP 或 HTTPS 伺服器 URL。</string>
@@ -124,9 +125,9 @@
     <string name="server_error_list_folder">伺服器無法列出此資料夾的內容</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">無法載入專案與工作階段</string>
-    <string name="server_error_load_session_family">無法載入工作階段家族</string>
-    <string name="server_error_load_session_ancestry">無法載入目前工作階段的上層關係</string>
+    <string name="server_error_load_projects_and_sessions">無法載入專案和聊天</string>
+    <string name="server_error_load_session_family">無法載入聊天的輔助工具</string>
+    <string name="server_error_load_session_ancestry">無法載入使用中的聊天</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">已在其他地方回答</string>

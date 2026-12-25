@@ -22,7 +22,7 @@
     <string name="voice_unmute">取消靜音</string>
     <string name="voice_stage_pause">暫停</string>
     <string name="voice_stage_camera">相機</string>
-    <string name="voice_transcript_empty">對你的工作階段說點話吧。</string>
+    <string name="voice_transcript_empty">跟你的代理程式說點話吧。</string>
     <string name="voice_transcript_you">你</string>
     <string name="voice_transcript_user_line_description">你：%1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">聆聽中</string>
     <string name="voice_status_ending">結束中…</string>
     <string name="voice_status_ended">已結束</string>
-    <string name="voice_session_new_title">新增工作階段</string>
+    <string name="voice_session_new_title">新聊天</string>
     <string name="voice_call_note_builtin_fallback">這次通話使用內建委派者</string>
 
     <!-- Floating call tag and spoken length -->
@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">離線</string>
     <string name="voice_provider_place_phone">這台手機</string>
     <string name="voice_provider_place_tablet">這台平板</string>
+    <string name="voice_provider_brand_computer_account">你電腦的帳戶</string>
     <string name="voice_provider_brand_openai_account">你的 OpenAI 帳號</string>
     <string name="voice_provider_name">%2$s 上的 %1$s</string>
     <string name="voice_provider_subtitle">在 %1$s 上</string>
@@ -106,10 +107,10 @@
     <string name="voice_provider_key_placeholder">%1$s API 金鑰</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">伺服器上的金鑰</string>
+    <string name="voice_key_source_server_row_title">你電腦上的金鑰</string>
     <string name="voice_key_source_phone_footer">通話使用你自己的 OpenAI 或 xAI 金鑰。</string>
-    <string name="voice_key_source_server_footer">通話使用你伺服器上的 %1$s 金鑰。</string>
-    <string name="voice_key_source_opencode_footer">通話費用計入你的 OpenRho Console 工作區。</string>
+    <string name="voice_key_source_server_footer">通話會使用你電腦上的 %1$s 金鑰。</string>
+    <string name="voice_key_source_opencode_footer">通話費用會計入你電腦已登入的帳戶。</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">在這台手機上設定</string>
@@ -117,18 +118,18 @@
     <string name="voice_fix_choose_provider">選擇提供者</string>
     <string name="voice_fix_update_opencode">更新 OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s 需要更新 OpenRho 才能使用語音通話。</string>
-    <string name="voice_diagnosis_your_server_needs_update">你的伺服器需要更新 OpenRho 才能使用語音通話。</string>
+    <string name="voice_diagnosis_your_server_needs_update">你的電腦需要更新版的 OpenRho 才能講語音通話。</string>
     <string name="voice_diagnosis_no_key">%1$s 沒有語音通話所需的金鑰。</string>
-    <string name="voice_diagnosis_your_server_no_key">你的伺服器沒有語音通話所需的金鑰。</string>
+    <string name="voice_diagnosis_your_server_no_key">你的電腦沒有語音通話用的金鑰。</string>
     <string name="voice_diagnosis_unreachable">無法連線至 %1$s。</string>
-    <string name="voice_diagnosis_your_server_unreachable">無法連線至你的伺服器。</string>
+    <string name="voice_diagnosis_your_server_unreachable">無法連上你的電腦。</string>
     <string name="voice_diagnosis_failed">%1$s 無法開始通話。</string>
-    <string name="voice_diagnosis_your_server_failed">你的伺服器無法開始通話。</string>
+    <string name="voice_diagnosis_your_server_failed">你的電腦無法開始通話。</string>
     <string name="voice_diagnosis_key_rejected">OpenAI 未接受這台%1$s上的金鑰。</string>
     <string name="voice_diagnosis_missing_phone_key">新增你的 %1$s API 金鑰，即可從這台%2$s通話。</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">請在設定中允許存取麥克風，才能與工作階段通話。</string>
+    <string name="voice_error_microphone_denied">在設定中允許存取麥克風，才能跟你的代理程式說話。</string>
     <string name="voice_error_audio_format_unavailable">不支援此音訊硬體格式。</string>
     <string name="voice_error_audio_engine_rejected">無法啟動通話音訊。請稍後再試。</string>
     <string name="voice_error_server_unsupported">此伺服器需要更新 OpenRho 才能使用語音通話</string>
@@ -176,9 +177,9 @@
     <string name="voice_open_link_card_title">開啟 %1$s？</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">工作階段</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live 會直接將任務委派給畫面上的工作階段。選擇 OpenAI 語音提供者，即可使用 OpenRho 工作階段。</string>
-    <string name="voice_delegator_unavailable_engine">%1$s 會直接將任務委派給畫面上的工作階段。將語音模型切換為 GPT-Live，即可使用 OpenRho 工作階段。</string>
+    <string name="voice_delegator_session_fallback">聊天</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live 會直接轉到畫面上的聊天。選 OpenAI 語音提供者就能用 OpenRho 聊天。</string>
+    <string name="voice_delegator_unavailable_engine">%1$s 會直接轉到畫面上的聊天。把語音模型換成 GPT-Live 就能用 OpenRho 聊天。</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d 秒</string>
@@ -190,4 +191,8 @@
     <string name="voice_replay_track_voice">語音</string>
     <string name="voice_replay_track_delegator">委派者</string>
     <string name="voice_replay_track_tools">工具</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_needs_newer_openrho">你的電腦需要更新版的 OpenRho。</string>
+    <string name="voice_maker_error_needs_update">更新你電腦上的 OpenRho</string>
 </resources>
