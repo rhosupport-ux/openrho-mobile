@@ -162,8 +162,8 @@ struct PhoneMailView: View {
           .font(.subheadline)
           .accessibilityIdentifier("mail-problem")
       }
-      if let maker = store.maker, let help = URL(string: maker.help) {
-        Link(maker.takesPassword ? "How to Make One at \(maker.name)" : "Read Why at \(maker.name)", destination: help)
+      if let maker = store.maker {
+        Link(maker.takesPassword ? "How to Make One at \(maker.name)" : "Read Why at \(maker.name)", destination: maker.help)
           .font(.subheadline)
       }
       HStack(spacing: 8) {
