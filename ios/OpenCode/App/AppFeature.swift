@@ -1130,7 +1130,7 @@ struct AppFeature {
       case .draft, .words:
         state.systemActionError = onlySingleChatsMessage
         return .none
-      case .session, .lastViewed: break
+      case .session, .lastViewed, .mail: break
       }
     }
     let sessionID: String? = switch action.destination {
