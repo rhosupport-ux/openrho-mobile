@@ -192,6 +192,10 @@
         <item quantity="one">%1$d एजेंट से पूछा</item>
         <item quantity="other">%1$d एजेंटों से पूछा</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s का उपयोग %2$d बार हुआ</item>
+        <item quantity="other">%1$s का उपयोग %2$d बार हुआ</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">प्रश्न</string>
