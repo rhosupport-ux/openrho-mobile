@@ -126,7 +126,7 @@ struct SessionSettingsView: View {
         NavigationLink {
           WhatMayItDoView(server: home.server)
         } label: {
-          SettingsRow("What May It Do", symbol: "hand.raised.fill", color: .orange)
+          SettingsRow("Permissions", symbol: "hand.raised.fill", color: .orange)
         }
         .accessibilityIdentifier("settings-what-may-it-do")
         if !home.onlyChats {

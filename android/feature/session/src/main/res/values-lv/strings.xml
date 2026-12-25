@@ -149,9 +149,9 @@
     <string name="session_menu_thinking_hidden">Paslēpta</string>
     <string name="session_guard_menu_title">Kā brīvi darboties?</string>
     <string name="session_guard_mode_ask">Jautā pirms</string>
-    <string name="session_guard_mode_big">Jautā par lielām lietām</string>
-    <string name="session_guard_mode_go">Tālāk</string>
-    <string name="session_guard_go_sign_description">Tālāk ir ieslēgts. Nekas netiek jautāts. Pieskaries, lai atkārtoti jautātu par lielām lietām.</string>
+    <string name="session_guard_mode_big">Jautāt pirms lielām izmaiņām</string>
+    <string name="session_guard_mode_go">Pilna piekļuve</string>
+    <string name="session_guard_go_sign_description">Pilna piekļuve ir ieslēgta. Nekas netiek jautāts. Pieskaries, lai pirms lielām izmaiņām atkal jautātu.</string>
     <string name="session_guard_switch_on_computer">Ieslēdz to savā datorā</string>
     <string name="session_read_answers_aloud">Lasīt atbildes balsī</string>
     <string name="session_export">Eksportēt</string>

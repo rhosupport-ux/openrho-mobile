@@ -262,7 +262,7 @@
     <string name="composer_guard_level_live">此服务器被标记为 Live：当前有人正在使用。因此每次都会询问，无法选择“始终允许”。</string>
     <string name="composer_guard_level_change">可以在此进行修改、重启和删除。</string>
     <string name="composer_guard_waits_since">自 %1$s 起等待</string>
-    <string name="composer_guard_allowed_from_now">今后允许：%1$s。可在“设置”中的“允许执行的操作”撤回。</string>
+    <string name="composer_guard_allowed_from_now">今后允许：%1$s。可在“设置”的“权限”中撤回。</string>
     <string name="composer_guard_scope_selected">已选择</string>
     <string name="composer_guard_yes_once">是，仅一次</string>
     <string name="composer_guard_yes_chat">是，在此会话中</string>

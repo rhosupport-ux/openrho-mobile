@@ -187,7 +187,7 @@ nonisolated struct VoiceProviderOption: Equatable, Identifiable, Sendable {
     case .openAI: "OpenAI"
     case .openCode: "Your Computer’s Account"
     case .gemini: "Gemini Live"
-    case .openAIAccount: "Your OpenAI Account"
+    case .openAIAccount: "OpenAI"
     case .rhobear: "RHOBEAR"
     case nil: placeName
     }

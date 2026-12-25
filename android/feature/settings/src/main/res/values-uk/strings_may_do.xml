@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Що дозволено робити</string>
+    <string name="settings_may_do_title">Дозволи</string>
     <string name="settings_may_do_every_chat">Усі чати</string>
     <string name="settings_may_do_every_chat_footer">Змініть це для окремого чату в його меню. Для всіх чатів — змініть на комп’ютері.</string>
     <string name="settings_may_do_mode_ask">Спершу запитувати</string>
-    <string name="settings_may_do_mode_big">Запитувати про важливе</string>
-    <string name="settings_may_do_mode_go">Просто діяти</string>
+    <string name="settings_may_do_mode_big">Запитувати перед великими змінами</string>
+    <string name="settings_may_do_mode_go">Повний доступ</string>
     <string name="settings_may_do_allowed_header">Завжди дозволено</string>
     <string name="settings_may_do_empty">Поки нічого. Запитуватиме щоразу.</string>
-    <string name="settings_may_do_take_back">Відкликати</string>
+    <string name="settings_may_do_take_back">Видалити</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Відкликати %1$s</string>
     <string name="settings_may_do_take_back_footer">Якщо відкликати, запитуватиме знову.</string>
