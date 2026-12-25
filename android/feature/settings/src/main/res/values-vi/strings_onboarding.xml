@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Mới</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Phiên mới</string>
+    <string name="settings_whatsnew_action_new_session">Cuộc trò chuyện mới</string>
     <string name="settings_whatsnew_action_try_it">Thử ngay</string>
-    <string name="settings_whatsnew_action_try_it_hint">Mở phiên mới với lời nhắc đã nhập sẵn</string>
+    <string name="settings_whatsnew_action_try_it_hint">Mở một cuộc trò chuyện mới với lời nhắc đã điền sẵn</string>
     <string name="settings_whatsnew_action_choose_model">Chọn mô hình</string>
     <string name="settings_whatsnew_action_start_call">Bắt đầu cuộc gọi</string>
     <string name="settings_whatsnew_action_set_up_voice">Thiết lập giọng nói</string>
@@ -19,18 +19,19 @@
     <string name="settings_whatsnew_action_open_page">Mở %1$s</string>
     <string name="settings_whatsnew_page_servers">Máy chủ</string>
     <string name="settings_resonance_clipboard_empty">Bảng tạm đang trống</string>
-    <string name="settings_resonance_link_problem">Nhập liên kết ghép cặp đầy đủ từ Cài đặt → Ghép cặp trong OpenRho desktop.</string>
+    <string name="settings_resonance_link_problem">Nhập đầy đủ liên kết ghép cặp từ Machines → Pair a Phone trong OpenRho trên máy tính của bạn (bản cũ: Settings → Pairing).</string>
     <string name="settings_resonance_scan_code">Quét mã</string>
     <string name="settings_resonance_paste_link">Dán liên kết</string>
     <string name="settings_resonance_no_camera_title">Không có camera khả dụng</string>
     <string name="settings_resonance_camera_off_title">Quyền truy cập camera đang tắt</string>
     <string name="settings_resonance_camera_off_message">Cho phép quyền truy cập camera trong Cài đặt để quét mã ghép cặp, hoặc dán liên kết thay thế.</string>
-    <string name="settings_resonance_no_camera_message">Sao chép liên kết ghép cặp từ Cài đặt → Ghép cặp trong OpenRho desktop trên máy chủ của bạn, rồi dán vào đây.</string>
+    <string name="settings_resonance_no_camera_message">Sao chép liên kết ghép cặp từ Machines → Pair a Phone trong OpenRho trên máy tính của bạn (bản cũ: Settings → Pairing), rồi dán vào đây.</string>
+    <string name="settings_resonance_connected">Máy tính của bạn đã kết nối.</string>
     <string name="settings_resonance_failure_title">Không thể ghép cặp</string>
     <string name="settings_resonance_copy_error_report">Sao chép báo cáo lỗi</string>
     <string name="settings_resonance_add_server">Thêm máy chủ</string>
     <string name="settings_resonance_link_header">Liên kết ghép cặp</string>
-    <string name="settings_resonance_link_hint">Sao chép liên kết từ **Cài đặt → Ghép cặp** trong OpenRho desktop.</string>
+    <string name="settings_resonance_link_hint">Sao chép nó từ **Machines → Pair a Phone** trong OpenRho trên máy tính của bạn.</string>
     <string name="settings_resonance_name_header">Tên máy chủ (tùy chọn)</string>
     <string name="settings_resonance_name_label">Tên máy chủ</string>
     <string name="settings_resonance_paste">Dán</string>
@@ -40,7 +41,7 @@
     <string name="settings_resonance_password_header">Mật khẩu (tùy chọn)</string>
     <string name="settings_resonance_hide_password">Ẩn mật khẩu</string>
     <string name="settings_resonance_show_password">Hiện mật khẩu</string>
-    <string name="settings_resonance_password_hint">Dùng mật khẩu đã thiết lập cho máy chủ OpenRho của bạn. Để xem mật khẩu, hãy chạy lệnh rho service get password trên máy tính đó.</string>
+    <string name="settings_resonance_password_hint">Dùng mật khẩu đã thiết lập cho máy chủ OpenRho của bạn. Muốn xem, hãy chạy rho service get password trên máy tính đó.</string>
     <string name="settings_resonance_address_problem">Nhập địa chỉ máy chủ HTTP hoặc HTTPS hợp lệ.</string>
     <string name="settings_resonance_no_link_prompt">Không có liên kết ghép cặp?</string>
     <string name="settings_resonance_enter_address">Nhập địa chỉ máy chủ</string>
@@ -55,4 +56,6 @@
     <string name="settings_resonance_header_add">Thêm tiêu đề</string>
     <string name="settings_resonance_headers_detail">Được gửi kèm mọi yêu cầu, dành cho proxy đứng trước máy chủ như Cloudflare Access.</string>
     <string name="settings_resonance_pair">Ghép cặp</string>
+    <string name="settings_resonance_scan_where">Trong OpenRho trên máy tính của bạn: Machines, rồi Pair a Phone.</string>
+    <string name="settings_resonance_pairing_note">Điện thoại và máy tính của bạn\nđang tìm thấy nhau.</string>
 </resources>

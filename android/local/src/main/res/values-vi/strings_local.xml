@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">Cuộc trò chuyện này không còn tồn tại</string>
     <string name="local_chat_delete_failed">Không xóa được phiên này</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Không thể lưu cuộc trò chuyện này trên %1$s này</string>
     <string name="local_still_answering">Vẫn đang trả lời. Dừng nó trước, hoặc chờ thêm.</string>
     <string name="local_answering_elsewhere">Vẫn đang trả lời ở một phiên khác. Dừng phiên đó trước, hoặc chờ thêm.</string>
     <string name="local_text_only">Mô hình trên %1$s này chỉ đọc văn bản. Hãy gửi nội dung này lên máy tính của bạn.</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">Câu trả lời bị dừng khi bạn rời khỏi ứng dụng. Mô hình trên %1$s này chỉ trả lời được khi ứng dụng còn mở.</string>
     <string name="local_tool_stopped">Đã dừng</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$s chưa tiếp quản được cuộc trò chuyện. Hãy cập nhật OpenRho ở đó.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Không thể chuyển cuộc trò chuyện này cho %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">Mô hình của cuộc trò chuyện này không còn trên %1$s này. Hãy chọn mô hình khác.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Đăng nhập đã bị đóng nên không có gì thay đổi. Chạm lại khi bạn sẵn sàng.</string>

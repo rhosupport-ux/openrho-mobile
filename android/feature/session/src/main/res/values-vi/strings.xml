@@ -13,11 +13,12 @@
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <!-- %1$s is the name of a branch -->
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <string name="session_pushed_sign_in">Đăng nhập GitHub trên máy tính của bạn để xem kết quả kiểm tra ở đây.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Hiện tác nhân phụ, script và shell đang chạy</string>
     <string name="session_background_work_collapsed_description">Đã thu gọn</string>
     <string name="session_background_work_expanded_description">Đã mở rộng</string>
-    <string name="session_background_work_open_subagent_label">Mở phiên của tác nhân phụ</string>
+    <string name="session_background_work_open_subagent_label">Mở cuộc trò chuyện của tác nhân phụ</string>
     <string name="session_background_work_show_shell_label">Hiện đầu ra của shell</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
@@ -60,7 +61,8 @@
     <string name="session_delivery_steer">Điều hướng</string>
     <string name="session_delivery_queue">Xếp hàng</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Chọn nơi bắt đầu phiên</string>
+    <string name="session_draft_project_choose_label">Chọn nơi bắt đầu cuộc trò chuyện</string>
+    <string name="session_draft_computer_choose">Chọn Máy tính</string>
     <string name="session_project_choose_folder">Chọn thư mục…</string>
     <string name="session_project_all_projects">Tất cả dự án</string>
     <string name="session_project_selected_description">Đã chọn</string>
@@ -81,8 +83,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Không thể đổi tên</string>
     <string name="session_sheet_status_description">Trạng thái</string>
-    <string name="session_rename_title">Đổi tên phiên</string>
-    <string name="session_untitled_title">Phiên</string>
+    <string name="session_rename_title">Đổi tên cuộc trò chuyện</string>
+    <string name="session_untitled_title">Cuộc trò chuyện</string>
     <string name="session_pin">Ghim</string>
     <string name="session_pinned">Đã ghim</string>
     <string name="session_unread">Chưa đọc</string>
@@ -111,11 +113,11 @@
     <string name="session_timers_delete_title">Xóa bộ hẹn giờ này?</string>
     <string name="session_sheet_media">Đa phương tiện</string>
     <string name="session_sheet_media_value">Tệp và liên kết</string>
-    <string name="session_delete_session">Xóa phiên</string>
+    <string name="session_delete_session">Xóa cuộc trò chuyện</string>
     <string name="session_rename_placeholder">Tiêu đề</string>
     <string name="session_auto_rename">Tự động đổi tên</string>
     <string name="session_delete_confirm_title">Xóa “%1$s”?</string>
-    <string name="session_delete_confirm_message">Thao tác này xóa phiên khỏi máy chủ cho mọi ứng dụng khách.</string>
+    <string name="session_delete_confirm_message">Việc này sẽ xóa cuộc trò chuyện khỏi máy chủ trên tất cả các thiết bị.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Chuyển sang chạy nền</string>
     <string name="session_move_to_background_hint">Tiếp tục công việc đang chạy ở chế độ nền để tác nhân đọc tin nhắn tiếp theo của bạn</string>
@@ -155,23 +157,23 @@
     <string name="session_dictation_preparing">Đang chuẩn bị nhập bằng giọng nói…</string>
     <string name="session_message_placeholder">Tin nhắn</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Quay lại phiên chính</string>
-    <string name="session_header_open_from_catch_up_label">Mở phiên và thoát xem cập nhật</string>
-    <string name="session_header_show_details_label">Hiện chi tiết phiên</string>
+    <string name="session_back_to_main_description">Về cuộc trò chuyện chính</string>
+    <string name="session_header_open_from_catch_up_label">Mở cuộc trò chuyện và rời mục Xem cập nhật</string>
+    <string name="session_header_show_details_label">Hiện chi tiết cuộc trò chuyện</string>
     <string name="session_header_syncing_description">Đang đồng bộ</string>
     <string name="session_header_last_known_description">Trạng thái gần nhất</string>
     <string name="session_menu_more_description">Nhiều lựa chọn hơn</string>
     <string name="session_unpin">Bỏ ghim</string>
-    <string name="session_copy_session_id">Sao chép ID phiên</string>
+    <string name="session_copy_session_id">Sao chép ID cuộc trò chuyện</string>
     <string name="session_mark_as_read">Đánh dấu đã đọc</string>
     <string name="session_mark_as_unread">Đánh dấu chưa đọc</string>
     <string name="session_unmute">Bật thông báo</string>
     <string name="session_menu_export_expanded_description">Đã mở rộng</string>
     <string name="session_menu_export_collapsed_description">Đã thu gọn</string>
-    <string name="session_info">Thông tin phiên</string>
+    <string name="session_info">Thông tin cuộc trò chuyện</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
-    <string name="session_load_failed_title">Không thể tải phiên</string>
+    <string name="session_load_failed_title">Không tải được cuộc trò chuyện</string>
     <string name="session_location_share_failed_title">Không thể chia sẻ vị trí</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Dừng shell này?</string>
@@ -270,6 +272,7 @@
     <string name="session_talk_stays_here">Miễn phí, không cần khóa. Giọng nói của bạn ở lại trên thiết bị này; chỉ có phần lời được gửi vào phiên này.</string>
     <string name="session_talk_leaves">Không cần khóa. Thiết bị này chưa tự chuyển giọng nói thành lời bằng ngôn ngữ của bạn, nên dịch vụ giọng nói của nó làm việc đó trên máy chủ của nhà sản xuất. Phần lời sẽ được gửi vào phiên này.</string>
     <string name="session_talk_needs_key">Giọng bạn chọn chưa có khóa. Từ giờ đến lúc đó bạn có thể nói chuyện miễn phí.</string>
+    <string name="session_talk_needs_update">Giọng bạn chọn cần bản OpenRho mới hơn trên máy tính của bạn. Tạm thời bạn vẫn có thể trò chuyện miễn phí.</string>
     <string name="session_start_voice_call_description">Bắt đầu cuộc gọi thoại</string>
     <string name="session_model_level_default">Mặc định</string>
 
@@ -283,7 +286,7 @@
     <string name="session_server_lost">%1$s đã tắt hoặc không có internet</string>
     <string name="session_server_not_connected">%1$s chưa được kết nối</string>
     <string name="session_server_no_internet">Bạn không có internet</string>
-    <string name="session_server_chats_readable">Bạn vẫn có thể đọc các cuộc trò chuyện tại đây</string>
+    <string name="session_server_chats_readable">Các cuộc trò chuyện của bạn vẫn ở đây để đọc</string>
     <string name="session_server_maybe_closed">Có thể OpenRho đang đóng ở đó</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Lần cuối nhìn thấy: %1$s</string>
@@ -302,31 +305,36 @@
     <string name="session_something_went_wrong_sentence">Đã xảy ra lỗi.</string>
     <string name="session_load_earlier_failed">Không thể tải tin nhắn trước đó</string>
     <string name="session_move_to_background_failed">Không thể chuyển sang nền: %1$s</string>
-    <string name="session_move_failed_reason">Không thể di chuyển phiên</string>
+    <string name="session_move_failed_reason">Không chuyển được cuộc trò chuyện</string>
     <string name="session_delivery_waiting_to_send">Đang chờ gửi</string>
-    <string name="session_create_failed">Không thể tạo phiên.</string>
+    <string name="session_create_failed">Không tạo được cuộc trò chuyện.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Hãy cập nhật OpenRho trên máy tính này để bắt đầu ở đây.</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connectors_empty">Máy tính này không có kết nối nào.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Đọc thêm một chút: %1$s token</string>
+    <string name="session_chat_connectors_connect_hint">Hãy kết nối nó trên máy tính của bạn.</string>
     <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Những thứ đang bật làm tăng nhẹ mỗi câu trả lời: khoảng %1$s token.</string>
+    <string name="session_chat_connectors_free">Tất cả đều tắt. Hãy bật những gì cuộc trò chuyện này cần. Mỗi thứ đều làm tăng nhẹ mỗi câu trả lời.</string>
     <string name="session_switch_agent_failed">Không thể đổi tác nhân: %1$s</string>
     <string name="session_switch_model_failed">Không thể đổi mô hình: %1$s</string>
     <string name="session_pending_send_now_failed_details">Không thể gửi ngay tin nhắn đang chờ: %1$s</string>
     <string name="session_pending_cancel_failed_details">Không thể hủy tin nhắn đang chờ: %1$s</string>
     <string name="session_pending_queue_failed_details">Không thể xếp hàng tin nhắn đang chờ: %1$s</string>
     <string name="session_stopped_before_sent">Bị gián đoạn trước khi gửi</string>
-    <string name="session_stop_failed">Không thể dừng phiên</string>
+    <string name="session_stop_failed">Không dừng được cuộc trò chuyện</string>
     <string name="session_undo_message_failed">Không thể hoàn tác tin nhắn: %1$s</string>
     <string name="session_revert_failed">Không thể hoàn nguyên</string>
     <string name="session_revert_failed_details">Không thể hoàn nguyên: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Không thể đổi tên phiên</string>
-    <string name="session_sheet_compact_failed_title">Không thể nén phiên</string>
-    <string name="session_sheet_fork_failed_title">Không thể tách nhánh phiên</string>
+    <string name="session_sheet_rename_failed_title">Không thể đổi tên cuộc trò chuyện</string>
+    <string name="session_sheet_compact_failed_title">Không thể làm nhỏ gọn cuộc trò chuyện</string>
+    <string name="session_sheet_fork_failed_title">Không thể tách nhánh cuộc trò chuyện</string>
     <string name="session_sheet_save_export_failed">Không thể lưu bản xuất</string>
-    <string name="session_sheet_export_failed_title">Không thể xuất phiên</string>
+    <string name="session_sheet_export_failed_title">Không thể xuất cuộc trò chuyện</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Máy chủ không hỗ trợ tệp</string>
@@ -339,19 +347,20 @@
         <item quantity="other">Không thể thêm %1$d tệp.</item>
     </plurals>
     <string name="session_large_upload_title">Tải lên %1$s?</string>
-    <string name="session_large_upload_message_one">“%1$s” là tệp lớn. Tin nhắn sẽ được gửi khi tải lên máy chủ của bạn xong.</string>
+    <string name="session_large_upload_message_one">“%1$s” là một tệp lớn. Tin nhắn sẽ được gửi khi việc tải lên máy tính của bạn hoàn tất.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="other">Có %1$d tệp lớn. Tin nhắn sẽ được gửi khi tải lên máy chủ của bạn xong.</item>
+        <item quantity="other">Có %1$d tệp lớn. Tin nhắn sẽ được gửi khi việc tải lên máy tính của bạn hoàn tất.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Phiên mới</string>
+    <string name="session_new_session_title">Cuộc trò chuyện mới</string>
     <string name="session_pasted_text_screen_title">Văn bản đã dán</string>
     <string name="session_pasted_text_viewer_screen_title">Trình xem văn bản đã dán</string>
     <string name="session_context_summary">%1$d%% của %2$s</string>
     <string name="session_context_accessibility_value">Đã dùng %1$d%% trong tổng số %2$s token</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_no_models_title">Còn một việc, trên máy tính của bạn</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Không thể làm mới kết quả</string>
@@ -359,7 +368,7 @@
     <string name="session_shell_stop_failed">Không thể dừng shell</string>
     <string name="session_quote_remove_description">Xóa trích dẫn</string>
     <string name="session_quote_comment_placeholder">Thêm bình luận (tùy chọn)…</string>
-    <string name="session_media_title">Tệp phương tiện của phiên</string>
+    <string name="session_media_title">Đa phương tiện trong cuộc trò chuyện</string>
     <string name="session_media_filter_media">Đa phương tiện</string>
     <string name="session_media_filter_files">Tệp</string>
     <string name="session_media_filter_links">Liên kết</string>
@@ -371,11 +380,11 @@
     <string name="session_media_open_click_label">Mở</string>
     <string name="session_media_open_link_click_label">Mở liên kết</string>
     <string name="session_media_empty_media_title">Chưa có đa phương tiện</string>
-    <string name="session_media_empty_media_message">Hình ảnh, video và âm thanh được chia sẻ trong phiên này sẽ hiện ở đây.</string>
+    <string name="session_media_empty_media_message">Hình ảnh, video và âm thanh được chia sẻ trong cuộc trò chuyện này sẽ hiện ở đây.</string>
     <string name="session_media_empty_files_title">Chưa có tệp</string>
-    <string name="session_media_empty_files_message">Tài liệu và văn bản đã dán từ phiên này sẽ hiện ở đây.</string>
+    <string name="session_media_empty_files_message">Tài liệu và văn bản đã dán trong cuộc trò chuyện này sẽ hiện ở đây.</string>
     <string name="session_media_empty_links_title">Chưa có liên kết</string>
-    <string name="session_media_empty_links_message">Các liên kết web được chia sẻ trong phiên này sẽ hiện ở đây.</string>
+    <string name="session_media_empty_links_message">Liên kết web được chia sẻ trong cuộc trò chuyện này sẽ hiện ở đây.</string>
     <string name="session_media_earlier_note">Các tin nhắn trước đó chưa được tải.</string>
     <string name="session_media_load_earlier">Tải tin nhắn trước đó</string>
     <string name="session_media_loading_earlier">Đang tải…</string>

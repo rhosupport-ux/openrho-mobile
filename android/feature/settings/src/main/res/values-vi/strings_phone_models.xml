@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_chat">Bắt đầu cuộc trò chuyện</string>
+    <string name="settings_phone_models_intro">Chúng trả lời mà không cần máy tính. Miễn phí, không cần internet. Những gì bạn viết nằm lại trên %1$s này, trừ khi bạn cho một trình kết nối dùng đến.</string>
+    <string name="settings_phone_models_cannot_run">Mô hình trò chuyện không chạy được trên %1$s này. Chúng cần loại bộ xử lý mới hơn. Giọng nói thì chạy được.</string>
     <string name="settings_phone_models_note_freed">Đã xóa %1$s. Đã giải phóng %2$s.</string>
     <string name="settings_phone_models_note_deleted">Đã xóa %1$s.</string>
     <string name="settings_phone_models_empty">Chưa có gì trên %1$s này.</string>

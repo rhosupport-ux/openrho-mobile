@@ -60,20 +60,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Không thể kết nối với máy chủ OpenRho</string>
     <string name="server_error_folder_gone">Thư mục không còn tồn tại</string>
-    <string name="server_error_uploads_unsupported">Máy chủ này không hỗ trợ tệp đính kèm. Hãy cập nhật OpenRho trên máy chủ của bạn.</string>
-    <string name="server_error_archiving_unsupported">Máy chủ này không hỗ trợ lưu trữ. Hãy cập nhật OpenRho trên máy chủ của bạn.</string>
+    <string name="server_error_uploads_unsupported">Máy tính này chưa nhận tệp. Hãy cập nhật OpenRho trên đó.</string>
+    <string name="server_error_chat_connectors_unsupported">Máy tính này chưa có bộ kết nối cuộc trò chuyện. Hãy cập nhật OpenRho trên đó.</string>
+    <string name="server_error_archiving_unsupported">Máy tính này chưa lưu trữ được. Hãy cập nhật OpenRho trên đó.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho chưa được phép kết nối với thiết bị trên mạng cục bộ. Hãy bật quyền Thiết bị ở gần cho OpenRho trong Cài đặt rồi thử lại.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Phiên chưa đặt tên</string>
+    <string name="server_session_title_untitled">Cuộc trò chuyện mới</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell đã bị buộc dừng</string>
     <string name="server_tool_shell_exit_code">Lệnh đã thoát với mã %1$d</string>
-    <string name="server_notice_session_update">Cập nhật phiên</string>
+    <string name="server_notice_session_update">Cập nhật cuộc trò chuyện</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Kết nối thất bại</string>
@@ -96,8 +97,8 @@
     <string name="server_pairing_origin_path">chứa đường dẫn, trong khi máy chủ phải nằm ở gốc địa chỉ</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Máy chủ</string>
-    <string name="server_friendly_name_numbered">Máy chủ %1$s</string>
+    <string name="server_friendly_name_fallback">Máy tính của bạn</string>
+    <string name="server_friendly_name_numbered">Máy tính %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Kết nối bị ngắt sau khi gửi tin nhắn, nên tin nhắn có thể đã đến nơi.</string>
@@ -108,8 +109,8 @@
     <string name="server_error_load_server_details">Không thể tải thông tin máy chủ</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Mã ghép cặp này đã hết hạn hoặc đã được dùng. Hãy tạo mã mới trong OpenRho desktop (Cài đặt → Đang ghép cặp).</string>
-    <string name="server_error_pairing_unsupported">Máy chủ này không hỗ trợ liên kết ghép cặp. Hãy cập nhật OpenRho trên máy chủ của bạn, hoặc thêm máy chủ thủ công.</string>
+    <string name="server_error_pairing_expired">Mã ghép cặp này đã hết hạn hoặc đã được dùng. Hãy tạo mã mới trong OpenRho trên máy tính của bạn: Machines → Pair a Phone (bản cũ: Settings → Pairing).</string>
+    <string name="server_error_pairing_unsupported">Máy tính này chưa biết liên kết ghép cặp. Hãy cập nhật OpenRho trên đó, hoặc tự nhập địa chỉ của nó.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Nhập URL máy chủ HTTP hoặc HTTPS hợp lệ.</string>
@@ -124,9 +125,9 @@
     <string name="server_error_list_folder">Máy chủ không thể liệt kê nội dung thư mục này</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Không thể tải dự án và phiên</string>
-    <string name="server_error_load_session_family">Không thể tải nhóm phiên liên quan</string>
-    <string name="server_error_load_session_ancestry">Không thể tải các phiên cha của phiên đang hoạt động</string>
+    <string name="server_error_load_projects_and_sessions">Không thể tải dự án và cuộc trò chuyện</string>
+    <string name="server_error_load_session_family">Không thể tải phần hỗ trợ của cuộc trò chuyện</string>
+    <string name="server_error_load_session_ancestry">Không thể tải cuộc trò chuyện đang mở</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Đã trả lời ở nơi khác</string>
