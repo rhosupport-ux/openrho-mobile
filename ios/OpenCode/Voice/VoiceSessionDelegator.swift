@@ -293,11 +293,11 @@ nonisolated enum VoiceSessionDelegator {
     case "ios_voice_say":
       return nil
     case "ios_voice_open_session":
-      return "Opening session"
+      return "Opening chat"
     case "ios_voice_pin_session":
-      return args?["pinned"] == .bool(false) ? "Unpinning session" : "Pinning session"
+      return args?["pinned"] == .bool(false) ? "Unpinning chat" : "Pinning chat"
     case "ios_voice_watch_session":
-      return "Watching session"
+      return "Watching chat"
     case "ios_voice_end_call":
       return "Ending call"
     case "read":
