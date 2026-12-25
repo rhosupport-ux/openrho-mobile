@@ -13,6 +13,12 @@
     <string name="drawer_catch_up_swipe_keep_unread">คงสถานะ\nยังไม่อ่าน</string>
 
     <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">สำหรับคุณ</string>
+    <string name="drawer_for_you_leave_description">ออกจาก สำหรับคุณ</string>
+    <string name="drawer_for_you_later">ทีหลัง</string>
+    <string name="drawer_for_you_done">เสร็จ</string>
+    <string name="drawer_for_you_sent">ส่งแล้ว</string>
+    <string name="drawer_for_you_open_action">ดูสิ่งที่เอเจนต์ของคุณแสดงและถามคุณ</string>
 
     <!-- Drawer container -->
     <string name="drawer_close_description">ปิดรายการแชท</string>
@@ -23,6 +29,7 @@
     <string name="drawer_new_session">แชทใหม่</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_side_chat">แชท</string>
+    <string name="drawer_side_code">โค้ด</string>
     <string name="drawer_side_label">แชทหรือ Code</string>
     <string name="drawer_start_voice_call_description">เริ่มโทรด้วยเสียง</string>
 
@@ -130,6 +137,7 @@
     <string name="drawer_row_muted_state">ปิดเสียงแล้ว</string>
     <string name="drawer_row_hidden_state">ซ่อนอยู่</string>
     <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">เริ่มโดย %1$s</string>
     <string name="drawer_row_unread_state">ยังไม่อ่าน</string>
     <string name="drawer_row_unsent_failed_state">ส่งไม่ได้</string>
     <string name="drawer_row_unsent_sending_state">กำลังส่ง</string>

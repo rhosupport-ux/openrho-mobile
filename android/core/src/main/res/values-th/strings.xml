@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">ระบบ</string>
+    <string name="core_theme_graphite_title">กราไฟต์</string>
+    <string name="core_theme_pink_title">ชมพู</string>
+    <string name="core_theme_clear_title">สีชัดเจน</string>
     <string name="core_appearance_color_scheme_system_title">ระบบ</string>
     <string name="core_appearance_color_scheme_light_title">สว่าง</string>
     <string name="core_appearance_color_scheme_dark_title">มืด</string>

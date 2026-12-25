@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">รูปลักษณ์</string>
     <string name="settings_appearance_mode_header">โหมด</string>
+    <string name="settings_appearance_mode_menu">สว่างหรือมืด</string>
     <string name="settings_appearance_theme">ธีม</string>
 
     <!-- Appearance › Themes -->
@@ -53,7 +54,13 @@
     <string name="settings_notifications_title">การแจ้งเตือน</string>
     <string name="settings_email_support">ส่งอีเมลถึงฝ่ายสนับสนุน</string>
     <string name="settings_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="settings_licenses_title">ใบอนุญาตโอเพนซอร์ส</string>
+    <string name="settings_notifications_kind_needs_you">ต้องการคุณ</string>
+    <string name="settings_notifications_kind_finished">เสร็จแล้ว</string>
+    <string name="settings_notifications_kind_failed">มีบางอย่างผิดพลาด</string>
     <string name="settings_notifications_kind_other_agents">คำถามจาก Claude หรือ Codex ของคุณ</string>
+    <string name="settings_notifications_hide_words">ซ่อนข้อความบนหน้าจอล็อก</string>
+    <string name="settings_notifications_hide_words_summary">เมื่อซ่อนข้อความ การแจ้งเตือนจะบอกเพียงว่าเอเจนต์ของคุณเสร็จแล้วหรือต้องการคุณ</string>
     <string name="settings_notifications_off_footer">รับการแจ้งเตือนเมื่อแชทเสร็จ ถามคำถาม หรือต้องการสิทธิ์</string>
     <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ OpenRho ปิดอยู่ในการตั้งค่า Android</string>
     <string name="settings_notifications_unsupported_footer">คอมพิวเตอร์เครื่องนี้ยังไม่ส่งการแจ้งเตือน อัปเดต OpenRho บนเครื่องนั้นก่อน</string>
@@ -200,6 +207,29 @@
     <string name="settings_connections_remove_description">%1$s จะหยุดใช้บัญชีนี้บน %2$s</string>
     <string name="settings_connections_needs_sign_in">ต้องลงชื่อเข้าใช้</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">ทักษะ</string>
+    <string name="settings_skills_empty">%1$s ยังไม่มีทักษะ เพิ่มที่นั่นใน OpenRho</string>
+    <string name="settings_skills_load_failed_title">โหลดทักษะไม่ได้</string>
+    <string name="settings_skills_loading">กำลังโหลดทักษะ</string>
+    <string name="settings_skills_on">เปิด</string>
+    <string name="settings_skills_gone">ทักษะนี้ไม่มีแล้ว</string>
+    <string name="settings_skills_turn_failed_on">เปิด %1$s ไม่ได้</string>
+    <string name="settings_skills_turn_failed_off">ปิด %1$s ไม่ได้</string>
+    <string name="settings_connectors_title">ตัวเชื่อมต่อ</string>
+    <string name="settings_connectors_empty">%1$s ยังไม่มีตัวเชื่อมต่อ เพิ่มที่นั่นใน OpenRho</string>
+    <string name="settings_connectors_load_failed_title">โหลดตัวเชื่อมต่อไม่ได้</string>
+    <string name="settings_connectors_loading">กำลังโหลดตัวเชื่อมต่อ</string>
+    <string name="settings_connectors_state_ready">พร้อม</string>
+    <string name="settings_connectors_state_connecting">กำลังเชื่อมต่อ</string>
+    <string name="settings_connectors_state_needs_sign_in">ต้องลงชื่อเข้าใช้</string>
+    <string name="settings_connectors_state_off">ปิด</string>
+    <string name="settings_connectors_state_failed">เชื่อมต่อไม่ได้</string>
+    <string name="settings_connectors_sign_in">ลงชื่อเข้าใช้</string>
+    <string name="settings_connectors_sign_in_on_computer">ลงชื่อเข้าใช้บน %1$s</string>
+    <string name="settings_connectors_change_at_computer">เปลี่ยนสิ่งนี้ที่ %1$s</string>
+    <string name="settings_connectors_try_again">ลองอีกครั้ง</string>
+    <string name="settings_connectors_sign_in_failed">ลงชื่อเข้าใช้ %1$s ไม่ได้</string>
+    <string name="settings_connectors_may">สิ่งที่เอเจนต์ทำได้กับ %1$s</string>
     <string name="settings_connectors_may_allow">อนุญาต</string>
     <string name="settings_connectors_may_ask">ถาม</string>
     <string name="settings_connectors_may_never">ไม่อนุญาต</string>
@@ -208,7 +238,15 @@
     <string name="settings_connectors_allow_away">ระบบจะใช้ %1$s โดยไม่ถามคุณ รวมถึงบนคอมพิวเตอร์ของคุณด้วย</string>
     <string name="settings_connectors_no_lock">มือถือเครื่องนี้ไม่ได้ตั้งล็อกหน้าจอไว้ ให้ตั้งค่าในการตั้งค่าของ Android แล้วเลือก อนุญาต อีกครั้ง</string>
     <string name="settings_connectors_may_note">ถาม: เอเจนต์จะถามทุกครั้งก่อนใช้งาน อนุญาต: จะถามเฉพาะก่อนส่งหรือลบ ไม่อนุญาต: ไม่มีเอเจนต์ใดใช้งาน อ่าน จนกว่าคุณจะเลือก: เอเจนต์จะอ่านข้อมูลได้และถามก่อนแก้ไขสิ่งใด</string>
+    <string name="settings_connectors_change_failed">เปลี่ยน %1$s ไม่ได้</string>
     <string name="settings_connectors_unknown_reason">คอมพิวเตอร์ไม่ได้บอกว่าตัวเชื่อมตัวนี้คืออะไร</string>
+    <string name="settings_connectors_reason_title">เชื่อมต่อ %1$s ไม่ได้</string>
+    <string name="settings_capabilities_unreachable_title">ติดต่อ %1$s ไม่ได้</string>
+    <string name="settings_capabilities_unreachable_description">ตรวจสอบว่าเปิดเครื่องอยู่และเปิด OpenRho อยู่</string>
+    <string name="settings_capabilities_unreachable">ติดต่อ %1$s ไม่ได้ ตรวจสอบว่าเปิดเครื่องอยู่และเปิด OpenRho อยู่</string>
+    <string name="settings_capabilities_update_title">อัปเดต OpenRho บน %1$s</string>
+    <string name="settings_capabilities_update_description">เวอร์ชันของมันยังไม่มีรายการนี้</string>
+    <string name="settings_capabilities_too_old">OpenRho ที่นั่นเก่าเกินไปสำหรับสิ่งนี้ อัปเดตแล้วลองอีกครั้ง</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">เปิด</string>
@@ -273,8 +311,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">เสียงที่ Android ใช้กับภาษาของคุณ</string>
     <string name="settings_voice_read_aloud_numbered">เสียง %1$d</string>
     <string name="settings_voice_read_aloud_footer">ดาวน์โหลดเสียงเพิ่มได้ในการตั้งค่าการอ่านออกเสียงข้อความของ Android</string>
+    <string name="settings_voice_read_aloud_footer_phone">การตั้งค่า โมเดลบน%1$sนี้ มีอีกหนึ่งรายการ: %2$s สำหรับภาษาอังกฤษ</string>
+    <string name="settings_voice_read_aloud_downloaded">ดาวน์โหลดแล้ว · อ่านภาษาอังกฤษ</string>
     <string name="settings_voice_read_aloud_sample">สวัสดี ฉันคือ Rho ฉันอ่านคำตอบของคุณแบบนี้</string>
     <string name="settings_voice_read_aloud_failed">เล่นเสียงนี้ไม่ได้</string>
+    <string name="settings_voice_key_signed_in">ลงชื่อเข้าใช้แล้ว</string>
     <string name="settings_voice_calls_header">การโทร</string>
     <string name="settings_voice_raise_to_talk_hint">เปิดหรือปิดการเริ่มโทรผ่านลำโพงหู เมื่อคุณยกมือถือแนบหูขณะอยู่ในแชท</string>
     <string name="settings_voice_enable">เปิดใช้งานเสียง</string>
@@ -366,8 +407,38 @@
     <string name="settings_pairing_computer_hint">ใน OpenRho บนคอมพิวเตอร์ของคุณ เปิด Machines → Pair a Phone (เวอร์ชันก่อนหน้า: Settings → Pairing) หรือรัน rho pair ในเทอร์มินัล</string>
 
     <!-- At Work Now -->
+    <string name="settings_at_work_now_title">กำลังทำงานอยู่</string>
+    <string name="settings_at_work_now_checking">กำลังตรวจสอบ…</string>
+    <string name="settings_at_work_now_at_work">กำลังทำงาน</string>
+    <string name="settings_at_work_now_quiet">เงียบ</string>
+    <string name="settings_at_work_now_off">ปิดอยู่หรือติดต่อไม่ได้</string>
+    <string name="settings_at_work_now_sign_in_failed">ลงชื่อเข้าใช้ไม่สำเร็จ</string>
+    <string name="settings_at_work_now_processor">โปรเซสเซอร์</string>
+    <string name="settings_at_work_now_memory">หน่วยความจำ</string>
+    <string name="settings_at_work_now_disk">ดิสก์</string>
+    <string name="settings_at_work_now_percent_busy">ไม่ว่าง %1$d%%</string>
+    <string name="settings_at_work_now_free">ว่าง %1$s</string>
+    <string name="settings_at_work_now_free_of">ว่าง %1$s จาก %2$s</string>
+    <string name="settings_at_work_now_not_known">ไม่ทราบ</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">ต่ำ</string>
     <string name="settings_at_work_now_update">อัปเดต OpenRho บนคอมพิวเตอร์เครื่องนี้เพื่อดูส่วนนี้</string>
     <string name="settings_at_work_now_add_computer">เพิ่มคอมพิวเตอร์เพื่อดูเอเจนต์ของมัน</string>
+    <string name="settings_at_work_now_last_seen">เห็นล่าสุด %1$s</string>
+    <string name="settings_at_work_now_just_now">เมื่อสักครู่</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d นาทีก่อน</string>
+    <string name="settings_at_work_now_hours_ago">%1$d ชั่วโมงก่อน</string>
+    <string name="settings_at_work_now_days_ago">%1$d วันก่อน</string>
+    <string name="settings_at_work_now_helper_one">และผู้ช่วย 1 ตัว</string>
+    <string name="settings_at_work_now_helpers_many">และผู้ช่วย %1$d ตัว</string>
     <string name="settings_at_work_now_untitled">แชทใหม่</string>
     <string name="settings_at_work_now_opens">เปิดแชทนี้</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, ต่ำ</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s และผู้ช่วย 1 ตัว</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s และผู้ช่วย %3$d ตัว</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s และผู้ช่วย 1 ตัว</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s และผู้ช่วย %2$d ตัว</string>
 </resources>
