@@ -124,7 +124,7 @@ import Testing
     struct DoesNotFit: Error {}
     let book = book { mail in
       if mail.contains("too long") { throw DoesNotFit() }
-      return matters(mail)
+      return try await Self.matters(mail)
     }
     await server.put(1, "A <a@example.com>", "urgent old", "x")
     await server.put(2, "B <b@example.com>", "urgent middle", "x")
