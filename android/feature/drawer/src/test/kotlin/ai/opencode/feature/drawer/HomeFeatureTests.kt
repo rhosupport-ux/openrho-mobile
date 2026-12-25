@@ -52,6 +52,7 @@ import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.ReportedState
 import ai.opencode.server.model.SessionActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -667,6 +668,10 @@ class HomeFeatureTests {
         val swarm = state.copy(activeSessionIDs = roots.map { it.id }.toSet())
         assertEquals(attentionDirectoryLimit, HomeFeature.attentionDirectories(swarm).size)
         assertTrue(HomeFeature.attentionDirectories(h.state { HomeFeature.State(server, snapshot(roots)) }).isEmpty())
+
+        // A run that ended while its command waits in the background: only the computer still says so.
+        val background = roots.map { if (it.id == "ses_9") it.copy(reported = ReportedState("works")) else it.copy(reported = ReportedState("done")) }
+        assertEquals(listOf("/projects/dir9"), HomeFeature.attentionDirectories(h.state { HomeFeature.State(server, snapshot(background)) }))
         h.skipInFlightEffects()
     }
 

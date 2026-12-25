@@ -478,16 +478,19 @@ internal fun HomeFeature.refreshSnapshot(state: State): HomeReduced {
 /** Upper bound on directories one attention refresh may query. */
 internal const val attentionDirectoryLimit = 8
 
+private val statesThatMayAsk = setOf("works", "needs-you")
+
 /**
  * Directories that can actually hold a pending request. Every location-scoped read makes the server
  * boot that directory's full service graph (MCP servers, watchers, plugins) for an hour, so only
- * running roots, roots already flagged and the open session are asked.
+ * running roots, roots already flagged and the open session are asked. A run ends while its command
+ * goes on in the background and may still wait for a yes; the computer then says "works".
  */
 internal fun HomeFeature.Companion.attentionDirectories(state: State): List<String> {
     val busy = state.busySessionIDs
     val openID = state.sessionDetail?.session?.id
     val hot = state.sessions
-        .filter { it.id in busy || it.id in state.attentionSessionIDs || it.id == openID }
+        .filter { it.id in busy || it.id in state.attentionSessionIDs || it.id == openID || it.reported?.name in statesThatMayAsk }
         .sortedByDescending { it.updatedAt }
     val seen = HashSet<String>()
     return hot.mapNotNull { if (seen.add(it.directory)) it.directory else null }.take(attentionDirectoryLimit)
