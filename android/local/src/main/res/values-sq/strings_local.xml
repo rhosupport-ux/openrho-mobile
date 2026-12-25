@@ -1,21 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Ky telefon</string>
+    <string name="local_this_tablet">Ky tablet</string>
+    <string name="local_chat_gone">Kjo bisedë nuk ekziston më</string>
     <string name="local_chat_delete_failed">Nuk u fshi dot kjo bisedë</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Kjo bisedë nuk u ruajt dot në këtë pajisje (%1$s)</string>
     <string name="local_still_answering">Ende duke u përgjigjur. Ndaloje fillimisht, ose prit.</string>
     <string name="local_answering_elsewhere">Ende duke u përgjigjur në një bisedë tjetër. Ndaloje fillimisht atë, ose prit.</string>
     <string name="local_text_only">Modeli në këtë %1$s lexon vetëm tekst. Dërgoje këtë në kompjuterin tënd.</string>
     <string name="local_no_words">Modeli u ndal para se të përgjigjej. Thuaje me fjalë të tjera ose zgjidh një model më të madh.</string>
     <string name="local_model_stopped">Modeli në këtë %1$s u ndal. Dërgoje mesazhin sërish ose zgjidh një model më të vogël.</string>
     <string name="local_left_the_app">Përgjigjja u ndal kur dole nga aplikacioni. Modeli në këtë %1$s mund të përgjigjet vetëm kur aplikacioni është i hapur.</string>
+    <string name="local_question_answered">Kësaj pyetjeje i është përgjigjur tashmë</string>
     <string name="local_tool_stopped">Ndaluar</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s nuk u përgjigj.</string>
+    <string name="local_hand_over_too_old">%1$s nuk mund ta pranojë ende një bisedë. Përditësoni OpenRho aty.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Kjo bisedë nuk u dorëzua dot te %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Nuk ka model në këtë pajisje (%1$s). Merrni një te Cilësimet, nën Modelet.</string>
+    <string name="local_model_gone">Modeli i kësaj bisede nuk është më në këtë pajisje (%1$s). Zgjidhni një tjetër.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Hyrja u mbyll, kështu që asgjë nuk ndryshoi. Prek sërish kur të jesh gati.</string>
     <string name="local_connector_sign_in_failed">Hyrja këtu nuk funksionoi. Nëse krijuesi i lidhësit të ka dhënë një tast, ngjite dhe provo sërish.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Asgjë nuk u përgjigj në këtë adresë. Kontrolloje dhe sigurohu që ky %1$s ka internet.</string>
+    <string name="local_connector_not_a_connector">Kjo adresë përgjigjet, por jo si lidhës. Kontrolloni me atë që ju e dha.</string>
+    <string name="local_connector_already_here">Ky lidhës është tashmë këtu.</string>
+    <string name="local_connector_no_tools">Ky lidhës nuk ka ende mjete.</string>
+    <string name="local_connector_bad_address">Kjo nuk është adresë. Duhet të duket si https://example.com/mcp.</string>
+    <string name="local_connector_full">Janë të ndezura %1$d mjete dhe një model në telefon nuk mund të dallojë më shumë. Fikni fillimisht një.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Kjo pajisje (%1$s) nuk e ruajti dot këtë. Kontrolloni nëse ka ende hapësirë.</string>
 </resources>

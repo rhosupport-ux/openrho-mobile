@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Shkarkimet e modeleve</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Në pauzë te %1$d%%</string>
+    <string name="phone_download_checking">Po kontrollohet skedari…</string>
+    <string name="phone_download_ready">Gati</string>
+    <string name="phone_download_failed">Shkarkimi dështoi</string>
+    <string name="phone_download_waiting">Në pritje</string>
+    <string name="phone_download_pause">Pauzë</string>
 </resources>

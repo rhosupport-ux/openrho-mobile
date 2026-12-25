@@ -181,4 +181,5 @@
     <string name="app_server_form_hint_new">Ngjit lidhjen e çiftimit nga Cilësimet → Çiftim në OpenRho desktop, ose përdor adresën dhe fjalëkalimin me të cilat ekzekutohet serveri yt OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Ndryshimet ruhen sapo të lidhet ky server. Ky server është çiftuar, ndaj fjalëkalimi i tij është një token sesioni; skano një kod të ri çiftimi në vend që ta ndryshosh.</string>
     <string name="app_server_form_hint_edit">Ndryshimet ruhen sapo të lidhet ky server.</string>
+    <string name="app_account_unreachable">Hyrja nuk arrihet tani. Kontrolloni internetin ose lidhni kompjuterin tuaj.</string>
 </resources>

@@ -1,28 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_models_title">Modelet në këtë pajisje (%1$s)</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Përdor një model në këtë pajisje (%1$s)</string>
+    <string name="settings_phone_models_chat">Fillo një bisedë</string>
+    <string name="settings_phone_models_intro">Ata përgjigjen pa kompjuter. Falas, pa internet. Fjalët tuaja mbeten në këtë pajisje (%1$s) vetëm nëse nuk e lejoni një lidhës t’i përdorë.</string>
+    <string name="settings_phone_models_cannot_run">Modelet e bisedës nuk funksionojnë në këtë pajisje (%1$s). Ato kanë nevojë për një lloj më të ri procesori. Zërat funksionojnë.</string>
+    <string name="settings_phone_models_reading">Po kontrollohet çfarë ka në këtë pajisje (%1$s)</string>
+    <string name="settings_phone_models_no_internet">Tani nuk ka internet.</string>
+    <string name="settings_phone_models_no_internet_more">Modelet që janë këtu vazhdojnë të përgjigjen. Shkarkimet dhe kërkimi presin Wi-Fi ose të dhënat celulare.</string>
+    <string name="settings_phone_models_note_ready">%1$s është gati.</string>
     <string name="settings_phone_models_note_freed">U fshi %1$s. %2$s u lirua sërish.</string>
     <string name="settings_phone_models_note_deleted">U fshi %1$s.</string>
+    <string name="settings_phone_models_on_phone">Në këtë pajisje (%1$s)</string>
     <string name="settings_phone_models_empty">Ende nuk ka asgjë në këtë %1$s.</string>
     <string name="settings_phone_models_empty_offered">Ende nuk ka asgjë në këtë %1$s. Modelet te «Funksionon mirë këtu» i përshtaten.</string>
+    <string name="settings_phone_models_space_none">Ende nuk është përdorur hapësirë.</string>
+    <string name="settings_phone_models_space_used">Të përdorura: %1$s.</string>
+    <string name="settings_phone_models_space">Të përdorura: %1$s, të lira: %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Funksionon mirë këtu</string>
+    <string name="settings_phone_models_runs_slowly">Funksionon, por ngadalë</string>
+    <string name="settings_phone_models_runs_slowly_more">Këta përgjigjen këtu, por do të prisni më gjatë për secilin.</string>
+    <string name="settings_phone_models_too_big">Shumë i madh për këtë pajisje (%1$s)</string>
+    <string name="settings_phone_models_too_big_more">Këta kanë nevojë për më shumë memorie sesa ka. Janë këtu që të dini çfarë ekziston.</string>
+    <string name="settings_phone_models_fits">Përshtatet me këtë pajisje (%1$s)</string>
+    <string name="settings_phone_models_runs_well">Funksionon mirë</string>
+
+    <string name="settings_phone_models_in_use">Në përdorim</string>
+    <string name="settings_phone_models_ready">Gati</string>
+    <string name="settings_phone_models_paused">Në pauzë</string>
+    <string name="settings_phone_models_checking">Po kontrollohet</string>
+    <string name="settings_phone_models_checking_file">Po kontrollohet skedari</string>
+    <string name="settings_phone_models_waits_for">Pret %1$s</string>
+    <string name="settings_phone_models_paused_at">Në pauzë te %1$s</string>
+    <string name="settings_phone_models_downloading">Po shkarkohet %1$s</string>
+    <string name="settings_phone_models_download">Shkarko</string>
+    <string name="settings_phone_models_pause">Pauzë</string>
+    <string name="settings_phone_models_resume">Vazhdo</string>
+    <string name="settings_phone_models_use">Përdor</string>
     <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s nga %2$s</string>
+
+    <string name="settings_phone_models_no_space">Kjo ka nevojë për %1$s dhe kjo pajisje (%3$s) ka %2$s të lira. Lironi hapësirë dhe provoni përsëri.</string>
+    <string name="settings_phone_models_needs_wifi">Shkarkimet presin Wi-Fi. Ndizni Wi-Fi ose thoni po për të dhënat celulare.</string>
+    <string name="settings_phone_models_offline">Tani nuk ka internet. Kontrolloni Wi-Fi ose të dhënat celulare dhe provoni përsëri.</string>
+    <string name="settings_phone_models_gated">Hugging Face kërkon një llogari që ka pranuar kushtet e krijuesit përpara se ta japë këtë skedar. Hapni faqen e modelit, pranojini dhe provoni përsëri.</string>
     <string name="settings_phone_models_gone">Krijuesi e hoqi këtë skedar. Asgjë nuk u ruajt. Hiqe nga lista.</string>
     <string name="settings_phone_models_wrong_file">Skedari nuk përputhej me gjurmën e tij, ndaj u hodh poshtë. Asgjë nuk u ruajt. Provo sërish.</string>
+    <string name="settings_phone_models_use_mobile">Përdor të dhënat celulare</string>
+    <string name="settings_phone_models_open_page">Hap faqen</string>
     <string name="settings_phone_models_remove">Hiq</string>
+
+    <string name="settings_phone_models_mobile_title">Të përdoren të dhënat celulare?</string>
+    <string name="settings_phone_models_mobile_message">%1$s është %2$s. Marrja tani përdor të dhënat tuaja celulare.</string>
+    <string name="settings_phone_models_wait_wifi">Prit Wi-Fi</string>
     <string name="settings_phone_models_delete_title">Të fshihet ky model?</string>
+    <string name="settings_phone_models_delete_message">%1$s kthehet. Mund ta merrni përsëri më vonë.</string>
     <string name="settings_phone_models_delete_message_empty">Ky model hiqet nga lista. Mund ta marrësh sërish më vonë.</string>
+    <string name="settings_phone_models_keep">Mbaje</string>
+
+    <string name="settings_phone_models_search">Kërko në Hugging Face</string>
+    <string name="settings_phone_models_search_more">Çdo skedar tregon si do të funksiononte këtu para se ta merrni.</string>
+    <string name="settings_phone_models_search_field">Emri i modelit ose krijuesi</string>
+    <string name="settings_phone_models_search_hint">Shkruani të paktën dy shkronja.</string>
+    <string name="settings_phone_models_searching">Po kërkohet</string>
+    <string name="settings_phone_models_search_none">Asnjë model nuk përputhet me “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Provoni emrin e krijuesit ose më pak fjalë.</string>
+    <string name="settings_phone_models_search_offline">Kërkimi ka nevojë për internet. Kontrolloni Wi-Fi ose të dhënat celulare dhe provoni përsëri.</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face nuk e pranoi tastin e ruajtur në këtë %1$s. Ngjit një të ri më poshtë.</string>
+    <string name="settings_phone_models_search_failed">Nuk u kërkua dot në Hugging Face. Provoni përsëri.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face kërkon një llogari që ka pranuar kushtet e krijuesit. Hapni faqen e modelit.</string>
+    <string name="settings_phone_models_needs_account">Duhet llogari</string>
+
+    <string name="settings_phone_models_files">Skedarët</string>
+    <string name="settings_phone_models_files_more">Çdo skedar tregon si do të funksiononte në këtë pajisje (%1$s). Shkarkoni atë që dëshironi.</string>
+    <string name="settings_phone_models_files_checking">Po kontrollohen skedarët</string>
     <string name="settings_phone_models_files_none">Ky model nuk ka asnjë skedar që ky %1$s mund ta lexojë.</string>
+    <string name="settings_phone_models_files_failed">Skedarët e këtij modeli nuk u shfaqën dot. Provoni përsëri.</string>
+    <string name="settings_phone_models_add_failed">Ky model nuk u shtua dot. Provoni përsëri.</string>
+    <string name="settings_phone_models_no_check_value">Faqja nuk dha vlerë kontrolli për këtë skedar, prandaj nuk mund të kontrollohet.</string>
+    <string name="settings_phone_models_no_version">Faqja nuk emëroi një version të caktuar. Provoni përsëri.</string>
 
     <string name="settings_phone_models_own_key">Përdor tastin tim</string>
     <string name="settings_phone_models_key_title">Tasti yt i Hugging Face</string>
     <string name="settings_phone_models_key_asked">Ky model kërkon një tast</string>
     <string name="settings_phone_models_key_field">Tasti yt i Hugging Face</string>
     <string name="settings_phone_models_key_saved">Një tast është ruajtur. Ngjit një tjetër për ta ndryshuar.</string>
+    <string name="settings_phone_models_key_more">Ruhet vetëm në këtë pajisje (%1$s) dhe përdoret vetëm për modelet që e kërkojnë.</string>
     <string name="settings_phone_models_key_check">Kontrollo tastin</string>
+    <string name="settings_phone_models_key_gated">Hugging Face kërkon një llogari që ka pranuar kushtet e krijuesit përpara se ta japë këtë skedar.</string>
     <string name="settings_phone_models_key_works">Hugging Face e pranon këtë tast.</string>
     <string name="settings_phone_models_key_wrong">Hugging Face nuk e pranoi atë tast. Kontrolloje në faqe dhe ngjite sërish.</string>
     <string name="settings_phone_models_key_none">Ende nuk është ruajtur asnjë tast. Ngjit tastin tënd fillimisht.</string>
     <string name="settings_phone_models_key_offline">Nuk ka internet, ndaj tasti nuk mund të kontrollohet tani. Provo sërish kur të ketë.</string>
     <string name="settings_phone_models_key_failed">Nuk u kontrollua dot tasti. Provo sërish.</string>
+    <string name="settings_phone_models_key_status">Hugging Face u përgjigj %1$d. Provoni më vonë.</string>
+
+    <string name="settings_phone_models_line_code">Shkruan dhe kontrollon kod.</string>
+    <string name="settings_phone_models_line_questions_code">U përgjigjet pyetjeve dhe ndihmon me kodin.</string>
+    <string name="settings_phone_models_line_short_writing">U përgjigjet pyetjeve të shkurtra dhe rregullon shkrimin tuaj.</string>
+    <string name="settings_phone_models_line_questions_notes">U përgjigjet pyetjeve dhe përmbledh shënime të gjata.</string>
+    <string name="settings_phone_models_line_questions_writing">U përgjigjet pyetjeve dhe rregullon shkrimin tuaj.</string>
+    <string name="settings_phone_models_line_short">U përgjigjet pyetjeve të shkurtra.</string>
+    <string name="settings_phone_models_voices">Zërat</string>
+    <string name="settings_phone_models_line_voice">Lexon përgjigjet me zë të lartë në anglisht. Flet Alba MacKenna, e bërë nga Kyutai.</string>
+    <string name="settings_phone_models_line_quick">U përgjigjet shpejt pyetjeve të shkurtra.</string>
+    <string name="settings_phone_models_line_found">U përgjigjet pyetjeve.</string>
 </resources>

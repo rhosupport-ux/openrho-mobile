@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Dërgo tekst, foto dhe skedarë ose dikto në vend që të shkruash.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Ndaj nga çdo aplikacion direkt në një sesion.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Hap listën e sesioneve dhe vazhdo aty ku kishe mbetur</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Hyni me RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Arrini serverët e llogarisë suaj nga kudo, pa adresë ose fjalëkalim.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Hyni me Apple, Google, GitHub ose një lidhje në email.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Serverët tuaj listohen sapo OpenRho në kompjuter të hyjë me të njëjtën llogari.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Kur një server nuk përgjigjet, ekrani i parë tani thotë çfarë të provoni.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Cilësimet › Serverët › Llogaria RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Raporto një përgjigje</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">I thoni RHOBEAR kur një përgjigje është e dëmshme ose e gabuar, pa dalë nga aplikacioni.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Fillimisht shihni saktësisht çfarë dërgohet: përgjigjen dhe modelin që e shkroi.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Funksionon pa llogari.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Prekni butonin e fundit poshtë një përgjigjeje të plotë</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Flisni nga fusha e mesazhit</string>
+    <string name="settings_whatsnew_entry_talk_summary">Me çelës zëri, fusha e zbrazët e mesazhit ka një valë: prekeni për të folur me agjentin e kësaj bisede.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Shkruani diçka dhe bëhet Dërgo.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofoni pranë vazhdon të shkruajë atë që thoni.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Cilësimet › Zëri pranon çelësin tuaj OpenAI drejtpërdrejt në telefon. Çelësi Google shkon në kompjuterin tuaj.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Cilësimet › Zëri zgjedh edhe zërin që ju lexon përgjigjet.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Dëgjimi fillon menjëherë, edhe për përgjigje të gjata dhe kur zilja është e heshtur.</string>
+    <string name="settings_whatsnew_entry_talk_example">Prekni valën në një fushë mesazhi të zbrazët</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Dijeni pse jeni jashtë linje</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefoni juaj ju thotë kur OpenRho në kompjuterin tuaj është mbyllur, kur kompjuteri ishte i arritshëm për herë të fundit, ose që nuk keni internet. Lidhet vetë kur kthehet.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Shihni çfarë po bën</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Ndërsa agjenti punon, rreshti i fundit i bisedës thotë çfarë po ndodh tani.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Të menduarit dhe komandat e gjata numërojnë sekondat.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Emëron skedarin që lexon ose shkruan, faqen që hap dhe komandën që ekzekuton.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Kur nuk vjen fjalë për ca kohë ose lidhja ndërpritet, e thotë këtë.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Po mendon, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Thirrje me çelës Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Një çelës Google në kompjuterin tuaj mjafton për të folur: vala e nis vetë thirrjen.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Më shumë për çdo model</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Lista e modeleve tregon sa lexon secili model njëherësh, një sy pranë modeleve që shohin imazhe dhe nivelin e të menduarit që përdor derisa të zgjidhni.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Lexo përgjigjet me zë të lartë</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Një ndërrues te Cilësimet, Zëri, ose te menuja e bisedës, dhe çdo përgjigje e plotë lexohet për ju.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Shihni çfarë mendon</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Prekni rreshtin që thotë Po mendon dhe lexoni mendimet e modelit ndërsa vijnë.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Kur përgjigjet, ato palosen në një rresht që mund ta hapni përsëri, edhe në bisedat e vjetra.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Cilësimet › Bisedat › Të menduarit i mban gjithmonë të hapura, të palosura ose të fshehura në të gjitha pajisjet tuaja.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Pas tre minutash mendimi mund të thoni Përgjigju tani, Mendo më pak ose Vazhdo.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Kur krijuesi i modelit dërgon vetëm një përmbledhje ose asgjë, e thotë këtë.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Mendoi 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Zgjidhni agjentin tuaj</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Emri pranë modelit është agjenti që përgjigjet. Prekeni për të zgjedhur një tjetër.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Cilësimet › Modelet fsheh modelet që nuk i përdorni kurrë.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Cilësimet › Bisedat ka tinguj të butë për një përgjigje të plotë ose një pyetje. Janë të fikur derisa t’i ndizni.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Kapërce dhe përshpejto</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Ndërsa një përgjigje lexohet me zë të lartë, kaloni 15 sekonda mbrapa ose përpara dhe përshpejtoni zërin.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Prekni shpejtësinë për 1,25, 1,5 ose 2 herë më shpejt. Mbetet kështu për përgjigjen tjetër.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Vija tregon sa u lexua.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Dëgjoni, pastaj prekni 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Kthehuni me një prekje</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Kur një kompjuter nga llogaria juaj RHOBEAR kërkon një hyrje të re, njoftimi i tij thotë Hyr dhe hap llogarinë, jo skanerin e çiftimit.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Pyet para gjërave të mëdha</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Para se një agjent të fshijë, dërgojë, publikojë, paguajë ose hyjë në një kompjuter tjetër, karta thotë çfarë, ku dhe nëse mund të zhbëhet.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Po vlen një herë ose për gjithë këtë bisedë.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Gjithmonë tregon saktësisht çfarë lejoni dhe ku.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Jo merr një fjalë me vete: shkruani çfarë duhet të bëjë në vend të kësaj.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Cilësimet › Çfarë mund të bëjë rendit çdo po afatgjatë. Tërhiqni një me një prekje.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Ka nevojë për OpenRho 2.6 në kompjuterin tuaj.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Kërkojini agjentit të fshijë një dosje dhe shihni kartën</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Hap në OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Në rhobear.ai “Hap në OpenRho” i vendos fjalët në fushën tuaj të mesazhit. Ju i lexoni, i ndryshoni dhe i dërgoni vetë.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Çfarë po bën çdo bisedë</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Çdo bisedë në listën tuaj thotë si po ecën me një figurë të vogël: po punon, po pret dhe deri kur, ju duhet, përfundoi, ose u ndalua dhe pse.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Puna e dërguar</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Kur një agjent dërgon një degë ose hap një kërkesë për bashkim, karta mbi fushën e mesazhit e tregon me kontrollet dhe lidhjen te GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Zëra nga çdo krijues</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Faqja e zërit liston çdo krijues për të cilin kompjuteri juaj ka çelës, që t’ju lexojë përgjigjet dhe të shkruajë atë që thoni.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Çelësi i krijuesit mbetet në kompjuterin tuaj: telefoni juaj nuk e sheh kurrë.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Luani një zë para se ta zgjidhni.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Nëse një krijues nuk përgjigjet, zëri i vetë telefonit merr vendin dhe e thotë këtë.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Hapni Cilësimet, Zëri, pastaj Flet, zgjidhni një krijues, zgjidhni një zë dhe prekni luaj.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Shtoni çelësa nga telefoni</string>
+    <string name="settings_whatsnew_entry_keys_summary">Cilësimet › Çelësat tregon për cilët krijues modelesh ka çelës kompjuteri juaj dhe shton një nga këtu. Çelësat ruhen në kompjuterin tuaj, jo në këtë telefon.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Zgjidhni një krijues, ngjitni çelësin e tij dhe ruajeni.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Disa çelësa për një krijues? Zgjidhni atë që do të përdoret.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Nga larg, fillimisht lejojeni këtë telefon një herë në kompjuterin tuaj.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Mund të shtojë një çelës dhe të zgjedhë një. Nuk mund ta lexojë kurrë një çelës.</string>
+    <string name="settings_whatsnew_entry_keys_example">Shtoni një çelës OpenAI, pastaj filloni një bisedë</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Lexoni kodin tuaj në telefon</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Menuja … e bisedës ka Skedarët: dosjen e vet, dosje për dosje, në telefonin tuaj.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Prekni një skedar për ta lexuar me ngjyra, Markdown si faqe, imazhet dhe PDF siç janë.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Kërkimi sipas emrit gjen një skedar kudo në dosjen e bisedës dhe thotë në cilën dosje është.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Mbani të shtypur një skedar dhe “Shto te mesazhi” e vendos në mesazhin tuaj si përmendje me @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">“Shfaq skedarët e fshehur” te menuja … shfaq emrat që fillojnë me pikë.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Hapni një bisedë, prekni … pastaj Skedarët</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Kredia juaj</string>
+    <string name="settings_whatsnew_entry_credit_summary">“Ju” tregon sa kredi RHOBEAR ju ka mbetur ndërsa jeni të hyrë.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, rozë dhe ngjyra të qarta</string>
+    <string name="settings_whatsnew_entry_skins_summary">Tri pamje të reja, secila me ditën dhe natën e vet.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Ngjyrat e qarta dallojnë të përfunduarin, në pritje dhe të ndalurin për njerëzit që e shohin të kuqen dhe të gjelbrën njësoj.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">E çelët ose e errët tani është një prekje në këndin e sipërm djathtas të Cilësimeve dhe Ju.</string>
+    <string name="settings_whatsnew_entry_skins_example">Cilësimet › Pamja › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Serverët e mi</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Çdo kompjuter që lidhni ka një vend dhe një emër, dhe mesazhi për të thotë cili është.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Plani juaj te Ju</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“Ju” tregon planin që keni dhe kur rinovohet. “Anulo planin” thotë çfarë mbani, pastaj hap faqen e vetë Google Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Një buton, tri forma</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Butoni në fushën e mesazhit është valë për të folur, shigjetë për të dërguar dhe katror për të ndaluar, dhe ndryshon nga njëra te tjetra.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Njoftime nga kompjuteri juaj</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Kompjuteri juaj i tregon këtij telefoni kur një bisedë mbaron, bën një pyetje ose ka nevojë për leje, për çdo bisedë që ekzekuton.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Cilësimet › Njoftimet: zgjidhni për çfarë. Kur ju ka nevojë, kur mbaroi, kur diçka shkoi keq.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude ose Codex-i juaj po pyet diçka në kompjuter? Një prekje e hap aplikacionin e tij.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Përditësoni OpenRho në kompjuterin tuaj në një version që i dërgon.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“Fshih fjalët në ekranin e kyçur” i mban fjalët larg banerit.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Ndizni njoftimet, pastaj nisni një bisedë në kompjuterin tuaj</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Licencat me burim të hapur</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Cilësimet tani shfaqin licencat e gjithçkaje nga e cila është ndërtuar OpenRho për Android.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Aftësitë dhe lidhësit, të ndezur ose të fikur</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Cilësimet tani kanë një faqe për Aftësitë dhe një faqe për Lidhësit. Shihni çfarë ofron kompjuteri juaj dhe ndizni ose fikni secilën.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Çdo rresht thotë çfarë po bën: Gati, Po lidhet, Duhet hyrje, Joaktiv ose Nuk u lidh.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Një lidhës që ka nevojë për hyrje thotë këtu Hyr ose ku ta bëni.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Asgjë nuk shtohet ose hiqet nga ky telefon.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Hapni Cilësimet › Lidhësit dhe fikni një</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Tregojini një imazh ndërsa flisni</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Shtoni një imazh te fusha e mesazhit gjatë një thirrjeje dhe pyesni për të. Shkon bashkë me atë që thoni më pas.</string>
+    <string name="settings_whatsnew_entry_timers_title">Kohëmatësit te detajet e bisedës</string>
+    <string name="settings_whatsnew_entry_timers_summary">Shihni kohëmatësit që ka vendosur një bisedë dhe kur ekzekutohet secili herën tjetër. Vendosni një në pauzë ose fshijeni.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Një zë që jeton në telefonin tuaj</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Shkarkojeni Alba një herë dhe ajo ju lexon përgjigjet në anglisht, pa internet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Asgjë nga ajo që dëgjoni nuk e lë telefonin tuaj.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Zgjidheni te Cilësimet, Zëri, Flet, pranë zërave të Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Hapni Cilësimet, Modelet në këtë telefon dhe shkarkoni Alba nën Zërat</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Bisedë dhe kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Lista tani ka dy skeda: Bisedë për të folur, për kohëmatësit dhe agjentin tuaj, dhe Kod për të ndërtuar.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Biseda fillon me pak mjete. Hapni + për të ndezur një lidhës për një bisedë, dhe vetëm për të.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kodi funksionon si më parë, me të gjitha mjetet.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Një kompjuter që nuk e ka ende skedën Bisedë e mban listën saktësisht siç ishte.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Prekni Bisedë mbi listë, pastaj Bisedë e re</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Për ju</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“Shikoni përreth” tani është “Për ju”: biseda tregon një gjë që ia vlen dhe bën një pyetje që i duhet.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Prekni një zgjedhje ose shkruani me fjalët tuaja. Përgjigjja juaj shkon te ajo bisedë si mesazh i zakonshëm.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“Më vonë” e mban kartën për herën tjetër. “U krye” e vendos mënjanë dhe “Zhbëj” e kthen.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Hapni “Për ju” mbi bisedat tuaja dhe i përgjigjuni kartës së parë</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modelet në këtë telefon</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modelet mund të përgjigjen në vetë telefonin, falas dhe pa internet. Fjalët tuaja mbeten aty vetëm nëse nuk e lejoni një lidhës t’i përdorë.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Zgjidhni një model që përshtatet, shihni sa hapësirë zë dhe vendoseni shkarkimin e tij në pauzë ose vazhdojeni.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Vazhdoni bisedën në kompjuterin tuaj: menuja e bisedës ka “Vazhdo në” me emrin e kompjuterit.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Hapni Cilësimet, pastaj Modelet në këtë telefon</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Në punë tani</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“Serverët e mi” kanë një faqe për çdo kompjuter të ruajtur: si po ecën dhe cilat biseda po punojnë tani në të.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Prekni një bisedë për ta hapur, edhe në një kompjuter tjetër: telefoni kalon fillimisht atje.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Hapni Ju, Serverët e mi, pastaj Në punë tani</string>
 </resources>
