@@ -214,4 +214,9 @@
     <string name="settings_whatsnew_entry_at_work_now_summary">My Servers has a page for every computer you saved: how it is doing, and the chats working on it right now.</string>
     <string name="settings_whatsnew_entry_at_work_now_detail_1">Tap a chat to open it, even on another computer: the phone switches there first.</string>
     <string name="settings_whatsnew_entry_at_work_now_example">Open You, My Servers, then At Work Now</string>
+    <string name="settings_whatsnew_entry_thumbs_title">A Thumb for an Answer</string>
+    <string name="settings_whatsnew_entry_thumbs_summary">Say with one tap whether an answer was good.</string>
+    <string name="settings_whatsnew_entry_thumbs_detail_1">After a thumb down, say what was wrong and let the model try again.</string>
+    <string name="settings_whatsnew_entry_thumbs_detail_2">With a RHOBEAR account, a thumb on one of our models goes to us and helps us make it better. The answer goes along only if you switch it on.</string>
+    <string name="settings_whatsnew_entry_thumbs_example">Tap the thumb under an answer</string>
 </resources>

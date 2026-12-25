@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript
 
+import ai.opencode.core.sharing.AnswerVote
 import ai.opencode.feature.transcript.user.TranscriptSendFailure
 import ai.opencode.server.model.PastedTextSummary
 import ai.opencode.feature.media.LinkMenuAction
@@ -37,6 +38,8 @@ sealed interface TranscriptAction {
     data object ListenSpeedTapped : TranscriptAction
     /** The reply's Report glyph (OpenRho; no iOS counterpart yet): the session opens the report sheet. */
     data class ReportTapped(val replyID: String, val texts: List<String>) : TranscriptAction
+    /** A thumb under a reply (OpenRho). */
+    data class VoteTapped(val replyID: String, val texts: List<String>, val vote: AnswerVote) : TranscriptAction
     data class QuoteTextTapped(val text: String) : TranscriptAction
     data class LinkMenu(val action: LinkMenuAction, val url: String) : TranscriptAction
     data class LinkTapped(val url: String) : TranscriptAction
@@ -164,7 +167,7 @@ data class TranscriptConfiguration(
     val listenStates: Map<String, ReplyListen> = emptyMap(),
     /** Replies can be read aloud: every session, not the previews and labs that only draw a transcript. */
     val offersListen: Boolean = false,
-    /** Replies can be reported: every session, not the previews and labs that only draw a transcript. */
+    /** Replies take a thumb and can be reported: every session, not the previews and labs that only draw a transcript. */
     val offersReport: Boolean = false,
 ) {
     /**
