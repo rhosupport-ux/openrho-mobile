@@ -35,4 +35,16 @@
     <string name="local_connector_full">Įjungta įrankių: %1$d, ir telefono modelis daugiau atskirti negali. Pirmiausia išjunkite vieną.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Šis įrenginys (%1$s) negalėjo to išsaugoti. Patikrinkite, ar dar liko vietos.</string>
+    <string name="local_mail_already_here">Ši dėžutė jau čia.</string>
+    <string name="local_mail_save_failed">Šios dėžutės nepavyko išsaugoti šiame įrenginyje (%1$s). Ar dar yra vietos?</string>
+    <string name="local_mail_refused_app_password">%1$s jos nepriėmė. Reikalauja programos slaptažodžio, o ne to, kuriuo prisijungiate.</string>
+    <string name="local_mail_refused_usual_password">%1$s jo nepriėmė. Patikrinkite slaptažodį ir ar jo pašto nustatymai leidžia kitoms programoms skaityti jūsų paštą.</string>
+    <string name="local_mail_refused">Serveris nepriėmė šio adreso ir slaptažodžio. Kai kurios bendrovės reikalauja programos slaptažodžio.</string>
+    <string name="local_mail_no_passwords">%1$s įleidžia programas tik per savo prisijungimo puslapį. Čia tai dar neveikia.</string>
+    <string name="local_mail_not_mail">%1$s neatsakė kaip pašto serveris. Patikrinkite serverio pavadinimą.</string>
+    <string name="local_mail_not_safe">%1$s negalėjo įrodyti, kas jis yra, todėl jūsų slaptažodis nebuvo išsiųstas.</string>
+    <string name="local_mail_offline">Šis įrenginys (%1$s) dabar neturi interneto.</string>
+    <string name="local_mail_no_server">Serverio, vadinamo %1$s, nėra. Patikrinkite jo pavadinimą ir savo internetą.</string>
+    <string name="local_mail_silent">%1$s neatsakė. Pabandykite dar kartą po kurio laiko.</string>
+    <string name="local_mail_broke_off">Ryšys su %1$s nutrūko. Pabandykite dar kartą.</string>
 </resources>

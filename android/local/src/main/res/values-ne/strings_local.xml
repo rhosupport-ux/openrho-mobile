@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d औजार खुला छन् र फोनको मोडेलले धेरै छुट्ट्याउन सक्दैन। पहिले एउटा बन्द गर्नुहोस्।</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">यो उपकरण (%1$s) ले यो सुरक्षित गर्न सकेन। ठाउँ बाँकी छ कि जाँच्नुहोस्।</string>
+    <string name="local_mail_already_here">यो मेलबक्स पहिले नै यहाँ छ।</string>
+    <string name="local_mail_save_failed">यो मेलबक्स यो उपकरण (%1$s) मा सुरक्षित गर्न सकिएन। ठाउँ बाँकी छ?</string>
+    <string name="local_mail_refused_app_password">%1$s ले यसलाई लिएन। त्यसले एप पासवर्ड माग्छ, तपाईंले साइन इन गर्दा प्रयोग गर्ने पासवर्ड होइन।</string>
+    <string name="local_mail_refused_usual_password">%1$s ले यसलाई लिएन। आफ्नो पासवर्ड जाँच गर्नुहोस्, र उसको मेल सेटिङले अन्य प्रोग्रामलाई तपाईंको मेल पढ्न दिन्छ कि दिँदैन हेर्नुहोस्।</string>
+    <string name="local_mail_refused">सर्भरले यो ठेगाना र पासवर्ड लिएन। केही कम्पनीले एप पासवर्ड माग्छन्।</string>
+    <string name="local_mail_no_passwords">%1$s ले एपहरूलाई आफ्नै साइन-इन पृष्ठबाट मात्र भित्र आउन दिन्छ। यो यहाँ अहिले काम गर्दैन।</string>
+    <string name="local_mail_not_mail">%1$s ले मेल सर्भरले जस्तो जवाफ दिएन। सर्भरको नाम जाँच गर्नुहोस्।</string>
+    <string name="local_mail_not_safe">%1$s ले आफू को हो भनी प्रमाणित गर्न सकेन, त्यसैले तपाईंको पासवर्ड पठाइएन।</string>
+    <string name="local_mail_offline">यो उपकरण (%1$s) मा अहिले इन्टरनेट छैन।</string>
+    <string name="local_mail_no_server">%1$s नामको कुनै सर्भर छैन। यसको नाम र आफ्नो इन्टरनेट जाँच गर्नुहोस्।</string>
+    <string name="local_mail_silent">%1$s ले जवाफ दिएन। केही बेरपछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="local_mail_broke_off">%1$s सँगको सम्पर्क टुट्यो। फेरि प्रयास गर्नुहोस्।</string>
 </resources>

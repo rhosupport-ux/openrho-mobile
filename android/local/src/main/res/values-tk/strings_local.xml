@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d gural açyk we telefondaky model has köpüsini tapawutlandyryp bilmeýär. Ilki birini ýapyň.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Bu enjam (%1$s) muny saklap bilmedi. Ýeriň galandygyny barlaň.</string>
+    <string name="local_mail_already_here">Bu poçta gutusy eýýäm bar.</string>
+    <string name="local_mail_save_failed">Bu poçta gutusy bu enjamda (%1$s) saklanyp bilinmedi. Ýer galdymy?</string>
+    <string name="local_mail_refused_app_password">%1$s ony kabul etmedi. Ol giriş paroly däl-de, programma parolyny soraýar.</string>
+    <string name="local_mail_refused_usual_password">%1$s ony kabul etmedi. Parolyňyzy we poçta sazlamalarynyň beýleki programmalara poçtaňyzy okamaga rugsat berýändigini barlaň.</string>
+    <string name="local_mail_refused">Serwer bu salgyny we paroly kabul etmedi. Käbir kompaniýalar programma parolyny talap edýär.</string>
+    <string name="local_mail_no_passwords">%1$s programmalary diňe öz giriş sahypasy arkaly goýberýär. Bu ýerde ol entek işlemeýär.</string>
+    <string name="local_mail_not_mail">%1$s poçta serweri ýaly jogap bermedi. Serweriň adyny barlaň.</string>
+    <string name="local_mail_not_safe">%1$s kimdigini subut edip bilmedi, şonuň üçin parolyňyz iberilmedi.</string>
+    <string name="local_mail_offline">Bu enjamda (%1$s) häzir internet ýok.</string>
+    <string name="local_mail_no_server">%1$s atly serwer ýok. Onuň adyny we internetiňizi barlaň.</string>
+    <string name="local_mail_silent">%1$s jogap bermedi. Biraz wagtdan soň ýene synanyşyň.</string>
+    <string name="local_mail_broke_off">%1$s bilen baglanyşyk üzüldi. Ýene synanyşyň.</string>
 </resources>

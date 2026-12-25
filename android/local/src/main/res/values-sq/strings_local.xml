@@ -35,4 +35,16 @@
     <string name="local_connector_full">Janë të ndezura %1$d mjete dhe një model në telefon nuk mund të dallojë më shumë. Fikni fillimisht një.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Kjo pajisje (%1$s) nuk e ruajti dot këtë. Kontrolloni nëse ka ende hapësirë.</string>
+    <string name="local_mail_already_here">Kjo kuti postare është tashmë këtu.</string>
+    <string name="local_mail_save_failed">Kjo kuti postare nuk u ruajt dot në këtë pajisje (%1$s). A ka ende vend?</string>
+    <string name="local_mail_refused_app_password">%1$s nuk e pranoi. Kërkon një fjalëkalim aplikacioni, jo atë me të cilin hyni.</string>
+    <string name="local_mail_refused_usual_password">%1$s nuk e pranoi. Kontrolloni fjalëkalimin tuaj dhe nëse cilësimet e tij të postës i lënë programet e tjera të lexojnë postën tuaj.</string>
+    <string name="local_mail_refused">Serveri nuk i pranoi këtë adresë dhe fjalëkalim. Disa kompani kërkojnë fjalëkalim aplikacioni.</string>
+    <string name="local_mail_no_passwords">%1$s i lë aplikacionet të hyjnë vetëm përmes faqes së vet të hyrjes. Kjo ende nuk funksionon këtu.</string>
+    <string name="local_mail_not_mail">%1$s nuk u përgjigj si server poste. Kontrolloni emrin e serverit.</string>
+    <string name="local_mail_not_safe">%1$s nuk e provoi dot kush është, prandaj fjalëkalimi juaj nuk u dërgua.</string>
+    <string name="local_mail_offline">Kjo pajisje (%1$s) nuk ka internet tani.</string>
+    <string name="local_mail_no_server">Nuk ka server me emrin %1$s. Kontrolloni emrin e tij dhe internetin tuaj.</string>
+    <string name="local_mail_silent">%1$s nuk u përgjigj. Provoni përsëri pas pak.</string>
+    <string name="local_mail_broke_off">Lidhja me %1$s u këput. Provoni përsëri.</string>
 </resources>

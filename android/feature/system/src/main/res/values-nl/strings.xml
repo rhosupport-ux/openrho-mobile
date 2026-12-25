@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Chats</string>
     <string name="system_share_pinned_header">Vastgezet</string>
     <string name="system_share_recents_header">Recent</string>
+    <string name="system_channel_mail">Mail</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d mail heeft je nodig</item>
+        <item quantity="other">%1$d mails hebben je nodig</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d nieuwe mail</item>
+        <item quantity="other">%1$d nieuwe mails</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Nog niet gesorteerd. Open de pagina om te zien wat telt.</string>
 </resources>

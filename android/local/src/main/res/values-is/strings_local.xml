@@ -35,4 +35,16 @@
     <string name="local_connector_full">Kveikt er á %1$d verkfærum og líkan í síma getur ekki haldið fleirum aðgreindum. Slökktu fyrst á einu.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Þetta tæki (%1$s) gat ekki vistað þetta. Athugaðu hvort það hafi pláss eftir.</string>
+    <string name="local_mail_already_here">Þetta pósthólf er þegar hér.</string>
+    <string name="local_mail_save_failed">Ekki tókst að vista þetta pósthólf í þessu tæki (%1$s). Er pláss eftir?</string>
+    <string name="local_mail_refused_app_password">%1$s tók ekki við því. Það vill lykilorð forrits, ekki það sem þú skráir þig inn með.</string>
+    <string name="local_mail_refused_usual_password">%1$s tók ekki við því. Athugaðu lykilorðið þitt og hvort póststillingar þess leyfi öðrum forritum að lesa póstinn þinn.</string>
+    <string name="local_mail_refused">Þjónninn tók ekki við þessu netfangi og lykilorði. Sum fyrirtæki vilja lykilorð forrits.</string>
+    <string name="local_mail_no_passwords">%1$s hleypir forritum aðeins inn um eigin innskráningarsíðu. Það virkar ekki hér enn.</string>
+    <string name="local_mail_not_mail">%1$s svaraði ekki eins og póstþjónn. Athugaðu nafn þjónsins.</string>
+    <string name="local_mail_not_safe">%1$s gat ekki sannað hver það er, svo lykilorðið þitt var ekki sent.</string>
+    <string name="local_mail_offline">Þetta tæki (%1$s) er ekki með net núna.</string>
+    <string name="local_mail_no_server">Enginn þjónn heitir %1$s. Athugaðu nafn hans og netið þitt.</string>
+    <string name="local_mail_silent">%1$s svaraði ekki. Reyndu aftur eftir smá stund.</string>
+    <string name="local_mail_broke_off">Tengingin við %1$s rofnaði. Reyndu aftur.</string>
 </resources>

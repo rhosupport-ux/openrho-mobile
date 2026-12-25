@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Sähköposti tällä laitteella (%1$s)</string>
+    <string name="settings_phone_mail_intro">Tämä laite (%1$s) hakee postisi itse, ja sen malli kertoo, mikä tarvitsee sinua. Mitään ei lähde meille tai tietokoneellesi.</string>
+    <string name="settings_phone_mail_no_model">Hanki malli, niin se kertoo, mikä on tärkeää.</string>
+    <string name="settings_phone_mail_check">Tarkista nyt</string>
+    <string name="settings_phone_mail_checking">Tarkistetaan…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Viimeksi katsottu: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Tarkista itse</string>
+    <string name="settings_phone_mail_by_itself_footer">Noin 15 minuutin välein, harvemmin kun puhelin on paikallaan. Saat ilmoituksen, kun jokin tarvitsee sinua.</string>
+    <string name="settings_phone_mail_no_notices">Ilmoitukset ovat pois päältä tältä sovellukselta, joten et saa niitä. Ota ne käyttöön Androidin asetuksissa.</string>
+    <string name="settings_phone_mail_matters">Tarvitsee sinua</string>
+    <string name="settings_phone_mail_unsorted">Ei vielä lajiteltu</string>
+    <string name="settings_phone_mail_rest">Ei mitään kiireellistä (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Malli sanoo: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Ei lähettäjää</string>
+    <string name="settings_phone_mail_no_subject">Ei aihetta</string>
+    <string name="settings_phone_mail_boxes">Postilaatikot</string>
+    <string name="settings_phone_mail_add">Lisää postilaatikko</string>
+    <string name="settings_phone_mail_address">Sähköpostiosoite</string>
+    <string name="settings_phone_mail_app_password">Sovelluksen salasana</string>
+    <string name="settings_phone_mail_server">Palvelin, esimerkiksi imap.example.com</string>
+    <string name="settings_phone_mail_port">Portti</string>
+    <string name="settings_phone_mail_reads_only">Se vain lukee: postilaatikossasi ei muutu mikään, ja postisi pysyy lukemattomana. Salasana pysyy tällä laitteella (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Sovelluksen salasana on salasana, jonka %1$s tekee vain tälle sovellukselle. Voit perua sen siellä milloin vain. Se pysyy tällä laitteella (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s hyväksyy tavallisen salasanasi, kun sen sähköpostiasetukset sallivat muiden ohjelmien lukea postisi. Se pysyy tällä laitteella (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Näin sallit sen palvelussa %1$s</string>
+    <string name="settings_phone_mail_make_password">Näin teet sen palvelussa %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s päästää sovellukset sisään vain omalta kirjautumissivultaan. Se ei toimi täällä vielä.</string>
+    <string name="settings_phone_mail_opens">Avaa %1$s</string>
+    <string name="settings_phone_mail_read_why">Lue miksi palvelussa %1$s</string>
+    <string name="settings_phone_mail_server_more">Sähköpostiyhtiösi ohjesivu kertoo sen IMAP-palvelimen. Portti on lähes aina 993.</string>
+    <string name="settings_phone_mail_remove">Poista</string>
+    <string name="settings_phone_mail_remove_title">Poistetaanko tämä postilaatikko?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Salasana palveluun %1$s ja kaikki sillä luettu poistuvat tältä laitteelta (%2$s). Postisi pysyy siellä missä on.</string>
+    <string name="settings_phone_mail_keep">Säilytä</string>
+</resources>

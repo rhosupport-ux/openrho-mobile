@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d alata je uključeno, a model na telefonu ne može razdvojiti više njih. Prvo isključi jedan.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Ovaj %1$s nije uspio sačuvati ovo. Provjeri da ima slobodnog prostora.</string>
+    <string name="local_mail_already_here">Ovaj sandučić je već ovdje.</string>
+    <string name="local_mail_save_failed">Ovaj sandučić nije bilo moguće sačuvati na ovom uređaju (%1$s). Ima li još mjesta?</string>
+    <string name="local_mail_refused_app_password">%1$s ga nije prihvatio. Traži lozinku aplikacije, a ne onu kojom se prijavljujete.</string>
+    <string name="local_mail_refused_usual_password">%1$s je nije prihvatio. Provjerite lozinku i dozvoljavaju li njegove postavke pošte drugim programima čitanje vaše pošte.</string>
+    <string name="local_mail_refused">Server nije prihvatio ovu adresu i lozinku. Neke kompanije traže lozinku aplikacije.</string>
+    <string name="local_mail_no_passwords">%1$s pušta aplikacije samo kroz vlastitu stranicu za prijavu. To ovdje još ne radi.</string>
+    <string name="local_mail_not_mail">%1$s nije odgovorio kao server pošte. Provjerite ime servera.</string>
+    <string name="local_mail_not_safe">%1$s nije mogao dokazati ko je, pa vaša lozinka nije poslana.</string>
+    <string name="local_mail_offline">Ovaj uređaj (%1$s) trenutno nema interneta.</string>
+    <string name="local_mail_no_server">Ne postoji server imena %1$s. Provjerite njegovo ime i svoj internet.</string>
+    <string name="local_mail_silent">%1$s nije odgovorio. Pokušajte ponovo za neko vrijeme.</string>
+    <string name="local_mail_broke_off">Veza s %1$s je prekinuta. Pokušajte ponovo.</string>
 </resources>

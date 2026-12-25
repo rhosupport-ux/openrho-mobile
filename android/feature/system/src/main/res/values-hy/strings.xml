@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Նիստեր</string>
     <string name="system_share_pinned_header">Ամրացված</string>
     <string name="system_share_recents_header">Վերջինները</string>
+    <string name="system_channel_mail">Փոստ</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d նամակ ձեզ է պետք</item>
+        <item quantity="other">%1$d նամակ ձեզ է պետք</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d նոր նամակ</item>
+        <item quantity="other">%1$d նոր նամակ</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Դեռ չի դասավորվել։ Բացեք էջը՝ տեսնելու, թե ինչն է կարևոր։</string>
 </resources>

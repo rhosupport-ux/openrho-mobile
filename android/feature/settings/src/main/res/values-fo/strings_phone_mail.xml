@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Post á hesum tóli (%1$s)</string>
+    <string name="settings_phone_mail_intro">Hetta tólið (%1$s) heintar postin hjá tær sjálvt, og ein modell á tí sigur tær, hvat tørvar teg. Einki fer til okkara ella til teldu tína.</string>
+    <string name="settings_phone_mail_no_model">Fá tær ein modell, og hann sigur tær, hvat hevur týdning.</string>
+    <string name="settings_phone_mail_check">Kanna nú</string>
+    <string name="settings_phone_mail_checking">Kannar…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Seinasta eygnabrá: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Kanna sjálvt</string>
+    <string name="settings_phone_mail_by_itself_footer">Umleið hvørjar 15 minuttir, sjáldnari tá ið telefonin liggur støðug. Tú fært eina fráboðan, tá ið okkurt tørvar teg.</string>
+    <string name="settings_phone_mail_no_notices">Fráboðanir eru slignar frá fyri hetta appið, so tú fært ongar. Tendra tær í stillingunum hjá Android.</string>
+    <string name="settings_phone_mail_matters">Tørvar teg</string>
+    <string name="settings_phone_mail_unsorted">Ikki sorterað enn</string>
+    <string name="settings_phone_mail_rest">Einki hastar (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Modellin sigur: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Eingin sendari</string>
+    <string name="settings_phone_mail_no_subject">Einki evni</string>
+    <string name="settings_phone_mail_boxes">Postkassar</string>
+    <string name="settings_phone_mail_add">Legg postkassa afturat</string>
+    <string name="settings_phone_mail_address">Teldupostadressa</string>
+    <string name="settings_phone_mail_app_password">Loyniorð til app</string>
+    <string name="settings_phone_mail_server">Ambætari, til dømis imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Hann les bara: einki broytist í postkassanum hjá tær, og postur tín er framvegis ólisin. Loyniorðið verður á hesum tóli (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Eitt app-loyniorð er eitt, sum %1$s ger bara til hetta appið. Tú kanst taka tað aftur har hvørja ferð. Tað verður á hesum tóli (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s tekur við vanliga loyniorðinum hjá tær, tá ið postuppsetingin hjá teimum loyvir øðrum forritum at lesa postin hjá tær. Tað verður á hesum tóli (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Hvussu tú loyvir tí hjá %1$s</string>
+    <string name="settings_phone_mail_make_password">Hvussu tú ger eitt hjá %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s sleppir bert appum inn gjøgnum sína egnu innritanarsíðu. Tað riggar ikki her enn.</string>
+    <string name="settings_phone_mail_opens">Opnar %1$s</string>
+    <string name="settings_phone_mail_read_why">Les hví hjá %1$s</string>
+    <string name="settings_phone_mail_server_more">Hjálparsíðan hjá postfyritøkuni hjá tær nevnir IMAP-ambætaran hjá henni. Portin er næstan altíð 993.</string>
+    <string name="settings_phone_mail_remove">Tak burtur</string>
+    <string name="settings_phone_mail_remove_title">Tak hendan postkassan burtur?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Loyniorðið til %1$s og alt, sum varð lisið við tí, fer úr hesum tóli (%2$s). Posturin hjá tær verður verandi, har hann er.</string>
+    <string name="settings_phone_mail_keep">Varðveit</string>
+</resources>

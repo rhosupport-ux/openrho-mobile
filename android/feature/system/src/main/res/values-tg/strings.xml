@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Сеансхо</string>
     <string name="system_share_pinned_header">Собитшуда</string>
     <string name="system_share_recents_header">Охиринҳо</string>
+    <string name="system_channel_mail">Почта</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d мактуб ба шумо лозим аст</item>
+        <item quantity="other">%1$d мактуб ба шумо лозим аст</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d мактуби нав</item>
+        <item quantity="other">%1$d мактуби нав</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ҳанӯз тартиб дода нашудааст. Барои дидани он чи муҳим аст, саҳифаро кушоед.</string>
 </resources>

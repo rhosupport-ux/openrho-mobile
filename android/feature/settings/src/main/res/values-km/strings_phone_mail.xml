@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">សារអេឡិចត្រូនិកនៅលើ%1$sនេះ</string>
+    <string name="settings_phone_mail_intro">%1$sនេះទាញយកសារអេឡិចត្រូនិករបស់អ្នកដោយខ្លួនឯង ហើយម៉ូដែលនៅលើវាប្រាប់អ្នកថាអ្វីត្រូវការអ្នក។ គ្មានអ្វីត្រូវបានផ្ញើទៅយើង ឬកុំព្យូទ័ររបស់អ្នកទេ។</string>
+    <string name="settings_phone_mail_no_model">យកម៉ូដែលមួយ វានឹងប្រាប់អ្នកថាអ្វីសំខាន់។</string>
+    <string name="settings_phone_mail_check">ពិនិត្យឥឡូវនេះ</string>
+    <string name="settings_phone_mail_checking">កំពុងពិនិត្យ…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">មើលចុងក្រោយ៖ %1$s</string>
+    <string name="settings_phone_mail_by_itself">ពិនិត្យដោយខ្លួនឯង</string>
+    <string name="settings_phone_mail_by_itself_footer">ប្រហែលរៀងរាល់ ១៥ នាទី តិចជាងនេះនៅពេលទូរសព្ទនៅស្ងៀម។ អ្នកនឹងទទួលបានការជូនដំណឹងនៅពេលមានអ្វីត្រូវការអ្នក។</string>
+    <string name="settings_phone_mail_no_notices">ការជូនដំណឹងត្រូវបានបិទសម្រាប់កម្មវិធីនេះ ដូច្នេះអ្នកនឹងមិនទទួលបានទេ។ បើកវានៅក្នុងការកំណត់ Android។</string>
+    <string name="settings_phone_mail_matters">ត្រូវការអ្នក</string>
+    <string name="settings_phone_mail_unsorted">មិនទាន់តម្រៀប</string>
+    <string name="settings_phone_mail_rest">គ្មានអ្វីបន្ទាន់ទេ (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">ម៉ូដែលនិយាយថា៖ %1$s</string>
+    <string name="settings_phone_mail_no_sender">គ្មានអ្នកផ្ញើ</string>
+    <string name="settings_phone_mail_no_subject">គ្មានប្រធានបទ</string>
+    <string name="settings_phone_mail_boxes">ប្រអប់សារ</string>
+    <string name="settings_phone_mail_add">បន្ថែមប្រអប់សារ</string>
+    <string name="settings_phone_mail_address">អាសយដ្ឋានអ៊ីមែល</string>
+    <string name="settings_phone_mail_app_password">ពាក្យសម្ងាត់កម្មវិធី</string>
+    <string name="settings_phone_mail_server">ម៉ាស៊ីនមេ ឧទាហរណ៍ imap.example.com</string>
+    <string name="settings_phone_mail_port">ច្រក</string>
+    <string name="settings_phone_mail_reads_only">វាអានតែប៉ុណ្ណោះ៖ គ្មានអ្វីផ្លាស់ប្តូរក្នុងប្រអប់សាររបស់អ្នកទេ ហើយសារនៅតែមិនទាន់អាន។ ពាក្យសម្ងាត់ស្ថិតនៅលើ%1$sនេះ។</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">ពាក្យសម្ងាត់កម្មវិធីគឺជាពាក្យសម្ងាត់ដែល %1$s បង្កើតសម្រាប់តែកម្មវិធីនេះប៉ុណ្ណោះ។ អ្នកអាចដកវាវិញនៅទីនោះគ្រប់ពេល។ វាស្ថិតនៅលើ%2$sនេះ។</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s ទទួលយកពាក្យសម្ងាត់ធម្មតារបស់អ្នក នៅពេលការកំណត់សាររបស់វាអនុញ្ញាតឱ្យកម្មវិធីផ្សេងអានសាររបស់អ្នក។ វាស្ថិតនៅលើ%2$sនេះ។</string>
+    <string name="settings_phone_mail_allow_how">របៀបអនុញ្ញាតនៅ %1$s</string>
+    <string name="settings_phone_mail_make_password">របៀបបង្កើតនៅ %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s អនុញ្ញាតឱ្យកម្មវិធីចូលតាមរយៈទំព័រចូលរបស់ខ្លួនប៉ុណ្ណោះ។ នេះមិនទាន់ដំណើរការនៅទីនេះទេ។</string>
+    <string name="settings_phone_mail_opens">នឹងបើក %1$s</string>
+    <string name="settings_phone_mail_read_why">អានមូលហេតុនៅ %1$s</string>
+    <string name="settings_phone_mail_server_more">ទំព័រជំនួយរបស់ក្រុមហ៊ុនសារអេឡិចត្រូនិករបស់អ្នកបញ្ជាក់ពីម៉ាស៊ីនមេ IMAP របស់ខ្លួន។ ច្រកស្ទើរតែជា 993 ជានិច្ច។</string>
+    <string name="settings_phone_mail_remove">ដកចេញ</string>
+    <string name="settings_phone_mail_remove_title">ដកប្រអប់សារនេះចេញឬ?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">ពាក្យសម្ងាត់សម្រាប់ %1$s និងអ្វីៗដែលបានអានជាមួយវា ចាកចេញពី%2$sនេះ។ សាររបស់អ្នកនៅកន្លែងដដែល។</string>
+    <string name="settings_phone_mail_keep">រក្សាទុក</string>
+</resources>

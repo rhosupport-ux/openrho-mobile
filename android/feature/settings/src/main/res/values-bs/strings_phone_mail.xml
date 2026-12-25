@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Pošta na ovom uređaju (%1$s)</string>
+    <string name="settings_phone_mail_intro">Ovaj uređaj (%1$s) sam preuzima vašu poštu, a model na njemu kaže šta treba vas. Ništa ne ide nama niti na vaš računar.</string>
+    <string name="settings_phone_mail_no_model">Nabavite model i reći će vam šta je važno.</string>
+    <string name="settings_phone_mail_check">Provjeri sada</string>
+    <string name="settings_phone_mail_checking">Provjeravam…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Zadnji pogled: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Provjeravaj sam</string>
+    <string name="settings_phone_mail_by_itself_footer">Otprilike svakih 15 minuta, rjeđe dok telefon miruje. Dobit ćete obavijest kad vas nešto zatreba.</string>
+    <string name="settings_phone_mail_no_notices">Obavijesti su isključene za ovu aplikaciju pa ih nećete dobiti. Uključite ih u postavkama Androida.</string>
+    <string name="settings_phone_mail_matters">Treba vas</string>
+    <string name="settings_phone_mail_unsorted">Još nije razvrstano</string>
+    <string name="settings_phone_mail_rest">Ništa hitno (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Model kaže: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Nema pošiljaoca</string>
+    <string name="settings_phone_mail_no_subject">Nema predmeta</string>
+    <string name="settings_phone_mail_boxes">Poštanski sandučići</string>
+    <string name="settings_phone_mail_add">Dodaj sandučić</string>
+    <string name="settings_phone_mail_address">Adresa e-pošte</string>
+    <string name="settings_phone_mail_app_password">Lozinka aplikacije</string>
+    <string name="settings_phone_mail_server">Server, npr. imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Samo čita: ništa se ne mijenja u vašem sandučiću, a pošta ostaje nepročitana. Lozinka ostaje na ovom uređaju (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Lozinka aplikacije je ona koju %1$s napravi samo za ovu aplikaciju. Možete je tamo opozvati kad god želite. Ostaje na ovom uređaju (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s prihvata vašu uobičajenu lozinku, kad njegove postavke pošte dozvole drugim programima čitanje vaše pošte. Ostaje na ovom uređaju (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Kako to dozvoliti kod %1$s</string>
+    <string name="settings_phone_mail_make_password">Kako je napraviti kod %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s pušta aplikacije samo kroz vlastitu stranicu za prijavu. To ovdje još ne radi.</string>
+    <string name="settings_phone_mail_opens">Otvara %1$s</string>
+    <string name="settings_phone_mail_read_why">Pročitajte zašto kod %1$s</string>
+    <string name="settings_phone_mail_server_more">Stranica pomoći vašeg pružaoca pošte navodi njegov IMAP server. Port je gotovo uvijek 993.</string>
+    <string name="settings_phone_mail_remove">Ukloni</string>
+    <string name="settings_phone_mail_remove_title">Ukloniti ovaj sandučić?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Lozinka za %1$s i sve što je njome pročitano napuštaju ovaj uređaj (%2$s). Vaša pošta ostaje gdje jeste.</string>
+    <string name="settings_phone_mail_keep">Zadrži</string>
+</resources>

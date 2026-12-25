@@ -35,4 +35,16 @@
     <string name="local_connector_full">চালু আছে %1$dটি টুল, আর ফোনের মডেল এর চেয়ে বেশি টুল আলাদা করে রাখতে পারে না। আগে একটি বন্ধ করুন।</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">এই %1$s এটি সংরক্ষণ করতে পারেনি। জায়গা খালি আছে কি না দেখে নিন।</string>
+    <string name="local_mail_already_here">এই মেইলবক্স আগে থেকেই এখানে আছে।</string>
+    <string name="local_mail_save_failed">এই মেইলবক্স এই ডিভাইসে (%1$s) সংরক্ষণ করা গেল না। জায়গা কি বাকি আছে?</string>
+    <string name="local_mail_refused_app_password">%1$s এটি নেয়নি। এটি অ্যাপ পাসওয়ার্ড চায়, যেটি দিয়ে আপনি সাইন ইন করেন সেটি নয়।</string>
+    <string name="local_mail_refused_usual_password">%1$s এটি নেয়নি। আপনার পাসওয়ার্ড দেখুন, আর তার মেইল সেটিংস অন্য প্রোগ্রামকে আপনার মেইল পড়তে দেয় কি না দেখুন।</string>
+    <string name="local_mail_refused">সার্ভার এই ঠিকানা ও পাসওয়ার্ড নেয়নি। কিছু কোম্পানি অ্যাপ পাসওয়ার্ড চায়।</string>
+    <string name="local_mail_no_passwords">%1$s অ্যাপকে শুধু তাদের নিজের সাইন-ইন পেজ দিয়ে ঢুকতে দেয়। এটি এখানে এখনও কাজ করে না।</string>
+    <string name="local_mail_not_mail">%1$s মেইল সার্ভারের মতো উত্তর দেয়নি। সার্ভারের নাম পরীক্ষা করুন।</string>
+    <string name="local_mail_not_safe">%1$s নিজের পরিচয় প্রমাণ করতে পারেনি, তাই আপনার পাসওয়ার্ড পাঠানো হয়নি।</string>
+    <string name="local_mail_offline">এই ডিভাইসে (%1$s) এখন ইন্টারনেট নেই।</string>
+    <string name="local_mail_no_server">%1$s নামে কোনো সার্ভার নেই। এর নাম এবং আপনার ইন্টারনেট পরীক্ষা করুন।</string>
+    <string name="local_mail_silent">%1$s উত্তর দেয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।</string>
+    <string name="local_mail_broke_off">%1$s-এর সঙ্গে সংযোগ ছিঁড়ে গেছে। আবার চেষ্টা করুন।</string>
 </resources>

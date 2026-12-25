@@ -179,4 +179,12 @@
     <string name="system_share_sessions_title">聊天</string>
     <string name="system_share_pinned_header">已釘選</string>
     <string name="system_share_recents_header">最近使用</string>
+    <string name="system_channel_mail">郵件</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d 封郵件需要你處理</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d 封新郵件</item>
+    </plurals>
+    <string name="system_mail_not_sorted">尚未分類。開啟頁面查看什麼重要。</string>
 </resources>
