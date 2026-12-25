@@ -27,7 +27,7 @@ final class ForYouUITests: FixtureUITestCase {
     continueAfterFailure = false
     do { _ = try await fixtureState("reset", method: "POST") } catch { throw XCTSkip("Start scripts/for-you-fixture.py first") }
     launch(arguments: interfaceStyleArguments(appearance))
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     XCTAssertTrue(openSessions.waitForExistence(timeout: 60))
     tap(openSessions)
     let row = app.buttons["drawer-catch-up"]

@@ -75,8 +75,8 @@ nonisolated enum VoiceProgressLine {
     "Finding files": "searching the code",
     "Searching the web": "searching the web",
     "Reading web page": "reading a web page",
-    "Opening session": "opening a session",
-    "Watching session": "setting up a watch on a session",
+    "Opening chat": "opening a chat",
+    "Watching chat": "setting up a watch on a chat",
     "Checking Seer": "checking Seer",
     "Checking Slack": "checking Slack",
     "Using browser": "using the browser",
@@ -87,11 +87,11 @@ nonisolated enum VoiceProgressLine {
   /// says nothing useful.
   static func activity(delegatorTool name: String) -> String? {
     switch name {
-    case "send_message": "messaging a session"
-    case "read_session": "reading a session"
-    case "wait_for_session": "waiting on a session"
-    case "create_session": "starting a new session"
-    case "list_sessions", "search_sessions", "list_projects", "list_servers": "looking through your sessions"
+    case "send_message": "messaging a chat"
+    case "read_session": "reading a chat"
+    case "wait_for_session": "waiting on a chat"
+    case "create_session": "starting a new chat"
+    case "list_sessions", "search_sessions", "list_projects", "list_servers": "looking through your chats"
     case "list_requests": "checking pending requests"
 #if !APP_STORE
     case "capture_app_screenshot": "taking a screenshot"

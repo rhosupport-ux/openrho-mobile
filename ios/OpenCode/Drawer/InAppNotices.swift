@@ -99,7 +99,7 @@ nonisolated struct InAppNotice: Equatable, Sendable {
   }
 
   var title: String {
-    events.count == 1 ? events[0].title : "\(events.count) sessions"
+    events.count == 1 ? events[0].title : "\(events.count) chats"
   }
 
   var status: String {

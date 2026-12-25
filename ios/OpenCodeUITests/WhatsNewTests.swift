@@ -22,7 +22,7 @@ final class WhatsNewTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: "complete")
     launch(arguments: interfaceStyleArguments(appearance))
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     try await openDrawer()
   }
 

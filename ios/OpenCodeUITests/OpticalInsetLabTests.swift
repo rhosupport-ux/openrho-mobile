@@ -180,7 +180,7 @@ final class OpticalInsetLabTests: SessionLabUITestCase {
 
   private func surveyHeaderAndDrawer(_ tag: String, arguments: [String]) async throws {
     try await openBackgroundWork(arguments: arguments)
-    let drawerButton = button("Open sessions")
+    let drawerButton = button("Open chats")
     let menu = app.descendants(matching: .any)["session-menu"]
     let title = app.buttons["session-title"]
     try await waitUntilStill([drawerButton, menu, title])

@@ -136,7 +136,7 @@ struct DraftProjectList: View {
             .buttonStyle(.plain)
             .accessibilityLabel(project.name)
             .accessibilityAddTraits(isChosen ? .isSelected : [])
-            .accessibilityHint(isComposing ? "Chooses where the session starts" : "")
+            .accessibilityHint(isComposing ? "Chooses where the chat starts" : "")
             .accessibilityIdentifier("draft-project-row")
             .id(project.directory)
             .transition(.opacity)

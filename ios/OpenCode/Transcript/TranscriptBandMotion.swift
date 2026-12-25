@@ -23,7 +23,7 @@ final class TranscriptDisclosureState {
   /// `-lab-expand-tools` opens Used N groups by default, for captures.
   static let labExpandsTools = ProcessInfo.processInfo.arguments.contains("-lab-expand-tools")
 #endif
-  /// Settings › Sessions › Thinking is Always Open: what holds thoughts starts open, and its set names what the reader closed.
+  /// Settings › Chats › Thinking is Always Open: what holds thoughts starts open, and its set names what the reader closed.
   private(set) var opensThoughts = false
   @ObservationIgnored private let haptics: HapticsClient
   /// The list's: runs a toggle in a row as one motion (see

@@ -23,7 +23,7 @@ extension TranscriptListViewController {
     var callOwnsAudio: Bool = false
     /// The Working line's orb, while the line shows.
     var working: WorkingActivity? = nil
-    /// Settings › Sessions › Thinking is Always Open.
+    /// Settings › Chats › Thinking is Always Open.
     var opensThoughts = false
     var actionableRunErrorID: String? = nil
     var actionableRunErrorActions: [OpenCodeRunError.Action] = []

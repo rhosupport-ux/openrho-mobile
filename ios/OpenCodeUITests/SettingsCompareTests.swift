@@ -68,7 +68,7 @@ final class SettingsCompareTests: SessionLabUITestCase {
   func testExperimentalSettings() async throws {
     try await start(mode: "markdown", launchArguments: ["-tuning-enabled", "NO"])
     // Not `openDrawer()`: an earlier run may have left Inbox Sidebar's rows.
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     XCTAssertTrue(button("Settings").waitForExistence(timeout: 5))
     try await Task.sleep(for: .seconds(1))
     tap(button("Settings"))
@@ -206,7 +206,7 @@ final class SettingsCompareTests: SessionLabUITestCase {
     try await markSyncEnd()
   }
 
-  /// Settings › Sessions › Return Key Sends: toggle off, return to the
+  /// Settings › Chats › Return Key Sends: toggle off, return to the
   /// session, and press Return in the composer to insert a new line instead of
   /// sending.
   func testReturnKeySends() async throws {
@@ -218,7 +218,7 @@ final class SettingsCompareTests: SessionLabUITestCase {
 
     // Sessions on this build, Composer on main.
     let pageRow = app.buttons["settings-sessions"].exists ? app.buttons["settings-sessions"] : app.buttons["settings-composer"]
-    let pageBar = app.buttons["settings-sessions"].exists ? app.navigationBars["Sessions"] : app.navigationBars["Composer"]
+    let pageBar = app.buttons["settings-sessions"].exists ? app.navigationBars["Chats"] : app.navigationBars["Composer"]
     if pageRow.exists {
       try await markSyncPoint()
       tap(pageRow)

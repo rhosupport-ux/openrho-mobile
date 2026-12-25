@@ -779,7 +779,7 @@ extension SharedKey where Self == AppStorageKey<Bool>.Default {
 }
 
 extension SharedKey where Self == AppStorageKey<NewSessionStart>.Default {
-  /// Settings › Sessions › Start In. Defaults to the server's default
+  /// Settings › Chats › Start In. Defaults to the server's default
   /// directory, as on Rune desktop.
   static var newSessionStart: Self {
     Self[.appStorage("new-session-start"), default: .defaultDirectory]
@@ -1181,7 +1181,7 @@ extension SharedKey where Self == BackgroundFileStorageKey<[String: String]>.Def
 }
 
 extension SharedKey where Self == BackgroundFileStorageKey<[String: OpenAtLaunch]>.Default {
-  /// Settings › Sessions › Open at Launch, per server persistence ID. A
+  /// Settings › Chats › Open at Launch, per server persistence ID. A
   /// server with no entry reads `OpenAtLaunch.defaultChoice`.
   static var openAtLaunchChoices: Self {
     Self[BackgroundFileStorageKey(.documentsDirectory.appending(component: "open-at-launch.json")), default: [:]]

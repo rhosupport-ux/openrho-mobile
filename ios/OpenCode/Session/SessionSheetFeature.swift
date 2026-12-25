@@ -172,7 +172,7 @@ struct SessionSheetFeature {
           }
           .cancellable(id: CancelID.autoRenameFailure, cancelInFlight: true)
         }
-        if let error { return fail(&state, title: "Couldn’t Rename Session", error) }
+        if let error { return fail(&state, title: "Couldn’t Rename Chat", error) }
         return .send(.delegate(.renamed(title)))
 
       case .autoRenameFailureCleared:
@@ -195,7 +195,7 @@ struct SessionSheetFeature {
 
       case let .compactFinished(error, model):
         state.operation = nil
-        if let error { return fail(&state, title: "Couldn’t Compact Session", error) }
+        if let error { return fail(&state, title: "Couldn’t Compact Chat", error) }
         haptics.play(.success)
         return .send(.delegate(.compacted(model)))
 
@@ -216,7 +216,7 @@ struct SessionSheetFeature {
         return .send(.delegate(.forked(session)))
 
       case let .forkFinished(.failure(error)):
-        return fail(&state, title: "Couldn’t Fork Session", error)
+        return fail(&state, title: "Couldn’t Fork Chat", error)
 
       case let .exportTapped(format, title):
         guard state.operation == nil else { return .none }
@@ -245,7 +245,7 @@ struct SessionSheetFeature {
         return .none
 
       case let .exportFinished(.failure(error)):
-        return fail(&state, title: "Couldn’t Export Session", error)
+        return fail(&state, title: "Couldn’t Export Chat", error)
 
       case .exportDismissed:
         guard let file = state.exportedFile else { return .none }

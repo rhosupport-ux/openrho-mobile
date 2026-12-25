@@ -486,8 +486,8 @@ struct WhatsNewTests {
         #expect(!text.contains(stale), "\(entry.id) names \(stale), which no longer exists")
       }
       #expect(!text.contains("OpenCode"), "\(entry.id) names OpenCode; these are OpenRho's notes")
-      #expect(text.range(of: "\\bchat\\b", options: [.regularExpression, .caseInsensitive]) == nil,
-              "\(entry.id) says “chat”; the app says “session”")
+      #expect(text.range(of: "\\bsessions?\\b", options: [.regularExpression, .caseInsensitive]) == nil,
+              "\(entry.id) says “session”; the app says “chat”")
       switch entry.kind {
       case .feature:
         #expect(!entry.details.isEmpty, "\(entry.id) has details for its page")

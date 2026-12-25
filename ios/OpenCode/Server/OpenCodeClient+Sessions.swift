@@ -318,7 +318,7 @@ nonisolated extension OpenCodeClient {
       metadata.removeValue(forKey: ForYouCard.metadataKey)
     }
     guard let body = try? JSONSerialization.data(withJSONObject: ["metadata": metadata]) else {
-      throw OpenCodeClientError(message: "Couldn’t update the session")
+      throw OpenCodeClientError(message: "Couldn’t update the chat")
     }
     _ = try await perform(
       path: "/api/session/\(sessionID)", method: "PATCH", body: body, timeout: 10, idempotency: .idempotent, server: server

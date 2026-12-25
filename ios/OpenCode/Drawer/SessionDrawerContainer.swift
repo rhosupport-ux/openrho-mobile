@@ -420,7 +420,7 @@ final class SessionDrawerViewController<Content: View, Drawer: View, Chrome: Vie
 
     dimmingView.translatesAutoresizingMaskIntoConstraints = false
     dimmingView.backgroundColor = DrawerScrim.color
-    dimmingView.accessibilityLabel = "Close session list"
+    dimmingView.accessibilityLabel = "Close chat list"
     dimmingView.accessibilityTraits = .button
     dimmingView.onActivate = { [weak self] in self?.closeDrawer() }
     cardView.addSubview(dimmingView)

@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import Foundation
 
-/// Settings › Sessions › Thinking: how a model's thoughts show. The raw values are the account's (`thinking`).
+/// Settings › Chats › Thinking: how a model's thoughts show. The raw values are the account's (`thinking`).
 nonisolated enum ThinkingView: String, CaseIterable, Codable, Sendable {
   case open, folded, hidden
 

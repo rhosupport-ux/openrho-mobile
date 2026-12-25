@@ -24,14 +24,14 @@ nonisolated enum DeliveryOption: String, AppEnum {
 /// the Action button, without opening the app.
 struct AskOpenCodeIntent: AppIntent {
   static let title: LocalizedStringResource = "Ask OpenRho"
-  static let description = IntentDescription("Sends a message to an OpenRho session without opening the app.")
+  static let description = IntentDescription("Sends a message to an OpenRho chat without opening the app.")
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
   @Parameter(title: "Message", inputOptions: .init(multiline: true), requestValueDialog: "What should OpenRho do?")
   var message: String
 
-  @Parameter(title: "Session")
+  @Parameter(title: "Chat")
   var session: SessionEntity?
 
   @Parameter(title: "Delivery", default: .steer)
@@ -89,9 +89,9 @@ nonisolated struct OpenCodeShortcuts: AppShortcutsProvider {
     AppShortcut(
       intent: NewSessionIntent(),
       phrases: [
-        "New \(.applicationName) session",
-        "Start a new session in \(.applicationName)",
-        "New \(.applicationName) session in \(\.$project)",
+        "New \(.applicationName) chat",
+        "Start a new chat in \(.applicationName)",
+        "New \(.applicationName) chat in \(\.$project)",
       ],
       shortTitle: "New Chat",
       systemImageName: "square.and.pencil"
@@ -102,7 +102,7 @@ nonisolated struct OpenCodeShortcuts: AppShortcutsProvider {
         "Open \(\.$target) in \(.applicationName)",
         "Show \(\.$target) in \(.applicationName)",
       ],
-      shortTitle: "Open Session",
+      shortTitle: "Open Chat",
       systemImageName: "bubble.left"
     )
   }

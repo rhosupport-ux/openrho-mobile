@@ -378,7 +378,7 @@ extension HomeFeature {
       }
       AppLog.network.notice("Rename failed: \(error.logSummary)")
       let detail = error.message.trimmingCharacters(in: .whitespacesAndNewlines)
-      state.deletionError = detail.isEmpty ? "Couldn’t rename session" : "Couldn’t rename session. \(detail)"
+      state.deletionError = detail.isEmpty ? "Couldn’t rename the chat" : "Couldn’t rename the chat. \(detail)"
       haptics.play(.error)
       return .run { send in
         try await clock.sleep(for: .seconds(3))

@@ -229,7 +229,7 @@ extension SessionFeatureTests {
     gate.continuation.finish()
     await store.receive(\.missingFolderMoveFailed) {
       $0.movingFailedSendID = nil
-      $0.failedSends[id: Self.sentID]?.reason = "Couldn’t move session"
+      $0.failedSends[id: Self.sentID]?.reason = "Couldn’t move the chat"
     }
     #expect(moves.value == 1)
     #expect(attempts.value.count == 1, "Retry waited for the move")
@@ -653,7 +653,7 @@ extension SessionFeatureTests {
     await store.receive(.interruptFailed(sessionID: "ses_1", generation: 1)) {
       $0.isInterrupting = false
       $0.stopAttempt = nil
-      $0.items = [.info(id: "info-00000000-0000-0000-0000-000000000000", text: "Couldn’t stop session")]
+      $0.items = [.info(id: "info-00000000-0000-0000-0000-000000000000", text: "Couldn’t stop the chat")]
     }
     #expect(attempts.value == 5, "The first try and four more")
     #expect(store.state.isExternallyActive)

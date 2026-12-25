@@ -168,10 +168,10 @@ struct VoiceSessionDelegatorTests {
     settings.$serverVoiceSupportByServer.withLock { $0[server.persistenceID] = .supported }
     settings.$voiceDelegatorChoice.withLock { $0 = .viewedSession }
     #expect(settings.delegatorRouteAvailability == .available)
-    #expect(settings.delegatorRowValue == "Viewed Session")
+    #expect(settings.delegatorRowValue == "Viewed Chat")
     settings.$serverVoiceProvider.withLock { $0 = .geminiLive }
     #expect(settings.delegatorRouteAvailability == .geminiLive)
-    #expect(settings.delegatorRowValue == "Direct · Session unavailable")
+    #expect(settings.delegatorRowValue == "Direct · Chat unavailable")
   }
 
   @Test func startSupportsSessionDelegatorOnServerVoiceAndPhoneKeyGPTLive() async {

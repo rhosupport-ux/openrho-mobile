@@ -74,7 +74,7 @@ extension LiveDelegationFeatureTests {
     await store.receive(\.sessionDetail.presented.voice.presented.targetChanged)
     try? await Task.sleep(for: .milliseconds(40))
     #expect(!first.commands.value.contains {
-      if case let .appendThinking(_, _, content) = $0 { return content.contains("The call moved to another session") }
+      if case let .appendThinking(_, _, content) = $0 { return content.contains("The call moved to another chat") }
       return false
     })
     #expect(store.state.sessionDetail?.voice?.pendingWork.map(\.callID) == ["item_del_abandoned"])

@@ -34,16 +34,16 @@ nonisolated enum ExperimentalFeature: String, CaseIterable, Identifiable, Sendab
     // Starts the microphone with the app in the background.
     case .backgroundCallIntent:
       Row("Background Action Button Call", .calls, "button.programmable", "Calls start without opening the app", joinsAll: false)
-    case .voiceSessionDelegator: Row("OpenRho Session Delegator", .calls, "bubble.left.and.bubble.right")
+    case .voiceSessionDelegator: Row("OpenRho Chat Delegator", .calls, "bubble.left.and.bubble.right")
     // Sends a picture of the app to the agent.
     case .shareScreenWithAgents:
       Row("Share Screen with Agents", .calls, "rectangle.on.rectangle", "Agents may ask to see it", joinsAll: false)
     // Calls start from earlier calls and can search them.
     case .voiceCallMemory: Row("Call Memory", .calls, "brain.head.profile", "Calls remember earlier calls")
     case .inboxSidebar: Row("Inbox Sidebar", .drawer, "tray")
-    case .sessionList: Row("Session List Options", .drawer, "list.bullet")
-    case .sessionLiveActivity: Row("Session Live Activity", .drawer, "platter.filled.top.iphone", "Follow runs on the Lock Screen")
-    // Settings › Sessions, in every build.
+    case .sessionList: Row("Chat List Options", .drawer, "list.bullet")
+    case .sessionLiveActivity: Row("Chat Live Activity", .drawer, "platter.filled.top.iphone", "Follow runs on the Lock Screen")
+    // Settings › Chats, in every build.
     case .soundEffects: Row("Sound Effects", nil, "speaker.wave.2.fill")
     case .inAppBrowser: Row("In-App Browser", .transcript, "safari")
     case .nativeMermaid:

@@ -46,7 +46,7 @@ struct ImageDrawingFeature {
     var message: String {
       switch self {
       case .flatten: "Couldn’t create the image. Try again."
-      case .prompt: "This session’s message doesn’t take attachments right now."
+      case .prompt: "This chat’s message doesn’t take attachments right now."
       }
     }
   }

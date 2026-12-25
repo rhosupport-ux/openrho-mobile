@@ -263,8 +263,8 @@ struct DrawerListShortcutRow: View {
     .accessibilityActions {
       if canMarkAllRead { Button("Mark All as Read", action: markAllRead) }
     }
-    .accessibilityValue(count == 1 ? "1 session" : "\(count) sessions")
-    .accessibilityHint(shortcuts.isForYou ? "See what your agents show you and ask you" : "Swipe through unread and waiting sessions")
+    .accessibilityValue(count == 1 ? "1 chat" : "\(count) chats")
+    .accessibilityHint(shortcuts.isForYou ? "See what your agents show you and ask you" : "Swipe through unread and waiting chats")
     .accessibilityIdentifier("drawer-catch-up")
   }
 
@@ -331,11 +331,11 @@ struct DrawerListFooterRow: View {
       case .loading:
         ProgressView()
           .frame(maxWidth: .infinity)
-          .accessibilityLabel("Loading more sessions")
+          .accessibilityLabel("Loading more chats")
           .accessibilityIdentifier("drawer-load-more")
       case .failed:
         HStack(spacing: 8) {
-          Text("Couldn’t load more sessions")
+          Text("Couldn’t load more chats")
             .font(.footnote)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -392,7 +392,7 @@ struct DrawerListArchivedRow: View {
     .padding(.horizontal, style.rowEdge)
     .padding(.vertical, 8)
     .accessibilityLabel("Archived")
-    .accessibilityHint("Shows archived sessions")
+    .accessibilityHint("Shows archived chats")
     .accessibilityIdentifier("drawer-archived")
   }
 }

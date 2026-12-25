@@ -262,7 +262,7 @@ extension AppFeature.State {
     switch errorPhase ?? defaultPhase {
     case .pair: "Couldn’t Pair"
     case .connect: "Couldn’t Connect to \(errorContext?.friendlyName ?? "Server")"
-    case .loadSessions: "Couldn’t Load Sessions"
+    case .loadSessions: "Couldn’t Load Chats"
     }
   }
 }

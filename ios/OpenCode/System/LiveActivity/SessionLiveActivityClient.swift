@@ -332,7 +332,7 @@ final class LiveSessionActivity {
     runner.stopHeartbeat()
     guard pendingEnd == nil else { return }
     if backgroundTask == .invalid {
-      backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "Session activity") { [weak self] in
+      backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "Chat activity") { [weak self] in
         self?.endBackgroundTask()
       }
     }

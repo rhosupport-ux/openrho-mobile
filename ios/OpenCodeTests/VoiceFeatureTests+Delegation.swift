@@ -689,7 +689,7 @@ extension VoiceFeatureTests {
 
     await store.send(.start)
     await store.receive(\.callEnded) {
-      $0.phase = .failed("Allow microphone access in Settings to talk to your session.")
+      $0.phase = .failed("Allow microphone access in Settings to talk to your agent.")
     }
     await store.finish()
   }

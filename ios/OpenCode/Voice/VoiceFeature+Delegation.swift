@@ -21,7 +21,7 @@ extension VoiceFeature {
     if state.isOnDraft, state.pendingWork.contains(where: state.isHere) {
       return completeFunction(
         callID: callID,
-        output: VoiceHandoff.failure("The new session is still starting. Say that again in a moment.")
+        output: VoiceHandoff.failure("The new chat is still starting. Say that again in a moment.")
       )
     }
     let capture = callID.hasPrefix("client_verify_") ? .empty : state.tail.capture()

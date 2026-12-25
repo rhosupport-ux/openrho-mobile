@@ -196,6 +196,6 @@ struct LoadingSession: View {
     }
     .frame(maxWidth: .infinity)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("Loading session")
+    .accessibilityLabel("Loading chat")
   }
 }

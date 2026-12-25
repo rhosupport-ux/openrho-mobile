@@ -30,7 +30,7 @@ final class HideModelsLabTests: SessionLabUITestCase {
     _ = try await fixture(path: "/lab/models", body: ["catalog": "picker"])
     launch(arguments: interfaceStyleArguments("dark") + ["-tuning-enabled", "NO"]
       + (fresh ? ["-lab-reset-model-preferences"] : []) + arguments)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
       tap(drawerRow("ses_approval_root"))

@@ -117,7 +117,7 @@ final class NewSessionCompareTests: SessionLabUITestCase {
     try await Task.sleep(for: .seconds(1.8))
     try await tapMarked(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'field-notes'")).firstMatch)
     try await Task.sleep(for: .seconds(1.8))
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     _ = drawerCallButton.waitForExistence(timeout: 5)
     try await tapMarked(drawerCallButton)
     closeSessionDrawer()

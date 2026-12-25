@@ -130,7 +130,7 @@ final class PerformanceSmoothnessTests: GauntletUITestCase {
         try await Task.sleep(for: .milliseconds(700))
         try await self.perfStep("drawer close \(round)")
         self.app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-        try await self.waitUntil(timeout: 5) { self.button("Open sessions").isHittable }
+        try await self.waitUntil(timeout: 5) { self.button("Open chats").isHittable }
         try await Task.sleep(for: .milliseconds(700))
       }
       try await self.perfStep("composer expand")
@@ -465,7 +465,7 @@ final class PerformanceSmoothnessTests: GauntletUITestCase {
   /// starts with `text` sits just under the header: what's above it is out
   /// of sight.
   private func scrollBack(untilUnderHeader text: String) async throws {
-    let header = button("Open sessions").frame.maxY
+    let header = button("Open chats").frame.maxY
     let middle = transcriptList.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
     for _ in 0..<15 {
       let rows = transcriptList.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", text)).allElementsBoundByIndex

@@ -96,7 +96,7 @@ struct NewSessionDraftTests {
     #expect(order.projects != original)
   }
 
-  /// Settings › Sessions › Start In: Default Directory (the default) starts
+  /// Settings › Chats › Start In: Default Directory (the default) starts
   /// in the folder the server was started in; Recent Project, or a server
   /// that hasn't said, in the project with the newest session. A folder
   /// asked for wins either way.
@@ -549,7 +549,7 @@ struct NewSessionDraftTests {
     }
     await createdStore.send(.newSessionTapped) {
       $0.detailGeneration = 3
-      $0.dictationActivity = .init(title: "New session", startedAt: Date(timeIntervalSince1970: 0))
+      $0.dictationActivity = .init(title: "New Chat", startedAt: Date(timeIntervalSince1970: 0))
       var next = SessionFeature.State(
         server: self.server,
         draftProject: self.projects[0],

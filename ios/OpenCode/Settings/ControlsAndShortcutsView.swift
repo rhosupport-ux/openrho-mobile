@@ -41,7 +41,7 @@ struct ControlsAndShortcutsView: View {
       Section("Share") {
         FeatureRow(
           "Share Sheet", symbol: "square.and.arrow.up", color: .blue,
-          detail: "Share from Photos, Safari or Files, then choose OpenRho to send it to a session."
+          detail: "Share from Photos, Safari or Files, then choose OpenRho to send it to a chat."
         )
       }
       Section {
@@ -150,15 +150,15 @@ struct ControlsAndShortcutsView: View {
       // phrase each.
       FeatureRow("Ask OpenRho", symbol: "text.bubble", color: .blue, detail: "“Ask OpenRho”")
       FeatureRow("Start Voice Call", symbol: "waveform", color: .indigo, detail: "“Call OpenRho”")
-      FeatureRow("New Chat", symbol: "square.and.pencil", color: .blue, detail: "“New OpenRho session”")
-      FeatureRow("Open Session", symbol: "bubble.left", color: .teal, detail: "“Open <session> in OpenRho”")
+      FeatureRow("New Chat", symbol: "square.and.pencil", color: .blue, detail: "“New OpenRho chat”")
+      FeatureRow("Open Chat", symbol: "bubble.left", color: .teal, detail: "“Open <chat> in OpenRho”")
       FeatureRow(
         "Home Screen", symbol: "apps.iphone", color: .gray,
-        detail: "Touch and hold the OpenRho icon for New Chat and recent sessions."
+        detail: "Touch and hold the OpenRho icon for New Chat and recent chats."
       )
       FeatureRow(
         "Spotlight", symbol: "magnifyingglass", color: .gray,
-        detail: "Search for a session’s title to open it."
+        detail: "Search for a chat’s title to open it."
       )
     } header: {
       Text("Siri & Shortcuts")

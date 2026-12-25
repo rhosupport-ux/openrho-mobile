@@ -510,7 +510,7 @@ struct SessionDrawerSettleTests {
     }
 
     var scrim: UIView? {
-      controller.view.subviews.lazy.flatMap(\.subviews).first { $0.accessibilityLabel == "Close session list" }
+      controller.view.subviews.lazy.flatMap(\.subviews).first { $0.accessibilityLabel == "Close chat list" }
     }
 
     /// Longer than the 0.3 s settle.

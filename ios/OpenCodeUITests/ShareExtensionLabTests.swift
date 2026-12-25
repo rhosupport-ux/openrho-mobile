@@ -25,7 +25,7 @@ final class ShareExtensionLabTests: XCTestCase {
     app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     app.launchEnvironment = ["OPENCODE_PASSWORD": "", "OPENCODE_LAB_SERVER_URL": serverURL]
     app.launch()
-    XCTAssertTrue(app.buttons["Open sessions"].waitForExistence(timeout: 20))
+    XCTAssertTrue(app.buttons["Open chats"].waitForExistence(timeout: 20))
     sleep(2)
     // Leaving the app publishes the sessions the share sheet offers.
     XCUIDevice.shared.press(.home)

@@ -127,10 +127,10 @@ struct FeedbackTests {
         sent.withValue { $0.append(request) }
         return sent.value.count == 1 ? .failure(.offline) : .success(FeedbackReceipt(number: 9, email: "pending"))
       }
-      $0.feedbackCapture.capture = { .init(screenshot: screenshot, screen: "Session · subagent") }
+      $0.feedbackCapture.capture = { .init(screenshot: screenshot, screen: "Chat · subagent") }
     }
     var form = FeedbackFeature.Form(context: context)
-    form.context.screen = "Session · subagent"
+    form.context.screen = "Chat · subagent"
     form.images = [.init(id: UUID(0), jpeg: screenshot)]
 
     await store.send(.requested(context))

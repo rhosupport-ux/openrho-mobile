@@ -40,7 +40,7 @@ final class DrawerKeyboardTests: GauntletUITestCase {
   func testTheKeysSlideWithTheCard() async throws {
     try await connect(mode: "scenario", waitFor: "Investigate slow startup")
     tap(drawerRow(id(1)))
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(800))
     try await focusComposer()
     let keys = keyboard.frame
@@ -61,7 +61,7 @@ final class DrawerKeyboardTests: GauntletUITestCase {
     try await waitUntil(timeout: 5) { self.drawerRow(self.id(2)).isHittable }
     try await Task.sleep(for: .milliseconds(600))
     XCTAssertTrue(keyboard.exists, "The keys stay up beside the open drawer")
-    let card = app.buttons["Close session list"].frame.minX
+    let card = app.buttons["Close chat list"].frame.minX
     let open = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage)
     attach(open, "open-keys")
     let resting = try keysShift(from: before, to: open, keys: keys)
@@ -92,19 +92,19 @@ final class DrawerKeyboardTests: GauntletUITestCase {
     XCTAssertGreaterThanOrEqual(opening.count + closing.count, 2, "The screen was caught mid-move: \(opening) \(closing)")
     expectOneEdge(opening, "Opening")
     try await waitUntil(timeout: 5) { self.drawerRow(self.id(2)).isHittable }
-    app.buttons["Close session list"].tap()
+    app.buttons["Close chat list"].tap()
     XCTAssertTrue(keyboard.waitForExistence(timeout: 3))
     try await Task.sleep(for: .milliseconds(800))
 
     // The keys beside the open drawer leave its controls to it. (Accessibility
     // still reports the keyboard where it was, so tap where New Chat is.)
-    button("Open sessions").tap()
+    button("Open chats").tap()
     try await waitUntil(timeout: 5) { self.drawerRow(self.id(2)).isHittable }
     try await Task.sleep(for: .milliseconds(600))
     let newSession = app.buttons["New Chat"]
     XCTAssertTrue(newSession.exists)
     newSession.tapDrawn()
-    try await waitUntil(timeout: 5) { !self.app.buttons["Close session list"].exists }
+    try await waitUntil(timeout: 5) { !self.app.buttons["Close chat list"].exists }
     try await Task.sleep(for: .milliseconds(1_000))
     XCTAssertFalse(keyboard.exists, "A new session opens with the keyboard down")
   }
@@ -167,8 +167,9 @@ final class DrawerKeyboardTests: GauntletUITestCase {
         space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
       )?.draw(crop, in: CGRect(x: 0, y: 0, width: width, height: height))
     }
-    return stride(from: 0, to: bytes.count, by: 4).map {
-      0.2126 * Double(bytes[$0]) + 0.7152 * Double(bytes[$0 + 1]) + 0.0722 * Double(bytes[$0 + 2])
+    return stride(from: 0, to: bytes.count, by: 4).map { (at: Int) -> Double in
+      let red = 0.2126 * Double(bytes[at]), green = 0.7152 * Double(bytes[at + 1]), blue = 0.0722 * Double(bytes[at + 2])
+      return red + green + blue
     }
   }
 
@@ -293,7 +294,7 @@ final class DrawerKeyboardTests: GauntletUITestCase {
   func testSettingsOverTheSwipedOpenDrawerHidesTheKeyboard() async throws {
     try await connect(mode: "scenario", waitFor: "Investigate slow startup")
     tap(drawerRow(id(1)))
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(800))
 
     for flick in [false, true] {
@@ -325,7 +326,7 @@ final class DrawerKeyboardTests: GauntletUITestCase {
       if !LabCompare.isRecording {
         XCTAssertEqual(app.keyboards.count, 0, "\(what), back on the drawer the keyboard stays down")
       }
-      tap(app.buttons["Close session list"])
+      tap(app.buttons["Close chat list"])
       try await Task.sleep(for: .milliseconds(1_000))
       if !LabCompare.isRecording {
         XCTAssertEqual(app.keyboards.count, 0, "\(what), after Settings the keyboard waits for the composer")
@@ -348,7 +349,7 @@ final class DrawerKeyboardTests: GauntletUITestCase {
   private func switchingSessionsLeavesTheKeyboardDown() async throws {
     try await connect(mode: "scenario", waitFor: "Investigate slow startup")
     tap(drawerRow(id(1)))
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(800))
 
     // Back to the same session: the keyboard comes back, as it always has.
@@ -358,7 +359,7 @@ final class DrawerKeyboardTests: GauntletUITestCase {
     try await swipeDrawerOpen()
     try await Task.sleep(for: .milliseconds(700))
     XCTAssertTrue(keyboard.exists, "The keys stay up beside the open drawer")
-    tap(app.buttons["Close session list"])
+    tap(app.buttons["Close chat list"])
     XCTAssertTrue(keyboard.waitForExistence(timeout: 3), "Closing onto the same session gives it back")
     try await Task.sleep(for: .milliseconds(900))
 

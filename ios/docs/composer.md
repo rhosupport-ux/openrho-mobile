@@ -683,7 +683,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## Dictation
 
-- **Send Voice as Audio** in Settings › Sessions is off by default. With it on, a
+- **Send Voice as Audio** in Settings › Chats is off by default. With it on, a
   direct send (release, Send or Queue) gives a compatible model the recording as
   `voice.wav` and any text typed before it. The full transcript stays in
   `metadata.displayText` for the conversation. Stop to edit, request answers and
@@ -992,7 +992,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 - A queued send mid-run never switches the run it waits behind: its agent waits in
   `queuedAgentPicks` and applies when its message starts, or at once on Send Now, if it's
   still the waiting pick; Move to Queue takes a waiting pick along (as `queuedPicks`).
-- **Settings › Sessions › Default Agent** (`defaultAgentID`, empty is Server Default)
+- **Settings › Chats › Default Agent** (`defaultAgentID`, empty is Server Default)
   lists the primary agents last seen (`knownPrimaryAgents`); new sessions start with it.
 
 ## Composer Autocomplete (OC-441)

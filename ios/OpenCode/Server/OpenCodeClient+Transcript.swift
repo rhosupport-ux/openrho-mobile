@@ -677,7 +677,7 @@ nonisolated extension OpenCodeClient {
     let kind = actor.map { actor in
       TranscriptNoticeKind(source: actor, outcome: failed ? .failed : state == "cancelled" ? .cancelled : .finished)
     }
-    let label = kind?.heading(agent: metadata?["agent"]?.string) ?? "Session update"
+    let label = kind?.heading(agent: metadata?["agent"]?.string) ?? "Chat update"
     return .notice(id: id, text: "\(label) · \(description)", isError: failed, kind: kind)
   }
 }

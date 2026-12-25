@@ -254,7 +254,7 @@ extension VoiceFeatureTests {
     await store.send(.voiceTapped)
     // The call starts at once, on the draft, while its session is made.
     #expect(store.state.voice?.target == VoiceWorkTarget(server: server, sessionID: nil, directory: "/project"))
-    #expect(store.state.voice?.sessionTitle == "New session")
+    #expect(store.state.voice?.sessionTitle == "New Chat")
     #expect(store.state.callSessionID?.hasPrefix("ses_") == true)
     #expect(!store.state.canChooseProject, "The call's session is being made there")
     for _ in 0..<200 where creates.value.isEmpty { await Task.yield() }
@@ -413,7 +413,7 @@ extension VoiceFeatureTests {
     await store.send(.voice(.presented(.callEvent(.functionCall(callID: "c1", name: "delegate", arguments: .object(["text": .string("Fix the upload test")]))))))
     // A second request while the first is still creating the session would make another.
     await store.send(.voice(.presented(.callEvent(.functionCall(callID: "c2", name: "delegate", arguments: .object(["text": .string("And the retry test")]))))))
-    #expect(completed.value == [VoiceHandoff.failure("The new session is still starting. Say that again in a moment.")])
+    #expect(completed.value == [VoiceHandoff.failure("The new chat is still starting. Say that again in a moment.")])
 
     releaseContinuation.yield()
     await store.receive(\.voice.presented.sessionStarted)

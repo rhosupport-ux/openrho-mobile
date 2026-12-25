@@ -44,7 +44,7 @@ struct InboxSidebarList: View {
           .listRowBackground(Color.clear)
           .disabled(selecting)
           .opacity(selecting ? 0.4 : 1)
-          .accessibilityValue(catchUpCount == 1 ? "1 session" : "\(catchUpCount) sessions")
+          .accessibilityValue(catchUpCount == 1 ? "1 chat" : "\(catchUpCount) chats")
           .accessibilityIdentifier("inbox-catch-up")
         }
         if let archivedCount {

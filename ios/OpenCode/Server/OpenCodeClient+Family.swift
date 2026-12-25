@@ -38,7 +38,7 @@ nonisolated extension OpenCodeClient {
     } catch let error as OpenCodeClientError {
       throw error
     } catch {
-      throw OpenCodeClientError(message: "Couldn’t load projects and sessions")
+      throw OpenCodeClientError(message: "Couldn’t load projects and chats")
     }
   }
 
@@ -91,7 +91,7 @@ nonisolated extension OpenCodeClient {
       label: "GET /api/session/\(id)"
     ) { _ throws(OpenCodeClientError) in
       if Task.isCancelled {
-        throw OpenCodeClientError(message: "Couldn’t load active session ancestry")
+        throw OpenCodeClientError(message: "Couldn’t load the active chat")
       }
       if await OpenCodeReadCache.shared.isSessionMissing(id, for: key) {
         return nil
@@ -107,7 +107,7 @@ nonisolated extension OpenCodeClient {
           server: key,
           limit: activeAncestryConcurrency
         ) else {
-          return .failure(OpenCodeClientError(message: "Couldn’t load active session ancestry"))
+          return .failure(OpenCodeClientError(message: "Couldn’t load the active chat"))
         }
         let outcome: Result<OpenCodeSession?, OpenCodeClientError>
         do {
@@ -120,13 +120,13 @@ nonisolated extension OpenCodeClient {
           await OpenCodeReadCache.shared.storeMissingSession(id, for: key)
           outcome = .success(nil)
         } catch {
-          outcome = .failure((error as? OpenCodeClientError) ?? OpenCodeClientError(message: "Couldn’t load active session ancestry"))
+          outcome = .failure((error as? OpenCodeClientError) ?? OpenCodeClientError(message: "Couldn’t load the active chat"))
         }
         await OpenCodeReadCache.shared.releaseLookupPermit(server: key)
         return outcome
       }
       if Task.isCancelled {
-        throw OpenCodeClientError(message: "Couldn’t load active session ancestry")
+        throw OpenCodeClientError(message: "Couldn’t load the active chat")
       }
       return try result.get()
     }
@@ -192,7 +192,7 @@ nonisolated extension OpenCodeClient {
           if let parent { known[id] = .some(parent) } else { known[id] = .some(nil) }
         }
       } catch {
-        throw (error as? OpenCodeClientError) ?? OpenCodeClientError(message: "Couldn’t load active session ancestry")
+        throw (error as? OpenCodeClientError) ?? OpenCodeClientError(message: "Couldn’t load the active chat")
       }
     }
   }
@@ -258,7 +258,7 @@ nonisolated extension OpenCodeClient {
     } catch let error as OpenCodeClientError {
       throw error
     } catch {
-      throw OpenCodeClientError(message: "Couldn’t load the session family")
+      throw OpenCodeClientError(message: "Couldn’t load the chat’s helpers")
     }
   }
 

@@ -40,7 +40,7 @@ final class SessionSheetTests: SessionLabUITestCase {
     try await reset(mode: checkpoint)
     try await setup()
     launch(arguments: interfaceStyleArguments(appearance) + arguments)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     // A remembered session restores itself; a fresh install starts a draft.
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
@@ -74,7 +74,7 @@ final class SessionSheetTests: SessionLabUITestCase {
         _ = try await fixture(path: "/lab/project", body: ["global": true])
       }
       XCTAssertEqual(title.label, "Session rendering lab")
-      XCTAssertTrue(button("Open sessions").exists, "The drawer button stays")
+      XCTAssertTrue(button("Open chats").exists, "The drawer button stays")
       capture("header-no-project-\(appearance)")
       app.terminate()
     }
@@ -147,7 +147,7 @@ final class SessionSheetTests: SessionLabUITestCase {
     launch(arguments: interfaceStyleArguments("dark") + [
       "-lab-force-app-blur", "-lab-header-blur-probe", "-lab-scroll-trace", "-lab-reset-model-preferences",
     ])
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
       tap(drawerRow("ses_approval_root"))
@@ -400,13 +400,13 @@ final class SessionSheetTests: SessionLabUITestCase {
     // The "…" menu opens from anywhere in its 44 pt frame, corners included.
     for (dx, dy) in [(0.5, 0.5), (0.9, 0.1), (0.1, 0.9)] {
       menu.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: dy)).tap()
-      let info = app.buttons["Session Info"]
+      let info = app.buttons["Chat Info"]
       XCTAssertTrue(info.waitForExistence(timeout: 3), "The menu opens from (\(dx), \(dy))")
       app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.6)).tap()
       try await waitUntil { !info.exists }
     }
 
-    let drawer = button("Open sessions")
+    let drawer = button("Open chats")
     drawer.tapDrawn()
     try await waitUntil(timeout: 10) { self.firstDrawerRow.isHittable }
     XCTAssertTrue(drawerRow("ses_approval_root").waitForExistence(timeout: 5), "The drawer button opens the drawer")
@@ -463,8 +463,8 @@ final class SessionSheetTests: SessionLabUITestCase {
       try await waitUntil { !self.sheet.exists }
 
       tap(menu)
-      let info = app.buttons["Session Info"]
-      XCTAssertTrue(info.waitForExistence(timeout: 5), "Session Info is in the menu")
+      let info = app.buttons["Chat Info"]
+      XCTAssertTrue(info.waitForExistence(timeout: 5), "Chat Info is in the menu")
       try await Task.sleep(for: .milliseconds(500))
       capture("session-menu-\(appearance)")
       tap(info)
@@ -524,14 +524,14 @@ final class SessionSheetTests: SessionLabUITestCase {
     XCTAssertTrue(sheet.waitForExistence(timeout: 5))
 
     tap(app.buttons["session-sheet-title"])
-    let field = app.alerts["Rename Session"].textFields.firstMatch
+    let field = app.alerts["Rename Chat"].textFields.firstMatch
     XCTAssertTrue(field.waitForExistence(timeout: 5))
     XCTAssertEqual(field.value as? String, "Session rendering lab")
     capture("session-sheet-rename")
     tap(field.buttons["Clear text"])
     try await waitUntil(timeout: 3) { (field.value as? String) != "Session rendering lab" }
     field.typeText("Sheet review")
-    tap(app.alerts["Rename Session"].buttons["Rename"])
+    tap(app.alerts["Rename Chat"].buttons["Rename"])
     try await waitUntil(timeout: 5) { (self.app.buttons["session-sheet-title"].value as? String) == "Sheet review" }
     try await waitUntil(timeout: 5) { self.title.label.hasPrefix("Sheet review") }
     let renames = try await unwrapLabState()["sheetActions"] as? [[String: Any]]
@@ -582,7 +582,7 @@ final class SessionSheetTests: SessionLabUITestCase {
     for appearance in ["light", "dark"] {
       try await startLab("complete", appearance: appearance) { try await setContext(64) }
       tap(menu)
-      for item in ["Pin", "Rename", "Copy Session ID", "Mark as Unread", "Compact", "Fork", "Export", "Session Info", "Delete Session"] {
+      for item in ["Pin", "Rename", "Copy Chat ID", "Mark as Unread", "Compact", "Fork", "Export", "Chat Info", "Delete Chat"] {
         XCTAssertTrue(app.buttons[item].waitForExistence(timeout: 5), "\(item) is in the menu")
       }
       try await Task.sleep(for: .milliseconds(600))
@@ -720,7 +720,7 @@ final class SessionSheetTests: SessionLabUITestCase {
 
     tap(title)
     XCTAssertTrue(sheet.waitForExistence(timeout: 5))
-    tap(button("Delete Session"))
+    tap(button("Delete Chat"))
     let confirm = app.buttons["Delete"]
     XCTAssertTrue(confirm.waitForExistence(timeout: 5))
     capture("delete-confirmation")

@@ -235,7 +235,7 @@ nonisolated struct AutocompleteItem: Equatable, Hashable, Codable, Sendable, Ide
     case .skill: "Skill, \(title)"
     case .agent: "Subagent, \(title)"
     case .file: "File, \(title), \(label)"
-    case .session: "Session, \(title), \(label)"
+    case .session: "Chat, \(title), \(label)"
     case .command:
       if label.isEmpty || label == "Command" {
         "Command, \(title)"

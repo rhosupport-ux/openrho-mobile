@@ -17,7 +17,7 @@ struct AppFeatureTests {
   func notificationForRemovedServerDoesNotConnect() async {
     let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
     await store.send(.notificationOpened(.init(serverKey: "removed", sessionID: "ses_missing"))) {
-      $0.notificationError = "This server is no longer saved on this iPhone. Connect to it again to open the session."
+      $0.notificationError = "This server is no longer saved on this iPhone. Connect to it again to open the chat."
     }
     #expect(store.state.home == nil)
     await store.finish()
@@ -1629,7 +1629,7 @@ struct AppFeatureTests {
     await store.send(.homeResponse(attemptID: firstID, .failure(.init(message: "A snapshot failed"))))
     #expect(store.state.home == nil)
     #expect(store.state.connection == .loadingHome(second))
-    #expect(store.state.connectionProgressLabel == "Loading sessions")
+    #expect(store.state.connectionProgressLabel == "Loading chats")
     #expect(store.state.connectingServerID == second.id)
 
     await store.send(.homeResponse(attemptID: secondID, .success(secondHome)))

@@ -11,7 +11,7 @@ import Foundation
 /// Session** and **New Chat**. Real sessions are server-scoped
 /// (`<serverKey>:<sessionID>`).
 nonisolated struct SessionEntity: AppEntity, IndexedEntity {
-  static let typeDisplayRepresentation: TypeDisplayRepresentation = "Session"
+  static let typeDisplayRepresentation: TypeDisplayRepresentation = "Chat"
   static let defaultQuery = SessionQuery()
 
   static let lastViewedID = "last-viewed"
@@ -51,7 +51,7 @@ nonisolated struct SessionEntity: AppEntity, IndexedEntity {
 
   /// Last Viewed Session, naming the session it means today.
   static func lastViewed(in server: SessionDirectory.Server?) -> Self {
-    Self(id: lastViewedID, title: "Last Viewed Session", detail: server?.lastViewed?.title)
+    Self(id: lastViewedID, title: "Last Viewed Chat", detail: server?.lastViewed?.title)
   }
 
   /// New Chat, naming the project it starts in.

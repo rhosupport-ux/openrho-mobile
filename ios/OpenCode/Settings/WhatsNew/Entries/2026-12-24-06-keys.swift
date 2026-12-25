@@ -8,6 +8,6 @@ nonisolated extension WhatsNewShipped {
       "From away, let this phone in once at your computer first.",
       "It can add a key and pick one. It can never read a key.",
     ],
-    example: "Add an OpenAI key, then start a session"
+    example: "Add an OpenAI key, then start a chat"
   )
 }

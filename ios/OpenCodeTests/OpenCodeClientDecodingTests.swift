@@ -923,7 +923,7 @@ struct OpenCodeClientDecodingTests {
     #expect(errors.map(\.1.line) == [
       "Interrupted",
       "Rate limit reached",
-      "Session too long for this model",
+      "Chat too long for this model",
       "Safety filter blocked the reply",
       "Connection to the model dropped",
       "This model isn’t available",

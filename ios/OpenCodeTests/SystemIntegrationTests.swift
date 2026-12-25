@@ -127,7 +127,7 @@ struct SystemEntityQueryTests {
       SessionEntity.lastViewedID, SessionEntity.newSessionID,
       "\(serverKey):ses_older", "\(serverKey):ses_newer", "\(serverKey):ses_loose",
     ])
-    #expect(suggested[0].title == "Last Viewed Session")
+    #expect(suggested[0].title == "Last Viewed Chat")
     #expect(suggested[0].detail == "Older work")
     #expect(suggested[1].detail == "app")
     #expect(suggested[2].detail == "docs")
@@ -214,7 +214,7 @@ struct SessionControlTests {
     #expect(server.projects.allSatisfy { $0.directory.isEmpty })
     #expect(server.name.isEmpty)
     // The configuration's suggestions and stored choices still resolve.
-    #expect(copy.suggestedSessionEntities().prefix(3).map(\.title) == ["Last Viewed Session", "New Chat", "Scratch"])
+    #expect(copy.suggestedSessionEntities().prefix(3).map(\.title) == ["Last Viewed Chat", "New Chat", "Scratch"])
     #expect(copy.sessionEntities(for: ["\(serverKey):ses_older"]).map(\.title) == ["Older work"])
     #expect(SessionEntity.newSession(in: server).detail == "app")
   }
@@ -239,9 +239,9 @@ struct SessionControlTests {
     let gone = SessionEntity(id: "\(serverKey):ses_gone", title: "Deleted work", detail: nil)
     #expect(SessionControlValue(gone, in: directory()).title == "Deleted work")
 
-    #expect(SessionControlValue(nil, in: directory()).title == "Last Viewed Session")
+    #expect(SessionControlValue(nil, in: directory()).title == "Last Viewed Chat")
     #expect(SessionControlValue(nil, in: directory()).targetID == nil)
-    #expect(SessionControlValue(.lastViewed(in: nil), in: SessionDirectory()).title == "Last Viewed Session")
+    #expect(SessionControlValue(.lastViewed(in: nil), in: SessionDirectory()).title == "Last Viewed Chat")
     let new = SessionControlValue(.newSession(in: nil), in: SessionDirectory())
     #expect(new.title == "New Chat")
     #expect(new.isNewSession)
@@ -447,7 +447,7 @@ struct SystemPromptSenderTests {
     let result = try await SystemPromptSender.send("Hi", to: SessionEntity.newSessionID, delivery: .steer, directory: directory(), servers: [server], client: client(sent))
     #expect(sent.created == ["/work/app"])
     #expect(sent.prompts.map(\.sessionID) == ["ses_created"])
-    #expect(result.confirmation == "Started a new session in app")
+    #expect(result.confirmation == "Started a new chat in app")
   }
 
   @Test
@@ -708,7 +708,7 @@ struct SystemRoutingTests {
   func aForgottenServerExplainsItself() async {
     let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
     await store.send(.systemActionReceived(SystemAction(serverKey: "0123456789ab", destination: .lastViewed))) {
-      $0.systemActionError = "This server is no longer saved on this iPhone. Connect to it again to open the session."
+      $0.systemActionError = "This server is no longer saved on this iPhone. Connect to it again to open the chat."
     }
   }
 

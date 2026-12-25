@@ -58,11 +58,11 @@ final class SettingsLifecycleTests: SessionLabUITestCase {
       capture("settings-root-\(appearance)")
 
       tap(app.buttons["settings-sessions"])
-      XCTAssertTrue(app.navigationBars["Sessions"].waitForExistence(timeout: 5))
+      XCTAssertTrue(app.navigationBars["Chats"].waitForExistence(timeout: 5))
       XCTAssertTrue(app.switches["settings-return-key-sends"].waitForExistence(timeout: 3))
       XCTAssertFalse(app.switches["settings-new-messages-divider"].exists, "The divider is always on")
       capture("settings-sessions-\(appearance)")
-      tap(app.navigationBars["Sessions"].buttons.firstMatch)
+      tap(app.navigationBars["Chats"].buttons.firstMatch)
 
       tap(button("Notifications"))
       XCTAssertTrue(app.navigationBars["Notifications"].waitForExistence(timeout: 5))
@@ -398,7 +398,7 @@ final class ReportProblemLabTests: SessionLabUITestCase {
       arguments: interfaceStyleArguments("dark") + ["-voice-call-uploads", developerMode ? "<true/>" : "<false/>"]
         + (tuning ? [] : ["-tuning-enabled", "NO"])
     )
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
       tap(drawerRow("ses_approval_root"))
@@ -410,7 +410,7 @@ final class ReportProblemLabTests: SessionLabUITestCase {
   func testReportProblemMenuItemRequiresDeveloperMode() async throws {
     try await startSession(developerMode: false)
     tap(menu)
-    XCTAssertTrue(app.buttons["Session Info"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["Chat Info"].waitForExistence(timeout: 5))
     XCTAssertFalse(app.buttons["Report a Problem"].exists, "Report a Problem is hidden when Developer Mode is off")
     app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.6)).tap()
 

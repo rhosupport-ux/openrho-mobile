@@ -380,7 +380,7 @@ nonisolated enum VoiceAudioError: Error, LocalizedError {
 
   var errorDescription: String? {
     switch self {
-    case .microphoneDenied: "Allow microphone access in Settings to talk to your session."
+    case .microphoneDenied: "Allow microphone access in Settings to talk to your agent."
     case .formatUnavailable: "The microphone isn’t ready. Try again in a moment."
     case .engineRejected: "Couldn’t start call audio. Try again in a moment."
     }

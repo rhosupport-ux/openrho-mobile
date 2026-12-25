@@ -39,7 +39,7 @@ struct SessionMediaView: View {
     .presentationDetents([.large])
     .presentationDragIndicator(.visible)
     .accessibilityIdentifier("session-media")
-    .screenName("Session Media")
+    .screenName("Chat Media")
     .task { store.send(.task) }
   }
 
@@ -173,9 +173,9 @@ struct SessionMediaView: View {
 
   private func emptyState(_ filter: SessionMediaFilter) -> some View {
     let (title, symbol, detail): (String, String, String) = switch filter {
-    case .media: ("No Media", "photo.on.rectangle", "Images, videos and audio shared in this session appear here.")
-    case .files: ("No Files", "doc", "Documents and pasted text shared in this session appear here.")
-    case .links: ("No Links", "link", "Web links shared in this session appear here.")
+    case .media: ("No Media", "photo.on.rectangle", "Images, videos and audio shared in this chat appear here.")
+    case .files: ("No Files", "doc", "Documents and pasted text shared in this chat appear here.")
+    case .links: ("No Links", "link", "Web links shared in this chat appear here.")
     }
     return ContentUnavailableView(title, systemImage: symbol, description: Text(detail))
       .frame(maxWidth: .infinity, maxHeight: .infinity)

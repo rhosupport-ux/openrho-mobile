@@ -108,7 +108,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
     // Search still opens with its keyboard over the list.
     try await markSyncPoint()
     tap(search)
-    let field = app.textFields["Search sessions"]
+    let field = app.textFields["Search chats"]
     XCTAssertTrue(field.waitForExistence(timeout: 3))
     XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "Search opens focused")
     field.typeText("Earlier")
@@ -173,7 +173,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
     XCTAssertTrue(newSession.isHittable, "The drawer stays open: a tap beside New Chat never opens the row beneath it")
 
     newSession.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
-    try await waitUntil(timeout: 5) { self.button("Open sessions").isHittable }
+    try await waitUntil(timeout: 5) { self.button("Open chats").isHittable }
     XCTAssertTrue(
       app.buttons["All Projects"].waitForExistence(timeout: 5),
       "New Chat's upper half opened a new session, not the row beneath it"
@@ -223,7 +223,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
         args += ["-tuning-enabled", "YES", "-tuning-overrides", "<\(hex)>"]
       }
       launch(arguments: args, environment: launchEnvironment)
-      let openSessions = button("Open sessions")
+      let openSessions = button("Open chats")
       XCTAssertTrue(openSessions.waitForExistence(timeout: 20))
       tap(openSessions)
       XCTAssertTrue(newSession.waitForExistence(timeout: 10))
@@ -381,7 +381,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
           args += ["-tuning-enabled", "YES", "-tuning-overrides", "<\(config.hex)>"]
         }
         launch(arguments: args, environment: environment)
-        let openSessions = button("Open sessions")
+        let openSessions = button("Open chats")
         XCTAssertTrue(openSessions.waitForExistence(timeout: 20))
         tap(openSessions)
       }
@@ -399,7 +399,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
       try assertMidListRowsStaySharpAboveControls(newSession: newSession, isLight: isLight, label: "\(config.tag)-no-kb")
 
       // Close the drawer onto the session and bring up the composer's keyboard.
-      app.buttons["Close session list"].tap()
+      app.buttons["Close chat list"].tap()
       let message = answerField(named: "Message")
       XCTAssertTrue(message.waitForExistence(timeout: 10))
       try await Task.sleep(for: .milliseconds(600))
@@ -408,7 +408,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
       try await Task.sleep(for: .milliseconds(700))
 
       // Open the drawer by button with the session's keyboard up.
-      button("Open sessions").tapDrawn()
+      button("Open chats").tapDrawn()
       XCTAssertTrue(newSession.waitForExistence(timeout: 5))
       try await Task.sleep(for: .milliseconds(700))
       capture("drawer-edges-\(config.tag)-button")
@@ -424,7 +424,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
 
       if index == 0 {
         // Also verify dragging the drawer open with the session's keyboard up.
-        app.buttons["Close session list"].tap()
+        app.buttons["Close chat list"].tap()
         try await waitUntil(timeout: 3) { message.isHittable }
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: 0.4))
         let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.42))
@@ -443,7 +443,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
         drawerRow(id(6)).tap()
         try await waitUntil(timeout: 5) { !self.app.keyboards.firstMatch.exists }
         try await Task.sleep(for: .milliseconds(500))
-        button("Open sessions").tap()
+        button("Open chats").tap()
         XCTAssertTrue(newSession.waitForExistence(timeout: 5))
         try await Task.sleep(for: .milliseconds(500))
         let restoredTrace = try XCTUnwrap(bottomTrace.value as? String)

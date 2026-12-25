@@ -312,7 +312,7 @@ struct HomeView: View {
     #endif
     homeLifecycle
     .confirmationDialog(
-      store.pendingDeletion.map { "Delete “" + $0.title + "”?" } ?? "Delete session?",
+      store.pendingDeletion.map { "Delete “" + $0.title + "”?" } ?? "Delete chat?",
       isPresented: Binding(
         get: { store.pendingDeletion != nil },
         set: { if !$0 { store.send(.deleteSessionCancelled) } }
@@ -322,7 +322,7 @@ struct HomeView: View {
       Button("Delete", role: .destructive) { store.send(.deleteSessionConfirmed) }
       Button("Cancel", role: .cancel) { store.send(.deleteSessionCancelled) }
     } message: {
-      Text("This removes the session from the server for all clients.")
+      Text("This removes the chat from the server for all clients.")
     }
     .renameSessionAlert(
       store.pendingRename,

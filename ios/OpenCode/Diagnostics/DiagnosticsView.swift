@@ -43,7 +43,7 @@ struct DiagnosticsView: View {
           send(.developerModeChanged(on))
           reload()
         }))
-        .accessibilityHint("Adds Report a Problem to the session menu and uploads voice calls to the log server")
+        .accessibilityHint("Adds Report a Problem to the chat menu and uploads voice calls to the log server")
         Toggle("Record Diagnostics", isOn: Binding(get: { enabled }, set: { value in
           enabled = value
           diagnostics.setEnabled(value)
@@ -58,7 +58,7 @@ struct DiagnosticsView: View {
             diagnostics.setIncludesTranscripts(value)
           }))
             .accessibilityHint("Keeps a short excerpt of each voice turn in the timeline")
-          subtitleToggle("Touch Probe", "Record touches and gestures on the session screen for scrolling bug reports",
+          subtitleToggle("Touch Probe", "Record touches and gestures on the chat screen for scrolling bug reports",
                          isOn: Binding(get: { touchProbe }, set: { send(.touchProbeChanged($0)) }))
             .accessibilityIdentifier("diagnostics-touch-probe")
         }
@@ -80,7 +80,7 @@ struct DiagnosticsView: View {
         Text("Recording and Diagnostics")
       } footer: {
         Text(developerMode
-          ? "Adds Report a Problem to the session menu and uploads voice calls (kept 30 days)."
+          ? "Adds Report a Problem to the chat menu and uploads voice calls (kept 30 days)."
           : "Records timing and network metadata on this iPhone; nothing is uploaded while Developer Mode is off.")
       }
 

@@ -86,7 +86,7 @@ struct OnboardingPlaygroundFeature {
       case .camera: "Camera"
       case .scan: "Scan"
       case .reply: "Reply"
-      case .firstSession: "First Session"
+      case .firstSession: "First Chat"
       case .fail: "Fail"
       }
     }

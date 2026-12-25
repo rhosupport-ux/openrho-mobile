@@ -92,7 +92,7 @@ enum SessionKeyboardShortcuts {
     let cleaned = rawTitle
       .split(whereSeparator: \.isWhitespace)
       .joined(separator: " ")
-    guard !cleaned.isEmpty else { return "Untitled Session" }
+    guard !cleaned.isEmpty else { return "Untitled Chat" }
     guard cleaned.count > maxTitleLength else { return cleaned }
     let prefix = String(cleaned.prefix(maxTitleLength)).trimmingCharacters(in: .whitespaces)
     return prefix + "…"
@@ -379,14 +379,14 @@ struct SessionNavigationCommands: Commands {
   @FocusedValue(\.sessionKeyboardShortcuts) private var scene
 
   var body: some Commands {
-    CommandMenu("Sessions") {
+    CommandMenu("Chats") {
       Button("New Chat") {
         scene?.startNewSession()
       }
       .keyboardShortcut("n", modifiers: [.command, .shift])
       .disabled(scene?.snapshot.canStartNewSession != true)
 
-      Button("Search Sessions") {
+      Button("Search Chats") {
         scene?.focusSearch()
       }
       .keyboardShortcut("f", modifiers: .command)
@@ -394,13 +394,13 @@ struct SessionNavigationCommands: Commands {
 
       Divider()
 
-      Button("Previous Session") {
+      Button("Previous Chat") {
         scene?.selectRelative(.previous)
       }
       .keyboardShortcut(.upArrow, modifiers: [.command, .option])
       .disabled(scene?.snapshot.relativeTarget(.previous) == nil)
 
-      Button("Next Session") {
+      Button("Next Chat") {
         scene?.selectRelative(.next)
       }
       .keyboardShortcut(.downArrow, modifiers: [.command, .option])

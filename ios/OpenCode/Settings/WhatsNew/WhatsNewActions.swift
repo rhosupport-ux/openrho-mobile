@@ -16,7 +16,7 @@ extension WhatsNewEntry.Destination {
 
   /// What the button does where its title alone doesn't say.
   var hint: String? {
-    if case .prompt = self { "Opens a new session with the prompt typed in" } else { nil }
+    if case .prompt = self { "Opens a new chat with the prompt typed in" } else { nil }
   }
 }
 
@@ -24,7 +24,7 @@ extension WhatsNewEntry.SettingsDestination {
   var title: String {
     switch self {
     case .themes: "Themes"
-    case .sessions: "Sessions"
+    case .sessions: "Chats"
     case .voice: "Voice"
     case .notifications: "Notifications"
     case .servers: "My Servers"

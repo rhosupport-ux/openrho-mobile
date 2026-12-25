@@ -270,7 +270,7 @@ struct InAppNoticeTests {
     await store.send(.attentionRefreshed(["upload"]))
     let notice = store.state.inAppNotice
     #expect(notice?.id == id)
-    #expect(notice?.title == "2 sessions")
+    #expect(notice?.title == "2 chats")
     #expect(notice?.status == "1 needs your input")
     #expect(notice?.target == .drawer)
     #expect(notice?.hold == .seconds(6))

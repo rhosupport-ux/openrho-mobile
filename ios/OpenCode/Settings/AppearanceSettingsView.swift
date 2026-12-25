@@ -469,7 +469,7 @@ private struct AppearanceTranscriptPreview: View {
       items: [
         .userText(
           id: "msg_preview_user",
-          text: "Help me improve the session screen. Show me what you find and explain the changes."
+          text: "Help me improve the chat screen. Show me what you find and explain the changes."
         )
       ],
       startsTurn: false

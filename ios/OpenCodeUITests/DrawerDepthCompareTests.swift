@@ -17,7 +17,7 @@ final class DrawerDepthCompareTests: SessionLabUITestCase {
 
   func testDrawerOpensAndClosesWithDepth() async throws {
     try await start(mode: "intro")
-    let open = button("Open sessions")
+    let open = button("Open chats")
     XCTAssertTrue(open.waitForExistence(timeout: 10))
     try await Task.sleep(for: .seconds(1.5))
 
@@ -25,7 +25,7 @@ final class DrawerDepthCompareTests: SessionLabUITestCase {
       try await markSyncPoint()
       point(0.06).press(forDuration: 0.05, thenDragTo: point(0.86), withVelocity: 240, thenHoldForDuration: 0.15)
       try await Task.sleep(for: .seconds(1))
-      XCTAssertTrue(app.buttons["Close session list"].exists, "The drag opened the drawer")
+      XCTAssertTrue(app.buttons["Close chat list"].exists, "The drag opened the drawer")
       XCTAssertFalse(open.exists)
       try await markSyncPoint()
       point(0.9).press(forDuration: 0.05, thenDragTo: point(0.1), withVelocity: 240, thenHoldForDuration: 0.15)
@@ -42,7 +42,7 @@ final class DrawerDepthCompareTests: SessionLabUITestCase {
     // The button opens it; a tap on the muted card closes it.
     try await markSyncPoint()
     tap(open)
-    let cover = app.buttons["Close session list"]
+    let cover = app.buttons["Close chat list"]
     XCTAssertTrue(cover.waitForExistence(timeout: 5))
     try await Task.sleep(for: .seconds(1))
     try await markSyncPoint()

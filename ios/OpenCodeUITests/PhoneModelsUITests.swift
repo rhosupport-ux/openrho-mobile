@@ -14,7 +14,7 @@ final class PhoneModelsUITests: FixtureUITestCase {
     request.httpMethod = "POST"
     do { _ = try await URLSession.shared.data(for: request) } catch { throw XCTSkip("Start scripts/for-you-fixture.py first") }
     launch(arguments: interfaceStyleArguments(appearance))
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     XCTAssertTrue(openSessions.waitForExistence(timeout: 60))
     tap(openSessions)
     tap(app.buttons["Settings"])

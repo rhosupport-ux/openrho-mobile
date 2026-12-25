@@ -3,7 +3,7 @@
 import Sharing
 import SwiftUI
 
-/// Settings › Sessions › Sound Effects: off until asked for.
+/// Settings › Chats › Sound Effects: off until asked for.
 struct SoundEffectsSection: View {
   var send: (HomeFeature.SettingsAction) -> Void = { _ in }
   @Shared(.experimental(.soundEffects)) private var isOn

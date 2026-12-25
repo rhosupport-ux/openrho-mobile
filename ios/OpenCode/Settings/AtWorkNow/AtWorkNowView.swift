@@ -119,7 +119,7 @@ struct AtWorkNowView: View {
   }
 
   private func memoryLine(_ space: OpenCodeServerHealth.Space?) -> some View {
-    let words = AtWorkNowFeature.spaceWords(space, memory: true)
+    let words = AtWorkNowFeature.spaceWords(space)
     return healthLine(title: "Memory", fraction: AtWorkNowFeature.freeFraction(space), words: words.text, low: words.isLow)
   }
 
@@ -190,7 +190,7 @@ struct AtWorkNowView: View {
     } label: {
       HStack(alignment: .firstTextBaseline, spacing: 10) {
         VStack(alignment: .leading, spacing: 2) {
-          Text(chat.title ?? "Untitled session")
+          Text(chat.title ?? "Untitled chat")
             .foregroundStyle(.primary)
             .lineLimit(2)
             .multilineTextAlignment(.leading)
@@ -214,9 +214,9 @@ struct AtWorkNowView: View {
     }
     .buttonStyle(.plain)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel(chat.title ?? "Untitled session")
+    .accessibilityLabel(chat.title ?? "Untitled chat")
     .accessibilityValue(Self.chatValue(chat))
-    .accessibilityHint("Opens this session")
+    .accessibilityHint("Opens this chat")
   }
 
   private func stateColor(_ reach: AtWorkNowFeature.Reach) -> Color {

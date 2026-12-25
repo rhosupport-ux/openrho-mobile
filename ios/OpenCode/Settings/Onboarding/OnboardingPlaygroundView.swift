@@ -167,7 +167,7 @@ private struct OnboardingPages: View {
         Text("Your agents.\nWithin reach.")
           .font(.largeTitle.bold())
           .entrance(on, 1)
-        Text("Pick up a session. Talk through an idea. Keep things moving from your phone.")
+        Text("Pick up a chat. Talk through an idea. Keep things moving from your phone.")
           .font(.body)
           .foregroundStyle(.secondary)
           .entrance(on, 2)
@@ -192,7 +192,7 @@ private struct OnboardingPages: View {
       Color.clear.frame(height: 120)
     } below: {
       VStack(alignment: .leading, spacing: 14) {
-        StoryLine(symbol: "arrow.trianglehead.2.clockwise", text: "Continue a session from anywhere").entrance(on, 1)
+        StoryLine(symbol: "arrow.trianglehead.2.clockwise", text: "Continue a chat from anywhere").entrance(on, 1)
         StoryLine(symbol: "waveform", text: "Talk with your agent on a voice call").entrance(on, 2)
         StoryLine(symbol: "bell.badge", text: "Come back when it needs your input").entrance(on, 3)
       }
@@ -275,12 +275,12 @@ private struct OnboardingPages: View {
     } centre: {
       Color.clear.frame(height: 120)
     } below: {
-      Text("Your next session starts here")
+      Text("Your next chat starts here")
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .entrance(on, 3)
     } footer: {
-      PrimaryButton(title: "Start a Session", id: "onboarding-start-session") { store.send(.startSessionTapped) }
+      PrimaryButton(title: "Start a Chat", id: "onboarding-start-session") { store.send(.startSessionTapped) }
         .entrance(on, 4)
       SecondaryButton(title: "Pair Again") { store.send(.scanAgainTapped) }
         .entrance(on, 5)
@@ -479,13 +479,13 @@ private struct FirstSessionPage: View {
     let on = isActive || wipes
     VStack(spacing: 0) {
       HStack {
-        Button("Open Sessions", systemImage: "line.3.horizontal") { store.send(.backTapped) }
+        Button("Open Chats", systemImage: "line.3.horizontal") { store.send(.backTapped) }
           .labelStyle(.iconOnly)
           .buttonStyle(.glass)
           .buttonBorderShape(.circle)
           .controlSize(.large)
         Spacer()
-        Button("Session Actions", systemImage: "ellipsis") {}
+        Button("Chat Actions", systemImage: "ellipsis") {}
           .labelStyle(.iconOnly)
           .buttonStyle(.glass)
           .buttonBorderShape(.circle)

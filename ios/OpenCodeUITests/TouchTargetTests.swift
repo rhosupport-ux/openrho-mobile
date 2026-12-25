@@ -356,7 +356,7 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
       let point = edge == 0 ? CGPoint(x: frame.midX, y: frame.minY + 3.5) : edges(frame)[1]
       XCTAssertGreaterThanOrEqual(frame.maxY - frame.minY - 3.5, 44, "\(frame) leaves 44 pt below the grabber")
       tap(at: point)
-      let alert = app.alerts["Rename Session"]
+      let alert = app.alerts["Rename Chat"]
       XCTAssertTrue(alert.waitForExistence(timeout: 3), "A tap at \(point) on \(title.frame) renames")
       tap(alert.buttons["Cancel"])
       try await waitUntil(timeout: 3) { !alert.exists }
@@ -407,7 +407,7 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
         sessionTitle.height, 68,
         "\(config.name): session header capsule expands for two lines at ax5 (\(sessionTitle.size))"
       )
-      _ = assertTarget(button("Open sessions"), "Open sessions")
+      _ = assertTarget(button("Open chats"), "Open chats")
       _ = assertTarget(app.buttons["session-menu"], "session-menu")
       let replyCopy = app.buttons["reply-copy"].firstMatch
       if replyCopy.exists {
@@ -423,7 +423,7 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
     callEnvironment["OPENCODE_LAB_VOICE_DEMO"] = "1"
     callEnvironment["OPENCODE_LAB_VOICE_MUTE_OUTPUT"] = "1"
     try await open("complete", arguments: Config.all[3].arguments, environment: callEnvironment)
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     if !openSessions.isHittable, app.frame.contains(openSessions.frame) {
       openSessions.tapDrawn()
     } else {
@@ -447,14 +447,14 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
       "Closed drawer search exposes a single drawer-search accessibility element"
     )
     XCTAssertEqual(
-      app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Search sessions'")).count, 1,
-      "Closed drawer search does not add a duplicate sibling Search sessions node"
+      app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Search chats'")).count, 1,
+      "Closed drawer search does not add a duplicate sibling Search chats node"
     )
     saveScreenshot("after-drawer-ax5-dark")
     try runAccessibilityAudit()
 
     tap(drawerSearch)
-    let searchField = app.textFields["Search sessions"]
+    let searchField = app.textFields["Search chats"]
     XCTAssertTrue(searchField.waitForExistence(timeout: 5))
     let cancelSearch = app.buttons["drawer-search-cancel"].exists ? app.buttons["drawer-search-cancel"] : app.buttons["Cancel"]
     XCTAssertTrue(cancelSearch.waitForExistence(timeout: 5))

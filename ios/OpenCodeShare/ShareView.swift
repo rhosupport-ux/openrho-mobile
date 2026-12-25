@@ -696,7 +696,7 @@ private struct ShareTargetChips: View {
               .contentShape(.rect)
           }
           .buttonStyle(.plain)
-          .accessibilityLabel("Search sessions")
+          .accessibilityLabel("Search chats")
         }
         .padding(.horizontal, 16)
       }
@@ -798,7 +798,7 @@ private struct ShareSessionSearch: View {
         text: $query,
         placement: ProcessInfo.processInfo.isiOSAppOnMac ? .automatic : .navigationBarDrawer(displayMode: .always)
       )
-      .navigationTitle("Sessions")
+      .navigationTitle("Chats")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {

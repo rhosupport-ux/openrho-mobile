@@ -264,7 +264,7 @@ struct VoiceProgressLineTests {
       let caption = VoiceSessionDelegator.toolCaption(name: name, input: nil)
       #expect(caption.flatMap(VoiceProgressLine.activity(caption:)) == nil, "\(name)")
     }
-    #expect(VoiceProgressLine.activity(delegatorTool: "send_message") == "messaging a session")
+    #expect(VoiceProgressLine.activity(delegatorTool: "send_message") == "messaging a chat")
     #expect(VoiceProgressLine.activity(delegatorTool: "end_call") == nil)
     let line = VoiceProgressLine.instruction(activity: "running a command")
     #expect(line.contains("not the result") && line.contains("Never say it's done"))

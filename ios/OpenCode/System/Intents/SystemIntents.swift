@@ -5,11 +5,11 @@ import Foundation
 // `SystemActionInbox`. Control Center's buttons use ControlIntents.swift.
 
 struct OpenSessionIntent: OpenIntent {
-  static let title: LocalizedStringResource = "Open Session"
-  static let description = IntentDescription("Opens a session in OpenRho.")
+  static let title: LocalizedStringResource = "Open Chat"
+  static let description = IntentDescription("Opens a chat in OpenRho.")
   static let supportedModes: IntentModes = .foreground
 
-  @Parameter(title: "Session")
+  @Parameter(title: "Chat")
   var target: SessionEntity
 
   init() {}
@@ -26,7 +26,7 @@ struct OpenSessionIntent: OpenIntent {
 
 struct NewSessionIntent: AppIntent {
   static let title: LocalizedStringResource = "New Chat"
-  static let description = IntentDescription("Starts a new session in OpenRho.")
+  static let description = IntentDescription("Starts a new chat in OpenRho.")
   static let supportedModes: IntentModes = .foreground
 
   @Parameter(title: "Project")
@@ -49,10 +49,10 @@ struct NewSessionIntent: AppIntent {
 /// at. Its Session can instead be New Chat or any session.
 struct StartVoiceCallIntent: AppIntent {
   static let title: LocalizedStringResource = "Start Voice Call"
-  static let description = IntentDescription("Starts a voice call with OpenRho in a session. Without a session, the call starts in the one you viewed last.")
+  static let description = IntentDescription("Starts a voice call with OpenRho in a chat. Without a chat, the call starts in the one you viewed last.")
   static let supportedModes: IntentModes = .foreground
 
-  @Parameter(title: "Session")
+  @Parameter(title: "Chat")
   var session: SessionEntity?
 
   static var parameterSummary: some ParameterSummary {
@@ -89,7 +89,7 @@ struct StartBackgroundVoiceCallIntent: AudioRecordingIntent, LiveActivityIntent 
   /// How long the call has to reach Connecting before the app opens instead.
   static let callTimeout: Duration = .seconds(8)
 
-  @Parameter(title: "Session")
+  @Parameter(title: "Chat")
   var session: SessionEntity?
 
   static var parameterSummary: some ParameterSummary {

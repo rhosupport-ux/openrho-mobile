@@ -372,12 +372,12 @@ struct AtWorkNowFeature {
     "\(Int((min(1, max(0, busy)) * 100).rounded()))% busy"
   }
 
-  static func spaceWords(_ space: OpenCodeServerHealth.Space?, memory: Bool = false) -> (text: String, isLow: Bool) {
+  static func spaceWords(_ space: OpenCodeServerHealth.Space?) -> (text: String, isLow: Bool) {
     guard let space, let free = space.free else { return ("Not known", false) }
-    let freeText = bytes(free, memory: memory)
+    let freeText = bytes(free)
     guard let total = space.total, total > 0 else { return ("\(freeText) free", false) }
     let isLow = Double(free) / Double(total) < 0.1
-    return ("\(freeText) of \(bytes(total, memory: memory)) free", isLow)
+    return ("\(freeText) of \(bytes(total)) free", isLow)
   }
 
   static func freeFraction(_ space: OpenCodeServerHealth.Space?) -> Double? {
@@ -385,9 +385,8 @@ struct AtWorkNowFeature {
     return min(1, max(0, Double(free) / Double(total)))
   }
 
-  /// Memory is sold in 1024s and disks in 1000s: a 64 GB computer says 64 GB.
-  static func bytes(_ count: Int64, memory: Bool = false) -> String {
-    ByteCountFormatter.string(fromByteCount: count, countStyle: memory ? .memory : .file)
+  static func bytes(_ count: Int64) -> String {
+    ByteCountFormatter.string(fromByteCount: count, countStyle: .file)
   }
 
   /// A computer that answered without `health`: it predates the field.
