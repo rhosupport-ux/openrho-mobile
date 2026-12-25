@@ -90,11 +90,11 @@ nonisolated struct OpenCodeClient: Sendable {
   var createSessionAsAgent: (@Sendable (_ server: OpenCodeServer, _ directory: String, _ id: String?, _ agent: String) async throws(OpenCodeClientError) -> OpenCodeSession)? = nil
   /// A Chat chat's connectors (`GET /api/experimental/chat-connectors`); a computer without the route says so.
   var chatConnectors: @Sendable (_ server: OpenCodeServer, _ directory: String?, _ sessionID: String?) async throws(OpenCodeClientError) -> ChatConnectors = { _, _, _ in
-    throw .chatConnectorsUnsupported
+    throw OpenCodeClientError.chatConnectorsUnsupported
   }
   /// Turns one connector on or off in one Chat chat.
   var setChatConnector: @Sendable (_ server: OpenCodeServer, _ directory: String?, _ sessionID: String, _ serverName: String, _ on: Bool) async throws(OpenCodeClientError) -> Void = { _, _, _, _, _ in
-    throw .chatConnectorsUnsupported
+    throw OpenCodeClientError.chatConnectorsUnsupported
   }
   var deleteSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   var sessionFamily: @Sendable (_ server: OpenCodeServer, _ root: OpenCodeSession) async throws(OpenCodeClientError) -> OpenCodeSessionFamily

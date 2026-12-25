@@ -37,11 +37,11 @@ extension SessionFeature.State {
 }
 
 /// The line an older computer's refusal shows, or nil for every other failure.
-func chatRefusalMessage(_ error: OpenCodeClientError) -> String? {
+nonisolated func chatRefusalMessage(_ error: OpenCodeClientError) -> String? {
   error.refusal == "machine_scope" ? "Update OpenRho on this computer to start something here." : nil
 }
 
-extension OpenCodeClient {
+nonisolated extension OpenCodeClient {
   /// Creates a session with its side's agent, or as today when there is none.
   func createTabsSession(
     _ server: OpenCodeServer,

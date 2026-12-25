@@ -24,13 +24,13 @@ nonisolated struct ChatConnector: Codable, Equatable, Sendable, Identifiable {
 }
 
 /// What the connectors that are on add to every answer, in tokens.
-func costOf(_ chat: ChatConnectors) -> Int {
+nonisolated func costOf(_ chat: ChatConnectors) -> Int {
   let sum = chat.connectors.reduce(0) { $0 + ($1.on && $1.connected ? $1.tokens : 0) }
   return sum > chat.most ? chat.finding : sum
 }
 
 /// The same list with one connector turned on or off, shown before the computer has answered.
-func turned(_ chat: ChatConnectors, server: String, on: Bool) -> ChatConnectors {
+nonisolated func turned(_ chat: ChatConnectors, server: String, on: Bool) -> ChatConnectors {
   var next = chat
   next.connectors = chat.connectors.map { item in
     guard item.server == server else { return item }
@@ -42,7 +42,7 @@ func turned(_ chat: ChatConnectors, server: String, on: Bool) -> ChatConnectors 
 }
 
 /// A number a person takes in at once: 293 is about 290, 1,239 about 1,200.
-func about(_ tokens: Int) -> Int {
+nonisolated func about(_ tokens: Int) -> Int {
   let step = tokens >= 1000 ? 100 : 10
   return max(step, Int((Double(tokens) / Double(step)).rounded()) * step)
 }
