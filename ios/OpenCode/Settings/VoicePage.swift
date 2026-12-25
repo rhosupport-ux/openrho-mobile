@@ -215,7 +215,7 @@ struct VoiceSettingsView: View {
         || (part == .speaks && store.state.makerPick(.speaks)?.maker == "rhobear")
     }
     return Section {
-      LabeledContent("RHOBEAR Voices", value: isOn ? "On" : "Free, built in")
+      LabeledContent("RHOBEAR Voices", value: isOn ? "On" : "Plan, then credit")
         .accessibilityIdentifier("voice-rhobear")
     }
   }
