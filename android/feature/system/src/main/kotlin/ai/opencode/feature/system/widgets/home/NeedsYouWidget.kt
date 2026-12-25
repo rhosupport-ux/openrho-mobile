@@ -390,7 +390,7 @@ private fun codeColumns(width: Float, scale: Float, label: String?): Int {
 @Composable
 private fun Mark(size: Int, color: ColorProvider = homeWidgetColors.text) {
     Image(
-        provider = ImageProvider(R.drawable.ic_opencode_mark),
+        provider = ImageProvider(R.drawable.ic_openrho_mark),
         contentDescription = null,
         modifier = GlanceModifier.size(size.dp),
         colorFilter = ColorFilter.tint(color),

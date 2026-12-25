@@ -100,7 +100,7 @@ object PhoneMailNotice {
         val tap = SystemActionActivity.intent(context, SystemAction(destination = SystemAction.Destination.Mail))
         val id = System.currentTimeMillis().hashCode()
         val notification = NotificationCompat.Builder(context, SystemNotificationChannels.MAIL)
-            .setSmallIcon(R.drawable.ic_opencode_mark)
+            .setSmallIcon(R.drawable.ic_openrho_mark)
             .setContentTitle(words.title)
             .setContentText(words.body.lineSequence().first())
             .setStyle(NotificationCompat.BigTextStyle().bigText(words.body))

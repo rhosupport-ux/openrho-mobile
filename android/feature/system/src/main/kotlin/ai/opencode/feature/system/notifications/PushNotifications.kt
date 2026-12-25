@@ -161,7 +161,7 @@ internal object PushNotifications {
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         SystemNotificationChannels.ensure(context)
         val builder = NotificationCompat.Builder(context, SystemNotificationChannels.PUSH_ATTENTION)
-            .setSmallIcon(R.drawable.ic_opencode_mark)
+            .setSmallIcon(R.drawable.ic_openrho_mark)
             .setContentTitle(target.title)
             .setContentText(localized(R.string.system_push_send_failed))
             .setAutoCancel(true)
@@ -190,7 +190,7 @@ internal object PushNotifications {
         val folder = message.directory?.trimEnd('/')?.substringAfterLast('/')?.takeIf { it.isNotEmpty() }
         val group = "$ref:${message.directory.orEmpty()}"
         val hidden = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_opencode_mark)
+            .setSmallIcon(R.drawable.ic_openrho_mark)
             .setContentTitle(NotificationContent.PLACEHOLDER_TITLE)
             .setContentText(hiddenText(shown.kind))
         if (shared(SharedKeys.hidesNotificationWords).value) {
@@ -207,7 +207,7 @@ internal object PushNotifications {
             return
         }
         val builder = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_opencode_mark)
+            .setSmallIcon(R.drawable.ic_openrho_mark)
             .setContentTitle(shown.title)
             .setContentText(shown.text)
             .setSubText(folder)
@@ -249,7 +249,7 @@ internal object PushNotifications {
         }
         if (children.size < 2) return
         val summary = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_opencode_mark)
+            .setSmallIcon(R.drawable.ic_openrho_mark)
             .setSubText(folder)
             .setStyle(NotificationCompat.InboxStyle().setSummaryText(folder))
             .setGroup(group)
