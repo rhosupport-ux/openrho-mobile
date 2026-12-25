@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">အော့ဖ်လိုင်း</string>
     <string name="voice_provider_place_phone">ဤဖုန်း</string>
     <string name="voice_provider_place_tablet">ဤတက်ဘလက်</string>
+    <string name="voice_provider_brand_computer_account">သင့်ကွန်ပျူတာ၏ အကောင့်</string>
     <string name="voice_provider_brand_openai_account">သင့် OpenAI အကောင့်</string>
     <string name="voice_provider_name">%2$s ရှိ %1$s</string>
     <string name="voice_provider_subtitle">%1$s တွင်</string>
@@ -128,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">ဤ%2$sမှ ခေါ်ဆိုရန် သင့် %1$s API သော့ကို ထည့်ပါ။</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">ဤဖုန်းက ယခု စကားကို စကားလုံးများအဖြစ် မပြောင်းနိုင်ပါ။ ခဏနေ ထပ်ကြိုးစားပါ။</string>
     <string name="voice_error_microphone_denied">သင့်စက်ရှင်နှင့် စကားပြောရန် ဆက်တင်များတွင် မိုက်ခရိုဖုန်း သုံးခွင့်ပြုပါ။</string>
     <string name="voice_error_audio_format_unavailable">အသံစက်ပစ္စည်း၏ ဖော်မတ်ကို မပံ့ပိုးပါ။</string>
     <string name="voice_error_audio_engine_rejected">ခေါ်ဆိုမှုအသံကို မစတင်နိုင်ပါ။ ခဏနေ ပြန်ကြိုးစားပါ။</string>
@@ -195,13 +197,34 @@
     <string name="voice_maker_problem_check_key">သော့ကို စစ်ပါ</string>
     <string name="voice_maker_problem_add_key">သင့်ကွန်ပျူတာတွင် သော့ထည့်ပါ</string>
     <string name="voice_maker_problem_no_credit">ကရက်ဒစ် ကုန်သွားပါပြီ</string>
+    <string name="voice_maker_problem_busy">အလုပ်များနေသည်။ ခဏနေ ထပ်ကြိုးစားပါ</string>
+    <string name="voice_maker_problem_too_long">၎င်းအတွက် အလွန်ရှည်သည်</string>
+    <string name="voice_maker_problem_unsupported">ဤမော်ဒယ်ဖြင့် မဖြစ်နိုင်ပါ</string>
+    <string name="voice_maker_problem_maker_down">မဖြေပါ</string>
     <string name="voice_maker_says_key_refused">%1$s က သင့်ကွန်ပျူတာရှိ သော့ကို လက်မခံပါ။</string>
     <string name="voice_maker_says_no_key">%1$s အတွက် သင့်ကွန်ပျူတာတွင် သော့ မရှိပါ။</string>
     <string name="voice_maker_says_no_credit">%1$s တွင် ကရက်ဒစ် မကျန်တော့ပါ။</string>
+    <string name="voice_maker_says_busy">%1$s ယခု အလုပ်များနေသည်။</string>
     <string name="voice_maker_says_too_long">%1$s က ထိုမျှများသော စာသားကို မဖတ်နိုင်ပါ။</string>
     <string name="voice_maker_says_unsupported">%1$s သည် ထိုအသံဖြင့် မဖတ်နိုင်ပါ။</string>
+    <string name="voice_maker_says_maker_down">%1$s မဖြေပါ။</string>
+    <string name="voice_maker_says_no_answer">%1$s မဖြေခဲ့ပါ။</string>
+    <string name="voice_maker_needs_newer_openrho">သင့်ကွန်ပျူတာတွင် OpenRho ပိုအသစ်လိုသည်။</string>
     <string name="voice_maker_reads_instead">%1$s သင့် %2$s က ဤအရာကို ဖတ်ပါမည်။</string>
+    <string name="voice_maker_writes_instead">%1$s သင့် %2$s က ဤအရာကို ရေးချခဲ့သည်။</string>
+    <string name="voice_maker_error_broken">အသံကို မပြီးစီးနိုင်ပါ</string>
+    <string name="voice_maker_error_needs_update">သင့်ကွန်ပျူတာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ</string>
+    <string name="voice_maker_sample_text">မင်္ဂလာပါ၊ သင့်အဖြေများကို ဖတ်ရန် အဆင်သင့်ပါ။</string>
+    <string name="voice_maker_price_see">စျေးနှုန်း: %1$s ကို ကြည့်ပါ</string>
+    <string name="voice_maker_price_free">အခမဲ့</string>
+    <string name="voice_maker_price_hour">တစ်နာရီလျှင်</string>
+    <string name="voice_maker_price_a_unit">%1$s လျှင်</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ဝင်၊ %2$s ထွက် %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%2$s လျှင် ကရက်ဒစ် %1$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">အသံ %1$d ခု</item>
     </plurals>
 </resources>

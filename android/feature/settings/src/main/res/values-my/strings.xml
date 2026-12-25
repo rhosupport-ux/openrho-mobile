@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">အသွင်အပြင်</string>
     <string name="settings_appearance_mode_header">မုဒ်</string>
+    <string name="settings_appearance_mode_menu">အလင်း သို့မဟုတ် အမှောင်</string>
     <string name="settings_appearance_theme">အပြင်အဆင်</string>
 
     <!-- Appearance › Themes -->
@@ -53,7 +54,13 @@
     <string name="settings_notifications_title">အကြောင်းကြားချက်များ</string>
     <string name="settings_email_support">အကူအညီသို့ အီးမေးလ်ပို့ရန်</string>
     <string name="settings_privacy_policy">ကိုယ်ရေးကိုယ်တာ မူဝါဒ</string>
+    <string name="settings_licenses_title">ပွင့်လင်းရင်းမြစ် လိုင်စင်များ</string>
+    <string name="settings_notifications_kind_needs_you">သင့်ကို လိုအပ်နေသည်</string>
+    <string name="settings_notifications_kind_finished">ပြီးပြီ</string>
+    <string name="settings_notifications_kind_failed">တစ်ခုခု မှားသွားသည်</string>
     <string name="settings_notifications_kind_other_agents">သင့်ကိုယ်ပိုင် Claude သို့မဟုတ် Codex မေးမြန်းမှုများ</string>
+    <string name="settings_notifications_hide_words">လော့ခ်မျက်နှာပြင်ပေါ်တွင် စကားလုံးများ ဝှက်ထားရန်</string>
+    <string name="settings_notifications_hide_words_summary">စကားလုံးများ ဝှက်ထားပါက သတိပေးချက်တွင် သင့်အေးဂျင့် ပြီးသွားပြီ သို့မဟုတ် သင့်ကို လိုအပ်နေသည်ဟုသာ ပြောမည်။</string>
     <string name="settings_notifications_off_footer">စက်ရှင်တစ်ခု ပြီးဆုံးသည့်အခါ၊ မေးခွန်းမေးသည့်အခါ သို့မဟုတ် ခွင့်ပြုချက် လိုအပ်သည့်အခါ အကြောင်းကြားချက် ရယူပါ။</string>
     <string name="settings_notifications_blocked_footer">Android ဆက်တင်များတွင် OpenRho အတွက် အကြောင်းကြားချက်များကို ပိတ်ထားသည်။</string>
     <string name="settings_notifications_unsupported_footer">ဤဆာဗာသည် အကြောင်းကြားချက်များကို ပံ့ပိုးမထားပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
@@ -200,6 +207,29 @@
     <string name="settings_connections_remove_description">%1$s သည် %2$s တွင် ဤအကောင့်ကို ဆက်လက်အသုံးပြုတော့မည် မဟုတ်ပါ။</string>
     <string name="settings_connections_needs_sign_in">အကောင့်ဝင်ရန် လိုအပ်သည်</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">ကျွမ်းကျင်မှုများ</string>
+    <string name="settings_skills_empty">%1$s တွင် ကျွမ်းကျင်မှု မရှိသေးပါ။ OpenRho တွင် ထည့်ပါ။</string>
+    <string name="settings_skills_load_failed_title">ကျွမ်းကျင်မှုများ မဖွင့်နိုင်ပါ</string>
+    <string name="settings_skills_loading">ကျွမ်းကျင်မှုများ ဖွင့်နေသည်</string>
+    <string name="settings_skills_on">ဖွင့်ထားသည်</string>
+    <string name="settings_skills_gone">ဤကျွမ်းကျင်မှု မရှိတော့ပါ</string>
+    <string name="settings_skills_turn_failed_on">%1$s ကို မဖွင့်နိုင်ပါ</string>
+    <string name="settings_skills_turn_failed_off">%1$s ကို မပိတ်နိုင်ပါ</string>
+    <string name="settings_connectors_title">ချိတ်ဆက်ကိရိယာများ</string>
+    <string name="settings_connectors_empty">%1$s တွင် ချိတ်ဆက်ကိရိယာ မရှိသေးပါ။ OpenRho တွင် ထည့်ပါ။</string>
+    <string name="settings_connectors_load_failed_title">ချိတ်ဆက်ကိရိယာများ မဖွင့်နိုင်ပါ</string>
+    <string name="settings_connectors_loading">ချိတ်ဆက်ကိရိယာများ ဖွင့်နေသည်</string>
+    <string name="settings_connectors_state_ready">အဆင်သင့်</string>
+    <string name="settings_connectors_state_connecting">ချိတ်ဆက်နေသည်</string>
+    <string name="settings_connectors_state_needs_sign_in">ဝင်ရောက်ရန် လိုအပ်သည်</string>
+    <string name="settings_connectors_state_off">ပိတ်ထားသည်</string>
+    <string name="settings_connectors_state_failed">မချိတ်ဆက်နိုင်ပါ</string>
+    <string name="settings_connectors_sign_in">ဝင်ရောက်ရန်</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s တွင် ဝင်ရောက်ပါ</string>
+    <string name="settings_connectors_change_at_computer">ဤအရာကို %1$s တွင် ပြောင်းပါ</string>
+    <string name="settings_connectors_try_again">ထပ်ကြိုးစားပါ</string>
+    <string name="settings_connectors_sign_in_failed">%1$s သို့ မဝင်ရောက်နိုင်ပါ</string>
+    <string name="settings_connectors_may">%1$s ဖြင့် အေးဂျင့်များ ဘာလုပ်နိုင်သည်</string>
     <string name="settings_connectors_may_allow">ခွင့်ပြုထားသည်</string>
     <string name="settings_connectors_may_ask">မေးမြန်းရန်</string>
     <string name="settings_connectors_may_never">ဘယ်တော့မှ မလုပ်ရန်</string>
@@ -208,6 +238,15 @@
     <string name="settings_connectors_allow_away">သင့်ကွန်ပျူတာတွင်လည်း သင့်ကို မမေးဘဲ %1$s ကို အသုံးပြုပါမည်။</string>
     <string name="settings_connectors_no_lock">ဤဖုန်းတွင် မျက်နှာပြင်လော့ခ် မရှိပါ။ Android ဆက်တင်များတွင် တစ်ခု သတ်မှတ်ပြီးမှ ခွင့်ပြုထားသည် ကို ထပ်ရွေးပါ။</string>
     <string name="settings_connectors_may_note">မေးမြန်းရန်- အေးဂျင့်များသည် ၎င်းကို မသုံးမီ အမြဲမေးပါမည်။ ခွင့်ပြုထားသည်- ပို့ခြင်း သို့မဟုတ် ဖျက်ခြင်းမပြုမီသာ မေးပါမည်။ ဘယ်တော့မှ မလုပ်ရန်- မည်သည့်အေးဂျင့်မျှ သုံးမည်မဟုတ်ပါ။ ဖတ်ရုံသာ (သင်မရွေးမချင်း)- အေးဂျင့်များသည် ၎င်းဖြင့် ဖတ်ရှုမည်ဖြစ်ပြီး တစ်စုံတစ်ခု မပြောင်းလဲမီ မေးပါမည်။</string>
+    <string name="settings_connectors_change_failed">%1$s ကို မပြောင်းနိုင်ပါ</string>
+    <string name="settings_connectors_unknown_reason">ဤချိတ်ဆက်ကိရိယာ ဘာဖြစ်သည်ကို ကွန်ပျူတာက မပြောပါ။</string>
+    <string name="settings_connectors_reason_title">%1$s ကို မချိတ်ဆက်နိုင်ပါ</string>
+    <string name="settings_capabilities_unreachable_title">%1$s ကို မရောက်နိုင်ပါ</string>
+    <string name="settings_capabilities_unreachable_description">ဖွင့်ထားပြီး OpenRho ဖွင့်ထားသည်ကို စစ်ဆေးပါ။</string>
+    <string name="settings_capabilities_unreachable">%1$s ကို မရောက်နိုင်ပါ။ ဖွင့်ထားပြီး OpenRho ဖွင့်ထားသည်ကို စစ်ဆေးပါ။</string>
+    <string name="settings_capabilities_update_title">%1$s ရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ</string>
+    <string name="settings_capabilities_update_description">၎င်း၏ ဗားရှင်းတွင် ဤစာရင်း မရှိသေးပါ။</string>
+    <string name="settings_capabilities_too_old">ထိုနေရာရှိ OpenRho သည် ဤအရာအတွက် အလွန်ဟောင်းသည်။ အပ်ဒိတ်လုပ်ပြီး ထပ်ကြိုးစားပါ။</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">ဖွင့်</string>
@@ -272,8 +311,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">သင့်ဘာသာစကားအတွက် Android အသုံးပြုသော အသံ</string>
     <string name="settings_voice_read_aloud_numbered">အသံ %1$d</string>
     <string name="settings_voice_read_aloud_footer">Android ၏ စာမှစကားပြော ဆက်တင်များတွင် အသံများ ထပ်မံဒေါင်းလုဒ်လုပ်ပါ။</string>
+    <string name="settings_voice_read_aloud_footer_phone">ဆက်တင်များ၊ ဤစက် (%1$s) ပေါ်ရှိ မော်ဒယ်များတွင် တစ်ခု ထပ်ရှိသည်: အင်္ဂလိပ်စာအတွက် %2$s။</string>
+    <string name="settings_voice_read_aloud_downloaded">ဒေါင်းလုဒ်လုပ်ပြီး · အင်္ဂလိပ်စာ ဖတ်သည်</string>
     <string name="settings_voice_read_aloud_sample">မင်္ဂလာပါ၊ ကျွန်တော် Rho ပါ။ သင့်အဖြေများကို ဒီလိုဖတ်ပြပါတယ်။</string>
     <string name="settings_voice_read_aloud_failed">ဤအသံကို ဖွင့်၍မရပါ။</string>
+    <string name="settings_voice_key_signed_in">ဝင်ရောက်ထားသည်</string>
     <string name="settings_voice_calls_header">ခေါ်ဆိုမှုများ</string>
     <string name="settings_voice_raise_to_talk_hint">စက်ရှင်တွင် ဖုန်းကို နားနားကပ်လိုက်လျှင် နားကြပ်စပီကာမှ ခေါ်ဆိုမှု စတင်ခြင်းကို ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန်</string>
     <string name="settings_voice_enable">အသံကို ဖွင့်ပါ။</string>
@@ -363,4 +405,40 @@
     <string name="settings_pairing_point_camera">ကင်မရာကို QR ကုဒ်ဆီ ချိန်ပါ</string>
     <string name="settings_pairing_paste_link">တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ</string>
     <string name="settings_pairing_computer_hint">သင့်ဆာဗာတွင် OpenRho ဒက်စ်တော့၏ ဆက်တင်များ → တွဲချိတ်ခြင်း ကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တစ်ခုတွင် rho pair ကို လုပ်ဆောင်ပါ။</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">ယခု အလုပ်လုပ်နေသည်</string>
+    <string name="settings_at_work_now_checking">စစ်ဆေးနေသည်…</string>
+    <string name="settings_at_work_now_at_work">အလုပ်လုပ်နေသည်</string>
+    <string name="settings_at_work_now_quiet">တိတ်ဆိတ်သည်</string>
+    <string name="settings_at_work_now_off">ပိတ်ထားသည် သို့မဟုတ် မရောက်နိုင်ပါ</string>
+    <string name="settings_at_work_now_sign_in_failed">ဝင်ရောက်မှု မအောင်မြင်ပါ</string>
+    <string name="settings_at_work_now_processor">ပရိုဆက်ဆာ</string>
+    <string name="settings_at_work_now_memory">မှတ်ဉာဏ်</string>
+    <string name="settings_at_work_now_disk">ဒစ်ခ်</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% အလုပ်များနေသည်</string>
+    <string name="settings_at_work_now_free">%1$s လွတ်သည်</string>
+    <string name="settings_at_work_now_free_of">%2$s အနက် %1$s လွတ်သည်</string>
+    <string name="settings_at_work_now_not_known">မသိပါ</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">နိမ့်</string>
+    <string name="settings_at_work_now_update">ဤအရာကို ကြည့်ရန် ဤကွန်ပျူတာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ</string>
+    <string name="settings_at_work_now_add_computer">၎င်း၏ အေးဂျင့်များကို ကြည့်ရန် ကွန်ပျူတာတစ်လုံး ထည့်ပါ။</string>
+    <string name="settings_at_work_now_last_seen">နောက်ဆုံးတွေ့ချိန် %1$s</string>
+    <string name="settings_at_work_now_just_now">ခုနကပဲ</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d မိနစ်က</string>
+    <string name="settings_at_work_now_hours_ago">%1$d နာရီက</string>
+    <string name="settings_at_work_now_days_ago">%1$d ရက်က</string>
+    <string name="settings_at_work_now_helper_one">နှင့် လက်ထောက် ၁ ဦး</string>
+    <string name="settings_at_work_now_helpers_many">နှင့် လက်ထောက် %1$d ဦး</string>
+    <string name="settings_at_work_now_untitled">ချတ်အသစ်</string>
+    <string name="settings_at_work_now_opens">ဤချတ်ကို ဖွင့်သည်</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, နိမ့်</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, နှင့် လက်ထောက် ၁ ဦး</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, နှင့် လက်ထောက် %3$d ဦး</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, နှင့် လက်ထောက် ၁ ဦး</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, နှင့် လက်ထောက် %2$d ဦး</string>
 </resources>
