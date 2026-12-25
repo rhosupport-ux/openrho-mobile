@@ -8,7 +8,7 @@ struct TerminalsFeature {
   struct State: Equatable {
     /// The computer in use first.
     var computers: [Computer]
-    var lock = Lock.shut
+    var lock: Lock = .shut
     /// Which tile is being opened, by `Tile.id`; a computer's own id for its New Terminal.
     var opening: String?
     var trouble: String?
@@ -29,9 +29,9 @@ struct TerminalsFeature {
     var tiles: [Tile] { computers.flatMap { computer in computer.terminals.map { Tile(server: computer.server, terminal: $0) } } }
   }
 
-  struct Computer: Equatable, Identifiable {
+  struct Computer: Equatable, Identifiable, Sendable {
     var server: OpenCodeServer
-    var reach = Reach.waiting
+    var reach: Reach = .waiting
     var terminals: [Terminal] = []
 
     var id: String { server.persistenceID }
@@ -54,18 +54,32 @@ struct TerminalsFeature {
     }
   }
 
-  enum Reach: Equatable { case waiting, here, off, notAllowed, unsupported, signInFailed }
+  enum Reach: Equatable, Sendable {
+    case waiting, here, off, notAllowed, unsupported, signInFailed
+
+    /// Nil while it is waited for and when it is there.
+    var words: String? {
+      switch self {
+      case .waiting, .here: nil
+      case .off: "This computer doesn’t answer. It may be asleep or offline."
+      case .notAllowed: "Terminals are off for this iPhone. Turn them on in OpenRho on the computer."
+      case .unsupported: "Update OpenRho on this computer to open its terminals here."
+      case .signInFailed: "The sign-in for this computer no longer works. Connect it again."
+      }
+    }
+  }
 
   /// `noLock`: the phone has no passcode, and without one nobody gets in here.
-  enum Lock: Equatable { case shut, asking, open, noLock }
+  enum Lock: Equatable, Sendable { case shut, asking, open, noLock }
 
-  struct Tile: Equatable, Identifiable {
+  struct Tile: Equatable, Identifiable, Sendable {
     var server: OpenCodeServer
     var terminal: Terminal
 
     var id: String { "\(server.persistenceID) \(terminal.key)" }
   }
 
+  @CasePathable
   enum Action: Equatable {
     case task
     case disappeared
@@ -88,7 +102,7 @@ struct TerminalsFeature {
   @Dependency(\.terminalsClient) private var client
   @Dependency(\.phoneLock) private var phoneLock
   @Dependency(\.continuousClock) private var clock
-  @Dependency(\.date.now) private var now
+  @Dependency(\.date) private var date
 
   /// Asked again after an hour.
   private static let staysOpen: TimeInterval = 60 * 60
@@ -119,7 +133,7 @@ struct TerminalsFeature {
         switch answer {
         case .opened:
           @Shared(.terminalsOpenedAt) var openedAt
-          $openedAt.withLock { $0 = now }
+          $openedAt.withLock { $0 = date.now }
           state.lock = .open
           return watch(state)
         case .stayedShut: state.lock = .shut
@@ -171,7 +185,7 @@ struct TerminalsFeature {
 
   private var isFresh: Bool {
     @Shared(.terminalsOpenedAt) var openedAt
-    guard let since = openedAt.map(now.timeIntervalSince) else { return false }
+    guard let since = openedAt.map(date.now.timeIntervalSince) else { return false }
     return (0..<Self.staysOpen).contains(since)
   }
 
@@ -245,19 +259,6 @@ struct TerminalsFeature {
     case "folder_missing": "Its folder no longer exists on the computer."
     case "terminals_off": Reach.notAllowed.words ?? error.message
     default: (error.statusCode ?? 0) >= 500 ? "The computer couldn’t open it. Try again." : error.message
-    }
-  }
-}
-
-extension TerminalsFeature.Reach {
-  /// Nil while it is waited for and when it is there.
-  var words: String? {
-    switch self {
-    case .waiting, .here: nil
-    case .off: "This computer doesn’t answer. It may be asleep or offline."
-    case .notAllowed: "Terminals are off for this iPhone. Turn them on in OpenRho on the computer."
-    case .unsupported: "Update OpenRho on this computer to open its terminals here."
-    case .signInFailed: "The sign-in for this computer no longer works. Connect it again."
     }
   }
 }
