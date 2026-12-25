@@ -2,10 +2,10 @@
 <resources>
     <string name="local_this_phone">Ce téléphone</string>
     <string name="local_this_tablet">Cette tablette</string>
-    <string name="local_chat_gone">Cette session a disparu</string>
+    <string name="local_chat_gone">Cette discussion n\'existe plus</string>
     <string name="local_chat_delete_failed">Impossible de supprimer cette discussion</string>
     <!-- %1$s is “phone” or “tablet”. -->
-    <string name="local_chat_save_failed">Impossible d’enregistrer cette session sur votre %1$s</string>
+    <string name="local_chat_save_failed">Impossible d\'enregistrer cette discussion sur ce %1$s</string>
     <string name="local_still_answering">Réponse en cours. Arrêtez-la d’abord, ou attendez.</string>
     <string name="local_answering_elsewhere">Réponse en cours dans une autre discussion. Arrêtez-la d’abord ou attendez.</string>
     <string name="local_text_only">Le modèle sur ce %1$s ne lit que le texte. Envoyez ceci à votre ordinateur.</string>
@@ -16,12 +16,12 @@
     <string name="local_tool_stopped">Arrêté</string>
     <!-- %1$s is a computer’s name. -->
     <string name="local_computer_silent">%1$s n’a pas répondu.</string>
-    <string name="local_hand_over_too_old">%1$s ne peut pas encore reprendre une session. Mettez OpenRho à jour dessus.</string>
+    <string name="local_hand_over_too_old">%1$s ne peut pas encore reprendre une discussion. Mettez OpenRho à jour sur cet ordinateur.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
-    <string name="local_hand_over_failed">Impossible de confier cette session à %1$s. %2$s</string>
+    <string name="local_hand_over_failed">Impossible de confier cette discussion à %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_no_model">Il n’y a aucun modèle sur votre %1$s. Prenez-en un dans les Paramètres, rubrique Modèles.</string>
-    <string name="local_model_gone">Le modèle de cette session n’est plus sur votre %1$s. Choisissez-en un autre.</string>
+    <string name="local_model_gone">Le modèle de cette discussion n\'est plus sur ce %1$s. Choisissez-en un autre.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">La connexion a été fermée, donc rien n’a changé. Touchez à nouveau quand vous êtes prêt.</string>

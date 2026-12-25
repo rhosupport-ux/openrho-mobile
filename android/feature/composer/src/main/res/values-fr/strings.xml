@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Chargement des agents…</string>
     <string name="composer_agent_server_default">Par défaut du serveur</string>
     <string name="composer_agent_default_title">Agent par défaut</string>
-    <string name="composer_agent_default_footer">Les nouvelles sessions démarrent avec cet agent. Chaque session mémorise votre choix.</string>
+    <string name="composer_agent_default_footer">Les nouvelles discussions commencent avec cet agent. Chaque discussion retient celui que vous choisissez.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Viseur</string>
@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Vérifiez l’orthographe ou essayez une autre recherche.</string>
     <string name="composer_model_load_failed_title">Impossible de charger les modèles</string>
     <string name="composer_model_empty_title">Aucun modèle</string>
-    <string name="composer_model_empty_message">Connectez un fournisseur dans OpenRho sur votre serveur, puis réessayez.</string>
+    <string name="composer_model_empty_message">Connectez un fournisseur dans OpenRho sur votre ordinateur, puis réessayez.</string>
     <string name="composer_model_unfavorite">Retirer des favoris</string>
     <string name="composer_model_favorite">Ajouter aux favoris</string>
     <string name="composer_model_choose_description">Choisir le modèle</string>
@@ -163,7 +163,7 @@
     <string name="composer_attachment_menu_paste">Coller</string>
     <string name="composer_attachment_menu_connectors">Connecteurs</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nouvelle session</string>
+    <string name="composer_autocomplete_new_session">Nouvelle discussion</string>
     <string name="composer_autocomplete_skill">Compétence</string>
     <string name="composer_autocomplete_subagent">Sous-agent</string>
     <string name="composer_autocomplete_command">Commande</string>
@@ -173,7 +173,7 @@
     <string name="composer_autocomplete_skill_description">Compétence, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Sous-agent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fichier, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Session, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Discussion, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Commande, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Commande, %1$s, %2$s</string>
     <!-- Send and upload failures -->
