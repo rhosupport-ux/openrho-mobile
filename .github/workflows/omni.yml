@@ -1,0 +1,44 @@
+# Temporary: compile and test the Omni branch, and weigh the app with and without it. Never merged.
+name: Omni on the iPhone (temporary)
+on:
+  push:
+    branches: [chore/omni-ios-check]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - name: Compile
+        run: bash walk/gh.sh compile
+      - name: Its tests
+        run: bash walk/gh.sh tests RhoOmniChatsTests RhoVoiceClientTests RhoOmniCallTests VoiceRouteTests CallSettingsTests
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: omni-logs, path: out/*.log, retention-days: 2, if-no-files-found: ignore }
+  size:
+    runs-on: macos-26
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: with, ref: b783cf21b102d476a176e63edaebba79d8697550 }
+          - { name: without, ref: 2b3df643b669a1f85a376b7c566e18e27789dd63 }
+    name: size ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false, ref: "${{ matrix.ref }}" }
+      - run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcodebuild -version | head -1
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+          ios/scripts/ensure-project.sh > project.txt 2>&1 || tail -20 project.txt
+          xcodebuild build -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Release -destination "generic/platform=iOS" -derivedDataPath dd -skipMacroValidation -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO > build.txt 2>&1; c=$?
+          grep -A3 -E "error:|Undefined symbols" build.txt | sed "s|$PWD/||" | sort -u | head -60 | cut -c1-300
+          app=$(ls -d dd/Build/Products/Release-iphoneos/*.app | head -1); du -sk "$app"; du -sk "$app"/* "$app"/Frameworks/* 2>/dev/null | sort -rn | head -15
+          (cd "$(dirname "$app")" && ditto -c -k --keepParent "$(basename "$app")" /tmp/app.zip); ls -l /tmp/app.zip; exit $c
+        shell: bash {0}
