@@ -13,11 +13,12 @@
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <!-- %1$s is the name of a branch -->
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <string name="session_pushed_sign_in">ลงชื่อเข้าใช้ GitHub บนคอมพิวเตอร์ของคุณเพื่อดูการตรวจสอบที่นี่</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">แสดงตัวแทนย่อย สคริปต์ และเชลล์ที่กำลังทำงาน</string>
     <string name="session_background_work_collapsed_description">ย่อแล้ว</string>
     <string name="session_background_work_expanded_description">ขยายแล้ว</string>
-    <string name="session_background_work_open_subagent_label">เปิดเซสชันของตัวแทนย่อย</string>
+    <string name="session_background_work_open_subagent_label">เปิดแชทของตัวแทนย่อย</string>
     <string name="session_background_work_show_shell_label">แสดงผลลัพธ์ของเชลล์</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
@@ -60,7 +61,8 @@
     <string name="session_delivery_steer">ชี้นำ</string>
     <string name="session_delivery_queue">เข้าคิว</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">เลือกตำแหน่งเริ่มเซสชัน</string>
+    <string name="session_draft_project_choose_label">เลือกจุดเริ่มต้นของแชท</string>
+    <string name="session_draft_computer_choose">เลือกคอมพิวเตอร์</string>
     <string name="session_project_choose_folder">เลือกโฟลเดอร์…</string>
     <string name="session_project_all_projects">ทุกโปรเจกต์</string>
     <string name="session_project_selected_description">เลือกแล้ว</string>
@@ -81,8 +83,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">เปลี่ยนชื่อไม่ได้</string>
     <string name="session_sheet_status_description">สถานะ</string>
-    <string name="session_rename_title">เปลี่ยนชื่อเซสชัน</string>
-    <string name="session_untitled_title">เซสชัน</string>
+    <string name="session_rename_title">เปลี่ยนชื่อแชท</string>
+    <string name="session_untitled_title">แชท</string>
     <string name="session_pin">ปักหมุด</string>
     <string name="session_pinned">ปักหมุดแล้ว</string>
     <string name="session_unread">ยังไม่อ่าน</string>
@@ -111,11 +113,11 @@
     <string name="session_timers_delete_title">ลบตัวจับเวลานี้ไหม?</string>
     <string name="session_sheet_media">สื่อ</string>
     <string name="session_sheet_media_value">ไฟล์และลิงก์</string>
-    <string name="session_delete_session">ลบเซสชัน</string>
+    <string name="session_delete_session">ลบแชท</string>
     <string name="session_rename_placeholder">ชื่อ</string>
     <string name="session_auto_rename">เปลี่ยนชื่ออัตโนมัติ</string>
     <string name="session_delete_confirm_title">ลบ “%1$s” ไหม?</string>
-    <string name="session_delete_confirm_message">การดำเนินการนี้จะลบเซสชันออกจากเซิร์ฟเวอร์สำหรับทุกไคลเอนต์</string>
+    <string name="session_delete_confirm_message">นี่จะเอาแชทออกจากเซิร์ฟเวอร์สำหรับทุกไคลเอ็นต์</string>
     <!-- Transcript -->
     <string name="session_move_to_background">ย้ายไปทำงานเบื้องหลัง</string>
     <string name="session_move_to_background_hint">ให้งานที่กำลังทำอยู่ทำต่อในเบื้องหลัง เพื่อให้เอเจนต์อ่านข้อความถัดไปของคุณ</string>
@@ -155,23 +157,23 @@
     <string name="session_dictation_preparing">กำลังเตรียมการพูดเพื่อพิมพ์…</string>
     <string name="session_message_placeholder">ข้อความ</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">กลับไปยังเซสชันหลัก</string>
-    <string name="session_header_open_from_catch_up_label">เปิดเซสชันและออกจากการติดตามอัปเดต</string>
-    <string name="session_header_show_details_label">แสดงรายละเอียดเซสชัน</string>
+    <string name="session_back_to_main_description">กลับไปแชทหลัก</string>
+    <string name="session_header_open_from_catch_up_label">เปิดแชทและออกจากติดตามอัปเดต</string>
+    <string name="session_header_show_details_label">แสดงรายละเอียดแชท</string>
     <string name="session_header_syncing_description">กำลังซิงค์</string>
     <string name="session_header_last_known_description">ล่าสุดที่ทราบ</string>
     <string name="session_menu_more_description">เพิ่มเติม</string>
     <string name="session_unpin">เลิกปักหมุด</string>
-    <string name="session_copy_session_id">คัดลอก ID เซสชัน</string>
+    <string name="session_copy_session_id">คัดลอก ID แชท</string>
     <string name="session_mark_as_read">ทำเครื่องหมายว่าอ่านแล้ว</string>
     <string name="session_mark_as_unread">ทำเครื่องหมายว่ายังไม่อ่าน</string>
     <string name="session_unmute">เปิดการแจ้งเตือน</string>
     <string name="session_menu_export_expanded_description">ขยายแล้ว</string>
     <string name="session_menu_export_collapsed_description">ย่อแล้ว</string>
-    <string name="session_info">ข้อมูลเซสชัน</string>
+    <string name="session_info">ข้อมูลแชท</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
-    <string name="session_load_failed_title">โหลดเซสชันไม่ได้</string>
+    <string name="session_load_failed_title">โหลดแชทไม่สำเร็จ</string>
     <string name="session_location_share_failed_title">แชร์ตำแหน่งไม่ได้</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">หยุดเชลล์นี้ไหม?</string>
@@ -270,6 +272,7 @@
     <string name="session_talk_stays_here">ฟรี ไม่ต้องใช้คีย์ เสียงของคุณจะอยู่ในอุปกรณ์นี้ มีเพียงข้อความที่ส่งไปยังแชทนี้</string>
     <string name="session_talk_leaves">ไม่ต้องใช้คีย์ อุปกรณ์นี้ยังแปลงเสียงพูดเป็นข้อความเองในภาษาของคุณไม่ได้ บริการเสียงจึงทำหน้าที่นั้นบนเซิร์ฟเวอร์ของผู้ผลิต ข้อความจะส่งไปยังแชทนี้</string>
     <string name="session_talk_needs_key">เสียงที่คุณเลือกยังไม่มีคีย์ ระหว่างนี้คุณคุยได้ฟรี</string>
+    <string name="session_talk_needs_update">เสียงที่คุณเลือกต้องใช้ OpenRho เวอร์ชันใหม่กว่าบนคอมพิวเตอร์ของคุณ ระหว่างนี้คุณพูดได้ฟรี</string>
     <string name="session_start_voice_call_description">เริ่มโทรด้วยเสียง</string>
     <string name="session_model_level_default">ค่าเริ่มต้น</string>
 
@@ -283,7 +286,7 @@
     <string name="session_server_lost">%1$s ปิดเครื่องอยู่หรือไม่มีอินเทอร์เน็ต</string>
     <string name="session_server_not_connected">%1$s ไม่ได้เชื่อมต่อ</string>
     <string name="session_server_no_internet">คุณไม่มีอินเทอร์เน็ต</string>
-    <string name="session_server_chats_readable">แชทของคุณยังอ่านได้ที่นี่</string>
+    <string name="session_server_chats_readable">แชทของคุณยังอยู่ที่นี่ให้อ่านได้</string>
     <string name="session_server_maybe_closed">OpenRho อาจปิดอยู่ที่นั่น</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">เห็นล่าสุด: %1$s</string>
@@ -302,31 +305,36 @@
     <string name="session_something_went_wrong_sentence">เกิดข้อผิดพลาด</string>
     <string name="session_load_earlier_failed">โหลดข้อความก่อนหน้าไม่ได้</string>
     <string name="session_move_to_background_failed">ย้ายไปทำงานเบื้องหลังไม่ได้: %1$s</string>
-    <string name="session_move_failed_reason">ย้ายเซสชันไม่ได้</string>
+    <string name="session_move_failed_reason">ย้ายแชทไม่สำเร็จ</string>
     <string name="session_delivery_waiting_to_send">รอส่ง</string>
-    <string name="session_create_failed">สร้างเซสชันไม่ได้</string>
+    <string name="session_create_failed">สร้างแชทไม่สำเร็จ</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">อัปเดต OpenRho บนคอมพิวเตอร์เครื่องนี้เพื่อเริ่มงานที่นี่</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connectors_empty">คอมพิวเตอร์เครื่องนี้ไม่มีตัวเชื่อมต่อให้ใช้</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">อ่านเพิ่มอีกเล็กน้อย: %1$s โทเค็น</string>
+    <string name="session_chat_connectors_connect_hint">ไปเชื่อมต่อที่คอมพิวเตอร์ของคุณ</string>
     <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">สิ่งที่เปิดอยู่ช่วยทุกคำตอบเล็กน้อย: ประมาณ %1$s โทเค็น</string>
+    <string name="session_chat_connectors_free">ปิดทั้งหมด เปิดเฉพาะที่แชทนี้ต้องการ แต่ละตัวช่วยทุกคำตอบเล็กน้อย</string>
     <string name="session_switch_agent_failed">เปลี่ยนเอเจนต์ไม่ได้: %1$s</string>
     <string name="session_switch_model_failed">เปลี่ยนโมเดลไม่ได้: %1$s</string>
     <string name="session_pending_send_now_failed_details">ส่งข้อความที่รออยู่ตอนนี้ไม่ได้: %1$s</string>
     <string name="session_pending_cancel_failed_details">ยกเลิกข้อความที่รออยู่ไม่ได้: %1$s</string>
     <string name="session_pending_queue_failed_details">นำข้อความที่รออยู่เข้าคิวไม่ได้: %1$s</string>
     <string name="session_stopped_before_sent">ถูกขัดจังหวะก่อนส่ง</string>
-    <string name="session_stop_failed">หยุดเซสชันไม่ได้</string>
+    <string name="session_stop_failed">หยุดแชทไม่สำเร็จ</string>
     <string name="session_undo_message_failed">เลิกทำข้อความไม่ได้: %1$s</string>
     <string name="session_revert_failed">รีเซ็ตกลับไม่ได้</string>
     <string name="session_revert_failed_details">รีเซ็ตกลับไม่ได้: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">เปลี่ยนชื่อเซสชันไม่ได้</string>
-    <string name="session_sheet_compact_failed_title">บีบอัดเซสชันไม่ได้</string>
-    <string name="session_sheet_fork_failed_title">แตกแขนงเซสชันไม่ได้</string>
+    <string name="session_sheet_rename_failed_title">เปลี่ยนชื่อแชทไม่สำเร็จ</string>
+    <string name="session_sheet_compact_failed_title">บีบอัดแชทไม่สำเร็จ</string>
+    <string name="session_sheet_fork_failed_title">แตกแขนงแชทไม่สำเร็จ</string>
     <string name="session_sheet_save_export_failed">บันทึกไฟล์ส่งออกไม่ได้</string>
-    <string name="session_sheet_export_failed_title">ส่งออกเซสชันไม่ได้</string>
+    <string name="session_sheet_export_failed_title">ส่งออกแชทไม่สำเร็จ</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">เซิร์ฟเวอร์ไม่รองรับไฟล์</string>
@@ -339,19 +347,20 @@
         <item quantity="other">เพิ่มไฟล์ %1$d ไฟล์ไม่ได้</item>
     </plurals>
     <string name="session_large_upload_title">อัปโหลด %1$s ไหม?</string>
-    <string name="session_large_upload_message_one">“%1$s” เป็นไฟล์ขนาดใหญ่ ข้อความจะถูกส่งเมื่ออัปโหลดไปยังเซิร์ฟเวอร์ของคุณเสร็จ</string>
+    <string name="session_large_upload_message_one">“%1$s” เป็นไฟล์ขนาดใหญ่ ข้อความจะส่งเมื่ออัปโหลดไปคอมพิวเตอร์ของคุณเสร็จ</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="other">มีไฟล์ขนาดใหญ่ %1$d ไฟล์ ข้อความจะถูกส่งเมื่ออัปโหลดไปยังเซิร์ฟเวอร์ของคุณเสร็จ</item>
+        <item quantity="other">ไฟล์ %1$d ไฟล์มีขนาดใหญ่ ข้อความจะส่งเมื่ออัปโหลดไปคอมพิวเตอร์ของคุณเสร็จ</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">เซสชันใหม่</string>
+    <string name="session_new_session_title">แชทใหม่</string>
     <string name="session_pasted_text_screen_title">ข้อความที่วาง</string>
     <string name="session_pasted_text_viewer_screen_title">ตัวดูข้อความที่วาง</string>
     <string name="session_context_summary">%1$d%% ของ %2$s</string>
     <string name="session_context_accessibility_value">ใช้ไป %1$d%% จาก %2$s โทเค็น</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_no_models_title">เหลืออีกอย่างเดียวบนคอมพิวเตอร์ของคุณ</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">รีเฟรชผลลัพธ์ไม่ได้</string>
@@ -359,7 +368,7 @@
     <string name="session_shell_stop_failed">หยุดเชลล์ไม่ได้</string>
     <string name="session_quote_remove_description">เอาคำอ้างอิงออก</string>
     <string name="session_quote_comment_placeholder">เพิ่มความคิดเห็น (ไม่บังคับ)…</string>
-    <string name="session_media_title">สื่อของเซสชัน</string>
+    <string name="session_media_title">สื่อในแชท</string>
     <string name="session_media_filter_media">สื่อ</string>
     <string name="session_media_filter_files">ไฟล์</string>
     <string name="session_media_filter_links">ลิงก์</string>
@@ -371,11 +380,11 @@
     <string name="session_media_open_click_label">เปิด</string>
     <string name="session_media_open_link_click_label">เปิดลิงก์</string>
     <string name="session_media_empty_media_title">ไม่มีสื่อ</string>
-    <string name="session_media_empty_media_message">รูปภาพ วิดีโอ และเสียงที่แชร์ในเซสชันนี้จะแสดงที่นี่</string>
+    <string name="session_media_empty_media_message">รูป วิดีโอ และเสียงที่แชร์ในแชทนี้จะมาแสดงที่นี่</string>
     <string name="session_media_empty_files_title">ไม่มีไฟล์</string>
-    <string name="session_media_empty_files_message">เอกสารและข้อความที่วางจากเซสชันนี้จะแสดงที่นี่</string>
+    <string name="session_media_empty_files_message">เอกสารและข้อความที่วางจากแชทนี้จะมาแสดงที่นี่</string>
     <string name="session_media_empty_links_title">ไม่มีลิงก์</string>
-    <string name="session_media_empty_links_message">ลิงก์เว็บที่แชร์ในเซสชันนี้จะแสดงที่นี่</string>
+    <string name="session_media_empty_links_message">ลิงก์เว็บที่แชร์ในแชทนี้จะมาแสดงที่นี่</string>
     <string name="session_media_earlier_note">ยังไม่ได้โหลดข้อความก่อนหน้า</string>
     <string name="session_media_load_earlier">โหลดข้อความก่อนหน้า</string>
     <string name="session_media_loading_earlier">กำลังโหลด…</string>

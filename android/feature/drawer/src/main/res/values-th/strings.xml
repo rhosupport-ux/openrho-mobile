@@ -15,19 +15,21 @@
     <!-- For You: Catch Up where agents put up cards -->
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">ปิดรายการเซสชัน</string>
+    <string name="drawer_close_description">ปิดรายการแชท</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">ลบ “%1$s” ไหม?</string>
-    <string name="drawer_delete_session_message">เซสชันนี้จะถูกลบจากเซิร์ฟเวอร์และหายไปจากทุกแอปที่เชื่อมต่อ</string>
-    <string name="drawer_new_session">เซสชันใหม่</string>
+    <string name="drawer_delete_session_message">แชทนี้จะถูกลบออกจากเซิร์ฟเวอร์สำหรับไคลเอนต์ทั้งหมด</string>
+    <string name="drawer_new_session">แชทใหม่</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">แชท</string>
+    <string name="drawer_side_label">แชทหรือ Code</string>
     <string name="drawer_start_voice_call_description">เริ่มโทรด้วยเสียง</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">จัดเก็บแล้ว</string>
     <string name="drawer_archived_search_placeholder">ค้นหาเซสชันที่จัดเก็บ</string>
-    <string name="drawer_archived_empty">ไม่มีเซสชันที่จัดเก็บ</string>
+    <string name="drawer_archived_empty">ไม่มีแชทที่จัดเก็บ</string>
     <string name="drawer_no_results">ไม่มีผลลัพธ์</string>
 
     <!-- Session row actions -->
@@ -53,20 +55,20 @@
     <string name="drawer_section_older">ก่อนหน้านี้</string>
     <string name="drawer_show_all">แสดงทั้งหมด</string>
     <string name="drawer_all_projects">ทุกโปรเจกต์</string>
-    <string name="drawer_new_session_in_project">เซสชันใหม่ใน %1$s</string>
+    <string name="drawer_new_session_in_project">แชทใหม่ใน %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="other">%1$d เซสชัน</item>
+        <item quantity="other">%1$d แชท</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">ปัดดูเซสชันที่ยังไม่อ่านและรอคำตอบ</string>
+    <string name="drawer_catch_up_open_action">ปัดดูแชทที่ยังไม่อ่านและรอคุณ</string>
     <string name="drawer_mark_all_read">ทำเครื่องหมายว่าอ่านแล้วทั้งหมด</string>
     <string name="drawer_whats_new">มีอะไรใหม่</string>
     <string name="drawer_whats_new_hide">ซ่อน</string>
-    <string name="drawer_empty_title">ไม่มีเซสชัน</string>
-    <string name="drawer_empty_message">แตะเซสชันใหม่เพื่อเริ่มต้น</string>
+    <string name="drawer_empty_title">ยังไม่มีแชท</string>
+    <string name="drawer_empty_message">เริ่มต้นด้วยแชทใหม่</string>
     <string name="drawer_search_no_results_title">ไม่มีผลลัพธ์สำหรับ “%1$s”</string>
     <string name="drawer_search_no_results_message">ตรวจสอบการสะกดหรือลองค้นหาใหม่</string>
-    <string name="drawer_load_more_description">กำลังโหลดเซสชันเพิ่มเติม</string>
-    <string name="drawer_load_more_failed">โหลดเซสชันเพิ่มเติมไม่ได้</string>
+    <string name="drawer_load_more_description">กำลังโหลดแชทเพิ่มเติม</string>
+    <string name="drawer_load_more_failed">โหลดแชทเพิ่มเติมไม่ได้</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">ยกเลิกการเลือก</string>
@@ -75,22 +77,22 @@
     </plurals>
     <string name="drawer_selection_more_options_description">ตัวเลือกเพิ่มเติม</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="other">ลบ %1$d เซสชันไหม?</item>
+        <item quantity="other">ลบ %1$d แชทไหม?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">เซสชันเหล่านี้จะถูกลบจากเซิร์ฟเวอร์และหายไปจากทุกแอปที่เชื่อมต่อ</string>
+    <string name="drawer_delete_sessions_message">แชทเหล่านี้จะถูกลบออกจากเซิร์ฟเวอร์สำหรับไคลเอนต์ทั้งหมด</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">ยังไม่อ่าน</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">เปิดรายการเซสชัน</string>
+    <string name="drawer_button_open_sessions_description">เปิดแชท</string>
     <string name="drawer_button_hide_sidebar_description">ซ่อนแถบด้านข้าง</string>
     <string name="drawer_button_show_sidebar_description">แสดงแถบด้านข้าง</string>
-    <string name="drawer_button_attention_state">มีเซสชันที่ต้องการคำตอบจากคุณ</string>
-    <string name="drawer_button_unread_state">เซสชันที่ยังไม่อ่าน</string>
+    <string name="drawer_button_attention_state">มีแชทรอคุณตอบ</string>
+    <string name="drawer_button_unread_state">แชทที่ยังไม่อ่าน</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">ค้นหาเซสชัน</string>
+    <string name="drawer_search_description">ค้นหาแชท</string>
     <string name="drawer_search_cancel_description">ยกเลิกการค้นหา</string>
 
     <!-- Pin drop zone -->
@@ -135,19 +137,19 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">ลบ “%1$s” ไม่ได้</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="other">ลบ %1$d เซสชันไม่ได้</item>
+        <item quantity="other">ลบ %1$d แชทไม่ได้</item>
     </plurals>
     <string name="drawer_archive_error">จัดเก็บ “%1$s” ไม่ได้</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="other">จัดเก็บ %1$d เซสชันไม่ได้</item>
+        <item quantity="other">จัดเก็บ %1$d แชทไม่ได้</item>
     </plurals>
     <string name="drawer_unarchive_error">เลิกจัดเก็บ “%1$s” ไม่ได้</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="other">เลิกจัดเก็บ %1$d เซสชันไม่ได้</item>
+        <item quantity="other">เลิกจัดเก็บ %1$d แชทไม่ได้</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">เซสชันใหม่</string>
+    <string name="drawer_session_activity_new_session">แชทใหม่</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">ตอนนี้</string>
@@ -163,11 +165,12 @@
     <string name="drawer_date_yesterday">เมื่อวาน</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">ช่วยปรับปรุงหน้าจอเซสชันให้หน่อย บอกสิ่งที่พบและอธิบายการเปลี่ยนแปลงด้วย</string>
+    <string name="drawer_appearance_preview_user_text">ช่วยปรับหน้าจอแชทให้ดีขึ้นหน่อย แสดงให้ดูว่าเจออะไรบ้าง และอธิบายการเปลี่ยนแปลงด้วย</string>
     <string name="drawer_appearance_preview_assistant_text">พบปัญหาการจัดวางใน `SessionView.swift` บันทึกการสนทนาและช่องเขียนข้อความแบ่งพื้นที่แนวตั้งที่มีอยู่ การเปิดแป้นพิมพ์จึงช่วยทดสอบเมื่อพื้นที่จำกัดได้ดี</string>
     <string name="drawer_appearance_preview_changes_heading">สิ่งที่จะปรับเปลี่ยน</string>
     <string name="drawer_appearance_preview_change_composer">ให้ช่องเขียนข้อความอยู่เหนือแป้นพิมพ์</string>
     <string name="drawer_appearance_preview_change_scroll">คงตำแหน่งการเลื่อนไว้ขณะมีข้อความเข้ามา</string>
     <string name="drawer_appearance_preview_change_tools">ทำให้**ความคืบหน้าของเครื่องมือ**ดูได้ง่าย</string>
     <string name="drawer_notifications_change_error">เปลี่ยนการแจ้งเตือนไม่ได้ ลองอีกครั้ง</string>
+    <string name="drawer_notifications_needs_newer_openrho">คอมพิวเตอร์ของคุณต้องใช้ OpenRho เวอร์ชันใหม่กว่า</string>
 </resources>

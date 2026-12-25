@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">เซสชัน</string>
-    <string name="system_home_widget_sessions_description">เซสชันของคุณ แสดงรายการที่รอคุณก่อน</string>
+    <string name="system_home_widget_sessions_title">แชท</string>
+    <string name="system_home_widget_sessions_description">แชทของคุณ โดยเรียงที่รอคุณไว้ก่อนขึ้นบน</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="other">รอคุณ %d</item>
     </plurals>
@@ -14,7 +14,7 @@
     <string name="system_home_widget_sessions_offline">ออฟไลน์ · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">ออฟไลน์</string>
     <string name="system_home_widget_sessions_refresh">รีเฟรช</string>
-    <string name="system_home_widget_sessions_empty">ยังไม่มีเซสชัน</string>
+    <string name="system_home_widget_sessions_empty">ยังไม่มีแชท</string>
     <string name="system_home_widget_sessions_needs_input">รอการตอบกลับจากคุณ</string>
     <string name="system_home_widget_sessions_working_now">กำลังทำงาน</string>
     <string name="system_home_widget_sessions_last_seen_working">สถานะล่าสุด: กำลังทำงาน</string>

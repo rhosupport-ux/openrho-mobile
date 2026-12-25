@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">ใหม่</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">เซสชันใหม่</string>
+    <string name="settings_whatsnew_action_new_session">แชทใหม่</string>
     <string name="settings_whatsnew_action_try_it">ลองใช้</string>
-    <string name="settings_whatsnew_action_try_it_hint">เปิดเซสชันใหม่พร้อมพรอมต์ที่กรอกไว้</string>
+    <string name="settings_whatsnew_action_try_it_hint">เปิดแชทใหม่พร้อมพรอมต์ที่พิมพ์ไว้แล้ว</string>
     <string name="settings_whatsnew_action_choose_model">เลือกโมเดล</string>
     <string name="settings_whatsnew_action_start_call">เริ่มโทร</string>
     <string name="settings_whatsnew_action_set_up_voice">ตั้งค่าเสียง</string>
@@ -19,18 +19,19 @@
     <string name="settings_whatsnew_action_open_page">เปิด %1$s</string>
     <string name="settings_whatsnew_page_servers">เซิร์ฟเวอร์</string>
     <string name="settings_resonance_clipboard_empty">คลิปบอร์ดของคุณว่างเปล่า</string>
-    <string name="settings_resonance_link_problem">ป้อนลิงก์จับคู่แบบเต็มจาก การตั้งค่า → จับคู่ ใน OpenRho เดสก์ท็อป</string>
+    <string name="settings_resonance_link_problem">ป้อนลิงก์จับคู่แบบเต็มจาก Machines → Pair a Phone ใน OpenRho บนคอมพิวเตอร์ของคุณ (เวอร์ชันก่อนหน้า: Settings → Pairing)</string>
     <string name="settings_resonance_scan_code">สแกนรหัส</string>
     <string name="settings_resonance_paste_link">วางลิงก์</string>
     <string name="settings_resonance_no_camera_title">ไม่มีกล้องที่พร้อมใช้งาน</string>
     <string name="settings_resonance_camera_off_title">ปิดการเข้าถึงกล้องอยู่</string>
     <string name="settings_resonance_camera_off_message">อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อสแกนรหัสจับคู่ หรือวางลิงก์แทน</string>
-    <string name="settings_resonance_no_camera_message">คัดลอกลิงก์จับคู่จาก การตั้งค่า → จับคู่ ใน OpenRho เดสก์ท็อปบนเซิร์ฟเวอร์ของคุณ แล้ววางที่นี่</string>
+    <string name="settings_resonance_no_camera_message">คัดลอกลิงก์จับคู่จาก Machines → Pair a Phone ใน OpenRho บนคอมพิวเตอร์ของคุณ (เวอร์ชันก่อนหน้า: Settings → Pairing) แล้ววางไว้ที่นี่</string>
+    <string name="settings_resonance_connected">คอมพิวเตอร์ของคุณเชื่อมต่อแล้ว</string>
     <string name="settings_resonance_failure_title">จับคู่ไม่ได้</string>
     <string name="settings_resonance_copy_error_report">คัดลอกรายงานข้อผิดพลาด</string>
     <string name="settings_resonance_add_server">เพิ่มเซิร์ฟเวอร์</string>
     <string name="settings_resonance_link_header">ลิงก์จับคู่</string>
-    <string name="settings_resonance_link_hint">คัดลอกได้จาก **การตั้งค่า → จับคู่** ใน OpenRho เดสก์ท็อป</string>
+    <string name="settings_resonance_link_hint">คัดลอกมาจาก **Machines → Pair a Phone** ใน OpenRho บนคอมพิวเตอร์ของคุณ</string>
     <string name="settings_resonance_name_header">ชื่อเซิร์ฟเวอร์ (ไม่บังคับ)</string>
     <string name="settings_resonance_name_label">ชื่อเซิร์ฟเวอร์</string>
     <string name="settings_resonance_paste">วาง</string>
@@ -40,7 +41,7 @@
     <string name="settings_resonance_password_header">รหัสผ่าน (ไม่บังคับ)</string>
     <string name="settings_resonance_hide_password">ซ่อนรหัสผ่าน</string>
     <string name="settings_resonance_show_password">แสดงรหัสผ่าน</string>
-    <string name="settings_resonance_password_hint">ใช้รหัสผ่านที่คุณตั้งค่าเซิร์ฟเวอร์ OpenRho ไว้ หากต้องการดู ให้เรียกใช้ rho service get password บนคอมพิวเตอร์เครื่องนั้น</string>
+    <string name="settings_resonance_password_hint">ใช้รหัสผ่านที่ตั้งค่าไว้ในเซิร์ฟเวอร์ OpenRho ของคุณ หากต้องการดู ให้รันคำสั่ง rho service get password บนเครื่องนั้น</string>
     <string name="settings_resonance_address_problem">ป้อนที่อยู่เซิร์ฟเวอร์ HTTP หรือ HTTPS ที่ถูกต้อง</string>
     <string name="settings_resonance_no_link_prompt">ไม่มีลิงก์จับคู่ใช่ไหม?</string>
     <string name="settings_resonance_enter_address">ป้อน URL เซิร์ฟเวอร์</string>
@@ -55,4 +56,6 @@
     <string name="settings_resonance_header_add">เพิ่มส่วนหัว</string>
     <string name="settings_resonance_headers_detail">ส่งไปกับทุกคำขอ สำหรับพร็อกซีที่อยู่หน้าเซิร์ฟเวอร์ เช่น Cloudflare Access</string>
     <string name="settings_resonance_pair">จับคู่</string>
+    <string name="settings_resonance_scan_where">ใน OpenRho บนคอมพิวเตอร์ของคุณ: ไปที่ Machines แล้วเลือก Pair a Phone</string>
+    <string name="settings_resonance_pairing_note">มือถือกับคอมพิวเตอร์ของคุณ\nกำลังหาซึ่งและกัน</string>
 </resources>

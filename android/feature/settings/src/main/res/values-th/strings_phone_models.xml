@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_chat">เริ่มแชท</string>
+    <string name="settings_phone_models_intro">โมเดลพวกนี้ตอบได้โดยไม่ต้องใช้คอมพิวเตอร์ ฟรี ไม่ต้องใช้อินเทอร์เน็ต คำพูดของคุณยังอยู่%1$sนี้เอง จนกว่าคุณจะอนุญาตให้ตัวเชื่อมต่อบางตัวใช้มัน</string>
+    <string name="settings_phone_models_cannot_run">โมเดลแชทเรียกใช้บน %1$s นี้ไม่ได้ ต้องใช้หน่วยประมวลผลแบบใหม่กว่า ส่วนเสียงใช้ได้</string>
     <string name="settings_phone_models_note_freed">ลบ %1$s แล้ว ได้พื้นที่คืน %2$s</string>
     <string name="settings_phone_models_note_deleted">ลบ %1$s แล้ว</string>
     <string name="settings_phone_models_empty">ยังไม่มีอะไรใน%1$sนี้</string>
