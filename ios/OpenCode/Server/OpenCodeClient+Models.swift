@@ -300,6 +300,9 @@ nonisolated struct ReportedState: Codable, Equatable, Sendable {
   var reason: String? = nil
   /// When a wait ends, in milliseconds since 1970.
   var until: Double? = nil
+
+  /// Something of the chat still goes on and may wait for a yes, though its run may have ended.
+  var mayAsk: Bool { name == "works" || name == "needs-you" || (name == "sleeps" && reason == "agent") }
 }
 
 nonisolated extension OpenCodeSession {

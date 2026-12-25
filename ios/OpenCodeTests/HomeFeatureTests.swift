@@ -535,10 +535,13 @@ struct HomeFeatureTests {
 
     // A run that ended while its command waits in the background: only the computer still says so.
     var background = roots
-    for index in background.indices { background[index].reported = ReportedState(name: index == 9 ? "works" : "done") }
+    for index in background.indices { background[index].reported = ReportedState(name: "done") }
+    background[9].reported = ReportedState(name: "works")
+    background[8].reported = ReportedState(name: "sleeps", reason: "agent")
+    background[5].reported = ReportedState(name: "sleeps", reason: "timer")
     #expect(HomeFeature.attentionDirectories(
       HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: background, activeSessionIDs: []))
-    ) == ["/projects/dir9"])
+    ) == ["/projects/dir9", "/projects/dir8"])
   }
 
   @Test func deletingSessionHidesTheRowThenPurgesLocalStateOnceConfirmed() async {
