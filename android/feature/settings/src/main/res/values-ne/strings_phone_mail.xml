@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">यो उपकरण (%1$s) मा मेल</string>
+    <string name="settings_phone_mail_intro">यो उपकरण (%1$s) ले आफैँ तपाईंको मेल ल्याउँछ, र यसमा रहेको मोडेलले तपाईंलाई के चाहिएको छ भन्छ। हामीलाई वा तपाईंको कम्प्युटरमा केही पठाइँदैन।</string>
+    <string name="settings_phone_mail_no_model">एउटा मोडेल लिनुहोस्, त्यसले के महत्त्वपूर्ण छ भन्नेछ।</string>
+    <string name="settings_phone_mail_check">अहिले जाँच गर्नुहोस्</string>
+    <string name="settings_phone_mail_checking">जाँच हुँदैछ…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">पछिल्लो पटक हेरेको: %1$s</string>
+    <string name="settings_phone_mail_by_itself">आफैँ जाँच गर्नुहोस्</string>
+    <string name="settings_phone_mail_by_itself_footer">लगभग प्रत्येक १५ मिनेटमा, फोन स्थिर रहँदा कम पटक। केही कुराले तपाईंलाई चाहिँदा तपाईंले सूचना पाउनुहुन्छ।</string>
+    <string name="settings_phone_mail_no_notices">यो एपका लागि सूचनाहरू बन्द छन्, त्यसैले तपाईंले कुनै पनि पाउनुहुन्न। तिनलाई Android को सेटिङमा खोल्नुहोस्।</string>
+    <string name="settings_phone_mail_matters">तपाईंलाई चाहिएको छ</string>
+    <string name="settings_phone_mail_unsorted">अझै क्रमबद्ध भएको छैन</string>
+    <string name="settings_phone_mail_rest">कुनै हतारको कुरा छैन (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">मोडेल भन्छ: %1$s</string>
+    <string name="settings_phone_mail_no_sender">पठाउने छैन</string>
+    <string name="settings_phone_mail_no_subject">विषय छैन</string>
+    <string name="settings_phone_mail_boxes">मेलबक्सहरू</string>
+    <string name="settings_phone_mail_add">मेलबक्स थप्नुहोस्</string>
+    <string name="settings_phone_mail_address">मेल ठेगाना</string>
+    <string name="settings_phone_mail_app_password">एप पासवर्ड</string>
+    <string name="settings_phone_mail_server">सर्भर, जस्तै imap.example.com</string>
+    <string name="settings_phone_mail_port">पोर्ट</string>
+    <string name="settings_phone_mail_reads_only">यसले पढ्ने मात्र हो: तपाईंको मेलबक्समा केही पनि बदलिँदैन, र मेल नपढिएको नै रहन्छ। पासवर्ड यही उपकरण (%1$s) मा रहन्छ।</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">एप पासवर्ड भनेको %1$s ले यही एपका लागि मात्र बनाउने पासवर्ड हो। तपाईं त्यहाँ जुनसुकै बेला यसलाई फिर्ता लिन सक्नुहुन्छ। यो यही उपकरण (%2$s) मा रहन्छ।</string>
+    <string name="settings_phone_mail_make_password">%1$s मा कसरी बनाउने</string>
+    <string name="settings_phone_mail_no_password_here">%1$s ले एपहरूलाई आफ्नै साइन-इन पृष्ठबाट मात्र भित्र आउन दिन्छ। यो यहाँ अहिले काम गर्दैन।</string>
+    <string name="settings_phone_mail_read_why">%1$s मा किन भनेर पढ्नुहोस्</string>
+    <string name="settings_phone_mail_server_more">तपाईंको मेल कम्पनीको सहायता पृष्ठमा उसको IMAP सर्भरको नाम हुन्छ। पोर्ट प्रायः सधैँ ९९३ हुन्छ।</string>
+    <string name="settings_phone_mail_remove">हटाउनुहोस्</string>
+    <string name="settings_phone_mail_remove_title">यो मेलबक्स हटाउने?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s को पासवर्ड र त्यसले पढिएका सबै कुरा यो उपकरण (%2$s) बाट जान्छन्। तपाईंको मेल जहाँ छ त्यहीँ रहन्छ।</string>
+    <string name="settings_phone_mail_keep">राख्नुहोस्</string>
+</resources>
