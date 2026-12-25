@@ -2,8 +2,8 @@ import ComposableArchitecture
 import Foundation
 
 /// The person's own terminals on every saved computer, and the one that is open. The same as Android's TerminalsFeature.kt.
-@Reducer
-struct TerminalsFeature {
+/// Its conformance is written out: the macro’s one is a circular reference to the compiler here.
+struct TerminalsFeature: Reducer {
   @ObservableState
   struct State: Equatable {
     /// The computer in use first.
@@ -107,7 +107,8 @@ struct TerminalsFeature {
   /// Asked again after an hour.
   private static let staysOpen: TimeInterval = 60 * 60
 
-  var body: some ReducerOf<Self> {
+  @ReducerBuilder<State, Action>
+  var body: some Reducer<State, Action> {
     Reduce { state, action in
       switch action {
       case .task:
