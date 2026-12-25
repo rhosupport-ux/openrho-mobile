@@ -109,7 +109,11 @@ class CallSettingsTests {
     }
 
     @Test fun endingDuringARestartStartsNoCall() = voiceTest { h ->
-        val store = h.store(h.state { State(server, session) }.live()) { voiceCall { copy(end = {}) } }
+        val store = h.store(h.state { State(server, session) }.live()) {
+            this[DateClient] = DateClient.constant(date(100))
+            this[Clock] = TestClock()
+            voiceCall { copy(end = {}) }
+        }
         store.exhaustive = false
         store.send(Action.RestartTapped)
         store.send(Action.EndTapped) { it.withPhase(State.Phase.Ended) }
