@@ -67,7 +67,7 @@ class RhoVoiceCatalogClientTests {
         )
     }
 
-    private val way = """{"session":{"id":"u1","expires_at":1798092000},"transport":{"type":"livekit","url":"wss://r","token":"t","room":"call-u1"},"identity":"caller-u1","maxSeconds":7200}"""
+    private val way = """{"session":{"id":"u1","expires_at":1798092000},"transport":{"type":"livekit","url":"wss://r","token":"t","room":"call-u1"},"identity":"caller-u1"}"""
 
     @Test fun aCallOpensThroughLiveKitAndComesBackByItsID() {
         val request = RhoVoiceSessionRequest(voice = "alba", tools = listOf("chats.list"))

@@ -19,7 +19,8 @@ class RhoOmniCallCoordinator(
     /** The actor's single lane; tests pass their virtual-time dispatcher. */
     dispatcher: CoroutineDispatcher = Dispatchers.Default.limitedParallelism(1),
 ) : VoiceSessionCoordinator<RhoOmniServerEvent, RhoOmniCommand, Nothing>(timing, diagnostics, dispatcher) {
-    override val defaultSessionLimit = 2 * 60.0 * 60
+    /** No call ends by the clock: only a hang-up, a line that is really gone, or used-up credit. */
+    override val defaultSessionLimit = Double.POSITIVE_INFINITY
     override val defaultDiagnosticDomain = "rhobear_omni"
     override val expiredDiagnosticDomain = "rhobear_omni_expired"
     /** One call per account: a second room beside the first would end it. */

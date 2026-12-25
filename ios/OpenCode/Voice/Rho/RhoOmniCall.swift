@@ -66,7 +66,8 @@ actor RhoOmniCallCoordinator: VoiceSessionCoordinator {
   let timing: VoiceCallTiming
   let diagnostics: DiagnosticsRecorder
   var lifecycle = VoiceSessionLifecycle<RhoOmniConnection, Never>()
-  var defaultSessionLimit: TimeInterval { 2 * 60 * 60 }
+  /// No call ends by the clock: only a hang-up, a line that is really gone, or used-up credit.
+  var defaultSessionLimit: TimeInterval { .infinity }
   var defaultDiagnosticDomain: String { "RhoOmni" }
   var expiredDiagnosticDomain: String { "RhoOmniExpired" }
   /// One call per account: a second room beside the first would end it.
