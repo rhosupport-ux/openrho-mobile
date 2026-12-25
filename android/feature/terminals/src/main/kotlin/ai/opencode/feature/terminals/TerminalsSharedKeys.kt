@@ -6,4 +6,7 @@ import ai.opencode.core.sharing.SharedKey
 object TerminalsSharedKeys {
     /** When the phone's lock last opened this page. In memory: a new start of the app asks again. */
     val openedAt = SharedKey.inMemory<Long?>("terminals-opened-at", null)
+
+    /** Off: the phone's own lock is enough, and it is not asked for again here. */
+    val asksForLock = SharedKey.appStorage("terminals-ask-for-lock", true)
 }

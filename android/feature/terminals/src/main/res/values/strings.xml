@@ -22,6 +22,7 @@
     <string name="terminals_locked">Your terminals are locked.</string>
     <string name="terminals_unlock">Unlock</string>
     <string name="terminals_no_lock">A terminal can do everything on your computer. Set a screen lock on this phone first, then come back.</string>
+    <string name="terminals_ask_for_lock">Ask for the Screen Lock Every Hour</string>
     <string name="terminals_line_connecting">Connecting…</string>
     <string name="terminals_line_broken">Connection lost. Trying again; what you type is sent when it’s back.</string>
     <string name="terminals_line_ended">The program has ended.</string>

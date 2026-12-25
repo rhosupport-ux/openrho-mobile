@@ -91,6 +91,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         data class Swiped(val by: Int) : Action
         data object ShellClosed : Action
         data object TroubleSeen : Action
+        data class AsksForLockChanged(val asks: Boolean) : Action
     }
 
     sealed interface CancelID {
@@ -133,6 +134,11 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         }
         Action.ShellClosed -> watch(state.copy(shell = null, opening = null))
         Action.TroubleSeen -> Reduced(state.copy(trouble = null))
+        // Only from the open page, so whoever turns it off has passed the lock.
+        is Action.AsksForLockChanged -> {
+            if (state.lock == Lock.Open) shared(TerminalsSharedKeys.asksForLock).set(action.asks)
+            Reduced(state)
+        }
     }
 
     private fun enter(state: State): Reduced<State, Action> = when {
@@ -143,6 +149,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
     }
 
     private fun isFresh(): Boolean {
+        if (!shared(TerminalsSharedKeys.asksForLock).value) return true
         val opened = shared(TerminalsSharedKeys.openedAt).value ?: return false
         val since = Duration.between(Instant.ofEpochMilli(opened), dependency(DateClient).now())
         return !since.isNegative && since < STAYS_OPEN

@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.lock.PhoneLock
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.terminals.TerminalsFeature.Action
@@ -21,7 +22,9 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -114,6 +117,30 @@ class TerminalsFeatureTests {
             store.send(Action.Disappeared)
             store.finish()
         }
+    }
+
+    @Test fun theQuestionCanBeTurnedOffByWhoPassedIt() = runTest {
+        answer = PhoneLock.Answer.StayedShut
+        val shut = store()
+        shut.send(Action.Task)
+        shut.receive(matches = { it is Action.LockAnswered })
+        shut.send(Action.AsksForLockChanged(false))
+        assertTrue(shared(TerminalsSharedKeys.asksForLock).value)
+        shut.finish()
+
+        answer = PhoneLock.Answer.Opened
+        val store = store()
+        store.send(Action.Task)
+        store.receive(matches = { it is Action.Listed })
+        store.send(Action.AsksForLockChanged(false))
+        assertFalse(shared(TerminalsSharedKeys.asksForLock).value)
+        store.send(Action.SceneChanged(false))
+        now = now.plusSeconds(7_200)
+        store.send(Action.SceneChanged(true))
+        assertEquals(2, asked)
+        assertEquals(Lock.Open, store.state.lock)
+        store.send(Action.Disappeared)
+        store.finish()
     }
 
     @Test fun tilesStayWhenOneAnswerIsLost() = runTest {

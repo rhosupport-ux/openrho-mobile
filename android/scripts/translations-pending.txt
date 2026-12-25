@@ -60,6 +60,7 @@ system_channel_mail
 system_mail_needs_you
 system_mail_new
 system_mail_not_sorted
+terminals_ask_for_lock
 terminals_empty
 terminals_folder_missing
 terminals_gone

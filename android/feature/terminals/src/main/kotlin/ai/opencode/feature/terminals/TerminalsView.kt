@@ -1,6 +1,7 @@
 // OpenRho origin: new file.
 package ai.opencode.feature.terminals
 
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Store
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
@@ -9,6 +10,7 @@ import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeLargeTopBar
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.core.ui.OpenCodeSwitch
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
@@ -37,6 +39,7 @@ import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -47,6 +50,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -144,8 +148,22 @@ internal fun TerminalsPage(store: StoreOf<State, Action>, onClose: () -> Unit) {
                     }
                 }
                 state.computers.forEach { computer(it, state.opening, store::send) }
+                wide("lock") { AsksForLock { store.send(Action.AsksForLockChanged(it)) } }
             }
         }
+    }
+}
+
+@Composable
+private fun AsksForLock(onChange: (Boolean) -> Unit) {
+    val asks by remember { shared(TerminalsSharedKeys.asksForLock).flow }.collectAsState()
+    Row(
+        Modifier.fillMaxWidth().padding(top = 12.dp).toggleable(asks, role = Role.Switch, onValueChange = onChange).testTag("terminals-ask-for-lock"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(stringResource(R.string.terminals_ask_for_lock), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, modifier = Modifier.weight(1f))
+        OpenCodeSwitch(checked = asks, onCheckedChange = null)
     }
 }
 
