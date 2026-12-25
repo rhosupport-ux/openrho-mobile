@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Giao diện</string>
     <string name="settings_appearance_mode_header">Chế độ</string>
+    <string name="settings_appearance_mode_menu">Sáng hoặc tối</string>
     <string name="settings_appearance_theme">Chủ đề</string>
 
     <!-- Appearance › Themes -->
@@ -53,7 +54,13 @@
     <string name="settings_notifications_title">Thông báo</string>
     <string name="settings_email_support">Gửi email cho bộ phận hỗ trợ</string>
     <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="settings_licenses_title">Giấy phép mã nguồn mở</string>
+    <string name="settings_notifications_kind_needs_you">Cần bạn</string>
+    <string name="settings_notifications_kind_finished">Đã xong</string>
+    <string name="settings_notifications_kind_failed">Đã xảy ra sự cố</string>
     <string name="settings_notifications_kind_other_agents">Claude hoặc Codex của bạn hỏi</string>
+    <string name="settings_notifications_hide_words">Ẩn chữ trên màn hình khóa</string>
+    <string name="settings_notifications_hide_words_summary">Khi chữ bị ẩn, thông báo chỉ nói rằng tác nhân của bạn đã xong hoặc cần bạn.</string>
     <string name="settings_notifications_off_footer">Nhận thông báo khi một cuộc trò chuyện hoàn tất, đặt câu hỏi hoặc cần quyền.</string>
     <string name="settings_notifications_blocked_footer">Thông báo cho OpenRho đang tắt trong cài đặt Android.</string>
     <string name="settings_notifications_unsupported_footer">Máy tính này chưa gửi được thông báo. Hãy cập nhật OpenRho trên đó.</string>
@@ -200,6 +207,29 @@
     <string name="settings_connections_remove_description">%1$s sẽ ngừng dùng tài khoản này trên %2$s.</string>
     <string name="settings_connections_needs_sign_in">Cần đăng nhập</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Kỹ năng</string>
+    <string name="settings_skills_empty">%1$s chưa có kỹ năng nào. Hãy thêm chúng ở đó trong OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Không tải được kỹ năng</string>
+    <string name="settings_skills_loading">Đang tải kỹ năng</string>
+    <string name="settings_skills_on">Bật</string>
+    <string name="settings_skills_gone">Kỹ năng này không còn nữa</string>
+    <string name="settings_skills_turn_failed_on">Không bật được %1$s</string>
+    <string name="settings_skills_turn_failed_off">Không tắt được %1$s</string>
+    <string name="settings_connectors_title">Trình kết nối</string>
+    <string name="settings_connectors_empty">%1$s chưa có trình kết nối nào. Hãy thêm chúng ở đó trong OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Không tải được trình kết nối</string>
+    <string name="settings_connectors_loading">Đang tải trình kết nối</string>
+    <string name="settings_connectors_state_ready">Sẵn sàng</string>
+    <string name="settings_connectors_state_connecting">Đang kết nối</string>
+    <string name="settings_connectors_state_needs_sign_in">Cần đăng nhập</string>
+    <string name="settings_connectors_state_off">Tắt</string>
+    <string name="settings_connectors_state_failed">Không kết nối được</string>
+    <string name="settings_connectors_sign_in">Đăng nhập</string>
+    <string name="settings_connectors_sign_in_on_computer">Đăng nhập trên %1$s</string>
+    <string name="settings_connectors_change_at_computer">Đổi điều này tại %1$s</string>
+    <string name="settings_connectors_try_again">Thử lại</string>
+    <string name="settings_connectors_sign_in_failed">Không đăng nhập được vào %1$s</string>
+    <string name="settings_connectors_may">Tác nhân có thể làm gì với %1$s</string>
     <string name="settings_connectors_may_allow">Được phép</string>
     <string name="settings_connectors_may_ask">Hỏi</string>
     <string name="settings_connectors_may_never">Không bao giờ</string>
@@ -208,7 +238,15 @@
     <string name="settings_connectors_allow_away">Nó sẽ dùng %1$s mà không hỏi bạn, kể cả trên máy tính của bạn.</string>
     <string name="settings_connectors_no_lock">Điện thoại này chưa cài khóa màn hình. Hãy thiết lập trong phần cài đặt của Android, rồi chọn lại Được phép.</string>
     <string name="settings_connectors_may_note">Hỏi: tác nhân luôn hỏi trước khi dùng. Được phép: tác nhân chỉ hỏi trước khi gửi hoặc xóa. Không bao giờ: không tác nhân nào được dùng. Đọc, cho đến khi bạn chọn: tác nhân dùng để đọc và sẽ hỏi trước khi thay đổi điều gì đó.</string>
+    <string name="settings_connectors_change_failed">Không đổi được %1$s</string>
     <string name="settings_connectors_unknown_reason">Máy tính không nói rõ bộ kết nối này là gì.</string>
+    <string name="settings_connectors_reason_title">Không kết nối được %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Không liên lạc được với %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Hãy kiểm tra xem máy đã bật và OpenRho đang mở.</string>
+    <string name="settings_capabilities_unreachable">Không liên lạc được với %1$s. Hãy kiểm tra xem máy đã bật và OpenRho đang mở.</string>
+    <string name="settings_capabilities_update_title">Cập nhật OpenRho trên %1$s</string>
+    <string name="settings_capabilities_update_description">Phiên bản của nó chưa có danh sách này.</string>
+    <string name="settings_capabilities_too_old">OpenRho ở đó quá cũ cho việc này. Hãy cập nhật rồi thử lại.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>
@@ -273,8 +311,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Giọng mà Android dùng cho ngôn ngữ của bạn</string>
     <string name="settings_voice_read_aloud_numbered">Giọng %1$d</string>
     <string name="settings_voice_read_aloud_footer">Tải thêm giọng trong phần cài đặt chuyển văn bản thành lời nói của Android.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Cài đặt, Mô hình trên %1$s này, có thêm một cái: %2$s, cho tiếng Anh.</string>
+    <string name="settings_voice_read_aloud_downloaded">Đã tải xuống · đọc tiếng Anh</string>
     <string name="settings_voice_read_aloud_sample">Xin chào, tôi là Rho. Tôi đọc câu trả lời của bạn như thế này.</string>
     <string name="settings_voice_read_aloud_failed">Không phát được giọng này.</string>
+    <string name="settings_voice_key_signed_in">Đã đăng nhập</string>
     <string name="settings_voice_calls_header">Cuộc gọi</string>
     <string name="settings_voice_raise_to_talk_hint">Bật/tắt việc bắt đầu cuộc gọi qua loa nghe khi bạn đưa điện thoại lên tai trong một cuộc trò chuyện</string>
     <string name="settings_voice_enable">Cho phép dùng giọng nói</string>
@@ -366,8 +407,38 @@
     <string name="settings_pairing_computer_hint">Trong OpenRho trên máy tính của bạn, mở Machines → Pair a Phone (bản cũ: Settings → Pairing), hoặc chạy rho pair trong terminal.</string>
 
     <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Đang làm việc</string>
+    <string name="settings_at_work_now_checking">Đang kiểm tra…</string>
+    <string name="settings_at_work_now_at_work">Đang làm việc</string>
+    <string name="settings_at_work_now_quiet">Yên tĩnh</string>
+    <string name="settings_at_work_now_off">Tắt hoặc không liên lạc được</string>
+    <string name="settings_at_work_now_sign_in_failed">Đăng nhập không thành công</string>
+    <string name="settings_at_work_now_processor">Bộ xử lý</string>
+    <string name="settings_at_work_now_memory">Bộ nhớ</string>
+    <string name="settings_at_work_now_disk">Ổ đĩa</string>
+    <string name="settings_at_work_now_percent_busy">Bận %1$d%%</string>
+    <string name="settings_at_work_now_free">Còn trống %1$s</string>
+    <string name="settings_at_work_now_free_of">Còn trống %1$s trên %2$s</string>
+    <string name="settings_at_work_now_not_known">Không rõ</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Thấp</string>
     <string name="settings_at_work_now_update">Hãy cập nhật OpenRho trên máy tính này để xem mục này</string>
     <string name="settings_at_work_now_add_computer">Thêm một máy tính để xem các tác nhân của nó.</string>
+    <string name="settings_at_work_now_last_seen">Lần cuối thấy lúc %1$s</string>
+    <string name="settings_at_work_now_just_now">vừa xong</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d phút trước</string>
+    <string name="settings_at_work_now_hours_ago">%1$d giờ trước</string>
+    <string name="settings_at_work_now_days_ago">%1$d ngày trước</string>
+    <string name="settings_at_work_now_helper_one">và 1 trợ lý</string>
+    <string name="settings_at_work_now_helpers_many">và %1$d trợ lý</string>
     <string name="settings_at_work_now_untitled">Trò chuyện mới</string>
     <string name="settings_at_work_now_opens">Mở cuộc trò chuyện này</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Thấp</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s và 1 trợ lý</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s và %3$d trợ lý</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s và 1 trợ lý</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s và %2$d trợ lý</string>
 </resources>

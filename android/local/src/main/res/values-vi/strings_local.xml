@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Điện thoại này</string>
+    <string name="local_this_tablet">Máy tính bảng này</string>
     <string name="local_chat_gone">Cuộc trò chuyện này không còn tồn tại</string>
     <string name="local_chat_delete_failed">Không xóa được phiên này</string>
     <!-- %1$s is “phone” or “tablet”. -->
@@ -10,12 +12,15 @@
     <string name="local_no_words">Mô hình dừng lại trước khi trả lời. Hãy nói lại cách khác, hoặc chọn mô hình lớn hơn.</string>
     <string name="local_model_stopped">Mô hình trên %1$s này đã dừng. Hãy gửi lại tin nhắn, hoặc chọn mô hình nhỏ hơn.</string>
     <string name="local_left_the_app">Câu trả lời bị dừng khi bạn rời khỏi ứng dụng. Mô hình trên %1$s này chỉ trả lời được khi ứng dụng còn mở.</string>
+    <string name="local_question_answered">Câu hỏi này đã được trả lời</string>
     <string name="local_tool_stopped">Đã dừng</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s không trả lời.</string>
     <string name="local_hand_over_too_old">%1$s chưa tiếp quản được cuộc trò chuyện. Hãy cập nhật OpenRho ở đó.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
     <string name="local_hand_over_failed">Không thể chuyển cuộc trò chuyện này cho %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">%1$s này chưa có mô hình nào. Hãy tải một mô hình trong Cài đặt, mục Mô hình.</string>
     <string name="local_model_gone">Mô hình của cuộc trò chuyện này không còn trên %1$s này. Hãy chọn mô hình khác.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
@@ -23,4 +28,11 @@
     <string name="local_connector_sign_in_failed">Đăng nhập ở đây không thành công. Nếu bên làm bộ kết nối đã cấp cho bạn một khóa, hãy dán vào rồi thử lại.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Không có gì trả lời ở địa chỉ này. Hãy kiểm tra lại địa chỉ, và xem %1$s này có Internet hay không.</string>
+    <string name="local_connector_not_a_connector">Địa chỉ này có phản hồi, nhưng không giống một trình kết nối. Hãy hỏi lại người đã đưa nó cho bạn.</string>
+    <string name="local_connector_already_here">Trình kết nối này đã có rồi.</string>
+    <string name="local_connector_no_tools">Trình kết nối này chưa có công cụ nào.</string>
+    <string name="local_connector_bad_address">Đây không phải địa chỉ. Địa chỉ cần có dạng như https://example.com/mcp.</string>
+    <string name="local_connector_full">Đang bật %1$d công cụ, và mô hình trên điện thoại không thể phân biệt thêm. Hãy tắt bớt một cái trước.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">%1$s này không lưu được. Hãy kiểm tra xem còn dung lượng trống không.</string>
 </resources>

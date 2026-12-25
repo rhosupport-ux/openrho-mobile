@@ -158,7 +158,34 @@
         <item quantity="other">%1$d suy nghĩ</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s và nhiều hơn</string>
+    <string name="transcript_tools_searched_web">Đã tìm trên web</string>
+    <string name="transcript_tools_searched_files">Đã tìm trong các tệp</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Đã đọc %1$s</string>
+    <string name="transcript_tools_changed_one">Đã sửa %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">Đã đọc %1$d trang</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">Đã đọc %1$d tệp</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">Đã sửa %1$d tệp</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">Đã chạy %1$d lệnh</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">Đã chạy %1$d tập lệnh</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">Đã hỏi %1$d tác nhân</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">%1$s đã dùng %2$d lần</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Câu hỏi</string>

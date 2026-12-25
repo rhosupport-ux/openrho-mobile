@@ -1,31 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_models_title">Mô hình trên %1$s này</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Dùng một mô hình trên %1$s này</string>
     <string name="settings_phone_models_chat">Bắt đầu cuộc trò chuyện</string>
     <string name="settings_phone_models_intro">Chúng trả lời mà không cần máy tính. Miễn phí, không cần internet. Những gì bạn viết nằm lại trên %1$s này, trừ khi bạn cho một trình kết nối dùng đến.</string>
     <string name="settings_phone_models_cannot_run">Mô hình trò chuyện không chạy được trên %1$s này. Chúng cần loại bộ xử lý mới hơn. Giọng nói thì chạy được.</string>
+    <string name="settings_phone_models_reading">Đang kiểm tra những gì có trên %1$s này</string>
+    <string name="settings_phone_models_no_internet">Hiện không có mạng.</string>
+    <string name="settings_phone_models_no_internet_more">Các mô hình đã có vẫn trả lời. Tải xuống và tìm kiếm chờ Wi-Fi hoặc dữ liệu di động.</string>
+    <string name="settings_phone_models_note_ready">%1$s đã sẵn sàng.</string>
     <string name="settings_phone_models_note_freed">Đã xóa %1$s. Đã giải phóng %2$s.</string>
     <string name="settings_phone_models_note_deleted">Đã xóa %1$s.</string>
+    <string name="settings_phone_models_on_phone">Trên %1$s này</string>
     <string name="settings_phone_models_empty">Chưa có gì trên %1$s này.</string>
     <string name="settings_phone_models_empty_offered">Chưa có gì trên %1$s này. Các mô hình trong mục Chạy tốt ở đây sẽ phù hợp.</string>
+    <string name="settings_phone_models_space_none">Chưa dùng dung lượng nào.</string>
+    <string name="settings_phone_models_space_used">Đã dùng %1$s.</string>
+    <string name="settings_phone_models_space">Đã dùng %1$s, còn trống %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Chạy tốt ở đây</string>
+    <string name="settings_phone_models_runs_slowly">Chạy được, nhưng chậm</string>
+    <string name="settings_phone_models_runs_slowly_more">Những mô hình này trả lời được ở đây, nhưng mỗi lần bạn sẽ chờ lâu hơn.</string>
+    <string name="settings_phone_models_too_big">Quá lớn cho %1$s này</string>
+    <string name="settings_phone_models_too_big_more">Những mô hình này cần nhiều bộ nhớ hơn mức có. Chúng ở đây để bạn biết có những gì.</string>
+    <string name="settings_phone_models_fits">Vừa với %1$s này</string>
+    <string name="settings_phone_models_runs_well">Chạy tốt</string>
+
+    <string name="settings_phone_models_in_use">Đang dùng</string>
+    <string name="settings_phone_models_ready">Sẵn sàng</string>
+    <string name="settings_phone_models_paused">Đã tạm dừng</string>
+    <string name="settings_phone_models_checking">Đang kiểm tra</string>
+    <string name="settings_phone_models_checking_file">Đang kiểm tra tệp</string>
+    <string name="settings_phone_models_waits_for">Chờ %1$s</string>
+    <string name="settings_phone_models_paused_at">Đã tạm dừng ở %1$s</string>
+    <string name="settings_phone_models_downloading">Đang tải %1$s</string>
+    <string name="settings_phone_models_download">Tải xuống</string>
+    <string name="settings_phone_models_pause">Tạm dừng</string>
+    <string name="settings_phone_models_resume">Tiếp tục</string>
+    <string name="settings_phone_models_use">Dùng</string>
     <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s trên %2$s</string>
+
+    <string name="settings_phone_models_no_space">Cần %1$s mà %3$s này chỉ còn trống %2$s. Hãy giải phóng bớt dung lượng rồi thử lại.</string>
+    <string name="settings_phone_models_needs_wifi">Tải xuống đang chờ Wi-Fi. Bật Wi-Fi, hoặc đồng ý dùng dữ liệu di động.</string>
+    <string name="settings_phone_models_offline">Hiện không có mạng. Hãy kiểm tra Wi-Fi hoặc dữ liệu di động, rồi thử lại.</string>
+    <string name="settings_phone_models_gated">Hugging Face yêu cầu tài khoản đã chấp nhận điều khoản của nhà sản xuất trước khi đưa tệp này. Hãy mở trang của mô hình, chấp nhận rồi thử lại.</string>
     <string name="settings_phone_models_gone">Tác giả đã gỡ tệp này. Chưa có gì được lưu. Hãy xóa khỏi danh sách.</string>
     <string name="settings_phone_models_wrong_file">Tệp không khớp mã nhận dạng nên đã bị hủy. Không có gì được giữ lại. Hãy thử lại.</string>
+    <string name="settings_phone_models_use_mobile">Dùng dữ liệu di động</string>
+    <string name="settings_phone_models_open_page">Mở trang</string>
     <string name="settings_phone_models_remove">Xóa</string>
+
+    <string name="settings_phone_models_mobile_title">Dùng dữ liệu di động?</string>
+    <string name="settings_phone_models_mobile_message">%1$s là %2$s. Tải ngay sẽ dùng dữ liệu di động của bạn.</string>
+    <string name="settings_phone_models_wait_wifi">Chờ Wi-Fi</string>
     <string name="settings_phone_models_delete_title">Xóa mô hình này?</string>
+    <string name="settings_phone_models_delete_message">%1$s sẽ quay lại. Bạn có thể lấy lại sau.</string>
     <string name="settings_phone_models_delete_message_empty">Mô hình này sẽ bị xóa khỏi danh sách. Bạn có thể tải lại sau.</string>
+    <string name="settings_phone_models_keep">Giữ lại</string>
+
+    <string name="settings_phone_models_search">Tìm trên Hugging Face</string>
+    <string name="settings_phone_models_search_more">Mỗi tệp cho biết nó sẽ chạy thế nào ở đây trước khi bạn tải.</string>
+    <string name="settings_phone_models_search_field">Tên mô hình hoặc nhà sản xuất</string>
+    <string name="settings_phone_models_search_hint">Gõ ít nhất hai chữ cái.</string>
+    <string name="settings_phone_models_searching">Đang tìm</string>
+    <string name="settings_phone_models_search_none">Không có mô hình nào khớp với “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Thử tên nhà sản xuất, hoặc ít từ hơn.</string>
+    <string name="settings_phone_models_search_offline">Tìm kiếm cần có mạng. Hãy kiểm tra Wi-Fi hoặc dữ liệu di động, rồi thử lại.</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face không chấp nhận khóa đã lưu trên %1$s này. Hãy dán khóa mới vào bên dưới.</string>
+    <string name="settings_phone_models_search_failed">Không tìm được trên Hugging Face. Hãy thử lại.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face yêu cầu tài khoản đã chấp nhận điều khoản của nhà sản xuất. Hãy mở trang của mô hình.</string>
+    <string name="settings_phone_models_needs_account">Cần tài khoản</string>
+
+    <string name="settings_phone_models_files">Tệp</string>
+    <string name="settings_phone_models_files_more">Mỗi tệp cho biết nó sẽ chạy thế nào trên %1$s này. Tải tệp bạn muốn.</string>
+    <string name="settings_phone_models_files_checking">Đang kiểm tra các tệp</string>
     <string name="settings_phone_models_files_none">Mô hình này không có tệp nào mà %1$s này có thể đọc.</string>
+    <string name="settings_phone_models_files_failed">Không hiển thị được các tệp của mô hình này. Hãy thử lại.</string>
+    <string name="settings_phone_models_add_failed">Không thêm được mô hình này. Hãy thử lại.</string>
+    <string name="settings_phone_models_no_check_value">Trang web không cung cấp giá trị kiểm tra cho tệp này, nên không thể kiểm tra.</string>
+    <string name="settings_phone_models_no_version">Trang web không nêu một phiên bản cố định. Hãy thử lại.</string>
 
     <string name="settings_phone_models_own_key">Dùng khóa của tôi</string>
     <string name="settings_phone_models_key_title">Khóa Hugging Face của bạn</string>
     <string name="settings_phone_models_key_asked">Mô hình này yêu cầu khóa</string>
     <string name="settings_phone_models_key_field">Khóa Hugging Face của bạn</string>
     <string name="settings_phone_models_key_saved">Đã lưu một khóa. Dán khóa khác để thay đổi.</string>
+    <string name="settings_phone_models_key_more">Chỉ lưu trên %1$s này, và chỉ dùng cho những mô hình yêu cầu.</string>
     <string name="settings_phone_models_key_check">Kiểm tra khóa</string>
+    <string name="settings_phone_models_key_gated">Hugging Face yêu cầu tài khoản đã chấp nhận điều khoản của nhà sản xuất trước khi đưa tệp này.</string>
     <string name="settings_phone_models_key_works">Hugging Face chấp nhận khóa này.</string>
     <string name="settings_phone_models_key_wrong">Hugging Face không chấp nhận khóa đó. Hãy kiểm tra trên trang web, rồi dán lại.</string>
     <string name="settings_phone_models_key_none">Chưa lưu khóa nào. Hãy dán khóa của bạn trước.</string>
     <string name="settings_phone_models_key_offline">Không có Internet nên chưa thể kiểm tra khóa lúc này. Hãy thử lại khi có kết nối.</string>
     <string name="settings_phone_models_key_failed">Không thể kiểm tra khóa. Thử lại.</string>
+    <string name="settings_phone_models_key_status">Hugging Face trả lời %1$d. Hãy thử lại sau.</string>
+
+    <string name="settings_phone_models_line_code">Viết và kiểm tra mã.</string>
+    <string name="settings_phone_models_line_questions_code">Trả lời câu hỏi và giúp viết mã.</string>
+    <string name="settings_phone_models_line_short_writing">Trả lời các câu hỏi ngắn và chỉnh lại bài viết của bạn.</string>
+    <string name="settings_phone_models_line_questions_notes">Trả lời câu hỏi và tóm tắt ghi chú dài.</string>
+    <string name="settings_phone_models_line_questions_writing">Trả lời câu hỏi và chỉnh lại bài viết của bạn.</string>
+    <string name="settings_phone_models_line_short">Trả lời các câu hỏi ngắn.</string>
+    <string name="settings_phone_models_voices">Giọng nói</string>
+    <string name="settings_phone_models_line_voice">Đọc to câu trả lời bằng tiếng Anh. Giọng của Alba MacKenna, do Kyutai làm.</string>
+    <string name="settings_phone_models_line_quick">Trả lời nhanh các câu hỏi ngắn.</string>
+    <string name="settings_phone_models_line_found">Trả lời câu hỏi.</string>
 </resources>

@@ -3,16 +3,49 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Đang chạy</string>
     <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Xong</string>
+    <string name="session_state_pull_request_open">Pull request đang mở</string>
+    <string name="session_state_merged">Đã hợp nhất</string>
+    <string name="session_state_needs_you">Cần bạn</string>
+    <string name="session_state_needs_you_sign_in">Cần bạn: đăng nhập</string>
+    <string name="session_state_working">Đang làm việc</string>
+    <string name="session_state_waiting">Đang chờ</string>
+    <string name="session_state_waiting_timer">Đang chờ bộ hẹn giờ</string>
     <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Đang chờ bộ hẹn giờ đến %1$s</string>
     <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Đang chờ hạn mức</string>
+    <string name="session_state_waiting_limit_until">Đang chờ hạn mức đến %1$s</string>
+    <string name="session_state_waiting_agent">Đang chờ một tác nhân</string>
+    <string name="session_state_waiting_agent_until">Đang chờ một tác nhân đến %1$s</string>
     <string name="session_state_stopped">Đã dừng</string>
     <string name="session_state_stopped_error">Đã dừng: có lỗi</string>
     <string name="session_state_stopped_credit">Đã dừng: hết tín dụng</string>
     <string name="session_state_stopped_limit">Đã dừng: giới hạn gói</string>
     <string name="session_state_stopped_by_you">Đã dừng: do bạn dừng</string>
+    <string name="session_state_unknown">Không rõ</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Đang chạy</string>
+    <string name="session_pushed_closed">Đã đóng</string>
+    <string name="session_pushed_draft">Bản nháp</string>
+    <string name="session_pushed_conflict">Xung đột</string>
+    <string name="session_pushed_checks_failed">Kiểm tra không đạt</string>
+    <string name="session_pushed_needs_work">Cần xử lý</string>
+    <string name="session_pushed_checks_running">Đang kiểm tra</string>
+    <string name="session_pushed_reviewed">Đã xem xét</string>
+    <string name="session_pushed_pushed">Đã đẩy</string>
     <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Đã đẩy thẳng lên %1$s</string>
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="other">%1$s, %2$d tệp, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="other">thêm %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Mở trang web</string>
+    <string name="session_pushed_view_pull_request">Xem pull request</string>
+    <string name="session_pushed_open_pull_request">Mở pull request</string>
     <string name="session_pushed_sign_in">Đăng nhập GitHub trên máy tính của bạn để xem kết quả kiểm tra ở đây.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Hiện tác nhân phụ, script và shell đang chạy</string>
@@ -21,6 +54,8 @@
     <string name="session_background_work_open_subagent_label">Mở cuộc trò chuyện của tác nhân phụ</string>
     <string name="session_background_work_show_shell_label">Hiện đầu ra của shell</string>
     <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Đề xuất</string>
+    <string name="session_for_you_placeholder">Nói bằng lời của bạn</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Hiện mục tiêu</string>
     <string name="session_goal_following">Đang theo mục tiêu</string>
@@ -76,9 +111,19 @@
     <string name="session_folder_empty_title">Không có thư mục</string>
     <string name="session_folder_search_empty_title">Không có kết quả cho “%1$s”</string>
     <string name="session_folder_search_empty_message">Kiểm tra chính tả hoặc thử tìm từ khác.</string>
+    <string name="session_files_title">Tệp</string>
+    <string name="session_files_search">Tìm tệp</string>
+    <string name="session_files_menu">Thêm</string>
+    <string name="session_files_show_hidden">Hiện tệp ẩn</string>
+    <string name="session_files_empty">Thư mục này trống.</string>
+    <string name="session_files_no_match">Không có tệp nào tên đó.</string>
+    <string name="session_files_open_failed">Không mở được thư mục</string>
+    <string name="session_files_search_failed">Không tìm được trong thư mục này</string>
+    <string name="session_files_add_to_message">Thêm vào tin nhắn</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Chỉnh sửa máy chủ…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Chúng ta làm gì trước?</string>
     <string name="session_starter_prompt_pick_label">Điền vào tin nhắn</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Không thể đổi tên</string>
@@ -94,6 +139,10 @@
     <string name="session_fork">Tách nhánh</string>
     <string name="session_toggle_on_description">Bật</string>
     <string name="session_toggle_off_description">Tắt</string>
+    <string name="session_menu_thinking">Đang suy nghĩ</string>
+    <string name="session_menu_thinking_open">Luôn mở</string>
+    <string name="session_menu_thinking_folded">Đã gập</string>
+    <string name="session_menu_thinking_hidden">Đã ẩn</string>
     <string name="session_guard_menu_title">Cho phép hoạt động thế nào?</string>
     <string name="session_guard_mode_ask">Hỏi tôi trước</string>
     <string name="session_guard_mode_big">Hỏi khi có việc lớn</string>
@@ -109,8 +158,18 @@
     <string name="session_sheet_unknown_description">Không rõ</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Chi phí</string>
+    <string name="session_timers">Hẹn giờ</string>
+    <string name="session_timers_every">Mỗi %1$s</string>
+    <string name="session_timers_next">Tiếp theo: %1$s</string>
+    <string name="session_timers_waits">Chờ %1$s</string>
+    <string name="session_timers_paused">Đã tạm dừng</string>
+    <string name="session_timers_last_failed">Lần chạy gần nhất không thành công</string>
+    <string name="session_timers_options">Tùy chọn cho %1$s</string>
+    <string name="session_timers_pause">Tạm dừng</string>
+    <string name="session_timers_resume">Tiếp tục</string>
     <string name="session_timers_delete">Xóa bộ hẹn giờ</string>
     <string name="session_timers_delete_title">Xóa bộ hẹn giờ này?</string>
+    <string name="session_timers_failed">Không đổi được bộ hẹn giờ</string>
     <string name="session_sheet_media">Đa phương tiện</string>
     <string name="session_sheet_media_value">Tệp và liên kết</string>
     <string name="session_delete_session">Xóa cuộc trò chuyện</string>
@@ -172,6 +231,7 @@
     <string name="session_menu_export_collapsed_description">Đã thu gọn</string>
     <string name="session_info">Thông tin cuộc trò chuyện</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Tiếp tục trên %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Không tải được cuộc trò chuyện</string>
     <string name="session_location_share_failed_title">Không thể chia sẻ vị trí</string>
@@ -268,11 +328,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Gửi tin nhắn</string>
     <string name="session_stop_description">Dừng</string>
+    <string name="session_talk_title">Nói chuyện với Rho</string>
     <string name="session_talk_how">Nói điều bạn muốn rồi tạm dừng: Rho sẽ trả lời thành tiếng. Hãy nói chèn vào hoặc chạm vào quả cầu để dừng lại.</string>
     <string name="session_talk_stays_here">Miễn phí, không cần khóa. Giọng nói của bạn ở lại trên thiết bị này; chỉ có phần lời được gửi vào phiên này.</string>
     <string name="session_talk_leaves">Không cần khóa. Thiết bị này chưa tự chuyển giọng nói thành lời bằng ngôn ngữ của bạn, nên dịch vụ giọng nói của nó làm việc đó trên máy chủ của nhà sản xuất. Phần lời sẽ được gửi vào phiên này.</string>
     <string name="session_talk_needs_key">Giọng bạn chọn chưa có khóa. Từ giờ đến lúc đó bạn có thể nói chuyện miễn phí.</string>
     <string name="session_talk_needs_update">Giọng bạn chọn cần bản OpenRho mới hơn trên máy tính của bạn. Tạm thời bạn vẫn có thể trò chuyện miễn phí.</string>
+    <string name="session_talk_start">Bắt đầu nói</string>
     <string name="session_start_voice_call_description">Bắt đầu cuộc gọi thoại</string>
     <string name="session_model_level_default">Mặc định</string>
 
@@ -311,9 +373,13 @@
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
     <string name="session_chat_needs_newer">Hãy cập nhật OpenRho trên máy tính này để bắt đầu ở đây.</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Không bật được %1$s. Tin nhắn đang chờ.</string>
+    <string name="session_chat_connectors_title">Trình kết nối</string>
+    <string name="session_chat_connectors_loading">Đang tải…</string>
     <string name="session_chat_connectors_empty">Máy tính này không có kết nối nào.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Đọc thêm một chút: %1$s token</string>
+    <string name="session_chat_connectors_not_ready">Chưa kết nối</string>
     <string name="session_chat_connectors_connect_hint">Hãy kết nối nó trên máy tính của bạn.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Những thứ đang bật làm tăng nhẹ mỗi câu trả lời: khoảng %1$s token.</string>
@@ -360,7 +426,11 @@
     <string name="session_context_accessibility_value">Đã dùng %1$d%% trong tổng số %2$s token</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Xem thư mục Tải xuống của tôi và cho tôi biết cái gì có thể bỏ. Chưa thay đổi gì cả.</string>
     <string name="session_no_models_title">Còn một việc, trên máy tính của bạn</string>
+    <string name="session_no_models_note">OpenRho ở đó hỏi nó nên suy nghĩ bằng gì. Chọn một cái, và bạn có thể nói chuyện với nó từ đây.</string>
+    <string name="session_no_models_done">Xong, bắt đầu</string>
+    <string name="session_starter_set_up">Giúp tôi thiết lập %1$s trong OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Không thể làm mới kết quả</string>

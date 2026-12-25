@@ -11,91 +11,206 @@
     <string name="settings_whatsnew_entry_openrho_1_0_example">Mở danh sách cuộc trò chuyện và tiếp tục từ chỗ bạn đã dừng</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Đăng nhập bằng RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Truy cập các máy chủ trong tài khoản của bạn từ mọi nơi, không cần địa chỉ hay mật khẩu.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Đăng nhập bằng Apple, Google, GitHub hoặc một liên kết gửi qua email.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Máy chủ của bạn được liệt kê ngay khi OpenRho trên máy tính đăng nhập cùng tài khoản.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Khi máy chủ không trả lời, màn hình đầu tiên giờ cho biết nên thử gì.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Cài đặt › Máy chủ › Tài khoản RHOBEAR</string>
 
     <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Báo cáo câu trả lời</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Báo cho RHOBEAR khi một câu trả lời gây hại hoặc sai, mà không cần rời khỏi ứng dụng.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Bạn thấy chính xác thứ sẽ được gửi trước: câu trả lời và mô hình đã viết nó.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Nó hoạt động mà không cần tài khoản.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Chạm vào nút cuối cùng bên dưới một câu trả lời đã hoàn tất</string>
 
     <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Nói từ khung tin nhắn</string>
     <string name="settings_whatsnew_entry_talk_summary">Khi đã có khóa giọng nói, ô tin nhắn trống hiện hình sóng: chạm vào để nói với tác nhân của cuộc trò chuyện này.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Viết gì đó và nó biến thành Gửi.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Micrô bên cạnh vẫn ghi lại những gì bạn nói.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Cài đặt › Giọng nói nhận khóa OpenAI của riêng bạn ngay trên điện thoại. Khóa Google được đặt trên máy tính của bạn.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Cài đặt › Giọng nói cũng chọn giọng đọc câu trả lời cho bạn.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Nghe bắt đầu ngay, cả với câu trả lời dài và khi chuông ở chế độ im lặng.</string>
+    <string name="settings_whatsnew_entry_talk_example">Chạm vào biểu tượng sóng trong khung tin nhắn trống</string>
 
     <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Biết vì sao bạn ngoại tuyến</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Điện thoại cho bạn biết khi OpenRho đóng trên máy tính, lần cuối máy tính trực tuyến là khi nào, hoặc khi bạn không có mạng. Khi mọi thứ trở lại, nó tự kết nối.</string>
 
     <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Xem nó đang làm gì</string>
     <string name="settings_whatsnew_entry_working_line_summary">Khi tác nhân đang làm việc, dòng cuối cùng của cuộc trò chuyện cho biết ngay lúc này điều gì đang diễn ra.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Suy nghĩ và các lệnh dài đều đếm giây.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Nó nêu tên tệp nó đọc hoặc ghi, trang web nó mở và lệnh nó chạy.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Khi một lúc lâu không có chữ nào đến, hoặc mất kết nối, nó sẽ nói rõ.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Đang suy nghĩ, 1 phút 12 giây</string>
 
     <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Gọi bằng khóa Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Chỉ cần một khóa Google trên máy tính là đủ để nói chuyện: biểu tượng sóng tự bắt đầu cuộc gọi.</string>
 
     <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Thêm về từng mô hình</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Danh sách mô hình cho biết mỗi mô hình đọc được bao nhiêu cùng lúc, một con mắt ở những mô hình xem được hình ảnh, và mức suy nghĩ nó dùng cho đến khi bạn chọn.</string>
 
     <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Đọc to câu trả lời</string>
     <string name="settings_whatsnew_entry_read_answers_aloud_summary">Chỉ một công tắc trong Cài đặt › Giọng nói, hoặc trong menu của một cuộc trò chuyện, là mọi câu trả lời hoàn tất đều được đọc cho bạn nghe.</string>
 
     <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Xem nó nghĩ gì</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Chạm vào dòng ghi Đang suy nghĩ và đọc suy nghĩ của mô hình ngay khi chúng đến.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_1">Khi nó trả lời, chúng được thu gọn lại một dòng mà bạn có thể mở ra, kể cả trong các cuộc trò chuyện cũ.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_2">Cài đặt › Trò chuyện › Đang suy nghĩ giữ chúng luôn mở, dù thu gọn hay ẩn, trên mọi thiết bị của bạn.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Sau ba phút suy nghĩ, bạn có thể nói Trả lời ngay, Nghĩ ít thôi hoặc Tiếp tục.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Khi nhà sản xuất mô hình chỉ gửi bản tóm tắt, hoặc không gửi gì, nó sẽ cho bạn biết.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Đã suy nghĩ 43 giây</string>
 
     <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Chọn tác nhân của bạn</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Tên bên cạnh mô hình là tác nhân sẽ trả lời. Chạm vào để chọn tác nhân khác.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Cài đặt › Mô hình cho phép ẩn những mô hình bạn không bao giờ dùng.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Cài đặt › Trò chuyện có âm thanh nhẹ khi trả lời xong hoặc khi có câu hỏi. Chúng tắt cho đến khi bạn bật lên.</string>
 
     <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Bỏ qua và tăng tốc</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Khi một câu trả lời đang được đọc to, nhảy lùi hoặc tiến 15 giây, và làm giọng nhanh hơn.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Chạm vào tốc độ để chọn nhanh gấp 1,25, 1,5 hoặc 2 lần. Tốc độ giữ nguyên cho câu trả lời kế tiếp.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Đường kẻ cho biết đã đọc được bao nhiêu.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Nghe, rồi chạm 1×</string>
 
     <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Đăng nhập lại chỉ với một chạm</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Khi một máy tính trong tài khoản RHOBEAR của bạn yêu cầu đăng nhập mới, thông báo của nó ghi Đăng nhập và mở tài khoản, không phải trình quét ghép nối.</string>
 
     <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Hỏi trước việc lớn</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Trước khi tác nhân xóa, gửi, đăng, thanh toán hoặc vào một máy tính khác, một thẻ sẽ cho biết làm gì, ở đâu và có hoàn tác được không.</string>
     <string name="settings_whatsnew_entry_big_things_detail_1">Một lần trả lời Có chỉ tính cho một lần, hoặc cho cả cuộc trò chuyện này.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Luôn hiển thị chính xác những gì bạn cho phép, và ở đâu.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Chọn Không sẽ kèm một lời nhắn: hãy viết điều nó nên làm thay vào đó.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Cài đặt › Nó được làm gì liệt kê mọi lần bạn đồng ý lâu dài. Chạm một cái để thu hồi.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Cần OpenRho 2.6 trên máy tính của bạn.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Nhờ tác nhân xóa một thư mục rồi xem thẻ xác nhận</string>
 
     <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Mở trong OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Trên rhobear.ai, Mở trong OpenRho đưa chữ vào khung tin nhắn của bạn. Bạn đọc, sửa và tự gửi.</string>
 
     <!-- 2026-12-24-03-true-states -->
     <string name="settings_whatsnew_entry_true_states_title">Mỗi cuộc trò chuyện đang làm gì</string>
     <string name="settings_whatsnew_entry_true_states_summary">Mọi cuộc trò chuyện trong danh sách đều cho biết tình trạng của nó, kèm một hình nhỏ: đang làm việc, đang chờ và chờ đến khi nào, cần bạn, đã hoàn tất, hoặc đã dừng và lý do.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Công việc đã đẩy</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Khi tác nhân đẩy một nhánh hoặc mở pull request, một thẻ phía trên khung tin nhắn hiển thị nó, cùng các bước kiểm tra và liên kết đến GitHub.</string>
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Giọng từ mọi nhà cung cấp</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Trang Giọng nói liệt kê mọi nhà cung cấp mà máy tính của bạn có khóa, để đọc câu trả lời cho bạn nghe và để ghi lại điều bạn nói.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Khóa của một nhà cung cấp vẫn nằm trên máy tính của bạn: điện thoại không bao giờ thấy nó.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Nghe thử một giọng trước khi chọn.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Nếu một nhà cung cấp không trả lời, giọng có sẵn của điện thoại sẽ đọc thay và cho bạn biết.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Mở Cài đặt, Giọng nói, rồi Đọc, chọn một nhà cung cấp, chọn một giọng và chạm phát.</string>
 
     <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Thêm khóa từ điện thoại</string>
     <string name="settings_whatsnew_entry_keys_summary">Cài đặt › Kết nối cho biết máy tính của bạn có khóa của những nhà cung cấp mô hình nào, và thêm khóa từ đây. Các khóa được lưu trên máy tính của bạn, không phải trên điện thoại này.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Chọn một nhà cung cấp, dán khóa của họ và lưu lại.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Một nhà cung cấp có nhiều khóa? Hãy chọn khóa để dùng.</string>
     <string name="settings_whatsnew_entry_keys_detail_3">Khi ở xa, trước tiên hãy cho điện thoại này kết nối một lần từ máy tính của bạn.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Nó có thể thêm khóa và chọn một khóa. Nó không bao giờ đọc được khóa.</string>
     <string name="settings_whatsnew_entry_keys_example">Thêm khóa OpenAI, rồi bắt đầu một cuộc trò chuyện</string>
 
     <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Đọc mã của bạn trên điện thoại</string>
     <string name="settings_whatsnew_entry_files_page_summary">Menu … của một cuộc trò chuyện có Tệp: thư mục riêng của nó, từng thư mục một, ngay trên điện thoại của bạn.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Chạm vào tệp để đọc có màu, Markdown hiển thị như một trang, hình ảnh và PDF giữ nguyên.</string>
     <string name="settings_whatsnew_entry_files_page_detail_2">Tìm theo tên sẽ tìm thấy tệp ở bất kỳ đâu trong thư mục của cuộc trò chuyện và cho biết nó nằm trong thư mục nào.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Nhấn giữ một tệp rồi chọn Thêm vào tin nhắn để đưa nó vào tin nhắn, như một lượt nhắc @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Hiện tệp ẩn trong menu … sẽ hiện những tên bắt đầu bằng dấu chấm.</string>
     <string name="settings_whatsnew_entry_files_page_example">Mở một cuộc trò chuyện, chạm … rồi chọn Tệp</string>
 
     <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Tín dụng của bạn</string>
+    <string name="settings_whatsnew_entry_credit_summary">Mục Bạn cho biết bạn còn bao nhiêu tín dụng RHOBEAR khi đã đăng nhập.</string>
 
     <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Than chì, Hồng và Màu dễ phân biệt</string>
+    <string name="settings_whatsnew_entry_skins_summary">Ba giao diện mới, mỗi giao diện có ngày và đêm riêng.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Màu dễ phân biệt giúp người nhìn đỏ và xanh lục giống nhau vẫn phân biệt được xong, đang chờ và đã dừng.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Sáng hoặc tối giờ chỉ cách một chạm ở góc trên bên phải của Cài đặt và Bạn.</string>
+    <string name="settings_whatsnew_entry_skins_example">Cài đặt › Giao diện › Chủ đề</string>
 
     <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Máy chủ của tôi</string>
     <string name="settings_whatsnew_entry_my_servers_summary">Mỗi máy tính bạn kết nối đều có một địa chỉ và một tên, và một tin nhắn về nó sẽ cho biết đó là máy nào.</string>
 
     <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Gói của bạn trong mục Bạn</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Mục Bạn cho thấy gói bạn có và khi nào gia hạn. Hủy gói cho biết bạn giữ lại gì, rồi mở trang riêng của Google Play.</string>
 
     <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Một nút, ba hình dạng</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Nút trong khung tin nhắn là sóng để nói, mũi tên để gửi và hình vuông để dừng, và chuyển từ cái này sang cái kế tiếp.</string>
 
     <!-- 2026-12-24-13-notifications -->
     <string name="settings_whatsnew_entry_notifications_title">Thông báo từ máy tính của bạn</string>
     <string name="settings_whatsnew_entry_notifications_summary">Máy tính của bạn báo cho điện thoại này khi một cuộc trò chuyện hoàn tất, hỏi một câu hỏi hoặc cần quyền, với mọi cuộc trò chuyện mà nó chạy.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Cài đặt › Thông báo: chọn thông báo về điều gì. Khi nó cần bạn, khi xong, khi có sự cố.</string>
     <string name="settings_whatsnew_entry_notifications_detail_2">Claude hoặc Codex của bạn đang hỏi điều gì trên máy tính? Chạm một cái là mở ứng dụng đó.</string>
     <string name="settings_whatsnew_entry_notifications_detail_3">Hãy cập nhật OpenRho trên máy tính của bạn lên bản có gửi những thông báo này.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Ẩn chữ trên màn hình khóa giữ nội dung ra khỏi biểu ngữ.</string>
     <string name="settings_whatsnew_entry_notifications_example">Bật thông báo, rồi chạy một cuộc trò chuyện trên máy tính của bạn</string>
 
     <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Giấy phép mã nguồn mở</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Cài đặt giờ hiển thị giấy phép của mọi thứ cấu thành OpenRho cho Android.</string>
 
     <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Kỹ năng và trình kết nối, bật hoặc tắt</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_summary">Cài đặt giờ có trang Kỹ năng và trang Bộ kết nối. Xem máy tính của bạn có những gì và bật hoặc tắt từng cái.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Mỗi dòng cho biết nó đang làm gì: Sẵn sàng, Đang kết nối, Cần đăng nhập, Tắt hoặc Không kết nối được.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Một trình kết nối cần đăng nhập sẽ ghi Đăng nhập ở đây, hoặc nơi để làm việc đó.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Không có gì được thêm vào hay xóa khỏi điện thoại này.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Mở Cài đặt › Trình kết nối và tắt một cái</string>
 
     <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Cho nó xem hình khi bạn nói</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Thêm một hình ảnh vào khung tin nhắn trong cuộc gọi và hỏi về nó. Nó đi cùng điều bạn nói tiếp theo.</string>
     <string name="settings_whatsnew_entry_timers_title">Bộ hẹn giờ trong phần chi tiết cuộc trò chuyện</string>
     <string name="settings_whatsnew_entry_timers_summary">Xem các bộ hẹn giờ mà một cuộc trò chuyện đã đặt và khi nào mỗi bộ chạy tiếp theo. Tạm dừng một bộ, hoặc xóa nó.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Một giọng nói sống trên điện thoại của bạn</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Tải Alba một lần và cô ấy sẽ đọc câu trả lời cho bạn bằng tiếng Anh, không cần mạng.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Không có gì bạn nghe thấy rời khỏi điện thoại của bạn.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Chọn cô ấy trong Cài đặt, Giọng nói, Đọc, bên cạnh các giọng của Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Mở Cài đặt, Mô hình trên điện thoại này, và tải Alba trong mục Giọng nói</string>
     <string name="settings_whatsnew_entry_chat_and_code_title">Trò chuyện và Code</string>
     <string name="settings_whatsnew_entry_chat_and_code_summary">Danh sách giờ có hai tab: Trò chuyện để nói chuyện, hẹn giờ và tác nhân của bạn, còn Code để xây dựng mọi thứ.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_1">Trò chuyện bắt đầu với ít công cụ. Mở + để bật một bộ kết nối cho một cuộc trò chuyện, và chỉ cuộc đó thôi.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Mã vẫn hoạt động như trước, với mọi công cụ.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_3">Máy tính chưa có tab Trò chuyện thì danh sách vẫn giữ nguyên như trước.</string>
     <string name="settings_whatsnew_entry_chat_and_code_example">Chạm Trò chuyện phía trên danh sách, rồi chọn Trò chuyện mới</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Dành cho bạn</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Cập nhật nhanh giờ là Dành cho bạn: cuộc trò chuyện cho bạn xem một điều đáng xem, và hỏi bạn đúng một câu nó cần.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Chạm vào một lựa chọn, hoặc tự viết bằng lời của bạn. Câu trả lời đến cuộc trò chuyện đó như một tin nhắn bình thường.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Để sau giữ thẻ lại cho lần xem tới. Xong cất thẻ đi, và Hoàn tác đưa nó trở lại.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Mở Dành cho bạn phía trên các cuộc trò chuyện và trả lời thẻ đầu tiên</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Mô hình trên điện thoại này</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Mô hình có thể trả lời ngay trên điện thoại, miễn phí và không cần mạng. Lời của bạn ở lại đó, trừ khi bạn cho phép một trình kết nối dùng chúng.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Chọn mô hình phù hợp, xem nó chiếm bao nhiêu dung lượng, và tạm dừng hoặc tiếp tục tải xuống.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Tiếp tục cuộc trò chuyện trên máy tính: menu của cuộc trò chuyện có mục Tiếp tục trên, kèm tên máy tính.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Mở Cài đặt, rồi Mô hình trên điện thoại này</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Đang làm việc</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Máy chủ của tôi có một trang cho mỗi máy tính bạn đã lưu: tình trạng của nó, và các cuộc trò chuyện đang chạy trên đó.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Chạm vào một cuộc trò chuyện để mở, kể cả trên máy tính khác: điện thoại sẽ chuyển sang đó trước.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Mở Bạn, Máy chủ của tôi, rồi Đang làm việc</string>
 </resources>

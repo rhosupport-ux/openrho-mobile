@@ -13,6 +13,12 @@
     <string name="drawer_catch_up_swipe_keep_unread">Giữ\nchưa đọc</string>
 
     <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Dành cho bạn</string>
+    <string name="drawer_for_you_leave_description">Rời khỏi Dành cho bạn</string>
+    <string name="drawer_for_you_later">Để sau</string>
+    <string name="drawer_for_you_done">Xong</string>
+    <string name="drawer_for_you_sent">Đã gửi</string>
+    <string name="drawer_for_you_open_action">Xem các tác nhân cho bạn thấy gì và hỏi bạn gì</string>
 
     <!-- Drawer container -->
     <string name="drawer_close_description">Đóng danh sách trò chuyện</string>
@@ -23,6 +29,7 @@
     <string name="drawer_new_session">Trò chuyện mới</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_side_chat">Trò chuyện</string>
+    <string name="drawer_side_code">Mã</string>
     <string name="drawer_side_label">Trò chuyện hoặc Code</string>
     <string name="drawer_start_voice_call_description">Bắt đầu cuộc gọi thoại</string>
 
@@ -130,6 +137,7 @@
     <string name="drawer_row_muted_state">Đã tắt thông báo</string>
     <string name="drawer_row_hidden_state">Đã ẩn</string>
     <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Bắt đầu bởi %1$s</string>
     <string name="drawer_row_unread_state">Chưa đọc</string>
     <string name="drawer_row_unsent_failed_state">Không thể gửi</string>
     <string name="drawer_row_unsent_sending_state">Đang gửi</string>
