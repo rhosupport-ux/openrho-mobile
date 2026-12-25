@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Modellnedlastinger</string>
+    <string name="phone_download_progress">%1$d %%</string>
+    <string name="phone_download_paused">På pause ved %1$d %%</string>
+    <string name="phone_download_checking">Sjekker filen …</string>
+    <string name="phone_download_ready">Klar</string>
+    <string name="phone_download_failed">Kunne ikke laste ned</string>
+    <string name="phone_download_waiting">Venter</string>
+    <string name="phone_download_pause">Pause</string>
 </resources>

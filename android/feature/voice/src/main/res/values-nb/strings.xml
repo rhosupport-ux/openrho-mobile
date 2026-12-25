@@ -131,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Legg til API-nøkkelen din for %1$s, så kan du ringe fra %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Denne telefonen kan ikke gjøre tale om til ord akkurat nå. Prøv igjen om litt.</string>
     <string name="voice_error_microphone_denied">Tillat mikrofontilgang i Innstillinger for å snakke med agenten din.</string>
     <string name="voice_error_audio_format_unavailable">Lydformatet til maskinvaren støttes ikke.</string>
     <string name="voice_error_audio_engine_rejected">Kunne ikke starte samtalelyden. Prøv igjen om litt.</string>
@@ -198,16 +199,36 @@
     <string name="voice_maker_problem_check_key">Sjekk nøkkelen</string>
     <string name="voice_maker_problem_add_key">Legg til en nøkkel på datamaskinen din</string>
     <string name="voice_maker_problem_no_credit">Kreditten er brukt opp</string>
+    <string name="voice_maker_problem_busy">Opptatt. Prøv igjen om litt</string>
+    <string name="voice_maker_problem_too_long">For langt for den</string>
+    <string name="voice_maker_problem_unsupported">Ikke mulig med denne modellen</string>
+    <string name="voice_maker_problem_maker_down">Svarer ikke</string>
     <string name="voice_maker_says_key_refused">%1$s godtok ikke nøkkelen på datamaskinen din.</string>
     <string name="voice_maker_says_no_key">%1$s har ingen nøkkel på datamaskinen din.</string>
     <string name="voice_maker_says_no_credit">%1$s har ingen kreditt igjen.</string>
+    <string name="voice_maker_says_busy">%1$s er opptatt akkurat nå.</string>
     <string name="voice_maker_says_too_long">%1$s kunne ikke lese så mye tekst.</string>
     <string name="voice_maker_says_unsupported">%1$s kan ikke lese med den stemmen.</string>
+    <string name="voice_maker_says_maker_down">%1$s svarer ikke.</string>
+    <string name="voice_maker_says_no_answer">%1$s svarte ikke.</string>
     <string name="voice_maker_needs_newer_openrho">Datamaskinen din trenger en nyere OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Din %2$s leser denne.</string>
+    <string name="voice_maker_writes_instead">%1$s Din %2$s skrev ned dette.</string>
+    <string name="voice_maker_error_broken">Kunne ikke fullføre lyden</string>
     <string name="voice_maker_error_needs_update">Oppdater OpenRho på datamaskinen din</string>
+    <string name="voice_maker_sample_text">Hei, jeg er klar til å lese opp svarene dine.</string>
+    <string name="voice_maker_price_see">Pris: se %1$s</string>
+    <string name="voice_maker_price_free">Gratis</string>
+    <string name="voice_maker_price_hour">i timen</string>
+    <string name="voice_maker_price_a_unit">per %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s inn, %2$s ut %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kreditt per %2$s</item>
         <item quantity="other">%1$s kreditter per %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d stemme</item>
+        <item quantity="other">%1$d stemmer</item>
     </plurals>
 </resources>
