@@ -583,6 +583,10 @@ struct HomeView: View {
         .padding(.top, 8)
         .padding(.horizontal, DrawerMetrics.textInset)
       }
+      DrawerTerminalsRow(
+        current: store.server,
+        computers: savedServers.filter { !$0.isThisPhone && !(store.onlyChats && $0.persistenceID == store.server.persistenceID) }
+      )
     }
     .windowControlsClearance()
   }
