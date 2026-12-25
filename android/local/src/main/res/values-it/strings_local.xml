@@ -35,4 +35,19 @@
     <string name="local_connector_full">Sono attivi %1$d strumenti, e un modello su un telefono non può distinguerne così tanti. Disattiva prima uno.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Questo %1$s non è riuscito a salvare. Controlla che ci sia spazio libero.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Questa casella è già qui.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Impossibile salvare questa casella su questo %1$s. C’è ancora spazio?</string>
+    <string name="local_mail_refused_app_password">%1$s non l’ha accettata. Vuole una password per le app, non quella con cui accedi.</string>
+    <string name="local_mail_refused">Il server non ha accettato questo indirizzo e questa password. Alcune aziende vogliono una password per le app.</string>
+    <string name="local_mail_no_passwords">%1$s fa entrare le app solo dalla propria pagina di accesso. Qui non funziona ancora.</string>
+    <string name="local_mail_not_mail">%1$s non ha risposto come un server di posta. Controlla il nome del server.</string>
+    <string name="local_mail_not_safe">%1$s non ha saputo provare chi è, quindi la tua password non è stata inviata.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Questo %1$s al momento non ha internet.</string>
+    <string name="local_mail_no_server">Non esiste alcun server chiamato %1$s. Controlla il nome e la tua connessione.</string>
+    <string name="local_mail_silent">%1$s non ha risposto. Riprova tra un po’.</string>
+    <string name="local_mail_broke_off">Il collegamento con %1$s si è interrotto. Riprova.</string>
 </resources>
