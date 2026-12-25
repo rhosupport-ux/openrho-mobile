@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">En gratis</string>
     <string name="settings_start_brain_here_note">Kører på din computer, koster ingenting. Vi viser dig hvordan</string>
     <string name="settings_start_keep_title">Dine sessioner og filer bliver hos dig.</string>
-    <string name="settings_start_keep_note">Kun den model, du vælger, læser det, du sender den.</string>
     <string name="settings_start_keep_action">Send en besked og se, hvor den går hen</string>
     <string name="settings_start_hands_title">Giv den hænder.</string>
     <string name="settings_start_hands_intro">Sæt flueben ved, hvad den må bruge. Du kan ændre det senere.</string>

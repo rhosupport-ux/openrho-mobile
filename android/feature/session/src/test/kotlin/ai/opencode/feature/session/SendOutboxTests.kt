@@ -1244,11 +1244,14 @@ class SendOutboxTests {
     @Test fun aConnectorThatFailsLeavesTheMessageWaitingAndNamesIt() = outboxTest { h ->
         val created = OpenCodeSession(id = "ses_chat", serverTitle = "Chat", projectID = "p", directory = "/project", updatedAt = SessionTestSupport.distantPast)
         val posts = Posts()
+        val refuses = LockIsolated(true)
+        val folders = LockIsolated(listOf<String?>())
         val store = h.store(h.chatDraft("Hello", listOf("notion", "linear")), posts, dependencies = {
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 createSessionAsAgent = { _, directory, _, _ -> created.copy(directory = directory) },
-                setChatConnector = { _, _, _, name, _ ->
-                    if (name == "linear") throw OpenCodeClientError("Refused", statusCode = 500)
+                setChatConnector = { _, directory, _, name, _ ->
+                    if (name == "linear" && refuses.value) throw OpenCodeClientError("Refused", statusCode = 500)
+                    if (name == "linear") folders.append(directory)
                 },
             )
         })
@@ -1257,6 +1260,12 @@ class SendOutboxTests {
         store.receive(Action.PromptFailed::class, timeout = 2.seconds)
         assertTrue("Names the connector", store.state.failedSends.single().reason.contains("linear"))
         assertEquals("The message never went", 0, posts.count)
+
+        refuses.setValue(false)
+        store.send(Action.FailedSendRetryTapped(store.state.failedSends.single().id))
+        store.receive(Action.PromptAdmitted::class, timeout = 2.seconds)
+        assertTrue("Retry turns it on, in the chat's own folder", folders.value.single().orEmpty().startsWith("/home/me/OpenRho/Chats/"))
+        assertEquals(1, posts.count)
     }
 
     // endregion

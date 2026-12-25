@@ -40,6 +40,7 @@
     <string name="settings_voice_page_key_footer">Only a live voice model needs one. An OpenAI or xAI key stays on this device, a Google key goes on your computer. For your chats any provider works.</string>
     <string name="settings_voice_page_key_chats">Keys for Your Chats</string>
     <string name="settings_voice_page_key_google">That is a Google key. Google talks run through your computer: add the key there.</string>
+    <string name="settings_voice_page_key_chat">That is an %1$s key. Voice needs an OpenAI key.</string>
     <string name="settings_voice_page_read_answers">Read Answers Aloud</string>
     <string name="settings_voice_page_read_answers_footer">Every finished answer in the chat you look at is read by itself. A tap on the speaker under it stops it.</string>
 

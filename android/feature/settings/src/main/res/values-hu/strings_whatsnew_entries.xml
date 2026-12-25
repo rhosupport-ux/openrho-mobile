@@ -205,7 +205,6 @@
     <string name="settings_whatsnew_entry_for_you_example">Nyissa meg az Önnek részt a munkamenetei felett, és válaszoljon az első kártyára</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Modellek ezen a telefonon</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">A modellek a telefonon maguk válaszolhatnak, ingyen és internet nélkül, és amit ír, az sem megy ki onnan.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Válasszon megfelelő modellt, nézze meg, mennyi helyet kér, és szüneteltesse vagy folytassa a letöltését.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">A munkamenetet a kiszolgálóján folytatja: a munkamenet menüjében lesz a Folytatás, a kiszolgáló nevével.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Nyissa meg a Beállításokat, majd a Modellek ezen a telefonon menetet</string>

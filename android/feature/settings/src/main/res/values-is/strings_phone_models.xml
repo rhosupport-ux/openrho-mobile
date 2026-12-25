@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Nota líkan á þessum %1$s</string>
     <string name="settings_phone_models_chat">Byrja setu</string>
-    <string name="settings_phone_models_intro">Þau svara án netþjóns. Ókeypis, án internets, og ekkert af því sem þú skrifar farar ekki út úr þessum %1$s.</string>
     <string name="settings_phone_models_cannot_run">Fyrirmyndir geta ekki keyrt á þessum %1$s. Þau þurfa nýari vinnsluaðgerð.</string>
     <string name="settings_phone_models_reading">Athugar hvað er á þessum %1$s</string>
     <string name="settings_phone_models_no_internet">Ekkert internet núna.</string>

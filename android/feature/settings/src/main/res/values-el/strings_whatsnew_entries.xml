@@ -204,7 +204,6 @@
     <string name="settings_whatsnew_entry_for_you_example">Ανοίξτε Για εσάς πάνω από τις συνεδρίες σας και απαντήστε στην πρώτη κάρτα</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Μοντέλα σε αυτό το κινητό</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">Τα μοντέλα μπορούν να απαντούν κατευθείαν στο κινητό, δωρεάν και χωρίς Διαδίκτυο, και τίποτα από ό,τι γράφετε δεν φεύγει από αυτό.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Διαλέξτε ένα μοντέλο που σας βγαίνει, δείτε πόσο χώρο παίρνει και κάντε Παύση ή Συνέχεια στη λήψη του.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Συνεχίστε τη συνεδρία στον διακομιστή σας: το μενού της συνεδρίας έχει Συνέχεια σε, με το όνομα του διακομιστή.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Ανοίξτε Ρυθμίσεις, μετά Μοντέλα σε αυτό το κινητό</string>

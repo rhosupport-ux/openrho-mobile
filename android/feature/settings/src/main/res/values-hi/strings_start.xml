@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">कोई मुफ़्त मॉडल</string>
     <string name="settings_start_brain_here_note">आपके कंप्यूटर पर चलता है, एक पैसा नहीं लगता। तरीका हम दिखाएँगे</string>
     <string name="settings_start_keep_title">आपके सेशन और फ़ाइलें आपके पास ही रहती हैं।</string>
-    <string name="settings_start_keep_note">जो मॉडल आप चुनेंगे, वही आपके भेजे काम को पढ़ता है।</string>
     <string name="settings_start_keep_action">संदेश भेजें और देखें वह कहाँ जाता है</string>
     <string name="settings_start_hands_title">इसे हाथ दें।</string>
     <string name="settings_start_hands_intro">चुनें कि उसे क्या उपयोग करने दें। बाद में बदल सकते हैं।</string>

@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Използване на модел на този %1$s</string>
     <string name="settings_phone_models_chat">Започване на сесия</string>
-    <string name="settings_phone_models_intro">Те отговарят без компютър. Безплатно, без интернет, и нищо от това, което пишете, не напуска този %1$s.</string>
     <string name="settings_phone_models_cannot_run">Модели не могат да работят на този %1$s. Нуждаят се от по-нов вид процесор.</string>
     <string name="settings_phone_models_reading">Проверка какво има на този %1$s</string>
     <string name="settings_phone_models_no_internet">В момента няма интернет.</string>

@@ -1,5 +1,5 @@
-"""No shipped source of the app names an address of the first makers (Neo, 25 Dec 2026: no pop-ups or
-links that lead to other companies). Nothing is uploaded to them and none of their pages or pictures is
+"""No shipped source of the app names an address of the first makers (no pop-ups or links that
+lead to other companies). Nothing is uploaded to them and none of their pages or pictures is
 opened or fetched.
 
 Two exceptions: the pasted-link reader, which must still know an old pairing link when a person pastes

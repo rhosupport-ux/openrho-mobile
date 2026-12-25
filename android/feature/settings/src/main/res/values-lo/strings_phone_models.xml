@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">ໃຊ້ຕົວແບບໃນ %1$s</string>
     <string name="settings_phone_models_chat">ເລີ່ມເຊດຊັນ</string>
-    <string name="settings_phone_models_intro">ພວກມັນຕອບໄດ້ໂດຍບໍ່ຕ້ອງມີເຄື່ອງຄອມພິວເຕີ. ໃຊ້ຟຣີ, ບໍ່ຕ້ອງອິນເຕີເນັດ ແລະ ສິ່ງທີ່ເຈົ້າພິມກໍບໍ່ອອກນອກ %1$s</string>
     <string name="settings_phone_models_cannot_run">ຕົວແບບແລ່ນໃນ %1$s ບໍ່ໄດ້. ຕ້ອງໃຊ້ໂປຣເຊສເຊີຊະນິດໃໝ່ກວ່າ.</string>
     <string name="settings_phone_models_reading">ກຳລັງກວດວ່າໃນ %1$s ມີຫຍັງ</string>
     <string name="settings_phone_models_no_internet">ດຽວນີ້ບໍ່ມີອິນເຕີເນັດ.</string>

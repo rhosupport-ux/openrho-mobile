@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Gunakan model di %1$s ini</string>
     <string name="settings_phone_models_chat">Mulai sesi</string>
-    <string name="settings_phone_models_intro">Model ini menjawab tanpa server. Gratis, tanpa internet, dan tidak ada yang Anda tulis keluar dari %1$s ini.</string>
     <string name="settings_phone_models_cannot_run">Model tidak bisa berjalan di %1$s ini. Butuh jenis prosesor yang lebih baru.</string>
     <string name="settings_phone_models_reading">Memeriksa apa yang ada di %1$s ini</string>
     <string name="settings_phone_models_no_internet">Tidak ada internet saat ini.</string>

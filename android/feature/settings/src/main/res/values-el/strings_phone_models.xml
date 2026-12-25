@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Χρήση μοντέλου σε αυτό το %1$s</string>
     <string name="settings_phone_models_chat">Έναρξη συνεδρίας</string>
-    <string name="settings_phone_models_intro">Απαντούν χωρίς διακομιστή. Δωρεάν, χωρίς internet, και τίποτα από ό,τι γράφετε δεν φεύγει από αυτό το %1$s.</string>
     <string name="settings_phone_models_cannot_run">Τα μοντέλα δεν μπορούν να τρέξουν σε αυτό το %1$s. Χρειάζονται νεότερο τύπο επεξεργαστή.</string>
     <string name="settings_phone_models_reading">Έλεγχος τι υπάρχει σε αυτό το %1$s</string>
     <string name="settings_phone_models_no_internet">Δεν υπάρχει internet τώρα.</string>

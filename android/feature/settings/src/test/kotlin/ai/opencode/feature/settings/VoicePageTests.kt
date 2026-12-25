@@ -63,6 +63,12 @@ class VoicePageTests {
             it.copy(keyVerificationError = ai.opencode.core.strings.localized(R.string.settings_voice_page_key_google))
         }
         assertEquals("a Google key is no use on the phone, and is not kept", "sk-two", key(SharedKeys.openAIAPIKey))
+        for ((typed, name) in listOf("sk-ant-four" to "Anthropic", "sk-or-five" to "OpenRouter")) {
+            store.send(VoiceSettingsFeature.Action.ApiKeyEdited(typed)) {
+                it.copy(keyVerificationError = ai.opencode.core.strings.localized(R.string.settings_voice_page_key_chat, name))
+            }
+            assertEquals("a chat provider's key never goes to OpenAI", "sk-two", key(SharedKeys.openAIAPIKey))
+        }
         store.finish()
     }
 

@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">Un modèle gratuit</string>
     <string name="settings_start_brain_here_note">Tourne sur votre ordinateur, sans frais. Nous vous montrons comment</string>
     <string name="settings_start_keep_title">Vos sessions et vos fichiers restent chez vous.</string>
-    <string name="settings_start_keep_note">Seul le modèle que vous choisissez lit ce que vous lui envoyez.</string>
     <string name="settings_start_keep_action">Envoyez un message et voyez où il va</string>
     <string name="settings_start_hands_title">Donnez-lui des mains.</string>
     <string name="settings_start_hands_intro">Cochez ce qu’il peut utiliser. Vous pouvez le changer plus tard.</string>

@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">Un de gratuït</string>
     <string name="settings_start_brain_here_note">S\'executa al teu ordinador i no costa res. T\'ensenyem com</string>
     <string name="settings_start_keep_title">Les teves sessions i fitxers queden amb tu.</string>
-    <string name="settings_start_keep_note">Només el model que tries llegeix el que li envies.</string>
     <string name="settings_start_keep_action">Envia un missatge i mira on va</string>
     <string name="settings_start_hands_title">Dona-li mans.</string>
     <string name="settings_start_hands_intro">Marca el que pot fer servir. Ho pots canviar més tard.</string>

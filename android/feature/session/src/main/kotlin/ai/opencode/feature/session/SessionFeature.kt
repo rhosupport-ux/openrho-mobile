@@ -1065,7 +1065,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
     }
 
     sealed interface SendTarget {
-        data class Existing(val sessionID: String) : SendTarget
+        /** [directory]: the chat's folder, where its connectors are turned on. */
+        data class Existing(val sessionID: String, val directory: String? = null) : SendTarget
 
         /** A new session: [directory], or a Chat chat's own folder under [chatHome], made once its ID is known. */
         data class NewSession(val directory: String, val chatHome: String? = null, val chatDay: java.time.LocalDate? = null) : SendTarget

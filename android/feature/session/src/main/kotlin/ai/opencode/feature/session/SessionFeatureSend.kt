@@ -596,6 +596,7 @@ internal fun SessionFeature.submit(
     mentions: OpenCodeAutocompleteMentions? = null,
     chips: List<ComposerAutocompleteChip> = emptyList(),
     quotes: List<ComposerQuote> = emptyList(),
+    connectors: List<String> = emptyList(),
     isRetry: Boolean,
     state: State,
 ): Reduced<State, Action> {
@@ -603,7 +604,7 @@ internal fun SessionFeature.submit(
     val target: SessionFeature.SendTarget
     val session = next.session
     if (session != null) {
-        target = SessionFeature.SendTarget.Existing(session.id)
+        target = SessionFeature.SendTarget.Existing(session.id, session.directory)
     } else if (next.isChatSide && next.chatHome != null) {
         // A Chat chat's folder is made by the computer when it creates the session, named for its ID.
         val home = next.chatHome!!
@@ -652,7 +653,12 @@ internal fun SessionFeature.submit(
         messageID = messageID, text = text, attachments = attachments, files = files,
         wasRunning = wasRunning, delivery = delivery, requestEpoch = requestEpoch, model = model, agent = agent, page = page,
         mentions = mentions, chips = chips, quotes = quotes,
-        connectors = if (next.session == null && next.isChatSide) next.chatConnectors.draft else emptyList(),
+        // Once the chat exists, only a retry still has some to turn on: its first try stopped before it could.
+        connectors = when {
+            !next.isChatSide -> emptyList()
+            next.session == null -> next.chatConnectors.draft
+            else -> connectors
+        },
         chatHome = next.chatHome.takeIf { next.session == null && next.isChatSide },
     )
     if (wasRunning) {

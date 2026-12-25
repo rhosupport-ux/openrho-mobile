@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">Zdarma</string>
     <string name="settings_start_brain_here_note">Běží na vašem počítači a nic nestojí. Ukážeme, jak na to</string>
     <string name="settings_start_keep_title">Vaše relace a soubory zůstávají u vás.</string>
-    <string name="settings_start_keep_note">Pouze vámi zvolený model čte, co mu pošlete.</string>
     <string name="settings_start_keep_action">Pošlete zprávu a sledujte, kam jde</string>
     <string name="settings_start_hands_title">Dejte mu ruce.</string>
     <string name="settings_start_hands_intro">Zaškrtněte, co může použít. Změnit to můžete později.</string>

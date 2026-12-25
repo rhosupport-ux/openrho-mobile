@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">Een gratis model</string>
     <string name="settings_start_brain_here_note">Draait op je computer, kost niets. We laten het zien</string>
     <string name="settings_start_keep_title">Je sessies en bestanden blijven bij je.</string>
-    <string name="settings_start_keep_note">Alleen het model dat je kiest leest wat je het stuurt.</string>
     <string name="settings_start_keep_action">Stuur een bericht en zie waar het heen gaat</string>
     <string name="settings_start_hands_title">Geef het handen.</string>
     <string name="settings_start_hands_intro">Zet aan wat het mag gebruiken. Je kan het later aanpassen.</string>

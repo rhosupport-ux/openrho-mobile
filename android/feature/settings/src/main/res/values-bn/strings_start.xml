@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">বিনামূল্যের মডেল</string>
     <string name="settings_start_brain_here_note">আপনার কম্পিউটারে চলে, খরচ নেই। কীভাবে করবেন দেখিয়ে দিই</string>
     <string name="settings_start_keep_title">আপনার সেশন আর ফাইল আপনার কাছেই থাকে।</string>
-    <string name="settings_start_keep_note">আপনি যে মডেল বেছে নেন, সে ছাড়া আপনার পাঠানো কিছু পড়বে কেউ।</string>
     <string name="settings_start_keep_action">একটা বার্তা পাঠান, কোথায় যায় দেখুন</string>
     <string name="settings_start_hands_title">এটাকে হাত দিন।</string>
     <string name="settings_start_hands_intro">কী কী ব্যবহার করতে পারবে, টিক দিন। পরে বদলাতে পারবেন।</string>

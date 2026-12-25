@@ -29,7 +29,8 @@ data class ToolQuestion(
  * The rule for asking, kept apart from any model so it can be tested by itself (iOS `ToolGate`).
  *
  * Every tool asks until the person says "always". While a stranger's text is in the chat, "always"
- * does not count for tools that write: a mail can't use yesterday's yes.
+ * does not count: a mail can't use yesterday's yes. Not even for a tool that only reads, since what
+ * it is asked goes out to the connector and could carry this chat's words with it.
  */
 class ToolGate(always: Set<String> = emptySet(), history: List<PhoneMessage> = emptyList()) {
     private val always = always.toMutableSet()
@@ -38,8 +39,7 @@ class ToolGate(always: Set<String> = emptySet(), history: List<PhoneMessage> = e
     var strangersTextInChat = history.any { it is PhoneMessage.Tool }
         private set
 
-    fun mustAsk(tool: String, effect: PhoneTool.Effect): Boolean =
-        tool !in always || effect == PhoneTool.Effect.Writes && strangersTextInChat
+    fun mustAsk(tool: String): Boolean = tool !in always || strangersTextInChat
 
     fun record(answer: ToolAnswer, tool: String) {
         if (answer == ToolAnswer.Always) always += tool

@@ -204,7 +204,6 @@
     <string name="settings_whatsnew_entry_for_you_example">Ava Sinu jaoks seansite peal ja vasta esimesele kaardile.</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Mudelid selles telefonis</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">Mudelid vastavad telefonil ise, tasuta ja ilma internetit, ja midagi, mida kirjutad, ei välju sellest.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Valige sobiv mudel, vaata, kui palju ruumi see võtab, ja peata või jätka selle allalaadimist.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Jätka seanssi sinu arvutil. Seanssi menüüs on Jätka arvuti nimega.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Ava Seaded, seejärel Mudelid selles telefonis.</string>

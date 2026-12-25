@@ -31,7 +31,7 @@
     <string name="settings_start_brain_here">A free one</string>
     <string name="settings_start_brain_here_note">Runs on your computer, costs nothing. We show you how</string>
     <string name="settings_start_keep_title">Your chats and files stay with you.</string>
-    <string name="settings_start_keep_note">Only the model you pick reads what you send it.</string>
+    <string name="settings_start_keep_note">What you send goes to the model you pick, and to connectors you turn on.</string>
     <string name="settings_start_keep_action">Send a message and watch where it goes</string>
     <string name="settings_start_hands_title">Give it hands.</string>
     <string name="settings_start_hands_intro">Tick what it may use. You can change it later.</string>

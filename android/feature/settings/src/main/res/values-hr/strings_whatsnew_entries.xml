@@ -204,7 +204,6 @@
     <string name="settings_whatsnew_entry_for_you_example">Otvorite Za vas iznad svojih sesija i odgovorite na prvu karticu</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Modeli na ovom telefonu</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">Modeli mogu odgovarati na samom telefonu, besplatno i bez Interneta, i ništa što napišete ne napušta ga.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Odaberite model koji vam odgovara, vidite koliko prostora zauzima, i pauzirajte ili nastavite njegovo preuzimanje.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Nastavite s sesijom na svom poslužitelju: izbornik sesije ima Nastaviti, uz naziv poslužitelja.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Otvorite Postavke, zatim Modeli na ovom telefonu</string>

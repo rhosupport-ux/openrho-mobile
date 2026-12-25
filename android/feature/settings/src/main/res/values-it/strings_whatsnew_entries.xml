@@ -205,7 +205,6 @@
     <string name="settings_whatsnew_entry_for_you_example">Apri Per te sopra le tue sessioni e rispondi alla prima carta</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Modelli su questo telefono</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">I modelli possono rispondere direttamente dal telefono, gratis e senza Internet, e nulla di quello che scrivi lo lascia.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Scegli un modello adatto, guarda quanto spazio occupa, e metti in pausa o riprendi il download.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Continua la sessione sul tuo server: il menu della sessione ha Continua, con il nome del server.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Apri Impostazioni, poi Modelli su questo telefono</string>

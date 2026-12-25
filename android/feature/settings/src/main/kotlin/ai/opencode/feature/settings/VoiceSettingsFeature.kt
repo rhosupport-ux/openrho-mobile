@@ -283,6 +283,9 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         /** Listen's owner and reply while the Read Aloud page plays a voice. */
         internal const val LISTEN_SAMPLE = "listen-voice-sample"
         private const val GOOGLE_KEY = "AIza"
+
+        /** Chat providers whose keys also start with "sk-" and have no voice here. */
+        private val CHAT_KEYS = mapOf("sk-ant-" to "Anthropic", "sk-or-" to "OpenRouter")
         private val KEY_STARTS = mapOf("sk-" to VoiceProvider.openAI, "xai-" to VoiceProvider.xAI)
     }
 
@@ -613,6 +616,12 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         val saved = trimmed.ifEmpty { null }
         if (trimmed.startsWith(GOOGLE_KEY)) {
             val refusal = localized(R.string.settings_voice_page_key_google)
+            return Reduced(state.copy(isCheckingKey = false, keyVerificationError = refusal), Effect.cancel(CancelID.VerifyKey))
+        }
+        CHAT_KEYS.entries.firstOrNull { trimmed.startsWith(it.key) }?.let { (_, name) ->
+            // Typed rather than pasted, its first letters were kept as an OpenAI key.
+            if (state.openAIAPIKey?.let(trimmed::startsWith) == true) shared(SharedKeys.openAIAPIKey).set(null)
+            val refusal = localized(R.string.settings_voice_page_key_chat, name)
             return Reduced(state.copy(isCheckingKey = false, keyVerificationError = refusal), Effect.cancel(CancelID.VerifyKey))
         }
         // One field for every key: it says whose it is, and calls move to that maker's model.

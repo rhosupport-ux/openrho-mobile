@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">この%1$sでモデルを使用</string>
     <string name="settings_phone_models_chat">セッションを開始</string>
-    <string name="settings_phone_models_intro">サーバーなしでも回答できます。無料で、インターネットも不要。入力した内容がこの%1$sから外に出ることもありません。</string>
     <string name="settings_phone_models_cannot_run">この%1$sではモデルを実行できません。より新しいプロセッサーが必要です。</string>
     <string name="settings_phone_models_reading">この%1$sの内容を確認中</string>
     <string name="settings_phone_models_no_internet">今はインターネットがありません。</string>

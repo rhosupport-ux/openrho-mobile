@@ -90,18 +90,18 @@ class PhoneChatTests {
     }
 
     @Test
-    fun alwaysHoldsForReadingButNotForWritingOnceAStrangersTextIsInTheChat() = runBlocking {
+    fun alwaysNoLongerCountsOnceAStrangersTextIsInTheChat() = runBlocking {
         for (effect in PhoneTool.Effect.entries) {
             asked.clear()
             answers(*wantsWeather)
             answers(*wantsWeather)
             answers(words("Done."))
             chat(ToolAnswer.Always, effect).send("Twice.").toList()
-            assertEquals(if (effect == PhoneTool.Effect.Reads) 1 else 2, asked.size)
+            assertEquals(2, asked.size)
         }
         val gate = ToolGate(always = setOf("send"), history = listOf(PhoneMessage.Tool("mail", "{}", "text of a stranger")))
-        assertTrue(gate.mustAsk("send", PhoneTool.Effect.Writes))
-        assertFalse(gate.mustAsk("send", PhoneTool.Effect.Reads))
+        assertTrue(gate.mustAsk("send"))
+        assertFalse(ToolGate(always = setOf("send")).mustAsk("send"))
     }
 
     @Test

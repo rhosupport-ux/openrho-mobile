@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">Nemokamas</string>
     <string name="settings_start_brain_here_note">Veikia jūsų kompiuteryje ir nieko nekainuoja. Parodysime, kaip</string>
     <string name="settings_start_keep_title">Jūsų seansai ir failai lieka pas jus.</string>
-    <string name="settings_start_keep_note">Tik pasirinktas modelis skaito, ką jam siunčiate.</string>
     <string name="settings_start_keep_action">Siųskite žinutę ir pažiūrėkite, kur ji nueis</string>
     <string name="settings_start_hands_title">Suteikite jam rankų.</string>
     <string name="settings_start_hands_intro">Pažymėkite, ką jis gali naudoti. Keisti galėsite vėliau.</string>

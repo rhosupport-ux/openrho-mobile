@@ -107,7 +107,11 @@ internal fun SessionFeature.reduceChatConnectors(state: State, action: Action): 
             val sessionID = state.session.id
             val client = openCodeClient
             Reduced(
-                state.copy(chatConnectors = state.chatConnectors.copy(read = turned(before, action.server, action.on), failed = null)),
+                state.copy(
+                    chatConnectors = state.chatConnectors.copy(read = turned(before, action.server, action.on), failed = null),
+                    // Turned off since a message failed: its retry doesn't turn it on again.
+                    failedSends = if (action.on) state.failedSends else state.failedSends.map { it.copy(pending = it.pending.copy(connectors = it.pending.connectors - action.server)) },
+                ),
                 Effect.run<Action> { send ->
                     try {
                         client.setChatConnector(server, directory, sessionID, action.server, action.on)

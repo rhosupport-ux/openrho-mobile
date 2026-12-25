@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Koristi model na %1$s</string>
     <string name="settings_phone_models_chat">Započni sesiju</string>
-    <string name="settings_phone_models_intro">Odgovaraju bez poslužitelja. Besplatno, bez interneta, i ništa od toga što pišete ne napušta ovaj %1$s.</string>
     <string name="settings_phone_models_cannot_run">Modeli ne mogu raditi na %1$s. Potreban im je procesor novijeg tipa.</string>
     <string name="settings_phone_models_reading">Provjera što je na %1$s</string>
     <string name="settings_phone_models_no_internet">Trenutno nema interneta.</string>

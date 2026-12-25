@@ -205,7 +205,6 @@
     <string name="settings_whatsnew_entry_for_you_example">Buka Untuk Anda di atas sesi Anda dan jawab kartu pertama</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Model di ponsel ini</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">Model bisa menjawab langsung di ponsel, gratis dan tanpa internet, dan tidak ada yang Anda tulis keluar dari sana.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Pilih model yang cocok, lihat berapa ruang yang dipakai, dan jeda atau lanjutkan unduhannya.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Lanjutkan sesi di server Anda: menu sesi punya opsi Lanjutkan di, dengan nama server itu.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Buka Pengaturan, lalu Model di ponsel ini</string>

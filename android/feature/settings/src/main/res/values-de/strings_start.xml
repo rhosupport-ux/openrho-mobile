@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">Ein kostenloses</string>
     <string name="settings_start_brain_here_note">Läuft auf deinem Computer, kostet nichts. Wir zeigen dir, wie</string>
     <string name="settings_start_keep_title">Deine Chats und Dateien bleiben bei dir.</string>
-    <string name="settings_start_keep_note">Nur das ausgewählte Modell liest, was du ihm sendest.</string>
     <string name="settings_start_keep_action">Sende eine Nachricht und sieh, wohin sie geht</string>
     <string name="settings_start_hands_title">Gib ihm Hände.</string>
     <string name="settings_start_hands_intro">Wähle aus, was es nutzen darf. Du kannst das später ändern.</string>

@@ -205,7 +205,6 @@
     <string name="settings_whatsnew_entry_for_you_example">Avaa Sinulle istuntojesi yläpuolelta ja vastaa ensimmäiseen korttiin</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Mallit tässä puhelimessa</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">Mallit voivat vastata itse puhelimessa, ilmaiseksi ja ilman Internetiä, eikä mitään kirjoittamasi lähde siitä.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Valitse sopiva malli, katso paljonko tilaa se vie, ja keskeytä tai jatka sen latausta.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Jatka istuntoa omalla palvelimellasi: istunnon valikossa on Jatka, palvelimen nimellä.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Avaa Asetukset, sitten Mallit tässä puhelimessa</string>

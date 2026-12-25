@@ -205,7 +205,7 @@
     <string name="settings_whatsnew_entry_for_you_example">Open For You above your chats and answer the first card</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Models on This Phone</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">Models can answer on the phone itself, free and without internet, and nothing you write leaves it.</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Models can answer on the phone itself, free and without internet. Your words stay on it, unless you let a connector use them.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Pick a model that fits, see how much room it takes, and pause or resume its download.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Go on with the chat at your computer: the chat’s menu has Continue on, with the computer’s name.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Open Settings, then Models on this phone</string>

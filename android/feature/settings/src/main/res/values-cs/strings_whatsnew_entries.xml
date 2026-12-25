@@ -205,7 +205,6 @@
     <string name="settings_whatsnew_entry_for_you_example">Otevřete Pro vás nad svými relacemi a odpovězte na první kartu</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Modely na tomto telefonu</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">Modely mohou odpovídat přímo v telefonu, zdarma a bez internetu. Nic, co napíšete, z telefonu neodejde.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Vyberte model, který vám vyhovuje, zjistěte, kolik místa zabere, a pozastavte nebo pokračujte ve stahování.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Pokračujte v relaci na svém serveru: v nabídce relace je Pokračovat na s názvem serveru.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Otevřete Nastavení, pak Modely na tomto telefonu</string>

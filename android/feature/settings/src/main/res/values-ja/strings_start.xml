@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">無料のモデル</string>
     <string name="settings_start_brain_here_note">自分のパソコンで動くので無料です。やり方もご案内します</string>
     <string name="settings_start_keep_title">セッションとファイルは手元に置けます。</string>
-    <string name="settings_start_keep_note">送信した内容を読むのは、選んだモデルだけです。</string>
     <string name="settings_start_keep_action">メッセージを送って、行き先を見てみる</string>
     <string name="settings_start_hands_title">手にを持たせる</string>
     <string name="settings_start_hands_intro">使わせる機能をチェックします。あとから変えられます。</string>

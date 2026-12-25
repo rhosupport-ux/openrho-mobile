@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Gebruik een model op deze %1$s</string>
     <string name="settings_phone_models_chat">Start een sessie</string>
-    <string name="settings_phone_models_intro">Ze antwoorden zonder server. Gratis, zonder internet, en niets wat je schrijft verlaat deze %1$s.</string>
     <string name="settings_phone_models_cannot_run">Modellen kunnen niet draaien op deze %1$s. Hiervoor is een nieuwer type processor nodig.</string>
     <string name="settings_phone_models_reading">Controleren wat er op deze %1$s staat</string>
     <string name="settings_phone_models_no_internet">Er is nu geen internet.</string>

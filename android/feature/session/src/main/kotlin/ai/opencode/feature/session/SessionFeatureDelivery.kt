@@ -278,6 +278,7 @@ internal fun SessionFeature.Companion.deliveryJob(
             // The Chat side's choices go on before the message does: one the computer refuses leaves it waiting, naming it.
             val chatTarget = target as? SessionFeature.SendTarget.NewSession
             val connectorDirectory = created?.directory
+                ?: (target as? SessionFeature.SendTarget.Existing)?.directory
                 ?: chatTarget?.chatHome?.let { chatFolder(it, chatTarget.chatDay ?: java.time.LocalDate.now(), sessionID) }
             for (name in handle.current().connectors) {
                 try {

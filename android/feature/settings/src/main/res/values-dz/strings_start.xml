@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">ལཱ་མེད་མི་གཅིག</string>
     <string name="settings_start_brain_here_note">ཁྱོད་རང་གི་སར་བ་ཐོག་ལུ་འཁྱོལཝ་ཨིན། ཟད་འགྲོ་མེད། ག་དྲོམ་སྦེ་འབད་ཨིན་ཨིན་མ་ང་ར་བསྟོན་དོ</string>
     <string name="settings_start_keep_title">ཁྱོད་ཀྱི་ལཱ་ཡུན་དང་ཡིག་སྣོད་ཚུ་ ཁྱོད་དང་ཀུ་རང་ཡོདཔ་ཨིན།</string>
-    <string name="settings_start_keep_note">ཁྱོད་ཀྱིས་སྟེ་ཡིད་མཐུནམི་དཔེ་ཚད་ཀྱིས་རྐྱངམ་གིས་ ཁྱོད་གཏངམ་ལྸགཝ་ཨིན།</string>
     <string name="settings_start_keep_action">འཕྲིན་དོན་གཅིག་གཏང་ད། ག་ནས་འགྱོཝ་ཨིན་ཨིན་མ་ལྟོས་ད།</string>
     <string name="settings_start_hands_title">ལག་པ་བྱིན།</string>
     <string name="settings_start_hands_intro">ག་ལག་ལེན་འཐབ་ནི་ཨིན་ཨིན་མ་ལུ་མར་ཁུ་བཙུགས། ཤུལ་ལས་བསྒྱུར་ཆོག</string>

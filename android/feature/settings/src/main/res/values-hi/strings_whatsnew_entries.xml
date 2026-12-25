@@ -205,7 +205,6 @@
     <string name="settings_whatsnew_entry_for_you_example">अपने सेशन के ऊपर आपके लिए खोलें और पहले कार्ड का जवाब दें</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">इस फ़ोन पर मॉडल</string>
-    <string name="settings_whatsnew_entry_phone_models_summary">मॉडल फ़ोन पर ही जवाब दे सकते हैं, मुफ़्त और बिना इंटरनेट, और आप जो लिखते हैं वह फ़ोन से बाहर नहीं जाता।</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">जमने वाला मॉडल चुनें, देखें वह कितनी जगह लेगा, और उसका डाउनलोड रोकें या जारी रखें।</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">अपने सर्वर पर सेशन आगे बढ़ाएँ: सेशन के मेन्यू में सर्वर के नाम के साथ जारी रखें मिलता है।</string>
     <string name="settings_whatsnew_entry_phone_models_example">सेटिंग्स खोलें, फिर इस फ़ोन पर मॉडल</string>

@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">Ilmainen</string>
     <string name="settings_start_brain_here_note">Toimii omalla koneellasi, ei maksa mitään. Näytämme miten</string>
     <string name="settings_start_keep_title">Istuntosi ja tiedostosi pysyvät sinulla.</string>
-    <string name="settings_start_keep_note">Vain valitsemasi malli lukee sen, mitä lähetät sille.</string>
     <string name="settings_start_keep_action">Lähetä viesti ja katso, minne se menee</string>
     <string name="settings_start_hands_title">Anna sille kädet.</string>
     <string name="settings_start_hands_intro">Rastita, mitä se saa käyttää. Voit muuttaa sen myöhemmin.</string>

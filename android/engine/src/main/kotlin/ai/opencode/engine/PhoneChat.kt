@@ -133,7 +133,7 @@ class PhoneChat(
 
     private suspend fun FlowCollector<PhoneChatEvent>.output(call: Call): String {
         val tool = tools[call.name] ?: return "There is no tool called ${call.name}."
-        if (gate.mustAsk(tool.name, tool.effect)) {
+        if (gate.mustAsk(tool.name)) {
             val answer = ask(ToolQuestion(tool.name, tool.effect, call.arguments, gate.strangersTextInChat))
             gate.record(answer, tool.name)
             if (answer == ToolAnswer.No) {

@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Naudoti modelį šiame %1$s</string>
     <string name="settings_phone_models_chat">Pradėti seansą</string>
-    <string name="settings_phone_models_intro">Jie atsako be serverio. Nemokamai, be interneto, ir viskas, ką rašote, lieka šiame %1$s.</string>
     <string name="settings_phone_models_cannot_run">Modeliai negali vykti šiame %1$s. Jiems reikia naujesnio procesoriaus.</string>
     <string name="settings_phone_models_reading">Tikrinama, kas yra šiame %1$s</string>
     <string name="settings_phone_models_no_internet">Dabar interneto nėra.</string>

@@ -30,7 +30,6 @@
     <string name="settings_start_brain_here">Besplatan</string>
     <string name="settings_start_brain_here_note">Radi na vašem računalu, ništa ne košta. Pokazat ćemo vam kako</string>
     <string name="settings_start_keep_title">Vaše sesije i datoteke ostaju samo kod vas.</string>
-    <string name="settings_start_keep_note">Samo model koji odaberete čita što mu pošaljete.</string>
     <string name="settings_start_keep_action">Pošaljite poruku i vidite kamo ode</string>
     <string name="settings_start_hands_title">Dajte mu ruke.</string>
     <string name="settings_start_hands_intro">Označite što smije koristiti. Možete to promijeniti kasnije.</string>

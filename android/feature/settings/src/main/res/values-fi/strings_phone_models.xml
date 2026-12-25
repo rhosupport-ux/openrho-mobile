@@ -4,7 +4,6 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Käytä mallia tässä %1$s:ssä</string>
     <string name="settings_phone_models_chat">Aloita istunto</string>
-    <string name="settings_phone_models_intro">Ne vastaavat ilman tietokonetta. Ilmaisia, toimivat ilman internetiä, eikä mitään kirjoittamaasi lähde tästä %1$s:stä.</string>
     <string name="settings_phone_models_cannot_run">Mallit eivät toimi tässä %1$s:ssä. Ne tarvitsevat uudemman suorittimen.</string>
     <string name="settings_phone_models_reading">Tarkistetaan, mitä tässä %1$s:ssä on</string>
     <string name="settings_phone_models_no_internet">Ei internet-yhteyttä juuri nyt.</string>
