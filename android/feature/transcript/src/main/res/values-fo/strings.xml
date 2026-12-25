@@ -161,7 +161,41 @@
         <item quantity="other">%1$d hugsanir</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s og fleiri</string>
+    <string name="transcript_tools_searched_web">Leitaði á vevinum</string>
+    <string name="transcript_tools_searched_files">Leitaði í fílunum</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Las %1$s</string>
+    <string name="transcript_tools_changed_one">Broytti %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Las %1$d síðu</item>
+        <item quantity="other">Las %1$d síður</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Las %1$d fílu</item>
+        <item quantity="other">Las %1$d fílur</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Broytti %1$d fílu</item>
+        <item quantity="other">Broytti %1$d fílur</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Koyrdi %1$d fyriskipan</item>
+        <item quantity="other">Koyrdi %1$d fyriskipanir</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Koyrdi %1$d skript</item>
+        <item quantity="other">Koyrdi %1$d skript</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Spurdi %1$d agent</item>
+        <item quantity="other">Spurdi %1$d agentar</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Brúkti %1$s %2$d ferð</item>
+        <item quantity="other">Brúkti %1$s %2$d ferðir</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Spurningur</string>

@@ -1,21 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Hendan telefonin</string>
+    <string name="local_this_tablet">Hendan talvan</string>
+    <string name="local_chat_gone">Henda samrøðan er burtur</string>
     <string name="local_chat_delete_failed">Kundi ikki strika hesa setuna</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Fekk ikki goymt hesa samrøðu á tøkinum (%1$s)</string>
     <string name="local_still_answering">Svarar enn. Steðga tí fyrst, ella bíða.</string>
     <string name="local_answering_elsewhere">Svarar enn í einari aðrari setu. Steðga henni fyrst, ella bíða.</string>
     <string name="local_text_only">Modellið á hesum %1$s lesur bert tekst. Send hetta til tína teldu.</string>
     <string name="local_no_words">Modellið steðgaði, áðrenn tað svaraði. Sig tað við øðrum orðum, ella vel eitt størri modell.</string>
     <string name="local_model_stopped">Modellið á hesum %1$s steðgaði. Send boðini aftur, ella vel eitt minni modell.</string>
     <string name="local_left_the_app">Svarið steðgaði, tá ið tú fór úr forritinum. Eitt modell á hesum %1$s kann bert svara, meðan forritið er opið.</string>
+    <string name="local_question_answered">Hesin spurningurin var longu svaraður</string>
     <string name="local_tool_stopped">Støðgað</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s svaraði ikki.</string>
+    <string name="local_hand_over_too_old">%1$s kann ikki taka eina samrøðu yvir enn. Dagfør OpenRho har.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Fekk ikki latið hesa samrøðu til %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Eingin fyrimynd er á tøkinum (%1$s). Fá eina í Innstillingar, undir Fyrimyndir.</string>
+    <string name="local_model_gone">Fyrimyndin hjá hesi samrøðu er ikki longur á tøkinum (%1$s). Vel eina aðra.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Innritanin varð stongd, so einki broyttist. Trýst aftur, tá ið tú ert klárt.</string>
     <string name="local_connector_sign_in_failed">Innritanin her virkaði ikki. Um framleiðarin av sambindingini gav tær ein lykil, set hann inn og royn aftur.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Einki svaraði á hesi adressuni. Kanna hana, og at tín %1$s er á internetinum.</string>
+    <string name="local_connector_not_a_connector">Hendan adressan svarar, men ikki sum ein sambinding. Kanna hana við tann, sum gav tær hana.</string>
+    <string name="local_connector_already_here">Hendan sambindingin er longu her.</string>
+    <string name="local_connector_no_tools">Hendan sambindingin hevur ongi amboð enn.</string>
+    <string name="local_connector_bad_address">Hetta er ikki ein adressa. Tað sær út sum https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d amboð eru tendrað, og ein fyrimynd á einari telefon kann ikki halda fleiri frá hvørjum øðrum. Sløkk eitt fyrst.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Tøkið (%1$s) fekk ikki goymt hetta. Kanna, um tað hevur pláss eftir.</string>
 </resources>

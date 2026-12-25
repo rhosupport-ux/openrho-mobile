@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Eitt ókeypis</string>
     <string name="settings_start_brain_here_note">Koyrir á telduni hjá tær, kostar einki. Vit vísa tær hvussu</string>
     <string name="settings_start_keep_title">Seturnar og fílurnar tínar verða verandi hjá tær.</string>
+    <string name="settings_start_keep_note">Tað, sum tú sendir, fer til fyrimyndina, sum tú velur, og til sambindingar, sum tú tendrar.</string>
     <string name="settings_start_keep_action">Send eitt boð og síggj, hvar tað fer</string>
     <string name="settings_start_hands_title">Givið tí hendur.</string>
     <string name="settings_start_hands_intro">Set haka við tað, tað má brúka. Tú kanst broyta tað seinni.</string>
