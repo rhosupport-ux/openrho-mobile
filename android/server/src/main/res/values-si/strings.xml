@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho සේවාදායකයට සම්බන්ධ වීමට නොහැකි වුණා</string>
     <string name="server_error_folder_gone">ෆෝල්ඩරය තවදුරටත් නැහැ</string>
     <string name="server_error_uploads_unsupported">මෙම සේවාදායකයට ගොනු ඇමුණුම් සඳහා සහාය නැත. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න.</string>
+    <string name="server_error_chat_connectors_unsupported">මෙම පරිගණකයට කතාබහ සම්බන්ධක නැත. එහි OpenRho යාවත්කාලීන කරන්න.</string>
     <string name="server_error_archiving_unsupported">මෙම සේවාදායකයට සංරක්ෂණය සඳහා සහාය නැත. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">උපරිම</string>
     <string name="server_delivery_steering">මඟ පෙන්වීම</string>
     <string name="server_delivery_queued">පෝලිමේ</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">අන්තර්ජාලයෙන් තොරව පිළිතුරු</string>
 </resources>

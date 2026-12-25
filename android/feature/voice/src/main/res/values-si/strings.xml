@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">නොබැඳි</string>
     <string name="voice_provider_place_phone">මෙම දුරකථනය</string>
     <string name="voice_provider_place_tablet">මෙම ටැබ්ලටය</string>
+    <string name="voice_provider_brand_computer_account">ඔබේ පරිගණකයේ ගිණුම</string>
     <string name="voice_provider_brand_openai_account">ඔබේ OpenAI ගිණුම</string>
     <string name="voice_provider_name">%2$s හි %1$s</string>
     <string name="voice_provider_subtitle">%1$s හි</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">මෙම %2$s හරහා ඇමතුම් ගැනීමට ඔබේ %1$s API යතුර එකතු කරන්න.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">මෙම දුරකථනයට දැන් කථනය වචන බවට හැරවිය නොහැක. මොහොතකින් නැවත උත්සාහ කරන්න.</string>
     <string name="voice_error_microphone_denied">ඔබේ සැසියට කතා කිරීමට සැකසීම් තුළ මයික්‍රෆෝනය භාවිතයට අවසර දෙන්න.</string>
     <string name="voice_error_audio_format_unavailable">ශ්රව්ය දෘඩාංග ආකෘතියට සහාය නොදක්වයි.</string>
     <string name="voice_error_audio_engine_rejected">ඇමතුමේ ශ්රව්ය ඇරඹීමට නොහැකි විය. මොහොතකින් නැවත උත්සාහ කරන්න.</string>
@@ -197,14 +199,36 @@
     <string name="voice_maker_problem_check_key">යතුර පරීක්ෂා කරන්න</string>
     <string name="voice_maker_problem_add_key">ඔබේ පරිගණකයේ යතුරක් එකතු කරන්න</string>
     <string name="voice_maker_problem_no_credit">ක්‍රෙඩිට් අවසන්</string>
+    <string name="voice_maker_problem_busy">කාර්යබහුලයි. මොහොතකින් නැවත උත්සාහ කරන්න</string>
+    <string name="voice_maker_problem_too_long">එයට ඉතා දිගුයි</string>
+    <string name="voice_maker_problem_unsupported">මෙම ආකෘතිය සමඟ කළ නොහැක</string>
+    <string name="voice_maker_problem_maker_down">පිළිතුරු නොදෙයි</string>
     <string name="voice_maker_says_key_refused">%1$s ඔබේ පරිගණකයේ යතුර පිළිගත්තේ නැත.</string>
     <string name="voice_maker_says_no_key">%1$s සඳහා ඔබේ පරිගණකයේ යතුරක් නැත.</string>
     <string name="voice_maker_says_no_credit">%1$s හි ක්‍රෙඩිට් ඉතිරිව නැත.</string>
+    <string name="voice_maker_says_busy">%1$s දැන් කාර්යබහුලයි.</string>
     <string name="voice_maker_says_too_long">%1$s ට මෙතරම් පෙළක් කියවිය නොහැකි විය.</string>
     <string name="voice_maker_says_unsupported">%1$s ට එම හඬින් කියවිය නොහැක.</string>
+    <string name="voice_maker_says_maker_down">%1$s පිළිතුරු නොදෙයි.</string>
+    <string name="voice_maker_says_no_answer">%1$s පිළිතුරු දුන්නේ නැත.</string>
+    <string name="voice_maker_needs_newer_openrho">ඔබේ පරිගණකයට නව OpenRho අවශ්‍යයි.</string>
     <string name="voice_maker_reads_instead">%1$s ඔබේ %2$s මෙය කියවයි.</string>
+    <string name="voice_maker_writes_instead">%1$s ඔබේ %2$s මෙය ලියා ගත්තා.</string>
+    <string name="voice_maker_error_broken">ශබ්දය අවසන් කළ නොහැකි විය</string>
+    <string name="voice_maker_error_needs_update">ඔබේ පරිගණකයේ OpenRho යාවත්කාලීන කරන්න</string>
+    <string name="voice_maker_sample_text">ආයුබෝවන්, මම ඔබේ පිළිතුරු කියවීමට සූදානම්.</string>
+    <string name="voice_maker_price_see">මිල: %1$s බලන්න</string>
+    <string name="voice_maker_price_free">නොමිලේ</string>
+    <string name="voice_maker_price_hour">පැයකට</string>
+    <string name="voice_maker_price_a_unit">%1$s කට</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ඇතුළත්, %2$s ප්‍රතිදාන %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%2$s කට ක්‍රෙඩිට් %1$s ක්</item>
         <item quantity="other">%2$s කට ක්‍රෙඩිට් %1$s ක්</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">හඬ %1$d ක්</item>
+        <item quantity="other">හඬ %1$d ක්</item>
     </plurals>
 </resources>

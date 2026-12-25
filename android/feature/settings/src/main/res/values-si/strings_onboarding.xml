@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">ඔබේ පසුරු පුවරුව හිස්ය</string>
     <string name="settings_resonance_link_problem">OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් සම්පූර්ණ යුගල කිරීමේ සබැඳියක් ඇතුළත් කරන්න.</string>
     <string name="settings_resonance_scan_code">කේතය පරිලෝකනය කරන්න</string>
+    <string name="settings_resonance_scan_hint">කේතය වෙත යොමු කරන්න</string>
     <string name="settings_resonance_paste_link">සබැඳිය අලවන්න</string>
     <string name="settings_resonance_no_camera_title">කැමරාවක් නොමැත</string>
     <string name="settings_resonance_camera_off_title">කැමරා ප්‍රවේශය අක්‍රියයි</string>
     <string name="settings_resonance_camera_off_message">යුගල කිරීමේ කේතයක් පරිලෝකනය කිරීමට සැකසීම් තුළ කැමරා ප්‍රවේශයට ඉඩ දෙන්න, නැතහොත් ඒ වෙනුවට සබැඳිය අලවන්න.</string>
     <string name="settings_resonance_no_camera_message">ඔබේ සේවාදායකයේ ඇති OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් යුගල කිරීමේ සබැඳිය පිටපත් කර, ඉන්පසු එය මෙහි අලවන්න.</string>
+    <string name="settings_resonance_pairing">සම්බන්ධ වෙමින්…</string>
+    <string name="settings_resonance_connected">ඔබේ පරිගණකය සම්බන්ධයි.</string>
     <string name="settings_resonance_failure_title">යුගල කිරීමට නොහැකි විය</string>
     <string name="settings_resonance_copy_error_report">දෝෂ වාර්තාව පිටපත් කරන්න</string>
     <string name="settings_resonance_add_server">සේවාදායකය එක් කරන්න</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">ශීර්ෂයක් එකතු කරන්න</string>
     <string name="settings_resonance_headers_detail">සේවාදායකය ඉදිරියේ ඇති Cloudflare Access වැනි ප්‍රොක්සියක් සඳහා සෑම ඉල්ලීමක් සමඟම යවයි.</string>
     <string name="settings_resonance_pair">යුගල කරන්න</string>
+    <string name="settings_resonance_scan_where">ඔබේ පරිගණකයේ OpenRho හි: Machines, ඉන්පසු Pair a Phone.</string>
+    <string name="settings_resonance_scan_older">පැරණි OpenRho: Settings, ඉන්පසු Pairing.</string>
+    <string name="settings_resonance_pairing_note">ඔබේ දුරකථනය සහ ඔබේ පරිගණකය\\nඑකිනෙකා සොයමින් සිටී.</string>
+    <string name="settings_resonance_connected_picked">ඒ සඳහා තෝරා ඇත: %1$s.</string>
 </resources>
