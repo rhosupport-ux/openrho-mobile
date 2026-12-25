@@ -3,16 +3,52 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Işleýär</string>
     <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Taýýar</string>
+    <string name="session_state_pull_request_open">Pull request açyk</string>
+    <string name="session_state_merged">Birleşdirildi</string>
+    <string name="session_state_needs_you">Size zerur</string>
+    <string name="session_state_needs_you_sign_in">Size zerur: giriň</string>
+    <string name="session_state_working">Işleýär</string>
+    <string name="session_state_waiting">Garaşýar</string>
+    <string name="session_state_waiting_timer">Taýmeri garaşýar</string>
     <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">%1$s çenli taýmeri garaşýar</string>
     <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Çäklendirmäni garaşýar</string>
+    <string name="session_state_waiting_limit_until">%1$s çenli çäklendirmäni garaşýar</string>
+    <string name="session_state_waiting_agent">Agenti garaşýar</string>
+    <string name="session_state_waiting_agent_until">%1$s çenli agenti garaşýar</string>
     <string name="session_state_stopped">Durduryldy</string>
     <string name="session_state_stopped_error">Durduryldy: ýalňyşlyk</string>
     <string name="session_state_stopped_credit">Durduryldy: kredit ýok</string>
     <string name="session_state_stopped_limit">Durduryldy: meýilnama çägi</string>
     <string name="session_state_stopped_by_you">Durduryldy: siz</string>
+    <string name="session_state_unknown">Belli däl</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Göni</string>
+    <string name="session_pushed_closed">Ýapyk</string>
+    <string name="session_pushed_draft">Garalama</string>
+    <string name="session_pushed_conflict">Gapma-garşylyk</string>
+    <string name="session_pushed_checks_failed">Barlaglar şowsuz boldy</string>
+    <string name="session_pushed_needs_work">Iş gerek</string>
+    <string name="session_pushed_checks_running">Barlaglar barýar</string>
+    <string name="session_pushed_reviewed">Gözden geçirildi</string>
+    <string name="session_pushed_pushed">Iberildi</string>
     <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Göni %1$s iberildi</string>
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d faýl, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d faýl, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">ýene %1$d</item>
+        <item quantity="other">ýene %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Sahypany aç</string>
+    <string name="session_pushed_view_pull_request">Pull request-i gör</string>
+    <string name="session_pushed_open_pull_request">Pull request-i aç</string>
+    <string name="session_pushed_sign_in">Barlaglary şu ýerde görmek üçin kompýuteriňizde GitHub-a giriň.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Işleýän kiçi agentleri, skriptleri we shell-leri görkez</string>
     <string name="session_background_work_collapsed_description">Ýygnalan</string>
@@ -20,6 +56,8 @@
     <string name="session_background_work_open_subagent_label">Kiçi agentiň sessiýasyny açyň</string>
     <string name="session_background_work_show_shell_label">Shell-iň çykyşyny görkez</string>
     <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Maslahat berilýär</string>
+    <string name="session_for_you_placeholder">Öz sözleriňiz bilen aýdyň</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Maksady görkez</string>
     <string name="session_goal_following">Maksat yzarlanýar</string>
@@ -61,6 +99,7 @@
     <string name="session_delivery_queue">Nobata goý</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Sessiýanyň nirede başlanjagyny saýlaň</string>
+    <string name="session_draft_computer_choose">Kompýuteri saýla</string>
     <string name="session_project_choose_folder">Papkany saýlaň…</string>
     <string name="session_project_all_projects">Ähli taslamalar</string>
     <string name="session_project_selected_description">Saýlanan</string>
@@ -74,9 +113,19 @@
     <string name="session_folder_empty_title">Papka ýok</string>
     <string name="session_folder_search_empty_title">“%1$s” üçin netije ýok</string>
     <string name="session_folder_search_empty_message">Ýazylyşyny barlaň ýa-da başgaça gözläň.</string>
+    <string name="session_files_title">Faýllar</string>
+    <string name="session_files_search">Faýllary gözle</string>
+    <string name="session_files_menu">Has köp</string>
+    <string name="session_files_show_hidden">Gizlin faýllary görkez</string>
+    <string name="session_files_empty">Bu bukjada hiç zat ýok.</string>
+    <string name="session_files_no_match">Şol atly faýl ýok.</string>
+    <string name="session_files_open_failed">Bukjany açyp bolmady</string>
+    <string name="session_files_search_failed">Bu bukjany gözläp bolmady</string>
+    <string name="session_files_add_to_message">Habara goş</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Serweri redaktirläň…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Ilki bilen näme edeliň?</string>
     <string name="session_starter_prompt_pick_label">Habara ýaz</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Adyny üýtgedip bolmady</string>
@@ -92,6 +141,10 @@
     <string name="session_fork">Şahalandyr</string>
     <string name="session_toggle_on_description">Işledilen</string>
     <string name="session_toggle_off_description">Öçürilen</string>
+    <string name="session_menu_thinking">Pikirlenmek</string>
+    <string name="session_menu_thinking_open">Elmydama açyk</string>
+    <string name="session_menu_thinking_folded">Epilen</string>
+    <string name="session_menu_thinking_hidden">Gizlin</string>
     <string name="session_guard_menu_title">Nähili erkin işläp biler?</string>
     <string name="session_guard_mode_ask">Ilki mendän sora</string>
     <string name="session_guard_mode_big">Uly zatlar üçin sora</string>
@@ -107,8 +160,18 @@
     <string name="session_sheet_unknown_description">Näbelli</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Çykdajy</string>
+    <string name="session_timers">Taýmerler</string>
+    <string name="session_timers_every">Her %1$s</string>
+    <string name="session_timers_next">Indiki: %1$s</string>
+    <string name="session_timers_waits">%1$s garaşýar</string>
+    <string name="session_timers_paused">Duruzylan</string>
+    <string name="session_timers_last_failed">Soňky işledilişi şowsuz boldy</string>
+    <string name="session_timers_options">%1$s üçin saýlawlar</string>
+    <string name="session_timers_pause">Duruz</string>
+    <string name="session_timers_resume">Dowam et</string>
     <string name="session_timers_delete">Taýmeri poz</string>
     <string name="session_timers_delete_title">Bu taýmeri pozmalymy?</string>
+    <string name="session_timers_failed">Taýmeri üýtgedip bolmady</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Faýllar we baglanyşyklar</string>
     <string name="session_delete_session">Sessiýany poz</string>
@@ -172,6 +235,7 @@
     <string name="session_menu_export_collapsed_description">Ýygnalan</string>
     <string name="session_info">Sessiýa maglumatlary</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s-de dowam et</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sessiýany ýükläp bolmady</string>
     <string name="session_location_share_failed_title">Ýerleşişi paýlaşyp bolmady</string>
@@ -274,10 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Habar iber</string>
     <string name="session_stop_description">Dur</string>
+    <string name="session_talk_title">Rho bilen gürleşiň</string>
     <string name="session_talk_how">Aýtjak zadyňyzy aýdyň-da, säginiň: Rho sesli jogap berer. Ony duruzmak üçin gürläň ýa-da togalaga basyň.</string>
     <string name="session_talk_stays_here">Mugt, açar gerek däl. Sesiňiz bu enjamda galýar; bu söhbetdeşlige diňe sözler barýar.</string>
     <string name="session_talk_leaves">Açar gerek däl. Bu enjam entek diliňizdäki sesi özi sözlere öwrüp bilmeýär, şonuň üçin ses hyzmaty muny öndürijiniň serwerlerinde edýär. Sözler bu söhbetdeşlige barýar.</string>
     <string name="session_talk_needs_key">Saýlan sesiňiziň entek açary ýok. Oňa çenli mugt gürleşip bilersiňiz.</string>
+    <string name="session_talk_needs_update">Saýlan sesiňiz kompýuteriňizde has täze OpenRho talap edýär. Şoňa çenli mugt gürleşip bilersiňiz.</string>
+    <string name="session_talk_start">Gürleşmäge başla</string>
     <string name="session_start_voice_call_description">Sesli jaň başlat</string>
     <string name="session_model_level_default">Bellenen</string>
 
@@ -314,10 +381,19 @@
     <string name="session_delivery_waiting_to_send">Iberilmegine garaşylýar</string>
     <string name="session_create_failed">Sessiýany döredip bolmady.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Bu ýerde bir zady başlamak üçin şu kompýuterde OpenRho-ny täzeläň.</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s-i açyp bolmady. Habar garaşýar.</string>
+    <string name="session_chat_connectors_title">Birikdirijiler</string>
+    <string name="session_chat_connectors_loading">Ýüklenýär…</string>
+    <string name="session_chat_connectors_empty">Bu kompýuter birikdirijileri hödürlemeýär.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Biraz köpräk okaýar: %1$s token</string>
+    <string name="session_chat_connectors_not_ready">Birikdirilmedik</string>
+    <string name="session_chat_connectors_connect_hint">Ony kompýuteriňizde birikdiriň.</string>
     <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Açyk bolan her jogaba azajyk goşýar: takmynan %1$s token.</string>
+    <string name="session_chat_connectors_free">Hemmesi ýapyk. Bu söhbete gerek zady açyň. Her biri her jogaba azajyk goşýar.</string>
     <string name="session_switch_agent_failed">Agenti çalşyp bolmady: %1$s</string>
     <string name="session_switch_model_failed">Modeli çalşyp bolmady: %1$s</string>
     <string name="session_pending_send_now_failed_details">Garaşýan habary häzir iberip bolmady: %1$s</string>
@@ -362,6 +438,11 @@
     <string name="session_context_accessibility_value">%2$s tokeniň %1$d%%-i ulanyldy</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Ýükleýänlerimi gözden geçir we nämäniň aýrylyp boljakdygyny aýt. Entek hiç zady üýtgetme.</string>
+    <string name="session_no_models_title">Bir zat galdy, kompýuteriňizde</string>
+    <string name="session_no_models_note">Ol ýerdäki OpenRho näme bilen pikirlenmelidigini soraýar. Birini saýlaň, şondan soň şu ýerden onuň bilen gürleşip bilersiňiz.</string>
+    <string name="session_no_models_done">Taýýar, başla</string>
+    <string name="session_starter_set_up">OpenRho-da %1$s-i gurmaga kömek et.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Netijäni täzeläp bolmady</string>

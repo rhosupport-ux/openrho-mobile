@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Tekst, surat we faýllary iberiň ýa-da ýazmagyň ýerine aýdyň geçiň.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Islendik programmadan göni sessiýa paýlaşyň.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Sessiýa sanawyny açyň we galdyran ýeriňizden dowam ediň</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR bilen giriň</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Hasabyňyzyň serwerlerine islendik ýerden salgysyz ýa-da parolsyz ýetiň.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple, Google, GitHub ýa-da e-poçta baglanyşygy bilen giriň.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Kompýuterdäki OpenRho şol bir hasap bilen girenden soň serwerleriňiz sanalýar.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Serwer jogap bermese, ilkinji ekran indi näme synanyşmalydygyny aýdýar.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Sazlamalar › Serwerler › RHOBEAR hasaby</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Jogaby habar ber</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Jogap zyýanly ýa-da ýalňyş bolanda programmadan çykman RHOBEAR-a aýdyň.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Näme iberilýändigini ilki takyk görýärsiňiz: jogap we ony ýazan model.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Ol hasapsyz hem işleýär.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Tamamlanan jogabyň aşagyndaky soňky düwmä basyň</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Habar meýdanyndan gürläň</string>
+    <string name="settings_whatsnew_entry_talk_summary">Ses açary bilen boş habar meýdanynda tolkun bar: şu söhbetiň agenti bilen gürleşmek üçin oňa basyň.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Bir zat ýazyň we ol Ibermek bolýar.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Ýanyndaky mikrofon aýdýan zadyňyzy ýazmagyny dowam etdirýär.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Sazlamalar › Ses öz OpenAI açaryňyzy göni telefonda kabul edýär. Google açary kompýuteriňize gidýär.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Sazlamalar › Ses jogaplary size okaýan sesi hem saýlaýar.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Diňlemek derrew başlanýar, uzyn jogaplarda we jaň sesi öçük wagty hem.</string>
+    <string name="settings_whatsnew_entry_talk_example">Boş habar meýdanyndaky tolkuna basyň</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Näme üçin awtonom ýagdaýdadygyňyzy biliň</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefonyňyz OpenRho kompýuteriňizde ýapylanda, kompýuteriň soňky gezek haçan elýeterlidigini ýa-da internetiňiziň ýokdugyny aýdýar. Gaýdyp gelende özi birigýär.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Näme edýändigini görüň</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Agent işleýärkä, söhbetiň soňky setiri häzir näme bolýandygyny aýdýar.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Pikirlenmek we uzyn buýruklar sekuntlary sanaýar.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Ol okaýan ýa-da ýazýan faýlyny, açýan sahypasyny we ýerine ýetirýän buýrugyny atlandyrýar.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Bir wagt söz gelmese ýa-da baglanyşyk üzülse, ol muny aýdýar.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Pikirlenýär, 1 min 12 sek</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google açary bilen jaňlar</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Kompýuteriňizdäki Google açary gürleşmek üçin ýeterlik: tolkun jaňy özi başlaýar.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Her model barada has köp</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Modeller sanawy her modeliň bir wagtyň özünde näçe okaýandygyny, surat görýän modelleriň ýanyndaky gözi we siz saýlaýançaňyz ulanýan pikirlenme derejesini görkezýär.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Jogaplary ses çykaryp oka</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Sazlamalar, Ses ýa-da söhbet menýusyndaky bir geçiriji, we her tamamlanan jogap size okalýar.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Näme pikirlenýändigini görüň</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Pikirlenýär ýazylan setire basyň we modeliň pikirlerini gelşi ýaly okaň.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Ol jogap berende, olar ýene açyp boljak bir setire epilýär, köne söhbetlerde hem.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Sazlamalar › Söhbetler › Pikirlenmek olary ähli enjamlaryňyzda elmydama açyk, epilen ýa-da gizlin saklaýar.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Üç minut pikirlenenden soň Indi jogap ber, Az pikirlen ýa-da Dowam et diýip bilersiňiz.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Modeliň döredijisi diňe gysgaça mazmun ýa-da hiç zat iberse, ol muny aýdýar.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">43 sek pikirlendi</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Agentiňizi saýlaň</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Modeliň ýanyndaky at jogap berýän agentdir. Başgasyny saýlamak üçin oňa basyň.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Sazlamalar › Modeller hiç wagt ulanmaýan modelleriňizi gizleýär.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Sazlamalar › Söhbetler tamamlanan jogap ýa-da sorag üçin ýumşak sesleri öz içine alýar. Olary açýançaňyz öçük.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Geç we çaltlandyr</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Jogap ses çykaryp okalýarka 15 sekunt yza ýa-da öňe böküň we sesi çaltlandyryň.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">1,25, 1,5 ýa-da 2 esse çalt üçin tizlige basyň. Ol indiki jogap üçin şeýle galýar.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Çyzyk näçe okalandygyny görkezýär.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Diňläň, soň 1× basyň</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Bir basyş bilen gaýdyp giriň</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">RHOBEAR hasabyňyzdaky kompýuter täze giriş sorasa, onuň bildirişinde Giriş diýilýär we ol jübüti skaneri däl, hasaby açýar.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Uly zatlardan öň soraýar</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Agent pozmazdan, ibermezden, çap etmezden, tölemezden ýa-da başga kompýutere girmezden öň, kart näme, nirede we yzyna gaýtaryp bolýandygyny aýdýar.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Hawa bir gezek ýa-da şu tutuş söhbet üçin hasaplanýar.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Elmydama nämä we nirede rugsat berýändigiňizi takyk görkezýär.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Ýok bir söz alyp gidýär: onuň ýerine näme etmelidigini ýazyň.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Sazlamalar › Näme edip biler her uzak möhletli hawany sanaýar. Birini bir basyş bilen yzyna alyň.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Kompýuteriňizde OpenRho 2.6 gerek.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Agentden bukjany pozmagy soraň we karty görüň</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho-da aç</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai-da “OpenRho-da aç” sözleri habar meýdanyňyza goýýar. Siz olary okaýarsyňyz, üýtgedýärsiňiz we özüňiz iberýärsiňiz.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Her söhbet näme edýär</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Sanawyňyzdaky her söhbet kiçijik surat bilen ýagdaýyny aýdýar: işleýär, garaşýar we haçana çenli, size zerur, tamamlandy ýa-da duruzyldy we näme üçin.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Iberilen iş</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Agent şahany iberende ýa-da pull request açanda, habar meýdanynyň ýokarsyndaky kart muny barlaglar we GitHub baglanyşygy bilen görkezýär.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Her döredijiden seslər</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Ses sahypasy kompýuteriňizde açary bar her döredijini sanaýar, jogaplary size okamak we aýdýanyňyzy ýazmak üçin.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Döredijiniň açary kompýuteriňizde galýar: telefonyňyz ony hiç wagt görmeýär.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Sesi saýlamazdan öň oýnaň.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Döredijiniň jogap bermese, telefonyň öz sesi onuň ornuny tutýar we muny aýdýar.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Sazlamalar, Ses, soňra Gürleýär açyň, döredijini saýlaň, sesi saýlaň we oýna basyň.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Açarlary telefonyňyzdan goşuň</string>
+    <string name="settings_whatsnew_entry_keys_summary">Sazlamalar › Açarlar kompýuteriňiziň haýsy model döredijileriniň açaryna eýedigini görkezýär we şu ýerden birini goşýar. Açarlar şu telefonda däl, kompýuteriňizde saklanýar.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Döredijini saýlaň, onuň açaryny ýelmäň we saklaň.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Bir döredijiniň birnäçe açary barmy? Ulanyljagyny saýlaň.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Uzakdan ilki bilen şu telefony bir gezek kompýuteriňize goýberiň.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Ol açar goşup we birini saýlap biler. Ol açary hiç wagt okap bilmeýär.</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI açaryny goşuň, soňra söhbete başlaň</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Koduňyzy telefonda okaň</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Söhbetiň … menýusynda Faýllar bar: onuň öz bukjasy, bukjama-bukja, telefonyňyzda.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Faýly reňklerde okamak üçin basyň, Markdown sahypa hökmünde, suratlar we PDF öz görnüşinde.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Ada görä gözleg söhbetiň bukjasynyň islendik ýerinden faýly tapýar we haýsy bukjadadygyny aýdýar.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Faýly basyp duruň we “Habara goş” ony habaryňyza @ agzamasy hökmünde goýýar.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… menýusyndaky “Gizlin faýllary görkez” nokat bilen başlanýan atlary görkezýär.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Söhbeti açyň, … basyň, soňra Faýllar</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Kreditiňiz</string>
+    <string name="settings_whatsnew_entry_credit_summary">“Siz” girenkäňiz näçe RHOBEAR krediti galandygyny görkezýär.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, gülgüne we aýdyň reňkler</string>
+    <string name="settings_whatsnew_entry_skins_summary">Üç täze görnüş, her biriniň öz gündizi we gijesi bar.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Aýdyň reňkler gyzyl bilen ýaşyly deň görýänler üçin tamamlananlary, garaşýanlary we duran zatlary tapawutlandyrýar.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Ýagty ýa-da garaňky indi Sazlamalaryň we Siz-iň ýokarky sag burçundaky bir basyş.</string>
+    <string name="settings_whatsnew_entry_skins_example">Sazlamalar › Görnüş › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Meniň serwerlerim</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Birikdirýän her kompýuteriňiziň bir ýeri we bir ady bar, onuň barada habar bolsa haýsydygyny aýdýar.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">“Siz”-däki meýilnamaňyz</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“Siz” eýe bolan meýilnamaňyzy we haçan täzelenýändigini görkezýär. “Meýilnamany ýatyr” nämäni saklaýandygyňyzy aýdýar, soňra Google Play-iň öz sahypasyny açýar.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Bir düwme, üç görnüş</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Habar meýdanyndaky düwme gürlemek üçin tolkun, ibermek üçin ok we duruzmak üçin inedördül bolup, biriniň ýerine beýlekisine üýtgeýär.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Kompýuteriňizden bildirişler</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Kompýuteriňiz ýöredýän her söhbet üçin söhbet tamamlananda, sorag berende ýa-da rugsat gerek bolanda şu telefona aýdýar.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Sazlamalar › Bildirişler: näme üçin saýlaň. Size zerur bolanda, tamamlananda, bir zat ýalňyş bolanda.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Öz Claude-yňyz ýa-da Codex-iňiz kompýuterde bir zat soraýarmy? Bir basyş onuň programmasyny açýar.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Kompýuteriňizdäki OpenRho-ny olary iberýän wersiýa täzeläň.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“Gulplanan ekranda sözleri gizle” sözleri baneriň daşynda saklaýar.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Bildirişleri açyň, soňra kompýuteriňizde söhbeti işlediň</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Açyk çeşmeli ygtyýarnamalar</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Sazlamalar indi Android üçin OpenRho-nyň gurlan zatlarynyň hemmesiniň ygtyýarnamalaryny görkezýär.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Başarnyklar we birikdirijiler, açyk ýa-da ýapyk</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Sazlamalarda indi Başarnyklar sahypasy we Birikdirijiler sahypasy bar. Kompýuteriňiziň näme hödürleýändigini görüň we her birini açyň ýa-da ýapyň.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Her setir näme edýändigini aýdýar: Taýýar, Birikdirilýär, Giriş gerek, Ýapyk ýa-da Birikdirip bolmady.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Giriş talap edýän birikdiriji şu ýerde Giriş ýa-da muny nirede etmelidigini aýdýar.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Şu telefondan hiç zat goşulmaýar ýa-da aýrylmaýar.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Sazlamalar › Birikdirijiler açyň we birini ýapyň</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Gürleýärkäňiz oňa surat görkeziň</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Jaň wagtynda habar meýdanyna surat goşuň we onuň barada soraň. Ol indiki aýdýan zadyňyz bilen gidýär.</string>
+    <string name="settings_whatsnew_entry_timers_title">Söhbet jikme-jikliklerinde taýmerler</string>
+    <string name="settings_whatsnew_entry_timers_summary">Söhbetiň goýan taýmerlerini we her biriniň indiki gezek haçan işleýändigini görüň. Birini duruzyň ýa-da pozuň.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Telefonyňyzda ýaşaýan ses</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba-ny bir gezek ýükläň we ol jogaplary size iňlisçe, internetsiz okaýar.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Eşidýän zatlaryňyzyň hiç biri telefonyňyzy terk etmeýär.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Ony Sazlamalar, Ses, Gürleýär-de Android sesleriniň ýanynda saýlaň.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Sazlamalar, Şu telefondaky modeller açyň we Alba-ny Seslər astynda ýükläň</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Söhbet we kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Sanawda indi iki ýorgan bar: gürleşmek, taýmerler we agentiňiz üçin Söhbet we gurmak üçin Kod.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Söhbet az gural bilen başlanýar. Bir söhbet üçin birikdirijini açmak üçin + açyň, diňe şol söhbet üçin.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod öňküsi ýaly, ähli gurallar bilen işleýär.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Söhbet ýorgany entek ýok kompýuter sanawy takyk öňküsi ýaly saklaýar.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Sanawyň ýokarsyndaky Söhbet-e, soňra Täze söhbet-e basyň</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Siziň üçin</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“Daş-töwerege serediň” indi “Siziň üçin”: söhbet bir görmäge mynasyp zady görkezýär we oňa gerek bir sorag berýär.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Saýlawa basyň ýa-da öz sözleriňiz bilen ýazyň. Jogabyňyz şol söhbete adaty habar hökmünde gidýär.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“Soňrak” karty indiki gezek üçin saklaýar. “Taýýar” ony bir gyra goýýar, “Yzyna al” bolsa gaýtarýar.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Söhbetleriňiziň ýokarsyndaky “Siziň üçin”-i açyň we birinji karta jogap beriň</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Şu telefondaky modeller</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modeller telefonyň özünde, mugt we internetsiz jogap berip biler. Birikdirijä ulanmaga rugsat bermeseňiz, sözleriňiz şol ýerde galýar.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Laýyk modeli saýlaň, näçe ýer eýeleýändigini görüň we ýüklemegini duruzyň ýa-da dowam etdiriň.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Söhbeti kompýuteriňizde dowam etdiriň: söhbet menýusynda kompýuteriň ady bilen “Şu ýerde dowam et” bar.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Sazlamalary, soňra Şu telefondaky modelleri açyň</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Häzir işde</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“Meniň serwerlerim”-de her saklanan kompýuter üçin sahypa bar: onuň ýagdaýy we häzir onda haýsy söhbetleriň işleýändigi.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Söhbeti açmak üçin basyň, başga kompýuterde bolsa-da: telefon ilki şol ýere geçýär.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Siz, Meniň serwerlerim, soňra Häzir işde açyň</string>
 </resources>

@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Ýok</string>
     <string name="core_session_list_grouping_date_title">Sene</string>
     <string name="core_session_list_grouping_project_title">Taslama</string>
+    <string name="core_session_list_grouping_server_title">Kompýuter</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent saýlamak</string>
     <string name="core_experiment_auto_accept_permissions_title">Rugsatlary awtomatiki kabul etmek</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Ulgam</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Gülgüne</string>
+    <string name="core_theme_clear_title">Aýdyň reňkler</string>
     <string name="core_appearance_color_scheme_system_title">Ulgam</string>
     <string name="core_appearance_color_scheme_light_title">Lightagtylyk</string>
     <string name="core_appearance_color_scheme_dark_title">Garaňky</string>

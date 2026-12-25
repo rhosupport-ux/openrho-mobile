@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Oflaýn</string>
     <string name="voice_provider_place_phone">Bu telefon</string>
     <string name="voice_provider_place_tablet">Bu planşet</string>
+    <string name="voice_provider_brand_computer_account">Kompýuteriňiziň hasaby</string>
     <string name="voice_provider_brand_openai_account">OpenAI hasabyňyz</string>
     <string name="voice_provider_name">%2$s-daky %1$s</string>
     <string name="voice_provider_subtitle">%1$s-da</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Bu %2$s arkaly jaň etmek üçin %1$s API açaryňyzy goşuň.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Bu telefon häzir sesi sözlere öwrüp bilmeýär. Birazdan gaýtadan synanyşyň.</string>
     <string name="voice_error_microphone_denied">Sessiýaňyz bilen gürleşmek üçin Sazlamalarda mikrofony ulanmaga rugsat beriň.</string>
     <string name="voice_error_audio_format_unavailable">Ses enjamynyň formaty goldanylmaýar.</string>
     <string name="voice_error_audio_engine_rejected">Jaňyň sesini başladyp bolmady. Birazdan täzeden synanyşyň.</string>
@@ -197,14 +199,36 @@
     <string name="voice_maker_problem_check_key">Açary barlaň</string>
     <string name="voice_maker_problem_add_key">Kompýuteriňize açar goşuň</string>
     <string name="voice_maker_problem_no_credit">Kredit gutardy</string>
+    <string name="voice_maker_problem_busy">Bände. Birazdan gaýtadan synanyşyň</string>
+    <string name="voice_maker_problem_too_long">Oňa juda uzyn</string>
+    <string name="voice_maker_problem_unsupported">Bu model bilen mümkin däl</string>
+    <string name="voice_maker_problem_maker_down">Jogap bermeýär</string>
     <string name="voice_maker_says_key_refused">%1$s kompýuteriňizdäki açary kabul etmedi.</string>
     <string name="voice_maker_says_no_key">%1$s üçin kompýuteriňizde açar ýok.</string>
     <string name="voice_maker_says_no_credit">%1$s üçin kredit galmady.</string>
+    <string name="voice_maker_says_busy">%1$s häzir bände.</string>
     <string name="voice_maker_says_too_long">%1$s beýle köp teksti okap bilmedi.</string>
     <string name="voice_maker_says_unsupported">%1$s bu ses bilen okap bilmeýär.</string>
+    <string name="voice_maker_says_maker_down">%1$s jogap bermeýär.</string>
+    <string name="voice_maker_says_no_answer">%1$s jogap bermedi.</string>
+    <string name="voice_maker_needs_newer_openrho">Kompýuteriňize has täze OpenRho gerek.</string>
     <string name="voice_maker_reads_instead">%1$s Siziň %2$s muny okaýar.</string>
+    <string name="voice_maker_writes_instead">%1$s Siziň %2$s muny ýazdy.</string>
+    <string name="voice_maker_error_broken">Sesi tamamlap bolmady</string>
+    <string name="voice_maker_error_needs_update">Kompýuteriňizde OpenRho-ny täzeläň</string>
+    <string name="voice_maker_sample_text">Salam, jogaplaryňyzy okamaga taýýar.</string>
+    <string name="voice_maker_price_see">Baha: %1$s serediň</string>
+    <string name="voice_maker_price_free">Mugt</string>
+    <string name="voice_maker_price_hour">sagatda</string>
+    <string name="voice_maker_price_a_unit">%1$s üçin</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s giriş, %2$s çykyş %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%2$s üçin %1$s kredit</item>
         <item quantity="other">%2$s üçin %1$s kredit</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d ses</item>
+        <item quantity="other">%1$d ses</item>
     </plurals>
 </resources>
