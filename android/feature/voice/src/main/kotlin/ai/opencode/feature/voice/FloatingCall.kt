@@ -1573,7 +1573,8 @@ private class FloatingCallSurfaceLook(
             y = lerp(geometry.cardBloomFitted.y, geometry.fullBloomFitted.y, layoutFull),
             radius = lerp(geometry.cardBloomFitted.radius, geometry.fullBloomFitted.radius, layoutFull),
         )
-        return FloatingCallStageContentLayout(box.width, box.height, layoutFull.toFloat(), bloom, lineWidth = geometry.cardFrame.width)
+        val statusShown = if (asCard()) smooth(0.9, 1.0, grown()).toFloat() else 1f
+        return FloatingCallStageContentLayout(box.width, box.height, layoutFull.toFloat(), bloom, geometry.cardFrame.width, statusShown)
     }
 
     fun contentShown(): Double = (if (asCard()) smooth(0.35, 0.92, grown()) else 1.0) * motion.content

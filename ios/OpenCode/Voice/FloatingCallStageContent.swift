@@ -13,6 +13,8 @@ struct FloatingCallStageContent: View {
   /// The bloom's centre and radius at this layout.
   let bloom: FloatingCallStageGeometry.Bloom
   let status: String
+  /// The status waits until the ball, still shrinking to its place, is clear of it.
+  let statusShown: CGFloat
   let onMinimize: () -> Void
 
   var body: some View {
@@ -51,6 +53,7 @@ struct FloatingCallStageContent: View {
         .lineLimit(1)
         .frame(width: size.width)
         .offset(y: statusTop)
+        .opacity(statusShown)
         .accessibilityIdentifier("floating-call-status")
       FloatingCallTranscript(store: store)
         .frame(width: max(0, size.width - 48), height: transcriptHeight)
