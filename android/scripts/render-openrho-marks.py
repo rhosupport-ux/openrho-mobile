@@ -2,11 +2,9 @@
 """Renders OpenRho's Android launcher icon from the approved RHOBEAR marks
 (rhobear-design `marks/`, the files listed in the brand manifest):
 
-- `ic_launcher_claw.png`: the adaptive icon's foreground, the claw tile
-  (`rhobear-claw-key.png`, OpenRho's approved app icon) full bleed. The
-  tile's own glass rim falls outside the 72 dp the launcher shows, so the
-  launcher's mask gives it its shape, and a blurred copy of the glass fills
-  the 18 dp edge that only parallax reveals.
+- `ic_launcher_claw.png`: the adaptive icon's foreground, the slashes alone in
+  white with their silver shading (`claw-mask.png`); the ground is the colour
+  `ic_launcher_background` (#10192E).
 - `ic_launcher_claw_monochrome.png`: the claw alone (`claw-mask.png`) for
   themed icons, inside the 66 dp safe zone.
 - `splash_rho.png`: Rho on the splash, a still of the rho1 orb (the orb the PC
@@ -20,7 +18,7 @@ Usage: python3 scripts/render-openrho-marks.py path/to/rhobear-design/marks [rho
 import os
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image
 
 ANDROID_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ANDROID_ROOT, "app", "src", "main", "res", "drawable-xxxhdpi")
@@ -31,31 +29,18 @@ SAFE = 264           # the 66 dp every mask keeps
 SPLASH = 1152        # the splash icon's 288 dp at xxxhdpi
 SPLASH_CIRCLE = 768  # the 192 dp circle the splash shows
 
-# The tile's glass inside its rim, in the 512 px source (measured: the rim
-# runs from 23 to about 50 px in from each edge).
-GLASS = (56, 456)
-GLASS_INNER = (50, 462, 92)   # rounded rect just inside the rim: from, to, radius
+CLAWS = 0.787 * 2 / 3   # the drawing's width as a share of the layer: the Play listing's proportion
 
 
-def foreground(tile):
-    scale = VIEWPORT / (GLASS[1] - GLASS[0])
-    size = round(tile.width * scale)
-    offset = round((LAYER - VIEWPORT) / 2 - GLASS[0] * scale)
-    placed = Image.new("RGBA", (LAYER, LAYER))
-    placed.paste(tile.resize((size, size), Image.LANCZOS), (offset, offset))
-
-    inner = Image.new("L", tile.size, 0)
-    lo, hi, radius = GLASS_INNER
-    ImageDraw.Draw(inner).rounded_rectangle((lo, lo, hi, hi), radius, fill=255)
-    inner = inner.filter(ImageFilter.GaussianBlur(4)).resize((size, size), Image.LANCZOS)
-    mask = Image.new("L", (LAYER, LAYER), 0)
-    mask.paste(inner, (offset, offset))
-    mask = ImageChops.multiply(mask, placed.getchannel("A"))
-
-    fill = tile.crop((120, 120, 392, 392)).resize((LAYER, LAYER), Image.LANCZOS)
-    fill = fill.filter(ImageFilter.GaussianBlur(24)).convert("RGBA")
-    fill.paste(placed, (0, 0), mask)
-    return fill.convert("RGB")
+def foreground(claw_mask):
+    """The claws alone, drawn at four times the size and brought down."""
+    big = LAYER * 4
+    side = round(big * CLAWS)
+    layer = Image.new("L", (big, big), 0)
+    layer.paste(claw_mask.convert("L").resize((side, side), Image.LANCZOS), ((big - side) // 2, (big - side) // 2))
+    out = Image.new("RGBA", (LAYER, LAYER), (255, 255, 255, 0))
+    out.putalpha(layer.resize((LAYER, LAYER), Image.LANCZOS))
+    return out
 
 
 def keep_strokes(ink):
@@ -111,10 +96,9 @@ def main():
     marks = sys.argv[1] if len(sys.argv) > 1 else None
     if not marks:
         raise SystemExit(__doc__)
-    tile = Image.open(os.path.join(marks, "rhobear-claw-key.png")).convert("RGBA")
     claw = Image.open(os.path.join(marks, "claw-mask.png"))
     os.makedirs(OUT, exist_ok=True)
-    foreground(tile).save(os.path.join(OUT, "ic_launcher_claw.png"), optimize=True)
+    foreground(claw).save(os.path.join(OUT, "ic_launcher_claw.png"), optimize=True)
     monochrome(claw).save(os.path.join(OUT, "ic_launcher_claw_monochrome.png"), optimize=True)
     if len(sys.argv) > 2:
         orb = Image.open(sys.argv[2]).convert("RGBA")

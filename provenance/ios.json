@@ -186,7 +186,7 @@
       "upstream": "https://github.com/anomalyco/opencode-mobile",
       "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
       "license": "MIT",
-      "summary": "OpenRho marks: the claw tile (rhobear-design marks/rhobear-claw-key.png) full bleed as the app icon, OpenMono wordmark, Rho (a rho1 orb still) as the launch mark and the first screen's mark (Assets.xcassets/ResonanceOrb.imageset); OpenCode marks replaced.",
+      "summary": "OpenRho marks: the slashes (rhobear-design marks/claw-mask.png) on a navy fill as the app icon, OpenMono wordmark, Rho (a rho1 orb still) as the launch mark and the first screen's mark (Assets.xcassets/ResonanceOrb.imageset); OpenCode marks replaced.",
       "modified_upstream_files": [
         "ios/AppIcon.icon/icon.json",
         "ios/OpenCode/App/AppView.swift",

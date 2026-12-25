@@ -3,10 +3,8 @@
 (`refs/rhobear-design/marks/claw-mask.png`) and OpenMono, our open mono
 face (the Android app bundles it with its licence text):
 
-- `AppIcon.icon/Assets/claw.png` — the claw tile (`rhobear-claw-key.png`,
-  OpenRho's approved app icon) full bleed: the tile's glass fills the icon
-  and its own rim falls outside, so the system's mask gives it its shape (the
-  Android launcher icon is cut the same way).
+- `AppIcon.icon/Assets/claw.png` — the slashes alone in white with their silver
+  shading; `icon.json`'s fill is the navy ground (#10192E).
 - `LaunchMark.imageset` — Rho, a still of the rho1 orb (the orb the PC Rho app
   loads, rendered headless on a transparent ground), at the existing 56x70 pt
   slot; the claw when no orb frame is given.
@@ -21,7 +19,7 @@ import json
 import os
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 IOS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_ROOT = os.path.dirname(IOS_ROOT)
@@ -61,40 +59,23 @@ def centered(canvas_w, canvas_h, glyph, color):
     return canvas
 
 
-# The claw tile's glass inside its rim, in the 512 px source (the rim runs from
-# 23 to about 50 px in from each edge), and a rounded rect just inside the rim.
-TILE_GLASS = (56, 456)
-TILE_INNER = (50, 462, 92)
-
-
-def tile_full_bleed(marks_dir, size):
-    tile = Image.open(os.path.join(marks_dir, "rhobear-claw-key.png")).convert("RGBA")
-    scale = size / (TILE_GLASS[1] - TILE_GLASS[0])
-    side = round(tile.width * scale)
-    offset = round(-TILE_GLASS[0] * scale)
-    placed = Image.new("RGBA", (size, size))
-    placed.paste(tile.resize((side, side), Image.LANCZOS), (offset, offset))
-
-    inner = Image.new("L", tile.size, 0)
-    lo, hi, radius = TILE_INNER
-    ImageDraw.Draw(inner).rounded_rectangle((lo, lo, hi, hi), radius, fill=255)
-    inner = inner.filter(ImageFilter.GaussianBlur(4)).resize((side, side), Image.LANCZOS)
-    mask = Image.new("L", (size, size), 0)
-    mask.paste(inner, (offset, offset))
-    mask = ImageChops.multiply(mask, placed.getchannel("A"))
-
-    # A blurred copy of the glass under the corners the rim leaves.
-    fill = tile.crop((120, 120, 392, 392)).resize((size, size), Image.LANCZOS)
-    fill = fill.filter(ImageFilter.GaussianBlur(size / 18)).convert("RGBA")
-    fill.paste(placed, (0, 0), mask)
-    return fill.convert("RGB")
+def app_icon_layer(marks_dir, size=1024):
+    """The claws alone at the Play listing's proportion, drawn at four times the size and brought down."""
+    mask = Image.open(os.path.join(marks_dir, "claw-mask.png")).convert("L")
+    big = size * 4
+    side = round(big * 0.787)
+    layer = Image.new("L", (big, big), 0)
+    layer.paste(mask.resize((side, side), Image.LANCZOS), ((big - side) // 2, (big - side) // 2))
+    out = Image.new("RGBA", (size, size), (255, 255, 255, 0))
+    out.putalpha(layer.resize((size, size), Image.LANCZOS))
+    return out
 
 
 def render_claws(marks_dir, orb=None):
     alpha = claw_alpha(marks_dir)
 
-    # App icon layer: the claw tile, full bleed.
-    tile_full_bleed(marks_dir, 1024).save(os.path.join(ICON, "claw.png"))
+    # App icon layer: the claws; the ground is icon.json's fill.
+    app_icon_layer(marks_dir).save(os.path.join(ICON, "claw.png"))
 
     # Launch mark: the 56x70 pt slot at 1x/2x/3x, Rho (or the claw) fit to a 52 pt square.
     for name, color in (("light", INK_LIGHT), ("dark", INK_DARK)):
