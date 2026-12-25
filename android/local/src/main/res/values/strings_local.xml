@@ -35,4 +35,19 @@
     <string name="local_connector_full">%1$d tools are on, and a model on a phone can’t keep more apart. Turn one off first.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">This %1$s couldn’t save this. Check that it has space left.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">This mailbox is already here.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Couldn’t save this mailbox on this %1$s. Is there space left?</string>
+    <string name="local_mail_refused_app_password">%1$s didn’t take it. It wants an app password, not the one you sign in with.</string>
+    <string name="local_mail_refused">The server didn’t take this address and password. Some companies want an app password.</string>
+    <string name="local_mail_no_passwords">%1$s only lets apps in through its own sign-in page. That doesn’t work here yet.</string>
+    <string name="local_mail_not_mail">%1$s didn’t answer like a mail server. Check the server’s name.</string>
+    <string name="local_mail_not_safe">%1$s couldn’t prove who it is, so your password wasn’t sent.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">This %1$s has no internet right now.</string>
+    <string name="local_mail_no_server">There’s no server called %1$s. Check its name, and your internet.</string>
+    <string name="local_mail_silent">%1$s didn’t answer. Try again in a while.</string>
+    <string name="local_mail_broke_off">The line to %1$s broke off. Try again.</string>
 </resources>
