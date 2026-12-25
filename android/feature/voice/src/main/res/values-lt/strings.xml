@@ -105,6 +105,7 @@
     <string name="voice_provider_state_offline">Neprisijungęs</string>
     <string name="voice_provider_place_phone">Šis telefonas</string>
     <string name="voice_provider_place_tablet">Ši planšetė</string>
+    <string name="voice_provider_brand_computer_account">Jūsų kompiuterio paskyra</string>
     <string name="voice_provider_brand_openai_account">Jūsų OpenAI paskyra</string>
     <string name="voice_provider_name">%1$s (%2$s)</string>
     <string name="voice_provider_subtitle">Vieta: %1$s</string>
@@ -134,6 +135,7 @@
     <string name="voice_diagnosis_missing_phone_key">Pridėkite savo %1$s API raktą, kad galėtumėte skambinti iš šio įrenginio (%2$s).</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Šis telefonas dabar negali paversti kalbos žodžiais. Pabandykite dar kartą po akimirkos.</string>
     <string name="voice_error_microphone_denied">Nustatymuose suteikite prieigą prie mikrofono, kad galėtumėte kalbėtis su savo seansu.</string>
     <string name="voice_error_audio_format_unavailable">Garso įrangos formatas nepalaikomas.</string>
     <string name="voice_error_audio_engine_rejected">Nepavyko įjungti skambučio garso. Netrukus bandykite dar kartą.</string>
@@ -201,16 +203,40 @@
     <string name="voice_maker_problem_check_key">Patikrinti raktą</string>
     <string name="voice_maker_problem_add_key">Pridėti raktą kompiuteryje</string>
     <string name="voice_maker_problem_no_credit">Kreditai išnaudoti</string>
+    <string name="voice_maker_problem_busy">Užimta. Pabandykite dar kartą po akimirkos</string>
+    <string name="voice_maker_problem_too_long">Jam per ilgas</string>
+    <string name="voice_maker_problem_unsupported">Su šiuo modeliu neįmanoma</string>
+    <string name="voice_maker_problem_maker_down">Neatsako</string>
     <string name="voice_maker_says_key_refused">%1$s nepriėmė rakto jūsų kompiuteryje.</string>
     <string name="voice_maker_says_no_key">%1$s neturi rakto jūsų kompiuteryje.</string>
     <string name="voice_maker_says_no_credit">%1$s nebeturi kreditų.</string>
+    <string name="voice_maker_says_busy">%1$s dabar užimtas.</string>
     <string name="voice_maker_says_too_long">%1$s negalėjo perskaityti tiek teksto.</string>
     <string name="voice_maker_says_unsupported">%1$s negali skaityti tuo balsu.</string>
+    <string name="voice_maker_says_maker_down">%1$s neatsako.</string>
+    <string name="voice_maker_says_no_answer">%1$s neatsakė.</string>
+    <string name="voice_maker_needs_newer_openrho">Jūsų kompiuteriui reikia naujesnės „OpenRho“ versijos.</string>
     <string name="voice_maker_reads_instead">%1$s Jūsų %2$s skaito šį.</string>
+    <string name="voice_maker_writes_instead">%1$s Jūsų %2$s tai užrašė.</string>
+    <string name="voice_maker_error_broken">Nepavyko užbaigti garso</string>
+    <string name="voice_maker_error_needs_update">Atnaujinkite „OpenRho“ savo kompiuteryje</string>
+    <string name="voice_maker_sample_text">Sveiki, esu pasiruošęs skaityti Jūsų atsakymus.</string>
+    <string name="voice_maker_price_see">Kaina: žr. %1$s</string>
+    <string name="voice_maker_price_free">Nemokamai</string>
+    <string name="voice_maker_price_hour">per valandą</string>
+    <string name="voice_maker_price_a_unit">už %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s įvesties, %2$s išvesties %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kreditas už %2$s</item>
         <item quantity="few">%1$s kreditai už %2$s</item>
         <item quantity="many">%1$s kredito už %2$s</item>
         <item quantity="other">%1$s kreditų už %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d balsas</item>
+        <item quantity="few">%1$d balsai</item>
+        <item quantity="many">%1$d balso</item>
+        <item quantity="other">%1$d balsų</item>
     </plurals>
 </resources>
