@@ -531,7 +531,7 @@ private struct AppearanceTranscriptPreview: View {
   }
 }
 
-private extension SettingsThemeSurface {
+extension SettingsThemeSurface {
   /// The surface Settings › Appearance and its Themes page paint with, from
   /// the theme choice and the environment both pages read.
   init(theme: AppTheme, appearance: AppearanceColorScheme, system: ColorScheme, contrast: ColorSchemeContrast) {

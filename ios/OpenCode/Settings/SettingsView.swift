@@ -100,6 +100,12 @@ struct SessionSettingsView: View {
         }
         .accessibilityIdentifier("settings-appearance")
         NavigationLink {
+          LanguageSettingsView()
+        } label: {
+          SettingsRow("Language", symbol: "globe", color: .indigo)
+        }
+        .accessibilityIdentifier("settings-language")
+        NavigationLink {
           SessionsSettingsView(
             defaultDirectory: home.defaultDirectory,
             openAtLaunch: home.openAtLaunch,

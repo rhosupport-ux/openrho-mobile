@@ -2,13 +2,22 @@ import SwiftUI
 
 /// A settings row: a tinted symbol tile, the title, and a quiet value.
 struct SettingsRow: View {
-  let title: String
+  let title: Text
   let symbol: String
   let color: Color
   var value: String?
 
-  init(_ title: String, symbol: String, color: Color, value: String? = nil) {
-    self.title = title
+  /// A word written in the code is looked up in the string catalog, so it shows in the person's language.
+  init(_ title: LocalizedStringKey, symbol: String, color: Color, value: String? = nil) {
+    self.title = Text(title)
+    self.symbol = symbol
+    self.color = color
+    self.value = value
+  }
+
+  /// A name that comes from somewhere else (a server, a playground) is shown as it is.
+  init<S: StringProtocol>(_ title: S, symbol: String, color: Color, value: String? = nil) {
+    self.title = Text(verbatim: String(title))
     self.symbol = symbol
     self.color = color
     self.value = value
@@ -25,7 +34,7 @@ struct SettingsRow: View {
   /// Picker labels use the same icon without nesting another LabeledContent.
   var label: some View {
     Label {
-      Text(title)
+      title
     } icon: {
       SettingsIcon(symbol: symbol, color: color)
     }

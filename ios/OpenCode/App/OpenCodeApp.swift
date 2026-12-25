@@ -162,6 +162,7 @@ struct OpenCodeApp: App {
 #endif
       }
       .labResettableWindow()
+      .appLanguage()
 #if !APP_STORE
       // Screen names only. `.scrawl()` stays off: its setup links let any page point the
       // screen recorder at an address of its own, and nothing here may upload.

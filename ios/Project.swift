@@ -190,6 +190,8 @@ var openCode = AppTarget(
         .resources("../shared/state-symbols"),
         // The notices of every package and font (tools/licenses.py).
         .resources("Licenses"),
+        // Every word the app shows, in every language it speaks (lang tools: ../shared/localization).
+        .resources("Localization/Localizable.xcstrings"),
     ],
     packages: [
         tca.product(),
