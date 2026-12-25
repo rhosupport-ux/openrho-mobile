@@ -96,8 +96,11 @@ extension HomeFeature {
     trigger: CallTrigger,
     _ state: inout State
   ) -> Effect<Action> {
-    // AppFeature opens it: the page belongs to the iPhone, not to a server.
-    if destination == .mail { return .none }
+    // AppFeature opens these: the page belongs to the iPhone, not to a server.
+    switch destination {
+    case .mail, .terminal: return .none
+    default: break
+    }
     state.isSettingsShown = false
     let session: OpenCodeSession?
     switch destination {
@@ -106,7 +109,7 @@ extension HomeFeature {
       session = listed
     case .lastViewed:
       session = state.lastViewedOrNewestSession
-    case .draft, .mail:
+    case .draft, .mail, .terminal:
       session = nil
     case let .words(words):
       // The same link tapped again doesn't type its words twice.
