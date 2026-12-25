@@ -163,6 +163,13 @@ import ai.opencode.server.live.requestRenameCredential
 import ai.opencode.server.live.requestStartIntegrationCommand
 import ai.opencode.server.model.OpenCodeCommandStatus
 import ai.opencode.server.model.OpenCodeFormAnswer
+import ai.opencode.server.live.offersBeside
+import ai.opencode.server.live.requestBesideActs
+import ai.opencode.server.live.requestBesideNotes
+import ai.opencode.server.live.requestMakeBeside
+import ai.opencode.server.model.BesideAct
+import ai.opencode.server.model.BesideChat
+import ai.opencode.server.model.BesideNotes
 
 /**
  * The V2 OpenCode server client: a value of suspend functions, read with
@@ -296,6 +303,14 @@ data class OpenCodeClient(
     val clearRevert: suspend (server: OpenCodeServer, sessionID: String) -> Unit,
     /** Copies the whole session into a new root session. */
     val forkSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
+    /** Whether a talk can have a side chat here (OpenRho 2.6 and later). */
+    val offersBeside: (server: OpenCodeServer) -> Boolean = { false },
+    /** A read-only copy of a chat at work, for the questions of a talk. `named`: the first of them. */
+    val makeBeside: suspend (server: OpenCodeServer, sessionID: String, named: String) -> BesideChat = { _, _, _ -> throw OpenCodeClientError("Unimplemented") },
+    /** What the main chat did, read now. `since`: the last message its side chat has. */
+    val besideNotes: suspend (server: OpenCodeServer, sessionID: String, since: String?) -> BesideNotes = { _, _, _ -> throw OpenCodeClientError("Unimplemented") },
+    /** What the side chat did in the main chat after a prompt. */
+    val besideActs: suspend (server: OpenCodeServer, sessionID: String, afterMessageID: String) -> List<BesideAct> = { _, _, _ -> emptyList() },
     /** The `SessionTransfer` JSON body (`{"data": {"info", "messages"}}`). */
     val exportSession: suspend (server: OpenCodeServer, sessionID: String) -> ByteArray,
     val historyPage: suspend (server: OpenCodeServer, sessionID: String, cursor: String?) -> OpenCodeTranscriptPage,
@@ -493,6 +508,10 @@ data class OpenCodeClient(
             stageRevert = ::requestStageRevert,
             clearRevert = ::requestClearRevert,
             forkSession = ::requestForkSession,
+            offersBeside = ::offersBeside,
+            makeBeside = ::requestMakeBeside,
+            besideNotes = ::requestBesideNotes,
+            besideActs = ::requestBesideActs,
             exportSession = ::requestExportSession,
             historyPage = ::requestHistoryPage,
             serverCapabilities = ::requestServerCapabilities,

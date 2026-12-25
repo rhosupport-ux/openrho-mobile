@@ -22,7 +22,8 @@ class ComposerItemProviderLoaderTests {
             Case(false, false, false, false, false, ComposerControls(ComposerTrailingControl.Call, MicPlacement.trailing, null)),
             Case(false, false, false, false, true, ComposerControls(ComposerTrailingControl.Call, MicPlacement.leading, null)),
             Case(false, false, false, true, true, ComposerControls(ComposerTrailingControl.Send(enabled = true), MicPlacement.leading, null)),
-            Case(false, false, true, false, false, ComposerControls(ComposerTrailingControl.Stop, MicPlacement.trailing, null)),
+            Case(false, false, true, false, false, ComposerControls(ComposerTrailingControl.Stop, MicPlacement.trailing, null, callsBesideStop = true)),
+            Case(false, false, true, true, false, ComposerControls(ComposerTrailingControl.Send(enabled = true), MicPlacement.trailing, null)),
             Case(true, false, false, false, true, ComposerControls(ComposerTrailingControl.Mic, MicPlacement.none, DictationControls(isFinishing = false))),
         )
         for (case in cases) {
@@ -65,6 +66,7 @@ class ComposerItemProviderLoaderTests {
                 keepsSendVisible = true, isInCall = true,
             )
             assertEquals(ComposerTrailingControl.Stop, running.trailing)
+            assertEquals(false, running.callsBesideStop)
         }
     }
 

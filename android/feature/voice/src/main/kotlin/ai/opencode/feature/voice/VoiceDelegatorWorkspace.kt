@@ -21,7 +21,6 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeUploadEvent
 import ai.opencode.server.model.SessionActivity
-import ai.opencode.server.moveToBackgroundBeforeSteer
 import ai.opencode.server.retry.RetryBudget
 import ai.opencode.server.sendPromptConfirming
 import kotlinx.coroutines.Dispatchers
@@ -433,22 +432,20 @@ class VoiceDelegatorWorkspace(
                 // One budget for the tool: finding the session, the pick, the prompt.
                 val budget = RetryBudget(start.latency.total)
                 val session = budget.required { target(arguments) }
-                val delivery = if (arguments.string("delivery") == "queue") OpenCodeDelivery.Queue else OpenCodeDelivery.Steer
                 val attachCallLog = arguments.bool("attach_call_log") ?: false
-                if (delivery == OpenCodeDelivery.Steer) heldByRequest(session, budget)?.let { return it }
+                heldByRequest(session, budget)?.let { return it }
                 val outcome = send(
                     string(arguments, "text"),
                     to = session,
-                    delivery = delivery,
                     attachCallLog = attachCallLog,
                     attachments = start.pictures,
                     budget = budget,
                 )
                 val result = linkedMapOf<String, Any?>(
                     "sent_to" to session.title,
-                    "delivery" to delivery.rawValue,
                     "message_id" to outcome.promptID,
                 )
+                outcome.waits?.let { result["waits_for_running_work"] = it }
                 if (outcome.callLogAttached) result["call_log_attached"] = true
                 return json(result)
             }
@@ -458,7 +455,7 @@ class VoiceDelegatorWorkspace(
                 val session = budget.required { target(arguments) }
                 val instruction = note(arguments) ?: "Inspect the attached voice call log from this call."
                 heldByRequest(session, budget)?.let { return it }
-                val outcome = send(instruction, to = session, delivery = OpenCodeDelivery.Steer, attachCallLog = true, budget = budget)
+                val outcome = send(instruction, to = session, attachCallLog = true, budget = budget)
                 return json(
                     mapOf(
                         "sent_to" to session.title,
@@ -494,7 +491,6 @@ class VoiceDelegatorWorkspace(
                 val outcome = send(
                     feedback.ifEmpty { "Look at the attached screenshot of the app." },
                     to = session,
-                    delivery = OpenCodeDelivery.Steer,
                     attachCallLog = arguments.bool("attach_call_log") ?: false,
                     attachments = listOfNotNull(screenshot, appLog),
                     appState = appState,
@@ -578,22 +574,6 @@ class VoiceDelegatorWorkspace(
                         )
                     },
                 )
-            }
-
-            "steer_queued" -> {
-                val session = target(arguments)
-                val messageID = string(arguments, "message_id")
-                // A steer applies a waiting pick first, as a typed Send Now does.
-                val pick = pendingPicks[session.id]
-                if (pick != null) {
-                    switchPendingPick(pick, session.id)
-                    pendingPicks.remove(session.id)
-                    effects.appliedPick(session.id, pick)
-                }
-                client.moveToBackgroundBeforeSteer(server, session.id)
-                client.setPendingInputDelivery(server, session.id, messageID, OpenCodeDelivery.Steer)
-                effects.note("Switched a queued message in “${session.title}” to steering.")
-                return json(mapOf("delivery" to "steer"))
             }
 
             "cancel_queued" -> {
@@ -796,7 +776,7 @@ class VoiceDelegatorWorkspace(
             // The session exists and is on screen whatever happens to its first
             // message, so the delegator never creates it again.
             try {
-                send(text, to = session, delivery = OpenCodeDelivery.Steer, attachments = start.pictures, isNewSession = true, budget = budget)
+                send(text, to = session, attachments = start.pictures, isNewSession = true, budget = budget)
             } catch (error: OpenCodeClientError) {
                 result["send_error"] = error.message
                 addUnconfirmed(error, result, key = "send_error")
@@ -896,7 +876,8 @@ class VoiceDelegatorWorkspace(
         effects.note("Opened “${session.title}” on the user’s screen.")
     }
 
-    private data class SendOutcome(val promptID: String, val callLogAttached: Boolean)
+    /** [waits]: behind the work that runs there. */
+    private data class SendOutcome(val promptID: String, val callLogAttached: Boolean, val waits: Boolean?)
 
     /**
      * A read or wait of an idle session: reports the reply it read and the
@@ -974,7 +955,6 @@ class VoiceDelegatorWorkspace(
     private suspend fun send(
         instruction: String,
         to: OpenCodeSession,
-        delivery: OpenCodeDelivery,
         attachCallLog: Boolean = false,
         attachments: List<OpenCodeOutgoingAttachment> = emptyList(),
         appState: VoiceAppState? = null,
@@ -1051,11 +1031,14 @@ class VoiceDelegatorWorkspace(
         // queued message leaves it waiting, as a typed queued send does: it
         // mustn't switch the run it waits behind.
         val server = start.server
-        val pick = if (delivery == OpenCodeDelivery.Queue && !isNewSession) null else pendingPicks[session.id]
+        // Unread, it may be at work: the words go all the same.
+        val waits = if (isNewSession) false else budget.optional(start.latency.optional) { client.isSessionActive(server, session.id) }
+        val pick = if (waits != false) null else pendingPicks[session.id]
         if (pick != null) {
             budget.required { switchPendingPick(pick, session.id) }
         }
-        if (delivery == OpenCodeDelivery.Steer && !isNewSession) client.moveToBackgroundBeforeSteer(server, session.id)
+        // A talk never reaches into a run: the words wait for its end, and an idle session takes them at once.
+        val delivery = OpenCodeDelivery.Queue
         // One ID for every attempt, read back if its sending ends in doubt.
         val promptID = budget.required {
             client.sendPromptConfirming(server, session.id, text, delivery, files = files.toList(), attachments = attachments, readBack = start.latency.optional)
@@ -1083,8 +1066,8 @@ class VoiceDelegatorWorkspace(
         )
         prompts += sent
         effects.tracked(sent)
-        effects.note("${if (delivery == OpenCodeDelivery.Queue) "Queued for" else "Sent to"} “${session.title}”: $instruction")
-        return SendOutcome(promptID, callLogAttached)
+        effects.note("${if (waits == true) "Queued for" else "Sent to"} “${session.title}”: $instruction")
+        return SendOutcome(promptID, callLogAttached, waits)
     }
 
     private suspend fun target(arguments: JsonObject, on: OpenCodeServer? = null): OpenCodeSession {

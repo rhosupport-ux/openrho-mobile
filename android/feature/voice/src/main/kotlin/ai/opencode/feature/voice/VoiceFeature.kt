@@ -81,6 +81,10 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         val isMuted: Boolean = false,
         val isAssistantSpeaking: Boolean = false,
         val pendingWork: List<PendingWork> = emptyList(),
+        /** The chats at work that this talk stands beside, the newest last. */
+        val besides: List<Beside> = emptyList(),
+        /** Live words of the chat that came before it was known whether they answer this talk. */
+        val heldContent: List<OpenCodeLiveContentEvent> = emptyList(),
         val captions: List<Caption> = emptyList(),
         val liveAssistantText: String = "",
         val liveAssistantItemID: String? = null,
@@ -263,6 +267,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
              */
             val move: Int = 0,
         )
+
+        /** A chat at work, asked about in a side chat. */
+        data class Beside(val sessionID: String, val title: String)
 
         /**
          * D4a: when this call last delegated into a session, and the compaction
@@ -580,6 +587,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 return targets
             }
 
+        /** The chat at work this talk stands beside. */
+        private val besideCaption: String? get() = besides.lastOrNull()?.let { localized(R.string.voice_status_beside, BesideWords.name(it.title)) }
+
         val statusText: String
             get() = when (val phase = phase) {
                 Phase.Connecting -> callPlace?.let { localized(R.string.voice_status_connecting_via, it.name) } ?: localized(R.string.voice_notification_connecting)
@@ -588,9 +598,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                     isConnectionPoor -> localized(R.string.voice_status_weak_connection)
                     isAudioInterrupted -> localized(R.string.voice_status_paused)
                     targetNeedsInput -> localized(R.string.voice_status_needs_input)
-                    isWorking -> sessionDelegator.progressCaption ?: localized(R.string.voice_status_working)
+                    isWorking -> sessionDelegator.progressCaption ?: besideCaption ?: localized(R.string.voice_status_working)
                     isAssistantSpeaking -> localized(R.string.voice_status_speaking)
-                    else -> if (isMuted) localized(R.string.voice_status_muted) else localized(R.string.voice_status_listening)
+                    else -> if (isMuted) localized(R.string.voice_status_muted) else besideCaption ?: localized(R.string.voice_status_listening)
                 }
                 is Phase.EndingAfterGoodbye -> localized(R.string.voice_status_ending)
                 Phase.Ended -> localized(R.string.voice_status_ended)
@@ -660,7 +670,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         data object ReconnectingShown : Action
         data class CallEvent(val event: VoiceCallEvent) : Action
         data class CallEnded(val errorMessage: String?) : Action
-        data class WorkAdmitted(val callID: String, val promptID: String) : Action
+        data class WorkAdmitted(val callID: String, val promptID: String, val beside: OpenCodeSession? = null) : Action
+        /** The chat a question was asked beside has come to its end. */
+        data class BesideEnded(val sessionID: String, val line: String?) : Action
 
         /** The session screen saw a finished compaction in the call's session. */
         data class CompactionObserved(val mark: State.CompactionMark) : Action
@@ -1050,15 +1062,32 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             is Action.WorkAdmitted -> {
                 val index = state.pendingWork.indexOfFirst { it.callID == action.callID }
                 if (index < 0) return Reduced(state)
-                val work = state.pendingWork[index].copy(promptID = action.promptID)
+                val sent = state.pendingWork[index]
+                val asked = sent.target ?: state.target
+                val side = action.beside
+                val work = sent.copy(promptID = action.promptID, target = if (side == null) sent.target else asked.copy(sessionID = side.id))
                 val pending = state.pendingWork.mapIndexed { i, item ->
                     when {
-                        i < index -> item.copy(superseded = true)
+                        i < index && (item.target ?: state.target).sessionID == (work.target ?: state.target).sessionID -> item.copy(superseded = true)
                         i == index -> work
                         else -> item
                     }
                 }
-                var next = state.copy(pendingWork = pending, tail = state.tail.accept(work.capture))
+                var next = state.copy(pendingWork = pending, tail = state.tail.accept(work.capture), heldContent = emptyList())
+                if (side != null) {
+                    val mainID = asked.sessionID ?: return Reduced(next)
+                    val title = side.startedBy ?: state.sessionTitle
+                    // The chat itself heard no header.
+                    if (sent.explainsHeader) next = next.copy(handoffs = next.handoffs - mainID)
+                    return Reduced(
+                        next.copy(besides = next.besides.filter { it.sessionID != mainID } + State.Beside(mainID, title)),
+                        Effect.merge(
+                            waitForWorkReply(callID = action.callID, server = asked.server, sessionID = side.id, promptID = action.promptID),
+                            if (state.besides.any { it.sessionID == mainID }) Effect.none() else watchBeside(asked.server, mainID, title),
+                        ),
+                    )
+                }
+                if (state.heldContent.isNotEmpty()) voiceCall.hearSession(state.heldContent)
                 val workTarget = work.target ?: next.target
                 val sessionID = workTarget.sessionID ?: return Reduced(next)
                 if (work.explainsHeader) {
@@ -1068,6 +1097,17 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 Reduced(
                     next,
                     waitForWorkReply(callID = action.callID, server = workTarget.server, sessionID = sessionID, promptID = action.promptID),
+                )
+            }
+
+            is Action.BesideEnded -> {
+                val next = state.copy(besides = state.besides.filter { it.sessionID != action.sessionID })
+                // What it was asked by this talk it answers itself.
+                val line = action.line ?: return Reduced(next)
+                if (state.pendingWork.any { (it.target ?: state.target).sessionID == action.sessionID }) return Reduced(next)
+                Reduced(
+                    next,
+                    Effect.run<Action> { voiceCall.announce(sessionID = action.sessionID, promptIDs = emptyList(), text = line) }.cancellable(CancelID.CallScope),
                 )
             }
 
@@ -1152,7 +1192,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             }
 
             is Action.WorkFailed -> {
-                var next = state
+                var next = state.copy(heldContent = emptyList())
                 val index = next.pendingWork.indexOfFirst { it.callID == action.callID }
                 if (index >= 0) {
                     next = next.releaseUnadmitted(next.pendingWork[index])
@@ -1169,7 +1209,14 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
 
             is Action.SessionContent -> {
                 // In this pass: an effect of its own for each batch could overtake the one before.
-                voiceCall.hearSession(action.events)
+                val here = state.pendingWork.filter(state::isHere)
+                when {
+                    state.pendingWork.isEmpty() || here.any { it.promptID != null } -> voiceCall.hearSession(action.events)
+                    // Its answer or the work it was at before: known once the words are taken.
+                    here.isNotEmpty() -> return Reduced(state.copy(heldContent = state.heldContent + action.events))
+                    // The person asked beside: what the chat writes now is no answer to them.
+                    else -> Unit
+                }
                 Reduced(state)
             }
 
@@ -1447,7 +1494,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         next.persistTranscript(endedAt = dependency(DateClient).now())
         next = next.copy(isAssistantSpeaking = false, isReconnecting = false, isAudioInterrupted = false)
             .clearLiveReply()
-            .copy(pendingWork = emptyList(), abandonedCallIDs = emptyList())
+            .copy(pendingWork = emptyList(), abandonedCallIDs = emptyList(), besides = emptyList(), heldContent = emptyList())
             .withPhase(phase)
         // The kind only: a failure's message can carry the service's own text.
         val ended = when (phase) {

@@ -139,7 +139,7 @@ class VoiceSessionToolsTests {
         val names = tools.mapNotNull { it["name"].string() }
         for (name in listOf(
             "list_sessions", "pin_session", "unpin_session", "new_session_draft", "list_projects", "open_session",
-            "read_session", "send_message", "send_call_log", "list_queued", "steer_queued", "cancel_queued",
+            "read_session", "send_message", "send_call_log", "list_queued", "cancel_queued",
             "list_requests", "reply_permission", "answer_question", "dismiss_question", "end_call",
             "create_session", "wait_for_session", "interrupt_session", "search_sessions", "list_servers",
         )) {
@@ -478,6 +478,7 @@ class VoiceModelToolsTests {
         val applied = Locked(listOf<String>())
         val notes = Locked(listOf<String>())
         val prompts = Locked(listOf<String>())
+        val isWorking = Locked(false)
     }
 
     private fun workspace(
@@ -496,9 +497,8 @@ class VoiceModelToolsTests {
             getSession = { _, id -> sessions.firstOrNull { it.id == id } ?: throw OpenCodeClientError("No session $id") },
             switchModel = { _, id, ref -> calls.switched.update { it + "$id ${ref.providerID}/${ref.id} ${ref.variant ?: "-"}" } },
             createSession = { _, directory, _ -> OpenCodeSession(id = "ses_new", serverTitle = "New", projectID = "p", directory = directory, updatedAt = distantPast) },
-            moveToBackground = { _, _ -> },
-            setPendingInputDelivery = { _, _, _, _ -> },
-            // Every steer reads its target's requests first: none here.
+            isSessionActive = { _, _ -> calls.isWorking.value },
+            // Every message reads its target's requests first: none here.
             familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
             sendDeliveredPrompt = { _, id, _, _ ->
                 calls.prompts.update { it + id }
@@ -625,26 +625,20 @@ class VoiceModelToolsTests {
 
     /**
      * A queued message mustn't switch the run it waits behind, as a typed
-     * queued send doesn't: the pick waits for a steer.
+     * queued send doesn't: the pick waits until the work is done.
      */
     @Test fun aQueuedPromptLeavesTheScreensPickWaiting() = runBlocking {
         val calls = Calls()
         val pick = OpenCodeModelRef(id = "gpt-5.5", providerID = "openai", variant = "xhigh")
         val tools = workspace(calls, viewing = fable, viewingModel = pick)
-        obj(tools, "send_message", """{"text":"After this, update the docs","delivery":"queue"}""")
+        calls.isWorking.update { true }
+        assertEquals(true, obj(tools, "send_message", """{"text":"After this, update the docs"}""")["waits_for_running_work"].bool())
         assertEquals(listOf("prompt ses_fable"), calls.switched.value)
         assertTrue(calls.applied.value.isEmpty())
-        obj(tools, "send_message", """{"text":"Fix it"}""")
+        calls.isWorking.update { false }
+        assertEquals(false, obj(tools, "send_message", """{"text":"Fix it"}""")["waits_for_running_work"].bool())
         assertEquals(listOf("prompt ses_fable", "ses_fable openai/gpt-5.5 xhigh", "prompt ses_fable"), calls.switched.value)
         assertEquals(listOf("ses_fable openai/gpt-5.5 xhigh"), calls.applied.value)
-
-        // Steering the queued message applies the pick first.
-        val steered = Calls()
-        val other = workspace(steered, viewing = fable, viewingModel = pick)
-        obj(other, "send_message", """{"text":"After this, update the docs","delivery":"queue"}""")
-        obj(other, "steer_queued", """{"message_id":"msg_1"}""")
-        assertEquals(listOf("prompt ses_fable", "ses_fable openai/gpt-5.5 xhigh"), steered.switched.value)
-        assertEquals(listOf("ses_fable openai/gpt-5.5 xhigh"), steered.applied.value)
     }
 
     @Test fun switchModelRefusesUnknownModelsAndVariants() = runBlocking {

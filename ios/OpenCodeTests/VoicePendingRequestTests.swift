@@ -49,11 +49,6 @@ struct VoicePendingRequestTests {
     #expect((held["note"] as? String)?.contains("A message never answers it. When the user approved, picked, or answered, that is the answer: answer_question") == true)
     #expect((held["note"] as? String)?.contains("A request for more or other work isn't an answer") == true)
     #expect(prompts.value == 0)
-
-    // A deliberate queue waits behind the form anyway.
-    let queued = try object(await tools.run(.init(callID: "c", name: "send_message", arguments: #"{"text":"Then tidy up","delivery":"queue"}"#)))
-    #expect(queued["not_sent"] == nil)
-    #expect(prompts.value == 1)
   }
 
   @Test func aGlobalFormDoesntHoldASteer() async throws {

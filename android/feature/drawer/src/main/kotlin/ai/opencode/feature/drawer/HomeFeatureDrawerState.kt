@@ -412,6 +412,7 @@ fun HomeFeature.State.notingViewAcknowledged(sessionID: String, idle: Long): Hom
 fun HomeFeature.State.hasUnreadWatermark(session: OpenCodeSession): Boolean {
     val key = sessionKey(session.id)
     if (key in manuallyUnreadSessionKeys) return true
+    if (session.isBeside) return false
     session.idleMilliseconds?.let { idle -> return idle > (session.viewedMilliseconds ?: -1) }
     sessionReadDates[key]?.let { return it < session.updatedAt }
     return false

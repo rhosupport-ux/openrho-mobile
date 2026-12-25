@@ -812,11 +812,11 @@ nonisolated extension VoiceSessionDelegator.Client: DependencyKey {
             )
           }
           let built = makePrompt(for: picked.sessionID)
-          await client.moveToBackgroundBeforeSteer(server, picked.sessionID)
+          // Never in the middle of its work.
           do throws(OpenCodeClientError) {
             let promptID = try await budget.required { () throws(OpenCodeClientError) in
               try await client.sendPromptConfirming(
-                server, picked.sessionID, built.text, .steer, attachments: submission.pictures, messageID: submission.messageID
+                server, picked.sessionID, built.text, .queue, attachments: submission.pictures, messageID: submission.messageID
               )
             }
             return .init(
@@ -843,11 +843,10 @@ nonisolated extension VoiceSessionDelegator.Client: DependencyKey {
               throw OpenCodeClientError(message: "That session was deleted.", statusCode: 404)
             }
             let built = makePrompt(for: viewing.id)
-            await client.moveToBackgroundBeforeSteer(server, viewing.id)
             do throws(OpenCodeClientError) {
               let promptID = try await budget.required { () throws(OpenCodeClientError) in
                 try await client.sendPromptConfirming(
-                  server, viewing.id, built.text, .steer, attachments: submission.pictures, messageID: submission.messageID
+                  server, viewing.id, built.text, .queue, attachments: submission.pictures, messageID: submission.messageID
                 )
               }
               return .init(

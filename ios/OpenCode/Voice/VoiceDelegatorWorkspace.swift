@@ -328,18 +328,17 @@ actor VoiceDelegatorWorkspace {
       // One budget for the tool: finding the session, the pick, the prompt.
       let budget = RetryBudget(start.latency.total)
       let session = try await budget.required { () throws(OpenCodeClientError) in try await target(arguments) }
-      let delivery: OpenCodeDelivery = (arguments["delivery"] as? String) == "queue" ? .queue : .steer
       let attachCallLog = arguments["attach_call_log"] as? Bool ?? false
-      if delivery == .steer, let held = await heldByRequest(session, budget: budget) { return held }
+      if let held = await heldByRequest(session, budget: budget) { return held }
       let outcome = try await send(
         try Self.string(arguments, "text"),
         to: session,
-        delivery: delivery,
         attachCallLog: attachCallLog,
         attachments: start.pictures,
         budget: budget
       )
-      var result: [String: Any] = ["sent_to": session.title, "delivery": delivery.rawValue, "message_id": outcome.promptID]
+      var result: [String: Any] = ["sent_to": session.title, "message_id": outcome.promptID]
+      if let waits = outcome.waits { result["waits_for_running_work"] = waits }
       if outcome.callLogAttached { result["call_log_attached"] = true }
       return Self.json(result)
 
@@ -348,7 +347,7 @@ actor VoiceDelegatorWorkspace {
       let session = try await budget.required { () throws(OpenCodeClientError) in try await target(arguments) }
       let instruction = Self.note(arguments) ?? "Inspect the attached voice call log from this call."
       if let held = await heldByRequest(session, budget: budget) { return held }
-      let outcome = try await send(instruction, to: session, delivery: .steer, attachCallLog: true, budget: budget)
+      let outcome = try await send(instruction, to: session, attachCallLog: true, budget: budget)
       return Self.json([
         "sent_to": session.title,
         "message_id": outcome.promptID,
@@ -381,7 +380,6 @@ actor VoiceDelegatorWorkspace {
       let outcome = try await send(
         feedback.isEmpty ? "Look at the attached screenshot of the app." : feedback,
         to: session,
-        delivery: .steer,
         attachCallLog: arguments["attach_call_log"] as? Bool ?? false,
         attachments: [screenshot] + (appLog.map { [$0] } ?? []),
         appState: appState,
@@ -462,20 +460,6 @@ actor VoiceDelegatorWorkspace {
       return Self.json(inputs.filter { !$0.isCompaction && $0.notice == nil }.map {
         ["message_id": $0.id, "delivery": $0.delivery.rawValue, "text": VoiceWorkClient.excerpt(VoiceHandoff.parse($0.text)?.instruction ?? $0.text, limit: 300)] as [String: Any]
       })
-
-    case "steer_queued":
-      let session = try await target(arguments)
-      let messageID = try Self.string(arguments, "message_id")
-      // A steer applies a waiting pick first, as a typed Send Now does.
-      if let pick = pendingPicks[session.id] {
-        try await switchPendingPick(pick, in: session.id)
-        pendingPicks[session.id] = nil
-        await effects.appliedPick(session.id, pick)
-      }
-      await client.moveToBackgroundBeforeSteer(server, session.id)
-      try await client.setPendingInputDelivery(server, session.id, messageID, .steer)
-      await effects.note("Switched a queued message in “\(session.title)” to steering.")
-      return Self.json(["delivery": "steer"])
 
     case "cancel_queued":
       let session = try await target(arguments)
@@ -562,7 +546,7 @@ actor VoiceDelegatorWorkspace {
         // The session exists and is on screen whatever happens to its first
         // message, so the delegator never creates it again.
         do throws(OpenCodeClientError) {
-          _ = try await send(text, to: session, delivery: .steer, attachments: start.pictures, isNewSession: true, budget: budget)
+          _ = try await send(text, to: session, attachments: start.pictures, isNewSession: true, budget: budget)
         } catch {
           result["send_error"] = error.message
           Self.addUnconfirmed(error, to: &result, key: "send_error")
@@ -780,6 +764,8 @@ actor VoiceDelegatorWorkspace {
   private struct SendOutcome: Sendable {
     var promptID: String
     var callLogAttached: Bool
+    /// Behind the work that runs there.
+    var waits: Bool?
   }
 
   /// A read or wait of an idle session: reports the reply it read and the
@@ -851,7 +837,6 @@ actor VoiceDelegatorWorkspace {
   private func send(
     _ instruction: String,
     to session: OpenCodeSession,
-    delivery: OpenCodeDelivery,
     attachCallLog: Bool = false,
     attachments: [OpenCodeOutgoingAttachment] = [],
     appState: VoiceAppState? = nil,
@@ -913,11 +898,17 @@ actor VoiceDelegatorWorkspace {
     // queued message leaves it waiting, as a typed queued send does: it
     // mustn't switch the run it waits behind.
     let server = start.server
-    let pick = delivery == .queue && !isNewSession ? nil : pendingPicks[session.id]
+    // Unread, it may be at work: the words go all the same.
+    let waits: Bool? = isNewSession ? false : await budget.optional(start.latency.optional) { [client] () throws(OpenCodeClientError) in
+      try await client.isSessionActive(server, session.id)
+    }
+    let pick = waits != false ? nil : pendingPicks[session.id]
     if let pick {
       try await budget.required { () throws(OpenCodeClientError) in try await switchPendingPick(pick, in: session.id) }
     }
-    if delivery == .steer, !isNewSession { await client.moveToBackgroundBeforeSteer(server, session.id) }
+    // A talk never reaches into a run: the words wait for its end, and an
+    // idle session takes them at once.
+    let delivery = OpenCodeDelivery.queue
     // One ID for every attempt, read back if its sending ends in doubt.
     let promptID = try await budget.required { () throws(OpenCodeClientError) in
       try await client.sendPromptConfirming(server, session.id, text, delivery, files: files, attachments: attachments, readBack: start.latency.optional)
@@ -949,8 +940,8 @@ actor VoiceDelegatorWorkspace {
     )
     prompts.append(sent)
     await effects.tracked(sent)
-    await effects.note("\(delivery == .queue ? "Queued for" : "Sent to") “\(session.title)”: \(instruction)")
-    return SendOutcome(promptID: promptID, callLogAttached: callLogAttached)
+    await effects.note("\(waits == true ? "Queued for" : "Sent to") “\(session.title)”: \(instruction)")
+    return SendOutcome(promptID: promptID, callLogAttached: callLogAttached, waits: waits)
   }
 
   private func target(

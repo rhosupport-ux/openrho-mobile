@@ -77,11 +77,11 @@ struct VoiceFeatureTests {
       }
       $0.openCodeClient.getSession = { _, id in id == other.id ? other : session }
       $0.openCodeClient.sendDeliveredPrompt = { _, sessionID, text, delivery in
-        #expect(delivery == .steer)
+        #expect(delivery == .queue)
         prompts.withValue { $0.append((sessionID, text)) }
         return "msg_fix"
       }
-      $0.openCodeClient.moveToBackground = { _, id in #expect(id == other.id) }
+      $0.openCodeClient.isSessionActive = { _, _ in false }
       $0.openCodeClient.message = { _, _, _ throws(OpenCodeClientError) in
         throw OpenCodeClientError(message: "Offline")
       }
@@ -206,15 +206,15 @@ struct VoiceFeatureTests {
   }
 
   /// "Yes, let it run the tests, pick Postgres, and after that also update
-  /// the docs. Actually send that now. Thanks, bye." Requests are answered,
-  /// a queued message is switched to steering, and the call ends once the
+  /// the docs. Actually leave the docs. Thanks, bye." Requests are answered,
+  /// a waiting message is withdrawn, and the call ends once the
   /// goodbye has played.
-  @Test func delegatorAnswersRequestsSteersQueuedWorkAndEndsTheCall() async throws {
+  @Test func delegatorAnswersRequestsNeverInterruptsAndEndsTheCall() async throws {
     var voice = VoiceFeature.State(server: server, session: session)
     voice.phase = .live
     voice.usesDelegator = true
     voice.$apiKey.withLock { $0 = "sk-test" }
-    _ = voice.tail.record(.user, "Yes let it run the tests, pick Postgres, then also update the docs, actually send that now. Bye", id: "u1")
+    _ = voice.tail.record(.user, "Yes let it run the tests, pick Postgres, then also update the docs, actually leave the docs. Bye", id: "u1")
     let replies = LockIsolated<[String]>([])
     let deliveries = LockIsolated<[String]>([])
     let listed = LockIsolated<String>("")
@@ -238,11 +238,11 @@ struct VoiceFeatureTests {
           return .init(id: "r2", calls: [
             .init(callID: "t2", name: "reply_permission", arguments: #"{"request_id":"perm_1","decision":"once"}"#),
             .init(callID: "t3", name: "answer_question", arguments: #"{"form_id":"form_1","answers":{"db":"pg"}}"#),
-            .init(callID: "t4", name: "send_message", arguments: #"{"text":"Update the docs","delivery":"queue"}"#),
+            .init(callID: "t4", name: "send_message", arguments: #"{"text":"Update the docs"}"#),
           ], text: "")
         case "t4":
           return .init(id: "r3", calls: [
-            .init(callID: "t5", name: "steer_queued", arguments: #"{"message_id":"msg_docs"}"#),
+            .init(callID: "t5", name: "cancel_queued", arguments: #"{"message_id":"msg_docs"}"#),
             .init(callID: "t6", name: "end_call", arguments: "{}"),
           ], text: "")
         default:
@@ -262,7 +262,8 @@ struct VoiceFeatureTests {
         deliveries.withValue { $0.append("send:\(delivery?.rawValue ?? "-")") }
         return "msg_docs"
       }
-      $0.openCodeClient.setPendingInputDelivery = { _, _, id, delivery in deliveries.withValue { $0.append("\(id):\(delivery.rawValue)") } }
+      $0.openCodeClient.isSessionActive = { _, _ in true }
+      $0.openCodeClient.cancelPendingInput = { _, _, id in deliveries.withValue { $0.append("\(id):cancelled") } }
       $0.openCodeClient.moveToBackground = { _, id in deliveries.withValue { $0.append("background:\(id)") } }
       $0.voiceCall.completeFunction = { _, _ in }
       $0.voiceCall.end = {}
@@ -274,8 +275,8 @@ struct VoiceFeatureTests {
     // It read the requests before acting on them.
     #expect(listed.value.contains("perm_1") && listed.value.contains("swift test") && listed.value.contains("Postgres"))
     #expect(replies.value == ["perm_1:once", "form_1:true"])
-    // Queuing leaves the running work be; steering moves it to the background first.
-    #expect(deliveries.value == ["send:queue", "background:\(session.id)", "msg_docs:steer"])
+    // Nothing reaches into the running work.
+    #expect(deliveries.value == ["send:queue", "msg_docs:cancelled"])
     // The goodbye plays, then the call ends.
     #expect(store.state.phase == .endingAfterGoodbye(spoken: false))
     await store.send(.callEvent(.assistantDone(itemID: "a1", text: "Done. Talk soon!")))

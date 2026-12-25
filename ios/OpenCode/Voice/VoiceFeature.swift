@@ -129,6 +129,11 @@ struct VoiceFeature {
     var isMuted = false
     var isAssistantSpeaking = false
     var pendingWork: [PendingWork] = []
+    /// The chats at work that this talk stands beside, the newest last.
+    var besides: [Beside] = []
+    /// Live words of the chat that came before it was known whether they
+    /// answer this talk.
+    var heldContent: [OpenCodeLiveContentEvent] = []
     var captions: [Caption] = []
     var liveAssistantText = ""
     var liveAssistantItemID: String?
@@ -532,9 +537,9 @@ struct VoiceFeature {
       case .live where isConnectionPoor: "Weak connection"
       case .live where isAudioInterrupted: "Paused"
       case .live where targetNeedsInput: "Needs your input"
-      case .live where isWorking: sessionDelegator.progressCaption ?? "Working"
+      case .live where isWorking: sessionDelegator.progressCaption ?? besideCaption ?? "Working"
       case .live where isAssistantSpeaking: "Speaking"
-      case .live: isMuted ? "Muted" : "Listening"
+      case .live: isMuted ? "Muted" : besideCaption ?? "Listening"
       case .endingAfterGoodbye: "Ending…"
       case .ended: "Ended"
       case .dropped: "Call ended"
@@ -556,7 +561,9 @@ struct VoiceFeature {
     case reconnectingShown
     case callEvent(VoiceCallEvent)
     case callEnded(errorMessage: String?)
-    case workAdmitted(callID: String, promptID: String)
+    case workAdmitted(callID: String, promptID: String, beside: OpenCodeSession? = nil)
+    /// The chat a question was asked beside has come to its end.
+    case besideEnded(sessionID: String, line: String?)
     /// The session screen saw a finished compaction in the call's session.
     case compactionObserved(State.CompactionMark)
     case sessionStarted(callID: String, OpenCodeSession)
@@ -961,13 +968,17 @@ struct VoiceFeature {
       case .targetChanged:
         return retargetCall(&state)
 
-      case let .workAdmitted(callID, promptID):
+      case let .workAdmitted(callID, promptID, side):
         guard let index = state.pendingWork.firstIndex(where: { $0.callID == callID }) else { return .none }
-        for earlier in 0..<index {
+        let held = state.heldContent
+        state.heldContent = []
+        if let side { return standBeside(&state, side, at: index, callID: callID, promptID: promptID) }
+        for earlier in 0..<index where state.sessionID(of: state.pendingWork[earlier]) == state.sessionID(of: state.pendingWork[index]) {
           state.pendingWork[earlier].superseded = true
         }
         state.pendingWork[index].promptID = promptID
         state.tail.accept(state.pendingWork[index].capture)
+        if !held.isEmpty { voiceCall.hearSession(held) }
         let workTarget = state.pendingWork[index].target ?? state.target
         guard let sessionID = workTarget.sessionID else { return .none }
         if state.pendingWork[index].explainsHeader {
@@ -980,6 +991,9 @@ struct VoiceFeature {
           sessionID: sessionID,
           promptID: promptID
         )
+
+      case let .besideEnded(sessionID, line):
+        return leaveBeside(&state, sessionID: sessionID, line: line)
 
       case let .compactionObserved(mark):
         state.compactions[mark.sessionID] = mark.compactionID
@@ -1120,6 +1134,7 @@ struct VoiceFeature {
         return settleSessionDelegatorTurns(&state, initialWatchEffects: state.replyWatch.step(event))
 
       case let .workFailed(callID, message):
+        state.heldContent = []
         if let index = state.pendingWork.firstIndex(where: { $0.callID == callID }) {
           state.releaseUnadmitted(state.pendingWork[index])
           state.pendingWork.remove(at: index)
@@ -1136,7 +1151,7 @@ struct VoiceFeature {
 
       case let .sessionContent(events):
         // In this pass: an effect of its own for each batch could overtake the one before.
-        voiceCall.hearSession(events)
+        hearContent(&state, events)
         return .none
 
       case .sessionNeedsInput:

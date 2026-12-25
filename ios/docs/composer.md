@@ -277,7 +277,8 @@ extra attempts; the identity is observational only (network-resilience.md).
     Voice on and calls.
   - On a call: End in the same place (Stop too gives way to it). The call holds the
     microphone, so dictation leaves until it ends.
-  - During a run: mic · Stop, Stop in Send's place. Typing swaps Send in.
+  - During a run: mic · Talk · Stop, Stop in Send's place. A talk then goes on beside
+    the work (`BesideTalk`) and never interrupts it. Typing swaps Send in for both.
   - Dictating: the recording's controls.
 - Stop only ever stops, on a tap (`ComposerTapButton`, as Talk and End; a press held past
   `ComposerCallPress.tapWindow` does nothing on release, so a resting thumb can't

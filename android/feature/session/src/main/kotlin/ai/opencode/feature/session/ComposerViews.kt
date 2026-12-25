@@ -488,6 +488,8 @@ data class ComposerControls(
     val trailing: ComposerTrailingControl,
     val secondaryMic: MicPlacement,
     val dictation: DictationControls?,
+    /** A chat at work can be talked with: the call button stands beside Stop. */
+    val callsBesideStop: Boolean = false,
 ) {
     enum class MicPlacement { none, leading, trailing }
     data class DictationControls(val isFinishing: Boolean)
@@ -507,7 +509,7 @@ data class ComposerControls(
         ): ComposerControls {
             val dictation = if (isDictating || isFinishing) DictationControls(isFinishing) else null
             // Empty and idle: the call button holds Send's place and dictation sits beside it.
-            // During a run Stop takes the place and the call waits.
+            // During a run Stop takes the place and the call stands beside it.
             val trailing: ComposerTrailingControl = when {
                 canSend -> ComposerTrailingControl.Send(enabled = true)
                 isRunning -> ComposerTrailingControl.Stop
@@ -523,7 +525,8 @@ data class ComposerControls(
                 expanded -> MicPlacement.leading
                 else -> MicPlacement.trailing
             }
-            return ComposerControls(trailing, secondaryMic, dictation)
+            val callsBesideStop = trailing == ComposerTrailingControl.Stop && canCall && !isInCall && dictation == null
+            return ComposerControls(trailing, secondaryMic, dictation, callsBesideStop)
         }
     }
 }

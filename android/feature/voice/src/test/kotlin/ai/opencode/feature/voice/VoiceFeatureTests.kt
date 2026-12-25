@@ -47,14 +47,14 @@ class VoiceFeatureTests {
 
     /**
      * "Yes, let it run the tests, pick Postgres, and after that also update
-     * the docs. Actually send that now. Thanks, bye." Requests are answered,
-     * a queued message is switched to steering, and the call ends once the
+     * the docs. Actually leave the docs. Thanks, bye." Requests are answered,
+     * a waiting message is withdrawn, and the call ends once the
      * goodbye has played.
      */
-    @Test fun delegatorAnswersRequestsSteersQueuedWorkAndEndsTheCall() = voiceTest { harness ->
+    @Test fun delegatorAnswersRequestsNeverInterruptsAndEndsTheCall() = voiceTest { harness ->
         h = harness
         var voice = h.state { State(server, session) }.live().copy(usesDelegator = true)
-        voice = record(voice, VoiceTranscriptTail.Role.user, "Yes let it run the tests, pick Postgres, then also update the docs, actually send that now. Bye", id = "u1")
+        voice = record(voice, VoiceTranscriptTail.Role.user, "Yes let it run the tests, pick Postgres, then also update the docs, actually leave the docs. Bye", id = "u1")
         val replies = LockIsolated(listOf<String>())
         val deliveries = LockIsolated(listOf<String>())
         val listed = LockIsolated("")
@@ -78,14 +78,14 @@ class VoiceFeatureTests {
                             listOf(
                                 call("t2", "reply_permission", """{"request_id":"perm_1","decision":"once"}"""),
                                 call("t3", "answer_question", """{"form_id":"form_1","answers":{"db":"pg"}}"""),
-                                call("t4", "send_message", """{"text":"Update the docs","delivery":"queue"}"""),
+                                call("t4", "send_message", """{"text":"Update the docs"}"""),
                             ),
                         )
                     }
                     "t4" -> response(
                         "r3",
                         listOf(
-                            call("t5", "steer_queued", """{"message_id":"msg_docs"}"""),
+                            call("t5", "cancel_queued", """{"message_id":"msg_docs"}"""),
                             call("t6", "end_call", "{}"),
                         ),
                     )
@@ -106,7 +106,8 @@ class VoiceFeatureTests {
                     deliveries.append("send:${delivery?.rawValue ?: "-"}")
                     "msg_docs"
                 },
-                setPendingInputDelivery = { _, _, id, delivery -> deliveries.append("$id:${delivery.rawValue}") },
+                isSessionActive = { _, _ -> true },
+                cancelPendingInput = { _, _, id -> deliveries.append("$id:cancelled") },
                 moveToBackground = { _, id -> deliveries.append("background:$id") },
             )
             voiceCall { copy(completeFunction = { _, _ -> }, end = {}) }
@@ -119,8 +120,8 @@ class VoiceFeatureTests {
         // It read the requests before acting on them.
         assertTrue(listed.value.contains("perm_1") && listed.value.contains("swift test") && listed.value.contains("Postgres"))
         assertEquals(listOf("perm_1:once", "form_1:true"), replies.value)
-        // Queuing leaves the running work be; steering moves it to the background first.
-        assertEquals(listOf("send:queue", "background:${session.id}", "msg_docs:steer"), deliveries.value)
+        // Nothing reaches into the running work.
+        assertEquals(listOf("send:queue", "msg_docs:cancelled"), deliveries.value)
         // The goodbye plays, then the call ends.
         assertEquals(State.Phase.EndingAfterGoodbye(spoken = false), store.state.phase)
         store.send(Action.CallEvent(VoiceCallEvent.AssistantDone(itemID = "a1", text = "Done. Talk soon!")))

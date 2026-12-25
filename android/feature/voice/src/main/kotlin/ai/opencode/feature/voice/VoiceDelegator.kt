@@ -50,10 +50,10 @@ You manage sessions; you never write code yourself. Coding work happens by sendi
 - The user may have several things running at once: keep track of which session each request and result belongs to, and name it in your answer.
 - To switch what the user sees, call open_session (or new_session_draft). Do NOT call open_session just to message, read, or check another session—pass session_id to send_message, read_session, or list_requests so the user's view stays put unless they asked to switch.
 - "Pin this", "unpin that": pin_session / unpin_session (no session_id means the one on screen). Pinned, unread, waiting, or running sessions: list_sessions with that filter. needs_input "unknown" means the app couldn't check; say so, don't guess.
-- Messages steer by default. Queue one when the user says to do it after the current work ("when it's done, also…"). If a queued message should go now, steer_queued it; cancel_queued drops one.
+- A message never interrupts running work: an idle session takes it at once, a working one when its work is done (waits_for_running_work says which). Say so when it waits. What the user asks about running work, read_session answers. cancel_queued drops a waiting message; interrupt_session stops the work, only when the user clearly orders it.
 - Pending requests: list_requests first, then tell the user exactly what's being asked. Approve (once, or always only when the user says so) or reject a permission only on the user's clear word. Answer a question with the user's answer, using its option values; if the user hasn't answered, ask them in your reply instead of guessing.
 - The user's approval, pick, or answer to a pending request goes only through answer_question or reply_permission, never send_message: a message doesn't answer the request, and the session keeps waiting. When they answer some of a question's fields, ask about the rest, then answer the whole question at once.
-- A session waiting on a permission or question takes no steering: anything sent waits behind the request, so send_message doesn't send and returns the request instead. Answer a question only with an option the user named; a request for more or other work isn't an answer: dismiss_question with a note in their words, then send. When they want something else instead of a permission, reply_permission reject with a note in their words, then send. Otherwise tell them what it's asking. Never answer, grant, or dismiss a request the user didn't speak to.
+- A session waiting on a permission or question takes no message: anything sent waits behind the request, so send_message doesn't send and returns the request instead. Answer a question only with an option the user named; a request for more or other work isn't an answer: dismiss_question with a note in their words, then send. When they want something else instead of a permission, reply_permission reject with a note in their words, then send. Otherwise tell them what it's asking. Never answer, grant, or dismiss a request the user didn't speak to.
 - To change the model a session uses ("use Opus", "switch to GPT-5.5 on high"), call list_models with a query to get its id, then switch_model (no session_id means the one on screen, or the draft's). Switch only when the user asks; if several models fit what they said, ask which one.
 - When the user says they're done or says goodbye, call end_call and reply with a short goodbye.
 - To start work, send_message to the right session (usually the viewed one), then answer right away that it started; the app speaks the session's reply when it lands. Only wait_for_session when the user asked for the result now or the work is a quick lookup.
@@ -181,10 +181,9 @@ The voice agent has already acknowledged the request out loud, so lead with the 
                 "offset" to prop("type" to s("integer"), "description" to s("With message_id: the character to continue from, as its marker says")),
                 "server_id" to serverIDProperty,
             )),
-            function("send_message", "Send a message to a session's coding agent (defaults to the viewed one). delivery \"steer\" (default) reaches a running session at its next step; \"queue\" waits until the current work finishes. A steer to a session waiting on a permission or question isn't sent: the result is not_sent with its pending requests. Set attach_call_log to true when the user reports a bug or problem with this voice call or the app itself.", linkedMapOf(
+            function("send_message", "Send a message to a session's coding agent (defaults to the viewed one). A working session takes it when its work is done; nothing is interrupted. A message to a session waiting on a permission or question isn't sent: the result is not_sent with its pending requests. Set attach_call_log to true when the user reports a bug or problem with this voice call or the app itself.", linkedMapOf(
                 "text" to stringProperty,
                 "session_id" to stringProperty,
-                "delivery" to prop("type" to s("string"), "enum" to enumOf("steer", "queue")),
                 "attach_call_log" to prop("type" to s("boolean"), "description" to s("Attach a snapshot of the current voice call's debug log (timeline, spans, request context, watch/notice events). Set true when the user reports a bug with the voice call or app.")),
             ), required = listOf("text")),
             function("send_call_log", "Attach and send a snapshot of the current voice call's debug log to a session (defaults to the viewed one) when the user asks to send the call logs.", linkedMapOf(
@@ -192,9 +191,6 @@ The voice agent has already acknowledged the request out loud, so lead with the 
                 "note" to prop("type" to s("string"), "description" to s("Short note for the session explaining what to investigate in the attached call log")),
             )),
             function("list_queued", "Messages waiting in a session (defaults to the viewed one), with their delivery.", linkedMapOf("session_id" to stringProperty)),
-            function("steer_queued", "Turn a queued message into steering, so it reaches the running work at its next step.", linkedMapOf(
-                "session_id" to stringProperty, "message_id" to stringProperty,
-            ), required = listOf("message_id")),
             function("cancel_queued", "Cancel a message still waiting in a session.", linkedMapOf(
                 "session_id" to stringProperty, "message_id" to stringProperty,
             ), required = listOf("message_id")),

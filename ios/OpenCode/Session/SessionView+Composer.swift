@@ -989,6 +989,7 @@ extension SessionView {
                     .background { if ComposerExpandTrace.isEnabled { ComposerExpandProbeView(role: .mic) } }
                     #endif
                 }
+                if composerControls.talksBesideStop { trailingButton(.talk) }
                 trailingButton(composerControls.trailing)
                   #if DEBUG
                   .background { if ComposerExpandTrace.isEnabled { ComposerExpandProbeView(role: .send) } }

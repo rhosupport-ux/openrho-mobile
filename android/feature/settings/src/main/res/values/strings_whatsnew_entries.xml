@@ -214,4 +214,10 @@
     <string name="settings_whatsnew_entry_at_work_now_summary">My Servers has a page for every computer you saved: how it is doing, and the chats working on it right now.</string>
     <string name="settings_whatsnew_entry_at_work_now_detail_1">Tap a chat to open it, even on another computer: the phone switches there first.</string>
     <string name="settings_whatsnew_entry_at_work_now_example">Open You, My Servers, then At Work Now</string>
+    <string name="settings_whatsnew_entry_talk_while_title">Talk While It Works</string>
+    <string name="settings_whatsnew_entry_talk_while_summary">Ask how it’s going without disturbing the work.</string>
+    <string name="settings_whatsnew_entry_talk_while_detail_1">While a chat works, tap the wave beside Stop. A side chat answers from what the work has done so far.</string>
+    <string name="settings_whatsnew_entry_talk_while_detail_2">Ask for something new and it waits until the work is done. Only your clear word stops the work.</string>
+    <string name="settings_whatsnew_entry_talk_while_detail_3">When the work ends, the call tells you. Needs OpenRho 2.6 or later on your computer.</string>
+    <string name="settings_whatsnew_entry_talk_while_example">“How far are you?”</string>
 </resources>

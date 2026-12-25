@@ -81,11 +81,6 @@ class VoicePendingRequestTests {
         assertTrue(note, note?.contains("A request for more or other work isn't an answer") == true)
         assertEquals(0, prompts.value)
         assertTrue("Only the target is read", readIDs.value.all { it == listOf("ses_workshop") })
-
-        // A deliberate queue waits behind the form anyway.
-        val queued = jsonObject(tools.run(call("""{"text":"Then tidy up","delivery":"queue"}""")))
-        assertNull(queued["not_sent"])
-        assertEquals(1, prompts.value)
     }
 
     @Test fun aGlobalFormDoesntHoldASteer() = runBlocking<Unit> {

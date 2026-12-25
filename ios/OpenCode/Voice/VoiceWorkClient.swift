@@ -19,6 +19,16 @@ nonisolated struct VoiceWorkTarget: Equatable, Sendable {
   var newSessionID: String? = nil
   /// Set only on a submission: the message box's pictures it carries.
   var pictures: [OpenCodeOutgoingAttachment] = []
+  /// Set only on a submission: the chat's title, and whether a question on
+  /// its screen waits for the person.
+  var title: String? = nil
+  var waitsForPerson = false
+
+  func at(_ sessionID: String) -> Self {
+    var other = self
+    other.sessionID = sessionID
+    return other
+  }
 }
 
 nonisolated struct VoiceWorkAdmission: Equatable, Sendable {
@@ -29,6 +39,13 @@ nonisolated struct VoiceWorkAdmission: Equatable, Sendable {
   var createdSession: OpenCodeSession?
   /// The submission's model was refused, so its prompt wasn't sent.
   var modelError: OpenCodeClientError? = nil
+  /// The chat was at work: the side chat that answers instead.
+  var beside: OpenCodeSession? = nil
+  /// The chat was at work and could have no side chat: the words wait there
+  /// for the end of it.
+  var waitsBehindWork = false
+  /// The submission's model still waits: it never changes a run.
+  var leavesModel = false
 }
 
 /// Work a session started in the background for a prompt the call watched
@@ -285,8 +302,9 @@ actor VoiceWorkCoordinator {
 }
 
 nonisolated struct VoiceWorkClient: Sendable {
-  /// Admits one delegation as steering, so a follow-up reaches a running
-  /// session at its next step and an idle one starts at once.
+  /// Sends what the person said to an idle session, and beside one that
+  /// works (`BesideTalk`). A computer before OpenRho 2.6 gets it as
+  /// steering, at the next step of a run.
   var submit: @Sendable (_ target: VoiceWorkTarget, _ text: String) async throws(OpenCodeClientError) -> VoiceWorkAdmission
   /// Waits for the run to settle and returns the attributed assistant text.
   var awaitReply: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ promptID: String) async throws(OpenCodeClientError) -> String?
@@ -328,6 +346,9 @@ nonisolated struct VoiceWorkClient: Sendable {
   var noteActiveSessions: @Sendable (_ server: OpenCodeServer, _ activeSessionIDs: Set<String>) async -> Void = { _, _ in }
   /// Recent plain-text messages for the voice model's context.
   var recentMessages: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ limit: Int) async throws(OpenCodeClientError) -> [String]
+  /// How the session's last run ended: `succeeded`, `failed` or
+  /// `interrupted`.
+  var outcome: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> String? = { _, _ in nil }
 }
 
 nonisolated extension VoiceWorkClient: DependencyKey {
@@ -335,12 +356,16 @@ nonisolated extension VoiceWorkClient: DependencyKey {
 
   /// The live client on its own coordinator: tests get a fresh one.
   static func live(_ coordinator: VoiceWorkCoordinator) -> Self {
-    Self(
+    let beside = BesideTalk()
+    return Self(
       submit: { target, text throws(OpenCodeClientError) in
         @Dependency(\.openCodeClient) var client
         // One budget for the delegation, as for a delegator tool: creating,
         // the model, and the prompt retry within what's left of it.
         let budget = RetryBudget(VoiceDelegatorWorkspace.Latency.standard.total)
+        if let existing = target.sessionID, await client.offersBeside(target.server) {
+          return try await beside.ask(client, target, sessionID: existing, text: text, budget: budget)
+        }
         var created: OpenCodeSession?
         let sessionID: String
         if let existing = target.sessionID {
@@ -377,7 +402,8 @@ nonisolated extension VoiceWorkClient: DependencyKey {
         @Dependency(\.openCodeClient) var client
         @Dependency(\.continuousClock) var clock
         try await coordinator.waitForIdleOrSettlement(server, sessionID: sessionID, client: client)
-        return try await coordinator.fetchReply(server, sessionID: sessionID, promptID: promptID, client: client, clock: clock)
+        let reply = try await coordinator.fetchReply(server, sessionID: sessionID, promptID: promptID, client: client, clock: clock)
+        return await beside.heard(client, server, sessionID: sessionID, promptID: promptID, reply: reply)
       },
       awaitIdle: { server, sessionID throws(OpenCodeClientError) in
         @Dependency(\.openCodeClient) var client
@@ -386,7 +412,8 @@ nonisolated extension VoiceWorkClient: DependencyKey {
       fetchReply: { server, sessionID, promptID throws(OpenCodeClientError) in
         @Dependency(\.openCodeClient) var client
         @Dependency(\.continuousClock) var clock
-        return try await coordinator.fetchReply(server, sessionID: sessionID, promptID: promptID, client: client, clock: clock)
+        let reply = try await coordinator.fetchReply(server, sessionID: sessionID, promptID: promptID, client: client, clock: clock)
+        return await beside.heard(client, server, sessionID: sessionID, promptID: promptID, reply: reply)
       },
       fetchRunReply: { server, sessionID, promptID throws(OpenCodeClientError) in
         @Dependency(\.openCodeClient) var client
@@ -447,6 +474,10 @@ nonisolated extension VoiceWorkClient: DependencyKey {
         @Dependency(\.openCodeClient) var client
         let items = try await client.transcript(server, sessionID, limit)
         return Self.formatRecentMessages(items)
+      },
+      outcome: { server, sessionID throws(OpenCodeClientError) in
+        @Dependency(\.openCodeClient) var client
+        return try await client.besideNotes(server, sessionID, nil).outcome
       }
     )
   }

@@ -36,6 +36,8 @@ extension VoiceFeature {
     state.isAudioInterrupted = false
     state.clearLiveReply()
     state.pendingWork = []
+    state.besides = []
+    state.heldContent = []
     state.abandonedCallIDs = []
     state.phase = phase
     // The kind only: a failure's message can carry the service's own text.

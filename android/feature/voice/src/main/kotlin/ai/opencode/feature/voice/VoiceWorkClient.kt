@@ -63,6 +63,9 @@ data class VoiceWorkTarget(
     val newSessionID: String? = null,
     /** Set only on a submission: the message box's pictures it carries. */
     val pictures: List<OpenCodeOutgoingAttachment> = emptyList(),
+    /** Set only on a submission: the chat's title, and whether a question on its screen waits for the person. */
+    val title: String? = null,
+    val waitsForPerson: Boolean = false,
 )
 
 data class VoiceWorkAdmission(
@@ -75,6 +78,12 @@ data class VoiceWorkAdmission(
     val createdSession: OpenCodeSession? = null,
     /** The submission's model was refused, so its prompt wasn't sent. */
     val modelError: OpenCodeClientError? = null,
+    /** The chat was at work: the side chat that answers instead. */
+    val beside: OpenCodeSession? = null,
+    /** The chat was at work and could have no side chat: the words wait there for the end of it. */
+    val waitsBehindWork: Boolean = false,
+    /** The submission's model still waits: it never changes a run. */
+    val leavesModel: Boolean = false,
 )
 
 /**
@@ -340,8 +349,8 @@ class VoiceWorkCoordinator {
 
 class VoiceWorkClient(
     /**
-     * Admits one delegation as steering, so a follow-up reaches a running
-     * session at its next step and an idle one starts at once.
+     * Sends what the person said to an idle session, and beside one that works ([BesideTalk]). A computer
+     * before OpenRho 2.6 gets it as steering, at the next step of a run.
      */
     val submit: suspend (target: VoiceWorkTarget, text: String) -> VoiceWorkAdmission,
     /** Waits for the run to settle and returns the attributed assistant text. */
@@ -393,6 +402,8 @@ class VoiceWorkClient(
     val noteActiveSessions: suspend (server: OpenCodeServer, activeSessionIDs: Set<String>) -> Unit = { _, _ -> },
     /** Recent plain-text messages for the voice model's context. */
     val recentMessages: suspend (server: OpenCodeServer, sessionID: String, limit: Int) -> List<String>,
+    /** How the session's last run ended: `succeeded`, `failed` or `interrupted`. */
+    val outcome: suspend (server: OpenCodeServer, sessionID: String) -> String? = { _, _ -> null },
 ) {
     data class NewestReply(val reply: String?, val promptIDs: Set<String>)
 
@@ -400,13 +411,17 @@ class VoiceWorkClient(
         override val liveValue: VoiceWorkClient by lazy { live(VoiceWorkCoordinator()) }
 
         /** The live client on its own coordinator: tests get a fresh one. */
-        fun live(coordinator: VoiceWorkCoordinator): VoiceWorkClient =
-            VoiceWorkClient(
-                submit = { target, text ->
+        fun live(coordinator: VoiceWorkCoordinator): VoiceWorkClient {
+            val beside = BesideTalk()
+            return VoiceWorkClient(
+                submit = submit@{ target, text ->
                     val client = dependency(OpenCodeClient)
                     // One budget for the delegation, as for a delegator tool: creating,
                     // the model, and the prompt retry within what's left of it.
                     val budget = RetryBudget(VoiceDelegatorWorkspace.Latency.standard.total)
+                    if (target.sessionID != null && client.offersBeside(target.server)) {
+                        return@submit beside.ask(client, target, target.sessionID, text, budget)
+                    }
                     var created: OpenCodeSession? = null
                     val sessionID: String
                     if (target.sessionID != null) {
@@ -447,13 +462,14 @@ class VoiceWorkClient(
                     val client = dependency(OpenCodeClient)
                     val clock = dependency(Clock)
                     coordinator.waitForIdleOrSettlement(server, sessionID, client)
-                    coordinator.fetchReply(server, sessionID, promptID, client, clock)
+                    beside.heard(client, server, sessionID, promptID, coordinator.fetchReply(server, sessionID, promptID, client, clock))
                 },
                 awaitIdle = { server, sessionID ->
                     coordinator.waitForIdleOrSettlement(server, sessionID, dependency(OpenCodeClient))
                 },
                 fetchReply = { server, sessionID, promptID ->
-                    coordinator.fetchReply(server, sessionID, promptID, dependency(OpenCodeClient), dependency(Clock))
+                    val client = dependency(OpenCodeClient)
+                    beside.heard(client, server, sessionID, promptID, coordinator.fetchReply(server, sessionID, promptID, client, dependency(Clock)))
                 },
                 fetchRunReply = { server, sessionID, promptID ->
                     dependency(OpenCodeClient).runReply(server, sessionID, promptID)
@@ -507,7 +523,9 @@ class VoiceWorkClient(
                     val items = dependency(OpenCodeClient).transcript(server, sessionID, limit)
                     formatRecentMessages(items)
                 },
+                outcome = { server, sessionID -> dependency(OpenCodeClient).besideNotes(server, sessionID, null).outcome },
             )
+        }
 
         override val testValue: VoiceWorkClient
             get() = VoiceWorkClient(

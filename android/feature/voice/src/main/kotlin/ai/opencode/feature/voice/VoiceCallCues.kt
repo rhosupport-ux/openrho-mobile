@@ -69,7 +69,7 @@ enum class VoiceCallCue(val rawValue: String) {
         private val lookTools = setOf("read_session", "search_sessions", "websearch", "webfetch")
         private val openTools = setOf("open_session", "ios_voice_open_session", "create_session", "new_session_draft")
         private val steerTools = setOf(
-            "send_message", "steer_queued", "interrupt_session", "wait_for_session", "pin_session", "unpin_session",
+            "send_message", "interrupt_session", "wait_for_session", "pin_session", "unpin_session",
             "ios_voice_pin_session", "ios_voice_watch_session", "subagent", "task",
         )
         private val stepTools = setOf("shell", "bash", "read", "edit", "write", "grep", "glob", "apply_patch")
