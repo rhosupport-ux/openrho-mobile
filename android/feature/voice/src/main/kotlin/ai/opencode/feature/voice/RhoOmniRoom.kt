@@ -204,6 +204,7 @@ private class RhoOmniHardware : VoiceRTCHardware {
             hangover = if (PCM.hasSpeechEnergy(VoicePlayoutChunks.bytes(chunk))) 300 else maxOf(0, hangover - 40)
             if (hangover > 0) {
                 playing = true
+                if (VoiceLabInput.isEnabled) FilmTap.write("heard", chunk, chunk.size, LiveRTCAudioDevice.sampleRate)
                 engine?.recordExternalPlayback(FloatArray(chunk.size) { chunk[it] / 32768f }, null)
             } else if (playing) {
                 playing = false
@@ -221,6 +222,7 @@ private class RhoOmniHardware : VoiceRTCHardware {
 
     fun speak(track: LocalAudioTrack) {
         microphone = track
+        if (VoiceLabInput.isEnabled) track.setAudioBufferCallback(FilmMicrophone())
         track.addSink(captured)
         apply()
     }

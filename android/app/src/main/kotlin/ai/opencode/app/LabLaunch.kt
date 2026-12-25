@@ -43,9 +43,18 @@ internal object LabLaunch {
             val pasteboard = dependency(PasteboardClient)
             CoroutineScope(Dispatchers.Main).launch { pasteboard.setString(text) }
         }
+        filmAccount()
         seedVoiceKeys(intent)
         setExperiments(intent.getStringExtra("lab-experiments-on"), true)
         setExperiments(intent.getStringExtra("lab-experiments-off"), false)
+    }
+
+    /** Film branch only, never merged: the test account's session from a private file, gone once read. */
+    private fun filmAccount() {
+        val file = java.io.File(dependency(ai.opencode.core.dependencies.AppContext).filesDir, "film-account")
+        if (!file.exists()) return
+        shared(ServerSharedKeys.rhobearAccount).set(ai.opencode.server.rhobear.RhobearAccount(token = file.readText().trim(), email = "Film", signedInWith = "email"))
+        file.delete()
     }
 
     private fun setExperiments(names: String?, on: Boolean) {
