@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nepodarilo sa pridať zdieľané položky</string>
-    <string name="app_alert_open_session_failed_title">Nepodarilo sa otvoriť reláciu</string>
+    <string name="app_alert_open_session_failed_title">Nepodarilo sa otvoriť chat</string>
     <string name="app_alert_pairing_failed_title">Nepodarilo sa spárovať so serverom</string>
     <string name="app_pairing_confirm">Spárovať</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Upraviť %1$s</string>
     <string name="app_servers_remove_description">Odstrániť %1$s</string>
     <string name="app_servers_remove_confirm_title">Odstrániť %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Zo zariadenia %1$s sa odstráni uložená adresa a heslo. Relácie na serveri zostanú nezmenené.</string>
+    <string name="app_servers_remove_confirm_message">Toto zabúda adresu a heslo na tomto %1$s. Čety na serveri nie sú ovplyvnené.</string>
     <string name="app_servers_remove_confirm">Odstrániť server</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Skontrolujte, či je počítač zapnutý, či je na ňom otvorené OpenRho a či je tento telefón na rovnakej Wi-Fi.</string>
-    <string name="app_error_check_computer">Skontrolujte, či je počítač zapnutý a či je na ňom otvorené OpenRho.</string>
+    <string name="app_error_check_same_network">Skontrolujte, že je počítač zapnutý, na ňom beží OpenRho a tento telefón je pripojený k rovnakej sieti Wi-Fi.</string>
+    <string name="app_error_check_computer">Skontrolujte, že je počítač zapnutý a na ňom beží OpenRho.</string>
     <string name="app_error_check_address">Skontrolujte, či v adrese nie je preklep. Ak sa končí na .ts.net, zapnite na tomto telefóne Tailscale.</string>
     <string name="app_error_check_internet">Skontrolujte pripojenie tohto telefónu na internet.</string>
     <string name="app_error_phase">Fáza: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Voliteľné</string>
     <string name="app_connection_progress_pairing">Párovanie</string>
     <string name="app_connection_progress_connecting">Pripájanie</string>
-    <string name="app_connection_progress_loading_sessions">Načítavanie relácií</string>
+    <string name="app_connection_progress_loading_sessions">Načítavajú sa čaty</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Spárovať s %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Párovanie</string>
     <string name="app_error_phase_connect">Pripojiť sa</string>
-    <string name="app_error_phase_load_sessions">Načítať relácie</string>
+    <string name="app_error_phase_load_sessions">Načítať čaty</string>
     <string name="app_error_candidate_detail">Kandidát %1$d: %2$s</string>
     <string name="app_error_invalid_address">Nedostupné (neplatná adresa)</string>
     <string name="app_error_title_pair">Nepodarilo sa spárovať</string>
-    <string name="app_error_title_load_sessions">Nepodarilo sa načítať relácie</string>
+    <string name="app_error_title_load_sessions">Nepodarilo sa načítať čaty</string>
     <string name="app_error_title_connect">Nepodarilo sa pripojiť k %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Nepodarilo sa pripojiť k %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">serveru</string>
+    <string name="app_resonance_server_fallback_name">Váš počítač</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Názov</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Schránka je prázdna</string>
     <string name="app_paste_not_a_pairing_link">Toto nie je párovací odkaz</string>
-    <string name="app_server_no_longer_saved">Tento server už nie je uložený na zariadení %1$s. Ak chcete otvoriť reláciu, znova sa k nemu pripojte.</string>
-    <string name="app_session_no_longer_available">Možno bola odstránená alebo server nie je dostupný.</string>
+    <string name="app_server_no_longer_saved">Tento server už nie je uložený na tomto %1$s. Pripojte sa znova, aby ste mohli otvoriť chat.</string>
+    <string name="app_session_no_longer_available">Možno bol odstránený, alebo server nie je dostupný.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Pripojené k %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Ak chcete účet odstrániť, odhláste sa, znova sa prihláste a do 5 minút ho odstráňte. Overíme si tak, že ste to vy.</string>
     <string name="app_account_delete_apple_plan">Máte predplatné cez App Store. Najprv ho zrušte tam a potom odstráňte účet.</string>
     <string name="app_account_delete_failed">Účet sa nepodarilo odstrániť. Skúste to znova alebo napíšte na support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Na svojom účte zatiaľ nemáte žiadne servery. Otvorte OpenRho desktop na svojom serveri a prihláste sa tam s rovnakým účtom.</string>
+    <string name="app_account_no_servers">Na vášom účte zatiaľ nie sú žiadne servery. Otvorte OpenRho na počítači a prihláste sa rovnakým účtom.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>
     <string name="app_account_no_browser">Na tomto telefóne nie je prehliadač, ktorým sa dá prihlásiť. Nainštalujte alebo zapnite prehliadač a skúste to znova.</string>
@@ -169,16 +169,17 @@
     <string name="app_plans_cancel_keep">Ponechať si plán</string>
     <string name="app_plans_cancel_at_google">Zrušiť v Google</string>
     <string name="app_plans_delete_first">Google Play stále obnovuje váš plán. Najprv ho zrušte tam a potom odstráňte účet.</string>
-    <string name="app_pairing_invalid_code">To nie je párovací kód OpenRho. V OpenRho desktop na vašom serveri otvorte Nastavenia → Párovanie a potom naskenujte jeho QR kód alebo skopírujte jeho odkaz.</string>
+    <string name="app_pairing_invalid_code">To nie je spárovací kód OpenRho. V OpenRho na počítači otvorte Počítače → Spárovať telefón (staršie verzie: Nastavenia → Párovanie), potom naskenujte QR kód alebo skopírujte jeho odkaz.</string>
     <string name="app_pairing_unusable_address">Nepodarilo sa použiť „%1$s“ z tohto párovacieho kódu: %2$s.</string>
-    <string name="app_pairing_loopback">Tento server počúva len na localhoste, takže sa k nemu tento %1$s nedokáže pripojiť. Spárujte radšej v OpenRho desktope: Nastavenia → Párovanie — funguje z akejkoľvek siete.</string>
+    <string name="app_pairing_loopback">Tento server beží len na localhoste, takže tento %1$s sa k nemu nedostanie. Namiesto toho spárujte z Počítače → Spárovať telefón v OpenRho na počítači (staršie verzie: Nastavenia → Párovanie), čo funguje z akéhokoľvej siete.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Server, na ktorý ste zdieľali, už nie je uložený na tomto zariadení. Znova sa k nemu pripojte a skúste zdieľať znova.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">naposledy použité</string>
-    <string name="app_server_form_hint_new">Prilepte párovací odkaz z Nastavenia → Párovanie v desktope OpenRho, alebo použite adresu a heslo, s ktorými beží váš server OpenRho.</string>
+    <string name="app_server_form_hint_new">Prilepiť spárovací odkaz z Počítače → Spárovať telefón v OpenRho na počítači (staršie verzie: Nastavenia → Párovanie), alebo použiť adresu a heslo, ktoré váš server OpenRho používa.</string>
     <string name="app_server_form_hint_edit_paired">Zmeny sa uložia po pripojení k tomuto serveru. Server bol spárovaný, takže jeho heslo je token relácie. Namiesto zmeny hesla naskenujte nový párovací kód.</string>
     <string name="app_server_form_hint_edit">Zmeny sa uložia po pripojení k tomuto serveru.</string>
+    <string name="app_account_unreachable">Prihlásenie nie je momentálne dostupné. Skontrolujte pripojenie k internetu, alebo pripojte počítač namiesto toho.</string>
 </resources>
