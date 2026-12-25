@@ -161,4 +161,18 @@ struct PhoneConnectorsTests {
       $0.cards = []
     }
   }
+
+  @Test func signingOutTakesOnlyOurOwnConnectorAway() async {
+    let other = PhoneConnectorCard(id: "1", name: "one.test", address: URL(string: "https://one.test/mcp")!, tools: [], on: [])
+    let ours = PhoneConnectorCard(id: "2", name: "RHOBEAR", address: PhoneConnectorCard.ours, tools: [], on: [])
+    let removed = LockIsolated<[String]>([])
+    var client = PhoneConnectorsClient()
+    client.all = { [other, ours] }
+    client.remove = { id in
+      removed.withValue { $0.append(id) }
+      return .success([])
+    }
+    await client.forgetOurs()
+    #expect(removed.value == ["2"])
+  }
 }

@@ -14,6 +14,11 @@ nonisolated struct PhoneConnectorsClient: Sendable {
   var remove: @Sendable (String) async -> Answer = { _ in .success([]) }
   /// Whether a model that can use tools is on this iPhone.
   var hasModel: @Sendable () async -> Bool = { true }
+
+  /// Our own connector is signed in with the RHOBEAR account, so it leaves the iPhone with it.
+  func forgetOurs() async {
+    for card in await all() where card.isOurs { _ = await remove(card.id) }
+  }
 }
 
 nonisolated extension PhoneConnectorsClient: DependencyKey {

@@ -102,6 +102,7 @@ struct AccountFeature {
 
   nonisolated enum CancelID { case signIn, machines, credit }
 
+  @Dependency(\.phoneConnectors) var connectors
   @Dependency(\.rhobearAccount) var client
   @Dependency(\.webSignIn) var webSignIn
   @Dependency(\.haptics) var haptics
@@ -402,7 +403,10 @@ struct AccountFeature {
     state.isSigningOut = false
     state.plan = PlanFeature.State()
     let options: Effect<Action> = state.methods == nil ? refresh(&state) : .none
-    return .merge(.cancel(id: CancelID.machines), .cancel(id: CancelID.credit), .send(.delegate(.signedOut)), options)
+    return .merge(
+      .cancel(id: CancelID.machines), .cancel(id: CancelID.credit), .send(.delegate(.signedOut)), options,
+      .run { [connectors] _ in await connectors.forgetOurs() }
+    )
   }
 }
 
