@@ -37,6 +37,7 @@ import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
 import ai.opencode.feature.settings.keydoor.KeyDoorPresenter
 import ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsView
+import ai.opencode.feature.settings.phonemail.PhoneMailView
 import ai.opencode.feature.settings.phonemodels.PhoneModelsView
 import ai.opencode.feature.settings.serverdetails.ConnectorsSettingsView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
@@ -163,6 +164,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Voice -> VoiceSettingsView(store)
         SettingsPage.PhoneModels -> PhoneModelsView(store)
         SettingsPage.PhoneConnectors -> PhoneConnectorsView(store)
+        SettingsPage.PhoneMail -> PhoneMailView(store)
         is SettingsPage.VoiceProvider -> VoiceProviderDetailPage(store, page.opensAccount)
         SettingsPage.VoiceAccount -> VoiceProviderAccountPage(store)
         SettingsPage.VoiceDelegator -> VoiceDelegatorSettingsPage(store)
@@ -348,6 +350,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsDivider(inset = true)
                 SettingsRow(stringResource(R.string.settings_phone_connectors_title, ThisDevice.name), "link", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.PhoneConnectors)) {
                     push(SettingsPage.PhoneConnectors)
+                }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_phone_mail_title, ThisDevice.name), "envelope.badge.fill", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.PhoneMail)) {
+                    push(SettingsPage.PhoneMail)
                 }
                 if (notificationPermission != null) {
                     SettingsDivider(inset = true)
