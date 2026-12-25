@@ -16,6 +16,7 @@
     <string name="common_open_settings">Odprite nastavitve</string>
     <string name="common_remove">Odstrani</string>
     <string name="common_rename">Preimenuj</string>
+    <string name="common_loading">Nalaganje</string>
     <string name="common_retry">Poskusi znova</string>
     <string name="common_save">Shrani</string>
     <string name="common_search">Išči</string>

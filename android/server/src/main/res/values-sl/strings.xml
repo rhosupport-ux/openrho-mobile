@@ -79,6 +79,7 @@
     <string name="server_error_unreachable">Povezava s strežnikom OpenRho ni mogoča</string>
     <string name="server_error_folder_gone">Mapa ne obstaja več</string>
     <string name="server_error_uploads_unsupported">Ta strežnik ne podpira datotečnih prilog. Posodobite OpenRho na svojem strežniku.</string>
+    <string name="server_error_chat_connectors_unsupported">Ta računalnik nima klepetalnih povezovalnikov. Posodobite OpenRho na njem.</string>
     <string name="server_error_archiving_unsupported">Ta strežnik ne podpira arhiviranja. Posodobite OpenRho na svojem strežniku.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -233,4 +234,6 @@
     <string name="server_model_variant_max">Največ</string>
     <string name="server_delivery_steering">Usmerjanje</string>
     <string name="server_delivery_queued">V čakalni vrsti</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Odgovori brez interneta</string>
 </resources>

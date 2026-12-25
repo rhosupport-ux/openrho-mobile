@@ -105,6 +105,7 @@
     <string name="voice_provider_state_offline">Brez povezave</string>
     <string name="voice_provider_place_phone">Ta telefon</string>
     <string name="voice_provider_place_tablet">Ta tablica</string>
+    <string name="voice_provider_brand_computer_account">Račun vašega računalnika</string>
     <string name="voice_provider_brand_openai_account">Vaš račun OpenAI</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
@@ -134,6 +135,7 @@
     <string name="voice_diagnosis_missing_phone_key">Dodajte svoj ključ API za %1$s za klicanje s te naprave (%2$s).</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Ta telefon trenutno ne more pretvoriti govora v besede. Poskusite znova čez nekaj trenutkov.</string>
     <string name="voice_error_microphone_denied">V nastavitvah dovolite dostop do mikrofona za pogovor s sejo.</string>
     <string name="voice_error_audio_format_unavailable">Zvočna oblika strojne opreme ni podprta.</string>
     <string name="voice_error_audio_engine_rejected">Zvoka klica ni bilo mogoče zagnati. Poskusite znova čez trenutek.</string>
@@ -201,16 +203,40 @@
     <string name="voice_maker_problem_check_key">Preveri ključ</string>
     <string name="voice_maker_problem_add_key">Dodaj ključ v svoj računalnik</string>
     <string name="voice_maker_problem_no_credit">Dobroimetje je porabljeno</string>
+    <string name="voice_maker_problem_busy">Zasedeno. Poskusite znova čez nekaj trenutkov</string>
+    <string name="voice_maker_problem_too_long">Predolgo zanj</string>
+    <string name="voice_maker_problem_unsupported">Ni mogoče s tem modelom</string>
+    <string name="voice_maker_problem_maker_down">Ne odgovarja</string>
     <string name="voice_maker_says_key_refused">%1$s ni sprejel ključa v vašem računalniku.</string>
     <string name="voice_maker_says_no_key">%1$s nima ključa v vašem računalniku.</string>
     <string name="voice_maker_says_no_credit">%1$s nima več dobroimetja.</string>
+    <string name="voice_maker_says_busy">%1$s je trenutno zaseden.</string>
     <string name="voice_maker_says_too_long">%1$s ni mogel prebrati toliko besedila.</string>
     <string name="voice_maker_says_unsupported">%1$s ne more brati s tem glasom.</string>
+    <string name="voice_maker_says_maker_down">%1$s ne odgovarja.</string>
+    <string name="voice_maker_says_no_answer">%1$s ni odgovoril.</string>
+    <string name="voice_maker_needs_newer_openrho">Vaš računalnik potrebuje novejši OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s To bo prebral vaš %2$s.</string>
+    <string name="voice_maker_writes_instead">%1$s Vaš %2$s je to zapisal.</string>
+    <string name="voice_maker_error_broken">Zvoka ni bilo mogoče dokončati</string>
+    <string name="voice_maker_error_needs_update">Posodobite OpenRho na svojem računalniku</string>
+    <string name="voice_maker_sample_text">Pozdravljeni, pripravljen sem brati vaše odgovore.</string>
+    <string name="voice_maker_price_see">Cena: glejte %1$s</string>
+    <string name="voice_maker_price_free">Brezplačno</string>
+    <string name="voice_maker_price_hour">na uro</string>
+    <string name="voice_maker_price_a_unit">na %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s vhod, %2$s izhod %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kredit na %2$s</item>
         <item quantity="two">%1$s kredita na %2$s</item>
         <item quantity="few">%1$s krediti na %2$s</item>
         <item quantity="other">%1$s kreditov na %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d glas</item>
+        <item quantity="two">%1$d glasova</item>
+        <item quantity="few">%1$d glasovi</item>
+        <item quantity="other">%1$d glasov</item>
     </plurals>
 </resources>
