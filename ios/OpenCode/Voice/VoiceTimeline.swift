@@ -23,6 +23,8 @@ struct VoiceTimeline: Reducer {
 #endif
     case .rejoinTapped:
       mark("voice_rejoin", in: state)
+    case .restartTapped:
+      if !state.phase.isTerminal { mark("voice_restart", in: state) }
     case .callDropped:
       if !state.phase.isTerminal { mark("voice_dropped", in: state) }
     case let .callEnded(errorMessage):
@@ -105,7 +107,7 @@ struct VoiceTimeline: Reducer {
       break
     case let .callRouteResolved(_, _, _, note):
       if let note { mark("voice_delegator_fallback", in: state, note) }
-    case .startIfNeeded, .tryAgainTapped, .endPressed, .reconnectingShown, .sessionRenamed, .compactionObserved, .delegatorExplained, .delegatorPinned, .delegatorOpenedDraft, .delegatorRequestedEnd, .delegatorSettledRequest, .pendingModelApplied, .picturesChanged, .picturesSettled, .delegatorKeptPick, .sessionDelegatorAutomaticResolved, .sessionDelegatorTools, .sessionDelegatorStreamReconnected, .sessionDelegatorReconciledTools, .sessionDelegatorSessionDeleted, .atEarChanged, .serverVoiceSupportUpdated, .callModelsLoaded, .callPlaceChanged, .callBrokerMoved, .failureFixTapped, .aiConsentNeeded, .aiConsentAnswered, .hushTapped, .sessionContent, .sessionNeedsInput, .floatingStage, .delegate:
+    case .startIfNeeded, .tryAgainTapped, .endPressed, .reconnectingShown, .settingsTapped, .settingsClosed, .restartReady, .sessionRenamed, .compactionObserved, .delegatorExplained, .delegatorPinned, .delegatorOpenedDraft, .delegatorRequestedEnd, .delegatorSettledRequest, .pendingModelApplied, .picturesChanged, .picturesSettled, .delegatorKeptPick, .sessionDelegatorAutomaticResolved, .sessionDelegatorTools, .sessionDelegatorStreamReconnected, .sessionDelegatorReconciledTools, .sessionDelegatorSessionDeleted, .atEarChanged, .serverVoiceSupportUpdated, .callModelsLoaded, .callPlaceChanged, .callBrokerMoved, .failureFixTapped, .aiConsentNeeded, .aiConsentAnswered, .hushTapped, .sessionContent, .sessionNeedsInput, .floatingStage, .delegate:
       break
     }
     return .none
