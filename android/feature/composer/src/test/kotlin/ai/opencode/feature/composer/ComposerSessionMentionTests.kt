@@ -96,7 +96,7 @@ class ComposerSessionMentionTests {
         assertEquals("Drawer Polish", sessionRow.title)
         assertEquals("The project is the row's hint", "opencode-ios", sessionRow.label)
         assertEquals("@Drawer Polish", sessionRow.draftToken)
-        assertEquals("Session, Drawer Polish, opencode-ios", sessionRow.accessibilityLabel)
+        assertEquals("Chat, Drawer Polish, opencode-ios", sessionRow.accessibilityLabel)
 
         // Nothing fixed matches: sessions alone. A spaced query: sessions alone.
         val noFixed = AutocompleteFuzzy.displayRows(

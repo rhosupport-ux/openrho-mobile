@@ -22,4 +22,17 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_no_model">There is no model on this %1$s. Get one in Settings, under Models.</string>
     <string name="local_model_gone">This chat’s model is no longer on this %1$s. Pick another one.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">The sign-in was closed, so nothing changed. Tap again when you’re ready.</string>
+    <string name="local_connector_sign_in_failed">Signing in here didn’t work. If the connector’s maker gave you a key, paste it and try again.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Nothing answered at this address. Check it, and that this %1$s is on the internet.</string>
+    <string name="local_connector_not_a_connector">This address answers, but not like a connector. Check it with whoever gave it to you.</string>
+    <string name="local_connector_already_here">This connector is already here.</string>
+    <string name="local_connector_no_tools">This connector has no tools yet.</string>
+    <string name="local_connector_bad_address">This isn’t an address. It looks like https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d tools are on, and a model on a phone can’t keep more apart. Turn one off first.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">This %1$s couldn’t save this. Check that it has space left.</string>
 </resources>

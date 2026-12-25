@@ -183,4 +183,17 @@
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Add a picture to the message box during a call and ask about it. It goes along with the next thing you say.</string>
     <string name="settings_whatsnew_entry_timers_title">Timers in a Chat’s Details</string>
     <string name="settings_whatsnew_entry_timers_summary">See the timers a chat has set and when each runs next. Pause one, or delete it.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">A Voice That Lives on Your Phone</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Download Alba once and she reads answers to you in English, without internet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Nothing you hear leaves your phone.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Pick her in Settings, Voice, Speaks, beside the voices Android has.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Open Settings, Models on this phone, and download Alba under Voices</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Chat and Code</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">The list has two tabs now: Chat for talking, timers and your agent, and Code for building things.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Chat starts with few tools. Open + to turn a connector on for one chat, and only that one.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Code works as it did, with every tool.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">A computer that doesn’t have the Chat tab yet keeps the list exactly as it was.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Tap Chat above the list, then New Chat</string>
 </resources>

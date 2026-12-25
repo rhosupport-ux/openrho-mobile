@@ -26,6 +26,19 @@ import kotlinx.serialization.Serializable
  * server holds it; without one, an address on someone else's network could be any OpenCode
  * server, so its own address list must include one of ours.
  */
+/** The folder the server was started in (`GET /api/location`); null when it doesn't answer. */
+internal suspend fun requestDefaultDirectory(server: OpenCodeServer): String? {
+    val payload = try {
+        request<DefaultLocationPayload>("/api/location", timeout = 10.seconds, retry = RetryPolicy.once, server = server)
+    } catch (_: OpenCodeClientError) {
+        return null
+    }
+    return payload.directory.takeUnless { it.isEmpty() }
+}
+
+@Serializable
+internal data class DefaultLocationPayload(val directory: String)
+
 internal suspend fun requestHealth(server: OpenCodeServer) {
     val info = request<ServerInfoPayload>(
         "/api/info", timeout = ServerLinkStore.probeTimeout, retry = RetryPolicy.once,

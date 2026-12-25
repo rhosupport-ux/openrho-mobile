@@ -182,11 +182,14 @@ val HomeFeature.State.firstSessionProject: OpenCodeProject?
  */
 val HomeFeature.State.visibleSessions: List<OpenCodeSession>
     get() {
+        // With both sides, each side lists its own chats; without them the list is as it always was.
+        val side = if (chatSides.size > 1) activeChatSide else null
+        fun onSide(session: OpenCodeSession) = side == null || sideOfSession(session) == side
         if (search.isEmpty()) {
             val hidden = hiddenSessionIDs
-            return sessions.filter { it.parentID == null && !it.isArchived && it.id !in hidden }
+            return sessions.filter { it.parentID == null && !it.isArchived && it.id !in hidden && onSide(it) }
         }
-        val local = sessions.filter { it.parentID == null && !it.isArchived && it.title.contains(search, ignoreCase = true) }
+        val local = sessions.filter { it.parentID == null && !it.isArchived && it.title.contains(search, ignoreCase = true) && onSide(it) }
         val found = sessionPages.search
         if (found == null || found.results.isEmpty()) return local
         val current = found.query == search.trim()
@@ -197,6 +200,7 @@ val HomeFeature.State.visibleSessions: List<OpenCodeSession>
             // A server that ignores the parentID filter still only offers roots here.
             if (result.id in known || result.parentID != null || result.isArchived || result.id in recentlyDeletedIDs) continue
             if (!current && !result.title.contains(search, ignoreCase = true)) continue
+            if (!onSide(result)) continue
             extra += result
         }
         return local + extra

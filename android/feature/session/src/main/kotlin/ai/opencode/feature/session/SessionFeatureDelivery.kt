@@ -12,6 +12,8 @@ import ai.opencode.feature.media.PageReaderClient
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.chat.CHAT_AGENT
+import ai.opencode.server.chat.chatFolder
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePageContext
@@ -248,20 +250,48 @@ internal fun SessionFeature.Companion.deliveryJob(
                             }
                             attemptStarting()
                             log.info { "$sendID creating ${handle.newSessionID}, attempt $attempts" }
+                            val folder = target.chatHome?.let { home ->
+                                chatFolder(home, target.chatDay ?: java.time.LocalDate.now(), handle.newSessionID)
+                            }
                             try {
-                                val session = openCodeClient.createSession(server, target.directory, handle.newSessionID)
+                                val session = openCodeClient.createTabsSession(
+                                    server,
+                                    folder ?: target.directory,
+                                    handle.newSessionID,
+                                    if (target.chatHome != null) CHAT_AGENT else null,
+                                )
                                 created = session
                                 handle.created(session)
                                 skippedLastWait = false
                                 break@creating
                             } catch (error: OpenCodeClientError) {
-                                if (!waitToRetry(error)) return failed(null, null, error)
+                                val said = chatRefusalMessage(error)?.let { OpenCodeClientError(it, statusCode = error.statusCode, refusal = error.refusal) } ?: error
+                                if (!waitToRetry(said)) return failed(null, null, said)
                                 handle.networkOperation.retried()
                             }
                         }
                         val session = created ?: return failed(null, null, OpenCodeClientError(localized(R.string.session_create_failed)))
                         sessionID = session.id
                     }
+                }
+            }
+            // The Chat side's choices go on before the message does: one the computer refuses leaves it waiting, naming it.
+            val chatTarget = target as? SessionFeature.SendTarget.NewSession
+            val connectorDirectory = created?.directory
+                ?: chatTarget?.chatHome?.let { chatFolder(it, chatTarget.chatDay ?: java.time.LocalDate.now(), sessionID) }
+            for (name in handle.current().connectors) {
+                try {
+                    openCodeClient.setChatConnector(server, connectorDirectory, sessionID, name, true)
+                } catch (error: OpenCodeClientError) {
+                    return failed(
+                        sessionID,
+                        created,
+                        OpenCodeClientError(
+                            localized(R.string.session_chat_connector_failed, name),
+                            statusCode = error.statusCode,
+                            refusal = error.refusal,
+                        ),
+                    )
                 }
             }
             val messageID = handle.current().messageID

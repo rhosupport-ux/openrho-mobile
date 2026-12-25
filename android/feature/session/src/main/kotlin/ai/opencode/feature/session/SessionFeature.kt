@@ -169,6 +169,12 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** Null while drafting a new session; set once the first message creates it. */
         val session: OpenCodeSession? = null,
         val draftProject: OpenCodeProject? = null,
+        /** Chat when this screen is a chat of the Chat side; null is Code, as the app always was. */
+        val chatSide: ai.opencode.server.chat.ChatSide? = null,
+        /** The home folder a Chat chat's own folder is made under, once its session has an ID. */
+        val chatHome: String? = null,
+        /** The Chat side's connectors: what this chat has, the choices kept before its first message, and a failure. */
+        val chatConnectors: ai.opencode.feature.session.ChatConnectorsState = ai.opencode.feature.session.ChatConnectorsState(),
         val projects: List<OpenCodeProject> = emptyList(),
         /** A new computer's first session offers these until composing retires them. */
         val starterPrompts: List<String> = emptyList(),
@@ -733,6 +739,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ModelApplied(val sessionID: String, val model: OpenCodeModelRef) : Action
         /** Agent Selection (`SessionFeatureAgents.kt`). */
         data class AgentApplied(val sessionID: String, val agent: String) : Action
+        /** The Chat side's connectors (`SessionFeatureChatSides.kt`). */
+        data object ChatConnectorsRequested : Action
+        data class ChatConnectorsResponse(val result: Result<ai.opencode.server.model.ChatConnectors>) : Action
+        data class ChatConnectorToggled(val server: String, val on: Boolean) : Action
+        data class ChatConnectorSet(val server: String, val on: Boolean, val error: OpenCodeClientError?) : Action
         data object AgentsRequested : Action
         /** The server's agents changed (`agent.updated`). */
         data object AgentsChanged : Action
@@ -1055,7 +1066,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
 
     sealed interface SendTarget {
         data class Existing(val sessionID: String) : SendTarget
-        data class NewSession(val directory: String) : SendTarget
+
+        /** A new session: [directory], or a Chat chat's own folder under [chatHome], made once its ID is known. */
+        data class NewSession(val directory: String, val chatHome: String? = null, val chatDay: java.time.LocalDate? = null) : SendTarget
     }
 
     sealed interface CancelID {
@@ -1099,6 +1112,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object AutocompleteCommandWait : CancelID
         data object Agents : CancelID
         data object WindowReset : CancelID
+        data object ChatConnectors : CancelID
+        data class ChatConnector(val server: String) : CancelID
     }
 
     companion object {

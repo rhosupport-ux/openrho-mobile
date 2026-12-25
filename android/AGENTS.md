@@ -224,6 +224,7 @@ Add a new library only with a one-line justification here.
 - `androidx.profileinstaller:profileinstaller` (app): installs the packaged app and library Baseline Profiles for ART compilation, including sideloaded builds.
 - `androidx.fragment:fragment` (app, constraint only): raises the fragment 1.1.0 that Firebase Messaging's Play services libraries pull in, which Google Play's SDK index flags as outdated; the app has no Fragments of its own.
 - `androidx.navigationevent:navigationevent` (app, constraint only): raises the 1.1.x that Compose 1.13 and Navigation 3 pull in, which crashes when a focusable popup closes during a predictive back gesture; 1.2.0 ignores back events sent to a removed input.
+- `io.modelcontextprotocol:kotlin-sdk-client` (local): the official MCP client the phone's own model reaches connectors through, as iOS uses the Swift MCP SDK; `io.ktor:ktor-client-okhttp` is given the app's one OkHttp client, so it opens no second HTTP engine.
 
 ## Check and run
 

@@ -21,8 +21,10 @@ import ai.opencode.phone.PhoneModelFit
 import ai.opencode.phone.PhoneModelHit
 import ai.opencode.phone.PhoneModelSearch
 import ai.opencode.phone.PhoneModelState
+import ai.opencode.phone.PhoneModelVerdict
 import ai.opencode.phone.picked
 import ai.opencode.phone.verdict
+import ai.opencode.phone.voices
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import java.io.File
@@ -76,6 +78,8 @@ class PhoneModelsLiveLibrary(
     private val inUse: () -> String? = { null },
     private val use: suspend (String?) -> Unit = {},
     private val canRun: () -> Boolean = { true },
+    /** The voices the page offers beside the models. */
+    private val voices: List<PhoneModelCard> = emptyList(),
     /** Suspends until the app is on screen: Android starts a download only then. */
     private val appIsShown: suspend () -> Unit = {},
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
@@ -120,13 +124,16 @@ class PhoneModelsLiveLibrary(
     fun catalog(): List<PhoneModelOffer> {
         val picked = PhoneModelCard.picked.map { PhoneModelOffer(it, it.verdict(memory()), purpose(it)) }
         val ids = picked.map { it.id }.toSet()
-        return picked + found.value.filterNot { it.card.id in ids }.map { foundOffer(it.card) }
+        val models = picked + found.value.filterNot { it.card.id in ids }.map { foundOffer(it.card) }
+        val spoken = voices.map { PhoneModelOffer(it, PhoneModelVerdict.Well, localized(R.string.settings_phone_models_line_voice)) }
+        // A voice speaks on every phone; the models need the engine that answers.
+        return if (canRun()) models + spoken else spoken
     }
 
     private fun foundOffer(card: PhoneModelCard) =
         PhoneModelOffer(card, card.verdict(memory()), localized(R.string.settings_phone_models_line_found), isFound = true)
 
-    private fun cards(): List<PhoneModelCard> = (PhoneModelCard.picked + found.value.map { it.card }).distinctBy { it.id }
+    private fun cards(): List<PhoneModelCard> = (PhoneModelCard.picked + voices + found.value.map { it.card }).distinctBy { it.id }
 
     private fun card(id: String): PhoneModelCard? = cards().firstOrNull { it.id == id }
 
@@ -350,6 +357,7 @@ class PhoneModelsLiveLibrary(
                 inUse = { phone.inUse },
                 use = phone::use,
                 canRun = { phone.canRun },
+                voices = PhoneModelCard.voices,
                 appIsShown = { ProcessLifecycleOwner.get().lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.STARTED) } },
             )
         }

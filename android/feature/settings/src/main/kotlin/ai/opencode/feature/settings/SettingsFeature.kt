@@ -59,6 +59,8 @@ sealed interface SettingsPage {
     data object Voice : SettingsPage
     /** Settings › Models on this phone ([ai.opencode.feature.settings.phonemodels.PhoneModelsFeature]). */
     data object PhoneModels : SettingsPage
+    /** Settings › Connectors on this phone ([ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsFeature]). */
+    data object PhoneConnectors : SettingsPage
     /** Settings › Voice › Voice Provider; [opensAccount] pushes Your Account over it. */
     data class VoiceProvider(val opensAccount: Boolean = false) : SettingsPage
     /** Settings › Voice › Voice Provider › API Key. */

@@ -114,6 +114,7 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
         // The share sheet offers this server's sessions and sends with its credentials, as soon
         // as it's connected.
         dependency(ShareInboxClient).publishTargets(s.shareTargets)
+        val client = dependency(OpenCodeClient)
         Reduced(
             s,
             Effect.merge(
@@ -121,6 +122,8 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
                 sendToDetail(s, SessionFeature.Action.EventStreamConnected(server)),
                 forwardToSubagents(s, SessionFeature.Action.EventStreamConnected(server)),
                 registerForPush(server),
+                Effect.run<Action> { send -> send(Action.DefaultDirectoryLoaded(client.defaultDirectory(server))) }
+                    .cancellable(HomeFeature.CancelID.DefaultDirectory, cancelInFlight = true),
             ),
         )
     }

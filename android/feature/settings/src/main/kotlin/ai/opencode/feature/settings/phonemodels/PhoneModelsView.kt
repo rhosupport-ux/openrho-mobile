@@ -2,6 +2,7 @@ package ai.opencode.feature.settings.phonemodels
 
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.diagnostics.HidesFromScreenshots
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Store
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeAlertDialog
@@ -27,6 +28,8 @@ import ai.opencode.feature.settings.phonemodels.PhoneModelsFeature.Action
 import ai.opencode.feature.settings.phonemodels.PhoneModelsFeature.State
 import ai.opencode.feature.settings.serverdetails.TrayHeader
 import ai.opencode.feature.settings.settingsSection
+import ai.opencode.feature.voice.PhoneVoice
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.phone.PhoneModelCard
 import ai.opencode.phone.PhoneModelFailure
 import ai.opencode.phone.PhoneModelHit
@@ -60,6 +63,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -134,7 +138,6 @@ private fun LazyListScope.phoneModels(state: State, send: (Action) -> Unit) {
             Modifier.padding(horizontal = 32.dp, vertical = 8.dp),
         )
     }
-    if (!state.canRun) return
     if (state.isReading) {
         settingsSection(key = "reading") { Busy(stringResource(R.string.settings_phone_models_reading, ThisDevice.name)) }
         return
@@ -161,9 +164,14 @@ private fun LazyListScope.phoneModels(state: State, send: (Action) -> Unit) {
             }
         }
     }
-    onPhone(state, send)
+    if (state.canRun || state.onPhone.isNotEmpty()) onPhone(state, send)
+    if (!state.canRun) {
+        voices(state, send)
+        return
+    }
     offered(state, PhoneModelVerdict.Well, send)
     offered(state, PhoneModelVerdict.Slowly, send)
+    voices(state, send)
     tooBig(state.offered(PhoneModelVerdict.No))
     search(state, send)
     if (state.showsKeyField) {
@@ -205,6 +213,19 @@ private fun LazyListScope.offered(state: State, verdict: PhoneModelVerdict, send
             header = verdict.title,
             footer = if (verdict == PhoneModelVerdict.Slowly) footerText(stringResource(R.string.settings_phone_models_runs_slowly_more)) else null,
         ) {
+            offers.forEachIndexed { index, offer ->
+                if (index > 0) SettingsDivider()
+                ModelRow(state, offer, send)
+            }
+        }
+    }
+}
+
+private fun LazyListScope.voices(state: State, send: (Action) -> Unit) {
+    val offers = state.offeredVoices
+    if (offers.isEmpty()) return
+    item(key = "voices") {
+        SettingsSection(header = stringResource(R.string.settings_phone_models_voices)) {
             offers.forEachIndexed { index, offer ->
                 if (index > 0) SettingsDivider()
                 ModelRow(state, offer, send)
@@ -286,11 +307,14 @@ private fun LazyListScope.search(state: State, send: (Action) -> Unit) {
 private fun ModelRow(state: State, offer: PhoneModelOffer, send: (Action) -> Unit) {
     val now = state.stateOf(offer.id)
     val waitsFor = state.waitsFor[offer.id]
+    val listenVoice = remember { shared(VoiceSharedKeys.listenVoice) }
+    val readsWith by listenVoice.flow.collectAsState()
+    val isInUse = if (offer.isVoice) readsWith == PhoneVoice.ID else state.inUse == offer.id
     Lines {
         Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
                 Text(offer.card.name, style = SettingsText.title, color = OpenCodeTheme.colors.text)
-                badge(now, state.inUse == offer.id)?.let { Small(it) }
+                badge(now, isInUse)?.let { Small(it) }
             }
             Small(modelLine(offer.card))
             Small(offer.purpose)
@@ -315,18 +339,20 @@ private fun ModelRow(state: State, offer: PhoneModelOffer, send: (Action) -> Uni
             PhoneModelState.Checking -> Busy(stringResource(R.string.settings_phone_models_checking_file), padded = false)
             PhoneModelState.None, PhoneModelState.Ready -> Unit
         }
-        if (now != PhoneModelState.Checking) Buttons { ModelButtons(now, offer, isInUse = state.inUse == offer.id, send) }
+        if (now != PhoneModelState.Checking) Buttons {
+            ModelButtons(now, offer, isInUse, use = { if (offer.isVoice) listenVoice.set(PhoneVoice.ID) else send(Action.UseTapped(offer.id)) }, send)
+        }
     }
 }
 
 @Composable
-private fun ModelButtons(now: PhoneModelState, offer: PhoneModelOffer, isInUse: Boolean, send: (Action) -> Unit) {
+private fun ModelButtons(now: PhoneModelState, offer: PhoneModelOffer, isInUse: Boolean, use: () -> Unit, send: (Action) -> Unit) {
     val name = offer.card.name
     when (now) {
         PhoneModelState.None -> Press(stringResource(R.string.settings_phone_models_download), name) { send(Action.LoadTapped(offer.id)) }
         is PhoneModelState.Loading -> Press(stringResource(R.string.settings_phone_models_pause), name) { send(Action.PauseTapped(offer.id)) }
         is PhoneModelState.Paused -> Press(stringResource(R.string.settings_phone_models_resume), name) { send(Action.ResumeTapped(offer.id)) }
-        PhoneModelState.Ready -> if (!isInUse) Press(stringResource(R.string.settings_phone_models_use), name) { send(Action.UseTapped(offer.id)) }
+        PhoneModelState.Ready -> if (!isInUse) Press(stringResource(R.string.settings_phone_models_use), name, onClick = use)
         is PhoneModelState.Failed -> FailureButton(now.failure, offer, send)
         PhoneModelState.Checking -> Unit
     }

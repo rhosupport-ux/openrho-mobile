@@ -9,6 +9,7 @@ import ai.opencode.feature.voice.ListenController
 import ai.opencode.feature.voice.ListenPlayback
 import ai.opencode.feature.voice.MakerAudio
 import ai.opencode.feature.voice.MakerReading
+import ai.opencode.feature.voice.PhoneVoice
 import ai.opencode.feature.voice.ReplySound
 import ai.opencode.feature.voice.SpeechClient
 import ai.opencode.feature.voice.VoiceMaker
@@ -192,6 +193,30 @@ class VoiceMakerTests {
         sounds.ended?.invoke(true)
         over.join()
         assertEquals(listOf("One.", "Two."), asked.value)
+    }
+
+    /** Made on the phone, sentences can take longer than they last: three are made ahead. */
+    @Test fun theDownloadedVoiceMakesSentencesAhead() = runTest {
+        val sounds = FakeSounds()
+        val asked = Locked(listOf<String>())
+        val client = PhoneVoice.client { text ->
+            asked.update { it + text }
+            VoiceSpeechClip(text.encodeToByteArray(), "mp3", 24_000, 1)
+        }
+        val reading = MakerReading(
+            pieces = listOf("One.", "Two.", "Three.", "Four.", "Five."), pick = PhoneVoice.pick, server = PhoneVoice.phone, speed = 1.0,
+            client = client, scope = backgroundScope, audio = MakerAudio(hold = { true }, release = {}), ahead = PhoneVoice.AHEAD,
+            makeSound = { audio, ended -> sounds.make(audio, ended) }, fallback = { _, _ -> throw AssertionError("No stand-in here") },
+        ).start()
+        val listening = backgroundScope.launch { reading.events.collect { } }
+        until("Three more are asked for") { asked.value.size == 4 }
+        assertEquals(listOf("One."), sounds.heard)
+        listening.cancel()
+    }
+
+    @Test fun theDownloadedVoicesSoundIsSixteenBitPCMOfItsOwnRate() {
+        val clip = PhoneVoice.clip(floatArrayOf(0f, 1f, -1f, 2f), 24_000)
+        assertEquals(VoiceSpeechClip(byteArrayOf(0, 0, -1, 0x7F, 1, -128, -1, 0x7F), "pcm", 24_000, 1), clip)
     }
 
     /** A held reading goes on where it was, and costs nothing again. */

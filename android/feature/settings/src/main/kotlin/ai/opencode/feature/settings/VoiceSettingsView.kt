@@ -15,12 +15,14 @@ import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.ThisDevice
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.feature.voice.CallVoice
 import ai.opencode.feature.voice.ListenClient
 import ai.opencode.feature.voice.ListenPlayback
 import ai.opencode.feature.voice.ListenVoice
+import ai.opencode.feature.voice.PhoneVoice
 import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.feature.voice.VoiceCallLogList
@@ -331,7 +333,8 @@ private fun VoiceRow(
 /** Android's voices have no names: each one is its place in the list. A voice that is gone reads as Automatic does. */
 @Composable
 internal fun listenVoiceName(id: String?, voices: List<ListenVoice>): String {
-    val at = voices.indexOfFirst { it.id == id }
+    voices.firstOrNull { it.id == id }?.name?.let { return it }
+    val at = voices.filter { it.name == null }.indexOfFirst { it.id == id }
     return if (at < 0) stringResource(R.string.settings_voice_read_aloud_automatic) else stringResource(R.string.settings_voice_read_aloud_numbered, at + 1)
 }
 
@@ -343,7 +346,9 @@ fun ListenVoicePickerView(store: SettingsStore) {
     val saved by remember { shared(VoiceSharedKeys.listenVoice).flow }.collectAsState()
     val playback by remember { dependency(ListenClient).state }.collectAsState()
     val sample = stringResource(R.string.settings_voice_read_aloud_sample)
-    val footer = stringResource(R.string.settings_voice_read_aloud_footer)
+    val more = stringResource(R.string.settings_voice_read_aloud_footer)
+    val alba = stringResource(R.string.settings_voice_read_aloud_footer_phone, ThisDevice.name, PhoneVoice.NAME)
+    val footer = if (voices.any { it.id == PhoneVoice.ID }) more else "$more $alba"
     val couldNotPlay = stringResource(R.string.settings_voice_read_aloud_failed)
     LaunchedEffect(voice) { voice.send(VoiceSettingsFeature.Action.ListenPickerAppeared) }
     val selectedID = saved.takeIf { id -> voices.any { it.id == id } }
@@ -352,7 +357,7 @@ fun ListenVoicePickerView(store: SettingsStore) {
             (listOf(null) + voices).forEachIndexed { index, option ->
                 if (index > 0) SettingsDivider()
                 val isSelected = option?.id == selectedID
-                val detail = option?.region ?: stringResource(R.string.settings_voice_read_aloud_automatic_detail)
+                val detail = if (option?.name != null) stringResource(R.string.settings_voice_read_aloud_downloaded) else option?.region ?: stringResource(R.string.settings_voice_read_aloud_automatic_detail)
                 val failed = isSelected && (playback as? ListenPlayback.Failed)?.replyID == VoiceSettingsFeature.LISTEN_SAMPLE
                 SettingsRowFrame(
                     Modifier.semantics(mergeDescendants = true) { selected = isSelected },

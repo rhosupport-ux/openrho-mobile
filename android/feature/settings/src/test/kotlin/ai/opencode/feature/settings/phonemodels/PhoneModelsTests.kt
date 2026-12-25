@@ -11,6 +11,7 @@ import ai.opencode.phone.PhoneModelFailure
 import ai.opencode.phone.PhoneModelHit
 import ai.opencode.phone.PhoneModelState
 import ai.opencode.phone.PhoneModelVerdict
+import ai.opencode.phone.voices
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
@@ -124,9 +125,22 @@ class PhoneModelsTests {
         store.after(Action.Disappeared)
     }
 
-    @Test fun aPhoneTheEngineIsNotMadeForIsAskedNothing() = runTest {
+    /** A voice speaks on every phone, and never becomes the model that answers. */
+    @Test fun aPhoneTheEngineIsNotMadeForStillOffersTheVoice() = runTest {
+        val alba = PhoneModelOffer(PhoneModelCard.voices.single(), PhoneModelVerdict.Well, "Reads aloud.")
         fake.canRun = false
-        store().after(Action.Task) { it.copy(isOpen = true, canRun = false) }
+        fake.catalog = listOf(alba)
+        val store = store()
+        store.exhaustive = false
+        store.send(Action.Task)
+        store.receive(Action.StatesRead(PhoneModelStates()))
+        assertEquals(listOf(alba), store.state.offeredVoices)
+        assertEquals("Not among the models", emptyList<PhoneModelOffer>(), store.state.offered(PhoneModelVerdict.Well))
+        store.send(Action.StatesRead(PhoneModelStates(mapOf(alba.id to PhoneModelState.Checking))))
+        store.send(Action.StatesRead(PhoneModelStates(mapOf(alba.id to PhoneModelState.Ready))))
+        assertEquals("Alba is ready.", store.state.note)
+        assertNull(store.state.inUse)
+        store.after(Action.Disappeared)
     }
 
     // MARK: Downloads

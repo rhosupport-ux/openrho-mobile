@@ -431,6 +431,7 @@ internal data class ComposerSnapshot(
     /** iOS `draftShape`: only its edges, so typing doesn't recompose the composer ([ComposerInput] reads the text). */
     val draftShape: DraftShape,
     val isDraft: Boolean,
+    val isChatSide: Boolean,
     val isRunning: Boolean,
     val hasPromptContent: Boolean,
     val canSendPrompt: Boolean,
@@ -492,6 +493,7 @@ internal data class ComposerSnapshot(
             return ComposerSnapshot(
                 draftShape = state.draftShape,
                 isDraft = state.isDraft,
+                isChatSide = state.isChatSide,
                 isRunning = state.isRunning,
                 hasPromptContent = state.hasPromptContent,
                 canSendPrompt = state.canSendPrompt,
@@ -893,7 +895,8 @@ internal class SessionComposerEnv(
     }
 
     /** iOS `showsDraftProjects`: a draft lists its recent projects above the composer until its first send leaves. */
-    val showsDraftProjects: Boolean get() = s.canChooseProject && !host.isCatchUpCard && !holdsClientToolCard
+    val showsDraftProjects: Boolean
+        get() = (s.canChooseProject || (s.isChatSide && s.isDraft)) && !host.isCatchUpCard && !holdsClientToolCard
 
     /** iOS `showsStarterPrompts`: the first computer's starter prompts stand above the projects until composing. */
     val showsStarterPrompts: Boolean get() = s.starterPrompts.isNotEmpty() && !isComposingDraft
@@ -1192,6 +1195,7 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                                     onAll = { store.send(Action.ProjectButtonTapped) },
                                     computers = computers,
                                     onPickComputer = { store.send(Action.ServerPicked(it)) },
+                                    showsFolders = s.canChooseProject,
                                 )
                             }
                         }

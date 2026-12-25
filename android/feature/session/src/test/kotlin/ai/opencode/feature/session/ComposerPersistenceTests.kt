@@ -27,6 +27,7 @@ import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.settle
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.chat.ChatSide
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeDelivery
@@ -515,7 +516,7 @@ class ComposerPersistenceTests {
     @Test fun newSessionDraftSendPreservesDirectoryRestoresInProcessLaneAndReconcilesAfterCreateSession() = persistenceTest { h ->
         val secondProject = OpenCodeProject(id = "proj_2", name = "Second", directory = "/Users/kit/code/second")
         val createdSession = OpenCodeSession(
-            id = "ses_new_2", serverTitle = "New Chat", projectID = secondProject.id,
+            id = "ses_new_2", serverTitle = "New Session", projectID = secondProject.id,
             directory = secondProject.directory, updatedAt = Instant.ofEpochSecond(2_000),
         )
         val firstGate = Gate()
@@ -687,10 +688,55 @@ class ComposerPersistenceTests {
         assertTrue(wrongSessions.value.isEmpty())
     }
 
+    /** A Chat chat's first message, still waiting when the app was killed, makes a Chat chat and never one in the home folder. */
+    @Test fun aWaitingChatMessageIsStillAChatAfterRelaunch() = persistenceTest { h ->
+        val chat = h.draftState(project, listOf(project)).copy(models = listOf(claudeModel), draftProject = null, chatSide = ChatSide.Chat, chatHome = "/home/me")
+        val firstStore = h.store(chat.withDraft("Hello")) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = live()
+            this[PromptOutbox] = newOutbox()
+            this[UndeliveredPrompts] = UndeliveredPrompts()
+            this[DictationClient] = DictationClient(prepare = {})
+            this[OpenCodeClient] = this[OpenCodeClient].copy(createSessionAsAgent = { _, _, _, _ -> awaitCancellation() })
+        }
+        firstStore.exhaustive = false
+        firstStore.send(Action.Task)
+        firstStore.send(Action.SendTapped)
+        firstStore.send(Action.SceneEnteredBackground)
+        val stateFile = File(tempDir, "composer-state.json")
+        eventuallyTrue { stateFile.exists() }
+        assertTrue("The waiting message is on disk", stateFile.exists())
+        h.skipInFlightEffects()
+
+        val made = LockIsolated(listOf<String>())
+        freshHarness { h2 ->
+            val fresh = h2.draftState(project, listOf(project)).copy(models = listOf(claudeModel), outboxDraftID = firstID)
+            val relaunched = h2.store(fresh) {
+                this[UuidClient] = UuidClient.incrementing()
+                this[ComposerPersistence] = live()
+                this[PromptOutbox] = newOutbox()
+                this[UndeliveredPrompts] = UndeliveredPrompts()
+                this[DictationClient] = DictationClient(prepare = {})
+                this[OpenCodeClient] = this[OpenCodeClient].copy(
+                    createSession = { _, directory, _ -> made.append("code $directory"); awaitCancellation() },
+                    createSessionAsAgent = { _, directory, _, agent -> made.append("$agent $directory"); awaitCancellation() },
+                )
+            }
+            relaunched.exhaustive = false
+            relaunched.send(Action.Task)
+            assertEquals(ChatSide.Chat, relaunched.state.chatSide)
+            assertEquals("/home/me", relaunched.state.chatHome)
+            assertNull(relaunched.state.draftProject)
+            eventuallyTrue { made.value.isNotEmpty() }
+            h2.skipInFlightEffects()
+        }
+        assertTrue(made.value.toString(), made.value.single().startsWith("chat /home/me/OpenRho/Chats/"))
+    }
+
     @Test fun newSessionDraftKilledBetweenCreateSessionAndSettlementResumesCreatedSessionOnRelaunch() = persistenceTest { h ->
         val secondProject = OpenCodeProject(id = "proj_2", name = "Second", directory = "/Users/kit/code/second")
         val createdSession = OpenCodeSession(
-            id = "ses_created_after_post", serverTitle = "New Chat", projectID = secondProject.id,
+            id = "ses_created_after_post", serverTitle = "New Session", projectID = secondProject.id,
             directory = secondProject.directory, updatedAt = Instant.ofEpochSecond(2_500),
         )
         val sendGate = Gate()

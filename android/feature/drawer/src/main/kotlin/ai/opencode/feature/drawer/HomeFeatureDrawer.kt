@@ -153,18 +153,20 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             val experiment = dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList)
             val listsOwnProject = sessionListOptionsOn(experiment, shared(ServerSharedKeys.savedServers).value.size) && state.drawerProjectServer == null
             val project = if (listsOwnProject) state.drawerProject else null
-            return Reduced(state.leavingCatchUp().openingDraft(directory = project?.directory, reason = "you tapped New Chat"))
+            return Reduced(state.leavingCatchUp().openingNewChat(reason = "you tapped New Chat", directory = project?.directory))
         }
 
         is Action.NewSessionAsked -> {
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
-            val s = state.leavingCatchUp().openingDraft(reason = "you asked for something in Look Around")
+            val s = state.leavingCatchUp().openingNewChat(reason = "you asked for something in Look Around")
             return Reduced(s.copy(sessionDetail = s.sessionDetail?.asking(action.text)))
         }
 
         is Action.NewSessionInProjectTapped -> {
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
-            return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Chat"))
+            val s = state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Chat")
+            // A folder is Code's: the drawer follows it there.
+            return Reduced(if (ai.opencode.server.chat.ChatSide.Chat in s.chatSides) s.copy(chatSide = ai.opencode.server.chat.ChatSide.Code) else s)
         }
 
         is Action.DrawerProjectChanged ->

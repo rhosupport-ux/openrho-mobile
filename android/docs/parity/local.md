@@ -12,4 +12,4 @@ phone's loopback address, so a model that runs out of memory never takes the app
 | `Local/HandOver.swift` | `local/…/HandOver.kt` | partial: the row in the chat’s menu |
 | `Local/ThisPhone.swift` | | todo |
 | `Local/PhoneModels*.swift`, `Vendor/PhoneModels/Sources/PhoneLibrary/` | | todo |
-| `Local/PhoneConnectors*.swift`, `Vendor/PhoneModels/Sources/PhoneConnectors/` | | todo |
+| `Local/PhoneConnectors*.swift`, `Vendor/PhoneModels/Sources/PhoneConnectors/` | `local/…/PhoneConnector.kt`, `PhoneConnectorBook.kt`, `PhoneConnectorSignIn.kt`, `SignInReturn.kt` | done: the MCP SDK, the keychain and the MCP authorization spec; see phone.md |

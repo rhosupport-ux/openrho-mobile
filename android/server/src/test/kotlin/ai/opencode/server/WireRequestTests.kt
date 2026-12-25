@@ -707,6 +707,49 @@ class WireRequestTests {
     }
 
     @Test
+    fun aChatSessionIsCreatedWithItsAgentAndOwnFolder() = runTest {
+        val body = """{"data":{"id":"0f8c1d2e","projectID":"p","title":"Chat","location":{"directory":"/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e"},"time":{"updated":1}}}"""
+        withFixture(WireFixture { Reply.Json(200, body) }) { fixture ->
+            val created = OpenCodeClient.liveValue.createSessionAsAgent!!(
+                fixture.server,
+                "/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e",
+                "0f8c1d2e",
+                "chat",
+            )
+            assertEquals("0f8c1d2e", created.id)
+            val request = fixture.requests.first()
+            assertEquals("POST /api/session", request.route)
+            assertEquals(
+                json("""{"id":"0f8c1d2e","location":{"directory":"/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e"},"agent":"chat"}"""),
+                request.json(),
+            )
+        }
+    }
+
+    @Test
+    fun aChatsConnectorsAreReadForItsSessionAndSetOneAtATime() = runTest {
+        val body = """{"data":{"connectors":[{"server":"notion","name":"Notion","does":"Reads pages","connected":true,"on":false,"tokens":293}],"most":1000,"finding":120}}"""
+        withFixture(WireFixture {
+            if (it.method == "GET") Reply.Json(200, body) else Reply.status(204)
+        }) { fixture ->
+            val read = OpenCodeClient.liveValue.chatConnectors(fixture.server, "/work", "ses_1")
+            assertEquals(1, read.connectors.size)
+            assertEquals("notion", read.connectors.first().server)
+            assertEquals(293, read.connectors.first().tokens)
+            val readRequest = fixture.requests.first()
+            assertEquals("GET /api/experimental/chat-connectors", readRequest.route)
+            assertEquals("/work", readRequest.queryValue("location[directory]"))
+            assertEquals("ses_1", readRequest.queryValue("sessionID"))
+
+            OpenCodeClient.liveValue.setChatConnector(fixture.server, "/work", "ses_1", "notion", true)
+            val set = fixture.requests.last()
+            assertEquals("POST /api/experimental/chat-connectors", set.route)
+            assertEquals("/work", set.queryValue("location[directory]"))
+            assertEquals(json("""{"sessionID":"ses_1","server":"notion","on":true}"""), set.json())
+        }
+    }
+
+    @Test
     fun aResponseTooLargeToHoldIsAnError() = runBlocking {
         fun call(body: okhttp3.ResponseBody): okhttp3.Call {
             val client = okhttp3.OkHttpClient.Builder()

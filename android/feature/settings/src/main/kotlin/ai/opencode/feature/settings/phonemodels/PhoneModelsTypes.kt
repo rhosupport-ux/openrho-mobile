@@ -18,6 +18,9 @@ data class PhoneModelOffer(
     val isFound: Boolean = false,
 ) {
     val id: String get() = card.id
+
+    /** A voice reads aloud; it answers no chat. Only a voice is a model of several files. */
+    val isVoice: Boolean get() = !card.files.isNullOrEmpty()
 }
 
 /** One file of a model on Hugging Face. */

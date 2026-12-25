@@ -82,7 +82,7 @@ class SpeechClient(
                 read = { pieces, voice, speed ->
                     val picked = VoiceMakerChoices.pick(VoiceMakerPart.Speaks)
                     if (picked == null) {
-                        SystemReading(context, pieces, voice, speed).start()
+                        onPhone(context, pieces, voice, speed)
                     } else {
                         MakerReading(
                             pieces = pieces,
@@ -92,17 +92,36 @@ class SpeechClient(
                             client = dependency(ComputerSpeechClient),
                             scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
                             audio = MakerAudio.live(context),
-                            fallback = { rest, fallbackSpeed -> SystemReading(context, rest, voice, fallbackSpeed.toFloat()).start() },
+                            fallback = { rest, fallbackSpeed -> onPhone(context, rest, voice, fallbackSpeed.toFloat()) },
                         ).start()
                     }
                 },
                 another = { if (it == null) installed(context).firstOrNull()?.id else null },
-                voices = { installed(context) },
+                voices = {
+                    val downloaded = if (PhoneVoice.folder() == null) emptyList() else listOf(ListenVoice(PhoneVoice.ID, "", PhoneVoice.NAME))
+                    downloaded + installed(context)
+                },
                 isSilenced = { context.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_MUSIC) == 0 },
             )
         }
 
         override val testValue: SpeechClient = SpeechClient(read = { _, _, _ -> Reading(emptyFlow(), {}, {}) })
+
+        /** This phone reads: with the voice the person downloaded, or one of Android's. */
+        private fun onPhone(context: Context, pieces: List<String>, voice: String?, speed: Float): Reading {
+            if (voice != PhoneVoice.ID) return SystemReading(context, pieces, voice, speed).start()
+            return MakerReading(
+                pieces = pieces,
+                pick = PhoneVoice.pick,
+                server = PhoneVoice.phone,
+                speed = speed.toDouble(),
+                client = PhoneVoice.live,
+                scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+                audio = MakerAudio.live(context),
+                ahead = PhoneVoice.AHEAD,
+                fallback = { rest, fallbackSpeed -> SystemReading(context, rest, null, fallbackSpeed.toFloat()).start() },
+            ).start()
+        }
 
         /** On the phone only: a voice that needs the network would send the reply away. */
         private suspend fun installed(context: Context): List<ListenVoice> = suspendCancellableCoroutine { done ->
@@ -127,8 +146,11 @@ class SpeechClient(
     }
 }
 
-/** A voice on this phone that Listen can read with. Android gives them no name to show, only where the accent is from. */
-data class ListenVoice(val id: String, val region: String)
+/**
+ * A voice on this phone that Listen can read with. Android gives its own no name to show, only where the accent is
+ * from; the one downloaded with the models has a [name].
+ */
+data class ListenVoice(val id: String, val region: String, val name: String? = null)
 
 /**
  * One reply on Android's speech engine. Its own connection, so one that stopped answering takes nothing

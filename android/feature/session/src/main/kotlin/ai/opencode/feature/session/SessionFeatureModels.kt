@@ -229,6 +229,9 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
 
     Action.AgentsRequested, Action.AgentsChanged, is Action.AgentsResponse, is Action.AgentPicked, is Action.AgentApplied -> reduceAgents(state, action)
 
+    Action.ChatConnectorsRequested, is Action.ChatConnectorsResponse, is Action.ChatConnectorToggled, is Action.ChatConnectorSet ->
+        reduceChatConnectors(state, action)
+
     else -> null
 }
 

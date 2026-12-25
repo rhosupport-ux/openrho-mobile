@@ -32,7 +32,7 @@ class FreeCallMouth(
 ) {
     companion object Key : DependencyKey<FreeCallMouth> {
         override val liveValue by lazy {
-            val voice = PhoneVoice(dependency(AppContext))
+            val voice = SystemVoice(dependency(AppContext))
             FreeCallMouth(render = voice::render, close = voice::close)
         }
         override val testValue get() = FreeCallMouth(render = { _, _ -> ByteArray(0) })
@@ -40,7 +40,7 @@ class FreeCallMouth(
 }
 
 /** One engine for a whole call; it renders one sentence at a time. */
-private class PhoneVoice(private val context: Context) {
+private class SystemVoice(private val context: Context) {
     private val mutex = Mutex()
     private var speech: TextToSpeech? = null
     private var pieces = 0

@@ -183,7 +183,7 @@ val State.errorMessage: String?
 /** Writes [State.loadError]. */
 fun State.withErrorMessage(value: String?): State = copy(loadError = value)
 
-val State.effectiveDirectory: String? get() = session?.directory ?: draftProject?.directory
+val State.effectiveDirectory: String? get() = session?.directory ?: draftProject?.directory ?: chatHome
 
 // endregion
 
