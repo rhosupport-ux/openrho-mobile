@@ -12,6 +12,7 @@ import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
+import ai.opencode.feature.session.SessionTestSupport.testSession
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.ServerSharedKeys
@@ -22,6 +23,7 @@ import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import kotlinx.coroutines.delay
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -133,12 +135,15 @@ class AnswerVoteTests {
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 sendPrompt = { _, _, text, _, _, _, delivery -> sent.append(text to delivery) },
                 waitForIdle = { _, _ -> },
+                transcript = { _, _, _ -> emptyList() },
+                getSession = { _, _ -> testSession() },
             )
         }
         store.exhaustive = false
         store.send(Action.AnswerVoteSheet(PresentationAction.Presented(Sheet.TryAgainTapped)))
         assertNull(store.state.answerVote)
-        store.finish()
+        for (turn in 1..200) if (sent.value.isEmpty()) delay(10)
+        h.skipInFlightEffects()
         assertEquals(listOf("Please try that answer again.\n\n> Paris.\n\nWrong city." to OpenCodeDelivery.Queue), sent.value)
     }
 }
