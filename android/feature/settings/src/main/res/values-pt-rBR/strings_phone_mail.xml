@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">E-mail neste %1$s</string>
+    <string name="settings_phone_mail_intro">Este %1$s busca seu e-mail sozinho, e um modelo nele diz o que precisa de você. Nada vai para nós nem para o seu computador.</string>
+    <string name="settings_phone_mail_no_model">Baixe um modelo e ele diz o que importa.</string>
+    <string name="settings_phone_mail_check">Verificar agora</string>
+    <string name="settings_phone_mail_checking">Verificando…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Última olhada: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Verificar sozinho</string>
+    <string name="settings_phone_mail_by_itself_footer">A cada 15 minutos, mais ou menos, e menos vezes se o celular ficar parado. Você recebe um aviso quando algo precisa de você.</string>
+    <string name="settings_phone_mail_no_notices">As notificações estão desativadas para este app, então você não receberá aviso. Ative-as nos ajustes do Android.</string>
+    <string name="settings_phone_mail_matters">Precisa de você</string>
+    <string name="settings_phone_mail_unsorted">Ainda não organizado</string>
+    <string name="settings_phone_mail_rest">Nada urgente (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">O modelo diz: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Sem remetente</string>
+    <string name="settings_phone_mail_no_subject">Sem assunto</string>
+    <string name="settings_phone_mail_boxes">Caixas de e-mail</string>
+    <string name="settings_phone_mail_add">Adicionar uma caixa</string>
+    <string name="settings_phone_mail_address">Endereço de e-mail</string>
+    <string name="settings_phone_mail_app_password">Senha de app</string>
+    <string name="settings_phone_mail_server">Servidor, como imap.example.com</string>
+    <string name="settings_phone_mail_port">Porta</string>
+    <string name="settings_phone_mail_reads_only">Ele só lê: nada muda na sua caixa e seus e-mails continuam não lidos. A senha fica neste %1$s.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Uma senha de app é uma que %1$s cria só para este app. Você pode cancelá-la lá quando quiser. Ela fica neste %2$s.</string>
+    <string name="settings_phone_mail_make_password">Como criar uma no %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s só deixa os apps entrarem pela própria página de login. Isso ainda não funciona aqui.</string>
+    <string name="settings_phone_mail_read_why">Leia por quê no %1$s</string>
+    <string name="settings_phone_mail_server_more">A página de ajuda do seu provedor de e-mail indica o servidor IMAP dele. A porta quase sempre é 993.</string>
+    <string name="settings_phone_mail_remove">Remover</string>
+    <string name="settings_phone_mail_remove_title">Remover esta caixa?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">A senha de %1$s e tudo o que foi lido com ela saem deste %2$s. Seu e-mail continua onde está.</string>
+    <string name="settings_phone_mail_keep">Manter</string>
+</resources>
