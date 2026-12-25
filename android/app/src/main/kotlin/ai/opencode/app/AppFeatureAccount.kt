@@ -170,8 +170,8 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
                 if ((error as? RhobearAccountError)?.isSignedOut != true) return Reduced(loaded.chatLinkFailed(accountProblem(error)))
                 val signedOut = signedOutHere(loaded)
                 if (state.chatLink == null || flow.isPresented) return signedOut
-                // The sign-in shows, and the chat opens after it.
-                return Reduced(signedOut.state, Effect.merge(signedOut.effect, Effect.send(AppFeature.Action.Account(AccountAction.Opened))))
+                // The sign-in shows and says why, and the chat opens after it.
+                return Reduced(signedOut.state.copy(account = signedOut.state.account.copy(isPresented = true)), signedOut.effect)
             }
             openChatLink(machines, with(flow.copy(isLoadingMachines = false, machines = machines, error = null)))
         }

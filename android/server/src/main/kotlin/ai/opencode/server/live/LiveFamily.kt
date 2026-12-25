@@ -19,6 +19,7 @@ import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
 import ai.opencode.server.retry.withRetryPolicy
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -55,7 +56,7 @@ internal suspend fun requestHomeSnapshot(server: OpenCodeServer): OpenCodeHomeSn
             // From away it also says how much is let in, which can change while the app runs.
             val isAway = server.relayPath.isNotEmpty()
             val info = if (!isAway && OpenCodeReadCache.shared.serverVersion(server.persistenceID) != null) null
-                else async { capturedRequest<ServerInfoPayload>("/api/info", server = server) }
+                else async { capturedRequest<ServerInfoPayload>("/api/info", timeout = 3.seconds, server = server) }
             val projectPayloads = projects.await().getOrThrow()
             val sessionPayload = sessions.await().getOrThrow()
             // A server that ignores `archived=false` still lists them.
