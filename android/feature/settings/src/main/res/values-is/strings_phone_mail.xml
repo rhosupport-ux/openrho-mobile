@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Póstur í þessu tæki (%1$s)</string>
+    <string name="settings_phone_mail_intro">Þetta tæki (%1$s) sækir póstinn þinn sjálft og líkan í því segir þér hvað þarfnast þín. Ekkert fer til okkar eða í tölvuna þína.</string>
+    <string name="settings_phone_mail_no_model">Fáðu þér líkan og það segir þér hvað skiptir máli.</string>
+    <string name="settings_phone_mail_check">Athuga núna</string>
+    <string name="settings_phone_mail_checking">Athuga…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Síðasta athugun: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Athuga sjálfkrafa</string>
+    <string name="settings_phone_mail_by_itself_footer">Á um það bil 15 mínútna fresti, sjaldnar þegar síminn liggur kyrr. Þú færð tilkynningu þegar eitthvað þarfnast þín.</string>
+    <string name="settings_phone_mail_no_notices">Slökkt er á tilkynningum fyrir þetta forrit, svo þú færð enga. Kveiktu á þeim í stillingum Android.</string>
+    <string name="settings_phone_mail_matters">Þarfnast þín</string>
+    <string name="settings_phone_mail_unsorted">Ekki raðað enn</string>
+    <string name="settings_phone_mail_rest">Ekkert áríðandi (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Líkanið segir: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Enginn sendandi</string>
+    <string name="settings_phone_mail_no_subject">Ekkert efni</string>
+    <string name="settings_phone_mail_boxes">Pósthólf</string>
+    <string name="settings_phone_mail_add">Bæta við pósthólfi</string>
+    <string name="settings_phone_mail_address">Netfang</string>
+    <string name="settings_phone_mail_app_password">Lykilorð forrits</string>
+    <string name="settings_phone_mail_server">Þjónn, til dæmis imap.example.com</string>
+    <string name="settings_phone_mail_port">Gátt</string>
+    <string name="settings_phone_mail_reads_only">Það les bara: ekkert breytist í pósthólfinu þínu og pósturinn helst ólesinn. Lykilorðið helst í þessu tæki (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Lykilorð forrits er lykilorð sem %1$s býr til aðeins fyrir þetta forrit. Þú getur afturkallað það þar hvenær sem er. Það helst í þessu tæki (%2$s).</string>
+    <string name="settings_phone_mail_make_password">Hvernig á að búa það til hjá %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s hleypir forritum aðeins inn um eigin innskráningarsíðu. Það virkar ekki hér enn.</string>
+    <string name="settings_phone_mail_read_why">Lestu af hverju hjá %1$s</string>
+    <string name="settings_phone_mail_server_more">Hjálparsíða póstfyrirtækisins þíns nefnir IMAP-þjóninn þess. Gáttin er næstum alltaf 993.</string>
+    <string name="settings_phone_mail_remove">Fjarlægja</string>
+    <string name="settings_phone_mail_remove_title">Fjarlægja þetta pósthólf?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Lykilorðið fyrir %1$s og allt sem var lesið með því fer úr þessu tæki (%2$s). Pósturinn þinn helst þar sem hann er.</string>
+    <string name="settings_phone_mail_keep">Halda</string>
+</resources>

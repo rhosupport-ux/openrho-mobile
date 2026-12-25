@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Keyrslur setna</string>
     <string name="system_channel_session_updates">Uppfærslur setna</string>
     <string name="system_channel_shared_items">Deilt efni</string>
+    <string name="system_channel_mail">Póstur</string>
     <string name="system_channel_push_attention">Þarfnast þín</string>
     <string name="system_channel_push_finished">Lokið</string>
     <string name="system_channel_push_failed">Mistókst</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Fundir</string>
     <string name="system_share_pinned_header">Festar</string>
     <string name="system_share_recents_header">Nýlegt</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d póstur þarfnast þín</item>
+        <item quantity="other">%1$d póstar þarfnast þín</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d nýr póstur</item>
+        <item quantity="other">%1$d nýir póstar</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ekki raðað enn. Opnaðu síðuna til að sjá hvað skiptir máli.</string>
 </resources>
