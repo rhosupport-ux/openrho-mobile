@@ -129,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">この%2$sから通話するには、%1$sのAPIキーを追加してください。</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">このスマホは今、音声を文字にできません。少し待ってからもう一度試してください。</string>
     <string name="voice_error_microphone_denied">エージェントと話すには、設定でマイクの使用を許可してください。</string>
     <string name="voice_error_audio_format_unavailable">音声機器の形式に対応していません。</string>
     <string name="voice_error_audio_engine_rejected">通話音声を開始できませんでした。少し待ってからもう一度試してください。</string>
@@ -196,15 +197,34 @@
     <string name="voice_maker_problem_check_key">キーを確認</string>
     <string name="voice_maker_problem_add_key">パソコンにキーを追加</string>
     <string name="voice_maker_problem_no_credit">クレジット切れ</string>
+    <string name="voice_maker_problem_busy">混雑しています。少し待ってからもう一度試してください</string>
+    <string name="voice_maker_problem_too_long">長すぎます</string>
+    <string name="voice_maker_problem_unsupported">このモデルでは使えません</string>
+    <string name="voice_maker_problem_maker_down">応答なし</string>
     <string name="voice_maker_says_key_refused">%1$sがパソコンのキーを受け付けませんでした。</string>
     <string name="voice_maker_says_no_key">パソコンに%1$sのキーがありません。</string>
     <string name="voice_maker_says_no_credit">%1$sのクレジットが残っていません。</string>
+    <string name="voice_maker_says_busy">%1$s は今、混み合っています。</string>
     <string name="voice_maker_says_too_long">%1$sはこの長さのテキストを読み上げられませんでした。</string>
     <string name="voice_maker_says_unsupported">%1$sはその声で読み上げられません。</string>
+    <string name="voice_maker_says_maker_down">%1$s は応答していません。</string>
+    <string name="voice_maker_says_no_answer">%1$s から返事がありませんでした。</string>
     <string name="voice_maker_needs_newer_openrho">パソコンのOpenRhoを新しいバージョンにする必要があります。</string>
     <string name="voice_maker_reads_instead">%1$s 代わりに%2$sが読み上げます。</string>
+    <string name="voice_maker_writes_instead">%1$s あなたの%2$sがこれを書き留めました。</string>
+    <string name="voice_maker_error_broken">音を最後まで処理できませんでした</string>
     <string name="voice_maker_error_needs_update">パソコンのOpenRhoを更新</string>
+    <string name="voice_maker_sample_text">こんにちは、あなたの答えを読み上げる準備ができました。</string>
+    <string name="voice_maker_price_see">料金: %1$s を参照</string>
+    <string name="voice_maker_price_free">無料</string>
+    <string name="voice_maker_price_hour">1 時間あたり</string>
+    <string name="voice_maker_price_a_unit">%1$sあたり</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">入力 %1$s、出力 %2$s %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%2$sあたり%1$sクレジット</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">声 %1$d 種類</item>
     </plurals>
 </resources>

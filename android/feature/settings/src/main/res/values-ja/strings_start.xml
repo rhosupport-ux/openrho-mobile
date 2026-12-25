@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">無料のモデル</string>
     <string name="settings_start_brain_here_note">自分のパソコンで動き、費用はかかりません。やり方をご紹介します</string>
     <string name="settings_start_keep_title">チャットとファイルは手元に残ります。</string>
+    <string name="settings_start_keep_note">送った内容は、選んだモデルと、オンにしたコネクタへ届きます。</string>
     <string name="settings_start_keep_action">メッセージを送って、行き先を見てみる</string>
     <string name="settings_start_hands_title">手にを持たせる</string>
     <string name="settings_start_hands_intro">使わせる機能をチェックします。あとから変えられます。</string>
@@ -120,6 +121,7 @@
     <string name="settings_start_you_settings">設定</string>
     <string name="settings_start_you_settings_note">表示、言語、キー、モデル、声</string>
     <string name="settings_start_view_title">どのように表示しますか？</string>
+    <string name="settings_start_view_builder">ビルダー</string>
     <string name="settings_start_view_builder_note">コードとコマンドを見せます</string>
     <string name="settings_start_view_results">結果</string>
     <string name="settings_start_view_results_note">進捗と完了した内容を見せます</string>
