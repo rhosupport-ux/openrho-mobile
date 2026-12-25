@@ -30,6 +30,7 @@
     <string name="drawer_new_session">Նոր նիստ</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_side_chat">Նիստ</string>
+    <string name="drawer_side_code">Կոդ</string>
     <string name="drawer_side_label">Նիստ կամ Code</string>
     <string name="drawer_start_voice_call_description">Սկսել ձայնային զանգ</string>
 
