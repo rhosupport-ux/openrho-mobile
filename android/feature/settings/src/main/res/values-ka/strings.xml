@@ -303,7 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
-    <string name="settings_voice_account_title">თქვენი OpenAI ანგარიში</string>
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">ამ ტელეფონზე</string>
     <string name="settings_voice_account_place_tablet">ამ პლანშეტზე</string>
     <string name="settings_voice_account_key_footer">ზარები სერვერის ნაცვლად თქვენს OpenAI ანგარიშს იყენებს.</string>
@@ -426,7 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% დატვირთული</string>
     <string name="settings_at_work_now_free">%1$s თავისუფალი</string>
     <string name="settings_at_work_now_free_of">%1$s / %2$s თავისუფალი</string>
-    <string name="settings_at_work_now_not_known">უცნობია</string>
+    <string name="settings_at_work_now_not_known">Უცნობი</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">დაბალი</string>
     <string name="settings_at_work_now_update">განაახლეთ OpenRho ამ სერვერზე, რომ ეს იხილოთ</string>

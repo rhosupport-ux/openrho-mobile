@@ -373,7 +373,7 @@ struct AtWorkNowFeature {
   }
 
   static func spaceWords(_ space: OpenCodeServerHealth.Space?, memory: Bool = false) -> (text: String, isLow: Bool) {
-    guard let space, let free = space.free else { return ("Not known", false) }
+    guard let space, let free = space.free else { return ("Unknown", false) }
     let freeText = bytes(free, memory: memory)
     guard let total = space.total, total > 0 else { return ("\(freeText) free", false) }
     let isLow = Double(free) / Double(total) < 0.1

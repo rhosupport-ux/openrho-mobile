@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Co smí dělat</string>
+    <string name="settings_may_do_title">Oprávnění</string>
     <string name="settings_may_do_every_chat">Každý chat</string>
     <string name="settings_may_do_every_chat_footer">Pro jeden chat to můžete změnit v jeho nabídce. Pro všechny chaty to změňte na svém počítači.</string>
     <string name="settings_may_do_mode_ask">Nejprve se mě zeptejte</string>
-    <string name="settings_may_do_mode_big">Zeptat se na velké věci</string>
-    <string name="settings_may_do_mode_go">Jedná bez ptaní</string>
+    <string name="settings_may_do_mode_big">Ptát se před velkými změnami</string>
+    <string name="settings_may_do_mode_go">Plný přístup</string>
     <string name="settings_may_do_allowed_header">Vždy povoleno</string>
     <string name="settings_may_do_empty">Zatím nic. Ptá se pokaždé.</string>
     <string name="settings_may_do_take_back">Odebrat</string>

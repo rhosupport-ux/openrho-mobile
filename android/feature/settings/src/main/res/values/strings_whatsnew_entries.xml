@@ -92,7 +92,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">A yes counts once, or for this whole chat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Always shows exactly what you allow, and where.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">No takes a word along: write what it should do instead.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Settings › What May It Do lists every lasting yes. Take one back with a tap.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Settings › Permissions lists every lasting yes. Take one back with a tap.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Needs OpenRho 2.6 on your computer.</string>
     <string name="settings_whatsnew_entry_big_things_example">Ask the agent to delete a folder and see the card</string>
 

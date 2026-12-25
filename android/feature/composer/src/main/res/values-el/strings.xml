@@ -265,7 +265,7 @@
     <string name="composer_guard_level_live">Αυτός ο διακομιστής είναι επισημασμένος ως Live: τον χρησιμοποιούν τώρα άνθρωποι. Έτσι ζητάει έγκριση κάθε φορά, ποτέ Πάντα.</string>
     <string name="composer_guard_level_change">Εκεί μπορεί να αλλάξει, να κάνει επανεκκίνηση και να διαγράψει.</string>
     <string name="composer_guard_waits_since">Περιμένει από %1$s</string>
-    <string name="composer_guard_allowed_from_now">Επιτρέπεται από εδώ και πέρα: %1$s. Μπορείτε να το αναιρέσετε στις Ρυθμίσεις, στο Τι μπορεί να κάνει.</string>
+    <string name="composer_guard_allowed_from_now">Επιτρέπεται από εδώ και πέρα: %1$s. Μπορείτε να το αναιρέσετε στις Ρυθμίσεις, στις Άδειες.</string>
     <string name="composer_guard_scope_selected">Επιλεγμένη</string>
     <string name="composer_guard_yes_once">Ναι, μία φορά</string>
     <string name="composer_guard_yes_chat">Ναι, σε αυτή τη συνομιλία</string>

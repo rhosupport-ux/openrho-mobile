@@ -69,7 +69,7 @@ struct DrawerSpinnerTests {
       let traits = cell.traitCollection
       #expect(
         DrawerListSessionCell.height(for: row(.none, state: nil), traits: traits) == style.rowHeight + style.row.rowGap,
-        "Not known takes no room"
+        "Unknown takes no room"
       )
     }
   }
