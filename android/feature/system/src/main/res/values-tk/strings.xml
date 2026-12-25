@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Sessiýa işledilişleri</string>
     <string name="system_channel_session_updates">Sessiýa täzelenmeleri</string>
     <string name="system_channel_shared_items">Paýlaşylan zatlar</string>
+    <string name="system_channel_mail">Poçta</string>
     <string name="system_channel_push_attention">Ünsüňiz gerek</string>
     <string name="system_channel_push_finished">Tamamlandy</string>
     <string name="system_channel_push_failed">Şowsuz</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Sessiýalar</string>
     <string name="system_share_pinned_header">Berkidilen</string>
     <string name="system_share_recents_header">Soňky</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d hat size gerek</item>
+        <item quantity="other">%1$d hat size gerek</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d täze hat</item>
+        <item quantity="other">%1$d täze hat</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Entek tertipleşdirilmedi. Nämäniň möhümdigini görmek üçin sahypany açyň.</string>
 </resources>
