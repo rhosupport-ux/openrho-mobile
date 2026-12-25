@@ -72,9 +72,15 @@ final class PhoneModelsUITests: FixtureUITestCase {
     try await openPage()
     let mail = app.descendants(matching: .any)["models-mail"].firstMatch
     show(mail)
-    mail.tap()
     let address = app.textFields["mail-address"]
-    XCTAssertTrue(address.waitForExistence(timeout: 10))
+    for _ in 0..<3 where !address.exists {
+      // The list still glides after the last swipe, and a tap on a moving row is lost.
+      try await Task.sleep(for: .seconds(2))
+      show(mail)
+      mail.tap()
+      _ = address.waitForExistence(timeout: 10)
+    }
+    XCTAssertTrue(address.exists)
     try await Task.sleep(for: .seconds(1))
     saveScreen("ph-L8-iphone-1-mail", into: "phone-models")
     address.tap()

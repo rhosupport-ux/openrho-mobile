@@ -50,7 +50,7 @@ def cards():
 class Fixture(base.Fixture):
     def reset(self, mode=None, emit_event=True):
         with self.condition:
-            self.mode, self.posts, self.cards = "for-you", [], cards()
+            self.mode, self.posts, self.reads, self.cards = "for-you", [], {}, cards()
             return self.snapshot()
 
     def snapshot(self):
