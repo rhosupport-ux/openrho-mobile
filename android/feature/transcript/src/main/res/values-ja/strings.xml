@@ -158,7 +158,34 @@
         <item quantity="other">%1$d件の思考</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s、%2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s、%2$s ほか</string>
+    <string name="transcript_tools_searched_web">ウェブを検索しました</string>
+    <string name="transcript_tools_searched_files">ファイルを検索しました</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s を読みました</string>
+    <string name="transcript_tools_changed_one">%1$s を変更しました</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">ページ %1$d 件を読みました</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">ファイル %1$d 件を読みました</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">ファイル %1$d 件を変更しました</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">コマンドを %1$d 回実行しました</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">スクリプトを %1$d 回実行しました</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">エージェント %1$d 件に質問しました</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">%1$s を %2$d 回使用</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">質問</string>

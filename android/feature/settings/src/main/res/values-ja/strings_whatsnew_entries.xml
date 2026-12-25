@@ -204,6 +204,7 @@
     <string name="settings_whatsnew_entry_for_you_example">セッションの上にある「あなたへ」を開き、最初のカードに答えてください。</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">このスマホのモデル</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">モデルはスマホ上で、無料で、ネットなしで答えられます。コネクタに使わせない限り、あなたの言葉はスマホの外に出ません。</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">合うモデルを選び、占める容量を確認し、ダウンロードを一時停止または再開できます。</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">サーバーでのセッションを続けられます。セッションのメニューに、サーバー名付きの「続行」があります。</string>
     <string name="settings_whatsnew_entry_phone_models_example">設定を開き、「このスマホのモデル」を選んでください。</string>
