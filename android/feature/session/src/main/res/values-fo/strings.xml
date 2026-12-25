@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">Set tað í samband á tínum ambætara.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Tað, ið er tendrað, leggur eitt sindur afturat hvørjum svari: uml. %1$s token.</string>
-    <string name="session_chat_connectors_free">Allt er sløkt. Tendra tað, ið hesa setu brúkir. Hvør ein leggur eitt sindur afturat hvørjum svari.</string>
+    <string name="session_chat_connectors_free">Alt er sløkt. Tendra tað, sum henda samrøðan hevur brúk fyri. Hvørt einstakt leggur eitt sindur afturat hvørjum svari.</string>
     <string name="session_switch_agent_failed">Kundi ikki skifta agent: %1$s</string>
     <string name="session_switch_model_failed">Kundi ikki skifta modell: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kundi ikki senda bíðandi boðini nú: %1$s</string>

@@ -383,7 +383,7 @@
     <string name="session_chat_connectors_connect_hint">ཁྱོད་ཀྱི་སར་བ་གུ་མཐུད།</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">ཆ་མཉམ་ཧེ་མ་ལས་ཅིག་སྦེ་ལག་ལེན་འཐབཝ: %1$s</string>
-    <string name="session_chat_connectors_free">ལན་གུ་ཅིག་ཁར་ཡང་ཁ་སྐོང་འབད་མི་མེན།</string>
+    <string name="session_chat_connectors_free">ག་ར་ཁ་བསྡམས་ཏེ་ཡོད། ཁ་བཤད་འདི་ལུ་དགོཔ་ཡོད་མི་ ཁ་ཕྱེ། ཅིག་ཅིག་རེ་གིས་ ལན་ག་ར་ལུ་ཅུང་ཟད་ཅིག་སྣོན་འབདཝ་ཨིན།</string>
     <string name="session_switch_agent_failed">ལས་ཚབ་སོར་མ་ཚུགས། %1$s</string>
     <string name="session_switch_model_failed">དཔེ་ཚད་སོར་མ་ཚུགས། %1$s</string>
     <string name="session_pending_send_now_failed_details">བསྒུག་ཡོད་པའི་འཕྲིན་དོན་ད་ལྟོ་གཏང་མ་ཚུགས། %1$s</string>

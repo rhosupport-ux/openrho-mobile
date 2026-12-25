@@ -383,7 +383,7 @@
     <string name="session_chat_connectors_connect_hint">Sambungkannya pada pelayan anda.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Apa yang dihidupkan menambah sedikit pada setiap jawapan: lebih kurang %1$s token.</string>
-    <string name="session_chat_connectors_free">Semua dimatikan. Hidupkan apa yang sesi ini perlukan. Setiap satu menambah sedikit pada setiap jawapan.</string>
+    <string name="session_chat_connectors_free">Semua dimatikan. Hidupkan apa yang sembang ini perlukan. Setiap satu menambah sedikit pada setiap jawapan.</string>
     <string name="session_switch_agent_failed">Tidak dapat menukar ejen: %1$s</string>
     <string name="session_switch_model_failed">Tidak dapat menukar model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Tidak dapat menghantar mesej tertunda sekarang: %1$s</string>

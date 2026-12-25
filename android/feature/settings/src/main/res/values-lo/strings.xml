@@ -416,7 +416,7 @@
     <string name="settings_at_work_now_sign_in_failed">ເຂົ້າສູ່ລະບົບລົ້ມເຫລວ</string>
     <string name="settings_at_work_now_processor">ໂປຣເຊສເຊີ</string>
     <string name="settings_at_work_now_memory">ຄວາມຈຳ</string>
-    <string name="settings_at_work_now_disk">ດີສ্ক</string>
+    <string name="settings_at_work_now_disk">ດິສກ໌</string>
     <string name="settings_at_work_now_percent_busy">ໃຊ້ງານແລ້ວ %1$d%%</string>
     <string name="settings_at_work_now_free">ເຫຼືອ %1$s</string>
     <string name="settings_at_work_now_free_of">ເຫຼືອ %1$s ຈາກ %2$s</string>

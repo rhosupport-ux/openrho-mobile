@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">Үүнийг сервер дээрээ холбо.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Асаалттай нь бүх хариултад бага зэрэг нэмнэ: ойролцоогоор %1$s токен.</string>
-    <string name="session_chat_connectors_free">Бүгд унтраалттай. Энэ сессэд хэрэгтэй зүйлээ асаа. Тус бүр нь бүх хариултад бага зэрэг нэмнэ.</string>
+    <string name="session_chat_connectors_free">Бүгд унтраалттай. Энэ чатад хэрэгтэйг нь асаа. Тус бүр нь хариулт бүрт бага зэрэг нэмнэ.</string>
     <string name="session_switch_agent_failed">Агентийг сольж чадсангүй: %1$s</string>
     <string name="session_switch_model_failed">Загварыг сольж чадсангүй: %1$s</string>
     <string name="session_pending_send_now_failed_details">Хүлээгдэж буй мессежийг одоо илгээж чадсангүй: %1$s</string>

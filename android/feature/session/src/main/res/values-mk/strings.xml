@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">Поврзи го на твојот сервер.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Она што е вклучено додава малку на секој одговор: околу %1$s токени.</string>
-    <string name="session_chat_connectors_free">Сите се исклучени. Вклучи го она што ѝ треба на оваа сесија. Секој додава малку на секој одговор.</string>
+    <string name="session_chat_connectors_free">Сè е исклучено. Вклучи го она што му треба на овој разговор. Секое додава малку на секој одговор.</string>
     <string name="session_switch_agent_failed">Не успеа менувањето на агентот: %1$s</string>
     <string name="session_switch_model_failed">Не успеа менувањето на моделот: %1$s</string>
     <string name="session_pending_send_now_failed_details">Пораката на чекање не може да се испрати сега: %1$s</string>

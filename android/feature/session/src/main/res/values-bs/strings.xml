@@ -403,7 +403,7 @@
     <string name="session_chat_connectors_connect_hint">Poveži ga na svom serveru.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Ukupno koristi malo više: %1$s</string>
-    <string name="session_chat_connectors_free">Ništa ne dodaje odgovoru.</string>
+    <string name="session_chat_connectors_free">Sve je isključeno. Uključite ono što ovaj razgovor treba. Svako od njih dodaje malo svakom odgovoru.</string>
     <string name="session_switch_agent_failed">Promjena agenta nije uspjela: %1$s</string>
     <string name="session_switch_model_failed">Promjena modela nije uspjela: %1$s</string>
     <string name="session_pending_send_now_failed_details">Slanje poruke na čekanju odmah nije uspjelo: %1$s</string>

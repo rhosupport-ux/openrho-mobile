@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">በእርስዎ አገልጋይ ላይ ያገናኙት።</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">በአጠቃላይ ትንሽ ተጨማሪ ይጠቀማል፦ %1$s</string>
-    <string name="session_chat_connectors_free">ለመልስ ምንም አይጨምርም።</string>
+    <string name="session_chat_connectors_free">ሁሉም ጠፍቷል። ይህ ውይይት የሚፈልገውን ያብሩ። እያንዳንዱ ለእያንዳንዱ መልስ ጥቂት ይጨምራል።</string>
     <string name="session_switch_agent_failed">ወኪሉን መቀየር አልተቻለም፦ %1$s</string>
     <string name="session_switch_model_failed">ሞዴሉን መቀየር አልተቻለም፦ %1$s</string>
     <string name="session_pending_send_now_failed_details">በመጠባበቅ ላይ ያለውን መልእክት አሁን መላክ አልተቻለም፦ %1$s</string>

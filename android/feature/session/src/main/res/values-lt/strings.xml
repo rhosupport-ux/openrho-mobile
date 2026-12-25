@@ -413,7 +413,7 @@
     <string name="session_chat_connectors_connect_hint">Įjunkite jį serveryje.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Įjungtos sąsajos prideda apie %1$s žetonų kiekvienam atsakymui.</string>
-    <string name="session_chat_connectors_free">Visi išjungti. Įjunkite, ko reikia šiam sešanui. Kiekviena prideda mažai kiekvienam atsakymui.</string>
+    <string name="session_chat_connectors_free">Visi išjungti. Įjunkite tai, ko reikia šiam pokalbiui. Kiekvienas prideda šiek tiek prie kiekvieno atsakymo.</string>
     <string name="session_switch_agent_failed">Nepavyko pakeisti agento: %1$s</string>
     <string name="session_switch_model_failed">Nepavyko pakeisti modelio: %1$s</string>
     <string name="session_pending_send_now_failed_details">Nepavyko dabar išsiųsti laukiančios žinutės: %1$s</string>

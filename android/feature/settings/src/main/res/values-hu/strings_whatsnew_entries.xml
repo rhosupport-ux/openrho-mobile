@@ -112,7 +112,7 @@
     <string name="settings_whatsnew_entry_voices_from_every_maker_summary">A Hang oldalon minden olyan gyártó szerepel, aminek a számítógépednek van kulcsa, hogy felolvassa a válaszokat és leírja, mit mond.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">A gyártó kulcsa a számítógépeden marad: a telefonod soha nem látja.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Hallgassa meg a hangot, mielőtt kiválasztja.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ha某 szolgáltató nem válaszol, a telefonja saját hangja veszi át, és elmondja.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ha egy szolgáltató nem válaszol, a telefonja saját hangja veszi át, és elmondja.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Nyissa meg a Beállítások › Hang › Beszél menetet, válasszon szolgáltatót és hangot, majd érintse meg a lejátszást.</string>
 
     <!-- 2026-12-24-06-keys -->

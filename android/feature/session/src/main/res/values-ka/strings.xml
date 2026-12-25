@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">დააკავშირეთ იგი თქვენს სერვერზე.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">ჩართული ინტეგრაციები ყოველ პასუხს ოდნავ ზრდის: დაახლოებით %1$s ტოკენი.</string>
-    <string name="session_chat_connectors_free">ყველა გამორთულია. ჩართეთ ის, რაც ამ სესიას სჭირდება. თითოეული ყოველ პასუხს ოდნავ ზრდის.</string>
+    <string name="session_chat_connectors_free">ყველა გამორთულია. ჩართეთ ის, რაც ამ ჩატს სჭირდება. თითოეული ყოველ პასუხს ოდნავ ამატებს.</string>
     <string name="session_switch_agent_failed">აგენტის შეცვლა ვერ მოხერხდა: %1$s</string>
     <string name="session_switch_model_failed">მოდელის შეცვლა ვერ მოხერხდა: %1$s</string>
     <string name="session_pending_send_now_failed_details">მომლოდინე შეტყობინების ახლავე გაგზავნა ვერ მოხერხდა: %1$s</string>

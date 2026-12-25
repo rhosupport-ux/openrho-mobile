@@ -383,7 +383,7 @@
     <string name="session_chat_connectors_connect_hint">သင့်ဆာဗာမှာ ချိတ်ဆက်လိုက်ပါ။</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">ဖွင့်ထားတာတွေက အဖြေတိုင်းကို နည်းနည်း ပိုစားပါတယ်: တိုကင် %1$s ခန့်။</string>
-    <string name="session_chat_connectors_free">အားလုံး ပိတ်ထားသည်။ ဒီစက်ရှင်အတွက် လိုအပ်တာတွေ ဖွင့်လိုက်ပါ။ တစ်ခုချင်းစီက အဖြေတိုင်းကို နည်းနည်း ပိုစားပါတယ်။</string>
+    <string name="session_chat_connectors_free">အားလုံး ပိတ်ထားသည်။ ဤချက်တ်အတွက် လိုအပ်တာကို ဖွင့်ပါ။ တစ်ခုချင်းစီက အဖြေတိုင်းကို နည်းနည်း ထပ်ထည့်ပေးသည်။</string>
     <string name="session_switch_agent_failed">အေးဂျင့် မပြောင်းနိုင်ပါ: %1$s</string>
     <string name="session_switch_model_failed">မော်ဒယ် မပြောင်းနိုင်ပါ: %1$s</string>
     <string name="session_pending_send_now_failed_details">စောင့်ဆိုင်းနေသော မက်ဆေ့ဂျ်ကို အခု မပို့နိုင်ပါ: %1$s</string>

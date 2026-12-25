@@ -383,7 +383,7 @@
     <string name="session_chat_connectors_connect_hint">ភ្ជាប់វានៅលើម៉ាស៊ីនមេរបស់អ្នក។</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">អ្វីដែលបើក នឹងបន្ថែមបន្តិចទៅគ្រប់ចម្លើយ៖ ប្រហែល %1$s ថូខិន។</string>
-    <string name="session_chat_connectors_free">បិទទាំងអស់។ បើកអ្វីដែលសម័យនេះត្រូវការ។ មួយក្នុងចំណោមនោះបន្ថែមបន្តិចទៅគ្រប់ចម្លើយ។</string>
+    <string name="session_chat_connectors_free">បិទទាំងអស់។ បើកអ្វីដែលការជជែកនេះត្រូវការ។ មួយៗបន្ថែមបន្តិចទៅគ្រប់ចម្លើយ។</string>
     <string name="session_switch_agent_failed">មិនអាចប្តូរភ្នាក់ងារបាន៖ %1$s</string>
     <string name="session_switch_model_failed">មិនអាចប្តូរម៉ូដែលបាន៖ %1$s</string>
     <string name="session_pending_send_now_failed_details">មិនអាចផ្ញើសារដែលកំពុងរង់ចាំឥឡូវនេះបាន៖ %1$s</string>

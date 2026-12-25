@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">तपाईंको कम्प्युटरमा यसलाई जडान गर्नुहोस्।</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">चालु भएका कुराहरूले हरेक उत्तरमा थोरै थप्छन्: लगभग %1$s टोकन।</string>
-    <string name="session_chat_connectors_free">सबै बन्द। यो सत्रलाई आवश्यक पर्ने कुराहरू चालु गर्नुहोस्। प्रत्येकले हरेक उत्तरमा थोरै थप्छ।</string>
+    <string name="session_chat_connectors_free">सबै बन्द छ। यो च्याटलाई चाहिने कुरा खोल्नुहोस्। प्रत्येकले हरेक उत्तरमा थोरै थप्छ।</string>
     <string name="session_switch_agent_failed">एजेन्ट बदल्न सकिएन: %1$s</string>
     <string name="session_switch_model_failed">मोडेल बदल्न सकिएन: %1$s</string>
     <string name="session_pending_send_now_failed_details">बाँकी सन्देश अहिले पठाउन सकिएन: %1$s</string>

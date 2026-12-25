@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">Onu serverinizdə qoşun.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Cəmi biraz çox istifadə edir: %1$s</string>
-    <string name="session_chat_connectors_free">Cavaba heç nə əlavə etmir.</string>
+    <string name="session_chat_connectors_free">Hamısı söndürülüb. Bu söhbətin lazım olanını yandırın. Hər biri hər cavaba bir az əlavə edir.</string>
     <string name="session_switch_agent_failed">Agenti dəyişmək mümkün olmadı: %1$s</string>
     <string name="session_switch_model_failed">Modeli dəyişmək mümkün olmadı: %1$s</string>
     <string name="session_pending_send_now_failed_details">Gözləyən mesajı indi göndərmək mümkün olmadı: %1$s</string>

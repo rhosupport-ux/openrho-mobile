@@ -259,7 +259,7 @@
     <string name="composer_guard_level_choice_description">ວ່າມັນສາມາດການດ່ວຍໃດໃນທີ່ນັ້ນ</string>
     <string name="composer_guard_level_look_stopped">ອັນນີ້ຫຼາຍກວ່າແຄ່ເບິ່ງ: ຖືກຢຸດໄວ້ແລ້ວ ແລະ %1$s ໄດ້ຍິນວ່າມັນເຮັດໄດ້ແຕ່ເບິ່ງຢ່າງດຽວ</string>
     <string name="composer_guard_level_look">ມັນອ່ານ ແລະ ລາຍການໄດ້. OpenRho ຈະຢຸດທຸກຄຳສັ່ງທີ່ບໍ່ຖືກຈັດເປັນການອ່ານ</string>
-    <string name="composer_guard_level_live">ເຊີບເວີนี่เป็น Live: คนใช้อยู่เดี๋ยวนี้ ดังนั้นถามทุกครั้ง ไม่ใช่ตลอดไป</string>
+    <string name="composer_guard_level_live">ເຊີບເວີນີ້ຖືກໝາຍວ່າ Live: ຄົນກຳລັງໃຊ້ມັນຢູ່ດຽວນີ້. ສະນັ້ນຈະຖາມທຸກຄັ້ງ, ບໍ່ເຄີຍ “ສະເໝີ”.</string>
     <string name="composer_guard_level_change">ຢູ່ນັ້ນມັນສາມາດແກ້ໄຂ, ເປີດໃໝ່ ແລະ ລຶບໄດ້</string>
     <string name="composer_guard_waits_since">ລໍຖ້າມາຕັ້ງແຕ່ %1$s</string>
     <string name="composer_guard_allowed_from_now">ອະນຸຍາດຕັ້ງແຕ່ດຽວນີ້: %1$s. ຍົກກັບໄດ້ໃນການຕັ້ງຄ່າ ສ່ວນ “ມັນເຮັດຫຍັງໄດ້ແດ່”</string>
@@ -270,11 +270,11 @@
     <string name="composer_guard_asked_each_time">ຖາມທຸກຄັ້ງ</string>
     <string name="composer_guard_always_allow">ອະນຸຍາດສະເໝີ</string>
     <string name="composer_guard_yes_add">ແມ່ນ, ເພີ່ມເຂົ້າໄປ</string>
-    <string name="composer_guard_no_description">ບໍ. ส่งข้อความในช่องเป็นสิ่งที่ทำแทน</string>
-    <string name="composer_guard_undo_publish">ແມ່ນ, พร้อมการเปลี่ยนแปลงอีกอย่าง</string>
+    <string name="composer_guard_no_description">ບໍ່. ສົ່ງສິ່ງທີ່ຢູ່ໃນຊ່ອງຂໍ້ຄວາມເປັນສິ່ງທີ່ຈະເຮັດແທນ</string>
+    <string name="composer_guard_undo_publish">ແມ່ນ, ພ້ອມກັບການປ່ຽນແປງອີກອັນໜຶ່ງທັບຢູ່ເທິງ</string>
     <string name="composer_guard_undo_yes">ແມ່ນ</string>
-    <string name="composer_guard_undo_delete">ບໍ. ไม่ไปที่ถังขยะ</string>
-    <string name="composer_guard_undo_sent">ບໍ. ส่งแล้วคือส่งแล้ว</string>
+    <string name="composer_guard_undo_delete">ບໍ່. ມັນບໍ່ໄປຖັງຂີ້ເຫຍື້ອ</string>
+    <string name="composer_guard_undo_sent">ບໍ່. ສົ່ງແລ້ວກໍຄືສົ່ງແລ້ວ</string>
     <string name="composer_guard_undo_no">ບໍ່</string>
     <string name="composer_guard_back">ກັບ</string>
     <plurals name="composer_guard_files">

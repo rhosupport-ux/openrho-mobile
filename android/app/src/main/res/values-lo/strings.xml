@@ -158,7 +158,7 @@
     <string name="app_plans_cancel_title">ຍົກເລີກ %1$s ບໍ?</string>
     <string name="app_plans_cancel_did_since">ອະໄຫມັດທີ່ເຮັດກັບເຜົານີ້ແຕ່ນັ້ນ %1$s</string>
     <string name="app_plans_cancel_did">ອະໄຫມັດທີ່ເຮັດກັບເຜົານີ້</string>
-    <string name="app_plans_cancel_until">ສະແດງຂອງເຈົ້າດຳເນີດຖຶຈງ %1$s. ເຈົ້າເກັບທຸກອຍ່າງໄວ້ກະຕົດເຖິງນັດນີ້. ຫลັງຈາກນັ້ນ ແຮງຄຣີດຈາກສະແດງນີ້ສິ້ນສຸດ</string>
+    <string name="app_plans_cancel_until">ແຜນຂອງທ່ານໃຊ້ໄດ້ຈົນຮອດ %1$s. ທ່ານຍັງມີທຸກຢ່າງຈົນຮອດຕອນນັ້ນ. ຫຼັງຈາກນັ້ນ ເຄຣດິດຈາກແຜນນີ້ຈະໝົດ.</string>
     <string name="app_plans_cancel_credit">ແຮງຄຣີດທີ່ເຈົ້າຊື່ເອງຍັງເປັນຂອງເຈົ້າ</string>
     <string name="app_plans_cancel_why">ແນວ? ຖ້າເຈົ້າຢາກບອບ</string>
     <string name="app_plans_cancel_why_costs">ຄ່າໃຊ້ຈ່າຍໃຫຍ່ເກີນໄປ</string>

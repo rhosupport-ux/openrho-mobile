@@ -35,7 +35,7 @@
     <string name="settings_start_hands_title">ផ្ដល់ដៃឱ្យវា។</string>
     <string name="settings_start_hands_intro">ជ្រើសយកអ្វីដែលវាអាចប្រើ។ អាចប្តូរក្រោយបាន។</string>
     <string name="settings_start_hands_ours">របស់យើង</string>
-    <string name="settings_start_hands_common">ដែលនิยมប្រើ</string>
+    <string name="settings_start_hands_common">ដែលប្រើញឹកញាប់</string>
     <string name="settings_start_hands_note">អ្នកចូលគណនីតាមមួយៗ ពេលអ្នកបើកវា។</string>
     <string name="settings_start_hands_picked">បានជ្រើស %1$d។ អ្នកចូលគណនីតាមមួយៗ ពេលអ្នកបើកវា។</string>
     <string name="settings_start_hand_pictures">បង្កើតរូបភាព</string>

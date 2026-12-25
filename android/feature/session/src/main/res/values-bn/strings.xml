@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">এটি আপনার সার্ভারে সংযোগ করুন।</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">মোট হিসাবে একটু বেশি লাগে: %1$s</string>
-    <string name="session_chat_connectors_free">উত্তরে কিছুই যোগ করে না।</string>
+    <string name="session_chat_connectors_free">সব বন্ধ। এই চ্যাটের যা দরকার তা চালু করুন। প্রতিটি প্রতিটি উত্তরে একটু যোগ করে।</string>
     <string name="session_switch_agent_failed">এজেন্ট বদলানো যায়নি: %1$s</string>
     <string name="session_switch_model_failed">মডেল বদলানো যায়নি: %1$s</string>
     <string name="session_pending_send_now_failed_details">অপেক্ষমাণ বার্তাটি এখনই পাঠানো যায়নি: %1$s</string>

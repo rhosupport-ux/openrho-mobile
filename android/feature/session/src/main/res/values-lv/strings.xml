@@ -403,7 +403,7 @@
     <string name="session_chat_connectors_connect_hint">Savienojiet to savā serverā.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Ieslēgtie pievieno daudzumām katrai atbildei: aptuveni %1$s tokeni.</string>
-    <string name="session_chat_connectors_free">Visi izslēgti. Ieslēģiet, kas šai sesijai ir nepieciešams. Katrs pievieno daudzumām katrai atbildei.</string>
+    <string name="session_chat_connectors_free">Viss izslēgts. Ieslēdziet to, kas vajadzīgs šai sarunai. Katrs pievieno nedaudz katrai atbildei.</string>
     <string name="session_switch_agent_failed">Neizdevās mainīt aģentu: %1$s</string>
     <string name="session_switch_model_failed">Neizdevās mainīt modeli: %1$s</string>
     <string name="session_pending_send_now_failed_details">Neizdevās tūlīt nosūtīt gaidošo ziņu: %1$s</string>

@@ -174,7 +174,7 @@
     <string name="settings_whatsnew_entry_skills_and_connectors_summary">ቅንብሮች አሁን የክህሎት ገጽና የመገናኛዎች ገጽ ይላሉ፣ አገልጋይዎ የሚለውንም ይይዱታል፣ አንዱንም በሥራ ላይ ወይም ጠፍቷል ለማዘጋጀ።</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">አንዱም ሰባት ማንኛውን ይሰራል ይላል፦ ዝግጁ፣ ለመገናኛት ላይ፣ ለመግባት ይፈልጋሉ፣ ጠፍቷል ወይም አገናኝ አልቻልን።</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">ለመግባት የሚፈልጋል መገናኛ በዚህ መግባት ይላል፣ ወይም በምን ይፈልጋሉ።</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">አንድም ነገር ከዚህ ስልክ አልተᨈቀውም ወይም አልተለወጠንም።</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">ከዚህ ስልክ ምንም ነገር አይጨመርም ወይም አይወገድም።</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_example">ቅንብሮች ክፈት › መገናኛዎች እና አንዱን ጠፍተዋል።</string>
 
     <!-- 2026-12-24-16-picture-in-a-call -->

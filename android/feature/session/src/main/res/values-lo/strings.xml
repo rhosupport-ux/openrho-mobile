@@ -383,7 +383,7 @@
     <string name="session_chat_connectors_connect_hint">ເຊື່ອມຕໍ່ມັນໃນເຊີບເວີຂອງເຈົ້າ.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">ສິ່ງທີ່ເປີດໄວ້ເພີ່ມໃຫ້ທຸກຄຳຕອບເລັກນ້ອຍ: ປະມານ %1$s ໂທເຄັນ.</string>
-    <string name="session_chat_connectors_free">ປິດທັງໝົດ. ເປີດສິ່ງທີ່ເຊດຊັນນີ້ຕ້ອງການ. ແຕ່ລະອັນເພີ່ມໃຫ້ທຸກຄຳຕອບເລັກນ້ອຍ.</string>
+    <string name="session_chat_connectors_free">ປິດທັງໝົດ. ເປີດສິ່ງທີ່ແຊັດນີ້ຕ້ອງການ. ແຕ່ລະອັນເພີ່ມໃຫ້ທຸກຄຳຕອບເລັກນ້ອຍ.</string>
     <string name="session_switch_agent_failed">ປ່ຽນຕົວແທນບໍ່ໄດ້: %1$s</string>
     <string name="session_switch_model_failed">ປ່ຽນຕົວແບບບໍ່ໄດ້: %1$s</string>
     <string name="session_pending_send_now_failed_details">ສົ່ງຂໍ້ຄວາມທີ່ລໍຖ້າຕອນນີ້ບໍ່ໄດ້: %1$s</string>

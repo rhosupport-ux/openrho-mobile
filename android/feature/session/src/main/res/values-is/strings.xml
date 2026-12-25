@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">Tengdu það á netþjunni þinni.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Það sem er virkt leggur við smámeira við hvert svar: um %1$s tákn.</string>
-    <string name="session_chat_connectors_free">Allt slókt. Virkjaðu það setu þarfnast. Hver einn í sig leggur við smámeira við hvert svar.</string>
+    <string name="session_chat_connectors_free">Allt er slökkt. Kveiktu á því sem þetta spjall þarf. Hvert og eitt bætir smávegis við hvert svar.</string>
     <string name="session_switch_agent_failed">Ekki tókst að skipta um fulltrúa: %1$s</string>
     <string name="session_switch_model_failed">Ekki tókst að skipta um líkan: %1$s</string>
     <string name="session_pending_send_now_failed_details">Ekki tókst að senda skilaboðin í bið núna: %1$s</string>

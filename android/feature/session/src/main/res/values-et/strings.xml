@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">Ühenda see serveris.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Kokku kasutab natuke rohkem: %1$s</string>
-    <string name="session_chat_connectors_free">Ei lisa vastusele midagi.</string>
+    <string name="session_chat_connectors_free">Kõik on väljas. Lülita sisse see, mida see vestlus vajab. Iga üks lisab igale vastusele veidi.</string>
     <string name="session_switch_agent_failed">Agendi vahetamine ebaõnnestus: %1$s</string>
     <string name="session_switch_model_failed">Mudeli vahetamine ebaõnnestus: %1$s</string>
     <string name="session_pending_send_now_failed_details">Ootel sõnumi kohe saatmine ebaõnnestus: %1$s</string>
