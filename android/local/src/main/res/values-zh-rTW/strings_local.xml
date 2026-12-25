@@ -35,4 +35,19 @@
     <string name="local_connector_full">已開啟 %1$d 個工具，手機上的模型無法再分辨更多。請先關閉一個。</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">這台%1$s無法儲存。請檢查剩餘空間。</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">這個信箱已經在這裡了。</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">無法把這個信箱儲存到這%1$s上。還有空間嗎？</string>
+    <string name="local_mail_refused_app_password">%1$s 沒有接受。它要的是應用程式密碼，而不是你登入用的密碼。</string>
+    <string name="local_mail_refused">伺服器沒有接受這個地址和密碼。有些公司要求使用應用程式密碼。</string>
+    <string name="local_mail_no_passwords">%1$s 只允許應用程式透過它自己的登入頁面進入。這在這裡還不能用。</string>
+    <string name="local_mail_not_mail">%1$s 的回應不像郵件伺服器。請檢查伺服器名稱。</string>
+    <string name="local_mail_not_safe">%1$s 無法證明自己的身分，所以沒有傳送你的密碼。</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">這%1$s現在沒有網路。</string>
+    <string name="local_mail_no_server">沒有名為 %1$s 的伺服器。請檢查名稱和你的網路。</string>
+    <string name="local_mail_silent">%1$s 沒有回應。請稍後再試。</string>
+    <string name="local_mail_broke_off">與 %1$s 的連線中斷了。請重試。</string>
 </resources>

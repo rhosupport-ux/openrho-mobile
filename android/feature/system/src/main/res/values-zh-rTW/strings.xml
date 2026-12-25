@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">聊天執行</string>
     <string name="system_channel_session_updates">聊天更新</string>
     <string name="system_channel_shared_items">分享的項目</string>
+    <string name="system_channel_mail">郵件</string>
     <string name="system_channel_push_attention">需要你處理</string>
     <string name="system_channel_push_finished">已完成</string>
     <string name="system_channel_push_failed">失敗</string>
@@ -179,4 +180,15 @@
     <string name="system_share_sessions_title">聊天</string>
     <string name="system_share_pinned_header">已釘選</string>
     <string name="system_share_recents_header">最近使用</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d 封郵件需要你處理</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d 封新郵件</item>
+    </plurals>
+    <string name="system_mail_not_sorted">尚未分類。開啟頁面查看什麼重要。</string>
 </resources>
