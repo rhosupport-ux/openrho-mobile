@@ -25,6 +25,7 @@ nonisolated enum PushKind: String, Codable, Equatable, Sendable, CaseIterable, I
   case needsYou = "needs-you"
   case finished, failed
   case otherAgents = "other-agents"
+  case terminals
 
   var id: String { rawValue }
 
@@ -34,6 +35,7 @@ nonisolated enum PushKind: String, Codable, Equatable, Sendable, CaseIterable, I
     case .finished: "Finished"
     case .failed: "Something Went Wrong"
     case .otherAgents: "Your Own Claude or Codex Asks"
+    case .terminals: "A Terminal Needs You"
     }
   }
 }
@@ -631,6 +633,11 @@ final class SessionNotifications {
     if let onOpen { onOpen(destination) } else { pendingDestination = destination }
   }
 
+  func open(ref: String, terminal: String) {
+    guard let server = saved.server(of: ref) else { return }
+    SystemActionInbox.shared.post(SystemAction(destination: .terminal(server: SessionDirectory.serverKey(for: server), key: terminal)))
+  }
+
   private func waitForToken() async -> String? {
     if let confirmedToken { return confirmedToken }
     let id = UUID()
@@ -838,6 +845,8 @@ final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcur
       guard let verified = await SessionNotifications.shared.verify(envelope) else { return }
       if let sessionID = verified.message.sessionID {
         SessionNotifications.shared.open(ref: verified.ref, sessionID: sessionID)
+      } else if let terminal = verified.message.terminal {
+        SessionNotifications.shared.open(ref: verified.ref, terminal: terminal)
       } else if let app = verified.message.agent?.appURL {
         _ = await UIApplication.shared.open(app, options: [.universalLinksOnly: true])
       }

@@ -32,6 +32,7 @@ nonisolated struct PushShown: Equatable, Sendable {
     let kind: Kind = switch message.version == 1 ? message.agent?.reason : nil {
     case "permission": .permission
     case "question": .question
+    case nil where message.terminal != nil: .question
     default: .other
     }
     return PushShown(kind: kind, title: title, body: body)
