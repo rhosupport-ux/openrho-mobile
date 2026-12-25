@@ -167,8 +167,10 @@ final class DrawerKeyboardTests: GauntletUITestCase {
         space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
       )?.draw(crop, in: CGRect(x: 0, y: 0, width: width, height: height))
     }
-    return stride(from: 0, to: bytes.count, by: 4).map { (at: Int) -> Double in
-      let red = 0.2126 * Double(bytes[at]), green = 0.7152 * Double(bytes[at + 1]), blue = 0.0722 * Double(bytes[at + 2])
+    return stride(from: 0, to: bytes.count, by: 4).map { index -> Double in
+      let red = 0.2126 * Double(bytes[index])
+      let green = 0.7152 * Double(bytes[index + 1])
+      let blue = 0.0722 * Double(bytes[index + 2])
       return red + green + blue
     }
   }
