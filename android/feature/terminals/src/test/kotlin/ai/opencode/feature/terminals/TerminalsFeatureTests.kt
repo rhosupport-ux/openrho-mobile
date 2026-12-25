@@ -224,4 +224,53 @@ class TerminalsFeatureTests {
         store.send(Action.Disappeared)
         store.finish()
     }
+
+    @Test fun aNewMachineWaitsForAYesToItsFingerprintAndThenForItsKey() = runTest {
+        var reads = 0
+        var says: () -> TerminalList = { throw OpenCodeClientError("SHA256:one", 403, refusal = SshTerminals.NEW_SERVER) }
+        lists = { if (it.isOwnMachine) { reads += 1; says() } else TerminalList() }
+        val machine = OwnMachine.of("Shop", "shop", "me")!!
+        val clock = TestClock()
+        val store = store(clock = clock)
+        store.send(Action.Task)
+        store.receive(matches = { it is Action.Listed })
+        store.send(Action.MachineAdded(machine))
+        store.receive(matches = { it is Action.Listed && it.computerID == machine.id })
+        assertEquals(Reach.NewServer, store.state.computers.last().reach)
+        assertEquals("SHA256:one", store.state.computers.last().detail)
+        // Whoever keeps failing at the door is shut out by many a server.
+        clock.advance(30.seconds)
+        assertEquals(1, reads)
+        store.send(Action.MachineTrusted(machine.id, "SHA256:other"))
+        assertNull(shared(TerminalsSharedKeys.ownMachines).value.single().trusted)
+        says = { throw OpenCodeClientError("ecdsa-sha2-nistp256 AAAA openrho-phone", 403, refusal = SshTerminals.KEY_NOT_THERE) }
+        store.send(Action.MachineTrusted(machine.id, "SHA256:one"))
+        assertEquals("SHA256:one", shared(TerminalsSharedKeys.ownMachines).value.single().trusted)
+        store.receive(matches = { it is Action.Listed && it.computerID == machine.id })
+        assertEquals(Reach.KeyNotThere, store.state.computers.last().reach)
+        says = { TerminalList("ready", listOf(window)) }
+        store.send(Action.AskAgainTapped(machine.id))
+        store.receive(matches = { it is Action.Listed && it.computerID == machine.id })
+        assertEquals(Reach.Here, store.state.computers.last().reach)
+        store.send(Action.MachineRemoved(machine.id))
+        assertTrue(shared(TerminalsSharedKeys.ownMachines).value.isEmpty())
+        assertEquals(1, store.state.computers.size)
+        store.send(Action.Disappeared)
+        store.finish()
+    }
+
+    @Test fun thereIsNoWayPastAChangedMachine() = runTest {
+        val machine = OwnMachine.of("Shop", "shop", "me")!!.copy(trusted = "SHA256:one")
+        lists = { if (it.isOwnMachine) throw OpenCodeClientError("SHA256:two", 403, refusal = SshTerminals.CHANGED_SERVER) else TerminalList() }
+        val store = store()
+        store.send(Action.Task)
+        store.receive(matches = { it is Action.Listed })
+        store.send(Action.MachineAdded(machine))
+        store.receive(matches = { it is Action.Listed && it.computerID == machine.id })
+        assertEquals(Reach.ChangedServer, store.state.computers.last().reach)
+        store.send(Action.MachineTrusted(machine.id, "SHA256:two"))
+        assertEquals("SHA256:one", shared(TerminalsSharedKeys.ownMachines).value.single().trusted)
+        store.send(Action.Disappeared)
+        store.finish()
+    }
 }

@@ -71,11 +71,17 @@ def android():
         ("Firebase Cloud Messaging", "https://firebase.google.com"),
         ("ZXing", "https://github.com/zxing/zxing"),
         ("Stream's WebRTC for Android", "https://github.com/GetStream/webrtc-android"),
+        ("cbssh, for terminals over ssh", "https://github.com/connectbot/cbssh"),
+        ("Tink, inside cbssh", "https://github.com/tink-crypto/tink-java"),
+        ("KyberKotlin and KeccakKotlin, inside cbssh", "https://github.com/ronhombre/KyberKotlin"),
     ):
         yield name, address, apache
     yield "WebRTC", "https://webrtc.org", base64.b64decode(web("https://webrtc.googlesource.com/src/+/refs/heads/main/LICENSE?format=TEXT")).decode().strip()
     yield "termlib, for the terminals", "https://github.com/connectbot/termlib", github("connectbot/termlib", "main")
     yield "libvterm, inside termlib", "https://github.com/neovim/libvterm", web("https://raw.githubusercontent.com/connectbot/termlib/main/lib/src/main/cpp/libvterm/LICENSE")
+    yield "KStateMachine, inside cbssh", "https://github.com/KStateMachine/kstatemachine", github("KStateMachine/kstatemachine", "master")
+    yield "jBCrypt, inside cbssh", "https://github.com/kruton/jbcrypt", github("kruton/jbcrypt", "master")
+    yield "SLF4J, inside cbssh", "https://www.slf4j.org", github("qos-ch/slf4j", "master")
     yield "JLaTeXMath for Android", "https://github.com/noties/jlatexmath-android", github("noties/jlatexmath-android", "master")
     yield "MCP Kotlin SDK", "https://github.com/modelcontextprotocol/kotlin-sdk", github("modelcontextprotocol/kotlin-sdk", "0.17.0")
 

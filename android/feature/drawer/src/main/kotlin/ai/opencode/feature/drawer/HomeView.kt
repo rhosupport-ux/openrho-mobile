@@ -51,6 +51,7 @@ import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.intents.TerminalShortcut
 import ai.opencode.feature.terminals.TerminalsFeature
 import ai.opencode.feature.terminals.TerminalsPresenter
+import ai.opencode.feature.terminals.TerminalsSharedKeys
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.isThisPhone
@@ -794,11 +795,12 @@ private fun HomeTerminals(store: StoreOf<HomeFeature.State, HomeFeature.Action>,
     val onlyChats by store.observe { it.onlyChats }
     val saved by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
     val computers = saved.filterNot { it.isThisPhone || (onlyChats && it.persistenceID == current) }
+    val machines by remember { shared(TerminalsSharedKeys.ownMachines).flow }.collectAsState()
     TerminalsPresenter(
         current = computers.firstOrNull { it.persistenceID == current },
         saved = computers,
         wanted = wanted?.let { door ->
-            TerminalsFeature.Wanted(computers.firstOrNull { SessionDirectory.serverKey(it.persistenceID) == door.server }?.persistenceID.orEmpty(), door.key)
+            TerminalsFeature.Wanted((computers + machines.map { it.server }).firstOrNull { SessionDirectory.serverKey(it.persistenceID) == door.server }?.persistenceID.orEmpty(), door.key)
         },
         onTaken = { store.send(HomeFeature.Action.TerminalTaken) },
         onPin = { server, key, name -> TerminalShortcut.pin(context, SystemAction.terminal(server.persistenceID, key), name) },

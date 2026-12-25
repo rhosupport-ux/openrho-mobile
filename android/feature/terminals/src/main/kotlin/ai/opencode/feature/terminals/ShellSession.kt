@@ -27,7 +27,7 @@ internal class ShellSession(server: OpenCodeServer, id: String, onCopy: (String)
     private val firstSize = CompletableDeferred<Unit>()
     @Volatile private var ownSize: TerminalSize? = null
     val keys = StickyKeys()
-    val connection = TerminalConnection(server, id, this)
+    val connection = TerminalConnection(server, id, this, terminalsClient(server))
 
     /** Another device's size, until somebody types here: the letters shrink to show all of it. */
     var foreignSize by mutableStateOf<TerminalSize?>(null)

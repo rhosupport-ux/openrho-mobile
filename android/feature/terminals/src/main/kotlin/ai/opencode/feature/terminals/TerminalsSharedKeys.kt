@@ -9,4 +9,6 @@ object TerminalsSharedKeys {
 
     /** Off: the phone's own lock is enough, and it is not asked for again here. */
     val asksForLock = SharedKey.appStorage("terminals-ask-for-lock", true)
+
+    val ownMachines = SharedKey.appStorage<List<OwnMachine>>("own-machines", emptyList())
 }

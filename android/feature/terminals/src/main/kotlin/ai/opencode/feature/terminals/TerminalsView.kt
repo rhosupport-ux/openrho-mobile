@@ -57,6 +57,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -93,7 +94,7 @@ fun TerminalsPresenter(
     onPin: (OpenCodeServer, String, String) -> Unit,
     onClose: () -> Unit,
 ) {
-    val store = remember { Store(State.of(current, saved), TerminalsFeature()) }
+    val store = remember { Store(State.of(current, saved, shared(TerminalsSharedKeys.ownMachines).value), TerminalsFeature()) }
     val shell by store.observe { it.shell }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     LaunchedEffect(store) { store.send(Action.Task) }
@@ -137,6 +138,10 @@ private fun LightSignsOnBlack() {
 @Composable
 internal fun TerminalsPage(store: StoreOf<State, Action>, onPin: (OpenCodeServer, String, String) -> Unit, onClose: () -> Unit) {
     val state by store.observe { it }
+    var adds by rememberSaveable { mutableStateOf(false) }
+    if (adds && state.lock == TerminalsFeature.Lock.Open) {
+        AddMachine(onAdd = { adds = false; store.send(Action.MachineAdded(it)) }, onClose = { adds = false })
+    }
     val grid = rememberLazyGridState()
     val scrollBehavior = rememberOpenCodeLargeTopBarScrollBehavior(grid)
     Scaffold(
@@ -152,7 +157,6 @@ internal fun TerminalsPage(store: StoreOf<State, Action>, onPin: (OpenCodeServer
     ) { padding ->
         when {
             state.lock != TerminalsFeature.Lock.Open -> Locked(state.lock, Modifier.padding(padding)) { store.send(Action.UnlockTapped) }
-            state.computers.isEmpty() -> Words(stringResource(R.string.terminals_no_computer), Modifier.padding(padding))
             else -> LazyVerticalGrid(
                 columns = GridCells.Adaptive(300.dp),
                 state = grid,
@@ -166,7 +170,13 @@ internal fun TerminalsPage(store: StoreOf<State, Action>, onPin: (OpenCodeServer
                         Text(trouble, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.destructive, modifier = Modifier.clickable { store.send(Action.TroubleSeen) })
                     }
                 }
+                if (state.computers.isEmpty()) wide("none") {
+                    Text(stringResource(R.string.terminals_no_computer), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText)
+                }
                 state.computers.forEach { computer(it, state.opening, onPin, store::send) }
+                wide("add") {
+                    TextButton(onClick = { adds = true }, Modifier.padding(top = 12.dp).testTag("terminals-add-machine")) { Text(stringResource(R.string.terminals_machine_add)) }
+                }
                 wide("lock") { AsksForLock { store.send(Action.AsksForLockChanged(it)) } }
             }
         }
@@ -203,15 +213,21 @@ private fun LazyGridScope.computer(computer: TerminalsFeature.Computer, opening:
                 if (opening == computer.id) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 else OpenCodeIconButton(SFSymbol.Plus, contentDescription = stringResource(R.string.terminals_new), onClick = { send(Action.NewTapped(computer.id)) })
             }
+            if (computer.server.isOwnMachine) MachineMenu { send(Action.MachineRemoved(computer.id)) }
         }
     }
     val words = when (computer.reach) {
         Reach.Waiting -> null
-        Reach.Here -> R.string.terminals_empty.takeIf { computer.terminals.isEmpty() }
+        Reach.Here -> R.string.terminals_empty.takeIf { computer.terminals.isEmpty() && (computer.hasTmux || !computer.server.isOwnMachine) }
         Reach.Off -> R.string.terminals_off
         Reach.NotAllowed -> R.string.terminals_not_allowed
         Reach.Unsupported -> R.string.terminals_unsupported
         Reach.SignInFailed -> R.string.terminals_sign_in_failed
+        Reach.NewServer, Reach.ChangedServer, Reach.KeyNotThere -> null
+    }
+    if (computer.reach.waitsForPerson) wide("door ${computer.id}") { MachineAtTheDoor(computer, send) }
+    if (computer.reach == Reach.Here && !computer.hasTmux && computer.server.isOwnMachine) wide("tmux ${computer.id}") {
+        Text(stringResource(R.string.terminals_machine_no_tmux), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText)
     }
     if (computer.reach == Reach.Waiting) wide("wait ${computer.id}") { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) }
     if (words != null) wide("words ${computer.id}") {
@@ -220,6 +236,20 @@ private fun LazyGridScope.computer(computer: TerminalsFeature.Computer, opening:
     items(computer.terminals, key = { "${computer.id} ${it.key}" }) { terminal ->
         val id = TerminalsFeature.Tile(computer.server, terminal).id
         Tile(terminal, isOpening = opening == id, isOld = computer.reach != Reach.Here, onPin = { onPin(computer.server, terminal.key, it) }) { send(Action.TileTapped(id)) }
+    }
+}
+
+@Composable
+private fun MachineMenu(onRemove: () -> Unit) {
+    var isOpen by remember { mutableStateOf(false) }
+    Box {
+        OpenCodeIconButton(SFSymbol.Ellipsis, contentDescription = stringResource(R.string.terminals_machine_options), onClick = { isOpen = true })
+        DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }) {
+            DropdownMenuItem(text = { Text(stringResource(R.string.terminals_machine_remove)) }, onClick = {
+                isOpen = false
+                onRemove()
+            })
+        }
     }
 }
 
@@ -290,12 +320,5 @@ private fun Locked(lock: TerminalsFeature.Lock, modifier: Modifier, onUnlock: ()
         val words = if (lock == TerminalsFeature.Lock.NoLock) R.string.terminals_no_lock else R.string.terminals_locked
         Text(stringResource(words), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText, textAlign = TextAlign.Center)
         TextButton(onClick = onUnlock) { Text(stringResource(R.string.terminals_unlock)) }
-    }
-}
-
-@Composable
-private fun Words(words: String, modifier: Modifier) {
-    Box(modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-        Text(words, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText, textAlign = TextAlign.Center)
     }
 }

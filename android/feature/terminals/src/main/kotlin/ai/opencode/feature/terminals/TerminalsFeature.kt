@@ -17,7 +17,6 @@ import ai.opencode.server.friendlyName
 import ai.opencode.server.terminals.Terminal
 import ai.opencode.server.terminals.TerminalList
 import ai.opencode.server.terminals.TerminalOpening
-import ai.opencode.server.terminals.TerminalsClient
 import java.time.Duration
 import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
@@ -43,8 +42,8 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         val tiles: List<Tile> get() = computers.flatMap { computer -> computer.terminals.map { Tile(computer.server, it) } }
 
         companion object {
-            fun of(current: OpenCodeServer?, saved: List<OpenCodeServer>): State {
-                val others = saved.filter { it.persistenceID != current?.persistenceID }.sortedBy { it.friendlyName.lowercase() }
+            fun of(current: OpenCodeServer?, saved: List<OpenCodeServer>, machines: List<OwnMachine> = emptyList()): State {
+                val others = (saved.filter { it.persistenceID != current?.persistenceID } + machines.map { it.server }).sortedBy { it.friendlyName.lowercase() }
                 return State((listOfNotNull(current) + others).map(::Computer))
             }
         }
@@ -55,12 +54,26 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         val reach: Reach = Reach.Waiting,
         val terminals: List<Terminal> = emptyList(),
         val hasTmux: Boolean = true,
+        /** A fingerprint, or the line for this phone's key: what the words of an ssh [reach] speak of. */
+        val detail: String? = null,
     ) {
         val id: String get() = server.persistenceID
         val name: String get() = server.friendlyName
     }
 
-    enum class Reach { Waiting, Here, Off, NotAllowed, Unsupported, SignInFailed }
+    enum class Reach {
+        Waiting, Here, Off, NotAllowed, Unsupported, SignInFailed,
+        /** By ssh, never seen before: nothing goes there until the person said yes to its fingerprint. */
+        NewServer,
+        /** By ssh, and not the one the person said yes to. There is no way past it. */
+        ChangedServer,
+        /** By ssh, and it doesn't know this phone's key yet. */
+        KeyNotThere,
+        ;
+
+        /** Asked again only when the person says so: a server shuts out whoever keeps failing at its door. */
+        val waitsForPerson: Boolean get() = this == NewServer || this == ChangedServer || this == KeyNotThere
+    }
 
     /** [NoLock]: the phone has no screen lock, and without one nobody gets in here. */
     enum class Lock { Shut, Asking, Open, NoLock }
@@ -99,6 +112,11 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         data object ShellClosed : Action
         data object TroubleSeen : Action
         data class AsksForLockChanged(val asks: Boolean) : Action
+        data class MachineAdded(val machine: OwnMachine) : Action
+        /** Yes to [fingerprint], the one that was on the screen. */
+        data class MachineTrusted(val computerID: String, val fingerprint: String) : Action
+        data class MachineRemoved(val computerID: String) : Action
+        data class AskAgainTapped(val computerID: String) : Action
     }
 
     sealed interface CancelID {
@@ -152,7 +170,27 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
             if (state.lock == Lock.Open) shared(TerminalsSharedKeys.asksForLock).set(action.asks)
             Reduced(state)
         }
+        is Action.MachineAdded -> if (state.lock != Lock.Open) Reduced(state) else {
+            val machine = action.machine
+            shared(TerminalsSharedKeys.ownMachines).update { all -> if (all.any { it.id == machine.id }) all else all + machine }
+            watch(if (state.computers.any { it.id == machine.id }) state else state.copy(computers = state.computers + Computer(machine.server)))
+        }
+        is Action.MachineTrusted -> {
+            val computer = state.computers.firstOrNull { it.id == action.computerID }
+            if (computer?.reach != Reach.NewServer || computer.detail != action.fingerprint) Reduced(state) else {
+                shared(TerminalsSharedKeys.ownMachines).update { all -> all.map { if (it.id == action.computerID) it.copy(trusted = action.fingerprint) else it } }
+                again(state, action.computerID)
+            }
+        }
+        is Action.MachineRemoved -> {
+            shared(TerminalsSharedKeys.ownMachines).update { all -> all.filterNot { it.id == action.computerID } }
+            watch(state.copy(computers = state.computers.filterNot { it.id == action.computerID && it.server.isOwnMachine }))
+        }
+        is Action.AskAgainTapped -> again(state, action.computerID)
     }
+
+    private fun again(state: State, computerID: String): Reduced<State, Action> =
+        watch(state.copy(computers = state.computers.map { if (it.id == computerID) it.copy(reach = Reach.Waiting, detail = null) else it }))
 
     private fun enter(state: State): Reduced<State, Action> = when {
         state.lock == Lock.Open -> watch(state)
@@ -184,9 +222,9 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
     /** Asks each computer by itself, so a sleeping one holds up nobody. */
     private fun watch(state: State): Reduced<State, Action> {
         if (!state.isWatching) return Reduced(state, Effect.cancel(CancelID.Watch))
-        val client = dependency(TerminalsClient)
         val clock = dependency(Clock)
-        val asks = state.computers.map { computer ->
+        val asks = state.computers.filterNot { it.reach.waitsForPerson }.map { computer ->
+            val client = terminalsClient(computer.server)
             Effect.run<Action> { send ->
                 while (true) {
                     val listing = try {
@@ -195,6 +233,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
                         Listing.Failed(error)
                     }
                     send(Action.Listed(computer.id, listing))
+                    if (listing is Listing.Failed && listing.error.sshReach != null) break
                     clock.sleep(LOOK_AGAIN)
                 }
             }
@@ -235,7 +274,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
             next,
             Effect.run<Action> { send ->
                 try {
-                    send(Action.Opened(server, dependency(TerminalsClient).open(server, opening)))
+                    send(Action.Opened(server, terminalsClient(server).open(server, opening)))
                 } catch (error: OpenCodeClientError) {
                     send(Action.OpenFailed(error))
                 }
@@ -244,10 +283,12 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
     }
 
     private fun Computer.heard(listing: Listing): Computer = when (listing) {
-        is Listing.Read -> copy(reach = Reach.Here, terminals = listing.list.terminals, hasTmux = listing.list.tmux != "missing")
+        is Listing.Read -> copy(reach = Reach.Here, terminals = listing.list.terminals, hasTmux = listing.list.tmux != "missing", detail = null)
         is Listing.Failed -> {
             val error = listing.error
+            val ssh = error.sshReach
             when {
+                ssh != null -> copy(reach = ssh, terminals = emptyList(), detail = error.message)
                 error.statusCode == 401 -> copy(reach = Reach.SignInFailed, terminals = emptyList())
                 error.statusCode == 403 -> copy(reach = Reach.NotAllowed, terminals = emptyList())
                 error.statusCode == 404 -> copy(reach = Reach.Unsupported, terminals = emptyList())
@@ -256,6 +297,14 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
             }
         }
     }
+
+    private val OpenCodeClientError.sshReach: Reach?
+        get() = when (refusal) {
+            SshTerminals.NEW_SERVER -> Reach.NewServer
+            SshTerminals.CHANGED_SERVER -> Reach.ChangedServer
+            SshTerminals.KEY_NOT_THERE -> Reach.KeyNotThere
+            else -> null
+        }
 
     private fun words(error: OpenCodeClientError): String = when (error.refusal) {
         "tmux_missing" -> localized(R.string.terminals_tmux_missing)
