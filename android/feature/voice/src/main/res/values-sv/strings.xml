@@ -131,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Lägg till din API-nyckel för %1$s om du vill ringa från denna %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Den här telefonen kan inte göra om tal till ord just nu. Försök igen om en stund.</string>
     <string name="voice_error_microphone_denied">Tillåt mikrofonåtkomst i Inställningar för att prata med din agent.</string>
     <string name="voice_error_audio_format_unavailable">Ljudenhetens format stöds inte.</string>
     <string name="voice_error_audio_engine_rejected">Kunde inte starta samtalsljudet. Försök igen om en stund.</string>
@@ -198,16 +199,36 @@
     <string name="voice_maker_problem_check_key">Kontrollera nyckeln</string>
     <string name="voice_maker_problem_add_key">Lägg till en nyckel på din dator</string>
     <string name="voice_maker_problem_no_credit">Saldot är slut</string>
+    <string name="voice_maker_problem_busy">Upptagen. Försök igen om en stund</string>
+    <string name="voice_maker_problem_too_long">För långt för den</string>
+    <string name="voice_maker_problem_unsupported">Inte möjligt med den här modellen</string>
+    <string name="voice_maker_problem_maker_down">Svarar inte</string>
     <string name="voice_maker_says_key_refused">%1$s godkände inte nyckeln på din dator.</string>
     <string name="voice_maker_says_no_key">%1$s har ingen nyckel på din dator.</string>
     <string name="voice_maker_says_no_credit">%1$s har inget saldo kvar.</string>
+    <string name="voice_maker_says_busy">%1$s är upptagen just nu.</string>
     <string name="voice_maker_says_too_long">%1$s kunde inte läsa upp så mycket text.</string>
     <string name="voice_maker_says_unsupported">%1$s kan inte läsa upp med den rösten.</string>
+    <string name="voice_maker_says_maker_down">%1$s svarar inte.</string>
+    <string name="voice_maker_says_no_answer">%1$s svarade inte.</string>
     <string name="voice_maker_needs_newer_openrho">Din dator behöver en nyare OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Din %2$s läser upp det här.</string>
+    <string name="voice_maker_writes_instead">%1$s Din %2$s skrev ner det här.</string>
+    <string name="voice_maker_error_broken">Kunde inte slutföra ljudet</string>
     <string name="voice_maker_error_needs_update">Uppdatera OpenRho på din dator</string>
+    <string name="voice_maker_sample_text">Hej, jag är redo att läsa upp dina svar.</string>
+    <string name="voice_maker_price_see">Pris: se %1$s</string>
+    <string name="voice_maker_price_free">Gratis</string>
+    <string name="voice_maker_price_hour">i timmen</string>
+    <string name="voice_maker_price_a_unit">per %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s in, %2$s ut %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kredit per %2$s</item>
         <item quantity="other">%1$s krediter per %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d röst</item>
+        <item quantity="other">%1$d röster</item>
     </plurals>
 </resources>
