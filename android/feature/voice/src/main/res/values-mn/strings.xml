@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Офлайн</string>
     <string name="voice_provider_place_phone">Энэ утас</string>
     <string name="voice_provider_place_tablet">Энэ таблет</string>
+    <string name="voice_provider_brand_computer_account">Таны компьютерийн бүртгэл</string>
     <string name="voice_provider_brand_openai_account">Таны OpenAI бүртгэл</string>
     <string name="voice_provider_name">%2$s дээрх %1$s</string>
     <string name="voice_provider_subtitle">%1$s дээр</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Энэ %2$s дээрээс дуудлага хийхийн тулд %1$s API түлхүүрээ нэмнэ үү.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Энэ утас одоогоор яриаг үг болгож чадахгүй байна. Түр хүлээгээд дахин оролдоно уу.</string>
     <string name="voice_error_microphone_denied">Сесстэйгээ ярихын тулд Тохиргоо дотроос микрофон ашиглахыг зөвшөөрнө үү.</string>
     <string name="voice_error_audio_format_unavailable">Аудио төхөөрөмжийн форматыг дэмжихгүй байна.</string>
     <string name="voice_error_audio_engine_rejected">Дуудлагын аудиог эхлүүлж чадсангүй. Түр хүлээгээд дахин оролдоно уу.</string>
@@ -197,14 +199,36 @@
     <string name="voice_maker_problem_check_key">Түлхүүрийг шалгах</string>
     <string name="voice_maker_problem_add_key">Компьютер дээрээ түлхүүр нэмэх</string>
     <string name="voice_maker_problem_no_credit">Кредит дууссан</string>
+    <string name="voice_maker_problem_busy">Завгүй. Түр хүлээгээд дахин оролдоно уу</string>
+    <string name="voice_maker_problem_too_long">Түүнд хэт урт</string>
+    <string name="voice_maker_problem_unsupported">Энэ загвартай бол боломжгүй</string>
+    <string name="voice_maker_problem_maker_down">Хариулахгүй байна</string>
     <string name="voice_maker_says_key_refused">%1$s таны компьютер дээрх түлхүүрийг хүлээж авсангүй.</string>
     <string name="voice_maker_says_no_key">%1$s-д таны компьютер дээр түлхүүр алга.</string>
     <string name="voice_maker_says_no_credit">%1$s-д кредит үлдээгүй байна.</string>
+    <string name="voice_maker_says_busy">%1$s одоо завгүй байна.</string>
     <string name="voice_maker_says_too_long">%1$s тийм их текстийг уншиж чадсангүй.</string>
     <string name="voice_maker_says_unsupported">%1$s тэр хоолойгоор уншиж чадахгүй.</string>
+    <string name="voice_maker_says_maker_down">%1$s хариулахгүй байна.</string>
+    <string name="voice_maker_says_no_answer">%1$s хариулсангүй.</string>
+    <string name="voice_maker_needs_newer_openrho">Таны компьютерт илүү шинэ OpenRho хэрэгтэй.</string>
     <string name="voice_maker_reads_instead">%1$s Таны %2$s үүнийг уншина.</string>
+    <string name="voice_maker_writes_instead">%1$s Таны %2$s үүнийг бичсэн.</string>
+    <string name="voice_maker_error_broken">Дууг дуусгаж чадсангүй</string>
+    <string name="voice_maker_error_needs_update">Компьютер дээрээ OpenRho-г шинэчил</string>
+    <string name="voice_maker_sample_text">Сайн уу, би таны хариултыг уншихад бэлэн.</string>
+    <string name="voice_maker_price_see">Үнэ: %1$s-г үз</string>
+    <string name="voice_maker_price_free">Үнэгүй</string>
+    <string name="voice_maker_price_hour">цаг тутам</string>
+    <string name="voice_maker_price_a_unit">нэг %1$s тутам</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s оролт, %2$s гаралт %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%2$s тутамд %1$s кредит</item>
         <item quantity="other">%2$s тутамд %1$s кредит</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d хоолой</item>
+        <item quantity="other">%1$d хоолой</item>
     </plurals>
 </resources>
