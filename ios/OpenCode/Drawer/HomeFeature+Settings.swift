@@ -13,7 +13,7 @@ extension HomeFeature {
       // Settings pages push on What’s New’s own stack (WhatsNewFeature).
       return .none
     case .newSession, .prompt:
-      guard state.connectionStatus != .disconnected else { return .none }
+      guard state.connectionStatus != .disconnected, !state.onlyChats else { return .none }
     case .call:
       guard state.voicePreferences.isAvailable(server: state.server) else {
         state.whatsNew.settingsPage = .init(destination: .voice, entryID: entryID)

@@ -127,14 +127,14 @@ struct InboxSelectionActionBar: View {
         store.send(.inboxSidebar(.selection(.readTapped)))
       }
       .disabled(none)
-      action("Archive", "archivebox", id: "inbox-selection-archive", enabled: !none) {
+      action("Archive", "archivebox", id: "inbox-selection-archive", enabled: !none && !store.onlyChats) {
         store.send(.inboxSidebar(.selection(.archiveTapped)))
       }
-      .disabled(none)
-      action("Delete", "trash", id: "inbox-selection-delete", enabled: !none) {
+      .disabled(none || store.onlyChats)
+      action("Delete", "trash", id: "inbox-selection-delete", enabled: !none && !store.onlyChats) {
         store.send(.inboxSidebar(.selection(.deleteTapped)))
       }
-      .disabled(none)
+      .disabled(none || store.onlyChats)
       .confirmationDialog(
         "Delete \(store.inboxSidebarStatus.selection?.ids.count ?? 0) Chats?",
         isPresented: Binding(

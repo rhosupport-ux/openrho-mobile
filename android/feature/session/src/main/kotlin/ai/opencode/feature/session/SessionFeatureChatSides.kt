@@ -1,6 +1,7 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.strings.localized
+import ai.opencode.core.ui.ThisDevice
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.cancellable
@@ -52,6 +53,9 @@ internal fun chatConnectorDraft(current: List<String>, server: String, on: Boole
 /** The line an older computer's refusal shows, or null for every other failure. */
 fun chatRefusalMessage(error: OpenCodeClientError): String? =
     if (error.refusal == "machine_scope") localized(R.string.session_chat_needs_newer) else null
+
+/** The computer no longer lets this chat in: refused, not gone. */
+val chatNotOnThisDeviceMessage: String get() = localized(R.string.session_chat_not_on_this_device, ThisDevice.name)
 
 /** Creates a session with its side's agent, or as today when there is none. */
 internal suspend fun OpenCodeClient.createTabsSession(

@@ -66,6 +66,7 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Couldn’t reach the OpenRho server</string>
     <string name="server_error_folder_gone">The folder is gone</string>
+    <string name="server_error_not_from_away">The computer doesn’t allow this from away.</string>
     <string name="server_error_uploads_unsupported">This computer doesn’t take files yet. Update OpenRho on it.</string>
     <string name="server_error_chat_connectors_unsupported">This computer doesn’t have chat connectors. Update OpenRho on it.</string>
     <string name="server_error_archiving_unsupported">This computer doesn’t archive yet. Update OpenRho on it.</string>

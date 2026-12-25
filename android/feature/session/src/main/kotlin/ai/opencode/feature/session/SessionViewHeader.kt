@@ -646,7 +646,9 @@ private fun SessionMenu(
         // The phone's own chats have no folder and no computer to compact or export them.
         if (phoneSessionID != null) HandOverItems(phoneSessionID, enabled = !isRunning, onDone = onDismiss) else {
             MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
-            MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
+            if (!listContext.onlyChats) {
+                MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
+            }
             val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
             val exportCollapsedState = stringResource(R.string.session_menu_export_collapsed_description)
             DropdownMenuItem(
@@ -683,7 +685,7 @@ private fun SessionMenu(
                 send(Action.ReportProblemTapped)
             }
         }
-        if (listContext.isPinned != null) {
+        if (listContext.isPinned != null && !listContext.onlyChats) {
             HorizontalDivider()
             val red = OpenCodeTheme.colors.destructive
             DropdownMenuItem(

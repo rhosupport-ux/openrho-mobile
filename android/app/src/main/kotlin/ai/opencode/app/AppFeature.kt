@@ -26,6 +26,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.ThisDevice
 import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
+import ai.opencode.feature.session.chatNotOnThisDeviceMessage
 import ai.opencode.feature.drawer.HomeSnapshotDate
 import ai.opencode.feature.drawer.InboxSidebarFeature
 import ai.opencode.feature.drawer.keepingSettings
@@ -949,6 +950,9 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             return Reduced(state.copy(pendingSystemAction = action.copy(serverKey = SessionDirectory.serverKey(server.persistenceID))))
         }
         val next = state.copy(pendingSystemAction = null)
+        if (home.onlyChats && (action.destination is SystemAction.Destination.Draft || action.destination is SystemAction.Destination.Words)) {
+            return Reduced(next.copy(systemActionError = onlySingleChatsMessage))
+        }
         val sessionID = when (val destination = action.destination) {
             is SystemAction.Destination.Session -> destination.id
             SystemAction.Destination.LastViewed -> next.lastViewedSessionIDs.value[server.persistenceID]
@@ -1275,5 +1279,5 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 internal val serverNoLongerSavedMessage: String
     get() = localized(R.string.app_server_no_longer_saved, ThisDevice.name)
 
-internal val chatNotOnThisDeviceMessage: String get() = localized(R.string.app_chat_not_on_this_device, ThisDevice.name)
+internal val onlySingleChatsMessage: String get() = localized(R.string.app_only_single_chats, ThisDevice.name)
 internal val sessionNoLongerAvailableMessage: String get() = localized(R.string.app_session_no_longer_available)

@@ -425,7 +425,9 @@ extension SessionView {
         if let id = store.session?.id { HandOverMenu(sessionID: id).disabled(store.isRunning) }
       } else {
         Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }
-        Button("Fork", systemImage: "arrow.triangle.branch") { store.send(.sessionMenu(.forkTapped)) }
+        if !listContext.onlyChats {
+          Button("Fork", systemImage: "arrow.triangle.branch") { store.send(.sessionMenu(.forkTapped)) }
+        }
         Menu("Export", systemImage: "square.and.arrow.up") {
           Button("Markdown") { store.send(.sessionMenu(.exportTapped(.markdown, title: title))) }
           Button("JSON") { store.send(.sessionMenu(.exportTapped(.json, title: title))) }
@@ -449,7 +451,7 @@ extension SessionView {
       }
 #endif
     }
-    if listContext.isPinned != nil {
+    if listContext.isPinned != nil, !listContext.onlyChats {
       Section {
         Button("Archive", systemImage: "archivebox") {
           store.send(.sessionMenu(.archiveTapped))

@@ -1119,6 +1119,14 @@ struct AppFeature {
       return .none
     }
     state.pendingSystemAction = nil
+    if home.onlyChats {
+      switch action.destination {
+      case .draft, .words:
+        state.systemActionError = onlySingleChatsMessage
+        return .none
+      case .session, .lastViewed: break
+      }
+    }
     let sessionID: String? = switch action.destination {
     case let .session(id): id
     case .lastViewed: state.lastViewedSessionIDs[home.server.persistenceID]
@@ -1191,6 +1199,7 @@ struct AppFeature {
 
 let serverNoLongerSavedMessage = "This server is no longer saved on this \(ThisDevice.name). Connect to it again to open the chat."
 let chatNotOnThisDeviceMessage = "This chat is no longer on your \(ThisDevice.name)."
+let onlySingleChatsMessage = "This computer shows your \(ThisDevice.name) only the chats you opened from it. Start a new chat on the computer."
 let computerNotInAccountMessage = "This chat’s computer isn’t in your RHOBEAR account. Sign in with the account that computer uses, then open the link again."
 let sessionNoLongerAvailableMessage = "It may have been deleted, or the server may be unavailable."
 

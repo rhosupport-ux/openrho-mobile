@@ -378,6 +378,8 @@ data class OpenCodeHomeSnapshot(
     val activeSessionParents: Map<String, String>? = null,
     /** The cursor of the page after `sessions`; null at the end of the list. */
     val nextCursor: String? = null,
+    /** The computer lets in only single chats, not all of itself; null when it didn't say. */
+    val onlyChats: Boolean? = null,
 )
 
 /** One page of root, unarchived sessions, newest first (`GET /api/session`). */

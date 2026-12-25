@@ -218,6 +218,16 @@ class SystemRoutingTests {
     }
 
     @Test
+    fun aNewChatShortcutSaysWhereToStartOneWhenOnlyChatsAreLetIn() = runTest {
+        saveAll(listOf(server))
+        val store = store(shared.appState().copy(home = home().copy(onlyChats = true)))
+        store.exhaustive = false
+        store.send(AppFeature.Action.SystemActionReceived(SystemAction(destination = SystemAction.Destination.Draft(projectID = null))))
+        assertEquals("This computer shows your phone only the chats you opened from it. Start a new chat on the computer.", store.state.systemActionError)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
     fun listensForTheWholeRun() = runTest {
         val actions = Channel<SystemAction>(Channel.UNLIMITED)
         val state = shared.appState().copy(home = home())

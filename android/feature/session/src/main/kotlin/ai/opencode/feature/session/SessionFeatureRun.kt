@@ -172,7 +172,12 @@ private fun SessionFeature.promptFailed(
         if (!s.hasPendingLocalPrompt) s = s.copy(isAwaitingReply = false)
         return Reduced(s, publishCache(s))
     }
-    s = markFailed(pending, reason = chatRefusalMessage(action.error) ?: action.error.message, state = s)
+    val reason = when {
+        action.sessionID == null -> chatRefusalMessage(action.error) ?: action.error.message
+        action.error.message == OpenCodeClientError.NOT_FROM_AWAY_MESSAGE -> chatNotOnThisDeviceMessage
+        else -> action.error.message
+    }
+    s = markFailed(pending, reason = reason, state = s)
     // Sends behind it wait for Retry or Delete, so nothing is working.
     if (!s.hasMovingLocalPrompt) s = s.copy(isAwaitingReply = false)
     haptics.play(Haptic.error)

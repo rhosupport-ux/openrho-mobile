@@ -474,7 +474,7 @@ struct RhobearAccountTests {
   }
 
   @Test
-  func aLinkWaitsForTheSignInAndIsForgottenWithTheSheet() async {
+  func aLinkWaitsForTheSignIn() async {
     let store = linkStore(AppFeature.State(), studioListed)
     await store.send(.systemActionReceived(chatLink()))
     await store.receive(\.account.opened)
@@ -484,9 +484,11 @@ struct RhobearAccountTests {
     await store.receive(.home(.sessionTapped("ses_linked")))
     #expect(!store.state.account.isPresented && store.state.home?.server.friendlyName == "Studio")
     await store.skipInFlightEffects(strict: false)
+  }
 
+  @Test
+  func aClosedSignInForgetsTheLink() async {
     let closed = linkStore(AppFeature.State(), studioListed)
-    closed.state.account.$account.withLock { $0 = nil }
     await closed.send(.systemActionReceived(chatLink()))
     await closed.receive(\.account.opened)
     await closed.send(.account(.dismissed))

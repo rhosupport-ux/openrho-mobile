@@ -2,7 +2,7 @@
 # scripts/translate.py all translates them. Take a name out once every language has it.
 app_account_unreachable
 app_chat_computer_not_in_account
-app_chat_not_on_this_device
+app_only_single_chats
 app_plans_cancel_at_google
 app_plans_cancel_credit
 app_plans_cancel_did
@@ -160,6 +160,7 @@ phone_download_ready
 phone_download_waiting
 server_answers_without_internet
 server_error_chat_connectors_unsupported
+server_error_not_from_away
 session_chat_connector_failed
 session_chat_connectors_connect_hint
 session_chat_connectors_cost
@@ -170,6 +171,7 @@ session_chat_connectors_loading
 session_chat_connectors_not_ready
 session_chat_connectors_title
 session_chat_needs_newer
+session_chat_not_on_this_device
 session_draft_computer_choose
 session_files_add_to_message
 session_files_empty

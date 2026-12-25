@@ -52,7 +52,9 @@ internal suspend fun requestHomeSnapshot(server: OpenCodeServer): OpenCodeHomeSn
             }
             val active = async { capturedRequest<ActivePayload>("/api/session/active", server = server) }
             // What the server can do decides what the first list shows (For You), so its version comes with it.
-            val info = if (OpenCodeReadCache.shared.serverVersion(server.persistenceID) != null) null
+            // From away it also says how much is let in, which can change while the app runs.
+            val isAway = server.relayPath.isNotEmpty()
+            val info = if (!isAway && OpenCodeReadCache.shared.serverVersion(server.persistenceID) != null) null
                 else async { capturedRequest<ServerInfoPayload>("/api/info", server = server) }
             val projectPayloads = projects.await().getOrThrow()
             val sessionPayload = sessions.await().getOrThrow()
@@ -60,13 +62,15 @@ internal suspend fun requestHomeSnapshot(server: OpenCodeServer): OpenCodeHomeSn
             val roots = sessionPayload.data.map(::session).filterNot { it.isArchived }
             val activeIDs = active.await().getOrThrow().data.keys
             val parents = cachedActiveSessionParents(server, activeIDs, roots.map { it.id })
-            info?.await()?.getOrNull()?.let { OpenCodeReadCache.shared.storeServerVersion(it.version, server.persistenceID) }
+            val about = info?.await()?.getOrNull()
+            about?.let { OpenCodeReadCache.shared.storeServerVersion(it.version, server.persistenceID) }
             OpenCodeHomeSnapshot(
                 projects = projectPayloads.map { it.project() },
                 sessions = roots,
                 activeSessionIDs = activeIDs,
                 activeSessionParents = parents.ifEmpty { null },
                 nextCursor = if (sessionPayload.data.isEmpty()) null else sessionPayload.cursor?.next,
+                onlyChats = if (isAway) about?.let { it.reach == "chats" } else null,
             )
         }
     } catch (error: CancellationException) {
