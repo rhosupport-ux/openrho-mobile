@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Запуски в чатах</string>
     <string name="system_channel_session_updates">Обновления в чатах</string>
     <string name="system_channel_shared_items">Отправленные материалы</string>
+    <string name="system_channel_mail">Почта</string>
     <string name="system_channel_push_attention">Требует внимания</string>
     <string name="system_channel_push_finished">Завершено</string>
     <string name="system_channel_push_failed">Ошибка</string>
@@ -218,4 +219,21 @@
     <string name="system_share_sessions_title">Чаты</string>
     <string name="system_share_pinned_header">Закреплённые</string>
     <string name="system_share_recents_header">Недавние</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d письмо требует вас</item>
+        <item quantity="few">%1$d письма требуют вас</item>
+        <item quantity="many">%1$d писем требуют вас</item>
+        <item quantity="other">%1$d письма требуют вас</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d новое письмо</item>
+        <item quantity="few">%1$d новых письма</item>
+        <item quantity="many">%1$d новых писем</item>
+        <item quantity="other">%1$d нового письма</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ещё не разобрано. Откройте страницу, чтобы увидеть, что важно.</string>
 </resources>
