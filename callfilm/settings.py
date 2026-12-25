@@ -29,7 +29,7 @@ sh("input", "tap", "700", "150"); time.sleep(1.5); print("PAGE", seen()[:60], fl
 want(WAITS, "nothing waits before a change", wait=3, gone=True)
 press(want("Speaks", "Speaks")); shot("3-speaks"); print("SPEAKS", seen()[:60], flush=True)
 row = [n for n in nodes() if (n["text"] or n["desc"]) == "Voice"]
-press(row[-1] if row else None); time.sleep(1); shot("4-voices"); print("VOICES", seen()[:60], flush=True)
+press(row[0] if row else None); time.sleep(1); shot("4-voices"); print("VOICES", seen()[:60], flush=True)
 cedar = find("Cedar")
 if not cedar: swipe(420, 1700, 420, 900, 500); time.sleep(1.5); cedar = want("Cedar", "Cedar")
 press(cedar); want(WAITS, "the change waits, under the picked voice"); shot("5-waits-under-the-voice")
