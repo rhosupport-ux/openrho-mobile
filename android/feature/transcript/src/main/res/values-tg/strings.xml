@@ -161,7 +161,41 @@
         <item quantity="other">%1$d андеша</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s ва дигарон</string>
+    <string name="transcript_tools_searched_web">Дар веб ҷустуҷӯ шуд</string>
+    <string name="transcript_tools_searched_files">Дар файлҳо ҷустуҷӯ шуд</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s хонда шуд</string>
+    <string name="transcript_tools_changed_one">%1$s тағйир дода шуд</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">%1$d саҳифа хонда шуд</item>
+        <item quantity="other">%1$d саҳифа хонда шуд</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">%1$d файл хонда шуд</item>
+        <item quantity="other">%1$d файл хонда шуд</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">%1$d файл тағйир дода шуд</item>
+        <item quantity="other">%1$d файл тағйир дода шуд</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">%1$d фармон иҷро шуд</item>
+        <item quantity="other">%1$d фармон иҷро шуд</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">%1$d скрипт иҷро шуд</item>
+        <item quantity="other">%1$d скрипт иҷро шуд</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Аз %1$d агент пурсида шуд</item>
+        <item quantity="other">Аз %1$d агент пурсида шуд</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s %2$d бор истифода шуд</item>
+        <item quantity="other">%1$s %2$d бор истифода шуд</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Савол</string>

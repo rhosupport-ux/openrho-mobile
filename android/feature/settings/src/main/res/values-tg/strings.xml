@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Намуди зоҳирӣ</string>
     <string name="settings_appearance_mode_header">Реҷа</string>
+    <string name="settings_appearance_mode_menu">Равшан ё торик</string>
     <string name="settings_appearance_theme">Мавзӯъ</string>
 
     <!-- Appearance › Themes -->
@@ -54,7 +55,13 @@
     <string name="settings_notifications_title">Огоҳиҳо</string>
     <string name="settings_email_support">Ба дастгирӣ почта фиристед</string>
     <string name="settings_privacy_policy">Сиёсати махфият</string>
+    <string name="settings_licenses_title">Иҷозатномаҳои кодикушод</string>
+    <string name="settings_notifications_kind_needs_you">Шумо лозиматон</string>
+    <string name="settings_notifications_kind_finished">Анҷом ёфт</string>
+    <string name="settings_notifications_kind_failed">Чизе хато рафт</string>
     <string name="settings_notifications_kind_other_agents">Дархостҳои Claude ё Codex-и худатон</string>
+    <string name="settings_notifications_hide_words">Пинҳон кардани калимаҳо дар экрани қулфшуда</string>
+    <string name="settings_notifications_hide_words_summary">Вақте ки калимаҳо пинҳон ҳастанд, огоҳӣ танҳо мегӯяд, ки агенти шумо кор карда баромад ё ба шумо ниёз дорад.</string>
     <string name="settings_notifications_off_footer">Вақте сессия анҷом меёбад, савол медиҳад ё ба иҷозат ниёз дорад, огоҳӣ гиред.</string>
     <string name="settings_notifications_blocked_footer">Огоҳиҳо барои OpenRho дар танзимоти Android хомӯш карда шудаанд.</string>
     <string name="settings_notifications_unsupported_footer">Ин сервер огоҳиҳоро дастгирӣ намекунад. OpenRho-ро дар сервери шумо навсозӣ кунед.</string>
@@ -204,6 +211,29 @@
     <string name="settings_connections_remove_description">%1$s истифодаи ин ҳисобро дар %2$s қатъ мекунад.</string>
     <string name="settings_connections_needs_sign_in">Воридшавӣ лозим</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Малакаҳо</string>
+    <string name="settings_skills_empty">Дар %1$s ҳоло малакаҳо нест. Онҳоро дар он ҷо дар OpenRho илова кунед.</string>
+    <string name="settings_skills_load_failed_title">Малакаҳоро бор кардан муяссар нашуд</string>
+    <string name="settings_skills_loading">Малакаҳо бор мешаванд</string>
+    <string name="settings_skills_on">Фаъол</string>
+    <string name="settings_skills_gone">Ин малака дигар нест</string>
+    <string name="settings_skills_turn_failed_on">%1$s-ро фаъол кардан муяссар нашуд</string>
+    <string name="settings_skills_turn_failed_off">%1$s-ро хомӯш кардан муяссар нашуд</string>
+    <string name="settings_connectors_title">Пайвасткунакҳо</string>
+    <string name="settings_connectors_empty">Дар %1$s ҳоло пайвасткунакҳо нест. Онҳоро дар он ҷо дар OpenRho илова кунед.</string>
+    <string name="settings_connectors_load_failed_title">Пайвасткунакҳоро бор кардан муяссар нашуд</string>
+    <string name="settings_connectors_loading">Пайвасткунакҳо бор мешаванд</string>
+    <string name="settings_connectors_state_ready">Тайёр</string>
+    <string name="settings_connectors_state_connecting">Пайваст мешавад</string>
+    <string name="settings_connectors_state_needs_sign_in">Воридшавӣ лозим аст</string>
+    <string name="settings_connectors_state_off">Хомӯш</string>
+    <string name="settings_connectors_state_failed">Пайваст шудан муяссар нашуд</string>
+    <string name="settings_connectors_sign_in">Воридшавӣ</string>
+    <string name="settings_connectors_sign_in_on_computer">Дар %1$s ворид шавед</string>
+    <string name="settings_connectors_change_at_computer">Инро дар %1$s тағйир диҳед</string>
+    <string name="settings_connectors_try_again">Боз кӯшиш кардан</string>
+    <string name="settings_connectors_sign_in_failed">Ба %1$s ворид шудан муяссар нашуд</string>
+    <string name="settings_connectors_may">Агентҳо бо %1$s чӣ кор карда метавонанд</string>
     <string name="settings_connectors_may_allow">Иҷозат дода шудааст</string>
     <string name="settings_connectors_may_ask">Пурсидан</string>
     <string name="settings_connectors_may_never">Ҳеҷ гоҳ</string>
@@ -212,6 +242,15 @@
     <string name="settings_connectors_allow_away">Он %1$s-ро бе пурсиши шумо истифода мебарад, дар компютери шумо низ.</string>
     <string name="settings_connectors_no_lock">Ин телефон қулфи экран надорад. Дар танзимоти Android онро фаъол кунед, сипас аз нав «Иҷозат дода шудааст»-ро интихоб кунед.</string>
     <string name="settings_connectors_may_note">Пурсидан: агентҳо ҳар дафъа пеш аз истифода мепурсанд. Иҷозат дода шудааст: танҳо пеш аз фиристодан ё нест кардан мепурсанд. Ҳеҷ гоҳ: ягон агент онро истифода намебарад. Хондан, то даме ки интихоб кунед: агентҳо бо он маълумотро мехонанд ва пеш аз тағйир додан мепурсанд.</string>
+    <string name="settings_connectors_change_failed">%1$s-ро тағйир додан муяссар нашуд</string>
+    <string name="settings_connectors_unknown_reason">Компютер нагуфт, ки ин пайвасткунак чист.</string>
+    <string name="settings_connectors_reason_title">%1$s-ро пайваст кардан муяссар нашуд</string>
+    <string name="settings_capabilities_unreachable_title">Ба %1$s расидан муяссар нашуд</string>
+    <string name="settings_capabilities_unreachable_description">Санҷед, ки он фаъол аст ва OpenRho кушода аст.</string>
+    <string name="settings_capabilities_unreachable">Ба %1$s расидан муяссар нашуд. Санҷед, ки он фаъол аст ва OpenRho кушода аст.</string>
+    <string name="settings_capabilities_update_title">OpenRho-ро дар %1$s навсозӣ кунед</string>
+    <string name="settings_capabilities_update_description">Версияи он ҳоло ин рӯйхатро надорад.</string>
+    <string name="settings_capabilities_too_old">OpenRho дар он ҷо барои ин хеле кӯҳна аст. Онро навсозӣ кунед ва боз кӯшиш намоед.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Фаъол</string>
@@ -277,8 +316,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Овозе, ки Android барои забони шумо истифода мебарад</string>
     <string name="settings_voice_read_aloud_numbered">Овози %1$d</string>
     <string name="settings_voice_read_aloud_footer">Овозҳои бештарро дар танзимоти матн ба нутқи Android боргирӣ кунед.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Танзимот, Моделҳо дар ин дастгоҳ (%1$s), боз яке дорад: %2$s, барои забони англисӣ.</string>
+    <string name="settings_voice_read_aloud_downloaded">Боргирӣ шуд · бо англисӣ мехонад</string>
     <string name="settings_voice_read_aloud_sample">Салом, ман Rho ҳастам. Ман ҷавобҳои шуморо ҳамин тавр мехонам.</string>
     <string name="settings_voice_read_aloud_failed">Ин овозро пахш кардан нашуд.</string>
+    <string name="settings_voice_key_signed_in">Воридшуда</string>
     <string name="settings_voice_calls_header">Зангҳо</string>
     <string name="settings_voice_raise_to_talk_hint">Оғози зангро аз гӯшак ҳангоми дар сессия ба гӯш бурдани телефон фаъол ё хомӯш кунед</string>
     <string name="settings_voice_enable">Овозро фаъол кунед</string>
@@ -369,4 +411,40 @@
     <string name="settings_pairing_point_camera">Камераро ба рамзи QR равона кунед</string>
     <string name="settings_pairing_paste_link">Истиноди ҷуфткуниро часбонед</string>
     <string name="settings_pairing_computer_hint">Дар сервери шумо, дар OpenRho Desktop, Танзимотҳо → Ҷуфткуниро кушоед ё фармони rho pair-ро дар терминал иҷро кунед.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Ҳоло дар кор</string>
+    <string name="settings_at_work_now_checking">Санҷида мешавад…</string>
+    <string name="settings_at_work_now_at_work">Дар кор</string>
+    <string name="settings_at_work_now_quiet">Ором</string>
+    <string name="settings_at_work_now_off">Хомӯш ё дастнорас</string>
+    <string name="settings_at_work_now_sign_in_failed">Воридшавӣ номуваффақ шуд</string>
+    <string name="settings_at_work_now_processor">Протсессор</string>
+    <string name="settings_at_work_now_memory">Хотира</string>
+    <string name="settings_at_work_now_disk">Диск</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% банд</string>
+    <string name="settings_at_work_now_free">%1$s озод</string>
+    <string name="settings_at_work_now_free_of">%1$s аз %2$s озод</string>
+    <string name="settings_at_work_now_not_known">Маълум нест</string>
+    <string name="settings_at_work_now_gigabytes">%1$s ГБ</string>
+    <string name="settings_at_work_now_low">Паст</string>
+    <string name="settings_at_work_now_update">Барои дидани ин OpenRho-ро дар ин компютер навсозӣ кунед</string>
+    <string name="settings_at_work_now_add_computer">Барои дидани агентҳои он компютер илова кунед.</string>
+    <string name="settings_at_work_now_last_seen">Бори охир дида шуд: %1$s</string>
+    <string name="settings_at_work_now_just_now">ҳозир</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d дақ пеш</string>
+    <string name="settings_at_work_now_hours_ago">%1$d соат пеш</string>
+    <string name="settings_at_work_now_days_ago">%1$d рӯз пеш</string>
+    <string name="settings_at_work_now_helper_one">ва 1 ёрдамчӣ</string>
+    <string name="settings_at_work_now_helpers_many">ва %1$d ёрдамчӣ</string>
+    <string name="settings_at_work_now_untitled">Сӯҳбати нав</string>
+    <string name="settings_at_work_now_opens">Ин сӯҳбатро мекушояд</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, паст</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s ва 1 ёрдамчӣ</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s ва %3$d ёрдамчӣ</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s ва 1 ёрдамчӣ</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s ва %2$d ёрдамчӣ</string>
 </resources>
