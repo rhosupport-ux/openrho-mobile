@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d alat aktif, dan model di ponsel tidak bisa menangani lebih banyak. Matikan satu dulu.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">%1$s ini gagal menyimpan. Periksa apakah masih ada ruang kosong.</string>
+    <string name="local_mail_already_here">Kotak surat ini sudah ada di sini.</string>
+    <string name="local_mail_save_failed">Kotak surat ini tidak bisa disimpan di %1$s ini. Apakah masih ada ruang?</string>
+    <string name="local_mail_refused_app_password">%1$s tidak menerimanya. Ia meminta kata sandi aplikasi, bukan yang Anda pakai untuk masuk.</string>
+    <string name="local_mail_refused_usual_password">%1$s tidak menerimanya. Periksa kata sandi Anda, dan apakah pengaturan suratnya mengizinkan program lain membaca surel Anda.</string>
+    <string name="local_mail_refused">Server tidak menerima alamat dan kata sandi ini. Beberapa perusahaan meminta kata sandi aplikasi.</string>
+    <string name="local_mail_no_passwords">%1$s hanya mengizinkan aplikasi masuk lewat halaman masuk miliknya sendiri. Itu belum bisa dipakai di sini.</string>
+    <string name="local_mail_not_mail">%1$s tidak menjawab seperti server surel. Periksa nama servernya.</string>
+    <string name="local_mail_not_safe">%1$s tidak bisa membuktikan siapa dirinya, jadi kata sandi Anda tidak dikirim.</string>
+    <string name="local_mail_offline">%1$s ini sedang tidak punya internet.</string>
+    <string name="local_mail_no_server">Tidak ada server bernama %1$s. Periksa namanya dan internet Anda.</string>
+    <string name="local_mail_silent">%1$s tidak menjawab. Coba lagi sebentar lagi.</string>
+    <string name="local_mail_broke_off">Sambungan ke %1$s terputus. Coba lagi.</string>
 </resources>

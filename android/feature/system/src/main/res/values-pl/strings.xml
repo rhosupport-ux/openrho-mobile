@@ -218,4 +218,18 @@
     <string name="system_share_sessions_title">Czaty</string>
     <string name="system_share_pinned_header">Przypięte</string>
     <string name="system_share_recents_header">Ostatnie</string>
+    <string name="system_channel_mail">Poczta</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d wiadomość wymaga ciebie</item>
+        <item quantity="few">%1$d wiadomości wymagają ciebie</item>
+        <item quantity="many">%1$d wiadomości wymaga ciebie</item>
+        <item quantity="other">%1$d wiadomości wymaga ciebie</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d nowa wiadomość</item>
+        <item quantity="few">%1$d nowe wiadomości</item>
+        <item quantity="many">%1$d nowych wiadomości</item>
+        <item quantity="other">%1$d nowej wiadomości</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Jeszcze nieposortowane. Otwórz stronę, aby zobaczyć, co jest ważne.</string>
 </resources>

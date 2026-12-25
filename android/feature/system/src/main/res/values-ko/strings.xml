@@ -179,4 +179,12 @@
     <string name="system_share_sessions_title">채팅</string>
     <string name="system_share_pinned_header">고정됨</string>
     <string name="system_share_recents_header">최근</string>
+    <string name="system_channel_mail">메일</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">메일 %1$d통이 확인을 기다려요</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">새 메일 %1$d통</item>
+    </plurals>
+    <string name="system_mail_not_sorted">아직 분류 안 됨. 페이지를 열어 중요한 것을 확인하세요.</string>
 </resources>

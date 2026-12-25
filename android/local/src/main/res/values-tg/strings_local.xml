@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d абзор фаъол аст ва модел дар телефон зиёдтарро фарқ карда наметавонад. Аввал яктоашро хомӯш кунед.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Ин дастгоҳ (%1$s) инро захира карда натавонист. Санҷед, ки ҷой мондааст ё не.</string>
+    <string name="local_mail_already_here">Ин қутии почта аллакай ин ҷост.</string>
+    <string name="local_mail_save_failed">Ин қутии почтаро дар ин дастгоҳ (%1$s) захира кардан муяссар нашуд. Ҷой мондааст?</string>
+    <string name="local_mail_refused_app_password">%1$s онро қабул накард. Он рамзи барнома мехоҳад, на он рамзе, ки бо он ворид мешавед.</string>
+    <string name="local_mail_refused_usual_password">%1$s онро қабул накард. Рамзи худро санҷед ва ин ки танзимоти почтаи он ба барномаҳои дигар иҷозат медиҳад почтаи шуморо бихонанд.</string>
+    <string name="local_mail_refused">Сервер ин нишонӣ ва рамзро қабул накард. Баъзе ширкатҳо рамзи барнома талаб мекунанд.</string>
+    <string name="local_mail_no_passwords">%1$s барномаҳоро танҳо тавассути саҳифаи вурудии худаш медарорад. Ин дар ин ҷо ҳоло кор намекунад.</string>
+    <string name="local_mail_not_mail">%1$s ҳамчун сервери почта ҷавоб надод. Номи серверро санҷед.</string>
+    <string name="local_mail_not_safe">%1$s натавонист исбот кунад, ки кист, бинобар ин рамзи шумо фиристода нашуд.</string>
+    <string name="local_mail_offline">Ин дастгоҳ (%1$s) ҳоло интернет надорад.</string>
+    <string name="local_mail_no_server">Сервер бо номи %1$s вуҷуд надорад. Номи он ва интернети худро санҷед.</string>
+    <string name="local_mail_silent">%1$s ҷавоб надод. Баъди чанде боз кӯшиш кунед.</string>
+    <string name="local_mail_broke_off">Пайвастшавӣ бо %1$s қатъ шуд. Боз кӯшиш кунед.</string>
 </resources>

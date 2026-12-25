@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d hulpmiddelen staan aan, en een model op een telefoon kan ze niet meer uit elkaar houden. Zet er eerst één uit.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Deze %1$s kon dit niet opslaan. Check of er nog ruimte is.</string>
+    <string name="local_mail_already_here">Dit postvak is er al.</string>
+    <string name="local_mail_save_failed">Dit postvak kon niet worden bewaard op deze %1$s. Is er nog ruimte?</string>
+    <string name="local_mail_refused_app_password">%1$s nam het niet aan. Het wil een app-wachtwoord, niet het wachtwoord waarmee je inlogt.</string>
+    <string name="local_mail_refused_usual_password">%1$s nam het niet aan. Controleer je wachtwoord en of de mailinstellingen andere programma’s je mail laten lezen.</string>
+    <string name="local_mail_refused">De server nam dit adres en wachtwoord niet aan. Sommige bedrijven willen een app-wachtwoord.</string>
+    <string name="local_mail_no_passwords">%1$s laat apps alleen binnen via de eigen inlogpagina. Dat werkt hier nog niet.</string>
+    <string name="local_mail_not_mail">%1$s antwoordde niet als een mailserver. Controleer de naam van de server.</string>
+    <string name="local_mail_not_safe">%1$s kon niet bewijzen wie het is, dus je wachtwoord is niet verstuurd.</string>
+    <string name="local_mail_offline">Deze %1$s heeft nu geen internet.</string>
+    <string name="local_mail_no_server">Er is geen server met de naam %1$s. Controleer de naam en je internet.</string>
+    <string name="local_mail_silent">%1$s antwoordde niet. Probeer het over een tijdje opnieuw.</string>
+    <string name="local_mail_broke_off">De verbinding met %1$s viel weg. Probeer het opnieuw.</string>
 </resources>

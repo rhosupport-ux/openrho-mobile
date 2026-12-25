@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Pošta v tomto zařízení (%1$s)</string>
+    <string name="settings_phone_mail_intro">Toto zařízení (%1$s) si stahuje poštu samo a model v něm říká, co vás potřebuje. Nic nejde k nám ani do vašeho počítače.</string>
+    <string name="settings_phone_mail_no_model">Stáhněte si model a řekne vám, na čem záleží.</string>
+    <string name="settings_phone_mail_check">Zkontrolovat teď</string>
+    <string name="settings_phone_mail_checking">Kontroluji…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Poslední kontrola: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Kontrolovat samo</string>
+    <string name="settings_phone_mail_by_itself_footer">Zhruba každých 15 minut, méně často, když telefon leží v klidu. Když vás něco potřebuje, dostanete oznámení.</string>
+    <string name="settings_phone_mail_no_notices">Oznámení jsou pro tuto aplikaci vypnutá, takže žádné nedostanete. Zapněte je v nastavení Androidu.</string>
+    <string name="settings_phone_mail_matters">Potřebuje vás</string>
+    <string name="settings_phone_mail_unsorted">Ještě netříděno</string>
+    <string name="settings_phone_mail_rest">Nic naléhavého (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Model říká: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Bez odesílatele</string>
+    <string name="settings_phone_mail_no_subject">Bez předmětu</string>
+    <string name="settings_phone_mail_boxes">Schránky</string>
+    <string name="settings_phone_mail_add">Přidat schránku</string>
+    <string name="settings_phone_mail_address">E-mailová adresa</string>
+    <string name="settings_phone_mail_app_password">Heslo aplikace</string>
+    <string name="settings_phone_mail_server">Server, například imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Pouze čte: ve vaší schránce se nic nemění a pošta zůstává nepřečtená. Heslo zůstává v tomto zařízení (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Heslo aplikace je heslo, které %1$s vytvoří jen pro tuto aplikaci. Můžete ho tam kdykoli odvolat. Zůstává v tomto zařízení (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s přijme vaše obvyklé heslo, jakmile nastavení pošty dovolí jiným programům číst vaši poštu. Zůstává v tomto zařízení (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Jak to povolit u %1$s</string>
+    <string name="settings_phone_mail_make_password">Jak ho vytvořit u %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s pouští aplikace jen přes vlastní přihlašovací stránku. To zde zatím nefunguje.</string>
+    <string name="settings_phone_mail_opens">Otevře %1$s</string>
+    <string name="settings_phone_mail_read_why">Přečtěte si proč u %1$s</string>
+    <string name="settings_phone_mail_server_more">Stránka nápovědy vašeho poskytovatele pošty uvádí jeho server IMAP. Port je téměř vždy 993.</string>
+    <string name="settings_phone_mail_remove">Odebrat</string>
+    <string name="settings_phone_mail_remove_title">Odebrat tuto schránku?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Heslo k %1$s a vše, co se pomocí něj přečetlo, opustí toto zařízení (%2$s). Vaše pošta zůstane, kde je.</string>
+    <string name="settings_phone_mail_keep">Ponechat</string>
+</resources>

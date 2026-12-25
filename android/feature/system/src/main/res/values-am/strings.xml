@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">ክፍለ-ጊዜዎች</string>
     <string name="system_share_pinned_header">የተሰኩ</string>
     <string name="system_share_recents_header">የቅርብ ጊዜ</string>
+    <string name="system_channel_mail">ደብዳቤ</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d ደብዳቤ ይፈልግዎታል</item>
+        <item quantity="other">%1$d ደብዳቤዎች ይፈልጉዎታል</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d አዲስ ደብዳቤ</item>
+        <item quantity="other">%1$d አዳዲስ ደብዳቤዎች</item>
+    </plurals>
+    <string name="system_mail_not_sorted">ገና አልተደረደረም። ምን አስፈላጊ እንደሆነ ለማየት ገጹን ይክፈቱ።</string>
 </resources>

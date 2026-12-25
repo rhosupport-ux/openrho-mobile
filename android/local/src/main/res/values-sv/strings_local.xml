@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d verktyg är på, och en modell i telefonen kan inte hålla isär fler. Stäng av ett först.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Den här %1$s kunde inte spara detta. Kontrollera att det finns plats kvar.</string>
+    <string name="local_mail_already_here">Den här brevlådan finns redan.</string>
+    <string name="local_mail_save_failed">Kunde inte spara den här brevlådan på den här enheten (%1$s). Finns det plats kvar?</string>
+    <string name="local_mail_refused_app_password">%1$s tog inte emot det. Den vill ha ett applösenord, inte det du loggar in med.</string>
+    <string name="local_mail_refused_usual_password">%1$s tog inte emot det. Kontrollera ditt lösenord och att e-postinställningarna låter andra program läsa din e-post.</string>
+    <string name="local_mail_refused">Servern tog inte emot den här adressen och det här lösenordet. Vissa företag vill ha ett applösenord.</string>
+    <string name="local_mail_no_passwords">%1$s släpper bara in appar via sin egen inloggningssida. Det fungerar inte här än.</string>
+    <string name="local_mail_not_mail">%1$s svarade inte som en mejlserver. Kontrollera serverns namn.</string>
+    <string name="local_mail_not_safe">%1$s kunde inte bevisa vem den är, så ditt lösenord skickades inte.</string>
+    <string name="local_mail_offline">Den här enheten (%1$s) har inget internet just nu.</string>
+    <string name="local_mail_no_server">Det finns ingen server som heter %1$s. Kontrollera namnet och ditt internet.</string>
+    <string name="local_mail_silent">%1$s svarade inte. Försök igen om en stund.</string>
+    <string name="local_mail_broke_off">Förbindelsen till %1$s bröts. Försök igen.</string>
 </resources>

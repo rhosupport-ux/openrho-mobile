@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Поща на това устройство (%1$s)</string>
+    <string name="settings_phone_mail_intro">Това устройство (%1$s) си взема пощата само, а модел на него ви казва какво се нуждае от вас. Нищо не отива при нас или на компютъра ви.</string>
+    <string name="settings_phone_mail_no_model">Вземете модел и той ще ви каже кое е важно.</string>
+    <string name="settings_phone_mail_check">Провери сега</string>
+    <string name="settings_phone_mail_checking">Проверява се…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Последен поглед: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Проверявай сам</string>
+    <string name="settings_phone_mail_by_itself_footer">На около 15 минути, по-рядко, когато телефонът лежи неподвижно. Получавате известие, когато нещо се нуждае от вас.</string>
+    <string name="settings_phone_mail_no_notices">Известията са изключени за това приложение, така че няма да получите нито едно. Включете ги в настройките на Android.</string>
+    <string name="settings_phone_mail_matters">Нуждае се от вас</string>
+    <string name="settings_phone_mail_unsorted">Още не е подредено</string>
+    <string name="settings_phone_mail_rest">Нищо спешно (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Моделът казва: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Няма подател</string>
+    <string name="settings_phone_mail_no_subject">Няма тема</string>
+    <string name="settings_phone_mail_boxes">Пощенски кутии</string>
+    <string name="settings_phone_mail_add">Добавяне на кутия</string>
+    <string name="settings_phone_mail_address">Имейл адрес</string>
+    <string name="settings_phone_mail_app_password">Парола за приложението</string>
+    <string name="settings_phone_mail_server">Сървър, например imap.example.com</string>
+    <string name="settings_phone_mail_port">Порт</string>
+    <string name="settings_phone_mail_reads_only">Само чете: нищо не се променя във вашата кутия, а писмата остават непрочетени. Паролата остава на това устройство (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Паролата за приложение е такава, която %1$s прави само за това приложение. Можете да я отмените там по всяко време. Остава на това устройство (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s приема обичайната ви парола, след като настройките му за поща позволят на други програми да четат пощата ви. Остава на това устройство (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Как да го разрешите в %1$s</string>
+    <string name="settings_phone_mail_make_password">Как да направите такава в %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s пуска приложения само през собствената си страница за вход. Тук това още не работи.</string>
+    <string name="settings_phone_mail_opens">Отваря %1$s</string>
+    <string name="settings_phone_mail_read_why">Прочетете защо в %1$s</string>
+    <string name="settings_phone_mail_server_more">Помощната страница на вашия пощенски доставчик назовава неговия IMAP сървър. Портът почти винаги е 993.</string>
+    <string name="settings_phone_mail_remove">Премахване</string>
+    <string name="settings_phone_mail_remove_title">Да се премахне ли тази кутия?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Паролата за %1$s и всичко, прочетено с нея, напускат това устройство (%2$s). Пощата ви остава където е.</string>
+    <string name="settings_phone_mail_keep">Запази</string>
+</resources>

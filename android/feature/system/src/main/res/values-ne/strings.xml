@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">सत्रहरू</string>
     <string name="system_share_pinned_header">पिन गरिएका</string>
     <string name="system_share_recents_header">भर्खरका</string>
+    <string name="system_channel_mail">मेल</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d मेललाई तपाईं चाहिएको छ</item>
+        <item quantity="other">%1$d मेललाई तपाईं चाहिएको छ</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d नयाँ मेल</item>
+        <item quantity="other">%1$d नयाँ मेल</item>
+    </plurals>
+    <string name="system_mail_not_sorted">अझै क्रमबद्ध भएको छैन। के महत्त्वपूर्ण छ हेर्न पृष्ठ खोल्नुहोस्।</string>
 </resources>

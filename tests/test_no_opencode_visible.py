@@ -123,6 +123,11 @@ class NoOpenCodeVisibleTest(unittest.TestCase):
     def test_android_manifest_labels(self):
         self.assertEqual([], list(manifest_hits()))
 
+    def test_android_drawings(self):
+        """Their mark once stood on every notification and widget: a drawing no text check sees."""
+        named = [str(p.relative_to(ROOT)) for p in (ROOT / 'android').glob('**/src/*/res/*/*') if 'opencode' in p.name.lower()]
+        self.assertEqual([], [path for path in named if shipped(ROOT / path)])
+
     def test_kotlin_and_swift_literals(self):
         self.assertEqual([], list(literal_hits()))
 

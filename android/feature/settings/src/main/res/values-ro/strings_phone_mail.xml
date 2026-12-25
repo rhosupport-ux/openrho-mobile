@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Poștă pe acest dispozitiv (%1$s)</string>
+    <string name="settings_phone_mail_intro">Acest dispozitiv (%1$s) își ia singur poșta, iar un model de pe el îți spune ce are nevoie de tine. Nimic nu merge la noi sau la calculatorul tău.</string>
+    <string name="settings_phone_mail_no_model">Ia un model și îți spune ce contează.</string>
+    <string name="settings_phone_mail_check">Verifică acum</string>
+    <string name="settings_phone_mail_checking">Se verifică…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Ultima privire: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Verifică singur</string>
+    <string name="settings_phone_mail_by_itself_footer">La aproximativ 15 minute, mai rar când telefonul stă nemișcat. Primești o notificare când ceva are nevoie de tine.</string>
+    <string name="settings_phone_mail_no_notices">Notificările sunt oprite pentru această aplicație, deci nu vei primi niciuna. Pornește-le din setările Android.</string>
+    <string name="settings_phone_mail_matters">Are nevoie de tine</string>
+    <string name="settings_phone_mail_unsorted">Nesortat încă</string>
+    <string name="settings_phone_mail_rest">Nimic urgent (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Modelul spune: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Fără expeditor</string>
+    <string name="settings_phone_mail_no_subject">Fără subiect</string>
+    <string name="settings_phone_mail_boxes">Căsuțe poștale</string>
+    <string name="settings_phone_mail_add">Adaugă o căsuță</string>
+    <string name="settings_phone_mail_address">Adresa de e-mail</string>
+    <string name="settings_phone_mail_app_password">Parola aplicației</string>
+    <string name="settings_phone_mail_server">Server, de exemplu imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Doar citește: nimic nu se schimbă în căsuța ta, iar poșta rămâne necitită. Parola rămâne pe acest dispozitiv (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">O parolă de aplicație este una pe care %1$s o face doar pentru această aplicație. O poți retrage acolo oricând. Rămâne pe acest dispozitiv (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s acceptă parola ta obișnuită, după ce setările lui de e-mail lasă alte programe să îți citească e-mailul. Rămâne pe acest %2$s.</string>
+    <string name="settings_phone_mail_allow_how">Cum permiți la %1$s</string>
+    <string name="settings_phone_mail_make_password">Cum faci una la %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s lasă aplicațiile să intre doar prin propria pagină de autentificare. Asta nu merge încă aici.</string>
+    <string name="settings_phone_mail_opens">Deschide %1$s</string>
+    <string name="settings_phone_mail_read_why">Citește de ce la %1$s</string>
+    <string name="settings_phone_mail_server_more">Pagina de ajutor a furnizorului tău de poștă indică serverul lui IMAP. Portul este aproape mereu 993.</string>
+    <string name="settings_phone_mail_remove">Elimină</string>
+    <string name="settings_phone_mail_remove_title">Elimini această căsuță?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Parola pentru %1$s și tot ce s-a citit cu ea părăsesc acest dispozitiv (%2$s). Poșta ta rămâne unde este.</string>
+    <string name="settings_phone_mail_keep">Păstrează</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">這%1$s上的郵件</string>
+    <string name="settings_phone_mail_intro">這%1$s會自己收取你的郵件，上面的模型會告訴你哪些需要你處理。沒有任何內容會傳到我們或你的電腦。</string>
+    <string name="settings_phone_mail_no_model">取得一個模型，它會告訴你什麼重要。</string>
+    <string name="settings_phone_mail_check">立即檢查</string>
+    <string name="settings_phone_mail_checking">正在檢查…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">上次查看：%1$s</string>
+    <string name="settings_phone_mail_by_itself">自動檢查</string>
+    <string name="settings_phone_mail_by_itself_footer">大約每 15 分鐘一次，手機靜止時更少。有需要你處理的郵件時會通知你。</string>
+    <string name="settings_phone_mail_no_notices">此應用程式的通知已關閉，所以你不會收到通知。請在 Android 設定中開啟。</string>
+    <string name="settings_phone_mail_matters">需要你</string>
+    <string name="settings_phone_mail_unsorted">尚未分類</string>
+    <string name="settings_phone_mail_rest">沒有緊急的 (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">模型說：%1$s</string>
+    <string name="settings_phone_mail_no_sender">無寄件者</string>
+    <string name="settings_phone_mail_no_subject">無主旨</string>
+    <string name="settings_phone_mail_boxes">信箱</string>
+    <string name="settings_phone_mail_add">新增信箱</string>
+    <string name="settings_phone_mail_address">電子郵件地址</string>
+    <string name="settings_phone_mail_app_password">應用程式密碼</string>
+    <string name="settings_phone_mail_server">伺服器，例如 imap.example.com</string>
+    <string name="settings_phone_mail_port">連接埠</string>
+    <string name="settings_phone_mail_reads_only">它只讀取：你的信箱不會有任何更動，郵件保持未讀。密碼只保存在這%1$s上。</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">應用程式密碼是 %1$s 專為這個應用程式產生的密碼。你隨時可以在那裡收回。它只保存在這%2$s上。</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s 的郵件設定允許其他程式讀取你的郵件後，就可以使用你平常的密碼。它只保存在這%2$s上。</string>
+    <string name="settings_phone_mail_allow_how">如何在 %1$s 允許</string>
+    <string name="settings_phone_mail_make_password">如何在 %1$s 產生</string>
+    <string name="settings_phone_mail_no_password_here">%1$s 只允許應用程式透過它自己的登入頁面進入。這在這裡還不能用。</string>
+    <string name="settings_phone_mail_opens">將開啟 %1$s</string>
+    <string name="settings_phone_mail_read_why">在 %1$s 了解原因</string>
+    <string name="settings_phone_mail_server_more">你的郵件服務商的說明頁面會寫明它的 IMAP 伺服器。連接埠幾乎總是 993。</string>
+    <string name="settings_phone_mail_remove">移除</string>
+    <string name="settings_phone_mail_remove_title">移除這個信箱？</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s 的密碼以及用它讀取的所有內容都會離開這%2$s。你的郵件仍留在原處。</string>
+    <string name="settings_phone_mail_keep">保留</string>
+</resources>

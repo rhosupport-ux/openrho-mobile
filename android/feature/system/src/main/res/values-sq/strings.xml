@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Sesionet</string>
     <string name="system_share_pinned_header">Të fiksuara</string>
     <string name="system_share_recents_header">Të fundit</string>
+    <string name="system_channel_mail">Posta</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d email ju duhet</item>
+        <item quantity="other">%1$d email ju duhen</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d email i ri</item>
+        <item quantity="other">%1$d email të rinj</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ende pa renditur. Hapni faqen për të parë çfarë ka rëndësi.</string>
 </resources>

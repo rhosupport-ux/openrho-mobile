@@ -218,4 +218,18 @@
     <string name="system_share_sessions_title">Чати</string>
     <string name="system_share_pinned_header">Закріплені</string>
     <string name="system_share_recents_header">Нещодавні</string>
+    <string name="system_channel_mail">Пошта</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d лист потребує вас</item>
+        <item quantity="few">%1$d листи потребують вас</item>
+        <item quantity="many">%1$d листів потребують вас</item>
+        <item quantity="other">%1$d листа потребують вас</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d новий лист</item>
+        <item quantity="few">%1$d нові листи</item>
+        <item quantity="many">%1$d нових листів</item>
+        <item quantity="other">%1$d нового листа</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ще не розібрано. Відкрийте сторінку, щоб побачити, що важливо.</string>
 </resources>

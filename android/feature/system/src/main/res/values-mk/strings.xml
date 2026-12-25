@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Сесии</string>
     <string name="system_share_pinned_header">Закачени</string>
     <string name="system_share_recents_header">Неодамнешни</string>
+    <string name="system_channel_mail">Пошта</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d порака ве бара</item>
+        <item quantity="other">%1$d пораки ве бараат</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d нова порака</item>
+        <item quantity="other">%1$d нови пораки</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Сè уште не е сортирано. Отворете ја страницата за да видите што е важно.</string>
 </resources>

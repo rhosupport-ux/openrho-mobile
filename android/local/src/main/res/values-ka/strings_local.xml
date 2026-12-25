@@ -35,4 +35,16 @@
     <string name="local_connector_full">ჩართულია %1$d ხელსაწყო და ტელეფონზე მოდელს მეტის გარჩევა არ შეუძლია. ჯერ ერთი გამორთეთ.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">ამ მოწყობილობამ (%1$s) ამის შენახვა ვერ შეძლო. შეამოწმეთ, დარჩა თუ არა ადგილი.</string>
+    <string name="local_mail_already_here">ეს საფოსტო ყუთი უკვე აქ არის.</string>
+    <string name="local_mail_save_failed">ამ საფოსტო ყუთის შენახვა ამ მოწყობილობაზე (%1$s) ვერ მოხერხდა. დარჩა თავისუფალი ადგილი?</string>
+    <string name="local_mail_refused_app_password">%1$s არ მიიღო. მას აპის პაროლი სჭირდება და არა ის, რომლითაც შედიხართ.</string>
+    <string name="local_mail_refused_usual_password">%1$s არ მიიღო. შეამოწმეთ პაროლი და აძლევს თუ არა მისი ფოსტის პარამეტრები სხვა პროგრამებს თქვენი ფოსტის წაკითხვის უფლებას.</string>
+    <string name="local_mail_refused">სერვერმა ეს მისამართი და პაროლი არ მიიღო. ზოგ კომპანიას აპის პაროლი სჭირდება.</string>
+    <string name="local_mail_no_passwords">%1$s აპებს მხოლოდ საკუთარი შესვლის გვერდით უშვებს. ეს აქ ჯერ არ მუშაობს.</string>
+    <string name="local_mail_not_mail">%1$s არ უპასუხა როგორც საფოსტო სერვერი. შეამოწმეთ სერვერის სახელი.</string>
+    <string name="local_mail_not_safe">%1$s ვერ ადასტურებს, ვინ არის, ამიტომ თქვენი პაროლი არ გაიგზავნა.</string>
+    <string name="local_mail_offline">ამ მოწყობილობას (%1$s) ახლა ინტერნეტი არ აქვს.</string>
+    <string name="local_mail_no_server">სერვერი სახელად %1$s არ არსებობს. შეამოწმეთ მისი სახელი და თქვენი ინტერნეტი.</string>
+    <string name="local_mail_silent">%1$s არ უპასუხა. სცადეთ ხელახლა მცირე ხანში.</string>
+    <string name="local_mail_broke_off">კავშირი %1$s-თან გაწყდა. სცადეთ ხელახლა.</string>
 </resources>

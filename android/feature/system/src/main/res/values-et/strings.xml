@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Seansid</string>
     <string name="system_share_pinned_header">Kinnitatud</string>
     <string name="system_share_recents_header">Hiljutised</string>
+    <string name="system_channel_mail">Post</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d kiri vajab sind</item>
+        <item quantity="other">%1$d kirja vajavad sind</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d uus kiri</item>
+        <item quantity="other">%1$d uut kirja</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Veel sortimata. Ava leht, et näha, mis on tähtis.</string>
 </resources>

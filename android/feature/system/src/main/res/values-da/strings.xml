@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Chats</string>
     <string name="system_share_pinned_header">Fastgjorte</string>
     <string name="system_share_recents_header">Seneste</string>
+    <string name="system_channel_mail">Mail</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d mail har brug for dig</item>
+        <item quantity="other">%1$d mails har brug for dig</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d ny mail</item>
+        <item quantity="other">%1$d nye mails</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ikke sorteret endnu. Åbn siden for at se, hvad der er vigtigt.</string>
 </resources>

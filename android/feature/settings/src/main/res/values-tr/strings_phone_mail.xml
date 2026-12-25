@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Bu cihazda posta (%1$s)</string>
+    <string name="settings_phone_mail_intro">Bu cihaz (%1$s) postanızı kendisi getirir ve üzerindeki bir model neyin size ihtiyacı olduğunu söyler. Bize ya da bilgisayarınıza hiçbir şey gitmez.</string>
+    <string name="settings_phone_mail_no_model">Bir model edinin, neyin önemli olduğunu söylesin.</string>
+    <string name="settings_phone_mail_check">Şimdi kontrol et</string>
+    <string name="settings_phone_mail_checking">Kontrol ediliyor…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Son bakış: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Kendiliğinden kontrol et</string>
+    <string name="settings_phone_mail_by_itself_footer">Yaklaşık 15 dakikada bir, telefon kıpırdamadan dururken daha seyrek. Bir şey size ihtiyaç duyduğunda bildirim alırsınız.</string>
+    <string name="settings_phone_mail_no_notices">Bu uygulama için bildirimler kapalı, bu yüzden bildirim almazsınız. Android ayarlarından açın.</string>
+    <string name="settings_phone_mail_matters">Size ihtiyacı var</string>
+    <string name="settings_phone_mail_unsorted">Henüz sıralanmadı</string>
+    <string name="settings_phone_mail_rest">Acil bir şey yok (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Model diyor ki: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Gönderen yok</string>
+    <string name="settings_phone_mail_no_subject">Konu yok</string>
+    <string name="settings_phone_mail_boxes">Posta kutuları</string>
+    <string name="settings_phone_mail_add">Posta kutusu ekle</string>
+    <string name="settings_phone_mail_address">E-posta adresi</string>
+    <string name="settings_phone_mail_app_password">Uygulama parolası</string>
+    <string name="settings_phone_mail_server">Sunucu, örneğin imap.example.com</string>
+    <string name="settings_phone_mail_port">Bağlantı noktası</string>
+    <string name="settings_phone_mail_reads_only">Yalnızca okur: posta kutunuzda hiçbir şey değişmez ve postanız okunmamış kalır. Parola bu cihazda (%1$s) kalır.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Uygulama parolası, %1$s tarafından yalnızca bu uygulama için oluşturulan paroladır. Onu orada istediğiniz zaman geri alabilirsiniz. Bu cihazda (%2$s) kalır.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s, posta ayarları başka programların postanızı okumasına izin verdiğinde olağan parolanızı kabul eder. Bu cihazda (%2$s) kalır.</string>
+    <string name="settings_phone_mail_allow_how">%1$s\'ta buna nasıl izin verilir</string>
+    <string name="settings_phone_mail_make_password">Nasıl oluşturulur: %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s uygulamaları yalnızca kendi oturum açma sayfasından içeri alır. Bu burada henüz çalışmıyor.</string>
+    <string name="settings_phone_mail_opens">%1$s açılır</string>
+    <string name="settings_phone_mail_read_why">Nedenini okuyun: %1$s</string>
+    <string name="settings_phone_mail_server_more">Posta şirketinizin yardım sayfası IMAP sunucusunu belirtir. Bağlantı noktası neredeyse her zaman 993\'tür.</string>
+    <string name="settings_phone_mail_remove">Kaldır</string>
+    <string name="settings_phone_mail_remove_title">Bu posta kutusu kaldırılsın mı?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s için parola ve onunla okunan her şey bu cihazdan (%2$s) ayrılır. Postanız olduğu yerde kalır.</string>
+    <string name="settings_phone_mail_keep">Tut</string>
+</resources>
