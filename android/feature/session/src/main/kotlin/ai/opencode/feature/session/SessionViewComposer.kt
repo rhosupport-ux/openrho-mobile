@@ -60,6 +60,7 @@ import ai.opencode.feature.voice.ComposerSurface as VoiceComposerSurface
 import ai.opencode.feature.voice.VoiceStoreOf
 import ai.opencode.feature.voice.hiddenUnderFloatingCall
 import ai.opencode.feature.voice.holdsClientToolCard
+import ai.opencode.server.ChatPlace
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeImageAttachment
@@ -481,6 +482,7 @@ internal data class ComposerSnapshot(
     val recentProjects: List<OpenCodeProject>,
     val starterPrompts: List<String>,
     val draftProject: OpenCodeProject?,
+    val goneFolder: String?,
     val dockResponding: Boolean,
     val composerFocusRequest: Int,
 ) {
@@ -540,6 +542,7 @@ internal data class ComposerSnapshot(
                 recentProjects = state.recentProjects,
                 starterPrompts = state.starterPrompts,
                 draftProject = state.draftProject,
+                goneFolder = state.goneFolder,
                 dockResponding = dock != null && dock in state.respondingRequestIDs,
                 composerFocusRequest = state.composerFocusRequest,
             )
@@ -1172,7 +1175,8 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
             .offset(y = -(ComposerTunables.pillGap + host.orbClearance).dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        AnimatedVisibility(visible = showsDraftProjects, enter = enter, exit = exit) {
+        // Written into, the box itself says where the chat runs; a Chat chat keeps its computer row.
+        AnimatedVisibility(visible = showsDraftProjects && !(isComposingDraft && s.canChooseProject), enter = enter, exit = exit) {
             // In a short window (landscape with the keys up, a split screen) the list gives way to
             // the header, as the header gives way to the composer.
             val density = LocalDensity.current
@@ -1194,7 +1198,6 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                                     identity = s.taskIdentity,
                                     projects = s.recentProjects,
                                     chosen = s.draftProject,
-                                    isComposing = isComposingDraft,
                                     onPick = { store.send(Action.DraftProjectTapped(it)) },
                                     onAll = { store.send(Action.ProjectButtonTapped) },
                                     computers = computers,
@@ -2044,6 +2047,23 @@ private fun SessionComposerEnv.Composer() {
                 }
             },
     ) {
+        Column {
+        // Outside the fold below, which closes over whatever stands above the field.
+        AnimatedVisibility(
+            visible = s.canChooseProject && !recording && bar == null,
+            enter = expandVertically(composerColumnAnimation(opening = true, IntSize.VisibilityThreshold)) + fadeIn(),
+            exit = shrinkVertically(composerColumnAnimation(opening = false, IntSize.VisibilityThreshold)) + fadeOut(),
+        ) {
+            val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+            val server by store.observe { it.server }
+            val directory = s.draftProject?.directory
+            LaunchedEffect(directory, server.persistenceID) { store.send(Action.PlaceShown) }
+            PlaceChip(
+                place = ChatPlace.of(directory, s.draftProject, server, savedServers, isGone = directory != null && s.goneFolder == directory),
+                onPick = { store.send(Action.ProjectButtonTapped) },
+                onCopy = { store.send(Action.CopyTextTapped(it)) },
+            )
+        }
         ComposerFoldLayout(foldProgress = fold, attachmentRevealProgress = attachmentReveal) {
             val error = s.dictationError
             if (error != null) {
@@ -2160,6 +2180,7 @@ private fun SessionComposerEnv.Composer() {
                     Text(stringResource(R.string.session_dictation_preparing), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
                 }
             }
+        }
         }
     }
 }

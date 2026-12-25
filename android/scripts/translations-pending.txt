@@ -54,3 +54,11 @@ system_channel_mail
 system_mail_needs_you
 system_mail_new
 system_mail_not_sorted
+server_place_home
+server_place_none
+server_place_gone
+server_place_on
+session_place_copy
+session_place_whole
+session_place_search
+session_place_open_path
