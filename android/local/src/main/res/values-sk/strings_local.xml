@@ -35,4 +35,19 @@
     <string name="local_connector_full">Zapnutých nástrojov je %1$d a model v telefóne nezvládne rozlíšiť viac. Najprv jeden vypnite.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Toto zariadenie (%1$s) to nedokázalo uložiť. Skontrolujte, či má voľné miesto.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Táto schránka tu už je.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Túto schránku sa nepodarilo uložiť v tomto zariadení (%1$s). Zostáva miesto?</string>
+    <string name="local_mail_refused_app_password">%1$s ho neprijal. Chce heslo aplikácie, nie to, ktorým sa prihlasujete.</string>
+    <string name="local_mail_refused">Server neprijal túto adresu a heslo. Niektoré firmy chcú heslo aplikácie.</string>
+    <string name="local_mail_no_passwords">%1$s púšťa aplikácie len cez vlastnú prihlasovaciu stránku. To tu zatiaľ nefunguje.</string>
+    <string name="local_mail_not_mail">%1$s neodpovedal ako poštový server. Skontrolujte názov servera.</string>
+    <string name="local_mail_not_safe">%1$s nedokázal preukázať, kto je, takže vaše heslo nebolo odoslané.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Toto zariadenie (%1$s) nemá práve teraz internet.</string>
+    <string name="local_mail_no_server">Server s názvom %1$s neexistuje. Skontrolujte jeho názov a svoj internet.</string>
+    <string name="local_mail_silent">%1$s neodpovedal. Skúste to znova o chvíľu.</string>
+    <string name="local_mail_broke_off">Spojenie s %1$s sa prerušilo. Skúste to znova.</string>
 </resources>

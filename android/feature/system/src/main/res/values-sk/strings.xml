@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Spúšťanie četov</string>
     <string name="system_channel_session_updates">Aktualizácie četov</string>
     <string name="system_channel_shared_items">Zdieľané položky</string>
+    <string name="system_channel_mail">Pošta</string>
     <string name="system_channel_push_attention">Potrebuje vás</string>
     <string name="system_channel_push_finished">Dokončené</string>
     <string name="system_channel_push_failed">Zlyhalo</string>
@@ -218,4 +219,21 @@
     <string name="system_share_sessions_title">Čety</string>
     <string name="system_share_pinned_header">Pripnuté</string>
     <string name="system_share_recents_header">Nedávne</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d správa vás potrebuje</item>
+        <item quantity="few">%1$d správy vás potrebujú</item>
+        <item quantity="many">%1$d správy vás potrebuje</item>
+        <item quantity="other">%1$d správ vás potrebuje</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d nová správa</item>
+        <item quantity="few">%1$d nové správy</item>
+        <item quantity="many">%1$d novej správy</item>
+        <item quantity="other">%1$d nových správ</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ešte netriedené. Otvorte stránku, aby ste videli, na čom záleží.</string>
 </resources>
