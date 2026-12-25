@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Carregando agentes…</string>
     <string name="composer_agent_server_default">Padrão do servidor</string>
     <string name="composer_agent_default_title">Agente padrão</string>
-    <string name="composer_agent_default_footer">Novas sessões começam com este agente. Cada sessão lembra qual você escolheu.</string>
+    <string name="composer_agent_default_footer">Novas conversas começam com este agente. Cada conversa lembra a que você escolher.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Visor</string>
@@ -83,6 +83,7 @@
     <string name="composer_request_summary_show_command_action">Mostrar comando completo</string>
     <string name="composer_request_summary_show_details_action">Mostrar todos os detalhes</string>
     <string name="composer_request_show_scope_action">Mostrar o que não será perguntado de novo</string>
+    <string name="composer_request_always">Sempre</string>
     <string name="composer_request_sending_description">Enviando</string>
 
     <!-- Request review sheet -->
@@ -109,7 +110,7 @@
     <string name="composer_model_no_results_message">Confira a digitação ou tente outra busca.</string>
     <string name="composer_model_load_failed_title">Não foi possível carregar os modelos</string>
     <string name="composer_model_empty_title">Nenhum modelo</string>
-    <string name="composer_model_empty_message">Conecte um provedor no OpenRho do seu servidor e tente novamente.</string>
+    <string name="composer_model_empty_message">Conecte um provedor no OpenRho no seu computador e tente novamente.</string>
     <string name="composer_model_unfavorite">Remover dos favoritos</string>
     <string name="composer_model_favorite">Favoritar</string>
     <string name="composer_model_choose_description">Escolher modelo</string>
@@ -160,8 +161,9 @@
     <string name="composer_attachment_menu_files">Arquivos</string>
     <string name="composer_attachment_menu_location">Localização</string>
     <string name="composer_attachment_menu_paste">Colar</string>
+    <string name="composer_attachment_menu_connectors">Conectores</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nova sessão</string>
+    <string name="composer_autocomplete_new_session">Nova conversa</string>
     <string name="composer_autocomplete_skill">Habilidade</string>
     <string name="composer_autocomplete_subagent">Subagente</string>
     <string name="composer_autocomplete_command">Comando</string>
@@ -171,7 +173,7 @@
     <string name="composer_autocomplete_skill_description">Habilidade, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagente, %1$s</string>
     <string name="composer_autocomplete_file_description">Arquivo, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sessão, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Conversa, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Comando, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Comando, %1$s, %2$s</string>
     <!-- Send and upload failures -->

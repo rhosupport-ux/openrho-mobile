@@ -4,9 +4,213 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">As sessões do seu servidor, no seu celular. Acompanhe o trabalho e envie a próxima etapa.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Emparelhe um servidor com um código ou o endereço dele e alterne entre servidores na lista de sessões.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">As conversas do seu servidor, no seu celular. Acompanhe o trabalho delas e envie o próximo passo.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Emparelhe um servidor com um código ou o endereço dele, e alterne entre os servidores na lista de conversas.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Envie texto, fotos e arquivos ou dite em vez de digitar.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Compartilhe conteúdo de qualquer app diretamente em uma sessão.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Abra a lista de sessões e continue de onde parou</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Compartilhe de qualquer app direto para uma conversa.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Abra a lista de conversas e continue de onde parou</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Entrar com RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Acesse os servidores da sua conta de qualquer lugar, sem endereço ou senha.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Entre com Apple, Google, GitHub ou um link enviado por e-mail.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Seus servidores aparecem na lista assim que o OpenRho desktop entrar com a mesma conta.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Quando um servidor não responde, a primeira tela agora diz o que tentar.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Configurações › Servidores › Conta RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Denunciar uma resposta</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Avise o RHOBEAR quando uma resposta for nociva ou estiver errada, sem sair do app.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Você vê exatamente o que será enviado: a resposta e o modelo que a escreveu.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Funciona sem conta.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Toque no último botão abaixo de uma resposta concluída</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Fale pela caixa de mensagem</string>
+    <string name="settings_whatsnew_entry_talk_summary">Com uma chave de voz, a caixa de mensagem vazia ganha uma onda: toque nela para falar com o agente desta conversa.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Escreva algo e ele vira Enviar.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">O microfone ao lado continua escrevendo o que você diz.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Configurações › Voz usa sua própria chave da OpenAI, direto no celular. Uma chave do Google vai no computador.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Configurações › Voz também escolhe a voz que lê as respostas para você.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Ouvir começa na hora, até em respostas longas e com o toque no silencioso.</string>
+    <string name="settings_whatsnew_entry_talk_example">Toque na onda em uma caixa de mensagem vazia</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Saiba por que você está sem conexão</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Seu celular diz quando o OpenRho está fechado no computador, quando o computador esteve online pela última vez, ou que você está sem internet. Ele se conecta sozinho quando volta.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Veja o que ele está fazendo</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Enquanto o agente trabalha, a última linha da conversa diz o que está acontecendo agora.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Pensando e comandos longos contam os segundos.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Ele mostra o nome do arquivo que lê ou escreve, do site que abre e do comando que executa.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Quando nenhum texto aparece por um tempo, ou a conexão cai, ele avisa.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Pensando, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Chamadas com chave do Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Uma chave do Google no computador já basta para falar: a onda inicia a chamada sozinha.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Mais sobre cada modelo</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">A lista de modelos mostra quanto cada um lê por vez, um indicador nos que veem imagens e o nível de raciocínio usado até você escolher.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Ler respostas em voz alta</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Um botão em Configurações, Voz, ou no menu de uma conversa, e toda resposta concluída é lida para você.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Veja o que ele pensa</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Toque na linha que diz Pensando e leia os pensamentos do modelo conforme chegam.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Quando ele responde, eles se recolhem em uma linha que você pode abrir de novo, também em conversas antigas.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Configurações › Conversas › Pensando os mantém sempre abertos, recolhidos ou ocultos, em todos os seus dispositivos.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Depois de três minutos pensando, você pode dizer Responder agora, Pensar menos ou Continuar.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Quando o criador do modelo envia só um resumo, ou nada, ele avisa.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Pensou por 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Escolha seu agente</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">O nome ao lado do modelo é o agente que responde. Toque nele para escolher outro.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Configurações › Modelos esconde os modelos que você nunca usa.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Configurações › Conversas tem sons suaves para uma resposta concluída ou uma pergunta. Eles ficam desativados até você ativá-los.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Pular e acelerar</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Enquanto a resposta é lida em voz alta, volte ou avance 15 segundos e deixe a voz mais rápida.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Toque na velocidade para 1,25, 1,5 ou 2 vezes mais rápido. Assim fica para a próxima resposta.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">A linha mostra quanto já foi lido.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Toque em Ouvir e depois em 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">De volta com um toque</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Quando um computador da sua conta RHOBEAR pede um novo login, o aviso diz Entrar e abre a conta, e não o scanner de emparelhamento.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Pergunta antes de coisas grandes</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Antes de um agente excluir, enviar, publicar, pagar ou entrar em outro computador, um cartão diz o quê, onde e se dá para desfazer.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Um sim vale uma vez, ou por esta conversa inteira.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">A opção Sempre mostra exatamente o que você permite e onde.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">A opção Não vem com uma palavra: escreva o que ele deve fazer em vez disso.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Configurações › O que ele pode fazer lista cada sim que ficou. Desfaça um com um toque.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Precisa do OpenRho 2.6 no computador.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Peça ao agente para excluir uma pasta e veja o cartão</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Abrir no OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">No rhobear.ai, Abrir no OpenRho coloca o texto na sua caixa de mensagem. Você lê, muda e envia por conta própria.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">O que cada conversa está fazendo</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Toda conversa da sua lista diz como está, com um desenho pequeno: trabalhando, aguardando e até quando, precisa de você, concluída, ou parada e o motivo.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Trabalho enviado</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Quando um agente envia uma branch ou abre um pull request, um cartão acima da caixa de mensagem mostra isso, com as verificações e um link para o GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Vozes de todos os criadores</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">A página Voz lista todos os provedores para os quais seu computador tem uma chave, para ler as respostas em voz alta e escrever o que você diz.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">A chave de um provedor fica no seu computador: seu celular nunca a vê.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Reproduza uma voz antes de escolhê-la.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Se um criador não responder, a voz do próprio celular assume e avisa.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Abra Configurações, Voz e depois Fala, escolha um criador, escolha uma voz e toque em reproduzir.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Adicionar chaves do seu celular</string>
+    <string name="settings_whatsnew_entry_keys_summary">Configurações › Conexões mostra para quais provedores de modelo seu computador tem uma chave, e adiciona uma por aqui. As chaves ficam salvas no seu computador, não neste celular.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Escolha um provedor, cole a chave e salve.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Várias chaves para um provedor? Escolha a que usar.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Se estiver fora, libere este celular uma vez no seu computador primeiro.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Pode adicionar uma chave e escolher uma. Nunca lê uma chave.</string>
+    <string name="settings_whatsnew_entry_keys_example">Adicione uma chave da OpenAI e comece uma conversa</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Ler seu código no seu celular</string>
+    <string name="settings_whatsnew_entry_files_page_summary">O menu … de uma conversa tem Arquivos: a própria pasta, pasta por pasta, no seu celular.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Toque em um arquivo para lê-lo em cores, Markdown como uma página, imagens e PDFs como são.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Buscar por nome encontra um arquivo em qualquer parte da pasta da conversa e diz em qual pasta ele está.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Segure um arquivo e toque em Adicionar à mensagem para colocá-lo na sua mensagem, como uma menção @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Mostrar arquivos ocultos no menu … exibe nomes que começam com um ponto.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Abra uma conversa, toque em … e depois em Arquivos</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Seu crédito</string>
+    <string name="settings_whatsnew_entry_credit_summary">Você mostra quanto crédito RHOBEAR você tem enquanto está conectado.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Cores Grafite, Rosa e Limpas</string>
+    <string name="settings_whatsnew_entry_skins_summary">Três novos visuais, cada um com seu próprio dia e noite.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Mantém concluído, esperando e parado separados para quem vê vermelho e verde igualmente.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Claro ou Escuro fica a um toque de distância no canto superior direito de Configurações e Você.</string>
+    <string name="settings_whatsnew_entry_skins_example">Configurações › Aparência › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Meus servidores</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Todo computador que você conecta tem um endereço e um nome, e uma mensagem sobre um deles diz qual é.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Seu plano no Você</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Você mostra o seu plano e quando ele renova. Cancelar plano diz o que você mantém e abre a página do Google Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Um botão, três formatos</string>
+    <string name="settings_whatsnew_entry_message_button_summary">O botão na caixa de mensagem é um sinal para falar, uma seta para enviar e um quadrado para parar, e muda de um para o próximo.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Notificações do seu computador</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Seu computador avisa este celular quando uma conversa termina, faz uma pergunta ou precisa de permissão, para toda conversa que ele executa.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Configurações › Notificações: escolha para quê. Quando precisa de você, quando termina, quando algo deu errado.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Seu Claude ou Codex pede algo no computador? Um toque abre o app dele.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Atualize o OpenRho no seu computador para uma versão que as envia.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Esconder palavras na tela de bloqueio mantém as palavras fora do banner.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Ative as notificações e execute uma conversa no seu computador</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Licenças de código aberto</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Configurações agora mostra as licenças de tudo de que o OpenRho para Android é feito.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Habilidades e conectores: ligado ou desativado</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">As Configurações agora têm uma página de Habilidades e uma página de Conectores. Veja o que seu computador oferece e ative ou desative cada um.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Cada linha diz o que está fazendo: Pronto, Conectando, Precisa de login, Desativado ou Não pôde conectar.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Um conector que precisa de login diz Entrar aqui, ou onde fazer isso.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Nada é adicionado ou removido deste celular.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Abra Configurações › Conectores e desative um.</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Mostre uma imagem enquanto fala.</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Adicione uma imagem à caixa de mensagem durante uma chamada e pergunte sobre ela. Ela vai junto com a próxima coisa que você disser.</string>
+    <string name="settings_whatsnew_entry_timers_title">Temporizadores nos detalhes da conversa</string>
+    <string name="settings_whatsnew_entry_timers_summary">Veja os temporizadores que uma conversa definiu e quando cada um roda pela próxima vez. Pause um, ou exclua.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Uma voz que mora no seu celular</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Baixe Alba uma vez e ela lê as respostas para você em inglês, sem internet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Nada do que você ouve sai do seu celular.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Escolha-a em Configurações, Voz, Fala, ao lado das vozes que o Android tem.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Abra Configurações, Modelos neste celular, e baixe Alba em Vozes</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Conversa e código</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">A lista tem duas abas agora: Conversa para conversar, temporizadores e seu agente, e Código para criar coisas.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">A Conversa começa com poucas ferramentas. Abra o + para ativar um conector em uma conversa, e só nela.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">O código funciona como antes, com todas as ferramentas.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Um computador que ainda não tem a aba Conversa mantém a lista exatamente como era.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Toque em Conversa acima da lista e depois em Nova conversa</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Para você</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Fique em dia agora é Para você: uma conversa mostra a única coisa que vale a pena ver e faz a única pergunta necessária.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Toque em uma escolha ou escreva com suas próprias palavras. Sua resposta vai para essa conversa como uma mensagem normal.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Depois mantém o cartão para a próxima vez que você olhar. Concluído remove, e Desfazer traz de volta.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Abra Para você acima das suas conversas e responda ao primeiro cartão</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modelos neste celular</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modelos podem responder no próprio celular, de graça e sem internet. Suas palavras ficam nele, a menos que você deixe um conector usá-las.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Escolha um modelo que sirva, veja quanto espaço ocupa e pause ou retome o download.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Continue a conversa no seu computador: o menu da conversa tem Continuar em, com o nome do computador.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Abra Configurações, então Modelos neste celular</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Trabalhando agora</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Meus servidores têm uma página para cada computador que você salvou: como ele está e as conversas trabalhando nele agora.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Toque em uma conversa para abri-la, mesmo em outro computador: o celular muda para lá primeiro.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Abra Você, Meus servidores, então Trabalhando agora.</string>
 </resources>
