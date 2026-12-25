@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Κάποιο δωρεάν</string>
     <string name="settings_start_brain_here_note">Τρέχει στον υπολογιστή σας και δεν κοστίζει τίποτα. Σας δείχνουμε πώς</string>
     <string name="settings_start_keep_title">Οι συνομιλίες και τα αρχεία σας μένουν δικά σας.</string>
+    <string name="settings_start_keep_note">Ό,τι στέλνετε πηγαίνει στο μοντέλο που διαλέγετε και στους συνδέσμους που ενεργοποιείτε.</string>
     <string name="settings_start_keep_action">Στείλτε ένα μήνυμα και δείτε πού πάει</string>
     <string name="settings_start_hands_title">Δώστε του χέρια.</string>
     <string name="settings_start_hands_intro">Επιλέξτε τι μπορεί να χρησιμοποιεί. Μπορείτε να το αλλάξετε αργότερα.</string>
