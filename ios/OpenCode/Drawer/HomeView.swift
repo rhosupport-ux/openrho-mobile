@@ -577,6 +577,7 @@ struct HomeView: View {
         .padding(.top, 8)
         .padding(.horizontal, DrawerMetrics.textInset)
       }
+      DrawerTerminalsRow(current: store.server, computers: savedServers.filter { !$0.isThisPhone })
     }
     .windowControlsClearance()
   }
