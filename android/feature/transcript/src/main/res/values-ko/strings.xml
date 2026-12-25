@@ -17,9 +17,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">이전 메시지 로딩 중</string>
-    <string name="transcript_empty_loading_description">세션 로딩 중</string>
+    <string name="transcript_empty_loading_description">채팅 로딩 중</string>
     <string name="transcript_empty_title">아직 메시지가 없어요</string>
-    <string name="transcript_empty_subtitle">아래에서 세션을 시작하세요</string>
+    <string name="transcript_empty_subtitle">아래에 입력해서 시작해요</string>
     <string name="transcript_compaction_queued">압축이 대기열에 추가됨</string>
 
     <!-- Code blocks -->
@@ -76,7 +76,7 @@
     <string name="transcript_tool_failed">실패</string>
     <string name="transcript_tool_running">실행 중</string>
     <string name="transcript_tool_completed">완료</string>
-    <string name="transcript_subagent_open_click_label">하위 에이전트의 세션 열기</string>
+    <string name="transcript_subagent_open_click_label">하위 에이전트 채팅 열기</string>
     <string name="transcript_tool_group_failed_count">%1$d개 실패</string>
     <string name="transcript_expanded">펼쳐짐</string>
     <string name="transcript_collapsed">접힘</string>
@@ -184,7 +184,7 @@
     <string name="transcript_failed_send_move_to">%1$s(으)로 이동</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">새 세션</string>
+    <string name="transcript_session_link_new_session">새 채팅</string>
     <string name="transcript_links_to_description">%1$s 링크</string>
     <string name="transcript_link_preview_video">비디오</string>
     <string name="transcript_link_preview_post">게시물</string>
