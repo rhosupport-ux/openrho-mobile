@@ -7,7 +7,7 @@ struct TerminalsFeature {
   @ObservableState
   struct State: Equatable {
     /// The computer in use first.
-    var computers: IdentifiedArrayOf<Computer>
+    var computers: [Computer]
     var lock = Lock.shut
     /// Which tile is being opened, by `Tile.id`; a computer's own id for its New Terminal.
     var opening: String?
@@ -20,7 +20,7 @@ struct TerminalsFeature {
       let inUse = saved.filter { $0.persistenceID == current.persistenceID }
       let others = saved.filter { $0.persistenceID != current.persistenceID }
         .sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
-      computers = IdentifiedArray(uniqueElements: (inUse + others).map { Computer(server: $0) }, id: \.id)
+      computers = (inUse + others).map { Computer(server: $0) }
     }
 
     var isWatching: Bool { isOnScreen && isSceneActive && lock == .open && shell == nil }
@@ -128,7 +128,8 @@ struct TerminalsFeature {
         return .none
 
       case let .listed(id, listing):
-        state.computers[id: id]?.hear(listing)
+        guard let index = state.computers.firstIndex(where: { $0.id == id }) else { return .none }
+        state.computers[index].hear(listing)
         return .none
 
       case let .tileTapped(id):
@@ -136,7 +137,7 @@ struct TerminalsFeature {
         return open(&state, tile.server, tile.terminal)
 
       case let .newTapped(id):
-        guard let computer = state.computers[id: id] else { return .none }
+        guard let computer = state.computers.first(where: { $0.id == id }) else { return .none }
         return open(&state, computer.server, nil)
 
       case let .opened(tile):
