@@ -161,7 +161,41 @@
         <item quantity="other">%1$d აზრი</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s და სხვა</string>
+    <string name="transcript_tools_searched_web">მოიძებნა ვებში</string>
+    <string name="transcript_tools_searched_files">მოიძებნა ფაილებში</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">წაკითხულია %1$s</string>
+    <string name="transcript_tools_changed_one">შეცვლილია %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">წაკითხულია %1$d გვერდი</item>
+        <item quantity="other">წაკითხულია %1$d გვერდი</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">წაკითხულია %1$d ფაილი</item>
+        <item quantity="other">წაკითხულია %1$d ფაილი</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">შეცვლილია %1$d ფაილი</item>
+        <item quantity="other">შეცვლილია %1$d ფაილი</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">შესრულებულია %1$d ბრძანება</item>
+        <item quantity="other">შესრულებულია %1$d ბრძანება</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">შესრულებულია %1$d სკრიპტი</item>
+        <item quantity="other">შესრულებულია %1$d სკრიპტი</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">ჰკითხეს %1$d აგენტს</item>
+        <item quantity="other">ჰკითხეს %1$d აგენტს</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">გამოყენებულია %1$s %2$d ჯერ</item>
+        <item quantity="other">გამოყენებულია %1$s %2$d ჯერ</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">კითხვა</string>
