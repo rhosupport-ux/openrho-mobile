@@ -3,7 +3,7 @@ import SwiftUI
 
 /// What the card and the full sheet show, laid out at the size it's given:
 /// the session and duration above the bloom, the call's details (full sheet
-/// only) and status below it, the live transcript, and the controls. The
+/// only) and status below it, the live transcript, and Mute and End. The
 /// shape's glass and dot field are drawn by `FloatingCallSurface`.
 struct FloatingCallStageContent: View {
   let store: StoreOf<VoiceFeature>
@@ -20,9 +20,10 @@ struct FloatingCallStageContent: View {
     let below = bloom.y + bloom.radius
     let statusTop = below + FloatingCallMath.lerp(8, 34, full)
     let transcriptTop = statusTop + 26
-    let controlsBottom = FloatingCallMath.lerp(14, 40, full)
-    let diameter = FloatingCallMath.lerp(54, 62, full)
-    let row = max(44, diameter)
+    let row = FloatingCallMath.lerp(52, 56, full)
+    // The capsules' ends are concentric with the card's corners.
+    let inset = max(8, FloatingCallStageTunables.cardRadius.value - row / 2)
+    let controlsBottom = FloatingCallMath.lerp(inset, 40, full)
     let transcriptHeight = max(0, size.height - controlsBottom - row - 12 - transcriptTop)
     ZStack(alignment: .topLeading) {
       // It drags: up to the sheet, down to the orb.
@@ -54,9 +55,9 @@ struct FloatingCallStageContent: View {
       FloatingCallTranscript(store: store)
         .frame(width: max(0, size.width - 48), height: transcriptHeight)
         .offset(x: 24, y: transcriptTop)
-      controls(diameter: diameter)
-        .frame(width: max(0, size.width - 20), height: row)
-        .offset(x: 10, y: size.height - controlsBottom - row)
+      controls(height: row)
+        .frame(width: max(0, size.width - inset * 2), height: row)
+        .offset(x: inset, y: size.height - controlsBottom - row)
     }
     .frame(width: size.width, height: size.height, alignment: .topLeading)
   }
@@ -93,14 +94,17 @@ struct FloatingCallStageContent: View {
     .padding(.trailing, 8)
   }
 
-  /// One row of equal circles on one baseline; names only for VoiceOver.
-  private func controls(diameter: CGFloat) -> some View {
-    HStack(spacing: 0) {
-      FloatingCallControl(name: store.isMuted ? "Unmute" : "Mute", systemImage: store.isMuted ? "mic.slash.fill" : "mic.fill", diameter: diameter, isOn: store.isMuted, isEnabled: store.phase == .live) { store.send(.muteTapped) }
-      FloatingCallControl(name: "Pause", systemImage: "pause.fill", diameter: diameter, isPlaceholder: true) {}
-      FloatingCallControl(name: "Camera", systemImage: "video.fill", diameter: diameter, isPlaceholder: true) {}
-      FloatingCallControl(name: "Add", systemImage: "plus", diameter: diameter, isPlaceholder: true) {}
-      FloatingCallControl(name: "End voice call", systemImage: "phone.down.fill", diameter: diameter, isDestructive: true) { store.send(.endPressed) }
+  /// Mute and End, two equal capsules across the row.
+  private func controls(height: CGFloat) -> some View {
+    HStack(spacing: 10) {
+      FloatingCallControl(
+        name: store.isMuted ? "Unmute" : "Mute", systemImage: store.isMuted ? "mic.slash.fill" : "mic.fill",
+        height: height, isOn: store.isMuted, isEnabled: store.phase == .live
+      ) { store.send(.muteTapped) }
+      FloatingCallControl(
+        name: "End", systemImage: "phone.down.fill", height: height,
+        accessibilityName: "End voice call", isDestructive: true
+      ) { store.send(.endPressed) }
     }
   }
 
