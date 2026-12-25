@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Δωρεάν, σε αυτό το %1$s</string>
     <string name="settings_voice_page_free_note">Το Android σάς ακούει και μιλάει· απαντά το ίδιο το μοντέλο αυτής της συνομιλίας. Χωρίς κλειδί.</string>
     <string name="settings_voice_page_free_footer">Το Rho μιλά με τη φωνή που επιλέγετε στο «Μιλάει».</string>
-    <string name="settings_voice_page_free_value">Το μοντέλο της συνεδρίας σας</string>
+    <string name="settings_voice_page_free_value">Το μοντέλο της συνομιλίας σας</string>
     <string name="settings_voice_page_own_key_note">Με το δικό σας κλειδί %1$s</string>
     <string name="settings_voice_page_speaks_talk">Σε ζωντανή συνομιλία</string>
     <string name="settings_voice_page_speaks_aloud">Διαβάζειaps</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">Αυτό είναι κλειδί Google. Οι φωνητικές κλήσεις Google εκτελούνται μέσω του υπολογιστή σας: προσθέστε το κλειδί εκεί.</string>
     <string name="settings_voice_page_key_chat">Αυτό είναι κλειδί %1$s. Η φωνή χρειάζεται κλειδί OpenAI.</string>
     <string name="settings_voice_page_read_answers">Ανάγνωση απαντήσεων</string>
-    <string name="settings_voice_page_read_answers_footer">Κάθε ολοκληρωμένη απάντηση στη συνεδρία που βλέπετε διαβάζεται μόνη της. Μια πα_TAB</string>
+    <string name="settings_voice_page_read_answers_footer">Κάθε ολοκληρωμένη απάντηση στη συνομιλία που βλέπετε διαβάζεται από μόνη της. Μια πατάκια στο ηχείο από κάτω τη σταματά.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Δωρεάν. Οι λέξεις σας γράφονται σε αυτό το %1$s.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Δωρεάν. Το %1$s σας έχει ήδη τις φωνές.</string>
-    <string name="settings_voice_page_maker_on_computer">Στον διακομιστή σας</string>
+    <string name="settings_voice_page_maker_on_computer">Στον υπολογιστή σας</string>
     <string name="settings_voice_page_maker_own_address">Η δική σας διεύθυνση</string>
     <string name="settings_voice_page_maker_add_another">Προσθήκη άλλου</string>
     <string name="settings_voice_page_maker_needs_key">Χρειάζεται κλειδί στον υπολογιστή σας</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Ρωτά: %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s δεν απάντησε.</string>
     <string name="settings_voice_page_maker_try_again">Δοκιμάστε ξανά</string>
-    <string name="settings_voice_page_maker_needs_update">Ενημερώστε το OpenRho στον διακομιστή σας για να δείτε τι προσφέρει ο %1$s.</string>
+    <string name="settings_voice_page_maker_needs_update">Ενημερώστε το OpenRho στον υπολογιστή σας για να δείτε τι προσφέρει το %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">Επιλέγοντας πρώτα μοντέλο και μετά φωνή, ο %1$s διαβάζει τις απαντήσεις σας.</string>
     <string name="settings_voice_page_maker_hears_footer">Επιλέγοντας μοντέλο, ο %1$s γράφει τις λέξεις σας.</string>
     <string name="settings_voice_page_maker_names_no_models">Ο %1$s δεν ονομάζει μοντέλα. Γράψτε αυτό που θέλετε.</string>

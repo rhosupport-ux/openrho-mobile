@@ -22,7 +22,7 @@
     <string name="voice_unmute">Άρση σίγασης</string>
     <string name="voice_stage_pause">Παύση</string>
     <string name="voice_stage_camera">Κάμερα</string>
-    <string name="voice_transcript_empty">Πείτε κάτι στη συνεδρία σας.</string>
+    <string name="voice_transcript_empty">Πείτε κάτι στον πράκτορά σας.</string>
     <string name="voice_transcript_you">Εσείς</string>
     <string name="voice_transcript_user_line_description">Εσείς: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Ακούει</string>
     <string name="voice_status_ending">Τερματισμός…</string>
     <string name="voice_status_ended">Τερματίστηκε</string>
-    <string name="voice_session_new_title">Νέα συνεδρία</string>
+    <string name="voice_session_new_title">Νέα συνομιλία</string>
     <string name="voice_call_note_builtin_fallback">Χρήση ενσωματωμένου αναθέτη για αυτή την κλήση</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,7 +101,7 @@
     <string name="voice_provider_state_offline">Εκτός σύνδεσης</string>
     <string name="voice_provider_place_phone">Αυτό το κινητό</string>
     <string name="voice_provider_place_tablet">Αυτό το τάμπλετ</string>
-    <string name="voice_provider_brand_computer_account">Ο λογαριασμός του διακομιστή σας</string>
+    <string name="voice_provider_brand_computer_account">Λογαριασμός στον υπολογιστή σας</string>
     <string name="voice_provider_brand_openai_account">Ο λογαριασμός σας OpenAI</string>
     <string name="voice_provider_name">%1$s σε %2$s</string>
     <string name="voice_provider_subtitle">Σε %1$s</string>
@@ -109,10 +109,10 @@
     <string name="voice_provider_key_placeholder">API κλειδί %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Κλειδί στον διακομιστή σας</string>
+    <string name="voice_key_source_server_row_title">Κλειδί στον υπολογιστή σας</string>
     <string name="voice_key_source_phone_footer">Οι κλήσεις χρησιμοποιούν το δικό σας κλειδί OpenAI ή xAI.</string>
-    <string name="voice_key_source_server_footer">Οι κλήσεις χρησιμοποιούν το κλειδί %1$s του διακομιστή σας.</string>
-    <string name="voice_key_source_opencode_footer">Οι κλήσεις χρεώνονται στον χώρο εργασίας σας στο OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">Οι κλήσεις χρησιμοποιούν το κλειδί %1$s του υπολογιστή σας.</string>
+    <string name="voice_key_source_opencode_footer">Οι κλήσεις χρεώνονται στον λογαριασμό στον οποίο είναι συνδεδεμένος ο υπολογιστής σας.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Ρύθμιση σε αυτό το κινητό</string>
@@ -120,19 +120,19 @@
     <string name="voice_fix_choose_provider">Επιλογή παρόχου</string>
     <string name="voice_fix_update_opencode">Ενημέρωση OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s: Απαιτείται νεότερη έκδοση του OpenRho για φωνητικές κλήσεις.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Ο διακομιστής σας χρειάζεται νεότερη έκδοση του OpenRho για φωνητικές κλήσεις.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Ο υπολογιστής σας χρειάζεται νεότερο OpenRho για φωνητικές κλήσεις.</string>
     <string name="voice_diagnosis_no_key">%1$s: Δεν υπάρχει κλειδί για φωνητικές κλήσεις.</string>
-    <string name="voice_diagnosis_your_server_no_key">Ο διακομιστής σας δεν έχει κλειδί για φωνητικές κλήσεις.</string>
+    <string name="voice_diagnosis_your_server_no_key">Ο υπολογιστής σας δεν έχει κλειδί για φωνητικές κλήσεις.</string>
     <string name="voice_diagnosis_unreachable">Αδυναμία σύνδεσης με %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Αδυναμία σύνδεσης με τον διακομιστή σας.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Δεν ήταν δυνατή η σύνδεση με τον υπολογιστή σας.</string>
     <string name="voice_diagnosis_failed">%1$s: Αδυναμία έναρξης κλήσης.</string>
-    <string name="voice_diagnosis_your_server_failed">Ο διακομιστής σας δεν μπόρεσε να ξεκινήσει την κλήση.</string>
+    <string name="voice_diagnosis_your_server_failed">Ο υπολογιστής σας δεν μπόρεσε να ξεκινήσει την κλήση.</string>
     <string name="voice_diagnosis_key_rejected">Η OpenAI δεν αποδέχτηκε το κλειδί σε αυτό το %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Προσθέστε το API κλειδί σας %1$s για να κάνετε κλήσεις από αυτό το %2$s.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Αυτό το κινητό δεν μπορεί να μετατρέψει την ομιλία σε λέξεις τώρα. Δοκιμάστε ξανά σε λίγο.</string>
-    <string name="voice_error_microphone_denied">Επιτρέψτε την πρόσβαση στο μικρόφωνο από τις Ρυθμίσεις για να μιλήσετε στη συνεδρία σας.</string>
+    <string name="voice_error_microphone_denied">Επιτρέψτε την πρόσβαση στο μικρόφωνο από τις Ρυθμίσεις για να μιλήσετε στον πράκτορά σας.</string>
     <string name="voice_error_audio_format_unavailable">Η μορφή ήχου του εξοπλισμού δεν υποστηρίζεται.</string>
     <string name="voice_error_audio_engine_rejected">Αδυναμία έναρξης ήχου κλήσης. Δοκιμάστε ξανά σε λίγο.</string>
     <string name="voice_error_server_unsupported">Αυτός ο διακομιστής χρειάζεται νεότερη έκδοση του OpenRho για φωνητικές κλήσεις</string>
@@ -180,9 +180,9 @@
     <string name="voice_open_link_card_title">Άνοιγμα %1$s;</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Συνεδρία</string>
-    <string name="voice_delegator_unavailable_gemini">Το Gemini Live αναθέτει απευθείας στη συνεδρία που βλέπετε. Επιλέξτε πάροχο φωνής OpenAI για να χρησιμοποιήσετε μια συνεδρία OpenRho.</string>
-    <string name="voice_delegator_unavailable_engine">Το %1$s αναθέτει απευθείας στη συνεδρία που βλέπετε. Αλλάξτε το μοντέλο φωνής σε GPT-Live για να χρησιμοποιήσετε μια συνεδρία OpenRho.</string>
+    <string name="voice_delegator_session_fallback">Συνομιλία</string>
+    <string name="voice_delegator_unavailable_gemini">Το Gemini Live περνάει απευθείας στη συνομιλία στην οθόνη. Επιλέξτε έναν πάροχο φωνής OpenAI για να χρησιμοποιήσετε μια συνομιλία OpenRho.</string>
+    <string name="voice_delegator_unavailable_engine">Το %1$s περνάει απευθείας στη συνομιλία στην οθόνη. Αλλάξτε το Μοντέλο φωνής σε GPT-Live για να χρησιμοποιήσετε μια συνομιλία OpenRho.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$dδ</string>
@@ -211,11 +211,11 @@
     <string name="voice_maker_says_unsupported">%1$s δεν μπορεί να διαβάσει με αυτή τη φωνή.</string>
     <string name="voice_maker_says_maker_down">%1$s δεν απαντά.</string>
     <string name="voice_maker_says_no_answer">%1$s δεν απάντησε.</string>
-    <string name="voice_maker_needs_newer_openrho">Ο υπολογιστής σας χρειάζεται νεότερη έκδοση του OpenRho.</string>
+    <string name="voice_maker_needs_newer_openrho">Ο υπολογιστής σας χρειάζεται νεότερο OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Το %2$s σας διαβάζει αυτό.</string>
     <string name="voice_maker_writes_instead">%1$s Το %2$s σας το έγραψε.</string>
     <string name="voice_maker_error_broken">Ο ήχος δεν ολοκληρώθηκε.</string>
-    <string name="voice_maker_error_needs_update">Ενημερώστε το OpenRho στον υπολογιστή σας.</string>
+    <string name="voice_maker_error_needs_update">Ενημέρωση του OpenRho στον υπολογιστή σας</string>
     <string name="voice_maker_sample_text">Γειά, είμαι έτοιμος να διαβάσω τις απαντήσεις σας.</string>
     <string name="voice_maker_price_see">Τιμή: δείτε %1$s</string>
     <string name="voice_maker_price_free">Δωρεάν</string>

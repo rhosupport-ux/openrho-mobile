@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Συνέχεια σχεδίασης</string>
     <string name="media_drawing_add_failed_title">Αδυναμία προσθήκης σχεδίου</string>
     <string name="media_drawing_flatten_failed">Αδυναμία δημιουργίας της εικόνας. Δοκιμάστε ξανά.</string>
-    <string name="media_drawing_prompt_unavailable">Το μήνυμα αυτής της συνεδρίας δεν δέχεται συνημμένα αυτή τη στιγμή.</string>
+    <string name="media_drawing_prompt_unavailable">Το μήνυμα αυτής της συνομιλίας δεν δέχεται συνημμένα αυτή τη στιγμή.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Λευκό</string>
@@ -105,7 +105,7 @@
     <string name="media_file_card_open_description">Άνοιγμα %1$s</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Επιστροφή στη συνεδρία</string>
+    <string name="media_browser_back_to_session_description">Πίσω στη συνομιλία</string>
     <string name="media_browser_ask_description">Ρωτήστε για αυτή τη σελίδα</string>
     <string name="media_browser_forward_description">Εμπρός</string>
     <string name="media_browser_open_in_browser_description">Άνοιγμα σε πρόγραμμα περιήγησης</string>
@@ -113,24 +113,24 @@
     <string name="media_browser_ask_placeholder">Ρωτήστε για αυτή τη σελίδα</string>
     <string name="media_browser_reply_needs_input">Χρειάζεται η συμβολή σας</string>
     <string name="media_browser_reply_working">Εργασία</string>
-    <string name="media_browser_go_back_to_session_label">Επιστροφή στη συνεδρία</string>
+    <string name="media_browser_go_back_to_session_label">Επιστροφή στη συνομιλία</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Έτοιμη απάντηση</string>
     <string name="media_browser_reply_back_to_read">· Επιστροφή για ανάγνωση</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Συνεδρία</string>
+    <string name="media_link_session_fallback_title">Συνομιλία</string>
     <string name="media_link_open_in_app_browser">Άνοιγμα σε πρόγραμμα περιήγησης εντός εφαρμογής</string>
     <string name="media_link_open_in_browser">Άνοιγμα σε πρόγραμμα περιήγησης</string>
     <string name="media_link_open_in_app">Άνοιγμα σε εφαρμογή</string>
     <string name="media_link_copy">Αντιγραφή συνδέσμου</string>
     <string name="media_link_share">Κοινοποίηση…</string>
-    <string name="media_link_open_session">Άνοιγμα συνεδρίας</string>
+    <string name="media_link_open_session">Άνοιγμα συνομιλίας</string>
     <string name="media_link_copy_session_id">Αντιγραφή ID</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">Αντιγραφή ID του %1$s</string>
-    <string name="media_link_open_session_named_description">Άνοιγμα συνεδρίας %1$s</string>
+    <string name="media_link_open_session_named_description">Άνοιγμα συνομιλίας %1$s</string>
     <string name="media_link_open_host_in_app_browser_description">Άνοιγμα %1$s σε πρόγραμμα περιήγησης εντός εφαρμογής</string>
     <string name="media_link_open_host_in_browser_description">Άνοιγμα %1$s σε πρόγραμμα περιήγησης</string>
     <string name="media_link_open_host_in_app_description">Άνοιγμα %1$s σε εφαρμογή</string>
