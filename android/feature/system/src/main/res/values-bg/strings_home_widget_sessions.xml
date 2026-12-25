@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Сесии</string>
-    <string name="system_home_widget_sessions_description">Вашите сесии, като първо са тези, които се нуждаят от вас</string>
+    <string name="system_home_widget_sessions_title">Чатове</string>
+    <string name="system_home_widget_sessions_description">Вашите чатове, като първи са тези, които се нуждаят от вас</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d се нуждае от вас</item>
         <item quantity="other">%d се нуждаят от вас</item>
@@ -16,7 +16,7 @@
     <string name="system_home_widget_sessions_offline">Офлайн · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Офлайн</string>
     <string name="system_home_widget_sessions_refresh">Обновяване</string>
-    <string name="system_home_widget_sessions_empty">Все още няма сесии</string>
+    <string name="system_home_widget_sessions_empty">Все още няма чатове</string>
     <string name="system_home_widget_sessions_needs_input">Нужна е вашата намеса</string>
     <string name="system_home_widget_sessions_working_now">Работи</string>
     <string name="system_home_widget_sessions_last_seen_working">При последната проверка работеше</string>

@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Модели на този %1$s</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Използване на модел на този %1$s</string>
-    <string name="settings_phone_models_chat">Започване на сесия</string>
-    <string name="settings_phone_models_cannot_run">Модели не могат да работят на този %1$s. Нуждаят се от по-нов вид процесор.</string>
+    <string name="settings_phone_models_chat">Започване на чат</string>
+    <string name="settings_phone_models_intro">Те отговарят без компютър. Безплатно, без Интернет. Вашите думи остават на този %1$s, освен ако не позволите на конектор да ги използва.</string>
+    <string name="settings_phone_models_cannot_run">Модели за чат не могат да работят на този %1$s. Нуждаят се от по-нов вид процесор. Гласовите могат.</string>
     <string name="settings_phone_models_reading">Проверка какво има на този %1$s</string>
     <string name="settings_phone_models_no_internet">В момента няма интернет.</string>
     <string name="settings_phone_models_no_internet_more">Моделите, които вече са тук, пак отговарят. Изтеглянията и търсенето чакат Wi-Fi или мобилни данни.</string>

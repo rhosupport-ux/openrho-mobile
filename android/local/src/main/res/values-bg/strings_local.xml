@@ -2,10 +2,10 @@
 <resources>
     <string name="local_this_phone">Този телефон</string>
     <string name="local_this_tablet">Този таблет</string>
-    <string name="local_chat_gone">Тази сесия е изчезнала</string>
+    <string name="local_chat_gone">Този чат вече не съществува</string>
     <string name="local_chat_delete_failed">Неуспешно изтриване на този чат</string>
     <!-- %1$s is “phone” or “tablet”. -->
-    <string name="local_chat_save_failed">Не успяхме да запазим тази сесия на това %1$s</string>
+    <string name="local_chat_save_failed">Неуспешно запазване на чата на този %1$s</string>
     <string name="local_still_answering">Все още отговаря. Спрете го първо, или изчакайте.</string>
     <string name="local_answering_elsewhere">Все още отговаря в друг чат. Спрете го първо или изчакайте.</string>
     <string name="local_text_only">Моделът на този %1$s чете само текст. Изпратете това на компютъра си.</string>
@@ -16,12 +16,12 @@
     <string name="local_tool_stopped">Спряно</string>
     <!-- %1$s is a computer’s name. -->
     <string name="local_computer_silent">%1$s не отговори.</string>
-    <string name="local_hand_over_too_old">%1$s все още не може да прееме тази сесия. Обновете OpenRho там.</string>
+    <string name="local_hand_over_too_old">%1$s все още не може да поема чат. Актуализирайте OpenRho там.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
-    <string name="local_hand_over_failed">Не можахме да предадем тази сесия на %1$s. %2$s</string>
+    <string name="local_hand_over_failed">Неуспешно предаване на този чат на %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_no_model">Няма модел на това %1$s. Вземете модел в Настройки, под Модели.</string>
-    <string name="local_model_gone">Моделът на тази сесия повече не е на това %1$s. Изберете друг.</string>
+    <string name="local_model_gone">Моделът на този чат вече не е на този %1$s. Изберете друг.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Входът беше затворен, нищо не се промени. Натиснете отново, когато сте готови.</string>

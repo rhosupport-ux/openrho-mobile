@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Безплатно, на този %1$s</string>
     <string name="settings_voice_page_free_note">Android ви чува и говори; моделът на този чат отговаря. Без ключ.</string>
     <string name="settings_voice_page_free_footer">Rho говори с гласа, който изберете под „Говори“.</string>
-    <string name="settings_voice_page_free_value">Моделът на вашата сесия</string>
+    <string name="settings_voice_page_free_value">Моделът на чата ви</string>
     <string name="settings_voice_page_own_key_note">С ваш собствен %1$s ключ</string>
     <string name="settings_voice_page_speaks_talk">В разговор на живо</string>
     <string name="settings_voice_page_speaks_aloud">Четене на отговори на глас</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">Това е ключ за Google. Разговорите с Google минават през вашия компютър: добавете ключа там.</string>
     <string name="settings_voice_page_key_chat">Това е ключ за %1$s. За глас е нужен ключ за OpenAI.</string>
     <string name="settings_voice_page_read_answers">Четене на отговори на глас</string>
-    <string name="settings_voice_page_read_answers_footer">Всеки завършен отговор в сесията, която гледате, се чете сам. Докоснете говорителя под него, за да го спрете.</string>
+    <string name="settings_voice_page_read_answers_footer">Всеки завършен отговор в чата, който гледате, се чете сам. Докоснете говорителя под него, за да го спрете.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Безплатно. Думите ви се записват на този %1$s.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Безплатно. Вашият %1$s вече има гласове.</string>
-    <string name="settings_voice_page_maker_on_computer">На компютъра ви</string>
+    <string name="settings_voice_page_maker_on_computer">На вашия компютър</string>
     <string name="settings_voice_page_maker_own_address">Ваш собствен адрес</string>
     <string name="settings_voice_page_maker_add_another">Добавете друг</string>
     <string name="settings_voice_page_maker_needs_key">Нуждае се от ключ на вашия компютър</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Запитване към %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s не отговори.</string>
     <string name="settings_voice_page_maker_try_again">Опитайте отново</string>
-    <string name="settings_voice_page_maker_needs_update">Актуализирайте OpenRho на компютъра си, за да видите какво предлага %1$s.</string>
+    <string name="settings_voice_page_maker_needs_update">Актуализирайте OpenRho на вашия компютър, за да видите какво предлага %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">Изберете модел, после глас — така %1$s чете отговорите ви.</string>
     <string name="settings_voice_page_maker_hears_footer">Изберете модел — така %1$s записва думите ви.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s не посочва модели. Напишете този, който искате.</string>
