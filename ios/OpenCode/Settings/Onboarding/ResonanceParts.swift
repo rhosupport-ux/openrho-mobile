@@ -525,16 +525,29 @@ struct ResonanceQuietButton: View {
   }
 
   var body: some View {
-    Button(action: action) {
-      Text(title)
-        .resonanceText(.quiet)
-        .foregroundStyle(palette.fg2)
-        .multilineTextAlignment(.center)
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: .infinity)
-        .openCodeTapTarget()
-    }
-    .openCodePressStyle()
+    Button(action: action) { ResonanceQuietLabel(title, palette: palette) }
+      .openCodePressStyle()
+  }
+}
+
+/// `ResonanceQuietButton`'s label, for a control that is its own button (`ShareLink`).
+struct ResonanceQuietLabel: View {
+  private let title: String
+  private let palette: ResonancePalette
+
+  init(_ title: String, palette: ResonancePalette) {
+    self.title = title
+    self.palette = palette
+  }
+
+  var body: some View {
+    Text(title)
+      .resonanceText(.quiet)
+      .foregroundStyle(palette.fg2)
+      .multilineTextAlignment(.center)
+      .fixedSize(horizontal: false, vertical: true)
+      .frame(maxWidth: .infinity)
+      .openCodeTapTarget()
   }
 }
 

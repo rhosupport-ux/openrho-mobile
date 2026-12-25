@@ -353,6 +353,98 @@
       ]
     },
     {
+      "id": "ios-rhobear-account",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "Sign in with RHOBEAR and the account's servers over the cloud relay; the first page says what OpenRho is and sends the download link; what to try when nothing answers; no row for notifications this build cannot send.",
+      "modified_upstream_files": [
+        "ios/OpenCode/App/AppFeature+Resonance.swift",
+        "ios/OpenCode/App/AppFeature.swift",
+        "ios/OpenCode/App/AppView.swift",
+        "ios/OpenCode/Core/SharedKeys.swift",
+        "ios/OpenCode/Drawer/HomeFeature+Core.swift",
+        "ios/OpenCode/Drawer/HomeFeature.swift",
+        "ios/OpenCode/Server/AGENTS.md",
+        "ios/OpenCode/Server/ConnectionDoctor.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Files.swift",
+        "ios/OpenCode/Server/OpenCodeServer.swift",
+        "ios/OpenCode/Settings/AGENTS.md",
+        "ios/OpenCode/Settings/AboutView.swift",
+        "ios/OpenCode/Settings/Onboarding/ResonanceParts.swift",
+        "ios/OpenCode/Settings/Onboarding/ResonanceView.swift",
+        "ios/OpenCode/Settings/SettingsServers.swift",
+        "ios/OpenCode/Settings/SettingsView.swift",
+        "ios/OpenCode/System/AGENTS.md",
+        "ios/OpenCode/Transcript/RunError.swift",
+        "ios/OpenCodeTests/HomeFeatureTests+Performance.swift",
+        "ios/OpenCodeTests/ListenSpeechAdapterTests.swift",
+        "ios/OpenCodeTests/NetworkRetryTests.swift",
+        "ios/OpenCodeTests/RealtimeSocketLifecycleTests.swift",
+        "ios/OpenCodeTests/SessionLinkTests.swift",
+        "ios/OpenCodeTests/SystemIntegrationTests.swift",
+        "ios/OpenCodeTests/TestIsolationGuardTests.swift",
+        "ios/docs/drawer-and-settings.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/App/AppFeature+Account.swift",
+        "ios/OpenCode/Assets.xcassets/SignInGitHub.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/SignInGitHub.imageset/github.svg",
+        "ios/OpenCode/Assets.xcassets/SignInGoogle.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/SignInGoogle.imageset/google.svg",
+        "ios/OpenCode/Server/RhobearAccount.swift",
+        "ios/OpenCode/Settings/Account/AccountFeature.swift",
+        "ios/OpenCode/Settings/Account/AccountView.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-22-01-rhobear-sign-in.swift",
+        "ios/OpenCode/System/WebSignIn.swift",
+        "ios/OpenCodeTests/RhobearAccountTests.swift"
+      ]
+    },
+    {
+      "id": "ios-report-a-reply",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "Report This Reply: a button under a finished reply opens a sheet that shows what is sent (the reply and the model that wrote it) and posts it to RHOBEAR's public safety channel without a sign-in.",
+      "modified_upstream_files": [
+        "ios/OpenCode/App/AppFeature+ClientTools.swift",
+        "ios/OpenCode/Composer/ModelPicker/ModelPickerSections.swift",
+        "ios/OpenCode/Drawer/HomeFeature+VoiceNavigation.swift",
+        "ios/OpenCode/Drawer/SessionKeyboardShortcuts.swift",
+        "ios/OpenCode/Session/SessionFeature+Bindings.swift",
+        "ios/OpenCode/Session/SessionFeature+Browser.swift",
+        "ios/OpenCode/Session/SessionFeature+Composition.swift",
+        "ios/OpenCode/Session/SessionFeature+Models.swift",
+        "ios/OpenCode/Session/SessionFeature.swift",
+        "ios/OpenCode/Session/SessionView.swift",
+        "ios/OpenCode/Transcript/TranscriptEntryView.swift",
+        "ios/OpenCodeUITests/SessionSheetTests.swift",
+        "ios/docs/transcript.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/Server/ReplyReport.swift",
+        "ios/OpenCode/Session/ReplyReportFeature.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-01-report-a-reply.swift",
+        "ios/OpenCodeTests/ReplyReportTests.swift"
+      ]
+    },
+    {
+      "id": "ios-voice-says-openrho",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "On a voice call the assistant's instructions name it Rho, the voice of OpenRho, as the store page does, instead of the upstream product.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Voice/VoiceDelegator.swift",
+        "ios/OpenCode/Voice/VoiceTranscript.swift",
+        "ios/OpenCodeTests/VoiceHandoffParseTests.swift"
+      ],
+      "original_files": []
+    },
+    {
       "id": "ios-send-stack",
       "kind": "licensed-derivative-change",
       "upstream": "https://github.com/anomalyco/opencode-mobile",

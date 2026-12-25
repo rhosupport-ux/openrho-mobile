@@ -3,7 +3,7 @@
 # signed for distribution, exports for App Store Connect and uploads, then tags ios/vX.Y.Z-bN and
 # creates the GitHub release. Runs at noon and 6 p.m. Central when ios/ changed since the last
 # release, or when dispatched from dev (ios/docs/releasing.md). A dispatch with app_store builds the
-# App Store variant (APP_STORE=1, version 1.0) for App Review and tags it ios/appstore/vX.Y-bN.
+# App Store variant (APP_STORE=1, version `appStoreVersion`) for App Review and tags it ios/appstore/v<version>-bN.
 #
 # - plan runs no repo code that holds a secret: it decides whether to release and the build number
 #   (run number + OFFSET, so it only goes up; App Store Connect rejects a number it has seen).

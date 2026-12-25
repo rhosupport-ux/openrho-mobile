@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -227,7 +229,9 @@ extension AppFeature.State {
       screen.host = server.host
     case let .failed(message, _, _):
       screen.page = .failure
-      screen.failureMessage = message
+      // Only when nothing answered: a server that did says itself what is wrong.
+      let answered = errorContext?.details.contains { $0.statusCode != nil } ?? true
+      screen.failureMessage = [message, answered ? nil : diagnosis?.advice].compactMap { $0 }.joined(separator: "\n")
       screen.canCopyErrorReport = true
       screen.failureTitle = failureTitle(defaultPhase: .pair)
     default:

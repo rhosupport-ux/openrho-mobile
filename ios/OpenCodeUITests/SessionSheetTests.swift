@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 
@@ -628,6 +630,27 @@ final class SessionSheetTests: SessionLabUITestCase {
       tap(copy)
       try await waitUntil(timeout: 3) { copy.label == "Copied" }
       try await waitUntil(timeout: 4) { copy.label == "Copy reply" }
+      app.terminate()
+    }
+  }
+
+  /// The report sheet shows what is sent and needs a reason; nothing is sent here.
+  func testFinishedReplyOffersAReport() async throws {
+    for appearance in ["light", "dark"] {
+      try await startLab("complete", appearance: appearance)
+      let report = app.buttons["reply-report"].firstMatch
+      for _ in 0..<4 where !report.exists { app.swipeUp() }
+      XCTAssertTrue(report.waitForExistence(timeout: 5))
+      XCTAssertEqual(report.label, "Report This Reply")
+      tap(report)
+      let send = app.buttons["reply-report-send"]
+      XCTAssertTrue(send.waitForExistence(timeout: 5))
+      XCTAssertFalse(send.isEnabled, "A report needs a reason")
+      app.staticTexts["Something else"].firstMatch.tap()
+      try await waitUntil(timeout: 3) { send.isEnabled }
+      capture("reply-report-\(appearance)")
+      app.buttons["reply-report-close"].tap()
+      XCTAssertTrue(send.waitForNonExistence(timeout: 5))
       app.terminate()
     }
   }

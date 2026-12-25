@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -22,6 +24,8 @@ struct AppFeature {
     var pasteError: String?
     /// The first-run Resonance onboarding (`ResonanceFeature`).
     var resonance = ResonanceFeature.State()
+    /// The RHOBEAR account and its computers (`AppFeature+Account.swift`).
+    var account = AccountFeature.State()
     /// Share Screen with Agents' socket (experimental).
     var clientTools = ClientToolsFeature.State()
     /// Its second socket, for a call's delegator session in another directory.
@@ -275,7 +279,7 @@ struct AppFeature {
     /// action alerts. Read by what must not appear beneath it (the drawer, a
     /// client tool's consent card).
     var presentsOverApp: Bool {
-      isEditingServer || isScanningPairingCode
+      isEditingServer || isScanningPairingCode || account.isPresented
         || pendingPairing != nil || pairingError != nil
         || shareError != nil || notificationError != nil || systemActionError != nil
     }
@@ -362,6 +366,7 @@ struct AppFeature {
     case loadInstantDiagnosis
     case copyTextTapped(String)
     case resonance(ResonanceFeature.Action)
+    case account(AccountFeature.Action)
     case clientTools(ClientToolsFeature.Action)
     case voiceOpenSession(VoiceOpenSessionFeature.Action)
     case delegatorClientTools(ClientToolsFeature.Action)
@@ -565,6 +570,8 @@ struct AppFeature {
     )
     Scope(state: \.resonance, action: \.resonance) { ResonanceFeature() }
     resonanceRequests
+    Scope(state: \.account, action: \.account) { AccountFeature() }
+    accountRequests
     // The pairing's drawer never opens under anything the app presents.
     Reduce { state, _ in
       guard state.home?.drawerOpenRequest != nil, state.isPresentingAnything else { return .none }
@@ -603,7 +610,7 @@ struct AppFeature {
   @inline(never)
   private func reduceAppCore(into state: inout State, action: Action) -> Effect<Action> {
     switch action {
-      case .binding, .resonance, .clientTools, .delegatorClientTools, .voiceDelegatorLocated, .voiceOpenSession:
+      case .binding, .resonance, .account, .clientTools, .delegatorClientTools, .voiceDelegatorLocated, .voiceOpenSession:
         return .none
 
       case let .copyTextTapped(text):

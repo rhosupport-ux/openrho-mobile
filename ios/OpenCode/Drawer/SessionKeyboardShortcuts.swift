@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Sharing
 import SwiftUI
@@ -138,6 +140,7 @@ enum SessionKeyboardShortcuts {
       screen.activePicker != nil
         || screen.folderBrowser != nil
         || screen.shellOutput != nil
+        || screen.replyReport != nil
         || screen.browser.isOpen
         || screen.voice?.pendingAIConsent != nil
     }

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json and provenance/ledger.json.
 import Foundation
 
 /// A run that ended early: an assistant message's `error`, or an `idle`
@@ -53,7 +55,7 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
     case "permission.rejected": "Interrupted after a denied request"
     case "provider.content-filter": "Safety filter blocked the reply"
     case "provider.rate-limit": "Rate limit reached"
-    case "provider.quota": "Usage limit reached"
+    case "provider.quota": isRhobearCreditOut ? "You’re out of credit" : "Usage limit reached"
     case "provider.free-limit": "Free usage limit reached"
     case "provider.go-limit": "Usage limit reached"
     case "provider.budget-limit": "Workspace usage limit reached"
@@ -122,6 +124,9 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
     return summary
   }
 
+  /// RHOBEAR's own balance is empty (the desktop's `outOfCredit`): money, not a limit that resets.
+  private var isRhobearCreditOut: Bool { type == "provider.quota" && message.localizedCaseInsensitiveContains("RHOBEAR balance") }
+
   private static func unwrapErrorMessage(_ raw: String) -> String {
     var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
     if text.lowercased().hasPrefix("error:") {
@@ -177,7 +182,9 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
   /// The raw type and the provider's message, for Details and Copy.
   var details: String {
     let code = status.map { "\(type) · \($0)" } ?? type
-    return message.isEmpty ? code : "\(code)\n\(message)"
+    // The server's sentence goes on with the shop's address, which has no place in a store app.
+    let text = isRhobearCreditOut ? String(message.prefix(upTo: message.range(of: " Add credit")?.lowerBound ?? message.endIndex)) : message
+    return text.isEmpty ? code : "\(code)\n\(text)"
   }
 
   /// V2 classifies an overflowing prompt as an invalid request; its message

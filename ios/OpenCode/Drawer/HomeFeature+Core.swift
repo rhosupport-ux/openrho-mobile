@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -206,7 +208,7 @@ extension HomeFeature {
       return reduceInboxSelection(into: &state, action: selectionAction)
 
     case .binding, .sessionDetail(.dismiss), .serverSwitchTapped,
-         .editServerRequested, .serverRemovalConfirmed, .pairServerRequested, .addServerRequested,
+         .editServerRequested, .serverRemovalConfirmed, .pairServerRequested, .addServerRequested, .accountRequested,
          .openIOSSettingsRequested,
          .whatsNew, .feedback, .inboxSidebar:
       return .none

@@ -58,7 +58,8 @@ only retargeting a call reads it to timestamp the move.
   own).
 - Servers are managed in one place: Settings › server page › Servers
   (`SettingsServersSection`): switch, Rename…, Edit… (address, password, headers),
-  Remove… (confirmed, not the current one), Add Server (scan or address). While the
+  Remove… (confirmed, not the current one), Add Server (scan or address), and RHOBEAR
+  Account (below). While the
   current server won't connect, Edit is offered outright. Scanner and form present as
   overlays over Settings, not sheets.
 - Status shows only for a confirmed outage (`.disconnected`, see Grace before it shows): the title dims to
@@ -138,6 +139,26 @@ everyone since p217.
 - Tests: `ServerFlowTests` (reducer), `ServerFlowLabTests` (gauntlet fixture: the swap
   and switch back, the pill), `LabCompareTests/testServerSwap` (the clip).
 
+### RHOBEAR Account
+
+`AccountSheet` (`Settings/Account/`), from the first page, the Servers screen and Settings › Servers.
+Signed out: Sign in with Apple, Google or GitHub (only what `GET /v1/auth/rhobear/options` offers), or
+an emailed link. Signed in: the account's computers (`GET /v1/machines`), Sign Out and Delete Account….
+
+- **Out and back.** `RhobearAccountClient.start` answers a handoff and a secret; the page opens in iOS's
+  own sign-in sheet (`WebSignInClient`, `ASWebAuthenticationSession`) and comes back on
+  `openrho://auth/done`. An emailed link comes back through `onOpenURL`. Only the phone holding the
+  secret can finish; another phone's link says so, and a stray failure link changes nothing.
+- **Your servers.** A computer is an ordinary `OpenCodeServer` at `https://api.rhobear.ai/v1/machines/<id>/c`
+  with the session as its `Authorization` header and no password. That path is part of its address:
+  `OpenCodeServer.relayPath` keeps it in front of every route.
+- **Signing out** (or a session the cloud ended) forgets the session and every server it signed in, and
+  leaves the Home of one that is open. The session is in the Keychain (`SharedKey.rhobearAccount`), never
+  in a log.
+- **Delete Account…** deletes the whole RHOBEAR account after the person says they need no copy of their
+  data. The cloud asks for a sign-in within the last 5 minutes; the sheet says what to do.
+- Tests: `RhobearAccountTests`.
+
 ### First Run (Resonance)
 
 The first run, with no saved server, is `ResonanceView` (`Settings/Onboarding/Resonance*.swift`),
@@ -154,12 +175,19 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   lifts, a wake along a drag. Under Reduce Motion time stops: states cross-fade and the display
   link stops once settled. `OPENCODE_LAB_FIELD_TIME=<s>` (DEBUG) renders each scene `s` seconds
   in and holds it, for stills against the design.
+- **The first page's words and ways in.** Under the title, two lines say what OpenRho is. The
+  ways in, in order: Scan Code, Sign in with RHOBEAR (Your Servers once signed in; see RHOBEAR
+  Account below), “No OpenRho there yet? Send the link” (the share sheet with
+  `AppLinks.download`), and Add Server Manually last. On a screen under 780 pt tall (iPhone SE)
+  or over xLarge text the page flows as at accessibility sizes, so the mark never meets the words
+  (`ResonanceOnboardingPage.flows`).
 - **Pages, from real state** (`AppFeature.State.resonanceScreen`): Pair with your computer
   (Desktop or CLI steps; the CLI's `opencode pair --remote` copies), Scan Code (the live camera
   behind the viewfinder; Camera Access Is Off with Open Settings and Paste Link; No Camera
   Available with Paste Link only, as on the simulator), Pairing… with Cancel, Connected to
   <name>, and a failure (Couldn’t Pair, Couldn’t Connect to <name>, Couldn’t Load Sessions) with
-  Try Again, Copy Error Report and Cancel back. A failed Paste Link says why in place of the
+  Try Again, Copy Error Report and Cancel back; when nothing answered it adds what to try
+  (`ConnectionDiagnosis.advice`), never over an answer the server gave. A failed Paste Link says why in place of the
   scanner's hint. Add Server Manually opens the design's sheet (a pairing link or an address, and
   an optional name); an address that fails opens the full server form with what was typed. A
   pairing link opened from outside asks in the design's alert over a blurred page and field.
@@ -1257,8 +1285,8 @@ the contract is <https://blhp.app/docs/feedback.md>, which rejects unknown field
   ref's derived key until it is paired again or removed. Clearing delivered
   notifications reads the session from the `<ref>:<sessionID>` thread the extension
   wrote after verifying, decrypting only when it isn't there.
-  Empty `NOTIFY_RELAY_URL` hides notifications. OpenRho ships it empty until it runs its own relay;
-  Settings then shows Notifications as "Not available yet" (`settings-notifications-unavailable`). The share sheet keeps and sends no relay callback either
+  Empty `NOTIFY_RELAY_URL` hides notifications, and their row in Settings. OpenRho ships it empty until it
+  runs its own relay. The share sheet keeps and sends no relay callback either
   (`ShareCredentials.keepsRelayCallbacks`), including one an earlier install saved. Older plugins do not understand v2 URLs;
   deploy the relay first, then update the plugin and app. See the relay's README for its protocol.
 - The app badge (`AppIconBadge.swift`) is Catch Up's count for the server in use.
