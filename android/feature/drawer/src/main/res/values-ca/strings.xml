@@ -14,6 +14,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Marca com a\nllegida</string>
     <string name="drawer_catch_up_swipe_keep_unread">Deixa\nsense llegir</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Per a tu</string>
+    <string name="drawer_for_you_leave_description">Surt de «Per a tu»</string>
+    <string name="drawer_for_you_later">Més tard</string>
+    <string name="drawer_for_you_done">Fet</string>
+    <string name="drawer_for_you_sent">Enviat</string>
+    <string name="drawer_for_you_open_action">Mira què et mostren i et pregunten els teus agents</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Tanca la llista de sessions</string>
 
@@ -132,6 +140,8 @@
     <string name="drawer_row_pinned_state">Fixada</string>
     <string name="drawer_row_muted_state">Silenciada</string>
     <string name="drawer_row_hidden_state">Amagada</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Iniciat per %1$s</string>
     <string name="drawer_row_unread_state">Sense llegir</string>
     <string name="drawer_row_unsent_failed_state">No s\'ha pogut enviar</string>
     <string name="drawer_row_unsent_sending_state">S\'està enviant</string>
@@ -186,4 +196,5 @@
     <string name="drawer_appearance_preview_change_scroll">Conservar la posició de desplaçament mentre arriba text.</string>
     <string name="drawer_appearance_preview_change_tools">Fer que el **progrés de les eines** sigui fàcil de llegir.</string>
     <string name="drawer_notifications_change_error">No s\'han pogut canviar les notificacions. Torna-ho a provar.</string>
+    <string name="drawer_notifications_needs_newer_openrho">El teu servidor necessita una versió més nova d\'OpenRho.</string>
 </resources>

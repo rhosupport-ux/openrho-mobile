@@ -16,6 +16,7 @@
     <string name="common_open_settings">ክፍት ቅንብሮች</string>
     <string name="common_remove">አስወግድ</string>
     <string name="common_rename">ዳግም ስም</string>
+    <string name="common_loading">በመጫን ላይ</string>
     <string name="common_retry">እንደገና ሞክር</string>
     <string name="common_save">አስቀምጥ</string>
     <string name="common_search">ፍለጋ</string>

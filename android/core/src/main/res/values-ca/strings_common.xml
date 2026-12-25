@@ -16,6 +16,7 @@
     <string name="common_open_settings">Obre la configuració</string>
     <string name="common_remove">Elimina</string>
     <string name="common_rename">Canvia el nom</string>
+    <string name="common_loading">Carregant</string>
     <string name="common_retry">Torna-ho a provar</string>
     <string name="common_save">Desa</string>
     <string name="common_search">Cerca</string>

@@ -136,6 +136,8 @@
     <string name="drawer_row_pinned_state">Bərkidilmiş</string>
     <string name="drawer_row_muted_state">Səssizə alınmış</string>
     <string name="drawer_row_hidden_state">Gizlədilib</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s tərəfindən başladılıb</string>
     <string name="drawer_row_unread_state">Oxunmamış</string>
     <string name="drawer_row_unsent_failed_state">Göndərmək mümkün olmadı</string>
     <string name="drawer_row_unsent_sending_state">Göndərilir</string>
@@ -184,4 +186,5 @@
     <string name="drawer_appearance_preview_change_scroll">Mətn gəldikcə sürüşdürmə mövqeyini qorumaq.</string>
     <string name="drawer_appearance_preview_change_tools">**Alət gedişatını** asan oxunan etmək.</string>
     <string name="drawer_notifications_change_error">Bildirişləri dəyişmək mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Serverinizə daha yeni OpenRho lazımdır.</string>
 </resources>

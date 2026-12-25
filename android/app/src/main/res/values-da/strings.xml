@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Abonnementet på denne Google-konto tilhører en anden RHOBEAR-konto. Log ind med den for at bruge det.</string>
     <string name="app_plans_paid_not_open">Du har betalt, men vi kunne ikke åbne dit abonnement endnu. Du kommer ikke til at betale to gange.</string>
     <string name="app_plans_failed">Kunne ikke hente abonnementet. Prøv igen.</string>
+    <string name="app_plans_you_renews">Fornyes %1$s</string>
+    <string name="app_plans_you_ends">Slutter %1$s</string>
+    <string name="app_plans_you_google">Google administrerer dette abonnement, så du opsiger det på Googles egen side.</string>
+    <string name="app_plans_you_ended">Dit abonnement slutter den %1$s. Du beholder alt indtil da.</string>
+    <string name="app_plans_cancel_title">Opsig %1$s?</string>
+    <string name="app_plans_cancel_did_since">Hvad du har brugt det til siden %1$s</string>
+    <string name="app_plans_cancel_did">Hvad du har brugt det til</string>
+    <string name="app_plans_cancel_until">Dit abonnement løber indtil %1$s. Du beholder alt indtil da. Derefter udløber kreditterne fra dette abonnement.</string>
+    <string name="app_plans_cancel_credit">Kredit, du selv har købt, forbliver din.</string>
+    <string name="app_plans_cancel_why">Hvorfor? Kun hvis du har lyst til at dele det.</string>
+    <string name="app_plans_cancel_why_costs">Koster for meget</string>
+    <string name="app_plans_cancel_why_unused">Jeg bruger det ikke nok</string>
+    <string name="app_plans_cancel_why_missing">Der mangler noget</string>
+    <string name="app_plans_cancel_why_broken">Noget virkede ikke</string>
+    <string name="app_plans_cancel_why_once">Havde kun brug for det én gang</string>
+    <string name="app_plans_cancel_keep">Behold mit abonnement</string>
+    <string name="app_plans_cancel_at_google">Opsig hos Google</string>
     <string name="app_plans_delete_first">Google Play fornyer stadig dit abonnement. Opsig det først der, og slet så din konto.</string>
     <string name="app_pairing_invalid_code">Det er ikke en OpenRho-parringskode. Åbn Indstillinger → Parrer i OpenRho desktop på din server, og scan derefter QR-koden eller kopier linket.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruge “%1$s” fra denne parringskode, fordi den %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">Indsæt parringslinket fra Indstillinger → Parrer i OpenRho desktop, eller brug den adresse og adgangskode, din OpenRho-server kører med.</string>
     <string name="app_server_form_hint_edit_paired">Ændringer gemmes, når serveren forbindes. Denne server blev parret, så adgangskoden er et sessionstoken. Scan en ny parringskode i stedet for at ændre den.</string>
     <string name="app_server_form_hint_edit">Ændringer gemmes, når serveren forbindes.</string>
+    <string name="app_account_unreachable">Kan ikke få forbindelse til login lige nu. Tjek dit internet, eller forbind din server i stedet.</string>
 </resources>

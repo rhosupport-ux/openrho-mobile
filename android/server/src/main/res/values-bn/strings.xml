@@ -207,4 +207,6 @@
     <string name="server_model_variant_max">সর্বোচ্চ</string>
     <string name="server_delivery_steering">দিকনির্দেশ</string>
     <string name="server_delivery_queued">সারিবদ্ধ</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">ইন্টারনেট ছাড়াই উত্তর দেয়</string>
 </resources>

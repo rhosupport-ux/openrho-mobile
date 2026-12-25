@@ -220,4 +220,6 @@
     <string name="server_model_variant_max">Màxim</string>
     <string name="server_delivery_steering">Redirecció</string>
     <string name="server_delivery_queued">En cua</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Respon sense internet</string>
 </resources>

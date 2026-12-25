@@ -16,6 +16,7 @@
     <string name="common_open_settings">Åbn indstillinger</string>
     <string name="common_remove">Fjern</string>
     <string name="common_rename">Omdøb</string>
+    <string name="common_loading">Indlæser</string>
     <string name="common_retry">Prøv igen</string>
     <string name="common_save">Gem</string>
     <string name="common_search">Søg</string>
