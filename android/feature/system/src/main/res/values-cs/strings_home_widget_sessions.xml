@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Relace</string>
-    <string name="system_home_widget_sessions_description">Vaše relace – nejdříve ty, které vás potřebují</string>
+    <string name="system_home_widget_sessions_title">Chaty</string>
+    <string name="system_home_widget_sessions_description">Vaše chaty, nejprve ty, které na vás čekají</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d vás potřebuje</item>
         <item quantity="few">%d vás potřebují</item>
@@ -20,7 +20,7 @@
     <string name="system_home_widget_sessions_offline">Bez připojení · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Bez připojení</string>
     <string name="system_home_widget_sessions_refresh">Obnovit</string>
-    <string name="system_home_widget_sessions_empty">Zatím žádné relace</string>
+    <string name="system_home_widget_sessions_empty">Zatím žádné chaty</string>
     <string name="system_home_widget_sessions_needs_input">Čeká na vás</string>
     <string name="system_home_widget_sessions_working_now">Pracuje</string>
     <string name="system_home_widget_sessions_last_seen_working">Poslední známý stav: pracuje</string>

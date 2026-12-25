@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Načítání agentů…</string>
     <string name="composer_agent_server_default">Výchozí na serveru</string>
     <string name="composer_agent_default_title">Výchozí agent</string>
-    <string name="composer_agent_default_footer">Nové relace začínají s tímto agentem. Každá relace si pamatuje vaši volbu.</string>
+    <string name="composer_agent_default_footer">Nové chaty začínají s tímto agentem. Každý chat si zapamatuje vašeho agenta.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Hledáček</string>
@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Zkontrolujte překlepy nebo zkuste hledat jinak.</string>
     <string name="composer_model_load_failed_title">Nepodařilo se načíst modely</string>
     <string name="composer_model_empty_title">Žádné modely</string>
-    <string name="composer_model_empty_message">Připojte poskytovatele v OpenRho na svém serveru a zkuste to znovu.</string>
+    <string name="composer_model_empty_message">Připojte poskytovatele v OpenRho na vašem počítači a zkuste to znovu.</string>
     <string name="composer_model_unfavorite">Odebrat z oblíbených</string>
     <string name="composer_model_favorite">Přidat do oblíbených</string>
     <string name="composer_model_choose_description">Vyberte model</string>
@@ -166,7 +166,7 @@
     <string name="composer_attachment_menu_paste">Vložit</string>
     <string name="composer_attachment_menu_connectors">Konektory</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nová relace</string>
+    <string name="composer_autocomplete_new_session">Nový chat</string>
     <string name="composer_autocomplete_skill">Dovednost</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Příkaz</string>
@@ -176,7 +176,7 @@
     <string name="composer_autocomplete_skill_description">Dovednost, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Soubor, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Relace, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Chat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Příkaz, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Příkaz, %1$s, %2$s</string>
     <!-- Send and upload failures -->

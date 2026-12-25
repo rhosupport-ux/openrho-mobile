@@ -52,12 +52,12 @@
     <string name="session_pushed_open_site">Otevřít stránku</string>
     <string name="session_pushed_view_pull_request">Zobrazit žádost o začlenění</string>
     <string name="session_pushed_open_pull_request">Otevřít žádost o začlenění</string>
-    <string name="session_pushed_sign_in">Přihlaste se k GitHubu na svém serveru a uvidíte tu kontroly.</string>
+    <string name="session_pushed_sign_in">Přihlaste se k GitHubu na svém počítači a tady uvidíte kontroly.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Zobrazit běžící subagenty, skripty a shelly</string>
     <string name="session_background_work_collapsed_description">Sbaleno</string>
     <string name="session_background_work_expanded_description">Rozbaleno</string>
-    <string name="session_background_work_open_subagent_label">Otevřít relaci subagenta</string>
+    <string name="session_background_work_open_subagent_label">Otevřít chat subagenta</string>
     <string name="session_background_work_show_shell_label">Zobrazit výstup shellu</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Doporučeno</string>
@@ -102,8 +102,8 @@
     <string name="session_delivery_steer">Usměrnit</string>
     <string name="session_delivery_queue">Zařadit do fronty</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Vyberte, kde se relace spustí</string>
-    <string name="session_draft_computer_choose">Vyberte server</string>
+    <string name="session_draft_project_choose_label">Vyberte, kde chat začíná</string>
+    <string name="session_draft_computer_choose">Vybrat počítač</string>
     <string name="session_project_choose_folder">Vyberte složku…</string>
     <string name="session_project_all_projects">Všechny projekty</string>
     <string name="session_project_selected_description">Vybráno</string>
@@ -134,8 +134,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nepodařilo se přejmenovat</string>
     <string name="session_sheet_status_description">Stav</string>
-    <string name="session_rename_title">Přejmenovat relaci</string>
-    <string name="session_untitled_title">Relace</string>
+    <string name="session_rename_title">Přejmenovat chat</string>
+    <string name="session_untitled_title">Chat</string>
     <string name="session_pin">Připnout</string>
     <string name="session_pinned">Připnuté</string>
     <string name="session_unread">Nepřečtené</string>
@@ -178,11 +178,11 @@
     <string name="session_timers_failed">Nepodařilo se změnit časovač</string>
     <string name="session_sheet_media">Média</string>
     <string name="session_sheet_media_value">Soubory a odkazy</string>
-    <string name="session_delete_session">Odstranit relaci</string>
+    <string name="session_delete_session">Odstranit chat</string>
     <string name="session_rename_placeholder">Název</string>
     <string name="session_auto_rename">Automaticky přejmenovat</string>
     <string name="session_delete_confirm_title">Odstranit „%1$s“?</string>
-    <string name="session_delete_confirm_message">Tím se relace odstraní ze serveru pro všechny klienty.</string>
+    <string name="session_delete_confirm_message">Tím se chat odebere ze serveru pro všechny klienty.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Přesun na pozadí</string>
     <string name="session_move_to_background_hint">Nechte práci běžet na pozadí, aby si agent mohl přečíst vaši další zprávu</string>
@@ -228,24 +228,24 @@
     <string name="session_dictation_preparing">Příprava diktování…</string>
     <string name="session_message_placeholder">Zpráva</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Zpět k hlavní relaci</string>
-    <string name="session_header_open_from_catch_up_label">Otevřít relaci a opustit přehled novinek</string>
-    <string name="session_header_show_details_label">Zobrazit podrobnosti relace</string>
+    <string name="session_back_to_main_description">Zpět na hlavní chat</string>
+    <string name="session_header_open_from_catch_up_label">Otevřít chat a opustit Přehled novinek</string>
+    <string name="session_header_show_details_label">Zobrazit podrobnosti chatu</string>
     <string name="session_header_syncing_description">Synchronizace</string>
     <string name="session_header_last_known_description">Poslední známý stav</string>
     <string name="session_menu_more_description">Více</string>
     <string name="session_unpin">Odepnout</string>
-    <string name="session_copy_session_id">Kopírovat ID relace</string>
+    <string name="session_copy_session_id">Kopírovat ID chatu</string>
     <string name="session_mark_as_read">Označit jako přečtené</string>
     <string name="session_mark_as_unread">Označit jako nepřečtené</string>
     <string name="session_unmute">Zrušit ztlumení</string>
     <string name="session_menu_export_expanded_description">Rozbaleno</string>
     <string name="session_menu_export_collapsed_description">Sbaleno</string>
-    <string name="session_info">Informace o relaci</string>
+    <string name="session_info">Informace o chatu</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Pokračovat na %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Relaci se nepodařilo načíst</string>
+    <string name="session_load_failed_title">Chat se nepodařilo načíst</string>
     <string name="session_location_share_failed_title">Polohu se nepodařilo sdílet</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Zastavit tento shell?</string>
@@ -363,7 +363,7 @@
     <string name="session_talk_stays_here">Zdarma, klíč není potřeba. Váš hlas zůstává v tomto zařízení; do tohoto chatu se posílají jen slova.</string>
     <string name="session_talk_leaves">Klíč není potřeba. Toto zařízení zatím samo neumí převést řeč na slova ve vašem jazyce, takže to jeho hlasová služba provádí na serverech výrobce. Slova se posílají do tohoto chatu.</string>
     <string name="session_talk_needs_key">Vybraný hlas zatím nemá klíč. Do té doby můžete mluvit zdarma.</string>
-    <string name="session_talk_needs_update">Vybraný hlas potřebuje novější OpenRho ve vašem počítači. Do té doby můžete mluvit zdarma.</string>
+    <string name="session_talk_needs_update">Vámi vybraný hlas potřebuje v počítači novější OpenRho. Do té doby můžete mluvit zdarma.</string>
     <string name="session_talk_start">Zahájit hovor</string>
     <string name="session_start_voice_call_description">Zahájit hlasový hovor</string>
     <string name="session_model_level_default">Výchozí</string>
@@ -378,7 +378,7 @@
     <string name="session_server_lost">%1$s je vypnutý nebo nemá internet</string>
     <string name="session_server_not_connected">%1$s není připojen</string>
     <string name="session_server_no_internet">Nemáte internet</string>
-    <string name="session_server_chats_readable">Vaše chaty tu stále můžete číst</string>
+    <string name="session_server_chats_readable">Vaše chaty tu můžete pořád číst</string>
     <string name="session_server_maybe_closed">OpenRho tam může být zavřené</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Naposledy viděno: %1$s</string>
@@ -397,40 +397,40 @@
     <string name="session_something_went_wrong_sentence">Něco se pokazilo.</string>
     <string name="session_load_earlier_failed">Nepodařilo se načíst starší zprávy</string>
     <string name="session_move_to_background_failed">Nepodařilo se přesunout na pozadí: %1$s</string>
-    <string name="session_move_failed_reason">Nepodařilo se přesunout relaci</string>
+    <string name="session_move_failed_reason">Chat se nepodařilo přesunout</string>
     <string name="session_delivery_waiting_to_send">Čekání na odeslání</string>
-    <string name="session_create_failed">Nepodařilo se vytvořit relaci.</string>
+    <string name="session_create_failed">Chat se nepodařilo vytvořit.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">Aktualizujte OpenRho v tomto počítači a můžete tady něco spustit.</string>
+    <string name="session_chat_needs_newer">Aktualizujte OpenRho v tomto počítači a něco tady spustíte.</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">Nepodařilo se zapnout %1$s. Zpráva čeká.</string>
     <string name="session_chat_connectors_title">Konektory</string>
     <string name="session_chat_connectors_loading">Načítání…</string>
-    <string name="session_chat_connectors_empty">Tento počítač nenabízí žádné konektory.</string>
+    <string name="session_chat_connectors_empty">V tomto počítači nejsou žádné konektory.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Čte o něco více: %1$s tokenů</string>
     <string name="session_chat_connectors_not_ready">Nepřipojeno</string>
     <string name="session_chat_connectors_connect_hint">Připojte ho ve svém počítači.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_cost">Zapnuté přidá každé odpovědi trošku: asi %1$s tokenů.</string>
-    <string name="session_chat_connectors_free">Vše vypnuto. Zapněte, co tato relace potřebuje. Každá položka přidá každé odpovědi trošku.</string>
+    <string name="session_chat_connectors_cost">Zapnuté přidává každé odpovědi trochu: zhruba %1$s tokenů.</string>
+    <string name="session_chat_connectors_free">Vše vypnuto. Zapněte, co tento chat potřebuje. Každý z nich přidá každé odpovědi trochu.</string>
     <string name="session_switch_agent_failed">Nepodařilo se změnit agenta: %1$s</string>
     <string name="session_switch_model_failed">Nepodařilo se změnit model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Nepodařilo se odeslat čekající zprávu hned: %1$s</string>
     <string name="session_pending_cancel_failed_details">Nepodařilo se zrušit čekající zprávu: %1$s</string>
     <string name="session_pending_queue_failed_details">Nepodařilo se zařadit čekající zprávu do fronty: %1$s</string>
     <string name="session_stopped_before_sent">Přerušeno před odesláním</string>
-    <string name="session_stop_failed">Nepodařilo se zastavit relaci</string>
+    <string name="session_stop_failed">Chat se nepodařilo zastavit</string>
     <string name="session_undo_message_failed">Nepodařilo se vrátit zprávu: %1$s</string>
     <string name="session_revert_failed">Nepodařilo se vrátit změny</string>
     <string name="session_revert_failed_details">Nepodařilo se vrátit změny: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Nepodařilo se přejmenovat relaci</string>
-    <string name="session_sheet_compact_failed_title">Nepodařilo se zkomprimovat relaci</string>
-    <string name="session_sheet_fork_failed_title">Nepodařilo se vytvořit větev relace</string>
+    <string name="session_sheet_rename_failed_title">Chat se nepodařilo přejmenovat</string>
+    <string name="session_sheet_compact_failed_title">Chat se nepodařilo zkompaktovat</string>
+    <string name="session_sheet_fork_failed_title">Nepodařilo se vytvořit větev chatu</string>
     <string name="session_sheet_save_export_failed">Nepodařilo se uložit export</string>
-    <string name="session_sheet_export_failed_title">Nepodařilo se exportovat relaci</string>
+    <string name="session_sheet_export_failed_title">Chat se nepodařilo exportovat</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server nepodporuje soubory</string>
@@ -446,16 +446,16 @@
         <item quantity="other">Nepodařilo se přidat %1$d souborů.</item>
     </plurals>
     <string name="session_large_upload_title">Nahrát %1$s?</string>
-    <string name="session_large_upload_message_one">„%1$s“ je velký soubor. Zpráva se odešle po dokončení nahrávání na váš server.</string>
+    <string name="session_large_upload_message_one">„%1$s“ je velký soubor. Zpráva odejde, až se dokončí nahrávání do počítače.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d soubor je velký. Zpráva se odešle po dokončení nahrávání na váš server.</item>
-        <item quantity="few">%1$d soubory jsou velké. Zpráva se odešle po dokončení nahrávání na váš server.</item>
-        <item quantity="many">%1$d souboru je velkých. Zpráva se odešle po dokončení nahrávání na váš server.</item>
-        <item quantity="other">%1$d souborů je velkých. Zpráva se odešle po dokončení nahrávání na váš server.</item>
+        <item quantity="one">%1$d soubor je příliš velký. Zpráva odešle, jakmile skončí nahrávání do vašeho počítače.</item>
+        <item quantity="few">%1$d soubory jsou příliš velké. Zpráva odešle, jakmile skončí nahrávání do vašeho počítače.</item>
+        <item quantity="many">%1$d souborů je příliš velkých. Zpráva odešle, jakmile skončí nahrávání do vašeho počítače.</item>
+        <item quantity="other">%1$d souborů je příliš velkých. Zpráva odešle, jakmile skončí nahrávání do vašeho počítače.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Nová relace</string>
+    <string name="session_new_session_title">Nový chat</string>
     <string name="session_pasted_text_screen_title">Vložený text</string>
     <string name="session_pasted_text_viewer_screen_title">Prohlížeč vloženého textu</string>
     <string name="session_context_summary">%1$d%% z %2$s</string>
@@ -463,7 +463,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Projděte mou složku Downloads a řekněte, co může pryč. Zatím nic neměňte.</string>
-    <string name="session_no_models_title">Ještě jedna věc v počítači</string>
+    <string name="session_no_models_title">Zbývá jedna věc v počítači</string>
     <string name="session_no_models_note">OpenRho se tam ptá, čím má přemýšlet. Vyberte jeden a odsud se s ním můžete bavit.</string>
     <string name="session_no_models_done">Hotovo, spustit</string>
     <string name="session_starter_set_up">Pomozte mi nastavit %1$s v OpenRho.</string>
@@ -474,7 +474,7 @@
     <string name="session_shell_stop_failed">Nepodařilo se zastavit shell</string>
     <string name="session_quote_remove_description">Odebrat citaci</string>
     <string name="session_quote_comment_placeholder">Přidat komentář (volitelné)…</string>
-    <string name="session_media_title">Média relace</string>
+    <string name="session_media_title">Média v chatu</string>
     <string name="session_media_filter_media">Média</string>
     <string name="session_media_filter_files">Soubory</string>
     <string name="session_media_filter_links">Odkazy</string>
@@ -486,11 +486,11 @@
     <string name="session_media_open_click_label">Otevřít</string>
     <string name="session_media_open_link_click_label">Otevřít odkaz</string>
     <string name="session_media_empty_media_title">Žádná média</string>
-    <string name="session_media_empty_media_message">Tady se zobrazí obrázky, videa a zvuky sdílené v této relaci.</string>
+    <string name="session_media_empty_media_message">Obrázky, videa a zvuk sdílené v tomto chatu se zobrazí tady.</string>
     <string name="session_media_empty_files_title">Žádné soubory</string>
-    <string name="session_media_empty_files_message">Tady se zobrazí dokumenty a vložený text z této relace.</string>
+    <string name="session_media_empty_files_message">Dokumenty a vložený text z tohoto chatu se zobrazí tady.</string>
     <string name="session_media_empty_links_title">Žádné odkazy</string>
-    <string name="session_media_empty_links_message">Zde se zobrazí webové odkazy sdílené v této relaci.</string>
+    <string name="session_media_empty_links_message">Webové odkazy sdílené v tomto chatu se zobrazí tady.</string>
     <string name="session_media_earlier_note">Starší zprávy zatím nejsou načteny.</string>
     <string name="session_media_load_earlier">Načíst starší zprávy</string>
     <string name="session_media_loading_earlier">Načítání…</string>
