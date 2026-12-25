@@ -18,9 +18,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Läser in tidigare meddelanden</string>
-    <string name="transcript_empty_loading_description">Laddar sessionen</string>
+    <string name="transcript_empty_loading_description">Laddar chatten</string>
     <string name="transcript_empty_title">Inga meddelanden än</string>
-    <string name="transcript_empty_subtitle">Starta sessionen nedan</string>
+    <string name="transcript_empty_subtitle">Skriv nedan för att börja</string>
     <string name="transcript_compaction_queued">Komprimering i kö</string>
 
     <!-- Code blocks -->
@@ -77,7 +77,7 @@
     <string name="transcript_tool_failed">Misslyckades</string>
     <string name="transcript_tool_running">Körs</string>
     <string name="transcript_tool_completed">Klart</string>
-    <string name="transcript_subagent_open_click_label">Öppna underagentens session</string>
+    <string name="transcript_subagent_open_click_label">Öppna underagentens chatt</string>
     <string name="transcript_tool_group_failed_count">%1$d misslyckades</string>
     <string name="transcript_expanded">Utfälld</string>
     <string name="transcript_collapsed">Hopfälld</string>
@@ -189,7 +189,7 @@
     <string name="transcript_failed_send_move_to">Flytta till %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Ny session</string>
+    <string name="transcript_session_link_new_session">Ny chatt</string>
     <string name="transcript_links_to_description">Länkar till %1$s</string>
     <string name="transcript_link_preview_video">Video</string>
     <string name="transcript_link_preview_post">Inlägg</string>

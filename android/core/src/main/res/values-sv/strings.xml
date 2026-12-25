@@ -13,20 +13,21 @@
     <string name="core_session_list_grouping_none_title">Ingen</string>
     <string name="core_session_list_grouping_date_title">Datum</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
+    <string name="core_session_list_grouping_server_title">Dator</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agentval</string>
     <string name="core_experiment_auto_accept_permissions_title">Autoacceptera behörigheter</string>
     <string name="core_experiment_background_call_intent_title">Genväg för bakgrundssamtal</string>
-    <string name="core_experiment_voice_session_delegator_title">Sessionsdelegerare för OpenRho</string>
+    <string name="core_experiment_voice_session_delegator_title">OpenRho Chat-Delegerare</string>
     <string name="core_experiment_share_screen_with_agents_title">Dela skärmen med agenter</string>
     <string name="core_experiment_inbox_sidebar_title">Inkorg i sidofältet</string>
-    <string name="core_experiment_session_list_title">Alternativ för sessionslistan</string>
-    <string name="core_experiment_session_live_activity_title">Sessionsuppdateringar i realtid</string>
+    <string name="core_experiment_session_list_title">Alternativ för chattlistan</string>
+    <string name="core_experiment_session_live_activity_title">Liveuppdateringar i chatten</string>
     <string name="core_experiment_sound_effects_title">Ljudeffekter</string>
     <string name="core_experiment_server_address_links_title">Öppna länkar via serveradress</string>
     <string name="core_experiment_in_app_browser_title">Webbläsare i appen</string>
     <string name="core_experiment_since_you_left_title">Sedan sist</string>
-    <string name="core_experiment_session_switcher_title">Sessionsväxlare</string>
+    <string name="core_experiment_session_switcher_title">Chattväxlare</string>
     <string name="core_experiment_server_title_switch_title">Växla via rubriken</string>
     <string name="core_experiment_group_composer_title">Meddelandefält</string>
     <string name="core_experiment_group_calls_title">Samtal</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">System</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Rosa</string>
+    <string name="core_theme_clear_title">Tydliga färger</string>
     <string name="core_appearance_color_scheme_system_title">System</string>
     <string name="core_appearance_color_scheme_light_title">Ljus</string>
     <string name="core_appearance_color_scheme_dark_title">Mörk</string>

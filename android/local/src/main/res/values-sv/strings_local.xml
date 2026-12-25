@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">Den här chatten finns inte längre</string>
     <string name="local_chat_delete_failed">Kunde inte ta bort den här chatten</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Kunde inte spara den här chatten på den här %1$s</string>
     <string name="local_still_answering">Svarar fortfarande. Stoppa den först, eller vänta.</string>
     <string name="local_answering_elsewhere">Svarar fortfarande i en annan chatt. Stoppa den först, eller vänta.</string>
     <string name="local_text_only">Modellen på denna %1$s läser bara text. Skicka det här till din dator.</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">Svaret stoppades när du lämnade appen. En modell på denna %1$s kan bara svara medan appen är öppen.</string>
     <string name="local_tool_stopped">Stoppad</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$s kan inte ta över en chatt än. Uppdatera OpenRho där.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Kunde inte överlämna den här chatten till %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">Modellen för den här chatten finns inte längre på den här %1$s. Välj en annan.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Inloggningen stängdes, så inget ändrades. Tryck igen när du är redo.</string>
