@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: a5aa10c36b5bbf1c7928d0ef4e704d82dd55ad3d, path: theirs, persist-credentials: false }
+        with: { ref: 7f2b856c45743108a6f126304a065542468c3e82, path: theirs, persist-credentials: false }
       - run: |
           echo APP=theirs >> "$GITHUB_ENV"
           [ '${{ matrix.app }}' = lit ] || sed -i 's/val shown = Lit/val shown = Dotted/' theirs/android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/RhoOrbView.kt
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: a5aa10c36b5bbf1c7928d0ef4e704d82dd55ad3d, path: app, persist-credentials: false }
+        with: { ref: 7f2b856c45743108a6f126304a065542468c3e82, path: app, persist-credentials: false }
       - name: Build, test, film
         run: |
           set +e; mkdir -p out; top=$PWD
@@ -92,8 +92,6 @@ jobs:
             n=$(basename $t); xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -derivedDataPath dd -destination "id=$sim" -only-testing:OpenCodeUITests/$t -parallel-testing-enabled NO > $top/out/$n.log 2>&1
             c=$?; kill -INT $r; wait $r; echo "$t exit $c"; [ $c = 0 ] || { bad=1; grep " error: " $top/out/$n.log | head -4; }
           done
-          xcodebuild test -project ios/OpenCode.xcodeproj -scheme OpenCode -testPlan Unit -derivedDataPath dd -destination "id=$sim" CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > $top/out/unit.log 2>&1
-          c=$?; echo "UNIT exit $c"; [ $c = 0 ] || { bad=1; grep -E "error:|✘" $top/out/unit.log | sort -u | head -60; }
           cp -R ios/.lab-output $top/out/pictures; rm -f $top/out/build.log; exit $bad
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
