@@ -64,6 +64,12 @@
     <string name="server_error_chat_connectors_unsupported">Pelayan ini tiada penghubung sesi. Kemas kini OpenRho di pelayan ini.</string>
     <string name="server_error_archiving_unsupported">Pelayan ini tidak menyokong pengarkiban. Kemas kini OpenRho pada pelayan anda.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Folder utama anda</string>
+    <string name="server_place_none">Pilih folder</string>
+    <string name="server_place_gone">Folder ini sudah tiada. Pilih yang lain.</string>
+    <string name="server_place_on">%1$s di %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho tidak dibenarkan mengakses peranti pada rangkaian setempat anda. Hidupkan Peranti berdekatan untuk OpenRho dalam Tetapan, kemudian cuba lagi.</string>
 

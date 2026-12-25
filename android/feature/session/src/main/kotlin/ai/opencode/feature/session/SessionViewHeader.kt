@@ -39,7 +39,12 @@ import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionContextGauge
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.server.model.OpenCodeExportFormat
+import ai.opencode.server.ChatPlace
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.chat.CHAT_AGENT
 import ai.opencode.server.isThisPhone
+import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.GuardMode
 import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.isUntitled
@@ -120,7 +125,10 @@ internal fun isAccessibilityFontScale(fontScale: Float): Boolean = fontScale >= 
 @Immutable
 internal data class SessionHeaderModel(
     val titleText: String?,
-    val draftProjectName: String?,
+    /** The folder the chat runs in; null for a Chat chat, whose own folder says nothing. */
+    val directory: String?,
+    val draftProject: OpenCodeProject?,
+    val server: OpenCodeServer,
     val isDraft: Boolean,
     val isSyncing: Boolean,
     val isLastKnown: Boolean,
@@ -152,7 +160,9 @@ internal data class SessionHeaderModel(
                 (state.isResyncing || state.sessionSheet?.operation == SessionSheetFeature.Operation.AutoRenaming)
             return SessionHeaderModel(
                 titleText = titleText,
-                draftProjectName = if (isDraft || state.session?.id == state.draftBecameSessionID) state.draftProject?.name else null,
+                directory = if (state.isChatSide || state.session?.agent == CHAT_AGENT) null else state.session?.directory ?: state.draftProject?.directory,
+                draftProject = state.draftProject,
+                server = state.server,
                 isDraft = isDraft,
                 isSyncing = isSyncing,
                 isLastKnown = !isDraft && state.refreshFailed,
@@ -301,7 +311,9 @@ private fun HeaderTitle(
 ) {
     val latestTitle = model.titleText ?: return
     // The capsule's second line: the project, which a draft knows before the session list does.
-    val project = listContext.project?.name ?: model.draftProjectName
+    // A helper or a copy that runs in another folder says that folder.
+    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val project = model.directory?.let { ChatPlace.of(it, listContext.project ?: model.draftProject, model.server, savedServers).title }
     val projectColor = headerProjectColor(OpenCodeTheme.colors)
     val fontScale = LocalDensity.current.fontScale
     // TalkBack goes back to the title once Session Info, opened from it, closes, as VoiceOver
@@ -393,14 +405,17 @@ private fun HeaderTitle(
                             maxLines = 1,
                         )
                     } else {
-                        ProjectHeaderSubtitle(shown, animates = animates) {
-                            Text(
-                                it,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = projectColor,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            OpenCodeIcon(SFSymbol.FolderFill, contentDescription = null, size = 13.dp, tint = projectColor)
+                            ProjectHeaderSubtitle(shown, animates = animates) {
+                                Text(
+                                    it,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = projectColor,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.MiddleEllipsis,
+                                )
+                            }
                         }
                     }
                 }

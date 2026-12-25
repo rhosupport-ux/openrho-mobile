@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">စက်ရှင် စတင်မည့်နေရာကို ရွေးပါ</string>
     <string name="session_draft_computer_choose">ဆာဗာကို ရွေးပါ။</string>
+    <string name="session_place_copy">လမ်းကြောင်းကို ကူးပါ</string>
+    <string name="session_place_whole">လမ်းကြောင်းအပြည့်ကို ပြပါ</string>
+    <string name="session_place_search">ရှာပါ သို့မဟုတ် လမ်းကြောင်း ကူးထည့်ပါ</string>
+    <string name="session_place_open_path">%1$s ကို ဖွင့်ပါ</string>
     <string name="session_project_choose_folder">ဖိုင်တွဲကို ရွေးပါ…</string>
     <string name="session_project_all_projects">ပရောဂျက်အားလုံး</string>
     <string name="session_project_selected_description">ရွေးထားသည်</string>

@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Selles serveris pole seansside ühendajaid. Uuenda OpenRho seal.</string>
     <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Uuenda OpenRho\'i oma serveris.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Teie kodukaust</string>
+    <string name="server_place_none">Valige kaust</string>
+    <string name="server_place_gone">Seda kausta enam pole. Valige teine.</string>
+    <string name="server_place_on">%1$s arvutis %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho\'il pole luba kohaliku võrgu seadmetega ühendust luua. Luba seadetes OpenRho\'ile juurdepääs läheduses olevatele seadmetele ja proovi uuesti.</string>
 

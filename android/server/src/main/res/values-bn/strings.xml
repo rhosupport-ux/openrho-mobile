@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">এই সার্ভারে সেশন কানেক্টর নেই। এতে OpenRho আপডেট করুন।</string>
     <string name="server_error_archiving_unsupported">এই সার্ভারে আর্কাইভ করার সুবিধা নেই। আপনার সার্ভারে OpenRho আপডেট করুন।</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">আপনার হোম ফোল্ডার</string>
+    <string name="server_place_none">একটি ফোল্ডার বেছে নিন</string>
+    <string name="server_place_gone">এই ফোল্ডারটি আর নেই। অন্য একটি বেছে নিন।</string>
+    <string name="server_place_on">%2$s-এ %1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-এর আপনার স্থানীয় নেটওয়ার্কের ডিভাইসে সংযোগ করার অনুমতি নেই। সেটিংসে OpenRho-এর জন্য কাছাকাছি ডিভাইসের অনুমতি চালু করে আবার চেষ্টা করুন।</string>
 

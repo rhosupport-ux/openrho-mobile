@@ -104,6 +104,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Wybierz, gdzie zaczyna się czat</string>
     <string name="session_draft_computer_choose">Wybierz komputer</string>
+    <string name="session_place_copy">Kopiuj ścieżkę</string>
+    <string name="session_place_whole">Pokaż całą ścieżkę</string>
+    <string name="session_place_search">Szukaj lub wklej ścieżkę</string>
+    <string name="session_place_open_path">Otwórz %1$s</string>
     <string name="session_project_choose_folder">Wybierz folder…</string>
     <string name="session_project_all_projects">Wszystkie projekty</string>
     <string name="session_project_selected_description">Wybrany</string>
