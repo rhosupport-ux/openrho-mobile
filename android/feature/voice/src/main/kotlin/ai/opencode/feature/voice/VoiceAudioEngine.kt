@@ -429,6 +429,7 @@ class VoiceAudioEngine(
                 if (n == 0) break
                 offset += n
             }
+            FilmTap.write("heard", offset) { (samples[it] * 32767).toInt() }
             synchronized(lock) {
                 if (epoch != playbackEpoch) { seenEpoch = playbackEpoch; lastHead = 0; wraps = 0; meterRead = 0; meterWrite = 0 }
                 else {
@@ -636,6 +637,7 @@ class VoiceAudioEngine(
                 n++; val target = start + (n * 0.1).seconds; clock.sleep(maxOf(Duration.ZERO, target - clock.now()))
                 val chunk = ByteArray(PCM.chunkFrames * 2)
                 if (n * 0.1 > lab.inputDelay && offset < samples.size) { val end = min(samples.size, offset + chunk.size); samples.copyInto(chunk, 0, offset, end); offset = end }
+                FilmTap.write("said", chunk.size / 2) { (chunk[it * 2].toInt() and 0xff) or (chunk[it * 2 + 1].toInt() shl 8) }
                 if (!levels.isMuted) { levels.updateUser(chunk); forwarder.emit(chunk) }
             }
         } }
@@ -815,3 +817,13 @@ class CallAudioTeardown(
     companion object { val deadline = 3.seconds }
 }
 object VoiceAudioDemoMode { val isEnabled get() = shared(SharedKeys.developerMode).value && shared(SharedKeys.voiceDemoMode).value }
+
+/** Film branch only, never merged: what the call hands to the speaker and what its microphone was given, each piece with its time. */
+private object FilmTap {
+    private val files = mutableMapOf<String, java.io.DataOutputStream>()
+    @Synchronized fun write(name: String, count: Int, sample: (Int) -> Int) {
+        val out = files.getOrPut(name) { java.io.DataOutputStream(java.io.File("/data/data/ai.rhobear.openrho.debug/files/film-$name.bin").outputStream().buffered(1 shl 16)) }
+        val bytes = ByteArray(count * 2); for (i in 0 until count) { val s = sample(i); bytes[i * 2] = s.toByte(); bytes[i * 2 + 1] = (s shr 8).toByte() }
+        out.writeLong(System.currentTimeMillis()); out.writeInt(count); out.write(bytes); if (name == "said" ) files.values.forEach { it.flush() }
+    }
+}
