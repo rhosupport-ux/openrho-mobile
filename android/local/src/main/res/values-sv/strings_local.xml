@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Den här telefonen</string>
+    <string name="local_this_tablet">Den här surfplattan</string>
     <string name="local_chat_gone">Den här chatten finns inte längre</string>
     <string name="local_chat_delete_failed">Kunde inte ta bort den här chatten</string>
     <!-- %1$s is “phone” or “tablet”. -->
@@ -10,12 +12,15 @@
     <string name="local_no_words">Modellen stoppade innan den svarade. Säg det med andra ord, eller välj en större modell.</string>
     <string name="local_model_stopped">Modellen på denna %1$s stoppade. Skicka meddelandet igen, eller välj en mindre modell.</string>
     <string name="local_left_the_app">Svaret stoppades när du lämnade appen. En modell på denna %1$s kan bara svara medan appen är öppen.</string>
+    <string name="local_question_answered">Den här frågan har redan besvarats</string>
     <string name="local_tool_stopped">Stoppad</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s svarade inte.</string>
     <string name="local_hand_over_too_old">%1$s kan inte ta över en chatt än. Uppdatera OpenRho där.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
     <string name="local_hand_over_failed">Kunde inte överlämna den här chatten till %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Det finns ingen modell på den här %1$s. Hämta en i Inställningar, under Modeller.</string>
     <string name="local_model_gone">Modellen för den här chatten finns inte längre på den här %1$s. Välj en annan.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
@@ -23,4 +28,11 @@
     <string name="local_connector_sign_in_failed">Det gick inte att logga in här. Om anslutningens skapare gav dig en nyckel, klistra in den och försök igen.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Inget svarade på den här adressen. Kontrollera den, och att denna %1$s är ansluten till internet.</string>
+    <string name="local_connector_not_a_connector">Den här adressen svarar, men inte som en koppling. Fråga den som gav dig den.</string>
+    <string name="local_connector_already_here">Den här kopplingen finns redan.</string>
+    <string name="local_connector_no_tools">Den här kopplingen har inga verktyg ännu.</string>
+    <string name="local_connector_bad_address">Det här är ingen adress. Den ska se ut som https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d verktyg är på, och en modell i telefonen kan inte hålla isär fler. Stäng av ett först.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Den här %1$s kunde inte spara detta. Kontrollera att det finns plats kvar.</string>
 </resources>
