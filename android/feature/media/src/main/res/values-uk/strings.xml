@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Продовжити малювати</string>
     <string name="media_drawing_add_failed_title">Не вдалося додати малюнок</string>
     <string name="media_drawing_flatten_failed">Не вдалося створити зображення. Спробуйте ще раз.</string>
-    <string name="media_drawing_prompt_unavailable">Зараз до повідомлення цієї сесії не можна додати вкладення.</string>
+    <string name="media_drawing_prompt_unavailable">У повідомленні цього чату зараз не можна додати вкладення.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Білий</string>
@@ -107,7 +107,7 @@
     <string name="media_file_card_open_description">Відкрити %1$s</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Назад до сесії</string>
+    <string name="media_browser_back_to_session_description">Назад до чату</string>
     <string name="media_browser_ask_description">Запитати про цю сторінку</string>
     <string name="media_browser_forward_description">Вперед</string>
     <string name="media_browser_open_in_browser_description">Відкрити у веббраузері</string>
@@ -115,24 +115,24 @@
     <string name="media_browser_ask_placeholder">Запитайте про цю сторінку</string>
     <string name="media_browser_reply_needs_input">Потрібна ваша відповідь</string>
     <string name="media_browser_reply_working">Працює</string>
-    <string name="media_browser_go_back_to_session_label">Повернутися до сесії</string>
+    <string name="media_browser_go_back_to_session_label">Повернутися до чату</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Відповідь готова</string>
     <string name="media_browser_reply_back_to_read">· Назад, щоб прочитати</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Сесія</string>
+    <string name="media_link_session_fallback_title">Чат</string>
     <string name="media_link_open_in_app_browser">Відкрити у вбудованому веббраузері</string>
     <string name="media_link_open_in_browser">Відкрити у веббраузері</string>
     <string name="media_link_open_in_app">Відкрити в застосунку</string>
     <string name="media_link_copy">Копіювати посилання</string>
     <string name="media_link_share">Поділитися…</string>
-    <string name="media_link_open_session">Відкрити сесію</string>
+    <string name="media_link_open_session">Відкрити чат</string>
     <string name="media_link_copy_session_id">Копіювати ID</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">Копіювати ID %1$s</string>
-    <string name="media_link_open_session_named_description">Відкрити сесію %1$s</string>
+    <string name="media_link_open_session_named_description">Відкрити чат %1$s</string>
     <string name="media_link_open_host_in_app_browser_description">Відкрити %1$s у вбудованому веббраузері</string>
     <string name="media_link_open_host_in_browser_description">Відкрити %1$s у веббраузері</string>
     <string name="media_link_open_host_in_app_description">Відкрити %1$s у застосунку</string>

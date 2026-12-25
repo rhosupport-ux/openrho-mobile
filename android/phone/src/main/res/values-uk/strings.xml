@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Завантаження моделей</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">На паузі на %1$d%%</string>
+    <string name="phone_download_checking">Перевіряємо файл…</string>
+    <string name="phone_download_ready">Готово</string>
+    <string name="phone_download_failed">Не вдалося завантажити</string>
+    <string name="phone_download_waiting">Очікує</string>
+    <string name="phone_download_pause">Пауза</string>
 </resources>

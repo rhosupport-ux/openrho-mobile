@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Завантаження агентів…</string>
     <string name="composer_agent_server_default">За замовчуванням на сервері</string>
     <string name="composer_agent_default_title">Агент за замовчуванням</string>
-    <string name="composer_agent_default_footer">Нові сесії починаються з цим агентом. Кожна сесія запам’ятовує ваш вибір.</string>
+    <string name="composer_agent_default_footer">Нові чати починаються з цього агента. Кожен чат запам’ятовує того, кого ви оберете.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Видошукач</string>
@@ -85,6 +85,7 @@
     <string name="composer_request_summary_show_command_action">Показати повну команду</string>
     <string name="composer_request_summary_show_details_action">Показати всі деталі</string>
     <string name="composer_request_show_scope_action">Показати, для чого більше не запитуватимемо</string>
+    <string name="composer_request_always">Завжди</string>
     <string name="composer_request_sending_description">Надсилання</string>
 
     <!-- Request review sheet -->
@@ -111,7 +112,7 @@
     <string name="composer_model_no_results_message">Перевірте написання або змініть запит.</string>
     <string name="composer_model_load_failed_title">Не вдалося завантажити моделі</string>
     <string name="composer_model_empty_title">Немає моделей</string>
-    <string name="composer_model_empty_message">Підключіть провайдера в OpenRho на вашому сервері, а потім спробуйте ще раз.</string>
+    <string name="composer_model_empty_message">Підключіть провайдера в OpenRho на комп’ютері, а потім спробуйте ще раз.</string>
     <string name="composer_model_unfavorite">Видалити з обраного</string>
     <string name="composer_model_favorite">Додати до обраного</string>
     <string name="composer_model_choose_description">Вибрати модель</string>
@@ -163,8 +164,9 @@
     <string name="composer_attachment_menu_files">Файли</string>
     <string name="composer_attachment_menu_location">Розташування</string>
     <string name="composer_attachment_menu_paste">Вставити</string>
+    <string name="composer_attachment_menu_connectors">Конектори</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Нова сесія</string>
+    <string name="composer_autocomplete_new_session">Новий чат</string>
     <string name="composer_autocomplete_skill">Навичка</string>
     <string name="composer_autocomplete_subagent">Субагент</string>
     <string name="composer_autocomplete_command">Команда</string>
@@ -174,7 +176,7 @@
     <string name="composer_autocomplete_skill_description">Навичка, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагент, %1$s</string>
     <string name="composer_autocomplete_file_description">Файл, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Сесія, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Чат, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Команда, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Команда, %1$s, %2$s</string>
     <!-- Send and upload failures -->
