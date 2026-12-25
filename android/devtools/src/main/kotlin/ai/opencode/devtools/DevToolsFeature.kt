@@ -121,7 +121,6 @@ class DevToolsFeature : Reducer<DevToolsFeature.State, DevToolsFeature.Action> {
             val recorder = dependency(DiagnosticsRecorder)
             if (action.on && !recorder.isEnabled) recorder.setEnabled(true)
             DevTools.accessChanged()
-            if (action.on) dependency(SavedVoiceLogUploads).uploadAll()
             Reduced(load(state))
         }
         is Action.RecordDiagnosticsChanged -> {

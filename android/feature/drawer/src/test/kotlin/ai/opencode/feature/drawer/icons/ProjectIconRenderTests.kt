@@ -276,7 +276,7 @@ class ProjectIconRenderTests {
 
         // External URLs never receive the server's Authorization or custom headers, and
         // scheme-relative `//host` URLs are rejected outright.
-        val externalBuilt = ProjectIconLoader.buildURLRequest("https://opencode.ai/favicon.svg", server)
+        val externalBuilt = ProjectIconLoader.buildURLRequest("https://example.com/favicon.svg", server)
         assertEquals(false, externalBuilt?.second)
         assertNull(externalBuilt?.first?.header("Authorization"))
         assertNull(externalBuilt?.first?.header("CF-Access-Client-Id"))

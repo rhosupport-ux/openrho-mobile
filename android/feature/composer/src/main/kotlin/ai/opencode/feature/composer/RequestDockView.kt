@@ -19,7 +19,9 @@ import ai.opencode.core.ui.RollingNumberAlignment
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.server.model.GuardLevel
+import ai.opencode.server.model.GuardPrivate
 import ai.opencode.server.model.GuardQuestion
+import ai.opencode.server.model.privateRead
 import ai.opencode.server.model.GuardScope
 import ai.opencode.server.model.OpenCodeFormField
 import ai.opencode.server.model.OpenCodeFormFieldType
@@ -1013,6 +1015,7 @@ private class DockScope(
                             modifier = Modifier.weight(1f).semantics { heading() },
                         )
                     }
+                    permission.privateRead?.let { PrivateLine(it) }
                     question.command?.let { command ->
                         Surface(
                             shape = OpenCodeShape.control,
@@ -1245,6 +1248,7 @@ private class DockScope(
             },
         ) {
             Header(caption, spoken, closes = false)
+            permission.privateRead?.let { PrivateLine(it, Modifier.padding(horizontal = RequestDockMetrics.edge)) }
             SummaryRow(permission, command, expanded)
             if (expanded) {
                 val entrance = rememberEntrance(animate = true, slide = false)
@@ -1260,6 +1264,17 @@ private class DockScope(
             }
             ErrorLines(permission.id, isForm = false)
         }
+    }
+
+    /** Whose model reads the person's own mail, key file or a server's content: said before the yes. */
+    @Composable
+    fun PrivateLine(read: GuardPrivate, modifier: Modifier = Modifier) {
+        Text(
+            GuardWords.privateRead(read),
+            style = OpenCodeTextStyles.subheadline,
+            color = OpenCodeTheme.colors.warning,
+            modifier = modifier.fillMaxWidth().testTag("guard-private"),
+        )
     }
 
     /** What's asked, in a line or two; tapping it shows the whole command or diff. */

@@ -147,5 +147,20 @@ data class GuardGrant(
     val sessionID: String? = null,
 )
 
+/**
+ * One of the person's own private things this request would bring into the chat, and whose model would
+ * then read it. Sent the first time in a chat, with or without anything else to allow, and a yes counts
+ * as told: whatever panel asks has to say it.
+ */
+data class GuardPrivate(val what: String, val model: String, val provider: String)
+
+val OpenCodePermissionRequest.privateRead: GuardPrivate?
+    get() {
+        val fields = metadata?.get("guard")?.obj?.get("private")?.obj ?: return null
+        val what = (fields["what"] as? OpenCodeJSONValue.Str)?.value ?: return null
+        fun name(key: String) = (fields[key] as? OpenCodeJSONValue.Str)?.value.orEmpty()
+        return GuardPrivate(what, name("model"), name("provider"))
+    }
+
 val OpenCodePermissionRequest.question: GuardQuestion?
     get() = GuardQuestion(metadata?.get("guard"))

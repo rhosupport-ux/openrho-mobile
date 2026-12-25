@@ -5,7 +5,8 @@
   state and attachments do too (Composer/ComposerPersistence.swift), so Application Support
   (filesDir/support: composer-state.json, ComposerAttachments/, snapshots) and Documents
   (filesDir/documents) stay on this phone. Preferences (iOS UserDefaults) are backed up;
-  keychain items already live in noBackupFilesDir.
+  keychain items already live in noBackupFilesDir. The chats with a model on this phone and their
+  connector sign-ins (filesDir/this-phone) and the downloaded models (filesDir/models) stay too.
 -->
 <data-extraction-rules>
     <cloud-backup>
@@ -13,11 +14,15 @@
         <exclude domain="file" path="support/ComposerAttachments/" />
         <exclude domain="file" path="support/" />
         <exclude domain="file" path="documents/" />
+        <exclude domain="file" path="this-phone/" />
+        <exclude domain="file" path="models/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="support/composer-state.json" />
         <exclude domain="file" path="support/ComposerAttachments/" />
         <exclude domain="file" path="support/" />
         <exclude domain="file" path="documents/" />
+        <exclude domain="file" path="this-phone/" />
+        <exclude domain="file" path="models/" />
     </device-transfer>
 </data-extraction-rules>

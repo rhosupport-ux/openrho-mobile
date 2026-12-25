@@ -81,7 +81,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
  * with Paste in the bar. One code per presentation.
  *
  * The scanner doesn't validate: [onScanned] gets the raw text (a scanned code or the clipboard's
- * non-blank text: `{"code","urls"}` JSON, an `opencode.ai/pair` page, a deep link or a single
+ * non-blank text: `{"code","urls"}` JSON, a pairing web page, a deep link or a single
  * `…/auth/connect/…` https URL), which `:app` decodes with `OpenCodePairingLink.decode`, plays
  * its success or error haptic for, and redeems. Never log it.
  *

@@ -58,7 +58,7 @@ object SharedKeys {
     /** Gates experimental Voice Mode inside Settings → Experimental. Off by default. */
     val voiceModeEnabled = SharedKey.appStorage("voice-mode-enabled", false)
 
-    /** Developer Mode: upload voice calls and traces to the log server. Off by default. Keeps the voice-only switch's key. */
+    /** Developer Mode: the developer tools and Report a Problem. Off by default. Keeps the voice-only switch's key. */
     val developerMode = SharedKey.appStorage("voice-call-uploads", false)
 
     /** Demo Mode: voice calls play as media so a recording captures them. Off by default. */
@@ -87,9 +87,6 @@ object SharedKeys {
 
     /** Your own xAI key for Grok Voice calls; never sent to the OpenCode server. */
     val xaiAPIKey = SharedKey.keychain<String?>("xai-api-key", null)
-
-    /** The random key that owns this phone's uploaded voice calls; whoever has it can view them. Made on first upload. */
-    val developerModeOwner = SharedKey.keychain<String?>("voice-call-upload-owner", null)
 
     /**
      * SHA-256 fingerprint of the last voice key and model accepted by the preflight. Not a

@@ -5,6 +5,7 @@ import ai.opencode.server.model.GuardAnswer
 import ai.opencode.server.model.GuardScope
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePermissionRequest
+import ai.opencode.server.model.privateRead
 import ai.opencode.server.model.question
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -20,6 +21,18 @@ class GuardWordsTests {
         OpenCodePermissionRequest.serializer(),
         """{"id":"per_1","sessionID":"ses_1","action":"bash","resources":["rm -r summer"],"metadata":{"guard":$guard}}""",
     )
+
+    @Test
+    fun whoseModelReadsItIsSaidEvenWithNothingElseToAllow() {
+        val only = request(
+            """{"mode":"big","asked":1798000000000,"folder":"/home/a","always":[],"findings":[],
+                "private":{"what":"keys","target":"/home/a/.env","model":"m-1","provider":"p-1"}}""",
+        )
+        // No findings, so the plain Allow panel asks; a yes there counts as told, so it has the words.
+        assertNull(only.question)
+        assertEquals("A key file will be read by m-1 through p-1.", GuardWords.privateRead(only.privateRead!!))
+        assertNull(request(wholeFolder).privateRead)
+    }
 
     private val wholeFolder = """
         {"mode":"big","asked":1798000000000,"folder":"/home/a/holiday","command":"rm -r summer","always":["folder","everywhere"],

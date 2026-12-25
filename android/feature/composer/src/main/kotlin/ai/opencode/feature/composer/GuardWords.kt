@@ -5,6 +5,7 @@ import ai.opencode.core.strings.localizedPlural
 import ai.opencode.server.model.GuardAnswer
 import ai.opencode.server.model.GuardFinding
 import ai.opencode.server.model.GuardLevel
+import ai.opencode.server.model.GuardPrivate
 import ai.opencode.server.model.GuardQuestion
 import ai.opencode.server.model.GuardScope
 import ai.opencode.server.model.OpenCodeJSONValue
@@ -30,6 +31,22 @@ object GuardWords {
 
     fun title(agent: String, question: GuardQuestion): String =
         localized(R.string.composer_guard_title, agent, wants(question.first))
+
+    fun privateRead(read: GuardPrivate): String {
+        val what = localized(
+            when (read.what) {
+                "mail" -> R.string.composer_guard_private_mail
+                "keys" -> R.string.composer_guard_private_keys
+                "server" -> R.string.composer_guard_private_server
+                else -> R.string.composer_guard_private_other
+            },
+        )
+        return if (read.model.isEmpty() || read.provider.isEmpty()) {
+            localized(R.string.composer_guard_private_unknown, what)
+        } else {
+            localized(R.string.composer_guard_private, what, read.model, read.provider)
+        }
+    }
 
     fun wants(finding: GuardFinding): String {
         val isPath = finding.kind in setOf("delete", "wipe", "overwrite", "change")

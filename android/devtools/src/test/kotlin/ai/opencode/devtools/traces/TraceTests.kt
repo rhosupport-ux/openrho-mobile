@@ -21,7 +21,6 @@ import ai.opencode.devtools.DevToolsClient
 import ai.opencode.devtools.Troubleshooting
 import ai.opencode.devtools.traces.TraceUploadsFeature.Action
 import ai.opencode.devtools.traces.TraceUploadsFeature.State
-import ai.opencode.server.DeveloperModeUploads
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -59,6 +58,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.io.File
 import java.nio.file.Files
 import java.time.Instant
 import java.util.Base64
@@ -124,20 +124,17 @@ class TraceUploadsTests {
         State.Report(id = id, context = context, destination = destination)
 
     @Test
-    fun nothingOpensOrUploadsWithDeveloperModeOff() = storeTest { job ->
-        val uploads = Recorded<ProblemReportBundle>()
-        val store = store(job) {
-            this[TraceUploader] = TraceUploader(isEnabled = { false }, upload = { bundle -> uploads.append(bundle); true })
-        }
+    fun nothingOpensWithDeveloperModeOff() = storeTest { job ->
+        val store = store(job) { this[ProblemReporting] = ProblemReporting(isEnabled = { false }) }
         store.send(Action.Task)
         store.send(Action.ReportProblemTapped(context, null))
-        assertTrue(uploads.value.isEmpty())
+        store.finish()
     }
 
     @Test
-    fun noAutomaticTriggerUploadsAnythingAndACrashIsSavedForTheNextReport() = storeTest { job ->
-        val uploads = Recorded<ProblemReportBundle>()
-        val copied = Recorded<String>()
+    fun withNoSessionTheReportIsSharedFromThisPhoneWithThePreviousRun() = storeTest { job ->
+        val bundles = Recorded<ProblemReportBundle>()
+        val types = Recorded<String>()
         val screenshotCalls = Recorded<Unit>()
         val directory = Files.createTempDirectory("reports-test-").toFile()
         try {
@@ -151,32 +148,35 @@ class TraceUploadsTests {
 
             val store = store(job, State(crashedLastRun = true)) {
                 this[DateClient] = DateClient.constant(Instant.ofEpochSecond(10_000))
-                this[PasteboardClient] = PasteboardClient(setURL = {}, setString = { copied.append(it) })
                 this[ProblemReportCapture] = ProblemReportCapture {
                     screenshotCalls.append(Unit)
                     byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte())
                 }
                 this[DiagnosticsRecorder] = recorder
-                this[DevToolsClient] = DevToolsClient(appLog = { listOf("2026-10-18T12:00:00Z info app: Launch") })
-                this[TraceUploader] = TraceUploader(isEnabled = { true }, upload = { bundle -> uploads.append(bundle); true })
+                this[DevToolsClient] = DevToolsClient(
+                    appLog = { listOf("2026-10-18T12:00:00Z info app: Launch") },
+                    writeBundle = { bundle -> bundles.append(bundle); File("report.zip") },
+                    shareFile = { _, type -> types.append(type) },
+                )
+                this[ProblemReporting] = ProblemReporting(isEnabled = { true })
             }
 
-            // Launching does not upload anything automatically, even with a crash noted.
+            // Launching shares nothing by itself, even with a crash noted.
             store.send(Action.Task)
-            assertTrue(uploads.value.isEmpty())
+            assertTrue(bundles.value.isEmpty())
 
-            // Opening the sheet and pressing Send uploads the report with the previous run attached,
-            // and no screenshot when the toggle is left off by default.
             store.send(Action.ReportProblemTapped(context, null)) { it.copy(report = report()) }
             store.send(Action.NoteChanged("Stream hung on resume")) { it.copy(report = it.report?.copy(note = "Stream hung on resume")) }
             store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-            store.receive(Action.Uploaded(id, true), timeout = kotlin.time.Duration.parse("5s")) {
-                it.copy(crashedLastRun = false, report = it.report?.copy(phase = State.Report.Phase.Sent))
+            // The share sheet opens and the report stays, note and all, until the person closes it.
+            store.receive(Action.Shared(id, true), timeout = kotlin.time.Duration.parse("5s")) {
+                it.copy(crashedLastRun = false, report = it.report?.copy(phase = State.Report.Phase.Composing))
             }
             assertEquals(listOf("confirm"), haptics.value)
             assertEquals("Screenshot is off by default", 0, screenshotCalls.value.size)
+            assertEquals(listOf("application/zip"), types.value)
 
-            val bundle = uploads.value.first()
+            val bundle = bundles.value.first()
             assertTrue(bundle.report.crashedLastRun)
             assertEquals("Stream hung on resume", bundle.report.note)
             assertEquals("ses_1", bundle.report.context.sessionID)
@@ -185,41 +185,37 @@ class TraceUploadsTests {
             assertNotNull(bundle.files[ProblemReportBundle.File.APP_LOG])
             assertNull(bundle.files[ProblemReportBundle.File.SCREENSHOT])
 
-            store.send(Action.CopyReportIDTapped) { it.copy(report = it.report?.copy(copiedReportID = true)) }
-            assertEquals(listOf("confirm", "tap"), haptics.value)
             store.send(Action.CancelTapped) { it.copy(report = null) }
             store.finish()
-            assertEquals(listOf("00000000"), copied.value)
         } finally {
             directory.deleteRecursively()
         }
     }
 
     @Test
-    fun failedSendShowsErrorAndRetriesOnTryAgainWithOptionalScreenshot() = storeTest { job ->
-        val uploads = Recorded<ProblemReportBundle>()
+    fun aShareSheetThatCantOpenSaysSoAndTriesAgain() = storeTest { job ->
+        val bundles = Recorded<ProblemReportBundle>()
         var attempt = 0
         val jpeg = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte())
         val store = store(job) {
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(1_000))
             this[ProblemReportCapture] = ProblemReportCapture { jpeg }
-            this[TraceUploader] = TraceUploader(isEnabled = { true }, upload = { bundle ->
-                uploads.append(bundle)
-                synchronized(this@TraceUploadsTests) { attempt += 1; attempt > 1 }
-            })
+            this[ProblemReporting] = ProblemReporting(isEnabled = { true })
+            this[DevToolsClient] = DevToolsClient(
+                writeBundle = { bundle -> bundles.append(bundle); File("report.zip") },
+                shareFile = { _, _ -> synchronized(this@TraceUploadsTests) { attempt += 1; check(attempt > 1) } },
+            )
         }
 
         store.send(Action.ReportProblemTapped(context, null)) { it.copy(report = report()) }
         store.send(Action.IncludeScreenshotChanged(true)) { it.copy(report = it.report?.copy(includesScreenshot = true)) }
         store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        store.receive(Action.Uploaded(id, false)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Failed)) }
-        assertEquals(listOf("confirm"), haptics.value)
-
+        store.receive(Action.Shared(id, false)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Failed)) }
         store.send(Action.TryAgainTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        store.receive(Action.Uploaded(id, true)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent)) }
+        store.receive(Action.Shared(id, true)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Composing)) }
         assertEquals(listOf("confirm", "confirm"), haptics.value)
-        assertEquals(2, uploads.value.size)
-        assertArrayEquals(jpeg, uploads.value.last().files[ProblemReportBundle.File.SCREENSHOT])
+        assertEquals(2, bundles.value.size)
+        assertArrayEquals(jpeg, bundles.value.last().files[ProblemReportBundle.File.SCREENSHOT])
     }
 
     private data class Prompt(val sessionID: String, val text: String, val files: List<OpenCodeFileReference>, val messageID: String, val delivery: OpenCodeDelivery)
@@ -228,6 +224,7 @@ class TraceUploadsTests {
     fun aSentReportReachesItsSessionWithTheReportAttached() = storeTest { job ->
         val prompts = Recorded<Prompt>()
         val uploads = Recorded<Triple<String?, String, String>>()
+        val copied = Recorded<String>()
         val clock = TestClock()
         val gate = Gate()
         val destination = ProblemReportDestination(server = server, sessionID = "ses_1", directory = "/work/app")
@@ -236,7 +233,8 @@ class TraceUploadsTests {
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(10_000))
             this[Clock] = clock
             this[DiagnosticsRecorder] = recorder
-            this[TraceUploader] = TraceUploader(isEnabled = { true }, upload = { true }, traceURL = { id -> "https://logs.example/c/owner/t/${id.toString().uppercase()}" })
+            this[ProblemReporting] = ProblemReporting(isEnabled = { true })
+            this[PasteboardClient] = PasteboardClient(setURL = {}, setString = { copied.append(it) })
             // The composer's upload, then a prompt that carries the file.
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 uploadFile = { _, directory, file, name ->
@@ -253,18 +251,20 @@ class TraceUploadsTests {
         store.send(Action.ReportProblemTapped(context, destination)) { it.copy(report = report(destination = destination)) }
         store.send(Action.NoteChanged("Composer jumped")) { it.copy(report = it.report?.copy(note = "Composer jumped")) }
         store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        store.receive(Action.Uploaded(id, true)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent)) }
-        // Closing the sheet once it's uploaded lets the session message finish.
-        store.send(Action.Dismissed) { it.copy(report = null) }
         gate.yield()
-        store.receive(Action.SentToSession(id, true), timeout = kotlin.time.Duration.parse("5s")) { it.copy(toast = State.Toast.SentToSession) }
+        store.receive(Action.SentToSession(id, true), timeout = kotlin.time.Duration.parse("5s")) {
+            it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent), toast = State.Toast.SentToSession)
+        }
         assertEquals(listOf("confirm", "success"), haptics.value)
+        store.send(Action.CopyReportIDTapped) { it.copy(report = it.report?.copy(copiedReportID = true)) }
+        store.send(Action.Dismissed) { it.copy(report = null) }
+        assertEquals(listOf("00000000"), copied.value)
 
         assertEquals(1, prompts.value.size)
         val (sessionID, text, files, messageID, delivery) = prompts.value.first()
         assertEquals("ses_1", sessionID)
         assertEquals(OpenCodeDelivery.Queue, delivery)
-        assertEquals(ProblemReportBuilder.sessionMessageID(id, followUp = false), messageID)
+        assertEquals(ProblemReportBuilder.sessionMessageID(id), messageID)
         // The message stays short; the full report rides as a file the agent reads with its tools.
         assertEquals(listOf(OpenCodeFileReference(name = "report-00000000.md", mime = "text/markdown", path = "/tmp/opencode/uploads/1/report-00000000.md")), files)
         val lines = text.split("\n")
@@ -272,7 +272,6 @@ class TraceUploadsTests {
         assertEquals(
             listOf(
                 "Sent from Report a Problem in the OpenRho Android app (Developer Mode). Report ID: 00000000-0000-0000-0000-000000000000",
-                "Trace (timeline, app log): https://logs.example/c/owner/t/00000000-0000-0000-0000-000000000000",
                 "",
                 "> Composer jumped",
                 "",
@@ -299,7 +298,7 @@ class TraceUploadsTests {
     }
 
     @Test
-    fun aFailedUploadStillSendsTheSummaryInlineWhereFilesArentSupported() = storeTest { job ->
+    fun whereFilesArentSupportedTheReportGoesInlineAndTryAgainIsAdmittedOnce() = storeTest { job ->
         val prompts = Recorded<String>()
         val attachmentUploads = Recorded<Unit>()
         val messageIDs = Recorded<String?>()
@@ -308,11 +307,7 @@ class TraceUploadsTests {
         val store = store(job) {
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(10_000))
             this[Clock] = ImmediateClock()
-            this[TraceUploader] = TraceUploader(
-                isEnabled = { true },
-                upload = { synchronized(this@TraceUploadsTests) { attempt += 1; attempt > 1 } },
-                traceURL = { id -> "https://logs.example/c/owner/t/${id.toString().uppercase()}" },
-            )
+            this[ProblemReporting] = ProblemReporting(isEnabled = { true })
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 uploadFile = { _, _, _, _ ->
                     attachmentUploads.append(Unit)
@@ -322,6 +317,8 @@ class TraceUploadsTests {
                     prompts.append(text)
                     val current = PromptContext.messageID.current()
                     messageIDs.append(current)
+                    val first = synchronized(this@TraceUploadsTests) { attempt += 1; attempt == 1 }
+                    if (first) throw OpenCodeClientError("Session not found.", statusCode = 404)
                     current ?: "msg_1"
                 },
             )
@@ -329,36 +326,23 @@ class TraceUploadsTests {
 
         store.send(Action.ReportProblemTapped(context, destination)) { it.copy(report = report(destination = destination)) }
         store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        // Try Again waits until the summary has settled in the session.
-        store.receive(Action.Uploaded(id, false))
         // No file support: remembered, and the whole summary goes inline.
         store.receive(Action.UploadsUnsupported(server.persistenceID))
-        store.receive(Action.SentToSession(id, true)) {
-            it.copy(report = it.report?.copy(deliveredToSession = true, phase = State.Report.Phase.Failed), toast = State.Toast.SentToSession)
+        store.receive(Action.SentToSession(id, false)) {
+            it.copy(report = it.report?.copy(phase = State.Report.Phase.Failed), toast = State.Toast.SessionFailed)
         }
         store.receive(Action.ToastExpired) { it.copy(toast = null) }
-        assertEquals(1, prompts.value.size)
-        assertTrue(prompts.value[0].contains("The trace upload failed, so only this summary arrived."))
-        assertFalse(prompts.value[0].contains("https://logs.example"))
         assertTrue(prompts.value[0].contains("## OpenRho Android: Problem report"))
 
         store.send(Action.TryAgainTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        store.receive(Action.Uploaded(id, true)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent)) }
-        store.receive(Action.SentToSession(id, true)) { it.copy(toast = State.Toast.SentToSession) }
+        store.receive(Action.SentToSession(id, true)) {
+            it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent), toast = State.Toast.SentToSession)
+        }
         store.receive(Action.ToastExpired) { it.copy(toast = null) }
-        assertEquals(2, prompts.value.size)
-        assertEquals(
-            "[problem report 00000000 · trace uploaded]\nThe retry uploaded the trace for report 00000000-0000-0000-0000-000000000000: https://logs.example/c/owner/t/00000000-0000-0000-0000-000000000000",
-            prompts.value[1],
-        )
-        assertEquals(listOf("confirm", "success", "confirm", "success"), haptics.value)
-        // Stable per report, and the summary and the link differ, so the server admits each once
-        // however often they're sent.
-        assertEquals(
-            listOf(ProblemReportBuilder.sessionMessageID(id, followUp = false), ProblemReportBuilder.sessionMessageID(id, followUp = true)),
-            messageIDs.value,
-        )
-        assertNotEquals(messageIDs.value[0], messageIDs.value[1])
+        assertEquals(prompts.value[0], prompts.value[1])
+        assertEquals(listOf("confirm", "error", "confirm", "success"), haptics.value)
+        // Stable per report, so the server admits it once however often it's sent.
+        assertEquals(listOf(ProblemReportBuilder.sessionMessageID(id), ProblemReportBuilder.sessionMessageID(id)), messageIDs.value)
         assertTrue(messageIDs.value[0]?.startsWith("msg_") == true)
 
         // The next report to this server doesn't try to attach.
@@ -366,9 +350,8 @@ class TraceUploadsTests {
         store.send(Action.Dismissed) { it.copy(report = null) }
         store.send(Action.ReportProblemTapped(context, destination)) { it.copy(report = report(id = second, destination = destination)) }
         store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        store.receive(Action.Uploaded(second, true)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent)) }
         store.receive(Action.SentToSession(second, true)) {
-            it.copy(report = it.report?.copy(deliveredToSession = true), toast = State.Toast.SentToSession)
+            it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent), toast = State.Toast.SentToSession)
         }
         store.receive(Action.ToastExpired) { it.copy(toast = null) }
         assertEquals(1, attachmentUploads.value.size)
@@ -383,7 +366,7 @@ class TraceUploadsTests {
         val store = store(job) {
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(10_000))
             this[Clock] = ImmediateClock()
-            this[TraceUploader] = TraceUploader(isEnabled = { true }, upload = { true }, traceURL = { "https://logs.example/t" })
+            this[ProblemReporting] = ProblemReporting(isEnabled = { true })
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 uploadFile = { _, _, _, _ -> flow { throw OpenCodeClientError("The server returned HTTP 500.", statusCode = 500) } },
                 sendDeliveredPrompt = { _, _, text, _ ->
@@ -395,14 +378,13 @@ class TraceUploadsTests {
 
         store.send(Action.ReportProblemTapped(context, destination)) { it.copy(report = report(destination = destination)) }
         store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        store.receive(Action.Uploaded(id, true)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent)) }
         // A one-off failure isn't remembered as unsupported.
         store.receive(Action.SentToSession(id, true)) {
-            it.copy(report = it.report?.copy(deliveredToSession = true), toast = State.Toast.SentToSession)
+            it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent), toast = State.Toast.SentToSession)
         }
         store.receive(Action.ToastExpired) { it.copy(toast = null) }
         assertEquals(1, prompts.value.size)
-        assertTrue(prompts.value[0].contains("Trace (timeline, app log): https://logs.example/t"))
+        assertFalse(prompts.value[0].contains("Trace ("))
         assertTrue(prompts.value[0].contains("## OpenRho Android: Problem report"))
     }
 
@@ -414,7 +396,7 @@ class TraceUploadsTests {
         val store = store(job) {
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(10_000))
             this[Clock] = ImmediateClock()
-            this[TraceUploader] = TraceUploader(isEnabled = { true }, upload = { false }, traceURL = { "https://logs.example/t" })
+            this[ProblemReporting] = ProblemReporting(isEnabled = { true })
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 uploadFile = { _, _, _, name -> flowOf(OpenCodeUploadEvent.Finished("/tmp/$name")) },
                 sendPrompt = { _, _, _, _, _, _, _ ->
@@ -427,7 +409,6 @@ class TraceUploadsTests {
 
         store.send(Action.ReportProblemTapped(context, destination)) { it.copy(report = report(destination = destination)) }
         store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        store.receive(Action.Uploaded(id, false))
         started.await()
         // Still sending to the session: Try Again does nothing.
         store.send(Action.TryAgainTapped)
@@ -442,7 +423,7 @@ class TraceUploadsTests {
         val store = store(job) {
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(10_000))
             this[Clock] = ImmediateClock()
-            this[TraceUploader] = TraceUploader(isEnabled = { true }, upload = { true }, traceURL = { "https://logs.example/t" })
+            this[ProblemReporting] = ProblemReporting(isEnabled = { true })
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 uploadFile = { _, _, _, name -> flowOf(OpenCodeUploadEvent.Finished("/tmp/$name")) },
                 sendPrompt = { _, _, _, _, _, _, _ -> throw OpenCodeClientError("Session not found.", statusCode = 404) },
@@ -451,8 +432,9 @@ class TraceUploadsTests {
 
         store.send(Action.ReportProblemTapped(context, destination)) { it.copy(report = report(destination = destination)) }
         store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
-        store.receive(Action.Uploaded(id, true)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent)) }
-        store.receive(Action.SentToSession(id, false)) { it.copy(toast = State.Toast.SessionFailed) }
+        store.receive(Action.SentToSession(id, false)) {
+            it.copy(report = it.report?.copy(phase = State.Report.Phase.Failed), toast = State.Toast.SessionFailed)
+        }
         store.receive(Action.ToastExpired) { it.copy(toast = null) }
         assertEquals(listOf("confirm", "error"), haptics.value)
     }
@@ -471,10 +453,10 @@ class TraceUploadsTests {
             val outputs = listOf(
                 ProblemReportBuilder.summary(bundle.report, hasScreenshot = false),
                 ProblemReportBuilder.summary(raw.report, hasScreenshot = false),
-                ProblemReportBuilder.sessionMessage(bundle, traceURL = null),
-                ProblemReportBuilder.sessionMessage(raw, traceURL = null),
-                DeveloperModeUploads.traceBody(bundle).toString(),
-                DeveloperModeUploads.traceBody(raw).toString(),
+                ProblemReportBuilder.sessionMessage(bundle),
+                ProblemReportBuilder.sessionMessage(raw),
+                ProblemReportBuilder.sessionMessageWithAttachment(bundle),
+                ProblemReportBuilder.attachment(bundle),
             )
             for (output in outputs) {
                 assertFalse(output, output.contains("://"))
@@ -485,75 +467,6 @@ class TraceUploadsTests {
         }
     }
 
-    @Test
-    fun traceUploadRidesSendRetryPolicy() = runBlocking {
-        assertEquals(RetryPolicy.send, TraceUploadsFeature.RETRY_POLICY)
-        val device = ProblemReportDevice(appVersion = "0.1.0", build = "37", distribution = "TestFlight", system = "iOS 26.0", model = "iPhone18,2")
-        val bundle = ProblemReportBuilder.make(
-            id = UUID.fromString("4DB11E09-4794-431A-897C-F9571032F194"),
-            context = context, device = device, now = Instant.ofEpochSecond(1_000),
-            events = emptyList(), screenshot = null,
-        )
-        val attempts = AtomicInteger(0)
-        val clock = SleepRecordingClock()
-        val ok = withDependenciesSuspending({ this[SharedStore] = SharedStore.inMemory() }) {
-            NetworkRetry.policy.withValue(TraceUploadsFeature.RETRY_POLICY) {
-                NetworkRetry.clock.withValue(clock) {
-                    NetworkRetry.environment.withValue(RetryEnvironment.online(unit = 0.0)) {
-                        DeveloperModeUploads.upload(bundle) { request ->
-                            if (attempts.incrementAndGet() < 3) throw SocketException("Connection reset")
-                            Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(201).message("Created")
-                                .body(ByteArray(0).toResponseBody()).build()
-                        }
-                    }
-                }
-            }
-        }
-        assertTrue(ok)
-        assertEquals(3, attempts.get())
-        assertEquals(2, clock.sleeps.size)
-    }
-
-    /** Sleeps return at once, each recorded. */
-    private class SleepRecordingClock : Clock {
-        private var time = Duration.ZERO
-        val sleeps = mutableListOf<Duration>()
-        override fun now(): Duration = synchronized(this) { time }
-        override suspend fun sleep(duration: Duration) = synchronized(this) {
-            sleeps += duration
-            time += duration
-        }
-    }
-
-    @Test
-    fun theTraceBodyMatchesTheWorker() {
-        val device = ProblemReportDevice(appVersion = "0.1.0", build = "37", distribution = "TestFlight", system = "iOS 26.0", model = "iPhone18,2")
-        val jpeg = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte())
-        val bundle = ProblemReportBuilder.make(
-            id = UUID.fromString("4DB11E09-4794-431A-897C-F9571032F194"),
-            note = "Button did not respond",
-            context = ProblemReportContext(sessionID = "ses_abc", serverID = "srv_1", screen = "Session"), device = device,
-            now = Instant.ofEpochSecond(1_000),
-            events = listOf(event("app_launch", kind = DiagnosticsEvent.Kind.Lifecycle)),
-            appLog = listOf("2026-10-18T12:00:00Z info app: Launch"),
-            screenshot = jpeg,
-        )
-        val body = DeveloperModeUploads.traceBody(bundle)
-        fun JsonObject.string(key: String): String? = this[key]?.jsonPrimitive?.content
-        assertEquals("4DB11E09-4794-431A-897C-F9571032F194", body.string("id"))
-        assertEquals("report", body.string("trigger"))
-        assertEquals("Problem report", body.string("title"))
-        assertEquals("Button did not respond", body.string("note"))
-        assertEquals("ses_abc", body.string("sessionID"))
-        assertEquals("srv_1", body.string("serverID"))
-        assertEquals("ses_abc", body["context"]?.jsonObject?.string("sessionID"))
-        assertEquals("srv_1", body["context"]?.jsonObject?.string("serverID"))
-        assertEquals("iPhone18,2", body["device"]?.jsonObject?.string("model"))
-        val files = body.getValue("files").jsonObject
-        assertEquals(Base64.getEncoder().encodeToString(jpeg), files.string("screenshot.jpg"))
-        assertTrue(files.string("timeline.json")?.contains("app_launch") == true)
-        assertTrue(files.string("app-log.txt")?.contains("info app: Launch") == true)
-    }
 }
 
 class DiagnosticsPrivacyTests {

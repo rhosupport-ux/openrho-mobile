@@ -86,7 +86,6 @@
         "android/feature/settings/src/main/res/values-zh-rTW/strings.xml",
         "android/feature/settings/src/main/res/values/strings.xml",
         "android/feature/system/src/main/kotlin/ai/opencode/feature/system/notifications/SessionNotifications.kt",
-        "android/server/src/main/kotlin/ai/opencode/server/DeveloperModeUploads.kt",
         "ios/OpenCode/Settings/AboutView.swift",
         "ios/OpenCode/Settings/SettingsView.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-10-09-04-always-notify.swift",
@@ -97,7 +96,7 @@
         "ios/Project.swift",
         "ios/docs/drawer-and-settings.md"
       ],
-      "changes": "No upstream services in store builds: the notification relay URL and the Send Feedback report key are empty; Android registration returns before any permission check or push token while there is no relay, and the upstream Firebase configuration (firebase.xml) is removed; the share sheet keeps and sends no relay callback, including one an earlier install saved; Google Play installs upload no Developer Mode diagnostics to the upstream log server, and there Developer Mode offers no Report a Problem and no voice-log upload (DeveloperMode.uploads) and its copy says nothing leaves the phone; Settings shows Notifications as 'Not available yet' and an Email Support row (support@rhobear.ai, copy fallback) on both apps; Privacy Policy and Support links go to rhobear.ai and support@rhobear.ai; What's New copy for Send Feedback and the notification entries says what OpenRho offers; new Android strings translated into every supported language.",
+      "changes": "No upstream services in store builds: the notification relay URL and the Send Feedback report key are empty; Android registration returns before any permission check or push token while there is no relay, and the upstream Firebase configuration (firebase.xml) is removed; the share sheet keeps and sends no relay callback, including one an earlier install saved; Google Play installs upload no Developer Mode diagnostics to the upstream log server, and there Developer Mode offers no Report a Problem and no voice-log upload (DeveloperMode.uploads) and its copy says nothing leaves the phone; Settings shows Notifications as 'Not available yet' and an Email Support row (support@rhobear.ai, copy fallback) on both apps; Privacy Policy and Support links go to rhobear.ai and support@rhobear.ai; What's New copy for Send Feedback and the notification entries says what OpenRho offers; new Android strings translated into every supported language. Android 1.1 uploads no diagnostics or voice logs at all: DeveloperModeUploads.kt and VoiceLogUploader.kt are removed, a problem report goes to the person's own computer or their share sheet, and the upstream project's favicon address and repository picture are removed.",
       "modified_at": "2026-12-16"
     }
   ]

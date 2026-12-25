@@ -985,7 +985,6 @@ class VoiceDelegatorWorkspace(
         val fresh = session.id !in explained
         val files = mutableListOf<OpenCodeFileReference>()
         var inlineCallLog: String? = null
-        var callLogURL: String? = null
         var callLogAttached = false
 
         val log = if (attachCallLog) start.callLogSnapshot() else null
@@ -1033,12 +1032,6 @@ class VoiceDelegatorWorkspace(
                 if (inlineText.isNotEmpty()) inlineCallLog = inlineText
             }
             callLogAttached = files.isNotEmpty() || inlineCallLog != null
-            val uploader = dependency(VoiceLogUploader)
-            if (callLogAttached && uploader.isEnabled() &&
-                RetryBudget.bounded(minOf(start.latency.upload, budget.remaining)) { uploader.upload(log) } == true
-            ) {
-                callLogURL = uploader.url(log.id)
-            }
         }
 
         val text = VoiceHandoff.format(
@@ -1048,7 +1041,6 @@ class VoiceDelegatorWorkspace(
             framing = null,
             header = if (fresh) VoiceHandoff.Header.full else VoiceHandoff.Header.continued,
             callLogAttached = callLogAttached,
-            callLogURL = callLogURL,
             inlineCallLog = inlineCallLog,
             appState = appState,
             screenshotAttached = attachments.any { file -> file.mime.startsWith("image/") && start.pictures.none { it.id == file.id } },

@@ -234,6 +234,12 @@
     <string name="composer_guard_connector_send">send something with %1$s</string>
     <string name="composer_guard_connector_delete">delete something in %1$s</string>
     <string name="composer_guard_connector_unmarked">use %1$s, which does not say whether it changes something</string>
+    <string name="composer_guard_private">%1$s will be read by %2$s through %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s will be read by a model this computer cannot name.</string>
+    <string name="composer_guard_private_mail">Your mail</string>
+    <string name="composer_guard_private_keys">A key file</string>
+    <string name="composer_guard_private_server">A server’s content</string>
+    <string name="composer_guard_private_other">Something private of yours</string>
     <string name="composer_guard_where">Where</string>
     <string name="composer_guard_to">To</string>
     <string name="composer_guard_about">About</string>

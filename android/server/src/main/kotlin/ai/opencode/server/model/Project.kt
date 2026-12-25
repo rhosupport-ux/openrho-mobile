@@ -48,19 +48,9 @@ internal object OpenCodeProjectIconSerializer : ElementSerializer<OpenCodeProjec
 
 /** Deterministic project name, initial and source precedence shared with desktop (`@opencode/ui/project-avatar`). */
 object ProjectMark {
-    /** Project IDs for the OpenCode repository. */
-    val openCodeProjectIDs: Set<String> = setOf(
-        "012780c4098d08caa4ea8c479ed0a4690489f38d",
-        "476fbfe6befa9e63ddd7f9ae71655999a0104256",
-        "4b0ea68d7af9a6031a7ffda7ad66e0cb83315750",
-    )
-
-    const val OPEN_CODE_FAVICON_URL = "https://opencode.ai/favicon.svg"
-
     fun avatarSource(projectID: String? = null, icon: OpenCodeProjectIcon?): String? {
         icon?.override?.takeIf { it.isNotEmpty() }?.let { return it }
         if (!icon?.color.isNullOrEmpty()) return null
-        if (projectID != null && projectID in openCodeProjectIDs) return OPEN_CODE_FAVICON_URL
         return icon?.url
     }
 
