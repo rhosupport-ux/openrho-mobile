@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">ការទាញយកម៉ូដែល</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">បានផ្អាកនៅ %1$d%%</string>
+    <string name="phone_download_checking">កំពុងពិនិត្យឯកសារ…</string>
+    <string name="phone_download_ready">រួចរាល់</string>
+    <string name="phone_download_failed">មិនអាចទាញយកបាន</string>
+    <string name="phone_download_waiting">កំពុងរង់ចាំ</string>
+    <string name="phone_download_pause">ផ្អាក</string>
 </resources>

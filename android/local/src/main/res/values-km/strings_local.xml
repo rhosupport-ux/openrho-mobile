@@ -1,21 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">ទូរសព្ទនេះ</string>
+    <string name="local_this_tablet">ថេប្លេតនេះ</string>
+    <string name="local_chat_gone">ការជជែកនេះបាត់ហើយ</string>
     <string name="local_chat_delete_failed">មិនអាចលុបការជជែកនេះបានទេ</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">មិនអាចរក្សាទុកការជជែកនេះនៅលើឧបករណ៍នេះ (%1$s)</string>
     <string name="local_still_answering">កំពុងឆ្លើយនៅឡើយ។ ឈប់វាសិន ឬរង់ចាំ។</string>
     <string name="local_answering_elsewhere">កំពុងឆ្លើយក្នុងការជជែកផ្សេងទៀតនៅឡើយ។ ឈប់មួយនោះសិន ឬរង់ចាំ។</string>
     <string name="local_text_only">ម៉ូដែលនៅលើ%1$sនេះអានតែអត្ថបទប៉ុណ្ណោះ។ ផ្ញើវាទៅកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="local_no_words">ម៉ូដែលបានឈប់មុនពេលឆ្លើយ។ និយាយដោយប្រើពាក្យផ្សេង ឬជ្រើសរើសម៉ូដែលធំជាងនេះ។</string>
     <string name="local_model_stopped">ម៉ូដែលនៅលើ%1$sនេះបានឈប់។ ផ្ញើសារម្តងទៀត ឬជ្រើសរើសម៉ូដែលតូចជាងនេះ។</string>
     <string name="local_left_the_app">ការឆ្លើយបានឈប់នៅពេលអ្នកចេញពីកម្មវិធី។ ម៉ូដែលនៅលើ%1$sនេះអាចឆ្លើយបានតែនៅពេលកម្មវិធីកំពុងបើកប៉ុណ្ណោះ។</string>
+    <string name="local_question_answered">សំណួរនេះត្រូវបានឆ្លើយរួចហើយ</string>
     <string name="local_tool_stopped">បានឈប់</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s មិនបានឆ្លើយទេ។</string>
+    <string name="local_hand_over_too_old">%1$s មិនទាន់អាចទទួលយកការជជែកបានទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho នៅទីនោះ។</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">មិនអាចប្រគល់ការជជែកនេះទៅ %1$s បានទេ។ %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">មិនមានម៉ូដែលនៅលើឧបករណ៍នេះ (%1$s) ទេ។ យកមួយនៅក្នុងការកំណត់ ក្រោមម៉ូដែល។</string>
+    <string name="local_model_gone">ម៉ូដែលរបស់ការជជែកនេះលែងនៅលើឧបករណ៍នេះ (%1$s) ទៀតហើយ។ ជ្រើសរើសមួយផ្សេងទៀត។</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">ការចូលគណនីត្រូវបានបិទ ដូច្នេះគ្មានអ្វីផ្លាស់ប្តូរទេ។ ប៉ះម្តងទៀតនៅពេលអ្នករួចរាល់។</string>
     <string name="local_connector_sign_in_failed">ការចូលគណនីនៅទីនេះមិនដំណើរការទេ។ ប្រសិនបើអ្នកបង្កើតឧបករណ៍តភ្ជាប់បានផ្តល់សោឱ្យអ្នក សូមបិទភ្ជាប់វាហើយព្យាយាមម្តងទៀត។</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">គ្មានការឆ្លើយតបនៅអាសយដ្ឋាននេះទេ។ ពិនិត្យមើលវា និងពិនិត្យថា%1$sនេះមានអ៊ីនធឺណិត។</string>
+    <string name="local_connector_not_a_connector">អាសយដ្ឋាននេះឆ្លើយ ប៉ុន្តែមិនដូចឧបករណ៍តភ្ជាប់ទេ។ ពិនិត្យជាមួយអ្នកដែលបានឱ្យវាដល់អ្នក។</string>
+    <string name="local_connector_already_here">ឧបករណ៍តភ្ជាប់នេះមានរួចហើយនៅទីនេះ។</string>
+    <string name="local_connector_no_tools">ឧបករណ៍តភ្ជាប់នេះមិនទាន់មានឧបករណ៍ទេ។</string>
+    <string name="local_connector_bad_address">នេះមិនមែនជាអាសយដ្ឋានទេ។ វាមើលទៅដូច https://example.com/mcp។</string>
+    <string name="local_connector_full">ឧបករណ៍ %1$d ត្រូវបានបើក ហើយម៉ូដែលលើទូរសព្ទមិនអាចញែកច្រើនជាងនេះបានទេ។ បិទមួយជាមុនសិន។</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">ឧបករណ៍នេះ (%1$s) មិនអាចរក្សាទុកនេះបានទេ។ ពិនិត្យថាតើវានៅមានទំហំទំនេរឬទេ។</string>
 </resources>

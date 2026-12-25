@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">គ្មានអ៊ីនធឺណិត</string>
     <string name="voice_provider_place_phone">ទូរសព្ទនេះ</string>
     <string name="voice_provider_place_tablet">ថេប្លេតនេះ</string>
+    <string name="voice_provider_brand_computer_account">គណនីនៃកុំព្យូទ័ររបស់អ្នក</string>
     <string name="voice_provider_brand_openai_account">គណនី OpenAI របស់អ្នក</string>
     <string name="voice_provider_name">%1$s លើ %2$s</string>
     <string name="voice_provider_subtitle">លើ %1$s</string>
@@ -128,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">បន្ថែមសោ API %1$s របស់អ្នក ដើម្បីហៅពី%2$sនេះ។</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">ទូរសព្ទនេះមិនអាចបំប្លែងការនិយាយទៅជាពាក្យបានឥឡូវនេះទេ។ សូមសាកល្បងម្តងទៀតបន្តិចទៀត។</string>
     <string name="voice_error_microphone_denied">អនុញ្ញាតឱ្យប្រើមីក្រូហ្វូនក្នុងការកំណត់ ដើម្បីនិយាយជាមួយសម័យរបស់អ្នក។</string>
     <string name="voice_error_audio_format_unavailable">មិនគាំទ្រទម្រង់សំឡេងរបស់ឧបករណ៍នេះទេ។</string>
     <string name="voice_error_audio_engine_rejected">មិនអាចចាប់ផ្ដើមសំឡេងការហៅបានទេ។ សូមព្យាយាមម្តងទៀតបន្តិចទៀត។</string>
@@ -195,13 +197,34 @@
     <string name="voice_maker_problem_check_key">ពិនិត្យសោ</string>
     <string name="voice_maker_problem_add_key">បន្ថែមសោលើកុំព្យូទ័ររបស់អ្នក</string>
     <string name="voice_maker_problem_no_credit">អស់ក្រេឌីត</string>
+    <string name="voice_maker_problem_busy">រវល់។ សូមសាកល្បងម្តងទៀតបន្តិចទៀត</string>
+    <string name="voice_maker_problem_too_long">វែងពេកសម្រាប់វា</string>
+    <string name="voice_maker_problem_unsupported">មិនអាចធ្វើបានជាមួយម៉ូដែលនេះទេ</string>
+    <string name="voice_maker_problem_maker_down">មិនឆ្លើយ</string>
     <string name="voice_maker_says_key_refused">%1$s មិនព្រមទទួលសោនៅលើកុំព្យូទ័ររបស់អ្នកទេ។</string>
     <string name="voice_maker_says_no_key">%1$s គ្មានសោនៅលើកុំព្យូទ័ររបស់អ្នកទេ។</string>
     <string name="voice_maker_says_no_credit">%1$s គ្មានក្រេឌីតនៅសល់ទេ។</string>
+    <string name="voice_maker_says_busy">%1$s រវល់ឥឡូវនេះ។</string>
     <string name="voice_maker_says_too_long">%1$s មិនអាចអានអត្ថបទច្រើនបែបនេះបានទេ។</string>
     <string name="voice_maker_says_unsupported">%1$s មិនអាចអានដោយប្រើសំឡេងនោះបានទេ។</string>
+    <string name="voice_maker_says_maker_down">%1$s មិនឆ្លើយទេ។</string>
+    <string name="voice_maker_says_no_answer">%1$s មិនបានឆ្លើយទេ។</string>
+    <string name="voice_maker_needs_newer_openrho">កុំព្យូទ័ររបស់អ្នកត្រូវការ OpenRho កំណែថ្មីជាងនេះ។</string>
     <string name="voice_maker_reads_instead">%1$s %2$s របស់អ្នកអានមួយនេះ។</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s របស់អ្នកបានសរសេរនេះ។</string>
+    <string name="voice_maker_error_broken">មិនអាចបញ្ចប់សំឡេងបានទេ</string>
+    <string name="voice_maker_error_needs_update">ធ្វើបច្ចុប្បន្នភាព OpenRho នៅលើកុំព្យូទ័ររបស់អ្នក</string>
+    <string name="voice_maker_sample_text">សួស្តី ខ្ញុំត្រៀមខ្លួនអានចម្លើយរបស់អ្នកហើយ។</string>
+    <string name="voice_maker_price_see">តម្លៃ៖ មើល %1$s</string>
+    <string name="voice_maker_price_free">ឥតគិតថ្លៃ</string>
+    <string name="voice_maker_price_hour">ក្នុងមួយម៉ោង</string>
+    <string name="voice_maker_price_a_unit">ក្នុងមួយ %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ចូល %2$s ចេញ %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%1$s ក្រេឌីតក្នុងមួយ %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">សំឡេង %1$d</item>
     </plurals>
 </resources>
