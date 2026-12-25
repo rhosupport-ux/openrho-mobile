@@ -101,6 +101,19 @@ class PhoneMailTests {
         assertEquals(MailVerdict(true, "Pay now"), MailJudge.verdict("Here: {\"notify\": true, \"line\": \"Pay\\nnow\"}"))
     }
 
+    @Test fun oneMailTheModelFailsOnDoesNotStopTheOlderOnes() = runBlocking {
+        val book = book { mail -> if ("too long" in mail) throw IllegalStateException("does not fit") else matters(mail) }
+        server.put(1, "A <a@example.com>", "urgent old", "x")
+        server.put(2, "B <b@example.com>", "urgent middle", "x")
+        server.put(3, "C <c@example.com>", "too long, newest", "x")
+        book.addMine()
+        book.check(seen = false)
+        assertEquals(listOf("urgent middle", "urgent old"), book.state.value.items.filter { it.matters == true }.map { it.subject })
+        asked.clear()
+        book.check(seen = false)
+        assertTrue("The mail it failed on is not asked again in this run", asked.none { "too long" in it })
+    }
+
     @Test fun aMailCantEndItsFrame() = runBlocking {
         val book = book()
         book.addMine()
@@ -239,6 +252,7 @@ class PhoneMailTests {
     @Test fun theServerIsFilledInForTheOnesWeKnow() {
         assertEquals("imap.gmail.com", MailMaker.of("a@Gmail.com")?.host)
         assertEquals("imap.mail.yahoo.com", MailMaker.of("a@yahoo.co.uk")?.host)
+        assertEquals("imap.mail.yahoo.co.jp", MailMaker.of("a@yahoo.co.jp")?.host)
         assertEquals("imap.gmx.net", MailMaker.of("a@gmx.de")?.host)
         assertEquals(false, MailMaker.of("a@hotmail.com")?.takesPassword)
         assertNull(MailMaker.of("a@yahoo.example.com"))

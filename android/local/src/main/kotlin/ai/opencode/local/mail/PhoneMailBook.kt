@@ -170,17 +170,25 @@ class PhoneMailBook(
         change { it.with(box.id, fetched) }
     }
 
+    /** Mails the model failed on in this run: they wait for the next start, they do not hold up the others. */
+    private val gaveUp = mutableSetOf<String>()
+
     private suspend fun sort() {
+        var failures = 0
         for (item in kept.value.items) {
-            if (item.matters != null || item.words == null) continue
+            if (item.matters != null || item.words == null || item.id in gaveUp) continue
             val answer = try {
                 judge(MailJudge.mail("${item.sender} <${item.address}>", item.subject, item.words))
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
-                // The model was stopped or didn't fit into memory: the rest waits for the next look.
-                return
+                // This one mail failed (too long for the model, or the model went away): the next ones still get their turn.
+                // Three failures in a row mean the model is gone: the rest waits for the next look.
+                gaveUp += item.id
+                if (++failures >= 3) return
+                continue
             } ?: return
+            failures = 0
             val verdict = MailJudge.verdict(answer) ?: continue
             change { mail ->
                 mail.copy(items = mail.items.map { if (it.id == item.id) it.copy(words = null, matters = verdict.matters, line = verdict.line.ifEmpty { null }) else it })
