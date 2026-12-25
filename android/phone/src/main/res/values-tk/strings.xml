@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Model ýüklemeleri</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%%-de duruzylan</string>
+    <string name="phone_download_checking">Faýl barlanylýar…</string>
+    <string name="phone_download_ready">Taýýar</string>
+    <string name="phone_download_failed">Ýükläp bolmady</string>
+    <string name="phone_download_waiting">Garaşýar</string>
+    <string name="phone_download_pause">Pauza</string>
+</resources>

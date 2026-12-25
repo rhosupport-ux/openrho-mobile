@@ -16,6 +16,7 @@
     <string name="common_open_settings">Mở cài đặt</string>
     <string name="common_remove">Xóa</string>
     <string name="common_rename">Đổi tên</string>
+    <string name="common_loading">Đang tải</string>
     <string name="common_retry">Thử lại</string>
     <string name="common_save">Lưu</string>
     <string name="common_search">Tìm kiếm</string>

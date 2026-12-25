@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Apa yang boleh ia lakukan</string>
-    <string name="settings_may_do_every_chat">Setiap sesi</string>
-    <string name="settings_may_do_every_chat_footer">Tukarnya untuk satu sesi dalam menu sesi itu. Untuk setiap sesi, tukar pada pelayan anda.</string>
+    <string name="settings_may_do_every_chat">Setiap sembang</string>
+    <string name="settings_may_do_every_chat_footer">Tukar untuk satu sembang dalam menu sembang itu. Untuk setiap sembang, tukar pada komputer anda.</string>
     <string name="settings_may_do_mode_ask">Tanya saya dahulu</string>
     <string name="settings_may_do_mode_big">Tanya untuk perkara besar</string>
     <string name="settings_may_do_mode_go">Teruskan sahaja</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Ambil semula %1$s</string>
     <string name="settings_may_do_take_back_footer">Ambil satu semula, dan ia akan tanya anda lagi.</string>
-    <string name="settings_may_do_place_chat">Dalam satu sesi</string>
+    <string name="settings_may_do_place_chat">Dalam satu sembang</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">Dalam folder %1$s</string>
     <string name="settings_may_do_place_one_folder">Dalam satu folder</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Dengan %1$s</string>
     <string name="settings_may_do_place_one_connector">Dengan satu penyambung</string>
-    <string name="settings_may_do_place_everywhere">Di mana-mana pada pelayan ini</string>
-    <string name="settings_may_do_place_computer">Pada pelayan ini</string>
+    <string name="settings_may_do_place_everywhere">Di mana-mana pada komputer ini</string>
+    <string name="settings_may_do_place_computer">Pada komputer ini</string>
     <string name="settings_may_do_load_failed_title">Tidak dapat memuatkan apa yang boleh ia lakukan</string>
-    <string name="settings_may_do_update_title">Kemas kini OpenRho pada pelayan anda</string>
+    <string name="settings_may_do_update_title">Kemas kini OpenRho pada komputer anda</string>
     <string name="settings_may_do_update_description">Versinya belum ada senarai ini.</string>
 </resources>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">这台%1$s上的模型</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">在这台%1$s上使用模型</string>
+    <string name="settings_phone_models_chat">开始聊天</string>
+    <string name="settings_phone_models_intro">它们不需要电脑就能回答。免费，无需互联网。除非你让连接器使用，否则你的话会留在此 %1$s 上。</string>
+    <string name="settings_phone_models_cannot_run">聊天模型无法在此 %1$s 上运行。它们需要更新型的处理器。语音模型则可以。</string>
+    <string name="settings_phone_models_reading">正在检查这台%1$s上有什么</string>
+    <string name="settings_phone_models_no_internet">现在没有网络。</string>
+    <string name="settings_phone_models_no_internet_more">已有的模型仍可回答。下载和搜索要等 Wi-Fi 或移动数据。</string>
+    <string name="settings_phone_models_note_ready">%1$s 已就绪。</string>
+    <string name="settings_phone_models_note_freed">已删除 %1$s。%2$s 又有空间了。</string>
+    <string name="settings_phone_models_note_deleted">已删除 %1$s。</string>
+    <string name="settings_phone_models_on_phone">在这台%1$s上</string>
+    <string name="settings_phone_models_empty">此 %1$s 上暂无内容。</string>
+    <string name="settings_phone_models_empty_offered">此 %1$s 上暂无内容。“在此运行良好”下的模型适合它。</string>
+    <string name="settings_phone_models_space_none">还没有占用空间。</string>
+    <string name="settings_phone_models_space_used">已用 %1$s。</string>
+    <string name="settings_phone_models_space">已用 %1$s，可用 %2$s。</string>
+    <string name="settings_phone_models_runs_well_here">在这里运行良好</string>
+    <string name="settings_phone_models_runs_slowly">能运行，但很慢</string>
+    <string name="settings_phone_models_runs_slowly_more">这些模型在这里能回答，但每次你都要等得更久。</string>
+    <string name="settings_phone_models_too_big">对这台%1$s来说太大</string>
+    <string name="settings_phone_models_too_big_more">这些需要的内存超过现有的。列出它们，是让你知道还有哪些。</string>
+    <string name="settings_phone_models_fits">适合这台%1$s</string>
+    <string name="settings_phone_models_runs_well">运行良好</string>
+
+    <string name="settings_phone_models_in_use">使用中</string>
+    <string name="settings_phone_models_ready">已就绪</string>
+    <string name="settings_phone_models_paused">已暂停</string>
+    <string name="settings_phone_models_checking">检查中</string>
+    <string name="settings_phone_models_checking_file">正在检查文件</string>
+    <string name="settings_phone_models_waits_for">等待 %1$s</string>
+    <string name="settings_phone_models_paused_at">已在 %1$s 处暂停</string>
+    <string name="settings_phone_models_downloading">正在下载 %1$s</string>
+    <string name="settings_phone_models_download">下载</string>
+    <string name="settings_phone_models_pause">暂停</string>
+    <string name="settings_phone_models_resume">继续</string>
+    <string name="settings_phone_models_use">使用</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s / %2$s</string>
+
+    <string name="settings_phone_models_no_space">这需要 %1$s，而这台%3$s只剩 %2$s。请腾出一些空间后重试。</string>
+    <string name="settings_phone_models_needs_wifi">下载正在等待 Wi-Fi。请打开 Wi-Fi，或同意使用移动数据。</string>
+    <string name="settings_phone_models_offline">现在没有网络。请检查 Wi-Fi 或移动数据，然后重试。</string>
+    <string name="settings_phone_models_gated">Hugging Face 要求账户先接受提供方的条款，才会提供这个文件。请打开模型页面接受条款，然后重试。</string>
+    <string name="settings_phone_models_gone">制作者已下架此文件。未保存任何内容。请将其从列表中移除。</string>
+    <string name="settings_phone_models_wrong_file">文件与指纹不符，已被丢弃。未保留任何内容。请重试。</string>
+    <string name="settings_phone_models_use_mobile">使用移动数据</string>
+    <string name="settings_phone_models_open_page">打开页面</string>
+    <string name="settings_phone_models_remove">移除</string>
+
+    <string name="settings_phone_models_mobile_title">使用移动数据？</string>
+    <string name="settings_phone_models_mobile_message">%1$s 为 %2$s。现在获取会使用你的移动数据。</string>
+    <string name="settings_phone_models_wait_wifi">等待 Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">删除此模型？</string>
+    <string name="settings_phone_models_delete_message">%1$s 会回来。你以后可以再次获取。</string>
+    <string name="settings_phone_models_delete_message_empty">此模型将从列表中移除。你稍后可以重新获取它。</string>
+    <string name="settings_phone_models_keep">保留</string>
+
+    <string name="settings_phone_models_search">搜索 Hugging Face</string>
+    <string name="settings_phone_models_search_more">每个文件在你获取之前都会说明它在这里怎么运行。</string>
+    <string name="settings_phone_models_search_field">模型名称或提供方</string>
+    <string name="settings_phone_models_search_hint">请至少输入两个字符。</string>
+    <string name="settings_phone_models_searching">正在搜索</string>
+    <string name="settings_phone_models_search_none">没有与“%1$s”匹配的模型。</string>
+    <string name="settings_phone_models_search_none_more">试试提供方的名字，或者少用几个词。</string>
+    <string name="settings_phone_models_search_offline">搜索需要联网。请检查 Wi-Fi 或移动数据，然后重试。</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face 不接受此 %1$s 上保存的密钥。请在下方粘贴新密钥。</string>
+    <string name="settings_phone_models_search_failed">无法搜索 Hugging Face。请重试。</string>
+    <string name="settings_phone_models_search_gated">Hugging Face 要求账户先接受提供方的条款。请打开模型页面。</string>
+    <string name="settings_phone_models_needs_account">需要账户</string>
+
+    <string name="settings_phone_models_files">文件</string>
+    <string name="settings_phone_models_files_more">每个文件都会说明它在这台%1$s上会怎样运行。下载你想要的那个。</string>
+    <string name="settings_phone_models_files_checking">正在检查文件</string>
+    <string name="settings_phone_models_files_none">此模型没有此 %1$s 可以读取的文件。</string>
+    <string name="settings_phone_models_files_failed">无法显示这个模型的文件。请重试。</string>
+    <string name="settings_phone_models_add_failed">无法添加这个模型。请重试。</string>
+    <string name="settings_phone_models_no_check_value">网站没有为这个文件提供校验值，所以无法校验。</string>
+    <string name="settings_phone_models_no_version">网站没有指定固定的版本。请重试。</string>
+
+    <string name="settings_phone_models_own_key">使用我自己的密钥</string>
+    <string name="settings_phone_models_key_title">你的 Hugging Face 密钥</string>
+    <string name="settings_phone_models_key_asked">此模型需要密钥</string>
+    <string name="settings_phone_models_key_field">你的 Hugging Face 密钥</string>
+    <string name="settings_phone_models_key_saved">密钥已保存。粘贴其他密钥可进行更改。</string>
+    <string name="settings_phone_models_key_more">只保存在这台%1$s上，仅用于需要它的模型。</string>
+    <string name="settings_phone_models_key_check">检查密钥</string>
+    <string name="settings_phone_models_key_gated">Hugging Face 要求账户先接受提供方的条款，才会提供这个文件。</string>
+    <string name="settings_phone_models_key_works">Hugging Face 接受此密钥。</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face 不接受该密钥。请在页面上检查，然后再次粘贴。</string>
+    <string name="settings_phone_models_key_none">尚未保存密钥。请先粘贴你的密钥。</string>
+    <string name="settings_phone_models_key_offline">当前没有网络，无法检查密钥。有网时请再试一次。</string>
+    <string name="settings_phone_models_key_failed">无法检查密钥。请重试。</string>
+    <string name="settings_phone_models_key_status">Hugging Face 返回了 %1$d。请稍后再试。</string>
+
+    <string name="settings_phone_models_line_code">编写并检查代码。</string>
+    <string name="settings_phone_models_line_questions_code">回答问题并协助编写代码。</string>
+    <string name="settings_phone_models_line_short_writing">回答简短的问题并润色你的文字。</string>
+    <string name="settings_phone_models_line_questions_notes">回答问题并总结长笔记。</string>
+    <string name="settings_phone_models_line_questions_writing">回答问题并润色你的文字。</string>
+    <string name="settings_phone_models_line_short">回答简短的问题。</string>
+    <string name="settings_phone_models_voices">声音</string>
+    <string name="settings_phone_models_line_voice">用英语朗读回答。由 Alba MacKenna 配音，Kyutai 制作。</string>
+    <string name="settings_phone_models_line_quick">快速回答简短的问题。</string>
+    <string name="settings_phone_models_line_found">回答问题。</string>
+</resources>

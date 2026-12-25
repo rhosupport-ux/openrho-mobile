@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Chargement des agents…</string>
     <string name="composer_agent_server_default">Par défaut du serveur</string>
     <string name="composer_agent_default_title">Agent par défaut</string>
-    <string name="composer_agent_default_footer">Les nouvelles sessions démarrent avec cet agent. Chaque session mémorise votre choix.</string>
+    <string name="composer_agent_default_footer">Les nouvelles discussions commencent avec cet agent. Chaque discussion retient celui que vous choisissez.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Viseur</string>
@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Vérifiez l’orthographe ou essayez une autre recherche.</string>
     <string name="composer_model_load_failed_title">Impossible de charger les modèles</string>
     <string name="composer_model_empty_title">Aucun modèle</string>
-    <string name="composer_model_empty_message">Connectez un fournisseur dans OpenRho sur votre serveur, puis réessayez.</string>
+    <string name="composer_model_empty_message">Connectez un fournisseur dans OpenRho sur votre ordinateur, puis réessayez.</string>
     <string name="composer_model_unfavorite">Retirer des favoris</string>
     <string name="composer_model_favorite">Ajouter aux favoris</string>
     <string name="composer_model_choose_description">Choisir le modèle</string>
@@ -163,7 +163,7 @@
     <string name="composer_attachment_menu_paste">Coller</string>
     <string name="composer_attachment_menu_connectors">Connecteurs</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nouvelle session</string>
+    <string name="composer_autocomplete_new_session">Nouvelle discussion</string>
     <string name="composer_autocomplete_skill">Compétence</string>
     <string name="composer_autocomplete_subagent">Sous-agent</string>
     <string name="composer_autocomplete_command">Commande</string>
@@ -173,7 +173,7 @@
     <string name="composer_autocomplete_skill_description">Compétence, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Sous-agent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fichier, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Session, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Discussion, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Commande, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Commande, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -204,9 +204,9 @@
     <string name="composer_guard_wipe">effacer %1$s</string>
     <string name="composer_guard_delete_folder">supprimer tout le dossier %1$s</string>
     <string name="composer_guard_delete_many">supprimer beaucoup de fichiers dans %1$s</string>
-    <string name="composer_guard_delete_outside">supprimer %1$s, en dehors du dossier de cette session</string>
+    <string name="composer_guard_delete_outside">supprimer %1$s, en dehors du dossier de cette discussion</string>
     <string name="composer_guard_delete_work">jeter un travail non enregistré dans Git</string>
-    <string name="composer_guard_overwrite">modifier %1$s, en dehors du dossier de cette session</string>
+    <string name="composer_guard_overwrite">modifier %1$s, en dehors du dossier de cette discussion</string>
     <string name="composer_guard_send_mail">envoyer un mail en votre nom</string>
     <string name="composer_guard_send_web">envoyer quelque chose à %1$s</string>
     <string name="composer_guard_send_github">publier sur GitHub en votre nom</string>
@@ -223,12 +223,12 @@
     <string name="composer_guard_install_remove">supprimer %1$s de cet ordinateur</string>
     <string name="composer_guard_install_connector">ajouter le connecteur %1$s</string>
     <string name="composer_guard_system_admin">travailler en administrateur</string>
-    <string name="composer_guard_system_startup">lancer quelque chose tout seul sur cet ordinateur</string>
+    <string name="composer_guard_system_startup">lancer quelque chose automatiquement sur cet ordinateur</string>
     <string name="composer_guard_system_firewall">modifier le pare-feu ou la protection antivirus</string>
-    <string name="composer_guard_system_settings">modifier un réglage de cet ordinateur</string>
+    <string name="composer_guard_system_settings">modifier un paramètre de cet ordinateur</string>
     <string name="composer_guard_rules">modifier ce qu’il peut faire tout seul</string>
-    <string name="composer_guard_server">aller sur %1$s, un autre ordinateur</string>
-    <string name="composer_guard_server_admin">aller sur %1$s, un autre ordinateur, en administrateur</string>
+    <string name="composer_guard_server">accéder à %1$s, un autre ordinateur</string>
+    <string name="composer_guard_server_admin">accéder à %1$s, un autre ordinateur, en tant qu’administrateur</string>
     <string name="composer_guard_hidden">exécuter quelque chose que personne ne peut lire à l’avance</string>
     <string name="composer_guard_change_file">modifier %1$s</string>
     <string name="composer_guard_change_command">exécuter une commande qui modifie quelque chose</string>
@@ -237,6 +237,12 @@
     <string name="composer_guard_connector_send">envoyer quelque chose avec %1$s</string>
     <string name="composer_guard_connector_delete">supprimer quelque chose dans %1$s</string>
     <string name="composer_guard_connector_unmarked">utiliser %1$s, qui ne dit pas si cela modifie quelque chose</string>
+    <string name="composer_guard_private">%1$s sera lu par %2$s via %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s sera lu par un modèle que cet ordinateur ne peut pas identifier.</string>
+    <string name="composer_guard_private_mail">Votre courrier</string>
+    <string name="composer_guard_private_keys">Un fichier de clés</string>
+    <string name="composer_guard_private_server">Le contenu d’un serveur</string>
+    <string name="composer_guard_private_other">Un élément privé vous appartenant</string>
     <string name="composer_guard_where">Où</string>
     <string name="composer_guard_to">Vers</string>
     <string name="composer_guard_about">À propos</string>
@@ -251,7 +257,7 @@
     <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
     <string name="composer_guard_look_only">Lecture seule</string>
     <string name="composer_guard_may_change">Peut modifier des choses</string>
-    <string name="composer_guard_scope_chat">Dans cette session</string>
+    <string name="composer_guard_scope_chat">Dans cette discussion</string>
     <string name="composer_guard_scope_folder">Dans ce dossier</string>
     <string name="composer_guard_scope_server">Sur ce serveur</string>
     <string name="composer_guard_scope_connector">Avec ce connecteur</string>
@@ -265,7 +271,7 @@
     <string name="composer_guard_allowed_from_now">Autorisé désormais : %1$s. Révoquez-le dans les Paramètres, Ce qu’il peut faire.</string>
     <string name="composer_guard_scope_selected">Sélectionnée</string>
     <string name="composer_guard_yes_once">Oui, une fois</string>
-    <string name="composer_guard_yes_chat">Oui, dans cette session</string>
+    <string name="composer_guard_yes_chat">Oui, dans cette discussion</string>
     <string name="composer_guard_always">Toujours…</string>
     <string name="composer_guard_asked_each_time">Demandé à chaque fois</string>
     <string name="composer_guard_always_allow">Toujours autoriser</string>

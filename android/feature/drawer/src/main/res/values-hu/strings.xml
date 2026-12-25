@@ -22,22 +22,22 @@
     <string name="drawer_for_you_open_action">Látja, mit mutatnak és kérdeznek az ügynökei</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Munkamenetlista bezárása</string>
+    <string name="drawer_close_description">Csevegéslista bezárása</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Törli ezt: „%1$s”?</string>
-    <string name="drawer_delete_session_message">Ez minden kliens számára eltávolítja a munkamenetet a kiszolgálóról.</string>
-    <string name="drawer_new_session">Új munkamenet</string>
+    <string name="drawer_delete_session_message">Ez a csevegést minden kliensől eltávolítja a kiszolgálóról.</string>
+    <string name="drawer_new_session">Új csevegés</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Munkamenet</string>
+    <string name="drawer_side_chat">Csevegés</string>
     <string name="drawer_side_code">Kód</string>
-    <string name="drawer_side_label">Munkamenet vagy kód</string>
+    <string name="drawer_side_label">Csevegés vagy kód</string>
     <string name="drawer_start_voice_call_description">Hanghívás indítása</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Archivált</string>
     <string name="drawer_archived_search_placeholder">Archiváltak keresése</string>
-    <string name="drawer_archived_empty">Nincsenek archivált munkamenetek</string>
+    <string name="drawer_archived_empty">Nincs archív csevegés</string>
     <string name="drawer_no_results">Nincs eredmény</string>
 
     <!-- Session row actions -->
@@ -63,21 +63,21 @@
     <string name="drawer_section_older">Régebbi</string>
     <string name="drawer_show_all">Összes megjelenítése</string>
     <string name="drawer_all_projects">Minden projekt</string>
-    <string name="drawer_new_session_in_project">Új munkamenet a projektben: %1$s</string>
+    <string name="drawer_new_session_in_project">Új csevegés: %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d munkamenet</item>
-        <item quantity="other">%1$d munkamenet</item>
+        <item quantity="one">%1$d csevegés</item>
+        <item quantity="other">%1$d csevegés</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Lapozza át az olvasatlan és várakozó munkameneteket</string>
+    <string name="drawer_catch_up_open_action">Tallózás az olvasatlan és várakozó csevegések között</string>
     <string name="drawer_mark_all_read">Összes megjelölése olvasottként</string>
     <string name="drawer_whats_new">Újdonságok</string>
     <string name="drawer_whats_new_hide">Elrejtés</string>
-    <string name="drawer_empty_title">Nincsenek munkamenetek</string>
-    <string name="drawer_empty_message">Kezdéshez válassza az Új munkamenet gombot.</string>
+    <string name="drawer_empty_title">Még nincs csevegés</string>
+    <string name="drawer_empty_message">Hozzon létre egyet az Új csevegés gombbal.</string>
     <string name="drawer_search_no_results_title">Nincs találat a következőre: „%1$s”</string>
     <string name="drawer_search_no_results_message">Ellenőrizze a helyesírást, vagy keressen másra.</string>
-    <string name="drawer_load_more_description">További munkamenetek betöltése</string>
-    <string name="drawer_load_more_failed">Nem sikerült további munkameneteket betölteni</string>
+    <string name="drawer_load_more_description">További csevgések betöltése</string>
+    <string name="drawer_load_more_failed">Nem sikerült több csevegést betölteni</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Kijelölés megszüntetése</string>
@@ -87,23 +87,23 @@
     </plurals>
     <string name="drawer_selection_more_options_description">További lehetőségek</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">%1$d munkamenet törlése?</item>
-        <item quantity="other">%1$d munkamenet törlése?</item>
+        <item quantity="one">Törli a %1$d csevegést?</item>
+        <item quantity="other">Törli a %1$d csevegést?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Ez minden kliens számára eltávolítja őket a kiszolgálóról.</string>
+    <string name="drawer_delete_sessions_message">Ez őket minden kliensől eltávolítja a kiszolgálóról.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Olvasatlan</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Munkamenetek megnyitása</string>
+    <string name="drawer_button_open_sessions_description">Csevegések megnyitása</string>
     <string name="drawer_button_hide_sidebar_description">Oldalsáv elrejtése</string>
     <string name="drawer_button_show_sidebar_description">Oldalsáv megjelenítése</string>
-    <string name="drawer_button_attention_state">Egy munkamenet beavatkozást igényel</string>
-    <string name="drawer_button_unread_state">Olvasatlan munkamenetek</string>
+    <string name="drawer_button_attention_state">Egy csevegés bevitelre vár</string>
+    <string name="drawer_button_unread_state">Olvasatlan csevgések</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Munkamenetek keresése</string>
+    <string name="drawer_search_description">Csevegések keresése</string>
     <string name="drawer_search_cancel_description">Keresés megszakítása</string>
 
     <!-- Pin drop zone -->
@@ -149,22 +149,22 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Nem sikerült törölni: „%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">Nem sikerült törölni %1$d munkamenetet</item>
-        <item quantity="other">Nem sikerült törölni %1$d munkamenetet</item>
+        <item quantity="one">Nem sikerült törölni a %1$d csevegést</item>
+        <item quantity="other">Nem sikerült törölni a %1$d csevegést</item>
     </plurals>
     <string name="drawer_archive_error">Nem sikerült archiválni: „%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">Nem sikerült archiválni %1$d munkamenetet</item>
-        <item quantity="other">Nem sikerült archiválni %1$d munkamenetet</item>
+        <item quantity="one">Nem sikerült archiválni a %1$d csevegést</item>
+        <item quantity="other">Nem sikerült archiválni a %1$d csevegést</item>
     </plurals>
     <string name="drawer_unarchive_error">Nem sikerült visszavonni az archiválást: „%1$s”</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">Nem sikerült visszavonni %1$d munkamenet archiválását</item>
-        <item quantity="other">Nem sikerült visszavonni %1$d munkamenet archiválását</item>
+        <item quantity="one">Nem sikerült visszavonni a %1$d csevegés archiválását</item>
+        <item quantity="other">Nem sikerült visszavonni a %1$d csevegés archiválását</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Új munkamenet</string>
+    <string name="drawer_session_activity_new_session">Új csevegés</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">most</string>
@@ -183,12 +183,12 @@
     <string name="drawer_date_yesterday">Tegnap</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Segítsen javítani a munkamenet képernyőjén. Mutassa meg, mit talál, és magyarázza el a változtatásokat.</string>
+    <string name="drawer_appearance_preview_user_text">Segítsen fejlesztse a csevegőképernyőt. Mutassa meg, mit talál, és magyarázza el a változtatásokat.</string>
     <string name="drawer_appearance_preview_assistant_text">Megtaláltam az elrendezési hibát a `SessionView.swift` fájlban. Az átirat és az üzenetszerkesztő osztozik a rendelkezésre álló magasságon, így a billentyűzettel jól tesztelhető az elrendezés.</string>
     <string name="drawer_appearance_preview_changes_heading">Amin változtatnék</string>
     <string name="drawer_appearance_preview_change_composer">Az üzenetszerkesztő maradjon a billentyűzet fölött.</string>
     <string name="drawer_appearance_preview_change_scroll">A görgetési pozíció maradjon meg a szöveg érkezésekor.</string>
     <string name="drawer_appearance_preview_change_tools">Az **eszközök előrehaladása** legyen könnyen áttekinthető.</string>
     <string name="drawer_notifications_change_error">Nem sikerült módosítani az értesítéseket. Próbálja újra.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Az Ön kiszolgálójához újabb OpenRho szükséges</string>
+    <string name="drawer_notifications_needs_newer_openrho">A számítógépének újabb OpenRho kell.</string>
 </resources>

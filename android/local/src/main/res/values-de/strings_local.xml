@@ -2,13 +2,13 @@
 <resources>
     <string name="local_this_phone">Dieses Handy</string>
     <string name="local_this_tablet">Dieses Tablet</string>
-    <string name="local_chat_gone">Diese Sitzung ist nicht mehr da</string>
-    <string name="local_chat_delete_failed">Diese Sitzung konnte nicht gelöscht werden</string>
+    <string name="local_chat_gone">Dieser Chat ist nicht mehr vorhanden</string>
+    <string name="local_chat_delete_failed">Chat konnte nicht gelöscht werden</string>
     <!-- %1$s is “phone” or “tablet”. -->
-    <string name="local_chat_save_failed">Diese Sitzung konnte auf diesem %1$s nicht gespeichert werden</string>
+    <string name="local_chat_save_failed">Diesen Chat konnte nicht auf diesem %1$s gespeichert werden</string>
     <string name="local_still_answering">Antwortet noch. Zuerst stoppen oder warten.</string>
-    <string name="local_answering_elsewhere">Antwortet noch in einer anderen Sitzung. Zuerst stoppen oder warten.</string>
-    <string name="local_text_only">Das Modell auf diesem %1$s liest nur Text. Sende dies an deinen Server.</string>
+    <string name="local_answering_elsewhere">Antwortet noch in einem anderen Chat. Stoppe diesen zuerst oder warte.</string>
+    <string name="local_text_only">Das Modell auf diesem %1$s liest nur Text. Sende dies an deinen Computer.</string>
     <string name="local_no_words">Das Modell hat gestoppt, bevor es geantwortet hat. Formuliere es anders oder wähle ein größeres Modell.</string>
     <string name="local_model_stopped">Das Modell auf diesem %1$s hat gestoppt. Sende die Nachricht erneut oder wähle ein kleineres Modell.</string>
     <string name="local_left_the_app">Die Antwort hat gestoppt, als du die App verlassen hast. Ein Modell auf diesem %1$s kann nur antworten, während die App geöffnet ist.</string>
@@ -16,12 +16,12 @@
     <string name="local_tool_stopped">Gestoppt</string>
     <!-- %1$s is a computer’s name. -->
     <string name="local_computer_silent">%1$s hat nicht geantwortet.</string>
-    <string name="local_hand_over_too_old">%1$s kann noch keine Sitzungen übernehmen. Aktualisiere OpenRho dort.</string>
+    <string name="local_hand_over_too_old">%1$s kann noch keinen Chat übernehmen. Aktualisiere OpenRho dort.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
-    <string name="local_hand_over_failed">Diese Sitzung konnte nicht an %1$s übergeben werden. %2$s</string>
+    <string name="local_hand_over_failed">Diesen Chat konnte nicht an %1$s übergeben werden. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_no_model">Auf diesem %1$s gibt es kein Modell. Hole eines in den Einstellungen unter Modelle.</string>
-    <string name="local_model_gone">Das Modell dieser Sitzung ist nicht mehr auf diesem %1$s. Wähle ein anderes aus.</string>
+    <string name="local_model_gone">Das Modell dieses Chats ist auf diesem %1$s nicht mehr vorhanden. Wähle ein anderes.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Die Anmeldung wurde geschlossen, also hat sich nichts geändert. Tippe erneut, wenn du so weit bist.</string>

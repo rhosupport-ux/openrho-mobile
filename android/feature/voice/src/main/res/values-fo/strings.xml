@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Uttan samband</string>
     <string name="voice_provider_place_phone">Henda telefonin</string>
     <string name="voice_provider_place_tablet">Hesin teldilin</string>
+    <string name="voice_provider_brand_computer_account">Konto hjá teldu tíni</string>
     <string name="voice_provider_brand_openai_account">Tín OpenAI-konta</string>
     <string name="voice_provider_name">%1$s á %2$s</string>
     <string name="voice_provider_subtitle">Á %1$s</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Legg tín %1$s API lykil afturat fyri at ringja frá hesi eindini (%2$s).</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Hendan telefonin kann ikki umseta tala til orð júst nú. Royn aftur um ein lítla løtu.</string>
     <string name="voice_error_microphone_denied">Loyv mikrofonatgongd í innstillingum fyri at tosa við tína setu.</string>
     <string name="voice_error_audio_format_unavailable">Ljóðsniðið hjá tólinum er ikki stuðlað.</string>
     <string name="voice_error_audio_engine_rejected">Kundi ikki byrja samrøðuljóðið. Royn aftur um eina løtu.</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Rødd</string>
     <string name="voice_replay_track_delegator">Arbeiðsbýtari</string>
     <string name="voice_replay_track_tools">Tól</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Kanna lykilin</string>
+    <string name="voice_maker_problem_add_key">Legg ein lykil afturat á telduni tínari</string>
+    <string name="voice_maker_problem_no_credit">Kredittið er uppbrúkt</string>
+    <string name="voice_maker_problem_busy">Upptikið. Royn aftur um ein lítla løtu</string>
+    <string name="voice_maker_problem_too_long">Ov langt til tað</string>
+    <string name="voice_maker_problem_unsupported">Ikki møguligt við hesi fyrimynd</string>
+    <string name="voice_maker_problem_maker_down">Svarar ikki</string>
+    <string name="voice_maker_says_key_refused">%1$s góðkendi ikki lykilin á telduni tínari.</string>
+    <string name="voice_maker_says_no_key">%1$s hevur ongan lykil á telduni tínari.</string>
+    <string name="voice_maker_says_no_credit">%1$s hevur einki kreditt eftir.</string>
+    <string name="voice_maker_says_busy">%1$s er upptikið júst nú.</string>
+    <string name="voice_maker_says_too_long">%1$s kundi ikki lesa so nógvan tekst.</string>
+    <string name="voice_maker_says_unsupported">%1$s kann ikki lesa við tí røddini.</string>
+    <string name="voice_maker_says_maker_down">%1$s svarar ikki.</string>
+    <string name="voice_maker_says_no_answer">%1$s svaraði ikki.</string>
+    <string name="voice_maker_needs_newer_openrho">Telda tín tørvar eitt nýggjari OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Tín %2$s lesur hetta.</string>
+    <string name="voice_maker_writes_instead">%1$s Tín %2$s skrivaði hetta niður.</string>
+    <string name="voice_maker_error_broken">Fekk ikki liðugt ljóðið</string>
+    <string name="voice_maker_error_needs_update">Dagfør OpenRho á teldu tíni</string>
+    <string name="voice_maker_sample_text">Halló, eg eri til reiðar at lesa svørini hjá tær.</string>
+    <string name="voice_maker_price_see">Prísur: sí %1$s</string>
+    <string name="voice_maker_price_free">Ókeypis</string>
+    <string name="voice_maker_price_hour">ein tíma</string>
+    <string name="voice_maker_price_a_unit">hvør %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s inn, %2$s út %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredittur pr. %2$s</item>
+        <item quantity="other">%1$s kredittir pr. %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d rødd</item>
+        <item quantity="other">%1$d røddir</item>
+    </plurals>
 </resources>

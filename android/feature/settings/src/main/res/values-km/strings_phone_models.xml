@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">ប្រើម៉ូដែលលើ %1$sនេះ</string>
     <string name="settings_phone_models_chat">ចាប់ផ្ដើមសម័យ</string>
+    <string name="settings_phone_models_intro">ពួកវាឆ្លើយតបដោយគ្មានកុំព្យូទ័រ។ ឥតគិតថ្លៃ និងគ្មានអ៊ីនធឺណិត។ ពាក្យរបស់អ្នកស្ថិតនៅលើឧបករណ៍នេះ (%1$s) លុះត្រាតែអ្នកអនុញ្ញាតឱ្យឧបករណ៍តភ្ជាប់ប្រើវា។</string>
     <string name="settings_phone_models_cannot_run">ម៉ូដែលមិនអាចដំណើរការលើ %1$sនេះ។ ត្រូវការប្រូសេស័រថ្មីនៅ។</string>
     <string name="settings_phone_models_reading">កំពុងពិនិត្យថាមានអ្វីក៏លើ %1$sនេះ</string>
     <string name="settings_phone_models_no_internet">មិនមានអ៊ីនធឺណិតឥឡូវនេះ។</string>

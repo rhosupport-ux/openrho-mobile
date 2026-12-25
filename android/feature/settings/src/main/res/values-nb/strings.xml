@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Søk etter temaer</string>
     <string name="settings_themes_no_matches">Ingen temaer funnet</string>
     <string name="settings_themes_preview_description">Forhåndsvisning av samtalelogg</string>
-    <string name="settings_themes_preview_user_message">Hjelp meg å forbedre sesjonsskjermen. Vis meg hva du finner, og forklar endringene.</string>
+    <string name="settings_themes_preview_user_message">Hjelp meg å forbedre chatskjermen. Vis meg hva du finner, og forklar endringene.</string>
     <string name="settings_themes_preview_reply">Jeg fant layoutproblemet i %1$s. Samtaleloggen og skrivefeltet deler den tilgjengelige høyden, så tastaturet er en nyttig stresstest.</string>
 
     <!-- Language -->
@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Foreslått</string>
     <string name="settings_language_all_header">Alle språk</string>
     <string name="settings_language_no_matches">Ingen språk funnet</string>
+    <string name="settings_language_machine_made">Laget av en maskin. Si fra hva som er feil.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentell</string>
@@ -62,13 +63,13 @@
     <string name="settings_notifications_kind_other_agents">Din egen Claude eller Codex spør</string>
     <string name="settings_notifications_hide_words">Skjul ord på låseskjermen</string>
     <string name="settings_notifications_hide_words_summary">Med skjulte ord viser varslingen bare at Agenten din er ferdig eller trenger deg.</string>
-    <string name="settings_notifications_off_footer">Få varsel når en sesjon er ferdig, stiller et spørsmål eller trenger tillatelse.</string>
+    <string name="settings_notifications_off_footer">Få et varsel når en chat er ferdig, stiller et spørsmål eller trenger tillatelse.</string>
     <string name="settings_notifications_blocked_footer">Varsler er slått av for OpenRho i Android-innstillingene.</string>
-    <string name="settings_notifications_unsupported_footer">Denne serveren støtter ikke varsler. Oppdater OpenRho på serveren din.</string>
+    <string name="settings_notifications_unsupported_footer">Denne datamaskinen sender ikke varsler ennå. Oppdater OpenRho på den.</string>
     <string name="settings_notifications_open_android_settings">Åpne Android-innstillinger</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sesjoner</string>
+    <string name="settings_sessions_title">Chater</string>
     <string name="settings_sessions_composer_header">Skrivefelt</string>
     <string name="settings_sessions_return_key_sends">Enter-tasten sender</string>
     <string name="settings_sessions_dictation">Diktering</string>
@@ -86,15 +87,15 @@
     <string name="settings_sessions_thinking_open">Alltid åpen</string>
     <string name="settings_sessions_thinking_folded">Foldet</string>
     <string name="settings_sessions_thinking_hidden">Skjult</string>
-    <string name="settings_sessions_new_sessions_header">Nye sesjoner</string>
+    <string name="settings_sessions_new_sessions_header">Nye chater</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
-    <string name="settings_sessions_list_header">Sesjonsliste</string>
+    <string name="settings_sessions_list_header">Chatliste</string>
     <string name="settings_sessions_group_by">Grupper etter</string>
-    <string name="settings_sessions_open_sessions">Åpne sesjoner</string>
-    <string name="settings_sessions_open_sessions_footer">Åpne sesjoner holder sesjonene du åpner øverst i listen til du lukker dem.</string>
-    <string name="settings_sessions_servers_header">Vis sesjoner fra</string>
-    <string name="settings_sessions_servers_footer">Sesjonslisten viser også sesjoner fra de andre serverne dine. Når du åpner en, bytter du til serveren den tilhører.</string>
+    <string name="settings_sessions_open_sessions">Åpne chater</string>
+    <string name="settings_sessions_open_sessions_footer">Åpne chater holder chatene du åpner øverst i listen til du lukker dem.</string>
+    <string name="settings_sessions_servers_header">Vis chater fra</string>
+    <string name="settings_sessions_servers_footer">Chatlisten viser også chater fra dine andre servere. Åpner du en av dem, bytter du til serveren dens.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Vis %1$d server</item>
         <item quantity="other">Vis alle %1$d serverne</item>
@@ -105,13 +106,13 @@
     <string name="settings_keydoor_let_in">La denne telefonen inn</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s kjenner ikke denne telefonen ennå. La den inn én gang, så ser du leverandørene her og kan legge til nøkler fra hvor som helst.</string>
     <string name="settings_keydoor_start">Skann koden</string>
-    <string name="settings_keydoor_hint">På serveren din, åpne Machines i OpenRho og velg La en telefon legge til nøkler.</string>
+    <string name="settings_keydoor_hint">På datamaskinen din åpner du Maskiner i OpenRho og velger La en telefon legge til nøkler.</string>
     <string name="settings_keydoor_no_camera">Ingen kamera?</string>
     <string name="settings_keydoor_use_digits">Bruk et tall i stedet</string>
-    <string name="settings_keydoor_without_camera">På serveren din, åpne Machines i OpenRho og velg La en telefon legge til nøkler. Det fungerer med et tall også.</string>
-    <string name="settings_keydoor_camera_off">Tillat kamera-tilgang i Innstillinger for å skanne koden på serveren din, eller bruk et tall i stedet.</string>
-    <string name="settings_keydoor_digits">På serveren din, velg “Ingen kamera?” under koden og skriv dette tallet:</string>
-    <string name="settings_keydoor_answer">Deretter skriv de fire sifrene serveren viser:</string>
+    <string name="settings_keydoor_without_camera">På datamaskinen din åpner du Maskiner i OpenRho og velger La en telefon legge til nøkler. Det fungerer med et tall også.</string>
+    <string name="settings_keydoor_camera_off">Tillat kameratilgang i Innstillinger for å skanne koden på datamaskinen din, eller bruk et tall i stedet.</string>
+    <string name="settings_keydoor_digits">På datamaskinen din velger du «Ingen kamera?» under koden og taster inn dette tallet:</string>
+    <string name="settings_keydoor_answer">Tast deretter inn de fire sifrene datamaskinen din viser:</string>
     <string name="settings_keydoor_answer_label">Fire siffer</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Ikke de riktige sifrene. %1$d forsøk igjen.</item>
@@ -120,10 +121,10 @@
     <string name="settings_keydoor_scan_instead">Skann koden i stedet</string>
     <string name="settings_keydoor_connecting">Kobler til %1$s…</string>
     <string name="settings_keydoor_connected">Tilkoblet %1$s</string>
-    <string name="settings_keydoor_other_code">Det er en annen kode. Skann den under La en telefon legge til nøkler på serveren din.</string>
+    <string name="settings_keydoor_other_code">Det er en annen kode. Skann koden under La en telefon legge til nøkler på datamaskinen din.</string>
     <string name="settings_keydoor_unsupported">OpenRho på %1$s er for gammelt til dette. Oppdater det der, deretter prøv igjen.</string>
-    <string name="settings_keydoor_closed">Koden har utløpt. Velg La en telefon legge til nøkler på serveren din igjen.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s er ikke serveren som viser koden, så ingenting ble koblet til. Bytt til den serveren først, deretter prøv igjen.</string>
+    <string name="settings_keydoor_closed">Den koden har utløpt. Velg La en telefon legge til nøkler på datamaskinen din igjen.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s er ikke datamaskinen som viser koden, så ingenting ble koblet til. Bytt til den datamaskinen først, og prøv igjen.</string>
     <string name="settings_keydoor_wrong_digits">Tre feil forsøk. Start på nytt med nye siffer.</string>
     <string name="settings_keydoor_unreachable">Kunne ikke nå %1$s. Kontroller at det er på og at OpenRho er åpent.</string>
     <string name="settings_keydoor_other">Det fungerte ikke. Prøv igjen.</string>
@@ -132,7 +133,7 @@
     <string name="settings_keydoor_key_format">Det ser ikke ut som en API-nøkkel.</string>
     <string name="settings_keydoor_key_refused">%1$s klarte ikke å lagre den nøkkelen.</string>
     <string name="settings_keydoor_key_footer">Bare %1$s kan åpne nøkkelen. Den er lagret der, og ingen telefon kan lese den tilbake.</string>
-    <string name="settings_keydoor_away_footer">Nøklene er lagret på %1$s. Herfra kan du legge til OpenAI- og Google-nøkler. Alt annet gjøres på serveren din.</string>
+    <string name="settings_keydoor_away_footer">Nøkler lagres på %1$s. Herfra kan du legge til OpenAI- og Google-nøkler. Alt annet gjøres på datamaskinen din.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Tilkoblinger</string>
@@ -239,11 +240,11 @@
     <string name="settings_connectors_may_never">Aldri</string>
     <string name="settings_connectors_may_reads">Leser</string>
     <string name="settings_connectors_allow_title">Tillat %1$s?</string>
-    <string name="settings_connectors_allow_away">Den vil bruke %1$s uten å spørre deg, også på serveren din.</string>
+    <string name="settings_connectors_allow_away">Den vil bruke %1$s uten å spørre deg, også på datamaskinen din.</string>
     <string name="settings_connectors_no_lock">Denne telefonen har ingen skjermlås. Sett en inn i Androids innstillinger, og velg Tillatt igjen.</string>
     <string name="settings_connectors_may_note">Spør: agenter spør hver gang før de bruker det. Tillatt: de spør bare før de sender eller sletter. Aldri: ingen agent bruker det. Leser, inntil du velger: agenter leser med det og spør før de endrer noe.</string>
     <string name="settings_connectors_change_failed">Kunne ikke endre %1$s</string>
-    <string name="settings_connectors_unknown_reason">Serveren sa ikke hva denne tilkoblingen er.</string>
+    <string name="settings_connectors_unknown_reason">Datamaskinen sa ikke hva denne tilkoblingen er.</string>
     <string name="settings_connectors_reason_title">Kunne ikke koble til %1$s</string>
     <string name="settings_capabilities_unreachable_title">Kunne ikke nå %1$s</string>
     <string name="settings_capabilities_unreachable_description">Sjekk at den er på og at OpenRho er åpen.</string>
@@ -264,21 +265,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegering</string>
     <string name="settings_delegator_other_server_note">«%1$s» er på en annen server. Velg en på denne serveren, eller bytt server.</string>
-    <string name="settings_delegator_mode_footer">Innebygd kjører på OpenAI, uten en sesjon. OpenRho-sesjon bruker en sesjon på serveren din.</string>
+    <string name="settings_delegator_mode_footer">Innebygd kjører på OpenAI, uten en chat. OpenRho Chat jobber i en chat på datamaskinen din.</string>
     <string name="settings_delegator_built_in">Innebygd</string>
-    <string name="settings_delegator_opencode_session">OpenRho-sesjon</string>
-    <string name="settings_delegator_target_header">Målsesjon</string>
-    <string name="settings_delegator_target_footer">Automatisk bruker en «Voice»-sesjon på denne serveren. Vist sesjon bruker den på skjermen.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Chatmål</string>
+    <string name="settings_delegator_target_footer">Automatisk bruker en «Voice»-chat på denne serveren. Chatten på skjermen bruker chatten du ser.</string>
     <string name="settings_delegator_automatic">Automatisk</string>
-    <string name="settings_delegator_viewed_session">Vist sesjon</string>
-    <string name="settings_delegator_search_placeholder">Søk etter sesjoner</string>
-    <string name="settings_delegator_sessions_header">Velg en sesjon</string>
-    <string name="settings_delegator_sessions_footer">En valgt sesjon beholder modellen sin.</string>
-    <string name="settings_delegator_no_sessions">Ingen sesjoner på denne serveren</string>
-    <string name="settings_delegator_no_matching_sessions">Ingen sesjoner funnet</string>
-    <string name="settings_delegator_new_session">Ny sesjon</string>
+    <string name="settings_delegator_viewed_session">Chatten på skjermen</string>
+    <string name="settings_delegator_search_placeholder">Søk chater</string>
+    <string name="settings_delegator_sessions_header">Velg en chat</string>
+    <string name="settings_delegator_sessions_footer">En valgt chat beholder modellen sin.</string>
+    <string name="settings_delegator_no_sessions">Ingen chater på denne serveren</string>
+    <string name="settings_delegator_no_matching_sessions">Ingen chater matcher</string>
+    <string name="settings_delegator_new_session">Ny chat</string>
     <string name="settings_delegator_direct">Direkte</string>
-    <string name="settings_delegator_direct_session_unavailable">Direkte · Sesjonen er utilgjengelig</string>
+    <string name="settings_delegator_direct_session_unavailable">Direkte · Chat ikke tilgjengelig</string>
     <string name="settings_delegator_another_server">%1$s · Annen server</string>
 
     <!-- Voice › Key Editor -->
@@ -322,7 +323,7 @@
     <string name="settings_voice_read_aloud_failed">Kunne ikke spille av denne stemmen.</string>
     <string name="settings_voice_key_signed_in">Pålogget</string>
     <string name="settings_voice_calls_header">Samtaler</string>
-    <string name="settings_voice_raise_to_talk_hint">Slå av eller på samtalestart via ørehøyttaleren når du løfter telefonen til øret i en sesjon</string>
+    <string name="settings_voice_raise_to_talk_hint">Slå av eller på om en samtale skal starte i øret når du løfter telefonen til øret i en chat</string>
     <string name="settings_voice_enable">Aktiver tale</string>
     <string name="settings_voice_model">Modell</string>
     <string name="settings_voice_model_description">Talemodell</string>
@@ -383,12 +384,12 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">For å se eller fjerne telefonene som kan nå en server, åpne Machines i OpenRho der.</string>
+    <string name="settings_servers_phones_footer">For å se eller fjerne telefonene som kan nå en datamaskin, åpner du Maskiner i OpenRho der.</string>
     <string name="settings_servers_header">Servere</string>
     <string name="settings_servers_edit_server">Rediger %1$s…</string>
     <string name="settings_servers_rename_message">Bare denne %1$s-en bruker navnet. La det stå tomt for å bruke serverens eget navn.</string>
     <string name="settings_servers_remove_title">Fjerne %1$s?</string>
-    <string name="settings_servers_remove_message">Dette fjerner adressen og passordet fra denne enheten (%1$s). Sesjonene på serveren påvirkes ikke.</string>
+    <string name="settings_servers_remove_message">Dette glemmer adressen og passordet på denne %1$s. Chatene dine ligger fortsatt på den.</string>
     <string name="settings_servers_remove_server">Fjern server</string>
     <string name="settings_servers_current_server_state">Gjeldende server, %1$s</string>
     <string name="settings_servers_switch_label">Bytt til denne serveren</string>
@@ -403,14 +404,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Lim inn</string>
     <string name="settings_pairing_no_camera_title">Ikke noe kamera tilgjengelig</string>
-    <string name="settings_pairing_no_camera_message">Kopier paringslenken fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen på serveren din, og lim den inn her.</string>
+    <string name="settings_pairing_no_camera_message">Kopier koblingslenken fra Maskiner → Koble sammen en telefon i OpenRho på datamaskinen din (eldre versjoner: Innstillinger → Kobler sammen), og lim den inn her.</string>
     <string name="settings_pairing_camera_off_title">Kameratilgang er av</string>
     <string name="settings_pairing_camera_off_message">Tillat kameratilgang i Innstillinger for å skanne QR-koden, eller lim inn paringslenken fra OpenRho-skrivebordsappen.</string>
     <string name="settings_pairing_nothing_to_paste_title">Ingenting å lime inn</string>
-    <string name="settings_pairing_nothing_to_paste_message">Utklippstavlen inneholder ingen paringslenke. Kopier den fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen, og prøv igjen.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Utklippstavlen har ingen koblingslenke. Kopier den fra Maskiner → Koble sammen en telefon i OpenRho på datamaskinen din (eldre versjoner: Innstillinger → Kobler sammen), og prøv igjen.</string>
     <string name="settings_pairing_point_camera">Rett kameraet mot QR-koden</string>
     <string name="settings_pairing_paste_link">Lim inn sammenkoblingslenke</string>
-    <string name="settings_pairing_computer_hint">På serveren din åpner du Innstillinger → Sammenkobling i OpenRho-skrivebordsappen, eller kjør rho pair i en terminal.</string>
+    <string name="settings_pairing_computer_hint">Åpne Maskiner → Koble sammen en telefon i OpenRho på datamaskinen din (eldre versjoner: Innstillinger → Kobler sammen), eller kjør rho pair i en terminal.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Jobber nå</string>
@@ -428,8 +429,8 @@
     <string name="settings_at_work_now_not_known">Ikke kjent</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Lavt</string>
-    <string name="settings_at_work_now_update">Oppdater OpenRho på denne serveren for å se dette.</string>
-    <string name="settings_at_work_now_add_computer">Legg til en server for å se agentene dens.</string>
+    <string name="settings_at_work_now_update">Oppdater OpenRho på denne datamaskinen for å se dette</string>
+    <string name="settings_at_work_now_add_computer">Legg til en datamaskin for å se agentene dens.</string>
     <string name="settings_at_work_now_last_seen">Sist sett %1$s</string>
     <string name="settings_at_work_now_just_now">akkurat nå</string>
     <string name="settings_at_work_now_minutes_ago">%1$d minutter siden</string>
@@ -437,8 +438,8 @@
     <string name="settings_at_work_now_days_ago">%1$d dager siden</string>
     <string name="settings_at_work_now_helper_one">og 1 hjelper</string>
     <string name="settings_at_work_now_helpers_many">og %1$d hjelpere</string>
-    <string name="settings_at_work_now_untitled">Sesjon uten tittel</string>
-    <string name="settings_at_work_now_opens">Åpner denne sesjonen</string>
+    <string name="settings_at_work_now_untitled">Ny chat</string>
+    <string name="settings_at_work_now_opens">Åpner denne chatten</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, lavt</string>

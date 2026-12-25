@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">මෙම උපාංගයේ (%1$s) ආකෘති</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">මෙම උපාංගයේ (%1$s) ආකෘතියක් භාවිත කරන්න</string>
+    <string name="settings_phone_models_chat">කතාබහක් ආරම්භ කරන්න</string>
+    <string name="settings_phone_models_intro">ඒවා පරිගණකයකින් තොරව පිළිතුරු දෙයි. නොමිලේ, අන්තර්ජාලයෙන් තොරව. සම්බන්ධකයකට ඒවා භාවිත කිරීමට ඔබ ඉඩ දෙන්නේ නැති නම්, ඔබේ වචන මෙම උපාංගයේ (%1$s) පමණක් පවතී.</string>
+    <string name="settings_phone_models_cannot_run">කතාබහ ආකෘති මෙම උපාංගයේ (%1$s) ක්‍රියා නොකරයි. ඒවාට නව වර්ගයේ ප්‍රොසෙසරයක් අවශ්‍යයි. හඬවලට පුළුවන්.</string>
+    <string name="settings_phone_models_reading">මෙම උපාංගයේ (%1$s) ඇති දේ පරීක්ෂා කරමින්</string>
+    <string name="settings_phone_models_no_internet">දැන් අන්තර්ජාලය නැත.</string>
+    <string name="settings_phone_models_no_internet_more">දැනටමත් ඇති ආකෘති තවමත් පිළිතුරු දෙයි. බාගැනීම් සහ සෙවීම Wi-Fi හෝ ජංගම දත්ත එනතුරු රැඳී සිටී.</string>
+    <string name="settings_phone_models_note_ready">%1$s සූදානම්.</string>
+    <string name="settings_phone_models_note_freed">%1$s මකා දැමුවා. %2$s නැවත නිදහස් විය.</string>
+    <string name="settings_phone_models_note_deleted">%1$s මකා දැමුවා.</string>
+    <string name="settings_phone_models_on_phone">මෙම උපාංගයේ (%1$s)</string>
+    <string name="settings_phone_models_empty">මෙම %1$s හි තවම කිසිවක් නැත.</string>
+    <string name="settings_phone_models_empty_offered">මෙම %1$s හි තවම කිසිවක් නැත. \'මෙහි හොඳින් ධාවනය වේ\' යටතේ ඇති ආකෘති මෙයට ගැළපේ.</string>
+    <string name="settings_phone_models_space_none">ඉඩ තවම භාවිත කර නැත.</string>
+    <string name="settings_phone_models_space_used">%1$s භාවිත කළා.</string>
+    <string name="settings_phone_models_space">%1$s භාවිත කළා, %2$s නිදහසි.</string>
+    <string name="settings_phone_models_runs_well_here">මෙහි හොඳින් ක්‍රියා කරයි</string>
+    <string name="settings_phone_models_runs_slowly">ක්‍රියා කරයි, නමුත් සෙමින්</string>
+    <string name="settings_phone_models_runs_slowly_more">මේවා මෙහි පිළිතුරු දෙයි, නමුත් එකකටම ඔබ වැඩි වේලාවක් බලා සිටිය යුතුයි.</string>
+    <string name="settings_phone_models_too_big">මෙම උපාංගයට (%1$s) ඉතා විශාලයි</string>
+    <string name="settings_phone_models_too_big_more">මේවාට ඇති මතකයට වඩා වැඩි මතකයක් අවශ්‍යයි. ඇති දේ ඔබ දැනගැනීමට ඒවා මෙහි ඇත.</string>
+    <string name="settings_phone_models_fits">මෙම උපාංගයට (%1$s) ගැලපෙයි</string>
+    <string name="settings_phone_models_runs_well">හොඳින් ක්‍රියා කරයි</string>
+
+    <string name="settings_phone_models_in_use">භාවිතයේ</string>
+    <string name="settings_phone_models_ready">සූදානම්</string>
+    <string name="settings_phone_models_paused">විරාමයක</string>
+    <string name="settings_phone_models_checking">පරීක්ෂා කරමින්</string>
+    <string name="settings_phone_models_checking_file">ගොනුව පරීක්ෂා කරමින්</string>
+    <string name="settings_phone_models_waits_for">%1$s සඳහා රැඳී සිටී</string>
+    <string name="settings_phone_models_paused_at">%1$s හිදී විරාමයක</string>
+    <string name="settings_phone_models_downloading">%1$s බාගනිමින්</string>
+    <string name="settings_phone_models_download">බාගන්න</string>
+    <string name="settings_phone_models_pause">විරාමය</string>
+    <string name="settings_phone_models_resume">නැවත ආරම්භ කරන්න</string>
+    <string name="settings_phone_models_use">භාවිත කරන්න</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%2$s න් %1$s</string>
+
+    <string name="settings_phone_models_no_space">මෙයට %1$s අවශ්‍යයි, මෙම උපාංගයේ (%3$s) %2$s නිදහසි. ඉඩ නිදහස් කර නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_needs_wifi">බාගැනීම් Wi-Fi එනතුරු රැඳී සිටී. Wi-Fi ක්‍රියාත්මක කරන්න, නැතහොත් ජංගම දත්ත සඳහා ඔව් කියන්න.</string>
+    <string name="settings_phone_models_offline">දැන් අන්තර්ජාලය නැත. Wi-Fi හෝ ජංගම දත්ත පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_gated">මෙම ගොනුව ලබා දීමට පෙර Hugging Face වෙත නිෂ්පාදකයාගේ නියම පිළිගත් ගිණුමක් අවශ්‍යයි. ආකෘතියේ පිටුව විවෘත කර ඒවා පිළිගෙන නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_gone">නිර්මාපකයා මෙම ගොනුව ඉවත් කර ඇත. කිසිවක් සුරැකුණේ නැත. එය ලැයිස්තුවෙන් ඉවත් කරන්න.</string>
+    <string name="settings_phone_models_wrong_file">ගොනුව එහි ඇඟිලි සලකුණට නොගැළපුණු බැවින් ඉවත දැමීය. කිසිවක් තබා ගත්තේ නැත. නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_use_mobile">ජංගම දත්ත භාවිත කරන්න</string>
+    <string name="settings_phone_models_open_page">පිටුව විවෘත කරන්න</string>
+    <string name="settings_phone_models_remove">ඉවත් කරන්න</string>
+
+    <string name="settings_phone_models_mobile_title">ජංගම දත්ත භාවිත කරන්නද?</string>
+    <string name="settings_phone_models_mobile_message">%1$s යනු %2$s. දැන් ගැනීම ඔබේ ජංගම දත්ත භාවිත කරයි.</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi එනතුරු රැඳී සිටින්න</string>
+    <string name="settings_phone_models_delete_title">මෙම ආකෘතිය මකන්නද?</string>
+    <string name="settings_phone_models_delete_message">%1$s ආපසු එයි. ඔබට පසුව නැවත ගත හැක.</string>
+    <string name="settings_phone_models_delete_message_empty">මෙම ආකෘතිය ලැයිස්තුවෙන් ඉවත් වේ. ඔබට පසුව එය නැවත ලබාගත හැක.</string>
+    <string name="settings_phone_models_keep">තබා ගන්න</string>
+
+    <string name="settings_phone_models_search">Hugging Face හි සොයන්න</string>
+    <string name="settings_phone_models_search_more">ඔබ ගැනීමට පෙර සෑම ගොනුවක්ම මෙහි එය ක්‍රියා කරන ආකාරය කියයි.</string>
+    <string name="settings_phone_models_search_field">ආකෘතියේ නම හෝ නිෂ්පාදකයා</string>
+    <string name="settings_phone_models_search_hint">අවම වශයෙන් අකුරු දෙකක් ටයිප් කරන්න.</string>
+    <string name="settings_phone_models_searching">සොයමින්</string>
+    <string name="settings_phone_models_search_none">“%1$s” ට ගැලපෙන ආකෘතියක් නැත.</string>
+    <string name="settings_phone_models_search_none_more">නිෂ්පාදකයාගේ නම හෝ අඩු වචන උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_search_offline">සෙවීමට අන්තර්ජාලය අවශ්‍යයි. Wi-Fi හෝ ජංගම දත්ත පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_search_wrong_key">මෙම %1$s හි සුරැකි යතුර Hugging Face පිළිගත්තේ නැත. පහතින් අලුත් එකක් අලවන්න.</string>
+    <string name="settings_phone_models_search_failed">Hugging Face හි සෙවිය නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face වෙත නිෂ්පාදකයාගේ නියම පිළිගත් ගිණුමක් අවශ්‍යයි. ආකෘතියේ පිටුව විවෘත කරන්න.</string>
+    <string name="settings_phone_models_needs_account">ගිණුමක් අවශ්‍යයි</string>
+
+    <string name="settings_phone_models_files">ගොනු</string>
+    <string name="settings_phone_models_files_more">සෑම ගොනුවක්ම මෙම උපාංගයේ (%1$s) එය ක්‍රියා කරන ආකාරය කියයි. ඔබට අවශ්‍ය එක බාගන්න.</string>
+    <string name="settings_phone_models_files_checking">ගොනු පරීක්ෂා කරමින්</string>
+    <string name="settings_phone_models_files_none">මෙම %1$s ට කියවිය හැකි කිසිදු ගොනුවක් මෙම ආකෘතියෙහි නැත.</string>
+    <string name="settings_phone_models_files_failed">මෙම ආකෘතියේ ගොනු පෙන්විය නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_add_failed">මෙම ආකෘතිය එක් කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_no_check_value">වෙබ් අඩවිය මෙම ගොනුවට පරීක්ෂා අගයක් ලබා දුන්නේ නැත, එබැවින් එය පරීක්ෂා කළ නොහැක.</string>
+    <string name="settings_phone_models_no_version">වෙබ් අඩවිය ස්ථාවර අනුවාදයක් නම් කළේ නැත. නැවත උත්සාහ කරන්න.</string>
+
+    <string name="settings_phone_models_own_key">මගේම යතුර භාවිත කරන්න</string>
+    <string name="settings_phone_models_key_title">ඔබේ Hugging Face යතුර</string>
+    <string name="settings_phone_models_key_asked">මෙම ආකෘතියට යතුරක් අවශ්‍යයි</string>
+    <string name="settings_phone_models_key_field">ඔබේ Hugging Face යතුර</string>
+    <string name="settings_phone_models_key_saved">යතුරක් සුරැකී ඇත. එය වෙනස් කිරීමට වෙනත් එකක් අලවන්න.</string>
+    <string name="settings_phone_models_key_more">මෙම උපාංගයේ (%1$s) පමණක් තබා ඇති අතර එය ඉල්ලන ආකෘති සඳහා පමණක් භාවිත වේ.</string>
+    <string name="settings_phone_models_key_check">යතුර පරීක්ෂා කරන්න</string>
+    <string name="settings_phone_models_key_gated">මෙම ගොනුව ලබා දීමට පෙර Hugging Face වෙත නිෂ්පාදකයාගේ නියම පිළිගත් ගිණුමක් අවශ්‍යයි.</string>
+    <string name="settings_phone_models_key_works">Hugging Face මෙම යතුර පිළිගනී.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face එම යතුර පිළිගත්තේ නැත. පිටුවෙන් එය පරීක්ෂා කර නැවත අලවන්න.</string>
+    <string name="settings_phone_models_key_none">තවම යතුරක් සුරැකී නැත. පළමුව ඔබේ යතුර අලවන්න.</string>
+    <string name="settings_phone_models_key_offline">අන්තර්ජාලය නොමැති බැවින් දැන් යතුර පරීක්ෂා කළ නොහැක. සම්බන්ධ වූ පසු නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_key_failed">යතුර පරීක්ෂා කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_key_status">Hugging Face %1$d ලෙස පිළිතුරු දුන්නා. පසුව නැවත උත්සාහ කරන්න.</string>
+
+    <string name="settings_phone_models_line_code">කේත ලියා පරීක්ෂා කරයි.</string>
+    <string name="settings_phone_models_line_questions_code">ප්‍රශ්නවලට පිළිතුරු දී කේතයට උදව් කරයි.</string>
+    <string name="settings_phone_models_line_short_writing">කෙටි ප්‍රශ්නවලට පිළිතුරු දී ඔබේ ලිවීම පිළිවෙළ කරයි.</string>
+    <string name="settings_phone_models_line_questions_notes">ප්‍රශ්නවලට පිළිතුරු දී දිගු සටහන් සාරාංශ කරයි.</string>
+    <string name="settings_phone_models_line_questions_writing">ප්‍රශ්නවලට පිළිතුරු දී ඔබේ ලිවීම පිළිවෙළ කරයි.</string>
+    <string name="settings_phone_models_line_short">කෙටි ප්‍රශ්නවලට පිළිතුරු දෙයි.</string>
+    <string name="settings_phone_models_voices">හඬ</string>
+    <string name="settings_phone_models_line_voice">පිළිතුරු ඉංග්‍රීසියෙන් හඬ නගා කියවයි. Alba MacKenna කතා කරයි, Kyutai විසින් සාදන ලදී.</string>
+    <string name="settings_phone_models_line_quick">කෙටි ප්‍රශ්නවලට ඉක්මනින් පිළිතුරු දෙයි.</string>
+    <string name="settings_phone_models_line_found">ප්‍රශ්නවලට පිළිතුරු දෙයි.</string>
+</resources>

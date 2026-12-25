@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Nuevo</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Nueva sesión</string>
+    <string name="settings_whatsnew_action_new_session">Nuevo chat</string>
     <string name="settings_whatsnew_action_try_it">Probar</string>
-    <string name="settings_whatsnew_action_try_it_hint">Abrir una nueva sesión con la instrucción ya escrita</string>
+    <string name="settings_whatsnew_action_try_it_hint">Abre un chat nuevo con la instrucción escrita</string>
     <string name="settings_whatsnew_action_choose_model">Elegir modelo</string>
     <string name="settings_whatsnew_action_start_call">Iniciar llamada</string>
     <string name="settings_whatsnew_action_set_up_voice">Configurar voz</string>
@@ -19,21 +19,21 @@
     <string name="settings_whatsnew_action_open_page">Abrir %1$s</string>
     <string name="settings_whatsnew_page_servers">Servidores</string>
     <string name="settings_resonance_clipboard_empty">Tu portapapeles está vacío</string>
-    <string name="settings_resonance_link_problem">Introduce el enlace de emparejamiento completo de Ajustes → Emparejamiento en OpenRho para escritorio.</string>
+    <string name="settings_resonance_link_problem">Introduce un enlace de emparejamiento completo desde Máquinas → Emparejar un teléfono en OpenRho de tu ordenador (versiones anteriores: Ajustes → Emparejamiento).</string>
     <string name="settings_resonance_scan_code">Escanear código</string>
     <string name="settings_resonance_scan_hint">Apunta al código</string>
     <string name="settings_resonance_paste_link">Pegar enlace</string>
     <string name="settings_resonance_no_camera_title">Cámara no disponible</string>
     <string name="settings_resonance_camera_off_title">Acceso a la cámara desactivado</string>
     <string name="settings_resonance_camera_off_message">Permite el acceso a la cámara en Ajustes para escanear un código de emparejamiento, o pega el enlace.</string>
-    <string name="settings_resonance_no_camera_message">En tu servidor, copia el enlace de emparejamiento de Ajustes → Emparejamiento en OpenRho para escritorio y luego pégalo aquí.</string>
+    <string name="settings_resonance_no_camera_message">Copia el enlace de emparejamiento desde Máquinas → Emparejar un teléfono en OpenRho de tu ordenador (versiones anteriores: Ajustes → Emparejamiento) y pégalo aquí.</string>
     <string name="settings_resonance_pairing">Conectando…</string>
-    <string name="settings_resonance_connected">Tu servidor está conectado.</string>
+    <string name="settings_resonance_connected">Tu ordenador está conectado.</string>
     <string name="settings_resonance_failure_title">No se pudo emparejar</string>
     <string name="settings_resonance_copy_error_report">Copiar informe del error</string>
     <string name="settings_resonance_add_server">Añadir servidor</string>
     <string name="settings_resonance_link_header">Enlace de emparejamiento</string>
-    <string name="settings_resonance_link_hint">Cópialo desde **Ajustes → Emparejamiento** de OpenRho para escritorio.</string>
+    <string name="settings_resonance_link_hint">Cópialo de **Máquinas → Emparejar un teléfono** en OpenRho de tu ordenador.</string>
     <string name="settings_resonance_name_header">Nombre del servidor (opcional)</string>
     <string name="settings_resonance_name_label">Nombre del servidor</string>
     <string name="settings_resonance_paste">Pegar</string>
@@ -43,7 +43,7 @@
     <string name="settings_resonance_password_header">Contraseña (opcional)</string>
     <string name="settings_resonance_hide_password">Ocultar contraseña</string>
     <string name="settings_resonance_show_password">Mostrar contraseña</string>
-    <string name="settings_resonance_password_hint">Usa la contraseña con la que se configuró tu servidor de OpenRho. Para verla, ejecuta rho service get password en ese equipo.</string>
+    <string name="settings_resonance_password_hint">Usa la contraseña con la que configuraste tu servidor de OpenRho. Para verla, ejecuta rho service get password en ese ordenador.</string>
     <string name="settings_resonance_address_problem">Introduce una dirección de servidor HTTP o HTTPS válida.</string>
     <string name="settings_resonance_no_link_prompt">¿No tienes enlace de emparejamiento?</string>
     <string name="settings_resonance_enter_address">Introducir URL del servidor</string>
@@ -58,8 +58,8 @@
     <string name="settings_resonance_header_add">Añadir cabecera</string>
     <string name="settings_resonance_headers_detail">Se envían con cada solicitud para acceder a través de un proxy como Cloudflare Access.</string>
     <string name="settings_resonance_pair">Emparejar</string>
-    <string name="settings_resonance_scan_where">En OpenRho en tu servidor: Máquinas, luego Emparejar un teléfono.</string>
+    <string name="settings_resonance_scan_where">En OpenRho de tu ordenador: Máquinas y después Emparejar un teléfono.</string>
     <string name="settings_resonance_scan_older">OpenRho anterior: Ajustes, luego Emparejando.</string>
-    <string name="settings_resonance_pairing_note">Tu teléfono y tu servidor\nse están buscando.</string>
+    <string name="settings_resonance_pairing_note">Tu teléfono y tu ordenador\nse están encontrando.</string>
     <string name="settings_resonance_connected_picked">Elegido: %1$s.</string>
 </resources>

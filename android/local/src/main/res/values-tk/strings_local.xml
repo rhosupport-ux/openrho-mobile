@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Bu telefon</string>
+    <string name="local_this_tablet">Bu planşet</string>
+    <string name="local_chat_gone">Bu söhbet indi ýok</string>
+    <string name="local_chat_delete_failed">Bu çaty pozup bolmady</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Bu söhbeti şu enjamda (%1$s) saklap bolmady</string>
+    <string name="local_still_answering">Häzirem jogap berilýär. Ilki ony duruzyň ýa-da garaşyň.</string>
+    <string name="local_answering_elsewhere">Başga çatda häzirem jogap berilýär. Ilki şony duruzyň ýa-da garaşyň.</string>
+    <string name="local_text_only">Bu %1$s-däki model diňe teksti okaýar. Muny kompýuteriňize iberiň.</string>
+    <string name="local_no_words">Model jogap bermän durdy. Başga sözler bilen aýdyň ýa-da has uly model saýlaň.</string>
+    <string name="local_model_stopped">Bu %1$s-däki model durdy. Habary täzeden iberiň ýa-da has kiçi model saýlaň.</string>
+    <string name="local_left_the_app">Programmadan çykan wagtyňyz jogap durdy. Bu %1$s-däki model diňe programma açyk wagty jogap berip bilýär.</string>
+    <string name="local_question_answered">Bu soraga eýýäm jogap berlipdir</string>
+    <string name="local_tool_stopped">Durduryldy</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s jogap bermedi.</string>
+    <string name="local_hand_over_too_old">%1$s söhbeti entek kabul edip bilmeýär. Ol ýerde OpenRho-ny täzeläň.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Bu söhbeti %1$s-e geçirip bolmady. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Bu enjamda (%1$s) model ýok. Ony Sazlamalar, Modeller astyndan alyň.</string>
+    <string name="local_model_gone">Bu söhbetiň modeli indi bu enjamda (%1$s) ýok. Başgasyny saýlaň.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Giriş ýapyldy, şonuň üçin hiç zat üýtgemedi. Taýýar bolanyňyzda täzeden basyň.</string>
+    <string name="local_connector_sign_in_failed">Bu ýere girip bolmady. Eger birikdirijiniň döredijisi size açar beren bolsa, ony goýuň we täzeden synanyşyň.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Bu salgyda hiç zat jogap bermedi. Ony we bu %1$s-iň internete birigendigini barlaň.</string>
+    <string name="local_connector_not_a_connector">Bu salgy jogap berýär, ýöne birikdiriji hökmünde däl. Ony beren adamdan barlaň.</string>
+    <string name="local_connector_already_here">Bu birikdiriji eýýäm şu ýerde.</string>
+    <string name="local_connector_no_tools">Bu birikdirijide entek gural ýok.</string>
+    <string name="local_connector_bad_address">Bu salgy däl. Ol https://example.com/mcp ýaly bolmaly.</string>
+    <string name="local_connector_full">%1$d gural açyk we telefondaky model has köpüsini tapawutlandyryp bilmeýär. Ilki birini ýapyň.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Bu enjam (%1$s) muny saklap bilmedi. Ýeriň galandygyny barlaň.</string>
+</resources>

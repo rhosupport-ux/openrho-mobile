@@ -66,21 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho-Server nicht erreichbar</string>
     <string name="server_error_folder_gone">Der Ordner ist nicht mehr vorhanden</string>
-    <string name="server_error_uploads_unsupported">Dieser Server unterstützt keine Dateianhänge. Aktualisiere OpenRho auf deinem Server.</string>
-    <string name="server_error_chat_connectors_unsupported">Dieser Server hat keine Sitzungs-Konnektoren. Aktualisiere OpenRho darauf.</string>
-    <string name="server_error_archiving_unsupported">Dieser Server unterstützt keine Archivierung. Aktualisiere OpenRho auf deinem Server.</string>
+    <string name="server_error_uploads_unsupported">Dieser Computer nimmt noch keine Dateien an. Aktualisiere OpenRho darauf.</string>
+    <string name="server_error_chat_connectors_unsupported">Dieser Computer hat keine Chat-Konnektoren. Aktualisiere OpenRho darauf.</string>
+    <string name="server_error_archiving_unsupported">Dieser Computer archiviert noch nicht. Aktualisiere OpenRho darauf.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho darf nicht auf Geräte in deinem lokalen Netzwerk zugreifen. Aktiviere in den Einstellungen „Geräte in der Nähe“ für OpenRho und versuche es erneut.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Unbenannte Sitzung</string>
+    <string name="server_session_title_untitled">Neuer Chat</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell wurde zwangsweise beendet</string>
     <string name="server_tool_shell_exit_code">Befehl mit Code %1$d beendet</string>
-    <string name="server_notice_session_update">Sitzungsaktualisierung</string>
+    <string name="server_notice_session_update">Chat-Aktualisierung</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Verbindung fehlgeschlagen</string>
@@ -103,8 +103,8 @@
     <string name="server_pairing_origin_path">enthält einen Pfad, aber der Server muss direkt unter seiner Basisadresse erreichbar sein</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Dein Computer</string>
+    <string name="server_friendly_name_numbered">Computer %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Die Verbindung wurde nach dem Senden unterbrochen. Die Nachricht ist möglicherweise angekommen.</string>
@@ -115,8 +115,8 @@
     <string name="server_error_load_server_details">Serverdetails konnten nicht geladen werden</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Erstelle in OpenRho Desktop einen neuen (Einstellungen → Kopplung).</string>
-    <string name="server_error_pairing_unsupported">Dieser Server unterstützt keine Kopplungslinks. Aktualisiere OpenRho auf deinem Server oder gib den Server manuell ein.</string>
+    <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde schon verwendet. Erstelle einen neuen in OpenRho auf deinem Computer: Computer → Handy koppeln (in älteren Versionen: Einstellungen → Kopplung).</string>
+    <string name="server_error_pairing_unsupported">Dieser Computer kennt noch keine Kopplungslinks. Aktualisiere OpenRho darauf oder gib seine Adresse selbst ein.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Gib eine gültige HTTP- oder HTTPS-Server-URL ein.</string>
@@ -131,9 +131,9 @@
     <string name="server_error_list_folder">Der Server konnte den Ordnerinhalt nicht auflisten</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Projekte und Sitzungen konnten nicht geladen werden</string>
-    <string name="server_error_load_session_family">Die Sitzungsfamilie konnte nicht geladen werden</string>
-    <string name="server_error_load_session_ancestry">Übergeordnete Sitzungen der aktiven Sitzung konnten nicht geladen werden</string>
+    <string name="server_error_load_projects_and_sessions">Laden von Projekten und Chats fehlgeschlagen</string>
+    <string name="server_error_load_session_family">Laden der Chat-Helfer fehlgeschlagen</string>
+    <string name="server_error_load_session_ancestry">Laden des aktiven Chats fehlgeschlagen</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Bereits anderswo beantwortet</string>

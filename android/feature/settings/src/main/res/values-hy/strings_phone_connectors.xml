@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Միացուցիչներ այս %1$s-ում</string>
+    <string name="settings_phone_connectors_intro">Այս %1$s-ն ուղղակիորեն կապվում է միացուցչի հետ։ Այն, ինչ մոդելը գրում է դրան, դուրս է գալիս այս %1$s-ից․ ամեն անգամ այն նախ հարցնում է ձեզ։</string>
+    <string name="settings_phone_connectors_no_model">Այստեղ դեռ ոչ մի մոդել չի կարող օգտագործել դրանք։ Դա կարողացող մոդելների մասին նշված է նախորդ էջում։</string>
+    <string name="settings_phone_connectors_ours">Միացնել RHOBEAR-ը</string>
+    <string name="settings_phone_connectors_ours_more">Մեր սեփական գործիքները։ Մուտք եք գործում մեկ անգամ։</string>
+    <string name="settings_phone_connectors_ours_footer">Դրա որոշ գործիքներ օգտագործում են ձեր RHOBEAR կրեդիտը։</string>
+    <string name="settings_phone_connectors_another">Մեկ ուրիշը՝ ըստ հասցեի</string>
+    <string name="settings_phone_connectors_key">Բանալի</string>
+    <string name="settings_phone_connectors_key_show">Ես ունեմ դրա բանալին</string>
+    <string name="settings_phone_connectors_connect">Կապվել</string>
+    <string name="settings_phone_connectors_another_footer">Հարմար է ցանկացած MCP սերվեր։ Եթե այն պահանջում է մուտք, դրա էջը կբացվի։ Բանալին մնում է այս %1$s-ում։</string>
+    <string name="settings_phone_connectors_pick">Ընտրեք դրա գործիքները</string>
+    <string name="settings_phone_connectors_on">%2$d գործիքից %1$d-ը միացված է</string>
+    <string name="settings_phone_connectors_check">Կրկին ստուգել</string>
+    <string name="settings_phone_connectors_remove">Հեռացնել</string>
+    <string name="settings_phone_connectors_remove_title">Հեռացնե՞լ այս միացուցիչը</string>
+    <string name="settings_phone_connectors_remove_more">Այս %1$s-ի մոդելներն այլևս չեն կարողանա օգտագործել %2$s-ը, և դուք դուրս կգաք դրանից այստեղ։</string>
+    <string name="settings_phone_connectors_keep">Պահել</string>
+    <string name="settings_phone_connectors_footer">Հեռախոսում մոդելը կարող է տարբերակել մինչև %1$d գործիք։ Միացրեք ձեզ անհրաժեշտները։</string>
+</resources>

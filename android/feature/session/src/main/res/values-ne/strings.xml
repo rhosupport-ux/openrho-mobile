@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">ठुलो कुराका लागि सोध्नुहोस्</string>
     <string name="session_guard_mode_go">बस जान्नुहोस्</string>
     <string name="session_guard_go_sign_description">Just Go सकिएको छ। कुनै सोध्ने कुरा छैन। ठुलो कुराका लागि फेरि सोध्न ट्याप गर्नुहोस्।</string>
-    <string name="session_guard_switch_on_computer">सर्भरमा यो आन गर्नुहोस्</string>
+    <string name="session_guard_switch_on_computer">आफ्नो कम्प्युटरमा यसलाई अन गर्नुहोस्</string>
     <string name="session_read_answers_aloud">उत्तरहरू ठूलो स्वरमा पढ्नुहोस्</string>
     <string name="session_export">निर्यात गर्नुहोस्</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">रोक्नुहोस्</string>
     <string name="session_talk_title">Rho सँग कुरा गर्नुहोस्</string>
     <string name="session_talk_how">तपाईंले भन्न मन लागेको कुरा भनुहोस् र रोको: Rho जोरै बोल्छ। बीचमा बोल्नुहोस् वा बलमा ट्याप गर्नुहोस् रोक्नको लागि।</string>
-    <string name="session_talk_stays_here">निशुल्क, कुञ्जी आवश्यक छैन। तपाईंको आवाज यो उपकरणमा नै रहन्छ; केवल शब्दहरू यो सत्रमा जान्छन्।</string>
-    <string name="session_talk_leaves">कुञ्जी आवश्यक छैन। यो उपकरणले अहिले तपाईंको भाषामा बोलाइलाई शब्दमा परिवर्तन गर्न सक्दैन, त्यसैले यसको आवाज सेवाले उत्पादकको सर्भरमा त्यो गर्छ। शब्दहरू यो सत्रमा जान्छन्।</string>
+    <string name="session_talk_stays_here">नि:शुल्क, कुनै कुञ्जी चाहिँदैन। तपाईंको आवाज यही यन्त्रमा रहन्छ; शब्दहरू मात्र यो च्याटमा जान्छन्।</string>
+    <string name="session_talk_leaves">कुनै कुञ्जी चाहिँदैन। यो यन्त्रले अझै तपाईंको भाषामा बोलीलाई आफै शब्दमा बदल्न सक्दैन, त्यसैले यसको स्पिच सेवाले निर्माताका सर्भरहरूमा त्यसो गर्छ। शब्दहरू यो च्याटमा जान्छन्।</string>
     <string name="session_talk_needs_key">तपाईंले छान्नुभएको आवाजको अहिलेसम्म कुञ्जी छैन। त्यससम्म तपाईं निःशुल्क कुरा गर्न सक्नुहुन्छ।</string>
     <string name="session_talk_needs_update">तपाईंले छान्नुभएको आवाजलाई तपाईंको कम्प्युटरमा नयाँ OpenRho चाहिन्छ। त्यससम्म तपाईं निःशुल्क कुरा गर्न सक्नुहुन्छ।</string>
     <string name="session_talk_start">कुरा सुरु गर्नुहोस्</string>
@@ -388,12 +388,12 @@
     <string name="session_chat_connectors_loading">लोड गर्दै…</string>
     <string name="session_chat_connectors_empty">यो कम्प्युटरमा कुनै कनेक्टर छैन।</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">थोरै बढी: %1$s टोकन</string>
+    <string name="session_chat_connectors_each">अलि बढी पढ्छ: %1$s टोकन</string>
     <string name="session_chat_connectors_not_ready">जडान भएको छैन</string>
     <string name="session_chat_connectors_connect_hint">तपाईंको कम्प्युटरमा यसलाई जडान गर्नुहोस्।</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">चालु भएका कुराहरूले हरेक उत्तरमा थोरै थप्छन्: लगभग %1$s टोकन।</string>
-    <string name="session_chat_connectors_free">सबै बन्द। यो सत्रलाई आवश्यक पर्ने कुराहरू चालु गर्नुहोस्। प्रत्येकले हरेक उत्तरमा थोरै थप्छ।</string>
+    <string name="session_chat_connectors_free">सबै बन्द छ। यो च्याटलाई चाहिने कुरा खोल्नुहोस्। प्रत्येकले हरेक उत्तरमा थोरै थप्छ।</string>
     <string name="session_switch_agent_failed">एजेन्ट बदल्न सकिएन: %1$s</string>
     <string name="session_switch_model_failed">मोडेल बदल्न सकिएन: %1$s</string>
     <string name="session_pending_send_now_failed_details">बाँकी सन्देश अहिले पठाउन सकिएन: %1$s</string>

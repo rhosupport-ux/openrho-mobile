@@ -4,7 +4,7 @@
     <string name="system_home_widget_needs_you_description">Menanggapi izin dan pertanyaan dari layar beranda Anda.</string>
     <string name="system_home_widget_needs_you_caught_up">Semua sudah ditinjau</string>
     <plurals name="system_home_widget_needs_you_working">
-        <item quantity="other">%1$d sesi bekerja</item>
+        <item quantity="other">%1$d obrolan sedang bekerja</item>
     </plurals>
     <string name="system_home_widget_needs_you_position">%1$d dari %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Izinkan sekali</string>

@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Themen durchsuchen</string>
     <string name="settings_themes_no_matches">Keine passenden Themen</string>
     <string name="settings_themes_preview_description">Transkriptvorschau</string>
-    <string name="settings_themes_preview_user_message">Hilf mir, die Sitzungsansicht zu verbessern. Zeig mir, was du findest, und erkläre die Änderungen.</string>
+    <string name="settings_themes_preview_user_message">Hilf mir, den Chat-Bildschirm zu verbessern. Zeig mir, was du findest, und erkläre die Änderungen.</string>
     <string name="settings_themes_preview_reply">Ich habe das Layoutproblem in %1$s gefunden. Transkript und Nachrichteneingabe teilen sich die verfügbare Höhe. Die Tastatur ist daher ein guter Belastungstest.</string>
 
     <!-- Language -->
@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Vorgeschlagen</string>
     <string name="settings_language_all_header">Alle Sprachen</string>
     <string name="settings_language_no_matches">Keine passenden Sprachen</string>
+    <string name="settings_language_machine_made">Von einer Maschine übersetzt. Sag uns, was nicht stimmt.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Experimentell</string>
@@ -62,13 +63,13 @@
     <string name="settings_notifications_kind_other_agents">Dein eigener Claude oder Codex fragt</string>
     <string name="settings_notifications_hide_words">Text auf dem Sperrbildschirm verbergen</string>
     <string name="settings_notifications_hide_words_summary">Wenn Text verborgen ist, zeigt eine Benachrichtigung nur, dass dein Agent fertig ist oder dich braucht.</string>
-    <string name="settings_notifications_off_footer">Erhalte eine Benachrichtigung, wenn eine Sitzung abgeschlossen ist, eine Frage stellt oder eine Berechtigung benötigt.</string>
+    <string name="settings_notifications_off_footer">Erhalte eine Benachrichtigung, wenn ein Chat fertig ist, eine Frage stellt oder eine Erlaubnis braucht.</string>
     <string name="settings_notifications_blocked_footer">Benachrichtigungen für OpenRho sind in den Android-Einstellungen ausgeschaltet.</string>
-    <string name="settings_notifications_unsupported_footer">Dieser Server unterstützt keine Benachrichtigungen. Aktualisiere OpenRho auf deinem Server.</string>
+    <string name="settings_notifications_unsupported_footer">Dieser Computer sendet noch keine Benachrichtigungen. Aktualisiere OpenRho darauf.</string>
     <string name="settings_notifications_open_android_settings">Android-Einstellungen öffnen</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sitzungen</string>
+    <string name="settings_sessions_title">Chats</string>
     <string name="settings_sessions_composer_header">Nachrichteneingabe</string>
     <string name="settings_sessions_return_key_sends">Mit Eingabetaste senden</string>
     <string name="settings_sessions_dictation">Diktieren</string>
@@ -86,15 +87,15 @@
     <string name="settings_sessions_thinking_open">Immer offen</string>
     <string name="settings_sessions_thinking_folded">Eingeklappt</string>
     <string name="settings_sessions_thinking_hidden">Verborgen</string>
-    <string name="settings_sessions_new_sessions_header">Neue Sitzungen</string>
+    <string name="settings_sessions_new_sessions_header">Neue Chats</string>
     <string name="settings_sessions_server_default">Serverstandard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
-    <string name="settings_sessions_list_header">Sitzungsliste</string>
+    <string name="settings_sessions_list_header">Chatliste</string>
     <string name="settings_sessions_group_by">Gruppieren nach</string>
-    <string name="settings_sessions_open_sessions">Offene Sitzungen</string>
-    <string name="settings_sessions_open_sessions_footer">Mit „Offene Sitzungen“ bleiben Sitzungen, die du öffnest, oben in der Liste, bis du sie schließt.</string>
-    <string name="settings_sessions_servers_header">Sitzungen anzeigen von</string>
-    <string name="settings_sessions_servers_footer">Die Sitzungsliste zeigt auch Sitzungen deiner anderen Server an. Beim Öffnen wird zum jeweiligen Server gewechselt.</string>
+    <string name="settings_sessions_open_sessions">Geöffnete Chats</string>
+    <string name="settings_sessions_open_sessions_footer">Geöffnete Chats behält die von dir geöffneten Chats oben in der Liste, bis du sie schließt.</string>
+    <string name="settings_sessions_servers_header">Chats anzeigen von</string>
+    <string name="settings_sessions_servers_footer">Die Chatliste zeigt auch Chats deiner anderen Server. Öffnet man einen, wechselst du zum zugehörigen Server.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">%1$d Server anzeigen</item>
         <item quantity="other">Alle %1$d Server anzeigen</item>
@@ -105,12 +106,12 @@
     <string name="settings_keydoor_let_in">Dieses Handy zulassen</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s kennt dieses Handy noch nicht. Lass es einmal zu, dann siehst du seine Anbieter hier und kannst Schlüssel von überall hinzufügen.</string>
     <string name="settings_keydoor_start">Code scannen</string>
-    <string name="settings_keydoor_hint">Öffne auf deinem Computer in OpenRho „Machines“ und wähle „Let a Phone Add Keys“.</string>
+    <string name="settings_keydoor_hint">Öffne auf deinem Computer „Machines“ in OpenRho und wähle „Let a Phone Add Keys“.</string>
     <string name="settings_keydoor_no_camera">Keine Kamera?</string>
     <string name="settings_keydoor_use_digits">Stattdessen eine Zahl verwenden</string>
-    <string name="settings_keydoor_without_camera">Öffne auf deinem Computer in OpenRho „Machines“ und wähle „Let a Phone Add Keys“. Es funktioniert auch mit einer Zahl.</string>
-    <string name="settings_keydoor_camera_off">Erlaube in den Einstellungen den Kamerazugriff, um den Code auf deinem Computer zu scannen, oder verwende stattdessen eine Zahl.</string>
-    <string name="settings_keydoor_digits">Wähle auf deinem Computer unter dem Code „No camera?“ und gib diese Zahl ein:</string>
+    <string name="settings_keydoor_without_camera">Öffne auf deinem Computer „Machines“ in OpenRho und wähle „Let a Phone Add Keys“. Das geht auch mit einer Zahl.</string>
+    <string name="settings_keydoor_camera_off">Erlaube den Kamerazugriff in den Einstellungen, um den Code auf deinem Computer zu scannen, oder verwende stattdessen eine Zahl.</string>
+    <string name="settings_keydoor_digits">Wähle auf deinem Computer unter dem Code „Keine Kamera?“ und gib diese Zahl ein:</string>
     <string name="settings_keydoor_answer">Gib dann die vier Ziffern ein, die dein Computer anzeigt:</string>
     <string name="settings_keydoor_answer_label">Vier Ziffern</string>
     <plurals name="settings_keydoor_wrong">
@@ -120,10 +121,10 @@
     <string name="settings_keydoor_scan_instead">Stattdessen Code scannen</string>
     <string name="settings_keydoor_connecting">Verbindung mit %1$s wird hergestellt…</string>
     <string name="settings_keydoor_connected">Mit %1$s verbunden</string>
-    <string name="settings_keydoor_other_code">Das ist ein anderer Code. Scanne den Code unter „Let a Phone Add Keys“ auf deinem Computer.</string>
+    <string name="settings_keydoor_other_code">Das ist ein anderer Code. Scanne den unter „Let a Phone Add Keys“ auf deinem Computer.</string>
     <string name="settings_keydoor_unsupported">OpenRho auf %1$s ist dafür zu alt. Aktualisiere es dort und versuche es erneut.</string>
     <string name="settings_keydoor_closed">Dieser Code ist abgelaufen. Wähle auf deinem Computer erneut „Let a Phone Add Keys“.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s ist nicht der Computer, der den Code anzeigt, daher wurde nichts verbunden. Wechsle zuerst zu diesem Computer und versuche es erneut.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ist nicht der Computer, der den Code anzeigt, daher wurde nichts verbunden. Wechsle zuerst zu diesem Computer und versuche es dann erneut.</string>
     <string name="settings_keydoor_wrong_digits">Drei falsche Versuche. Starte mit neuen Ziffern von vorn.</string>
     <string name="settings_keydoor_unreachable">%1$s konnte nicht erreicht werden. Prüfe, ob das Gerät eingeschaltet und OpenRho geöffnet ist.</string>
     <string name="settings_keydoor_other">Das hat nicht geklappt. Versuche es erneut.</string>
@@ -239,11 +240,11 @@
     <string name="settings_connectors_may_never">Nie</string>
     <string name="settings_connectors_may_reads">Lesen</string>
     <string name="settings_connectors_allow_title">%1$s erlauben?</string>
-    <string name="settings_connectors_allow_away">Es verwendet %1$s ohne nachzufragen, auch auf deinem Server.</string>
+    <string name="settings_connectors_allow_away">Es wird %1$s ohne Nachfrage verwenden, auch auf deinem Computer.</string>
     <string name="settings_connectors_no_lock">Dieses Handy hat keine Displaysperre. Richte eine in den Android-Einstellungen ein und wähle dann erneut „Erlaubt“.</string>
     <string name="settings_connectors_may_note">Fragen: Agenten fragen jedes Mal, bevor sie es verwenden. Erlaubt: Sie fragen nur vor dem Senden oder Löschen. Nie: Kein Agent verwendet es. Lesen, bis du wählst: Agenten lesen damit und fragen, bevor sie etwas ändern.</string>
     <string name="settings_connectors_change_failed">%1$s konnte nicht geändert werden</string>
-    <string name="settings_connectors_unknown_reason">Der Server hat nicht mitgeteilt, was dieser Konnektor ist.</string>
+    <string name="settings_connectors_unknown_reason">Der Computer hat nicht gesagt, was dieser Konnektor ist.</string>
     <string name="settings_connectors_reason_title">%1$s konnte nicht verbunden werden</string>
     <string name="settings_capabilities_unreachable_title">%1$s konnte nicht erreicht werden</string>
     <string name="settings_capabilities_unreachable_description">Prüfe, ob das Gerät eingeschaltet und OpenRho geöffnet ist.</string>
@@ -264,21 +265,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s“ ist auf einem anderen Server. Wähle eine auf diesem Server oder wechsle den Server.</string>
-    <string name="settings_delegator_mode_footer">Die integrierte Variante läuft über OpenAI, ohne Sitzung. OpenRho-Sitzung arbeitet in einer Sitzung auf deinem Server.</string>
+    <string name="settings_delegator_mode_footer">Integriert läuft auf OpenAI, ohne Chat. OpenRho Chat arbeitet in einem Chat auf deinem Computer.</string>
     <string name="settings_delegator_built_in">Integriert</string>
-    <string name="settings_delegator_opencode_session">OpenRho-Sitzung</string>
-    <string name="settings_delegator_target_header">Zielsitzung</string>
-    <string name="settings_delegator_target_footer">Automatisch nutzt eine „Voice“-Sitzung auf diesem Server. Angezeigte Sitzung nutzt die Sitzung auf dem Bildschirm.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Chat-Ziel</string>
+    <string name="settings_delegator_target_footer">Automatisch verwendet einen „Voice“-Chat auf diesem Server. Aktueller Chat nimmt den, der auf dem Bildschirm zu sehen ist.</string>
     <string name="settings_delegator_automatic">Automatisch</string>
-    <string name="settings_delegator_viewed_session">Angezeigte Sitzung</string>
-    <string name="settings_delegator_search_placeholder">Sitzungen durchsuchen</string>
-    <string name="settings_delegator_sessions_header">Sitzung auswählen</string>
-    <string name="settings_delegator_sessions_footer">Eine ausgewählte Sitzung behält ihr Modell.</string>
-    <string name="settings_delegator_no_sessions">Keine Sitzungen auf diesem Server</string>
-    <string name="settings_delegator_no_matching_sessions">Keine passenden Sitzungen</string>
-    <string name="settings_delegator_new_session">Neue Sitzung</string>
+    <string name="settings_delegator_viewed_session">Aktueller Chat</string>
+    <string name="settings_delegator_search_placeholder">Chats suchen</string>
+    <string name="settings_delegator_sessions_header">Chat auswählen</string>
+    <string name="settings_delegator_sessions_footer">Ein ausgewählter Chat behält sein Modell.</string>
+    <string name="settings_delegator_no_sessions">Keine Chats auf diesem Server</string>
+    <string name="settings_delegator_no_matching_sessions">Keine passenden Chats</string>
+    <string name="settings_delegator_new_session">Neuer Chat</string>
     <string name="settings_delegator_direct">Direkt</string>
-    <string name="settings_delegator_direct_session_unavailable">Direkt · Sitzung nicht verfügbar</string>
+    <string name="settings_delegator_direct_session_unavailable">Direkt · Chat nicht verfügbar</string>
     <string name="settings_delegator_another_server">%1$s · Anderer Server</string>
 
     <!-- Voice › Key Editor -->
@@ -322,7 +323,7 @@
     <string name="settings_voice_read_aloud_failed">Diese Stimme konnte nicht abgespielt werden.</string>
     <string name="settings_voice_key_signed_in">Angemeldet</string>
     <string name="settings_voice_calls_header">Anrufe</string>
-    <string name="settings_voice_raise_to_talk_hint">Anruf über die Hörmuschel starten, wenn du in einer Sitzung das Handy ans Ohr hältst</string>
+    <string name="settings_voice_raise_to_talk_hint">Ein- oder ausschalten, ob ein Anruf über den Hörer startet, wenn du in einem Chat das Handy ans Ohr hältst</string>
     <string name="settings_voice_enable">Sprachfunktion aktivieren</string>
     <string name="settings_voice_model">Modell</string>
     <string name="settings_voice_model_description">Sprachmodell</string>
@@ -361,7 +362,7 @@
     <string name="settings_connection_status_reconnecting">Verbindung wird wiederhergestellt</string>
     <string name="settings_connection_status_offline">Offline</string>
     <string name="settings_connection_status_sign_in_failed">Anmeldung fehlgeschlagen</string>
-    <string name="settings_connection_status_switching">Server wird gewechselt</string>
+    <string name="settings_connection_status_switching">Wechselt</string>
     <string name="settings_connection_status_switching_to">Wechsel zu %1$s</string>
     <string name="settings_connection_status_code">%1$s · %2$d</string>
     <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
@@ -383,12 +384,12 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Um die Handys anzuzeigen oder zu entfernen, die einen Server erreichen können, öffne dort Machines in OpenRho.</string>
+    <string name="settings_servers_phones_footer">Um die Handys anzuzeigen oder zu entfernen, die einen Computer erreichen können, öffne dort „Machines“ in OpenRho.</string>
     <string name="settings_servers_header">Server</string>
     <string name="settings_servers_edit_server">%1$s bearbeiten…</string>
     <string name="settings_servers_rename_message">Der Name gilt nur für dieses %1$s. Lass das Feld leer, um den eigenen Namen des Servers zu verwenden.</string>
     <string name="settings_servers_remove_title">%1$s entfernen?</string>
-    <string name="settings_servers_remove_message">Adresse und Passwort werden von diesem %1$s entfernt. Sitzungen auf dem Server bleiben erhalten.</string>
+    <string name="settings_servers_remove_message">Dadurch werden Adresse und Passwort auf diesem %1$s entfernt. Deine Chats bleiben darauf.</string>
     <string name="settings_servers_remove_server">Server entfernen</string>
     <string name="settings_servers_current_server_state">Aktueller Server, %1$s</string>
     <string name="settings_servers_switch_label">Zu diesem Server wechseln</string>
@@ -403,14 +404,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Einfügen</string>
     <string name="settings_pairing_no_camera_title">Keine Kamera verfügbar</string>
-    <string name="settings_pairing_no_camera_message">Kopiere den Kopplungslink in OpenRho Desktop auf deinem Server unter Einstellungen → Kopplung und füge ihn hier ein.</string>
+    <string name="settings_pairing_no_camera_message">Kopiere den Kopplungslink aus OpenRho auf deinem Computer unter Computer → Handy koppeln (bei älteren Versionen: Einstellungen → Kopplung) und füge ihn hier ein.</string>
     <string name="settings_pairing_camera_off_title">Kamerazugriff deaktiviert</string>
     <string name="settings_pairing_camera_off_message">Erlaube in den Einstellungen den Kamerazugriff, um den QR-Code zu scannen, oder füge den Kopplungslink aus OpenRho Desktop ein.</string>
     <string name="settings_pairing_nothing_to_paste_title">Nichts zum Einfügen</string>
-    <string name="settings_pairing_nothing_to_paste_message">Deine Zwischenablage enthält keinen Kopplungslink. Kopiere ihn in OpenRho Desktop unter Einstellungen → Kopplung und versuche es dann erneut.</string>
+    <string name="settings_pairing_nothing_to_paste_message">In der Zwischenablage ist kein Kopplungslink. Kopiere ihn aus OpenRho auf deinem Computer unter Computer → Handy koppeln (bei älteren Versionen: Einstellungen → Kopplung) und versuche es erneut.</string>
     <string name="settings_pairing_point_camera">Richte die Kamera auf den QR-Code</string>
     <string name="settings_pairing_paste_link">Kopplungslink einfügen</string>
-    <string name="settings_pairing_computer_hint">Öffne auf deinem Server in OpenRho Desktop „Einstellungen → Kopplung“, oder führe rho pair im Terminal aus.</string>
+    <string name="settings_pairing_computer_hint">In OpenRho auf deinem Computer: Öffne Computer → Handy koppeln (bei älteren Versionen: Einstellungen → Kopplung) oder führe rho pair in einem Terminal aus.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Gerade aktiv</string>
@@ -428,8 +429,8 @@
     <string name="settings_at_work_now_not_known">Unbekannt</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Niedrig</string>
-    <string name="settings_at_work_now_update">Aktualisiere OpenRho auf diesem Server, um dies zu sehen</string>
-    <string name="settings_at_work_now_add_computer">Füge einen Server hinzu, um seine Agenten zu sehen.</string>
+    <string name="settings_at_work_now_update">Aktualisiere OpenRho auf diesem Computer, um das zu sehen</string>
+    <string name="settings_at_work_now_add_computer">Füge einen Computer hinzu, um seine Agents zu sehen.</string>
     <string name="settings_at_work_now_last_seen">Zuletzt gesehen %1$s</string>
     <string name="settings_at_work_now_just_now">gerade eben</string>
     <string name="settings_at_work_now_minutes_ago">vor %1$d Min.</string>
@@ -437,8 +438,8 @@
     <string name="settings_at_work_now_days_ago">vor %1$d T.</string>
     <string name="settings_at_work_now_helper_one">und 1 Helfer</string>
     <string name="settings_at_work_now_helpers_many">und %1$d Helfer</string>
-    <string name="settings_at_work_now_untitled">Unbenannte Sitzung</string>
-    <string name="settings_at_work_now_opens">Öffnet diese Sitzung</string>
+    <string name="settings_at_work_now_untitled">Neuer Chat</string>
+    <string name="settings_at_work_now_opens">Öffnet diesen Chat</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Niedrig</string>

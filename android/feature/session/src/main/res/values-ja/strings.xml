@@ -46,12 +46,12 @@
     <string name="session_pushed_open_site">サイトを開く</string>
     <string name="session_pushed_view_pull_request">プルリクエストを表示</string>
     <string name="session_pushed_open_pull_request">プルリクエストを開く</string>
-    <string name="session_pushed_sign_in">サーバーのGitHubにサインインすると、チェックがここに表示されます。</string>
+    <string name="session_pushed_sign_in">チェックをここに表示するには、パソコンで GitHub にサインインしてください。</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">実行中のサブエージェント、スクリプト、シェルを表示</string>
     <string name="session_background_work_collapsed_description">折りたたみ済み</string>
     <string name="session_background_work_expanded_description">展開済み</string>
-    <string name="session_background_work_open_subagent_label">サブエージェントのセッションを開く</string>
+    <string name="session_background_work_open_subagent_label">サブエージェントのチャットを開く</string>
     <string name="session_background_work_show_shell_label">シェルの出力を表示</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">推奨</string>
@@ -96,8 +96,8 @@
     <string name="session_delivery_steer">方向を指示</string>
     <string name="session_delivery_queue">キューに追加</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">セッションの開始場所を選択</string>
-    <string name="session_draft_computer_choose">サーバーを選択</string>
+    <string name="session_draft_project_choose_label">チャットの開始場所を選ぶ</string>
+    <string name="session_draft_computer_choose">パソコンを選ぶ</string>
     <string name="session_project_choose_folder">フォルダを選択…</string>
     <string name="session_project_all_projects">すべてのプロジェクト</string>
     <string name="session_project_selected_description">選択済み</string>
@@ -128,8 +128,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">名前を変更できませんでした</string>
     <string name="session_sheet_status_description">状態</string>
-    <string name="session_rename_title">セッション名を変更</string>
-    <string name="session_untitled_title">セッション</string>
+    <string name="session_rename_title">チャットの名前を変更</string>
+    <string name="session_untitled_title">チャット</string>
     <string name="session_pin">ピン留め</string>
     <string name="session_pinned">ピン留め済み</string>
     <string name="session_unread">未読</string>
@@ -148,7 +148,7 @@
     <string name="session_guard_mode_big">大きな作業だけ確認</string>
     <string name="session_guard_mode_go">そのまま進める</string>
     <string name="session_guard_go_sign_description">「そのまま進める」がオンです。確認は行いません。タップで大きな作業の確認を再び行えるようにします。</string>
-    <string name="session_guard_switch_on_computer">サーバーでオンにしてください</string>
+    <string name="session_guard_switch_on_computer">パソコンでオンにしてください</string>
     <string name="session_read_answers_aloud">回答を読み上げ</string>
     <string name="session_export">エクスポート</string>
     <string name="session_export_markdown">Markdown</string>
@@ -172,11 +172,11 @@
     <string name="session_timers_failed">タイマーを変更できませんでした</string>
     <string name="session_sheet_media">メディア</string>
     <string name="session_sheet_media_value">ファイルとリンク</string>
-    <string name="session_delete_session">セッションを削除</string>
+    <string name="session_delete_session">チャットを削除</string>
     <string name="session_rename_placeholder">タイトル</string>
     <string name="session_auto_rename">名前を自動設定</string>
     <string name="session_delete_confirm_title">「%1$s」を削除しますか？</string>
-    <string name="session_delete_confirm_message">サーバーからセッションを削除します。すべてのクライアントから利用できなくなります。</string>
+    <string name="session_delete_confirm_message">サーバーからこのチャットを削除すると、すべてのクライアントから消えます。</string>
     <!-- Transcript -->
     <string name="session_move_to_background">バックグラウンドに移動</string>
     <string name="session_move_to_background_hint">実行中の作業をバックグラウンドで続け、エージェントが次のメッセージを読めるようにします</string>
@@ -216,24 +216,24 @@
     <string name="session_dictation_preparing">音声入力を準備中…</string>
     <string name="session_message_placeholder">メッセージ</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">メインセッションに戻る</string>
-    <string name="session_header_open_from_catch_up_label">セッションを開いて未読の確認を終了</string>
-    <string name="session_header_show_details_label">セッションの詳細を表示</string>
+    <string name="session_back_to_main_description">メインのチャットに戻る</string>
+    <string name="session_header_open_from_catch_up_label">チャットを開いて未読確認を終了する</string>
+    <string name="session_header_show_details_label">チャットの詳細を表示</string>
     <string name="session_header_syncing_description">同期中</string>
     <string name="session_header_last_known_description">前回確認時</string>
     <string name="session_menu_more_description">その他</string>
     <string name="session_unpin">ピン留めを解除</string>
-    <string name="session_copy_session_id">セッション ID をコピー</string>
+    <string name="session_copy_session_id">チャットIDをコピー</string>
     <string name="session_mark_as_read">既読にする</string>
     <string name="session_mark_as_unread">未読にする</string>
     <string name="session_unmute">ミュートを解除</string>
     <string name="session_menu_export_expanded_description">展開済み</string>
     <string name="session_menu_export_collapsed_description">折りたたみ済み</string>
-    <string name="session_info">セッション情報</string>
+    <string name="session_info">チャットの詳細</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">%1$sで続行</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">セッションを読み込めませんでした</string>
+    <string name="session_load_failed_title">チャットを読み込めませんでした</string>
     <string name="session_location_share_failed_title">位置情報を共有できませんでした</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">このシェルを停止しますか？</string>
@@ -330,10 +330,10 @@
     <string name="session_stop_description">停止</string>
     <string name="session_talk_title">Rhoと話す</string>
     <string name="session_talk_how">言いたいことを話して離すと、Rhoが声で答えます。割り込んで話しかけるか、ボールをタップすると停止します。</string>
-    <string name="session_talk_stays_here">無料・キー不要。音声はこの端末のまま、このセッションに送られるのは文字だけです。</string>
-    <string name="session_talk_leaves">キーは不要です。この端末はまだ、あなたの言語で音声を文字に変換できないため、音声サービスの提供側のサーバーで変換します。変換した文字はこのセッションに送られます。</string>
+    <string name="session_talk_stays_here">無料、キーは不要です。音声はこの端末内にとどまり、テキストのみがこのチャットに送られます。</string>
+    <string name="session_talk_leaves">キーは不要です。この端末はお使いの言語の音声をまだ単体でテキスト化できないため、メーカーのサーバーで処理されます。テキストはこのチャットに送られます。</string>
     <string name="session_talk_needs_key">選んだ音声にはまだキーが設定されていません。それまでは無料で話せます。</string>
-    <string name="session_talk_needs_update">選んだ音声には、サーバーのOpenRhoの更新が必要です。それまでは無料で話せます。</string>
+    <string name="session_talk_needs_update">選んだ音声を使うには、パソコンの OpenRho を最新版に更新する必要があります。それまでは無料で話せます。</string>
     <string name="session_talk_start">話し始める</string>
     <string name="session_start_voice_call_description">音声通話を開始</string>
     <string name="session_model_level_default">デフォルト</string>
@@ -348,7 +348,7 @@
     <string name="session_server_lost">%1$sの電源が切れているか、インターネットに接続されていません</string>
     <string name="session_server_not_connected">%1$sは接続されていません</string>
     <string name="session_server_no_internet">インターネットに接続されていません</string>
-    <string name="session_server_chats_readable">チャットは引き続きここで読めます</string>
+    <string name="session_server_chats_readable">チャットはここに残って読めます</string>
     <string name="session_server_maybe_closed">そこでOpenRhoが閉じている可能性があります</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">最終確認: %1$s</string>
@@ -367,40 +367,40 @@
     <string name="session_something_went_wrong_sentence">問題が発生しました。</string>
     <string name="session_load_earlier_failed">以前のメッセージを読み込めませんでした</string>
     <string name="session_move_to_background_failed">バックグラウンドに移動できませんでした: %1$s</string>
-    <string name="session_move_failed_reason">セッションを移動できませんでした</string>
+    <string name="session_move_failed_reason">チャットを移動できませんでした</string>
     <string name="session_delivery_waiting_to_send">送信待ち</string>
-    <string name="session_create_failed">セッションを作成できませんでした。</string>
+    <string name="session_create_failed">チャットを作成できませんでした。</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">このサーバーのOpenRhoを更新すると、ここで始められます。</string>
+    <string name="session_chat_needs_newer">ここで始めるには、このパソコンの OpenRho を更新してください。</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">%1$sをオンにできませんでした。メッセージは待っています。</string>
     <string name="session_chat_connectors_title">コネクタ</string>
     <string name="session_chat_connectors_loading">読み込み中…</string>
-    <string name="session_chat_connectors_empty">このサーバーはコネクタを提供していません。</string>
+    <string name="session_chat_connectors_empty">このパソコンに使えるコネクタはありません。</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">読みが増えます：%1$sトークン</string>
+    <string name="session_chat_connectors_each">少し多めに読み取り: %1$sトークン</string>
     <string name="session_chat_connectors_not_ready">未接続</string>
-    <string name="session_chat_connectors_connect_hint">サーバーで接続してください。</string>
+    <string name="session_chat_connectors_connect_hint">パソコンで接続してください。</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_cost">オンのものは、すべての回答を少し増やします：約%1$sトークン。</string>
-    <string name="session_chat_connectors_free">すべてオフです。このセッションに必要なものだけをオンにしてください。1つごとに回答が少し増えます。</string>
+    <string name="session_chat_connectors_cost">オンのものは、すべての回答を少し増やします：約 %1$s トークン。</string>
+    <string name="session_chat_connectors_free">すべてオフです。このチャットに必要なものをオンにしてください。1つごとに回答が少し増えます。</string>
     <string name="session_switch_agent_failed">エージェントを切り替えられませんでした: %1$s</string>
     <string name="session_switch_model_failed">モデルを切り替えられませんでした: %1$s</string>
     <string name="session_pending_send_now_failed_details">待機中のメッセージを今すぐ送信できませんでした: %1$s</string>
     <string name="session_pending_cancel_failed_details">待機中のメッセージをキャンセルできませんでした: %1$s</string>
     <string name="session_pending_queue_failed_details">待機中のメッセージをキューに追加できませんでした: %1$s</string>
     <string name="session_stopped_before_sent">送信前に中断されました</string>
-    <string name="session_stop_failed">セッションを停止できませんでした</string>
+    <string name="session_stop_failed">チャットを停止できませんでした</string>
     <string name="session_undo_message_failed">メッセージを元に戻せませんでした: %1$s</string>
     <string name="session_revert_failed">リセットできませんでした</string>
     <string name="session_revert_failed_details">リセットできませんでした: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">セッション名を変更できませんでした</string>
-    <string name="session_sheet_compact_failed_title">セッションを圧縮できませんでした</string>
-    <string name="session_sheet_fork_failed_title">セッションをフォークできませんでした</string>
+    <string name="session_sheet_rename_failed_title">チャットの名前を変更できませんでした</string>
+    <string name="session_sheet_compact_failed_title">チャットをコンパクトにできませんでした</string>
+    <string name="session_sheet_fork_failed_title">チャットをフォークできませんでした</string>
     <string name="session_sheet_save_export_failed">エクスポートを保存できませんでした</string>
-    <string name="session_sheet_export_failed_title">セッションをエクスポートできませんでした</string>
+    <string name="session_sheet_export_failed_title">チャットをエクスポートできませんでした</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">サーバーがファイルに対応していません</string>
@@ -413,13 +413,13 @@
         <item quantity="other">%1$d個のファイルを追加できませんでした。</item>
     </plurals>
     <string name="session_large_upload_title">%1$sをアップロードしますか？</string>
-    <string name="session_large_upload_message_one">「%1$s」は大きなファイルです。サーバーへのアップロードが完了すると、メッセージが送信されます。</string>
+    <string name="session_large_upload_message_one">「%1$s」は大きいファイルです。パソコンへのアップロードが終わると、メッセージが送信されます。</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="other">%1$d個のファイルのサイズが大きいです。サーバーへのアップロードが完了すると、メッセージが送信されます。</item>
+        <item quantity="other">%1$d 個のファイルが大きいです。パソコンへのアップロードが終わると、メッセージが送信されます。</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">新しいセッション</string>
+    <string name="session_new_session_title">新しいチャット</string>
     <string name="session_pasted_text_screen_title">貼り付けたテキスト</string>
     <string name="session_pasted_text_viewer_screen_title">貼り付けたテキストのビューアー</string>
     <string name="session_context_summary">%2$sの%1$d%%</string>
@@ -427,7 +427,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">ダウンロードフォルダを見て、消してよいものを教えて。まだ何も変更しないで。</string>
-    <string name="session_no_models_title">サーバーで残り1つのこと</string>
+    <string name="session_no_models_title">パソコンでやることがひとつ残っています</string>
     <string name="session_no_models_note">あちらのOpenRhoは使うモデルを聞いています。1つ選べば、ここから話しかけられます。</string>
     <string name="session_no_models_done">完了、開始</string>
     <string name="session_starter_set_up">OpenRhoで%1$sを設定するのを手伝って。</string>
@@ -438,7 +438,7 @@
     <string name="session_shell_stop_failed">シェルを停止できませんでした</string>
     <string name="session_quote_remove_description">引用を削除</string>
     <string name="session_quote_comment_placeholder">コメントを追加（任意）…</string>
-    <string name="session_media_title">セッションのメディア</string>
+    <string name="session_media_title">チャットのメディア</string>
     <string name="session_media_filter_media">メディア</string>
     <string name="session_media_filter_files">ファイル</string>
     <string name="session_media_filter_links">リンク</string>
@@ -450,11 +450,11 @@
     <string name="session_media_open_click_label">開く</string>
     <string name="session_media_open_link_click_label">リンクを開く</string>
     <string name="session_media_empty_media_title">メディアはありません</string>
-    <string name="session_media_empty_media_message">このセッションで共有された画像、動画、音声がここに表示されます。</string>
+    <string name="session_media_empty_media_message">このチャットで共有した画像、動画、音声がここに表示されます。</string>
     <string name="session_media_empty_files_title">ファイルがありません</string>
-    <string name="session_media_empty_files_message">このセッションのドキュメントや貼り付けたテキストがここに表示されます。</string>
+    <string name="session_media_empty_files_message">このチャットのドキュメントと貼り付けたテキストがここに表示されます。</string>
     <string name="session_media_empty_links_title">リンクがありません</string>
-    <string name="session_media_empty_links_message">このセッションで共有されたWebリンクがここに表示されます。</string>
+    <string name="session_media_empty_links_message">このチャットで共有したWebリンクがここに表示されます。</string>
     <string name="session_media_earlier_note">以前のメッセージはまだ読み込まれていません。</string>
     <string name="session_media_load_earlier">以前のメッセージを読み込む</string>
     <string name="session_media_loading_earlier">読み込み中…</string>

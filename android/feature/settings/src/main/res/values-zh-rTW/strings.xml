@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">外觀</string>
     <string name="settings_appearance_mode_header">模式</string>
+    <string name="settings_appearance_mode_menu">淺色或深色</string>
     <string name="settings_appearance_theme">主題</string>
 
     <!-- Appearance › Themes -->
@@ -10,7 +11,7 @@
     <string name="settings_themes_search_placeholder">搜尋主題</string>
     <string name="settings_themes_no_matches">沒有符合的主題</string>
     <string name="settings_themes_preview_description">對話紀錄預覽</string>
-    <string name="settings_themes_preview_user_message">幫我改善工作階段畫面。告訴我你發現了什麼，並說明變更。</string>
+    <string name="settings_themes_preview_user_message">幫我改進對話畫面。告訴我你看到什麼，並說明要改哪些地方。</string>
     <string name="settings_themes_preview_reply">我在 %1$s 找到了版面配置問題。對話紀錄和輸入區共用可用高度，因此可以用鍵盤來測試版面的極限。</string>
 
     <!-- Language -->
@@ -20,6 +21,7 @@
     <string name="settings_language_suggested_header">建議</string>
     <string name="settings_language_all_header">所有語言</string>
     <string name="settings_language_no_matches">沒有符合的語言</string>
+    <string name="settings_language_machine_made">由機器翻譯。如有不妥之處，請告訴我們。</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">實驗性</string>
@@ -52,13 +54,21 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
     <string name="settings_email_support">寄電子郵件給支援團隊</string>
-    <string name="settings_notifications_off_footer">在工作階段完成、提出問題或需要權限時收到通知。</string>
+    <string name="settings_privacy_policy">隱私政策</string>
+    <string name="settings_licenses_title">開放原始碼授權</string>
+    <string name="settings_notifications_kind_needs_you">需要你</string>
+    <string name="settings_notifications_kind_finished">已完成</string>
+    <string name="settings_notifications_kind_failed">出了點問題</string>
+    <string name="settings_notifications_kind_other_agents">你自己的 Claude 或 Codex 提問</string>
+    <string name="settings_notifications_hide_words">在鎖定畫面隱藏文字</string>
+    <string name="settings_notifications_hide_words_summary">隱藏文字後，通知只會說你的代理程式已完成或需要你。</string>
+    <string name="settings_notifications_off_footer">對話完成、提出問題或需要權限時，你會收到通知。</string>
     <string name="settings_notifications_blocked_footer">已在 Android 設定中關閉 OpenRho 的通知。</string>
-    <string name="settings_notifications_unsupported_footer">此伺服器不支援通知。請在你的伺服器上更新 OpenRho。</string>
+    <string name="settings_notifications_unsupported_footer">這台電腦還不支援發送通知。請更新電腦上的 OpenRho。</string>
     <string name="settings_notifications_open_android_settings">開啟 Android 設定</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">工作階段</string>
+    <string name="settings_sessions_title">對話</string>
     <string name="settings_sessions_composer_header">輸入區</string>
     <string name="settings_sessions_return_key_sends">按換行鍵傳送</string>
     <string name="settings_sessions_dictation">聽寫</string>
@@ -76,20 +86,51 @@
     <string name="settings_sessions_thinking_open">一律展開</string>
     <string name="settings_sessions_thinking_folded">摺疊</string>
     <string name="settings_sessions_thinking_hidden">隱藏</string>
-    <string name="settings_sessions_new_sessions_header">新增工作階段</string>
+    <string name="settings_sessions_new_sessions_header">新對話</string>
     <string name="settings_sessions_server_default">伺服器預設</string>
     <string name="settings_sessions_default_agent">預設代理程式</string>
-    <string name="settings_sessions_list_header">工作階段清單</string>
+    <string name="settings_sessions_list_header">對話清單</string>
     <string name="settings_sessions_group_by">分組依據</string>
-    <string name="settings_sessions_open_sessions">已開啟的工作階段</string>
-    <string name="settings_sessions_open_sessions_footer">「已開啟的工作階段」會將你開啟的工作階段保留在清單頂端，直到你將其關閉。</string>
-    <string name="settings_sessions_servers_header">顯示工作階段來源</string>
-    <string name="settings_sessions_servers_footer">工作階段清單也會顯示你其他伺服器的工作階段。開啟其中一個就會切換到該伺服器。</string>
+    <string name="settings_sessions_open_sessions">已開啟的對話</string>
+    <string name="settings_sessions_open_sessions_footer">「已開啟的對話」會把你開啟的對話放在清單最上面，直到你關閉為止。</string>
+    <string name="settings_sessions_servers_header">顯示對話來源</string>
+    <string name="settings_sessions_servers_footer">對話清單也會顯示你其他伺服器上的對話。開啟其中的對話，就會切換到該伺服器。</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">顯示全部 %1$d 台伺服器</item>
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">允許這台手機新增金鑰</string>
+    <string name="settings_keydoor_let_in">允許這台手機</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s 還不认识這台手機。先允許一次，你就能在這裡看到它的提供者，並從任何地方新增金鑰。</string>
+    <string name="settings_keydoor_start">掃描配對碼</string>
+    <string name="settings_keydoor_hint">在你的電腦上，開啟 OpenRho 的「機器」，然後選擇「允許手機新增金鑰」。</string>
+    <string name="settings_keydoor_no_camera">沒有相機嗎？</string>
+    <string name="settings_keydoor_use_digits">改用數字</string>
+    <string name="settings_keydoor_without_camera">在你的電腦上，開啟 OpenRho 的「機器」，然後選擇「允許手機新增金鑰」。用數字也可以。</string>
+    <string name="settings_keydoor_camera_off">請在設定中允許使用相機，才能掃描電腦上的配對碼，或改用數字。</string>
+    <string name="settings_keydoor_digits">在電腦上，選擇配對碼下方的「沒有相機嗎？」，然後輸入這組數字：</string>
+    <string name="settings_keydoor_answer">接著輸入電腦上顯示的四位數字：</string>
+    <string name="settings_keydoor_answer_label">四位數字</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">數字不對，還剩 %1$d 次機會。</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">改為掃描配對碼</string>
+    <string name="settings_keydoor_connecting">正在連線到 %1$s…</string>
+    <string name="settings_keydoor_connected">已連線到 %1$s</string>
+    <string name="settings_keydoor_other_code">這是不同的配對碼。請掃描電腦上「允許手機新增金鑰」下方的配對碼。</string>
+    <string name="settings_keydoor_unsupported">%1$s 上的 OpenRho 版本太舊，無法進行这项作業。請在那邊更新，再試一次。</string>
+    <string name="settings_keydoor_closed">這個配對碼已失效。請在電腦上再次選擇「允許手機新增金鑰」。</string>
+    <string name="settings_keydoor_not_that_computer">%1$s 不是顯示這個配對碼的電腦，所以沒有連上。請先切換到那台電腦，再試一次。</string>
+    <string name="settings_keydoor_wrong_digits">連續三次輸入錯誤。請重新開始，取得新的數字。</string>
+    <string name="settings_keydoor_unreachable">無法连到 %1$s。請确认它已開機，且 OpenRho 已開啟。</string>
+    <string name="settings_keydoor_other">這樣行不通。再試一次。</string>
+    <string name="settings_keydoor_unknown_phone">%1$s 還不認識這台手機。請先让它新增金鑰。</string>
+    <string name="settings_keydoor_key_gone">這個金鑰已不在 %1$s 上了。</string>
+    <string name="settings_keydoor_key_format">這看起来不像 API 金鑰。</string>
+    <string name="settings_keydoor_key_refused">%1$s 無法儲存那個金鑰。</string>
+    <string name="settings_keydoor_key_footer">只有 %1$s 能解開這個金鑰。它儲存在那里，任何手機都無法讀回。</string>
+    <string name="settings_keydoor_away_footer">金鑰儲存在 %1$s 上。你可以在这裡新增 OpenAI 和 Google 的金鑰。其他都在你的電腦上完成。</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">連線</string>
@@ -166,6 +207,48 @@
     <string name="settings_connections_sign_out_title">在所有裝置上登出 %1$s？</string>
     <string name="settings_connections_remove_description">%1$s 將不再於 %2$s 上使用此帳戶。</string>
     <string name="settings_connections_needs_sign_in">需要登入</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">技能</string>
+    <string name="settings_skills_empty">%1$s 上還沒有技能。請在那邊的 OpenRho 裡新增。</string>
+    <string name="settings_skills_load_failed_title">無法載入技能</string>
+    <string name="settings_skills_loading">正在載入技能</string>
+    <string name="settings_skills_on">開</string>
+    <string name="settings_skills_gone">這個技能已不存在</string>
+    <string name="settings_skills_turn_failed_on">無法開啟 %1$s</string>
+    <string name="settings_skills_turn_failed_off">無法關閉 %1$s</string>
+    <string name="settings_connectors_title">連接器</string>
+    <string name="settings_connectors_empty">%1$s 上還沒有連接器。請在那邊的 OpenRho 裡新增。</string>
+    <string name="settings_connectors_load_failed_title">無法載入連接器</string>
+    <string name="settings_connectors_loading">正在載入連接器</string>
+    <string name="settings_connectors_state_ready">已就緒</string>
+    <string name="settings_connectors_state_connecting">正在連線</string>
+    <string name="settings_connectors_state_needs_sign_in">需要登入</string>
+    <string name="settings_connectors_state_off">關閉</string>
+    <string name="settings_connectors_state_failed">無法連線</string>
+    <string name="settings_connectors_sign_in">登入</string>
+    <string name="settings_connectors_sign_in_on_computer">在 %1$s 上登入</string>
+    <string name="settings_connectors_change_at_computer">在 %1$s 上變更</string>
+    <string name="settings_connectors_try_again">重試</string>
+    <string name="settings_connectors_sign_in_failed">無法登入 %1$s</string>
+    <string name="settings_connectors_may">代理程式可以用 %1$s 做什麼</string>
+    <string name="settings_connectors_may_allow">允許</string>
+    <string name="settings_connectors_may_ask">詢問</string>
+    <string name="settings_connectors_may_never">永不</string>
+    <string name="settings_connectors_may_reads">讀取</string>
+    <string name="settings_connectors_allow_title">允許 %1$s？</string>
+    <string name="settings_connectors_allow_away">它會直接使用 %1$s，不會再詢問你，在你的電腦上也是。</string>
+    <string name="settings_connectors_no_lock">這台手機沒有設定螢幕鎖定。請在 Android 的設定中設定一組，再重新選擇「允許」。</string>
+    <string name="settings_connectors_may_note">詢問：代理程式每次使用前都會先問你。允許：只有在傳送或刪除前才會問。永不：任何代理程式都不能使用。讀取：在你做出選擇之前，代理程式可以用它讀取，但变更內容前會先問你。</string>
+    <string name="settings_connectors_change_failed">無法變更 %1$s</string>
+    <string name="settings_connectors_unknown_reason">電腦沒有說明這個連接器是什麼。</string>
+    <string name="settings_connectors_reason_title">無法連接 %1$s</string>
+    <string name="settings_capabilities_unreachable_title">無法連線到 %1$s</string>
+    <string name="settings_capabilities_unreachable_description">請確認它已開機且 OpenRho 已開啟。</string>
+    <string name="settings_capabilities_unreachable">無法連線到 %1$s。請確認它已開機且 OpenRho 已開啟。</string>
+    <string name="settings_capabilities_update_title">更新 %1$s 上的 OpenRho</string>
+    <string name="settings_capabilities_update_description">它的版本還沒有這個清單。</string>
+    <string name="settings_capabilities_too_old">那邊的 OpenRho 版本太舊。請更新後再試。</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">開啟</string>
     <string name="settings_value_off">關閉</string>
@@ -178,21 +261,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">委派者</string>
     <string name="settings_delegator_other_server_note">「%1$s」位於其他伺服器。請選擇這台伺服器上的工作階段，或切換伺服器。</string>
-    <string name="settings_delegator_mode_footer">內建模式透過 OpenAI 執行，不使用工作階段。OpenRho 工作階段模式則在你伺服器上的工作階段中執行。</string>
+    <string name="settings_delegator_mode_footer">內建模式在 OpenAI 上執行，不使用對話。OpenRho Chat 則在你電腦的對話中運作。</string>
     <string name="settings_delegator_built_in">內建</string>
-    <string name="settings_delegator_opencode_session">OpenRho 工作階段</string>
-    <string name="settings_delegator_target_header">目標工作階段</string>
-    <string name="settings_delegator_target_footer">「自動」會使用此伺服器上的「語音」工作階段。「目前檢視的工作階段」則使用畫面上的工作階段。</string>
+    <string name="settings_delegator_opencode_session">OpenRho 聊天</string>
+    <string name="settings_delegator_target_header">對話目標</string>
+    <string name="settings_delegator_target_footer">「自動」会使用這台伺服器上名稱為「Voice」的對話。「檢視中的對話」则使用螢幕上顯示的那個。</string>
     <string name="settings_delegator_automatic">自動</string>
-    <string name="settings_delegator_viewed_session">目前檢視的工作階段</string>
-    <string name="settings_delegator_search_placeholder">搜尋工作階段</string>
-    <string name="settings_delegator_sessions_header">選擇工作階段</string>
-    <string name="settings_delegator_sessions_footer">所選工作階段會沿用原本的模型。</string>
-    <string name="settings_delegator_no_sessions">此伺服器上沒有工作階段</string>
-    <string name="settings_delegator_no_matching_sessions">沒有符合的工作階段</string>
-    <string name="settings_delegator_new_session">新增工作階段</string>
+    <string name="settings_delegator_viewed_session">檢視中的對話</string>
+    <string name="settings_delegator_search_placeholder">搜尋對話</string>
+    <string name="settings_delegator_sessions_header">選擇對話</string>
+    <string name="settings_delegator_sessions_footer">選取的對話會沿用原本的模型。</string>
+    <string name="settings_delegator_no_sessions">這台伺服器上没有對話</string>
+    <string name="settings_delegator_no_matching_sessions">没有符合的對話</string>
+    <string name="settings_delegator_new_session">新增對話</string>
     <string name="settings_delegator_direct">直接</string>
-    <string name="settings_delegator_direct_session_unavailable">直接 · 工作階段無法使用</string>
+    <string name="settings_delegator_direct_session_unavailable">直接 · 對話無法使用</string>
     <string name="settings_delegator_another_server">%1$s · 其他伺服器</string>
 
     <!-- Voice › Key Editor -->
@@ -229,10 +312,13 @@
     <string name="settings_voice_read_aloud_automatic_detail">Android 為您的語言使用的聲音</string>
     <string name="settings_voice_read_aloud_numbered">聲音 %1$d</string>
     <string name="settings_voice_read_aloud_footer">可在 Android 的文字轉語音設定中下載更多聲音。</string>
+    <string name="settings_voice_read_aloud_footer_phone">設定裡的「這%1$s上的模型」還有一個：%2$s，用於英語。</string>
+    <string name="settings_voice_read_aloud_downloaded">已下載 · 讀英語</string>
     <string name="settings_voice_read_aloud_sample">你好，我是 Rho。我就是這樣朗讀回答的。</string>
     <string name="settings_voice_read_aloud_failed">無法播放這個聲音。</string>
+    <string name="settings_voice_key_signed_in">已登入</string>
     <string name="settings_voice_calls_header">通話</string>
-    <string name="settings_voice_raise_to_talk_hint">開啟或關閉在工作階段中將手機舉到耳邊時，透過聽筒開始通話的功能</string>
+    <string name="settings_voice_raise_to_talk_hint">在對話中把手機舉到耳邊時，切換是否改用聽筒開始通話</string>
     <string name="settings_voice_enable">啓用語音</string>
     <string name="settings_voice_model">模型</string>
     <string name="settings_voice_model_description">語音模型</string>
@@ -292,11 +378,12 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d 毫秒</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">若要看或移除能连到某台電腦的手機，請在那边開啟 OpenRho 的「機器」。</string>
     <string name="settings_servers_header">伺服器</string>
     <string name="settings_servers_edit_server">編輯 %1$s…</string>
     <string name="settings_servers_rename_message">只有這個 %1$s 會使用這個名稱。留空即可使用伺服器原本的名稱。</string>
     <string name="settings_servers_remove_title">移除 %1$s？</string>
-    <string name="settings_servers_remove_message">這會清除這台 %1$s 上儲存的位址和密碼，不影響伺服器上的工作階段。</string>
+    <string name="settings_servers_remove_message">這會忘記這台 %1$s 上的位址與密碼。你的對話仍然會留在上面。</string>
     <string name="settings_servers_remove_server">移除伺服器</string>
     <string name="settings_servers_current_server_state">目前的伺服器，%1$s</string>
     <string name="settings_servers_switch_label">切換至此伺服器</string>
@@ -311,12 +398,48 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">貼上</string>
     <string name="settings_pairing_no_camera_title">無可用的相機</string>
-    <string name="settings_pairing_no_camera_message">在你的伺服器上，從 OpenRho 桌面版的「設定 → 配對」複製配對連結，然後貼到這裡。</string>
+    <string name="settings_pairing_no_camera_message">在电脑上的 OpenRho 中，從「機器」→「配對手機」複製配對連結（舊版本：設定 → 配對），然後貼在這裡。</string>
     <string name="settings_pairing_camera_off_title">相機權限已關閉</string>
     <string name="settings_pairing_camera_off_message">在「設定」中允許相機存取權以掃描 QR 碼，或貼上 OpenRho 桌面版的配對連結。</string>
     <string name="settings_pairing_nothing_to_paste_title">沒有可貼上的內容</string>
-    <string name="settings_pairing_nothing_to_paste_message">你的剪貼簿中沒有配對連結。請從 OpenRho 桌面版的「設定 → 配對」複製，然後再試一次。</string>
+    <string name="settings_pairing_nothing_to_paste_message">剪貼簿中没有配對連結。請在电脑上的 OpenRho 中從「機器」→「配對手機」複製（舊版本：設定 → 配對），然後再試一次。</string>
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
-    <string name="settings_pairing_computer_hint">在你的伺服器上，於 OpenRho 桌面版開啟「設定 → 配對」，或在終端機中執行 rho pair。</string>
+    <string name="settings_pairing_computer_hint">在电脑上的 OpenRho 中，開啟「機器」→「配對手機」（舊版本：設定 → 配對），或在終端機中執行 rho pair。</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">正在工作</string>
+    <string name="settings_at_work_now_checking">檢查中…</string>
+    <string name="settings_at_work_now_at_work">工作中</string>
+    <string name="settings_at_work_now_quiet">安靜</string>
+    <string name="settings_at_work_now_off">已關機或無法連線</string>
+    <string name="settings_at_work_now_sign_in_failed">登入失敗</string>
+    <string name="settings_at_work_now_processor">處理器</string>
+    <string name="settings_at_work_now_memory">記憶體</string>
+    <string name="settings_at_work_now_disk">磁碟</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% 忙碌</string>
+    <string name="settings_at_work_now_free">%1$s 可用</string>
+    <string name="settings_at_work_now_free_of">%2$s 中 %1$s 可用</string>
+    <string name="settings_at_work_now_not_known">未知</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">低</string>
+    <string name="settings_at_work_now_update">更新這台电脑上的 OpenRho 就能查看</string>
+    <string name="settings_at_work_now_add_computer">新增一台電腦，就能查看它的代理程式。</string>
+    <string name="settings_at_work_now_last_seen">上次在線：%1$s</string>
+    <string name="settings_at_work_now_just_now">剛剛</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d 分鐘前</string>
+    <string name="settings_at_work_now_hours_ago">%1$d 小時前</string>
+    <string name="settings_at_work_now_days_ago">%1$d 天前</string>
+    <string name="settings_at_work_now_helper_one">和 1 個助手</string>
+    <string name="settings_at_work_now_helpers_many">和 %1$d 個助手</string>
+    <string name="settings_at_work_now_untitled">新對話</string>
+    <string name="settings_at_work_now_opens">開啟這個對話</string>
+    <string name="settings_at_work_now_header">%1$s，%2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s，%2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s，%2$s，低</string>
+    <string name="settings_at_work_now_session_row">%1$s，%2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s，%2$s，和 1 個助手</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s，%2$s，和 %3$d 個助手</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s，和 1 個助手</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s，和 %2$d 個助手</string>
 </resources>

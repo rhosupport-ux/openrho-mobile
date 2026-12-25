@@ -197,14 +197,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Kontrolli klahvi</string>
-    <string name="voice_maker_problem_add_key">Lisa klahv serverisse.</string>
+    <string name="voice_maker_problem_add_key">Lisa oma arvutis klahv</string>
     <string name="voice_maker_problem_no_credit">Krediit on lopu.</string>
     <string name="voice_maker_problem_busy">Koormatud. Proovi uuesti varsti.</string>
     <string name="voice_maker_problem_too_long">Liiga pikk.</string>
     <string name="voice_maker_problem_unsupported">Ei ole võimalik selle mudeliga.</string>
     <string name="voice_maker_problem_maker_down">Ei vasta.</string>
-    <string name="voice_maker_says_key_refused">%1$s ei vastu võtnud klahvi serveris.</string>
-    <string name="voice_maker_says_no_key">%1$s pole serveris klahvi.</string>
+    <string name="voice_maker_says_key_refused">%1$s ei aktsepteerinud klahvi sinu arvutis.</string>
+    <string name="voice_maker_says_no_key">%1$s jaoks pole sinu arvutis klahvi.</string>
     <string name="voice_maker_says_no_credit">%1$s pole krediiti jäänud.</string>
     <string name="voice_maker_says_busy">%1$s on koormatud praegu.</string>
     <string name="voice_maker_says_too_long">%1$s ei saanud seda palju teksti lugeda.</string>

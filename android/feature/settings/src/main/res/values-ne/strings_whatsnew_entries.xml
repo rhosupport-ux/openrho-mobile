@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">पाठ, फोटोहरू र फाइलहरू पठाउनुहोस्, वा टाइप गर्नुको सट्टा बोलेर भन्नुहोस्।</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">जुनसुकै एपबाट सीधै सत्रमा साझा गर्नुहोस्।</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">सत्र सूची खोल्नुहोस् र छोडेकै ठाउँबाट काम जारी राख्नुहोस्</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR सँग साइन इन गर्नुहोस्</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">ठेगाना वा पासवर्ड बिना, जहाँबाट पनि आफ्नो खाताका सर्भरहरूमा पुग्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple, Google, GitHub वा इमेलमा आएको लिङ्कबाट साइन इन गर्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">कम्प्युटरको OpenRho मा उही खाताले साइन इन गर्नेबित्तिकै तपाईंका सर्भरहरू सूचीमा देखिन्छन्।</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">सर्भरले जवाफ नदिँदा पहिलो स्क्रिनले अब के प्रयास गर्ने भनेर बताउँछ।</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">सेटिङ › सर्भर › RHOBEAR खाता</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">जवाफको रिपोर्ट गर्नुहोस्</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">जवाफ हानिकारक वा गलत भएमा एपबाट बाहिर नगई RHOBEAR लाई भन्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">के पठाइन्छ भनेर तपाईं पहिले नै ठ्याक्कै देख्नुहुन्छ: जवाफ र त्यो लेख्ने मोडेल।</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">यो खाता बिना पनि चल्छ।</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">पूरा जवाफमुनिको अन्तिम बटनमा ट्याप गर्नुहोस्</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">सन्देश बाकसबाट बोल्नुहोस्</string>
+    <string name="settings_whatsnew_entry_talk_summary">आवाज कुञ्जी भएमा खाली सन्देश बाकसमा तरङ्ग हुन्छ: यो च्याटको एजेन्टसँग बोल्न त्यसमा ट्याप गर्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">केही लेख्नुहोस् र यो पठाउनुहोस् बन्छ।</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">छेउको माइकले तपाईंले भनेको लेख्न जारी राख्छ।</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">सेटिङ › आवाजले तपाईंको आफ्नै OpenAI कुञ्जी फोनमै लिन्छ। Google कुञ्जी तपाईंको कम्प्युटरमा जान्छ।</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">सेटिङ › आवाजले जवाफ पढ्ने आवाज पनि छान्छ।</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">सुन्ने काम तुरुन्तै सुरु हुन्छ, लामा जवाफमा पनि र घन्टी मौन हुँदा पनि।</string>
+    <string name="settings_whatsnew_entry_talk_example">खाली सन्देश बाकसमा तरङ्गमा ट्याप गर्नुहोस्</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">किन अफलाइन हुनुहुन्छ थाहा पाउनुहोस्</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">तपाईंको कम्प्युटरमा OpenRho बन्द भएमा, कम्प्युटर अन्तिम पटक कहिले उपलब्ध थियो, वा तपाईंसँग इन्टरनेट छैन भने फोनले भन्छ। फर्कँदा यो आफैं जोडिन्छ।</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">यसले के गर्दैछ हेर्नुहोस्</string>
+    <string name="settings_whatsnew_entry_working_line_summary">एजेन्ट काम गर्दै गर्दा च्याटको अन्तिम पङ्क्तिले अहिले के भइरहेको छ भन्छ।</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">सोच्ने र लामा आदेशहरूले सेकेन्ड गन्छन्।</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">यसले पढ्ने वा लेख्ने फाइल, खोल्ने साइट र चलाउने आदेशको नाम भन्छ।</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">केही समय शब्द नआउँदा वा जडान टुट्दा यसले त्यो भन्छ।</string>
+    <string name="settings_whatsnew_entry_working_line_example">सोच्दै, १ मिनेट १२ सेकेन्ड</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google कुञ्जीसँग कल</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">कम्प्युटरमा Google कुञ्जी भए बोल्न पुग्छ: तरङ्गले कल आफैं सुरु गर्छ।</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">हरेक मोडेलबारे थप</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">मोडेलको सूचीले हरेक मोडेलले एकैचोटि कति पढ्छ, तस्बिर हेर्ने मोडेलमा आँखा, र तपाईंले नछानेसम्म प्रयोग गर्ने सोचाइको तह देखाउँछ।</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">जवाफ ठूलो स्वरमा पढ्नुहोस्</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">सेटिङ, आवाज वा च्याट मेनुमा एउटा स्विच, अनि हरेक पूरा जवाफ तपाईंका लागि पढिन्छ।</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">यसले के सोच्छ हेर्नुहोस्</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">“सोच्दै” लेखिएको पङ्क्तिमा ट्याप गर्नुहोस् र मोडेलका विचार आउँदै गर्दा पढ्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">जवाफ दिँदा तिनीहरू एउटै पङ्क्तिमा खुम्चिन्छन्, जुन फेरि खोल्न सकिन्छ, पुराना च्याटमा पनि।</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">सेटिङ › च्याट › सोचाइले तिनलाई तपाईंका सबै उपकरणमा सधैं खुला, खुम्च्याइएको वा लुकाइएको राख्छ।</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">तीन मिनेट सोचेपछि तपाईं “अहिले जवाफ देऊ”, “कम सोच” वा “जारी राख” भन्न सक्नुहुन्छ।</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">मोडेलको निर्माताले सारांश मात्र वा केही पनि पठाउँदैन भने यसले त्यो भन्छ।</string>
+    <string name="settings_whatsnew_entry_thoughts_example">४३ सेकेन्ड सोच्यो</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">आफ्नो एजेन्ट छान्नुहोस्</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">मोडेलको छेउको नाम जवाफ दिने एजेन्ट हो। अर्को छान्न त्यसमा ट्याप गर्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">सेटिङ › मोडेलले तपाईंले कहिल्यै नचलाउने मोडेलहरू लुकाउँछ।</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">सेटिङ › च्याटमा पूरा जवाफ वा प्रश्नका लागि मसिना आवाजहरू छन्। तपाईंले खोल्नुअघि बन्द हुन्छन्।</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">छोड्नुहोस् र छिटो गर्नुहोस्</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">जवाफ ठूलो स्वरमा पढिँदै गर्दा १५ सेकेन्ड पछाडि वा अगाडि जानुहोस् र आवाज छिटो बनाउनुहोस्।</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">१.२५, १.५ वा २ गुणा छिटोका लागि गतिमा ट्याप गर्नुहोस्। यो अर्को जवाफका लागि पनि त्यही रहन्छ।</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">रेखाले कति पढियो भनेर देखाउँछ।</string>
+    <string name="settings_whatsnew_entry_play_bar_example">सुन्नुहोस्, अनि १× मा ट्याप गर्नुहोस्</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">एक ट्यापमा फेरि भित्र</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">तपाईंको RHOBEAR खाताको कम्प्युटरले नयाँ साइन इन मागेमा सूचनामा साइन इन लेखिन्छ र यसले खाता खोल्छ, जोड्ने स्क्यानर होइन।</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">ठूला कुराअघि सोध्छ</string>
+    <string name="settings_whatsnew_entry_big_things_summary">एजेन्टले मेटाउने, पठाउने, प्रकाशित गर्ने, तिर्ने वा अर्को कम्प्युटरमा पस्नुअघि कार्डले के, कहाँ र फर्काउन मिल्छ कि मिल्दैन भन्छ।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">हुन्छ एक पटक वा यो पूरै च्याटका लागि गनिन्छ।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">सधैंले तपाईंले के र कहाँ अनुमति दिनुभएको ठ्याक्कै देखाउँछ।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">होइनले शब्द साथै लैजान्छ: यसको सट्टा के गर्ने भनेर लेख्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">सेटिङ › यसले के गर्न सक्छले हरेक दीर्घकालीन हुन्छ सूचीबद्ध गर्छ। एक ट्यापमा फिर्ता लिनुहोस्।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">तपाईंको कम्प्युटरमा OpenRho 2.6 चाहिन्छ।</string>
+    <string name="settings_whatsnew_entry_big_things_example">एजेन्टलाई फोल्डर मेटाउन लगाउनुहोस् र कार्ड हेर्नुहोस्</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho मा खोल्नुहोस्</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai मा “OpenRho मा खोल्नुहोस्” ले शब्दहरू तपाईंको सन्देश बाकसमा राख्छ। तपाईं आफैं पढ्नुहुन्छ, बदल्नुहुन्छ र पठाउनुहुन्छ।</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">हरेक च्याटले के गर्दैछ</string>
+    <string name="settings_whatsnew_entry_true_states_summary">तपाईंको सूचीको हरेक च्याटले सानो चित्रसहित आफ्नो अवस्था भन्छ: काम गर्दै, कहिलेसम्म पर्खँदै, तपाईंलाई चाहिएको, सकिएको, वा रोकिएको र किन।</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">धकेलिएको काम</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">एजेन्टले शाखा धकेल्दा वा pull request खोल्दा सन्देश बाकसमाथिको कार्डले जाँच र GitHub को लिङ्कसहित त्यो देखाउँछ।</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">हरेक निर्माताका आवाज</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">आवाजको पृष्ठले तपाईंको कम्प्युटरसँग कुञ्जी भएका हरेक निर्माता सूचीबद्ध गर्छ, जसले जवाफ पढ्छन् र तपाईंले भनेको लेख्छन्।</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">निर्माताको कुञ्जी तपाईंको कम्प्युटरमै रहन्छ: तपाईंको फोनले कहिल्यै देख्दैन।</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">आवाज छान्नुअघि बजाएर सुन्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">निर्माताले जवाफ नदिए फोनको आफ्नै आवाजले ठाउँ लिन्छ र त्यो भन्छ।</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">सेटिङ, आवाज, अनि बोल्छ खोल्नुहोस्, निर्माता छान्नुहोस्, आवाज छान्नुहोस् र बजाउनुहोस् मा ट्याप गर्नुहोस्।</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">फोनबाटै कुञ्जी थप्नुहोस्</string>
+    <string name="settings_whatsnew_entry_keys_summary">सेटिङ › कुञ्जीले तपाईंको कम्प्युटरसँग कुन मोडेल निर्माताका कुञ्जी छन् भनेर देखाउँछ र यहीँबाट एउटा थप्छ। कुञ्जीहरू तपाईंको कम्प्युटरमा राखिन्छन्, यो फोनमा होइन।</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">निर्माता छान्नुहोस्, यसको कुञ्जी टाँस्नुहोस् र सुरक्षित गर्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">एउटै निर्माताका धेरै कुञ्जी छन्? प्रयोग गर्ने एउटा छान्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">टाढाबाट भए पहिले यो फोनलाई एक पटक आफ्नो कम्प्युटरमा भित्र पस्न दिनुहोस्।</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">यसले कुञ्जी थप्न र एउटा छान्न सक्छ। यसले कुञ्जी कहिल्यै पढ्न सक्दैन।</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI कुञ्जी थप्नुहोस्, अनि च्याट सुरु गर्नुहोस्</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">फोनमै आफ्नो कोड पढ्नुहोस्</string>
+    <string name="settings_whatsnew_entry_files_page_summary">च्याटको … मेनुमा फाइलहरू छ: यसको आफ्नै फोल्डर, फोल्डर-फोल्डर, तपाईंको फोनमै।</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">फाइलमा ट्याप गरी रङमा पढ्नुहोस्, Markdown पृष्ठका रूपमा, तस्बिर र PDF जस्ताको तस्तै।</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">नामले खोज्दा च्याटको फोल्डरमा जहाँसुकै रहेको फाइल भेटिन्छ र कुन फोल्डरमा छ भनिन्छ।</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">फाइल थिचिराख्नुहोस् र “सन्देशमा थप्नुहोस्” ले यसलाई @ उल्लेखका रूपमा तपाईंको सन्देशमा राख्छ।</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… मेनुमा “लुकाइएका फाइलहरू देखाउनुहोस्” ले बिन्दुले सुरु हुने नामहरू देखाउँछ।</string>
+    <string name="settings_whatsnew_entry_files_page_example">च्याट खोल्नुहोस्, … मा ट्याप गर्नुहोस्, अनि फाइलहरू</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">तपाईंको क्रेडिट</string>
+    <string name="settings_whatsnew_entry_credit_summary">“तपाईं” ले साइन इन भएको बेला तपाईंसँग कति RHOBEAR क्रेडिट बाँकी छ देखाउँछ।</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">ग्रेफाइट, गुलाबी र स्पष्ट रङहरू</string>
+    <string name="settings_whatsnew_entry_skins_summary">तीन नयाँ रूप, हरेकको आफ्नै दिन र रात।</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">स्पष्ट रङहरूले रातो र हरियो उस्तै देख्नेहरूका लागि सकिएको, पर्खँदै र रोकिएकोलाई छुट्ट्याउँछन्।</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">उज्यालो वा अँध्यारो अब सेटिङ र तपाईंको माथिल्लो दायाँ कुनामा एक ट्याप हो।</string>
+    <string name="settings_whatsnew_entry_skins_example">सेटिङ › रूप › विषयवस्तु</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">मेरा सर्भरहरू</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">तपाईंले जोडेको हरेक कम्प्युटरको एउटा ठाउँ र एउटा नाम हुन्छ, र त्यसबारे सन्देशले कुन हो भन्छ।</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">तपाईंमा तपाईंको योजना</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“तपाईं” ले तपाईंसँग भएको योजना र यो कहिले नवीकरण हुन्छ देखाउँछ। “योजना रद्द गर्नुहोस्” ले के राख्नुहुन्छ भन्छ, अनि Google Play को आफ्नै पृष्ठ खोल्छ।</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">एउटा बटन, तीन आकार</string>
+    <string name="settings_whatsnew_entry_message_button_summary">सन्देश बाकसको बटन बोल्न तरङ्ग, पठाउन तीर र रोक्न वर्ग हो, र एकबाट अर्कोमा बदलिन्छ।</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">तपाईंको कम्प्युटरबाट सूचनाहरू</string>
+    <string name="settings_whatsnew_entry_notifications_summary">च्याट सकिँदा, प्रश्न सोध्दा वा अनुमति चाहिँदा तपाईंको कम्प्युटरले चलाएको हरेक च्याटका लागि यो फोनलाई भन्छ।</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">सेटिङ › सूचनाहरू: केका लागि भनेर छान्नुहोस्। तपाईंलाई चाहिँदा, सकिँदा, केही बिग्रँदा।</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">तपाईंको आफ्नै Claude वा Codex ले कम्प्युटरमा केही सोध्दै छ? एक ट्यापले यसको एप खोल्छ।</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">तिनलाई पठाउने संस्करणमा आफ्नो कम्प्युटरमा OpenRho अद्यावधिक गर्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“लक स्क्रिनमा शब्द लुकाउनुहोस्” ले शब्दहरूलाई ब्यानरबाट टाढा राख्छ।</string>
+    <string name="settings_whatsnew_entry_notifications_example">सूचना खोल्नुहोस्, अनि आफ्नो कम्प्युटरमा च्याट चलाउनुहोस्</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">खुला स्रोत इजाजतपत्र</string>
+    <string name="settings_whatsnew_entry_licenses_summary">सेटिङले अब Android का लागि OpenRho जसबाट बनेको छ ती सबैको इजाजतपत्र देखाउँछ।</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">सीप र कनेक्टर, खुला वा बन्द</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">सेटिङमा अब सीपहरूको पृष्ठ र कनेक्टरहरूको पृष्ठ छ। तपाईंको कम्प्युटरले के प्रस्ताव गर्छ हेर्नुहोस् र हरेक खोल्नुहोस् वा बन्द गर्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">हरेक पङ्क्तिले के गर्दैछ भन्छ: तयार, जोड्दै, साइन इन चाहिन्छ, बन्द वा जोड्न सकिएन।</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">साइन इन चाहिने कनेक्टरले यहाँ साइन इन गर्नुहोस् वा कहाँ गर्ने भन्छ।</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">यो फोनबाट केही थपिँदैन वा हटाइँदैन।</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">सेटिङ › कनेक्टरहरू खोल्नुहोस् र एउटा बन्द गर्नुहोस्</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">बोल्दै गर्दा यसलाई तस्बिर देखाउनुहोस्</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">कलको बेला सन्देश बाकसमा तस्बिर थपेर त्यसबारे सोध्नुहोस्। यो तपाईंले भनेको अर्को कुरासँगै जान्छ।</string>
+    <string name="settings_whatsnew_entry_timers_title">च्याटको विवरणमा टाइमरहरू</string>
+    <string name="settings_whatsnew_entry_timers_summary">च्याटले राखेका टाइमर र हरेक अर्को पटक कहिले चल्छ हेर्नुहोस्। एउटा रोक्नुहोस् वा मेटाउनुहोस्।</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">तपाईंको फोनमै बस्ने आवाज</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba एक पटक डाउनलोड गर्नुहोस् र उनले इन्टरनेट बिना अंग्रेजीमा जवाफ पढिदिन्छिन्।</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">तपाईंले सुनेको कुनै कुरा तपाईंको फोनबाट बाहिर जाँदैन।</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">सेटिङ, आवाज, बोल्छ मा, Android का आवाजहरूको छेउमा यसलाई छान्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">सेटिङ, यो फोनमा मोडेलहरू खोल्नुहोस् र आवाजहरू अन्तर्गत Alba डाउनलोड गर्नुहोस्</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">च्याट र कोड</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">सूचीमा अब दुई ट्याब छन्: बोल्न, टाइमर र तपाईंको एजेन्टका लागि च्याट, र बनाउनका लागि कोड।</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">च्याट थोरै औजारसँग सुरु हुन्छ। एउटा च्याटका लागि मात्र कनेक्टर खोल्न + खोल्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">कोड पहिलेकै जस्तो, सबै औजारसँग चल्छ।</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">च्याट ट्याब अझै नभएको कम्प्युटरले सूची ठ्याक्कै पहिले जस्तै राख्छ।</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">सूचीमाथिको च्याटमा ट्याप गर्नुहोस्, अनि नयाँ च्याट</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">तपाईंका लागि</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“वरिपरि हेर्नुहोस्” अब “तपाईंका लागि” भयो: च्याटले हेर्न लायक एउटा कुरा देखाउँछ र चाहिने एउटा प्रश्न सोध्छ।</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">विकल्पमा ट्याप गर्नुहोस् वा आफ्नै शब्दमा लेख्नुहोस्। तपाईंको जवाफ त्यो च्याटमा सामान्य सन्देशका रूपमा जान्छ।</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“पछि” ले कार्ड अर्को पटकका लागि राख्छ। “सकियो” ले यसलाई एकातिर राख्छ र “फिर्ता” ले यसलाई फर्काउँछ।</string>
+    <string name="settings_whatsnew_entry_for_you_example">आफ्ना च्याटमाथिको “तपाईंका लागि” खोल्नुहोस् र पहिलो कार्डको जवाफ दिनुहोस्</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">यो फोनमा मोडेलहरू</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">मोडेलहरूले फोनमै निःशुल्क र इन्टरनेट बिना जवाफ दिन सक्छन्। कनेक्टरलाई प्रयोग गर्न नदिएसम्म तपाईंका शब्द त्यहीँ रहन्छन्।</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">मिल्ने मोडेल छान्नुहोस्, कति ठाउँ लिन्छ हेर्नुहोस्, र डाउनलोड रोक्नुहोस् वा जारी राख्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">आफ्नो कम्प्युटरमा च्याट जारी राख्नुहोस्: च्याटको मेनुमा कम्प्युटरको नामसहित “यसमा जारी राख्नुहोस्” छ।</string>
+    <string name="settings_whatsnew_entry_phone_models_example">सेटिङ खोल्नुहोस्, अनि यो फोनमा मोडेलहरू</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">अहिले काम गर्दै</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“मेरा सर्भरहरू” मा तपाईंले सुरक्षित गरेको हरेक कम्प्युटरको पृष्ठ छ: यो कस्तो छ र अहिले त्यसमा कुन च्याट चल्दैछ।</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">च्याट खोल्न ट्याप गर्नुहोस्, अर्को कम्प्युटरमा भए पनि: फोन पहिले त्यहीँ सर्छ।</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">तपाईं, मेरा सर्भरहरू, अनि अहिले काम गर्दै खोल्नुहोस्</string>
 </resources>

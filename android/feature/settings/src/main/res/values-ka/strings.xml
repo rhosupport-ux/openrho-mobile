@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">შემოთავაზებულია</string>
     <string name="settings_language_all_header">ყველა ენა</string>
     <string name="settings_language_no_matches">შესაბამისი ენები არ არის</string>
+    <string name="settings_language_machine_made">შექმნილია მანქანის მიერ. გვითხარით, რა არის არასწორი.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">ექსპერიმენტული</string>
@@ -105,13 +106,13 @@
     <string name="settings_keydoor_let_in">დაუშვეთ ეს ტელეფონი</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s ჯერ არ ცნობს ამ ტელეფონს. ერთხელ დაშვების შემდეგ აქ დაინახავთ მის პროვაიდერებს და გასაღებების დამატება ნებისმიერი ადგილიდან შეძლებთ.</string>
     <string name="settings_keydoor_start">კოდის სკანირება</string>
-    <string name="settings_keydoor_hint">სერვერზე OpenRho-ში გახსენით Machines და აირჩიეთ Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_hint">თქვენს კომპიუტერში OpenRho-ში გახსენით „Machines“ და აირჩიეთ „Let a Phone Add Keys“.</string>
     <string name="settings_keydoor_no_camera">კამერა არ გაქვთ?</string>
     <string name="settings_keydoor_use_digits">ნომერის გამოყენება</string>
-    <string name="settings_keydoor_without_camera">სერვერზე OpenRho-ში გახსენით Machines და აირჩიეთ Let a Phone Add Keys. ნომერითაც მუშაობს.</string>
-    <string name="settings_keydoor_camera_off">პარამეტრებში დაშვით კამერაზე წვდომა, რომ სერვერზე ნაჩვენები კოდი დაასკანოროთ, ან გამოიყენეთ ნომერი.</string>
-    <string name="settings_keydoor_digits">სერვერზე კოდის ქვეშ აირჩიეთ „No camera?“ და შეიყვანეთ ეს ნომერი:</string>
-    <string name="settings_keydoor_answer">შემდეგ შეიყვანეთ ოთხი ციფრი, რომელსაც სერვერი გიჩვენებთ:</string>
+    <string name="settings_keydoor_without_camera">თქვენს კომპიუტერში OpenRho-ში გახსენით „Machines“ და აირჩიეთ „Let a Phone Add Keys“. ნომრითაც მუშაობს.</string>
+    <string name="settings_keydoor_camera_off">პარამეტრებში დაუშვით კამერაზე წვდომა თქვენს კომპიუტერზე კოდის დასასკანერებლად, ან გამოიყენეთ ნომერი.</string>
+    <string name="settings_keydoor_digits">თქვენს კომპიუტერში კოდის ქვეშ აირჩიეთ „კამერა არ გაქვთ?“ და შეიყვანეთ ეს ნომერი:</string>
+    <string name="settings_keydoor_answer">შემდეგ შეიყვანეთ ოთხი ციფრი, რომელსაც თქვენი კომპიუტერი აჩვენებს:</string>
     <string name="settings_keydoor_answer_label">ოთხი ციფრი</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">ციფრები არასწორია. დარჩენილია %1$d ცდა.</item>
@@ -120,10 +121,10 @@
     <string name="settings_keydoor_scan_instead">სკანირებაზე გადასვლა</string>
     <string name="settings_keydoor_connecting">%1$s-თან დაკავშირება…</string>
     <string name="settings_keydoor_connected">%1$s-თან დაკავშირებულია</string>
-    <string name="settings_keydoor_other_code">ეს სხვა კოდია. სერვერზე, Let a Phone Add Keys-ის ქვეშ ნაჩვენები კოდი დაასკანოროთ.</string>
+    <string name="settings_keydoor_other_code">ეს სხვა კოდია. დაასკანირეთ ის, რაც თქვენს კომპიუტერში „Let a Phone Add Keys“-ის ქვეშაა.</string>
     <string name="settings_keydoor_unsupported">%1$s-ზე OpenRho ძალიან ძველია ამისთვის. განაახლეთ იქ, შემდეგ კი სცადეთ ხელახლა.</string>
-    <string name="settings_keydoor_closed">ამ კოდის ვადა ამოიწურა. სერვერზე კვლავ აირჩიეთ Let a Phone Add Keys.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s არ არის სერვერი, რომელზეც კოდი ჩანს, ამიტომ დაკავშირება არ მომხდარა. ჯერ გადადით იმ სერვერზე, შემდეგ სცადეთ ხელახლა.</string>
+    <string name="settings_keydoor_closed">ამ კოდს ვადა გაუვიდა. თქვენს კომპიუტერში ხელახლა აირჩიეთ „Let a Phone Add Keys“.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s არ არის ის კომპიუტერი, რომელიც კოდს აჩვენებს, ამიტომ არაფერი დაკავშირებულა. ჯერ გადაერთეთ იმ კომპიუტერზე და სცადეთ ხელახლა.</string>
     <string name="settings_keydoor_wrong_digits">სამი არასწორი ცდა. თავიდან დაიწყეთ ახალი ციფრებით.</string>
     <string name="settings_keydoor_unreachable">ვერ დავუკავშირდი %1$s-ს. შეამოწმეთ, რომ ჩართულია და OpenRho ღიაა.</string>
     <string name="settings_keydoor_other">ვერ მოხერხდა. სცადეთ ხელახლა.</string>
@@ -132,7 +133,7 @@
     <string name="settings_keydoor_key_format">ამას API გასაღები არ ჰგავს.</string>
     <string name="settings_keydoor_key_refused">%1$s-მ ვერ შეინახა ის გასაღები.</string>
     <string name="settings_keydoor_key_footer">გასაღების გახსნა მხოლოდ %1$s შეუძლია. ის იქ ინახება და არცერთი ტელეფონი ვერ წაიკითხავს უკან.</string>
-    <string name="settings_keydoor_away_footer">გასაღებები %1$s-ზე ინახება. აქედან OpenAI-ისა და Google-ის გასაღებების დამატება შეგიძლიათ. დანარჩენი სერვერზე ხდება.</string>
+    <string name="settings_keydoor_away_footer">გასაღებები ინახება %1$s-ზე. აქედან შეგიძლიათ დაამატოთ OpenAI-სა და Google-ის გასაღებები. ყველაფერი დანარჩენი თქვენს კომპიუტერში კეთდება.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">კავშირები</string>
@@ -239,7 +240,7 @@
     <string name="settings_connectors_may_never">არასდროს</string>
     <string name="settings_connectors_may_reads">კითხულობს</string>
     <string name="settings_connectors_allow_title">ნება მიეცეს %1$s-ს?</string>
-    <string name="settings_connectors_allow_away">აგენტი გამოიყენებს %1$s თქვენი თანხმობის გარეშე — თქვენს სერვერზეც კი.</string>
+    <string name="settings_connectors_allow_away">ის გამოიყენებს %1$s-ს თქვენი შეკითხვის გარეშე, თქვენს კომპიუტერზეც.</string>
     <string name="settings_connectors_no_lock">ამ ტელეფონს ეკრანის ბლოკი არ აქვს. დააყენეთ Android-ის პარამეტრებში, მერე კვლავ აირჩიეთ ნებადართული.</string>
     <string name="settings_connectors_may_note">ჰკითხოს: აგენტები ყოველ ჯერზე გიკითხავენ გამოყენებამდე. ნებადართული: გიკითხავენ მხოლოდ გაგზავნის ან წაშლის წინ. არასდროს: არცერთი აგენტი არ გამოიყენებს მას. კითხულობს, სანამ არ აირჩევთ: აგენტები კითხულობენ მის საშუალებით და რამის შეცვლამდე გიკითხავენ.</string>
     <string name="settings_connectors_change_failed">%1$s-ის შეცვლა ვერ შედგა</string>
@@ -383,7 +384,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d მწმ</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">რომ დაინახოთ ან წაშალოთ ტელეფონები, რომლებსაც სერვერამდე წვდომა აქვთ, გახსენით Machines OpenRho-ში, იქ.</string>
+    <string name="settings_servers_phones_footer">იმ ტელეფონების სანახავად ან წასაშლელად, რომლებსაც კომპიუტერთან წვდომა აქვთ, იქ OpenRho-ში გახსენით „Machines“.</string>
     <string name="settings_servers_header">სერვერები</string>
     <string name="settings_servers_edit_server">%1$s-ის რედაქტირება…</string>
     <string name="settings_servers_rename_message">მხოლოდ ეს %1$s იყენებს ამ სახელს. დატოვეთ ცარიელი, რომ სერვერის საკუთარი სახელი გამოიყენოთ.</string>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Шта сме да ради</string>
+    <string name="settings_may_do_every_chat">Сваки чет</string>
+    <string name="settings_may_do_every_chat_footer">Промените за један чет у менију тог чета. За све четове, промените на свом рачунару.</string>
+    <string name="settings_may_do_mode_ask">Прво ме питај</string>
+    <string name="settings_may_do_mode_big">Питај за крупне ствари</string>
+    <string name="settings_may_do_mode_go">Само напред</string>
+    <string name="settings_may_do_allowed_header">Увек дозвољено</string>
+    <string name="settings_may_do_empty">Још ништа. Пита вас сваки пут.</string>
+    <string name="settings_may_do_take_back">Повуци</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Повуци %1$s</string>
+    <string name="settings_may_do_take_back_footer">Повуците неку и поново ће вас питати.</string>
+    <string name="settings_may_do_place_chat">У једном чету</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">У фасцикли %1$s</string>
+    <string name="settings_may_do_place_one_folder">У једној фасцикли</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">На %1$s</string>
+    <string name="settings_may_do_place_one_server">На једном серверу</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Са %1$s</string>
+    <string name="settings_may_do_place_one_connector">Са једним конектором</string>
+    <string name="settings_may_do_place_everywhere">Свуда на овом рачунару</string>
+    <string name="settings_may_do_place_computer">На овом рачунару</string>
+    <string name="settings_may_do_load_failed_title">Није могуће учитати шта сме да ради</string>
+    <string name="settings_may_do_update_title">Ажурирај OpenRho на свом рачунару</string>
+    <string name="settings_may_do_update_description">Његова верзија још нема ову листу.</string>
+</resources>

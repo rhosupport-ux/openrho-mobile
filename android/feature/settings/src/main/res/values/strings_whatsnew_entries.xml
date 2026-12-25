@@ -73,7 +73,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">The name beside the model is the agent that answers. Tap it to choose another one.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Settings › Models hides the models you never use.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Settings › Chats has soft sounds for a finished reply or a question. They are off until you turn them on.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Plan ▾</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_example" translatable="false">Build ▾  Plan ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Skip and Speed Up</string>

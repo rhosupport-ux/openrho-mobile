@@ -166,6 +166,56 @@
         <item quantity="many">%1$d minties</item>
         <item quantity="other">%1$d minčių</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s ir kt.</string>
+    <string name="transcript_tools_searched_web">Ieškota internete</string>
+    <string name="transcript_tools_searched_files">Ieškota failuose</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Perskaityta: %1$s</string>
+    <string name="transcript_tools_changed_one">Pakeista: %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Perskaitytas %1$d puslapis</item>
+        <item quantity="few">Perskaityti %1$d puslapiai</item>
+        <item quantity="many">Perskaityta %1$d puslapio</item>
+        <item quantity="other">Perskaityta %1$d puslapių</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Perskaitytas %1$d failas</item>
+        <item quantity="few">Perskaityti %1$d failai</item>
+        <item quantity="many">Perskaityta %1$d failo</item>
+        <item quantity="other">Perskaityta %1$d failų</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Pakeistas %1$d failas</item>
+        <item quantity="few">Pakeisti %1$d failai</item>
+        <item quantity="many">Pakeista %1$d failo</item>
+        <item quantity="other">Pakeista %1$d failų</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Įvykdyta %1$d komanda</item>
+        <item quantity="few">Įvykdytos %1$d komandos</item>
+        <item quantity="many">Įvykdyta %1$d komandos</item>
+        <item quantity="other">Įvykdyta %1$d komandų</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Įvykdytas %1$d scenarijus</item>
+        <item quantity="few">Įvykdyti %1$d scenarijai</item>
+        <item quantity="many">Įvykdyta %1$d scenarijaus</item>
+        <item quantity="other">Įvykdyta %1$d scenarijų</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Paklaustas %1$d agentas</item>
+        <item quantity="few">Paklausti %1$d agentai</item>
+        <item quantity="many">Paklausta %1$d agento</item>
+        <item quantity="other">Paklausta %1$d agentų</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Naudota %1$s %2$d kartą</item>
+        <item quantity="few">Naudota %1$s %2$d kartus</item>
+        <item quantity="many">Naudota %1$s %2$d karto</item>
+        <item quantity="other">Naudota %1$s %2$d kartų</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Klausimas</string>

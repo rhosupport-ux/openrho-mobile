@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Conectores neste %1$s</string>
+    <string name="settings_phone_connectors_intro">Este %1$s fala diretamente com um conector. O que um modelo envia para ele sai deste %1$s; a cada vez, ele pergunta antes.</string>
+    <string name="settings_phone_connectors_no_model">Nenhum modelo aqui pode usar conectores ainda. Os que podem avisam na página anterior.</string>
+    <string name="settings_phone_connectors_ours">Conectar RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Nossas próprias ferramentas. Você só precisa entrar uma vez.</string>
+    <string name="settings_phone_connectors_ours_footer">Algumas de suas ferramentas usam seus créditos RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Outro conector, por endereço</string>
+    <string name="settings_phone_connectors_key">Chave</string>
+    <string name="settings_phone_connectors_key_show">Tenho uma chave para ele</string>
+    <string name="settings_phone_connectors_connect">Conectar</string>
+    <string name="settings_phone_connectors_another_footer">Qualquer servidor MCP funciona. Se ele exigir login, a página dele será aberta. A chave fica salva neste %1$s.</string>
+    <string name="settings_phone_connectors_pick">Escolher ferramentas</string>
+    <string name="settings_phone_connectors_on">%1$d de %2$d ferramentas ativas</string>
+    <string name="settings_phone_connectors_check">Verificar novamente</string>
+    <string name="settings_phone_connectors_remove">Remover</string>
+    <string name="settings_phone_connectors_remove_title">Remover este conector?</string>
+    <string name="settings_phone_connectors_remove_more">Os modelos neste %1$s não poderão mais usar %2$s, e você será desconectado dele aqui.</string>
+    <string name="settings_phone_connectors_keep">Manter</string>
+    <string name="settings_phone_connectors_footer">Um modelo no celular consegue distinguir até %1$d ferramentas. Ative as que você precisa.</string>
+</resources>

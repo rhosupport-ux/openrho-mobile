@@ -2,12 +2,66 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Выполняется</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Готово</string>
+    <string name="session_state_pull_request_open">Запрос на слияние открыт</string>
+    <string name="session_state_merged">Объединено</string>
+    <string name="session_state_needs_you">Требует внимания</string>
+    <string name="session_state_needs_you_sign_in">Требует внимания: войти</string>
+    <string name="session_state_working">Работает</string>
+    <string name="session_state_waiting">Ожидание</string>
+    <string name="session_state_waiting_timer">Ожидание таймера</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Ожидание таймера до %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Ожидание лимита</string>
+    <string name="session_state_waiting_limit_until">Ожидание лимита до %1$s</string>
+    <string name="session_state_waiting_agent">Ожидание агента</string>
+    <string name="session_state_waiting_agent_until">Ожидание агента до %1$s</string>
+    <string name="session_state_stopped">Остановлено</string>
+    <string name="session_state_stopped_error">Остановлено: ошибка</string>
+    <string name="session_state_stopped_credit">Остановлено: нет средств</string>
+    <string name="session_state_stopped_limit">Остановлено: лимит тарифа</string>
+    <string name="session_state_stopped_by_you">Остановлено вами</string>
+    <string name="session_state_unknown">Неизвестно</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Опубликовано</string>
+    <string name="session_pushed_closed">Закрыто</string>
+    <string name="session_pushed_draft">Черновик</string>
+    <string name="session_pushed_conflict">Конфликт</string>
+    <string name="session_pushed_checks_failed">Проверки с ошибкой</string>
+    <string name="session_pushed_needs_work">Нужна доработка</string>
+    <string name="session_pushed_checks_running">Проверки выполняются</string>
+    <string name="session_pushed_reviewed">Проверено</string>
+    <string name="session_pushed_pushed">Отправлено</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Отправлено сразу в %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d файл, +%3$d −%4$d</item>
+        <item quantity="few">%1$s, %2$d файла, +%3$d −%4$d</item>
+        <item quantity="many">%1$s, %2$d файлов, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d файла, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">Ещё %1$d</item>
+        <item quantity="few">Ещё %1$d</item>
+        <item quantity="many">Ещё %1$d</item>
+        <item quantity="other">Ещё %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Открыть сайт</string>
+    <string name="session_pushed_view_pull_request">Показать запрос на слияние</string>
+    <string name="session_pushed_open_pull_request">Открыть запрос на слияние</string>
+    <string name="session_pushed_sign_in">Войдите в GitHub на своём компьютере, чтобы видеть здесь проверки.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Показать работающие субагенты, скрипты и оболочки</string>
     <string name="session_background_work_collapsed_description">Свёрнуто</string>
     <string name="session_background_work_expanded_description">Развёрнуто</string>
-    <string name="session_background_work_open_subagent_label">Открыть сессию субагента</string>
+    <string name="session_background_work_open_subagent_label">Открыть чат субагента</string>
     <string name="session_background_work_show_shell_label">Показать вывод оболочки</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Рекомендуемые</string>
+    <string name="session_for_you_placeholder">Скажите своими словами</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Показать цель</string>
     <string name="session_goal_following">Работа над целью</string>
@@ -48,7 +102,8 @@
     <string name="session_delivery_steer">Направить</string>
     <string name="session_delivery_queue">Поставить в очередь</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Выбрать, где начать сессию</string>
+    <string name="session_draft_project_choose_label">Выберите, где начнётся чат</string>
+    <string name="session_draft_computer_choose">Выберите компьютер</string>
     <string name="session_project_choose_folder">Выбрать папку…</string>
     <string name="session_project_all_projects">Все проекты</string>
     <string name="session_project_selected_description">Выбрано</string>
@@ -62,15 +117,25 @@
     <string name="session_folder_empty_title">Нет папок</string>
     <string name="session_folder_search_empty_title">Нет результатов для «%1$s»</string>
     <string name="session_folder_search_empty_message">Проверьте написание или измените запрос.</string>
+    <string name="session_files_title">Файлы</string>
+    <string name="session_files_search">Поиск файлов</string>
+    <string name="session_files_menu">Ещё</string>
+    <string name="session_files_show_hidden">Показать скрытые файлы</string>
+    <string name="session_files_empty">В этой папке ничего нет.</string>
+    <string name="session_files_no_match">Файла с таким именем нет.</string>
+    <string name="session_files_open_failed">Не удалось открыть папку</string>
+    <string name="session_files_search_failed">Не удалось искать в этой папке</string>
+    <string name="session_files_add_to_message">Добавить в сообщение</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Редактировать сервер…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">С чего начнём?</string>
     <string name="session_starter_prompt_pick_label">Вставить в сообщение</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Не удалось переименовать</string>
     <string name="session_sheet_status_description">Статус</string>
-    <string name="session_rename_title">Переименовать сессию</string>
-    <string name="session_untitled_title">Сессия</string>
+    <string name="session_rename_title">Переименовать чат</string>
+    <string name="session_untitled_title">Чат</string>
     <string name="session_pin">Закрепить</string>
     <string name="session_pinned">Закреплена</string>
     <string name="session_unread">Непрочитанная</string>
@@ -80,6 +145,17 @@
     <string name="session_fork">Создать ответвление</string>
     <string name="session_toggle_on_description">Включено</string>
     <string name="session_toggle_off_description">Выключено</string>
+    <string name="session_menu_thinking">Размышление</string>
+    <string name="session_menu_thinking_open">Всегда открыто</string>
+    <string name="session_menu_thinking_folded">Свёрнуто</string>
+    <string name="session_menu_thinking_hidden">Скрыто</string>
+    <string name="session_guard_menu_title">Как свободно действовать?</string>
+    <string name="session_guard_mode_ask">Сначала спрашивать</string>
+    <string name="session_guard_mode_big">Спрашивать о важном</string>
+    <string name="session_guard_mode_go">Без подтверждений</string>
+    <string name="session_guard_go_sign_description">Включен режим «Без подтверждений». Вопросы не задаются. Нажмите, чтобы снова спрашивать о важном.</string>
+    <string name="session_guard_switch_on_computer">Включите на компьютере</string>
+    <string name="session_read_answers_aloud">Читать ответы вслух</string>
     <string name="session_export">Экспортировать</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,13 +164,25 @@
     <string name="session_sheet_unknown_description">Неизвестно</string>
     <string name="session_sheet_context_tokens">Токены: %1$s</string>
     <string name="session_sheet_cost">Стоимость</string>
+    <string name="session_timers">Таймеры</string>
+    <string name="session_timers_every">Каждые %1$s</string>
+    <string name="session_timers_next">Далее: %1$s</string>
+    <string name="session_timers_waits">Ждёт %1$s</string>
+    <string name="session_timers_paused">На паузе</string>
+    <string name="session_timers_last_failed">Прошлый запуск с ошибкой</string>
+    <string name="session_timers_options">Параметры для %1$s</string>
+    <string name="session_timers_pause">Пауза</string>
+    <string name="session_timers_resume">Возобновить</string>
+    <string name="session_timers_delete">Удалить таймер</string>
+    <string name="session_timers_delete_title">Удалить этот таймер?</string>
+    <string name="session_timers_failed">Не удалось изменить таймер</string>
     <string name="session_sheet_media">Медиа</string>
     <string name="session_sheet_media_value">Файлы и ссылки</string>
-    <string name="session_delete_session">Удалить сессию</string>
+    <string name="session_delete_session">Удалить чат</string>
     <string name="session_rename_placeholder">Название</string>
     <string name="session_auto_rename">Назвать автоматически</string>
     <string name="session_delete_confirm_title">Удалить «%1$s»?</string>
-    <string name="session_delete_confirm_message">Сессия будет удалена с сервера для всех клиентов.</string>
+    <string name="session_delete_confirm_message">Чат удалится с сервера для всех клиентов.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Перевести в фон</string>
     <string name="session_move_to_background_hint">Продолжить работу в фоне, чтобы агент прочитал ваше следующее сообщение</string>
@@ -140,22 +228,24 @@
     <string name="session_dictation_preparing">Подготовка к диктовке…</string>
     <string name="session_message_placeholder">Сообщение</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Вернуться к основной сессии</string>
-    <string name="session_header_open_from_catch_up_label">Открыть сессию и выйти из обзора обновлений</string>
-    <string name="session_header_show_details_label">Показать сведения о сессии</string>
+    <string name="session_back_to_main_description">Назад к основному чату</string>
+    <string name="session_header_open_from_catch_up_label">Открыть чат и выйти из обзора обновлений</string>
+    <string name="session_header_show_details_label">Показать сведения о чате</string>
     <string name="session_header_syncing_description">Синхронизация</string>
     <string name="session_header_last_known_description">Последние известные данные</string>
     <string name="session_menu_more_description">Ещё</string>
     <string name="session_unpin">Открепить</string>
-    <string name="session_copy_session_id">Копировать идентификатор сеанса</string>
+    <string name="session_copy_session_id">Копировать ID чата</string>
     <string name="session_mark_as_read">Отметить прочитанной</string>
     <string name="session_mark_as_unread">Отметить непрочитанной</string>
     <string name="session_unmute">Включить уведомления</string>
     <string name="session_menu_export_expanded_description">Развёрнуто</string>
     <string name="session_menu_export_collapsed_description">Свёрнуто</string>
-    <string name="session_info">О сессии</string>
+    <string name="session_info">Сведения о чате</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Продолжить на %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Не удалось загрузить сессию</string>
+    <string name="session_load_failed_title">Не удалось загрузить чат</string>
     <string name="session_location_share_failed_title">Не удалось поделиться местоположением</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Остановить эту оболочку?</string>
@@ -268,6 +358,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Отправить сообщение</string>
     <string name="session_stop_description">Остановить</string>
+    <string name="session_talk_title">Поговорить с Rho</string>
+    <string name="session_talk_how">Скажите что хотите и сделайте паузу: Rho ответит вслух. Перебейте его или нажмите на шар, чтобы остановить.</string>
+    <string name="session_talk_stays_here">Бесплатно, ключ не нужен. Ваш голос остаётся на этом устройстве, в этот чат отправляется только текст.</string>
+    <string name="session_talk_leaves">Ключ не нужен. Это устройство пока не умеет само переводить речь в текст на вашем языке, поэтому служба речи делает это на серверах производителя. В этот чат отправляется только текст.</string>
+    <string name="session_talk_needs_key">Для выбранного голоса пока нет ключа. До тех пор можно общаться бесплатно.</string>
+    <string name="session_talk_needs_update">Выбранный голос требует более нового OpenRho на вашем компьютере. А пока можно говорить бесплатно.</string>
+    <string name="session_talk_start">Начать разговор</string>
     <string name="session_start_voice_call_description">Начать голосовой звонок</string>
     <string name="session_model_level_default">По умолчанию</string>
 
@@ -281,7 +378,7 @@
     <string name="session_server_lost">%1$s выключен или без интернета</string>
     <string name="session_server_not_connected">%1$s не подключён</string>
     <string name="session_server_no_internet">У вас нет интернета</string>
-    <string name="session_server_chats_readable">Ваши чаты по-прежнему можно читать здесь</string>
+    <string name="session_server_chats_readable">Ваши чаты всё ещё здесь, их можно читать</string>
     <string name="session_server_maybe_closed">Возможно, OpenRho там закрыт</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Последний раз в сети: %1$s</string>
@@ -300,26 +397,40 @@
     <string name="session_something_went_wrong_sentence">Что-то пошло не так.</string>
     <string name="session_load_earlier_failed">Не удалось загрузить предыдущие сообщения</string>
     <string name="session_move_to_background_failed">Не удалось перевести в фоновый режим: %1$s</string>
-    <string name="session_move_failed_reason">Не удалось переместить сессию</string>
+    <string name="session_move_failed_reason">Не удалось переместить чат</string>
     <string name="session_delivery_waiting_to_send">Ожидание отправки</string>
-    <string name="session_create_failed">Не удалось создать сессию.</string>
+    <string name="session_create_failed">Не удалось создать чат.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Обновите OpenRho на этом компьютере, чтобы начать здесь работу.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Не удалось включить %1$s. Сообщение ждёт отправки.</string>
+    <string name="session_chat_connectors_title">Коннекторы</string>
+    <string name="session_chat_connectors_loading">Загрузка…</string>
+    <string name="session_chat_connectors_empty">На этом компьютере нет коннекторов.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Читает чуть больше: %1$s токенов</string>
+    <string name="session_chat_connectors_not_ready">Не подключено</string>
+    <string name="session_chat_connectors_connect_hint">Подключите его на своём компьютере.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Включённые немного увеличивают каждый ответ: около %1$s токенов.</string>
+    <string name="session_chat_connectors_free">Всё выключено. Включите то, что нужно этому чату. Каждый добавляет немного к каждому ответу.</string>
     <string name="session_switch_agent_failed">Не удалось сменить агента: %1$s</string>
     <string name="session_switch_model_failed">Не удалось сменить модель: %1$s</string>
     <string name="session_pending_send_now_failed_details">Не удалось отправить ожидающее сообщение сейчас: %1$s</string>
     <string name="session_pending_cancel_failed_details">Не удалось отменить ожидающее сообщение: %1$s</string>
     <string name="session_pending_queue_failed_details">Не удалось поставить ожидающее сообщение в очередь: %1$s</string>
     <string name="session_stopped_before_sent">Прервано до отправки</string>
-    <string name="session_stop_failed">Не удалось остановить сессию</string>
+    <string name="session_stop_failed">Не удалось остановить чат</string>
     <string name="session_undo_message_failed">Не удалось отменить сообщение: %1$s</string>
     <string name="session_revert_failed">Не удалось сбросить изменения</string>
     <string name="session_revert_failed_details">Не удалось сбросить изменения: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Не удалось переименовать сессию</string>
-    <string name="session_sheet_compact_failed_title">Не удалось сжать сессию</string>
-    <string name="session_sheet_fork_failed_title">Не удалось создать ответвление сессии</string>
+    <string name="session_sheet_rename_failed_title">Не удалось переименовать чат</string>
+    <string name="session_sheet_compact_failed_title">Не удалось сжать чат</string>
+    <string name="session_sheet_fork_failed_title">Не удалось создать ответвление чата</string>
     <string name="session_sheet_save_export_failed">Не удалось сохранить экспорт</string>
-    <string name="session_sheet_export_failed_title">Не удалось экспортировать сессию</string>
+    <string name="session_sheet_export_failed_title">Не удалось экспортировать чат</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Сервер не поддерживает файлы</string>
@@ -335,22 +446,27 @@
         <item quantity="other">Не удалось добавить %1$d файла.</item>
     </plurals>
     <string name="session_large_upload_title">Загрузить %1$s?</string>
-    <string name="session_large_upload_message_one">«%1$s» — большой файл. Сообщение отправится после завершения загрузки на ваш сервер.</string>
+    <string name="session_large_upload_message_one">«%1$s» — большой файл. Сообщение отправится, когда загрузка на ваш компьютер завершится.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d большой файл. Сообщение отправится после завершения загрузки на ваш сервер.</item>
-        <item quantity="few">%1$d больших файла. Сообщение отправится после завершения загрузки на ваш сервер.</item>
-        <item quantity="many">%1$d больших файлов. Сообщение отправится после завершения загрузки на ваш сервер.</item>
-        <item quantity="other">%1$d больших файла. Сообщение отправится после завершения загрузки на ваш сервер.</item>
+        <item quantity="one">%1$d файл большой. Сообщение отправится, когда загрузка на ваш компьютер завершится.</item>
+        <item quantity="few">%1$d файла большие. Сообщение отправится, когда загрузка на ваш компьютер завершится.</item>
+        <item quantity="many">%1$d файлов большие. Сообщение отправится, когда загрузка на ваш компьютер завершится.</item>
+        <item quantity="other">%1$d файл большой. Сообщение отправится, когда загрузка на ваш компьютер завершится.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Новая сессия</string>
+    <string name="session_new_session_title">Новый чат</string>
     <string name="session_pasted_text_screen_title">Вставленный текст</string>
     <string name="session_pasted_text_viewer_screen_title">Просмотр вставленного текста</string>
     <string name="session_context_summary">%1$d%% из %2$s</string>
     <string name="session_context_accessibility_value">Использовано %1$d%% из %2$s токенов</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Просмотри папку «Загрузки» и скажи, что можно удалить. Пока ничего не меняй.</string>
+    <string name="session_no_models_title">Осталось одно дело — на вашем компьютере</string>
+    <string name="session_no_models_note">OpenRho там спросит, какой моделью работать. Выбери — и можно будет говорить с ней отсюда.</string>
+    <string name="session_no_models_done">Готово, начинай</string>
+    <string name="session_starter_set_up">Помоги настроить %1$s в OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Не удалось обновить вывод</string>
@@ -358,7 +474,7 @@
     <string name="session_shell_stop_failed">Не удалось остановить оболочку</string>
     <string name="session_quote_remove_description">Удалить цитату</string>
     <string name="session_quote_comment_placeholder">Добавьте комментарий (необязательно)…</string>
-    <string name="session_media_title">Медиа сессии</string>
+    <string name="session_media_title">Медиа чата</string>
     <string name="session_media_filter_media">Медиа</string>
     <string name="session_media_filter_files">Файлы</string>
     <string name="session_media_filter_links">Ссылки</string>
@@ -370,11 +486,11 @@
     <string name="session_media_open_click_label">Открыть</string>
     <string name="session_media_open_link_click_label">Открыть ссылку</string>
     <string name="session_media_empty_media_title">Нет медиа</string>
-    <string name="session_media_empty_media_message">Здесь появятся изображения, видео и аудио, отправленные в этой сессии.</string>
+    <string name="session_media_empty_media_message">Здесь появляются изображения, видео и аудио из этого чата.</string>
     <string name="session_media_empty_files_title">Нет файлов</string>
-    <string name="session_media_empty_files_message">Здесь появятся документы и вставленный текст из этой сессии.</string>
+    <string name="session_media_empty_files_message">Здесь появляются документы и вставленный текст из этого чата.</string>
     <string name="session_media_empty_links_title">Нет ссылок</string>
-    <string name="session_media_empty_links_message">Веб-ссылки из этой сессии появятся здесь.</string>
+    <string name="session_media_empty_links_message">Здесь появляются веб-ссылки из этого чата.</string>
     <string name="session_media_earlier_note">Предыдущие сообщения ещё не загружены.</string>
     <string name="session_media_load_earlier">Загрузить предыдущие сообщения</string>
     <string name="session_media_loading_earlier">Загрузка…</string>

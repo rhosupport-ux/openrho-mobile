@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">它可以做什麼</string>
+    <string name="settings_may_do_every_chat">每個工作階段</string>
+    <string name="settings_may_do_every_chat_footer">單一工作階段可以在該工作階段的選單中修改。所有工作階段請在你的電腦上修改。</string>
+    <string name="settings_may_do_mode_ask">先詢問我</string>
+    <string name="settings_may_do_mode_big">重大動作先詢問</string>
+    <string name="settings_may_do_mode_go">直接執行</string>
+    <string name="settings_may_do_allowed_header">永遠允許</string>
+    <string name="settings_may_do_empty">還沒有。它每次都會詢問你。</string>
+    <string name="settings_may_do_take_back">收回</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">收回 %1$s</string>
+    <string name="settings_may_do_take_back_footer">收回一項後，它會再次詢問你。</string>
+    <string name="settings_may_do_place_chat">在單一工作階段中</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">在資料夾 %1$s 中</string>
+    <string name="settings_may_do_place_one_folder">在某個資料夾中</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">在 %1$s 上</string>
+    <string name="settings_may_do_place_one_server">在某台伺服器上</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">透過 %1$s</string>
+    <string name="settings_may_do_place_one_connector">透過某個工具</string>
+    <string name="settings_may_do_place_everywhere">這台電腦上的所有地方</string>
+    <string name="settings_may_do_place_computer">在這台電腦上</string>
+    <string name="settings_may_do_load_failed_title">無法載入權限清單</string>
+    <string name="settings_may_do_update_title">在你的電腦上更新 OpenRho</string>
+    <string name="settings_may_do_update_description">你電腦上的版本還沒有這個清單。</string>
+</resources>

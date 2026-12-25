@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Sessies</string>
-    <string name="system_home_widget_sessions_description">Je sessies, met sessies die je nodig hebben bovenaan</string>
+    <string name="system_home_widget_sessions_title">Chats</string>
+    <string name="system_home_widget_sessions_description">Je chats, met degene die jou nodig hebben eerst</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d heeft je nodig</item>
         <item quantity="other">%d hebben je nodig</item>
@@ -16,7 +16,7 @@
     <string name="system_home_widget_sessions_offline">Offline · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Offline</string>
     <string name="system_home_widget_sessions_refresh">Vernieuwen</string>
-    <string name="system_home_widget_sessions_empty">Nog geen sessies</string>
+    <string name="system_home_widget_sessions_empty">Nog geen chats</string>
     <string name="system_home_widget_sessions_needs_input">Je invoer is nodig</string>
     <string name="system_home_widget_sessions_working_now">Bezig</string>
     <string name="system_home_widget_sessions_last_seen_working">Laatst bekend: bezig</string>

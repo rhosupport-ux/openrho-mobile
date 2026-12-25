@@ -94,4 +94,123 @@
     <string name="settings_whatsnew_entry_big_things_detail_4">Innstillingar › Hvat má hon gera vísur øll varandi ja. Tak eitt teirra aftur við einum trýsti.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Krevur OpenRho 2.6 á tínum ambætara.</string>
     <string name="settings_whatsnew_entry_big_things_example">Bið agenturin strika eina mappu og sí kortið</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Opna í OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Á rhobear.ai leggur „Opna í OpenRho“ orðini í boðkassan hjá tær. Tú lesur tey, broytir tey og sendir boðini, tá ið tú vilt.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Hvat hvør samrøða ger</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Hvør samrøða á listanum sigur, hvussu hon stendur, við einari lítlari teknan: arbeiðir, bíðar og til nær, tørvar teg, liðug, ella steðgað og hví.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Sent arbeiði</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Tá ið ein agentur sendir eina grein ella letur upp eina „pull request“, vísir eitt kort omanfyri boðkassan tað, við kanningum og leinki til GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Røddir frá hvørjum framleiðara</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Røddasíðan vísir hvønn framleiðara, sum telda tín hevur lykil til, til at lesa svørini upp fyri tær og skriva niður, tað tú sigur.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Lykilin hjá einum framleiðara verður verandi á teldu tíni: telefonin sær hann aldrin.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Spæl eina rødd, áðrenn tú velur hana.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Svarar ein framleiðari ikki, tekur rødd telefonarinnar yvir og sigur frá tí.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Opna Innstillingar, Rødd, so Tosar, vel ein framleiðara, vel eina rødd og trýst á spæl.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Legg lyklar afturat frá telefonini</string>
+    <string name="settings_whatsnew_entry_keys_summary">Innstillingar › Lyklar vísa, hvørjum framleiðarum av fyrimyndum telda tín hevur lykil til, og leggja ein afturat heðani. Lyklar verða goymdir á teldu tíni, ikki á hesi telefon.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Vel ein framleiðara, set lykilin inn og goym.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Fleiri lyklar til ein framleiðara? Vel tann, sum skal brúkast.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Uttanífrá: lat fyrst hesa telefonina inn á teldu tíni eina ferð.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Hon kann leggja ein lykil afturat og velja ein. Hon kann aldrin lesa ein lykil.</string>
+    <string name="settings_whatsnew_entry_keys_example">Legg ein OpenAI-lykil afturat og byrja so eina samrøðu</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Les kodu tína á telefonini</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Í …-valmyndini hjá eini samrøðu eru Fílur: hennara egna mappa, mappa fyri mappu, á telefonini hjá tær.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Trýst á eina fílu fyri at lesa hana í litum, Markdown sum eina síðu, myndir og PDF sum tær eru.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Leiting eftir navni finnur eina fílu hvar sum helst í mappuni hjá samrøðuni og sigur, hvør mappa hevur hana.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Halt niðri á eini fílu, og „Legg við boðið“ leggur hana í boðið hjá tær, sum ein @-umrøða.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">„Vís fjaldar fílur“ í …-valmyndini vísir navn, sum byrja við punkti.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Opna eina samrøðu, trýst á … og so Fílur</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Tín inneign</string>
+    <string name="settings_whatsnew_entry_credit_summary">„Tú“ vísir, hvussu nógv RHOBEAR-inneign tú hevur eftir, so leingi sum tú ert inni.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, Ljósareytt og Skarpir litir</string>
+    <string name="settings_whatsnew_entry_skins_summary">Trý nýggj útsjónd, hvørt við egnum degi og nátt.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Skarpir litir halda liðugt, bíðar og steðgað sundur hjá fólki, sum síggja reytt og grønt eins.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Ljóst ella myrkt er nú eitt trýst burtur uppi til høgru í Innstillingar og Tú.</string>
+    <string name="settings_whatsnew_entry_skins_example">Innstillingar › Útsjónd › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Ambætarar mínir</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Hvør telda, sum tú tengir, hevur ein stað og eitt navn, og eitt boð um eina sigur, hvør hon er.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Tín ætlan á Tú</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">„Tú“ vísir ætlanina, sum tú hevur, og nær hon verður endurnýggjað. „Sig ætlanina frá“ sigur, hvat tú varðveitir, og opnar síðani egnu síðuna hjá Google Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Ein knøttur, tríggjar skapir</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Knøtturin í boðkassanum er ein bylgja til at tala, ein pílur til at senda og ein fýrkantur til at steðga, og broytist úr einum í annað.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Fráboðanir frá teldu tíni</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Telda tín sigur hesi telefon frá, tá ið ein samrøða endar, spyr ein spurning ella tørvar loyvi, fyri hvørja samrøðu, sum hon koyrir.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Innstillingar › Fráboðanir: vel, hvat tær skulu vera til. Tá ið tað tørvar teg, tá ið tað er liðugt, tá ið okkurt gekk skeivt.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Spyr títt egna Claude ella Codex okkurt á teldu tíni? Eitt trýst opnar appina hjá tí.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Dagfør OpenRho á teldu tíni til eina útgávu, sum sendir tær.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">„Fjal orð á lásiskíggjanum“ heldur orðunum burtur frá borðanum.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Tendra fráboðanir og koyr so eina samrøðu á teldu tíni</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Loyvi til opna keldu</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Innstillingar vísa nú loyvini fyri alt, sum OpenRho til Android er bygt úr.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Dugnaskapur og sambindingar, á ella av</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Innstillingar hava nú eina Dugnaskapar-síðu og eina Sambindingar-síðu. Sí, hvat telda tín bjóðar, og tendra ella sløkk hvørja.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Hvør røð sigur, hvat hon ger: Klárt, Tengist, Tørvar innritan, Av, ella Fekk ikki samband.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Ein sambinding, sum tørvar innritan, sigur Rita inn her, ella hvar tú skalt gera tað.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Einki verður lagt afturat ella tikið burtur frá hesi telefon.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Opna Innstillingar › Sambindingar og sløkk eina</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Vís henni eina mynd, meðan tú talar</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Legg eina mynd í boðkassan undir einum samtali og spyr um hana. Hon fylgir við tí næsta, tú sigur.</string>
+    <string name="settings_whatsnew_entry_timers_title">Tíðarteljarar í smálutum hjá einari samrøðu</string>
+    <string name="settings_whatsnew_entry_timers_summary">Sí tíðarteljararnar, sum ein samrøða hevur sett, og nær hvør kemur næst. Steðga einum ella strika hann.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Ein rødd, sum býr á telefonini hjá tær</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Tak Alba niður eina ferð, og hon les svørini upp fyri tær á enskum, uttan alnet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Einki, sum tú hoyrir, fer úr telefonini hjá tær.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Vel hana í Innstillingar, Rødd, Tosar, saman við røddunum, sum Android hevur.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Opna Innstillingar, Fyrimyndir á hesi telefon, og tak Alba niður undir Røddir</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Samrøða og Kodi</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Listin hevur nú tvey blað: Samrøða til at tosa, tíðarteljarar og agentin hjá tær, og Kodi til at byggja.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Samrøða byrjar við fáum amboðum. Trýst á + fyri at tendra eina sambinding til eina samrøðu, og bert hana.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kodi riggar sum áður, við øllum amboðum.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Ein telda, sum ikki hevur Samrøðu-blaðið enn, varðveitir listan júst sum hann var.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Trýst á Samrøða omanfyri listan og so Nýggj samrøða</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Til tín</string>
+    <string name="settings_whatsnew_entry_for_you_summary">„Fylg við“ er nú „Til tín“: ein samrøða vísir tær tað eina, sum er vert at síggja, og spyr tær ta einu spurningin, hon tørvar.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Trýst á eitt val, ella skriva við tínum egnu orðum. Svarið fer til tað samrøðuna sum vanlig boð.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">„Seinni“ goymir kortið til næstu ferð, tú tekur eitt eyga. „Liðugt“ leggur tað til viks, og „Angra“ tekur tað aftur.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Opna „Til tín“ omanfyri samrøðurnar hjá tær og svara fyrsta kortinum</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Fyrimyndir á hesi telefon</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Fyrimyndir kunnu svara á telefonini sjálvari, ókeypis og uttan alnet. Orð tíni verða verandi har, um tú ikki letur eina sambinding brúka tey.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Vel eina fyrimynd, sum hóskar, sí, hvussu nógv pláss hon tekur, og steðga ella halt fram við niðurtøkuni.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Halt fram við samrøðuni á teldu tíni: valmyndin hjá samrøðuni hevur „Halt fram á“ við navninum á teldu tíni.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Opna Innstillingar og so Fyrimyndir á hesi telefon</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Á verki nú</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Ambætarar mínir hevur eina síðu fyri hvørja teldu, sum tú hevur goymt: hvussu hon hevur tað, og samrøðurnar, sum arbeiða á henni júst nú.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Trýst á eina samrøðu fyri at opna hana, eisini á aðrari teldu: telefonin skiftir fyrst yvir.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Opna Tú, Ambætarar mínir og so Á verki nú</string>
 </resources>

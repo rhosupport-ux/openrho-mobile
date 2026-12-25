@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">A kiszolgálóján futó munkamenetek a telefonján. Kövesse nyomon a munkájukat, és küldje el a következő lépést.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Párosítson kiszolgálót kód vagy cím megadásával, a munkamenetlistában pedig váltson a kiszolgálók között.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">A csevegések a kiszolgálóson, a telefonon. Kövesse őket, amint dolgoznak, és küldje el a következő lépést.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Párosítson egy kiszolgálót kóddal vagy címmel, és váltson kiszolgálók között a csevegéslistából.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Küldjön szöveget, fotókat és fájlokat, vagy gépelés helyett diktáljon.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Bármely alkalmazásból közvetlenül egy munkamenetben oszthat meg tartalmat.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Nyissa meg a munkamenetlistát, és folytassa ott, ahol abbahagyta</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Megosztás bármilyen alkalmazásból közvetlenül egy csevegésbe.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Nyissa meg a csevegéslistát, és folytassa, ahol abbahagyta.</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">Bejelentkezés a RHOBEAR-szal</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Beszélgetés az üzenetmezőből</string>
-    <string name="settings_whatsnew_entry_talk_summary">Ha van hangkulcsa, az üres üzenetmezőben megjelenik egy hullám: érintse meg, és beszél a munkamenet ügynökével.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Hangkulccsal az üres üzenetmezőben egy hullám van: érintse meg, és beszéljen a csevegés ügynökével.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Írjon bele valamit, és a gomb Küldés lesz.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">A mellette lévő mikrofon továbbra is szöveggé írja, amit mond.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">A Beállítások › Hang a saját OpenAI kulcsát használja, közvetlenül a telefonján. A Google kulcsa a számítógépére kerül.</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">Lássa, mit csinál</string>
-    <string name="settings_whatsnew_entry_working_line_summary">Míg az ügynök dolgozik, a munkamenet utolsó sora elmondja, mi történik éppen most.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Amint az ügynök dolgozik, a csevegés utolsó sora mutatja, hogy mit csinál éppen most.</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">A Gondolkodás és a hosszú parancsok másodperceket is számolnak.</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">Megnevezi a fájlt, amelyet olvas vagy ír, a megnyitott oldalt és a futtatott parancsot.</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">Ha egy darabig nem jön szó, vagy megszakad a kapcsolat, ezt jelzi.</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">Válaszok felolvasása</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Egy kapcsoló a Beállítások › Hang menüben, vagy egy munkamenet menüjében, és minden befejeződött választ felolvas.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Egy kapcsoló a Beállítások, Hang vagy a csevegés menüben, és minden befejezett választ Önnek olvasnak fel.</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">Lássa, amin gondolkodik</string>
     <string name="settings_whatsnew_entry_thoughts_summary">Érintse meg a Gondolkodás feliratú sort, és kövesse a modell gondolatait, ahogy érkeznek.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">Amikor válaszol, egy sorba csuklanak össze, amelyet újra ki tud nyitni, még a régi munkamenetekben is.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">A Beállítások › Munkamenetek › Gondolkodás mindig nyitva tartja őket – összecsukva vagy rejtve –, minden eszközén.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Amint válaszol, egyetlen sorra összecsukódnak, amelyeket újra nyithat meg, régi csevegésekben is.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">A Beállítások › Csevegések › Gondolkodás mindig nyitva, összecsukva vagy rejtve tartja őket minden eszközön.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">Ha három percig gondolkodik, válaszolhat: Válasz most, Gondolkodjon kevesebbet vagy Folytassa.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">Ha a modell készítője csak összefoglalót, vagy semmit sem küld, ezt jelzi.</string>
     <string name="settings_whatsnew_entry_thoughts_example">Gondolkodott 43 mp-ig</string>
@@ -72,8 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">Válassza ki az ügynökét</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">A modell melletti név az a ügynök, amely válaszol. Érintse meg, és válasszon másikat.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">A Beállítások › Modellek elrejti azokat a modelleket, amelyeket sosem használ.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">A Beállítások › Munkamenetekben lágy hangok jelzik a befejeződött választ és a kérdést. Kikapcsolva vannak, amíg be nem kapcsolja őket.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Csomag ▾</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">A Beállítások › Csevegések menüben hangok vannak a befejezett válaszokhoz és kérdésekhez. Addig kikapcsolva vannak, amíg be nem kapcsolja.</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Kihagyás és gyorsítás</string>
@@ -89,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">Kérdez a nagy dolgok előtt</string>
     <string name="settings_whatsnew_entry_big_things_summary">Mielőtt az ügynök törölne, küldene, közzétenne, fizetne, vagy belépne egy másik számítógépre, egy kártya elmondja, mit, hol, és visszavonható-e.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">Az Igen egyszer, vagy az egész munkamenetre szól.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Az „igen” egyszer érvényes, vagy egész csevegésre.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">A Mindig pontosan mutatja, mit engedélyez, és hol.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">A Nem mellé ír is: adja meg, mit tegyen helyette.</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">A Beállítások › Mit tehet? listázza az összes tartós igent. Egy érintéssel visszavonja őket.</string>
@@ -101,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">Az rhobear.ai oldalon a „Megnyitás az OpenRho-ban” gomb a szöveget az üzenetmezőbe teszi. Ön elolvassa, átírja, aztán maga küldi el.</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">Mit csinál egy-egy munkamenet</string>
-    <string name="settings_whatsnew_entry_true_states_summary">A listában minden munkamenet jelzi az állapotát egy kis ikonnal: Dolgozik, Várakozás és meddig, Önre vár, Kész, vagy Leállítva, és Miért.</string>
+    <string name="settings_whatsnew_entry_true_states_title">Mit tesz minden csevegés</string>
+    <string name="settings_whatsnew_entry_true_states_summary">A listában lévő minden csevegés jelzi állapotát: dolgozik, vár (és meddig), Önre vár, kész, vagy leállítva és az oka.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">Feltöltött munka</string>
@@ -110,29 +109,29 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Hangok minden szolgáltatótól</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">A Hang oldal felsorolja minden szolgáltatót, amelyhez a számítógépének van kulcsa, hogy felolvassák a válaszokat, és leírják, amit mond.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">A szolgáltató kulcsa a számítógépén marad: a telefonja nem látja meg soha.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">A Hang oldalon minden olyan gyártó szerepel, aminek a számítógépednek van kulcsa, hogy felolvassa a válaszokat és leírja, mit mond.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">A gyártó kulcsa a számítógépeden marad: a telefonod soha nem látja.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Hallgassa meg a hangot, mielőtt kiválasztja.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ha某 szolgáltató nem válaszol, a telefonja saját hangja veszi át, és elmondja.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ha egy szolgáltató nem válaszol, a telefonja saját hangja veszi át, és elmondja.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Nyissa meg a Beállítások › Hang › Beszél menetet, válasszon szolgáltatót és hangot, majd érintse meg a lejátszást.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Kulcsok hozzáadása a telefonról</string>
-    <string name="settings_whatsnew_entry_keys_summary">A Beállítások › Kulcsok megmutatja, mely szolgáltatókhoz van kulcsa a számítógépének, és innen hozzá is adhat egyet. A kulcsok a számítógépén maradnak, nem ezen a telefonon.</string>
+    <string name="settings_whatsnew_entry_keys_summary">A Beállítások › Kapcsolatok mutatja, hogy milyen modellgyártók esetén van a számítógépednek kulcsa, és itt hozzáadhat egyet. A kapcsolatok a számítógépeden mentve vannak, nem ezen a telefonon.</string>
     <string name="settings_whatsnew_entry_keys_detail_1">Válasszon szolgáltatót, illessze be a kulcsát, és mentse.</string>
     <string name="settings_whatsnew_entry_keys_detail_2">Több kulcsa is van egy szolgáltatósnak? Válassza ki, melyiket használja.</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">Ha távról használja, előbb engedje be egyszer ezt a telefont a számítógépén.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Először a számítógépeden engedje be egyszer ezt a telefont.</string>
     <string name="settings_whatsnew_entry_keys_detail_4">Az ügynök hozzáadhat kulcsot, és ki is választhat egyet. De kulcsot nem olvas ki soha.</string>
-    <string name="settings_whatsnew_entry_keys_example">Adjon hozzá egy OpenAI-kulcsot, aztán indítson egy munkamenetet</string>
+    <string name="settings_whatsnew_entry_keys_example">Adjon hozzá egy OpenAI-kulcsot, majd indítson egy csevegést.</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Olvassa a kódját a telefonján</string>
-    <string name="settings_whatsnew_entry_files_page_summary">A munkamenet … menüjében ott a Fájlok: a saját mappája, mappáról mappára, a telefonján.</string>
+    <string name="settings_whatsnew_entry_files_page_summary">A csevegés … menüje tartalmaz Fájlokat: saját mappát, mappaonként, a telefonon.</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">Érintse meg egy fájlt, és színesen elolvassa: a Markdown oldalként, a képeket és a PDF-eket pedig úgy, ahogy vannak.</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">A név szerinti keresés a munkamenet mappájának bármely részében megtalálja a fájlt, és megmutatja, melyik mappában van.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Név szerinti keresés megtalálja a fájlt a csevegés mappájában, és megmondja, melyik mappában van.</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">Tartsa nyomva egy fájlt, és a Hozzáadás az üzenethez az üzenetébe kerül, @ említésként.</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">A … menüben a Rejtett fájlok megjelenítése a ponttal kezdődő neveket is mutatja.</string>
-    <string name="settings_whatsnew_entry_files_page_example">Nyisson meg egy munkamenetet, érintse meg a …, majd a Fájlok gombot</string>
+    <string name="settings_whatsnew_entry_files_page_example">Nyisson meg egy csevegést, érintse meg a … gombot, majd a Fájlokat.</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">Az Ön kreditje</string>
@@ -147,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">A szervereim</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">Minden számítógép, amihez csatlakozik, egy helyen és egy néven szerepel, és az egyikükről szóló üzenet elmondja, melyik az.</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Minden csatlakoztatott számítógépnek egy helye és egy neve van, és egy üzenet megmondja, melyikről van szó.</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">Az Ön csomagja az Ön lapon</string>
@@ -158,13 +157,13 @@
     <string name="settings_whatsnew_entry_message_button_summary">Az üzenetmező gombja hullám a hanghíváshoz, nyíl a küldéshez, négyzet a leállításhoz – és egymásba alakul.</string>
 
     <!-- 2026-12-24-13-notifications -->
-    <string name="settings_whatsnew_entry_notifications_title">Értesítések a számítógépétől</string>
-    <string name="settings_whatsnew_entry_notifications_summary">A számítógépéről szól a telefonnak, ha egy munkamenet befejeződik, kérdést tesz fel, vagy engedélyre vár – a rajta futó minden munkamenetre.</string>
+    <string name="settings_whatsnew_entry_notifications_title">Értesítések a számítógépedről</string>
+    <string name="settings_whatsnew_entry_notifications_summary">A számítógéped jelez ezen a telefonon, amikor egy csevegés befejeződik, kérdést tesz fel vagy engedélyt kér, minden futó csevegés esetén.</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">Beállítások › Értesítések: válassza ki, mire kérjen jelzést. Ha Önre vár, ha befejeződött, ha valami elromlott.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">A saját Claude vagy Codex kérdez valamit a számítógépen? Egy érintéssel megnyílik az alkalmazása.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_3">Frissítse az OpenRho-t a számítógépén olyan verzióra, amely küldi őket.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">A saját Claude vagy Codex valamit kérdez a számítógépen? Egy érintés megnyitja az alkalmazását.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Frissítse az OpenRho-t a számítógépen egy olyan verzióra, amely elküldi őket.</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">Ha be van kapcsolva a Szövegek elrejtése a zárképernyőn, a banner nem mutat szöveget.</string>
-    <string name="settings_whatsnew_entry_notifications_example">Bekapcsolja az értesítéseket, aztán futtasson egy munkamenetet a számítógépén</string>
+    <string name="settings_whatsnew_entry_notifications_example">Kapcsolja be az értesítéseket, majd indítson egy csevegést a számítógépen.</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">Nyílt forráskódú licencek</string>
@@ -172,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">Képességek és konnektorok, be- vagy kikapcsolva</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">A Beállítások mostantól tartalmaz egy Képességek és egy Konnektorok oldalt. Lassa meg, mit kínál a számítógépe, és kapcsolja be vagy ki az egyes elemeket.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">A Beállítások most már Képességek és Kapcsolók oldalakkal rendelkezik. Lásd, mit kínál a számítógéped, és kapcsolja be vagy ki az egyeseket.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Minden sor elmondja, mit csinál: Kész, Csatlakozás, Bejelentkezés szükséges, Kikapcsolva, vagy Nem sikerült a csatlakozás.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">A konnektor, amely bejelentkezést igényel, jelzi: itt Bejelentkezés, vagy megmutatja, hol kell megtenni.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">A telefonhoz semmit nem ad hozzá, és onnan sem távolít el semmit.</string>
@@ -181,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Mutasson neki képet beszéd közben</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Hívás közben adjon képet az üzenetmezőhöz, és kérdezzen róla. A következő mondata mellé csatolva utazik.</string>
-    <string name="settings_whatsnew_entry_timers_title">Időzítők egy munkamenet részleteiben</string>
-    <string name="settings_whatsnew_entry_timers_summary">Lássa, milyen időzítőket állított be a munkamenet, és mikor fut az egyes következőt. Tegyen szünetet, vagy törölje.</string>
+    <string name="settings_whatsnew_entry_timers_title">Időzítők egy csevegés részleteiben</string>
+    <string name="settings_whatsnew_entry_timers_summary">Láthatja, mely időzítők vannak beállítva egy csevegésben és mikor futnak következőkként. Egyet szüneteltethet, vagy törölhet.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">Hang, ami a telefonján él</string>
@@ -190,12 +189,12 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Amit hall, az a telefonján marad.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Válassza ki ezt a hangot a Beállítások, Hang, Beszél menüpontban, az Android hangjai mellett.</string>
     <string name="settings_whatsnew_entry_phone_voice_example">Nyissa meg a Beállításokat, a Modellek ezen a telefonon menetet, és töltse le az Alba hangot a Hangok között</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">Munkamenet és Kód</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">A lista mostantól két fül: a Munkamenet a beszélgetéshez, az időzítőkhez és az ügynökéhez, a Kód pedig az építéshez.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">A Munkamenet kevés eszközzel indul. A + jellel kapcsolhat be egy csatlakozót, de csak egy munkamenetben, és csak abba.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Csevegés és kód</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">A listában két fül van: Csevegés beszélgetéshez, időzítőkhez és az ügynökhöz, valamint Kód fejlesztéséhez.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">A Csevegés kevés eszközzel indul. Nyissa meg a + gombot egy csatlakozó bekapcsolásához egyetlen csevegésben.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">A Kód addig működik, ahogy eddig: minden eszközzel.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Amelyik kiszolgálón még nincs Munkamenet fül, ott a lista pontosan olyan marad, ahogy volt.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">Érintse meg a lista feletti Munkamenet fület, majd a Névtelen munkamenet lehetőséget</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">A számítógép, amely nem rendelkezik még a Csevegés füllel, pontosan olyan listát tart meg, mint korábban.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Érintse meg a Csevegés gombot a listán felett, majd az Új csevegés gombot.</string>
 
     <!-- 2026-12-24-18-for-you -->
     <string name="settings_whatsnew_entry_for_you_title">Önnek</string>
@@ -205,6 +204,7 @@
     <string name="settings_whatsnew_entry_for_you_example">Nyissa meg az Önnek részt a munkamenetei felett, és válaszoljon az első kártyára</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Modellek ezen a telefonon</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">A modellek a telefonon magán is válaszolhatnak, ingyen és internet nélkül. A szavai a telefonon maradnak, hacsak nem enged egy csatlakozónak, hogy használja őket.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Válasszon megfelelő modellt, nézze meg, mennyi helyet kér, és szüneteltesse vagy folytassa a letöltését.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">A munkamenetet a kiszolgálóján folytatja: a munkamenet menüjében lesz a Folytatás, a kiszolgáló nevével.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Nyissa meg a Beállításokat, majd a Modellek ezen a telefonon menetet</string>

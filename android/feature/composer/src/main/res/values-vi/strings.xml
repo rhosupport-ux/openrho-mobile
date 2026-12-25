@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Đang tải tác nhân…</string>
     <string name="composer_agent_server_default">Mặc định của máy chủ</string>
     <string name="composer_agent_default_title">Tác nhân mặc định</string>
-    <string name="composer_agent_default_footer">Phiên mới bắt đầu với tác nhân này. Mỗi phiên ghi nhớ tác nhân bạn chọn.</string>
+    <string name="composer_agent_default_footer">Cuộc trò chuyện mới sẽ bắt đầu với tác nhân này. Mỗi cuộc trò chuyện đều nhớ tác nhân bạn chọn.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Khung ngắm</string>
@@ -79,6 +79,7 @@
     <string name="composer_request_summary_show_command_action">Hiện toàn bộ lệnh</string>
     <string name="composer_request_summary_show_details_action">Hiện đầy đủ chi tiết</string>
     <string name="composer_request_show_scope_action">Hiện những mục sẽ không hỏi lại</string>
+    <string name="composer_request_always">Luôn luôn</string>
     <string name="composer_request_sending_description">Đang gửi</string>
 
     <!-- Request review sheet -->
@@ -105,7 +106,7 @@
     <string name="composer_model_no_results_message">Kiểm tra chính tả hoặc thử tìm kiếm khác.</string>
     <string name="composer_model_load_failed_title">Không thể tải mô hình</string>
     <string name="composer_model_empty_title">Không có mô hình</string>
-    <string name="composer_model_empty_message">Kết nối nhà cung cấp trong OpenRho trên máy chủ của bạn, rồi thử lại.</string>
+    <string name="composer_model_empty_message">Kết nối một nhà cung cấp trong OpenRho trên máy tính của bạn, rồi thử lại.</string>
     <string name="composer_model_unfavorite">Bỏ yêu thích</string>
     <string name="composer_model_favorite">Yêu thích</string>
     <string name="composer_model_choose_description">Chọn mô hình</string>
@@ -154,8 +155,9 @@
     <string name="composer_attachment_menu_files">Tệp</string>
     <string name="composer_attachment_menu_location">Vị trí</string>
     <string name="composer_attachment_menu_paste">Dán</string>
+    <string name="composer_attachment_menu_connectors">Trình kết nối</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Phiên mới</string>
+    <string name="composer_autocomplete_new_session">Cuộc trò chuyện mới</string>
     <string name="composer_autocomplete_skill">Kỹ năng</string>
     <string name="composer_autocomplete_subagent">Tác nhân phụ</string>
     <string name="composer_autocomplete_command">Lệnh</string>
@@ -165,7 +167,7 @@
     <string name="composer_autocomplete_skill_description">Kỹ năng, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Tác nhân phụ, %1$s</string>
     <string name="composer_autocomplete_file_description">Tệp, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Phiên, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Cuộc trò chuyện, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Lệnh, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Lệnh, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -191,6 +193,93 @@
     <string name="composer_request_decline_placeholder">Cho biết nên làm gì thay thế</string>
     <string name="composer_request_reason_description">Lý do</string>
     <string name="composer_request_failed">Không thực hiện được yêu cầu</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s muốn %2$s</string>
+    <string name="composer_guard_wipe">xóa sạch %1$s</string>
+    <string name="composer_guard_delete_folder">xóa toàn bộ thư mục %1$s</string>
+    <string name="composer_guard_delete_many">xóa nhiều tệp trong %1$s</string>
+    <string name="composer_guard_delete_outside">xóa %1$s, ngoài thư mục cuộc trò chuyện này</string>
+    <string name="composer_guard_delete_work">hủy phần việc chưa lưu trong Git</string>
+    <string name="composer_guard_overwrite">thay đổi %1$s, ngoài thư mục cuộc trò chuyện này</string>
+    <string name="composer_guard_send_mail">gửi email dưới tên bạn</string>
+    <string name="composer_guard_send_web">gửi dữ liệu tới %1$s</string>
+    <string name="composer_guard_send_github">đăng lên GitHub dưới tên bạn</string>
+    <string name="composer_guard_send_connector">gửi nội dung dưới tên bạn</string>
+    <string name="composer_guard_publish_main">đưa phần việc của bạn lên %1$s</string>
+    <string name="composer_guard_publish_force">ghi đè %1$s đối với mọi người</string>
+    <string name="composer_guard_publish_branch">xóa %1$s đối với mọi người</string>
+    <string name="composer_guard_publish_package">phát hành gói cho mọi người</string>
+    <string name="composer_guard_publish_site">đưa phiên bản mới lên mạng</string>
+    <string name="composer_guard_money">chi tiền: %1$s</string>
+    <string name="composer_guard_secret_read">đọc %1$s, nơi chứa khóa hoặc mật khẩu</string>
+    <string name="composer_guard_secret_write">thay đổi %1$s, nơi chứa khóa hoặc mật khẩu</string>
+    <string name="composer_guard_install_add">cài %1$s trên máy tính này</string>
+    <string name="composer_guard_install_remove">xóa %1$s khỏi máy tính này</string>
+    <string name="composer_guard_install_connector">thêm bộ kết nối %1$s</string>
+    <string name="composer_guard_system_admin">thao tác với quyền quản trị viên</string>
+    <string name="composer_guard_system_startup">tự khởi động một thứ gì đó trên máy tính này</string>
+    <string name="composer_guard_system_firewall">thay đổi tường lửa hoặc phần mềm diệt vi-rút</string>
+    <string name="composer_guard_system_settings">thay đổi một cài đặt của máy tính này</string>
+    <string name="composer_guard_rules">thay đổi những việc nó có thể tự làm</string>
+    <string name="composer_guard_server">vào %1$s, một máy tính khác</string>
+    <string name="composer_guard_server_admin">vào %1$s, một máy tính khác, với quyền quản trị</string>
+    <string name="composer_guard_hidden">chạy tác vụ không thể xem trước</string>
+    <string name="composer_guard_change_file">thay đổi %1$s</string>
+    <string name="composer_guard_change_command">chạy lệnh gây thay đổi</string>
+    <string name="composer_guard_change_tool">dùng %1$s</string>
+    <string name="composer_guard_connector_write">thay đổi nội dung trong %1$s</string>
+    <string name="composer_guard_connector_send">gửi nội dung bằng %1$s</string>
+    <string name="composer_guard_connector_delete">xóa nội dung trong %1$s</string>
+    <string name="composer_guard_connector_unmarked">dùng %1$s, bộ kết nối không nêu rõ có thay đổi gì không</string>
+    <string name="composer_guard_private">%1$s sẽ được %2$s đọc qua %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s sẽ được đọc bởi một mô hình mà máy tính này không gọi được tên.</string>
+    <string name="composer_guard_private_mail">Thư của bạn</string>
+    <string name="composer_guard_private_keys">Tệp khóa</string>
+    <string name="composer_guard_private_server">Nội dung máy chủ</string>
+    <string name="composer_guard_private_other">Nội dung riêng tư của bạn</string>
+    <string name="composer_guard_where">Vị trí</string>
+    <string name="composer_guard_to">Đến</string>
+    <string name="composer_guard_about">Về</string>
+    <string name="composer_guard_says">Nội dung</string>
+    <string name="composer_guard_with">Với</string>
+    <string name="composer_guard_as">Dưới vai trò</string>
+    <string name="composer_guard_also">Ngoài ra</string>
+    <string name="composer_guard_why">Lý do</string>
+    <string name="composer_guard_undo">Hoàn tác</string>
+    <string name="composer_guard_publish_where">%1$s, cho mọi người dùng</string>
+    <string name="composer_guard_computer_place">%1$s, trên máy tính</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Chỉ xem</string>
+    <string name="composer_guard_may_change">Có thể thay đổi</string>
+    <string name="composer_guard_scope_chat">Trong cuộc trò chuyện này</string>
+    <string name="composer_guard_scope_folder">Trong thư mục này</string>
+    <string name="composer_guard_scope_server">Trên máy chủ này</string>
+    <string name="composer_guard_scope_connector">Với trình kết nối này</string>
+    <string name="composer_guard_scope_everywhere">Mọi nơi trên máy tính này</string>
+    <string name="composer_guard_level_choice_description">Những gì được phép làm tại đây</string>
+    <string name="composer_guard_level_look_stopped">Thao tác này vượt quá mức chỉ xem: đã bị dừng lại và %1$s được báo rằng chỉ được phép xem.</string>
+    <string name="composer_guard_level_look">Chỉ đọc và liệt kê. OpenRho sẽ dừng mọi lệnh không được nhận diện là lệnh đọc.</string>
+    <string name="composer_guard_level_live">Máy chủ này được đánh dấu Live: đang có người dùng. Vì vậy lần nào cũng phải hỏi, không bao giờ dùng Cho phép luôn.</string>
+    <string name="composer_guard_level_change">Có thể thay đổi, khởi động lại và xóa tại đây.</string>
+    <string name="composer_guard_waits_since">Đang chờ từ %1$s</string>
+    <string name="composer_guard_allowed_from_now">Được phép từ bây giờ: %1$s. Thu hồi lại trong Cài đặt, Những gì được phép làm.</string>
+    <string name="composer_guard_scope_selected">Đã chọn</string>
+    <string name="composer_guard_yes_once">Có, một lần</string>
+    <string name="composer_guard_yes_chat">Có, trong cuộc trò chuyện này</string>
+    <string name="composer_guard_always">Luôn luôn…</string>
+    <string name="composer_guard_asked_each_time">Hỏi mỗi lần</string>
+    <string name="composer_guard_always_allow">Cho phép luôn</string>
+    <string name="composer_guard_yes_add">Có, thêm vào</string>
+    <string name="composer_guard_no_description">Không. Gửi nội dung trong ô tin nhắn làm chỉ dẫn thay thế</string>
+    <string name="composer_guard_undo_publish">Có, kèm theo một thay đổi khác</string>
+    <string name="composer_guard_undo_yes">Có</string>
+    <string name="composer_guard_undo_delete">Không. Thao tác này không chuyển vào Thùng rác</string>
+    <string name="composer_guard_undo_sent">Không. Đã gửi là không thể hoàn tác</string>
+    <string name="composer_guard_undo_no">Không</string>
+    <string name="composer_guard_back">Quay lại</string>
+    <plurals name="composer_guard_files">
+        <item quantity="other">%1$s. %2$d tệp</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">Quyền truy cập vị trí của OpenRho đang tắt. Hãy bật trong cài đặt.</string>
     <string name="composer_location_unavailable">Không thể tìm vị trí của bạn.</string>

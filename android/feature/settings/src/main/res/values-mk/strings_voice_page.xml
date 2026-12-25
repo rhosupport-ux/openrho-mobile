@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">Бесплатно. На јазикот на твојот телефон, без преземање</string>
     <string name="settings_voice_page_hears_footer">Тоа е микрофонот во полето за порака. Во гласовен повик AI сам слуша: %1$s.</string>
     <string name="settings_voice_page_free_title">Бесплатно, на овој %1$s</string>
-    <string name="settings_voice_page_free_note">Android те слуша и зборува; твојот сопствен модел од сесијата одговара. Без клуч.</string>
+    <string name="settings_voice_page_free_note">Android те слуша и зборува; одговара моделот на овој чет. Нема клуч.</string>
     <string name="settings_voice_page_free_footer">Rho зборува со гласот што го избереш под Зборува.</string>
     <string name="settings_voice_page_free_value">Моделот на твојата сесија</string>
     <string name="settings_voice_page_own_key_note">Со твој сопствен клуч за %1$s</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s сам слуша кога ќе завршиш. Нема што да се поставува.</string>
     <string name="settings_voice_page_turns_realtime">Да го поставам сам, со Realtime</string>
     <string name="settings_voice_page_key_header">Клучеви за гласовен разговор</string>
-    <string name="settings_voice_page_key_footer">Нужен е само за модел во живо. Клуч за OpenAI или xAI останува на овој уред, а клуч за Google оди на твојот сервер. За твоите сесии работи кој било давател.</string>
-    <string name="settings_voice_page_key_chats">Клучеви за твоите сесии</string>
-    <string name="settings_voice_page_key_google">Тоа е клуч за Google. Разговорите со Google одат низ твојот сервер: додај го клучот таму.</string>
+    <string name="settings_voice_page_key_footer">Потребен е само за гласовен модел во живо. Клуч за OpenAI или xAI останува на овој уред, а клуч за Google оди на твојот компјутер. За твоите четови работи кој било давател.</string>
+    <string name="settings_voice_page_key_chats">Клучеви за твоите четови</string>
+    <string name="settings_voice_page_key_google">Тоа е клуч за Google. Разговорите со Google се одвиваат преку твојот компјутер: додај го клучот таму.</string>
+    <string name="settings_voice_page_key_chat">Тоа е клуч за %1$s. За глас е потребен клуч за OpenAI.</string>
     <string name="settings_voice_page_read_answers">Читај одговорите на глас</string>
     <string name="settings_voice_page_read_answers_footer">Секој завршен одговор во сесијата што ја гледаш се чита сам. Допрете го динамикот под него за да запре.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">На твојот сервер</string>
     <string name="settings_voice_page_maker_own_address">Твоја сопствена адреса</string>
     <string name="settings_voice_page_maker_add_another">Додај друг</string>
-    <string name="settings_voice_page_maker_needs_key">Бара клуч на твојот сервер</string>
+    <string name="settings_voice_page_maker_needs_key">Бара клуч на твојот компјутер</string>
     <string name="settings_voice_page_maker_make_key">Направи клуч на %1$s</string>
     <string name="settings_voice_page_maker_asking">Прашува: %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s не одговори.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Стоп %1$s</string>
     <string name="settings_voice_page_maker_playing">Се репродуцира</string>
     <string name="settings_voice_page_maker_play_hint">Репродуцира една реченица на вашиот кредит при %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Кога престанете да говорите, %1$s запишува вашите зборови, со клучот на вашиот сервер. Ако не одговори, зборовите на овој %2$s останаваат.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Кога ќе престанеш да зборуваш, %1$s ги запишува твоите зборови со клучот на твојот компјутер. Ако не одговори, зборовите од овој %2$s остануваат.</string>
     <string name="settings_voice_page_maker_who_reads">Кои читаат</string>
-    <string name="settings_voice_page_maker_reads_footer">Секој завршен одговор во сесијата која ја гледате се чита самостојно, со клучот на вашиот сервер. Ако не одговори, вашиот %1$s го чита и го потврдува.</string>
+    <string name="settings_voice_page_maker_reads_footer">Секој завршен одговор во четот што го гледаш се чита самостојно, со клучот на твојот компјутер. Ако производителот не одговори, твојот %1$s го чита и го кажува тоа.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Допретете „Слушај“ под одговор за да го чуете прочитан од избраниот овде.</string>
     <string name="settings_voice_page_maker_on_this_phone">На овој телефон</string>
     <string name="settings_voice_page_maker_on_this_tablet">На овој таблет</string>

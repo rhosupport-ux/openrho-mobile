@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Modelos en este %1$s</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Usar un modelo en este %1$s</string>
-    <string name="settings_phone_models_chat">Empezar una sesión</string>
-    <string name="settings_phone_models_cannot_run">Los modelos no pueden ejecutarse en este %1$s. Necesitan un procesador más nuevo.</string>
+    <string name="settings_phone_models_chat">Iniciar un chat</string>
+    <string name="settings_phone_models_intro">Responden sin ordenador. Gratis, sin internet. Tus palabras se quedan en este %1$s, salvo que dejes que un conector las use.</string>
+    <string name="settings_phone_models_cannot_run">Los modelos de chat no funcionan en este %1$s. Necesitan un procesador de una generación más nueva. Las voces sí.</string>
     <string name="settings_phone_models_reading">Comprobando qué hay en este %1$s</string>
     <string name="settings_phone_models_no_internet">Ahora no hay internet.</string>
     <string name="settings_phone_models_no_internet_more">Los modelos que ya están aquí siguen respondiendo. Las descargas y la búsqueda esperan Wi-Fi o datos móviles.</string>

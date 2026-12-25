@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">這台%1$s上的模型</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">在這台%1$s上使用模型</string>
+    <string name="settings_phone_models_chat">開始聊天</string>
+    <string name="settings_phone_models_intro">不需要電腦也能回答。免費，也不用網際網路。你輸入的內容會留在這台 %1$s 上，除非你允許連接器使用。</string>
+    <string name="settings_phone_models_cannot_run">聊天模型無法在這台 %1$s 上執行。它們需要較新的處理器。語音模型則可以。</string>
+    <string name="settings_phone_models_reading">正在檢查這台%1$s上有什麼</string>
+    <string name="settings_phone_models_no_internet">現在沒有網路。</string>
+    <string name="settings_phone_models_no_internet_more">已有的模型仍可回答。下載和搜尋要等 Wi-Fi 或行動數據。</string>
+    <string name="settings_phone_models_note_ready">%1$s 已就緒。</string>
+    <string name="settings_phone_models_note_freed">已刪除 %1$s。%2$s 又有空間了。</string>
+    <string name="settings_phone_models_note_deleted">已刪除 %1$s。</string>
+    <string name="settings_phone_models_on_phone">在這台%1$s上</string>
+    <string name="settings_phone_models_empty">這台 %1$s 上還沒有任何模型。</string>
+    <string name="settings_phone_models_empty_offered">這台 %1$s 上還沒有任何模型。「在此執行順暢」下面的模型都適合它。</string>
+    <string name="settings_phone_models_space_none">還沒有佔用空間。</string>
+    <string name="settings_phone_models_space_used">已用 %1$s。</string>
+    <string name="settings_phone_models_space">已用 %1$s，可用 %2$s。</string>
+    <string name="settings_phone_models_runs_well_here">在這裡執行良好</string>
+    <string name="settings_phone_models_runs_slowly">能執行，但很慢</string>
+    <string name="settings_phone_models_runs_slowly_more">這些模型在這裡能回答，但每次你都要等得更久。</string>
+    <string name="settings_phone_models_too_big">對這台%1$s來說太大</string>
+    <string name="settings_phone_models_too_big_more">這些需要的記憶體超過現有的。列出它們，是讓你知道還有哪些。</string>
+    <string name="settings_phone_models_fits">適合這台%1$s</string>
+    <string name="settings_phone_models_runs_well">執行良好</string>
+
+    <string name="settings_phone_models_in_use">使用中</string>
+    <string name="settings_phone_models_ready">已就緒</string>
+    <string name="settings_phone_models_paused">已暫停</string>
+    <string name="settings_phone_models_checking">檢查中</string>
+    <string name="settings_phone_models_checking_file">正在檢查檔案</string>
+    <string name="settings_phone_models_waits_for">等待 %1$s</string>
+    <string name="settings_phone_models_paused_at">已在 %1$s 暫停</string>
+    <string name="settings_phone_models_downloading">正在下載 %1$s</string>
+    <string name="settings_phone_models_download">下載</string>
+    <string name="settings_phone_models_pause">暫停</string>
+    <string name="settings_phone_models_resume">繼續</string>
+    <string name="settings_phone_models_use">使用</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s / %2$s</string>
+
+    <string name="settings_phone_models_no_space">這需要 %1$s，而這台%3$s只剩 %2$s。請騰出一些空間後重試。</string>
+    <string name="settings_phone_models_needs_wifi">下載正在等待 Wi-Fi。請開啟 Wi-Fi，或同意使用行動數據。</string>
+    <string name="settings_phone_models_offline">現在沒有網路。請檢查 Wi-Fi 或行動數據，然後重試。</string>
+    <string name="settings_phone_models_gated">Hugging Face 要求帳號先接受供應方的條款，才會提供這個檔案。請開啟模型頁面接受條款，然後重試。</string>
+    <string name="settings_phone_models_gone">發布者已把這個檔案下架。沒有儲存任何東西。請從清單中移除。</string>
+    <string name="settings_phone_models_wrong_file">檔案指紋不符，所以已丟棄。沒有留下任何東西。再試一次。</string>
+    <string name="settings_phone_models_use_mobile">使用行動數據</string>
+    <string name="settings_phone_models_open_page">開啟頁面</string>
+    <string name="settings_phone_models_remove">移除</string>
+
+    <string name="settings_phone_models_mobile_title">使用行動數據？</string>
+    <string name="settings_phone_models_mobile_message">%1$s 為 %2$s。現在取得會使用你的行動數據。</string>
+    <string name="settings_phone_models_wait_wifi">等待 Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">刪除這個模型？</string>
+    <string name="settings_phone_models_delete_message">%1$s 會回來。你之後可以再次取得。</string>
+    <string name="settings_phone_models_delete_message_empty">這個模型會離開清單。你之後可以重新取得。</string>
+    <string name="settings_phone_models_keep">保留</string>
+
+    <string name="settings_phone_models_search">搜尋 Hugging Face</string>
+    <string name="settings_phone_models_search_more">每個檔案在你取得之前都會說明它在這裡怎麼執行。</string>
+    <string name="settings_phone_models_search_field">模型名稱或供應商</string>
+    <string name="settings_phone_models_search_hint">請至少輸入兩個字元。</string>
+    <string name="settings_phone_models_searching">正在搜尋</string>
+    <string name="settings_phone_models_search_none">沒有符合「%1$s」的模型。</string>
+    <string name="settings_phone_models_search_none_more">試試供應商的名字，或少用幾個詞。</string>
+    <string name="settings_phone_models_search_offline">搜尋需要連網。請檢查 Wi-Fi 或行動數據，然後重試。</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face 不接受這台 %1$s 上儲存的 key。請在下方貼上新的。</string>
+    <string name="settings_phone_models_search_failed">無法搜尋 Hugging Face。請重試。</string>
+    <string name="settings_phone_models_search_gated">Hugging Face 要求帳號先接受供應方的條款。請開啟模型頁面。</string>
+    <string name="settings_phone_models_needs_account">需要帳號</string>
+
+    <string name="settings_phone_models_files">檔案</string>
+    <string name="settings_phone_models_files_more">每個檔案都會說明它在這台%1$s上會怎樣執行。下載你想要的那個。</string>
+    <string name="settings_phone_models_files_checking">正在檢查檔案</string>
+    <string name="settings_phone_models_files_none">這個模型沒有這台 %1$s 讀得的檔案。</string>
+    <string name="settings_phone_models_files_failed">無法顯示這個模型的檔案。請重試。</string>
+    <string name="settings_phone_models_add_failed">無法新增這個模型。請重試。</string>
+    <string name="settings_phone_models_no_check_value">網站沒有為這個檔案提供檢查碼，所以無法驗證。</string>
+    <string name="settings_phone_models_no_version">網站沒有指定固定的版本。請重試。</string>
+
+    <string name="settings_phone_models_own_key">使用我自己的金鑰</string>
+    <string name="settings_phone_models_key_title">你的 Hugging Face 金鑰</string>
+    <string name="settings_phone_models_key_asked">這個模型需要金鑰</string>
+    <string name="settings_phone_models_key_field">你的 Hugging Face 金鑰</string>
+    <string name="settings_phone_models_key_saved">已儲存一組金鑰。貼上另一組即可修改。</string>
+    <string name="settings_phone_models_key_more">只儲存在這台%1$s上，僅用於需要它的模型。</string>
+    <string name="settings_phone_models_key_check">檢查金鑰</string>
+    <string name="settings_phone_models_key_gated">Hugging Face 要求帳號先接受供應方的條款，才會提供這個檔案。</string>
+    <string name="settings_phone_models_key_works">Hugging Face 接受這個金鑰。</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face 不接受那組金鑰。請在頁面上確認，然後再貼一次。</string>
+    <string name="settings_phone_models_key_none">還沒儲存任何金鑰。請先貼上你的金鑰。</string>
+    <string name="settings_phone_models_key_offline">現在沒有網際網路，所以無法檢查這組金鑰。有網路時再試一次。</string>
+    <string name="settings_phone_models_key_failed">無法檢查金鑰。再試一次。</string>
+    <string name="settings_phone_models_key_status">Hugging Face 回傳了 %1$d。請稍後再試。</string>
+
+    <string name="settings_phone_models_line_code">撰寫並檢查程式碼。</string>
+    <string name="settings_phone_models_line_questions_code">回答問題並協助撰寫程式碼。</string>
+    <string name="settings_phone_models_line_short_writing">回答簡短的問題並潤飾你的文字。</string>
+    <string name="settings_phone_models_line_questions_notes">回答問題並摘要長筆記。</string>
+    <string name="settings_phone_models_line_questions_writing">回答問題並潤飾你的文字。</string>
+    <string name="settings_phone_models_line_short">回答簡短的問題。</string>
+    <string name="settings_phone_models_voices">聲音</string>
+    <string name="settings_phone_models_line_voice">用英語朗讀回答。由 Alba MacKenna 配音，Kyutai 製作。</string>
+    <string name="settings_phone_models_line_quick">快速回答簡短的問題。</string>
+    <string name="settings_phone_models_line_found">回答問題。</string>
+</resources>

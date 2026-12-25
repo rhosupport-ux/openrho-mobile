@@ -69,6 +69,14 @@ fun Locale.languageName(display: Locale): String {
 }
 
 object AppLanguages {
+    /**
+     * Languages a person who speaks them has read the whole app in. Empty so far: every language but English was
+     * written by a machine, and the picker says so under its name. Put a language here once someone has read it.
+     */
+    private val readByAPerson = emptySet<String>()
+
+    fun isMachineMade(language: Locale): Boolean = language.language != "en" && language.language !in readByAPerson
+
     fun suggested(system: List<Locale>, supported: List<Locale>): List<Locale> {
         val result = mutableListOf<Locale>()
         for (wanted in system) {

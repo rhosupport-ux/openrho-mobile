@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Continuer le dessin</string>
     <string name="media_drawing_add_failed_title">Impossible d’ajouter le dessin</string>
     <string name="media_drawing_flatten_failed">Impossible de créer l’image. Réessayez.</string>
-    <string name="media_drawing_prompt_unavailable">Le message de cette session ne peut pas recevoir de pièces jointes pour le moment.</string>
+    <string name="media_drawing_prompt_unavailable">Cette discussion n’accepte pas de pièces jointes pour l’instant.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Blanc</string>
@@ -106,7 +106,7 @@
     <string name="media_file_card_open_description">Ouvrir %1$s</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Retour à la session</string>
+    <string name="media_browser_back_to_session_description">Retour à la discussion</string>
     <string name="media_browser_ask_description">Poser une question sur cette page</string>
     <string name="media_browser_forward_description">Suivant</string>
     <string name="media_browser_open_in_browser_description">Ouvrir dans le navigateur</string>
@@ -114,24 +114,24 @@
     <string name="media_browser_ask_placeholder">Poser une question sur cette page</string>
     <string name="media_browser_reply_needs_input">Votre intervention est requise</string>
     <string name="media_browser_reply_working">En cours</string>
-    <string name="media_browser_go_back_to_session_label">Retour à la session</string>
+    <string name="media_browser_go_back_to_session_label">Revenir à la discussion</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Réponse prête</string>
     <string name="media_browser_reply_back_to_read">· Revenir pour la lire</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Session</string>
+    <string name="media_link_session_fallback_title">Discussion</string>
     <string name="media_link_open_in_app_browser">Ouvrir dans le navigateur intégré</string>
     <string name="media_link_open_in_browser">Ouvrir dans le navigateur</string>
     <string name="media_link_open_in_app">Ouvrir dans l’application</string>
     <string name="media_link_copy">Copier le lien</string>
     <string name="media_link_share">Partager…</string>
-    <string name="media_link_open_session">Ouvrir la session</string>
+    <string name="media_link_open_session">Ouvrir la discussion</string>
     <string name="media_link_copy_session_id">Copier l’ID</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">Copier l’ID de %1$s</string>
-    <string name="media_link_open_session_named_description">Ouvrir la session %1$s</string>
+    <string name="media_link_open_session_named_description">Ouvrir la discussion %1$s</string>
     <string name="media_link_open_host_in_app_browser_description">Ouvrir %1$s dans le navigateur intégré</string>
     <string name="media_link_open_host_in_browser_description">Ouvrir %1$s dans le navigateur</string>
     <string name="media_link_open_host_in_app_description">Ouvrir %1$s dans l’application</string>

@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$s වෙත සම්බන්ධ වීමට නොහැකි විය</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s වෙත සම්බන්ධ වීමට නොහැකි විය</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">සේවාදායකය</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">නම</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">මෙම Google ගිණුමේ සැලැස්ම වෙනත් RHOBEAR ගිණුමකට අයිතියි. එය භාවිතා කිරීමට එම ගිණුමෙන් පුරන්න.</string>
     <string name="app_plans_paid_not_open">ඔබ ගෙවා ඇත, නමුත් අපට තවම ඔබේ සැලැස්ම විවෘත කළ නොහැකි විය. ඔබ දෙවරක් නොගෙවනු ඇත.</string>
     <string name="app_plans_failed">සැලැස්ම ලබා ගත නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="app_plans_you_renews">%1$s දින අලුත් වේ</string>
+    <string name="app_plans_you_ends">%1$s දින අවසන් වේ</string>
+    <string name="app_plans_you_google">මෙම සැලැස්ම Google සතු බැවින්, එය Google හි පිටුවෙන්ම අවලංගු කරන්න.</string>
+    <string name="app_plans_you_ended">ඔබේ සැලැස්ම %1$s දින අවසන් වේ. එතෙක් ඔබට සියල්ල එලෙසම පවතිනු ඇත.</string>
+    <string name="app_plans_cancel_title">%1$s අවලංගු කරන්නද?</string>
+    <string name="app_plans_cancel_did_since">%1$s සිට ඔබ එයින් කළ දේ</string>
+    <string name="app_plans_cancel_did">ඔබ එයින් කළ දේ</string>
+    <string name="app_plans_cancel_until">ඔබේ සැලැස්ම %1$s දක්වා ක්‍රියාත්මක වේ. එතෙක් ඔබට සියල්ල එලෙසම පවතිනු ඇත. ඉන්පසු මෙම සැලැස්මේ ණය ශේෂය අවසන් වේ.</string>
+    <string name="app_plans_cancel_credit">ඔබ මිලදී ගත් ණය ශේෂය ඔබටම පවතී.</string>
+    <string name="app_plans_cancel_why">හේතුව කුමක්ද? පැවසීමට කැමති නම් පමණි.</string>
+    <string name="app_plans_cancel_why_costs">වියදම වැඩියි</string>
+    <string name="app_plans_cancel_why_unused">ප්‍රමාණවත් තරම් භාවිත නොකරමි</string>
+    <string name="app_plans_cancel_why_missing">යමක් අඩුයි</string>
+    <string name="app_plans_cancel_why_broken">යමක් ක්‍රියා කළේ නැත</string>
+    <string name="app_plans_cancel_why_once">අවශ්‍ය වූයේ එක් වරක් පමණි</string>
+    <string name="app_plans_cancel_keep">මගේ සැලැස්ම තබා ගන්න</string>
+    <string name="app_plans_cancel_at_google">Google හි අවලංගු කරන්න</string>
     <string name="app_plans_delete_first">Google Play තවමත් ඔබේ සැලැස්ම අලුත් කරයි. පළමුව එහි අවලංගු කර, පසුව ඔබේ ගිණුම මකන්න.</string>
     <string name="app_pairing_invalid_code">එය OpenRho යුගල කිරීමේ කේතයක් නොවේ. ඔබේ සේවාදායකයේ ඇති OpenRho ඩෙස්ක්ටොප් තුළ සැකසීම් → යුගල කරමින් විවෘත කර, අනතුරුව එහි QR කේතය පරිලෝකනය කරන්න හෝ එහි සබැඳිය පිටපත් කරන්න.</string>
     <string name="app_pairing_unusable_address">මෙම යුගල කිරීමේ කේතයේ “%1$s” භාවිත කිරීමට නොහැකි විය: එය %2$s.</string>
@@ -164,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් යුගල කිරීමේ සබැඳිය අලවන්න, නැතහොත් ඔබේ OpenRho සේවාදායකය ධාවනය වන ලිපිනය සහ මුරපදය භාවිත කරන්න.</string>
     <string name="app_server_form_hint_edit_paired">මෙම සේවාදායකයට සම්බන්ධ වූ විට වෙනස්කම් සුරැකේ. මෙය යුගල කළ සේවාදායකයක් නිසා එහි මුරපදය සැසි ටෝකනයකි; එය වෙනස් කරනවා වෙනුවට නව යුගල කිරීමේ කේතයක් පරිලෝකනය කරන්න.</string>
     <string name="app_server_form_hint_edit">මෙම සේවාදායකයට සම්බන්ධ වූ විට වෙනස්කම් සුරැකේ.</string>
+    <string name="app_account_unreachable">පිවිසුමට දැන් ළඟා විය නොහැක. ඔබේ අන්තර්ජාලය පරීක්ෂා කරන්න, නැතහොත් ඒ වෙනුවට ඔබේ පරිගණකය සම්බන්ධ කරන්න.</string>
 </resources>

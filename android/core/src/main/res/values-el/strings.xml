@@ -13,21 +13,21 @@
     <string name="core_session_list_grouping_none_title">Καμία</string>
     <string name="core_session_list_grouping_date_title">Ημερομηνία</string>
     <string name="core_session_list_grouping_project_title">Έργο</string>
-    <string name="core_session_list_grouping_server_title">Διακομιστής</string>
+    <string name="core_session_list_grouping_server_title">Υπολογιστής</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Επιλογή πράκτορα</string>
     <string name="core_experiment_auto_accept_permissions_title">Αυτόματη αποδοχή δικαιωμάτων</string>
     <string name="core_experiment_background_call_intent_title">Συντόμευση κλήσης στο παρασκήνιο</string>
-    <string name="core_experiment_voice_session_delegator_title">Ανάθεση συνεδριών OpenRho</string>
+    <string name="core_experiment_voice_session_delegator_title">Αναθέτης συνομιλιών OpenRho</string>
     <string name="core_experiment_share_screen_with_agents_title">Κοινοποίηση οθόνης σε πράκτορες</string>
     <string name="core_experiment_inbox_sidebar_title">Πλαϊνή στήλη εισερχομένων</string>
-    <string name="core_experiment_session_list_title">Επιλογές λίστας συνεδριών</string>
-    <string name="core_experiment_session_live_activity_title">Ζωντανές ενημερώσεις συνεδρίας</string>
+    <string name="core_experiment_session_list_title">Επιλογές λίστας συνομιλιών</string>
+    <string name="core_experiment_session_live_activity_title">Ζωντανές ενημερώσεις συνομιλίας</string>
     <string name="core_experiment_sound_effects_title">Ηχητικά εφέ</string>
     <string name="core_experiment_server_address_links_title">Άνοιγμα συνδέσμων βάσει διεύθυνσης διακομιστή</string>
     <string name="core_experiment_in_app_browser_title">Πρόγραμμα περιήγησης εντός εφαρμογής</string>
     <string name="core_experiment_since_you_left_title">Όσο λείπατε</string>
-    <string name="core_experiment_session_switcher_title">Εναλλαγή συνεδριών</string>
+    <string name="core_experiment_session_switcher_title">Εναλλαγή συνομιλιών</string>
     <string name="core_experiment_server_title_switch_title">Εναλλαγή από τον τίτλο</string>
     <string name="core_experiment_group_composer_title">Σύνταξη</string>
     <string name="core_experiment_group_calls_title">Κλήσεις</string>

@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Təklif olunan</string>
     <string name="settings_language_all_header">Bütün dillər</string>
     <string name="settings_language_no_matches">Uyğun dil yoxdur</string>
+    <string name="settings_language_machine_made">Maşın tərəfindən hazırlanıb. Nəyin səhv olduğunu bizə deyin.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimental</string>
@@ -105,13 +106,13 @@
     <string name="settings_keydoor_let_in">Bu telefona icazə ver</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s bu telefonu hələ tanmır. Bir dəfə icazə verin, sonra provayderləri burada görünür və açarları istənilən yerdən əlavə edə bilərsiniz.</string>
     <string name="settings_keydoor_start">Kodu skan et</string>
-    <string name="settings_keydoor_hint">Kompüterinizdə OpenRho-da Cihazlar bölməsini açıb Telefon açar əlavə etsin seçimini edin.</string>
+    <string name="settings_keydoor_hint">Kompüterinizdə OpenRho-da Machines bölməsini açın və Let a Phone Add Keys seçin.</string>
     <string name="settings_keydoor_no_camera">Kamera yoxdur?</string>
     <string name="settings_keydoor_use_digits">Onda rəqəmdən istifadə edin</string>
-    <string name="settings_keydoor_without_camera">Kompüterinizdə OpenRho-da Cihazlar bölməsini açıb Telefon açar əlavə etsin seçimini edin. Rəqəmlə də işləyir.</string>
-    <string name="settings_keydoor_camera_off">Kompüterinizdəki kodu skan etmək üçün Tənzimləmələrdə kamera icazəsi verin və ya rəqəmdən istifadə edin.</string>
-    <string name="settings_keydoor_digits">Kompüterinizdə kodun altından “Kamera yoxdur?” seçin və bu rəqəmi yazın:</string>
-    <string name="settings_keydoor_answer">Sonra kompüterinizdə göstərilən dörd rəqəmi yazın:</string>
+    <string name="settings_keydoor_without_camera">Kompüterinizdə OpenRho-da Machines bölməsini açın və Let a Phone Add Keys seçin. Nömrə ilə də işləyir.</string>
+    <string name="settings_keydoor_camera_off">Kompüterinizdəki kodu skan etmək üçün Tənzimləmələrdə kameraya icazə verin və ya əvəzinə nömrədən istifadə edin.</string>
+    <string name="settings_keydoor_digits">Kompüterinizdə kodun altındakı “Kamera yoxdur?” seçin və bu nömrəni daxil edin:</string>
+    <string name="settings_keydoor_answer">Sonra kompüterinizin göstərdiyi dörd rəqəmi daxil edin:</string>
     <string name="settings_keydoor_answer_label">Dörd rəqəm</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Düzgün rəqəm deyil. %1$d cəhd qalıb.</item>
@@ -120,10 +121,10 @@
     <string name="settings_keydoor_scan_instead">Kodu skan edin</string>
     <string name="settings_keydoor_connecting">%1$s-ə qoşulur…</string>
     <string name="settings_keydoor_connected">%1$s-ə qoşulub</string>
-    <string name="settings_keydoor_other_code">Bu fərqli koddur. Kompüterinizdə Telefon açar əlavə etsin altındakı kodu skan edin.</string>
+    <string name="settings_keydoor_other_code">Bu, başqa koddur. Kompüterinizdə Let a Phone Add Keys altındakı kodu skan edin.</string>
     <string name="settings_keydoor_unsupported">%1$s üzərindəki OpenRho bunun üçün köhnəlib. Orada yeniləyin, sonra yenidən cəhd edin.</string>
-    <string name="settings_keydoor_closed">Bu kodun vaxtı bitdi. Kompüterinizdə yenə Telefon açar əlavə etsin seçin.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s kodu göstərən server deyil, ona görə heç nə qoşulmadı. Əvvəlcə həmin serverə keçin, sonra yenidən cəhd edin.</string>
+    <string name="settings_keydoor_closed">Bu kodun vaxtı bitdi. Kompüterinizdə yenidən Let a Phone Add Keys seçin.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s kodu göstərən kompüter deyil, ona görə də heç nə qoşulmadı. Əvvəlcə həmin kompüterə keçin, sonra yenidən cəhd edin.</string>
     <string name="settings_keydoor_wrong_digits">Üç səhv cəhd. Yeni rəqəmlərlə yenidən başlayın.</string>
     <string name="settings_keydoor_unreachable">%1$s ilə əlaqə qurulmadı. Açıldığını və OpenRho-nun açıq olduğunu yoxlayın.</string>
     <string name="settings_keydoor_other">Bu işləmədi. Yenidən cəhd edin.</string>
@@ -239,7 +240,7 @@
     <string name="settings_connectors_may_never">Heç vaxt</string>
     <string name="settings_connectors_may_reads">Oxuyur</string>
     <string name="settings_connectors_allow_title">%1$s icazə verilsin?</string>
-    <string name="settings_connectors_allow_away">%1$s sizdən soruşmadan istifadə edəcək, serverinizdə də.</string>
+    <string name="settings_connectors_allow_away">Kompüterinizdə də sizdən soruşmadan %1$s istifadə edəcək.</string>
     <string name="settings_connectors_no_lock">Bu telefonun ekran kilidi yoxdur. Əvvəlcə Android tənzimləmələrində qoyun, sonra yenidən İcazəli seçin.</string>
     <string name="settings_connectors_may_note">Soruş: agentlər istifadə etməzdən əvvəl hər dəfə soruşur. İcazəli: yalnız göndərmədən və ya silmədən əvvəl soruşur. Heç vaxt: heç bir agent ondan istifadə etmir. Oxuyur: siz seçməyənə qədər agentlər onunla oxuyur, amma bir şey dəyişməzdən əvvəl soruşur.</string>
     <string name="settings_connectors_change_failed">%1$s dəyişdirilə bilmədi</string>
@@ -383,7 +384,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Bir serverə çatabilən telefonları görmək və ya silmək üçün orada OpenRho-da Machines bölməsini açın.</string>
+    <string name="settings_servers_phones_footer">Kompüterə qoşula bilən telefonları görmək və ya silmək üçün orada OpenRho-da Machines bölməsini açın.</string>
     <string name="settings_servers_header">Serverlər</string>
     <string name="settings_servers_edit_server">%1$s redaktə et…</string>
     <string name="settings_servers_rename_message">Bu addan yalnız bu %1$s istifadə edir. Serverin öz adından istifadə etmək üçün sahəni boş saxlayın.</string>

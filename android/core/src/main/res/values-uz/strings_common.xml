@@ -16,6 +16,7 @@
     <string name="common_open_settings">Sozlamalarni oching</string>
     <string name="common_remove">Olib tashlash</string>
     <string name="common_rename">Nomini o\'zgartirish</string>
+    <string name="common_loading">Yuklanmoqda</string>
     <string name="common_retry">Qayta urinish</string>
     <string name="common_save">Saqlash</string>
     <string name="common_search">Qidiruv</string>

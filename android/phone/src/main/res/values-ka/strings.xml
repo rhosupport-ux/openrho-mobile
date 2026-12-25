@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">მოდელების ჩამოტვირთვები</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">შეჩერებულია %1$d%%-ზე</string>
+    <string name="phone_download_checking">ფაილი მოწმდება…</string>
+    <string name="phone_download_ready">მზადაა</string>
+    <string name="phone_download_failed">ჩამოტვირთვა ვერ მოხერხდა</string>
+    <string name="phone_download_waiting">ელოდება</string>
+    <string name="phone_download_pause">პაუზა</string>
+</resources>

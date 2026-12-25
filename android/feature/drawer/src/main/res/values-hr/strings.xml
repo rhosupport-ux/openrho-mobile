@@ -23,22 +23,22 @@
     <string name="drawer_for_you_open_action">Pogledajte što vam agenti pokazuju i što vas pitaju</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Zatvori popis sesija</string>
+    <string name="drawer_close_description">Zatvori popis razgovora</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Izbrisati „%1$s”?</string>
-    <string name="drawer_delete_session_message">Time se sesija uklanja s poslužitelja za sve klijente.</string>
-    <string name="drawer_new_session">Nova sesija</string>
+    <string name="drawer_delete_session_message">Ovo uklanja razgovor s poslužitelja za sve klijente.</string>
+    <string name="drawer_new_session">Novi razgovor</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Sesija</string>
+    <string name="drawer_side_chat">Razgovor</string>
     <string name="drawer_side_code">Kod</string>
-    <string name="drawer_side_label">Sesija ili kod</string>
+    <string name="drawer_side_label">Razgovor ili Kod</string>
     <string name="drawer_start_voice_call_description">Pokreni glasovni poziv</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Arhivirano</string>
     <string name="drawer_archived_search_placeholder">Pretraži arhivirano</string>
-    <string name="drawer_archived_empty">Nema arhiviranih sesija</string>
+    <string name="drawer_archived_empty">Nema arhiviranih razgovora</string>
     <string name="drawer_no_results">Nema rezultata</string>
 
     <!-- Session row actions -->
@@ -64,22 +64,22 @@
     <string name="drawer_section_older">Starije</string>
     <string name="drawer_show_all">Prikaži sve</string>
     <string name="drawer_all_projects">Svi projekti</string>
-    <string name="drawer_new_session_in_project">Nova sesija u projektu %1$s</string>
+    <string name="drawer_new_session_in_project">Novi razgovor u %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d sesija</item>
-        <item quantity="few">%1$d sesije</item>
-        <item quantity="other">%1$d sesija</item>
+        <item quantity="one">%1$d razgovor</item>
+        <item quantity="few">%1$d razgovora</item>
+        <item quantity="other">%1$d razgovora</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Listaj nepročitane sesije i sesije koje čekaju</string>
+    <string name="drawer_catch_up_open_action">Povuci kroz nepročitane i razgovore na čekanju</string>
     <string name="drawer_mark_all_read">Označi sve kao pročitano</string>
     <string name="drawer_whats_new">Što je novo</string>
     <string name="drawer_whats_new_hide">Sakrij</string>
-    <string name="drawer_empty_title">Nema sesija</string>
-    <string name="drawer_empty_message">Pokreni sesiju odabirom „Nova sesija”.</string>
+    <string name="drawer_empty_title">Još nema razgovora</string>
+    <string name="drawer_empty_message">Započni ga pomoću Novog razgovora.</string>
     <string name="drawer_search_no_results_title">Nema rezultata za „%1$s”</string>
     <string name="drawer_search_no_results_message">Provjeri pravopis ili pokušaj novu pretragu.</string>
-    <string name="drawer_load_more_description">Učitavanje dodatnih sesija</string>
-    <string name="drawer_load_more_failed">Nije moguće učitati dodatne sesije</string>
+    <string name="drawer_load_more_description">Učitavanje više razgovora</string>
+    <string name="drawer_load_more_failed">Nije moguće učitati više razgovora</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Otkaži odabir</string>
@@ -90,24 +90,24 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Više opcija</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">Izbrisati %1$d sesiju?</item>
-        <item quantity="few">Izbrisati %1$d sesije?</item>
-        <item quantity="other">Izbrisati %1$d sesija?</item>
+        <item quantity="one">Izbrisati %1$d razgovor?</item>
+        <item quantity="few">Izbrisati %1$d razgovora?</item>
+        <item quantity="other">Izbrisati %1$d razgovora?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Time se uklanjaju s poslužitelja za sve klijente.</string>
+    <string name="drawer_delete_sessions_message">Ovo ih uklanja s poslužitelja za sve klijente.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Nepročitano</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Otvori sesije</string>
+    <string name="drawer_button_open_sessions_description">Otvori razgovore</string>
     <string name="drawer_button_hide_sidebar_description">Sakrij bočnu traku</string>
     <string name="drawer_button_show_sidebar_description">Prikaži bočnu traku</string>
-    <string name="drawer_button_attention_state">Sesiji je potreban vaš unos</string>
-    <string name="drawer_button_unread_state">Nepročitane sesije</string>
+    <string name="drawer_button_attention_state">Razgovor treba vaš unos</string>
+    <string name="drawer_button_unread_state">Nepročitani razgovori</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Sesije pretraživanja</string>
+    <string name="drawer_search_description">Pretraži razgovore</string>
     <string name="drawer_search_cancel_description">Otkaži pretragu</string>
 
     <!-- Pin drop zone -->
@@ -153,25 +153,25 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Nije moguće izbrisati „%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">Nije moguće izbrisati %1$d sesiju</item>
-        <item quantity="few">Nije moguće izbrisati %1$d sesije</item>
-        <item quantity="other">Nije moguće izbrisati %1$d sesija</item>
+        <item quantity="one">Nije moguće izbrisati %1$d razgovor</item>
+        <item quantity="few">Nije moguće izbrisati %1$d razgovora</item>
+        <item quantity="other">Nije moguće izbrisati %1$d razgovora</item>
     </plurals>
     <string name="drawer_archive_error">Nije moguće arhivirati „%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">Nije moguće arhivirati %1$d sesiju</item>
-        <item quantity="few">Nije moguće arhivirati %1$d sesije</item>
-        <item quantity="other">Nije moguće arhivirati %1$d sesija</item>
+        <item quantity="one">Nije moguće arhivirati %1$d razgovor</item>
+        <item quantity="few">Nije moguće arhivirati %1$d razgovora</item>
+        <item quantity="other">Nije moguće arhivirati %1$d razgovora</item>
     </plurals>
     <string name="drawer_unarchive_error">Nije moguće vratiti „%1$s” iz arhive</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">Nije moguće vratiti %1$d sesiju iz arhive</item>
-        <item quantity="few">Nije moguće vratiti %1$d sesije iz arhive</item>
-        <item quantity="other">Nije moguće vratiti %1$d sesija iz arhive</item>
+        <item quantity="one">Nije moguće vratiti iz arhive %1$d razgovor</item>
+        <item quantity="few">Nije moguće vratiti iz arhive %1$d razgovora</item>
+        <item quantity="other">Nije moguće vratiti iz arhive %1$d razgovora</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Nova sesija</string>
+    <string name="drawer_session_activity_new_session">Novi razgovor</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">sada</string>
@@ -193,12 +193,12 @@
     <string name="drawer_date_yesterday">Jučer</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Pomozi mi poboljšati zaslon sesije. Pokaži mi što pronađeš i objasni promjene.</string>
+    <string name="drawer_appearance_preview_user_text">Pomozi mi poboljšati zaslon razgovora. Pokaži mi što nađeš i pojasni promjene.</string>
     <string name="drawer_appearance_preview_assistant_text">Pronašao sam problem s rasporedom u datoteci `SessionView.swift`. Transkript i unos poruke dijele dostupnu visinu, pa je tipkovnica dobar test za provjeru rasporeda.</string>
     <string name="drawer_appearance_preview_changes_heading">Što bih promijenio</string>
     <string name="drawer_appearance_preview_change_composer">Drži unos poruke iznad tipkovnice.</string>
     <string name="drawer_appearance_preview_change_scroll">Zadrži položaj pomicanja dok tekst pristiže.</string>
     <string name="drawer_appearance_preview_change_tools">Neka **napredak alata** bude pregledan.</string>
     <string name="drawer_notifications_change_error">Nije moguće promijeniti obavijesti. Pokušaj ponovno.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Vaš poslužitelj treba noviji OpenRho.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Vaše računalo treba noviji OpenRho.</string>
 </resources>

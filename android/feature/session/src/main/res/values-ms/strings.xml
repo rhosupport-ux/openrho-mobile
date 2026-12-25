@@ -148,7 +148,7 @@
     <string name="session_guard_mode_big">Tanya untuk benda besar</string>
     <string name="session_guard_mode_go">Teruskan sahaja</string>
     <string name="session_guard_go_sign_description">Teruskan sahaja sedang aktif. Tiada apa-apa ditanya. Ketik supaya ejen bertanya tentang benda besar semula.</string>
-    <string name="session_guard_switch_on_computer">Aktifkannya pada pelayan anda</string>
+    <string name="session_guard_switch_on_computer">Hidupkan di komputer anda</string>
     <string name="session_read_answers_aloud">Baca jawapan kuat</string>
     <string name="session_export">Eksport</string>
     <string name="session_export_markdown">Markdown</string>
@@ -330,8 +330,8 @@
     <string name="session_stop_description">Henti</string>
     <string name="session_talk_title">Berbual dengan Rho</string>
     <string name="session_talk_how">Sebut apa yang anda mahu dan jeda: Rho menjawab dengan kuat. Bercakap ke atasnya, atau ketik bola, untuk menghentikannya.</string>
-    <string name="session_talk_stays_here">Percuma, tiada kunci diperlukan. Suara anda kekal pada peranti ini; hanya perkataan sahaja pergi ke sesi ini.</string>
-    <string name="session_talk_leaves">Tiada kunci diperlukan. Peranti ini belum dapat menukar ucapan kepada perkataan sendiri dalam bahasa anda, jadi perkhidmatan ucapannya berbuat begitu pada pelayan pembuatnya. Perkataan itu pergi ke sesi ini.</string>
+    <string name="session_talk_stays_here">Percuma, tiada kunci diperlukan. Suara anda kekal pada peranti ini; hanya perkataan dihantar ke sembang ini.</string>
+    <string name="session_talk_leaves">Tiada kunci diperlukan. Peranti ini belum dapat menukar pertuturan kepada perkataan dengan sendiri dalam bahasa anda, jadi perkhidmatan pertuturannya melakukannya pada pelayan pengeluar. Perkataan dihantar ke sembang ini.</string>
     <string name="session_talk_needs_key">Suara yang anda pilih belum ada kunci. Sehingga itu, anda boleh berbual secara percuma.</string>
     <string name="session_talk_needs_update">Suara yang anda pilih memerlukan OpenRho yang lebih baharu pada pelayan anda. Sehingga itu, anda boleh berbual secara percuma.</string>
     <string name="session_talk_start">Mula berbual</string>
@@ -378,12 +378,12 @@
     <string name="session_chat_connectors_loading">Memuatkan…</string>
     <string name="session_chat_connectors_empty">Pelayan ini tidak menawarkan penyambung.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Baca sedikit lebih banyak: %1$s token</string>
+    <string name="session_chat_connectors_each">Membaca sedikit lagi: %1$s token</string>
     <string name="session_chat_connectors_not_ready">Tidak disambungkan</string>
     <string name="session_chat_connectors_connect_hint">Sambungkannya pada pelayan anda.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Apa yang dihidupkan menambah sedikit pada setiap jawapan: lebih kurang %1$s token.</string>
-    <string name="session_chat_connectors_free">Semua dimatikan. Hidupkan apa yang sesi ini perlukan. Setiap satu menambah sedikit pada setiap jawapan.</string>
+    <string name="session_chat_connectors_free">Semua dimatikan. Hidupkan apa yang sembang ini perlukan. Setiap satu menambah sedikit pada setiap jawapan.</string>
     <string name="session_switch_agent_failed">Tidak dapat menukar ejen: %1$s</string>
     <string name="session_switch_model_failed">Tidak dapat menukar model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Tidak dapat menghantar mesej tertunda sekarang: %1$s</string>

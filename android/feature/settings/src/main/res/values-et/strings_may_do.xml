@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Mida ta tohib teha</string>
-    <string name="settings_may_do_every_chat">Iga seanss</string>
-    <string name="settings_may_do_every_chat_footer">Ühe seansi jaoks muuda seda seansi menüüs. Kõigi seansite jaoks muuda seda oma serveris.</string>
+    <string name="settings_may_do_every_chat">Iga vestlus</string>
+    <string name="settings_may_do_every_chat_footer">Muuda seda ühe vestluse jaoks selle menüüs. Kõigi vestluste jaoks muuda seda oma arvutis.</string>
     <string name="settings_may_do_mode_ask">Küsi minult kõigepealt</string>
     <string name="settings_may_do_mode_big">Küsi suurte asjade jaoks</string>
     <string name="settings_may_do_mode_go">Lihtsalt tööta</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Võta tagasi %1$s</string>
     <string name="settings_may_do_take_back_footer">Võta üks tagasi ja ta küsib sind uuesti.</string>
-    <string name="settings_may_do_place_chat">Ühes seansis</string>
+    <string name="settings_may_do_place_chat">Ühes vestluses</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">Kaustas %1$s</string>
     <string name="settings_may_do_place_one_folder">Ühes kaustas</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Koos %1$s</string>
     <string name="settings_may_do_place_one_connector">Ühe ühendusega</string>
-    <string name="settings_may_do_place_everywhere">Kõikjal selles serveris</string>
-    <string name="settings_may_do_place_computer">Selles serveris</string>
+    <string name="settings_may_do_place_everywhere">Kõikjal selles arvutis</string>
+    <string name="settings_may_do_place_computer">Selles arvutis</string>
     <string name="settings_may_do_load_failed_title">Lubade laadimine ebaõnnestus</string>
-    <string name="settings_may_do_update_title">Uuenda OpenRho\'t oma serveris</string>
+    <string name="settings_may_do_update_title">Uuenda OpenRho oma arvutis</string>
     <string name="settings_may_do_update_description">Selle versioonil pole seda nimekirja veel.</string>
 </resources>

@@ -18,9 +18,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Korábbi üzenetek betöltése</string>
-    <string name="transcript_empty_loading_description">Munkamenet betöltése</string>
+    <string name="transcript_empty_loading_description">Csevegés betöltése</string>
     <string name="transcript_empty_title">Még nincsenek üzenetek</string>
-    <string name="transcript_empty_subtitle">Indítsa el a munkamenetet alább</string>
+    <string name="transcript_empty_subtitle">Írjon alább az induláshoz</string>
     <string name="transcript_compaction_queued">Tömörítés sorban</string>
 
     <!-- Code blocks -->
@@ -77,7 +77,7 @@
     <string name="transcript_tool_failed">Sikertelen</string>
     <string name="transcript_tool_running">Fut</string>
     <string name="transcript_tool_completed">Kész</string>
-    <string name="transcript_subagent_open_click_label">Az alügynök munkamenetének megnyitása</string>
+    <string name="transcript_subagent_open_click_label">Az alügynök csevegésének megnyitása</string>
     <string name="transcript_tool_group_failed_count">%1$d sikertelen</string>
     <string name="transcript_expanded">Kibontva</string>
     <string name="transcript_collapsed">Összecsukva</string>
@@ -160,6 +160,42 @@
         <item quantity="one">%1$d gondolat</item>
         <item quantity="other">%1$d gondolat</item>
     </plurals>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s és még több</string>
+    <string name="transcript_tools_searched_web">Keresett a weben</string>
+    <string name="transcript_tools_searched_files">Keresett a fájlokban</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s elolvasva</string>
+    <string name="transcript_tools_changed_one">%1$s módosítva</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">%1$d oldal elolvasva</item>
+        <item quantity="other">%1$d oldal elolvasva</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">%1$d fájl elolvasva</item>
+        <item quantity="other">%1$d fájl elolvasva</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">%1$d fájl módosítva</item>
+        <item quantity="other">%1$d fájl módosítva</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">%1$d parancs futtatva</item>
+        <item quantity="other">%1$d parancs futtatva</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">%1$d szkript futtatva</item>
+        <item quantity="other">%1$d szkript futtatva</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">%1$d ügynök megkérdezve</item>
+        <item quantity="other">%1$d ügynök megkérdezve</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s használva %2$d alkalommal</item>
+        <item quantity="other">%1$s használva %2$d alkalommal</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Kérdés</string>
@@ -187,7 +223,7 @@
     <string name="transcript_failed_send_move_to">Áthelyezés ide: %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Új munkamenet</string>
+    <string name="transcript_session_link_new_session">Új csevegés</string>
     <string name="transcript_links_to_description">Hivatkozás erre: %1$s</string>
     <string name="transcript_link_preview_video">Videó</string>
     <string name="transcript_link_preview_post">Bejegyzés</string>

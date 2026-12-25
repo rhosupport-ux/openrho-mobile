@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Cerca temes</string>
     <string name="settings_themes_no_matches">No hi ha temes coincidents</string>
     <string name="settings_themes_preview_description">Vista prèvia de la transcripció</string>
-    <string name="settings_themes_preview_user_message">Ajuda\'m a millorar la pantalla de la sessió. Mostra\'m què trobes i explica els canvis.</string>
+    <string name="settings_themes_preview_user_message">Ajuda\'m a millorar la pantalla del xat. Mostra\'m el que trobis i explica els canvis.</string>
     <string name="settings_themes_preview_reply">He trobat el problema de disposició a %1$s. La transcripció i el redactor comparteixen l\'alçada disponible, així que el teclat va bé per posar-los a prova.</string>
 
     <!-- Language -->
@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Suggerit</string>
     <string name="settings_language_all_header">Totes les llengües</string>
     <string name="settings_language_no_matches">No hi ha llengües coincidents</string>
+    <string name="settings_language_machine_made">Fet per una màquina. Digues-nos què no va bé.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Experimental</string>
@@ -63,13 +64,13 @@
     <string name="settings_notifications_kind_other_agents">El teu Claude o Codex pregunta</string>
     <string name="settings_notifications_hide_words">Amaga les paraules a la pantalla de bloqueig</string>
     <string name="settings_notifications_hide_words_summary">Amb les paraules amagades, la notificació només diu que el teu agent ha acabat o et necessita.</string>
-    <string name="settings_notifications_off_footer">Rep una notificació quan una sessió acabi, faci una pregunta o necessiti permís.</string>
+    <string name="settings_notifications_off_footer">Rep una notificació quan un xat s\'acaba, fa una pregunta o demana permís.</string>
     <string name="settings_notifications_blocked_footer">Les notificacions d\'OpenRho estan desactivades a la configuració d\'Android.</string>
-    <string name="settings_notifications_unsupported_footer">Aquest servidor no admet notificacions. Actualitza OpenRho al teu servidor.</string>
+    <string name="settings_notifications_unsupported_footer">Aquest ordinador encara no envia notificacions. Actualitza-ne l\'OpenRho.</string>
     <string name="settings_notifications_open_android_settings">Obre la configuració d\'Android</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sessions</string>
+    <string name="settings_sessions_title">Xats</string>
     <string name="settings_sessions_composer_header">Redactor</string>
     <string name="settings_sessions_return_key_sends">Envia amb la tecla de retorn</string>
     <string name="settings_sessions_dictation">Dictat</string>
@@ -87,15 +88,15 @@
     <string name="settings_sessions_thinking_open">Sempre obert</string>
     <string name="settings_sessions_thinking_folded">Plegat</string>
     <string name="settings_sessions_thinking_hidden">Ocult</string>
-    <string name="settings_sessions_new_sessions_header">Noves sessions</string>
+    <string name="settings_sessions_new_sessions_header">Xats nous</string>
     <string name="settings_sessions_server_default">Per defecte del servidor</string>
     <string name="settings_sessions_default_agent">Agent per defecte</string>
-    <string name="settings_sessions_list_header">Llista de sessions</string>
+    <string name="settings_sessions_list_header">Llista de xats</string>
     <string name="settings_sessions_group_by">Agrupa per</string>
-    <string name="settings_sessions_open_sessions">Sessions obertes</string>
-    <string name="settings_sessions_open_sessions_footer">«Sessions obertes» manté les sessions que obres a dalt de la llista fins que les tanquis.</string>
-    <string name="settings_sessions_servers_header">Mostra les sessions de</string>
-    <string name="settings_sessions_servers_footer">La llista de sessions també mostra sessions dels teus altres servidors. Si n\'obres una, es canvia al seu servidor.</string>
+    <string name="settings_sessions_open_sessions">Xats oberts</string>
+    <string name="settings_sessions_open_sessions_footer">Xats oberts manté els xats que obres a dalt de la llista fins que els tanques.</string>
+    <string name="settings_sessions_servers_header">Mostra xats de</string>
+    <string name="settings_sessions_servers_footer">La llista de xats també mostra els xats dels teus altres servidors. En obrir-ne un, canvia al seu servidor.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Mostra %1$d servidor</item>
         <item quantity="many">Mostra tots els %1$d servidors</item>
@@ -107,13 +108,13 @@
     <string name="settings_keydoor_let_in">Deixa entrar aquest mòbil</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s encara no coneix aquest mòbil. Deixa-lo entrar una vegada i després veuràs els seus proveïdors aquí i podràs afegir tecles des de qualsevol lloc.</string>
     <string name="settings_keydoor_start">Escaneja el codi</string>
-    <string name="settings_keydoor_hint">Al teu servidor, obre Màquines a l\'OpenRho i tria Deixa que un mòbil afegeixi tecles.</string>
+    <string name="settings_keydoor_hint">Al teu ordinador, obre Màquines a l\'OpenRho i tria «Permet que un mòbil afegeixi claus».</string>
     <string name="settings_keydoor_no_camera">Sense càmera?</string>
     <string name="settings_keydoor_use_digits">Fes servir un número</string>
-    <string name="settings_keydoor_without_camera">Al teu servidor, obre Màquines a l\'OpenRho i tria Deixa que un mòbil afegeixi tecles. També funciona amb un número.</string>
-    <string name="settings_keydoor_camera_off">Permet l\'accés a la càmera a la Configuració per escanejar el codi del teu servidor, o fes servir un número.</string>
-    <string name="settings_keydoor_digits">Al teu servidor, tria «Sense càmera?» sota el codi i escriu aquest número:</string>
-    <string name="settings_keydoor_answer">Després escriu els quatre dígits que mostra el teu servidor:</string>
+    <string name="settings_keydoor_without_camera">Al teu ordinador, obre Màquines a l\'OpenRho i tria «Permet que un mòbil afegeixi claus». També funciona amb un número.</string>
+    <string name="settings_keydoor_camera_off">Permet l\'accés a la càmera a Configuració per escanejar el codi del teu ordinador, o fes servir un número.</string>
+    <string name="settings_keydoor_digits">Al teu ordinador, tria «Sense càmera?» sota el codi i escriu aquest número:</string>
+    <string name="settings_keydoor_answer">Després escriu els quatre dígits que mostra el teu ordinador:</string>
     <string name="settings_keydoor_answer_label">Quatre dígits</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">No són els dígits correctes. Queda %1$d intent.</item>
@@ -123,10 +124,10 @@
     <string name="settings_keydoor_scan_instead">Escaneja el codi</string>
     <string name="settings_keydoor_connecting">S\'està connectant a %1$s…</string>
     <string name="settings_keydoor_connected">Connectat a %1$s</string>
-    <string name="settings_keydoor_other_code">Aquest és un codi diferent. Escaneja el que hi ha sota Deixa que un mòbil afegeixi tecles al teu servidor.</string>
+    <string name="settings_keydoor_other_code">Aquest codi és diferent. Escaneja el que hi ha sota «Permet que un mòbil afegeixi claus» al teu ordinador.</string>
     <string name="settings_keydoor_unsupported">L\'OpenRho de %1$s és massa antic per a això. Actualitza-lo allà i torna-ho a provar.</string>
-    <string name="settings_keydoor_closed">Aquest codi ha caducat. Tria Deixa que un mòbil afegeixi tecles al teu servidor un altre cop.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s no és el servidor que mostra el codi, així que no s\'ha connectat res. Canvia primer a aquest servidor i torna-ho a provar.</string>
+    <string name="settings_keydoor_closed">Aquest codi ha caducat. Torna a triar «Permet que un mòbil afegeixi claus» al teu ordinador.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s no és l\'ordinador que mostra el codi, així que no s\'ha connectat res. Canvia primer a aquell ordinador i torna-ho a provar.</string>
     <string name="settings_keydoor_wrong_digits">Tres intents incorrectes. Torna a començar amb dígits nous.</string>
     <string name="settings_keydoor_unreachable">No s\'ha pogut contactar amb %1$s. Comprova que estigui encès i que l\'OpenRho sigui obert.</string>
     <string name="settings_keydoor_other">No ha funcionat. Torna-ho a provar.</string>
@@ -135,7 +136,7 @@
     <string name="settings_keydoor_key_format">Això no sembla una tecla API.</string>
     <string name="settings_keydoor_key_refused">%1$s no ha pogut guardar aquesta tecla.</string>
     <string name="settings_keydoor_key_footer">Només %1$s pot obrir la tecla. Es guarda allà, i cap mòbil la pot tornar a llegir.</string>
-    <string name="settings_keydoor_away_footer">Les tecles es guarden a %1$s. Des d\'aquí pots afegir tecles d\'OpenAI i de Google. La resta es fa al teu servidor.</string>
+    <string name="settings_keydoor_away_footer">Les claus es desen a %1$s. Des d\'aquí pots afegir claus d\'OpenAI i Google. La resta es fa al teu ordinador.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Connexions</string>
@@ -243,11 +244,11 @@
     <string name="settings_connectors_may_never">Mai</string>
     <string name="settings_connectors_may_reads">Lectura</string>
     <string name="settings_connectors_allow_title">Vols permetre %1$s?</string>
-    <string name="settings_connectors_allow_away">Farà servir %1$s sense preguntar-te, també al teu servidor.</string>
+    <string name="settings_connectors_allow_away">Farà servir %1$s sense preguntar-t\'ho, també al teu ordinador.</string>
     <string name="settings_connectors_no_lock">Aquest mòbil no té cap bloqueig de pantalla. Configura\'n un a la configuració de l\'Android i després torna a triar Permès.</string>
     <string name="settings_connectors_may_note">Pregunta: els agents pregunten cada vegada abans de fer-lo servir. Permès: només pregunten abans d\'enviar o suprimir. Mai: cap agent el fa servir. Lectura, fins que tu decideixis: els agents hi llegeixen i pregunten abans de canviar res.</string>
     <string name="settings_connectors_change_failed">No s\'ha pogut modificar %1$s</string>
-    <string name="settings_connectors_unknown_reason">El servidor no ha dit què és aquest connector.</string>
+    <string name="settings_connectors_unknown_reason">L\'ordinador no ha dit què és aquest connector.</string>
     <string name="settings_connectors_reason_title">No s\'ha pogut connectar %1$s</string>
     <string name="settings_capabilities_unreachable_title">No s\'ha pogut accedir a %1$s</string>
     <string name="settings_capabilities_unreachable_description">Comprova que estigui encès i que l\'OpenRho estigui obert.</string>
@@ -268,21 +269,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegador</string>
     <string name="settings_delegator_other_server_note">«%1$s» és en un altre servidor. Tria\'n un d\'aquest servidor o canvia de servidor.</string>
-    <string name="settings_delegator_mode_footer">L\'integrat funciona amb OpenAI, sense cap sessió. Sessió d\'OpenRho funciona en una sessió al teu servidor.</string>
+    <string name="settings_delegator_mode_footer">Integrat funciona amb OpenAI, sense xat. OpenRho Chat funciona en un xat del teu ordinador.</string>
     <string name="settings_delegator_built_in">Integrat</string>
-    <string name="settings_delegator_opencode_session">Sessió d\'OpenRho</string>
-    <string name="settings_delegator_target_header">Sessió de destinació</string>
-    <string name="settings_delegator_target_footer">Automàtic fa servir una sessió «Veu» en aquest servidor. Sessió en pantalla fa servir la que tens a la pantalla.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Destí del xat</string>
+    <string name="settings_delegator_target_footer">Automàtic fa servir un xat «Veu» en aquest servidor. Xat visible fa servir el que tens a la pantalla.</string>
     <string name="settings_delegator_automatic">Automàtic</string>
-    <string name="settings_delegator_viewed_session">Sessió en pantalla</string>
-    <string name="settings_delegator_search_placeholder">Sessions de cerca</string>
-    <string name="settings_delegator_sessions_header">Tria una sessió</string>
-    <string name="settings_delegator_sessions_footer">La sessió triada conserva el seu model.</string>
-    <string name="settings_delegator_no_sessions">No hi ha sessions en aquest servidor</string>
-    <string name="settings_delegator_no_matching_sessions">No hi ha sessions coincidents</string>
-    <string name="settings_delegator_new_session">Nova sessió</string>
+    <string name="settings_delegator_viewed_session">Xat visible</string>
+    <string name="settings_delegator_search_placeholder">Cerca xats</string>
+    <string name="settings_delegator_sessions_header">Tria un xat</string>
+    <string name="settings_delegator_sessions_footer">Un xat triat conserva el seu model.</string>
+    <string name="settings_delegator_no_sessions">No hi ha xats en aquest servidor</string>
+    <string name="settings_delegator_no_matching_sessions">No hi ha xats que coincideixin</string>
+    <string name="settings_delegator_new_session">Xat nou</string>
     <string name="settings_delegator_direct">Directe</string>
-    <string name="settings_delegator_direct_session_unavailable">Directe · Sessió no disponible</string>
+    <string name="settings_delegator_direct_session_unavailable">Directe · Xat no disponible</string>
     <string name="settings_delegator_another_server">%1$s · Un altre servidor</string>
 
     <!-- Voice › Key Editor -->
@@ -327,7 +328,7 @@
     <string name="settings_voice_read_aloud_failed">No s’ha pogut reproduir aquesta veu.</string>
     <string name="settings_voice_key_signed_in">Sessió iniciada</string>
     <string name="settings_voice_calls_header">Trucades</string>
-    <string name="settings_voice_raise_to_talk_hint">Activa o desactiva l\'inici d\'una trucada per l\'auricular quan acostes el mòbil a l\'orella dins d\'una sessió</string>
+    <string name="settings_voice_raise_to_talk_hint">Activa o desactiva iniciar una trucada per l\'auricular en alçar el mòbil a l\'orella durant un xat</string>
     <string name="settings_voice_enable">Habilita la veu</string>
     <string name="settings_voice_model">Model</string>
     <string name="settings_voice_model_description">Model de veu</string>
@@ -366,7 +367,7 @@
     <string name="settings_connection_status_reconnecting">S\'està reconnectant</string>
     <string name="settings_connection_status_offline">Sense connexió</string>
     <string name="settings_connection_status_sign_in_failed">L\'inici de sessió ha fallat</string>
-    <string name="settings_connection_status_switching">S\'està canviant</string>
+    <string name="settings_connection_status_switching">Canviant</string>
     <string name="settings_connection_status_switching_to">S\'està canviant a %1$s</string>
     <string name="settings_connection_status_code">%1$s · %2$d</string>
     <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
@@ -389,12 +390,12 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Per veure o eliminar els mòbils que poden accedir a un servidor, obre Màquines a l\'OpenRho d\'allà.</string>
+    <string name="settings_servers_phones_footer">Per veure o eliminar els mòbils que poden connectar-se a un ordinador, obre Màquines a l\'OpenRho en aquell ordinador.</string>
     <string name="settings_servers_header">Servidors</string>
     <string name="settings_servers_edit_server">Edita %1$s…</string>
     <string name="settings_servers_rename_message">Només aquest %1$s fa servir el nom. Deixa\'l en blanc per fer servir el del servidor.</string>
     <string name="settings_servers_remove_title">Vols eliminar %1$s?</string>
-    <string name="settings_servers_remove_message">S\'esborraran l\'adreça i la contrasenya d\'aquest %1$s. Les sessions del servidor no es veuran afectades.</string>
+    <string name="settings_servers_remove_message">S\'esborren l\'adreça i la contrasenya d\'aquest %1$s. Els teus xats s\'hi queden.</string>
     <string name="settings_servers_remove_server">Elimina el servidor</string>
     <string name="settings_servers_current_server_state">Servidor actual, %1$s</string>
     <string name="settings_servers_switch_label">Canvia a aquest servidor</string>
@@ -409,14 +410,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Enganxa</string>
     <string name="settings_pairing_no_camera_title">No hi ha cap càmera disponible</string>
-    <string name="settings_pairing_no_camera_message">Copia l\'enllaç d\'aparellament de Configuració → Aparellament a l\'OpenRho d\'escriptori del teu servidor i enganxa\'l aquí.</string>
+    <string name="settings_pairing_no_camera_message">Copia l\'enllaç d\'aparellament de Màquines → Aparella un mòbil a l\'OpenRho del teu ordinador (versions anteriors: Configuració → Aparellament) i després enganxa\'l aquí.</string>
     <string name="settings_pairing_camera_off_title">L\'accés a la càmera està desactivat</string>
     <string name="settings_pairing_camera_off_message">Permet l\'accés a la càmera a la configuració per escanejar el codi QR o enganxa l\'enllaç d\'aparellament de l\'OpenRho d\'escriptori.</string>
     <string name="settings_pairing_nothing_to_paste_title">No hi ha res per enganxar</string>
-    <string name="settings_pairing_nothing_to_paste_message">No hi ha cap enllaç d\'aparellament al porta-retalls. Copia\'l des de Configuració → Aparellament de l\'OpenRho d\'escriptori i torna-ho a provar.</string>
+    <string name="settings_pairing_nothing_to_paste_message">El porta-retalls no té cap enllaç d\'aparellament. Copia\'l de Màquines → Aparella un mòbil a l\'OpenRho del teu ordinador (versions anteriors: Configuració → Aparellament) i torna-ho a provar.</string>
     <string name="settings_pairing_point_camera">Apunta la càmera al codi QR</string>
     <string name="settings_pairing_paste_link">Enganxa l\'enllaç d\'aparellament</string>
-    <string name="settings_pairing_computer_hint">Al teu servidor, obre Configuració → Aparellament a l\'OpenRho d\'escriptori, o executa rho pair en un terminal.</string>
+    <string name="settings_pairing_computer_hint">A l\'OpenRho del teu ordinador, obre Màquines → Aparella un mòbil (versions anteriors: Configuració → Aparellament), o executa rho pair en un terminal.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Treballant ara</string>
@@ -434,8 +435,8 @@
     <string name="settings_at_work_now_not_known">Desconegut</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Baix</string>
-    <string name="settings_at_work_now_update">Actualitza l\'OpenRho d\'aquest servidor per veure això</string>
-    <string name="settings_at_work_now_add_computer">Afegeix un servidor per veure els seus agents.</string>
+    <string name="settings_at_work_now_update">Actualitza l\'OpenRho d\'aquest ordinador per veure-ho</string>
+    <string name="settings_at_work_now_add_computer">Afegeix un ordinador per veure\'n els agents.</string>
     <string name="settings_at_work_now_last_seen">Última vegada vist %1$s</string>
     <string name="settings_at_work_now_just_now">ara mateix</string>
     <string name="settings_at_work_now_minutes_ago">fa %1$d min</string>
@@ -443,8 +444,8 @@
     <string name="settings_at_work_now_days_ago">fa %1$d d</string>
     <string name="settings_at_work_now_helper_one">i 1 ajudant</string>
     <string name="settings_at_work_now_helpers_many">i %1$d ajudants</string>
-    <string name="settings_at_work_now_untitled">Sessió sense títol</string>
-    <string name="settings_at_work_now_opens">Obre aquesta sessió</string>
+    <string name="settings_at_work_now_untitled">Xat nou</string>
+    <string name="settings_at_work_now_opens">Obre aquest xat</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Baix</string>

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">පෙනුම</string>
     <string name="settings_appearance_mode_header">ප්‍රකාරය</string>
+    <string name="settings_appearance_mode_menu">ආලෝක හෝ අඳුරු</string>
     <string name="settings_appearance_theme">තේමාව</string>
 
     <!-- Appearance › Themes -->
@@ -20,6 +21,7 @@
     <string name="settings_language_suggested_header">යෝජනා කර ඇත</string>
     <string name="settings_language_all_header">සියලු භාෂා</string>
     <string name="settings_language_no_matches">ගැළපෙන භාෂා නැත</string>
+    <string name="settings_language_machine_made">යන්ත්‍රයක් විසින් සාදන ලදී. වැරදි දේ අපට කියන්න.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">පර්යේෂණාත්මක</string>
@@ -53,6 +55,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">දැනුම්දීම්</string>
     <string name="settings_email_support">සහාය වෙත ඊමේල් කරන්න</string>
+    <string name="settings_privacy_policy">පෞද්ගලිකත්ව ප්‍රතිපත්තිය</string>
+    <string name="settings_licenses_title">විවෘත මූලාශ්‍ර බලපත්‍ර</string>
+    <string name="settings_notifications_kind_needs_you">ඔබ අවශ්‍යයි</string>
+    <string name="settings_notifications_kind_finished">අවසන්</string>
+    <string name="settings_notifications_kind_failed">යමක් වැරදී ගියා</string>
+    <string name="settings_notifications_kind_other_agents">ඔබේම Claude හෝ Codex විමසීම්</string>
+    <string name="settings_notifications_hide_words">අගුළු තිරයේ වචන සඟවන්න</string>
+    <string name="settings_notifications_hide_words_summary">වචන සඟවා ඇති විට, දැනුම්දීම පවසන්නේ ඔබේ නියෝජිතයා අවසන් කළා හෝ ඔබ අවශ්‍ය බව පමණි.</string>
     <string name="settings_notifications_off_footer">සැසියක් අවසන් වූ විට, ප්‍රශ්නයක් ඇසූ විට හෝ අවසරය අවශ්‍ය වූ විට දැනුම්දීමක් ලබාගන්න.</string>
     <string name="settings_notifications_blocked_footer">Android සැකසීම් තුළ OpenRho සඳහා දැනුම්දීම් අක්‍රිය කර ඇත.</string>
     <string name="settings_notifications_unsupported_footer">මෙම සේවාදායකය දැනුම්දීම් සඳහා සහාය නොදක්වයි. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න.</string>
@@ -92,6 +102,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">මෙම දුරකථනයට යතුරු එක් කිරීමට ඉඩ දෙන්න</string>
+    <string name="settings_keydoor_let_in">මෙම දුරකථනයට ඉඩ දෙන්න</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s තවමත් මෙම දුරකථනය හඳුනන්නේ නැත. එක් වරක් මෙයට ඉඩ දෙන්න, එවිට ඔබට එහි සපයන්නන් මෙතැනින් දැක ඕනෑම තැනක සිට යතුරු එක් කළ හැක.</string>
+    <string name="settings_keydoor_start">කේතය පරිලෝකනය කරන්න</string>
+    <string name="settings_keydoor_hint">ඔබේ පරිගණකයේ, OpenRho හි Machines විවෘත කර Let a Phone Add Keys තෝරන්න.</string>
+    <string name="settings_keydoor_no_camera">කැමරාවක් නැද්ද?</string>
+    <string name="settings_keydoor_use_digits">ඒ වෙනුවට අංකයක් භාවිත කරන්න</string>
+    <string name="settings_keydoor_without_camera">ඔබේ පරිගණකයේ, OpenRho හි Machines විවෘත කර Let a Phone Add Keys තෝරන්න. එය අංකයක් මඟින්ද ක්‍රියා කරයි.</string>
+    <string name="settings_keydoor_camera_off">ඔබේ පරිගණකයේ කේතය පරිලෝකනය කිරීමට සැකසීම් තුළ කැමරා අවසරය ලබා දෙන්න, නැතහොත් ඒ වෙනුවට අංකයක් භාවිත කරන්න.</string>
+    <string name="settings_keydoor_digits">ඔබේ පරිගණකයේ, කේතය යටතේ ඇති “No camera?” තෝරා මෙම අංකය ටයිප් කරන්න:</string>
+    <string name="settings_keydoor_answer">ඉන්පසු ඔබේ පරිගණකයේ පෙන්වන ඉලක්කම් හතර ටයිප් කරන්න:</string>
+    <string name="settings_keydoor_answer_label">ඉලක්කම් හතර</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">ඉලක්කම් වැරදියි. තව %1$d උත්සාහයක් ඉතිරියි.</item>
+        <item quantity="other">ඉලක්කම් වැරදියි. තව %1$d උත්සාහයන් ඉතිරියි.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">ඒ වෙනුවට කේතය පරිලෝකනය කරන්න</string>
+    <string name="settings_keydoor_connecting">%1$s වෙත සම්බන්ධ වෙමින්…</string>
+    <string name="settings_keydoor_connected">%1$s වෙත සම්බන්ධයි</string>
+    <string name="settings_keydoor_other_code">එය වෙනත් කේතයකි. ඔබේ පරිගණකයේ Let a Phone Add Keys යටතේ ඇති කේතය පරිලෝකනය කරන්න.</string>
+    <string name="settings_keydoor_unsupported">%1$s හි ඇති OpenRho මේ සඳහා පැරණි වැඩිය. එය එහිදී යාවත්කාලීන කර නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_keydoor_closed">එම කේතය කල් ඉකුත් වී ඇත. ඔබේ පරිගණකයේ නැවත Let a Phone Add Keys තෝරන්න.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s යනු කේතය පෙන්වන පරිගණකය නොවේ, එබැවින් කිසිවක් සම්බන්ධ නොවීය. පළමුව එම පරිගණකයට මාරු වී නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_keydoor_wrong_digits">වැරදි උත්සාහයන් තුනක්. නව ඉලක්කම් සමඟ නැවත ආරම්භ කරන්න.</string>
+    <string name="settings_keydoor_unreachable">%1$s වෙත ළඟා විය නොහැකි විය. එය ක්‍රියාත්මකව ඇති බවත් OpenRho විවෘතව ඇති බවත් පරීක්ෂා කරන්න.</string>
+    <string name="settings_keydoor_other">එය සාර්ථක නොවීය. නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s තවමත් මෙම දුරකථනය හඳුනන්නේ නැත. පළමුව යතුරු එක් කිරීමට මෙයට ඉඩ දෙන්න.</string>
+    <string name="settings_keydoor_key_gone">එම යතුර තවදුරටත් %1$s හි නොමැත.</string>
+    <string name="settings_keydoor_key_format">එය API යතුරක් මෙන් නොපෙනේ.</string>
+    <string name="settings_keydoor_key_refused">%1$s ට එම යතුර සුරැකීමට නොහැකි විය.</string>
+    <string name="settings_keydoor_key_footer">යතුර විවෘත කළ හැක්කේ %1$s ට පමණි. එය එහි සුරකින අතර කිසිදු දුරකථනයකට එය ආපසු කියවිය නොහැක.</string>
+    <string name="settings_keydoor_away_footer">යතුරු %1$s හි සුරැකේ. මෙතැනින් ඔබට OpenAI සහ Google යතුරු එක් කළ හැක. අනෙක් සියල්ල ඔබගේ පරිගණකයෙන් කෙරේ.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">සම්බන්ධතා</string>
@@ -169,6 +211,48 @@
     <string name="settings_connections_sign_out_title">සෑම තැනකම %1$s වෙතින් පිටවන්නද?</string>
     <string name="settings_connections_remove_description">%1$s, %2$s මත මෙම ගිණුම භාවිත කිරීම නවත්වයි.</string>
     <string name="settings_connections_needs_sign_in">පුරනය වීම අවශ්‍යයි</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">කුසලතා</string>
+    <string name="settings_skills_empty">%1$s හි තවම කුසලතා නැත. ඒවා එහි OpenRho හි එක් කරන්න.</string>
+    <string name="settings_skills_load_failed_title">කුසලතා පූරණය කළ නොහැකි විය</string>
+    <string name="settings_skills_loading">කුසලතා පූරණය වෙමින්</string>
+    <string name="settings_skills_on">සක්‍රියයි</string>
+    <string name="settings_skills_gone">මෙම කුසලතාව තවත් නැත</string>
+    <string name="settings_skills_turn_failed_on">%1$s සක්‍රිය කළ නොහැකි විය</string>
+    <string name="settings_skills_turn_failed_off">%1$s අක්‍රිය කළ නොහැකි විය</string>
+    <string name="settings_connectors_title">සම්බන්ධක</string>
+    <string name="settings_connectors_empty">%1$s හි තවම සම්බන්ධක නැත. ඒවා එහි OpenRho හි එක් කරන්න.</string>
+    <string name="settings_connectors_load_failed_title">සම්බන්ධක පූරණය කළ නොහැකි විය</string>
+    <string name="settings_connectors_loading">සම්බන්ධක පූරණය වෙමින්</string>
+    <string name="settings_connectors_state_ready">සූදානම්</string>
+    <string name="settings_connectors_state_connecting">සම්බන්ධ වෙමින්</string>
+    <string name="settings_connectors_state_needs_sign_in">පිවිසීම අවශ්‍යයි</string>
+    <string name="settings_connectors_state_off">අක්‍රියයි</string>
+    <string name="settings_connectors_state_failed">සම්බන්ධ විය නොහැකි විය</string>
+    <string name="settings_connectors_sign_in">පිවිසෙන්න</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s හි පිවිසෙන්න</string>
+    <string name="settings_connectors_change_at_computer">මෙය %1$s හිදී වෙනස් කරන්න</string>
+    <string name="settings_connectors_try_again">නැවත උත්සාහ කරන්න</string>
+    <string name="settings_connectors_sign_in_failed">%1$s වෙත පිවිසිය නොහැකි විය</string>
+    <string name="settings_connectors_may">%1$s සමඟ නියෝජිතයන්ට කළ හැකි දේ</string>
+    <string name="settings_connectors_may_allow">ඉඩ දී ඇත</string>
+    <string name="settings_connectors_may_ask">අසන්න</string>
+    <string name="settings_connectors_may_never">කිසිවිටෙක නැත</string>
+    <string name="settings_connectors_may_reads">කියවීම්</string>
+    <string name="settings_connectors_allow_title">%1$s ට ඉඩ දෙන්නද?</string>
+    <string name="settings_connectors_allow_away">එය ඔබෙන් නොවිමසා ඔබේ පරිගණකයේද %1$s භාවිත කරනු ඇත.</string>
+    <string name="settings_connectors_no_lock">මෙම දුරකථනයට තිර අගුලක් නැත. Android සැකසීම් තුළ එකක් සකසා, නැවත \'ඉඩ දී ඇත\' යන්න තෝරන්න.</string>
+    <string name="settings_connectors_may_note">අසන්න: නියෝජිතයන් එය භාවිත කිරීමට පෙර සෑම අවස්ථාවකදීම අසයි. ඉඩ දී ඇත: ඔවුන් යැවීමට හෝ මැකීමට පෙර පමණක් අසයි. කිසිවිටෙක නැත: කිසිදු නියෝජිතයෙකු එය භාවිත නොකරයි. ඔබ තෝරන තෙක් කියවීම්: නියෝජිතයන් එයින් කියවන අතර යමක් වෙනස් කිරීමට පෙර අසයි.</string>
+    <string name="settings_connectors_change_failed">%1$s වෙනස් කළ නොහැකි විය</string>
+    <string name="settings_connectors_unknown_reason">මෙම සම්බන්ධකය කුමක්දැයි පරිගණකය නොකීවේය.</string>
+    <string name="settings_connectors_reason_title">%1$s සම්බන්ධ කළ නොහැකි විය</string>
+    <string name="settings_capabilities_unreachable_title">%1$s වෙත ළඟා විය නොහැකි විය</string>
+    <string name="settings_capabilities_unreachable_description">එය ක්‍රියාත්මක බවත් OpenRho විවෘත බවත් පරීක්ෂා කරන්න.</string>
+    <string name="settings_capabilities_unreachable">%1$s වෙත ළඟා විය නොහැකි විය. එය ක්‍රියාත්මක බවත් OpenRho විවෘත බවත් පරීක්ෂා කරන්න.</string>
+    <string name="settings_capabilities_update_title">%1$s හි OpenRho යාවත්කාලීන කරන්න</string>
+    <string name="settings_capabilities_update_description">එහි අනුවාදයේ තවම මෙම ලැයිස්තුව නැත.</string>
+    <string name="settings_capabilities_too_old">එහි OpenRho මෙයට වඩා පැරණියි. එය යාවත්කාලීන කර නැවත උත්සාහ කරන්න.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">සක්‍රියයි</string>
     <string name="settings_value_off">අක්‍රියයි</string>
@@ -233,8 +317,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">ඔබේ භාෂාව සඳහා Android භාවිත කරන හඬ</string>
     <string name="settings_voice_read_aloud_numbered">හඬ %1$d</string>
     <string name="settings_voice_read_aloud_footer">Android හි පෙළ-කථන සැකසීම් තුළින් තවත් හඬවල් බාගන්න.</string>
+    <string name="settings_voice_read_aloud_footer_phone">සැකසුම්, මෙම උපාංගයේ (%1$s) ආකෘති, තවත් එකක් ඇත: %2$s, ඉංග්‍රීසි සඳහා.</string>
+    <string name="settings_voice_read_aloud_downloaded">බාගත කළා · ඉංග්‍රීසි කියවයි</string>
     <string name="settings_voice_read_aloud_sample">හායි, මම Rho. මම ඔබේ පිළිතුරු කියවන්නේ මෙහෙමයි.</string>
     <string name="settings_voice_read_aloud_failed">මෙම හඬ වාදනය කළ නොහැකි විය.</string>
+    <string name="settings_voice_key_signed_in">පිවිසී ඇත</string>
     <string name="settings_voice_calls_header">ඇමතුම්</string>
     <string name="settings_voice_raise_to_talk_hint">සැසියක සිටියදී දුරකථනය කනට ළං කළ විට කන් ස්පීකරයෙන් ඇමතුමක් ඇරඹීම සක්‍රිය හෝ අක්‍රිය කරන්න</string>
     <string name="settings_voice_enable">හඬ සක්‍රිය කරන්න</string>
@@ -297,6 +384,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">පරිගණකයකට සම්බන්ධ විය හැකි දුරකථන බැලීමට හෝ ඉවත් කිරීමට, එහි ඇති OpenRho හි Machines විවෘත කරන්න.</string>
     <string name="settings_servers_header">සේවාදායකයන්</string>
     <string name="settings_servers_edit_server">%1$s සංස්කරණය කරන්න…</string>
     <string name="settings_servers_rename_message">මෙම නම භාවිත කරන්නේ මේ %1$s ට පමණි. සේවාදායකයේම නම භාවිත කිරීමට එය හිස්ව තබන්න.</string>
@@ -324,4 +412,40 @@
     <string name="settings_pairing_point_camera">කැමරාව QR කේතය වෙත යොමු කරන්න</string>
     <string name="settings_pairing_paste_link">යුගල කිරීමේ සබැඳිය අලවන්න</string>
     <string name="settings_pairing_computer_hint">ඔබේ සේවාදායකයේ OpenRho ඩෙස්ක්ටොප් තුළ සැකසීම් → යුගල කරමින් විවෘත කරන්න, නැතහොත් පර්යන්තයක rho pair ධාවනය කරන්න.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">දැන් වැඩ කරමින්</string>
+    <string name="settings_at_work_now_checking">පරීක්ෂා කරමින්…</string>
+    <string name="settings_at_work_now_at_work">වැඩ කරමින්</string>
+    <string name="settings_at_work_now_quiet">නිශ්ශබ්දයි</string>
+    <string name="settings_at_work_now_off">අක්‍රියයි හෝ ළඟා විය නොහැක</string>
+    <string name="settings_at_work_now_sign_in_failed">පිවිසීම අසාර්ථකයි</string>
+    <string name="settings_at_work_now_processor">ප්‍රොසෙසරය</string>
+    <string name="settings_at_work_now_memory">මතකය</string>
+    <string name="settings_at_work_now_disk">තැටිය</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% කාර්යබහුලයි</string>
+    <string name="settings_at_work_now_free">%1$s නිදහසි</string>
+    <string name="settings_at_work_now_free_of">%2$s න් %1$s නිදහසි</string>
+    <string name="settings_at_work_now_not_known">නොදනී</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">අඩු</string>
+    <string name="settings_at_work_now_update">මෙය බැලීමට මෙම පරිගණකයේ OpenRho යාවත්කාලීන කරන්න</string>
+    <string name="settings_at_work_now_add_computer">එහි නියෝජිතයන් බැලීමට පරිගණකයක් එක් කරන්න.</string>
+    <string name="settings_at_work_now_last_seen">අවසන් වරට දුටුවේ %1$s</string>
+    <string name="settings_at_work_now_just_now">මේ දැන්</string>
+    <string name="settings_at_work_now_minutes_ago">විනාඩි %1$d කට පෙර</string>
+    <string name="settings_at_work_now_hours_ago">පැය %1$d කට පෙර</string>
+    <string name="settings_at_work_now_days_ago">දින %1$d කට පෙර</string>
+    <string name="settings_at_work_now_helper_one">සහ සහායකයෙකු 1</string>
+    <string name="settings_at_work_now_helpers_many">සහ සහායකයන් %1$d</string>
+    <string name="settings_at_work_now_untitled">නව කතාබහ</string>
+    <string name="settings_at_work_now_opens">මෙම කතාබහ විවෘත කරයි</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, අඩු</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, සහ සහායකයෙකු 1</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, සහ සහායකයන් %3$d</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, සහ සහායකයෙකු 1</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, සහ සහායකයන් %2$d</string>
 </resources>

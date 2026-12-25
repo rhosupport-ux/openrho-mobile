@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modele na %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Użyj modelu na %1$s</string>
+    <string name="settings_phone_models_chat">Rozpocznij czat</string>
+    <string name="settings_phone_models_intro">Odpowiadają bez komputera. Za darmo, bez internetu. Twoje słowa zostają na tym %1$s, chyba że pozwolisz konektorowi ich użyć.</string>
+    <string name="settings_phone_models_cannot_run">Modele czatów nie mogą działać na tym %1$s. Potrzebują nowszego typu procesora. Głosy mogą.</string>
+    <string name="settings_phone_models_reading">Sprawdzanie, co jest na %1$s</string>
+    <string name="settings_phone_models_no_internet">Teraz nie ma Internetu.</string>
+    <string name="settings_phone_models_no_internet_more">Modele, które już są tutaj, nadal odpowiadają. Pobieranie i wyszukiwanie czekają na Wi-Fi lub dane komórkowe.</string>
+    <string name="settings_phone_models_note_ready">%1$s jest gotowy.</string>
+    <string name="settings_phone_models_note_freed">Usunięto %1$s. %2$s znów jest wolne.</string>
+    <string name="settings_phone_models_note_deleted">Usunięto %1$s.</string>
+    <string name="settings_phone_models_on_phone">Na %1$s</string>
+    <string name="settings_phone_models_empty">Na tym %1$s jeszcze nic nie ma.</string>
+    <string name="settings_phone_models_empty_offered">Na tym %1$s jeszcze nic nie ma. Pasują modele z sekcji Dobrze tu działa.</string>
+    <string name="settings_phone_models_space_none">Jeszcze nie użyto miejsca.</string>
+    <string name="settings_phone_models_space_used">Zajęte: %1$s.</string>
+    <string name="settings_phone_models_space">Zajęte: %1$s, wolne: %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Tutaj działa dobrze</string>
+    <string name="settings_phone_models_runs_slowly">Działa, ale wolno</string>
+    <string name="settings_phone_models_runs_slowly_more">Te modele działają tutaj, ale przy każdym poczekasz dłużej.</string>
+    <string name="settings_phone_models_too_big">Za duży na %1$s</string>
+    <string name="settings_phone_models_too_big_more">Te modele potrzebują więcej pamięci, niż jest tutaj. Są tutaj, żeby dać Ci wyobrażenie, co jest dostępne.</string>
+    <string name="settings_phone_models_fits">Mieści się na %1$s</string>
+    <string name="settings_phone_models_runs_well">Działa dobrze</string>
+
+    <string name="settings_phone_models_in_use">W użyciu</string>
+    <string name="settings_phone_models_ready">Gotowy</string>
+    <string name="settings_phone_models_paused">Wstrzymane</string>
+    <string name="settings_phone_models_checking">Sprawdzanie</string>
+    <string name="settings_phone_models_checking_file">Sprawdzanie pliku</string>
+    <string name="settings_phone_models_waits_for">Czeka na %1$s</string>
+    <string name="settings_phone_models_paused_at">Wstrzymane na %1$s</string>
+    <string name="settings_phone_models_downloading">Pobieranie %1$s</string>
+    <string name="settings_phone_models_download">Pobierz</string>
+    <string name="settings_phone_models_pause">Wstrzymaj</string>
+    <string name="settings_phone_models_resume">Wznów</string>
+    <string name="settings_phone_models_use">Użyj</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s z %2$s</string>
+
+    <string name="settings_phone_models_no_space">To wymaga %1$s, a %3$s ma %2$s wolnego miejsca. Zwolnij trochę miejsca i spróbuj ponownie.</string>
+    <string name="settings_phone_models_needs_wifi">Pobieranie czeka na Wi-Fi. Włącz Wi-Fi albo zgódź się na dane komórkowe.</string>
+    <string name="settings_phone_models_offline">Teraz nie ma Internetu. Sprawdź Wi-Fi albo dane komórkowe, a potem spróbuj ponownie.</string>
+    <string name="settings_phone_models_gated">Hugging Face chce konta, które przyjęło warunki twórcy, zanim odda ten plik. Otwórz stronę modelu i zaakceptuj je, a potem spróbuj ponownie.</string>
+    <string name="settings_phone_models_gone">Twórca usunął ten plik. Nic nie zapisano. Usuń go z listy.</string>
+    <string name="settings_phone_models_wrong_file">Plik nie był zgodny z sumą kontrolną i został odrzucony. Nic nie zachowano. Spróbuj ponownie.</string>
+    <string name="settings_phone_models_use_mobile">Użyj danych komórkowych</string>
+    <string name="settings_phone_models_open_page">Otwórz stronę</string>
+    <string name="settings_phone_models_remove">Usuń</string>
+
+    <string name="settings_phone_models_mobile_title">Użyć danych komórkowych?</string>
+    <string name="settings_phone_models_mobile_message">%1$s ma %2$s. Pobranie teraz zużyje Twoje dane komórkowe.</string>
+    <string name="settings_phone_models_wait_wifi">Poczekaj na Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Usunąć ten model?</string>
+    <string name="settings_phone_models_delete_message">%1$s wróci. Możesz pobrać go ponownie później.</string>
+    <string name="settings_phone_models_delete_message_empty">Ten model zniknie z listy. Możesz go pobrać później.</string>
+    <string name="settings_phone_models_keep">Zachowaj</string>
+
+    <string name="settings_phone_models_search">Szukaj w Hugging Face</string>
+    <string name="settings_phone_models_search_more">Każdy plik mówi, jak będzie działał tutaj, jeszcze przed pobraniem.</string>
+    <string name="settings_phone_models_search_field">Nazwa modelu lub twórca</string>
+    <string name="settings_phone_models_search_hint">Wpisz przynajmniej dwie litery.</string>
+    <string name="settings_phone_models_searching">Wyszukiwanie</string>
+    <string name="settings_phone_models_search_none">Brak modeli pasujących do „%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Spróbuj nazwy twórcy albo krótszej frazy.</string>
+    <string name="settings_phone_models_search_offline">Wyszukiwanie wymaga Internetu. Sprawdź Wi-Fi albo dane komórkowe, a potem spróbuj ponownie.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face nie zaakceptował klucza zapisanego na tym %1$s. Wklej poniżej nowy.</string>
+    <string name="settings_phone_models_search_failed">Nie udało się wyszukać w Hugging Face. Spróbuj ponownie.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face chce konta, które przyjęło warunki twórcy. Otwórz stronę modelu.</string>
+    <string name="settings_phone_models_needs_account">Wymaga konta</string>
+
+    <string name="settings_phone_models_files">Pliki</string>
+    <string name="settings_phone_models_files_more">Każdy plik pokazuje, jak będzie działał na %1$s. Pobierz ten, który chcesz.</string>
+    <string name="settings_phone_models_files_checking">Sprawdzanie plików</string>
+    <string name="settings_phone_models_files_none">Ten model nie ma pliku, który ten %1$s mógłby odczytać.</string>
+    <string name="settings_phone_models_files_failed">Nie udało się pokazać plików tego modelu. Spróbuj ponownie.</string>
+    <string name="settings_phone_models_add_failed">Nie udało się dodać tego modelu. Spróbuj ponownie.</string>
+    <string name="settings_phone_models_no_check_value">Strona nie podała wartości kontrolnej tego pliku, więc nie da się jej sprawdzić.</string>
+    <string name="settings_phone_models_no_version">Strona nie podała konkretnej wersji. Spróbuj ponownie.</string>
+
+    <string name="settings_phone_models_own_key">Użyj własnego klucza</string>
+    <string name="settings_phone_models_key_title">Twój klucz Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Ten model wymaga klucza</string>
+    <string name="settings_phone_models_key_field">Twój klucz Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Klucz jest zapisany. Wklej inny, aby go zmienić.</string>
+    <string name="settings_phone_models_key_more">Zapisywane tylko na %1$s i używane tylko w modelach, które wymagają klucza.</string>
+    <string name="settings_phone_models_key_check">Sprawdź klucz</string>
+    <string name="settings_phone_models_key_gated">Hugging Face wymaga konta, które zaakceptowało warunki twórcy, zanim przekaże ten plik.</string>
+    <string name="settings_phone_models_key_works">Hugging Face akceptuje ten klucz.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face nie zaakceptował tego klucza. Sprawdź go na stronie i wklej ponownie.</string>
+    <string name="settings_phone_models_key_none">Brak zapisanego klucza. Najpierw wklej swój klucz.</string>
+    <string name="settings_phone_models_key_offline">Brak internetu, więc nie można teraz sprawdzić klucza. Spróbuj ponownie, gdy będzie dostępny.</string>
+    <string name="settings_phone_models_key_failed">Nie udało się sprawdzić klucza. Spróbuj ponownie.</string>
+    <string name="settings_phone_models_key_status">Hugging Face odpowiedział %1$d. Spróbuj ponownie później.</string>
+
+    <string name="settings_phone_models_line_code">Pisze i sprawdza kod.</string>
+    <string name="settings_phone_models_line_questions_code">Odpowiada na pytania i pomaga w kodzie.</string>
+    <string name="settings_phone_models_line_short_writing">Odpowiada na krótkie pytania i poprawia twój tekst.</string>
+    <string name="settings_phone_models_line_questions_notes">Odpowiada na pytania i streszcza długie notatki.</string>
+    <string name="settings_phone_models_line_questions_writing">Odpowiada na pytania i poprawia twój tekst.</string>
+    <string name="settings_phone_models_line_short">Odpowiada na krótkie pytania.</string>
+    <string name="settings_phone_models_voices">Głosy</string>
+    <string name="settings_phone_models_line_voice">Czyta odpowiedzi na głos po angielsku. Głos Alba MacKenna, wykonany przez Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Szybko odpowiada na krótkie pytania.</string>
+    <string name="settings_phone_models_line_found">Odpowiada na pytania.</string>
+</resources>

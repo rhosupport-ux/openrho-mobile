@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Rajzolás folytatása</string>
     <string name="media_drawing_add_failed_title">Nem sikerült hozzáadni a rajzot</string>
     <string name="media_drawing_flatten_failed">Nem sikerült létrehozni a képet. Próbálja újra.</string>
-    <string name="media_drawing_prompt_unavailable">Ennek a munkamenetnek az üzenetéhez most nem adhatók mellékletek.</string>
+    <string name="media_drawing_prompt_unavailable">Az üzenet ebben a csevegésben most nem tud mellékletet fogadni.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Fehér</string>
@@ -105,7 +105,7 @@
     <string name="media_file_card_open_description">%1$s megnyitása</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Vissza a munkamenethez</string>
+    <string name="media_browser_back_to_session_description">Vissza a csevegésbe</string>
     <string name="media_browser_ask_description">Kérdezzen erről az oldalról</string>
     <string name="media_browser_forward_description">Előre</string>
     <string name="media_browser_open_in_browser_description">Megnyitás böngészőben</string>
@@ -113,24 +113,24 @@
     <string name="media_browser_ask_placeholder">Kérdezzen erről az oldalról</string>
     <string name="media_browser_reply_needs_input">Beavatkozás szükséges</string>
     <string name="media_browser_reply_working">Dolgozik</string>
-    <string name="media_browser_go_back_to_session_label">Vissza a munkamenethez</string>
+    <string name="media_browser_go_back_to_session_label">Ugrás vissza a csevegésbe</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Válasz kész</string>
     <string name="media_browser_reply_back_to_read">· Vissza az olvasáshoz</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Munkamenet</string>
+    <string name="media_link_session_fallback_title">Csevegés</string>
     <string name="media_link_open_in_app_browser">Megnyitás a beépített böngészőben</string>
     <string name="media_link_open_in_browser">Megnyitás böngészőben</string>
     <string name="media_link_open_in_app">Megnyitás alkalmazásban</string>
     <string name="media_link_copy">Link másolása</string>
     <string name="media_link_share">Megosztás…</string>
-    <string name="media_link_open_session">Munkamenet megnyitása</string>
+    <string name="media_link_open_session">Csevegés megnyitása</string>
     <string name="media_link_copy_session_id">Azonosító másolása</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">%1$s azonosítójának másolása</string>
-    <string name="media_link_open_session_named_description">%1$s munkamenet megnyitása</string>
+    <string name="media_link_open_session_named_description">%1$s csevegés megnyitása</string>
     <string name="media_link_open_host_in_app_browser_description">%1$s megnyitása a beépített böngészőben</string>
     <string name="media_link_open_host_in_browser_description">%1$s megnyitása böngészőben</string>
     <string name="media_link_open_host_in_app_description">%1$s megnyitása alkalmazásban</string>

@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Ny</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Ny session</string>
+    <string name="settings_whatsnew_action_new_session">Ny chat</string>
     <string name="settings_whatsnew_action_try_it">Prøv det</string>
-    <string name="settings_whatsnew_action_try_it_hint">Åbn en ny session med prompten udfyldt</string>
+    <string name="settings_whatsnew_action_try_it_hint">Åbn en ny chat med prompten skrevet ind</string>
     <string name="settings_whatsnew_action_choose_model">Vælg model</string>
     <string name="settings_whatsnew_action_start_call">Start et opkald</string>
     <string name="settings_whatsnew_action_set_up_voice">Opsæt tale</string>
@@ -19,21 +19,21 @@
     <string name="settings_whatsnew_action_open_page">Åbn %1$s</string>
     <string name="settings_whatsnew_page_servers">Servere</string>
     <string name="settings_resonance_clipboard_empty">Din udklipsholder er tom</string>
-    <string name="settings_resonance_link_problem">Indtast hele parringslinket fra Indstillinger → Parrer i OpenRho desktop.</string>
+    <string name="settings_resonance_link_problem">Indtast et fuldt parringslink fra Maskiner → Par en telefon i OpenRho på din computer (ældre versioner: Indstillinger → Parrer).</string>
     <string name="settings_resonance_scan_code">Scan kode</string>
     <string name="settings_resonance_scan_hint">Sigt mod koden</string>
     <string name="settings_resonance_paste_link">Indsæt link</string>
     <string name="settings_resonance_no_camera_title">Intet kamera tilgængeligt</string>
     <string name="settings_resonance_camera_off_title">Kameraadgang er slået fra</string>
     <string name="settings_resonance_camera_off_message">Tillad kameraadgang i Indstillinger for at scanne en parringskode, eller indsæt linket i stedet.</string>
-    <string name="settings_resonance_no_camera_message">Kopier parringslinket fra Indstillinger → Parrer i OpenRho desktop på din server, og indsæt det derefter her.</string>
+    <string name="settings_resonance_no_camera_message">Kopier parringslinket fra Maskiner → Par en telefon i OpenRho på din computer (ældre versioner: Indstillinger → Parrer), og indsæt det her.</string>
     <string name="settings_resonance_pairing">Opretter forbindelse…</string>
-    <string name="settings_resonance_connected">Din server er forbundet.</string>
+    <string name="settings_resonance_connected">Din computer er forbundet.</string>
     <string name="settings_resonance_failure_title">Kunne ikke parre</string>
     <string name="settings_resonance_copy_error_report">Kopier fejlrapport</string>
     <string name="settings_resonance_add_server">Tilføj server</string>
     <string name="settings_resonance_link_header">Parringslink</string>
-    <string name="settings_resonance_link_hint">Kopier det fra **Indstillinger → Parrer** i OpenRho desktop.</string>
+    <string name="settings_resonance_link_hint">Kopier det fra **Maskiner → Par en telefon** i OpenRho på din computer.</string>
     <string name="settings_resonance_name_header">Servernavn (valgfrit)</string>
     <string name="settings_resonance_name_label">Servernavn</string>
     <string name="settings_resonance_paste">Indsæt</string>
@@ -43,7 +43,7 @@
     <string name="settings_resonance_password_header">Adgangskode (valgfrit)</string>
     <string name="settings_resonance_hide_password">Skjul adgangskode</string>
     <string name="settings_resonance_show_password">Vis adgangskode</string>
-    <string name="settings_resonance_password_hint">Brug den adgangskode, din OpenRho-server blev sat op med. Kør rho service get password på den computer for at se den.</string>
+    <string name="settings_resonance_password_hint">Brug den adgangskode, din OpenRho-server blev sat op med. Vil du se den, så kør rho service get password på den computer.</string>
     <string name="settings_resonance_address_problem">Indtast en gyldig HTTP- eller HTTPS-serveradresse.</string>
     <string name="settings_resonance_no_link_prompt">Intet parringslink?</string>
     <string name="settings_resonance_enter_address">Indtast en serveradresse</string>
@@ -58,8 +58,8 @@
     <string name="settings_resonance_header_add">Tilføj header</string>
     <string name="settings_resonance_headers_detail">Sendes med hver anmodning til en proxy foran serveren, f.eks. Cloudflare Access.</string>
     <string name="settings_resonance_pair">Par</string>
-    <string name="settings_resonance_scan_where">I OpenRho på din server: Maskiner, derefter Par en telefon.</string>
+    <string name="settings_resonance_scan_where">I OpenRho på din computer: Maskiner, derefter Par en telefon.</string>
     <string name="settings_resonance_scan_older">Ældre OpenRho: Indstillinger, derefter Parrer.</string>
-    <string name="settings_resonance_pairing_note">Din telefon og din server\nfinder hinanden.</string>
+    <string name="settings_resonance_pairing_note">Din telefon og din computer\ner ved at finde hinanden.</string>
     <string name="settings_resonance_connected_picked">Valgt til det: %1$s.</string>
 </resources>

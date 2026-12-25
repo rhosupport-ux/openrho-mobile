@@ -22,7 +22,7 @@
     <string name="voice_unmute">Némítás feloldása</string>
     <string name="voice_stage_pause">Szünet</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Mondjon valamit a munkamenetnek.</string>
+    <string name="voice_transcript_empty">Mondjon valamit az ügynökének.</string>
     <string name="voice_transcript_you">Ön</string>
     <string name="voice_transcript_user_line_description">Ön: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Figyel</string>
     <string name="voice_status_ending">Befejezés…</string>
     <string name="voice_status_ended">Véget ért</string>
-    <string name="voice_session_new_title">Új munkamenet</string>
+    <string name="voice_session_new_title">Új csevegés</string>
     <string name="voice_call_note_builtin_fallback">Ez a hívás a beépített delegálót használja</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Nincs kapcsolat</string>
     <string name="voice_provider_place_phone">Ez a telefon</string>
     <string name="voice_provider_place_tablet">Ez a táblagép</string>
+    <string name="voice_provider_brand_computer_account">A számítógép fiókja</string>
     <string name="voice_provider_brand_openai_account">Az Ön OpenAI-fiókja</string>
     <string name="voice_provider_name">%1$s (%2$s)</string>
     <string name="voice_provider_subtitle">Hely: %1$s</string>
@@ -108,10 +109,10 @@
     <string name="voice_provider_key_placeholder">%1$s API kulcs</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Kulcs az Ön kiszolgálóján</string>
+    <string name="voice_key_source_server_row_title">Kulcs a számítógépen</string>
     <string name="voice_key_source_phone_footer">A hívások az Ön saját OpenAI- vagy xAI-kulcsát használják.</string>
-    <string name="voice_key_source_server_footer">A hívások az Ön kiszolgálójának %1$s-kulcsát használják.</string>
-    <string name="voice_key_source_opencode_footer">A hívások díját az Ön OpenRho Console-munkaterületére terheljük.</string>
+    <string name="voice_key_source_server_footer">A hívások a számítógép %1$s kulcsát használják.</string>
+    <string name="voice_key_source_opencode_footer">A hívások azt a fiókot terhelik, amelybe a számítógép be van jelentkezve.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Beállítás ezen a telefonon</string>
@@ -119,18 +120,19 @@
     <string name="voice_fix_choose_provider">Válasszon szolgáltatót</string>
     <string name="voice_fix_update_opencode">OpenRho frissítése</string>
     <string name="voice_diagnosis_needs_update">%1$s: a hanghívásokhoz újabb OpenRho szükséges.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Az Ön kiszolgálóján újabb OpenRho szükséges a hanghívásokhoz.</string>
+    <string name="voice_diagnosis_your_server_needs_update">A hanghívásokhoz a számítógépen újabb OpenRho szükséges.</string>
     <string name="voice_diagnosis_no_key">%1$s: nincs kulcs a hanghívásokhoz.</string>
-    <string name="voice_diagnosis_your_server_no_key">Az Ön kiszolgálóján nincs kulcs a hanghívásokhoz.</string>
+    <string name="voice_diagnosis_your_server_no_key">A számítógépen nincs kulcs a hanghívásokhoz.</string>
     <string name="voice_diagnosis_unreachable">%1$s nem érhető el.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Az Ön kiszolgálója nem érhető el.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Nem sikerült elérni a számítógépet.</string>
     <string name="voice_diagnosis_failed">%1$s nem tudta elindítani a hívást.</string>
-    <string name="voice_diagnosis_your_server_failed">Az Ön kiszolgálója nem tudta elindítani a hívást.</string>
+    <string name="voice_diagnosis_your_server_failed">A számítógép nem tudta elindítani a hívást.</string>
     <string name="voice_diagnosis_key_rejected">Az OpenAI nem fogadta el a kulcsot, amelyet ez a %1$s használ.</string>
     <string name="voice_diagnosis_missing_phone_key">Adja hozzá saját %1$s API kulcsát, hogy ez a %2$s hívásokat indíthasson.</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">Engedélyezze a mikrofon használatát a Beállításokban, hogy beszélhessen a munkamenettel.</string>
+    <string name="voice_free_cannot_hear">Ez a telefon most nem tudja szöveggé alakítani a beszédet. Próbálja újra egy pillanat múlva.</string>
+    <string name="voice_error_microphone_denied">Engedje meg a mikrofon használatát a Beállításokban, hogy beszélhessen az ügynökével.</string>
     <string name="voice_error_audio_format_unavailable">A hangeszköz formátuma nem támogatott.</string>
     <string name="voice_error_audio_engine_rejected">Nem sikerült elindítani a hívás hangját. Próbálja újra egy kis idő múlva.</string>
     <string name="voice_error_server_unsupported">Ezen a kiszolgálón újabb OpenRho szükséges a hanghívásokhoz</string>
@@ -178,9 +180,9 @@
     <string name="voice_open_link_card_title">Megnyitja ezt: %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Munkamenet</string>
-    <string name="voice_delegator_unavailable_gemini">A Gemini Live közvetlenül a képernyőn látható munkamenetnek adja át a feladatokat. OpenRho-munkamenet használatához válasszon OpenAI hangszolgáltatót.</string>
-    <string name="voice_delegator_unavailable_engine">A(z) %1$s közvetlenül a képernyőn látható munkamenetnek adja át a feladatokat. OpenRho-munkamenet használatához váltson GPT-Live hangmodellre.</string>
+    <string name="voice_delegator_session_fallback">Csevegés</string>
+    <string name="voice_delegator_unavailable_gemini">A Gemini Live közvetlenül a képernyőn látható csevegéshez adja át. Válasszon OpenAI hangszolgáltatót az OpenRho csevegés használatához.</string>
+    <string name="voice_delegator_unavailable_engine">A(z) %1$s közvetlenül a képernyőn látható csevegéshez adja át. Váltsa a hangmodellt GPT-Live-ra az OpenRho csevegés használatához.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d mp</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Hang</string>
     <string name="voice_replay_track_delegator">Delegáló</string>
     <string name="voice_replay_track_tools">Eszközök</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Kulcs ellenőrzése</string>
+    <string name="voice_maker_problem_add_key">Kulcs hozzáadása a számítógépén</string>
+    <string name="voice_maker_problem_no_credit">Elfogyott a kredit</string>
+    <string name="voice_maker_problem_busy">Foglalt. Próbálja újra egy pillanat múlva</string>
+    <string name="voice_maker_problem_too_long">Túl hosszú neki</string>
+    <string name="voice_maker_problem_unsupported">Ezzel a modellel nem lehetséges</string>
+    <string name="voice_maker_problem_maker_down">Nem válaszol</string>
+    <string name="voice_maker_says_key_refused">%1$s nem fogadta el a kulcsot a számítógépén.</string>
+    <string name="voice_maker_says_no_key">%1$s nem rendelkezik kulccsal a számítógépén.</string>
+    <string name="voice_maker_says_no_credit">%1$s kreditje elfogyott.</string>
+    <string name="voice_maker_says_busy">%1$s most foglalt.</string>
+    <string name="voice_maker_says_too_long">%1$s nem tudott ennyi szöveget felolvasni.</string>
+    <string name="voice_maker_says_unsupported">%1$s nem tud ezzel a hanggal felolvasni.</string>
+    <string name="voice_maker_says_maker_down">%1$s nem válaszol.</string>
+    <string name="voice_maker_says_no_answer">%1$s nem válaszolt.</string>
+    <string name="voice_maker_needs_newer_openrho">A számítógépnek újabb OpenRho kell.</string>
+    <string name="voice_maker_reads_instead">%1$s Ezt a(z) %2$s olvassa fel.</string>
+    <string name="voice_maker_writes_instead">%1$s Az Ön %2$s ezt jegyezte fel.</string>
+    <string name="voice_maker_error_broken">A hangot nem sikerült befejezni</string>
+    <string name="voice_maker_error_needs_update">Frissítse az OpenRho-t a számítógépen</string>
+    <string name="voice_maker_sample_text">Üdvözlöm, készen állok a válaszai felolvasására.</string>
+    <string name="voice_maker_price_see">Ár: lásd %1$s</string>
+    <string name="voice_maker_price_free">Ingyenes</string>
+    <string name="voice_maker_price_hour">óránként</string>
+    <string name="voice_maker_price_a_unit">%1$s alatt</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s be, %2$s ki %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit / %2$s</item>
+        <item quantity="other">%1$s kredit / %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d hang</item>
+        <item quantity="other">%1$d hang</item>
+    </plurals>
 </resources>

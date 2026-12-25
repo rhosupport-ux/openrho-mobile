@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">Tasuta. Sinu telefoni keeles, alla laadida pole midagi</string>
     <string name="settings_voice_page_hears_footer">See on mikrofon sõnumiväljas. Live-kõnes kuuleb AI ise: %1$s.</string>
     <string name="settings_voice_page_free_title">Tasuta, käib siin: %1$s</string>
-    <string name="settings_voice_page_free_note">Android kuuleb sind ja räägib; vastab selle seansi mudel. Klahv puudub.</string>
+    <string name="settings_voice_page_free_note">Android kuuleb sind ja räägib; selle vestluse oma mudel vastab. Klahv puudub.</string>
     <string name="settings_voice_page_free_footer">Rho räägib häälega, mille valid allpool jaotises Räägib.</string>
     <string name="settings_voice_page_free_value">Sinu seansi mudel</string>
     <string name="settings_voice_page_own_key_note">Oma %1$s klahviga</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s kuuleb iseenesest, kui oled lõpetanud. Seadistada pole midagi.</string>
     <string name="settings_voice_page_turns_realtime">Seadistan ise, Realtime\'iga</string>
     <string name="settings_voice_page_key_header">Klahvid live-kõne jaoks</string>
-    <string name="settings_voice_page_key_footer">Vaja on ainult live-hääl mudelil. OpenAI või xAI klahv jääb siia seadmesse, Google\'i klahv läheb serverisse. Seansside jaoks sobib mis tahes pakkuja.</string>
-    <string name="settings_voice_page_key_chats">Klahvid seansside jaoks</string>
-    <string name="settings_voice_page_key_google">See on Google\'i klahv. Google\'i kõned käivad läbi sinu serveri: lisa klahv sinna.</string>
+    <string name="settings_voice_page_key_footer">Seda vajab ainult reaalajas häälemudel. OpenAI või xAI klahv jääb sellesse seadmesse, Google\'i klahv läheb sinu arvutisse. Vestluste jaoks sobib iga pakkuja.</string>
+    <string name="settings_voice_page_key_chats">Sinu vestluste klahvid</string>
+    <string name="settings_voice_page_key_google">See on Google\'i klahv. Google\'i häälkõned käivad läbi sinu arvuti: lisa klahv sinna.</string>
+    <string name="settings_voice_page_key_chat">See on %1$s klahv. Hääl vajab OpenAI klahvi.</string>
     <string name="settings_voice_page_read_answers">Loe vastused ette</string>
     <string name="settings_voice_page_read_answers_footer">Avatud seansi kõik lõppeunud vastused loetakse ette iseenesest. Vastuse all oleva kõlariikoni puudutus peatab selle.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">Sinu serveris</string>
     <string name="settings_voice_page_maker_own_address">Oma aadress</string>
     <string name="settings_voice_page_maker_add_another">Lisa teine</string>
-    <string name="settings_voice_page_maker_needs_key">Vajab klahvi sinu serveris</string>
+    <string name="settings_voice_page_maker_needs_key">Vajab klahvi sinu arvutis</string>
     <string name="settings_voice_page_maker_make_key">Loo klahv saidil %1$s</string>
     <string name="settings_voice_page_maker_asking">Küsin %1$s käest…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s ei vastanud.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Peata %1$s</string>
     <string name="settings_voice_page_maker_playing">Esitamine</string>
     <string name="settings_voice_page_maker_play_hint">Esitab ühe lause sinu krediidi arvelt, teenuselt %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Kui sa lakkad rääkimast, kirjutab %1$s sinu sõnad kirja, kasutades klahvi sinu serveris. Kui ta ei vasta, jäävad selle %2$s sõnad alles.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Kui lõpetad rääkimise, paneb %1$s sinu sõnad kirja sinu arvutis oleva klahviga. Kui see ei vasta, jäävad selle %2$s sõnad alles.</string>
     <string name="settings_voice_page_maker_who_reads">Kes loeb</string>
-    <string name="settings_voice_page_maker_reads_footer">Iga seansi vaadatud seansi valmis vastus loetakse ette iseenesest, kasutades klahvi sinu serveris. Kui tootja ei vasta, loeb selle ette sinu %1$s ja ütleb nii.</string>
+    <string name="settings_voice_page_maker_reads_footer">Iga valmis vastus vaadatavas vestluses loetakse ette iseenesest, sinu arvutis oleva klahviga. Kui tegija ei vasta, loeb sinu %1$s selle ette ja ütleb seda.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Puuduta vastuse all olevat \"Kuula\", et kuulata, kuidas selle ette loeb siin valitud tootja.</string>
     <string name="settings_voice_page_maker_on_this_phone">Selles telefonis</string>
     <string name="settings_voice_page_maker_on_this_tablet">Selles tahvelarvutis</string>

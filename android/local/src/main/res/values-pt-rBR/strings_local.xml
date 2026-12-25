@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Este celular</string>
+    <string name="local_this_tablet">Este tablet</string>
+    <string name="local_chat_gone">Esta conversa não existe mais</string>
+    <string name="local_chat_delete_failed">Não foi possível excluir este chat</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Não foi possível salvar esta conversa neste %1$s</string>
+    <string name="local_still_answering">Ainda respondendo. Pare primeiro ou espere.</string>
+    <string name="local_answering_elsewhere">Ainda respondendo em outro chat. Pare aquele primeiro ou espere.</string>
+    <string name="local_text_only">O modelo neste %1$s só lê texto. Envie para o seu computador.</string>
+    <string name="local_no_words">O modelo parou antes de responder. Diga com outras palavras ou escolha um modelo maior.</string>
+    <string name="local_model_stopped">O modelo neste %1$s parou. Envie a mensagem novamente ou escolha um modelo menor.</string>
+    <string name="local_left_the_app">A resposta parou quando você saiu do app. Um modelo neste %1$s só pode responder enquanto o app estiver aberto.</string>
+    <string name="local_question_answered">Esta pergunta já foi respondida</string>
+    <string name="local_tool_stopped">Parado</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s não respondeu.</string>
+    <string name="local_hand_over_too_old">%1$s ainda não pode assumir uma conversa. Atualize o OpenRho lá.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Não foi possível passar esta conversa para %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Não há nenhum modelo neste %1$s. Adicione um em Configurações, em Modelos.</string>
+    <string name="local_model_gone">O modelo desta conversa não está mais neste %1$s. Escolha outro.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">O login foi fechado, então nada mudou. Toque novamente quando estiver pronto.</string>
+    <string name="local_connector_sign_in_failed">Entrar aqui não funcionou. Se o criador do conector forneceu uma chave, cole-a e tente novamente.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Nada respondeu neste endereço. Verifique o endereço e se este %1$s está conectado à internet.</string>
+    <string name="local_connector_not_a_connector">Este endereço responde, mas não como um conector. Confirme com quem o passou.</string>
+    <string name="local_connector_already_here">Este conector já está aqui.</string>
+    <string name="local_connector_no_tools">Este conector ainda não tem ferramentas.</string>
+    <string name="local_connector_bad_address">Este não é um endereço. Parece algo como https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d ferramentas estão ativas, e um modelo no celular não suporta mais que isso. Desative uma delas primeiro.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Este %1$s não conseguiu salvar isso. Verifique se há espaço livre.</string>
+</resources>

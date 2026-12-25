@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Юу хийж болох вэ</string>
-    <string name="settings_may_do_every_chat">Сесс бүрд</string>
-    <string name="settings_may_do_every_chat_footer">Нэг сессэд л бол тухайн сессийн цэснээс өөрчилнө. Бүх сессэд бол таны сервер дээр өөрчилнө.</string>
+    <string name="settings_may_do_every_chat">Бүх чат</string>
+    <string name="settings_may_do_every_chat_footer">Нэг чатын хувьд тухайн чатын цэсээс өөрчилнө. Бүх чатын хувьд компьютер дээрээ өөрчилнө үү.</string>
     <string name="settings_may_do_mode_ask">Эхлээд асуух</string>
     <string name="settings_may_do_mode_big">Том зүйлд асуух</string>
     <string name="settings_may_do_mode_go">Шууд хийх</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s-г буцааж авах</string>
     <string name="settings_may_do_take_back_footer">Нэгийг нь буцааж аввал дахин танаас асууна.</string>
-    <string name="settings_may_do_place_chat">Нэг сессэд</string>
+    <string name="settings_may_do_place_chat">Нэг чатад</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">%1$s фолдерт</string>
     <string name="settings_may_do_place_one_folder">Нэг фолдерт</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">%1$s-ээр</string>
     <string name="settings_may_do_place_one_connector">Нэг холбогчоор</string>
-    <string name="settings_may_do_place_everywhere">Энэ сервер даяар</string>
-    <string name="settings_may_do_place_computer">Энэ сервер дээр</string>
+    <string name="settings_may_do_place_everywhere">Энэ компьютер дээр хаана ч</string>
+    <string name="settings_may_do_place_computer">Энэ компьютер дээр</string>
     <string name="settings_may_do_load_failed_title">Юу хийж болохыг ачаалж чадсангүй</string>
-    <string name="settings_may_do_update_title">Таны сервер дээр OpenRho-г шинэчлэх</string>
+    <string name="settings_may_do_update_title">Компьютер дээрх OpenRho-г шинэчлэх</string>
     <string name="settings_may_do_update_description">Тэр хувилбарт энэ жагсаалт хараахан байхгүй.</string>
 </resources>

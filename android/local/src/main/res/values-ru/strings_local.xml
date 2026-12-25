@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Этот телефон</string>
+    <string name="local_this_tablet">Этот планшет</string>
+    <string name="local_chat_gone">Этот чат больше не существует</string>
+    <string name="local_chat_delete_failed">Не удалось удалить этот чат</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Не удалось сохранить этот чат на этом %1$s</string>
+    <string name="local_still_answering">Всё ещё отвечает. Сначала остановите ответ или подождите.</string>
+    <string name="local_answering_elsewhere">Всё ещё отвечает в другом чате. Сначала остановите его или подождите.</string>
+    <string name="local_text_only">Модель на этом %1$s принимает только текст. Отправьте это на свой компьютер.</string>
+    <string name="local_no_words">Модель остановилась, не успев ответить. Сформулируйте иначе или выберите модель побольше.</string>
+    <string name="local_model_stopped">Модель на этом %1$s остановилась. Отправьте сообщение снова или выберите модель поменьше.</string>
+    <string name="local_left_the_app">Ответ прервался, когда вы вышли из приложения. Модель на этом %1$s может отвечать, только пока приложение открыто.</string>
+    <string name="local_question_answered">На этот вопрос уже ответили</string>
+    <string name="local_tool_stopped">Остановлено</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s не ответил.</string>
+    <string name="local_hand_over_too_old">%1$s пока не может принять чат. Обновите там OpenRho.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Не удалось передать этот чат %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">На этом %1$s нет модели. Добавьте её в настройках, в разделе «Модели».</string>
+    <string name="local_model_gone">Модель этого чата больше не на этом %1$s. Выберите другую.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Окно входа было закрыто, поэтому ничего не изменилось. Нажмите снова, когда будете готовы.</string>
+    <string name="local_connector_sign_in_failed">Войти не удалось. Если разработчик коннектора предоставил ключ, вставьте его и попробуйте снова.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">По этому адресу нет ответа. Проверьте его и убедитесь, что этот %1$s подключён к интернету.</string>
+    <string name="local_connector_not_a_connector">Этот адрес отвечает, но не как коннектор. Уточните у того, кто его дал.</string>
+    <string name="local_connector_already_here">Этот коннектор уже здесь.</string>
+    <string name="local_connector_no_tools">У этого коннектора пока нет инструментов.</string>
+    <string name="local_connector_bad_address">Это не адрес. Он должен быть вроде https://example.com/mcp.</string>
+    <string name="local_connector_full">Включено %1$d инструментов, а модель на телефоне не различит больше. Сначала выключите один.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Не удалось сохранить на этом %1$s. Проверьте, что там есть место.</string>
+</resources>

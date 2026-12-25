@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Besplatan</string>
     <string name="settings_start_brain_here_note">Radi na tvom računaru i ne košta ništa. Pokazat ćemo ti kako</string>
     <string name="settings_start_keep_title">Tvoje sesije i datoteke ostaju kod tebe.</string>
+    <string name="settings_start_keep_note">Ono što pošalješ ide modelu koji izabereš i konektorima koje uključiš.</string>
     <string name="settings_start_keep_action">Pošalji poruku i gledaj kuda ide</string>
     <string name="settings_start_hands_title">Daj mu ruke.</string>
     <string name="settings_start_hands_intro">Označi šta smije koristiti. Možeš to promijeniti kasnije.</string>
@@ -108,7 +109,7 @@
     <string name="settings_start_you_sign_in">Prijavi se</string>
     <string name="settings_start_you_sign_out">Odjavi se</string>
     <string name="settings_start_you_signed_out">Odjavljen</string>
-    <string name="settings_start_you_signed_out_note">Tvoje sesije ostaju na tvom serveru.</string>
+    <string name="settings_start_you_signed_out_note">Tvoji chatovi ostaju na tvom računaru.</string>
     <string name="settings_start_you_about">O tebi</string>
     <string name="settings_start_you_about_note">Čime se baviš, kako to želiš vidjeti, šta povezati</string>
     <string name="settings_start_you_credit">RHOBEAR kredit: ostalo %1$s</string>

@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Küsi suurte asjade jaoks</string>
     <string name="session_guard_mode_go">Lihtsalt tööta</string>
     <string name="session_guard_go_sign_description">Lihtsalt tööta on sees. Küsimusi ei esitata. Puuduta, et suurte asjade kohta uuesti küsida.</string>
-    <string name="session_guard_switch_on_computer">Lülita see oma serveris sisse</string>
+    <string name="session_guard_switch_on_computer">Lülita see oma arvutis sisse</string>
     <string name="session_read_answers_aloud">Loe vastused ette</string>
     <string name="session_export">Ekspordi</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Peata</string>
     <string name="session_talk_title">Vestle Rho\'ga</string>
     <string name="session_talk_how">Ütle, mida tahad, ja pea: Rho vastab häälega. Räägi talle peale või puuduta palli, kui tahad peatada.</string>
-    <string name="session_talk_stays_here">Tasuta, klahvi pole vaja. Sinu hääl jääb sellesse seadmesse; ainult sõnad lähevad sellesse seanssi.</string>
-    <string name="session_talk_leaves">Klahvi pole vaja. See seade ei oska sinu keeles veel kõnet ise sõnadeks teha, seega teeb seda kõne teenuse pakkuja serverites. Sõnad lähevad sellesse seanssi.</string>
+    <string name="session_talk_stays_here">Tasuta, klahvi pole vaja. Sinu hääl jääb sellesse seadmesse; sellesse vestlusesse lähevad ainult sõnad.</string>
+    <string name="session_talk_leaves">Klahvi pole vaja. See seade ei suuda kõnet sinu keeles veel ise sõnadeks muuta, seega teeb selle kõneteenus seda tootja serverites. Sõnad lähevad sellesse vestlusesse.</string>
     <string name="session_talk_needs_key">Valitud hääl ei oma veel klahvi. Seni saad tasuta rääkida.</string>
     <string name="session_talk_needs_update">Valitud hääl vajab serveris uuemat OpenRho\'d. Seni saad tasuta rääkida.</string>
     <string name="session_talk_start">Alusta häälkõnet</string>
@@ -388,12 +388,12 @@
     <string name="session_chat_connectors_loading">Laadimine…</string>
     <string name="session_chat_connectors_empty">See server ei paku ühtegi ühendust.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Kasutab natuke rohkem: %1$s</string>
+    <string name="session_chat_connectors_each">Loeb veidi rohkem: %1$s tokenit</string>
     <string name="session_chat_connectors_not_ready">Pole ühendatud</string>
     <string name="session_chat_connectors_connect_hint">Ühenda see serveris.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Kokku kasutab natuke rohkem: %1$s</string>
-    <string name="session_chat_connectors_free">Ei lisa vastusele midagi.</string>
+    <string name="session_chat_connectors_free">Kõik on väljas. Lülita sisse see, mida see vestlus vajab. Iga üks lisab igale vastusele veidi.</string>
     <string name="session_switch_agent_failed">Agendi vahetamine ebaõnnestus: %1$s</string>
     <string name="session_switch_model_failed">Mudeli vahetamine ebaõnnestus: %1$s</string>
     <string name="session_pending_send_now_failed_details">Ootel sõnumi kohe saatmine ebaõnnestus: %1$s</string>

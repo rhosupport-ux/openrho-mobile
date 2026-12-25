@@ -60,21 +60,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Tidak dapat menjangkau server OpenRho</string>
     <string name="server_error_folder_gone">Folder sudah tidak ada</string>
-    <string name="server_error_uploads_unsupported">Server ini tidak mendukung lampiran berkas. Perbarui OpenRho di server Anda.</string>
-    <string name="server_error_chat_connectors_unsupported">Server ini tidak punya konektor sesi. Perbarui OpenRho di sana.</string>
-    <string name="server_error_archiving_unsupported">Server ini tidak mendukung pengarsipan. Perbarui OpenRho di server Anda.</string>
+    <string name="server_error_uploads_unsupported">Komputer ini belum bisa menerima berkas. Perbarui OpenRho di sana.</string>
+    <string name="server_error_chat_connectors_unsupported">Komputer ini belum punya konektor obrolan. Perbarui OpenRho di sana.</string>
+    <string name="server_error_archiving_unsupported">Komputer ini belum bisa mengarsipkan. Perbarui OpenRho di sana.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho tidak diizinkan mengakses perangkat di jaringan lokal Anda. Aktifkan Perangkat di sekitar untuk OpenRho di Pengaturan, lalu coba lagi.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Sesi tanpa judul</string>
+    <string name="server_session_title_untitled">Obrolan baru</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell dihentikan paksa</string>
     <string name="server_tool_shell_exit_code">Perintah berakhir dengan kode %1$d</string>
-    <string name="server_notice_session_update">Pembaruan sesi</string>
+    <string name="server_notice_session_update">Pembaruan obrolan</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Koneksi gagal</string>
@@ -97,8 +97,8 @@
     <string name="server_pairing_origin_path">memuat jalur, padahal server harus berada di akar alamatnya</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Komputer Anda</string>
+    <string name="server_friendly_name_numbered">Komputer %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Koneksi terputus setelah pesan dikirim, jadi pesan mungkin sudah diterima.</string>
@@ -109,8 +109,8 @@
     <string name="server_error_load_server_details">Gagal memuat detail server</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah pernah digunakan. Buat kode baru di Desktop OpenRho (Pengaturan → Memasangkan).</string>
-    <string name="server_error_pairing_unsupported">Server ini tidak mendukung tautan pemasangan. Perbarui OpenRho di server Anda, atau masukkan server secara manual.</string>
+    <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah dipakai. Buat yang baru di OpenRho pada komputer Anda: Machines → Pasangkan Ponsel (versi lama: Pengaturan → Memasangkan).</string>
+    <string name="server_error_pairing_unsupported">Komputer ini belum mengenal tautan pemasangan. Perbarui OpenRho di sana, atau masukkan alamatnya sendiri.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL server HTTP atau HTTPS yang valid.</string>
@@ -125,9 +125,9 @@
     <string name="server_error_list_folder">Server gagal menampilkan isi folder ini</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Gagal memuat proyek dan sesi</string>
-    <string name="server_error_load_session_family">Gagal memuat keluarga sesi</string>
-    <string name="server_error_load_session_ancestry">Gagal memuat silsilah sesi aktif</string>
+    <string name="server_error_load_projects_and_sessions">Gagal memuat proyek dan obrolan</string>
+    <string name="server_error_load_session_family">Gagal memuat pembantu obrolan itu</string>
+    <string name="server_error_load_session_ancestry">Gagal memuat obrolan yang aktif</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Sudah dijawab di tempat lain</string>

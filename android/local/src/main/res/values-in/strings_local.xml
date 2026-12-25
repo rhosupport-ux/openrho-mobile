@@ -2,13 +2,13 @@
 <resources>
     <string name="local_this_phone">Ponsel ini</string>
     <string name="local_this_tablet">Tablet ini</string>
-    <string name="local_chat_gone">Sesi ini sudah hilang</string>
-    <string name="local_chat_delete_failed">Gagal menghapus sesi ini</string>
+    <string name="local_chat_gone">Obrolan ini sudah tidak ada</string>
+    <string name="local_chat_delete_failed">Gagal menghapus obrolan ini</string>
     <!-- %1$s is “phone” or “tablet”. -->
-    <string name="local_chat_save_failed">Gagal menyimpan sesi ini di %1$s</string>
+    <string name="local_chat_save_failed">Gagal menyimpan obrolan di %1$s ini</string>
     <string name="local_still_answering">Masih menjawab. Hentikan dulu, atau tunggu.</string>
-    <string name="local_answering_elsewhere">Masih menjawab di sesi lain. Hentikan yang itu dulu, atau tunggu.</string>
-    <string name="local_text_only">Model di %1$s hanya membaca teks. Kirim ini ke komputer Anda.</string>
+    <string name="local_answering_elsewhere">Masih menjawab di obrolan lain. Hentikan yang itu dulu, atau tunggu.</string>
+    <string name="local_text_only">Model di %1$s ini hanya membaca teks. Kirim ini ke komputer Anda.</string>
     <string name="local_no_words">Model berhenti sebelum menjawab. Katakan dengan kata lain, atau pilih model lebih besar.</string>
     <string name="local_model_stopped">Model di %1$s berhenti. Kirim ulang pesan, atau pilih model lebih kecil.</string>
     <string name="local_left_the_app">Jawaban berhenti saat Anda keluar dari aplikasi. Model di %1$s hanya bisa menjawab saat aplikasi terbuka.</string>
@@ -16,12 +16,12 @@
     <string name="local_tool_stopped">Dihentikan</string>
     <!-- %1$s is a computer’s name. -->
     <string name="local_computer_silent">%1$s tidak menjawab.</string>
-    <string name="local_hand_over_too_old">%1$s belum bisa mengambil alih sesi. Perbarui OpenRho di sana.</string>
+    <string name="local_hand_over_too_old">%1$s belum bisa mengambil alih obrolan. Perbarui OpenRho di sana.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
-    <string name="local_hand_over_failed">Gagal menyerahkan sesi ini ke %1$s. %2$s</string>
+    <string name="local_hand_over_failed">Gagal menyerahkan obrolan ini ke %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_no_model">Tidak ada model di %1$s. Pilih satu di Pengaturan, di bawah Model.</string>
-    <string name="local_model_gone">Model sesi ini tidak lagi di %1$s. Pilih yang lain.</string>
+    <string name="local_model_gone">Model obrolan ini tidak lagi ada di %1$s ini. Pilih yang lain.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Masuk ditutup, jadi tidak ada yang berubah. Tekan lagi saat Anda siap.</string>

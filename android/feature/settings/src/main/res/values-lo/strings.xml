@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">ແນະນຳ</string>
     <string name="settings_language_all_header">ພາສາທັງໝົດ</string>
     <string name="settings_language_no_matches">ບໍ່ມີພາສາທີ່ກົງກັນ</string>
+    <string name="settings_language_machine_made">ເຮັດໂດຍເຄື່ອງຈັກ. ບອກພວກເຮົາວ່າມີຫຍັງຜິດ.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">ທົດລອງ</string>
@@ -103,12 +104,12 @@
     <string name="settings_keydoor_let_in">ຍອມໃຫ້ໂທລະສັບນີ້ເຂົ້າໃນ</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s ຍັງບໍ່ຮູ້ຈັກໂທລະສັບນີ້. ຍອມໃຫ້ເຂົ້າຄັ້ງດຽວ ແລ້ວເຈົ້າຈະເຫັນຜູ້ໃຫ້ບໍລິການຂອງມັນຢູ່ນີ້ ແລະ ໃສ່ລະຫັດຈາກບ່ອນໃດກໍໄດ້.</string>
     <string name="settings_keydoor_start">ສະແກນລະຫັດ</string>
-    <string name="settings_keydoor_hint">ເທິງຄອມພິວເຕີຂອງເຈົ້າ ເປີດ “ເຄື່ອງ” ໃນ OpenRho ແລ້ວເລືອກ “ໃຫ້ໂທລະສັບເພີ່ມລະຫັດ”.</string>
+    <string name="settings_keydoor_hint">ໃນຄອມພິວເຕີຂອງເຈົ້າ, ເປີດ Machines ໃນ OpenRho ແລ້ວເລືອກ Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">ບໍ່ມີກ້ອງ?</string>
     <string name="settings_keydoor_use_digits">ໃຊ້ໝາຍເລກແທນ</string>
-    <string name="settings_keydoor_without_camera">ເທິງຄອມພິວເຕີຂອງເຈົ້າ ເປີດ “ເຄື່ອງ” ໃນ OpenRho ແລ້ວເລືອກ “ໃຫ້ໂທລະສັບເພີ່ມລະຫັດ”. ໃຊ້ໝາຍເລກກໍໄດ້ຄືກັນ.</string>
-    <string name="settings_keydoor_camera_off">ອະນຸຍາດໃຫ້ກ້ອງໃນການຕັ້ງຄ່າ ເພື່ອສະແກນລະຫັດເທິງຄອມພິວເຕີຂອງເຈົ້າ ຫລື ໃຊ້ໝາຍເລກແທນ.</string>
-    <string name="settings_keydoor_digits">ເທິງຄອມພິວເຕີຂອງເຈົ້າ ເລືອກ “ບໍ່ມີກ້ອງ?” ໃຕ້ລະຫັດ ແລ້ວພິມໝາຍເລກນີ້:</string>
+    <string name="settings_keydoor_without_camera">ໃນຄອມພິວເຕີຂອງເຈົ້າ, ເປີດ Machines ໃນ OpenRho ແລ້ວເລືອກ Let a Phone Add Keys. ໃຊ້ຕົວເລກກໍໄດ້ຄືກັນ.</string>
+    <string name="settings_keydoor_camera_off">ອະນຸຍາດໃຫ້ເຂົ້າເຖິງກ້ອງໃນການຕັ້ງຄ່າເພື່ອສະແກນລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ, ຫຼື ໃຊ້ຕົວເລກແທນ.</string>
+    <string name="settings_keydoor_digits">ໃນຄອມພິວເຕີຂອງເຈົ້າ, ເລືອກ “ບໍ່ມີກ້ອງ?” ຢູ່ລຸ່ມລະຫັດ ແລ້ວພິມຕົວເລກນີ້:</string>
     <string name="settings_keydoor_answer">ຈາກນັ້ນພິມເລກສີ່ຕົວທີ່ຄອມພິວເຕີຂອງເຈົ້າສະແດງ:</string>
     <string name="settings_keydoor_answer_label">ເລກສີ່ຕົວ</string>
     <plurals name="settings_keydoor_wrong">
@@ -117,10 +118,10 @@
     <string name="settings_keydoor_scan_instead">ສະແກນລະຫັດແທນ</string>
     <string name="settings_keydoor_connecting">ກຳລັງເຊື່ອມຕໍ່ໄປຫາ %1$s…</string>
     <string name="settings_keydoor_connected">ເຊື່ອມຕໍ່ໄປຫາ %1$s ແລ້ວ</string>
-    <string name="settings_keydoor_other_code">ນັ້ນແມ່ນລະຫັດອື່ນ. ສະແກນລະຫັດໃຕ້ “ໃຫ້ໂທລະສັບເພີ່ມລະຫັດ” ເທິງຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_keydoor_other_code">ນັ້ນແມ່ນລະຫັດອື່ນ. ສະແກນລະຫັດທີ່ຢູ່ລຸ່ມ Let a Phone Add Keys ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
     <string name="settings_keydoor_unsupported">OpenRho ເທິງ %1$s ເກົ່າເກີນໄປສຳລັບສິ່ງນີ້. ອັບເດດຢູ່ບ່ອນນັ້ນກ່ອນ ແລ້ວລອງໃໝ່.</string>
-    <string name="settings_keydoor_closed">ລະຫັດນັ້ນໝົດເວລາແລ້ວ. ເລືອກ “ໃຫ້ໂທລະສັບເພີ່ມລະຫັດ” ເທິງຄອມພິວເຕີຂອງເຈົ້າອີກຄັ້ງ.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s ບໍ່ແມ່ນຄອມພິວເຕີທີ່ສະແດງລະຫັດ ສະນັ້ນຈຶ່ງບໍ່ໄດ້ເຊື່ອມຕໍ່ຫຍັງເລີຍ. ປ່ຽນໄປໃຊ້ຄອມພິວເຕີນັ້ນກ່ອນ ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_keydoor_closed">ລະຫັດນັ້ນໝົດເວລາແລ້ວ. ເລືອກ Let a Phone Add Keys ໃນຄອມພິວເຕີຂອງເຈົ້າອີກຄັ້ງ.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ບໍ່ແມ່ນຄອມພິວເຕີທີ່ສະແດງລະຫັດ, ຈຶ່ງບໍ່ມີຫຍັງເຊື່ອມຕໍ່. ສະຫຼັບໄປຄອມພິວເຕີນັ້ນກ່ອນ ແລ້ວລອງໃໝ່.</string>
     <string name="settings_keydoor_wrong_digits">ພະຍາຍາມຜິດ 3 ຄັ້ງແລ້ວ. ເລີ່ມໃໝ່ດ້ວຍເລກໃໝ່.</string>
     <string name="settings_keydoor_unreachable">ເຊື່ອມຕໍ່ %1$s ບໍ່ໄດ້. ກວດເບິ່ງວ່າມັນເປີດຢູ່ ແລະ OpenRho ກໍເປີດຢູ່.</string>
     <string name="settings_keydoor_other">ບໍ່ໄດ້ຜົນ. ລອງໃໝ່.</string>
@@ -129,7 +130,7 @@
     <string name="settings_keydoor_key_format">ນັ້ນບໍ່ຄ້າຍຄືລະຫັດ API.</string>
     <string name="settings_keydoor_key_refused">%1$s ບັນທຶກລະຫັດນັ້ນບໍ່ໄດ້.</string>
     <string name="settings_keydoor_key_footer">ມີສະເພາະ %1$s ເທົ່ານັ້ນທີ່ເປີດລະຫັດນີ້ໄດ້. ມັນຖືກບັນທຶກໄວ້ບ່ອນນັ້ນ ແລະ ບໍ່ມີໂທລະສັບໃດອ່ານກັບຄືນໄດ້.</string>
-    <string name="settings_keydoor_away_footer">ລະຫັດຖືກບັນທຶກໄວ້ໃນ %1$s. ຈາກນີ້ເຈົ້າເພີ່ມລະຫັດ OpenAI ແລະ Google ໄດ້. ອື່ນໆຕ້ອງເຮັດເທິງຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_keydoor_away_footer">ລະຫັດຖືກບັນທຶກໄວ້ໃນ %1$s. ຈາກບ່ອນນີ້ ເຈົ້າສາມາດເພີ່ມລະຫັດ OpenAI ແລະ Google ໄດ້. ສ່ວນສິ່ງອື່ນທັງໝົດແມ່ນເຮັດຢູ່ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">ການເຊື່ອມຕໍ່</string>
@@ -235,7 +236,7 @@
     <string name="settings_connectors_may_never">ບໍ່ໃຊ້</string>
     <string name="settings_connectors_may_reads">ອ່ານ</string>
     <string name="settings_connectors_allow_title">ອະນຸຍາດ %1$s ບໍ?</string>
-    <string name="settings_connectors_allow_away">ມັນຈະໃຊ້ %1$s ໂດຍບໍ່ຖາມເຈົ້າ ລວມທັງເທິງເຊີບເວີຂອງເຈົ້າ</string>
+    <string name="settings_connectors_allow_away">ມັນຈະໃຊ້ %1$s ໂດຍບໍ່ຖາມເຈົ້າ, ໃນຄອມພິວເຕີຂອງເຈົ້າຄືກັນ.</string>
     <string name="settings_connectors_no_lock">ໂທລະສັບນີ້ບໍ່ມີລັອກໜ້າຈໍ. ຕັ້ງໜຶ່ງໃນການຕັ້ງຄ່າຂອງ Android ກ່ອນ, ແລ້ວເລືອກ ອະນຸຍາດ ອີກຄັ້ງ</string>
     <string name="settings_connectors_may_note">ຖາມກ່ອນ: ຕົວແທນຈະຖາມທຸກຄັ້ງກ່ອນໃຊ້ມັນ. ອະນຸຍາດ: ມັນຖາມກ່ອນສົ່ງ ຫຼື ລຶບເທົ່ານັ້ນ. ບໍ່ໃຊ້: ບໍ່ມີຕົວແທນໃຊ້ມັນເລີຍ. ອ່ານ, ຈົນເຈົ້າເລືອກ: ຕົວແທນອ່ານດ້ວຍມັນ ແລະ ຖາມກ່ອນປ່ຽນຫຍັງ.</string>
     <string name="settings_connectors_change_failed">ແກ້ໄຂ %1$s ບໍ່ໄດ້</string>
@@ -377,7 +378,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">ຢາກເບິ່ງ ຫຼື ເອົາໂທລະສັບທີ່ເຂົ້າຫາເຊີບເວີໄດ້ອອກ, ເປີດ Machines ໃນ OpenRho ຢູ່ນັ້ນ.</string>
+    <string name="settings_servers_phones_footer">ເພື່ອເບິ່ງ ຫຼື ເອົາໂທລະສັບທີ່ສາມາດເຂົ້າເຖິງຄອມພິວເຕີອອກ, ໃຫ້ເປີດ Machines ໃນ OpenRho ຢູ່ທີ່ນັ້ນ.</string>
     <string name="settings_servers_header">ເຊີບເວີ</string>
     <string name="settings_servers_edit_server">ແກ້ໄຂ %1$s…</string>
     <string name="settings_servers_rename_message">ຊື່ນີ້ໃຊ້ສະເພາະ %1$s ນີ້ເທົ່ານັ້ນ. ເວັ້ນວ່າງໄວ້ເພື່ອໃຊ້ຊື່ຂອງເຊີບເວີເອງ.</string>
@@ -415,7 +416,7 @@
     <string name="settings_at_work_now_sign_in_failed">ເຂົ້າສູ່ລະບົບລົ້ມເຫລວ</string>
     <string name="settings_at_work_now_processor">ໂປຣເຊສເຊີ</string>
     <string name="settings_at_work_now_memory">ຄວາມຈຳ</string>
-    <string name="settings_at_work_now_disk">ດີສ্ক</string>
+    <string name="settings_at_work_now_disk">ດິສກ໌</string>
     <string name="settings_at_work_now_percent_busy">ໃຊ້ງານແລ້ວ %1$d%%</string>
     <string name="settings_at_work_now_free">ເຫຼືອ %1$s</string>
     <string name="settings_at_work_now_free_of">ເຫຼືອ %1$s ຈາກ %2$s</string>

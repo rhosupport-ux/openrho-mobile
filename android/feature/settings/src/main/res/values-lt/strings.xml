@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Siūloma</string>
     <string name="settings_language_all_header">Visos kalbos</string>
     <string name="settings_language_no_matches">Nėra atitinkančių kalbų</string>
+    <string name="settings_language_machine_made">Sukūrė mašina. Pasakykite mums, kas negerai.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentinis</string>
@@ -109,13 +110,13 @@
     <string name="settings_keydoor_let_in">Įleisti šį telefoną</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s dar nepažįsta šio telefono. Įleiskite jį vieną kartą, paskui čia matysite jo teikėjus ir galėsite pridėti raktus iš bet kurios vietos.</string>
     <string name="settings_keydoor_start">Nuskaityti kodą</string>
-    <string name="settings_keydoor_hint">Serveryje atidarykite Machines programoje OpenRho ir pasirinkite „Leisti telefonui pridėti raktus“.</string>
+    <string name="settings_keydoor_hint">Savo kompiuteryje atidarykite „Machines“ programoje „OpenRho“ ir pasirinkite „Let a Phone Add Keys“.</string>
     <string name="settings_keydoor_no_camera">Nėra kameros?</string>
     <string name="settings_keydoor_use_digits">Naudoti skaičių</string>
-    <string name="settings_keydoor_without_camera">Serveryje atidarykite Machines programoje OpenRho ir pasirinkite „Leisti telefonui pridėti raktus“. Veikia ir su skaičiumi.</string>
-    <string name="settings_keydoor_camera_off">Leiskite kameros prieigą Nustatymuose, kad nuskaitytumėte serveryje rodomą kodą, arba naudokite skaičių.</string>
-    <string name="settings_keydoor_digits">Serveryje po kodu pasirinkite „Nėra kameros?“ ir įveskite šį skaičių:</string>
-    <string name="settings_keydoor_answer">Paskui įveskite keturis skaičius, kuriuos rodo serveris:</string>
+    <string name="settings_keydoor_without_camera">Savo kompiuteryje atidarykite „Machines“ programoje „OpenRho“ ir pasirinkite „Let a Phone Add Keys“. Tai veikia ir su skaičiumi.</string>
+    <string name="settings_keydoor_camera_off">Nustatymuose leiskite naudoti kamerą, kad nuskaitytumėte kodą kompiuteryje, arba vietoj to naudokite skaičių.</string>
+    <string name="settings_keydoor_digits">Savo kompiuteryje po kodu pasirinkite „Nėra kameros?“ ir įveskite šį skaičių:</string>
+    <string name="settings_keydoor_answer">Tada įveskite keturis skaičius, kuriuos rodo jūsų kompiuteris:</string>
     <string name="settings_keydoor_answer_label">Keturi skaičiai</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Ne tas skaičius. Liko %1$d bandymas.</item>
@@ -126,10 +127,10 @@
     <string name="settings_keydoor_scan_instead">Vieto to nuskaityti kodą</string>
     <string name="settings_keydoor_connecting">Jungiamasi prie %1$s…</string>
     <string name="settings_keydoor_connected">Prisijungta prie %1$s</string>
-    <string name="settings_keydoor_other_code">Tai kitas kodas. Nuskaitykite tą, kuris yra po „Leisti telefonui pridėti raktus“ serveryje.</string>
+    <string name="settings_keydoor_other_code">Tai kitas kodas. Nuskaitykite tą, kuris yra po „Let a Phone Add Keys“ savo kompiuteryje.</string>
     <string name="settings_keydoor_unsupported">OpenRho serveryje %1$s per senas tam. Atnaujinkite jį ten ir paskui bandykite dar kartą.</string>
-    <string name="settings_keydoor_closed">To kodo laikas baigėsi. Serveryje vėl pasirinkite „Leisti telefonui pridėti raktus“.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s nėra serveris, kuris rodo kodą, todėl nieko nebuvo prijungta. Pirmiausia peršokite prie to serverio ir bandykite dar kartą.</string>
+    <string name="settings_keydoor_closed">Šio kodo galiojimas baigėsi. Savo kompiuteryje vėl pasirinkite „Let a Phone Add Keys“.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nėra tas kompiuteris, kuris rodo kodą, todėl niekas nebuvo prijungta. Pirmiausia perjunkite į tą kompiuterį, tada bandykite dar kartą.</string>
     <string name="settings_keydoor_wrong_digits">Trys neteisingi bandymai. Pradėkite iš naujo su naujais skaičiais.</string>
     <string name="settings_keydoor_unreachable">Nepavyko pasiekti %1$s. Patikrinkite, ar jis įjungtas ir ar OpenRho atidaryta.</string>
     <string name="settings_keydoor_other">Nepavyko. Bandykite dar kartą.</string>
@@ -138,7 +139,7 @@
     <string name="settings_keydoor_key_format">Ne panašu į API raktą.</string>
     <string name="settings_keydoor_key_refused">%1$s negalėjo išsaugoti to rakto.</string>
     <string name="settings_keydoor_key_footer">Tik %1$s gali atverti raktą. Jis išsaugotas ten, ir joks telefonas negali jo perskaityti.</string>
-    <string name="settings_keydoor_away_footer">Raktai saugomi serveryje %1$s. Iš čia galite pridėti OpenAI ir Google raktus. Visas kita atliekama serveryje.</string>
+    <string name="settings_keydoor_away_footer">Raktai saugomi %1$s. Čia galite pridėti OpenAI ir Google raktus. Visa kita atliekama jūsų kompiuteryje.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Jungtys</string>
@@ -247,7 +248,7 @@
     <string name="settings_connectors_may_never">Niekada</string>
     <string name="settings_connectors_may_reads">Skaitymas</string>
     <string name="settings_connectors_allow_title">Leisti %1$s?</string>
-    <string name="settings_connectors_allow_away">Jis naudos %1$s jūsų neklaudamas, įskaitant ir jūsų serverį.</string>
+    <string name="settings_connectors_allow_away">Tai naudos %1$s jūsų neklausiant, taip pat ir jūsų kompiuteryje.</string>
     <string name="settings_connectors_no_lock">Šiame telefone nėra ekrano užrakto. Nustatykite jį „Android“ nustatymuose, tada vėl pasirinkite „Leista“.</string>
     <string name="settings_connectors_may_note">Klausti: agentai klausia kiekvieną kartą prieš jį naudodami. Leista: jie klausia tik prieš siųsdami arba trindami. Niekada: joks agentas nenaudoja. Skaitymas, kol nepasirinksite kitaip: agentai juo skaito ir klausia prieš ką nors pakeitę.</string>
     <string name="settings_connectors_change_failed">Nepavyko pakeisti %1$s</string>
@@ -395,7 +396,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Kad matytumėte arba pašalintumėte telefonus, galinčius pasiekti serverį, atidarykite „Machines“ programoje OpenRho ten.</string>
+    <string name="settings_servers_phones_footer">Norėdami peržiūrėti ar pašalinti telefonus, galinčius pasiekti kompiuterį, jame atidarykite „Machines“ programoje „OpenRho“.</string>
     <string name="settings_servers_header">Serveriai</string>
     <string name="settings_servers_edit_server">Redaguoti %1$s…</string>
     <string name="settings_servers_rename_message">Pavadinimą naudoja tik %1$s. Palikite lauką tuščią, kad būtų naudojamas serverio pavadinimas.</string>

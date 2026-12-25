@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Hvað má það gera?</string>
-    <string name="settings_may_do_every_chat">Í hverri setu</string>
-    <string name="settings_may_do_every_chat_footer">Breyttu það í valmynd þeirrar setu. Fyrir öll settu, breyttu það á netþjunni þinni.</string>
+    <string name="settings_may_do_every_chat">Hvert spjall</string>
+    <string name="settings_may_do_every_chat_footer">Breyttu því fyrir eitt spjall í valmynd þess spjalls. Fyrir öll spjöll skaltu breyta því á tölvunni þinni.</string>
     <string name="settings_may_do_mode_ask">Spyrðu mig fyrst</string>
     <string name="settings_may_do_mode_big">Spyrðu um stóra atriði</string>
     <string name="settings_may_do_mode_go">Áfram</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Taka aftur %1$s</string>
     <string name="settings_may_do_take_back_footer">Taktu ein aftur, þá spyr það þig aftur.</string>
-    <string name="settings_may_do_place_chat">Í einni setu</string>
+    <string name="settings_may_do_place_chat">Í einu spjalli</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">Í möppunni %1$s</string>
     <string name="settings_may_do_place_one_folder">Í einni möppu</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Með %1$s</string>
     <string name="settings_may_do_place_one_connector">Með einum tengi</string>
-    <string name="settings_may_do_place_everywhere">Örvall á þessum netþjunni</string>
-    <string name="settings_may_do_place_computer">Á þessum netþjunni</string>
+    <string name="settings_may_do_place_everywhere">Alls staðar á þessari tölvu</string>
+    <string name="settings_may_do_place_computer">Á þessari tölvu</string>
     <string name="settings_may_do_load_failed_title">Ekki tókst að hlaða hvað það má gera.</string>
-    <string name="settings_may_do_update_title">Uppfæru OpenRho á netþjunni þinni.</string>
+    <string name="settings_may_do_update_title">Uppfæra OpenRho á tölvunni þinni</string>
     <string name="settings_may_do_update_description">Útgáfan þess hefur ekki þennan lista enn.</string>
 </resources>

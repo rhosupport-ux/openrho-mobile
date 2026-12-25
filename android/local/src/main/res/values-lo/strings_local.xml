@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">ໂທລະສັບເຄື່ອງນີ້</string>
+    <string name="local_this_tablet">ແທັບເລັດເຄື່ອງນີ້</string>
+    <string name="local_chat_gone">ແຊັດນີ້ບໍ່ມີແລ້ວ</string>
+    <string name="local_chat_delete_failed">ບໍ່ສາມາດລຶບການສົນທະນານີ້ໄດ້</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">ບັນທຶກແຊັດນີ້ໃນອຸປະກອນນີ້ (%1$s) ບໍ່ໄດ້</string>
+    <string name="local_still_answering">ກຳລັງຕອບຢູ່. ຢຸດກ່ອນ ຫຼື ລໍຖ້າ.</string>
+    <string name="local_answering_elsewhere">ກຳລັງຕອບໃນການສົນທະນາອື່ນຢູ່. ຢຸດອັນນັ້ນກ່ອນ ຫຼື ລໍຖ້າ.</string>
+    <string name="local_text_only">ຕົວແບບໃນ %1$s ນີ້ອ່ານໄດ້ສະເພາະຂໍ້ຄວາມເທົ່ານັ້ນ. ສົ່ງອັນນີ້ໄປທີ່ຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="local_no_words">ຕົວແບບຢຸດກ່ອນທີ່ຈະຕອບ. ລອງເວົ້າດ້ວຍຄຳອື່ນ ຫຼື ເລືອກຕົວແບບທີ່ໃຫຍ່ກວ່າ.</string>
+    <string name="local_model_stopped">ຕົວແບບໃນ %1$s ນີ້ຢຸດແລ້ວ. ສົ່ງຂໍ້ຄວາມອີກຄັ້ງ ຫຼື ເລືອກຕົວແບບທີ່ນ້ອຍກວ່າ.</string>
+    <string name="local_left_the_app">ການຕອບຢຸດລົງເມື່ອເຈົ້າອອກຈາກແອັບ. ຕົວແບບໃນ %1$s ນີ້ສາມາດຕອບໄດ້ໃນຂະນະທີ່ແອັບເປີດຢູ່ເທົ່ານັ້ນ.</string>
+    <string name="local_question_answered">ຄຳຖາມນີ້ມີຄົນຕອບແລ້ວ</string>
+    <string name="local_tool_stopped">ຢຸດແລ້ວ</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s ບໍ່ໄດ້ຕອບ.</string>
+    <string name="local_hand_over_too_old">%1$s ຍັງຮັບແຊັດບໍ່ໄດ້. ອັບເດດ OpenRho ຢູ່ບ່ອນນັ້ນ.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">ສົ່ງແຊັດນີ້ໃຫ້ %1$s ບໍ່ໄດ້. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">ບໍ່ມີໂມເດວໃນອຸປະກອນນີ້ (%1$s). ເອົາມາໄດ້ໃນການຕັ້ງຄ່າ, ພາຍໃຕ້ ໂມເດວ.</string>
+    <string name="local_model_gone">ໂມເດວຂອງແຊັດນີ້ບໍ່ຢູ່ໃນອຸປະກອນນີ້ (%1$s) ແລ້ວ. ເລືອກອັນອື່ນ.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">ການເຂົ້າສູ່ລະບົບຖືກປິດ, ສະນັ້ນຈຶ່ງບໍ່ມີຫຍັງປ່ຽນແປງ. ແຕະອີກຄັ້ງເມື່ອເຈົ້າພ້ອມແລ້ວ.</string>
+    <string name="local_connector_sign_in_failed">ການເຂົ້າສູ່ລະບົບຢູ່ບ່ອນນີ້ບໍ່ສຳເລັດ. ຖ້າຜູ້ສ້າງການເຊື່ອມຕໍ່ໃຫ້ລະຫັດມາ, ໃຫ້ວາງລະຫັດແລ້ວລອງໃໝ່.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">ບໍ່ມີການຕອບກັບຈາກທີ່ຢູ່ນີ້. ກວດເບິ່ງທີ່ຢູ່ ແລະ ກວດວ່າ %1$s ນີ້ເຊື່ອມຕໍ່ອິນເຕີເນັດຢູ່.</string>
+    <string name="local_connector_not_a_connector">ທີ່ຢູ່ນີ້ຕອບ, ແຕ່ບໍ່ແມ່ນຕົວເຊື່ອມຕໍ່. ກວດກັບຜູ້ທີ່ໃຫ້ມັນເຈົ້າ.</string>
+    <string name="local_connector_already_here">ຕົວເຊື່ອມຕໍ່ນີ້ມີຢູ່ບ່ອນນີ້ແລ້ວ.</string>
+    <string name="local_connector_no_tools">ຕົວເຊື່ອມຕໍ່ນີ້ຍັງບໍ່ມີເຄື່ອງມື.</string>
+    <string name="local_connector_bad_address">ນີ້ບໍ່ແມ່ນທີ່ຢູ່. ມັນຄວນຄ້າຍກັບ https://example.com/mcp.</string>
+    <string name="local_connector_full">ເປີດເຄື່ອງມືຢູ່ %1$d ອັນ ແລະ ໂມເດວໃນໂທລະສັບແຍກຫຼາຍກວ່ານັ້ນບໍ່ໄດ້. ປິດໜຶ່ງອັນກ່ອນ.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">ອຸປະກອນນີ້ (%1$s) ບັນທຶກສິ່ງນີ້ບໍ່ໄດ້. ກວດເບິ່ງວ່າຍັງມີພື້ນທີ່ເຫຼືອບໍ.</string>
+</resources>

@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">ක්‍රියාත්මකයි</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">අවසන්</string>
+    <string name="session_state_pull_request_open">ඒකාබද්ධ කිරීමේ ඉල්ලීම විවෘතයි</string>
+    <string name="session_state_merged">ඒකාබද්ධ කළා</string>
+    <string name="session_state_needs_you">ඔබ අවශ්‍යයි</string>
+    <string name="session_state_needs_you_sign_in">ඔබ අවශ්‍යයි: පිවිසෙන්න</string>
+    <string name="session_state_working">වැඩ කරමින්</string>
+    <string name="session_state_waiting">රැඳී සිටී</string>
+    <string name="session_state_waiting_timer">ටයිමරයක් එනතුරු රැඳී සිටී</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">%1$s දක්වා ටයිමරයක් එනතුරු රැඳී සිටී</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">සීමාව එනතුරු රැඳී සිටී</string>
+    <string name="session_state_waiting_limit_until">%1$s දක්වා සීමාව එනතුරු රැඳී සිටී</string>
+    <string name="session_state_waiting_agent">නියෝජිතයෙකු එනතුරු රැඳී සිටී</string>
+    <string name="session_state_waiting_agent_until">%1$s දක්වා නියෝජිතයෙකු එනතුරු රැඳී සිටී</string>
+    <string name="session_state_stopped">නැවතුණි</string>
+    <string name="session_state_stopped_error">නැවතුණි: දෝෂයක්</string>
+    <string name="session_state_stopped_credit">නැවතුණි: ක්‍රෙඩිට් නැත</string>
+    <string name="session_state_stopped_limit">නැවතුණි: සැලැස්මේ සීමාව</string>
+    <string name="session_state_stopped_by_you">නැවතුණි: ඔබ විසින්</string>
+    <string name="session_state_unknown">නොදනී</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">සජීවී</string>
+    <string name="session_pushed_closed">වසා ඇත</string>
+    <string name="session_pushed_draft">කෙටුම්පත</string>
+    <string name="session_pushed_conflict">ගැටුමක්</string>
+    <string name="session_pushed_checks_failed">පරීක්ෂා අසාර්ථකයි</string>
+    <string name="session_pushed_needs_work">වැඩ අවශ්‍යයි</string>
+    <string name="session_pushed_checks_running">පරීක්ෂා සිදුවෙමින්</string>
+    <string name="session_pushed_reviewed">සමාලෝචනය කළා</string>
+    <string name="session_pushed_pushed">තල්ලු කළා</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">කෙලින්ම %1$s වෙත තල්ලු කළා</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, ගොනු %2$d, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, ගොනු %2$d, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">තවත් %1$d</item>
+        <item quantity="other">තවත් %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">අඩවිය විවෘත කරන්න</string>
+    <string name="session_pushed_view_pull_request">ඒකාබද්ධ කිරීමේ ඉල්ලීම බලන්න</string>
+    <string name="session_pushed_open_pull_request">ඒකාබද්ධ කිරීමේ ඉල්ලීම විවෘත කරන්න</string>
+    <string name="session_pushed_sign_in">පරීක්ෂා මෙහි බැලීමට ඔබේ පරිගණකයේ GitHub වෙත පිවිසෙන්න.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">ක්‍රියාත්මක උප නියෝජිතයින්, ස්ක්‍රිප්ට් සහ ෂෙල් පෙන්වන්න</string>
     <string name="session_background_work_collapsed_description">හකුළා ඇත</string>
     <string name="session_background_work_expanded_description">දිග හැර ඇත</string>
     <string name="session_background_work_open_subagent_label">උප නියෝජිතයාගේ සැසිය විවෘත කරන්න</string>
     <string name="session_background_work_show_shell_label">ෂෙල් ප්‍රතිදානය පෙන්වන්න</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">නිර්දේශිතයි</string>
+    <string name="session_for_you_placeholder">ඔබේම වචනවලින් කියන්න</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">ඉලක්කය පෙන්වන්න</string>
     <string name="session_goal_following">ඉලක්කය අනුගමනය කරමින්</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">පෝලිම්ගත කරන්න</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">සැසිය අරඹන ස්ථානය තෝරන්න</string>
+    <string name="session_draft_computer_choose">පරිගණකය තෝරන්න</string>
     <string name="session_project_choose_folder">ෆෝල්ඩරය තෝරන්න…</string>
     <string name="session_project_all_projects">සියලු ව්‍යාපෘති</string>
     <string name="session_project_selected_description">තෝරා ඇත</string>
@@ -62,9 +113,19 @@
     <string name="session_folder_empty_title">ෆෝල්ඩර නැත</string>
     <string name="session_folder_search_empty_title">“%1$s” සඳහා ප්‍රතිඵල නැත</string>
     <string name="session_folder_search_empty_message">අක්ෂර වින්‍යාසය බලන්න හෝ වෙනත් සෙවුමක් කරන්න.</string>
+    <string name="session_files_title">ගොනු</string>
+    <string name="session_files_search">ගොනු සොයන්න</string>
+    <string name="session_files_menu">තවත්</string>
+    <string name="session_files_show_hidden">සැඟවූ ගොනු පෙන්වන්න</string>
+    <string name="session_files_empty">මෙම ෆෝල්ඩරයේ කිසිවක් නැත.</string>
+    <string name="session_files_no_match">එම නමින් ගොනුවක් නැත.</string>
+    <string name="session_files_open_failed">ෆෝල්ඩරය විවෘත කළ නොහැකි විය</string>
+    <string name="session_files_search_failed">මෙම ෆෝල්ඩරය සෙවිය නොහැකි විය</string>
+    <string name="session_files_add_to_message">පණිවිඩයට එක් කරන්න</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">සේවාදායකය සංස්කරණය කරන්න…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">අපි මුලින්ම කුමක් කරමුද?</string>
     <string name="session_starter_prompt_pick_label">එය පණිවිඩයට ඇතුළත් කරන්න</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">නැවත නම් කිරීමට නොහැකි විය</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">ෆෝක් කරන්න</string>
     <string name="session_toggle_on_description">සක්‍රියයි</string>
     <string name="session_toggle_off_description">අක්‍රියයි</string>
+    <string name="session_menu_thinking">සිතීම</string>
+    <string name="session_menu_thinking_open">සැමවිට විවෘතයි</string>
+    <string name="session_menu_thinking_folded">නැවූ</string>
+    <string name="session_menu_thinking_hidden">සැඟවූ</string>
+    <string name="session_guard_menu_title">කොපමණ නිදහසේ වැඩ කළ හැකිද?</string>
+    <string name="session_guard_mode_ask">පළමුව මගෙන් අසන්න</string>
+    <string name="session_guard_mode_big">විශාල දේවල් සඳහා අසන්න</string>
+    <string name="session_guard_mode_go">කෙළින්ම කරගෙන යන්න</string>
+    <string name="session_guard_go_sign_description">Just Go ක්‍රියාත්මකයි. කිසිවක් අසන්නේ නැත. විශාල දේවල් ගැන නැවත ඇසීමට තට්ටු කරන්න.</string>
+    <string name="session_guard_switch_on_computer">ඔබේ පරිගණකයෙන් එය ක්‍රියාත්මක කරන්න</string>
+    <string name="session_read_answers_aloud">පිළිතුරු හඬ නඟා කියවන්න</string>
     <string name="session_export">අපනයනය කරන්න</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +160,18 @@
     <string name="session_sheet_unknown_description">නොදන්නා</string>
     <string name="session_sheet_context_tokens">ටෝකන %1$s</string>
     <string name="session_sheet_cost">වියදම</string>
+    <string name="session_timers">ටයිමර</string>
+    <string name="session_timers_every">සෑම %1$s කටම</string>
+    <string name="session_timers_next">ඊළඟ: %1$s</string>
+    <string name="session_timers_waits">%1$s සඳහා රැඳී සිටී</string>
+    <string name="session_timers_paused">විරාමයක</string>
+    <string name="session_timers_last_failed">අවසාන ධාවනය අසාර්ථක විය</string>
+    <string name="session_timers_options">%1$s සඳහා විකල්ප</string>
+    <string name="session_timers_pause">විරාමය</string>
+    <string name="session_timers_resume">නැවත ආරම්භ කරන්න</string>
+    <string name="session_timers_delete">ටයිමරය මකන්න</string>
+    <string name="session_timers_delete_title">මෙම ටයිමරය මකන්නද?</string>
+    <string name="session_timers_failed">ටයිමරය වෙනස් කළ නොහැකි විය</string>
     <string name="session_sheet_media">මාධ්‍ය</string>
     <string name="session_sheet_media_value">ගොනු සහ සබැඳි</string>
     <string name="session_delete_session">සැසිය මකන්න</string>
@@ -150,6 +234,8 @@
     <string name="session_menu_export_expanded_description">දිග හැර ඇත</string>
     <string name="session_menu_export_collapsed_description">හකුළා ඇත</string>
     <string name="session_info">සැසි තොරතුරු</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s හි දිගටම කරගෙන යන්න</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">සැසිය පූරණය කිරීමට නොහැකි විය</string>
     <string name="session_location_share_failed_title">ස්ථානය බෙදාගැනීමට නොහැකි විය</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">පණිවිඩය යවන්න</string>
     <string name="session_stop_description">නවත්වන්න</string>
+    <string name="session_talk_title">Rho සමඟ කතා කරන්න</string>
+    <string name="session_talk_how">ඔබට අවශ්‍ය දේ පවසා විරාම කරන්න: Rho හඬ නඟා පිළිතුරු දෙයි. එය නැවැත්වීමට, ඒ අතරතුර කතා කරන්න හෝ බෝලය තට්ටු කරන්න.</string>
+    <string name="session_talk_stays_here">නොමිලේ, යතුරක් අවශ්‍ය නැත. ඔබේ හඬ මෙම උපාංගයේම පවතී; මෙම චැට් එකට යන්නේ වචන පමණි.</string>
+    <string name="session_talk_leaves">යතුරක් අවශ්‍ය නැත. මෙම උපාංගයට ඔබේ භාෂාවෙන් කථනය වචන බවට පත් කිරීමට තවමත් තනිවම නොහැක, එබැවින් එහි කථන සේවාව නිෂ්පාදකයාගේ සේවාදායකයන් තුළ එය කරයි. වචන මෙම චැට් එකට යයි.</string>
+    <string name="session_talk_needs_key">ඔබ තෝරාගත් හඬට තවම යතුරක් නැත. ඒ වන තුරු ඔබට නොමිලේ කතා කළ හැකිය.</string>
+    <string name="session_talk_needs_update">ඔබ තෝරාගත් හඬට ඔබේ පරිගණකයේ නව OpenRho අවශ්‍යයි. ඒ වන තුරු ඔබට නොමිලේ කතා කළ හැක.</string>
+    <string name="session_talk_start">කතා කිරීම ආරම්භ කරන්න</string>
     <string name="session_start_voice_call_description">හඬ ඇමතුමක් අරඹන්න</string>
     <string name="session_model_level_default">පෙරනිමිය</string>
 
@@ -287,6 +380,20 @@
     <string name="session_move_failed_reason">සැසිය ගෙන යාමට නොහැකි විය</string>
     <string name="session_delivery_waiting_to_send">යැවීමට රැඳී සිටිමින්</string>
     <string name="session_create_failed">සැසිය සෑදීමට නොහැකි විය.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">මෙහි යමක් ආරම්භ කිරීමට මෙම පරිගණකයේ OpenRho යාවත්කාලීන කරන්න.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s ක්‍රියාත්මක කළ නොහැකි විය. පණිවිඩය රැඳී සිටී.</string>
+    <string name="session_chat_connectors_title">සම්බන්ධක</string>
+    <string name="session_chat_connectors_loading">පූරණය වෙමින්…</string>
+    <string name="session_chat_connectors_empty">මෙම පරිගණකය සම්බන්ධක සපයන්නේ නැත.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">තව ටිකක් කියවයි: ටෝකන %1$s</string>
+    <string name="session_chat_connectors_not_ready">සම්බන්ධ කර නැත</string>
+    <string name="session_chat_connectors_connect_hint">ඔබේ පරිගණකයේ එය සම්බන්ධ කරන්න.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">ක්‍රියාත්මක දේ සෑම පිළිතුරකටම ටිකක් එක් කරයි: ටෝකන් ආසන්න වශයෙන් %1$s.</string>
+    <string name="session_chat_connectors_free">සියල්ල අක්‍රියයි. මෙම කතාබහට අවශ්‍ය දේ ක්‍රියාත්මක කරන්න. එක් එක්ක සෑම පිළිතුරකටම ටිකක් එක් කරයි.</string>
     <string name="session_switch_agent_failed">නියෝජිතයා මාරු කිරීමට නොහැකි විය: %1$s</string>
     <string name="session_switch_model_failed">ආකෘතිය මාරු කිරීමට නොහැකි විය: %1$s</string>
     <string name="session_pending_send_now_failed_details">යැවීමට ඇති පණිවිඩය දැන් යැවීමට නොහැකි විය: %1$s</string>
@@ -331,6 +438,11 @@
     <string name="session_context_accessibility_value">ටෝකන %2$s න් %1$d%% භාවිත කර ඇත</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">මගේ බාගැනීම් බලා ඉවත් කළ හැකි දේ කියන්න. තවම කිසිවක් වෙනස් නොකරන්න.</string>
+    <string name="session_no_models_title">එක් දෙයක් ඉතිරියි, ඔබේ පරිගණකයේ</string>
+    <string name="session_no_models_note">එහි OpenRho අහන්නේ කුමකින් සිතිය යුතුද කියායි. එකක් තෝරන්න, එවිට මෙතැනින් එය සමඟ කතා කළ හැක.</string>
+    <string name="session_no_models_done">අවසන්, ආරම්භ කරන්න</string>
+    <string name="session_starter_set_up">OpenRho හි %1$s සකස් කිරීමට මට උදව් කරන්න.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ප්‍රතිදානය නැවුම් කිරීමට නොහැකි විය</string>

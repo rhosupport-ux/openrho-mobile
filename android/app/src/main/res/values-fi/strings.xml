@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Jaettujen kohteiden lisäys epäonnistui</string>
-    <string name="app_alert_open_session_failed_title">Istunnon avaaminen epäonnistui</string>
+    <string name="app_alert_open_session_failed_title">Keskustelun avaaminen epäonnistui</string>
     <string name="app_alert_pairing_failed_title">Laiteparin muodostus palvelimen kanssa epäonnistui</string>
     <string name="app_pairing_confirm">Muodosta laitepari</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Muokkaa: %1$s</string>
     <string name="app_servers_remove_description">Poista %1$s</string>
     <string name="app_servers_remove_confirm_title">Poistetaanko %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Osoite ja salasana poistetaan tältä %1$s-laitteelta. Tämä ei vaikuta palvelimen istuntoihin.</string>
+    <string name="app_servers_remove_confirm_message">Tämä unohtaa osoitteen ja salasanan tässä %1$s:ssä. Palvelimen keskustelut eivät muutu.</string>
     <string name="app_servers_remove_confirm">Poista palvelin</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Tarkista, että tietokone on päällä, OpenRho on siinä auki ja tämä puhelin on samassa Wi-Fi-verkossa.</string>
-    <string name="app_error_check_computer">Tarkista, että tietokone on päällä ja OpenRho on siinä auki.</string>
+    <string name="app_error_check_same_network">Tarkista, että tietokone on päällä, OpenRho on auki siinä ja tämä puhelin on samassa Wi-Fi-verkossa.</string>
+    <string name="app_error_check_computer">Tarkista, että tietokone on päällä ja OpenRho on auki siinä.</string>
     <string name="app_error_check_address">Tarkista, ettei osoitteessa ole kirjoitusvirheitä. Jos sen lopussa on .ts.net, ota Tailscale käyttöön tässä puhelimessa.</string>
     <string name="app_error_check_internet">Tarkista tämän puhelimen internetyhteys.</string>
     <string name="app_error_phase">Vaihe: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Valinnainen</string>
     <string name="app_connection_progress_pairing">Muodostetaan laiteparia</string>
     <string name="app_connection_progress_connecting">Yhdistetään</string>
-    <string name="app_connection_progress_loading_sessions">Ladataan istuntoja</string>
+    <string name="app_connection_progress_loading_sessions">Ladataan keskusteluja</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Muodostetaanko laitepari palvelimen %1$s kanssa?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Laiteparin muodostus</string>
     <string name="app_error_phase_connect">Yhdistä</string>
-    <string name="app_error_phase_load_sessions">Lataa istunnot</string>
+    <string name="app_error_phase_load_sessions">Lataa keskustelut</string>
     <string name="app_error_candidate_detail">Vaihtoehto %1$d: %2$s</string>
     <string name="app_error_invalid_address">Ei käytettävissä (virheellinen osoite)</string>
     <string name="app_error_title_pair">Laiteparin muodostus epäonnistui</string>
-    <string name="app_error_title_load_sessions">Istuntojen lataus epäonnistui</string>
+    <string name="app_error_title_load_sessions">Keskustelujen lataus epäonnistui</string>
     <string name="app_error_title_connect">Yhdistäminen palvelimeen %1$s epäonnistui</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Yhteys kohteeseen %1$s epäonnistui</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">Palvelin</string>
+    <string name="app_resonance_server_fallback_name">Oma tietokoneesi</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nimi</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Leikepöytä on tyhjä</string>
     <string name="app_paste_not_a_pairing_link">Tämä ei ole pariliitoslinkki</string>
-    <string name="app_server_no_longer_saved">Tätä palvelinta ei enää ole tallennettu laitteelle %1$s. Avaa istunto yhdistämällä palvelimeen uudelleen.</string>
-    <string name="app_session_no_longer_available">Istunto on ehkä poistettu tai palvelin ei ole käytettävissä.</string>
+    <string name="app_server_no_longer_saved">Tätä palvelinta ei enää ole tallennettu tähän %1$s:ssä. Yhdistä siihen uudelleen, niin keskustelu aukeaa.</string>
+    <string name="app_session_no_longer_available">Se on ehkä poistettu, tai palvelin ei ehkä ole saatavilla.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Yhdistetty palvelimeen %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Jos haluat poistaa tilisi, kirjaudu ulos, kirjaudu uudelleen sisään ja poista tili 5 minuutin kuluessa. Näin varmistamme, että se olet sinä.</string>
     <string name="app_account_delete_apple_plan">Sinulla on tilaus App Storessa. Peruuta se ensin siellä ja poista sitten tilisi.</string>
     <string name="app_account_delete_failed">Tiliäsi ei voitu poistaa. Yritä uudelleen tai kirjoita osoitteeseen support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Tililläsi ei vielä ole palvelimia. Avaa OpenRho-työpöytäsovellus palvelimellasi ja kirjaudu siellä samalla tilillä.</string>
+    <string name="app_account_no_servers">Tilillä ei ole vielä palvelimia. Avaa OpenRho tietokoneellasi ja kirjaudu sinne samalla tilillä.</string>
     <string name="app_account_server_online">Yhteydessä</string>
     <string name="app_account_server_offline">Ei yhteyttä</string>
     <string name="app_account_no_browser">Tässä puhelimessa ei ole kirjautumiseen tarvittavaa selainta. Asenna tai ota selain käyttöön ja yritä uudelleen.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Säilytä tilaukseni</string>
     <string name="app_plans_cancel_at_google">Peruuta Googlessa</string>
     <string name="app_plans_delete_first">Google Play uusii yhä pakettiasi. Peruuta se ensin siellä ja poista sitten tilisi.</string>
-    <string name="app_pairing_invalid_code">Tuo ei ole OpenRho-pariliitoskoodi. Avaa palvelimellasi OpenRho-työpöytäsovelluksessa Asetukset → Laiteparin muodostus ja skannaa sen QR-koodi tai kopioi linkki.</string>
+    <string name="app_pairing_invalid_code">Tuo ei ole OpenRho-laitaparikoodi. Avaa OpenRho tietokoneessasi ja siellä Machines → Pair a Phone (vanhemmissa versioissa: Settings → Pairing), laluita sen QR-koodi tai kopioi linkki.</string>
     <string name="app_pairing_unusable_address">Pariliitoskoodin osoitetta ”%1$s” ei voitu käyttää: se %2$s.</string>
-    <string name="app_pairing_loopback">Palvelin kuuntelee vain osoitetta localhost, joten tämä %1$s ei saa siihen yhteyttä. Muodosta laitepari sen sijaan OpenRho-työpöytäsovelluksessa kohdassa Asetukset → Laiteparin muodostus. Näin se onnistuu mistä tahansa verkosta.</string>
+    <string name="app_pairing_loopback">Tämä palvelin kuuntelee vain localhostia, joten tämä %1$s ei pääse siihen. Muodosta laitepari OpenRhon kohdasta Machines → Pair a Phone tietokoneessasi (vanhemmissa versioissa: Settings → Pairing) – se toimii mistä verkosta tahansa.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Palvelinta, jolle jaoit, ei enää ole tallennettu tälle laitteelle. Yhdistä siihen uudelleen ja yritä jakamista uudestaan.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">viimeksi käytetty</string>
-    <string name="app_server_form_hint_new">Liitä pariliitoslinkki OpenRho-työpöytäsovelluksen Asetukset → Muodostetaan laiteparia -kohdasta tai käytä osoitetta ja salasanaa, joilla OpenRho-palvelimesi toimii.</string>
+    <string name="app_server_form_hint_new">Liitä pariliitoslinkki OpenRhon kohdasta Machines → Pair a Phone tietokoneessasi (vanhemmissa versioissa: Settings → Pairing) tai käytä OpenRho-palvelimesi osoitetta ja salasanaa.</string>
     <string name="app_server_form_hint_edit_paired">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu. Palvelimeen on muodostettu laitepari, joten sen salasana on istuntotunniste. Skannaa uusi pariliitoskoodi salasanan muuttamisen sijaan.</string>
     <string name="app_server_form_hint_edit">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu.</string>
-    <string name="app_account_unreachable">Kirjautumista ei voi tavoittaa juuri nyt. Tarkista Internet-yhteytesi tai yhdistä palvelin sen sijaan.</string>
+    <string name="app_account_unreachable">Kirjautumista ei saada yhteyttä juuri nyt. Tarkista internetsi tai yhdistä tietokoneesi.</string>
 </resources>

@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Agenten werden geladen…</string>
     <string name="composer_agent_server_default">Serverstandard</string>
     <string name="composer_agent_default_title">Standardagent</string>
-    <string name="composer_agent_default_footer">Neue Sitzungen starten mit diesem Agenten. Jede Sitzung merkt sich deine Auswahl.</string>
+    <string name="composer_agent_default_footer">Neue Chats starten mit diesem Agenten. Jeder Chat merkt sich den, den du auswählst.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Sucher</string>
@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Prüfe die Schreibweise oder suche nach etwas anderem.</string>
     <string name="composer_model_load_failed_title">Modelle konnten nicht geladen werden</string>
     <string name="composer_model_empty_title">Keine Modelle</string>
-    <string name="composer_model_empty_message">Verbinde einen Anbieter in OpenRho auf deinem Server und versuche es dann erneut.</string>
+    <string name="composer_model_empty_message">Verbinde einen Anbieter in OpenRho auf deinem Computer und versuche es dann erneut.</string>
     <string name="composer_model_unfavorite">Favorit entfernen</string>
     <string name="composer_model_favorite">Als Favorit markieren</string>
     <string name="composer_model_choose_description">Modell auswählen</string>
@@ -160,7 +160,7 @@
     <string name="composer_attachment_menu_paste">Einfügen</string>
     <string name="composer_attachment_menu_connectors">Konnektoren</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Neue Sitzung</string>
+    <string name="composer_autocomplete_new_session">Neuer Chat</string>
     <string name="composer_autocomplete_skill">Fähigkeit</string>
     <string name="composer_autocomplete_subagent">Unteragent</string>
     <string name="composer_autocomplete_command">Befehl</string>
@@ -170,7 +170,7 @@
     <string name="composer_autocomplete_skill_description">Fähigkeit, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Unteragent, %1$s</string>
     <string name="composer_autocomplete_file_description">Datei, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sitzung, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Chat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Befehl, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Befehl, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -201,9 +201,9 @@
     <string name="composer_guard_wipe">%1$s komplett löschen</string>
     <string name="composer_guard_delete_folder">den gesamten Ordner %1$s löschen</string>
     <string name="composer_guard_delete_many">viele Dateien in %1$s löschen</string>
-    <string name="composer_guard_delete_outside">%1$s außerhalb des Ordners dieser Sitzung löschen</string>
+    <string name="composer_guard_delete_outside">%1$s außerhalb des Ordners dieses Chats löschen</string>
     <string name="composer_guard_delete_work">nicht in Git gespeicherte Arbeit verwerfen</string>
-    <string name="composer_guard_overwrite">%1$s außerhalb des Ordners dieser Sitzung ändern</string>
+    <string name="composer_guard_overwrite">%1$s außerhalb des Ordners dieses Chats ändern</string>
     <string name="composer_guard_send_mail">eine E-Mail in deinem Namen senden</string>
     <string name="composer_guard_send_web">etwas an %1$s senden</string>
     <string name="composer_guard_send_github">in deinem Namen auf GitHub posten</string>
@@ -216,16 +216,16 @@
     <string name="composer_guard_money">Geld ausgeben: %1$s</string>
     <string name="composer_guard_secret_read">%1$s lesen, wo Schlüssel oder Passwörter liegen</string>
     <string name="composer_guard_secret_write">%1$s ändern, wo Schlüssel oder Passwörter liegen</string>
-    <string name="composer_guard_install_add">%1$s auf diesem Server installieren</string>
-    <string name="composer_guard_install_remove">%1$s von diesem Server entfernen</string>
+    <string name="composer_guard_install_add">%1$s auf diesem Computer installieren</string>
+    <string name="composer_guard_install_remove">%1$s von diesem Computer entfernen</string>
     <string name="composer_guard_install_connector">den Connector %1$s hinzufügen</string>
     <string name="composer_guard_system_admin">als Administrator arbeiten</string>
-    <string name="composer_guard_system_startup">etwas automatisch auf diesem Server starten</string>
+    <string name="composer_guard_system_startup">etwas von selbst auf diesem Computer starten</string>
     <string name="composer_guard_system_firewall">die Firewall oder den Virenschutz ändern</string>
-    <string name="composer_guard_system_settings">eine Einstellung dieses Servers ändern</string>
+    <string name="composer_guard_system_settings">eine Einstellung dieses Computers ändern</string>
     <string name="composer_guard_rules">ändern, was es selbst tun darf</string>
-    <string name="composer_guard_server">auf %1$s zugreifen, einen anderen Server</string>
-    <string name="composer_guard_server_admin">als Administrator auf %1$s zugreifen, einen anderen Server</string>
+    <string name="composer_guard_server">auf %1$s, einen anderen Computer, zugreifen</string>
+    <string name="composer_guard_server_admin">als Administrator auf %1$s, einen anderen Computer, zugreifen</string>
     <string name="composer_guard_hidden">etwas ausführen, das vorher niemand lesen kann</string>
     <string name="composer_guard_change_file">%1$s ändern</string>
     <string name="composer_guard_change_command">einen Befehl ausführen, der etwas ändert</string>
@@ -234,6 +234,12 @@
     <string name="composer_guard_connector_send">etwas mit %1$s senden</string>
     <string name="composer_guard_connector_delete">etwas in %1$s löschen</string>
     <string name="composer_guard_connector_unmarked">%1$s verwenden, das nicht angibt, ob es etwas ändert</string>
+    <string name="composer_guard_private">%1$s wird von %2$s über %3$s gelesen.</string>
+    <string name="composer_guard_private_unknown">%1$s wird von einem Modell gelesen, das dieser Computer nicht benennen kann.</string>
+    <string name="composer_guard_private_mail">Deine E-Mails</string>
+    <string name="composer_guard_private_keys">Eine Schlüsseldatei</string>
+    <string name="composer_guard_private_server">Inhalte eines Servers</string>
+    <string name="composer_guard_private_other">Etwas Privates von dir</string>
     <string name="composer_guard_where">Wo</string>
     <string name="composer_guard_to">An</string>
     <string name="composer_guard_about">Thema</string>
@@ -244,15 +250,15 @@
     <string name="composer_guard_why">Warum</string>
     <string name="composer_guard_undo">Rückgängig</string>
     <string name="composer_guard_publish_where">%1$s, für alle, die es nutzen</string>
-    <string name="composer_guard_computer_place">%1$s, auf dem Server</string>
+    <string name="composer_guard_computer_place">%1$s, auf dem Computer</string>
     <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
     <string name="composer_guard_look_only">Nur ansehen</string>
     <string name="composer_guard_may_change">Darf Dinge ändern</string>
-    <string name="composer_guard_scope_chat">In dieser Sitzung</string>
+    <string name="composer_guard_scope_chat">In diesem Chat</string>
     <string name="composer_guard_scope_folder">In diesem Ordner</string>
     <string name="composer_guard_scope_server">Auf diesem Server</string>
     <string name="composer_guard_scope_connector">Mit diesem Connector</string>
-    <string name="composer_guard_scope_everywhere">Überall auf diesem Server</string>
+    <string name="composer_guard_scope_everywhere">Überall auf diesem Computer</string>
     <string name="composer_guard_level_choice_description">Was dort erlaubt ist</string>
     <string name="composer_guard_level_look_stopped">Das ist mehr als nur Ansehen: Es wurde gestoppt und %1$s erfährt, dass nur Ansehen erlaubt ist.</string>
     <string name="composer_guard_level_look">Liest und listet auf. OpenRho stoppt jeden Befehl, der nicht als lesend bekannt ist.</string>
@@ -262,7 +268,7 @@
     <string name="composer_guard_allowed_from_now">Ab jetzt erlaubt: %1$s. In den Einstellungen unter „Was darf es tun“ zurücknehmen.</string>
     <string name="composer_guard_scope_selected">Ausgewählt</string>
     <string name="composer_guard_yes_once">Ja, einmal</string>
-    <string name="composer_guard_yes_chat">Ja, in dieser Sitzung</string>
+    <string name="composer_guard_yes_chat">Ja, in diesem Chat</string>
     <string name="composer_guard_always">Immer…</string>
     <string name="composer_guard_asked_each_time">Jedes Mal nachfragen</string>
     <string name="composer_guard_always_allow">Immer erlauben</string>

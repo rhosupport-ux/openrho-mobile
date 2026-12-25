@@ -2,13 +2,13 @@
 <resources>
     <string name="local_this_phone">Aquest mòbil</string>
     <string name="local_this_tablet">Aquesta tauleta</string>
-    <string name="local_chat_gone">Aquesta sessió ja no hi és</string>
-    <string name="local_chat_delete_failed">No s\'ha pogut suprimir aquesta sessió</string>
+    <string name="local_chat_gone">Aquest xat ja no hi és</string>
+    <string name="local_chat_delete_failed">No s\'ha pogut suprimir aquest xat</string>
     <!-- %1$s is “phone” or “tablet”. -->
-    <string name="local_chat_save_failed">No s\'ha pogut desar aquesta sessió en aquest %1$s</string>
+    <string name="local_chat_save_failed">No s\'ha pogut desar aquest xat en aquest %1$s</string>
     <string name="local_still_answering">Encara està responent. Atura-la primer, o espera.</string>
-    <string name="local_answering_elsewhere">Encara està responent en una altra sessió. Atura-la primer, o espera.</string>
-    <string name="local_text_only">El model d\'aquest %1$s només llegeix text. Envia això al teu servidor.</string>
+    <string name="local_answering_elsewhere">Encara està responent en un altre xat. Atura aquell primer o espera.</string>
+    <string name="local_text_only">El model d\'aquest %1$s només llegeix text. Envia-ho al teu ordinador.</string>
     <string name="local_no_words">El model s\'ha aturat abans de respondre. Digues-ho d\'altra manera, o tria un model més gran.</string>
     <string name="local_model_stopped">El model d\'aquest %1$s s\'ha aturat. Envia el missatge de nou, o tria un model més petit.</string>
     <string name="local_left_the_app">La resposta s\'ha aturat quan has sortit de l\'aplicació. Un model d\'aquest %1$s només pot respondre mentre l\'aplicació està oberta.</string>
@@ -16,12 +16,12 @@
     <string name="local_tool_stopped">Aturat</string>
     <!-- %1$s is a computer’s name. -->
     <string name="local_computer_silent">%1$s no ha respost.</string>
-    <string name="local_hand_over_too_old">%1$s encara no pot prendre el control d\'una sessió. Actualitza l\'OpenRho allà.</string>
+    <string name="local_hand_over_too_old">%1$s encara no pot assumir un xat. Actualitza OpenRho allà.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
-    <string name="local_hand_over_failed">No s\'ha pogut passar aquesta sessió a %1$s. %2$s</string>
+    <string name="local_hand_over_failed">No s\'ha pogut passar aquest xat a %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_no_model">No hi ha cap model en aquest %1$s. Obten-ne un a Configuració, a Models.</string>
-    <string name="local_model_gone">El model d\'aquesta sessió ja no és en aquest %1$s. Tria\'n un altre.</string>
+    <string name="local_model_gone">El model d\'aquest xat ja no és en aquest %1$s. Tria\'n un altre.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">L\'inici de sessió s\'ha tancat, i no ha canviat res. Torna-hi a tocar quan estiguis a punt.</string>

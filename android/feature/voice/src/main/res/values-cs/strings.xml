@@ -22,7 +22,7 @@
     <string name="voice_unmute">Zrušit ztlumení</string>
     <string name="voice_stage_pause">Pozastavit</string>
     <string name="voice_stage_camera">Fotoaparát</string>
-    <string name="voice_transcript_empty">Řekněte něco své relaci.</string>
+    <string name="voice_transcript_empty">Řekněte něco svému agentovi.</string>
     <string name="voice_transcript_you">Vy</string>
     <string name="voice_transcript_user_line_description">Vy: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Naslouchá</string>
     <string name="voice_status_ending">Ukončování…</string>
     <string name="voice_status_ended">Ukončeno</string>
-    <string name="voice_session_new_title">Nová relace</string>
+    <string name="voice_session_new_title">Nový chat</string>
     <string name="voice_call_note_builtin_fallback">Tento hovor používá vestavěného delegátora</string>
 
     <!-- Floating call tag and spoken length -->
@@ -105,7 +105,7 @@
     <string name="voice_provider_state_offline">Bez připojení</string>
     <string name="voice_provider_place_phone">Tento telefon</string>
     <string name="voice_provider_place_tablet">Tento tablet</string>
-    <string name="voice_provider_brand_computer_account">Účet vašeho serveru</string>
+    <string name="voice_provider_brand_computer_account">Účet vašeho počítače</string>
     <string name="voice_provider_brand_openai_account">Váš účet OpenAI</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
@@ -113,10 +113,10 @@
     <string name="voice_provider_key_placeholder">API klíč %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Klíč na vašem serveru</string>
+    <string name="voice_key_source_server_row_title">Klíč na vašem počítači</string>
     <string name="voice_key_source_phone_footer">Hovory používají váš vlastní klíč OpenAI nebo xAI.</string>
-    <string name="voice_key_source_server_footer">Hovory používají klíč %1$s z vašeho serveru.</string>
-    <string name="voice_key_source_opencode_footer">Hovory se účtují vašemu pracovnímu prostoru v OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">Hovory používají klíč %1$s z vašeho počítače.</string>
+    <string name="voice_key_source_opencode_footer">Hovory se účtují na účet, pod kterým je váš počítač přihlášen.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Nastavit na tomto telefonu</string>
@@ -124,19 +124,19 @@
     <string name="voice_fix_choose_provider">Vybrat poskytovatele</string>
     <string name="voice_fix_update_opencode">Aktualizovat OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s potřebuje pro hlasové hovory novější verzi OpenRho.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Váš server potřebuje pro hlasové hovory novější verzi OpenRho.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Váš počítač potřebuje pro hlasové hovory nový OpenRho.</string>
     <string name="voice_diagnosis_no_key">%1$s nemá klíč pro hlasové hovory.</string>
-    <string name="voice_diagnosis_your_server_no_key">Váš server nemá klíč pro hlasové hovory.</string>
+    <string name="voice_diagnosis_your_server_no_key">Váš počítač nemá klíč pro hlasové hovory.</string>
     <string name="voice_diagnosis_unreachable">Nepodařilo se připojit k %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Nepodařilo se připojit k vašemu serveru.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Nepodařilo se připojit k vašemu počítači.</string>
     <string name="voice_diagnosis_failed">%1$s nemohl zahájit hovor.</string>
-    <string name="voice_diagnosis_your_server_failed">Váš server nemohl zahájit hovor.</string>
+    <string name="voice_diagnosis_your_server_failed">Váš počítač nemohl zahájit hovor.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI nepřijalo klíč pro tento %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Přidejte svůj API klíč %1$s, abyste mohli volat přes tento %2$s.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Tento telefon teď nemůže převést řeč na text. Zkuste to znovu za okamžik.</string>
-    <string name="voice_error_microphone_denied">Chcete-li mluvit se svou relací, povolte v nastavení přístup k mikrofonu.</string>
+    <string name="voice_error_microphone_denied">Povolte v Nastavení přístup k mikrofonu, abyste mohli mluvit se svým agentem.</string>
     <string name="voice_error_audio_format_unavailable">Zvukový formát zařízení není podporován.</string>
     <string name="voice_error_audio_engine_rejected">Nepodařilo se spustit zvuk hovoru. Zkuste to za chvíli znovu.</string>
     <string name="voice_error_server_unsupported">Tento server potřebuje pro hlasové hovory novější verzi OpenRho</string>
@@ -184,9 +184,9 @@
     <string name="voice_open_link_card_title">Otevřít %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Relace</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live předává úkoly přímo relaci na obrazovce. Chcete-li použít relaci OpenRho, vyberte OpenAI jako poskytovatele hlasu.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s předává úkoly přímo relaci na obrazovce. Chcete-li použít relaci OpenRho, změňte hlasový model na GPT-Live.</string>
+    <string name="voice_delegator_session_fallback">Chat</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live předává přímo chatu na obrazovce. Chcete-li použít chat v OpenRho, vyberte poskytovatele hlasu OpenAI.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s předává přímo chatu na obrazovce. Chcete-li použít chat v OpenRho, přepněte hlasový model na GPT-Live.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
@@ -201,25 +201,25 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Zkontrolovat klíč</string>
-    <string name="voice_maker_problem_add_key">Přidat klíč na svém serveru</string>
+    <string name="voice_maker_problem_add_key">Přidejte klíč na svém počítači</string>
     <string name="voice_maker_problem_no_credit">Kredit došel</string>
     <string name="voice_maker_problem_busy">Vytíženo. Zkuste to znovu za chvíli.</string>
     <string name="voice_maker_problem_too_long">Příliš dlouhé</string>
     <string name="voice_maker_problem_unsupported">Tento model to nepodporuje.</string>
     <string name="voice_maker_problem_maker_down">Neodpovídá</string>
-    <string name="voice_maker_says_key_refused">%1$s nepřijal klíč na vašem serveru.</string>
-    <string name="voice_maker_says_no_key">%1$s nemá klíč na vašem serveru.</string>
+    <string name="voice_maker_says_key_refused">%1$s nepřijal klíč na vašem počítači.</string>
+    <string name="voice_maker_says_no_key">%1$s nemá klíč na vašem počítači.</string>
     <string name="voice_maker_says_no_credit">%1$s došel kredit.</string>
     <string name="voice_maker_says_busy">%1$s je teď vytížené.</string>
     <string name="voice_maker_says_too_long">%1$s nemůže přečíst tolik textu.</string>
     <string name="voice_maker_says_unsupported">%1$s tento hlas nepodporuje.</string>
     <string name="voice_maker_says_maker_down">%1$s neodpovídá.</string>
     <string name="voice_maker_says_no_answer">%1$s neodpovědělo.</string>
-    <string name="voice_maker_needs_newer_openrho">Váš server potřebuje novější OpenRho.</string>
+    <string name="voice_maker_needs_newer_openrho">Váš počítač potřebuje nový OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Váš %2$s to čte.</string>
     <string name="voice_maker_writes_instead">%1$s Váš %2$s to zapsal.</string>
     <string name="voice_maker_error_broken">Zvuk se nepodařilo dokončit.</string>
-    <string name="voice_maker_error_needs_update">Aktualizujte OpenRho na svém serveru.</string>
+    <string name="voice_maker_error_needs_update">Aktualizujte OpenRho v počítači</string>
     <string name="voice_maker_sample_text">Ahoj, jsem připravený číst vaše odpovědi.</string>
     <string name="voice_maker_price_see">Cena: viz %1$s</string>
     <string name="voice_maker_price_free">Zdarma</string>

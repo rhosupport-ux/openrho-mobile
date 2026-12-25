@@ -66,20 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Kunde inte nå OpenRho-servern</string>
     <string name="server_error_folder_gone">Mappen finns inte längre</string>
-    <string name="server_error_uploads_unsupported">Den här servern stöder inte bilagor. Uppdatera OpenRho på din server.</string>
-    <string name="server_error_archiving_unsupported">Den här servern stöder inte arkivering. Uppdatera OpenRho på din server.</string>
+    <string name="server_error_uploads_unsupported">Den här datorn tar inte emot filer än. Uppdatera OpenRho på den.</string>
+    <string name="server_error_chat_connectors_unsupported">Den här datorn har inga chattanslutningar. Uppdatera OpenRho på den.</string>
+    <string name="server_error_archiving_unsupported">Den här datorn arkiverar inte än. Uppdatera OpenRho på den.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho får inte nå enheter i ditt lokala nätverk. Aktivera Enheter i närheten för OpenRho i Inställningar och försök igen.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Namnlös session</string>
+    <string name="server_session_title_untitled">Ny chatt</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Skal</string>
     <string name="server_tool_shell_killed">Skalet tvångsavslutades</string>
     <string name="server_tool_shell_exit_code">Kommandot avslutades med kod %1$d</string>
-    <string name="server_notice_session_update">Sessionsuppdatering</string>
+    <string name="server_notice_session_update">Chattuppdatering</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Anslutningen misslyckades</string>
@@ -102,8 +103,8 @@
     <string name="server_pairing_origin_path">innehåller en sökväg, men servern måste finnas på adressens rotnivå</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Din dator</string>
+    <string name="server_friendly_name_numbered">Dator %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Anslutningen bröts efter att meddelandet skickades, så det kan ha kommit fram.</string>
@@ -114,8 +115,8 @@
     <string name="server_error_load_server_details">Kunde inte ladda serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Den här parkopplingskoden har gått ut eller redan använts. Skapa en ny i OpenRho på datorn (Inställningar → Parar ihop).</string>
-    <string name="server_error_pairing_unsupported">Den här servern stöder inte parningslänkar. Uppdatera OpenRho på din server eller lägg till servern manuellt.</string>
+    <string name="server_error_pairing_expired">Den här parkopplingskoden har upphört att gälla eller används redan. Skapa en ny i OpenRho på din dator: Maskiner → Para ihop en telefon (äldre versioner: Inställningar → Parar ihop).</string>
+    <string name="server_error_pairing_unsupported">Den här datorn känner inte till parningslänkar än. Uppdatera OpenRho på den, eller ange adressen själv.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Ange en giltig server-URL med HTTP eller HTTPS.</string>
@@ -130,9 +131,9 @@
     <string name="server_error_list_folder">Servern kunde inte lista mappens innehåll</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Kunde inte ladda projekt och sessioner</string>
-    <string name="server_error_load_session_family">Kunde inte ladda sessionsfamiljen</string>
-    <string name="server_error_load_session_ancestry">Kunde inte ladda den aktiva sessionens överordnade sessioner</string>
+    <string name="server_error_load_projects_and_sessions">Kunde inte ladda projekt och chattar</string>
+    <string name="server_error_load_session_family">Kunde inte ladda chattens helpers</string>
+    <string name="server_error_load_session_ancestry">Kunde inte ladda den aktiva chatten</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Redan besvarad på annat håll</string>
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">Max</string>
     <string name="server_delivery_steering">Styrning</string>
     <string name="server_delivery_queued">I kö</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Svarar utan internet</string>
 </resources>

@@ -3,5 +3,5 @@
     <string name="system_home_widget_ask_description">Spørg OpenRho fra din startskærm, eller tryk på mikrofonen for at tale.</string>
     <string name="system_home_widget_ask_placeholder">Spørg om alt…</string>
     <string name="system_home_widget_ask_placeholder_short">Spørg…</string>
-    <string name="system_home_widget_ask_new_session_in">Ny session i %1$s</string>
+    <string name="system_home_widget_ask_new_session_in">Ny chat i %1$s</string>
 </resources>

@@ -48,12 +48,12 @@
     <string name="session_pushed_open_site">Site openen</string>
     <string name="session_pushed_view_pull_request">Pull request bekijken</string>
     <string name="session_pushed_open_pull_request">Pull request openen</string>
-    <string name="session_pushed_sign_in">Meld je aan bij GitHub op je computer om checks hier te zien.</string>
+    <string name="session_pushed_sign_in">Meld je aan bij GitHub op je computer om hier de controles te zien.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Actieve subagents, scripts en shells tonen</string>
     <string name="session_background_work_collapsed_description">Samengevouwen</string>
     <string name="session_background_work_expanded_description">Uitgevouwen</string>
-    <string name="session_background_work_open_subagent_label">Sessie van de subagent openen</string>
+    <string name="session_background_work_open_subagent_label">Open de chat van de subagent</string>
     <string name="session_background_work_show_shell_label">Uitvoer van de shell tonen</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Aanbevolen</string>
@@ -98,8 +98,8 @@
     <string name="session_delivery_steer">Bijsturen</string>
     <string name="session_delivery_queue">In wachtrij plaatsen</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Kies waar de sessie start</string>
-    <string name="session_draft_computer_choose">Server kiezen</string>
+    <string name="session_draft_project_choose_label">Kies waar de chat begint</string>
+    <string name="session_draft_computer_choose">Kies Computer</string>
     <string name="session_project_choose_folder">Map kiezen…</string>
     <string name="session_project_all_projects">Alle projecten</string>
     <string name="session_project_selected_description">Geselecteerd</string>
@@ -130,8 +130,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Hernoemen mislukt</string>
     <string name="session_sheet_status_description">Status</string>
-    <string name="session_rename_title">Sessie hernoemen</string>
-    <string name="session_untitled_title">Sessie</string>
+    <string name="session_rename_title">Chat hernoemen</string>
+    <string name="session_untitled_title">Chat</string>
     <string name="session_pin">Vastzetten</string>
     <string name="session_pinned">Vastgezet</string>
     <string name="session_unread">Ongelezen</string>
@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Vraag bij grote dingen</string>
     <string name="session_guard_mode_go">Gewoon werken</string>
     <string name="session_guard_go_sign_description">Gewoon werken staat aan. Er wordt niets gevraagd. Tik om weer gevraagd te worden bij grote dingen.</string>
-    <string name="session_guard_switch_on_computer">Zet dit aan op je computer</string>
+    <string name="session_guard_switch_on_computer">Schakel het in op je computer</string>
     <string name="session_read_answers_aloud">Antwoorden voorlezen</string>
     <string name="session_export">Exporteren</string>
     <string name="session_export_markdown">Markdown</string>
@@ -174,11 +174,11 @@
     <string name="session_timers_failed">Kan timer niet wijzigen</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Bestanden en links</string>
-    <string name="session_delete_session">Sessie verwijderen</string>
+    <string name="session_delete_session">Chat verwijderen</string>
     <string name="session_rename_placeholder">Titel</string>
     <string name="session_auto_rename">Automatisch hernoemen</string>
     <string name="session_delete_confirm_title">“%1$s” verwijderen?</string>
-    <string name="session_delete_confirm_message">Dit verwijdert de sessie van de server voor alle clients.</string>
+    <string name="session_delete_confirm_message">Dit verwijdert de chat van de server voor alle clients.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Naar de achtergrond verplaatsen</string>
     <string name="session_move_to_background_hint">Laat het werk op de achtergrond doorgaan zodat de agent je volgende bericht leest</string>
@@ -220,24 +220,24 @@
     <string name="session_dictation_preparing">Dicteren voorbereiden…</string>
     <string name="session_message_placeholder">Bericht</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Terug naar de hoofdsessie</string>
-    <string name="session_header_open_from_catch_up_label">Sessie openen en Bijlezen verlaten</string>
-    <string name="session_header_show_details_label">Sessiedetails tonen</string>
+    <string name="session_back_to_main_description">Terug naar de hoofdchat</string>
+    <string name="session_header_open_from_catch_up_label">Open de chat en verlaat Bijlezen</string>
+    <string name="session_header_show_details_label">Chatdetails tonen</string>
     <string name="session_header_syncing_description">Synchroniseren</string>
     <string name="session_header_last_known_description">Laatst bekend</string>
     <string name="session_menu_more_description">Meer</string>
     <string name="session_unpin">Losmaken</string>
-    <string name="session_copy_session_id">Sessie-ID kopiëren</string>
+    <string name="session_copy_session_id">Chat-ID kopiëren</string>
     <string name="session_mark_as_read">Markeren als gelezen</string>
     <string name="session_mark_as_unread">Markeren als ongelezen</string>
     <string name="session_unmute">Dempen opheffen</string>
     <string name="session_menu_export_expanded_description">Uitgevouwen</string>
     <string name="session_menu_export_collapsed_description">Samengevouwen</string>
-    <string name="session_info">Sessie-info</string>
+    <string name="session_info">Chatinfo</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Doorgaan op %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Sessie laden mislukt</string>
+    <string name="session_load_failed_title">Chat laden mislukt</string>
     <string name="session_location_share_failed_title">Locatie delen mislukt</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Deze shell stoppen?</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Stoppen</string>
     <string name="session_talk_title">Met Rho praten</string>
     <string name="session_talk_how">Zeg wat je wilt en pauzeer: Rho antwoordt hardop. Praat eroverheen, of tik op de bal, om te stoppen.</string>
-    <string name="session_talk_stays_here">Gratis, geen sleutel nodig. Je stem blijft op dit apparaat; alleen de woorden gaan naar deze sessie.</string>
-    <string name="session_talk_leaves">Geen sleutel nodig. Dit apparaat kan spraak in jouw taal (nog) niet zelf omzetten in tekst, dus zijn spraakdienst doet dat op de servers van de maker. De woorden gaan naar deze sessie.</string>
+    <string name="session_talk_stays_here">Gratis, geen sleutel nodig. Je stem blijft op dit apparaat; alleen de woorden gaan naar deze chat.</string>
+    <string name="session_talk_leaves">Geen sleutel nodig. Dit apparaat kan spraak in je taal nog niet zelf omzetten in woorden, dus de spraakdienst doet dat op de servers van de maker. De woorden gaan naar deze chat.</string>
     <string name="session_talk_needs_key">De stem die je koos heeft nog geen sleutel. Tot die tijd kun je gratis praten.</string>
     <string name="session_talk_needs_update">De stem die je koos heeft een nieuwere OpenRho op je computer nodig. Tot die tijd kun je gratis praten.</string>
     <string name="session_talk_start">Gesprek starten</string>
@@ -358,7 +358,7 @@
     <string name="session_server_lost">%1$s staat uit of heeft geen internet</string>
     <string name="session_server_not_connected">%1$s is niet verbonden</string>
     <string name="session_server_no_internet">Je hebt geen internet</string>
-    <string name="session_server_chats_readable">Je chats kun je hier nog steeds lezen</string>
+    <string name="session_server_chats_readable">Je chats zijn hier nog te lezen</string>
     <string name="session_server_maybe_closed">OpenRho is daar misschien gesloten</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Laatst gezien: %1$s</string>
@@ -377,9 +377,9 @@
     <string name="session_something_went_wrong_sentence">Er is iets misgegaan.</string>
     <string name="session_load_earlier_failed">Eerdere berichten laden mislukt</string>
     <string name="session_move_to_background_failed">Naar de achtergrond verplaatsen mislukt: %1$s</string>
-    <string name="session_move_failed_reason">Sessie verplaatsen mislukt</string>
+    <string name="session_move_failed_reason">Chat verplaatsen mislukt</string>
     <string name="session_delivery_waiting_to_send">Wachten op verzending</string>
-    <string name="session_create_failed">Sessie maken mislukt.</string>
+    <string name="session_create_failed">Chat aanmaken mislukt.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
     <string name="session_chat_needs_newer">Werk OpenRho op deze computer bij om hier iets te starten.</string>
     <!-- %1$s is the connector's name. -->
@@ -388,29 +388,29 @@
     <string name="session_chat_connectors_loading">Laden…</string>
     <string name="session_chat_connectors_empty">Deze computer biedt geen connectors.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Leest een beetje meer: %1$s tokens</string>
+    <string name="session_chat_connectors_each">Leest iets meer: %1$s tokens</string>
     <string name="session_chat_connectors_not_ready">Niet verbonden</string>
     <string name="session_chat_connectors_connect_hint">Verbind hem op je computer.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Wat aanstaat, voegt een beetje toe aan elk antwoord: ongeveer %1$s tokens.</string>
-    <string name="session_chat_connectors_free">Alles uit. Zet aan wat deze sessie nodig heeft. Elke connector voegt een beetje toe aan elk antwoord.</string>
+    <string name="session_chat_connectors_free">Alles uit. Zet aan wat deze chat nodig heeft. Elk onderdeel voegt een beetje toe aan elk antwoord.</string>
     <string name="session_switch_agent_failed">Agent wisselen mislukt: %1$s</string>
     <string name="session_switch_model_failed">Model wisselen mislukt: %1$s</string>
     <string name="session_pending_send_now_failed_details">Bericht nu verzenden mislukt: %1$s</string>
     <string name="session_pending_cancel_failed_details">Wachtend bericht annuleren mislukt: %1$s</string>
     <string name="session_pending_queue_failed_details">Wachtend bericht in wachtrij plaatsen mislukt: %1$s</string>
     <string name="session_stopped_before_sent">Onderbroken vóór verzending</string>
-    <string name="session_stop_failed">Sessie stoppen mislukt</string>
+    <string name="session_stop_failed">Chat stoppen mislukt</string>
     <string name="session_undo_message_failed">Bericht ongedaan maken mislukt: %1$s</string>
     <string name="session_revert_failed">Terugdraaien mislukt</string>
     <string name="session_revert_failed_details">Terugdraaien mislukt: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Sessie hernoemen mislukt</string>
-    <string name="session_sheet_compact_failed_title">Sessie comprimeren mislukt</string>
-    <string name="session_sheet_fork_failed_title">Sessie afsplitsen mislukt</string>
+    <string name="session_sheet_rename_failed_title">Chat hernoemen mislukt</string>
+    <string name="session_sheet_compact_failed_title">Chat comprimeren mislukt</string>
+    <string name="session_sheet_fork_failed_title">Chat afsplitsen mislukt</string>
     <string name="session_sheet_save_export_failed">Export opslaan mislukt</string>
-    <string name="session_sheet_export_failed_title">Sessie exporteren mislukt</string>
+    <string name="session_sheet_export_failed_title">Chat exporteren mislukt</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server ondersteunt geen bestanden</string>
@@ -424,14 +424,14 @@
         <item quantity="other">%1$d bestanden konden niet worden toegevoegd.</item>
     </plurals>
     <string name="session_large_upload_title">%1$s uploaden?</string>
-    <string name="session_large_upload_message_one">“%1$s” is een groot bestand. Het bericht wordt verzonden zodra de upload naar je server klaar is.</string>
+    <string name="session_large_upload_message_one">“%1$s” is een groot bestand. Het bericht wordt verzonden zodra de upload naar je computer klaar is.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d bestand is groot. Het bericht wordt verzonden zodra de upload naar je server klaar is.</item>
-        <item quantity="other">%1$d bestanden zijn groot. Het bericht wordt verzonden zodra de upload naar je server klaar is.</item>
+        <item quantity="one">%1$d bestand is groot. Het bericht wordt verzonden zodra de upload naar je computer klaar is.</item>
+        <item quantity="other">%1$d bestanden zijn groot. Het bericht wordt verzonden zodra de upload naar je computer klaar is.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Nieuwe sessie</string>
+    <string name="session_new_session_title">Nieuwe chat</string>
     <string name="session_pasted_text_screen_title">Geplakte tekst</string>
     <string name="session_pasted_text_viewer_screen_title">Weergave van geplakte tekst</string>
     <string name="session_context_summary">%1$d%% van %2$s</string>
@@ -439,7 +439,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Kijk door mijn Downloads en zeg wat eruit kan. Verander nog niets.</string>
-    <string name="session_no_models_title">Nog één ding op je computer</string>
+    <string name="session_no_models_title">Nog één ding, op je computer</string>
     <string name="session_no_models_note">OpenRho daar vraagt waarmee het moet denken. Kies er één, en je kunt er vanaf hier mee praten.</string>
     <string name="session_no_models_done">Klaar, start</string>
     <string name="session_starter_set_up">Help me %1$s in OpenRho instellen.</string>
@@ -450,7 +450,7 @@
     <string name="session_shell_stop_failed">Shell stoppen mislukt</string>
     <string name="session_quote_remove_description">Citaat verwijderen</string>
     <string name="session_quote_comment_placeholder">Voeg eventueel een opmerking toe…</string>
-    <string name="session_media_title">Sessiemedia</string>
+    <string name="session_media_title">Chatmedia</string>
     <string name="session_media_filter_media">Media</string>
     <string name="session_media_filter_files">Bestanden</string>
     <string name="session_media_filter_links">Links</string>
@@ -462,11 +462,11 @@
     <string name="session_media_open_click_label">Openen</string>
     <string name="session_media_open_link_click_label">Link openen</string>
     <string name="session_media_empty_media_title">Geen media</string>
-    <string name="session_media_empty_media_message">Afbeeldingen, video\'s en audio die in deze sessie zijn gedeeld, verschijnen hier.</string>
+    <string name="session_media_empty_media_message">Afbeeldingen, video\'s en audio die in deze chat zijn gedeeld, verschijnen hier.</string>
     <string name="session_media_empty_files_title">Geen bestanden</string>
-    <string name="session_media_empty_files_message">Documenten en geplakte tekst uit deze sessie verschijnen hier.</string>
+    <string name="session_media_empty_files_message">Documenten en geplakte tekst uit deze chat verschijnen hier.</string>
     <string name="session_media_empty_links_title">Geen links</string>
-    <string name="session_media_empty_links_message">Weblinks die in deze sessie zijn gedeeld, verschijnen hier.</string>
+    <string name="session_media_empty_links_message">Weblinks die in deze chat zijn gedeeld, verschijnen hier.</string>
     <string name="session_media_earlier_note">Eerdere berichten zijn nog niet geladen.</string>
     <string name="session_media_load_earlier">Eerdere berichten laden</string>
     <string name="session_media_loading_earlier">Laden…</string>

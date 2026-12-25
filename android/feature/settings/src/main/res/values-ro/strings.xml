@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Aspect</string>
     <string name="settings_appearance_mode_header">Mod</string>
+    <string name="settings_appearance_mode_menu">Luminos sau întunecat</string>
     <string name="settings_appearance_theme">Temă</string>
 
     <!-- Appearance › Themes -->
@@ -10,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Caută teme</string>
     <string name="settings_themes_no_matches">Nicio temă potrivită</string>
     <string name="settings_themes_preview_description">Previzualizare transcriere</string>
-    <string name="settings_themes_preview_user_message">Ajută-mă să îmbunătățesc ecranul sesiunii. Arată-mi ce găsești și explică modificările.</string>
+    <string name="settings_themes_preview_user_message">Ajută-mă să îmbunătățesc ecranul de chat. Arată-mi ce găsești și explică modificările.</string>
     <string name="settings_themes_preview_reply">Am găsit problema de aranjare în %1$s. Transcrierea și editorul de mesaje împart înălțimea disponibilă, așa că tastatura e un bun test de rezistență.</string>
 
     <!-- Language -->
@@ -20,6 +21,7 @@
     <string name="settings_language_suggested_header">Sugerat</string>
     <string name="settings_language_all_header">Toate limbile</string>
     <string name="settings_language_no_matches">Nicio limbă potrivită</string>
+    <string name="settings_language_machine_made">Făcut de o mașină. Spune-ne ce nu e în regulă.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Experimental</string>
@@ -54,13 +56,21 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notificări</string>
     <string name="settings_email_support">Scrie echipei de asistență</string>
-    <string name="settings_notifications_off_footer">Primești o notificare când o sesiune se încheie, pune o întrebare sau necesită permisiune.</string>
+    <string name="settings_privacy_policy">Politică de confidențialitate</string>
+    <string name="settings_licenses_title">Licențe open-source</string>
+    <string name="settings_notifications_kind_needs_you">Are nevoie de tine</string>
+    <string name="settings_notifications_kind_finished">Terminat</string>
+    <string name="settings_notifications_kind_failed">Ceva a mers greșit</string>
+    <string name="settings_notifications_kind_other_agents">Întrebări de la propriul Claude sau Codex</string>
+    <string name="settings_notifications_hide_words">Ascunde cuvintele pe ecranul de blocare</string>
+    <string name="settings_notifications_hide_words_summary">Cu cuvintele ascunse, o notificare spune doar că agentul tău a terminat sau are nevoie de tine.</string>
+    <string name="settings_notifications_off_footer">Primește o notificare când un chat se termină, pune o întrebare sau are nevoie de permisiune.</string>
     <string name="settings_notifications_blocked_footer">Notificările pentru OpenRho sunt dezactivate în setările Android.</string>
-    <string name="settings_notifications_unsupported_footer">Acest server nu suportă notificări. Actualizează OpenRho pe serverul tău.</string>
+    <string name="settings_notifications_unsupported_footer">Acest computer încă nu trimite notificări. Actualizează OpenRho pe el.</string>
     <string name="settings_notifications_open_android_settings">Deschide setările Android</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sesiuni</string>
+    <string name="settings_sessions_title">Chaturi</string>
     <string name="settings_sessions_composer_header">Editor de mesaje</string>
     <string name="settings_sessions_return_key_sends">Trimite cu tasta Enter</string>
     <string name="settings_sessions_dictation">Dictare</string>
@@ -78,15 +88,15 @@
     <string name="settings_sessions_thinking_open">Mereu deschisă</string>
     <string name="settings_sessions_thinking_folded">Restrânsă</string>
     <string name="settings_sessions_thinking_hidden">Ascunsă</string>
-    <string name="settings_sessions_new_sessions_header">Sesiuni noi</string>
+    <string name="settings_sessions_new_sessions_header">Chaturi noi</string>
     <string name="settings_sessions_server_default">Implicit pe server</string>
     <string name="settings_sessions_default_agent">Agent implicit</string>
-    <string name="settings_sessions_list_header">Listă de sesiuni</string>
+    <string name="settings_sessions_list_header">Lista de chaturi</string>
     <string name="settings_sessions_group_by">Grupează după</string>
-    <string name="settings_sessions_open_sessions">Sesiuni deschise</string>
-    <string name="settings_sessions_open_sessions_footer">„Sesiuni deschise” păstrează sesiunile pe care le deschizi în partea de sus a listei până le închizi.</string>
-    <string name="settings_sessions_servers_header">Afișează sesiuni de pe</string>
-    <string name="settings_sessions_servers_footer">Lista de sesiuni afișează și sesiuni de pe celelalte servere ale tale. Când deschizi una, treci pe serverul ei.</string>
+    <string name="settings_sessions_open_sessions">Chaturi deschise</string>
+    <string name="settings_sessions_open_sessions_footer">„Chaturi deschise” ține chaturile pe care le deschizi sus în listă, până le închizi.</string>
+    <string name="settings_sessions_servers_header">Arată chaturi din</string>
+    <string name="settings_sessions_servers_footer">Lista de chaturi arată și chaturile din celelalte servere ale tale. Când deschizi unul, treci pe serverul lui.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Afișează %1$d server</item>
         <item quantity="few">Afișează toate cele %1$d servere</item>
@@ -94,6 +104,39 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Permite acestui telefon să adauge chei</string>
+    <string name="settings_keydoor_let_in">Permite accesul acestui telefon</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s nu recunoaște încă acest telefon. Permite-i accesul o dată, apoi vei vedea furnizorii aici și vei putea adăuga chei de oriunde.</string>
+    <string name="settings_keydoor_start">Scanează codul</string>
+    <string name="settings_keydoor_hint">Pe calculator, deschide Machines în OpenRho și alege „Let a Phone Add Keys”.</string>
+    <string name="settings_keydoor_no_camera">Fără cameră?</string>
+    <string name="settings_keydoor_use_digits">Folosește în schimb un număr</string>
+    <string name="settings_keydoor_without_camera">Pe calculator, deschide Machines în OpenRho și alege „Let a Phone Add Keys”. Funcționează și cu un număr.</string>
+    <string name="settings_keydoor_camera_off">Permite accesul la cameră în Setări pentru a scana codul de pe calculator sau folosește în schimb un număr.</string>
+    <string name="settings_keydoor_digits">Pe calculator, alege „No camera?” sub cod și introdu acest număr:</string>
+    <string name="settings_keydoor_answer">Apoi introdu cele patru cifre afișate pe calculator:</string>
+    <string name="settings_keydoor_answer_label">Patru cifre</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Cifre incorecte. %1$d încercare rămasă.</item>
+        <item quantity="few">Cifre incorecte. %1$d încercări rămase.</item>
+        <item quantity="other">Cifre incorecte. %1$d de încercări rămase.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Scanează în schimb codul</string>
+    <string name="settings_keydoor_connecting">Se conectează la %1$s…</string>
+    <string name="settings_keydoor_connected">Conectat la %1$s</string>
+    <string name="settings_keydoor_other_code">Acesta este un alt cod. Scanează-l pe cel de sub „Let a Phone Add Keys” de pe calculator.</string>
+    <string name="settings_keydoor_unsupported">Versiunea OpenRho de pe %1$s este prea veche. Actualizeaz-o acolo, apoi încearcă din nou.</string>
+    <string name="settings_keydoor_closed">Acel cod a expirat. Alege din nou „Let a Phone Add Keys” pe calculator.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nu este calculatorul care afișează codul, așa că nu s-a conectat nimic. Comută mai întâi la acel calculator, apoi încearcă din nou.</string>
+    <string name="settings_keydoor_wrong_digits">Trei încercări greșite. Începe din nou cu cifre noi.</string>
+    <string name="settings_keydoor_unreachable">Nu s-a putut contacta %1$s. Verifică dacă este pornit și dacă OpenRho este deschis.</string>
+    <string name="settings_keydoor_other">Nu a funcționat. Încearcă din nou.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s nu recunoaște încă acest telefon. Permite-i mai întâi să adauge chei.</string>
+    <string name="settings_keydoor_key_gone">Acea cheie nu mai există pe %1$s.</string>
+    <string name="settings_keydoor_key_format">Aceasta nu pare să fie o cheie API.</string>
+    <string name="settings_keydoor_key_refused">%1$s nu a putut salva acea cheie.</string>
+    <string name="settings_keydoor_key_footer">Doar %1$s poate deschide cheia. Este salvată acolo și niciun telefon nu o poate citi.</string>
+    <string name="settings_keydoor_away_footer">Cheile sunt salvate pe %1$s. De aici poți adăuga chei OpenAI și Google. Orice altceva se face pe calculator.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Conexiuni</string>
@@ -172,6 +215,48 @@
     <string name="settings_connections_sign_out_title">Te deconectezi de la %1$s peste tot?</string>
     <string name="settings_connections_remove_description">%1$s nu va mai folosi acest cont pe %2$s.</string>
     <string name="settings_connections_needs_sign_in">Necesită autentificare</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Abilități</string>
+    <string name="settings_skills_empty">Nicio abilitate pe %1$s încă. Adaug-o acolo în OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Nu s-au putut încărca abilitățile</string>
+    <string name="settings_skills_loading">Se încarcă abilitățile</string>
+    <string name="settings_skills_on">Pornit</string>
+    <string name="settings_skills_gone">Această abilitate nu mai există</string>
+    <string name="settings_skills_turn_failed_on">Nu s-a putut porni %1$s</string>
+    <string name="settings_skills_turn_failed_off">Nu s-a putut opri %1$s</string>
+    <string name="settings_connectors_title">Conectori</string>
+    <string name="settings_connectors_empty">Niciun conector pe %1$s încă. Adaugă-i acolo în OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Nu s-au putut încărca conectorii</string>
+    <string name="settings_connectors_loading">Se încarcă conectorii</string>
+    <string name="settings_connectors_state_ready">Pregătit</string>
+    <string name="settings_connectors_state_connecting">Se conectează</string>
+    <string name="settings_connectors_state_needs_sign_in">Necesită conectare</string>
+    <string name="settings_connectors_state_off">Oprit</string>
+    <string name="settings_connectors_state_failed">Nu s-a putut conecta</string>
+    <string name="settings_connectors_sign_in">Conectează-te</string>
+    <string name="settings_connectors_sign_in_on_computer">Conectează-te pe %1$s</string>
+    <string name="settings_connectors_change_at_computer">Schimbă asta pe %1$s</string>
+    <string name="settings_connectors_try_again">Încearcă din nou</string>
+    <string name="settings_connectors_sign_in_failed">Nu te-ai putut conecta la %1$s</string>
+    <string name="settings_connectors_may">Ce pot face agenții cu %1$s</string>
+    <string name="settings_connectors_may_allow">Permis</string>
+    <string name="settings_connectors_may_ask">Întreabă</string>
+    <string name="settings_connectors_may_never">Niciodată</string>
+    <string name="settings_connectors_may_reads">Citire</string>
+    <string name="settings_connectors_allow_title">Permiți %1$s?</string>
+    <string name="settings_connectors_allow_away">Va folosi %1$s fără să te întrebe, și pe calculator.</string>
+    <string name="settings_connectors_no_lock">Acest telefon nu are blocare a ecranului. Configurează una în setările Android, apoi alege din nou Permis.</string>
+    <string name="settings_connectors_may_note">Întreabă: agenții întreabă de fiecare dată înainte de a-l folosi. Permis: întreabă doar înainte de a trimite sau a șterge. Niciodată: niciun agent nu îl folosește. Citire, până alegi: agenții citesc cu el și întreabă înainte de a modifica ceva.</string>
+    <string name="settings_connectors_change_failed">Nu s-a putut schimba %1$s</string>
+    <string name="settings_connectors_unknown_reason">Computerul nu a spus ce este acest conector.</string>
+    <string name="settings_connectors_reason_title">Nu s-a putut conecta %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Nu s-a putut ajunge la %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Verifică dacă este pornit și dacă OpenRho este deschis.</string>
+    <string name="settings_capabilities_unreachable">Nu s-a putut ajunge la %1$s. Verifică dacă este pornit și dacă OpenRho este deschis.</string>
+    <string name="settings_capabilities_update_title">Actualizează OpenRho pe %1$s</string>
+    <string name="settings_capabilities_update_description">Versiunea lui nu are încă această listă.</string>
+    <string name="settings_capabilities_too_old">OpenRho de acolo este prea vechi pentru asta. Actualizează-l și încearcă din nou.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
     <string name="settings_value_off">Dezactivat</string>
@@ -184,21 +269,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s” este pe alt server. Alege unul de pe acest server sau schimbă serverul.</string>
-    <string name="settings_delegator_mode_footer">Modul integrat folosește OpenAI, fără sesiune. Modul Sesiune OpenRho funcționează într-o sesiune pe serverul tău.</string>
+    <string name="settings_delegator_mode_footer">Integrat rulează pe OpenAI, fără chat. OpenRho Chat funcționează într-un chat de pe computerul tău.</string>
     <string name="settings_delegator_built_in">Integrat</string>
-    <string name="settings_delegator_opencode_session">Sesiune OpenRho</string>
-    <string name="settings_delegator_target_header">Sesiune țintă</string>
-    <string name="settings_delegator_target_footer">Automat folosește o sesiune „Voice” de pe acest server. Sesiunea afișată o folosește pe cea de pe ecran.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Chat țintă</string>
+    <string name="settings_delegator_target_footer">Automată folosește un chat „Voice” pe acest server. Chat vizualizat folosește cel de pe ecran.</string>
     <string name="settings_delegator_automatic">Automat</string>
-    <string name="settings_delegator_viewed_session">Sesiunea afișată</string>
-    <string name="settings_delegator_search_placeholder">Caută sesiuni</string>
-    <string name="settings_delegator_sessions_header">Alege o sesiune</string>
-    <string name="settings_delegator_sessions_footer">Sesiunea aleasă își păstrează modelul.</string>
-    <string name="settings_delegator_no_sessions">Nicio sesiune pe acest server</string>
-    <string name="settings_delegator_no_matching_sessions">Nicio sesiune potrivită</string>
-    <string name="settings_delegator_new_session">Sesiune nouă</string>
+    <string name="settings_delegator_viewed_session">Chat vizualizat</string>
+    <string name="settings_delegator_search_placeholder">Caută chaturi</string>
+    <string name="settings_delegator_sessions_header">Alege un chat</string>
+    <string name="settings_delegator_sessions_footer">Un chat ales își păstrează modelul.</string>
+    <string name="settings_delegator_no_sessions">Niciun chat pe acest server</string>
+    <string name="settings_delegator_no_matching_sessions">Niciun chat potrivit</string>
+    <string name="settings_delegator_new_session">Chat nou</string>
     <string name="settings_delegator_direct">Direct</string>
-    <string name="settings_delegator_direct_session_unavailable">Direct · Sesiune indisponibilă</string>
+    <string name="settings_delegator_direct_session_unavailable">Direct · Chat indisponibil</string>
     <string name="settings_delegator_another_server">%1$s · Alt server</string>
 
     <!-- Voice › Key Editor -->
@@ -237,10 +322,13 @@
     <string name="settings_voice_read_aloud_automatic_detail">Vocea pe care Android o folosește pentru limba ta</string>
     <string name="settings_voice_read_aloud_numbered">Vocea %1$d</string>
     <string name="settings_voice_read_aloud_footer">Descarcă mai multe voci din setările Android pentru transformarea textului în vorbire.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Setări, Modele pe acest %1$s, mai are unul: %2$s, pentru engleză.</string>
+    <string name="settings_voice_read_aloud_downloaded">Descărcat · citește engleza</string>
     <string name="settings_voice_read_aloud_sample">Bună, sunt Rho. Așa îți citesc răspunsurile.</string>
     <string name="settings_voice_read_aloud_failed">Această voce nu a putut fi redată.</string>
+    <string name="settings_voice_key_signed_in">Conectat</string>
     <string name="settings_voice_calls_header">Apeluri</string>
-    <string name="settings_voice_raise_to_talk_hint">Activează sau dezactivează pornirea unui apel prin casca telefonului când îl ridici la ureche într-o sesiune</string>
+    <string name="settings_voice_raise_to_talk_hint">Comută pornirea apelului prin căștile telefonului când îl ridici la ureche, într-un chat</string>
     <string name="settings_voice_enable">Activați vocea</string>
     <string name="settings_voice_model">Model</string>
     <string name="settings_voice_model_description">Model vocal</string>
@@ -279,7 +367,7 @@
     <string name="settings_connection_status_reconnecting">Se reconectează</string>
     <string name="settings_connection_status_offline">Offline</string>
     <string name="settings_connection_status_sign_in_failed">Autentificarea a eșuat</string>
-    <string name="settings_connection_status_switching">Se schimbă serverul</string>
+    <string name="settings_connection_status_switching">Se comută</string>
     <string name="settings_connection_status_switching_to">Se trece la %1$s</string>
     <string name="settings_connection_status_code">%1$s · %2$d</string>
     <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
@@ -302,11 +390,12 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Pentru a vedea sau a elimina telefoanele care se pot conecta la un calculator, deschide Machines în OpenRho pe acel calculator.</string>
     <string name="settings_servers_header">Servere</string>
     <string name="settings_servers_edit_server">Editează %1$s…</string>
     <string name="settings_servers_rename_message">Numele e folosit doar aici, pe %1$s. Lasă-l gol ca să se folosească numele serverului.</string>
     <string name="settings_servers_remove_title">Elimini %1$s?</string>
-    <string name="settings_servers_remove_message">Adresa și parola vor fi șterse de pe acest %1$s. Sesiunile de pe server nu sunt afectate.</string>
+    <string name="settings_servers_remove_message">Se uită de adresa și parola de pe acest %1$s. Chaturile tale rămân pe el.</string>
     <string name="settings_servers_remove_server">Elimină serverul</string>
     <string name="settings_servers_current_server_state">Serverul curent, %1$s</string>
     <string name="settings_servers_switch_label">Treci la acest server</string>
@@ -321,12 +410,48 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Lipește</string>
     <string name="settings_pairing_no_camera_title">Nicio cameră disponibilă</string>
-    <string name="settings_pairing_no_camera_message">Copiază linkul de asociere din Setări → Asociere în OpenRho desktop pe serverul tău, apoi lipește-l aici.</string>
+    <string name="settings_pairing_no_camera_message">Copiază linkul de asociere din Mașini → Asociază un telefon, în OpenRho de pe computerul tău (în versiunile mai vechi: Setări → Asociere), apoi lipește-l aici.</string>
     <string name="settings_pairing_camera_off_title">Accesul la cameră este dezactivat</string>
     <string name="settings_pairing_camera_off_message">Permite accesul la cameră în Setări ca să scanezi codul QR, sau lipește linkul de asociere din OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Nimic de lipit</string>
-    <string name="settings_pairing_nothing_to_paste_message">În clipboard nu e niciun link de asociere. Copiază-l din Setări → Asociere în OpenRho desktop, apoi încearcă din nou.</string>
+    <string name="settings_pairing_nothing_to_paste_message">În clipboard nu există un link de asociere. Copiază-l din Mașini → Asociază un telefon, în OpenRho de pe computerul tău (în versiunile mai vechi: Setări → Asociere), apoi încearcă din nou.</string>
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
-    <string name="settings_pairing_computer_hint">Pe serverul tău, deschide Setări → Asociere în OpenRho desktop sau rulează rho pair într-un terminal.</string>
+    <string name="settings_pairing_computer_hint">În OpenRho de pe computerul tău, deschide Mașini → Asociază un telefon (în versiunile mai vechi: Setări → Asociere) sau rulează rho pair într-un terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">În lucru acum</string>
+    <string name="settings_at_work_now_checking">Se verifică…</string>
+    <string name="settings_at_work_now_at_work">La lucru</string>
+    <string name="settings_at_work_now_quiet">Liniștit</string>
+    <string name="settings_at_work_now_off">Oprit sau inaccesibil</string>
+    <string name="settings_at_work_now_sign_in_failed">Conectarea a eșuat</string>
+    <string name="settings_at_work_now_processor">Procesor</string>
+    <string name="settings_at_work_now_memory">Memorie</string>
+    <string name="settings_at_work_now_disk">Disc</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% ocupat</string>
+    <string name="settings_at_work_now_free">%1$s liberi</string>
+    <string name="settings_at_work_now_free_of">%1$s liberi din %2$s</string>
+    <string name="settings_at_work_now_not_known">Necunoscut</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Scăzut</string>
+    <string name="settings_at_work_now_update">Actualizează OpenRho pe acest computer ca să vezi asta</string>
+    <string name="settings_at_work_now_add_computer">Adaugă un computer ca să îi vezi agenții.</string>
+    <string name="settings_at_work_now_last_seen">Văzut ultima dată %1$s</string>
+    <string name="settings_at_work_now_just_now">chiar acum</string>
+    <string name="settings_at_work_now_minutes_ago">acum %1$d min</string>
+    <string name="settings_at_work_now_hours_ago">acum %1$d h</string>
+    <string name="settings_at_work_now_days_ago">acum %1$d z</string>
+    <string name="settings_at_work_now_helper_one">și 1 ajutor</string>
+    <string name="settings_at_work_now_helpers_many">și %1$d ajutoare</string>
+    <string name="settings_at_work_now_untitled">Chat nou</string>
+    <string name="settings_at_work_now_opens">Deschide acest chat</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Scăzut</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s și 1 ajutor</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s și %3$d ajutoare</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s și 1 ajutor</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s și %2$d ajutoare</string>
 </resources>

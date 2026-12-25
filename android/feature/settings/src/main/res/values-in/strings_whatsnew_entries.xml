@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sesi di server Anda, kini di ponsel Anda. Baca perkembangannya selagi sesi berjalan dan kirim langkah berikutnya.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Pasangkan server dengan kode atau alamatnya, lalu beralih antarserver dari daftar sesi.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Chat di server Anda, di ponsel Anda. Ikuti pekerjaan mereka dan kirim langkah berikutnya.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Pasangkan server dengan kode atau alamatnya, dan berpindah antar server dari daftar chat.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Kirim teks, foto, dan berkas, atau bicara saja tanpa mengetik.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Bagikan dari aplikasi apa pun langsung ke sesi.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Buka daftar sesi, lalu lanjutkan dari tempat Anda terakhir berhenti</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Bagikan dari aplikasi mana pun langsung ke sebuah chat.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Buka daftar chat dan lanjutkan dari tempat Anda berhenti</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">Masuk dengan RHOBEAR</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Mulai Panggilan dari Kotak Pesan</string>
-    <string name="settings_whatsnew_entry_talk_summary">Dengan kunci suara, kotak pesan yang kosong punya gelombang: ketuk untuk bicara dengan agen di sesi ini.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Dengan kunci suara, kotak pesan yang kosong punya gelombang: ketuk untuk berbicara dengan agen di chat ini.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Tulis sesuatu dan tombolnya berubah jadi Kirim.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">Mikrofon di sampingnya tetap menuliskan apa yang Anda ucapkan.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">Pengaturan › Suara memakai kunci OpenAI Anda sendiri, langsung di ponsel Anda. Kunci Google ditaruh di server Anda.</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">Lihat Apa yang Sedang Dikerjakan</string>
-    <string name="settings_whatsnew_entry_working_line_summary">Saat agen bekerja, baris terakhir sesi memberi tahu apa yang sedang terjadi sekarang.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Saat agen bekerja, baris terakhir di chat memberi tahu apa yang terjadi sekarang.</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">Berpikir dan perintah panjang menampilkan hitungan detik.</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">Baris itu menyebut berkas yang dibaca atau ditulis, situs yang dibuka, dan perintah yang dijalankan.</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">Kalau tidak ada kabar beberapa saat, atau koneksi terputus, baris itu memberi tahu.</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">Bacakan Jawaban dengan Suara</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Satu sakelar di Pengaturan › Suara, atau di menu sesi, dan setiap jawaban yang selesai langsung dibacakan.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Satu sakelar di Pengaturan, Suara, atau di menu sebuah chat, dan setiap jawaban yang selesai dibacakan untuk Anda.</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">Lihat Apa yang Dipikirkannya</string>
     <string name="settings_whatsnew_entry_thoughts_summary">Ketuk baris bertuliskan Berpikir dan baca pemikiran model saat muncul.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">Saat jawaban muncul, semuanya terlipat jadi satu baris yang bisa dibuka lagi, juga di sesi lama.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">Pengaturan › Sesi › Berpikir membuat pemikiran selalu terbuka, terlipat atau tersembunyi, di semua perangkat Anda.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Saat menjawab, langkah-langkah itu terlipat menjadi satu baris yang bisa Anda buka lagi, juga di chat lama.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Pengaturan › Chat › Berpikir menjaga semuanya tetap terbuka, terlipat atau tersembunyi, di semua perangkat Anda.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">Setelah tiga menit berpikir, Anda bisa memilih Jawab Sekarang, Berpikir Lebih Sedikit, atau Lanjutkan.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">Kalau pembuat model hanya mengirim ringkasan, atau tidak mengirim apa-apa, baris itu memberi tahu.</string>
     <string name="settings_whatsnew_entry_thoughts_example">Pemikiran selama 43 dtk</string>
@@ -72,8 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">Pilih Agen Anda</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Nama di samping model itu agen yang menjawab. Ketuk untuk memilih agen lain.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Pengaturan › Model menyembunyikan model yang tidak pernah Anda pakai.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Pengaturan › Sesi punya suara lembut untuk balasan yang selesai atau pertanyaan baru. Semuanya nonaktif sampai Anda mengaktifkannya.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Paket ▾</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Pengaturan › Chat punya suara lembut untuk balasan atau pertanyaan yang selesai. Semuanya nonaktif sampai Anda mengaktifkannya.</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Lewati dan Percepat</string>
@@ -89,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">Bertanya Sebelum Hal Besar</string>
     <string name="settings_whatsnew_entry_big_things_summary">Sebelum agen menghapus, mengirim, menerbitkan, membayar, atau masuk ke server lain, sebuah kartu memberi tahu apa, di mana, dan apakah bisa dibatalkan.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">Ya berlaku sekali saja, atau untuk seluruh sesi ini.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Satu persetujuan dihitung sekali saja, atau untuk seluruh chat ini.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Selalu menunjukkan persis apa yang Anda izinkan, dan di mana.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Tidak bisa disertai keterangan: tulis apa yang seharusnya dilakukan.</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">Pengaturan › Apa yang Boleh Dikerjakan mencantumkan semua Ya yang tersimpan. Cabut satu dengan ketukan.</string>
@@ -101,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">Di rhobear.ai, Buka di OpenRho memindahkan teksnya ke kotak pesan Anda. Anda membacanya, mengubahnya, dan mengirimnya sendiri.</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">Apa yang sedang dilakukan tiap sesi</string>
-    <string name="settings_whatsnew_entry_true_states_summary">Setiap sesi di daftar Anda memberi tahu keadaannya lewat ikon kecil: sedang bekerja, menunggu dan sampai kapan, butuh Anda, selesai, atau dihentikan beserta alasannya.</string>
+    <string name="settings_whatsnew_entry_true_states_title">Apa yang Sedang Dilakukan Tiap Chat</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Setiap chat di daftar Anda menunjukkan keadaannya dengan gambar kecil: bekerja, menunggu sampai kapan, perlu tindakan Anda, selesai, atau dihentikan beserta alasannya.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">Pekerjaan yang dipush</string>
@@ -110,29 +109,29 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Suara dari setiap provider</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Halaman Suara memuat semua provider yang kuncinya ada di komputer Anda, untuk membacakan jawaban dan menuliskan ucapan Anda.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Kunci sebuah provider tetap ada di komputer Anda: ponsel Anda tidak pernah melihatnya.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Halaman Suara menampilkan semua pembuat yang kuncinya ada di komputer Anda, untuk membacakan jawaban dan menuliskan apa yang Anda katakan.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Kunci sebuah pembuat tetap di komputer Anda: ponsel Anda tidak pernah melihatnya.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Putar sebuah suara sebelum Anda memilihnya.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Jika provider tidak merespons, suara bawaan ponsel mengambil alih dan memberi tahu Anda.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Buka Pengaturan, Suara, lalu Berbicara, pilih provider, pilih suara, lalu ketuk putar.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Tambah koneksi dari ponsel Anda</string>
-    <string name="settings_whatsnew_entry_keys_summary">Pengaturan › Koneksi menampilkan provider mana yang kuncinya ada di komputer Anda, dan menambahkan kunci baru dari sini. Koneksi tersimpan di komputer Anda, bukan di ponsel ini.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Pengaturan › Koneksi menunjukkan pembuat model mana yang punya kunci di komputer Anda, dan menambahkan kunci dari sini. Kunci tersimpan di komputer Anda, bukan di ponsel ini.</string>
     <string name="settings_whatsnew_entry_keys_detail_1">Pilih provider, tempel kuncinya, lalu simpan.</string>
     <string name="settings_whatsnew_entry_keys_detail_2">Beberapa kunci untuk satu provider? Pilih yang akan dipakai.</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">Saat sedang jauh, izinkan ponsel ini masuk ke komputer Anda lebih dulu.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Kalau dari luar, izinkan ponsel ini sekali dulu di komputer Anda.</string>
     <string name="settings_whatsnew_entry_keys_detail_4">Ponsel bisa menambahkan dan memilih koneksi. Tapi tidak pernah bisa membaca isinya.</string>
-    <string name="settings_whatsnew_entry_keys_example">Tambahkan kunci OpenAI, lalu mulai sebuah sesi</string>
+    <string name="settings_whatsnew_entry_keys_example">Tambah kunci OpenAI, lalu mulai chat</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Baca kode Anda di ponsel</string>
-    <string name="settings_whatsnew_entry_files_page_summary">Menu … di sebuah sesi punya Berkas: folder miliknya, folder demi folder, di ponsel Anda.</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Menu … sebuah chat punya Berkas: folder miliknya, folder demi folder, di ponsel Anda.</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">Ketuk sebuah berkas untuk membacanya dengan warna, Markdown sebagai halaman, gambar dan PDF apa adanya.</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">Cari lewat nama menemukan berkas di mana saja di folder sesi itu dan memberi tahu folder tempatnya.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Cari berdasarkan nama dan berkas ditemukan di mana saja dalam folder chat itu, lengkap dengan letak foldernya.</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">Tahan sebuah berkas, lalu Tambahkan ke Pesan untuk memasukkannya ke pesan Anda, seperti mention @.</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">Tampilkan berkas tersembunyi di menu … memperlihatkan nama yang diawali titik.</string>
-    <string name="settings_whatsnew_entry_files_page_example">Buka sebuah sesi, ketuk … lalu Berkas</string>
+    <string name="settings_whatsnew_entry_files_page_example">Buka sebuah chat, ketuk … lalu Berkas</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">Kredit Anda</string>
@@ -147,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">Server Saya</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">Setiap komputer yang Anda hubungkan punya satu tempat dan satu nama, dan pesan tentang salah satunya menyebutkan yang mana.</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Setiap komputer yang Anda hubungkan punya satu alamat dan satu nama, dan pesan tentang salah satunya menyebut komputer yang mana.</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">Paket Anda di Halaman Anda</string>
@@ -158,13 +157,13 @@
     <string name="settings_whatsnew_entry_message_button_summary">Tombol di kotak pesan berbentuk gelombang untuk bicara, panah untuk kirim, dan persegi untuk berhenti, lalu berubah dari satu bentuk ke bentuk berikutnya.</string>
 
     <!-- 2026-12-24-13-notifications -->
-    <string name="settings_whatsnew_entry_notifications_title">Notifikasi dari server Anda</string>
-    <string name="settings_whatsnew_entry_notifications_summary">Server Anda memberi tahu ponsel ini saat sebuah sesi selesai, bertanya, atau butuh izin, untuk setiap sesi yang menjalankannya.</string>
+    <string name="settings_whatsnew_entry_notifications_title">Notifikasi dari Komputer Anda</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Komputer Anda memberi tahu ponsel ini saat sebuah chat selesai, bertanya, atau butuh izin, untuk semua chat yang menjalankannya.</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">Pengaturan › Notifikasi: pilih untuk apa. Saat butuh Anda, saat selesai, atau saat ada yang gagal.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">Claude atau Codex Anda sendiri bertanya sesuatu di server? Satu ketukan membuka aplikasinya.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_3">Perbarui OpenRho di server Anda ke build yang bisa mengirim notifikasi.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude atau Codex Anda ada yang bertanya di komputer? Seketuk, aplikasinya terbuka.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Perbarui OpenRho di komputer Anda ke versi yang bisa mengirim notifikasi.</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">Sembunyikan teks di Layar Kunci membuat teks tidak tampil di banner.</string>
-    <string name="settings_whatsnew_entry_notifications_example">Aktifkan notifikasi, lalu jalankan sebuah sesi di server Anda</string>
+    <string name="settings_whatsnew_entry_notifications_example">Aktifkan notifikasi, lalu jalankan sebuah chat di komputer Anda</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">Lisensi open source</string>
@@ -172,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">Keahlian dan konektor, aktif atau nonaktif</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Pengaturan kini punya halaman Keahlian dan halaman Konektor. Lihat apa yang ditawarkan server Anda dan aktifkan atau nonaktifkan satu per satu.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Pengaturan sekarang punya halaman Keahlian dan halaman Konektor. Lihat apa yang ada di komputer Anda, lalu aktifkan atau nonaktifkan satu per satu.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Setiap baris memberi tahu keadaannya: Siap, Menyambung, Perlu Masuk, Nonaktif, atau Gagal Hubungkan.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Konektor yang perlu masuk akun menampilkan Masuk di sini, atau menunjukkan di mana melakukannya.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Tidak ada yang ditambahkan atau dihapus dari ponsel ini.</string>
@@ -181,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Tunjukkan gambar saat Anda bicara</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Tambahkan gambar ke kotak pesan saat panggilan berlangsung lalu tanyakan tentangnya. Gambar itu ikut terkirim bersama ucapan Anda berikutnya.</string>
-    <string name="settings_whatsnew_entry_timers_title">Timer di detail sebuah sesi</string>
-    <string name="settings_whatsnew_entry_timers_summary">Lihat timer yang dipasang sebuah sesi dan kapan masing-masing berjalan berikutnya. Jeda salah satunya, atau hapus.</string>
+    <string name="settings_whatsnew_entry_timers_title">Timer di Detail Chat</string>
+    <string name="settings_whatsnew_entry_timers_summary">Lihat timer yang dipasang sebuah chat dan kapan masing-masing berjalan berikutnya. Jeda, atau hapus salah satunya.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">Suara yang tinggal di ponsel Anda</string>
@@ -190,12 +189,12 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Tidak ada yang Anda dengar keluar dari ponsel Anda.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Pilih dia di Pengaturan, Suara, Berbicara, di samping suara-suara Android.</string>
     <string name="settings_whatsnew_entry_phone_voice_example">Buka Pengaturan, Model di ponsel ini, lalu unduh Alba di bagian Suara</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">Sesi dan Kode</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">Daftar sekarang punya dua tab: Sesi untuk mengobrol, timer, dan agen Anda, dan Kode untuk membuat sesuatu.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Sesi mulai dengan sedikit alat. Buka + untuk mengaktifkan satu konektor pada satu sesi saja.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Chat dan Kode</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Daftar sekarang punya dua tab: Chat untuk mengobrol, timer, dan agen Anda, dan Kode untuk membuat sesuatu.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Chat mulai dengan sedikit alat. Buka + untuk mengaktifkan satu konektor pada satu chat, dan hanya chat itu.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kode bekerja seperti sebelumnya, dengan semua alat.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Server yang belum punya tab Sesi mempertahankan daftar persis seperti semula.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">Ketuk Sesi di atas daftar, lalu Sesi tanpa judul</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Komputer yang belum punya tab Chat mempertahankan daftar seperti semula.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Ketuk Chat di atas daftar, lalu Chat Baru</string>
 
     <!-- 2026-12-24-18-for-you -->
     <string name="settings_whatsnew_entry_for_you_title">Untuk Anda</string>
@@ -205,6 +204,7 @@
     <string name="settings_whatsnew_entry_for_you_example">Buka Untuk Anda di atas sesi Anda dan jawab kartu pertama</string>
     <!-- 2026-12-24-19-models-on-this-phone -->
     <string name="settings_whatsnew_entry_phone_models_title">Model di ponsel ini</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Model dapat menjawab langsung di ponsel, gratis dan tanpa internet. Kata-kata Anda tetap di ponsel, kecuali Anda mengizinkan konektor menggunakannya.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_1">Pilih model yang cocok, lihat berapa ruang yang dipakai, dan jeda atau lanjutkan unduhannya.</string>
     <string name="settings_whatsnew_entry_phone_models_detail_2">Lanjutkan sesi di server Anda: menu sesi punya opsi Lanjutkan di, dengan nama server itu.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Buka Pengaturan, lalu Model di ponsel ini</string>

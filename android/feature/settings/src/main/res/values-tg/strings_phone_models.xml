@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Моделҳо дар ин дастгоҳ (%1$s)</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Истифодаи модел дар ин дастгоҳ (%1$s)</string>
+    <string name="settings_phone_models_chat">Оғози сӯҳбат</string>
+    <string name="settings_phone_models_intro">Онҳо бе компютер ҷавоб медиҳанд. Ройгон, бе интернет. Калимаҳои шумо дар ин дастгоҳ (%1$s) мемонанд, агар ба пайвасткунак иҷозат надиҳед, ки онҳоро истифода барад.</string>
+    <string name="settings_phone_models_cannot_run">Моделҳои сӯҳбат дар ин дастгоҳ (%1$s) кор намекунанд. Онҳо ба протсессори навтар ниёз доранд. Овозҳо кор мекунанд.</string>
+    <string name="settings_phone_models_reading">Санҷида мешавад, ки дар ин дастгоҳ (%1$s) чӣ ҳаст</string>
+    <string name="settings_phone_models_no_internet">Ҳоло интернет нест.</string>
+    <string name="settings_phone_models_no_internet_more">Моделҳое, ки аллакай ҳастанд, ҷавоб доданро идома медиҳанд. Боргириҳо ва ҷустуҷӯ Wi-Fi ё додаҳои мобилиро интизоранд.</string>
+    <string name="settings_phone_models_note_ready">%1$s тайёр аст.</string>
+    <string name="settings_phone_models_note_freed">%1$s нест карда шуд. %2$s боз озод шуд.</string>
+    <string name="settings_phone_models_note_deleted">%1$s нест карда шуд.</string>
+    <string name="settings_phone_models_on_phone">Дар ин дастгоҳ (%1$s)</string>
+    <string name="settings_phone_models_empty">Дар ин %1$s ҳанӯз чизе нест.</string>
+    <string name="settings_phone_models_empty_offered">Дар ин %1$s ҳанӯз чизе нест. Моделҳои қисмати «Хуб кор мекунад» ба он мувофиқанд.</string>
+    <string name="settings_phone_models_space_none">Ҷой ҳоло истифода нашудааст.</string>
+    <string name="settings_phone_models_space_used">Истифода шуд: %1$s.</string>
+    <string name="settings_phone_models_space">Истифода шуд: %1$s, озод: %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Дар ин ҷо хуб кор мекунад</string>
+    <string name="settings_phone_models_runs_slowly">Кор мекунад, аммо суст</string>
+    <string name="settings_phone_models_runs_slowly_more">Инҳо дар ин ҷо ҷавоб медиҳанд, аммо барои ҳар кадоме дарозтар интизор мешавед.</string>
+    <string name="settings_phone_models_too_big">Барои ин дастгоҳ (%1$s) хеле калон</string>
+    <string name="settings_phone_models_too_big_more">Инҳо ба хотираи аз мавҷуда зиёдтар ниёз доранд. Онҳо барои он ҷо ҳастанд, ки шумо бидонед, чӣ мавҷуд аст.</string>
+    <string name="settings_phone_models_fits">Ба ин дастгоҳ (%1$s) мувофиқ аст</string>
+    <string name="settings_phone_models_runs_well">Хуб кор мекунад</string>
+
+    <string name="settings_phone_models_in_use">Истифода мешавад</string>
+    <string name="settings_phone_models_ready">Тайёр</string>
+    <string name="settings_phone_models_paused">Таваққуф шуд</string>
+    <string name="settings_phone_models_checking">Санҷида мешавад</string>
+    <string name="settings_phone_models_checking_file">Файл санҷида мешавад</string>
+    <string name="settings_phone_models_waits_for">Интизори %1$s аст</string>
+    <string name="settings_phone_models_paused_at">Дар %1$s таваққуф шуд</string>
+    <string name="settings_phone_models_downloading">%1$s боргирӣ мешавад</string>
+    <string name="settings_phone_models_download">Боргирӣ</string>
+    <string name="settings_phone_models_pause">Таваққуф</string>
+    <string name="settings_phone_models_resume">Идома додан</string>
+    <string name="settings_phone_models_use">Истифода бурдан</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s ГБ</string>
+    <string name="settings_phone_models_megabytes">%1$s МБ</string>
+    <string name="settings_phone_models_progress">%1$s аз %2$s</string>
+
+    <string name="settings_phone_models_no_space">Ин ба %1$s ниёз дорад ва дар ин дастгоҳ (%3$s) %2$s озод аст. Ҷой холӣ кунед ва боз кӯшиш намоед.</string>
+    <string name="settings_phone_models_needs_wifi">Боргириҳо Wi-Fi-ро интизоранд. Wi-Fi-ро фаъол кунед ё ба додаҳои мобилӣ розӣ шавед.</string>
+    <string name="settings_phone_models_offline">Ҳоло интернет нест. Wi-Fi ё додаҳои мобилиро санҷед ва боз кӯшиш намоед.</string>
+    <string name="settings_phone_models_gated">Hugging Face пеш аз додани ин файл ҳисоберо талаб мекунад, ки шартҳои офаринандаро қабул кардааст. Саҳифаи моделро кушоед, онҳоро қабул кунед ва боз кӯшиш намоед.</string>
+    <string name="settings_phone_models_gone">Муаллиф ин файлро бардошт. Ҳеҷ чиз захира нашуд. Онро аз рӯйхат хориҷ кунед.</string>
+    <string name="settings_phone_models_wrong_file">Файл ба изи худ мувофиқат накард ва нест карда шуд. Ҳеҷ чиз нигоҳ дошта нашуд. Аз нав кӯшиш кунед.</string>
+    <string name="settings_phone_models_use_mobile">Истифодаи додаҳои мобилӣ</string>
+    <string name="settings_phone_models_open_page">Кушодани саҳифа</string>
+    <string name="settings_phone_models_remove">Хориҷ кардан</string>
+
+    <string name="settings_phone_models_mobile_title">Додаҳои мобилӣ истифода шаванд?</string>
+    <string name="settings_phone_models_mobile_message">%1$s %2$s аст. Ҳоло гирифтани он додаҳои мобилии шуморо истифода мебарад.</string>
+    <string name="settings_phone_models_wait_wifi">Интизори Wi-Fi шавед</string>
+    <string name="settings_phone_models_delete_title">Ин моделро нест мекунед?</string>
+    <string name="settings_phone_models_delete_message">%1$s бармегардад. Баъдтар онро боз гирифта метавонед.</string>
+    <string name="settings_phone_models_delete_message_empty">Ин модел аз рӯйхат хориҷ мешавад. Шумо метавонед онро баъдтар боз гиред.</string>
+    <string name="settings_phone_models_keep">Нигоҳ доштан</string>
+
+    <string name="settings_phone_models_search">Ҷустуҷӯ дар Hugging Face</string>
+    <string name="settings_phone_models_search_more">Ҳар як файл пеш аз гирифтан мегӯяд, ки дар ин ҷо чӣ гуна кор мекунад.</string>
+    <string name="settings_phone_models_search_field">Номи модел ё офаринанда</string>
+    <string name="settings_phone_models_search_hint">Ҳадди аққал ду ҳарф ворид кунед.</string>
+    <string name="settings_phone_models_searching">Ҷустуҷӯ мешавад</string>
+    <string name="settings_phone_models_search_none">Ягон модел ба «%1$s» мувофиқ нест.</string>
+    <string name="settings_phone_models_search_none_more">Номи офаринанда ё калимаҳои камтарро санҷед.</string>
+    <string name="settings_phone_models_search_offline">Ҷустуҷӯ ба интернет ниёз дорад. Wi-Fi ё додаҳои мобилиро санҷед ва боз кӯшиш намоед.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face калиди дар ин %1$s захирашударо қабул накард. Калиди навро дар поён часбонед.</string>
+    <string name="settings_phone_models_search_failed">Дар Hugging Face ҷустуҷӯ кардан муяссар нашуд. Боз кӯшиш намоед.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face ҳисоберо талаб мекунад, ки шартҳои офаринандаро қабул кардааст. Саҳифаи моделро кушоед.</string>
+    <string name="settings_phone_models_needs_account">Ҳисоб лозим аст</string>
+
+    <string name="settings_phone_models_files">Файлҳо</string>
+    <string name="settings_phone_models_files_more">Ҳар як файл мегӯяд, ки дар ин дастгоҳ (%1$s) чӣ гуна кор мекунад. Онеро, ки мехоҳед, боргирӣ кунед.</string>
+    <string name="settings_phone_models_files_checking">Файлҳо санҷида мешаванд</string>
+    <string name="settings_phone_models_files_none">Ин модел файле надорад, ки ин %1$s хонда тавонад.</string>
+    <string name="settings_phone_models_files_failed">Файлҳои ин моделро нишон додан муяссар нашуд. Боз кӯшиш намоед.</string>
+    <string name="settings_phone_models_add_failed">Ин моделро илова кардан муяссар нашуд. Боз кӯшиш намоед.</string>
+    <string name="settings_phone_models_no_check_value">Сайт барои ин файл арзиши санҷишӣ надод, аз ин рӯ онро санҷидан мумкин нест.</string>
+    <string name="settings_phone_models_no_version">Сайт версияи муайянро номбар накард. Боз кӯшиш намоед.</string>
+
+    <string name="settings_phone_models_own_key">Истифодаи калиди худ</string>
+    <string name="settings_phone_models_key_title">Калиди Hugging Face-и шумо</string>
+    <string name="settings_phone_models_key_asked">Ин модел калид мепурсад</string>
+    <string name="settings_phone_models_key_field">Калиди Hugging Face-и шумо</string>
+    <string name="settings_phone_models_key_saved">Калид захира шудааст. Барои иваз кардан дигареро часбонед.</string>
+    <string name="settings_phone_models_key_more">Танҳо дар ин дастгоҳ (%1$s) нигоҳ дошта мешавад ва танҳо барои моделҳое истифода мешавад, ки онро талаб мекунанд.</string>
+    <string name="settings_phone_models_key_check">Калидро санҷед</string>
+    <string name="settings_phone_models_key_gated">Hugging Face пеш аз додани ин файл ҳисоберо талаб мекунад, ки шартҳои офаринандаро қабул кардааст.</string>
+    <string name="settings_phone_models_key_works">Hugging Face ин калидро қабул мекунад.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face он калидро қабул накард. Онро дар саҳифа санҷед ва баъд аз нав часбонед.</string>
+    <string name="settings_phone_models_key_none">Ҳанӯз калиде захира нашудааст. Аввал калиди худро часбонед.</string>
+    <string name="settings_phone_models_key_offline">Интернет нест, бинобар ин ҳоло калидро санҷида намешавад. Баъди пайваст шудан аз нав кӯшиш кунед.</string>
+    <string name="settings_phone_models_key_failed">Калидро санҷида нашуд. Аз нав кӯшиш кунед.</string>
+    <string name="settings_phone_models_key_status">Hugging Face бо %1$d ҷавоб дод. Баъдтар кӯшиш намоед.</string>
+
+    <string name="settings_phone_models_line_code">Код менависад ва месанҷад.</string>
+    <string name="settings_phone_models_line_questions_code">Ба саволҳо ҷавоб медиҳад ва дар код кумак мекунад.</string>
+    <string name="settings_phone_models_line_short_writing">Ба саволҳои кӯтоҳ ҷавоб медиҳад ва навиштаҷоти шуморо ба тартиб меорад.</string>
+    <string name="settings_phone_models_line_questions_notes">Ба саволҳо ҷавоб медиҳад ва ёддоштҳои дарозро хулоса мекунад.</string>
+    <string name="settings_phone_models_line_questions_writing">Ба саволҳо ҷавоб медиҳад ва навиштаҷоти шуморо ба тартиб меорад.</string>
+    <string name="settings_phone_models_line_short">Ба саволҳои кӯтоҳ ҷавоб медиҳад.</string>
+    <string name="settings_phone_models_voices">Овозҳо</string>
+    <string name="settings_phone_models_line_voice">Ҷавобҳоро бо забони англисӣ баланд мехонад. Alba MacKenna мегӯяд, Kyutai сохтааст.</string>
+    <string name="settings_phone_models_line_quick">Ба саволҳои кӯтоҳ зуд ҷавоб медиҳад.</string>
+    <string name="settings_phone_models_line_found">Ба саволҳо ҷавоб медиҳад.</string>
+</resources>

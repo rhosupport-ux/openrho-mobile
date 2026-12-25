@@ -9,9 +9,9 @@
     <string name="settings_voice_page_hears_note">Gratis. Nella lingua del telefono, niente da scaricare.</string>
     <string name="settings_voice_page_hears_footer">È il microfono nella casella del messaggio. In una conversazione live, l\'AI ascolta da sé: %1$s.</string>
     <string name="settings_voice_page_free_title">Gratis, su questo %1$s</string>
-    <string name="settings_voice_page_free_note">Android ti ascolta e parla; il modello della tua sessione risponde. Nessuna chiave.</string>
+    <string name="settings_voice_page_free_note">Android ti ascolta e parla; risponde il modello di questa chat. Nessuna chiave.</string>
     <string name="settings_voice_page_free_footer">Rho parla con la voce che scegli sotto Parla.</string>
-    <string name="settings_voice_page_free_value">Il modello della tua sessione</string>
+    <string name="settings_voice_page_free_value">Il modello della tua chat</string>
     <string name="settings_voice_page_own_key_note">Con la tua chiave %1$s</string>
     <string name="settings_voice_page_speaks_talk">In una conversazione live</string>
     <string name="settings_voice_page_speaks_aloud">Legge le risposte ad alta voce</string>
@@ -36,24 +36,25 @@
     <string name="settings_voice_page_turns_itself_note">%1$s ascolta da sé quando hai finito. Non c\'è nulla da impostare.</string>
     <string name="settings_voice_page_turns_realtime">Lo imposto io, con Realtime</string>
     <string name="settings_voice_page_key_header">Chiavi per le conversazioni live</string>
-    <string name="settings_voice_page_key_footer">Solo un modello vocale live ne richiede una. Una chiave OpenAI o xAI rimane su questo dispositivo, una chiave Google va sul tuo server. Per le tue sessioni va bene qualsiasi provider.</string>
-    <string name="settings_voice_page_key_chats">Chiavi per le tue sessioni</string>
-    <string name="settings_voice_page_key_google">È una chiave Google. Le conversazioni Google passano attraverso il tuo server: aggiungi la chiave lì.</string>
+    <string name="settings_voice_page_key_footer">Serve solo per un modello vocale live. Una chiave OpenAI o xAI rimane su questo dispositivo, una chiave Google va sul tuo computer. Per le tue chat funziona qualsiasi provider.</string>
+    <string name="settings_voice_page_key_chats">Chiavi per le tue chat</string>
+    <string name="settings_voice_page_key_google">Questa è una chiave Google. Le conversazioni Google passano dal tuo computer: aggiungi la chiave lì.</string>
+    <string name="settings_voice_page_key_chat">Questa è una chiave %1$s. Per la voce serve una chiave OpenAI.</string>
     <string name="settings_voice_page_read_answers">Leggi le risposte ad alta voce</string>
-    <string name="settings_voice_page_read_answers_footer">Ogni risposta conclusa nella sessione che guardi viene letta da sola. Tocca l\'altoparlante sotto per fermarla.</string>
+    <string name="settings_voice_page_read_answers_footer">Ogni risposta terminata nella chat che stai guardando viene letta da sé. Un tocco sull\'altoparlante sotto la risposta la ferma.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Gratis. Le tue parole vengono scritte su questo %1$s.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Gratis. Il tuo %1$s ha già le voci.</string>
-    <string name="settings_voice_page_maker_on_computer">Sul tuo server</string>
+    <string name="settings_voice_page_maker_on_computer">Sul tuo computer</string>
     <string name="settings_voice_page_maker_own_address">Il tuo indirizzo</string>
     <string name="settings_voice_page_maker_add_another">Aggiungi un altro</string>
-    <string name="settings_voice_page_maker_needs_key">Serve una chiave sul tuo server</string>
+    <string name="settings_voice_page_maker_needs_key">Richiede una chiave sul tuo computer</string>
     <string name="settings_voice_page_maker_make_key">Crea una chiave su %1$s</string>
     <string name="settings_voice_page_maker_asking">Chiedo a %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s non ha risposto.</string>
     <string name="settings_voice_page_maker_try_again">Riprova</string>
-    <string name="settings_voice_page_maker_needs_update">Aggiorna OpenRho sul tuo server per vedere cosa offre %1$s.</string>
+    <string name="settings_voice_page_maker_needs_update">Aggiorna OpenRho sul tuo computer per vedere cosa offre %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">Scegliere un modello, poi una voce, è come %1$s legge le tue risposte.</string>
     <string name="settings_voice_page_maker_hears_footer">Scegliere un modello è come %1$s scrive le tue parole.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s non indica modelli. Digita quello che vuoi.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Interrompi %1$s</string>
     <string name="settings_voice_page_maker_playing">In riproduzione</string>
     <string name="settings_voice_page_maker_play_hint">Legge una frase usando il tuo credito su %1$s.</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Quando smetti di parlare, %1$s scrive le tue parole, con la chiave sul tuo server. Se non risponde, le parole di questo %2$s restano.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Quando smetti di parlare, %1$s trascrive le tue parole con la chiave sul tuo computer. Se non risponde, restano le parole di questo %2$s.</string>
     <string name="settings_voice_page_maker_who_reads">Chi legge</string>
-    <string name="settings_voice_page_maker_reads_footer">Ogni risposta terminata nella sessione che visualizzi viene letta automaticamente, con la chiave sul tuo server. Se il produttore non risponde, il tuo %1$s la legge e lo dice.</string>
+    <string name="settings_voice_page_maker_reads_footer">Ogni risposta completata nella chat che stai guardando viene letta in automatico, con la chiave sul tuo computer. Se il produttore non risponde, il tuo %1$s la legge e te lo comunica.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Tocca Ascolta sotto una risposta per sentirla letta dal produttore che scegli qui.</string>
     <string name="settings_voice_page_maker_on_this_phone">Su questo telefono</string>
     <string name="settings_voice_page_maker_on_this_tablet">Su questo tablet</string>

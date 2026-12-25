@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modely na tomto %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Použiť model na tomto %1$s</string>
+    <string name="settings_phone_models_chat">Začať čet</string>
+    <string name="settings_phone_models_intro">Odpovedajú bez počítača. Zadarmo, bez internetu. Vaše slová zostanú na tomto %1$s, pokiaľ nedovolíte konektoru ich použiť.</string>
+    <string name="settings_phone_models_cannot_run">Modely pre čaty nemôžu bežať na tomto %1$s. Potrebujú novší typ procesora. Hlasové modely áno.</string>
+    <string name="settings_phone_models_reading">Kontroluje sa, čo je na tomto %1$s</string>
+    <string name="settings_phone_models_no_internet">Teraz nie je internetové pripojenie.</string>
+    <string name="settings_phone_models_no_internet_more">Modely, ktoré sú už tu, stále odpovedajú. Sťahovanie a vyhľadávanie čakajú na Wi-Fi alebo mobilné dáta.</string>
+    <string name="settings_phone_models_note_ready">%1$s je pripravený.</string>
+    <string name="settings_phone_models_note_freed">Odstránené: %1$s. Uvoľnilo sa %2$s.</string>
+    <string name="settings_phone_models_note_deleted">Odstránené: %1$s.</string>
+    <string name="settings_phone_models_on_phone">Na tomto %1$s</string>
+    <string name="settings_phone_models_empty">Na tomto %1$s zatiaľ nič nie je.</string>
+    <string name="settings_phone_models_empty_offered">Na tomto %1$s zatiaľ nič nie je. Modely v sekcii Funguje tu dobre sú preň vhodné.</string>
+    <string name="settings_phone_models_space_none">Ešte sa nepoužil žiadny priestor.</string>
+    <string name="settings_phone_models_space_used">%1$s použité.</string>
+    <string name="settings_phone_models_space">%1$s použité, %2$s voľné.</string>
+    <string name="settings_phone_models_runs_well_here">Dobre beží tu</string>
+    <string name="settings_phone_models_runs_slowly">Beží, ale pomaly</string>
+    <string name="settings_phone_models_runs_slowly_more">Tieto odpovedajú tu, ale na každú budete čakať dlhšie.</string>
+    <string name="settings_phone_models_too_big">Príliš veľký pre tento %1$s</string>
+    <string name="settings_phone_models_too_big_more">Potrebujú viac pamäti, ako je k dispozícii. Sú tu, aby ste vedeli, čo existuje.</string>
+    <string name="settings_phone_models_fits">Vhodný pre tento %1$s</string>
+    <string name="settings_phone_models_runs_well">Dobre beží</string>
+
+    <string name="settings_phone_models_in_use">Používa sa</string>
+    <string name="settings_phone_models_ready">Pripravené</string>
+    <string name="settings_phone_models_paused">Pozastavené</string>
+    <string name="settings_phone_models_checking">Kontroluje sa</string>
+    <string name="settings_phone_models_checking_file">Kontroluje sa súbor</string>
+    <string name="settings_phone_models_waits_for">Čaká na %1$s</string>
+    <string name="settings_phone_models_paused_at">Pozastavené v %1$s</string>
+    <string name="settings_phone_models_downloading">Sťahuje sa %1$s</string>
+    <string name="settings_phone_models_download">Stiahnuť</string>
+    <string name="settings_phone_models_pause">Pozastaviť</string>
+    <string name="settings_phone_models_resume">Pokračovať</string>
+    <string name="settings_phone_models_use">Použiť</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s z %2$s</string>
+
+    <string name="settings_phone_models_no_space">Toto potrebuje %1$s a tento %3$s má voľné %2$s. Uvoľnite miesto a skúste to znova.</string>
+    <string name="settings_phone_models_needs_wifi">Sťahovanie čaká na Wi-Fi. Zapnite Wi-Fi, alebo povolte mobilné dáta.</string>
+    <string name="settings_phone_models_offline">Teraz nie je internetové pripojenie. Skontrolujte Wi-Fi alebo mobilné dáta a skúste to znova.</string>
+    <string name="settings_phone_models_gated">Hugging Face chce účet, ktorý prijal podmienky autora, než tento súbor poskytne. Otvorte stranu modelu, prijmite ich a skúste to znova.</string>
+    <string name="settings_phone_models_gone">Autor tento súbor stiahol. Nič sa neuložilo. Odstráňte ho zo zoznamu.</string>
+    <string name="settings_phone_models_wrong_file">Súbor sa nezhodoval s kontrolným odtlačkom, preto bol zahodený. Nič sa neuložilo. Skúste to znova.</string>
+    <string name="settings_phone_models_use_mobile">Použiť mobilné dáta</string>
+    <string name="settings_phone_models_open_page">Otvoriť stránku</string>
+    <string name="settings_phone_models_remove">Odstrániť</string>
+
+    <string name="settings_phone_models_mobile_title">Použiť mobilné dáta?</string>
+    <string name="settings_phone_models_mobile_message">%1$s je %2$s. Teraz jeho stiahnutie používa vaše mobilné dáta.</string>
+    <string name="settings_phone_models_wait_wifi">Čakať na Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Odstrániť tento model?</string>
+    <string name="settings_phone_models_delete_message">%1$s sa vráti. Môžete si ho opäť získať neskôr.</string>
+    <string name="settings_phone_models_delete_message_empty">Tento model sa odstráni zo zoznamu. Neskôr ho môžete znova získať.</string>
+    <string name="settings_phone_models_keep">Ponechať</string>
+
+    <string name="settings_phone_models_search">Hľadať na Hugging Face</string>
+    <string name="settings_phone_models_search_more">Každý súbor uvádza, ako by bežel tu, než ho získate.</string>
+    <string name="settings_phone_models_search_field">Názov modelu alebo autora</string>
+    <string name="settings_phone_models_search_hint">Napíšte aspoň dve písmená.</string>
+    <string name="settings_phone_models_searching">Hľadá sa</string>
+    <string name="settings_phone_models_search_none">Žiadne modely neodpovedajú „%1$s“.</string>
+    <string name="settings_phone_models_search_none_more">Skúste meno autora, alebo menej slov.</string>
+    <string name="settings_phone_models_search_offline">Hľadanie potrebuje internet. Skontrolujte Wi-Fi alebo mobilné dáta a skúste to znova.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face neprijal kľúč uložený na tomto %1$s. Nižšie prilepte nový.</string>
+    <string name="settings_phone_models_search_failed">Vyhľadávanie na Hugging Face zlyhalo. Skúste to znova.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face chce účet, ktorý prijal podmienky autora. Otvorte stranu modelu.</string>
+    <string name="settings_phone_models_needs_account">Potrebný je účet</string>
+
+    <string name="settings_phone_models_files">Súbory</string>
+    <string name="settings_phone_models_files_more">Každý súbor uvádza, ako by bežel na tomto %1$s. Stiahnite si ten, ktorý chcete.</string>
+    <string name="settings_phone_models_files_checking">Kontrolujú sa súbory</string>
+    <string name="settings_phone_models_files_none">Tento model nemá žiadny súbor, ktorý by toto %1$s dokázalo prečítať.</string>
+    <string name="settings_phone_models_files_failed">Nepodarilo sa zobraziť súbory modelu. Skúste to znova.</string>
+    <string name="settings_phone_models_add_failed">Nepodarilo sa pridať tento model. Skúste to znova.</string>
+    <string name="settings_phone_models_no_check_value">Webová stránka tomuto súboru nedala žiadnu kontrolnú hodnotu, takže sa nedá skontrolovať.</string>
+    <string name="settings_phone_models_no_version">Webová stránka neuviedla pevnú verziu. Skúste to znova.</string>
+
+    <string name="settings_phone_models_own_key">Použiť vlastný kľúč</string>
+    <string name="settings_phone_models_key_title">Váš kľúč Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Tento model vyžaduje kľúč</string>
+    <string name="settings_phone_models_key_field">Váš kľúč Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Kľúč je uložený. Ak ho chcete zmeniť, prilepte iný.</string>
+    <string name="settings_phone_models_key_more">Uložené len na tomto %1$s a použité len pri modeloch, ktoré kľúč vyžadujú.</string>
+    <string name="settings_phone_models_key_check">Skontrolovať kľúč</string>
+    <string name="settings_phone_models_key_gated">Hugging Face chce účet, ktorý prijal podmienky tvorcu, kým vám tento súbor poskytne.</string>
+    <string name="settings_phone_models_key_works">Hugging Face tento kľúč prijíma.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face tento kľúč neprijal. Skontrolujte ho na stránke a znova ho prilepte.</string>
+    <string name="settings_phone_models_key_none">Zatiaľ nie je uložený žiadny kľúč. Najprv prilepte svoj kľúč.</string>
+    <string name="settings_phone_models_key_offline">Chýba pripojenie na internet, takže kľúč sa teraz nedá skontrolovať. Skúste to znova po pripojení.</string>
+    <string name="settings_phone_models_key_failed">Kľúč sa nepodarilo skontrolovať. Skúste to znova.</string>
+    <string name="settings_phone_models_key_status">Hugging Face odpovedal %1$d. Skúste to znova neskôr.</string>
+
+    <string name="settings_phone_models_line_code">Píše a kontroluje kód.</string>
+    <string name="settings_phone_models_line_questions_code">Odpovedá na otázky a pomáha s kódom.</string>
+    <string name="settings_phone_models_line_short_writing">Odpovedá na krátké otázky a upravuje váš text.</string>
+    <string name="settings_phone_models_line_questions_notes">Odpovedá na otázky a zhrnie dlhé poznámky.</string>
+    <string name="settings_phone_models_line_questions_writing">Odpovedá na otázky a upravuje váš text.</string>
+    <string name="settings_phone_models_line_short">Odpovedá na krátké otázky.</string>
+    <string name="settings_phone_models_voices">Hlasy</string>
+    <string name="settings_phone_models_line_voice">Číta odpovede nahlas po anglicky. Hovorí Alba MacKenna, vytvoril ju Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Rýchlo odpovedá na krátké otázky.</string>
+    <string name="settings_phone_models_line_found">Odpovedá na otázky.</string>
+</resources>

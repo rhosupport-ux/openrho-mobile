@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Model di %1$s ini</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Gunakan model di %1$s ini</string>
-    <string name="settings_phone_models_chat">Mulai sesi</string>
-    <string name="settings_phone_models_cannot_run">Model tidak bisa berjalan di %1$s ini. Butuh jenis prosesor yang lebih baru.</string>
+    <string name="settings_phone_models_chat">Mulai obrolan</string>
+    <string name="settings_phone_models_intro">Mereka menjawab tanpa komputer. Gratis, tanpa internet. Kata-kata Anda tetap di %1$s ini, kecuali Anda mengizinkan konektor menggunakannya.</string>
+    <string name="settings_phone_models_cannot_run">Model obrolan tidak bisa berjalan di %1$s ini. Butuh jenis prosesor yang lebih baru. Suara bisa.</string>
     <string name="settings_phone_models_reading">Memeriksa apa yang ada di %1$s ini</string>
     <string name="settings_phone_models_no_internet">Tidak ada internet saat ini.</string>
     <string name="settings_phone_models_no_internet_more">Model yang sudah ada di sini tetap bisa menjawab. Unduhan dan pencarian menunggu Wi-Fi atau data seluler.</string>

@@ -8,7 +8,7 @@
     <string name="settings_phone_connectors_ours_more">Our own tools. You sign in once.</string>
     <string name="settings_phone_connectors_ours_footer">Some of its tools use your RHOBEAR credit.</string>
     <string name="settings_phone_connectors_another">Another One, by Its Address</string>
-    <string name="settings_phone_connectors_address_hint">https://example.com/mcp</string>
+    <string name="settings_phone_connectors_address_hint" translatable="false">https://example.com/mcp</string>
     <string name="settings_phone_connectors_key">Key</string>
     <string name="settings_phone_connectors_key_show">I Have a Key for It</string>
     <string name="settings_phone_connectors_connect">Connect</string>

@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Spyr um stórar sakir</string>
     <string name="session_guard_mode_go">Bara koyr</string>
     <string name="session_guard_go_sign_description">Bara koyr er tendrað. Einki verður spurt. Trýst fyri at spurt verður um stórar sakir aftur.</string>
-    <string name="session_guard_switch_on_computer">Tendra tað á ambætaranum tínum</string>
+    <string name="session_guard_switch_on_computer">Kveik tað á tínari teldu</string>
     <string name="session_read_answers_aloud">Les svar upp</string>
     <string name="session_export">Útflutningur</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Steðga</string>
     <string name="session_talk_title">Tosa við Rho</string>
     <string name="session_talk_how">Sig tað, tú vil, og steðga so: Rho svarar hátt. Tosa omaná, ella trýst á kúluna, fyri at steðga tað.</string>
-    <string name="session_talk_stays_here">Frítt, ikki brúk fyri lykil. Rødd tín verður á telefonini; bert orðini fara til hesu setu.</string>
-    <string name="session_talk_leaves">Ikkki brúk fyri lykil. Hesa telefonin kann enn ikki sjálv gera rødd um til orð á tínum máli, so raddutænaran ger tað á ambættarum hjá framleiðaranum. Orðini fara til hesu setu.</string>
+    <string name="session_talk_stays_here">Ókeypis, eingin lykil krevst. Tín rødd verður á hesari eindini; bert orðini fara til hetta prátið.</string>
+    <string name="session_talk_leaves">Eingin lykil krevst. Henda eindin kann ikki sjálv gera talu til orð á tínum máli enn, so talutænastan ger tað á ambætarunum hjá framleiðaranum. Orðini fara til hetta prátið.</string>
     <string name="session_talk_needs_key">Røddina, ið tú valdi, hevur enn ongan lykil. Til tá kanst tú tosa frítt.</string>
     <string name="session_talk_needs_update">Røddina, ið tú valdi, hevur brúk fyri nýggjari OpenRho á ambætaranum tín. Til tá kanst tú tosa frítt.</string>
     <string name="session_talk_start">Byrja at tosa</string>
@@ -393,7 +393,7 @@
     <string name="session_chat_connectors_connect_hint">Set tað í samband á tínum ambætara.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Tað, ið er tendrað, leggur eitt sindur afturat hvørjum svari: uml. %1$s token.</string>
-    <string name="session_chat_connectors_free">Allt er sløkt. Tendra tað, ið hesa setu brúkir. Hvør ein leggur eitt sindur afturat hvørjum svari.</string>
+    <string name="session_chat_connectors_free">Alt er sløkt. Tendra tað, sum henda samrøðan hevur brúk fyri. Hvørt einstakt leggur eitt sindur afturat hvørjum svari.</string>
     <string name="session_switch_agent_failed">Kundi ikki skifta agent: %1$s</string>
     <string name="session_switch_model_failed">Kundi ikki skifta modell: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kundi ikki senda bíðandi boðini nú: %1$s</string>

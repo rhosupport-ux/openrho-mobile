@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Impossibile aggiungere gli elementi condivisi</string>
-    <string name="app_alert_open_session_failed_title">Impossibile aprire la sessione</string>
+    <string name="app_alert_open_session_failed_title">Impossibile aprire la chat</string>
     <string name="app_alert_pairing_failed_title">Impossibile associare il server</string>
     <string name="app_pairing_confirm">Associa</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Modifica %1$s</string>
     <string name="app_servers_remove_description">Rimuovi %1$s</string>
     <string name="app_servers_remove_confirm_title">Rimuovere %1$s?</string>
-    <string name="app_servers_remove_confirm_message">L’indirizzo e la password verranno rimossi da questo %1$s. Le sessioni sul server resteranno invariate.</string>
+    <string name="app_servers_remove_confirm_message">Così l\'indirizzo e la password vengono dimenticati su questo %1$s. Le chat sul server non vengono interessate.</string>
     <string name="app_servers_remove_confirm">Rimuovi server</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Controlla che il computer sia acceso, che OpenRho sia aperto e che questo telefono sia sulla stessa rete Wi-Fi.</string>
-    <string name="app_error_check_computer">Controlla che il computer sia acceso e che OpenRho sia aperto.</string>
+    <string name="app_error_check_same_network">Controlla che il computer sia acceso, che OpenRho sia aperto su di esso e che questo telefono sia sulla stessa rete Wi-Fi.</string>
+    <string name="app_error_check_computer">Controlla che il computer sia acceso e che OpenRho sia aperto su di esso.</string>
     <string name="app_error_check_address">Controlla che l’indirizzo non contenga errori. Se termina con .ts.net, attiva Tailscale su questo telefono.</string>
     <string name="app_error_check_internet">Controlla la connessione a Internet di questo telefono.</string>
     <string name="app_error_phase">Fase: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Facoltativo</string>
     <string name="app_connection_progress_pairing">Associazione in corso</string>
     <string name="app_connection_progress_connecting">Connessione in corso</string>
-    <string name="app_connection_progress_loading_sessions">Caricamento sessioni</string>
+    <string name="app_connection_progress_loading_sessions">Caricamento chat</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Associare %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Associazione</string>
     <string name="app_error_phase_connect">Connetti</string>
-    <string name="app_error_phase_load_sessions">Carica sessioni</string>
+    <string name="app_error_phase_load_sessions">Carica chat</string>
     <string name="app_error_candidate_detail">Candidato %1$d: %2$s</string>
     <string name="app_error_invalid_address">Non disponibile (indirizzo non valido)</string>
     <string name="app_error_title_pair">Impossibile completare l\'associazione</string>
-    <string name="app_error_title_load_sessions">Impossibile caricare le sessioni</string>
+    <string name="app_error_title_load_sessions">Impossibile caricare le chat</string>
     <string name="app_error_title_connect">Impossibile connettersi a %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Impossibile connettersi a %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">Server</string>
+    <string name="app_resonance_server_fallback_name">Il tuo computer</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nome</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Gli appunti sono vuoti</string>
     <string name="app_paste_not_a_pairing_link">Non è un collegamento di associazione</string>
-    <string name="app_server_no_longer_saved">Questo server non è più salvato su questo %1$s. Connettiti di nuovo per aprire la sessione.</string>
-    <string name="app_session_no_longer_available">La sessione potrebbe essere stata eliminata o il server potrebbe non essere disponibile.</string>
+    <string name="app_server_no_longer_saved">Questo server non è più salvato su questo %1$s. Connettilo di nuovo per aprire la chat.</string>
+    <string name="app_session_no_longer_available">Potrebbe essere stata eliminata, oppure il server potrebbe non essere disponibile.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connesso a %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Per eliminare l’account, esci, accedi di nuovo ed eliminalo entro 5 minuti. Così ci assicuriamo che sia tu.</string>
     <string name="app_account_delete_apple_plan">Hai un piano con l’App Store. Annullalo prima lì, poi elimina il tuo account.</string>
     <string name="app_account_delete_failed">Impossibile eliminare il tuo account. Riprova o scrivi a support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Non ci sono ancora server sul tuo account. Apri OpenRho desktop sul tuo server e accedi lì con lo stesso account.</string>
+    <string name="app_account_no_servers">Ancora nessun server sul tuo account. Apri OpenRho sul tuo computer e accedi lì con lo stesso account.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>
     <string name="app_account_no_browser">Non c\'è un navigatore su questo telefono per accedere. Installa o attiva un navigatore, poi riprova.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Tieni il mio piano</string>
     <string name="app_plans_cancel_at_google">Annulla su Google</string>
     <string name="app_plans_delete_first">Google Play rinnova ancora il tuo piano. Prima annullalo lì, poi elimina il tuo account.</string>
-    <string name="app_pairing_invalid_code">Non è un codice di associazione OpenRho. In OpenRho desktop sul tuo server, apri Impostazioni → Associazione, quindi scansiona il codice QR o copia il link.</string>
+    <string name="app_pairing_invalid_code">Questo non è un codice di abbinamento di OpenRho. In OpenRho sul tuo computer, apri Macchine → Associa un telefono (nelle versioni precedenti: Impostazioni → Associazione), poi scansiona il suo codice QR o copia il suo link.</string>
     <string name="app_pairing_unusable_address">Impossibile usare “%1$s” da questo codice di associazione: %2$s.</string>
-    <string name="app_pairing_loopback">Questo server è in ascolto solo su localhost, quindi questo %1$s non riesce a raggiungerlo. Esegui invece l\'associazione da Impostazioni → Associazione in OpenRho desktop: funziona da qualsiasi rete.</string>
+    <string name="app_pairing_loopback">Questo server ascolta solo su localhost, quindi questo %1$s non può raggiungerlo. Usa invece Macchine → Associa un telefono in OpenRho sul tuo computer (nelle versioni precedenti: Impostazioni → Associazione), che funziona da qualsiasi rete.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Il server con cui hai condiviso non è più salvato su questo dispositivo. Connettiti di nuovo, poi ripeti la condivisione.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ultimo utilizzo</string>
-    <string name="app_server_form_hint_new">Incolla il link di abbinamento da Impostazioni → Associazione in OpenRho desktop, oppure usa l\'indirizzo e la password con cui viene eseguito il tuo server OpenRho.</string>
+    <string name="app_server_form_hint_new">Incolla il link di abbinamento da Macchine → Associa un telefono in OpenRho sul tuo computer (nelle versioni precedenti: Impostazioni → Associazione), oppure usa l\'indirizzo e la password con cui funziona il tuo server OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Le modifiche vengono salvate quando il server si connette. Questo server è stato associato, quindi la password è un token di sessione: scansiona un nuovo codice di associazione anziché modificarla.</string>
     <string name="app_server_form_hint_edit">Le modifiche vengono salvate quando il server si connette.</string>
-    <string name="app_account_unreachable">Accesso non disponibile al momento. Controlla internet, oppure connetti il tuo server.</string>
+    <string name="app_account_unreachable">Non è possibile raggiungere l\'accesso in questo momento. Controlla la tua connessione Internet, oppure connetti il tuo computer.</string>
 </resources>

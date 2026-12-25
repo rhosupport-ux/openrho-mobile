@@ -4,7 +4,7 @@
     <string name="system_home_widget_needs_you_description">홈 화면에서 권한 요청과 질문에 답해요.</string>
     <string name="system_home_widget_needs_you_caught_up">모두 확인했어요</string>
     <plurals name="system_home_widget_needs_you_working">
-        <item quantity="other">%1$d개 세션 작업 중</item>
+        <item quantity="other">%1$d개 채팅 작업 중</item>
     </plurals>
     <string name="system_home_widget_needs_you_position">%1$d/%2$d</string>
     <string name="system_home_widget_needs_you_allow_once">한 번만 허용</string>

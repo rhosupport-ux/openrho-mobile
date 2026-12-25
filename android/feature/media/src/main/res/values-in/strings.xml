@@ -23,7 +23,7 @@
     <string name="media_drawing_keep">Lanjut menggambar</string>
     <string name="media_drawing_add_failed_title">Gagal menambahkan coretan</string>
     <string name="media_drawing_flatten_failed">Gagal membuat gambar. Coba lagi.</string>
-    <string name="media_drawing_prompt_unavailable">Pesan sesi ini belum bisa menerima lampiran saat ini.</string>
+    <string name="media_drawing_prompt_unavailable">Pesan obrolan ini tidak bisa menerima lampiran sekarang.</string>
 
     <!-- Draw on Image: ink colours, read by TalkBack -->
     <string name="media_drawing_ink_white">Putih</string>
@@ -104,7 +104,7 @@
     <string name="media_file_card_open_description">Buka %1$s</string>
 
     <!-- In-app browser -->
-    <string name="media_browser_back_to_session_description">Kembali ke sesi</string>
+    <string name="media_browser_back_to_session_description">Kembali ke obrolan</string>
     <string name="media_browser_ask_description">Tanyakan tentang halaman ini</string>
     <string name="media_browser_forward_description">Maju</string>
     <string name="media_browser_open_in_browser_description">Buka di peramban</string>
@@ -112,24 +112,24 @@
     <string name="media_browser_ask_placeholder">Tanyakan tentang halaman ini</string>
     <string name="media_browser_reply_needs_input">Perlu masukan Anda</string>
     <string name="media_browser_reply_working">Bekerja</string>
-    <string name="media_browser_go_back_to_session_label">Kembali ke sesi</string>
+    <string name="media_browser_go_back_to_session_label">Kembali ke obrolan</string>
     <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
     <string name="media_browser_reply_ready">Balasan siap</string>
     <string name="media_browser_reply_back_to_read">· Kembali untuk membacanya</string>
 
     <!-- Link menu -->
-    <string name="media_link_session_fallback_title">Sesi</string>
+    <string name="media_link_session_fallback_title">Obrolan</string>
     <string name="media_link_open_in_app_browser">Buka di peramban dalam aplikasi</string>
     <string name="media_link_open_in_browser">Buka di peramban</string>
     <string name="media_link_open_in_app">Buka di aplikasi</string>
     <string name="media_link_copy">Salin tautan</string>
     <string name="media_link_share">Bagikan…</string>
-    <string name="media_link_open_session">Buka sesi</string>
+    <string name="media_link_open_session">Buka obrolan</string>
     <string name="media_link_copy_session_id">Salin ID</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">Salin ID %1$s</string>
-    <string name="media_link_open_session_named_description">Buka sesi %1$s</string>
+    <string name="media_link_open_session_named_description">Buka obrolan %1$s</string>
     <string name="media_link_open_host_in_app_browser_description">Buka %1$s di peramban dalam aplikasi</string>
     <string name="media_link_open_host_in_browser_description">Buka %1$s di peramban</string>
     <string name="media_link_open_host_in_app_description">Buka %1$s di aplikasi</string>

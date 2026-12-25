@@ -4,7 +4,7 @@
     <string name="system_home_widget_needs_you_description">從主畫面處理權限並回答問題。</string>
     <string name="system_home_widget_needs_you_caught_up">已全部看完</string>
     <plurals name="system_home_widget_needs_you_working">
-        <item quantity="other">%1$d 個工作階段正在工作中</item>
+        <item quantity="other">%1$d 個聊天工作中</item>
     </plurals>
     <string name="system_home_widget_needs_you_position">%1$d / %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">允許一次</string>

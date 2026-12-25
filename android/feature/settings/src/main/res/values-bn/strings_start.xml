@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">বিনামূল্যের মডেল</string>
     <string name="settings_start_brain_here_note">আপনার কম্পিউটারে চলে, খরচ নেই। কীভাবে করবেন দেখিয়ে দিই</string>
     <string name="settings_start_keep_title">আপনার সেশন আর ফাইল আপনার কাছেই থাকে।</string>
+    <string name="settings_start_keep_note">আপনি যা পাঠান তা আপনার বেছে নেওয়া মডেলে এবং আপনার চালু করা কানেক্টরে যায়।</string>
     <string name="settings_start_keep_action">একটা বার্তা পাঠান, কোথায় যায় দেখুন</string>
     <string name="settings_start_hands_title">এটাকে হাত দিন।</string>
     <string name="settings_start_hands_intro">কী কী ব্যবহার করতে পারবে, টিক দিন। পরে বদলাতে পারবেন।</string>
@@ -108,7 +109,7 @@
     <string name="settings_start_you_sign_in">সাইন-ইন করুন</string>
     <string name="settings_start_you_sign_out">সাইন আউট</string>
     <string name="settings_start_you_signed_out">সাইন আউট করা হয়েছে</string>
-    <string name="settings_start_you_signed_out_note">আপনার সেশনগুলো আপনার সার্ভারেই থাকে।</string>
+    <string name="settings_start_you_signed_out_note">আপনার চ্যাটগুলো আপনার কম্পিউটারে থাকে।</string>
     <string name="settings_start_you_about">আপনার বিষয়ে</string>
     <string name="settings_start_you_about_note">আপনি কী কাজ করেন, কীভাবে দেখতে চান, কী সংযুক্ত করবেন</string>
     <string name="settings_start_you_credit">RHOBEAR ক্রেডিট: %1$s বাকি</string>

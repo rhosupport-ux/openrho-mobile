@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">ეს ტელეფონი</string>
+    <string name="local_this_tablet">ეს ტაბლეტი</string>
+    <string name="local_chat_gone">ეს ჩატი აღარ არსებობს</string>
+    <string name="local_chat_delete_failed">ამ ჩათის წაშლა ვერ მოხერხდა</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">ამ ჩატის შენახვა ამ მოწყობილობაზე ვერ მოხერხდა (%1$s)</string>
+    <string name="local_still_answering">ჯერ კიდევ პასუხობს. ჯერ შეაჩერეთ ან დაელოდეთ.</string>
+    <string name="local_answering_elsewhere">სხვა ჩათში ჯერ კიდევ პასუხობს. ჯერ ის შეაჩერეთ ან დაელოდეთ.</string>
+    <string name="local_text_only">ამ %1$s-ზე მოდელი მხოლოდ ტექსტს კითხულობს. გაუგზავნეთ ეს თქვენს კომპიუტერს.</string>
+    <string name="local_no_words">მოდელი პასუხამდე შეჩერდა. დაწერეთ სხვა სიტყვებით ან აირჩიეთ უფრო დიდი მოდელი.</string>
+    <string name="local_model_stopped">ამ %1$s-ზე მოდელი შეჩერდა. გაგზავნეთ შეტყობინება ხელახლა ან აირჩიეთ უფრო პატარა მოდელი.</string>
+    <string name="local_left_the_app">პასუხის გაცემა შეწყდა, როცა აპიდან გახვედით. ამ %1$s-ზე მოდელს პასუხის გაცემა მხოლოდ მაშინ შეუძლია, როცა აპი გახსნილია.</string>
+    <string name="local_question_answered">ამ კითხვას უკვე უპასუხეს</string>
+    <string name="local_tool_stopped">შეჩერებულია</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s არ უპასუხა.</string>
+    <string name="local_hand_over_too_old">%1$s ჯერ ჩატს ვერ იღებს. იქ განაახლეთ OpenRho.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">ამ ჩატის გადაცემა ვერ მოხერხდა: %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">ამ მოწყობილობაზე (%1$s) მოდელი არ არის. მიიღეთ ერთი პარამეტრებში, „მოდელების“ ქვეშ.</string>
+    <string name="local_model_gone">ამ ჩატის მოდელი აღარ არის ამ მოწყობილობაზე (%1$s). აირჩიეთ სხვა.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">შესვლა დაიხურა, ამიტომ არაფერი შეცვლილა. შეეხეთ ხელახლა, როცა მზად იქნებით.</string>
+    <string name="local_connector_sign_in_failed">აქ შესვლა ვერ მოხერხდა. თუ ინტეგრაციის შემქმნელმა მოგცათ გასაღები, ჩასვით და სცადეთ ხელახლა.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">ამ მისამართზე პასუხი არ არის. შეამოწმეთ ის და ისიც, რომ ეს %1$s ინტერნეტთანაა დაკავშირებული.</string>
+    <string name="local_connector_not_a_connector">ეს მისამართი პასუხობს, მაგრამ არა როგორც ინტეგრაცია. შეამოწმეთ იმასთან, ვინც მოგცათ.</string>
+    <string name="local_connector_already_here">ეს ინტეგრაცია უკვე აქაა.</string>
+    <string name="local_connector_no_tools">ამ ინტეგრაციას ჯერ ხელსაწყოები არ აქვს.</string>
+    <string name="local_connector_bad_address">ეს მისამართი არ არის. ის ჰგავს https://example.com/mcp-ს.</string>
+    <string name="local_connector_full">ჩართულია %1$d ხელსაწყო და ტელეფონზე მოდელს მეტის გარჩევა არ შეუძლია. ჯერ ერთი გამორთეთ.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">ამ მოწყობილობამ (%1$s) ამის შენახვა ვერ შეძლო. შეამოწმეთ, დარჩა თუ არა ადგილი.</string>
+</resources>

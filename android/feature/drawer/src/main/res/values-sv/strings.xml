@@ -13,19 +13,31 @@
     <string name="drawer_catch_up_swipe_mark_read">Markera som\nläst</string>
     <string name="drawer_catch_up_swipe_keep_unread">Behåll som\noläst</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">För dig</string>
+    <string name="drawer_for_you_leave_description">Avsluta för dig</string>
+    <string name="drawer_for_you_later">Senare</string>
+    <string name="drawer_for_you_done">Klart</string>
+    <string name="drawer_for_you_sent">Skickat</string>
+    <string name="drawer_for_you_open_action">Se vad dina agenter visar dig och frågar om</string>
+
     <!-- Drawer container -->
-    <string name="drawer_close_description">Stäng sessionslistan</string>
+    <string name="drawer_close_description">Stäng chattlistan</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Radera ”%1$s”?</string>
-    <string name="drawer_delete_session_message">Sessionen tas bort från servern för alla klienter.</string>
-    <string name="drawer_new_session">Ny session</string>
+    <string name="drawer_delete_session_message">Detta tar bort chatten från servern för alla klienter.</string>
+    <string name="drawer_new_session">Ny chatt</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Chatt</string>
+    <string name="drawer_side_code">Code</string>
+    <string name="drawer_side_label">Chatt eller Code</string>
     <string name="drawer_start_voice_call_description">Starta röstsamtal</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Arkiverade</string>
     <string name="drawer_archived_search_placeholder">Sök bland arkiverade</string>
-    <string name="drawer_archived_empty">Inga arkiverade sessioner</string>
+    <string name="drawer_archived_empty">Inga arkiverade chattar</string>
     <string name="drawer_no_results">Inga resultat</string>
 
     <!-- Session row actions -->
@@ -51,21 +63,21 @@
     <string name="drawer_section_older">Äldre</string>
     <string name="drawer_show_all">Visa alla</string>
     <string name="drawer_all_projects">Alla projekt</string>
-    <string name="drawer_new_session_in_project">Ny session i %1$s</string>
+    <string name="drawer_new_session_in_project">Ny chatt i %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d session</item>
-        <item quantity="other">%1$d sessioner</item>
+        <item quantity="one">%1$d chatt</item>
+        <item quantity="other">%1$d chattar</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Svep igenom olästa och väntande sessioner</string>
+    <string name="drawer_catch_up_open_action">Svef igenom olästa och väntande chattar</string>
     <string name="drawer_mark_all_read">Markera alla som lästa</string>
     <string name="drawer_whats_new">Nyheter</string>
     <string name="drawer_whats_new_hide">Göm</string>
-    <string name="drawer_empty_title">Inga sessioner</string>
-    <string name="drawer_empty_message">Starta en med Ny session.</string>
+    <string name="drawer_empty_title">Inga chattar än</string>
+    <string name="drawer_empty_message">Börja en med Ny chatt.</string>
     <string name="drawer_search_no_results_title">Inga resultat för ”%1$s”</string>
     <string name="drawer_search_no_results_message">Kontrollera stavningen eller gör en ny sökning.</string>
-    <string name="drawer_load_more_description">Laddar fler sessioner</string>
-    <string name="drawer_load_more_failed">Kunde inte ladda fler sessioner</string>
+    <string name="drawer_load_more_description">Laddar fler chattar</string>
+    <string name="drawer_load_more_failed">Kunde inte ladda fler chattar</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Avbryt val</string>
@@ -75,23 +87,23 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Fler alternativ</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">Radera %1$d session?</item>
-        <item quantity="other">Radera %1$d sessioner?</item>
+        <item quantity="one">Radera %1$d chattar?</item>
+        <item quantity="other">Radera %1$d chattar?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">De tas bort från servern för alla klienter.</string>
+    <string name="drawer_delete_sessions_message">Detta tar bort dem från servern för alla klienter.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Olästa</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Öppna sessioner</string>
+    <string name="drawer_button_open_sessions_description">Öppna chattar</string>
     <string name="drawer_button_hide_sidebar_description">Dölj sidomenyn</string>
     <string name="drawer_button_show_sidebar_description">Visa sidomenyn</string>
-    <string name="drawer_button_attention_state">En session behöver ditt svar</string>
-    <string name="drawer_button_unread_state">Olästa sessioner</string>
+    <string name="drawer_button_attention_state">En chatt behöver din input</string>
+    <string name="drawer_button_unread_state">Olästa chattar</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Sök sessioner</string>
+    <string name="drawer_search_description">Sök chattar</string>
     <string name="drawer_search_cancel_description">Avbryt sökning</string>
 
     <!-- Pin drop zone -->
@@ -128,6 +140,8 @@
     <string name="drawer_row_pinned_state">Fäst</string>
     <string name="drawer_row_muted_state">Tystad</string>
     <string name="drawer_row_hidden_state">Dolda</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Startad av %1$s</string>
     <string name="drawer_row_unread_state">Oläst</string>
     <string name="drawer_row_unsent_failed_state">Kunde inte skicka</string>
     <string name="drawer_row_unsent_sending_state">Skickar</string>
@@ -135,22 +149,22 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Kunde inte radera ”%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">Kunde inte radera %1$d session</item>
-        <item quantity="other">Kunde inte radera %1$d sessioner</item>
+        <item quantity="one">Kunde inte radera %1$d chatt</item>
+        <item quantity="other">Kunde inte radera %1$d chattar</item>
     </plurals>
     <string name="drawer_archive_error">Kunde inte arkivera ”%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">Kunde inte arkivera %1$d session</item>
-        <item quantity="other">Kunde inte arkivera %1$d sessioner</item>
+        <item quantity="one">Kunde inte arkivera %1$d chatt</item>
+        <item quantity="other">Kunde inte arkivera %1$d chattar</item>
     </plurals>
     <string name="drawer_unarchive_error">Kunde inte återställa ”%1$s” från arkivet</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">Kunde inte återställa %1$d session från arkivet</item>
-        <item quantity="other">Kunde inte återställa %1$d sessioner från arkivet</item>
+        <item quantity="one">Kunde inte avarkivera %1$d chatt</item>
+        <item quantity="other">Kunde inte avarkivera %1$d chattar</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Ny session</string>
+    <string name="drawer_session_activity_new_session">Ny chatt</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">nu</string>
@@ -169,11 +183,12 @@
     <string name="drawer_date_yesterday">I går</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Hjälp mig förbättra sessionsvyn. Visa vad du hittar och förklara ändringarna.</string>
+    <string name="drawer_appearance_preview_user_text">Hjälp mig förbättra chattskärmen. Visa vad du hittar och förklara ändringarna.</string>
     <string name="drawer_appearance_preview_assistant_text">Jag hittade layoutproblemet i `SessionView.swift`. Transkriptionen och meddelandefältet delar på den tillgängliga höjden, så tangentbordet är ett bra stresstest.</string>
     <string name="drawer_appearance_preview_changes_heading">Vad jag skulle ändra</string>
     <string name="drawer_appearance_preview_change_composer">Håll meddelandefältet ovanför tangentbordet.</string>
     <string name="drawer_appearance_preview_change_scroll">Behåll rullningspositionen när text kommer in.</string>
     <string name="drawer_appearance_preview_change_tools">Gör **verktygsförloppet** lätt att överblicka.</string>
     <string name="drawer_notifications_change_error">Kunde inte ändra aviseringar. Försök igen.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Din dator behöver en nyare OpenRho.</string>
 </resources>

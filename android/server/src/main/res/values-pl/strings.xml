@@ -78,21 +78,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nie udało się połączyć z serwerem OpenRho</string>
     <string name="server_error_folder_gone">Folder już nie istnieje</string>
-    <string name="server_error_uploads_unsupported">Ten serwer nie obsługuje załączników plików. Zaktualizuj OpenRho na swoim serwerze.</string>
-    <string name="server_error_chat_connectors_unsupported">Ten serwer nie ma łączników czatów. Zaktualizuj OpenRho na tym serwerze.</string>
-    <string name="server_error_archiving_unsupported">Ten serwer nie obsługuje archiwizacji. Zaktualizuj OpenRho na swoim serwerze.</string>
+    <string name="server_error_uploads_unsupported">Ten komputer jeszcze nie przyjmuje plików. Zaktualizuj OpenRho na tym komputerze.</string>
+    <string name="server_error_chat_connectors_unsupported">Ten komputer nie ma jeszcze łączników czatu. Zaktualizuj OpenRho na tym komputerze.</string>
+    <string name="server_error_archiving_unsupported">Ten komputer nie obsługuje jeszcze archiwizacji. Zaktualizuj OpenRho na tym komputerze.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nie ma dostępu do urządzeń w sieci lokalnej. W ustawieniach włącz uprawnienie „Urządzenia w pobliżu” dla OpenRho i spróbuj ponownie.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Sesja bez tytułu</string>
+    <string name="server_session_title_untitled">Nowy czat</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Terminal</string>
     <string name="server_tool_shell_killed">Terminal został zatrzymany</string>
     <string name="server_tool_shell_exit_code">Polecenie zakończyło się z kodem %1$d</string>
-    <string name="server_notice_session_update">Aktualizacja sesji</string>
+    <string name="server_notice_session_update">Aktualizacja czatu</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Nie udało się połączyć</string>
@@ -115,8 +115,8 @@
     <string name="server_pairing_origin_path">zawiera ścieżkę, a serwer musi być dostępny pod adresem bez ścieżki</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Serwer</string>
-    <string name="server_friendly_name_numbered">Serwer %1$s</string>
+    <string name="server_friendly_name_fallback">Twój komputer</string>
+    <string name="server_friendly_name_numbered">Komputer %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Połączenie zerwano po wysłaniu wiadomości, więc mogła dotrzeć.</string>
@@ -127,8 +127,8 @@
     <string name="server_error_load_server_details">Nie udało się wczytać szczegółów serwera</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ten kod parowania wygasł lub został już użyty. Utwórz nowy w OpenRho desktop (Ustawienia → Parowanie).</string>
-    <string name="server_error_pairing_unsupported">Ten serwer nie obsługuje linków parowania. Zaktualizuj OpenRho na swoim serwerze albo dodaj serwer ręcznie.</string>
+    <string name="server_error_pairing_expired">Ten kod parowania wygasł lub został już użyty. Stwórz nowy w OpenRho na swoim komputerze: Maszyny → Sparuj telefon (w starszych wersjach: Ustawienia → Parowanie).</string>
+    <string name="server_error_pairing_unsupported">Ten komputer nie obsługuje jeszcze linków parowania. Zaktualizuj OpenRho na tym komputerze lub sam wpisz adres.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Wpisz prawidłowy adres URL serwera HTTP lub HTTPS.</string>
@@ -143,9 +143,9 @@
     <string name="server_error_list_folder">Serwer nie mógł wyświetlić zawartości tego folderu</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Nie udało się wczytać projektów i sesji</string>
-    <string name="server_error_load_session_family">Nie udało się wczytać powiązanych sesji</string>
-    <string name="server_error_load_session_ancestry">Nie udało się wczytać sesji nadrzędnych aktywnej sesji</string>
+    <string name="server_error_load_projects_and_sessions">Nie udało się wczytać projektów i czatów</string>
+    <string name="server_error_load_session_family">Nie udało się wczytać pomocników czatu</string>
+    <string name="server_error_load_session_ancestry">Nie udało się wczytać aktywnego czatu</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Już udzielono odpowiedzi gdzie indziej</string>

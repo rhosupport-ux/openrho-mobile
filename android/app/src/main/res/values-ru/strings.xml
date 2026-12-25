@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Не удалось добавить переданные элементы</string>
-    <string name="app_alert_open_session_failed_title">Не удалось открыть сессию</string>
+    <string name="app_alert_open_session_failed_title">Не удалось открыть чат</string>
     <string name="app_alert_pairing_failed_title">Не удалось создать пару с сервером</string>
     <string name="app_pairing_confirm">Создать пару</string>
 
@@ -31,11 +31,11 @@
     <string name="app_servers_edit_description">Редактировать %1$s</string>
     <string name="app_servers_remove_description">Удалить %1$s</string>
     <string name="app_servers_remove_confirm_title">Удалить %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Адрес и пароль будут удалены с устройства %1$s. Сессии на сервере останутся.</string>
+    <string name="app_servers_remove_confirm_message">Адрес и пароль на этом %1$s будут забыты. Чаты на сервере не пострадают.</string>
     <string name="app_servers_remove_confirm">Удалить сервер</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Проверьте, что компьютер включён, OpenRho на нём открыт, а этот телефон подключён к той же сети Wi-Fi.</string>
+    <string name="app_error_check_same_network">Проверьте, что компьютер включён, OpenRho на нём открыт, а этот телефон — в той же сети Wi-Fi.</string>
     <string name="app_error_check_computer">Проверьте, что компьютер включён и OpenRho на нём открыт.</string>
     <string name="app_error_check_address">Проверьте, нет ли в адресе опечаток. Если он заканчивается на .ts.net, включите Tailscale на этом телефоне.</string>
     <string name="app_error_check_internet">Проверьте подключение этого телефона к интернету.</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Необязательно</string>
     <string name="app_connection_progress_pairing">Сопряжение</string>
     <string name="app_connection_progress_connecting">Подключение</string>
-    <string name="app_connection_progress_loading_sessions">Загрузка сессий</string>
+    <string name="app_connection_progress_loading_sessions">Загрузка чатов</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Создать пару с %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Сопряжение</string>
     <string name="app_error_phase_connect">Подключиться</string>
-    <string name="app_error_phase_load_sessions">Загрузить сессии</string>
+    <string name="app_error_phase_load_sessions">Загрузить чаты</string>
     <string name="app_error_candidate_detail">Вариант %1$d: %2$s</string>
     <string name="app_error_invalid_address">Недоступно (неверный адрес)</string>
     <string name="app_error_title_pair">Не удалось создать пару</string>
-    <string name="app_error_title_load_sessions">Не удалось загрузить сессии</string>
+    <string name="app_error_title_load_sessions">Не удалось загрузить чаты</string>
     <string name="app_error_title_connect">Не удалось подключиться к %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Не удалось подключиться к %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
-    <string name="app_resonance_server_fallback_name">серверу</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
+    <string name="app_resonance_server_fallback_name">Ваш компьютер</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Имя</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Буфер обмена пуст</string>
     <string name="app_paste_not_a_pairing_link">Это не ссылка для сопряжения</string>
-    <string name="app_server_no_longer_saved">Этот сервер больше не сохранён на устройстве %1$s. Подключитесь к нему снова, чтобы открыть сессию.</string>
-    <string name="app_session_no_longer_available">Возможно, сессия удалена или сервер недоступен.</string>
+    <string name="app_server_no_longer_saved">Этот сервер больше не сохранён на этом %1$s. Подключитесь к нему снова, чтобы открыть чат.</string>
+    <string name="app_session_no_longer_available">Возможно, чат удалён или сервер недоступен.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Подключено к %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Чтобы удалить аккаунт, выйдите, войдите снова и удалите его в течение 5 минут. Так мы убедимся, что это вы.</string>
     <string name="app_account_delete_apple_plan">У вас есть подписка в App Store. Сначала отмените её там, затем удалите аккаунт.</string>
     <string name="app_account_delete_failed">Не удалось удалить аккаунт. Попробуйте снова или напишите на support@rhobear.ai.</string>
-    <string name="app_account_no_servers">На вашем аккаунте пока нет серверов. Откройте десктоп-версию OpenRho на сервере и войдите там с тем же аккаунтом.</string>
+    <string name="app_account_no_servers">На вашем аккаунте пока нет серверов. Откройте OpenRho на компьютере и войдите там в тот же аккаунт.</string>
     <string name="app_account_server_online">В сети</string>
     <string name="app_account_server_offline">Не в сети</string>
     <string name="app_account_no_browser">На этом телефоне нет браузера для входа. Установите или включите браузер и попробуйте снова.</string>
@@ -151,17 +151,35 @@
     <string name="app_plans_other_account">Тариф в этом аккаунте Google принадлежит другому аккаунту RHOBEAR. Войдите в него, чтобы им пользоваться.</string>
     <string name="app_plans_paid_not_open">Вы заплатили, но нам пока не удалось открыть ваш тариф. Дважды платить не придётся.</string>
     <string name="app_plans_failed">Не удалось получить тариф. Попробуйте ещё раз.</string>
+    <string name="app_plans_you_renews">Продлится %1$s</string>
+    <string name="app_plans_you_ends">Закончится %1$s</string>
+    <string name="app_plans_you_google">Этот тариф оформлен через Google, поэтому отменить его можно на странице Google.</string>
+    <string name="app_plans_you_ended">Ваш тариф закончится %1$s. До этого момента всё останется у вас.</string>
+    <string name="app_plans_cancel_title">Отменить %1$s?</string>
+    <string name="app_plans_cancel_did_since">Что вы сделали с %1$s</string>
+    <string name="app_plans_cancel_did">Что вы сделали</string>
+    <string name="app_plans_cancel_until">Ваш тариф действует до %1$s. До этого момента всё останется у вас. После этого кредиты по тарифу сгорят.</string>
+    <string name="app_plans_cancel_credit">Купленные вами кредиты останутся у вас.</string>
+    <string name="app_plans_cancel_why">Почему? Только если хотите рассказать.</string>
+    <string name="app_plans_cancel_why_costs">Слишком дорого</string>
+    <string name="app_plans_cancel_why_unused">Редко пользуюсь</string>
+    <string name="app_plans_cancel_why_missing">Чего-то не хватает</string>
+    <string name="app_plans_cancel_why_broken">Что-то не работало</string>
+    <string name="app_plans_cancel_why_once">Нужно было только один раз</string>
+    <string name="app_plans_cancel_keep">Оставить тариф</string>
+    <string name="app_plans_cancel_at_google">Отменить в Google</string>
     <string name="app_plans_delete_first">Google Play всё ещё продлевает ваш тариф. Сначала отмените его там, потом удалите аккаунт.</string>
-    <string name="app_pairing_invalid_code">Это не код сопряжения OpenRho. В OpenRho desktop на вашем сервере откройте «Настройки → Сопряжение», затем отсканируйте его QR-код или скопируйте ссылку.</string>
+    <string name="app_pairing_invalid_code">Это не код сопряжения OpenRho. В OpenRho на компьютере откройте Machines → Pair a Phone (в старых версиях: Settings → Pairing), затем отсканируйте его QR-код или скопируйте ссылку.</string>
     <string name="app_pairing_unusable_address">Не удалось использовать «%1$s» из этого кода сопряжения: адрес %2$s.</string>
-    <string name="app_pairing_loopback">Этот сервер слушает только localhost, поэтому подключиться к нему с %1$s не получится. Вместо этого создайте пару через «Настройки → Сопряжение» в OpenRho desktop — это работает из любой сети.</string>
+    <string name="app_pairing_loopback">Этот сервер слушает только localhost, поэтому этот %1$s не может до него подключиться. Вместо этого создайте пару через Machines → Pair a Phone в OpenRho на компьютере (в старых версиях: Settings → Pairing) — это работает из любой сети.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сервер, на который вы отправили данные, больше не сохранён на этом устройстве. Подключитесь к нему снова и повторите отправку.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последнее использование</string>
-    <string name="app_server_form_hint_new">Вставьте ссылку сопряжения из раздела «Настройки → Сопряжение» в десктопной версии OpenRho или используйте адрес и пароль, с которыми запущен ваш сервер OpenRho.</string>
+    <string name="app_server_form_hint_new">Вставьте ссылку сопряжения из Machines → Pair a Phone в OpenRho на компьютере (в старых версиях: Settings → Pairing) или укажите адрес и пароль, с которыми работает ваш сервер OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Изменения сохранятся после подключения к серверу. Этот сервер добавлен через сопряжение, поэтому его пароль — токен сессии. Не меняйте его, а отсканируйте новый код сопряжения.</string>
     <string name="app_server_form_hint_edit">Изменения сохранятся после подключения к серверу.</string>
+    <string name="app_account_unreachable">Сейчас вход недоступен. Проверьте интернет или подключите компьютер.</string>
 </resources>

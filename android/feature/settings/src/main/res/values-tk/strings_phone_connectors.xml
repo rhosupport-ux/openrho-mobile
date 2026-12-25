@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Bu %1$sdaky birikdirijiler</string>
+    <string name="settings_phone_connectors_intro">Bu %1$s gönüden-göni birikdiriji bilen aragatnaşyk saklaýar. Modeliň oňa ýazan zatlary bu %1$sdan daşary çykarylýar; her gezek ilki sizden soraýar.</string>
+    <string name="settings_phone_connectors_no_model">Entek bu ýerdäki hiç bir model muny ulanyp bilmeýär. Ulanyp bilýänler mundan öňki sahypada aýdylýar.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR birikdiriň</string>
+    <string name="settings_phone_connectors_ours_more">Öz gurallarymyz. Bir gezek girseňiz bolýar.</string>
+    <string name="settings_phone_connectors_ours_footer">Käbir gurallary RHOBEAR kreditiňizi ulanýar.</string>
+    <string name="settings_phone_connectors_another">Başga biri, salgysy boýunça</string>
+    <string name="settings_phone_connectors_key">Açar</string>
+    <string name="settings_phone_connectors_key_show">Mende munuň açary bar</string>
+    <string name="settings_phone_connectors_connect">Birikdiriň</string>
+    <string name="settings_phone_connectors_another_footer">Islendik MCP serweri işleýär. Giriş gerek bolsa, onuň sahypasy açylýar. Açar bu %1$sda galýar.</string>
+    <string name="settings_phone_connectors_pick">Gurallaryny saýlaň</string>
+    <string name="settings_phone_connectors_on">%2$d guraldan %1$d-si açyk</string>
+    <string name="settings_phone_connectors_check">Täzeden barlaň</string>
+    <string name="settings_phone_connectors_remove">Aýyr</string>
+    <string name="settings_phone_connectors_remove_title">Bu birikdiriji aýrylsynmy?</string>
+    <string name="settings_phone_connectors_remove_more">Bu %1$sdaky modeller indi %2$s ulanyp bilmez we bu ýerde onuň hasabyndan çykarsyňyz.</string>
+    <string name="settings_phone_connectors_keep">Galsyn</string>
+    <string name="settings_phone_connectors_footer">Telefondaky model %1$d çenli guraly aýratyn saklap bilýär. Gerek bolanlaryny açyň.</string>
+</resources>

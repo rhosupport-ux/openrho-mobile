@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Конектори на цьому %1$s</string>
+    <string name="settings_phone_connectors_intro">Цей %1$s зв\'язується з конектором напряму. Те, що модель йому надсилає, залишає цей %1$s; щоразу вона спершу запитує вас.</string>
+    <string name="settings_phone_connectors_no_model">Жодна модель тут поки не підтримує конектори. Ті, що підтримують, позначені на попередній сторінці.</string>
+    <string name="settings_phone_connectors_ours">Підключити RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Наші власні інструменти. Вхід потрібен лише раз.</string>
+    <string name="settings_phone_connectors_ours_footer">Деякі з цих інструментів використовують ваш баланс RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Інший, за адресою</string>
+    <string name="settings_phone_connectors_key">Ключ</string>
+    <string name="settings_phone_connectors_key_show">У мене є ключ</string>
+    <string name="settings_phone_connectors_connect">Підключитися</string>
+    <string name="settings_phone_connectors_another_footer">Підійде будь-який сервер MCP. Якщо потрібен вхід, відкриється його сторінка. Ключ зберігається на цьому %1$s.</string>
+    <string name="settings_phone_connectors_pick">Вибрати його інструменти</string>
+    <string name="settings_phone_connectors_on">Увімкнено %1$d з %2$d інструментів</string>
+    <string name="settings_phone_connectors_check">Перевірити знову</string>
+    <string name="settings_phone_connectors_remove">Видалити</string>
+    <string name="settings_phone_connectors_remove_title">Видалити цей конектор?</string>
+    <string name="settings_phone_connectors_remove_more">Моделі на цьому %1$s більше не зможуть використовувати %2$s, і ви вийдете з нього тут.</string>
+    <string name="settings_phone_connectors_keep">Залишити</string>
+    <string name="settings_phone_connectors_footer">Модель на телефоні розрізняє щонайбільше %1$d інструментів. Увімкніть ті, які вам потрібні.</string>
+</resources>

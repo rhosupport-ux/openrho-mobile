@@ -3,5 +3,5 @@
     <string name="system_home_widget_ask_description">Zapytaj OpenRho z ekranu głównego lub dotknij mikrofonu, aby rozmawiać.</string>
     <string name="system_home_widget_ask_placeholder">Zapytaj o cokolwiek…</string>
     <string name="system_home_widget_ask_placeholder_short">Zapytaj…</string>
-    <string name="system_home_widget_ask_new_session_in">Nowa sesja w %1$s</string>
+    <string name="system_home_widget_ask_new_session_in">Nowy czat w %1$s</string>
 </resources>

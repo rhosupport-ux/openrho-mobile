@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Hvat kan tað gera</string>
-    <string name="settings_may_do_every_chat">Hver seta</string>
-    <string name="settings_may_do_every_chat_footer">Broyta tað fyri eina setu í setumenyuni. Fyrir allar setur, broyta tað á tínum ambætaranum.</string>
+    <string name="settings_may_do_every_chat">Hvørt prát</string>
+    <string name="settings_may_do_every_chat_footer">Broyt tað fyri eitt prát í valmyndini hjá tí práti. Fyri hvørt prát, broyt tað á teldu tíni.</string>
     <string name="settings_may_do_mode_ask">Spyr meg fyrst</string>
     <string name="settings_may_do_mode_big">Spyr um stóra saker</string>
     <string name="settings_may_do_mode_go">Bara koyr</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Taka aftur %1$s</string>
     <string name="settings_may_do_take_back_footer">Taka ein aftur, og tað spyr tær aftur.</string>
-    <string name="settings_may_do_place_chat">Í einu setu</string>
+    <string name="settings_may_do_place_chat">Í einum práti</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">Í mappuni %1$s</string>
     <string name="settings_may_do_place_one_folder">Í einu mappu</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Við %1$s</string>
     <string name="settings_may_do_place_one_connector">Við eina sambindingu</string>
-    <string name="settings_may_do_place_everywhere">Úr öllum stað á hesi ambætaranum</string>
-    <string name="settings_may_do_place_computer">Á hesi ambætaranum</string>
+    <string name="settings_may_do_place_everywhere">Allastaðni á hesari teldu</string>
+    <string name="settings_may_do_place_computer">Á hesari teldu</string>
     <string name="settings_may_do_load_failed_title">Kundi ikki heinta hvat tað má gera</string>
-    <string name="settings_may_do_update_title">Dagføring fyri OpenRho á tínum ambætaranum</string>
+    <string name="settings_may_do_update_title">Dagfør OpenRho á teldu tíni</string>
     <string name="settings_may_do_update_description">Hennar útgáva hevur ikki hesa listu enn.</string>
 </resources>

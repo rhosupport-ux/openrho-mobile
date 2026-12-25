@@ -19,9 +19,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Chargement des messages précédents</string>
-    <string name="transcript_empty_loading_description">Chargement de la session</string>
+    <string name="transcript_empty_loading_description">Chargement de la discussion</string>
     <string name="transcript_empty_title">Pas encore de messages</string>
-    <string name="transcript_empty_subtitle">Démarrez la session ci-dessous</string>
+    <string name="transcript_empty_subtitle">Écris ci-dessous pour commencer</string>
     <string name="transcript_compaction_queued">Compactage en file d’attente</string>
 
     <!-- Code blocks -->
@@ -78,7 +78,7 @@
     <string name="transcript_tool_failed">Échec</string>
     <string name="transcript_tool_running">En cours</string>
     <string name="transcript_tool_completed">Terminé</string>
-    <string name="transcript_subagent_open_click_label">Ouvrir la session du sous-agent</string>
+    <string name="transcript_subagent_open_click_label">Ouvrir la discussion du sous-agent</string>
     <string name="transcript_tool_group_failed_count">%1$d en échec</string>
     <string name="transcript_expanded">Développé</string>
     <string name="transcript_collapsed">Réduit</string>
@@ -201,6 +201,11 @@
         <item quantity="many">Interrogé %1$d agents</item>
         <item quantity="other">Interrogé %1$d agents</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s utilisé %2$d fois</item>
+        <item quantity="many">%1$s utilisé %2$d fois</item>
+        <item quantity="other">%1$s utilisé %2$d fois</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Question</string>
@@ -230,7 +235,7 @@
     <string name="transcript_failed_send_move_to">Déplacer vers %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Nouvelle session</string>
+    <string name="transcript_session_link_new_session">Nouvelle discussion</string>
     <string name="transcript_links_to_description">Lien vers %1$s</string>
     <string name="transcript_link_preview_video">Vidéo</string>
     <string name="transcript_link_preview_post">Publication</string>

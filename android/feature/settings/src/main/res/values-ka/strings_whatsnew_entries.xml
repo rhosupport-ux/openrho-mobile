@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">გაგზავნეთ ტექსტი, ფოტოები და ფაილები ან აკრეფის ნაცვლად წარმოთქვით.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">გააზიარეთ შინაარსი ნებისმიერი აპიდან პირდაპირ სესიაში.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">გახსენით სესიების სია და განაგრძეთ იქიდან, სადაც შეჩერდით</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">შედით RHOBEAR-ით</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">მიაღწიეთ თქვენი ანგარიშის სერვერებს ნებისმიერი ადგილიდან, მისამართისა და პაროლის გარეშე.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">შედით Apple-ით, Google-ით, GitHub-ით ან ელფოსტით გამოგზავნილი ბმულით.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">თქვენი სერვერები ჩამოთვლილია, როგორც კი OpenRho დესკტოპზე იმავე ანგარიშით შეხვალთ.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">როცა სერვერი არ პასუხობს, პირველი ეკრანი ახლა გეუბნებათ, რა სცადოთ.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">პარამეტრები › სერვერები › RHOBEAR ანგარიში</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">პასუხის შეტყობინება</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">აცნობეთ RHOBEAR-ს, როცა პასუხი საზიანო ან მცდარია, აპიდან გაუსვლელად.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">ჯერ ზუსტად ხედავთ, რა იგზავნება: პასუხს და მოდელს, რომელმაც დაწერა.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">ის ანგარიშის გარეშეც მუშაობს.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">შეეხეთ ბოლო ღილაკს დასრულებული პასუხის ქვეშ</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">ილაპარაკეთ შეტყობინების ველიდან</string>
+    <string name="settings_whatsnew_entry_talk_summary">ხმის გასაღებით ცარიელ შეტყობინების ველში ტალღაა: შეეხეთ მას, რომ ამ ჩატის აგენტს ესაუბროთ.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">დაწერეთ რამე და ის გახდება „გაგზავნა“.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">გვერდით მიკროფონი კვლავ წერს იმას, რასაც ამბობთ.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">პარამეტრები › ხმა იღებს თქვენს OpenAI გასაღებს უშუალოდ ტელეფონზე. Google-ის გასაღები თქვენს კომპიუტერზე იდება.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">პარამეტრები › ხმა ასევე ირჩევს ხმას, რომელიც პასუხებს გიკითხავთ.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">მოსმენა მაშინვე იწყება, გრძელ პასუხებზეც და როცა ზარი უხმოა.</string>
+    <string name="settings_whatsnew_entry_talk_example">შეეხეთ ტალღას ცარიელ შეტყობინების ველში</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">გაიგეთ, რატომ ხართ ხაზს გარეთ</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">თქვენი ტელეფონი გეუბნებათ, როცა OpenRho თქვენს კომპიუტერზე დახურულია, როდის იყო კომპიუტერი ბოლოს ხელმისაწვდომი ან რომ ინტერნეტი არ გაქვთ. დაბრუნებისას თავისით უერთდება.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">ნახეთ, რას აკეთებს</string>
+    <string name="settings_whatsnew_entry_working_line_summary">სანამ აგენტი მუშაობს, ჩატის ბოლო ხაზი გეუბნებათ, რა ხდება ახლა.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">ფიქრი და გრძელი ბრძანებები წამებს ითვლიან.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">ის ასახელებს ფაილს, რომელსაც კითხულობს ან წერს, საიტს, რომელსაც ხსნის და ბრძანებას, რომელსაც ასრულებს.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">როცა გარკვეული დრო სიტყვა არ მოდის ან კავშირი წყდება, ის ამას ამბობს.</string>
+    <string name="settings_whatsnew_entry_working_line_example">ფიქრობს, 1 წთ 12 წმ</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">ზარები Google-ის გასაღებით</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Google-ის გასაღები თქვენს კომპიუტერზე საკმარისია სალაპარაკოდ: ტალღა ზარს თავისით იწყებს.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">მეტი თითოეულ მოდელზე</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">მოდელების სია აჩვენებს, რამდენს კითხულობს თითოეული მოდელი ერთდროულად, თვალს იმ მოდელებზე, რომლებიც სურათებს ხედავენ და აზროვნების დონეს, რომელსაც იყენებს, სანამ არ აირჩევთ.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">პასუხების ხმამაღლა კითხვა</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">ერთი გადამრთველი პარამეტრებში, „ხმაში“, ან ჩატის მენიუში და ყოველი დასრულებული პასუხი თქვენთვის იკითხება.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">ნახეთ, რას ფიქრობს</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">შეეხეთ ხაზს, სადაც წერია „ფიქრობს“ და წაიკითხეთ მოდელის ფიქრები, როგორც ისინი მოდის.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">როცა პასუხობს, ისინი ერთ ხაზად იკეცება, რომელიც ხელახლა გაიხსნება, ძველ ჩატებშიც.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">პარამეტრები › ჩატები › ფიქრი მათ ყოველთვის ღიად, ჩაკეცილად ან დამალულად ინახავს ყველა თქვენს მოწყობილობაზე.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">სამი წუთის ფიქრის შემდეგ შეგიძლიათ თქვათ „უპასუხე ახლა“, „ნაკლებად იფიქრე“ ან „გააგრძელე“.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">როცა მოდელის მწარმოებელი მხოლოდ რეზიუმეს ან არაფერს აგზავნის, ამას ამბობს.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">იფიქრა 43 წმ</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">აირჩიეთ თქვენი აგენტი</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">მოდელის გვერდით სახელი არის აგენტი, რომელიც პასუხობს. შეეხეთ, სხვა რომ აირჩიოთ.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">პარამეტრები › მოდელები მალავს მოდელებს, რომლებსაც არასდროს იყენებთ.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">პარამეტრები › ჩატები შეიცავს რბილ ხმებს დასრულებული პასუხისთვის ან კითხვისთვის. ისინი გამორთულია, სანამ არ ჩართავთ.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">გადახვევა და დაჩქარება</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">სანამ პასუხი ხმამაღლა იკითხება, გადახტით 15 წამით უკან ან წინ და დააჩქარეთ ხმა.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">შეეხეთ სიჩქარეს 1,25-ჯერ, 1,5-ჯერ ან 2-ჯერ უფრო სწრაფისთვის. ის ასე რჩება შემდეგი პასუხისთვის.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">ხაზი აჩვენებს, რამდენი წაიკითხა.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">მოუსმინეთ, შემდეგ შეეხეთ 1×-ს</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">ერთი შეხებით უკან შესვლა</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">როცა თქვენი RHOBEAR ანგარიშის კომპიუტერი ახალ შესვლას ითხოვს, მისი შენიშვნა ამბობს „შესვლა“ და ხსნის ანგარიშს და არა დაწყვილების სკანერს.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">დიდი რამეების წინ გეკითხებათ</string>
+    <string name="settings_whatsnew_entry_big_things_summary">სანამ აგენტი წაშლის, გააგზავნის, გამოაქვეყნებს, გადაიხდის ან სხვა კომპიუტერზე შევა, ბარათი გეუბნებათ, რა, სად და შეიძლება თუ არა გაუქმება.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">„დიახ“ ითვლება ერთხელ ან მთელი ამ ჩატისთვის.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">„ყოველთვის“ ზუსტად აჩვენებს, რას უშვებთ და სად.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">„არა“ სიტყვას თან იღებს: დაწერეთ, რა უნდა გააკეთოს სანაცვლოდ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">პარამეტრები › რა შეუძლია ჩამოთვლის ყოველ ხანგრძლივ „დიახ“-ს. ერთი შეხებით დაიბრუნეთ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">თქვენს კომპიუტერზე სჭირდება OpenRho 2.6.</string>
+    <string name="settings_whatsnew_entry_big_things_example">სთხოვეთ აგენტს საქაღალდის წაშლა და ნახეთ ბარათი</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">გახსნა OpenRho-ში</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai-ზე „გახსნა OpenRho-ში“ სიტყვებს თქვენი შეტყობინების ველში ათავსებს. თავად კითხულობთ, ცვლით და აგზავნით.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">რას აკეთებს თითოეული ჩატი</string>
+    <string name="settings_whatsnew_entry_true_states_summary">თქვენი სიის ყოველი ჩატი პატარა ნახატით ამბობს, როგორ დგას: მუშაობს, ელოდება და როდემდე, გჭირდებათ, დასრულებულია ან გაჩერებულია და რატომ.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">გადაგზავნილი სამუშაო</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">როცა აგენტი ტოტს ატვირთავს ან pull request-ს გახსნის, შეტყობინების ველის ზემოთ ბარათი ამას აჩვენებს შემოწმებებით და GitHub-ის ბმულით.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">ხმები ყველა მწარმოებლისგან</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">ხმის გვერდი ჩამოთვლის ყველა მწარმოებელს, რომლის გასაღებიც თქვენს კომპიუტერს აქვს, რათა პასუხები წაგიკითხონ და თქვენი ნათქვამი ჩაიწერონ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">მწარმოებლის გასაღები თქვენს კომპიუტერზე რჩება: თქვენი ტელეფონი მას არასდროს ხედავს.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">ხმა მოუსმინეთ, სანამ აირჩევთ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">თუ მწარმოებელი არ პასუხობს, თქვენი ტელეფონის საკუთარი ხმა იკავებს მის ადგილს და ამას ამბობს.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">გახსენით პარამეტრები, ხმა, შემდეგ „ლაპარაკობს“, აირჩიეთ მწარმოებელი, აირჩიეთ ხმა და შეეხეთ დაკვრას.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">დაამატეთ გასაღებები თქვენი ტელეფონიდან</string>
+    <string name="settings_whatsnew_entry_keys_summary">პარამეტრები › გასაღებები აჩვენებს, მოდელების რომელი მწარმოებლების გასაღები აქვს თქვენს კომპიუტერს და აქედან ამატებს ახალს. გასაღებები ინახება თქვენს კომპიუტერზე და არა ამ ტელეფონზე.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">აირჩიეთ მწარმოებელი, ჩასვით მისი გასაღები და შეინახეთ.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">ერთ მწარმოებელს რამდენიმე გასაღები აქვს? აირჩიეთ გამოსაყენებელი.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">შორიდან ჯერ ერთხელ შეუშვით ეს ტელეფონი თქვენს კომპიუტერზე.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">მას შეუძლია გასაღების დამატება და ერთის არჩევა. გასაღების წაკითხვა არასდროს შეუძლია.</string>
+    <string name="settings_whatsnew_entry_keys_example">დაამატეთ OpenAI გასაღები, შემდეგ დაიწყეთ ჩატი</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">წაიკითხეთ თქვენი კოდი ტელეფონზე</string>
+    <string name="settings_whatsnew_entry_files_page_summary">ჩატის … მენიუში არის ფაილები: მისი საკუთარი საქაღალდე, საქაღალდე-საქაღალდე, თქვენს ტელეფონზე.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">შეეხეთ ფაილს, რომ წაიკითხოთ ფერებში, Markdown — გვერდად, სურათები და PDF — როგორც არის.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">სახელით ძიება პოულობს ფაილს ჩატის საქაღალდეში ნებისმიერ ადგილას და ამბობს, რომელ საქაღალდეშია.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">დააჭირეთ ფაილს და „შეტყობინებაში დამატება“ მას თქვენს შეტყობინებაში ათავსებს, როგორც @ ხსენებას.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">„დამალული ფაილების ჩვენება“ მენიუში … აჩვენებს სახელებს, რომლებიც წერტილით იწყება.</string>
+    <string name="settings_whatsnew_entry_files_page_example">გახსენით ჩატი, შეეხეთ … შემდეგ ფაილები</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">თქვენი კრედიტი</string>
+    <string name="settings_whatsnew_entry_credit_summary">„თქვენ“ აჩვენებს, რამდენი RHOBEAR კრედიტი გრჩებათ, სანამ შესული ხართ.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">გრაფიტი, ვარდისფერი და მკაფიო ფერები</string>
+    <string name="settings_whatsnew_entry_skins_summary">სამი ახალი იერსახე, თითოეულს საკუთარი დღე და ღამე აქვს.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">მკაფიო ფერები განასხვავებს დასრულებულს, მოლოდინს და გაჩერებულს მათთვის, ვინც წითელსა და მწვანეს ერთნაირად ხედავს.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">ნათელი ან მუქი ახლა ერთი შეხებითაა პარამეტრებისა და „თქვენ“-ის ზედა მარჯვენა კუთხეში.</string>
+    <string name="settings_whatsnew_entry_skins_example">პარამეტრები › იერსახე › თემა</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">ჩემი სერვერები</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">ყოველ დაკავშირებულ კომპიუტერს აქვს ერთი ადგილი და ერთი სახელი, ხოლო შეტყობინება მასზე ამბობს, რომელია.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">თქვენი გეგმა „თქვენ“-ში</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">„თქვენ“ აჩვენებს გეგმას, რომელიც გაქვთ და როდის განახლდება. „გეგმის გაუქმება“ ამბობს, რას ინარჩუნებთ, შემდეგ კი ხსნის Google Play-ის საკუთარ გვერდს.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">ერთი ღილაკი, სამი ფორმა</string>
+    <string name="settings_whatsnew_entry_message_button_summary">ღილაკი შეტყობინების ველში არის ტალღა სალაპარაკოდ, ისარი გასაგზავნად და კვადრატი გასაჩერებლად და ერთიდან მეორეში გადადის.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">შეტყობინებები თქვენი კომპიუტერიდან</string>
+    <string name="settings_whatsnew_entry_notifications_summary">თქვენი კომპიუტერი ამ ტელეფონს ატყობინებს, როცა ჩატი სრულდება, კითხვას სვამს ან ნებართვა სჭირდება, ყველა იმ ჩატისთვის, რომელსაც ის უშვებს.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">პარამეტრები › შეტყობინებები: აირჩიეთ, რისთვის. როცა თქვენ გჭირდებათ, როცა დასრულდა, როცა რამე არასწორად წავიდა.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">თქვენი საკუთარი Claude ან Codex კომპიუტერზე რამეს კითხულობს? შეხება მის აპს ხსნის.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">განაახლეთ OpenRho თქვენს კომპიუტერზე ვერსიაზე, რომელიც მათ აგზავნის.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">„სიტყვების დამალვა ჩაკეტილ ეკრანზე“ სიტყვებს ბანერიდან გვერდზე ტოვებს.</string>
+    <string name="settings_whatsnew_entry_notifications_example">ჩართეთ შეტყობინებები, შემდეგ გაუშვით ჩატი თქვენს კომპიუტერზე</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">ღია კოდის ლიცენზიები</string>
+    <string name="settings_whatsnew_entry_licenses_summary">პარამეტრები ახლა აჩვენებს ყველაფრის ლიცენზიებს, საიდანაც OpenRho Android-ისთვის აგებულია.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">უნარები და ინტეგრაციები, ჩართული ან გამორთული</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">პარამეტრებს ახლა აქვს უნარების გვერდი და ინტეგრაციების გვერდი. ნახეთ, რას გვთავაზობს თქვენი კომპიუტერი და ჩართეთ ან გამორთეთ თითოეული.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">ყოველი რიგი ამბობს, რას აკეთებს: მზადაა, უერთდება, საჭიროა შესვლა, გამორთულია ან ვერ დაუკავშირდა.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">ინტეგრაცია, რომელსაც შესვლა სჭირდება, აქ ამბობს „შესვლა“ ან სად გააკეთოთ ეს.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">ამ ტელეფონიდან არაფერი ემატება და არაფერი იშლება.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">გახსენით პარამეტრები › ინტეგრაციები და გამორთეთ ერთი</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">აჩვენეთ სურათი, სანამ ლაპარაკობთ</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">ზარის დროს დაამატეთ სურათი შეტყობინების ველში და ჰკითხეთ მის შესახებ. ის თქვენს შემდეგ ნათქვამთან ერთად მიდის.</string>
+    <string name="settings_whatsnew_entry_timers_title">ტაიმერები ჩატის დეტალებში</string>
+    <string name="settings_whatsnew_entry_timers_summary">ნახეთ ტაიმერები, რომლებიც ჩატმა დააყენა და როდის ამოქმედდება თითოეული შემდეგ. შეაჩერეთ ერთი ან წაშალეთ.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">ხმა, რომელიც თქვენს ტელეფონზე ცხოვრობს</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">ჩამოტვირთეთ Alba ერთხელ და ის ინგლისურად წაგიკითხავთ პასუხებს, ინტერნეტის გარეშე.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">არაფერი, რასაც ისმენთ, თქვენს ტელეფონს არ ტოვებს.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">აირჩიეთ ის პარამეტრებში, ხმა, „ლაპარაკობს“, Android-ის ხმების გვერდით.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">გახსენით პარამეტრები, მოდელები ამ ტელეფონზე და ჩამოტვირთეთ Alba „ხმების“ ქვეშ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">ჩატი და კოდი</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">სიას ახლა ორი ჩანართი აქვს: ჩატი სალაპარაკოდ, ტაიმერებისა და თქვენი აგენტისთვის და კოდი ასაგებად.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">ჩატი რამდენიმე ხელსაწყოთი იწყება. გახსენით +, რომ ერთი ჩატისთვის ინტეგრაცია ჩართოთ, და მხოლოდ მისთვის.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">კოდი ისე მუშაობს, როგორც ადრე, ყველა ხელსაწყოთი.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">კომპიუტერი, რომელსაც ჩატის ჩანართი ჯერ არ აქვს, სიას ზუსტად ისეთს ინარჩუნებს, როგორიც იყო.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">შეეხეთ „ჩატს“ სიის ზემოთ, შემდეგ „ახალი ჩატი“</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">თქვენთვის</string>
+    <string name="settings_whatsnew_entry_for_you_summary">„მოიხედეთ“ ახლა არის „თქვენთვის“: ჩატი გაჩვენებთ ერთ ყურადსაღებ რამეს და სვამს ერთ კითხვას, რომელიც სჭირდება.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">შეეხეთ არჩევანს ან დაწერეთ საკუთარი სიტყვებით. თქვენი პასუხი ამ ჩატში ჩვეულებრივ შეტყობინებად მიდის.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">„მოგვიანებით“ ბარათს შემდეგი ნახვისთვის ინახავს. „დასრულდა“ მას გვერდზე აგდებს, ხოლო „გაუქმება“ უკან აბრუნებს.</string>
+    <string name="settings_whatsnew_entry_for_you_example">გახსენით „თქვენთვის“ თქვენი ჩატების ზემოთ და უპასუხეთ პირველ ბარათს</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">მოდელები ამ ტელეფონზე</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">მოდელებს შეუძლიათ პასუხი თავად ტელეფონზე, უფასოდ და ინტერნეტის გარეშე. თქვენი სიტყვები მასზე რჩება, თუ ინტეგრაციას არ მისცემთ მათი გამოყენების უფლებას.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">აირჩიეთ შესაფერისი მოდელი, ნახეთ, რამდენ ადგილს იკავებს, და შეაჩერეთ ან განაგრძეთ მისი ჩამოტვირთვა.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">გააგრძელეთ ჩატი თქვენს კომპიუტერზე: ჩატის მენიუში არის „გაგრძელება“ კომპიუტერის სახელით.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">გახსენით პარამეტრები, შემდეგ მოდელები ამ ტელეფონზე</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">ამჟამად მუშაობს</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">„ჩემს სერვერებს“ აქვს გვერდი ყოველი შენახული კომპიუტერისთვის: როგორ არის და რომელი ჩატები მუშაობს მასზე ახლა.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">შეეხეთ ჩატს მის გასახსნელად, სხვა კომპიუტერზე რომ იყოს, მაშინაც: ტელეფონი ჯერ იქ გადადის.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">გახსენით „თქვენ“, „ჩემი სერვერები“, შემდეგ „ამჟამად მუშაობს“</string>
 </resources>

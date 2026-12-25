@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Kasuta mudelit: %1$s</string>
     <string name="settings_phone_models_chat">Alusta seanssi</string>
+    <string name="settings_phone_models_intro">Need vastavad ilma arvutita. Tasuta ja ilma internetita. Sinu sõnad jäävad alles selles seadmes (%1$s), kui sa ei lase ühendusel neid kasutada.</string>
     <string name="settings_phone_models_cannot_run">%1$s ei saa neid mudelid käitada. Vaja on uuemat protsessorit.</string>
     <string name="settings_phone_models_reading">Kontrollitakse, mis %1$s-s on</string>
     <string name="settings_phone_models_no_internet">Praegu pole interneti ühendust.</string>

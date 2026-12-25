@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Indlæser agenter…</string>
     <string name="composer_agent_server_default">Serverens standard</string>
     <string name="composer_agent_default_title">Standardagent</string>
-    <string name="composer_agent_default_footer">Nye sessioner starter med denne agent. Hver session husker den, du vælger.</string>
+    <string name="composer_agent_default_footer">Nye chats starter med denne agent. Hver chat husker den, du vælger.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Søger</string>
@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Tjek stavningen, eller prøv en ny søgning.</string>
     <string name="composer_model_load_failed_title">Kunne ikke indlæse modeller</string>
     <string name="composer_model_empty_title">Ingen modeller</string>
-    <string name="composer_model_empty_message">Forbind en udbyder i OpenRho på din server, og prøv derefter igen.</string>
+    <string name="composer_model_empty_message">Forbind en udbyder i OpenRho på din computer, og prøv igen.</string>
     <string name="composer_model_unfavorite">Fjern favorit</string>
     <string name="composer_model_favorite">Gør til favorit</string>
     <string name="composer_model_choose_description">Vælg model</string>
@@ -160,7 +160,7 @@
     <string name="composer_attachment_menu_paste">Indsæt</string>
     <string name="composer_attachment_menu_connectors">Connectors</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Ny session</string>
+    <string name="composer_autocomplete_new_session">Ny chat</string>
     <string name="composer_autocomplete_skill">Færdighed</string>
     <string name="composer_autocomplete_subagent">Underagent</string>
     <string name="composer_autocomplete_command">Kommando</string>
@@ -170,7 +170,7 @@
     <string name="composer_autocomplete_skill_description">Færdighed, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Underagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fil, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Session, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Chat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Kommando, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Kommando, %1$s, %2$s</string>
     <!-- Send and upload failures -->
@@ -201,9 +201,9 @@
     <string name="composer_guard_wipe">rydde %1$s</string>
     <string name="composer_guard_delete_folder">slette hele mappen %1$s</string>
     <string name="composer_guard_delete_many">slette mange filer i %1$s</string>
-    <string name="composer_guard_delete_outside">slette %1$s, uden for denne sessions mappe</string>
+    <string name="composer_guard_delete_outside">slette %1$s, uden for denne chats mappe</string>
     <string name="composer_guard_delete_work">kassere arbejde, der ikke er gemt i Git</string>
-    <string name="composer_guard_overwrite">ændre %1$s, uden for denne sessions mappe</string>
+    <string name="composer_guard_overwrite">ændre %1$s, uden for denne chats mappe</string>
     <string name="composer_guard_send_mail">sende en mail i dit navn</string>
     <string name="composer_guard_send_web">sende noget til %1$s</string>
     <string name="composer_guard_send_github">poste på GitHub i dit navn</string>
@@ -234,6 +234,12 @@
     <string name="composer_guard_connector_send">sende noget med %1$s</string>
     <string name="composer_guard_connector_delete">slette noget i %1$s</string>
     <string name="composer_guard_connector_unmarked">bruge %1$s, som ikke angiver, om det ændrer noget</string>
+    <string name="composer_guard_private">%1$s vil blive læst af %2$s via %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s vil blive læst af en model, denne computer ikke kan navngive.</string>
+    <string name="composer_guard_private_mail">Din mail</string>
+    <string name="composer_guard_private_keys">En nøglefil</string>
+    <string name="composer_guard_private_server">En servers indhold</string>
+    <string name="composer_guard_private_other">Noget af dit private</string>
     <string name="composer_guard_where">Hvor</string>
     <string name="composer_guard_to">Til</string>
     <string name="composer_guard_about">Om</string>
@@ -248,7 +254,7 @@
     <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
     <string name="composer_guard_look_only">Kun kigge</string>
     <string name="composer_guard_may_change">Må ændre ting</string>
-    <string name="composer_guard_scope_chat">I denne session</string>
+    <string name="composer_guard_scope_chat">I denne chat</string>
     <string name="composer_guard_scope_folder">I denne mappe</string>
     <string name="composer_guard_scope_server">På denne server</string>
     <string name="composer_guard_scope_connector">Med denne connector</string>
@@ -262,7 +268,7 @@
     <string name="composer_guard_allowed_from_now">Tilladt fra nu af: %1$s. Træk det tilbage i Indstillinger, Hvad må den gøre.</string>
     <string name="composer_guard_scope_selected">Valgt</string>
     <string name="composer_guard_yes_once">Ja, én gang</string>
-    <string name="composer_guard_yes_chat">Ja, i denne session</string>
+    <string name="composer_guard_yes_chat">Ja, i denne chat</string>
     <string name="composer_guard_always">Altid…</string>
     <string name="composer_guard_asked_each_time">Spørges hver gang</string>
     <string name="composer_guard_always_allow">Tillad altid</string>

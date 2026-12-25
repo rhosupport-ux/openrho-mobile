@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Энэ утас</string>
+    <string name="local_this_tablet">Энэ таблет</string>
+    <string name="local_chat_gone">Энэ чат алга болсон</string>
+    <string name="local_chat_delete_failed">Энэ чатыг устгаж чадсангүй</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Энэ чатыг энэ төхөөрөмж (%1$s) дээр хадгалж чадсангүй</string>
+    <string name="local_still_answering">Хариулсаар байна. Эхлээд зогсоох эсвэл хүлээнэ үү.</string>
+    <string name="local_answering_elsewhere">Өөр чатад хариулсаар байна. Эхлээд түүнийг зогсооно уу, эсвэл хүлээнэ үү.</string>
+    <string name="local_text_only">Энэ %1$s дээрх загвар зөвхөн текст уншдаг. Үүнийг компьютертээ илгээнэ үү.</string>
+    <string name="local_no_words">Загвар хариулахаасаа өмнө зогссон. Өөр үгээр хэлэх эсвэл илүү том загвар сонгоно уу.</string>
+    <string name="local_model_stopped">Энэ %1$s дээрх загвар зогслоо. Мессежийг дахин илгээх эсвэл жижиг загвар сонгоно уу.</string>
+    <string name="local_left_the_app">Таныг аппаас гарах үед хариулалт зогссон. Энэ %1$s дээрх загвар нь апп нээлттэй үед л хариулж чадна.</string>
+    <string name="local_question_answered">Энэ асуултад аль хэдийн хариулсан</string>
+    <string name="local_tool_stopped">Зогссон</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s хариулсангүй.</string>
+    <string name="local_hand_over_too_old">%1$s чатыг хараахан авч чадахгүй. Тэнд OpenRho-г шинэчилнэ үү.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Энэ чатыг %1$s руу шилжүүлж чадсангүй. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Энэ төхөөрөмж (%1$s) дээр загвар алга. Тохиргоо, Загварууд хэсгээс нэгийг ав.</string>
+    <string name="local_model_gone">Энэ чатын загвар энэ төхөөрөмж (%1$s) дээр байхаа больсон. Өөрийг сонгоно уу.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Нэвтрэлтийг хаасан тул юу ч өөрчлөгдсөнгүй. Бэлэн болсон үедээ дахин товшино уу.</string>
+    <string name="local_connector_sign_in_failed">Энд нэвтэрч чадсангүй. Хэрэв холбогч бүтээгч танд түлхүүр өгсөн бол түүнийг буулгаад дахин оролдоно уу.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Энэ хаягаас ямар ч хариу ирсэнгүй. Үүнийг болон энэ %1$s интернэтэд холбогдсон эсэхийг шалгана уу.</string>
+    <string name="local_connector_not_a_connector">Энэ хаяг хариулж байгаа ч холбогч шиг биш. Танд өгсөн хүнээсээ шалгана уу.</string>
+    <string name="local_connector_already_here">Энэ холбогч аль хэдийн энд байна.</string>
+    <string name="local_connector_no_tools">Энэ холбогчид хараахан хэрэгсэл алга.</string>
+    <string name="local_connector_bad_address">Энэ хаяг биш байна. Энэ нь https://example.com/mcp шиг харагдах ёстой.</string>
+    <string name="local_connector_full">%1$d хэрэгсэл асаалттай байна, утсан дээрх загвар илүүг ялгаж чадахгүй. Эхлээд нэгийг унтраана уу.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Энэ төхөөрөмж (%1$s) үүнийг хадгалж чадсангүй. Зай үлдсэн эсэхийг шалгана уу.</string>
+</resources>

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Pamja e jashtme</string>
     <string name="settings_appearance_mode_header">Modaliteti</string>
+    <string name="settings_appearance_mode_menu">E çelët ose e errët</string>
     <string name="settings_appearance_theme">Tema</string>
 
     <!-- Appearance › Themes -->
@@ -20,6 +21,7 @@
     <string name="settings_language_suggested_header">Sugjeruar</string>
     <string name="settings_language_all_header">Të gjitha gjuhët</string>
     <string name="settings_language_no_matches">Nuk ka gjuhë që përputhen</string>
+    <string name="settings_language_machine_made">Bërë nga një makinë. Na tregoni çfarë nuk është në rregull.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentale</string>
@@ -53,6 +55,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Njoftimet</string>
     <string name="settings_email_support">Shkruaj mbështetjes</string>
+    <string name="settings_privacy_policy">Politika e privatësisë</string>
+    <string name="settings_licenses_title">Licencat me burim të hapur</string>
+    <string name="settings_notifications_kind_needs_you">Ju duhet</string>
+    <string name="settings_notifications_kind_finished">U krye</string>
+    <string name="settings_notifications_kind_failed">Diçka shkoi keq</string>
+    <string name="settings_notifications_kind_other_agents">Pyetjet nga Claude ose Codex yt</string>
+    <string name="settings_notifications_hide_words">Fshih fjalët në ekranin e kyçur</string>
+    <string name="settings_notifications_hide_words_summary">Me fjalët e fshehura, njoftimi thotë vetëm se agjenti juaj mbaroi ose ju ka nevojë.</string>
     <string name="settings_notifications_off_footer">Merr një njoftim kur një sesion përfundon, bën një pyetje ose kërkon leje.</string>
     <string name="settings_notifications_blocked_footer">Njoftimet janë çaktivizuar për OpenRho në cilësimet e Android.</string>
     <string name="settings_notifications_unsupported_footer">Ky server nuk mbështet njoftime. Përditëso OpenRho në serverin tënd.</string>
@@ -92,6 +102,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Lejo këtë telefon të shtojë taste</string>
+    <string name="settings_keydoor_let_in">Lejo këtë telefon të hyjë</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s nuk e njeh ende këtë telefon. Lejoje të hyjë një herë, pastaj do të shohësh ofruesit e tij këtu dhe mund të shtosh taste nga kudo.</string>
+    <string name="settings_keydoor_start">Skano kodin</string>
+    <string name="settings_keydoor_hint">Në kompjuterin tënd, hap Machines në OpenRho dhe zgjidh Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_no_camera">Pa kamerë?</string>
+    <string name="settings_keydoor_use_digits">Përdor një numër në vend të saj</string>
+    <string name="settings_keydoor_without_camera">Në kompjuterin tënd, hap Machines në OpenRho dhe zgjidh Let a Phone Add Keys. Funksionon edhe me një numër.</string>
+    <string name="settings_keydoor_camera_off">Lejo qasjen në kamerë te Cilësimet për të skanuar kodin në kompjuter, ose përdor një numër në vend të saj.</string>
+    <string name="settings_keydoor_digits">Në kompjuterin tënd, zgjidh «No camera?» poshtë kodit dhe shkruaj këtë numër:</string>
+    <string name="settings_keydoor_answer">Pastaj shkruaj katër shifrat që shfaq kompjuteri yt:</string>
+    <string name="settings_keydoor_answer_label">Katër shifra</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Nuk janë shifrat e duhura. Mbeti edhe %1$d provë.</item>
+        <item quantity="other">Nuk janë shifrat e duhura. Mbetën edhe %1$d prova.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Skano kodin në vend të kësaj</string>
+    <string name="settings_keydoor_connecting">Po lidhet me %1$s…</string>
+    <string name="settings_keydoor_connected">I lidhur me %1$s</string>
+    <string name="settings_keydoor_other_code">Ky është një kod tjetër. Skano atë poshtë Let a Phone Add Keys në kompjuterin tënd.</string>
+    <string name="settings_keydoor_unsupported">OpenRho në %1$s është shumë i vjetër për këtë. Përditësoje atje dhe provo sërish.</string>
+    <string name="settings_keydoor_closed">Këtij kodi i mbaroi koha. Zgjidh sërish Let a Phone Add Keys në kompjuterin tënd.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nuk është kompjuteri që shfaq kodin, ndaj nuk u lidh asgjë. Kalo më parë te ai kompjuter, pastaj provo sërish.</string>
+    <string name="settings_keydoor_wrong_digits">Tre prova të gabuara. Fillo sërish me shifra të reja.</string>
+    <string name="settings_keydoor_unreachable">Nuk mund të arrihej %1$s. Kontrollo nëse është ndezur dhe OpenRho është hapur.</string>
+    <string name="settings_keydoor_other">Nuk funksionoi. Provo sërish.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s nuk e njeh ende këtë telefon. Lejoje më parë të shtojë taste.</string>
+    <string name="settings_keydoor_key_gone">Ky tast nuk gjendet më në %1$s.</string>
+    <string name="settings_keydoor_key_format">Kjo nuk duket si tast API.</string>
+    <string name="settings_keydoor_key_refused">%1$s nuk mundi ta ruante atë tast.</string>
+    <string name="settings_keydoor_key_footer">Vetëm %1$s mund ta hapë tastin. Ai ruhet atje dhe asnjë telefon nuk mund ta lexojë mbrapsht.</string>
+    <string name="settings_keydoor_away_footer">Tastet ruhen në %1$s. Nga këtu mund të shtosh taste OpenAI dhe Google. Çdo gjë tjetër bëhet në kompjuterin tënd.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Lidhjet</string>
@@ -169,6 +211,48 @@
     <string name="settings_connections_sign_out_title">Të dalësh nga %1$s kudo?</string>
     <string name="settings_connections_remove_description">%1$s nuk do ta përdorë më këtë llogari në %2$s.</string>
     <string name="settings_connections_needs_sign_in">Kërkon hyrje</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Aftësitë</string>
+    <string name="settings_skills_empty">Në %1$s nuk ka ende aftësi. Shtoni ato aty në OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Aftësitë nuk u ngarkuan</string>
+    <string name="settings_skills_loading">Aftësitë po ngarkohen</string>
+    <string name="settings_skills_on">Aktiv</string>
+    <string name="settings_skills_gone">Kjo aftësi nuk ekziston më</string>
+    <string name="settings_skills_turn_failed_on">%1$s nuk u aktivizua</string>
+    <string name="settings_skills_turn_failed_off">%1$s nuk u çaktivizua</string>
+    <string name="settings_connectors_title">Lidhësit</string>
+    <string name="settings_connectors_empty">Në %1$s nuk ka ende lidhës. Shtoni ato aty në OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Lidhësit nuk u ngarkuan</string>
+    <string name="settings_connectors_loading">Lidhësit po ngarkohen</string>
+    <string name="settings_connectors_state_ready">Gati</string>
+    <string name="settings_connectors_state_connecting">Po lidhet</string>
+    <string name="settings_connectors_state_needs_sign_in">Duhet hyrje</string>
+    <string name="settings_connectors_state_off">Joaktiv</string>
+    <string name="settings_connectors_state_failed">Nuk u lidh</string>
+    <string name="settings_connectors_sign_in">Hyr</string>
+    <string name="settings_connectors_sign_in_on_computer">Hyni në %1$s</string>
+    <string name="settings_connectors_change_at_computer">Ndryshojeni këtë në %1$s</string>
+    <string name="settings_connectors_try_again">Provo përsëri</string>
+    <string name="settings_connectors_sign_in_failed">Hyrja në %1$s dështoi</string>
+    <string name="settings_connectors_may">Çfarë mund të bëjnë agjentët me %1$s</string>
+    <string name="settings_connectors_may_allow">Lejuar</string>
+    <string name="settings_connectors_may_ask">Pyet</string>
+    <string name="settings_connectors_may_never">Kurrë</string>
+    <string name="settings_connectors_may_reads">Lexon</string>
+    <string name="settings_connectors_allow_title">Të lejohet %1$s?</string>
+    <string name="settings_connectors_allow_away">Do të përdorë %1$s pa të pyetur, edhe në kompjuterin tënd.</string>
+    <string name="settings_connectors_no_lock">Ky telefon nuk ka kyçje ekrani. Cakto një te cilësimet e Android, pastaj zgjidh sërish «Lejuar».</string>
+    <string name="settings_connectors_may_note">Pyet: agjentët pyesin sa herë që e përdorin. Lejuar: pyesin vetëm para se të dërgojnë ose fshijnë. Kurrë: asnjë agjent nuk e përdor. Lexon, derisa të zgjedhësh: agjentët lexojnë me të dhe pyesin para se të ndryshojnë diçka.</string>
+    <string name="settings_connectors_change_failed">%1$s nuk u ndryshua</string>
+    <string name="settings_connectors_unknown_reason">Kompjuteri nuk tha çfarë është ky lidhës.</string>
+    <string name="settings_connectors_reason_title">%1$s nuk u lidh</string>
+    <string name="settings_capabilities_unreachable_title">%1$s nuk arrihet</string>
+    <string name="settings_capabilities_unreachable_description">Kontrolloni që është i ndezur dhe OpenRho është i hapur.</string>
+    <string name="settings_capabilities_unreachable">%1$s nuk arrihet. Kontrolloni që është i ndezur dhe OpenRho është i hapur.</string>
+    <string name="settings_capabilities_update_title">Përditësoni OpenRho në %1$s</string>
+    <string name="settings_capabilities_update_description">Versioni i tij nuk e ka ende këtë listë.</string>
+    <string name="settings_capabilities_too_old">OpenRho aty është shumë i vjetër për këtë. Përditësojeni dhe provoni përsëri.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Aktivizuar</string>
     <string name="settings_value_off">Çaktivizuar</string>
@@ -233,8 +317,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Zëri që përdor Android për gjuhën tënde</string>
     <string name="settings_voice_read_aloud_numbered">Zëri %1$d</string>
     <string name="settings_voice_read_aloud_footer">Shkarko më shumë zëra te cilësimet e Android për kthimin e tekstit në të folur.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Cilësimet, Modelet në këtë pajisje (%1$s), kanë edhe një tjetër: %2$s, për anglishten.</string>
+    <string name="settings_voice_read_aloud_downloaded">U shkarkua · lexon anglisht</string>
     <string name="settings_voice_read_aloud_sample">Përshëndetje, unë jam Rho. Kështu i lexoj përgjigjet e tua.</string>
     <string name="settings_voice_read_aloud_failed">Ky zë nuk mund të luhej.</string>
+    <string name="settings_voice_key_signed_in">Hyrë</string>
     <string name="settings_voice_calls_header">Thirrjet</string>
     <string name="settings_voice_raise_to_talk_hint">Aktivizo ose çaktivizo nisjen e një thirrjeje përmes dëgjueses kur e ngre telefonin te veshi brenda një sesioni</string>
     <string name="settings_voice_enable">Aktivizo zërin</string>
@@ -297,6 +384,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Për të parë ose hequr telefonat që mund të lidhen me një kompjuter, hap Machines në OpenRho atje.</string>
     <string name="settings_servers_header">Serverët</string>
     <string name="settings_servers_edit_server">Redakto %1$s…</string>
     <string name="settings_servers_rename_message">Vetëm ky %1$s e përdor këtë emër. Lëre bosh për të përdorur emrin e serverit.</string>
@@ -324,4 +412,40 @@
     <string name="settings_pairing_point_camera">Drejto kamerën nga kodi QR</string>
     <string name="settings_pairing_paste_link">Ngjit lidhjen e çiftimit</string>
     <string name="settings_pairing_computer_hint">Në serverin tënd, hap Cilësimet → Çiftimi në OpenRho desktop, ose ekzekuto rho pair në një terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Në punë tani</string>
+    <string name="settings_at_work_now_checking">Po kontrollohet…</string>
+    <string name="settings_at_work_now_at_work">Në punë</string>
+    <string name="settings_at_work_now_quiet">I qetë</string>
+    <string name="settings_at_work_now_off">Joaktiv ose i paarritshëm</string>
+    <string name="settings_at_work_now_sign_in_failed">Hyrja dështoi</string>
+    <string name="settings_at_work_now_processor">Procesori</string>
+    <string name="settings_at_work_now_memory">Memoria</string>
+    <string name="settings_at_work_now_disk">Disku</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% i zënë</string>
+    <string name="settings_at_work_now_free">%1$s të lira</string>
+    <string name="settings_at_work_now_free_of">%1$s nga %2$s të lira</string>
+    <string name="settings_at_work_now_not_known">I panjohur</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">E ulët</string>
+    <string name="settings_at_work_now_update">Përditësoni OpenRho në këtë kompjuter për ta parë këtë</string>
+    <string name="settings_at_work_now_add_computer">Shtoni një kompjuter për të parë agjentët e tij.</string>
+    <string name="settings_at_work_now_last_seen">Parë së fundi %1$s</string>
+    <string name="settings_at_work_now_just_now">tani</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d min më parë</string>
+    <string name="settings_at_work_now_hours_ago">%1$d orë më parë</string>
+    <string name="settings_at_work_now_days_ago">%1$d ditë më parë</string>
+    <string name="settings_at_work_now_helper_one">dhe 1 ndihmës</string>
+    <string name="settings_at_work_now_helpers_many">dhe %1$d ndihmës</string>
+    <string name="settings_at_work_now_untitled">Bisedë e re</string>
+    <string name="settings_at_work_now_opens">Hap këtë bisedë</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, e ulët</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, dhe 1 ndihmës</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, dhe %3$d ndihmës</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, dhe 1 ndihmës</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, dhe %2$d ndihmës</string>
 </resources>

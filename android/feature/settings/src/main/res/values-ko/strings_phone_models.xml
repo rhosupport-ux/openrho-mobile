@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">이 %1$s에 있는 모델</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">이 %1$s에서 모델 사용</string>
-    <string name="settings_phone_models_chat">세션 시작</string>
-    <string name="settings_phone_models_cannot_run">이 %1$s에서는 모델을 실행할 수 없어요. 더 최신 프로세서가 필요해요.</string>
+    <string name="settings_phone_models_chat">채팅 시작</string>
+    <string name="settings_phone_models_intro">컴퓨터 없이도 답해요. 무료이고 인터넷도 필요 없어요. 내 말은 커넥터가 쓰도록 허락하기 전엔 이 %1$s에 그대로 남아요.</string>
+    <string name="settings_phone_models_cannot_run">채팅 모델은 이 %1$s에서 실행할 수 없어요. 더 최신 프로세서가 필요해요. 목소리 모델은 가능해요.</string>
     <string name="settings_phone_models_reading">이 %1$s에 무엇이 있는지 확인 중</string>
     <string name="settings_phone_models_no_internet">지금은 인터넷이 없어요.</string>
     <string name="settings_phone_models_no_internet_more">이미 있는 모델은 계속 답해요. 다운로드와 검색은 Wi-Fi나 모바일 데이터를 기다려요.</string>

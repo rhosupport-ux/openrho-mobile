@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Não foi possível adicionar os itens compartilhados</string>
-    <string name="app_alert_open_session_failed_title">Não foi possível abrir a sessão</string>
+    <string name="app_alert_open_session_failed_title">Não foi possível abrir a conversa</string>
     <string name="app_alert_pairing_failed_title">Não foi possível emparelhar com o servidor</string>
     <string name="app_pairing_confirm">Emparelhar</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Editar %1$s</string>
     <string name="app_servers_remove_description">Remover %1$s</string>
     <string name="app_servers_remove_confirm_title">Remover %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Isso remove o endereço e a senha salvos neste %1$s. As sessões no servidor não são afetadas.</string>
+    <string name="app_servers_remove_confirm_message">Isso apaga o endereço e a senha deste %1$s. As conversas no servidor não são afetadas.</string>
     <string name="app_servers_remove_confirm">Remover servidor</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Verifique se o computador está ligado, se o OpenRho está aberto nele e se este celular está no mesmo Wi-Fi.</string>
-    <string name="app_error_check_computer">Verifique se o computador está ligado e se o OpenRho está aberto nele.</string>
+    <string name="app_error_check_same_network">Confira se o computador está ligado, se o OpenRho está aberto nele e se este celular está no mesmo Wi-Fi.</string>
+    <string name="app_error_check_computer">Confira se o computador está ligado e se o OpenRho está aberto nele.</string>
     <string name="app_error_check_address">Verifique se há erros de digitação no endereço. Se ele terminar em .ts.net, ative o Tailscale neste celular.</string>
     <string name="app_error_check_internet">Verifique a conexão deste celular com a internet.</string>
     <string name="app_error_phase">Etapa: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Opcional</string>
     <string name="app_connection_progress_pairing">Emparelhando</string>
     <string name="app_connection_progress_connecting">Conectando</string>
-    <string name="app_connection_progress_loading_sessions">Carregando sessões</string>
+    <string name="app_connection_progress_loading_sessions">Carregando conversas</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Emparelhar com %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Emparelhar</string>
     <string name="app_error_phase_connect">Conectar</string>
-    <string name="app_error_phase_load_sessions">Carregar sessões</string>
+    <string name="app_error_phase_load_sessions">Carregar conversas</string>
     <string name="app_error_candidate_detail">Candidato %1$d: %2$s</string>
     <string name="app_error_invalid_address">Indisponível (endereço inválido)</string>
     <string name="app_error_title_pair">Não foi possível emparelhar</string>
-    <string name="app_error_title_load_sessions">Não foi possível carregar as sessões</string>
+    <string name="app_error_title_load_sessions">Não foi possível carregar as conversas</string>
     <string name="app_error_title_connect">Não foi possível conectar a %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Não foi possível conectar a %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">este servidor</string>
+    <string name="app_resonance_server_fallback_name">Seu computador</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nome</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,7 +101,7 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Sua área de transferência está vazia</string>
     <string name="app_paste_not_a_pairing_link">Isso não é um link de emparelhamento</string>
-    <string name="app_server_no_longer_saved">Este servidor não está mais salvo neste %1$s. Conecte-se a ele novamente para abrir a sessão.</string>
+    <string name="app_server_no_longer_saved">Este servidor não está mais salvo neste %1$s. Conecte-se a ele de novo para abrir a conversa.</string>
     <string name="app_session_no_longer_available">Ela pode ter sido excluída, ou o servidor pode estar indisponível.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Para excluir sua conta, saia, entre novamente e exclua em até 5 minutos. Assim temos certeza de que é você.</string>
     <string name="app_account_delete_apple_plan">Você tem um plano pela App Store. Cancele-o lá primeiro e depois exclua sua conta.</string>
     <string name="app_account_delete_failed">Não foi possível excluir sua conta. Tente novamente ou escreva para support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Sua conta ainda não tem servidores. Abra o OpenRho Desktop no seu servidor e entre lá com a mesma conta.</string>
+    <string name="app_account_no_servers">Ainda não há servidores na sua conta. Abra o OpenRho no seu computador e entre lá com a mesma conta.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Sem conexão</string>
     <string name="app_account_no_browser">Não há navegador neste celular para fazer login. Instale ou ative um navegador e tente novamente.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Manter meu plano</string>
     <string name="app_plans_cancel_at_google">Cancelar no Google</string>
     <string name="app_plans_delete_first">O Google Play ainda renova seu plano. Cancele lá primeiro e depois exclua sua conta.</string>
-    <string name="app_pairing_invalid_code">Esse não é um código de emparelhamento do OpenRho. No OpenRho desktop do seu servidor, abra Configurações → Emparelhando, depois escaneie o código QR ou copie o link.</string>
+    <string name="app_pairing_invalid_code">Esse não é um código de emparelhamento do OpenRho. No OpenRho do seu computador, abra Máquinas → Emparelhar um celular (versões mais antigas: Configurações → Emparelhamento) e depois escaneie o código QR ou copie o link dele.</string>
     <string name="app_pairing_unusable_address">Não foi possível usar “%1$s” deste código de emparelhamento: ele %2$s.</string>
-    <string name="app_pairing_loopback">Esse servidor só escuta no localhost, então este %1$s não consegue acessá-lo. Em vez disso, emparelhe em Configurações → Emparelhando no OpenRho desktop, que funciona em qualquer rede.</string>
+    <string name="app_pairing_loopback">Esse servidor só escuta em localhost, então este %1$s não consegue alcançá-lo. Em vez disso, emparelhe por Máquinas → Emparelhar um celular no OpenRho do seu computador (versões mais antigas: Configurações → Emparelhamento), que funciona em qualquer rede.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">O servidor com o qual você compartilhou não está mais salvo neste dispositivo. Conecte-se a ele novamente e compartilhe de novo.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">último uso</string>
-    <string name="app_server_form_hint_new">Cole o link de emparelhamento de Configurações → Emparelhamento no OpenRho desktop, ou use o endereço e a senha com que seu servidor OpenRho roda.</string>
+    <string name="app_server_form_hint_new">Cole o link de emparelhamento de Máquinas → Emparelhar um celular no OpenRho do seu computador (versões mais antigas: Configurações → Emparelhamento), ou use o endereço e a senha com que seu servidor OpenRho roda.</string>
     <string name="app_server_form_hint_edit_paired">As alterações são salvas quando este servidor se conecta. Como ele foi emparelhado, a senha é um token de sessão; digitalize um novo código de emparelhamento em vez de alterá-la.</string>
     <string name="app_server_form_hint_edit">As alterações são salvas quando este servidor se conecta.</string>
-    <string name="app_account_unreachable">Não foi possível acessar o login agora. Verifique sua internet ou conecte seu servidor.</string>
+    <string name="app_account_unreachable">Não dá para acessar o login agora. Confira sua internet, ou conecte seu computador.</string>
 </resources>

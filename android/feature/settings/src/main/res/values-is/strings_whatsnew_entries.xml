@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Sendu texta, ljósmyndir og skrár eða ræddu inn í stað þess að skrifa.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Deildu beint í setu úr hvaða forriti sem er.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Opnaðu setulistann og haltu áfram þar sem frá var horfið</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Skráðu þig inn með RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Náðu í netþjónana á reikningnum þínum hvaðan sem er, án heimilisfangs eða lykilorðs.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Skráðu þig inn með Apple, Google, GitHub eða tengli í tölvupósti.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Netþjónarnir þínir birtast um leið og OpenRho á tölvunni er skráð inn með sama reikningi.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Þegar netþjónn svarar ekki segir fyrsti skjárinn nú hvað má reyna.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Stillingar › Netþjónar › RHOBEAR-reikningur</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Tilkynna svar</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Segðu RHOBEAR þegar svar er skaðlegt eða rangt, án þess að fara úr forritinu.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Þú sérð nákvæmlega hvað er sent fyrst: svarið og líkanið sem skrifaði það.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Það virkar án reiknings.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Bankaðu á síðasta hnappinn undir fullbúnu svari</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Talaðu úr skilaboðareitnum</string>
+    <string name="settings_whatsnew_entry_talk_summary">Með raddlykli er alda í tómum skilaboðareitnum: bankaðu á hana til að tala við fulltrúa þessa spjalls.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Skrifaðu eitthvað og hún breytist í Senda.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Hljóðneminn við hliðina skrifar áfram það sem þú segir.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Stillingar › Rödd tekur við þínum eigin OpenAI-lykli, beint í símanum. Google-lykill fer á tölvuna þína.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Stillingar › Rödd velur einnig röddina sem les svörin fyrir þig.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Hlustun byrjar strax, líka á löngum svörum og þegar hringingin er á hljóðlausu.</string>
+    <string name="settings_whatsnew_entry_talk_example">Bankaðu á öldu í tómum skilaboðareit</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Veistu af hverju þú ert ótengd(ur)</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Síminn segir þér þegar OpenRho er lokað á tölvunni þinni, hvenær tölvan var síðast til staðar, eða að þú hafir ekkert net. Hann tengist sjálfur þegar hún kemur aftur.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Sjáðu hvað það er að gera</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Á meðan fulltrúinn vinnur segir síðasta lína spjallsins hvað er að gerast núna.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Hugsun og langar skipanir telja sekúndurnar.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Það nefnir skrána sem það les eða skrifar, vefinn sem það opnar og skipunina sem það keyrir.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Þegar ekkert orð berst um stund eða tengingin rofnar segir það frá því.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Hugsar, 1 mín. 12 sek.</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Símtöl með Google-lykli</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Google-lykill á tölvunni þinni nægir til að tala: aldan hefur símtalið sjálf.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Meira um hvert líkan</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Líkanalistinn sýnir hversu mikið hvert líkan les í einu, auga við þau sem sjá myndir og hugsunarstigið sem það notar þar til þú velur.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Lesa svör upphátt</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Einn rofi í Stillingum, Rödd, eða í valmynd spjalls, og hvert fullbúið svar er lesið fyrir þig.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Sjáðu hvað það hugsar</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Bankaðu á línuna sem segir Hugsar og lestu hugsanir líkansins um leið og þær berast.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Þegar það svarar brjóta þær sig saman í eina línu sem þú getur opnað aftur, líka í gömlum spjöllum.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Stillingar › Spjöll › Hugsun heldur þeim alltaf opnum, samanbrotnum eða földum á öllum tækjunum þínum.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Eftir þrjár mínútur af hugsun geturðu sagt Svara núna, Hugsa minna eða Halda áfram.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Þegar framleiðandi líkans sendir aðeins samantekt, eða ekkert, segir það frá því.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Hugsaði í 43 sek.</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Veldu fulltrúann þinn</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Nafnið við hlið líkansins er fulltrúinn sem svarar. Bankaðu á það til að velja annan.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Stillingar › Líkön felur líkönin sem þú notar aldrei.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Stillingar › Spjöll hafa mjúk hljóð fyrir fullbúið svar eða spurningu. Þau eru slökkt þar til þú kveikir á þeim.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Sleppa og flýta</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Á meðan svar er lesið upphátt skaltu hoppa 15 sekúndur aftur eða áfram og gera röddina hraðari.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Bankaðu á hraðann til að fá 1,25, 1,5 eða 2 sinnum hraðar. Hann helst þannig fyrir næsta svar.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Línan sýnir hversu mikið var lesið.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Hlustaðu, bankaðu svo á 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Aftur inn með einu banki</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Þegar tölva af RHOBEAR-reikningnum þínum biður um nýja innskráningu stendur í tilkynningunni Skrá inn og hún opnar reikninginn, ekki pörunarskannann.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Spurt áður en stórt er gert</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Áður en fulltrúi eyðir, sendir, birtir, greiðir eða fer inn á aðra tölvu segir kort hvað, hvar og hvort hægt sé að afturkalla það.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Já gildir einu sinni eða fyrir allt þetta spjall.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Alltaf sýnir nákvæmlega hvað þú leyfir og hvar.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Nei tekur orð með sér: skrifaðu hvað það ætti að gera í staðinn.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Stillingar › Hvað má það gera sýnir hvert varanlegt já. Taktu eitt til baka með banki.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Þarfnast OpenRho 2.6 á tölvunni þinni.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Biddu fulltrúann að eyða möppu og sjáðu kortið</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Opna í OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Á rhobear.ai setur „Opna í OpenRho“ orðin í skilaboðareitinn þinn. Þú lest þau, breytir þeim og sendir þau sjálf(ur).</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Hvað hvert spjall er að gera</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Hvert spjall á listanum þínum segir hvernig það stendur, með lítilli mynd: vinnur, bíður og til hvenær, þarfnast þín, lokið, eða stöðvað og hvers vegna.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Ýtt verk</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Þegar fulltrúi ýtir grein eða opnar pull request sýnir kort fyrir ofan skilaboðareitinn það, ásamt athugunum og hlekk á GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Raddir frá hverjum framleiðanda</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Raddsíðan sýnir hvern framleiðanda sem tölvan þín á lykil að, til að lesa svör fyrir þig og skrifa niður það sem þú segir.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Lykill framleiðanda helst á tölvunni þinni: síminn þinn sér hann aldrei.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Spilaðu rödd áður en þú velur hana.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ef framleiðandi svarar ekki tekur rödd símans við og segir frá því.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Opnaðu Stillingar, Rödd, svo Talar, veldu framleiðanda, veldu rödd og bankaðu á spila.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Bættu við lyklum úr símanum</string>
+    <string name="settings_whatsnew_entry_keys_summary">Stillingar › Lyklar sýnir hvaða líkanaframleiðendur tölvan þín á lykil að og bætir við einum héðan. Lyklar eru vistaðir á tölvunni þinni, ekki í þessum síma.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Veldu framleiðanda, límdu inn lykilinn hans og vistaðu.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Margir lyklar fyrir einn framleiðanda? Veldu þann sem á að nota.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Úr fjarlægð þarftu fyrst að hleypa þessum síma einu sinni inn á tölvunni þinni.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Hann getur bætt við lykli og valið einn. Hann getur aldrei lesið lykil.</string>
+    <string name="settings_whatsnew_entry_keys_example">Bættu við OpenAI-lykli og byrjaðu svo spjall</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Lestu kóðann þinn í símanum</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Valmynd spjalls … hefur Skrár: sína eigin möppu, möppu fyrir möppu, í símanum þínum.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Bankaðu á skrá til að lesa hana í litum, Markdown sem síðu, myndir og PDF eins og þau eru.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Leit eftir nafni finnur skrá hvar sem er í möppu spjallsins og segir í hvaða möppu hún er.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Haltu inni skrá og Bæta við skilaboð setur hana í skilaboðin þín, eins og @-tilvísun.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Sýna faldar skrár í valmyndinni … sýnir nöfn sem byrja á punkti.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Opnaðu spjall, bankaðu á … og svo Skrár</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Inneignin þín</string>
+    <string name="settings_whatsnew_entry_credit_summary">„Þú“ sýnir hversu mikil RHOBEAR-inneign er eftir á meðan þú ert skráð(ur) inn.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafít, bleikt og skýrir litir</string>
+    <string name="settings_whatsnew_entry_skins_summary">Þrjú ný útlit, hvert með sinn dag og nótt.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Skýrir litir aðgreina lokið, bíður og stöðvað fyrir fólk sem sér rautt og grænt eins.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Ljóst eða dökkt er nú eitt bank efst til hægri í Stillingum og Þú.</string>
+    <string name="settings_whatsnew_entry_skins_example">Stillingar › Útlit › Þema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Netþjónarnir mínir</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Hver tölva sem þú tengir fær einn stað og eitt nafn, og skilaboð um hana segja hver hún er.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Áskriftin þín á Þú</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">„Þú“ sýnir áskriftina sem þú átt og hvenær hún endurnýjast. „Segja upp áskrift“ segir hvað þú heldur og opnar svo síðu Google Play sjálfs.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Einn hnappur, þrjú form</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Hnappurinn í skilaboðareitnum er alda til að tala, ör til að senda og ferningur til að stöðva, og breytist úr einu í annað.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Tilkynningar frá tölvunni þinni</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Tölvan þín segir þessum síma frá þegar spjalli lýkur, það spyr spurningar eða þarf leyfi, fyrir hvert spjall sem hún keyrir.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Stillingar › Tilkynningar: veldu fyrir hvað. Þegar það þarfnast þín, þegar því lauk, þegar eitthvað fór úrskeiðis.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Spyr þitt eigið Claude eða Codex um eitthvað á tölvunni? Eitt bank opnar forritið þess.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Uppfærðu OpenRho á tölvunni þinni í útgáfu sem sendir þær.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">„Fela orð á lásskjá“ heldur orðunum frá borðanum.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Kveiktu á tilkynningum og keyrðu svo spjall á tölvunni þinni</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Opin hugbúnaðarleyfi</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Stillingar sýna nú leyfi alls sem OpenRho fyrir Android er byggt úr.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Færni og tengingar, kveikt eða slökkt</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Stillingar hafa nú síðu fyrir Færni og síðu fyrir Tengingar. Sjáðu hvað tölvan þín býður upp á og kveiktu eða slökktu á hverri.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Hver lína segir hvað hún er að gera: Tilbúið, Tengist, Þarf innskráningu, Slökkt eða Tókst ekki að tengjast.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Tenging sem þarf innskráningu segir Skrá inn hér, eða hvar á að gera það.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Engu er bætt við eða eytt úr þessum síma.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Opnaðu Stillingar › Tengingar og slökktu á einni</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Sýndu því mynd á meðan þú talar</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Bættu mynd við skilaboðareitinn í símtali og spurðu um hana. Hún fylgir næsta sem þú segir.</string>
+    <string name="settings_whatsnew_entry_timers_title">Tímamælar í upplýsingum spjalls</string>
+    <string name="settings_whatsnew_entry_timers_summary">Sjáðu tímamælana sem spjall hefur sett og hvenær hver keyrir næst. Settu einn á bið eða eyddu honum.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Rödd sem býr í símanum þínum</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Sæktu Alba einu sinni og hún les svörin fyrir þig á ensku, án nets.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Ekkert sem þú heyrir fer úr símanum þínum.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Veldu hana í Stillingum, Rödd, Talar, við hlið radda Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Opnaðu Stillingar, Líkön í þessum síma, og sæktu Alba undir Raddir</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Spjall og Kóði</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Listinn hefur nú tvo flipa: Spjall til að tala, fyrir tímamæla og fulltrúann þinn, og Kóði til að smíða.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Spjall byrjar með fáum verkfærum. Opnaðu + til að kveikja á tengingu fyrir eitt spjall, og aðeins það.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kóði virkar eins og áður, með öllum verkfærum.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Tölva sem hefur ekki flipann Spjall enn heldur listanum nákvæmlega eins og hann var.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Bankaðu á Spjall fyrir ofan listann og svo Nýtt spjall</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Fyrir þig</string>
+    <string name="settings_whatsnew_entry_for_you_summary">„Líta í kringum sig“ er nú „Fyrir þig“: spjall sýnir þér það eina sem vert er að sjá og spyr þig einnar spurningar sem það þarf.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Bankaðu á val eða skrifaðu með þínum eigin orðum. Svarið þitt fer til þess spjalls sem venjuleg skilaboð.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">„Síðar“ geymir kortið þar til næst þegar þú lítur við. „Lokið“ leggur það til hliðar og „Afturkalla“ sækir það aftur.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Opnaðu „Fyrir þig“ fyrir ofan spjöllin þín og svaraðu fyrsta kortinu</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Líkön í þessum síma</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Líkön geta svarað í símanum sjálfum, ókeypis og án nets. Orðin þín haldast þar nema þú leyfir tengingu að nota þau.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Veldu líkan sem hentar, sjáðu hversu mikið pláss það tekur og settu niðurhalið á bið eða haltu því áfram.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Haltu spjallinu áfram á tölvunni þinni: valmynd spjallsins hefur „Halda áfram á“ með nafni tölvunnar.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Opnaðu Stillingar og svo Líkön í þessum síma</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Að vinna núna</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">„Netþjónarnir mínir“ hafa síðu fyrir hverja tölvu sem þú vistaðir: hvernig henni gengur og spjöllin sem vinna á henni núna.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Bankaðu á spjall til að opna það, jafnvel á annarri tölvu: síminn skiptir fyrst yfir þangað.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Opnaðu Þú, Netþjónarnir mínir og svo Að vinna núna</string>
 </resources>
