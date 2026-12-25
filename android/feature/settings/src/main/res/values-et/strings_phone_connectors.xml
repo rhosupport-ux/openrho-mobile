@@ -7,10 +7,10 @@
     <string name="settings_phone_connectors_ours_more">Meie oma tööriistad. Logid sisse vaid ühe korra.</string>
     <string name="settings_phone_connectors_ours_footer">Osa selle tööriistadest kasutab sinu RHOBEAR krediiti.</string>
     <string name="settings_phone_connectors_another">Muu ühendus aadressi järgi</string>
-    <string name="settings_phone_connectors_key">Klahv</string>
-    <string name="settings_phone_connectors_key_show">Mul on sellele klahv</string>
+    <string name="settings_phone_connectors_key">Võti</string>
+    <string name="settings_phone_connectors_key_show">Mul on sellele võti</string>
     <string name="settings_phone_connectors_connect">Ühenda</string>
-    <string name="settings_phone_connectors_another_footer">Iga MCP server sobib. Kui see tahab sisselogimist, avaneb selle leht. Klahv ei lahku seadmest: %1$s.</string>
+    <string name="settings_phone_connectors_another_footer">Iga MCP server sobib. Kui see tahab sisselogimist, avaneb selle leht. Võti ei lahku seadmest: %1$s.</string>
     <string name="settings_phone_connectors_pick">Vali selle tööriistad</string>
     <string name="settings_phone_connectors_on">%1$d / %2$d tööriista sees</string>
     <string name="settings_phone_connectors_check">Kontrolli uuesti</string>

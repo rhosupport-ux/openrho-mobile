@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Què pot fer</string>
+    <string name="settings_may_do_title">Permisos</string>
     <string name="settings_may_do_every_chat">Tots els xats</string>
     <string name="settings_may_do_every_chat_footer">Canvia-ho per a un xat al menú d\'aquell xat. Per a tots els xats, canvia-ho al teu ordinador.</string>
     <string name="settings_may_do_mode_ask">Pregunta\'m primer</string>
-    <string name="settings_may_do_mode_big">Pregunta per coses grans</string>
-    <string name="settings_may_do_mode_go">Endavant</string>
+    <string name="settings_may_do_mode_big">Pregunta abans de grans canvis</string>
+    <string name="settings_may_do_mode_go">Accés complet</string>
     <string name="settings_may_do_allowed_header">Sempre permès</string>
     <string name="settings_may_do_empty">Encara no hi ha res. T\'ho pregunta cada vegada.</string>
-    <string name="settings_may_do_take_back">Revoca</string>
+    <string name="settings_may_do_take_back">Elimina</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Revoca %1$s</string>
     <string name="settings_may_do_take_back_footer">Si\'n revoca un, te\'l torna a preguntar.</string>
