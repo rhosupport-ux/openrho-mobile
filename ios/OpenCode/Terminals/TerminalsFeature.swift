@@ -244,7 +244,7 @@ struct TerminalsFeature {
     case "terminal_gone", "terminal_ended": "This terminal is gone."
     case "folder_missing": "Its folder no longer exists on the computer."
     case "terminals_off": Reach.notAllowed.words ?? error.message
-    default: error.message
+    default: (error.statusCode ?? 0) >= 500 ? "The computer couldn’t open it. Try again." : error.message
     }
   }
 }
