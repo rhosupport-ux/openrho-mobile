@@ -67,11 +67,16 @@ struct TerminalConnectionTests {
     await settle()
     try await body(connection, computer, shown, clock)
     running.cancel()
-    await clock.run()
     await running.value
   }
 
-  private func settle() async { for _ in 0..<200 { await Task.yield() } }
+  /// A busy Mac gives the other tasks their turn late, so a little real time goes by too.
+  private func settle() async {
+    for _ in 0..<20 {
+      for _ in 0..<20 { await Task.yield() }
+      try? await Task.sleep(for: .milliseconds(2))
+    }
+  }
 
   private func pass(_ clock: TestClock<Duration>, _ time: Duration) async {
     await clock.advance(by: time)

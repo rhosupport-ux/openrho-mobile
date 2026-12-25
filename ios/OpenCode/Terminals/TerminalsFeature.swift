@@ -95,7 +95,7 @@ struct TerminalsFeature: Reducer {
     /// A bought server whose OpenRho can’t take a phone’s key yet.
     case serverTooOld
 
-    init?(atTheDoor error: OpenCodeClientError) {
+    nonisolated init?(atTheDoor error: OpenCodeClientError) {
       switch error.refusal {
       case SshTerminals.Refusal.newServer: self = .newServer
       case SshTerminals.Refusal.changedServer: self = .changedServer

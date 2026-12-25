@@ -224,7 +224,7 @@ struct TerminalsFeatureTests {
     await store.finish()
   }
 
-  private static func atTheDoor(_ refusal: String, _ said: String) -> Result<[Terminal], OpenCodeClientError> {
+  private nonisolated static func atTheDoor(_ refusal: String, _ said: String) -> Result<[Terminal], OpenCodeClientError> {
     .failure(OpenCodeClientError(message: said, statusCode: 403, refusal: refusal))
   }
 
