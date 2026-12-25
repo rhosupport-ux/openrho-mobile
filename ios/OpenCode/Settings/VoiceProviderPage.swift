@@ -169,7 +169,7 @@ struct VoiceProviderAccountPage: View {
       Section {
         VoiceProviderHeader(
           tile: VoiceProviderTile(kind: .openAIAccount, size: VoiceProviderTunables.headerTile.value),
-          title: "Your OpenAI Account", subtitle: "On This iPhone", state: nil
+          title: "OpenAI", subtitle: "On This iPhone", state: nil
         )
       }
       Section {
