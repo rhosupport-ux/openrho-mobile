@@ -2,7 +2,7 @@
 <resources>
     <string name="common_add">አክል</string>
     <string name="common_back">ተመለስ</string>
-    <string name="common_cancel">ሰርዝ</string>
+    <string name="common_cancel">ይቅር</string>
     <string name="common_close">ዝጋ</string>
     <string name="common_copied">የተገለበጠ</string>
     <string name="common_copy">ኮፒ</string>
