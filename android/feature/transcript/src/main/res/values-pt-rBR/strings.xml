@@ -201,6 +201,11 @@
         <item quantity="many">Perguntou para %1$d agentes</item>
         <item quantity="other">Perguntou para %1$d agentes</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s usado %2$d vez</item>
+        <item quantity="many">%1$s usado %2$d vezes</item>
+        <item quantity="other">%1$s usado %2$d vezes</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Pergunta</string>
