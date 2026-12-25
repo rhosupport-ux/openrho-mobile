@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
+import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.rhobear.ReplyReport
 import ai.opencode.server.rhobear.ReplyReportClient
@@ -70,9 +71,10 @@ class ReplyReportFeature : Reducer<ReplyReportFeature.State, ReplyReportFeature.
 }
 
 /** The model that wrote [replyID]: a later switch names the one before it, otherwise it is the session's own. A model picked for the next message isn't it. */
-internal fun SessionFeature.State.modelName(replyID: String): String? {
+internal fun SessionFeature.State.modelName(replyID: String): String? = writer(replyID)?.let { modelPicker.copy(currentModel = it).currentModelName }
+
+internal fun SessionFeature.State.writer(replyID: String): OpenCodeModelRef? {
     val reply = items.indexOfLast { it.id == replyID }
     val before = items.drop(reply + 1).firstNotNullOfOrNull { (it as? OpenCodeTranscriptItem.ModelSwitch)?.previous }.takeIf { reply >= 0 }
-    val model = before ?: session?.model ?: currentModel.takeIf { pendingModel == null } ?: return null
-    return modelPicker.copy(currentModel = model).currentModelName
+    return before ?: session?.model ?: currentModel.takeIf { pendingModel == null }
 }

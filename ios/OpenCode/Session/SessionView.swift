@@ -420,6 +420,7 @@ struct SessionView: View {
     .onChange(of: headerEnvironment, initial: true) { diagnostics.recordHeader(headerEnvironment, resolvedHeader) }
     .onChange(of: resolvedHeader) { diagnostics.recordHeader(headerEnvironment, resolvedHeader) }
     .modifier(ReplyReportSheet(store: store))
+    .modifier(AnswerVoteSheet(store: store))
     .modifier(TalkSetupSheet(store: store))
     .sheet(isPresented: $showsChatConnectors) {
       ChatConnectorsSheet(store: store)

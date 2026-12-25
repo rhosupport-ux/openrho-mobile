@@ -204,7 +204,13 @@ extension SessionFeature {
       state.replyReport = ReplyReportFeature.State(id: replyID, reply: text, model: state.modelName(ofReply: replyID))
       return .none
 
-    case .shellOutput, .replyReport, .browser:
+    case let .voteTapped(entryID, text, vote):
+      return voteTapped(entryID: entryID, text: text, vote: vote, in: &state)
+
+    case .answerVote(.presented(.tryAgainTapped)):
+      return tryAnswerAgain(in: &state)
+
+    case .shellOutput, .replyReport, .answerVote, .browser:
       return .none
 
     case let .autoBackgroundClaimLapsed(messageID, requestEpoch):

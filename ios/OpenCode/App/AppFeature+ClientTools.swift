@@ -120,7 +120,7 @@ extension AppFeature.State {
     // Not `presentsOverSession`: the call itself counts there.
     let top = home.topDetail ?? detail
     let stack = [detail] + Array(home.subagentStack)
-    let coversSession = stack.contains { $0.activePicker != nil || $0.folderBrowser != nil || $0.shellOutput != nil || $0.replyReport != nil }
+    let coversSession = stack.contains { $0.activePicker != nil || $0.folderBrowser != nil || $0.shellOutput != nil || $0.replyReport != nil || $0.answerVote != nil }
       || top.browser.isOpen || (includingRequestDock && top.requestDock.isAnswering)
     guard !presentsOverApp, !coversHome, !coversSession else { return .covered }
     return nil
