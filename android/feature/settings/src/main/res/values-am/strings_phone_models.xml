@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">በዚህ %1$s ላይ ሞዴል ተጠቀም</string>
     <string name="settings_phone_models_chat">ክፍለ ጊዜ ጀምር</string>
+    <string name="settings_phone_models_intro">እነዚህ ያለ ኮምፒውተር ይመልሳሉ። በነፃ፣ ያለ ኢንተርኔት። አንድ አገናኝ እንዲጠቀምባቸው ካልፈቀዱ በስተቀር ቃላትዎ በዚህ መሣሪያ (%1$s) ላይ ይቆያሉ።</string>
     <string name="settings_phone_models_cannot_run">ሞዴሎች በዚህ %1$s ላይ አይሰሩም። አዲስ ዓይነት ፕሮሰሰር ያስፈልጋቸዋል።</string>
     <string name="settings_phone_models_reading">በዚህ %1$s ላይ ያለውን በማጣራት ላይ</string>
     <string name="settings_phone_models_no_internet">አሁን በይነመረብ የለም።</string>
