@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Besplatno, na ovom %1$s</string>
     <string name="settings_voice_page_free_note">Android vas čuje i govori; odgovara model ovog razgovora. Bez ključa.</string>
     <string name="settings_voice_page_free_footer">Rho govori glasom koji odaberete ispod „Govori“.</string>
-    <string name="settings_voice_page_free_value">Model vaše sesije</string>
+    <string name="settings_voice_page_free_value">Model vašeg razgovora</string>
     <string name="settings_voice_page_own_key_note">Pomoću vašeg vlastitog %1$s ključa</string>
     <string name="settings_voice_page_speaks_talk">Tijekom poziva</string>
     <string name="settings_voice_page_speaks_aloud">Čitanje odgovora naglas</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">To je Google ključ. Google razgovori idu preko vašeg računala: dodajte ključ tamo.</string>
     <string name="settings_voice_page_key_chat">To je ključ za %1$s. Za glas je potreban OpenAI ključ.</string>
     <string name="settings_voice_page_read_answers">Čitaj odgovore naglas</string>
-    <string name="settings_voice_page_read_answers_footer">Svaki završeni odgovor u sesiji koju gledate sam se čita naglas. Dodir na zvučniku ispod njega zaustavlja čitanje.</string>
+    <string name="settings_voice_page_read_answers_footer">Svaki završeni odgovor u razgovoru koji gledate čita se sam od sebe. Dodir na zvučniku ispod njega ga zaustavlja.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Besplatno. Vaše se riječi zapisuju na ovom %1$s.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Besplatno. Vaš %1$s već ima glasove.</string>
-    <string name="settings_voice_page_maker_on_computer">Na vašem poslužitelju</string>
+    <string name="settings_voice_page_maker_on_computer">Na vašem računalu</string>
     <string name="settings_voice_page_maker_own_address">Vaša vlastita adresa</string>
     <string name="settings_voice_page_maker_add_another">Dodaj još jedan</string>
     <string name="settings_voice_page_maker_needs_key">Potreban je ključ na vašem računalu</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Pitamo %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s nije odgovorio.</string>
     <string name="settings_voice_page_maker_try_again">Pokušaj ponovno</string>
-    <string name="settings_voice_page_maker_needs_update">Ažurirajte OpenRho na svom poslužitelju da vidite što %1$s nudi.</string>
+    <string name="settings_voice_page_maker_needs_update">Ažurirajte OpenRho na vašem računalu da vidite što %1$s nudi.</string>
     <string name="settings_voice_page_maker_speaks_footer">Biranjem modela, a zatim glasa, %1$s čita vaše odgovore.</string>
     <string name="settings_voice_page_maker_hears_footer">Biranjem modela %1$s zapisuje vaše riječi.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s ne navodi modele. Upišite koji želite.</string>

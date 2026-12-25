@@ -13,21 +13,21 @@
     <string name="core_session_list_grouping_none_title">Ništa</string>
     <string name="core_session_list_grouping_date_title">Datum</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
-    <string name="core_session_list_grouping_server_title">Poslužitelj</string>
+    <string name="core_session_list_grouping_server_title">Računalo</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Odabir agenta</string>
     <string name="core_experiment_auto_accept_permissions_title">Automatsko prihvaćanje dopuštenja</string>
     <string name="core_experiment_background_call_intent_title">Prečac za poziv u pozadini</string>
-    <string name="core_experiment_voice_session_delegator_title">Delegiranje sesija OpenRho</string>
+    <string name="core_experiment_voice_session_delegator_title">OpenRho delegator razgovora</string>
     <string name="core_experiment_share_screen_with_agents_title">Podijeli zaslon s agentima</string>
     <string name="core_experiment_inbox_sidebar_title">Bočna traka pristigle pošte</string>
-    <string name="core_experiment_session_list_title">Opcije popisa sesija</string>
-    <string name="core_experiment_session_live_activity_title">Ažuriranja sesije uživo</string>
+    <string name="core_experiment_session_list_title">Opcije popisa razgovora</string>
+    <string name="core_experiment_session_live_activity_title">Ažuriranja razgovora uživo</string>
     <string name="core_experiment_sound_effects_title">Zvučni efekti</string>
     <string name="core_experiment_server_address_links_title">Otvaranje veza prema adresi poslužitelja</string>
     <string name="core_experiment_in_app_browser_title">Preglednik u aplikaciji</string>
     <string name="core_experiment_since_you_left_title">Od vašeg odlaska</string>
-    <string name="core_experiment_session_switcher_title">Prebacivanje sesija</string>
+    <string name="core_experiment_session_switcher_title">Prebacivač razgovora</string>
     <string name="core_experiment_server_title_switch_title">Naslov kao prekidač</string>
     <string name="core_experiment_group_composer_title">Unos poruke</string>
     <string name="core_experiment_group_calls_title">Pozivi</string>
