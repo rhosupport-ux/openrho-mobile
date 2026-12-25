@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_start_title">འདི་ OpenRho�</string>
+    <string name="settings_start_title">འདི་ OpenRho ཨིན།</string>
     <string name="settings_start_intro">ཁྱོད་ལུ་དགོཔ་ག་སྦེ་ཨིན་བཤད་ད།\nཁྱོད་རང་གི་སར་བ་ཐོག་ལུ་ ལཱ་དེ་འབདཝ་ཨིན།</string>
     <string name="settings_start_show">ང་ལུ་སྟོན་ད།</string>
     <string name="settings_start_skip">གོམ་འགྱོ།</string>
