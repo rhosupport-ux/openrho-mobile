@@ -23,22 +23,22 @@
     <string name="drawer_for_you_open_action">Mira lo que tus agentes te muestran y te preguntan</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Cerrar lista de sesiones</string>
+    <string name="drawer_close_description">Cerrar la lista de chats</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">¿Eliminar «%1$s»?</string>
-    <string name="drawer_delete_session_message">La sesión se eliminará del servidor para todos los clientes.</string>
-    <string name="drawer_new_session">Nueva sesión</string>
+    <string name="drawer_delete_session_message">Esto elimina el chat del servidor para todos los clientes.</string>
+    <string name="drawer_new_session">Nuevo chat</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Sesión</string>
+    <string name="drawer_side_chat">Chat</string>
     <string name="drawer_side_code">Código</string>
-    <string name="drawer_side_label">Sesión o código</string>
+    <string name="drawer_side_label">Chat o Code</string>
     <string name="drawer_start_voice_call_description">Iniciar llamada de voz</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Archivadas</string>
     <string name="drawer_archived_search_placeholder">Buscar archivadas</string>
-    <string name="drawer_archived_empty">No hay sesiones archivadas</string>
+    <string name="drawer_archived_empty">Sin chats archivados</string>
     <string name="drawer_no_results">Sin resultados</string>
 
     <!-- Session row actions -->
@@ -64,22 +64,22 @@
     <string name="drawer_section_older">Anteriores</string>
     <string name="drawer_show_all">Mostrar todas</string>
     <string name="drawer_all_projects">Todos los proyectos</string>
-    <string name="drawer_new_session_in_project">Nueva sesión en %1$s</string>
+    <string name="drawer_new_session_in_project">Nuevo chat en %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d sesión</item>
-        <item quantity="many">%1$d sesiones</item>
-        <item quantity="other">%1$d sesiones</item>
+        <item quantity="one">%1$d chat</item>
+        <item quantity="many">%1$d chats</item>
+        <item quantity="other">%1$d chats</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Desliza para ver sesiones sin leer y pendientes</string>
+    <string name="drawer_catch_up_open_action">Desliza por los chats sin leer y en espera</string>
     <string name="drawer_mark_all_read">Marcar todas como leídas</string>
     <string name="drawer_whats_new">Novedades</string>
     <string name="drawer_whats_new_hide">Ocultar</string>
-    <string name="drawer_empty_title">No hay sesiones</string>
-    <string name="drawer_empty_message">Inicia una con Nueva sesión.</string>
+    <string name="drawer_empty_title">Aún no hay chats</string>
+    <string name="drawer_empty_message">Empieza uno con Nuevo chat.</string>
     <string name="drawer_search_no_results_title">Sin resultados para «%1$s»</string>
     <string name="drawer_search_no_results_message">Revisa la ortografía o prueba otra búsqueda.</string>
-    <string name="drawer_load_more_description">Cargando más sesiones</string>
-    <string name="drawer_load_more_failed">No se pudieron cargar más sesiones</string>
+    <string name="drawer_load_more_description">Cargando más chats</string>
+    <string name="drawer_load_more_failed">No se pudieron cargar más chats</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Cancelar selección</string>
@@ -90,24 +90,24 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Más opciones</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">¿Eliminar %1$d sesión?</item>
-        <item quantity="many">¿Eliminar %1$d sesiones?</item>
-        <item quantity="other">¿Eliminar %1$d sesiones?</item>
+        <item quantity="one">¿Eliminar %1$d chat?</item>
+        <item quantity="many">¿Eliminar %1$d chats?</item>
+        <item quantity="other">¿Eliminar %1$d chats?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Se eliminarán del servidor para todos los clientes.</string>
+    <string name="drawer_delete_sessions_message">Esto los elimina del servidor para todos los clientes.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Sin leer</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Abrir sesiones</string>
+    <string name="drawer_button_open_sessions_description">Abrir chats</string>
     <string name="drawer_button_hide_sidebar_description">Ocultar barra lateral</string>
     <string name="drawer_button_show_sidebar_description">Mostrar barra lateral</string>
-    <string name="drawer_button_attention_state">Una sesión necesita tu respuesta</string>
-    <string name="drawer_button_unread_state">Sesiones sin leer</string>
+    <string name="drawer_button_attention_state">Un chat necesita tu respuesta</string>
+    <string name="drawer_button_unread_state">Chats sin leer</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Buscar sesiones</string>
+    <string name="drawer_search_description">Buscar chats</string>
     <string name="drawer_search_cancel_description">Cancelar búsqueda</string>
 
     <!-- Pin drop zone -->
@@ -153,25 +153,25 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">No se pudo eliminar «%1$s»</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">No se pudo eliminar %1$d sesión</item>
-        <item quantity="many">No se pudieron eliminar %1$d sesiones</item>
-        <item quantity="other">No se pudieron eliminar %1$d sesiones</item>
+        <item quantity="one">No se pudo eliminar %1$d chat</item>
+        <item quantity="many">No se pudieron eliminar %1$d chats</item>
+        <item quantity="other">No se pudieron eliminar %1$d chats</item>
     </plurals>
     <string name="drawer_archive_error">No se pudo archivar «%1$s»</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">No se pudo archivar %1$d sesión</item>
-        <item quantity="many">No se pudieron archivar %1$d sesiones</item>
-        <item quantity="other">No se pudieron archivar %1$d sesiones</item>
+        <item quantity="one">No se pudo archivar %1$d chat</item>
+        <item quantity="many">No se pudieron archivar %1$d chats</item>
+        <item quantity="other">No se pudieron archivar %1$d chats</item>
     </plurals>
     <string name="drawer_unarchive_error">No se pudo desarchivar «%1$s»</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">No se pudo desarchivar %1$d sesión</item>
-        <item quantity="many">No se pudieron desarchivar %1$d sesiones</item>
-        <item quantity="other">No se pudieron desarchivar %1$d sesiones</item>
+        <item quantity="one">No se pudo desarchivar %1$d chat</item>
+        <item quantity="many">No se pudieron desarchivar %1$d chats</item>
+        <item quantity="other">No se pudieron desarchivar %1$d chats</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Nueva sesión</string>
+    <string name="drawer_session_activity_new_session">Nuevo chat</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">ahora</string>
@@ -193,12 +193,12 @@
     <string name="drawer_date_yesterday">Ayer</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Ayúdame a mejorar la pantalla de sesión. Muéstrame lo que encuentres y explica los cambios.</string>
+    <string name="drawer_appearance_preview_user_text">Ayúdame a mejorar la pantalla del chat. Muéstrame lo que encuentras y explica los cambios.</string>
     <string name="drawer_appearance_preview_assistant_text">Encontré el problema de diseño en `SessionView.swift`. La transcripción y el redactor comparten la altura disponible, así que el teclado es una buena prueba de estrés.</string>
     <string name="drawer_appearance_preview_changes_heading">Lo que cambiaría</string>
     <string name="drawer_appearance_preview_change_composer">Mantener el redactor sobre el teclado.</string>
     <string name="drawer_appearance_preview_change_scroll">Mantener la posición de desplazamiento mientras llega el texto.</string>
     <string name="drawer_appearance_preview_change_tools">Hacer que el **progreso de las herramientas** sea fácil de leer.</string>
     <string name="drawer_notifications_change_error">No se pudieron cambiar las notificaciones. Vuelve a intentarlo.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Tu servidor necesita un OpenRho más nuevo.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Tu equipo necesita una versión más nueva de OpenRho.</string>
 </resources>

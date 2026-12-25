@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Cargando agentes…</string>
     <string name="composer_agent_server_default">Predeterminado del servidor</string>
     <string name="composer_agent_default_title">Agente predeterminado</string>
-    <string name="composer_agent_default_footer">Las nuevas sesiones empiezan con este agente. Cada sesión recuerda el que elijas.</string>
+    <string name="composer_agent_default_footer">Los chats nuevos empiezan con este agente. Cada chat recuerda el que elijas.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Visor</string>
@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Revisa la ortografía o prueba otra búsqueda.</string>
     <string name="composer_model_load_failed_title">No se pudieron cargar los modelos</string>
     <string name="composer_model_empty_title">No hay modelos</string>
-    <string name="composer_model_empty_message">Conecta un proveedor en OpenRho de tu servidor y vuelve a intentarlo.</string>
+    <string name="composer_model_empty_message">Conecta un proveedor en OpenRho de tu ordenador y luego vuelve a intentarlo.</string>
     <string name="composer_model_unfavorite">Quitar de favoritos</string>
     <string name="composer_model_favorite">Añadir a favoritos</string>
     <string name="composer_model_choose_description">Elegir modelo</string>
@@ -163,7 +163,7 @@
     <string name="composer_attachment_menu_paste">Pegar</string>
     <string name="composer_attachment_menu_connectors">Conectores</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nueva sesión</string>
+    <string name="composer_autocomplete_new_session">Chat nuevo</string>
     <string name="composer_autocomplete_skill">Habilidad</string>
     <string name="composer_autocomplete_subagent">Subagente</string>
     <string name="composer_autocomplete_command">Comando</string>
@@ -173,7 +173,7 @@
     <string name="composer_autocomplete_skill_description">Habilidad, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagente, %1$s</string>
     <string name="composer_autocomplete_file_description">Archivo, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sesión, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Chat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Comando, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Comando, %1$s, %2$s</string>
     <!-- Send and upload failures -->
