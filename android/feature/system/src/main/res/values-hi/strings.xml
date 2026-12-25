@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">चैट रन</string>
     <string name="system_channel_session_updates">चैट अपडेट</string>
     <string name="system_channel_shared_items">शेयर किए गए आइटम</string>
+    <string name="system_channel_mail">मेल</string>
     <string name="system_channel_push_attention">आपकी ज़रूरत है</string>
     <string name="system_channel_push_finished">पूरा हुआ</string>
     <string name="system_channel_push_failed">असफल</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">चैट्स</string>
     <string name="system_share_pinned_header">पिन किए गए</string>
     <string name="system_share_recents_header">हाल के</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d मेल को आपकी ज़रूरत है</item>
+        <item quantity="other">%1$d मेल को आपकी ज़रूरत है</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d नई मेल</item>
+        <item quantity="other">%1$d नई मेल</item>
+    </plurals>
+    <string name="system_mail_not_sorted">अभी छाँटी नहीं गई। क्या ज़रूरी है, यह देखने के लिए पेज खोलें।</string>
 </resources>

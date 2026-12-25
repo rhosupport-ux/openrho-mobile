@@ -35,4 +35,19 @@
     <string name="local_connector_full">%1$d टूल चालू हैं, और फ़ोन का मॉडल और अधिक संभाल नहीं सकता। पहले एक बंद करें।</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">यह %1$s इसे सहेज नहीं सका। जाँचें कि इसमें जगह बची है या नहीं।</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">यह मेलबॉक्स पहले से यहाँ है।</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">इस मेलबॉक्स को इस %1$s पर सहेजा नहीं जा सका। क्या जगह बची है?</string>
+    <string name="local_mail_refused_app_password">%1$s ने इसे नहीं लिया। वह ऐप पासवर्ड माँगता है, वह नहीं जिससे आप साइन इन करते हैं।</string>
+    <string name="local_mail_refused">सर्वर ने यह पता और पासवर्ड नहीं लिया। कुछ कंपनियाँ ऐप पासवर्ड माँगती हैं।</string>
+    <string name="local_mail_no_passwords">%1$s ऐप्स को सिर्फ़ अपने साइन-इन पेज से अंदर आने देता है। यह यहाँ अभी काम नहीं करता।</string>
+    <string name="local_mail_not_mail">%1$s ने मेल सर्वर की तरह जवाब नहीं दिया। सर्वर का नाम जाँचें।</string>
+    <string name="local_mail_not_safe">%1$s यह साबित नहीं कर सका कि वह कौन है, इसलिए आपका पासवर्ड नहीं भेजा गया।</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">इस %1$s पर अभी इंटरनेट नहीं है।</string>
+    <string name="local_mail_no_server">%1$s नाम का कोई सर्वर नहीं है। उसका नाम और अपना इंटरनेट जाँचें।</string>
+    <string name="local_mail_silent">%1$s ने जवाब नहीं दिया। थोड़ी देर बाद फिर कोशिश करें।</string>
+    <string name="local_mail_broke_off">%1$s से कनेक्शन टूट गया। फिर कोशिश करें।</string>
 </resources>
