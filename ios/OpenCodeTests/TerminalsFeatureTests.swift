@@ -236,7 +236,7 @@ struct TerminalsFeatureTests {
     lists.setValue([machine.id: Self.atTheDoor(SshTerminals.Refusal.newServer, "SHA256:one")])
     await store.send(.task)
     await store.receive(\.listed)
-    await store.send(.machineAdded(machine))
+    await store.send(.machineAdded(machine, nil))
     await store.receive { $0[case: \.listed]?.computerID == machine.id }
     #expect(store.state.computers.last?.reach == .newServer)
     #expect(store.state.computers.last?.detail == "SHA256:one")
@@ -264,15 +264,19 @@ struct TerminalsFeatureTests {
     var machine = try #require(OwnMachine(name: "Shop", address: "shop", user: "me"))
     machine.trusted = "SHA256:one"
     @Shared(.ownMachines) var machines
+    @Shared(.givenKeys) var givenKeys
     let store = store()
     lists.setValue([machine.id: Self.atTheDoor(SshTerminals.Refusal.changedServer, "SHA256:two")])
     await store.send(.task)
     await store.receive(\.listed)
-    await store.send(.machineAdded(machine))
+    await store.send(.machineAdded(machine, BroughtKey(text: "a key")))
+    #expect(givenKeys == [machine.id: "a key"])
     await store.receive { $0[case: \.listed]?.computerID == machine.id }
     #expect(store.state.computers.last?.reach == .changedServer)
     await store.send(.machineTrusted(computerID: machine.id, fingerprint: "SHA256:two"))
     #expect(machines.map(\.trusted) == ["SHA256:one"])
+    await store.send(.machineRemoved(computerID: machine.id))
+    #expect(givenKeys.isEmpty, "the key goes with its computer")
     await store.send(.disappeared)
     await store.finish()
   }

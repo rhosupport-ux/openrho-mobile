@@ -77,7 +77,7 @@ struct TerminalsView: View {
         .padding(.bottom, 24)
       }
       .background(ThemePalette.canvas)
-      .sheet(isPresented: $addsMachine) { AddMachineView { store.send(.machineAdded($0)) } }
+      .sheet(isPresented: $addsMachine) { AddMachineView { store.send(.machineAdded($0, $1)) } }
       .accessibilityIdentifier("terminals")
     }
   }

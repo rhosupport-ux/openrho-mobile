@@ -122,8 +122,10 @@ actor SshTerminals {
     leaveLater(id)
     if let line = try? await held[id]?.line?.value, line.isUp { return line }
     @Dependency(\.keychainStorage) var keychain
+    @Shared(.givenKeys) var givenKeys
+    let given = givenKeys[id]
     let opening = Task { [address = machine.address, trusted = machine.trusted] in
-      let key = try PhoneKey.load(from: keychain)
+      let key = try given.flatMap { try? GivenKey.read($0) } ?? PhoneKey.load(from: keychain)
       do { return try await SshLine.open(address, key: key, trusted: trusted) } catch let refusal as SshRefusal {
         throw Self.error(refusal, key)
       }

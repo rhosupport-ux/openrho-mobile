@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import NIOSSH
 import Testing
@@ -56,5 +57,36 @@ struct OwnMachineTests {
 
   @Test func aWindowIsNamedByNumberOnly() {
     #expect(SshScripts.attach("@1'; rm x; '", viewer: "v", TerminalSize(cols: 80, rows: 24)) == nil)
+  }
+
+  /// A key as `ssh-keygen` writes it, made for this test alone.
+  private func made(cipher: String = "none") -> (text: String, key: Curve25519.Signing.PrivateKey) {
+    let key = Curve25519.Signing.PrivateKey()
+    let point = key.publicKey.rawRepresentation
+    func number(_ value: Int) -> Data { Data([24, 16, 8, 0].map { UInt8(truncatingIfNeeded: value >> $0) }) }
+    func field(_ data: Data) -> Data { number(data.count) + data }
+    func field(_ text: String) -> Data { field(Data(text.utf8)) }
+    let secret = number(7) + number(7) + field("ssh-ed25519") + field(point) + field(key.rawRepresentation + point) + field("test") + Data([1, 2, 3])
+    var file = Data("openssh-key-v1\0".utf8) + field(cipher) + field("none") + field("") + number(1)
+    file += field(field("ssh-ed25519") + field(point)) + field(secret)
+    let body = file.base64EncodedString(options: [.lineLength64Characters, .endLineWithLineFeed])
+    return ("-----BEGIN OPENSSH PRIVATE KEY-----\n\(body)\n-----END OPENSSH PRIVATE KEY-----\n", key)
+  }
+
+  @Test func aKeyThePersonHasIsReadOrRefusedWithTheReason() throws {
+    func refusal(_ text: String) -> GivenKey.Refused? {
+      do throws(GivenKey.Refused) { _ = try GivenKey.read(text) } catch { return error }
+      return nil
+    }
+    let given = made()
+    let read = try GivenKey.read("\n " + given.text)
+    #expect(read.publicKey == NIOSSHPrivateKey(ed25519Key: given.key).publicKey)
+    let pem = P384.Signing.PrivateKey()
+    #expect(try GivenKey.read(pem.pemRepresentation).publicKey == NIOSSHPrivateKey(p384Key: pem).publicKey)
+    #expect(refusal(made(cipher: "aes256-ctr").text) == .hasPassphrase)
+    #expect(refusal("-----BEGIN RSA PRIVATE KEY-----\nAAAA\n-----END RSA PRIVATE KEY-----") == .isRSA)
+    #expect(refusal(String(given.text.prefix(200))) == .unreadable)
+    #expect(refusal("") == .unreadable)
+    #expect("\(TerminalsFeature.Action.machineAdded(try #require(OwnMachine(name: "", address: "shop", user: "me")), BroughtKey(text: given.text)))".contains(given.text) == false)
   }
 }

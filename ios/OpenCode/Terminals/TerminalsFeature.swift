@@ -137,7 +137,8 @@ struct TerminalsFeature: Reducer {
     case shellClosed
     case troubleSeen
     case asksForLockChanged(Bool)
-    case machineAdded(OwnMachine)
+    /// A nil key: this iPhone's own.
+    case machineAdded(OwnMachine, BroughtKey? = nil)
     /// Yes to the fingerprint that was on the screen.
     case machineTrusted(computerID: String, fingerprint: String)
     case machineRemoved(computerID: String)
@@ -249,9 +250,11 @@ struct TerminalsFeature: Reducer {
         state.$asksForLock.withLock { $0 = asks }
         return .none
 
-      case let .machineAdded(machine):
+      case let .machineAdded(machine, key):
         guard state.lock == .open else { return .none }
         @Shared(.ownMachines) var machines
+        @Shared(.givenKeys) var givenKeys
+        $givenKeys.withLock { $0[machine.id] = key?.text }
         if !machines.contains(where: { $0.id == machine.id }) { $machines.withLock { $0.append(machine) } }
         if !state.computers.contains(where: { $0.id == machine.id }) { state.computers.append(Computer(server: machine.server)) }
         return watch(state)
@@ -267,6 +270,8 @@ struct TerminalsFeature: Reducer {
       case let .machineRemoved(id):
         @Shared(.ownMachines) var machines
         $machines.withLock { $0.removeAll { $0.id == id } }
+        @Shared(.givenKeys) var givenKeys
+        $givenKeys.withLock { $0[id] = nil }
         state.computers.removeAll { $0.id == id && $0.server.isOwnMachine }
         forgetComputersTakenAway(state)
         return watch(state)

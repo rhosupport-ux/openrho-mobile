@@ -39,13 +39,31 @@ struct MachineAtTheDoor: View {
 
 /// A machine without OpenRho: what it’s called, where it is and who signs in. No password anywhere.
 struct AddMachineView: View {
-  let onAdd: (OwnMachine) -> Void
+  let onAdd: (OwnMachine, BroughtKey?) -> Void
   @Environment(\.dismiss) private var dismiss
   @State private var name = ""
   @State private var address = ""
   @State private var user = ""
 
-  private var machine: OwnMachine? { OwnMachine(name: name, address: address, user: user) }
+  /// Nil: this iPhone's own key.
+  @State private var key: String?
+
+  private var machine: OwnMachine? { refused == nil ? OwnMachine(name: name, address: address, user: user) : nil }
+
+  private var refused: GivenKey.Refused? {
+    guard let key else { return nil }
+    do throws(GivenKey.Refused) { _ = try GivenKey.read(key) } catch { return error }
+    return nil
+  }
+
+  private var keyWords: String {
+    switch key?.isEmpty == false ? refused : nil {
+    case .unreadable: "This isn’t a private key OpenRho can read. Paste all of it, from the first line to the last."
+    case .hasPassphrase: "This key has a passphrase, and OpenRho never keeps one. Use this iPhone’s own key instead."
+    case .isRSA: "RSA keys don’t work here. Use an Ed25519 or ECDSA key, or this iPhone’s own."
+    case nil: "Paste the whole private key. It stays on this iPhone, in its keychain, and goes when you remove the computer."
+    }
+  }
 
   var body: some View {
     NavigationStack {
@@ -62,6 +80,21 @@ struct AddMachineView: View {
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         Section { TextField("Name (optional)", text: $name).accessibilityIdentifier("machine-name") }
+        if key == nil {
+          Section { Button("Use a Key I Have") { key = "" } }
+        } else {
+          Section {
+            TextField("Private Key", text: Binding { key ?? "" } set: { key = $0 }, axis: .vertical)
+              .font(.footnote.monospaced())
+              .lineLimit(1...6)
+              .textInputAutocapitalization(.never)
+              .autocorrectionDisabled()
+              .accessibilityIdentifier("machine-key")
+            Button("Use This iPhone’s Key") { key = nil }
+          } footer: {
+            Text(keyWords)
+          }
+        }
       }
       .navigationTitle("Add a Computer by ssh")
       .navigationBarTitleDisplayMode(.inline)
@@ -69,7 +102,7 @@ struct AddMachineView: View {
         ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
         ToolbarItem(placement: .confirmationAction) {
           Button("Add") {
-            if let machine { onAdd(machine) }
+            if let machine { onAdd(machine, key.map(BroughtKey.init)) }
             dismiss()
           }
           .disabled(machine == nil)
