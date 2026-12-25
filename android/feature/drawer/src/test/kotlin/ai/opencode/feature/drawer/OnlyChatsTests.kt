@@ -1,5 +1,7 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeFeature.Action
@@ -54,7 +56,10 @@ class OnlyChatsTests {
     fun anUntouchedDraftGivesWayWhenTheComputerSaysOnlyChats() = homeTest { h ->
         val state = h.state { HomeFeature.State(studio, snapshot(emptyList(), onlyChats = null)) }
         assertEquals(true, state.sessionDetail?.isDraft)
-        val store = h.store(state) { this[OpenCodeClient] = client { copy(transcript = { _, _, _ -> awaitCancellation() }) } }
+        val store = h.store(state) {
+            this[Clock] = TestClock()
+            this[OpenCodeClient] = client { copy(transcript = { _, _, _ -> awaitCancellation() }) }
+        }
         store.exhaustive = false
         store.send(Action.SnapshotRefreshed(snapshot(listOf(chat("ses_a")))))
         store.receive(Action.SessionTapped("ses_a"))

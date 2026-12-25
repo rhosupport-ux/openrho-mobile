@@ -56,6 +56,9 @@ struct OnlyChatsTests {
     let state = HomeFeature.State(server: studio, snapshot: snapshot([], onlyChats: nil))
     #expect(state.sessionDetail?.isDraft == true)
     let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 100)
+      $0.uuid = .incrementing
+      $0.continuousClock = TestClock()
       $0.openCodeClient.transcript = { _, _, _ in try? await Task.sleep(for: .seconds(3600)); return [] }
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
@@ -77,7 +80,11 @@ struct OnlyChatsTests {
     #expect(state.sessionRowMenu(chat("ses_a"), isPinned: false, opensWindows: false) == [[
       .pin(isPinned: false), .rename, .read(isUnread: state.isUnread(chat("ses_a"))),
     ]])
-    let store = TestStore(initialState: state) { HomeFeature() }
+    let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 100)
+      $0.uuid = .incrementing
+      $0.continuousClock = TestClock()
+    }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.newSessionTapped)
     #expect(store.state.sessionDetail?.session?.id == "ses_a")
@@ -90,7 +97,11 @@ struct OnlyChatsTests {
   func aNewChatShortcutSaysWhereToStartOne() async {
     var state = AppFeature.State()
     state.home = HomeFeature.State(server: studio, snapshot: snapshot([chat("ses_a")]))
-    let store = TestStore(initialState: state) { AppFeature() }
+    let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 100)
+      $0.uuid = .incrementing
+      $0.continuousClock = TestClock()
+    }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.systemActionReceived(SystemAction(destination: .draft(projectID: nil))))
     #expect(store.state.systemActionError == onlySingleChatsMessage)
@@ -101,7 +112,11 @@ struct OnlyChatsTests {
   /// `/remote-control off` for this chat: its messages are refused, not lost.
   @Test
   func aMessageToAChatNoLongerLetInSaysSo() async {
-    let store = TestStore(initialState: SessionFeature.State(server: studio, session: chat("ses_a"), cachedItems: [])) { SessionFeature() }
+    let store = TestStore(initialState: SessionFeature.State(server: studio, session: chat("ses_a"), cachedItems: [])) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 100)
+      $0.uuid = .incrementing
+      $0.continuousClock = TestClock()
+    }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.promptFailed(
       sessionID: "ses_a",
