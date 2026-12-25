@@ -1,0 +1,41 @@
+# Temporary: one round of the iPhone on GitHub's free Mac: compile, new tests, pictures, a walk, all tests. Never merged.
+name: iPhone round (temporary)
+on:
+  push:
+    branches: [chore/ios-round-gh]
+permissions:
+  contents: read
+concurrency:
+  group: ios-round
+  cancel-in-progress: true
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - name: Compile
+        run: bash walk/gh.sh compile
+      - name: The new tests
+        run: bash walk/gh.sh new
+      - name: Pictures of the call
+        if: ${{ !cancelled() }}
+        run: bash walk/gh.sh pictures
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: iphone-pictures, path: out, retention-days: 2 }
+      - name: The walk, waits for the address
+        if: ${{ !cancelled() }}
+        env:
+          RUN_KEY: ${{ secrets.WALK_RUN_KEY }}
+        run: bash walk/gh.sh walk
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: iphone-walk, path: out/walk, retention-days: 2 }
+      - name: All unit tests
+        if: ${{ !cancelled() }}
+        run: bash walk/gh.sh all
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: iphone-logs, path: out/*.log, retention-days: 2 }
