@@ -1,0 +1,192 @@
+import ComposableArchitecture
+import SwiftUI
+
+/// The person's own terminals over everything. Android: TerminalsView.kt.
+struct TerminalsView: View {
+  @State private var store: StoreOf<TerminalsFeature>
+  @Environment(\.scenePhase) private var scenePhase
+  @Environment(\.accessibilityReduceMotion) private var reducedMotion
+  private let onClose: () -> Void
+
+  init(current: OpenCodeServer, saved: [OpenCodeServer], onClose: @escaping () -> Void) {
+    _store = State(initialValue: Store(initialState: TerminalsFeature.State(current: current, saved: saved)) { TerminalsFeature() })
+    self.onClose = onClose
+  }
+
+  var body: some View {
+    ZStack {
+      NavigationStack {
+        page
+          .navigationTitle("Terminals")
+          .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+              Button("Close", systemImage: "xmark", action: onClose)
+            }
+          }
+      }
+      .accessibilityHidden(store.shell != nil)
+      if let shell = store.shell, let id = shell.terminal.id {
+        ShellView(server: shell.server, id: id, onSwipe: { store.send(.swiped($0)) }, onClose: { store.send(.shellClosed) })
+          .id(shell.id + id)
+          .transition(.move(edge: .trailing))
+      }
+    }
+    .animation(Motion.swap.animation(reduceMotion: reducedMotion), value: store.shell == nil)
+    .screenName("Terminals")
+    .task { store.send(.task) }
+    .onDisappear { store.send(.disappeared) }
+    // The lock's own sheet makes the app inactive, never background.
+    .onChange(of: scenePhase) { _, phase in store.send(.sceneChanged(isActive: phase != .background)) }
+  }
+
+  @ViewBuilder
+  private var page: some View {
+    if store.lock != .open {
+      locked
+    } else if store.computers.isEmpty {
+      ContentUnavailableView(
+        "No Computer Yet", systemImage: "terminal", description: Text("Connect a computer first. Its terminals then stand here.")
+      )
+    } else {
+      ScrollView {
+        LazyVStack(alignment: .leading, spacing: 12) {
+          if let trouble = store.trouble {
+            Text(trouble)
+              .foregroundStyle(ThemePalette.stopped)
+              .onTapGesture { store.send(.troubleSeen) }
+          }
+          ForEach(store.computers) { computer($0) }
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 24)
+      }
+      .background(ThemePalette.canvas)
+      .accessibilityIdentifier("terminals")
+    }
+  }
+
+  @ViewBuilder
+  private var locked: some View {
+    if store.lock != .asking {
+      ContentUnavailableView {
+        Label("Your Terminals Are Locked", systemImage: "lock.fill")
+      } description: {
+        Text(
+          store.lock == .noLock
+            ? "A terminal can do everything on your computer. Set a passcode on this iPhone first, then come back."
+            : "A terminal can do everything you can do on that computer."
+        )
+      } actions: {
+        Button("Unlock") { store.send(.unlockTapped) }
+          .openCodePrimaryButton()
+      }
+    }
+  }
+
+  @ViewBuilder
+  private func computer(_ computer: TerminalsFeature.Computer) -> some View {
+    HStack {
+      Text(computer.server.friendlyName)
+        .font(.headline)
+        .lineLimit(1)
+        .accessibilityAddTraits(.isHeader)
+      Spacer(minLength: 8)
+      if store.opening == computer.id {
+        ProgressView()
+      } else if computer.reach == .here {
+        Button("New Terminal", systemImage: "plus") { store.send(.newTapped(computerID: computer.id)) }
+          .labelStyle(.iconOnly)
+          .openCodeTapTarget()
+      }
+    }
+    .frame(minHeight: 44)
+    .padding(.top, 12)
+    if computer.reach == .waiting { ProgressView() }
+    if let words = computer.reach.words ?? (computer.reach == .here && computer.terminals.isEmpty ? "Nothing is open on this computer." : nil) {
+      Text(words)
+        .foregroundStyle(ThemePalette.secondaryText)
+    }
+    LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 12)], spacing: 12) {
+      ForEach(computer.terminals.map { TerminalsFeature.Tile(server: computer.server, terminal: $0) }) { tile in
+        TerminalTile(terminal: tile.terminal, isOpening: store.opening == tile.id, isOld: computer.reach != .here) {
+          store.send(.tileTapped(tile.id))
+        }
+      }
+    }
+  }
+}
+
+/// What it is called, how it is doing, and the last lines on its screen.
+private struct TerminalTile: View {
+  let terminal: Terminal
+  let isOpening: Bool
+  /// The computer stopped answering: what stands here is how it was.
+  let isOld: Bool
+  let onTap: () -> Void
+
+  private static let lines = 5
+
+  var body: some View {
+    Button(action: onTap) {
+      VStack(alignment: .leading, spacing: 0) {
+        HStack(spacing: 8) {
+          Text(terminal.displayName)
+            .font(.headline)
+            .lineLimit(1)
+          Spacer(minLength: 8)
+          if isOpening {
+            ProgressView()
+          } else if let state = terminal.state, !isOld {
+            if state == .needsYou { Circle().fill(ThemePalette.waiting).frame(width: 8, height: 8) }
+            Text(state.words)
+              .font(.footnote)
+              .foregroundStyle(state == .needsYou ? ThemePalette.text : ThemePalette.secondaryText)
+          }
+        }
+        .padding(.horizontal, 16)
+        .frame(minHeight: 48)
+        Text(terminal.lastLines(Self.lines))
+          .font(.system(size: 10, design: .monospaced))
+          .lineLimit(Self.lines, reservesSpace: true)
+          .foregroundStyle(Color(white: 0.84))
+          .fixedSize(horizontal: true, vertical: false)
+          .padding(.horizontal, 16)
+          .padding(.vertical, 10)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .background(.black)
+          .clipped()
+          .accessibilityHidden(true)
+      }
+      .background(ThemePalette.userBubble)
+      .clipShape(.rect(cornerRadius: 16))
+      .contentShape(.rect(cornerRadius: 16))
+    }
+    .buttonStyle(.plain)
+    .disabled(isOld)
+    .accessibilityLabel([terminal.displayName, isOld ? nil : terminal.state?.words].compactMap(\.self).joined(separator: ", "))
+    .accessibilityIdentifier("terminal-tile")
+  }
+}
+
+extension Terminal {
+  var displayName: String {
+    name ?? tmux.map { "\($0.session): \($0.window)" } ?? (title.isEmpty ? program : title)
+  }
+
+  func lastLines(_ count: Int) -> String {
+    let end = lines.lastIndex { !$0.allSatisfy(\.isWhitespace) } ?? -1
+    return lines.prefix(end + 1).suffix(count).joined(separator: "\n")
+  }
+}
+
+extension Terminal.State {
+  var words: String {
+    switch self {
+    case .needsYou: "Needs you"
+    case .working: "Working"
+    case .quiet: "Quiet"
+    case .done: "Done"
+    case .stopped: "Stopped"
+    }
+  }
+}
