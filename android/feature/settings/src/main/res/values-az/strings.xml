@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% yüklənmə</string>
     <string name="settings_at_work_now_free">%1$s boşdur</string>
     <string name="settings_at_work_now_free_of">%1$s / %2$s boşdur</string>
-    <string name="settings_at_work_now_not_known">Məlum deyil</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Aşağı</string>
     <string name="settings_at_work_now_update">Bunu görmək üçün bu serverdəki OpenRho-nu yeniləyin</string>

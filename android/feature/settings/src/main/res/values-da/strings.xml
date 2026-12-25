@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% belastet</string>
     <string name="settings_at_work_now_free">%1$s ledig</string>
     <string name="settings_at_work_now_free_of">%1$s af %2$s ledig</string>
-    <string name="settings_at_work_now_not_known">Ukendt</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Lavt</string>
     <string name="settings_at_work_now_update">Opdater OpenRho på denne computer for at se det</string>

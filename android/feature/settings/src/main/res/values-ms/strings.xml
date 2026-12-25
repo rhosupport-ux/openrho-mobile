@@ -419,7 +419,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% sibuk</string>
     <string name="settings_at_work_now_free">%1$s bebas</string>
     <string name="settings_at_work_now_free_of">%1$s daripada %2$s bebas</string>
-    <string name="settings_at_work_now_not_known">Tidak diketahui</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Rendah</string>
     <string name="settings_at_work_now_update">Kemas kini OpenRho pada pelayan ini untuk melihatnya</string>

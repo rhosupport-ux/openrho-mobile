@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Wat mag het doen</string>
     <string name="settings_may_do_every_chat">Elke chat</string>
     <string name="settings_may_do_every_chat_footer">Wijzig dit voor één chat in het menu van die chat. Voor elke chat wijzig je het op je computer.</string>
     <string name="settings_may_do_mode_ask">Vraag me eerst</string>
-    <string name="settings_may_do_mode_big">Vraag bij grote dingen</string>
-    <string name="settings_may_do_mode_go">Gewoon werken</string>
     <string name="settings_may_do_allowed_header">Altijd toegestaan</string>
     <string name="settings_may_do_empty">Nog niets. Het vraagt je elke keer.</string>
-    <string name="settings_may_do_take_back">Intrekken</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s intrekken</string>
     <string name="settings_may_do_take_back_footer">Trek er een in, en het vraagt je opnieuw.</string>

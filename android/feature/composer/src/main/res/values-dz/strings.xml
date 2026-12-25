@@ -262,7 +262,6 @@
     <string name="composer_guard_level_live">སར་བར་འདི Live ཟེར་རྟགས་བཀལ་ཏེ་ཡོདཔ་ཨིན་མས་ལུ་: མི་ཚུ་གིས་ད་ལྟོ་ལག་ལེན་འཐབ་དོ། དེ་འབདཝ་མས་ལུ་ ཐེངས་རེ་རེ་འདྲིཝ་ཨིན་མས་ལུ་ ཨ་རྟག་ར་ཨིན་མས་ལུ་མིན།</string>
     <string name="composer_guard_level_change">འདི་གིས་ཨ་ཁ་ལས་ ཞུན་དག་འབད་ནི་དང་ ཡང་བསྐྱར་འགོ་བཙུགས་ནི་དང་ བཏོན་གཏང་ནི་འབད་ཆོམ་ཨིན།</string>
     <string name="composer_guard_waits_since">%1$s ལས་བཟུང་སྒུག་དོ།</string>
-    <string name="composer_guard_allowed_from_now">ད་ལས་ཕར་གནང་ཨིན: %1$s. སྒྲིག་སྟངས་ཚུ་ནང་ ག་ཅི་འབད་ཆོག ནང་ལས་ལོག་བཏང་ཚུགས།</string>
     <string name="composer_guard_scope_selected">སེལ་འཐུ་འབད་ཡོདཔ།</string>
     <string name="composer_guard_yes_once">ཨིན། ཚར་གཅིག་རྐྱངམ།</string>
     <string name="composer_guard_yes_chat">ཨིན, གླེང་མོལ་འདི་ནང་</string>

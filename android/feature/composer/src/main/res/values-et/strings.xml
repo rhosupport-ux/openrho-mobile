@@ -265,7 +265,6 @@
     <string name="composer_guard_level_live">See server on märgitud elavaks: inimesed kasutavad seda praegu. Küsitakse seega iga kord, mitte kunagi Alati.</string>
     <string name="composer_guard_level_change">Seal saab ta muuta, taaskäivitada ja kustutada.</string>
     <string name="composer_guard_waits_since">Ootab alates %1$s</string>
-    <string name="composer_guard_allowed_from_now">Alates nüüd on lubatud: %1$s. Võta see tagasi: Seaded → Mida tohib teha.</string>
     <string name="composer_guard_scope_selected">Valitud</string>
     <string name="composer_guard_yes_once">Jah, üks kord</string>
     <string name="composer_guard_yes_chat">Jah, selles vestluses</string>

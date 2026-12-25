@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Hvað má það gera?</string>
     <string name="settings_may_do_every_chat">Hvert spjall</string>
     <string name="settings_may_do_every_chat_footer">Breyttu því fyrir eitt spjall í valmynd þess spjalls. Fyrir öll spjöll skaltu breyta því á tölvunni þinni.</string>
     <string name="settings_may_do_mode_ask">Spyrðu mig fyrst</string>
-    <string name="settings_may_do_mode_big">Spyrðu um stóra atriði</string>
-    <string name="settings_may_do_mode_go">Áfram</string>
     <string name="settings_may_do_allowed_header">Alltaf leyft</string>
     <string name="settings_may_do_empty">Ekkert enn. Það spyr þig hver sinni.</string>
-    <string name="settings_may_do_take_back">Taka aftur</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Taka aftur %1$s</string>
     <string name="settings_may_do_take_back_footer">Taktu ein aftur, þá spyr það þig aftur.</string>

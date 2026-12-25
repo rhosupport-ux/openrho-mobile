@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Durduruldu: kredi yok</string>
     <string name="session_state_stopped_limit">Durduruldu: plan sınırı</string>
     <string name="session_state_stopped_by_you">Durduruldu: siz durdurdunuz</string>
-    <string name="session_state_unknown">Bilinmiyor</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Canlı</string>
     <string name="session_pushed_closed">Kapalı</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">Gizli</string>
     <string name="session_guard_menu_title">Ne kadar serbest çalışabilir?</string>
     <string name="session_guard_mode_ask">Önce bana sor</string>
-    <string name="session_guard_mode_big">Önemli şeyleri sor</string>
-    <string name="session_guard_mode_go">Sormadan devam et</string>
-    <string name="session_guard_go_sign_description">Sormadan devam et açık. Hiçbir şey sorulmaz. Önemli şeylerin yeniden sorulması için dokunun.</string>
     <string name="session_guard_switch_on_computer">Sunucunuzda açın</string>
     <string name="session_read_answers_aloud">Yanıtları sesli oku</string>
     <string name="session_export">Dışa aktar</string>

@@ -91,7 +91,6 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Un oui vaut pour une fois, ou pour toute cette conversation.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Toujours indique exactement ce que vous autorisez, et où.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Un non s\'accompagne d\'un mot : écrivez ce qu\'il doit faire à la place.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Paramètres › Ce qu\'il peut faire liste tous les oui définitifs. Annulez-en un d\'une pression.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Nécessite OpenRho 2.6 sur votre serveur.</string>
     <string name="settings_whatsnew_entry_big_things_example">Demandez à l\'agent de supprimer un dossier et voyez la carte</string>
 

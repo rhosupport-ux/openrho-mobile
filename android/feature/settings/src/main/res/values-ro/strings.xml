@@ -431,7 +431,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% ocupat</string>
     <string name="settings_at_work_now_free">%1$s liberi</string>
     <string name="settings_at_work_now_free_of">%1$s liberi din %2$s</string>
-    <string name="settings_at_work_now_not_known">Necunoscut</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Scăzut</string>
     <string name="settings_at_work_now_update">Actualizează OpenRho pe acest computer ca să vezi asta</string>

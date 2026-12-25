@@ -419,7 +419,6 @@
     <string name="settings_at_work_now_percent_busy">Bận %1$d%%</string>
     <string name="settings_at_work_now_free">Còn trống %1$s</string>
     <string name="settings_at_work_now_free_of">Còn trống %1$s trên %2$s</string>
-    <string name="settings_at_work_now_not_known">Không rõ</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Thấp</string>
     <string name="settings_at_work_now_update">Hãy cập nhật OpenRho trên máy tính này để xem mục này</string>

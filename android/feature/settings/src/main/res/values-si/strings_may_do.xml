@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">එයට කළ හැකි දේ</string>
     <string name="settings_may_do_every_chat">සෑම චැට් එකක්ම</string>
     <string name="settings_may_do_every_chat_footer">එක් චැට් එකක් සඳහා එය එම චැට් එකේ මෙනුවෙන් වෙනස් කරන්න. සෑම චැට් එකකටම නම්, ඔබේ පරිගණකයෙන් එය වෙනස් කරන්න.</string>
     <string name="settings_may_do_mode_ask">පළමුව මගෙන් අසන්න</string>
-    <string name="settings_may_do_mode_big">විශාල දේ සඳහා අසන්න</string>
-    <string name="settings_may_do_mode_go">කෙළින්ම කරගෙන යන්න</string>
     <string name="settings_may_do_allowed_header">සැමවිටම ඉඩ දී ඇත</string>
     <string name="settings_may_do_empty">තවම කිසිවක් නැත. එය සෑම අවස්ථාවකදීම ඔබෙන් අසයි.</string>
-    <string name="settings_may_do_take_back">ආපසු ගන්න</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s ආපසු ගන්න</string>
     <string name="settings_may_do_take_back_footer">එකක් ආපසු ගත් විට, එය නැවත ඔබෙන් අසනු ඇත.</string>

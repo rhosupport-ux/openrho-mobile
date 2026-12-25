@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">បានឈប់៖ គ្មានក្រេដីត</string>
     <string name="session_state_stopped_limit">បានឈប់៖ កំណត់គម្រោង</string>
     <string name="session_state_stopped_by_you">បានឈប់ដោយអ្នក</string>
-    <string name="session_state_unknown">មិនដឹង</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">បានផ្សាយ</string>
     <string name="session_pushed_closed">បានបិទ</string>
@@ -145,9 +144,6 @@
     <string name="session_menu_thinking_hidden">លាក់</string>
     <string name="session_guard_menu_title">តើអនុញ្ញាតឱ្យវាធ្វើការសេរីកម្រិតណា?</string>
     <string name="session_guard_mode_ask">សួរខ្ញុំជាមុន</string>
-    <string name="session_guard_mode_big">សួរសម្រាប់កិច្ចការធំ</string>
-    <string name="session_guard_mode_go">ធ្វើតែម្តង</string>
-    <string name="session_guard_go_sign_description">ធ្វើតែម្តងកំពុងបើក។ គ្មានអ្វីត្រូវសួរទេ។ ប៉ះដើម្បីឱ្យសួរអំពីកិច្ចការធំវិញ។</string>
     <string name="session_guard_switch_on_computer">បើកវានៅលើកុំព្យូទ័ររបស់អ្នក</string>
     <string name="session_read_answers_aloud">អានចម្លើយឮៗ</string>
     <string name="session_export">នាំចេញ</string>

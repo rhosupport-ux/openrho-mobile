@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Зогссон: кредит байхгүй</string>
     <string name="session_state_stopped_limit">Зогссон: багцын хязгаар</string>
     <string name="session_state_stopped_by_you">Зогссон: та зогсоосон</string>
-    <string name="session_state_unknown">Мэдэгдэхгүй</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Онлайн</string>
     <string name="session_pushed_closed">Хаалттай</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">Нуусан</string>
     <string name="session_guard_menu_title">Хэр чөлөөтэй ажиллах вэ?</string>
     <string name="session_guard_mode_ask">Эхлээд асуух</string>
-    <string name="session_guard_mode_big">Том зүйлд л асуух</string>
-    <string name="session_guard_mode_go">Шууд хийх</string>
-    <string name="session_guard_go_sign_description">Шууд хийх горим идэвхтэй. Юунаас ч асуухгүй. Том зүйлийг дахин асуулгахын тулд товшино уу.</string>
     <string name="session_guard_switch_on_computer">Компьютер дээрээ асаана уу</string>
     <string name="session_read_answers_aloud">Хариултыг чанга унших</string>
     <string name="session_export">Экспорт</string>

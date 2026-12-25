@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">რა უფლება აქვს</string>
     <string name="settings_may_do_every_chat">ყველა ჩატი</string>
     <string name="settings_may_do_every_chat_footer">ერთი ჩატისთვის შეცვალეთ ამ ჩატის მენიუში. ყველა ჩატისთვის კი თქვენს კომპიუტერზე შეცვალეთ.</string>
     <string name="settings_may_do_mode_ask">ჯერ მკითხოს</string>
-    <string name="settings_may_do_mode_big">დიდ საქმეებზე ჰკითხოს</string>
-    <string name="settings_may_do_mode_go">შეუფერხებლად იმუშაოს</string>
     <string name="settings_may_do_allowed_header">ყოველთვის ნებადართული</string>
     <string name="settings_may_do_empty">ჯერ არაფერია. ყოველ ჯერზე ნებართვას ითხოვს.</string>
-    <string name="settings_may_do_take_back">აუქმება</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s-ის აუქმება</string>
     <string name="settings_may_do_take_back_footer">ერთის აუქმების შემდეგ ის ისევ ჰკითხავს.</string>

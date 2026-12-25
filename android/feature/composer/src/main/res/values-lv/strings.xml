@@ -268,7 +268,6 @@
     <string name="composer_guard_level_live">Šis serveris ir atzīmēts kā aktīvs: to izmanto tagad. Tādēļ jautājums ir katru reizi, nekad vienmēr.</string>
     <string name="composer_guard_level_change">Tur tas var mainīt, pārstartēt un dzēst.</string>
     <string name="composer_guard_waits_since">Ceļ no %1$s</string>
-    <string name="composer_guard_allowed_from_now">Atļauts no tagad: %1$s. Atcelti to var iestatījumos, kas tam ir atļauts.</string>
     <string name="composer_guard_scope_selected">Atlasīta</string>
     <string name="composer_guard_yes_once">Jā, vienreiz</string>
     <string name="composer_guard_yes_chat">Jā, šajā čatā</string>

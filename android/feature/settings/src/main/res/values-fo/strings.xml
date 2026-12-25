@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% belastadur</string>
     <string name="settings_at_work_now_free">%1$s ledigt</string>
     <string name="settings_at_work_now_free_of">%1$s af %2$s ledigt</string>
-    <string name="settings_at_work_now_not_known">Ikki kent</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Lágt</string>
     <string name="settings_at_work_now_update">Uppfær OpenRho á henda ambætari fyri at séa tað</string>

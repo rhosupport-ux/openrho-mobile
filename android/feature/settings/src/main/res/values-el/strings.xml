@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% σε χρήση</string>
     <string name="settings_at_work_now_free">%1$s ελεύθερα</string>
     <string name="settings_at_work_now_free_of">%1$s από %2$s ελεύθερα</string>
-    <string name="settings_at_work_now_not_known">Άγνωστο</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Χαμηλό</string>
     <string name="settings_at_work_now_update">Κάντε ενημέρωση του OpenRho σε αυτόν τον υπολογιστή για να δείτε αυτό</string>

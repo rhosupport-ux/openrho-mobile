@@ -265,7 +265,6 @@
     <string name="composer_guard_level_live">මෙම සේවාදායකය Live ලෙස සලකුණු කර ඇත: අය දැන් එය භාවිත කරයි. එබැවින් සෑම අවස්ථාවකදීම අසනු ඇත, කිසි විටෙක සැමවිටම නොවේ.</string>
     <string name="composer_guard_level_change">එහි වෙනස් කිරීමට, නැවත ආරම්භ කිරීමට සහ මැකීමට ඊට හැකිය.</string>
     <string name="composer_guard_waits_since">%1$s සිට රැඳී සිටියි</string>
-    <string name="composer_guard_allowed_from_now">මෙතැන් සිට ඉඩ දී ඇත: %1$s. සැකසීම් හි \'කළ හැකි දේ\' වෙතින් එය ඉවත් කරන්න.</string>
     <string name="composer_guard_scope_selected">තෝරා ඇත</string>
     <string name="composer_guard_yes_once">ඔව්, එක් වරක්</string>
     <string name="composer_guard_yes_chat">ඔව්, මෙම චැට් එකේ</string>

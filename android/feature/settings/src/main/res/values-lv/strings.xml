@@ -431,7 +431,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% ielādēts</string>
     <string name="settings_at_work_now_free">%1$s brīvs</string>
     <string name="settings_at_work_now_free_of">%1$s no %2$s brīvs</string>
-    <string name="settings_at_work_now_not_known">Nezināms</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Zema</string>
     <string name="settings_at_work_now_update">Atjauniniet OpenRbo šim serverim, lai to redzētu.</string>

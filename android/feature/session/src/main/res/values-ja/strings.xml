@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">停止：クレジット不足</string>
     <string name="session_state_stopped_limit">停止：プランの上限</string>
     <string name="session_state_stopped_by_you">停止：あなたの操作</string>
-    <string name="session_state_unknown">不明</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">公開中</string>
     <string name="session_pushed_closed">クローズ</string>
@@ -145,9 +144,6 @@
     <string name="session_menu_thinking_hidden">非表示</string>
     <string name="session_guard_menu_title">どこまで自由に作業させる？</string>
     <string name="session_guard_mode_ask">まず確認する</string>
-    <string name="session_guard_mode_big">大きな作業だけ確認</string>
-    <string name="session_guard_mode_go">そのまま進める</string>
-    <string name="session_guard_go_sign_description">「そのまま進める」がオンです。確認は行いません。タップで大きな作業の確認を再び行えるようにします。</string>
     <string name="session_guard_switch_on_computer">パソコンでオンにしてください</string>
     <string name="session_read_answers_aloud">回答を読み上げ</string>
     <string name="session_export">エクスポート</string>

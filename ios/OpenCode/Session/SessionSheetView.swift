@@ -128,7 +128,7 @@ private struct SessionSheetContent: View {
   }
 
   private var statusText: String {
-    // The list's own words; what nobody said is "Not known".
+    // The list's own words; what nobody said is "Unknown".
     AgentState(
       waitsForYou: status == .waiting, isRunning: status == .working, reported: session?.reported,
       pushed: store.pushedWork?.items.first { $0.sessionID == session?.id }?.sign, speaks: true

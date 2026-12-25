@@ -380,7 +380,7 @@ class AtWorkNowTests {
         assertTrue(AtWorkNowFeature.spaceWords(low).second)
         assertEquals("3 GB of 64 GB free", AtWorkNowFeature.spaceWords(low).first)
         assertFalse(AtWorkNowFeature.spaceWords(plenty).second)
-        assertEquals("Not known", AtWorkNowFeature.spaceWords(null).first)
+        assertEquals("Unknown", AtWorkNowFeature.spaceWords(null).first)
     }
 
     @Test fun order() {

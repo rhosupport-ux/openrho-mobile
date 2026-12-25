@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Oprit: fără credit</string>
     <string name="session_state_stopped_limit">Oprit: limita planului</string>
     <string name="session_state_stopped_by_you">Oprit: de tine</string>
-    <string name="session_state_unknown">Necunoscut</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Închis</string>
@@ -149,9 +148,6 @@
     <string name="session_menu_thinking_hidden">Ascuns</string>
     <string name="session_guard_menu_title">Cât de liber poate lucra?</string>
     <string name="session_guard_mode_ask">Întreabă-mă mai întâi</string>
-    <string name="session_guard_mode_big">Întreabă pentru lucruri importante</string>
-    <string name="session_guard_mode_go">Execută direct</string>
-    <string name="session_guard_go_sign_description">Modul „Execută direct” este activ. Nu se întreabă nimic. Atinge pentru a fi întrebat din nou despre lucrurile importante.</string>
     <string name="session_guard_switch_on_computer">Activează-l de pe calculatorul tău</string>
     <string name="session_read_answers_aloud">Citește răspunsurile cu voce tare</string>
     <string name="session_export">Exportă</string>
