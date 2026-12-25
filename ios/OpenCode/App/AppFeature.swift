@@ -688,6 +688,12 @@ struct AppFeature {
           state.isMailShown = true
           return .none
         }
+        if case let .terminal(server, key) = action.destination {
+          state.isMailShown = false
+          @Shared(.terminalsDoor) var door
+          $door.withLock { $0 = TerminalsDoor(wanted: .init(server: server, key: key)) }
+          return .none
+        }
         let server: OpenCodeServer? = if let key = action.serverKey {
           state.knownServers.first { SessionDirectory.serverKey(for: $0.persistenceID) == key }
         } else { state.home?.server ?? state.savedServer }
@@ -1130,13 +1136,13 @@ struct AppFeature {
       case .draft, .words:
         state.systemActionError = onlySingleChatsMessage
         return .none
-      case .session, .lastViewed, .mail: break
+      case .session, .lastViewed, .mail, .terminal: break
       }
     }
     let sessionID: String? = switch action.destination {
     case let .session(id): id
     case .lastViewed: state.lastViewedSessionIDs[home.server.persistenceID]
-    case .draft, .words, .mail: nil
+    case .draft, .words, .mail, .terminal: nil
     }
     if let sessionID, !home.sessions.contains(where: { $0.id == sessionID }) {
       let server = home.server
