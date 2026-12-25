@@ -50,12 +50,12 @@
     <string name="session_pushed_open_site">Apri sito</string>
     <string name="session_pushed_view_pull_request">Visualizza pull request</string>
     <string name="session_pushed_open_pull_request">Apri pull request</string>
-    <string name="session_pushed_sign_in">Accedi a GitHub dal tuo server per vedere i controlli qui.</string>
+    <string name="session_pushed_sign_in">Accedi a GitHub dal tuo computer per vedere qui i controlli.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Mostra subagenti, script e shell in esecuzione</string>
     <string name="session_background_work_collapsed_description">Compresso</string>
     <string name="session_background_work_expanded_description">Espanso</string>
-    <string name="session_background_work_open_subagent_label">Apri la sessione del subagente</string>
+    <string name="session_background_work_open_subagent_label">Apri la chat del subagente</string>
     <string name="session_background_work_show_shell_label">Mostra l\'output della shell</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Consigliato</string>
@@ -100,8 +100,8 @@
     <string name="session_delivery_steer">Guida</string>
     <string name="session_delivery_queue">Metti in coda</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Scegli dove avviare la sessione</string>
-    <string name="session_draft_computer_choose">Scegli server</string>
+    <string name="session_draft_project_choose_label">Scegli dove inizia la chat</string>
+    <string name="session_draft_computer_choose">Scegli Computer</string>
     <string name="session_project_choose_folder">Scegli cartella…</string>
     <string name="session_project_all_projects">Tutti i progetti</string>
     <string name="session_project_selected_description">Selezionata</string>
@@ -132,8 +132,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Impossibile rinominare</string>
     <string name="session_sheet_status_description">Stato</string>
-    <string name="session_rename_title">Rinomina sessione</string>
-    <string name="session_untitled_title">Sessione</string>
+    <string name="session_rename_title">Rinomina chat</string>
+    <string name="session_untitled_title">Chat</string>
     <string name="session_pin">Fissa in alto</string>
     <string name="session_pinned">Fissata</string>
     <string name="session_unread">Da leggere</string>
@@ -176,11 +176,11 @@
     <string name="session_timers_failed">Impossibile modificare il timer</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">File e link</string>
-    <string name="session_delete_session">Elimina sessione</string>
+    <string name="session_delete_session">Elimina chat</string>
     <string name="session_rename_placeholder">Titolo</string>
     <string name="session_auto_rename">Rinomina automaticamente</string>
     <string name="session_delete_confirm_title">Eliminare “%1$s”?</string>
-    <string name="session_delete_confirm_message">La sessione verrà rimossa dal server per tutti i client.</string>
+    <string name="session_delete_confirm_message">Questo rimuove la chat dal server per tutti i client.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Sposta in background</string>
     <string name="session_move_to_background_hint">Lascia proseguire il lavoro in background così l\'agente può leggere il tuo prossimo messaggio</string>
@@ -224,24 +224,24 @@
     <string name="session_dictation_preparing">Preparazione dettatura…</string>
     <string name="session_message_placeholder">Messaggio</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Torna alla sessione principale</string>
-    <string name="session_header_open_from_catch_up_label">Apri la sessione ed esci da Mettiti in pari</string>
-    <string name="session_header_show_details_label">Mostra dettagli della sessione</string>
+    <string name="session_back_to_main_description">Torna alla chat principale</string>
+    <string name="session_header_open_from_catch_up_label">Apri la chat ed esci da Mettiti in pari</string>
+    <string name="session_header_show_details_label">Mostra dettagli chat</string>
     <string name="session_header_syncing_description">Sincronizzazione</string>
     <string name="session_header_last_known_description">Ultimo stato noto</string>
     <string name="session_menu_more_description">Altro</string>
     <string name="session_unpin">Non fissare più</string>
-    <string name="session_copy_session_id">Copia ID sessione</string>
+    <string name="session_copy_session_id">Copia ID chat</string>
     <string name="session_mark_as_read">Segna come letta</string>
     <string name="session_mark_as_unread">Segna come da leggere</string>
     <string name="session_unmute">Riattiva notifiche</string>
     <string name="session_menu_export_expanded_description">Espanso</string>
     <string name="session_menu_export_collapsed_description">Compresso</string>
-    <string name="session_info">Info sessione</string>
+    <string name="session_info">Info chat</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Continua su %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Impossibile caricare la sessione</string>
+    <string name="session_load_failed_title">Impossibile caricare la chat</string>
     <string name="session_location_share_failed_title">Impossibile condividere la posizione</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Interrompere questa shell?</string>
@@ -353,7 +353,7 @@
     <string name="session_talk_stays_here">Gratis, nessuna chiave necessaria. La tua voce resta su questo dispositivo; solo le parole vanno in questa chat.</string>
     <string name="session_talk_leaves">Nessuna chiave necessaria. Questo dispositivo non può ancora trasformare la voce in parole da sé nella tua lingua, quindi il suo servizio vocale lo fa sui server del produttore. Le parole vanno in questa chat.</string>
     <string name="session_talk_needs_key">La voce scelta non ha ancora una chiave. Nel frattempo puoi parlare gratis.</string>
-    <string name="session_talk_needs_update">La voce scelta richiede una versione più recente di OpenRho sul computer. Nel frattempo puoi parlare gratis.</string>
+    <string name="session_talk_needs_update">La voce che hai scelto richiede una versione più recente di OpenRho sul tuo computer. Intanto puoi parlare gratis.</string>
     <string name="session_talk_start">Inizia a parlare</string>
     <string name="session_start_voice_call_description">Avvia chiamata vocale</string>
     <string name="session_model_level_default">Predefinito</string>
@@ -387,11 +387,11 @@
     <string name="session_something_went_wrong_sentence">Qualcosa è andato storto.</string>
     <string name="session_load_earlier_failed">Impossibile caricare i messaggi precedenti</string>
     <string name="session_move_to_background_failed">Impossibile spostare in background: %1$s</string>
-    <string name="session_move_failed_reason">Impossibile spostare la sessione</string>
+    <string name="session_move_failed_reason">Impossibile spostare la chat</string>
     <string name="session_delivery_waiting_to_send">In attesa di invio</string>
-    <string name="session_create_failed">Impossibile creare la sessione.</string>
+    <string name="session_create_failed">Impossibile creare la chat.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">Aggiorna OpenRho su questo computer per iniziare qui.</string>
+    <string name="session_chat_needs_newer">Aggiorna OpenRho su questo computer per iniziare qualcosa qui.</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">Impossibile attivare %1$s. Il messaggio resta in attesa.</string>
     <string name="session_chat_connectors_title">Connettori</string>
@@ -400,7 +400,7 @@
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Legge un po\' di più: %1$s token</string>
     <string name="session_chat_connectors_not_ready">Non connesso</string>
-    <string name="session_chat_connectors_connect_hint">Attivalo sul computer.</string>
+    <string name="session_chat_connectors_connect_hint">Collegalo dal tuo computer.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Ciò che è attivo aggiunge un po\' a ogni risposta: circa %1$s token.</string>
     <string name="session_chat_connectors_free">Tutto disattivato. Attiva ciò che serve a questa chat. Ciascuno aggiunge un po\' a ogni risposta.</string>
@@ -410,17 +410,17 @@
     <string name="session_pending_cancel_failed_details">Impossibile annullare il messaggio in attesa: %1$s</string>
     <string name="session_pending_queue_failed_details">Impossibile mettere in coda il messaggio in attesa: %1$s</string>
     <string name="session_stopped_before_sent">Interrotto prima dell\'invio</string>
-    <string name="session_stop_failed">Impossibile interrompere la sessione</string>
+    <string name="session_stop_failed">Impossibile interrompere la chat</string>
     <string name="session_undo_message_failed">Impossibile annullare il messaggio: %1$s</string>
     <string name="session_revert_failed">Impossibile annullare le modifiche</string>
     <string name="session_revert_failed_details">Impossibile annullare le modifiche: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Impossibile rinominare la sessione</string>
-    <string name="session_sheet_compact_failed_title">Impossibile compattare la sessione</string>
+    <string name="session_sheet_rename_failed_title">Impossibile rinominare la chat</string>
+    <string name="session_sheet_compact_failed_title">Impossibile comprimere la chat</string>
     <string name="session_sheet_fork_failed_title">Impossibile creare una nuova sessione</string>
     <string name="session_sheet_save_export_failed">Impossibile salvare l\'esportazione</string>
-    <string name="session_sheet_export_failed_title">Impossibile esportare la sessione</string>
+    <string name="session_sheet_export_failed_title">Impossibile esportare la chat</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Il server non supporta i file</string>
@@ -435,15 +435,15 @@
         <item quantity="other">Impossibile aggiungere %1$d file.</item>
     </plurals>
     <string name="session_large_upload_title">Caricare %1$s?</string>
-    <string name="session_large_upload_message_one">“%1$s” è un file di grandi dimensioni. Il messaggio verrà inviato al termine del caricamento sul tuo server.</string>
+    <string name="session_large_upload_message_one">“%1$s” è un file grande. Il messaggio viene inviato quando finisce il caricamento sul tuo computer.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d file è di grandi dimensioni. Il messaggio verrà inviato al termine del caricamento sul tuo server.</item>
-        <item quantity="many">%1$d file sono di grandi dimensioni. Il messaggio verrà inviato al termine del caricamento sul tuo server.</item>
-        <item quantity="other">%1$d file sono di grandi dimensioni. Il messaggio verrà inviato al termine del caricamento sul tuo server.</item>
+        <item quantity="one">%1$d file è grande. Il messaggio viene inviato quando finisce il caricamento sul tuo computer.</item>
+        <item quantity="many">%1$d file sono grandi. Il messaggio viene inviato quando finisce il caricamento sul tuo computer.</item>
+        <item quantity="other">%1$d file sono grandi. Il messaggio viene inviato quando finisce il caricamento sul tuo computer.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Nuova sessione</string>
+    <string name="session_new_session_title">Nuova chat</string>
     <string name="session_pasted_text_screen_title">Testo incollato</string>
     <string name="session_pasted_text_viewer_screen_title">Visualizzatore del testo incollato</string>
     <string name="session_context_summary">%1$d%% di %2$s</string>
@@ -451,7 +451,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Guarda nei miei Download e dimmi cosa si può rimuovere. Non modificare ancora nulla.</string>
-    <string name="session_no_models_title">Un\'ultima cosa, sul tuo computer</string>
+    <string name="session_no_models_title">Una cosa resta da fare, sul tuo computer</string>
     <string name="session_no_models_note">OpenRho chiede con cosa deve ragionare. Scegline uno e puoi parlarci da qui.</string>
     <string name="session_no_models_done">Fatto, inizia</string>
     <string name="session_starter_set_up">Aiutami a configurare %1$s in OpenRho.</string>
@@ -462,7 +462,7 @@
     <string name="session_shell_stop_failed">Impossibile interrompere la shell</string>
     <string name="session_quote_remove_description">Rimuovi citazione</string>
     <string name="session_quote_comment_placeholder">Aggiungi un commento facoltativo…</string>
-    <string name="session_media_title">Contenuti della sessione</string>
+    <string name="session_media_title">Media della chat</string>
     <string name="session_media_filter_media">Media</string>
     <string name="session_media_filter_files">File</string>
     <string name="session_media_filter_links">Link</string>
@@ -474,11 +474,11 @@
     <string name="session_media_open_click_label">Apri</string>
     <string name="session_media_open_link_click_label">Apri link</string>
     <string name="session_media_empty_media_title">Nessun contenuto multimediale</string>
-    <string name="session_media_empty_media_message">Qui compaiono le immagini, i video e l\'audio condivisi in questa sessione.</string>
+    <string name="session_media_empty_media_message">Immagini, video e audio condivisi in questa chat compaiono qui.</string>
     <string name="session_media_empty_files_title">Nessun file</string>
-    <string name="session_media_empty_files_message">Qui compaiono i documenti e il testo incollato di questa sessione.</string>
+    <string name="session_media_empty_files_message">Documenti e testo incollato da questa chat compaiono qui.</string>
     <string name="session_media_empty_links_title">Nessun link</string>
-    <string name="session_media_empty_links_message">I link web condivisi in questa sessione compaiono qui.</string>
+    <string name="session_media_empty_links_message">I link del web condivisi in questa chat compaiono qui.</string>
     <string name="session_media_earlier_note">I messaggi precedenti non sono ancora stati caricati.</string>
     <string name="session_media_load_earlier">Carica messaggi precedenti</string>
     <string name="session_media_loading_earlier">Caricamento…</string>

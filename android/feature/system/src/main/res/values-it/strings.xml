@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_new_session">Nuova sessione</string>
+    <string name="system_new_session">Nuova chat</string>
     <string name="system_start_call">Avvia chiamata</string>
-    <string name="system_open_session">Apri sessione</string>
+    <string name="system_open_session">Apri chat</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Selezionata</string>
-    <string name="system_last_viewed_session">Ultima sessione visualizzata</string>
+    <string name="system_last_viewed_session">Ultima chat visualizzata</string>
 
     <!-- Quick actions (launcher shortcuts) -->
-    <string name="system_quick_action_session_fallback">Sessione</string>
+    <string name="system_quick_action_session_fallback">Chat</string>
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
     <!-- Shortcuts and Ask OpenRho -->
-    <string name="system_session_type_name">Sessione</string>
+    <string name="system_session_type_name">Chat</string>
     <string name="system_project_type_name">Progetto</string>
-    <string name="system_intent_open_session_description">Apre una sessione in OpenRho.</string>
-    <string name="system_intent_new_session_description">Avvia una nuova sessione in OpenRho.</string>
+    <string name="system_intent_open_session_description">Apre una chat in OpenRho.</string>
+    <string name="system_intent_new_session_description">Avvia una nuova chat in OpenRho.</string>
     <string name="system_intent_start_voice_call_title">Avvia chiamata vocale</string>
-    <string name="system_intent_start_voice_call_description">Avvia una chiamata vocale con OpenRho in una sessione. Se non scegli una sessione, usa l\'ultima visualizzata.</string>
+    <string name="system_intent_start_voice_call_description">Avvia una chiamata vocale con OpenRho in una chat. Senza una chat, la chiamata parte in quella visualizzata l\'ultima volta.</string>
     <string name="system_intent_background_call_title">Avvia chiamata vocale in background</string>
     <string name="system_intent_background_call_description">Avvia una chiamata vocale con OpenRho senza aprire l\'app. La chiamata appare nella barra di stato e nella schermata di blocco.</string>
     <string name="system_delivery_type_name">Invio</string>
     <string name="system_delivery_steer">Guida</string>
     <string name="system_delivery_queue">Metti in coda</string>
     <string name="system_ask_title">Chiedi a OpenRho</string>
-    <string name="system_ask_description">Invia un messaggio a una sessione OpenRho senza aprire l\'app.</string>
+    <string name="system_ask_description">Invia un messaggio a una chat OpenRho senza aprire l\'app.</string>
     <string name="system_ask_message_title">Messaggio</string>
     <string name="system_ask_message_placeholder">Cosa deve fare OpenRho?</string>
-    <string name="system_ask_session_title">Sessione</string>
-    <string name="system_ask_started_new_session">Nuova sessione avviata in %1$s</string>
+    <string name="system_ask_session_title">Chat</string>
+    <string name="system_ask_started_new_session">Avviata una nuova chat in %1$s</string>
     <string name="system_ask_queued_for">In coda per “%1$s”</string>
     <string name="system_ask_sent_to">Inviato a “%1$s”</string>
-    <string name="system_ask_your_session">la tua sessione</string>
+    <string name="system_ask_your_session">la tua chat</string>
     <string name="system_ask_no_server">Prima apri OpenRho e connettiti a un server.</string>
-    <string name="system_ask_no_project">Prima apri OpenRho e avvia una sessione.</string>
+    <string name="system_ask_no_project">Apri OpenRho e avvia prima una chat.</string>
     <string name="system_ask_empty_message">Non c\'è nulla da inviare.</string>
     <!-- The server's error message follows. -->
     <string name="system_ask_send_failed">Invio a OpenRho non riuscito. %1$s</string>
@@ -56,7 +56,7 @@
     <string name="system_recording_stopped">Registrazione interrotta</string>
     <string name="system_recording_stop">Interrompi registrazione</string>
     <string name="system_recording_stop_title">Interrompi registrazione</string>
-    <string name="system_recording_new_session">Nuova sessione</string>
+    <string name="system_recording_new_session">Nuova chat</string>
 
     <!-- Live Updates: session run -->
     <string name="system_session_working">In elaborazione</string>
@@ -76,8 +76,8 @@
     <!-- Notification channels -->
     <string name="system_channel_voice_calls">Chiamate vocali</string>
     <string name="system_channel_recording">Registrazione</string>
-    <string name="system_channel_session_runs">Esecuzioni delle sessioni</string>
-    <string name="system_channel_session_updates">Aggiornamenti delle sessioni</string>
+    <string name="system_channel_session_runs">Esecuzioni chat</string>
+    <string name="system_channel_session_updates">Aggiornamenti chat</string>
     <string name="system_channel_shared_items">Elementi condivisi</string>
     <string name="system_channel_push_attention">Ha bisogno di te</string>
     <string name="system_channel_push_finished">Terminato</string>
@@ -149,14 +149,14 @@
     <string name="system_push_action_open">Apri</string>
     <string name="system_push_hint_answer">Scrivi la tua risposta</string>
     <string name="system_push_hint_reply">Rispondi a OpenRho</string>
-    <string name="system_push_send_failed">Invio non riuscito. Tocca per aprire la sessione.</string>
+    <string name="system_push_send_failed">Invio non riuscito. Tocca per aprire la chat.</string>
 
     <!-- Share sheet: notifications -->
     <string name="system_share_continue_notification_body">Tocca per continuare in OpenRho</string>
 
     <!-- Share sheet -->
-    <string name="system_share_your_server">il tuo server</string>
-    <string name="system_share_new_session_in_project">Nuova sessione · %1$s</string>
+    <string name="system_share_your_server">il tuo computer</string>
+    <string name="system_share_new_session_in_project">Nuova chat · %1$s</string>
     <string name="system_share_save_failed_message">Riprova. Se il problema persiste, libera spazio su questo dispositivo.</string>
     <!-- The session's title, then its project. -->
     <string name="system_share_session_chip_description">%1$s, %2$s</string>
@@ -189,20 +189,20 @@
     <string name="system_share_save_failed_title">Impossibile salvare per OpenRho</string>
     <string name="system_share_continue_description">Continua in OpenRho</string>
     <string name="system_share_no_server_title">Prima connettiti a un server</string>
-    <string name="system_share_no_server_message">Apri OpenRho e connettiti al tuo server, poi condividi di nuovo.</string>
+    <string name="system_share_no_server_message">Apri OpenRho e connettiti al tuo computer, poi condividi di nuovo.</string>
     <string name="system_share_send_later">Invia più tardi</string>
     <string name="system_share_saved_continue">Salvato. Apri OpenRho per continuare</string>
     <string name="system_share_loading_description">Caricamento degli elementi condivisi</string>
     <string name="system_share_image_description">Immagine</string>
     <string name="system_share_image_position_description">Immagine %1$d di %2$d</string>
-    <string name="system_share_search_sessions_description">Cerca sessioni</string>
-    <string name="system_share_new_session_in_project_description">Nuova sessione in %1$s</string>
+    <string name="system_share_search_sessions_description">Cerca chat</string>
+    <string name="system_share_new_session_in_project_description">Nuova chat in %1$s</string>
     <string name="system_share_choose_project_description">Scegli il progetto</string>
     <string name="system_share_message_placeholder">Messaggio</string>
     <string name="system_share_sent_to">Inviato a %1$s</string>
     <string name="system_share_sending_description">Invio</string>
     <string name="system_share_sent_description">Inviato</string>
-    <string name="system_share_sessions_title">Sessioni</string>
+    <string name="system_share_sessions_title">Chat</string>
     <string name="system_share_pinned_header">Fissate</string>
     <string name="system_share_recents_header">Recenti</string>
 </resources>

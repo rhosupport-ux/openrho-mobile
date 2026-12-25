@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Cerca temi</string>
     <string name="settings_themes_no_matches">Nessun tema corrispondente</string>
     <string name="settings_themes_preview_description">Anteprima della trascrizione</string>
-    <string name="settings_themes_preview_user_message">Aiutami a migliorare la schermata della sessione. Mostrami cosa trovi e spiega le modifiche.</string>
+    <string name="settings_themes_preview_user_message">Aiutami a migliorare la schermata della chat. Mostrami cosa trovi e spiegami le modifiche.</string>
     <string name="settings_themes_preview_reply">Ho trovato il problema di impaginazione in %1$s. La trascrizione e l\'area di composizione condividono l\'altezza disponibile, quindi la tastiera è un buon banco di prova.</string>
 
     <!-- Language -->
@@ -63,13 +63,13 @@
     <string name="settings_notifications_kind_other_agents">Il tuo Claude o Codex chiede</string>
     <string name="settings_notifications_hide_words">Nascondi parole nella schermata di blocco</string>
     <string name="settings_notifications_hide_words_summary">Con le parole nascoste, la notifica dice solo che il tuo agente ha finito o ha bisogno di te.</string>
-    <string name="settings_notifications_off_footer">Ricevi una notifica quando una sessione termina, fa una domanda o richiede un\'autorizzazione.</string>
+    <string name="settings_notifications_off_footer">Ricevi una notifica quando una chat finisce, fa una domanda o chiede il permesso.</string>
     <string name="settings_notifications_blocked_footer">Le notifiche per OpenRho sono disattivate nelle impostazioni di Android.</string>
-    <string name="settings_notifications_unsupported_footer">Questo server non supporta le notifiche. Aggiorna OpenRho sul tuo server.</string>
+    <string name="settings_notifications_unsupported_footer">Questo computer non invia ancora notifiche. Aggiorna OpenRho su di esso.</string>
     <string name="settings_notifications_open_android_settings">Apri le impostazioni Android</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sessioni</string>
+    <string name="settings_sessions_title">Chat</string>
     <string name="settings_sessions_composer_header">Composizione</string>
     <string name="settings_sessions_return_key_sends">Invia con il tasto Invio</string>
     <string name="settings_sessions_dictation">Dettatura</string>
@@ -87,15 +87,15 @@
     <string name="settings_sessions_thinking_open">Sempre aperto</string>
     <string name="settings_sessions_thinking_folded">Chiuso</string>
     <string name="settings_sessions_thinking_hidden">Nascosto</string>
-    <string name="settings_sessions_new_sessions_header">Nuove sessioni</string>
+    <string name="settings_sessions_new_sessions_header">Nuove chat</string>
     <string name="settings_sessions_server_default">Predefinito del server</string>
     <string name="settings_sessions_default_agent">Agente predefinito</string>
-    <string name="settings_sessions_list_header">Elenco sessioni</string>
+    <string name="settings_sessions_list_header">Elenco chat</string>
     <string name="settings_sessions_group_by">Raggruppa per</string>
-    <string name="settings_sessions_open_sessions">Sessioni aperte</string>
-    <string name="settings_sessions_open_sessions_footer">Sessioni aperte mantiene in cima all\'elenco le sessioni che apri finché non le chiudi.</string>
-    <string name="settings_sessions_servers_header">Mostra sessioni da</string>
-    <string name="settings_sessions_servers_footer">L\'elenco delle sessioni mostra anche quelle degli altri tuoi server. Aprendone una passi al relativo server.</string>
+    <string name="settings_sessions_open_sessions">Chat aperte</string>
+    <string name="settings_sessions_open_sessions_footer">Chat aperte tiene in cima all\'elenco le chat che apri, finché non le chiudi.</string>
+    <string name="settings_sessions_servers_header">Mostra chat da</string>
+    <string name="settings_sessions_servers_footer">L\'elenco chat mostra anche le chat dei tuoi altri server. Aprendone una passi al relativo server.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Mostra %1$d server</item>
         <item quantity="many">Mostra tutti i %1$d server</item>
@@ -247,7 +247,7 @@
     <string name="settings_connectors_no_lock">Questo telefono non ha un blocco schermo. Impostane uno nelle impostazioni di Android, poi scegli di nuovo Consentito.</string>
     <string name="settings_connectors_may_note">Chiedi: gli agenti chiedono ogni volta prima di usarlo. Consentito: chiedono solo prima di inviare o eliminare. Mai: nessun agente lo usa. Lettura, finché non scegli: gli agenti leggono con esso e chiedono prima di modificare qualcosa.</string>
     <string name="settings_connectors_change_failed">Impossibile modificare %1$s</string>
-    <string name="settings_connectors_unknown_reason">Il server non ha detto cos\'è questo connettore.</string>
+    <string name="settings_connectors_unknown_reason">Il computer non ha detto cos\'è questo connettore.</string>
     <string name="settings_connectors_reason_title">Impossibile connettere %1$s</string>
     <string name="settings_capabilities_unreachable_title">Impossibile raggiungere %1$s</string>
     <string name="settings_capabilities_unreachable_description">Controlla che sia acceso e che OpenRho sia aperto.</string>
@@ -268,21 +268,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegatore</string>
     <string name="settings_delegator_other_server_note">“%1$s” è su un altro server. Scegli una sessione su questo server o cambia server.</string>
-    <string name="settings_delegator_mode_footer">Integrato usa OpenAI, senza una sessione. Sessione OpenRho funziona in una sessione sul tuo server.</string>
+    <string name="settings_delegator_mode_footer">Integrato funziona su OpenAI, senza chat. OpenRho Chat lavora in una chat sul tuo computer.</string>
     <string name="settings_delegator_built_in">Integrato</string>
-    <string name="settings_delegator_opencode_session">Sessione OpenRho</string>
-    <string name="settings_delegator_target_header">Sessione di destinazione</string>
-    <string name="settings_delegator_target_footer">Automatico usa una sessione “Voce” su questo server. Sessione visualizzata usa quella sullo schermo.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Destinazione chat</string>
+    <string name="settings_delegator_target_footer">Automatica usa una chat “Voice” su questo server. Chat visualizzata usa quella a schermo.</string>
     <string name="settings_delegator_automatic">Automatico</string>
-    <string name="settings_delegator_viewed_session">Sessione visualizzata</string>
-    <string name="settings_delegator_search_placeholder">Cerca sessioni</string>
-    <string name="settings_delegator_sessions_header">Scegli una sessione</string>
-    <string name="settings_delegator_sessions_footer">La sessione scelta mantiene il suo modello.</string>
-    <string name="settings_delegator_no_sessions">Nessuna sessione su questo server</string>
-    <string name="settings_delegator_no_matching_sessions">Nessuna sessione corrispondente</string>
-    <string name="settings_delegator_new_session">Nuova sessione</string>
+    <string name="settings_delegator_viewed_session">Chat visualizzata</string>
+    <string name="settings_delegator_search_placeholder">Cerca chat</string>
+    <string name="settings_delegator_sessions_header">Scegli una chat</string>
+    <string name="settings_delegator_sessions_footer">La chat scelta mantiene il suo modello.</string>
+    <string name="settings_delegator_no_sessions">Nessuna chat su questo server</string>
+    <string name="settings_delegator_no_matching_sessions">Nessuna chat corrispondente</string>
+    <string name="settings_delegator_new_session">Nuova chat</string>
     <string name="settings_delegator_direct">Diretto</string>
-    <string name="settings_delegator_direct_session_unavailable">Diretto · Sessione non disponibile</string>
+    <string name="settings_delegator_direct_session_unavailable">Diretto · Chat non disponibile</string>
     <string name="settings_delegator_another_server">%1$s · Altro server</string>
 
     <!-- Voice › Key Editor -->
@@ -327,7 +327,7 @@
     <string name="settings_voice_read_aloud_failed">Impossibile riprodurre questa voce.</string>
     <string name="settings_voice_key_signed_in">Accesso effettuato</string>
     <string name="settings_voice_calls_header">Chiamate</string>
-    <string name="settings_voice_raise_to_talk_hint">Attiva o disattiva l\'avvio di una chiamata tramite l\'auricolare quando avvicini il telefono all\'orecchio in una sessione</string>
+    <string name="settings_voice_raise_to_talk_hint">Attiva o disattiva l\'avvio della chiamata tramite auricolare quando sollevi il telefono all\'orecchio durante una chat</string>
     <string name="settings_voice_enable">Abilita voce</string>
     <string name="settings_voice_model">Modello</string>
     <string name="settings_voice_model_description">Modello vocale</string>
@@ -366,7 +366,7 @@
     <string name="settings_connection_status_reconnecting">Riconnessione in corso</string>
     <string name="settings_connection_status_offline">Offline</string>
     <string name="settings_connection_status_sign_in_failed">Accesso non riuscito</string>
-    <string name="settings_connection_status_switching">Passaggio in corso</string>
+    <string name="settings_connection_status_switching">Cambio in corso</string>
     <string name="settings_connection_status_switching_to">Passaggio a %1$s</string>
     <string name="settings_connection_status_code">%1$s · %2$d</string>
     <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
@@ -394,7 +394,7 @@
     <string name="settings_servers_edit_server">Modifica %1$s…</string>
     <string name="settings_servers_rename_message">Il nome viene usato solo su questo %1$s. Lascia il campo vuoto per usare quello del server.</string>
     <string name="settings_servers_remove_title">Rimuovere %1$s?</string>
-    <string name="settings_servers_remove_message">Rimuove l\'indirizzo e la password da questo %1$s. Le sessioni sul server restano invariate.</string>
+    <string name="settings_servers_remove_message">Questo dimentica l\'indirizzo e la password su questo %1$s. Le tue chat restano lì.</string>
     <string name="settings_servers_remove_server">Rimuovi server</string>
     <string name="settings_servers_current_server_state">Server attuale, %1$s</string>
     <string name="settings_servers_switch_label">Passa a questo server</string>
@@ -409,14 +409,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Incolla</string>
     <string name="settings_pairing_no_camera_title">Nessuna fotocamera disponibile</string>
-    <string name="settings_pairing_no_camera_message">Copia il link di abbinamento da Impostazioni → Associazione di OpenRho desktop sul tuo server, poi incollalo qui.</string>
+    <string name="settings_pairing_no_camera_message">Copia il link di associazione da Machines → Pair a Phone in OpenRho sul tuo computer (nelle versioni precedenti: Settings → Pairing), poi incollalo qui.</string>
     <string name="settings_pairing_camera_off_title">Accesso alla fotocamera disattivato</string>
     <string name="settings_pairing_camera_off_message">Consenti l’accesso alla fotocamera nelle impostazioni per scansionare il codice QR, oppure incolla il link di abbinamento da OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Niente da incollare</string>
-    <string name="settings_pairing_nothing_to_paste_message">Negli appunti non c’è un link di abbinamento. Copialo da Impostazioni → Associazione di OpenRho desktop, poi riprova.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Negli appunti non c\'è un link di associazione. Copialo da Machines → Pair a Phone in OpenRho sul tuo computer (nelle versioni precedenti: Settings → Pairing), poi riprova.</string>
     <string name="settings_pairing_point_camera">Inquadra il codice QR con la fotocamera</string>
     <string name="settings_pairing_paste_link">Incolla collegamento di associazione</string>
-    <string name="settings_pairing_computer_hint">Sul tuo server, apri Impostazioni → Associazione in OpenRho desktop, oppure esegui rho pair in un terminale.</string>
+    <string name="settings_pairing_computer_hint">In OpenRho sul tuo computer apri Machines → Pair a Phone (nelle versioni precedenti: Settings → Pairing), oppure lancia rho pair in un terminale.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Al lavoro adesso</string>
@@ -434,8 +434,8 @@
     <string name="settings_at_work_now_not_known">Non noto</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Basso</string>
-    <string name="settings_at_work_now_update">Aggiorna OpenRho su questo server per vedere questo</string>
-    <string name="settings_at_work_now_add_computer">Aggiungi un server per vedere i suoi agenti.</string>
+    <string name="settings_at_work_now_update">Aggiorna OpenRho su questo computer per vederlo</string>
+    <string name="settings_at_work_now_add_computer">Aggiungi un computer per vedere i suoi agenti.</string>
     <string name="settings_at_work_now_last_seen">Ultimo accesso %1$s</string>
     <string name="settings_at_work_now_just_now">adesso</string>
     <string name="settings_at_work_now_minutes_ago">%1$d min fa</string>
@@ -443,8 +443,8 @@
     <string name="settings_at_work_now_days_ago">%1$d g fa</string>
     <string name="settings_at_work_now_helper_one">e 1 agente ausiliario</string>
     <string name="settings_at_work_now_helpers_many">e %1$d agenti ausiliari</string>
-    <string name="settings_at_work_now_untitled">Sessione senza titolo</string>
-    <string name="settings_at_work_now_opens">Apre questa sessione</string>
+    <string name="settings_at_work_now_untitled">Nuova chat</string>
+    <string name="settings_at_work_now_opens">Apre questa chat</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Basso</string>
