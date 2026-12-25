@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Матн, аксҳо ва файлҳо фиристед ё ба ҷои навиштан матнро бо овоз ворид кунед.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Аз ҳар барнома мустақиман бо сессия мубодила кунед.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Рӯйхати сессияҳоро кушоед ва аз ҷое, ки монда будед, идома диҳед</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Бо RHOBEAR ворид шавед</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Ба серверҳои ҳисоби худ аз ҳар ҷо бе нишонӣ ё парол расед.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Бо Apple, Google, GitHub ё пайванди почтаи электронӣ ворид шавед.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Серверҳои шумо ҳамин ки OpenRho дар компютер бо ҳамон ҳисоб ворид шавад, рӯйхат мешаванд.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Вақте ки сервер ҷавоб намедиҳад, экрани аввал акнун мегӯяд, ки чӣ кӯшиш кардан лозим.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Танзимот › Серверҳо › Ҳисоби RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Хабар додан дар бораи ҷавоб</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Вақте ки ҷавоб зарарнок ё нодуруст аст, бе баромадан аз барнома ба RHOBEAR бигӯед.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Шумо аввал айнан мебинед, ки чӣ фиристода мешавад: ҷавоб ва модели онро навишта.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Он бе ҳисоб кор мекунад.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Ба тугмаи охирин дар зери ҷавоби тамомшуда зарба занед</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Аз майдони паём гап занед</string>
+    <string name="settings_whatsnew_entry_talk_summary">Бо калиди овоз дар майдони холии паём мавҷе ҳаст: ба он зарба занед, то бо агенти ин сӯҳбат гап занед.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Чизе нависед ва он «Фиристодан» мешавад.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Микрофони паҳлӯ ба навиштани гуфтаи шумо идома медиҳад.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Танзимот › Овоз калиди OpenAI-и худи шуморо бевосита дар телефон мегирад. Калиди Google ба компютери шумо меравад.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Танзимот › Овоз инчунин овозеро интихоб мекунад, ки ҷавобҳоро ба шумо мехонад.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Шунидан фавран оғоз мешавад, дар ҷавобҳои дароз ва ҳангоми хомӯш будани занг низ.</string>
+    <string name="settings_whatsnew_entry_talk_example">Ба мавҷ дар майдони холии паём зарба занед</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Бидонед, ки чаро ҳозир офлайн ҳастед</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Телефони шумо мегӯяд, ки кай OpenRho дар компютери шумо баста аст, компютер бори охир кай дастрас буд ё интернет надоред. Вақте бармегардад, худаш пайваст мешавад.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Бубинед, ки чӣ кор мекунад</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Дар ҳоле ки агент кор мекунад, сатри охири сӯҳбат мегӯяд, ки ҳоло чӣ мегузарад.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Андеша ва фармонҳои дароз сонияҳоро мешуморанд.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Он файли хонда ё навиштаашро, сайти кушодаашро ва фармони иҷрокардаашро номбар мекунад.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Вақте ки муддате калима намерасад ё пайвастшавӣ канда мешавад, он инро мегӯяд.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Меандешад, 1 дақ 12 сония</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Занг бо калиди Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Калиди Google дар компютери шумо барои гап задан кифоя аст: мавҷ занг оғоз мекунад.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Бештар дар бораи ҳар модел</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Рӯйхати моделҳо нишон медиҳад, ки ҳар модел ҳамзамон чӣ қадар мехонад, чашм дар назди моделҳое, ки тасвирро мебинанд, ва сатҳи андешае, ки то интихоби шумо истифода мебарад.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Баланд хондани ҷавобҳо</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Як гузаргардон дар Танзимот, Овоз ё менюи сӯҳбат, ва ҳар ҷавоби тамомшуда барои шумо хонда мешавад.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Бубинед, ки чӣ меандешад</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Ба сатри «Меандешад» зарба занед ва андешаҳои моделро ҳангоми омадан бихонед.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Вақте ки ҷавоб медиҳад, онҳо ба як сатр печонида мешаванд, ки онро дубора кушодан мумкин аст, дар сӯҳбатҳои кӯҳна низ.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Танзимот › Сӯҳбатҳо › Андеша онҳоро дар ҳамаи дастгоҳҳои шумо ҳамеша кушода, печонида ё пинҳон нигоҳ медорад.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Баъд аз се дақиқаи андеша гуфта метавонед «Ҳозир ҷавоб деҳ», «Камтар андеша кун» ё «Идома деҳ».</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Вақте ки офарандаи модел танҳо хулоса ё ҳеҷ чиз намефиристад, он инро мегӯяд.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">43 сония андеша кард</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Агенти худро интихоб кунед</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Ном дар паҳлӯи модел агентест, ки ҷавоб медиҳад. Барои интихоби дигар ба он зарба занед.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Танзимот › Моделҳо моделҳоеро, ки ҳеҷ гоҳ истифода намебаред, пинҳон мекунад.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Танзимот › Сӯҳбатҳо барои ҷавоби тамомшуда ё савол садоҳои нарм дорад. То фаъол накунед, хомӯшанд.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Гузаштан ва тезонидан</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Ҳангоме ки ҷавоб баланд хонда мешавад, 15 сония ба қафо ё пеш бипаред ва овозро тез кунед.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Барои 1,25, 1,5 ё 2 маротиба тезтар ба суръат зарба занед. Он барои ҷавоби навбатӣ ҳамин тавр мемонад.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Хат нишон медиҳад, ки чӣ қадар хонда шуд.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Гӯш кунед, сипас ба 1× зарба занед</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Бо як зарба бозгашт</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Вақте ки компютер аз ҳисоби RHOBEAR-и шумо воридшавии навро талаб мекунад, огоҳии он мегӯяд «Воридшавӣ» ва ҳисобро мекушояд, на сканери ҷуфтшавӣ.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Пеш аз корҳои бузург мепурсад</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Пеш аз он ки агент нест кунад, фиристад, нашр кунад, пардохт кунад ё ба компютери дигар ворид шавад, корт мегӯяд, ки чӣ, дар куҷо ва оё онро бозпас гирифтан мумкин аст.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">«Ҳа» як маротиба ё барои тамоми ин сӯҳбат ҳисоб мешавад.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">«Ҳамеша» айнан нишон медиҳад, ки ба чӣ ва дар куҷо иҷозат медиҳед.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">«Не» як калима бо худ мебарад: нависед, ки ба ҷои он чӣ кор кунад.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Танзимот › Чӣ кор карда метавонад ҳар «ҳа»-и дарозмуддатро номбар мекунад. Яктоашро бо як зарба бозпас гиред.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Дар компютери шумо OpenRho 2.6 лозим аст.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Аз агент хоҳед, ки папкаро нест кунад ва кортро бубинед</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Кушодан дар OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Дар rhobear.ai «Кушодан дар OpenRho» калимаҳоро дар майдони паёми шумо мегузорад. Шумо онҳоро мехонед, тағйир медиҳед ва худатон мефиристед.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Ҳар сӯҳбат чӣ кор мекунад</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Ҳар сӯҳбат дар рӯйхати шумо бо расми хурд ҳолати худро мегӯяд: кор мекунад, интизор аст ва то кай, ба шумо лозим аст, анҷом ёфт ё қатъ шуд ва чаро.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Кори фиристодашуда</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Вақте ки агент шохаро мефиристад ё pull request мекушояд, корти болои майдони паём инро бо санҷишҳо ва пайванд ба GitHub нишон медиҳад.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Овозҳо аз ҳар офаринанда</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Саҳифаи овоз ҳар офаринандаеро номбар мекунад, ки компютери шумо калидаш дорад, то ҷавобҳоро ба шумо хонад ва гуфтаи шуморо нависад.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Калиди офаринанда дар компютери шумо мемонад: телефони шумо онро ҳеҷ гоҳ намебинад.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Пеш аз интихоби овоз онро пахш кунед.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Агар офаринанда ҷавоб надиҳад, овози худи телефон ҷои онро мегирад ва инро мегӯяд.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Танзимот, Овоз, сипас «Гап мезанад»-ро кушоед, офаринандаро интихоб кунед, овозро интихоб кунед ва ба пахш зарба занед.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Калидҳоро аз телефони худ илова кунед</string>
+    <string name="settings_whatsnew_entry_keys_summary">Танзимот › Калидҳо нишон медиҳад, ки компютери шумо калиди кадом офарандагони моделҳоро дорад ва аз ин ҷо яктоашро илова мекунад. Калидҳо дар компютери шумо нигоҳ дошта мешаванд, на дар ин телефон.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Офаринандаро интихоб кунед, калидашро гузоред ва захира кунед.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Якчанд калид барои як офаринанда? Онеро, ки истифода мешавад, интихоб кунед.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Аз дур аввал ин телефонро як маротиба ба компютери худ роҳ диҳед.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Он метавонад калид илова кунад ва якторо интихоб кунад. Он ҳеҷ гоҳ калидро хонда наметавонад.</string>
+    <string name="settings_whatsnew_entry_keys_example">Калиди OpenAI илова кунед, сипас сӯҳбат оғоз кунед</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Кодатонро дар телефон хонед</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Менюи … и сӯҳбат Файлҳо дорад: папкаи худи он, папка ба папка, дар телефони шумо.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Барои хондани файл бо рангҳо зарба занед, Markdown ҳамчун саҳифа, тасвирҳо ва PDF ҳамон тавр ки ҳастанд.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Ҷустуҷӯ аз рӯи ном файлро дар ҳар ҷои папкаи сӯҳбат меёбад ва мегӯяд, ки дар кадом папка аст.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Файлро нигоҳ доред ва «Илова ба паём» онро ҳамчун ёдоварии @ дар паёми шумо мегузорад.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">«Нишон додани файлҳои пинҳон» дар менюи … номҳоеро, ки бо нуқта оғоз мешаванд, нишон медиҳад.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Сӯҳбатро кушоед, ба … зарба занед, сипас Файлҳо</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Кредити шумо</string>
+    <string name="settings_whatsnew_entry_credit_summary">«Шумо» нишон медиҳад, ки ҳангоми воридшавӣ чӣ қадар кредити RHOBEAR боқӣ мондааст.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Графит, гулобӣ ва рангҳои возеҳ</string>
+    <string name="settings_whatsnew_entry_skins_summary">Се намуди нав, ҳар кадом бо рӯз ва шаби худ.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Рангҳои возеҳ тамомшуда, интизор ва қатъшударо барои одамоне, ки сурху сабзро якхела мебинанд, фарқ мекунанд.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Равшан ё торик акнун як зарба дар кунҷи болоии рости Танзимот ва Шумо мебошад.</string>
+    <string name="settings_whatsnew_entry_skins_example">Танзимот › Намуд › Мавзӯъ</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Серверҳои ман</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Ҳар компютере, ки пайваст мекунед, як ҷой ва як ном дорад ва паём дар бораи он мегӯяд, ки кадом аст.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Нақшаи шумо дар «Шумо»</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">«Шумо» нақшаеро, ки доред ва кай навсозӣ мешавад, нишон медиҳад. «Бекор кардани нақша» мегӯяд, ки чиро нигоҳ медоред, сипас саҳифаи худи Google Play-ро мекушояд.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Як тугма, се шакл</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Тугма дар майдони паём мавҷ барои гап задан, тир барои фиристодан ва мураббаъ барои қатъ кардан аст ва аз яке ба дигаре иваз мешавад.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Огоҳиҳо аз компютери шумо</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Компютери шумо ба ин телефон мегӯяд, ки кай сӯҳбат тамом мешавад, савол медиҳад ё иҷозат лозим аст, барои ҳар сӯҳбате, ки он иҷро мекунад.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Танзимот › Огоҳиҳо: интихоб кунед, барои чӣ. Вақте ки ба шумо лозим аст, вақте ки тамом шуд, вақте ки чизе хато рафт.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude ё Codex-и худи шумо дар компютер чизе мепурсад? Як зарба барномаи онро мекушояд.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">OpenRho-ро дар компютери худ ба версияе навсозӣ кунед, ки онҳоро мефиристад.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">«Пинҳон кардани калимаҳо дар экрани қулфшуда» калимаҳоро аз баннер дур нигоҳ медорад.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Огоҳиҳоро фаъол кунед, сипас дар компютери худ сӯҳбат иҷро кунед</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Иҷозатномаҳои кодикушод</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Танзимот акнун иҷозатномаҳои ҳама чизеро, ки OpenRho барои Android аз он сохта шудааст, нишон медиҳад.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Малакаҳо ва пайвасткунакҳо, фаъол ё хомӯш</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Танзимот акнун саҳифаи Малакаҳо ва саҳифаи Пайвасткунакҳо дорад. Бубинед, ки компютери шумо чӣ пешниҳод мекунад ва ҳар кадомро фаъол ё хомӯш кунед.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Ҳар сатр мегӯяд, ки чӣ кор мекунад: Тайёр, Пайваст мешавад, Воридшавӣ лозим аст, Хомӯш ё Пайваст шудан муяссар нашуд.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Пайвасткунаке, ки воридшавӣ мехоҳад, дар ин ҷо «Воридшавӣ» ё ки дар куҷо кардани онро мегӯяд.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Аз ин телефон чизе илова ё хориҷ намешавад.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Танзимот › Пайвасткунакҳоро кушоед ва яктоашро хомӯш кунед</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Ҳангоми гап задан ба он тасвир нишон диҳед</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Ҳангоми занг ба майдони паём тасвир илова кунед ва дар бораи он бипурсед. Он бо суханони навбатии шумо меравад.</string>
+    <string name="settings_whatsnew_entry_timers_title">Таймерҳо дар тафсилоти сӯҳбат</string>
+    <string name="settings_whatsnew_entry_timers_summary">Таймерҳоеро, ки сӯҳбат гузоштааст, ва кай ҳар кадом дафъаи оянда кор мекунад, бубинед. Якторо таваққуф кунед ё нест намоед.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Овозе, ки дар телефони шумо зиндагӣ мекунад</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba-ро як маротиба боргирӣ кунед ва ӯ ҷавобҳоро ба забони англисӣ бе интернет барои шумо мехонад.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Ҳеҷ чизе аз он чи мешунавед, телефони шуморо тарк намекунад.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Ӯро дар Танзимот, Овоз, «Гап мезанад» дар паҳлӯи овозҳои Android интихоб кунед.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Танзимот, Моделҳо дар ин телефонро кушоед ва Alba-ро дар зери Овозҳо боргирӣ кунед</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Сӯҳбат ва код</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Рӯйхат акнун ду варақа дорад: Сӯҳбат барои гап задан, таймерҳо ва агенти шумо ва Код барои сохтан.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Сӯҳбат бо чанд абзор оғоз мешавад. + -ро кушоед, то пайвасткунакро барои як сӯҳбат фаъол кунед ва танҳо барои он.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Код мисли пештара, бо ҳамаи абзорҳо кор мекунад.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Компютере, ки варақаи Сӯҳбатро ҳоло надорад, рӯйхатро айнан ҳамон тавр, ки буд, нигоҳ медорад.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Ба Сӯҳбат дар болои рӯйхат зарба занед, сипас Сӯҳбати нав</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Барои шумо</string>
+    <string name="settings_whatsnew_entry_for_you_summary">«Атрофро бинед» акнун «Барои шумо» аст: сӯҳбат як чизи арзандаро нишон медиҳад ва як саволеро медиҳад, ки ба он лозим аст.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Ба интихоб зарба занед ё бо суханони худ нависед. Ҷавоби шумо ба он сӯҳбат ҳамчун паёми оддӣ меравад.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">«Баъдтар» кортро барои дафъаи оянда нигоҳ медорад. «Тайёр» онро ба як сӯ мегузорад ва «Бекор кардан» онро бармегардонад.</string>
+    <string name="settings_whatsnew_entry_for_you_example">«Барои шумо»-ро дар болои сӯҳбатҳои худ кушоед ва ба корти аввал ҷавоб диҳед</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Моделҳо дар ин телефон</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Моделҳо метавонанд дар худи телефон, ройгон ва бе интернет ҷавоб диҳанд. Калимаҳои шумо дар он ҷо мемонанд, агар ба пайвасткунак иҷозат надиҳед, ки онҳоро истифода барад.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Модели мувофиқро интихоб кунед, бубинед, ки чӣ қадар ҷой мегирад, ва боргирии онро таваққуф кунед ё идома диҳед.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Сӯҳбатро дар компютери худ идома диҳед: менюи сӯҳбат «Идома додан дар» бо номи компютер дорад.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Танзимотро кушоед, сипас Моделҳо дар ин телефон</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Ҳоло дар кор</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">«Серверҳои ман» барои ҳар компютери захирашуда саҳифа дорад: он чӣ гуна аст ва кадом сӯҳбатҳо ҳоло дар он кор мекунанд.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Барои кушодани сӯҳбат зарба занед, ҳатто дар компютери дигар: телефон аввал ба он ҷо мегузарад.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">«Шумо», «Серверҳои ман», сипас «Ҳоло дар кор»-ро кушоед</string>
 </resources>

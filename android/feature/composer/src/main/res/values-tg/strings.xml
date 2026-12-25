@@ -81,6 +81,7 @@
     <string name="composer_request_summary_show_command_action">Фармони пурраро нишон диҳед</string>
     <string name="composer_request_summary_show_details_action">Тафсилоти пурраро нишон диҳед</string>
     <string name="composer_request_show_scope_action">Нишон диҳед, ки барои чӣ дигар намепурсад</string>
+    <string name="composer_request_always">Ҳамеша</string>
     <string name="composer_request_sending_description">Фиристода мешавад</string>
 
     <!-- Request review sheet -->
@@ -157,6 +158,7 @@
     <string name="composer_attachment_menu_files">Файлҳо</string>
     <string name="composer_attachment_menu_location">Ҷойгиршавӣ</string>
     <string name="composer_attachment_menu_paste">Часбонед</string>
+    <string name="composer_attachment_menu_connectors">Пайвасткунакҳо</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Сеанси нав</string>
     <string name="composer_autocomplete_skill">Маҳорат</string>
