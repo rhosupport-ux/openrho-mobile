@@ -7,6 +7,8 @@ nonisolated extension WhatsNewShipped {
       "Apple’s own model stands first when the phone has it, ready at once with nothing to download.",
       "Pick a model that fits, see how much room it takes, and pause or resume it.",
       "Search Hugging Face and see how each result would run here before you get it.",
+      "Give the model your own connectors. It asks you before it uses one that changes something.",
+      "Go on with the chat at your computer: the chat’s menu has Continue on, with the computer’s name.",
     ],
     example: "Open Settings, then Models on this iPhone."
   )
