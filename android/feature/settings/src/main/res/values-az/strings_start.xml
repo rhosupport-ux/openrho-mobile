@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Pulsuz olan</string>
     <string name="settings_start_brain_here_note">Kompyuterinizdə işləyir, pul tutmur. Bunu sizə göstəririk</string>
     <string name="settings_start_keep_title">Sessiyalarınız və fayllarınız sizdə qalır.</string>
+    <string name="settings_start_keep_note">Göndərdikləriniz seçdiyiniz modelə və işə saldığınız konnektorlara gedir.</string>
     <string name="settings_start_keep_action">Mesaj göndərin və hara getdiyinə baxın</string>
     <string name="settings_start_hands_title">Ona əl verin.</string>
     <string name="settings_start_hands_intro">Nələri istifadə edə bilməyini işarələyin. Sonra dəyişə bilərsiniz.</string>

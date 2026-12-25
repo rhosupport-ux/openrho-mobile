@@ -195,4 +195,22 @@
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod əvvəlki kimi işləyir, bütün alətlərlə.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_3">Sessiya tabı hələ olmayan serverdə siyahı köhnə olduğu kimi qalır.</string>
     <string name="settings_whatsnew_entry_chat_and_code_example">Siyahının yuxarısındaki Sessiya-ya toxunun, sonra Adsız sessiya</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Sizin üçün</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“Yeniliklərə bax” indi “Sizin üçün”dür: söhbət sizə görməyə dəyər bir şeyi göstərir və ehtiyac duyduğu bir sualı verir.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Bir seçimə toxunun və ya öz sözlərinizlə yazın. Cavabınız həmin söhbətə adi mesaj kimi göndərilir.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“Sonra” kartı növbəti baxışınız üçün saxlayır. “Hazırdır” onu kənara qoyur, “Geri al” isə qaytarır.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Söhbətlərinizin üstündəki “Sizin üçün” bölməsini açın və ilk kartı cavablandırın</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Bu telefondakı modellər</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modellər birbaşa telefonda cavab verə bilər: pulsuz və internetsiz. Konnektorun istifadə etməsinə icazə verməyincə sözləriniz telefonda qalır.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Uyğun modeli seçin, nə qədər yer tutduğunu görün, yükləməni dayandırın və ya davam etdirin.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Söhbəti kompüterinizdə davam etdirin: söhbət menyusunda kompüterin adı ilə “Davam et” var.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Tənzimləmələri, sonra “Bu telefondakı modellər”i açın</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">İndi işdə</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Serverlər bölməsində saxladığınız hər kompüter üçün bir səhifə var: vəziyyəti necədir və hazırda onda hansı söhbətlər işləyir.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Açmaq üçün söhbətə toxunun, hətta başqa kompüterdə olsa belə: telefon əvvəlcə ora keçir.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Siz bölməsini, sonra Serverlər, sonra “İndi işdə” açın</string>
 </resources>
