@@ -14,8 +14,8 @@ are the least sure. Print the words again with `python3 scripts/dialog_buttons.p
 | bn | cancel | dismiss, set aside | not now |
 | bs | cancel | discard | not now |
 | ca | cancel | discard | not now |
-| cs | cancel | close | not now |
-| da | cancel | close | not now |
+| cs | cancel | skip | not now |
+| da | cancel | skip | not now |
 | de | cancel | discard | not now |
 | dz | void it, cancel | count it as nothing | not now |
 | el | cancel | skip, ignore | not now |
@@ -52,7 +52,7 @@ are the least sure. Print the words again with `python3 scripts/dialog_buttons.p
 | si | cancel | set aside | not now |
 | sk | cancel | close | not now |
 | sl | cancel | let go, leave | not now |
-| sq | cancel | close | not now |
+| sq | cancel | skip | not now |
 | sr | cancel | discard | not now |
 | sv | cancel | dismiss | not now |
 | tg | cancel | reject | not now |
@@ -60,11 +60,11 @@ are the least sure. Print the words again with `python3 scripts/dialog_buttons.p
 | tk | cancel | take it off the work | not now |
 | tr | cancel | close | not now |
 | uk | cancel | reject | not now |
-| uz | cancel | close | not now |
+| uz | cancel | skip | not now |
 | vi | cancel | skip, let go | leave for later |
 | zh-rCN | cancel | ignore | not for now |
 | zh-rTW | cancel | ignore | not for now |
 
 None of them reads as delete, remove, stop, sign out, allow or pay. The two that did (Amharic Cancel = Delete, Hindi Dismiss = Delete,
-both in the signed 1.1) are mended, and Czech, Danish and Uzbek Dismiss (were the word for Deny), Slovenian Dismiss (was "forgive"), Turkmen Cancel (was an unclear word) and Albanian Dismiss
+both in the signed 1.1) are mended, and Czech, Danish, Albanian and Uzbek Dismiss (was the word for Deny or for Remove; now "skip", not "close", because that button refuses the agent's question), Slovenian Dismiss (was "forgive"), Turkmen Cancel (was an unclear word) and Albanian Dismiss
 (was "remove it") were set to plainer words in the same change.
