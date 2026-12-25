@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Posta në këtë pajisje (%1$s)</string>
+    <string name="settings_phone_mail_intro">Kjo pajisje (%1$s) e merr vetë postën tuaj, dhe një model në të ju thotë çfarë ju duhet. Asgjë nuk shkon te ne ose te kompjuteri juaj.</string>
+    <string name="settings_phone_mail_no_model">Merrni një model dhe ai do t’ju thotë çfarë ka rëndësi.</string>
+    <string name="settings_phone_mail_check">Kontrollo tani</string>
+    <string name="settings_phone_mail_checking">Po kontrollohet…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Shikimi i fundit: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Kontrollo vetë</string>
+    <string name="settings_phone_mail_by_itself_footer">Afërsisht çdo 15 minuta, më rrallë kur telefoni rri i qetë. Merrni një njoftim kur diçka ju duhet.</string>
+    <string name="settings_phone_mail_no_notices">Njoftimet janë të fikura për këtë aplikacion, kështu që nuk do të merrni asnjë. Ndizini te cilësimet e Android.</string>
+    <string name="settings_phone_mail_matters">Ju duhet</string>
+    <string name="settings_phone_mail_unsorted">Ende pa renditur</string>
+    <string name="settings_phone_mail_rest">Asgjë urgjente (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Modeli thotë: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Pa dërgues</string>
+    <string name="settings_phone_mail_no_subject">Pa subjekt</string>
+    <string name="settings_phone_mail_boxes">Kutitë postare</string>
+    <string name="settings_phone_mail_add">Shto një kuti postare</string>
+    <string name="settings_phone_mail_address">Adresa e emailit</string>
+    <string name="settings_phone_mail_app_password">Fjalëkalimi i aplikacionit</string>
+    <string name="settings_phone_mail_server">Serveri, për shembull imap.example.com</string>
+    <string name="settings_phone_mail_port">Porta</string>
+    <string name="settings_phone_mail_reads_only">Ai vetëm lexon: asgjë nuk ndryshon në kutinë tuaj dhe posta mbetet e palexuar. Fjalëkalimi mbetet në këtë pajisje (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Një fjalëkalim aplikacioni është ai që %1$s e bën vetëm për këtë aplikacion. Mund ta tërhiqni atje në çdo kohë. Mbetet në këtë pajisje (%2$s).</string>
+    <string name="settings_phone_mail_make_password">Si ta bëni te %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s i lë aplikacionet të hyjnë vetëm përmes faqes së vet të hyrjes. Kjo ende nuk funksionon këtu.</string>
+    <string name="settings_phone_mail_read_why">Lexoni pse te %1$s</string>
+    <string name="settings_phone_mail_server_more">Faqja e ndihmës e kompanisë suaj të postës përmend serverin e saj IMAP. Porta është pothuajse gjithmonë 993.</string>
+    <string name="settings_phone_mail_remove">Hiq</string>
+    <string name="settings_phone_mail_remove_title">Ta heqim këtë kuti postare?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Fjalëkalimi për %1$s dhe gjithçka që u lexua me të largohen nga kjo pajisje (%2$s). Posta juaj mbetet ku është.</string>
+    <string name="settings_phone_mail_keep">Mbaje</string>
+</resources>

@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Ekzekutimet e sesioneve</string>
     <string name="system_channel_session_updates">Përditësimet e sesioneve</string>
     <string name="system_channel_shared_items">Artikujt e ndarë</string>
+    <string name="system_channel_mail">Posta</string>
     <string name="system_channel_push_attention">Ka nevojë për ty</string>
     <string name="system_channel_push_finished">Përfundoi</string>
     <string name="system_channel_push_failed">Dështoi</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Sesionet</string>
     <string name="system_share_pinned_header">Të fiksuara</string>
     <string name="system_share_recents_header">Të fundit</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d email ju duhet</item>
+        <item quantity="other">%1$d email ju duhen</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d email i ri</item>
+        <item quantity="other">%1$d email të rinj</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ende pa renditur. Hapni faqen për të parë çfarë ka rëndësi.</string>
 </resources>
