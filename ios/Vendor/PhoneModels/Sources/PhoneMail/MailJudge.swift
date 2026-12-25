@@ -25,7 +25,8 @@ public enum MailJudge {
   }
 
   /// This engine isn't held to a form as Android's is: the form is named after the mail, and the
-  /// answer is begun for the model (`begun`), so it can only fill it in.
+  /// answer is begun for the model (`begun`), so it can only fill it in. Measured on the same 40 mails:
+  /// Qwen3.5 4B 14 of 14 with 2 false alarms, Ministral 3 3B 12 with 1, and every answer kept the form.
   public static let form = "\n\nAnswer only with this form, filled in: {\"notify\": true or false, \"line\": \"your line\"}"
   public static let begun = "{\"notify\":"
 
