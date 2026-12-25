@@ -155,10 +155,17 @@ nonisolated enum ComposerTunables {
     return max(gap, -windowBottom)
   }
 
+  /// Chat, Look around and You sit under the chat (`StartTabs`) and take the
+  /// screen's bottom edge: the composer rests this far above them.
+  static let gapAboveTabs: CGFloat = 8
+  /// The tabs' own height; they step aside while somebody types.
+  static let tabsHeight: CGFloat = 50
+
   /// The composer area's bottom padding: the resting gap at `keyboard` 0,
   /// the keyboard gap at 1. `safeBottom` is the bottom safe area the area
   /// stands on: the window's, or 0 in Catch Up's card, which stands clear of
-  /// it on its own clearance (`CatchUpMetrics.composerClearance`).
+  /// it on its own clearance (`CatchUpMetrics.composerClearance`),
+  /// or below 0 over the tabs, by the gap the composer keeps to them.
   static func bottomPadding(keyboard progress: CGFloat, safeBottom: CGFloat?) -> CGFloat {
     let rest = restingBottomGap(windowBottom: safeBottom)
     return rest + (keyboardGap.value - rest) * progress

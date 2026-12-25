@@ -67,7 +67,8 @@ extra attempts; the identity is observational only (network-resilience.md).
   where there's no home indicator it stops at the screen's edge, and in Catch Up's
   card, which ignores the window's safe area and keeps 12 pt below the composer, it
   stays at 0 (`SessionView.composerSafeBottom`); opening the card lands the composer
-  at the session's resting gap (`CatchUpMetrics.composerLandingTop`). Bottom Spacing
+  at the session's resting gap (`CatchUpMetrics.composerLandingTop`). Over the tabs
+  (`StartTabs`) the session's composer rests 8 pt above them (`gapAboveTabs`). Bottom Spacing
   presets: Today, Previous (34 pt, 10), Tight (16 pt, 4).
 - Expanded composer top padding and programmatic draft text (`store.draft` from Quote, Share,
   dictation, or restored drafts) are synchronized in `ComposerTextInput.sizeThatFits` before

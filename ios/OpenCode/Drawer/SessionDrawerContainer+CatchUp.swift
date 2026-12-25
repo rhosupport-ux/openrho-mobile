@@ -219,6 +219,7 @@ extension SessionDrawerViewController {
         if let composerSlice {
           let startSliceTop = startRectInCard.maxY - scaledComposerHeight
           let endSliceTop = CatchUpMetrics.composerLandingTop(screenHeight: fullFrame.height, safeBottom: safeBottom, stripHeight: sliceHeight)
+            - ComposerTunables.gapAboveTabs
           let insetDelta = max(ComposerTunables.horizontalMargin.value - CatchUpMetrics.composerClearance.left, 0)
           let cover = UIView(
             frame: CGRect(
