@@ -47,6 +47,7 @@
     <!-- A server the person bought from us: its account puts this phone's key on it by itself. -->
     <string name="terminals_server_letting_in">Letting this phone in…</string>
     <string name="terminals_server_not_yet">This server hasn’t let your phone in yet. It may be off or still starting.</string>
+    <string name="terminals_server_too_old">This server can’t take a phone’s key yet. Update OpenRho on it, then try again.</string>
     <string name="terminals_server_full">Your account already holds as many keys as it can. Remove one on your account page, then try again.</string>
     <string name="terminals_machine_no_tmux">tmux isn’t installed here. You can open a terminal, but it ends when your phone sleeps or loses the connection. With tmux it keeps running.</string>
     <string name="terminals_line_connecting">Connecting…</string>

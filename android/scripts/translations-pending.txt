@@ -112,6 +112,7 @@ terminals_pin
 terminals_server_full
 terminals_server_letting_in
 terminals_server_not_yet
+terminals_server_too_old
 terminals_sign_in_failed
 terminals_state_done
 terminals_state_needs_you

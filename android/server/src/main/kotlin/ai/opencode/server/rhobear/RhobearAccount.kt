@@ -158,17 +158,22 @@ class RhobearAccountClient(
         return decode { json.decodeFromJsonElement(ServerList.serializer(), answer).servers }
     }
 
-    /** `POST /v1/account/ssh-keys`: the account's servers let this phone's [publicKey] in. One that is there already is fine. */
-    suspend fun letIn(account: RhobearAccount, publicKey: String) {
+    /**
+     * `POST /v1/account/ssh-keys`: the account's servers let this phone's [publicKey] in. How each took it, by its ID:
+     * `on_server`, `offline` (it goes there when the server is back), `not_supported` or `failed`. Empty when it was there already.
+     */
+    suspend fun letIn(account: RhobearAccount, publicKey: String): Map<String, String> {
         val body = buildJsonObject {
             put("publicKey", publicKey)
             put("label", phoneName?.ifBlank { null } ?: "OpenRho")
         }
-        try {
+        val answer = try {
             call(signedPost(account, "v1/account/ssh-keys", body))
         } catch (error: RhobearAccountError) {
-            if (error.code != "ssh_key_exists") throw error
+            if (error.code == "ssh_key_exists") return emptyMap()
+            throw error
         }
+        return decode { json.decodeFromJsonElement(KeyPlaces.serializer(), answer).servers.associate { it.id to it.keys } }
     }
 
     /** `GET /v1/inference/credit`: what is left of the account's credit, in US dollars. Never a guess: no number is malformed. */
@@ -328,6 +333,10 @@ class RhobearAccountClient(
     @Serializable private data class MachineList(val machines: List<RhobearMachine>)
 
     @Serializable private data class ServerList(val servers: List<RhobearServer> = emptyList())
+
+    @Serializable private data class KeyPlaces(val servers: List<Place> = emptyList()) {
+        @Serializable data class Place(val id: String, val keys: String = "")
+    }
 
     @Serializable private data class Credit(val balanceUsd: Double)
 

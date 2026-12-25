@@ -7,6 +7,7 @@ import ai.opencode.core.lock.PhoneLock
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.strings.localized
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.terminals.TerminalsFeature.Action
 import ai.opencode.feature.terminals.TerminalsFeature.Lock
@@ -276,7 +277,7 @@ class TerminalsFeatureTests {
     }
 
     /** RHOBEAR's cloud as far as these tests ask it. */
-    private class Cloud(var servers: String, var letsIn: Pair<Int, String> = 201 to "{}") : Interceptor {
+    private class Cloud(var servers: String, var letsIn: Pair<Int, String> = 201 to """{"id":"k","servers":[{"id":"s1","keys":"on_server"}]}""") : Interceptor {
         val asked = mutableListOf<String>()
         override fun intercept(chain: Interceptor.Chain): Response {
             val request = chain.request()
@@ -332,6 +333,12 @@ class TerminalsFeatureTests {
         store.send(Action.Task)
         store.receive(matches = { it is Action.LetInFailed })
         assertEquals(Reach.NotLetIn, store.state.computers.last().reach)
+        for ((keys, words) in listOf("offline" to R.string.terminals_server_not_yet, "not_supported" to R.string.terminals_server_too_old)) {
+            cloud.letsIn = 201 to """{"servers":[{"id":"s1","keys":"$keys"}]}"""
+            store.send(Action.AskAgainTapped(store.state.computers.last().id))
+            store.receive(matches = { it is Action.LetInFailed })
+            assertEquals(localized(words), store.state.computers.last().detail)
+        }
         cloud.letsIn = 409 to """{"error":"ssh_key_exists"}"""
         store.send(Action.AskAgainTapped(store.state.computers.last().id))
         store.receive(matches = { it is Action.Listed && it.computerID == store.state.computers.last().id })

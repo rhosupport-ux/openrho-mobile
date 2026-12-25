@@ -4,8 +4,14 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.terminals.Terminal
 import ai.opencode.server.terminals.TerminalSize
 import ai.opencode.terminal.GivenKey
+import ai.opencode.terminal.SshAddress
+import ai.opencode.terminal.SshLine
+import ai.opencode.terminal.SshOpened
 import java.io.File
+import java.net.ServerSocket
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -16,7 +22,13 @@ import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+// The ssh library reads keys through the system's own Base64.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 class OwnMachineTests {
     @get:Rule val folder = TemporaryFolder()
 
@@ -59,16 +71,7 @@ class OwnMachineTests {
     /** Keys as `ssh-keygen` writes them, made for this test alone. */
     @Test fun aKeyThePersonHasIsReadOrRefusedWithTheReason() {
         assumeTrue(File("/usr/bin/ssh-keygen").canExecute())
-        fun made(vararg options: String, passphrase: String = ""): File = File(folder.newFolder(), "key").also { file ->
-            val done = ProcessBuilder("/usr/bin/ssh-keygen", "-q", *options, "-N", passphrase, "-C", "test", "-f", file.path).redirectErrorStream(true).start()
-            assertTrue(done.waitFor(30, TimeUnit.SECONDS))
-            assertEquals(done.inputStream.bufferedReader().readText(), 0, done.exitValue())
-        }
         fun read(text: String) = GivenKey.read(text, onRefused = { it.name }) { it.line("test") }
-        val kinds = listOf(
-            arrayOf("-t", "ed25519"), arrayOf("-t", "ecdsa", "-b", "256"), arrayOf("-t", "ecdsa", "-b", "384"),
-            arrayOf("-t", "rsa", "-b", "2048"), arrayOf("-t", "rsa", "-b", "2048", "-m", "PEM"),
-        )
         for (kind in kinds) {
             val key = made(*kind)
             assertEquals(kind.joinToString(" "), File("${key.path}.pub").readText().trim(), read("\n" + key.readText().trim()))
@@ -79,6 +82,51 @@ class OwnMachineTests {
         val key = made("-t", "ed25519").readText()
         assertEquals("Unreadable", read(key.lines().filterIndexed { line, _ -> line != 2 }.joinToString("\n")))
         assertEquals("no log can hold it", "MachineAdded(machine=${machine()}, key=BroughtKey)", TerminalsFeature.Action.MachineAdded(machine(), BroughtKey(key)).toString())
+    }
+
+    private val kinds = listOf(
+        arrayOf("-t", "ed25519"), arrayOf("-t", "ecdsa", "-b", "256"), arrayOf("-t", "ecdsa", "-b", "384"),
+        arrayOf("-t", "rsa", "-b", "2048"), arrayOf("-t", "rsa", "-b", "2048", "-m", "PEM"),
+    )
+
+    private fun made(vararg options: String, passphrase: String = ""): File = File(folder.newFolder(), "key").also { file ->
+        val done = ProcessBuilder("/usr/bin/ssh-keygen", "-q", *options, "-N", passphrase, "-C", "test", "-f", file.path).redirectErrorStream(true).start()
+        assertTrue(done.waitFor(30, TimeUnit.SECONDS))
+        assertEquals(done.inputStream.bufferedReader().readText(), 0, done.exitValue())
+    }
+
+    /** Against the sshd of the machine the tests run on, as a server of this test alone. */
+    @Test fun everyKindOfKeySignsInToARealServer() {
+        assumeTrue(File("/usr/sbin/sshd").canExecute() && File("/usr/bin/ssh-keygen").canExecute())
+        val host = made("-t", "ed25519")
+        val keys = kinds.map { made(*it) }
+        val allowed = folder.newFile().apply { writeText(keys.joinToString("") { File("${it.path}.pub").readText() }) }
+        val port = ServerSocket(0).use { it.localPort }
+        val server = ProcessBuilder(
+            "/usr/sbin/sshd", "-D", "-e", "-f", "/dev/null", "-p", "$port", "-h", host.path, "-o", "ListenAddress=127.0.0.1", "-o", "PidFile=none",
+            "-o", "AuthorizedKeysFile=${allowed.path}", "-o", "StrictModes=no",
+            // Its other cipher needs the phone's own crypto, which the walk on a phone tries.
+            "-o", "Ciphers=aes256-ctr", "-o", "UsePAM=no", "-o", "PasswordAuthentication=no",
+        ).redirectErrorStream(true).redirectOutput(folder.newFile()).start()
+        try {
+            val address = SshAddress("127.0.0.1", port, System.getProperty("user.name"))
+            val stranger = made("-t", "ed25519")
+            runBlocking {
+                suspend fun open(key: File, trusted: Set<String>) = SshLine.open(address, GivenKey.read(key.readText(), onRefused = { null }) { it }!!, trusted)
+                var first = open(stranger, emptySet())
+                for (again in 1..20) if (first is SshOpened.Unreachable) { delay(250); first = open(stranger, emptySet()) }
+                val fingerprint = (first as SshOpened.NewServer).fingerprint
+                assertEquals(SshOpened.KeyNotThere, open(stranger, setOf(fingerprint)))
+                assertEquals(SshOpened.ChangedServer(fingerprint), open(stranger, setOf("SHA256:one", "SHA256:two")))
+                for ((kind, key) in kinds.zip(keys)) {
+                    val opened = open(key, setOf("SHA256:other", fingerprint))
+                    assertTrue("${kind.joinToString(" ")}: $opened", opened is SshOpened.Line)
+                    (opened as SshOpened.Line).line.run { assertEquals("hello\n", run("echo hello")); close() }
+                }
+            }
+        } finally {
+            server.destroy()
+        }
     }
 
     private fun machine() = OwnMachine.of("", "shop", "me")!!

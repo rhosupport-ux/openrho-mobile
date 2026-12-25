@@ -61,9 +61,11 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         val hasTmux: Boolean = true,
         /** A fingerprint, the line for this phone's key or why it isn't let in: what the words of an ssh [reach] speak of. */
         val detail: String? = null,
-        val isBought: Boolean = false,
+        /** Of a server bought with the account. */
+        val boughtID: String? = null,
     ) {
         val id: String get() = server.persistenceID
+        val isBought: Boolean get() = boughtID != null
         val name: String get() = server.friendlyName
     }
 
@@ -83,6 +85,9 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         /** Asked again only when the person says so: a server shuts out whoever keeps failing at its door. */
         val waitsForPerson: Boolean get() = this == NewServer || this == ChangedServer || this == KeyNotThere || this == LettingIn || this == NotLetIn
     }
+
+    /** Why a bought server didn't take this phone's key. */
+    enum class Shut { NotYet, TooOld, AccountFull }
 
     /** [NoLock]: the phone has no screen lock, and without one nobody gets in here. */
     enum class Lock { Shut, Asking, Open, NoLock }
@@ -130,7 +135,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         data class ServersRead(val servers: List<RhobearServer>) : Action
         /** How a bought server answered with this phone's key on it. */
         data class LetIn(val computerID: String, val listing: Listing) : Action
-        data class LetInFailed(val computerID: String, val isFull: Boolean) : Action
+        data class LetInFailed(val computerID: String, val why: Shut) : Action
     }
 
     sealed interface CancelID {
@@ -214,7 +219,14 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
                 Reduced(watched.state, Effect.merge(next.effect, watched.effect))
             }
         }
-        is Action.LetInFailed -> notLetIn(state, action.computerID, if (action.isFull) R.string.terminals_server_full else R.string.terminals_server_not_yet)
+        is Action.LetInFailed -> notLetIn(
+            state, action.computerID,
+            when (action.why) {
+                Shut.NotYet -> R.string.terminals_server_not_yet
+                Shut.TooOld -> R.string.terminals_server_too_old
+                Shut.AccountFull -> R.string.terminals_server_full
+            },
+        )
     }
 
     /** The page is open: the account says which servers it bought. A phone signed out of it knows none. */
@@ -265,10 +277,17 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         return Reduced(
             state.copy(computers = state.computers.map { if (it.id == computer.id) it.copy(reach = Reach.LettingIn, terminals = emptyList(), detail = null) else it }),
             Effect.run<Action> { send ->
-                try {
-                    dependency(RhobearAccountClient).letIn(account, error.message)
+                val shut = try {
+                    when (dependency(RhobearAccountClient).letIn(account, error.message)[computer.boughtID]) {
+                        "offline", "failed" -> Shut.NotYet
+                        "not_supported" -> Shut.TooOld
+                        else -> null
+                    }
                 } catch (refused: RhobearAccountError) {
-                    send(Action.LetInFailed(computer.id, isFull = refused.code == "too_many_ssh_keys"))
+                    if (refused.code == "too_many_ssh_keys") Shut.AccountFull else Shut.NotYet
+                }
+                if (shut != null) {
+                    send(Action.LetInFailed(computer.id, shut))
                     return@run
                 }
                 var listing: Listing = heard.listing
@@ -419,6 +438,6 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         /** Few and further apart: a server shuts out whoever keeps failing at its door. */
         val LET_IN_WAITS = listOf(1.seconds, 4.seconds, 10.seconds, 20.seconds, 30.seconds)
 
-        fun standing(machine: OwnMachine) = Computer(machine.server, isBought = machine.boughtID != null)
+        fun standing(machine: OwnMachine) = Computer(machine.server, boughtID = machine.boughtID)
     }
 }

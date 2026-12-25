@@ -50,7 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -59,8 +59,11 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.net.toUri
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withTimeoutOrNull
@@ -163,7 +166,7 @@ private val KeyHeld = Color(0xFFB7A6FF)
 
 @Composable
 private fun KeyRow(session: ShellSession, paste: () -> Unit) {
-    val keyboard = LocalSoftwareKeyboardController.current
+    val view = LocalView.current
     fun press(key: Int) {
         session.emulator.dispatchKey(session.keys.bits, key)
         session.keys.clearTransients()
@@ -186,7 +189,10 @@ private fun KeyRow(session: ShellSession, paste: () -> Unit) {
             SymbolKey(SFSymbol.Clipboard, stringResource(R.string.terminals_key_paste), paste)
             for (sign in "/|-~") Key(sign.toString(), sign.toString()) { type(sign) }
         }
-        SymbolKey(SFSymbol.KeyboardChevronCompactDown, stringResource(R.string.terminals_key_hide)) { keyboard?.hide() }
+        SymbolKey(SFSymbol.KeyboardChevronCompactDown, stringResource(R.string.terminals_key_hide)) {
+            // Asked of the window: the terminal's text field is the library's own, which Compose's keyboard control doesn't reach.
+            (view.parent as? DialogWindowProvider)?.window?.let { WindowCompat.getInsetsController(it, it.decorView).hide(WindowInsetsCompat.Type.ime()) }
+        }
     }
 }
 
