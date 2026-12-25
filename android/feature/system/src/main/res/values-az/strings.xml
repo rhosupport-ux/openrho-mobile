@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Sessiya icraları</string>
     <string name="system_channel_session_updates">Sessiya yeniləmələri</string>
     <string name="system_channel_shared_items">Paylaşılan elementlər</string>
+    <string name="system_channel_mail">Poçt</string>
     <string name="system_channel_push_attention">Sizi gözləyir</string>
     <string name="system_channel_push_finished">Bitdi</string>
     <string name="system_channel_push_failed">Uğursuz</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Sessiyalar</string>
     <string name="system_share_pinned_header">Bərkidilmiş</string>
     <string name="system_share_recents_header">Son istifadə olunanlar</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d məktub sizə lazımdır</item>
+        <item quantity="other">%1$d məktub sizə lazımdır</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d yeni məktub</item>
+        <item quantity="other">%1$d yeni məktub</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Hələ çeşidlənməyib. Nəyin vacib olduğunu görmək üçün səhifəni açın.</string>
 </resources>

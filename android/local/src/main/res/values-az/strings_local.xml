@@ -35,4 +35,19 @@
     <string name="local_connector_full">%1$d alət açıqdır, telefon modelindən daha çoxunu ayrıca aparmaq olmaz. Əvvəlcə birini söndürün.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Bu %1$s bunu saxlaya bilmədi. Yaddaşda yer qaldığını yoxlayın.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Bu poçt qutusu artıq buradadır.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Bu poçt qutusunu bu cihazda (%1$s) saxlamaq mümkün olmadı. Yer qalıb?</string>
+    <string name="local_mail_refused_app_password">%1$s qəbul etmədi. O, giriş üçün istifadə etdiyiniz parolu yox, tətbiq parolunu istəyir.</string>
+    <string name="local_mail_refused">Server bu ünvanı və parolu qəbul etmədi. Bəzi şirkətlər tətbiq parolu istəyir.</string>
+    <string name="local_mail_no_passwords">%1$s tətbiqləri yalnız öz giriş səhifəsi vasitəsilə içəri buraxır. Bu, burada hələ işləmir.</string>
+    <string name="local_mail_not_mail">%1$s poçt serveri kimi cavab vermədi. Serverin adını yoxlayın.</string>
+    <string name="local_mail_not_safe">%1$s kim olduğunu sübut edə bilmədi, ona görə parolunuz göndərilmədi.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Bu cihazda (%1$s) hazırda internet yoxdur.</string>
+    <string name="local_mail_no_server">%1$s adlı server yoxdur. Onun adını və internetinizi yoxlayın.</string>
+    <string name="local_mail_silent">%1$s cavab vermədi. Bir az sonra yenidən cəhd edin.</string>
+    <string name="local_mail_broke_off">%1$s ilə əlaqə kəsildi. Yenidən cəhd edin.</string>
 </resources>

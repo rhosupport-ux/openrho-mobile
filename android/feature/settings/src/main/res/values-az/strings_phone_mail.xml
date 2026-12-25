@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Bu cihazda (%1$s) poçt</string>
+    <string name="settings_phone_mail_intro">Bu cihaz (%1$s) poçtunuzu özü gətirir və onun üzərindəki model sizə nəyin sizə lazım olduğunu deyir. Bizə və ya kompüterinizə heç nə göndərilmir.</string>
+    <string name="settings_phone_mail_no_model">Bir model əldə edin, o, nəyin vacib olduğunu deyəcək.</string>
+    <string name="settings_phone_mail_check">İndi yoxla</string>
+    <string name="settings_phone_mail_checking">Yoxlanır…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Son baxış: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Özü yoxlasın</string>
+    <string name="settings_phone_mail_by_itself_footer">Təxminən hər 15 dəqiqədən bir, telefon hərəkətsiz olduqda daha az. Nəsə sizə lazım olanda bildiriş alırsınız.</string>
+    <string name="settings_phone_mail_no_notices">Bu tətbiq üçün bildirişlər söndürülüb, ona görə bildiriş almayacaqsınız. Onları Android ayarlarında yandırın.</string>
+    <string name="settings_phone_mail_matters">Sizə lazımdır</string>
+    <string name="settings_phone_mail_unsorted">Hələ çeşidlənməyib</string>
+    <string name="settings_phone_mail_rest">Təcili heç nə yoxdur (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Model deyir: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Göndərən yoxdur</string>
+    <string name="settings_phone_mail_no_subject">Mövzu yoxdur</string>
+    <string name="settings_phone_mail_boxes">Poçt qutuları</string>
+    <string name="settings_phone_mail_add">Poçt qutusu əlavə et</string>
+    <string name="settings_phone_mail_address">Poçt ünvanı</string>
+    <string name="settings_phone_mail_app_password">Tətbiq parolu</string>
+    <string name="settings_phone_mail_server">Server, məsələn imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">O yalnız oxuyur: poçt qutunuzda heç nə dəyişmir və məktublar oxunmamış qalır. Parol bu cihazda (%1$s) qalır.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Tətbiq parolu %1$s tərəfindən yalnız bu tətbiq üçün yaradılan paroldur. Onu orada istənilən vaxt geri ala bilərsiniz. O, bu cihazda (%2$s) qalır.</string>
+    <string name="settings_phone_mail_make_password">%1$s-də necə yaratmaq olar</string>
+    <string name="settings_phone_mail_no_password_here">%1$s tətbiqləri yalnız öz giriş səhifəsi vasitəsilə içəri buraxır. Bu, burada hələ işləmir.</string>
+    <string name="settings_phone_mail_read_why">%1$s-də səbəbi oxuyun</string>
+    <string name="settings_phone_mail_server_more">Poçt şirkətinizin kömək səhifəsində onun IMAP serveri göstərilir. Port demək olar ki, həmişə 993-dür.</string>
+    <string name="settings_phone_mail_remove">Sil</string>
+    <string name="settings_phone_mail_remove_title">Bu poçt qutusu silinsin?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s üçün parol və onunla oxunan hər şey bu cihazdan (%2$s) çıxır. Poçtunuz olduğu yerdə qalır.</string>
+    <string name="settings_phone_mail_keep">Saxla</string>
+</resources>
