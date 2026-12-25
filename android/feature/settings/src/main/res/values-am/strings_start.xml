@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">ነጻ ሞዴል</string>
     <string name="settings_start_brain_here_note">በራስዎ ኮምፒውተር ላይ ይሰራል፣ ወጪ የለውም። አጠቃቀሙን እናሳይዎታለን</string>
     <string name="settings_start_keep_title">የእርስዎ ክፍለ ጊዜዎችና ፋይሎች ከእርስዎ ጋር ይቆያሉ።</string>
+    <string name="settings_start_keep_note">የሚልኩት ወደመረጡት ሞዴል እና ወደሚያበሩት አገናኞች ይሄዳል።</string>
     <string name="settings_start_keep_action">መልእክት ላክ፣ የት እንደሚሄድ ይመልከቱ</string>
     <string name="settings_start_hands_title">እጆችን ይስጡት።</string>
     <string name="settings_start_hands_intro">የሚጠቀማቸውን ይምረጡ። በኋላ መቀየር ይችላሉ።</string>

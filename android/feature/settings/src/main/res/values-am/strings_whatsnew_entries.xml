@@ -195,4 +195,22 @@
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">ኮድ እንደቀድሞው ይሠራል፣ ከሁሉም መሳሪያዎች ጋር።</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_3">የክፍለ ጊዜ ትር የሌለው አገልጋይ ዝርዝሩን ልክ እንደነበረው ያቆየዋል።</string>
     <string name="settings_whatsnew_entry_chat_and_code_example">ከዝርዝሩ በላይ ያለውን ክፍለ ጊዜ ይንኩ፣ ከዚያ ርዕስ የሌለው ክፍለ ጊዜ</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">ለእርስዎ</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“ያመለጠዎትን ይዩ” አሁን “ለእርስዎ” ሆኗል፤ አንድ ውይይት ማየት የሚገባውን አንድ ነገር ያሳይዎታል፣ የሚያስፈልገውንም አንድ ጥያቄ ይጠይቃል።</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">አንድ ምርጫ ይንኩ፣ ወይም በራስዎ ቃላት ይጻፉ። መልስዎ እንደ ተራ መልእክት ወደዚያ ውይይት ይሄዳል።</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“በኋላ” ካርዱን ለሚቀጥለው ጊዜ ያቆየዋል። “ተጠናቋል” ያስቀምጠዋል፣ “ቀልብስ” ደግሞ ይመልሰዋል።</string>
+    <string name="settings_whatsnew_entry_for_you_example">ከውይይቶችዎ በላይ ያለውን “ለእርስዎ” ይክፈቱና የመጀመሪያውን ካርድ ይመልሱ</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">በዚህ ስልክ ላይ ያሉ ሞዴሎች</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">ሞዴሎች በስልኩ ላይ በራሱ መመለስ ይችላሉ፤ በነፃ እና ያለ ኢንተርኔት። አንድ አገናኝ እንዲጠቀምባቸው ካልፈቀዱ በስተቀር ቃላትዎ በስልኩ ላይ ይቆያሉ።</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">የሚስማማዎትን ሞዴል ይምረጡ፣ ምን ያህል ቦታ እንደሚይዝ ይመልከቱ፣ ማውረዱንም ያቁሙ ወይም ይቀጥሉ።</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">ውይይቱን በኮምፒውተርዎ ላይ ይቀጥሉ፦ የውይይቱ ምናሌ የኮምፒውተሩን ስም የያዘ “በ… ላይ ቀጥል” አለው።</string>
+    <string name="settings_whatsnew_entry_phone_models_example">ቅንብሮችን ይክፈቱ፣ ከዚያ በዚህ ስልክ ላይ ያሉ ሞዴሎችን</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">አሁን የሚሠሩ</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">አገልጋዮች ላስቀመጡት እያንዳንዱ ኮምፒውተር አንድ ገጽ አላቸው፦ እንዴት እየሠራ እንደሆነ እና አሁን በእሱ ላይ የሚሠሩ ውይይቶች።</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">ውይይትን ለመክፈት ይንኩት፣ በሌላ ኮምፒውተር ላይ ቢሆንም፦ ስልኩ መጀመሪያ ወደዚያ ይቀየራል።</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">እርስዎን ይክፈቱ፣ ከዚያ አገልጋዮችን፣ ከዚያ “አሁን የሚሠሩ”ን</string>
 </resources>
