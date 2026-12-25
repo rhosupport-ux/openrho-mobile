@@ -3,16 +3,52 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Աշխատում է</string>
     <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Պատրաստ է</string>
+    <string name="session_state_pull_request_open">Pull request-ը բաց է</string>
+    <string name="session_state_merged">Միավորված է</string>
+    <string name="session_state_needs_you">Ձեր կարիքն ունի</string>
+    <string name="session_state_needs_you_sign_in">Ձեր կարիքն ունի՝ մուտք գործեք</string>
+    <string name="session_state_working">Աշխատում է</string>
+    <string name="session_state_waiting">Սպասում է</string>
+    <string name="session_state_waiting_timer">Սպասում է ժամանակաչափի</string>
     <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Սպասում է ժամանակաչափի մինչև %1$s</string>
     <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Սպասում է սահմանաչափի</string>
+    <string name="session_state_waiting_limit_until">Սպասում է սահմանաչափի մինչև %1$s</string>
+    <string name="session_state_waiting_agent">Սպասում է գործակալի</string>
+    <string name="session_state_waiting_agent_until">Սպասում է գործակալի մինչև %1$s</string>
     <string name="session_state_stopped">Կանգնեցված է</string>
     <string name="session_state_stopped_error">Կանգնեցված է՝ սխալ</string>
     <string name="session_state_stopped_credit">Կանգնեցված է՝ միջոցները սպառվել են</string>
     <string name="session_state_stopped_limit">Կանգնեցված է՝ պլանի սահմանաչափ</string>
     <string name="session_state_stopped_by_you">Կանգնեցված է՝ ձեր կողմից</string>
+    <string name="session_state_unknown">Անհայտ է</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Գործում է</string>
+    <string name="session_pushed_closed">Փակված է</string>
+    <string name="session_pushed_draft">Սևագիր</string>
+    <string name="session_pushed_conflict">Հակասություն</string>
+    <string name="session_pushed_checks_failed">Ստուգումները ձախողվել են</string>
+    <string name="session_pushed_needs_work">Աշխատանք է պետք</string>
+    <string name="session_pushed_checks_running">Ստուգումները ընթանում են</string>
+    <string name="session_pushed_reviewed">Վերանայված է</string>
+    <string name="session_pushed_pushed">Ուղարկված է</string>
     <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Ուղարկված է ուղիղ %1$s-ին</string>
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d ֆայլ, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d ֆայլ, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">ևս %1$d</item>
+        <item quantity="other">ևս %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Բացել կայքը</string>
+    <string name="session_pushed_view_pull_request">Դիտել pull request-ը</string>
+    <string name="session_pushed_open_pull_request">Բացել pull request-ը</string>
+    <string name="session_pushed_sign_in">Մուտք գործեք GitHub ձեր համակարգչում՝ այստեղ ստուգումները տեսնելու համար։</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Ցույց տալ աշխատող ենթագործակալները, սկրիպտներն ու Shell-երը</string>
     <string name="session_background_work_collapsed_description">Ծալված</string>
@@ -20,6 +56,8 @@
     <string name="session_background_work_open_subagent_label">Բացել ենթագործակալի նիստը</string>
     <string name="session_background_work_show_shell_label">Ցույց տալ Shell-ի ելքը</string>
     <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Խորհուրդ է տրվում</string>
+    <string name="session_for_you_placeholder">Ասեք սեփական խոսքերով</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Ցույց տալ նպատակը</string>
     <string name="session_goal_following">Հետևում է նպատակին</string>
@@ -61,6 +99,7 @@
     <string name="session_delivery_queue">Հերթագրել</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Ընտրեք՝ որտեղ սկսել նիստը</string>
+    <string name="session_draft_computer_choose">Ընտրել համակարգիչը</string>
     <string name="session_project_choose_folder">Ընտրել թղթապանակ…</string>
     <string name="session_project_all_projects">Բոլոր նախագծերը</string>
     <string name="session_project_selected_description">Ընտրված է</string>
@@ -74,9 +113,19 @@
     <string name="session_folder_empty_title">Թղթապանակներ չկան</string>
     <string name="session_folder_search_empty_title">«%1$s»-ի համար արդյունք չկա</string>
     <string name="session_folder_search_empty_message">Ստուգեք ուղղագրությունը կամ նոր որոնում փորձեք։</string>
+    <string name="session_files_title">Ֆայլեր</string>
+    <string name="session_files_search">Որոնել ֆայլեր</string>
+    <string name="session_files_menu">Ավելին</string>
+    <string name="session_files_show_hidden">Ցույց տալ թաքնված ֆայլերը</string>
+    <string name="session_files_empty">Այս պանակում ոչինչ չկա։</string>
+    <string name="session_files_no_match">Այդ անունով ֆայլ չկա։</string>
+    <string name="session_files_open_failed">Չհաջողվեց բացել պանակը</string>
+    <string name="session_files_search_failed">Չհաջողվեց որոնել այս պանակում</string>
+    <string name="session_files_add_to_message">Ավելացնել հաղորդագրությանը</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Խմբագրել սերվերը…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Ի՞նչ անենք սկզբում։</string>
     <string name="session_starter_prompt_pick_label">Մուտքագրել հաղորդագրության մեջ</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Չհաջողվեց վերանվանել</string>
@@ -92,6 +141,10 @@
     <string name="session_fork">Ստեղծել ճյուղ</string>
     <string name="session_toggle_on_description">Միացված</string>
     <string name="session_toggle_off_description">Անջատված</string>
+    <string name="session_menu_thinking">Մտածում</string>
+    <string name="session_menu_thinking_open">Միշտ բաց</string>
+    <string name="session_menu_thinking_folded">Ծալված</string>
+    <string name="session_menu_thinking_hidden">Թաքնված</string>
     <string name="session_guard_menu_title">Որքա՞ն ազատ կարող է աշխատել</string>
     <string name="session_guard_mode_ask">Նախ հարցնել ինձ</string>
     <string name="session_guard_mode_big">Հարցնել կարևոր բաների դեպքում</string>
@@ -107,8 +160,18 @@
     <string name="session_sheet_unknown_description">Անհայտ</string>
     <string name="session_sheet_context_tokens">%1$s թոքեն</string>
     <string name="session_sheet_cost">Արժեք</string>
+    <string name="session_timers">Ժամանակաչափեր</string>
+    <string name="session_timers_every">Ամեն %1$s</string>
+    <string name="session_timers_next">Հաջորդը՝ %1$s</string>
+    <string name="session_timers_waits">Սպասում է %1$s-ին</string>
+    <string name="session_timers_paused">Դադարեցված է</string>
+    <string name="session_timers_last_failed">Վերջին գործարկումը ձախողվեց</string>
+    <string name="session_timers_options">%1$s-ի ընտրանքներ</string>
+    <string name="session_timers_pause">Դադարեցնել</string>
+    <string name="session_timers_resume">Շարունակել</string>
     <string name="session_timers_delete">Ջնջել ժամաչափը</string>
     <string name="session_timers_delete_title">Ջնջե՞լ այս ժամաչափը</string>
+    <string name="session_timers_failed">Չհաջողվեց փոխել ժամանակաչափը</string>
     <string name="session_sheet_media">Մեդիա</string>
     <string name="session_sheet_media_value">Ֆայլեր և հղումներ</string>
     <string name="session_delete_session">Ջնջել նիստը</string>
@@ -172,6 +235,7 @@
     <string name="session_menu_export_collapsed_description">Ծալված</string>
     <string name="session_info">Նիստի տվյալները</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Շարունակել %1$s-ում</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Չհաջողվեց բեռնել նիստը</string>
     <string name="session_location_share_failed_title">Չհաջողվեց կիսվել տեղանքով</string>
@@ -274,10 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Ուղարկել հաղորդագրություն</string>
     <string name="session_stop_description">Կանգնեցնել</string>
+    <string name="session_talk_title">Խոսեք Rho-ի հետ</string>
     <string name="session_talk_how">Ասեք ձեր ուզածը և դադար տվեք. Rho-ն կպատասխանի բարձրաձայն: Կանգնեցնելու համար խոսեք նրա խոսելու ընթացքում կամ հպեք գնդակին:</string>
     <string name="session_talk_stays_here">Անվճար է, բանալի պետք չէ: Ձեր ձայնը մնում է այս սարքում. այս չատ են ուղարկվում միայն բառերը:</string>
     <string name="session_talk_leaves">Բանալի պետք չէ: Այս սարքը դեռ չի կարող ինքնուրույն ձեր լեզվով խոսքը վերածել բառերի, ուստի խոսքի ծառայությունը դա անում է արտադրողի սերվերներում: Բառերն ուղարկվում են այս չատ:</string>
     <string name="session_talk_needs_key">Ձեր ընտրած ձայնը դեռ բանալի չունի: Մինչ այդ կարող եք խոսել անվճար:</string>
+    <string name="session_talk_needs_update">Ձեր ընտրած ձայնը պահանջում է ավելի նոր OpenRho ձեր համակարգչում։ Մինչ այդ կարող եք խոսել անվճար։</string>
+    <string name="session_talk_start">Սկսել խոսել</string>
     <string name="session_start_voice_call_description">Սկսել ձայնային զանգ</string>
     <string name="session_model_level_default">Լռելյայն</string>
 
@@ -314,10 +381,19 @@
     <string name="session_delivery_waiting_to_send">Սպասում է ուղարկման</string>
     <string name="session_create_failed">Չհաջողվեց ստեղծել նիստը։</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Թարմացրեք OpenRho-ն այս համակարգչում՝ այստեղ ինչ-որ բան սկսելու համար։</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Չհաջողվեց միացնել %1$s-ը։ Հաղորդագրությունը սպասում է։</string>
+    <string name="session_chat_connectors_title">Կապակցիչներ</string>
+    <string name="session_chat_connectors_loading">Բեռնվում է…</string>
+    <string name="session_chat_connectors_empty">Այս համակարգիչը կապակցիչներ չի առաջարկում։</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Կարդում է մի փոքր ավելին՝ %1$s թոքեն</string>
+    <string name="session_chat_connectors_not_ready">Կապակցված չէ</string>
+    <string name="session_chat_connectors_connect_hint">Կապակցեք այն ձեր համակարգչում։</string>
     <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Միացվածը յուրաքանչյուր պատասխանին մի փոքր ավելացնում է՝ մոտ %1$s թոքեն։</string>
+    <string name="session_chat_connectors_free">Ամեն ինչ անջատված է։ Միացրեք այն, ինչ պետք է այս զրույցին։ Յուրաքանչյուրը յուրաքանչյուր պատասխանին մի փոքր ավելացնում է։</string>
     <string name="session_switch_agent_failed">Չհաջողվեց փոխել գործակալը՝ %1$s</string>
     <string name="session_switch_model_failed">Չհաջողվեց փոխել մոդելը՝ %1$s</string>
     <string name="session_pending_send_now_failed_details">Չհաջողվեց հիմա ուղարկել սպասող հաղորդագրությունը՝ %1$s</string>
@@ -362,6 +438,11 @@
     <string name="session_context_accessibility_value">Օգտագործված է %2$s թոքենի %1$d%%-ը</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Նայիր իմ Ներբեռնումները և ասա, թե ինչը կարելի է հեռացնել։ Դեռ ոչինչ մի փոխիր։</string>
+    <string name="session_no_models_title">Մնաց մեկ բան՝ ձեր համակարգչում</string>
+    <string name="session_no_models_note">Այնտեղ OpenRho-ն հարցնում է, թե ինչով մտածի։ Ընտրեք մեկը, և կարող եք խոսել դրա հետ այստեղից։</string>
+    <string name="session_no_models_done">Պատրաստ է, սկսել</string>
+    <string name="session_starter_set_up">Օգնիր ինձ կարգավորել %1$s-ը OpenRho-ում։</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Չհաջողվեց թարմացնել արտածումը</string>

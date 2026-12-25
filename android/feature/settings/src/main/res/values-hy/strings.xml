@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Արտաքին տեսք</string>
     <string name="settings_appearance_mode_header">Ռեժիմ</string>
+    <string name="settings_appearance_mode_menu">Բաց կամ մուգ</string>
     <string name="settings_appearance_theme">Թեմա</string>
 
     <!-- Appearance › Themes -->
@@ -54,7 +55,13 @@
     <string name="settings_notifications_title">Ծանուցումներ</string>
     <string name="settings_email_support">Գրել աջակցությանը</string>
     <string name="settings_privacy_policy">Գաղտնիության քաղաքականություն</string>
+    <string name="settings_licenses_title">Բաց կոդով լիցենզիաներ</string>
+    <string name="settings_notifications_kind_needs_you">Ձեր կարիքն ունի</string>
+    <string name="settings_notifications_kind_finished">Ավարտված է</string>
+    <string name="settings_notifications_kind_failed">Ինչ-որ բան սխալ ընթացավ</string>
     <string name="settings_notifications_kind_other_agents">Ձեր Claude-ի կամ Codex-ի հարցումները</string>
+    <string name="settings_notifications_hide_words">Թաքցնել բառերը կողպէկրանին</string>
+    <string name="settings_notifications_hide_words_summary">Բառերի թաքցման դեպքում ծանուցումը միայն ասում է, որ ձեր գործակալն ավարտել է կամ ձեր կարիքն ունի։</string>
     <string name="settings_notifications_off_footer">Ստացեք ծանուցում, երբ նիստն ավարտվում է, հարց է տալիս կամ թույլտվություն է պահանջում։</string>
     <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում OpenRho-ի ծանուցումներն անջատված են։</string>
     <string name="settings_notifications_unsupported_footer">Այս սերվերը չի աջակցում ծանուցումներ։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
@@ -204,6 +211,29 @@
     <string name="settings_connections_remove_description">%1$s-ը կդադարի օգտագործել այս հաշիվը %2$s-ում։</string>
     <string name="settings_connections_needs_sign_in">Անհրաժեշտ է մուտք</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Հմտություններ</string>
+    <string name="settings_skills_empty">%1$s-ում դեռ հմտություններ չկան։ Ավելացրեք դրանք այնտեղ՝ OpenRho-ում։</string>
+    <string name="settings_skills_load_failed_title">Չհաջողվեց բեռնել հմտությունները</string>
+    <string name="settings_skills_loading">Հմտությունները բեռնվում են</string>
+    <string name="settings_skills_on">Միացված է</string>
+    <string name="settings_skills_gone">Այս հմտությունն այլևս չկա</string>
+    <string name="settings_skills_turn_failed_on">Չհաջողվեց միացնել %1$s-ը</string>
+    <string name="settings_skills_turn_failed_off">Չհաջողվեց անջատել %1$s-ը</string>
+    <string name="settings_connectors_title">Կապակցիչներ</string>
+    <string name="settings_connectors_empty">%1$s-ում դեռ կապակցիչներ չկան։ Ավելացրեք դրանք այնտեղ՝ OpenRho-ում։</string>
+    <string name="settings_connectors_load_failed_title">Չհաջողվեց բեռնել կապակցիչները</string>
+    <string name="settings_connectors_loading">Կապակցիչները բեռնվում են</string>
+    <string name="settings_connectors_state_ready">Պատրաստ է</string>
+    <string name="settings_connectors_state_connecting">Կապվում է</string>
+    <string name="settings_connectors_state_needs_sign_in">Պետք է մուտք գործել</string>
+    <string name="settings_connectors_state_off">Անջատված է</string>
+    <string name="settings_connectors_state_failed">Չհաջողվեց կապակցվել</string>
+    <string name="settings_connectors_sign_in">Մուտք գործել</string>
+    <string name="settings_connectors_sign_in_on_computer">Մուտք գործեք %1$s-ում</string>
+    <string name="settings_connectors_change_at_computer">Փոխեք սա %1$s-ում</string>
+    <string name="settings_connectors_try_again">Փորձել նորից</string>
+    <string name="settings_connectors_sign_in_failed">Չհաջողվեց մուտք գործել %1$s</string>
+    <string name="settings_connectors_may">Ինչ կարող են անել գործակալները %1$s-ով</string>
     <string name="settings_connectors_may_allow">Թույլատրված է</string>
     <string name="settings_connectors_may_ask">Հարցնել</string>
     <string name="settings_connectors_may_never">Երբեք</string>
@@ -212,6 +242,15 @@
     <string name="settings_connectors_allow_away">Այն կօգտագործի %1$s-ը առանց հարցնելու՝ ձեր համակարգչում նույնպես:</string>
     <string name="settings_connectors_no_lock">Այս հեռախոսը չունի էկրանի կողպեք: Կարգավորեք այն Android-ի կարգավորումներում, ապա կրկին ընտրեք «Թույլատրված է»:</string>
     <string name="settings_connectors_may_note">Հարցնել. գործակալներն ամեն անգամ հարցնում են օգտագործելուց առաջ: Թույլատրված է. նրանք հարցնում են միայն ուղարկելուց կամ ջնջելուց առաջ: Երբեք. ոչ մի գործակալ չի օգտագործում: Կարդում է, մինչև ընտրեք. գործակալները կարդում են դրանով և հարցնում ինչ-որ բան փոխելուց առաջ:</string>
+    <string name="settings_connectors_change_failed">Չհաջողվեց փոխել %1$s-ը</string>
+    <string name="settings_connectors_unknown_reason">Համակարգիչը չասաց, թե ինչ է այս կապակցիչը։</string>
+    <string name="settings_connectors_reason_title">Չհաջողվեց կապակցել %1$s-ը</string>
+    <string name="settings_capabilities_unreachable_title">Չհաջողվեց կապ հաստատել %1$s-ի հետ</string>
+    <string name="settings_capabilities_unreachable_description">Ստուգեք, որ այն միացված է և OpenRho-ն բաց է։</string>
+    <string name="settings_capabilities_unreachable">Չհաջողվեց կապ հաստատել %1$s-ի հետ։ Ստուգեք, որ այն միացված է և OpenRho-ն բաց է։</string>
+    <string name="settings_capabilities_update_title">Թարմացրեք OpenRho-ն %1$s-ում</string>
+    <string name="settings_capabilities_update_description">Դրա տարբերակը դեռ չունի այս ցանկը։</string>
+    <string name="settings_capabilities_too_old">Այնտեղի OpenRho-ն դրա համար շատ հին է։ Թարմացրեք և փորձեք նորից։</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Միացված</string>
@@ -277,8 +316,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Ձայնը, որը Android-ն օգտագործում է ձեր լեզվի համար</string>
     <string name="settings_voice_read_aloud_numbered">Ձայն %1$d</string>
     <string name="settings_voice_read_aloud_footer">Ներբեռնեք այլ ձայներ Android-ի տեքստի հնչեցման կարգավորումներից։</string>
+    <string name="settings_voice_read_aloud_footer_phone">Կարգավորումներ, Մոդելներ այս սարքում (%1$s) ունի ևս մեկը՝ %2$s, անգլերենի համար։</string>
+    <string name="settings_voice_read_aloud_downloaded">Ներբեռնված է · կարդում է անգլերեն</string>
     <string name="settings_voice_read_aloud_sample">Ողջույն, ես Rho-ն եմ։ Այսպես եմ կարդում ձեր պատասխանները։</string>
     <string name="settings_voice_read_aloud_failed">Չհաջողվեց նվագարկել այս ձայնը։</string>
+    <string name="settings_voice_key_signed_in">Մուտք գործած է</string>
     <string name="settings_voice_calls_header">Զանգեր</string>
     <string name="settings_voice_raise_to_talk_hint">Միացնել կամ անջատել զանգի մեկնարկը ականջի բարձրախոսով, երբ նիստում հեռախոսը մոտեցնում եք ականջին</string>
     <string name="settings_voice_enable">Միացնել ձայնը</string>
@@ -369,4 +411,40 @@
     <string name="settings_pairing_point_camera">Տեսախցիկն ուղղեք դեպի QR կոդը</string>
     <string name="settings_pairing_paste_link">Տեղադրել զուգակցման հղումը</string>
     <string name="settings_pairing_computer_hint">Ձեր սերվերում բացեք OpenRho դեսքթոփի Կարգավորումներ → Զուգակցումը, կամ գործարկեք rho pair տերմինալում։</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Հիմա աշխատում է</string>
+    <string name="settings_at_work_now_checking">Ստուգվում է…</string>
+    <string name="settings_at_work_now_at_work">Աշխատում է</string>
+    <string name="settings_at_work_now_quiet">Հանգիստ է</string>
+    <string name="settings_at_work_now_off">Անջատված է կամ անհասանելի է</string>
+    <string name="settings_at_work_now_sign_in_failed">Մուտքը ձախողվեց</string>
+    <string name="settings_at_work_now_processor">Պրոցեսոր</string>
+    <string name="settings_at_work_now_memory">Հիշողություն</string>
+    <string name="settings_at_work_now_disk">Սկավառակ</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% զբաղված է</string>
+    <string name="settings_at_work_now_free">%1$s ազատ է</string>
+    <string name="settings_at_work_now_free_of">%2$s-ից %1$s ազատ է</string>
+    <string name="settings_at_work_now_not_known">Անհայտ է</string>
+    <string name="settings_at_work_now_gigabytes">%1$s ԳԲ</string>
+    <string name="settings_at_work_now_low">Ցածր</string>
+    <string name="settings_at_work_now_update">Սա տեսնելու համար թարմացրեք OpenRho-ն այս համակարգչում</string>
+    <string name="settings_at_work_now_add_computer">Ավելացրեք համակարգիչ՝ նրա գործակալներին տեսնելու համար։</string>
+    <string name="settings_at_work_now_last_seen">Վերջին անգամ տեսնվել է %1$s</string>
+    <string name="settings_at_work_now_just_now">հենց նոր</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d ր առաջ</string>
+    <string name="settings_at_work_now_hours_ago">%1$d ժ առաջ</string>
+    <string name="settings_at_work_now_days_ago">%1$d օր առաջ</string>
+    <string name="settings_at_work_now_helper_one">և 1 օգնական</string>
+    <string name="settings_at_work_now_helpers_many">և %1$d օգնական</string>
+    <string name="settings_at_work_now_untitled">Նոր զրույց</string>
+    <string name="settings_at_work_now_opens">Բացում է այս զրույցը</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, ցածր</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s և 1 օգնական</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s և %3$d օգնական</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s և 1 օգնական</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s և %2$d օգնական</string>
 </resources>

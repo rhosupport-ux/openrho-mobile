@@ -1,21 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Այս հեռախոսը</string>
+    <string name="local_this_tablet">Այս պլանշետը</string>
+    <string name="local_chat_gone">Այս զրույցն այլևս չկա</string>
     <string name="local_chat_delete_failed">Չհաջողվեց ջնջել այս զրույցը</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Չհաջողվեց պահել այս զրույցը այս սարքում (%1$s)</string>
     <string name="local_still_answering">Դեռ պատասխանում է։ Նախ կանգնեցրեք այն կամ սպասեք։</string>
     <string name="local_answering_elsewhere">Դեռ պատասխանում է մեկ այլ զրույցում։ Նախ կանգնեցրեք այն կամ սպասեք։</string>
     <string name="local_text_only">Այս %1$s-ի մոդելը միայն տեքստ է կարդում։ Ուղարկեք սա ձեր համակարգչին։</string>
     <string name="local_no_words">Մոդելը կանգ առավ նախքան պատասխանելը։ Ասեք այլ բառերով կամ ընտրեք ավելի մեծ մոդել։</string>
     <string name="local_model_stopped">Այս %1$s-ի մոդելը կանգ առավ։ Կրկին ուղարկեք հաղորդագրությունը կամ ընտրեք ավելի փոքր մոդել։</string>
     <string name="local_left_the_app">Պատասխանն ընդհատվեց, երբ դուրս եկաք հավելվածից։ Այս %1$s-ի մոդելը կարող է պատասխանել միայն այն ժամանակ, երբ հավելվածը բաց է։</string>
+    <string name="local_question_answered">Այս հարցին արդեն պատասխանվել է</string>
     <string name="local_tool_stopped">Կանգնեցված է</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s-ը չպատասխանեց։</string>
+    <string name="local_hand_over_too_old">%1$s-ը դեռ չի կարող ընդունել զրույց։ Թարմացրեք OpenRho-ն այնտեղ։</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Չհաջողվեց փոխանցել այս զրույցը %1$s-ին։ %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Այս սարքում (%1$s) մոդել չկա։ Ստացեք մեկը Կարգավորումներում՝ Մոդելներ բաժնում։</string>
+    <string name="local_model_gone">Այս զրույցի մոդելն այլևս չկա այս սարքում (%1$s)։ Ընտրեք մեկ այլ մոդել։</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Մուտքը փակվեց, ուստի ոչինչ չփոխվեց։ Կրկին հպեք, երբ պատրաստ լինեք։</string>
     <string name="local_connector_sign_in_failed">Այստեղ մուտք գործել չհաջողվեց։ Եթե միացուցչի ստեղծողը ձեզ բանալի է տվել, տեղադրեք այն և կրկին փորձեք։</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Այս հասցեից պատասխան չեղավ։ Ստուգեք այն և արդյոք այս %1$s-ը միացված է համացանցին։</string>
+    <string name="local_connector_not_a_connector">Այս հասցեն պատասխանում է, բայց ոչ որպես կապակցիչ։ Ստուգեք այն ձեզ տվողի մոտ։</string>
+    <string name="local_connector_already_here">Այս կապակցիչն արդեն այստեղ է։</string>
+    <string name="local_connector_no_tools">Այս կապակցիչը դեռ գործիքներ չունի։</string>
+    <string name="local_connector_bad_address">Սա հասցե չէ։ Այն պետք է նման լինի https://example.com/mcp-ին։</string>
+    <string name="local_connector_full">%1$d գործիք միացված է, և հեռախոսի մոդելը չի կարող ավելիին զանազանել։ Սկզբում անջատեք մեկը։</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Այս սարքը (%1$s) չկարողացավ պահել սա։ Ստուգեք՝ տեղ մնացե՞լ է։</string>
 </resources>
