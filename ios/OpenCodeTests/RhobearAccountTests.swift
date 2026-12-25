@@ -80,12 +80,14 @@ struct RhobearAccountTests {
       "POST /v1/account/ssh-keys": (409, #"{"error":"ssh_key_exists"}"#),
     ], recording: requests)
     #expect(try await bought.servers(account) == [RhobearServer(id: "s1", host: "192.0.2.7", user: "space"), RhobearServer(id: "s2")])
-    try await bought.letIn(account, publicKey: "ecdsa-sha2-nistp256 AAAA openrho-iphone")
+    #expect(try await bought.letIn(account, publicKey: "ecdsa-sha2-nistp256 AAAA openrho-iphone") == [:])
+    let taken = client(["POST /v1/account/ssh-keys": (201, #"{"id":"k1","servers":[{"id":"s1","keys":"on_server","ssh":"open"},{"id":"s2","keys":"offline"}]}"#)])
+    #expect(try await taken.letIn(account, publicKey: "k") == ["s1": "on_server", "s2": "offline"])
     let sent = try #require(requests.all.withLock { $0.last?.httpBody })
     #expect((try JSONSerialization.jsonObject(with: sent) as? [String: String])?["publicKey"] == "ecdsa-sha2-nistp256 AAAA openrho-iphone")
     #expect(try await client(["GET /v1/account/ssh-keys": (200, #"{"keys":[]}"#)]).servers(account) == [], "a cloud that doesn't list them yet")
     let full = client(["POST /v1/account/ssh-keys": (409, #"{"error":"too_many_ssh_keys"}"#)])
-    await #expect(throws: RhobearAccountError(code: "too_many_ssh_keys", status: 409)) { try await full.letIn(account, publicKey: "k") }
+    await #expect(throws: RhobearAccountError(code: "too_many_ssh_keys", status: 409)) { _ = try await full.letIn(account, publicKey: "k") }
   }
 
   @Test

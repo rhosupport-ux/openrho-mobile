@@ -33,7 +33,7 @@ struct MachineAtTheDoor: View {
           Button("Try Again") { send(.askAgainTapped(computerID: computer.id)) }
             .openCodeSecondaryButton()
         }
-      case .notLetIn, .tooManyKeys:
+      case .notLetIn, .tooManyKeys, .serverTooOld:
         Button("Try Again") { send(.askAgainTapped(computerID: computer.id)) }
           .openCodeSecondaryButton()
       default: EmptyView()

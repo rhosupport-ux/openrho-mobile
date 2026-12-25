@@ -40,13 +40,16 @@ struct TerminalsFeature: Reducer {
     var hasTmux = true
     /// A fingerprint, or the line for this iPhone’s key: what the words of an ssh `reach` speak of.
     var detail: String?
-    var isBought = false
+    /// Of a server bought with the account.
+    var boughtID: String?
+
+    var isBought: Bool { boughtID != nil }
 
     init(server: OpenCodeServer) { self.server = server }
 
     init(_ machine: OwnMachine) {
       self.init(server: machine.server)
-      isBought = machine.boughtID != nil
+      boughtID = machine.boughtID
     }
 
     var id: String { server.persistenceID }
@@ -89,6 +92,8 @@ struct TerminalsFeature: Reducer {
     case lettingIn, notLetIn
     /// The account holds as many keys as it can.
     case tooManyKeys
+    /// A bought server whose OpenRho can’t take a phone’s key yet.
+    case serverTooOld
 
     init?(atTheDoor error: OpenCodeClientError) {
       switch error.refusal {
@@ -102,7 +107,7 @@ struct TerminalsFeature: Reducer {
     /// Asked again only when the person says so: a server shuts out whoever keeps failing at its door.
     var waitsForPerson: Bool {
       switch self {
-      case .newServer, .changedServer, .keyNotThere, .lettingIn, .notLetIn, .tooManyKeys: true
+      case .newServer, .changedServer, .keyNotThere, .lettingIn, .notLetIn, .tooManyKeys, .serverTooOld: true
       case .waiting, .here, .off, .notAllowed, .unsupported, .signInFailed: false
       }
     }
@@ -123,6 +128,7 @@ struct TerminalsFeature: Reducer {
         "This computer doesn’t know your iPhone yet. Run this line once in a terminal on it, signed in as the same user. It adds this iPhone’s key and changes nothing else."
       case .lettingIn: "Letting this iPhone in…"
       case .notLetIn: "This server hasn’t let your iPhone in yet. It may be off or still starting."
+      case .serverTooOld: "This server can’t take a phone’s key yet. Update OpenRho on it, then try again."
       case .tooManyKeys: "Your account already holds as many keys as it can. Remove one on your account page, then try again."
       }
     }
@@ -166,7 +172,7 @@ struct TerminalsFeature: Reducer {
     case serversRead([RhobearServer])
     /// How a bought server answered with this iPhone’s key on it.
     case letIn(computerID: String, Result<TerminalList, OpenCodeClientError>)
-    case letInFailed(computerID: String, isFull: Bool)
+    case letInFailed(computerID: String, Reach)
   }
 
   nonisolated private enum CancelID: Hashable, Sendable { case watch, open, servers, letIn(String) }
@@ -316,9 +322,9 @@ struct TerminalsFeature: Reducer {
         let opens = found(&state, state.computers[index])
         return .merge(opens, watch(state))
 
-      case let .letInFailed(id, isFull):
+      case let .letInFailed(id, reach):
         guard let index = state.computers.firstIndex(where: { $0.id == id }) else { return .none }
-        return notLetIn(&state, index, isFull ? .tooManyKeys : .notLetIn)
+        return notLetIn(&state, index, reach)
       }
     }
   }
@@ -370,9 +376,17 @@ struct TerminalsFeature: Reducer {
     state.computers[index].reach = .lettingIn
     state.computers[index].terminals = []
     return .run { [cloud, client, clock] send in
-      do throws(RhobearAccountError) { try await cloud.letIn(account, publicKey: error.message) } catch {
-        return await send(.letInFailed(computerID: computer.id, isFull: error.code == "too_many_ssh_keys"))
+      let shut: Reach?
+      do throws(RhobearAccountError) {
+        shut = switch try await cloud.letIn(account, publicKey: error.message)[computer.boughtID ?? ""] {
+        case "offline", "failed": .notLetIn
+        case "not_supported": .serverTooOld
+        default: nil
+        }
+      } catch {
+        shut = error.code == "too_many_ssh_keys" ? .tooManyKeys : .notLetIn
       }
+      if let shut { return await send(.letInFailed(computerID: computer.id, shut)) }
       var listing: Result<TerminalList, OpenCodeClientError> = .failure(error)
       for wait in Self.letInWaits {
         try await clock.sleep(for: wait)

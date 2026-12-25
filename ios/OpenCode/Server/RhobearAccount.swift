@@ -171,15 +171,19 @@ nonisolated struct RhobearAccountClient: Sendable {
     return answer.servers ?? []
   }
 
-  /// `POST /v1/account/ssh-keys`: the account's servers let this phone's `publicKey` in. One that is there already is fine.
-  func letIn(_ account: RhobearAccount, publicKey: String) async throws(RhobearAccountError) {
-    struct Answer: Decodable {}
+  /// `POST /v1/account/ssh-keys`: the account's servers let this phone's `publicKey` in. How each took it, by its ID:
+  /// `on_server`, `offline` (it goes there when the server is back), `not_supported` or `failed`. Empty when it was there already.
+  func letIn(_ account: RhobearAccount, publicKey: String) async throws(RhobearAccountError) -> [String: String] {
+    struct Place: Decodable { var id: String; var keys: String? }
+    struct Answer: Decodable { var servers: [Place]? }
     do throws(RhobearAccountError) {
-      let _: Answer = try await call(
+      let answer: Answer = try await call(
         "POST", ["v1", "account", "ssh-keys"], account: account, body: ["publicKey": publicKey, "label": "OpenRho on iPhone"]
       )
+      return Dictionary((answer.servers ?? []).map { ($0.id, $0.keys ?? "") }) { first, _ in first }
     } catch {
-      if error.code != "ssh_key_exists" { throw error }
+      if error.code == "ssh_key_exists" { return [:] }
+      throw error
     }
   }
 

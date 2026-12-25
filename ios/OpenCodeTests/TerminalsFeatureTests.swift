@@ -281,7 +281,7 @@ struct TerminalsFeatureTests {
     let clock = TestClock()
     let asked = LockIsolated<[String]>([])
     let store = store(clock: clock)
-    store.dependencies.rhobearAccount = cloud(asked: asked, letsIn: LockIsolated((201, "{}")))
+    store.dependencies.rhobearAccount = cloud(asked: asked, letsIn: LockIsolated((201, #"{"id":"k","servers":[{"id":"s1","keys":"on_server"}]}"#)))
     await store.send(.task)
     await store.receive(\.serversRead)
     #expect(machines.map(\.fingerprints) == [["SHA256:one", "SHA256:two"]])
@@ -318,6 +318,12 @@ struct TerminalsFeatureTests {
     await store.send(.task)
     await store.receive(\.letInFailed)
     #expect(store.state.computers.last?.reach == .tooManyKeys)
+    for (keys, reach) in [("offline", TerminalsFeature.Reach.notLetIn), ("not_supported", .serverTooOld)] {
+      letsIn.setValue((201, #"{"servers":[{"id":"s1","keys":"\#(keys)"}]}"#))
+      await store.send(.askAgainTapped(computerID: shop))
+      await store.receive(\.letInFailed)
+      #expect(store.state.computers.last?.reach == reach)
+    }
     letsIn.setValue((409, #"{"error":"ssh_key_exists"}"#))
     await store.send(.askAgainTapped(computerID: shop))
     await store.receive { $0[case: \.listed]?.computerID == shop }
