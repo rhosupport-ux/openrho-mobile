@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Ilmainen, tämä %1$s</string>
     <string name="settings_voice_page_free_note">Android kuulee sinut ja puhuu; tämän keskustelun oma malli vastaa. Ei avainta.</string>
     <string name="settings_voice_page_free_footer">Rho puhuu äänellä, jonka valitset kohdasta Puhuu.</string>
-    <string name="settings_voice_page_free_value">Istuntosi malli</string>
+    <string name="settings_voice_page_free_value">Keskustelusi malli</string>
     <string name="settings_voice_page_own_key_note">Oman %1$s-avaimesi kanssa</string>
     <string name="settings_voice_page_speaks_talk">Äänipuhelussa</string>
     <string name="settings_voice_page_speaks_aloud">Vastausten ääneen lukeminen</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">Tämä on Google-avain. Google-puhelut toimivat tietokoneesi kautta: lisää avain sinne.</string>
     <string name="settings_voice_page_key_chat">Tämä on %1$s-avain. Ääni vaatii OpenAI-avaimen.</string>
     <string name="settings_voice_page_read_answers">Lue vastaukset ääneen</string>
-    <string name="settings_voice_page_read_answers_footer">Jokainen valmis vastaus istunnossa, jota katsot, luetaan itsestään. Kaiutinkuvaketta napauttamalla sen pysäytät.</string>
+    <string name="settings_voice_page_read_answers_footer">Kaikki valmiit vastaukset avatussa keskustelussa luetaan itsestään. Napauttamalla sen alla olevaa kaiutinkuvaketta pysäytät luennoinnin.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Ilmainen. Sanasi kirjoitetaan ylös tässä laitteessa: %1$s.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Ilmainen. Äänet ovat jo valmiina: %1$s.</string>
-    <string name="settings_voice_page_maker_on_computer">Palvelimellasi</string>
+    <string name="settings_voice_page_maker_on_computer">Tietokoneellasi</string>
     <string name="settings_voice_page_maker_own_address">Oma osoitteesi</string>
     <string name="settings_voice_page_maker_add_another">Lisää toinen</string>
     <string name="settings_voice_page_maker_needs_key">Vaatii avaimen tietokoneellasi</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Kysytään: %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s ei vastannut.</string>
     <string name="settings_voice_page_maker_try_again">Yritä uudelleen</string>
-    <string name="settings_voice_page_maker_needs_update">Päivitä OpenRho palvelimellasi, nähdäksesi mitä %1$s tarjoaa.</string>
+    <string name="settings_voice_page_maker_needs_update">Päivitä OpenRho tietokoneellasi, niin näet mitä %1$s tarjoaa.</string>
     <string name="settings_voice_page_maker_speaks_footer">Valitsemalla mallin ja sitten äänen %1$s lukee vastauksesi.</string>
     <string name="settings_voice_page_maker_hears_footer">Valitsemalla mallin %1$s kirjoittaa sanasi ylös.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s ei listaa malleja. Kirjoita se, jota haluat.</string>

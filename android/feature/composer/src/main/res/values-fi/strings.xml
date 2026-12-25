@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Ladataan agentteja…</string>
     <string name="composer_agent_server_default">Palvelimen oletus</string>
     <string name="composer_agent_default_title">Oletusagentti</string>
-    <string name="composer_agent_default_footer">Uudet istunnot alkavat tällä agentilla. Kukin istunto muistaa valitsemasi agentin.</string>
+    <string name="composer_agent_default_footer">Uudet keskustelut alkavat tällä agentilla. Jokainen keskustelu muistaa valintasi.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Etsin</string>
@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Tarkista oikeinkirjoitus tai kokeile uutta hakua.</string>
     <string name="composer_model_load_failed_title">Mallien lataus epäonnistui</string>
     <string name="composer_model_empty_title">Ei malleja</string>
-    <string name="composer_model_empty_message">Yhdistä palveluntarjoaja OpenRhossa palvelimellasi ja yritä sitten uudelleen.</string>
+    <string name="composer_model_empty_message">Yhdistä palveluntarjoaja OpenRhoon tietokoneellasi ja yritä uudelleen.</string>
     <string name="composer_model_unfavorite">Poista suosikeista</string>
     <string name="composer_model_favorite">Lisää suosikkeihin</string>
     <string name="composer_model_choose_description">Valitse malli</string>
@@ -160,7 +160,7 @@
     <string name="composer_attachment_menu_paste">Liitä</string>
     <string name="composer_attachment_menu_connectors">Liitännät</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Uusi istunto</string>
+    <string name="composer_autocomplete_new_session">Uusi keskustelu</string>
     <string name="composer_autocomplete_skill">Taito</string>
     <string name="composer_autocomplete_subagent">Aliagentti</string>
     <string name="composer_autocomplete_command">Komento</string>
@@ -170,7 +170,7 @@
     <string name="composer_autocomplete_skill_description">Taito, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Aliagentti, %1$s</string>
     <string name="composer_autocomplete_file_description">Tiedosto, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Istunto, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Keskustelu, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Komento, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Komento, %1$s, %2$s</string>
     <!-- Send and upload failures -->
