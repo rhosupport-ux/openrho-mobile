@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">ការដំណើរការសម័យ</string>
     <string name="system_channel_session_updates">បច្ចុប្បន្នភាពសម័យ</string>
     <string name="system_channel_shared_items">ធាតុដែលបានចែករំលែក</string>
+    <string name="system_channel_mail">សារ</string>
     <string name="system_channel_push_attention">ត្រូវការអ្នក</string>
     <string name="system_channel_push_finished">បានបញ្ចប់</string>
     <string name="system_channel_push_failed">បរាជ័យ</string>
@@ -179,4 +180,15 @@
     <string name="system_share_sessions_title">សម័យ</string>
     <string name="system_share_pinned_header">បានខ្ទាស់</string>
     <string name="system_share_recents_header">ថ្មីៗ</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">សារ %1$d ត្រូវការអ្នក</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">សារថ្មី %1$d</item>
+    </plurals>
+    <string name="system_mail_not_sorted">មិនទាន់តម្រៀប។ បើកទំព័រដើម្បីមើលថាអ្វីសំខាន់។</string>
 </resources>

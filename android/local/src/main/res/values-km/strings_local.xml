@@ -35,4 +35,19 @@
     <string name="local_connector_full">ឧបករណ៍ %1$d ត្រូវបានបើក ហើយម៉ូដែលលើទូរសព្ទមិនអាចញែកច្រើនជាងនេះបានទេ។ បិទមួយជាមុនសិន។</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">ឧបករណ៍នេះ (%1$s) មិនអាចរក្សាទុកនេះបានទេ។ ពិនិត្យថាតើវានៅមានទំហំទំនេរឬទេ។</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">ប្រអប់សារនេះមានរួចហើយនៅទីនេះ។</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">មិនអាចរក្សាទុកប្រអប់សារនេះលើ%1$sនេះបានទេ។ នៅមានទំហំទំនេរទេ?</string>
+    <string name="local_mail_refused_app_password">%1$s មិនទទួលយកវាទេ។ វាចង់បានពាក្យសម្ងាត់កម្មវិធី មិនមែនពាក្យសម្ងាត់ដែលអ្នកប្រើចូលទេ។</string>
+    <string name="local_mail_refused">ម៉ាស៊ីនមេមិនទទួលយកអាសយដ្ឋាន និងពាក្យសម្ងាត់នេះទេ។ ក្រុមហ៊ុនខ្លះចង់បានពាក្យសម្ងាត់កម្មវិធី។</string>
+    <string name="local_mail_no_passwords">%1$s អនុញ្ញាតឱ្យកម្មវិធីចូលតាមរយៈទំព័រចូលរបស់ខ្លួនប៉ុណ្ណោះ។ នេះមិនទាន់ដំណើរការនៅទីនេះទេ។</string>
+    <string name="local_mail_not_mail">%1$s មិនឆ្លើយតបដូចម៉ាស៊ីនមេសារអេឡិចត្រូនិកទេ។ ពិនិត្យឈ្មោះម៉ាស៊ីនមេ។</string>
+    <string name="local_mail_not_safe">%1$s មិនអាចបញ្ជាក់ថាខ្លួនជានរណាទេ ដូច្នេះពាក្យសម្ងាត់របស់អ្នកមិនត្រូវបានផ្ញើទេ។</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">%1$sនេះមិនមានអ៊ីនធឺណិតនៅពេលនេះទេ។</string>
+    <string name="local_mail_no_server">គ្មានម៉ាស៊ីនមេឈ្មោះ %1$s ទេ។ ពិនិត្យឈ្មោះរបស់វា និងអ៊ីនធឺណិតរបស់អ្នក។</string>
+    <string name="local_mail_silent">%1$s មិនបានឆ្លើយតបទេ។ សូមព្យាយាមម្តងទៀតបន្តិចក្រោយ។</string>
+    <string name="local_mail_broke_off">ការតភ្ជាប់ទៅ %1$s ត្រូវបានដាច់។ សូមព្យាយាមម្តងទៀត។</string>
 </resources>
