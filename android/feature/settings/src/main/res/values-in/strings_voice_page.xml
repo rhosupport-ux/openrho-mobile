@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Gratis, di %1$s ini</string>
     <string name="settings_voice_page_free_note">Android mendengar Anda dan berbicara; model di chat ini yang menjawab. Tanpa kunci.</string>
     <string name="settings_voice_page_free_footer">Rho berbicara dengan suara yang Anda pilih di bagian Berbicara.</string>
-    <string name="settings_voice_page_free_value">Model sesi Anda</string>
+    <string name="settings_voice_page_free_value">Model obrolan Anda</string>
     <string name="settings_voice_page_own_key_note">Dengan kunci %1$s Anda sendiri</string>
     <string name="settings_voice_page_speaks_talk">Dalam panggilan suara</string>
     <string name="settings_voice_page_speaks_aloud">Membacakan jawaban</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">Itu kunci Google. Percakapan Google berjalan lewat komputer Anda: tambahkan kuncinya di sana.</string>
     <string name="settings_voice_page_key_chat">Itu kunci %1$s. Suara memerlukan kunci OpenAI.</string>
     <string name="settings_voice_page_read_answers">Bacakan jawaban</string>
-    <string name="settings_voice_page_read_answers_footer">Setiap jawaban yang selesai di sesi yang sedang Anda buka dibacakan otomatis. Ketuk ikon speaker di bawahnya untuk berhenti.</string>
+    <string name="settings_voice_page_read_answers_footer">Setiap jawaban selesai di obrolan yang Anda lihat dibacakan otomatis. Ketuk ikon speaker di bawahnya untuk menghentikannya.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Gratis. Kata-kata Anda dituliskan di %1$s ini.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Gratis. %1$s Anda sudah memiliki suaranya.</string>
-    <string name="settings_voice_page_maker_on_computer">Di server Anda</string>
+    <string name="settings_voice_page_maker_on_computer">Di komputer Anda</string>
     <string name="settings_voice_page_maker_own_address">Alamat Anda sendiri</string>
     <string name="settings_voice_page_maker_add_another">Tambah lainnya</string>
     <string name="settings_voice_page_maker_needs_key">Perlu kunci di komputer Anda</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Meminta %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s tidak menjawab.</string>
     <string name="settings_voice_page_maker_try_again">Coba lagi</string>
-    <string name="settings_voice_page_maker_needs_update">Perbarui OpenRho di server Anda untuk melihat apa yang ditawarkan %1$s.</string>
+    <string name="settings_voice_page_maker_needs_update">Perbarui OpenRho di komputer Anda untuk melihat apa yang ditawarkan %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">Memilih model, lalu suara, adalah cara %1$s membacakan jawaban Anda.</string>
     <string name="settings_voice_page_maker_hears_footer">Memilih model adalah cara %1$s menuliskan kata-kata Anda.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s tidak menyebut model apa pun. Tulis model yang Anda mau.</string>

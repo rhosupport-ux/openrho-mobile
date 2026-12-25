@@ -46,12 +46,12 @@
     <string name="session_pushed_open_site">Buka situs</string>
     <string name="session_pushed_view_pull_request">Lihat permintaan pull</string>
     <string name="session_pushed_open_pull_request">Buka permintaan pull</string>
-    <string name="session_pushed_sign_in">Masuk ke GitHub di server Anda untuk melihat pemeriksaan di sini.</string>
+    <string name="session_pushed_sign_in">Masuk ke GitHub di komputer Anda untuk melihat pemeriksaan di sini.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Tampilkan subagen, skrip, dan shell yang berjalan</string>
     <string name="session_background_work_collapsed_description">Diciutkan</string>
     <string name="session_background_work_expanded_description">Dibentangkan</string>
-    <string name="session_background_work_open_subagent_label">Buka sesi subagen</string>
+    <string name="session_background_work_open_subagent_label">Buka obrolan subagen</string>
     <string name="session_background_work_show_shell_label">Tampilkan keluaran shell</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Direkomendasikan</string>
@@ -96,8 +96,8 @@
     <string name="session_delivery_steer">Arahkan</string>
     <string name="session_delivery_queue">Antrekan</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Pilih tempat memulai sesi</string>
-    <string name="session_draft_computer_choose">Pilih server</string>
+    <string name="session_draft_project_choose_label">Pilih tempat obrolan dimulai</string>
+    <string name="session_draft_computer_choose">Pilih komputer</string>
     <string name="session_project_choose_folder">Pilih folder…</string>
     <string name="session_project_all_projects">Semua proyek</string>
     <string name="session_project_selected_description">Dipilih</string>
@@ -128,8 +128,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Gagal mengganti nama</string>
     <string name="session_sheet_status_description">Status</string>
-    <string name="session_rename_title">Ganti nama sesi</string>
-    <string name="session_untitled_title">Sesi</string>
+    <string name="session_rename_title">Ganti nama obrolan</string>
+    <string name="session_untitled_title">Obrolan</string>
     <string name="session_pin">Sematkan</string>
     <string name="session_pinned">Disematkan</string>
     <string name="session_unread">Belum dibaca</string>
@@ -172,11 +172,11 @@
     <string name="session_timers_failed">Timer tidak bisa diubah</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Berkas dan tautan</string>
-    <string name="session_delete_session">Hapus sesi</string>
+    <string name="session_delete_session">Hapus obrolan</string>
     <string name="session_rename_placeholder">Judul</string>
     <string name="session_auto_rename">Ganti nama otomatis</string>
     <string name="session_delete_confirm_title">Hapus “%1$s”?</string>
-    <string name="session_delete_confirm_message">Sesi ini akan dihapus dari server untuk semua klien.</string>
+    <string name="session_delete_confirm_message">Ini menghapus obrolan dari server untuk semua klien.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Pindahkan ke latar belakang</string>
     <string name="session_move_to_background_hint">Lanjutkan pekerjaan di latar belakang agar agen membaca pesan Anda berikutnya</string>
@@ -216,24 +216,24 @@
     <string name="session_dictation_preparing">Menyiapkan dikte…</string>
     <string name="session_message_placeholder">Pesan</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Kembali ke sesi utama</string>
-    <string name="session_header_open_from_catch_up_label">Buka sesi dan keluar dari tinjauan pembaruan</string>
-    <string name="session_header_show_details_label">Tampilkan detail sesi</string>
+    <string name="session_back_to_main_description">Kembali ke obrolan utama</string>
+    <string name="session_header_open_from_catch_up_label">Buka obrolan dan keluar dari Tinjau pembaruan</string>
+    <string name="session_header_show_details_label">Tampilkan detail obrolan</string>
     <string name="session_header_syncing_description">Menyinkronkan</string>
     <string name="session_header_last_known_description">Terakhir diketahui</string>
     <string name="session_menu_more_description">Lainnya</string>
     <string name="session_unpin">Lepas sematan</string>
-    <string name="session_copy_session_id">Salin ID sesi</string>
+    <string name="session_copy_session_id">Salin ID obrolan</string>
     <string name="session_mark_as_read">Tandai sudah dibaca</string>
     <string name="session_mark_as_unread">Tandai belum dibaca</string>
     <string name="session_unmute">Bunyikan</string>
     <string name="session_menu_export_expanded_description">Dibentangkan</string>
     <string name="session_menu_export_collapsed_description">Diciutkan</string>
-    <string name="session_info">Info sesi</string>
+    <string name="session_info">Info obrolan</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Lanjutkan di %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Gagal memuat sesi</string>
+    <string name="session_load_failed_title">Tidak bisa memuat obrolan</string>
     <string name="session_location_share_failed_title">Gagal membagikan lokasi</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Hentikan shell ini?</string>
@@ -333,7 +333,7 @@
     <string name="session_talk_stays_here">Gratis, tidak perlu kunci. Suara Anda tetap di perangkat ini; hanya kata-katanya yang dikirim ke obrolan ini.</string>
     <string name="session_talk_leaves">Tidak perlu kunci. Perangkat ini belum bisa mengubah ucapan menjadi kata-kata sendiri dalam bahasa Anda, sehingga layanan ucapannya memprosesnya di server pembuat. Kata-katanya dikirim ke obrolan ini.</string>
     <string name="session_talk_needs_key">Suara yang Anda pilih belum punya kunci. Sementara itu Anda bisa bicara gratis.</string>
-    <string name="session_talk_needs_update">Suara yang Anda pilih butuh OpenRho yang lebih baru di komputer Anda. Sementara itu Anda bisa bicara gratis.</string>
+    <string name="session_talk_needs_update">Suara yang Anda pilih butuh OpenRho yang lebih baru di komputer Anda. Sementara itu, Anda bisa bicara gratis.</string>
     <string name="session_talk_start">Mulai bicara</string>
     <string name="session_start_voice_call_description">Mulai panggilan suara</string>
     <string name="session_model_level_default">Bawaan</string>
@@ -348,7 +348,7 @@
     <string name="session_server_lost">%1$s mati atau tidak ada internet</string>
     <string name="session_server_not_connected">%1$s tidak terhubung</string>
     <string name="session_server_no_internet">Anda tidak punya internet</string>
-    <string name="session_server_chats_readable">Obrolan Anda tetap bisa dibaca di sini</string>
+    <string name="session_server_chats_readable">Obrolan Anda masih ada di sini untuk dibaca</string>
     <string name="session_server_maybe_closed">OpenRho mungkin ditutup di sana</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Terakhir terlihat: %1$s</string>
@@ -367,9 +367,9 @@
     <string name="session_something_went_wrong_sentence">Terjadi kesalahan.</string>
     <string name="session_load_earlier_failed">Gagal memuat pesan sebelumnya</string>
     <string name="session_move_to_background_failed">Gagal memindahkan ke latar belakang: %1$s</string>
-    <string name="session_move_failed_reason">Gagal memindahkan sesi</string>
+    <string name="session_move_failed_reason">Tidak bisa memindahkan obrolan</string>
     <string name="session_delivery_waiting_to_send">Menunggu untuk dikirim</string>
-    <string name="session_create_failed">Gagal membuat sesi.</string>
+    <string name="session_create_failed">Tidak bisa membuat obrolan.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
     <string name="session_chat_needs_newer">Perbarui OpenRho di komputer ini untuk memulai sesuatu di sini.</string>
     <!-- %1$s is the connector's name. -->
@@ -383,24 +383,24 @@
     <string name="session_chat_connectors_connect_hint">Hubungkan di komputer Anda.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Yang aktif menambah sedikit ke setiap jawaban: sekitar %1$s token.</string>
-    <string name="session_chat_connectors_free">Semua nonaktif. Aktifkan yang dibutuhkan sesi ini. Tiap satu menambah sedikit ke setiap jawaban.</string>
+    <string name="session_chat_connectors_free">Semua nonaktif. Nyalakan yang dibutuhkan obrolan ini. Tiap satu menambah sedikit ke setiap jawaban.</string>
     <string name="session_switch_agent_failed">Gagal mengganti agen: %1$s</string>
     <string name="session_switch_model_failed">Gagal mengganti model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Gagal mengirim pesan tertunda sekarang: %1$s</string>
     <string name="session_pending_cancel_failed_details">Gagal membatalkan pesan tertunda: %1$s</string>
     <string name="session_pending_queue_failed_details">Gagal mengantrekan pesan tertunda: %1$s</string>
     <string name="session_stopped_before_sent">Dihentikan sebelum dikirim</string>
-    <string name="session_stop_failed">Gagal menghentikan sesi</string>
+    <string name="session_stop_failed">Tidak bisa menghentikan obrolan</string>
     <string name="session_undo_message_failed">Gagal mengurungkan pesan: %1$s</string>
     <string name="session_revert_failed">Gagal mengurungkan</string>
     <string name="session_revert_failed_details">Gagal mengurungkan: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Gagal mengganti nama sesi</string>
-    <string name="session_sheet_compact_failed_title">Gagal meringkas sesi</string>
-    <string name="session_sheet_fork_failed_title">Gagal mencabangkan sesi</string>
+    <string name="session_sheet_rename_failed_title">Tidak bisa mengganti nama obrolan</string>
+    <string name="session_sheet_compact_failed_title">Tidak bisa mengompak obrolan</string>
+    <string name="session_sheet_fork_failed_title">Tidak bisa mencabangkan obrolan</string>
     <string name="session_sheet_save_export_failed">Gagal menyimpan hasil ekspor</string>
-    <string name="session_sheet_export_failed_title">Gagal mengekspor sesi</string>
+    <string name="session_sheet_export_failed_title">Tidak bisa mengekspor obrolan</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server tidak mendukung berkas</string>
@@ -413,13 +413,13 @@
         <item quantity="other">%1$d berkas gagal ditambahkan.</item>
     </plurals>
     <string name="session_large_upload_title">Unggah %1$s?</string>
-    <string name="session_large_upload_message_one">“%1$s” berukuran besar. Pesan akan dikirim setelah unggahan ke server Anda selesai.</string>
+    <string name="session_large_upload_message_one">“%1$s” adalah berkas besar. Pesan terkirim setelah unggah ke komputer Anda selesai.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="other">%1$d berkas berukuran besar. Pesan akan dikirim setelah unggahan ke server Anda selesai.</item>
+        <item quantity="other">%1$d berkas berukuran besar. Pesan terkirim setelah unggah ke komputer Anda selesai.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Sesi baru</string>
+    <string name="session_new_session_title">Obrolan baru</string>
     <string name="session_pasted_text_screen_title">Teks yang ditempel</string>
     <string name="session_pasted_text_viewer_screen_title">Penampil teks yang ditempel</string>
     <string name="session_context_summary">%1$d%% dari %2$s</string>
@@ -427,7 +427,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Lihat folder Downloads saya dan beri tahu mana yang bisa dihapus. Jangan ubah apa pun dulu.</string>
-    <string name="session_no_models_title">Tinggal satu hal lagi, di komputer Anda</string>
+    <string name="session_no_models_title">Satu hal yang tersisa, di komputer Anda</string>
     <string name="session_no_models_note">OpenRho di sana akan tanya mau berpikir pakai apa. Pilih satu, lalu Anda bisa bicara dengannya dari sini.</string>
     <string name="session_no_models_done">Selesai, mulai</string>
     <string name="session_starter_set_up">Bantu saya menyiapkan %1$s di OpenRho.</string>
@@ -438,7 +438,7 @@
     <string name="session_shell_stop_failed">Gagal menghentikan kerang</string>
     <string name="session_quote_remove_description">Hapus kutipan</string>
     <string name="session_quote_comment_placeholder">Tambah komentar opsional…</string>
-    <string name="session_media_title">Media sesi</string>
+    <string name="session_media_title">Media obrolan</string>
     <string name="session_media_filter_media">Media</string>
     <string name="session_media_filter_files">Berkas</string>
     <string name="session_media_filter_links">Tautan</string>
@@ -450,11 +450,11 @@
     <string name="session_media_open_click_label">Buka</string>
     <string name="session_media_open_link_click_label">Buka tautan</string>
     <string name="session_media_empty_media_title">Belum ada media</string>
-    <string name="session_media_empty_media_message">Gambar, video, dan audio yang dibagikan di sesi ini akan muncul di sini.</string>
+    <string name="session_media_empty_media_message">Gambar, video, dan audio yang dibagikan di obrolan ini muncul di sini.</string>
     <string name="session_media_empty_files_title">Tidak ada berkas</string>
-    <string name="session_media_empty_files_message">Dokumen dan teks yang ditempel dari sesi ini akan muncul di sini.</string>
+    <string name="session_media_empty_files_message">Dokumen dan teks yang ditempel dari obrolan ini muncul di sini.</string>
     <string name="session_media_empty_links_title">Tidak ada tautan</string>
-    <string name="session_media_empty_links_message">Tautan web yang dibagikan di sesi ini akan muncul di sini.</string>
+    <string name="session_media_empty_links_message">Tautan web yang dibagikan di obrolan ini muncul di sini.</string>
     <string name="session_media_earlier_note">Pesan sebelumnya belum dimuat.</string>
     <string name="session_media_load_earlier">Muat pesan sebelumnya</string>
     <string name="session_media_loading_earlier">Memuat…</string>
