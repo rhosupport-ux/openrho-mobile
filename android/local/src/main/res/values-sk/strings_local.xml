@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">Tento chat už neexistuje</string>
     <string name="local_chat_delete_failed">Tento čet sa nepodarilo odstrániť</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Tento chat sa nepodarilo uložiť na tomto %1$s</string>
     <string name="local_still_answering">Stále odpovedá. Najprv to zastavte alebo počkajte.</string>
     <string name="local_answering_elsewhere">Stále odpovedá v inom čete. Najprv ho zastavte alebo počkajte.</string>
     <string name="local_text_only">Model pre tento %1$s číta iba text. Pošlite to do svojho počítača.</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">Odpovedanie sa zastavilo, keď ste odišli z aplikácie. Model pre tento %1$s môže odpovedať, len kým je aplikácia otvorená.</string>
     <string name="local_tool_stopped">Zastavené</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$s ešte nemôže prevziať chat. Aktualizujte tam OpenRho.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Nepodarilo sa odovzdať tento chat %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">Model tohto chatu už nie je na tomto %1$s. Vyberte iný.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Prihlásenie bolo zatvorené, takže sa nič nezmenilo. Keď budete pripravení, ťuknite znova.</string>

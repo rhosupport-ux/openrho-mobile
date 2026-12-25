@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_new_session">Nová relácia</string>
+    <string name="system_new_session">Nový čet</string>
     <string name="system_start_call">Začať hovor</string>
-    <string name="system_open_session">Otvoriť reláciu</string>
+    <string name="system_open_session">Otvoriť čet</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Vybrané</string>
-    <string name="system_last_viewed_session">Naposledy zobrazená relácia</string>
+    <string name="system_last_viewed_session">Naposledy zobrazený čet</string>
 
     <!-- Quick actions (launcher shortcuts) -->
-    <string name="system_quick_action_session_fallback">Relácia</string>
+    <string name="system_quick_action_session_fallback">Čet</string>
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
     <!-- Shortcuts and Ask OpenRho -->
-    <string name="system_session_type_name">Relácia</string>
+    <string name="system_session_type_name">Čet</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Otvorí reláciu v OpenRho.</string>
-    <string name="system_intent_new_session_description">Spustí novú reláciu v OpenRho.</string>
+    <string name="system_intent_open_session_description">Otvorí čet v OpenRho.</string>
+    <string name="system_intent_new_session_description">Spustí nový čet v OpenRho.</string>
     <string name="system_intent_start_voice_call_title">Začať hlasový hovor</string>
-    <string name="system_intent_start_voice_call_description">Začne hlasový hovor s OpenRho v relácii. Ak reláciu nevyberiete, použije naposledy zobrazenú.</string>
+    <string name="system_intent_start_voice_call_description">Spustí hlasový hovor s OpenRho v čete. Ak nie je žiadny čet, hovor sa začne v tom, ktorý ste naposledy videli.</string>
     <string name="system_intent_background_call_title">Začať hlasový hovor na pozadí</string>
     <string name="system_intent_background_call_description">Začne hlasový hovor s OpenRho bez otvorenia aplikácie. Hovor sa zobrazí v stavovom riadku a na uzamknutej obrazovke.</string>
     <string name="system_delivery_type_name">Doručenie</string>
     <string name="system_delivery_steer">Usmerniť</string>
     <string name="system_delivery_queue">Zaradiť do frontu</string>
     <string name="system_ask_title">Opýtať sa OpenRho</string>
-    <string name="system_ask_description">Odošle správu do relácie OpenRho bez otvorenia aplikácie.</string>
+    <string name="system_ask_description">Odošle správu do četu s OpenRho bez otvorenia aplikácie.</string>
     <string name="system_ask_message_title">Správa</string>
     <string name="system_ask_message_placeholder">Čo má OpenRho urobiť?</string>
-    <string name="system_ask_session_title">Relácia</string>
-    <string name="system_ask_started_new_session">Spustená nová relácia v %1$s</string>
+    <string name="system_ask_session_title">Čet</string>
+    <string name="system_ask_started_new_session">Otvoril sa nový čet v %1$s</string>
     <string name="system_ask_queued_for">Zaradené do fronty pre „%1$s“</string>
     <string name="system_ask_sent_to">Odoslané do „%1$s“</string>
-    <string name="system_ask_your_session">vaša relácia</string>
+    <string name="system_ask_your_session">váš čet</string>
     <string name="system_ask_no_server">Najprv otvorte OpenRho a pripojte sa k serveru.</string>
-    <string name="system_ask_no_project">Najprv otvorte OpenRho a spustite reláciu.</string>
+    <string name="system_ask_no_project">Otvorte OpenRho a najprv začnite čet.</string>
     <string name="system_ask_empty_message">Nie je čo odoslať.</string>
     <!-- The server's error message follows. -->
     <string name="system_ask_send_failed">Nepodarilo sa odoslať do OpenRho. %1$s</string>
@@ -56,7 +56,7 @@
     <string name="system_recording_stopped">Nahrávanie zastavené</string>
     <string name="system_recording_stop">Zastaviť nahrávanie</string>
     <string name="system_recording_stop_title">Zastaviť nahrávanie</string>
-    <string name="system_recording_new_session">Nová relácia</string>
+    <string name="system_recording_new_session">Nový čet</string>
 
     <!-- Live Updates: session run -->
     <string name="system_session_working">Pracuje</string>
@@ -76,8 +76,8 @@
     <!-- Notification channels -->
     <string name="system_channel_voice_calls">Hlasové hovory</string>
     <string name="system_channel_recording">Nahrávanie</string>
-    <string name="system_channel_session_runs">Spustenia relácií</string>
-    <string name="system_channel_session_updates">Aktualizácie relácií</string>
+    <string name="system_channel_session_runs">Spúšťanie četov</string>
+    <string name="system_channel_session_updates">Aktualizácie četov</string>
     <string name="system_channel_shared_items">Zdieľané položky</string>
     <string name="system_channel_push_attention">Potrebuje vás</string>
     <string name="system_channel_push_finished">Dokončené</string>
@@ -158,14 +158,14 @@
     <string name="system_push_action_open">Otvoriť</string>
     <string name="system_push_hint_answer">Napíšte vlastnú odpoveď</string>
     <string name="system_push_hint_reply">Odpovedať OpenRho</string>
-    <string name="system_push_send_failed">Nepodarilo sa odoslať. Ťuknutím otvoríte reláciu.</string>
+    <string name="system_push_send_failed">Nepodarilo sa odoslať. Ťuknutím otvoríte čet.</string>
 
     <!-- Share sheet: notifications -->
     <string name="system_share_continue_notification_body">Ťuknutím pokračujte v OpenRho</string>
 
     <!-- Share sheet -->
-    <string name="system_share_your_server">váš server</string>
-    <string name="system_share_new_session_in_project">Nová relácia · %1$s</string>
+    <string name="system_share_your_server">váš počítač</string>
+    <string name="system_share_new_session_in_project">Nový čet · %1$s</string>
     <string name="system_share_save_failed_message">Skúste znova. Ak sa to opakuje, uvoľnite miesto v úložisku zariadenia.</string>
     <!-- The session's title, then its project. -->
     <string name="system_share_session_chip_description">%1$s, %2$s</string>
@@ -202,20 +202,20 @@
     <string name="system_share_save_failed_title">Nepodarilo sa uložiť pre OpenRho</string>
     <string name="system_share_continue_description">Pokračovať v OpenRho</string>
     <string name="system_share_no_server_title">Najprv sa pripojte k serveru</string>
-    <string name="system_share_no_server_message">Otvorte OpenRho a pripojte sa k svojmu serveru, potom zdieľajte znova.</string>
+    <string name="system_share_no_server_message">Otvorte OpenRho, pripojte sa k svojmu počítaču a znova zdieľajte.</string>
     <string name="system_share_send_later">Odoslať neskôr</string>
     <string name="system_share_saved_continue">Uložené. Pokračujte otvorením OpenRho</string>
     <string name="system_share_loading_description">Načítavajú sa zdieľané položky</string>
     <string name="system_share_image_description">Obrázok</string>
     <string name="system_share_image_position_description">Obrázok %1$d z %2$d</string>
-    <string name="system_share_search_sessions_description">Hľadať relácie</string>
-    <string name="system_share_new_session_in_project_description">Nová relácia v %1$s</string>
+    <string name="system_share_search_sessions_description">Hľadať čety</string>
+    <string name="system_share_new_session_in_project_description">Nový čet v %1$s</string>
     <string name="system_share_choose_project_description">Vybrať projekt relácie</string>
     <string name="system_share_message_placeholder">Správa</string>
     <string name="system_share_sent_to">Odoslané do %1$s</string>
     <string name="system_share_sending_description">Odosiela sa</string>
     <string name="system_share_sent_description">Odoslané</string>
-    <string name="system_share_sessions_title">Relácie</string>
+    <string name="system_share_sessions_title">Čety</string>
     <string name="system_share_pinned_header">Pripnuté</string>
     <string name="system_share_recents_header">Nedávne</string>
 </resources>
