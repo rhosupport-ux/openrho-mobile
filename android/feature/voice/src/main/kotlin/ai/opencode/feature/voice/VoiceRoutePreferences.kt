@@ -21,23 +21,12 @@ data class VoiceRoutePreferences(
     val talkWay: Shared<TalkWay> = shared(VoiceSharedKeys.talkWay),
     val support: Shared<Map<String, ServerVoiceSupport>> = shared(VoiceSharedKeys.serverVoiceSupportByServer),
     val voiceModels: Shared<Map<String, ServerVoiceModelsAnswer>> = shared(VoiceSharedKeys.voiceModelsByServer),
-    val rhoVoiceModels: Shared<Map<String, RhoVoiceModelsAnswer>> = shared(VoiceSharedKeys.rhoVoiceModelsByServer),
 ) {
     fun route(server: OpenCodeServer): VoiceRoute {
         val hasOpenAIKey = !(openAIKey.value ?: "").trim().isEmpty()
         if (TalkWay.isFree(talkWay.value, hasPhoneKey = hasOpenAIKey, voiceServer = voiceServer.value)) return VoiceRoute.OnDevice
-        if (engine.value == VoiceEngine.rhobearOmni) {
-            val models = rhoVoiceModels.value[server.persistenceID]?.models.orEmpty()
-            return VoiceRoute.resolve(
-                selectedEngine = VoiceEngine.rhobearOmni,
-                serverVoiceEnabled = RhoVoiceCatalog.offersOmni(models),
-                serverVoiceProvider = ServerVoiceProvider.rhobearOmni,
-                serverVoiceSupport = ServerVoiceSupport.supported,
-                hasOpenAIKey = false,
-                hasXAIKey = false,
-                fallsBackToPhoneKey = false,
-            )
-        }
+        // Picked only while it was open; should it not be now, the call says so.
+        if (engine.value == VoiceEngine.rhobearOmni) return VoiceRoute.serverRhoOmni
         val (broker, _) = VoiceBroker.resolve(
             choice = voiceServer.value,
             provider = provider.value,

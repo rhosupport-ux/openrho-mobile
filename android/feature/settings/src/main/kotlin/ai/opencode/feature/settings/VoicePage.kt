@@ -185,7 +185,9 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
             }
             VoicePart.Thinks -> settingsSection(key = "thinks", footer = footerText(if (state.talksFree) freeFooter else keySource.footer)) { ThinksRows(state, engine, store, voice, settings) }
             VoicePart.Speaks -> {
-                if (callVoice != null) settingsSection(key = "speaks", header = words.talk) {
+                // Some voices' licence asks for the name of whoever spoke them.
+                val credit = state.selectedRhoVoice?.credit?.takeIf { engine == VoiceEngine.rhobearOmni }
+                if (callVoice != null) settingsSection(key = "speaks", header = words.talk, footer = credit?.let { footerText(it) }) {
                     TalkVoiceRows(state, engine, callVoice, store, voice)
                     CallWaitsNote(store, CallSetting.Voice)
                 }
@@ -369,7 +371,7 @@ private fun ColumnScope.ThinksRows(
         }
     }
     val server = state.connectedServer?.persistenceID
-    if (engine == VoiceEngine.rhobearOmni && server != null) {
+    if (engine == VoiceEngine.rhobearOmni && server != null && state.availableRhoModels.size > 1) {
         val serverDefault = stringResource(R.string.settings_sessions_server_default)
         SettingsDivider()
         SettingsMenuRow<String?>(

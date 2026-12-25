@@ -53,6 +53,8 @@ class VoiceCallClient(
      * with no ID.
      */
     val announce: suspend (sessionID: String?, promptIDs: List<String>, text: String) -> Unit = { _, _, _ -> },
+    /** Omni: a chat Rho wrote into has answered; he says it in his own words. */
+    val chatAnswered: suspend (chat: String, title: String, text: String) -> Unit = { _, _, _ -> },
     /**
      * Drops un-flushed announcements whose every prompt the delegator already
      * answered.
@@ -95,8 +97,6 @@ class VoiceCallClient(
      * only once cancelled.
      */
     val nextUserWords: suspend () -> Unit = { untilCancelled() },
-    /** Omni receives its new brain and coding-session target, not the started target. */
-    val retargetOmni: suspend (RhoOmniOptions) -> Unit = { },
 ) {
     suspend fun announce(text: String) = announce.invoke(null, emptyList(), text)
 
@@ -130,6 +130,7 @@ class VoiceCallClient(
                     noteProgressActivity = host::noteProgressActivity,
                     stopProgressLine = host::stopProgressLine,
                     announce = { sessionID, promptIDs, text -> host.announce(text, sessionID, promptIDs) },
+                    chatAnswered = host::chatAnswered,
                     cancelPendingAnnouncements = host::cancelPendingAnnouncements,
                     closeDelegation = host::closeDelegation,
                     retarget = host::retarget,
@@ -141,7 +142,6 @@ class VoiceCallClient(
                     submitDelegatorInput = host::submitDelegatorInput,
                     updateDelegatorInstructions = host::updateDelegatorInstructions,
                     nextUserWords = host::nextUserWords,
-                    retargetOmni = host::retarget,
                 )
             }
         }

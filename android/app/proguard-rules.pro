@@ -5,3 +5,5 @@
 -dontwarn ch.qos.logback.classic.Logger
 -dontwarn ch.qos.logback.classic.LoggerContext
 -dontwarn ch.qos.logback.classic.spi.ILoggingEvent
+# LiveKit's own speaker switch is left out (:feature:voice): the app hands it NoAudioHandler.
+-dontwarn com.twilio.audioswitch.**

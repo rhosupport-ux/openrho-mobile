@@ -54,3 +54,5 @@ system_channel_mail
 system_mail_needs_you
 system_mail_new
 system_mail_not_sorted
+voice_omni_not_open
+voice_omni_sign_in

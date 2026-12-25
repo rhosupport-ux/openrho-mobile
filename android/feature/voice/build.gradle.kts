@@ -10,6 +10,10 @@ android {
 // app.
 dependencies {
     implementation(libs.webrtc)
+    implementation(libs.livekit) {
+        // Its speaker switch, from another repository: the call's own VoiceAudioEngine does that here.
+        exclude(group = "com.github.davidliu", module = "audioswitch")
+    }
     // The voice that reads on the phone itself, and where its files are.
     implementation(project(":localvoice"))
     implementation(project(":local"))
