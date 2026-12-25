@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Modelių atsisiuntimai</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Pristabdyta ties %1$d%%</string>
+    <string name="phone_download_checking">Tikrinamas failas…</string>
+    <string name="phone_download_ready">Paruošta</string>
+    <string name="phone_download_failed">Nepavyko atsisiųsti</string>
+    <string name="phone_download_waiting">Laukiama</string>
+    <string name="phone_download_pause">Pristabdyti</string>
 </resources>
