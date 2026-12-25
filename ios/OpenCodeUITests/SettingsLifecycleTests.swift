@@ -428,16 +428,14 @@ final class ReportProblemLabTests: SessionLabUITestCase {
     XCTAssertEqual(screenshotToggle.value as? String, "0")
     let summary = app.staticTexts["problem-report-summary"]
     XCTAssertTrue(summary.exists)
-    XCTAssertEqual(summary.label, "App logs from the last 10 minutes, this session’s ID, app version and device model")
+    XCTAssertEqual(summary.label, "App logs from the last 10 minutes, this chat’s ID, app version and device model. It goes into your own chat, nowhere else.")
     XCTAssertTrue(app.buttons["problem-report-send"].exists)
     capture("report-problem-sheet-dark")
     tap(app.buttons["problem-report-cancel"])
     try await waitUntil { !sheet.exists }
   }
 
-  /// The report also goes into the session as a queued message. Uploads to the
-  /// real log server under the simulator's own owner key. Runs on a build
-  /// without it too, for `scripts/lab-compare.sh`.
+  /// The report goes into the session as a queued message, and nowhere else.
   func testASentReportReachesTheSession() async throws {
     try await startSession(developerMode: true, tuning: true)
     let reportItem = app.buttons["Report a Problem"]
@@ -502,7 +500,7 @@ final class ReportProblemLabTests: SessionLabUITestCase {
 
     let sent = try XCTUnwrap(report, "The report reached the session")
     XCTAssertTrue(sent.contains("> Composer jumped after sending"))
-    XCTAssertTrue(sent.contains("Trace (") || sent.contains("The trace upload failed"))
+    XCTAssertFalse(sent.contains("://"), "The report names no address")
     // Short text; the full report is a file on the server's disk the agent reads with its tools.
     XCTAssertFalse(sent.contains("Recent timeline:"))
     XCTAssertTrue(sent.contains("read it with your file tools"))
@@ -511,110 +509,5 @@ final class ReportProblemLabTests: SessionLabUITestCase {
     let uploads = labState["uploads"] as? [[String: Any]] ?? []
     XCTAssertTrue(uploads.contains { ($0["path"] as? String)?.contains("/uploads/") == true && ($0["path"] as? String)?.hasSuffix(".md") == true }, "\(uploads)")
     XCTAssertTrue(chipShown, "The session shows the report's file chip")
-  }
-
-  func testTeamFeedbackInviteTutorialAndDeveloperSettings() async throws {
-    continueAfterFailure = false
-    let inviteURL = "opencode://team/join?member=alex&name=Alex&t=pbcap_testtoken123456"
-
-    // 1. Not Now leaves Developer Mode and enrollment untouched.
-    app.terminate()
-    try await reset(mode: "complete")
-    launch(
-      arguments: interfaceStyleArguments("dark") + [
-        "-voice-call-uploads", "<false/>",
-        "-tuning-enabled", "NO",
-        "-lab-team-feedback-reset",
-        "-lab-team-invite", inviteURL,
-      ]
-    )
-    let sheet = app.descendants(matching: .any)["team-feedback-sheet"]
-    XCTAssertTrue(sheet.waitForExistence(timeout: 20))
-    XCTAssertTrue(app.descendants(matching: .any)["team-feedback-invite-member"].exists)
-    XCTAssertTrue(app.descendants(matching: .any)["team-feedback-invite-collected"].exists)
-    let inviteDestination = app.descendants(matching: .any)["team-feedback-invite-destination"]
-    XCTAssertTrue(inviteDestination.exists)
-    XCTAssertTrue(inviteDestination.label.contains("problems.kitlangton.com"), inviteDestination.label)
-    tap(app.buttons["team-feedback-not-now"])
-    try await waitUntil { !sheet.exists }
-
-    // 2. Accept enrolls, turns on Developer Mode, walks the 3-step tutorial on the test lane,
-    // and exposes status, Replay Tutorial, and Leave Team Feedback in Settings › Advanced › Developer.
-    for appearance in ["dark", "light"] {
-      app.terminate()
-      try await reset(mode: "complete")
-      launch(
-        arguments: interfaceStyleArguments(appearance) + [
-          "-voice-call-uploads", "<false/>",
-          "-tuning-enabled", "NO",
-          "-lab-team-feedback-reset",
-          "-lab-team-invite", inviteURL,
-        ]
-      )
-      XCTAssertTrue(sheet.waitForExistence(timeout: 20))
-      XCTAssertTrue(app.buttons["team-feedback-accept"].waitForExistence(timeout: 5))
-      capture("team-feedback-invite-\(appearance)")
-
-      tap(app.buttons["team-feedback-accept"])
-      let startPractice = app.buttons["team-feedback-practice-start"]
-      XCTAssertTrue(startPractice.waitForExistence(timeout: 5))
-      XCTAssertTrue(app.descendants(matching: .any)["team-feedback-step-1"].exists)
-      XCTAssertTrue(app.descendants(matching: .any)["team-feedback-step-2"].exists)
-      XCTAssertTrue(app.descendants(matching: .any)["team-feedback-step-3"].exists)
-      capture("team-feedback-tutorial-step1-\(appearance)")
-
-      tap(startPractice)
-      let tapTarget = app.buttons["team-feedback-practice-tap-target"]
-      XCTAssertTrue(tapTarget.waitForExistence(timeout: 5))
-      tap(tapTarget)
-      capture("team-feedback-tutorial-step2-\(appearance)")
-
-      tap(app.buttons["team-feedback-step-next"])
-      let sendPractice = app.buttons["team-feedback-practice-send"]
-      XCTAssertTrue(sendPractice.waitForExistence(timeout: 5))
-      tap(sendPractice)
-
-      let practiceSent = app.descendants(matching: .any)["team-feedback-practice-sent"]
-      XCTAssertTrue(practiceSent.waitForExistence(timeout: 5))
-      try await Task.sleep(for: .milliseconds(350))
-      capture("team-feedback-tutorial-sent-\(appearance)")
-
-      tap(app.buttons["team-feedback-got-it"])
-      try await waitUntil { !sheet.exists }
-
-      try await openDrawer()
-      tap(button("Settings"))
-      XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
-      let developer = app.buttons["settings-developer"]
-      for _ in 0..<3 where !developer.isHittable { app.swipeUp() }
-      tap(developer)
-      XCTAssertTrue(app.navigationBars["Developer"].waitForExistence(timeout: 5))
-
-      let status = app.descendants(matching: .any)["team-feedback-status"]
-      for _ in 0..<3 where !status.exists { app.swipeUp() }
-      XCTAssertTrue(status.waitForExistence(timeout: 5))
-      XCTAssertTrue(status.label.contains("Enrolled as Alex") || (status.value as? String)?.contains("Enrolled as Alex") == true)
-      let destination = app.descendants(matching: .any)["team-feedback-destination"]
-      XCTAssertTrue(destination.exists)
-      XCTAssertTrue(
-        destination.label.contains("problems.kitlangton.com")
-          || (destination.value as? String)?.contains("problems.kitlangton.com") == true
-      )
-      let replay = app.buttons["team-feedback-replay-tutorial"]
-      let leave = app.buttons["team-feedback-leave"]
-      for _ in 0..<3 where !leave.isHittable { app.swipeUp() }
-      XCTAssertTrue(replay.exists)
-      XCTAssertTrue(leave.exists)
-      capture("team-feedback-settings-enrolled-\(appearance)")
-
-      tap(replay)
-      XCTAssertTrue(sheet.waitForExistence(timeout: 5))
-      tap(app.buttons["team-feedback-got-it"])
-      try await waitUntil { !sheet.exists }
-
-      tap(leave)
-      try await waitUntil { !leave.exists }
-      capture("team-feedback-settings-left-\(appearance)")
-    }
   }
 }

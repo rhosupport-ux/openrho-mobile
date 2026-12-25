@@ -861,7 +861,6 @@ actor VoiceDelegatorWorkspace {
     let fresh = !explained.contains(session.id)
     var files: [OpenCodeFileReference] = []
     var inlineCallLog: String?
-    var callLogURL: String?
     var callLogAttached = false
 
     if attachCallLog, let log = start.callLogSnapshot() {
@@ -895,13 +894,6 @@ actor VoiceDelegatorWorkspace {
         }
       }
       callLogAttached = !files.isEmpty || inlineCallLog != nil
-#if !APP_STORE
-      if callLogAttached, DeveloperMode.isEnabled,
-         await RetryBudget.bounded(min(start.latency.upload, budget.remaining), { await DeveloperMode.upload(log) }) == true {
-        let owner = await MainActor.run { DeveloperMode.owner() }
-        callLogURL = DeveloperMode.base.appending(path: "c/\(owner)/\(log.id.uuidString)").absoluteString
-      }
-#endif
     }
 
     let text = VoiceHandoff.format(
@@ -911,7 +903,6 @@ actor VoiceDelegatorWorkspace {
       framing: nil,
       header: fresh ? .full : .continued,
       callLogAttached: callLogAttached,
-      callLogURL: callLogURL,
       inlineCallLog: inlineCallLog,
       appState: appState,
       screenshotAttached: attachments.contains { file in file.mime.hasPrefix("image/") && !start.pictures.contains { $0.id == file.id } },

@@ -146,7 +146,7 @@ nonisolated enum ProblemReportBuilder {
       .map(String.init)
   }
 
-  /// The readable summary uploaded with a trace.
+  /// The readable summary at the top of a report.
   static func summary(_ report: ProblemReport, hasScreenshot: Bool) -> String {
     let device = report.device
     let context = report.context
@@ -183,23 +183,18 @@ nonisolated enum ProblemReportBuilder {
   }
 
   /// What a report sends into its session: a header line like a Scrawl
-  /// capture's, so the agent knows what it is, then the uploaded summary.
-  /// `traceURL` is nil when the upload failed.
-  static func sessionMessage(_ bundle: ProblemReportBundle, traceURL: URL?) -> String {
+  /// capture's, so the agent knows what it is, then the summary.
+  static func sessionMessage(_ bundle: ProblemReportBundle) -> String {
     let hasScreenshot = bundle.files[ProblemReportBundle.File.screenshot] != nil
-    let header = sessionMessageHeader(bundle, traceURL: traceURL, failedFallback: "The trace upload failed, so only this summary arrived.")
-    return (header + ["", summary(bundle.report, hasScreenshot: hasScreenshot)]).joined(separator: "\n")
+    return (sessionMessageHeader(bundle) + ["", summary(bundle.report, hasScreenshot: hasScreenshot)]).joined(separator: "\n")
   }
 
-  private static func sessionMessageHeader(_ bundle: ProblemReportBundle, traceURL: URL?, failedFallback: String) -> [String] {
+  private static func sessionMessageHeader(_ bundle: ProblemReportBundle) -> [String] {
     let report = bundle.report
     let device = report.device
-    let hasScreenshot = bundle.files[ProblemReportBundle.File.screenshot] != nil
-    let traceLine = traceURL.map { "Trace (timeline, app log\(hasScreenshot ? ", screenshot" : "")): \($0.absoluteString)" } ?? failedFallback
     return [
       "[problem report \(report.shortID) · \(device.model) · OpenRho iOS \(device.appVersion) (\(device.build))]",
       "Sent from Report a Problem in the OpenRho iOS app (Developer Mode). Report ID: \(report.id.uuidString)",
-      traceLine,
     ]
   }
 
@@ -210,9 +205,9 @@ nonisolated enum ProblemReportBuilder {
   }
 
   /// The session message's ID, made from the report's, so a retry of the same
-  /// message is admitted once. The summary and the follow-up link differ.
-  static func sessionMessageID(_ id: UUID, followUp: Bool) -> String {
-    let digest = SHA256.hash(data: Data("problem-report:\(id.uuidString):\(followUp ? "link" : "summary")".utf8))
+  /// message is admitted once.
+  static func sessionMessageID(_ id: UUID) -> String {
+    let digest = SHA256.hash(data: Data("problem-report:\(id.uuidString):summary".utf8))
     return "msg_" + digest.prefix(16).map { String(format: "%02x", $0) }.joined()
   }
 
@@ -239,15 +234,11 @@ nonisolated enum ProblemReportBuilder {
   }
 
   /// The short message that carries the attachment: the header line, the
-  /// note, the report ID and the trace link. The model also reads the
+  /// note and the report ID. The model also reads the
   /// attachment's path, which `OpenCodePromptPresentation` appends.
-  static func sessionMessageWithAttachment(_ bundle: ProblemReportBundle, traceURL: URL?) -> String {
+  static func sessionMessageWithAttachment(_ bundle: ProblemReportBundle) -> String {
     let report = bundle.report
-    var lines = sessionMessageHeader(
-      bundle,
-      traceURL: traceURL,
-      failedFallback: "The trace upload failed; the attached report is the only copy."
-    )
+    var lines = sessionMessageHeader(bundle)
     let note = report.note.trimmingCharacters(in: .whitespacesAndNewlines)
     if !note.isEmpty {
       lines.append("")
@@ -255,11 +246,6 @@ nonisolated enum ProblemReportBuilder {
     }
     lines += ["", "The full report (device, build, screen, timeline and app log) is attached as \(attachmentName(report)); read it with your file tools."]
     return lines.joined(separator: "\n")
-  }
-
-  /// Sent after a retry uploads a report whose summary already reached the session.
-  static func sessionTraceFollowUp(_ report: ProblemReport, traceURL: URL) -> String {
-    "[problem report \(report.shortID) · trace uploaded]\nThe retry uploaded the trace for report \(report.id.uuidString): \(traceURL.absoluteString)"
   }
 
   /// The end of `text` within `limit` UTF-8 bytes, cut at a line.

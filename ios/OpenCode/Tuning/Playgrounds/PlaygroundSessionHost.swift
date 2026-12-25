@@ -183,7 +183,7 @@ final class PlaygroundSessionHost {
     values.sessionLiveActivity = .testValue
     values.voiceCallLog = .testValue
     values.shareInbox = .testValue
-    values.traceUploader = .testValue
+    values.problemReportAccess = .testValue
     values.problemReportCapture = .testValue
     values.liveSocketWarmer = .testValue
     values.raiseToEar = .testValue

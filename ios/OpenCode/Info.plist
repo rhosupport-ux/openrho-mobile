@@ -146,7 +146,6 @@
 	</dict>
 	<!-- openrho://session/<id>, openrho://new-session: open only, never start a call (SystemAction).
 	openrho://pair?code=<code>&url=<origin>: same-phone pairing without preview prefetch (OpenCodePairingLink).
-	openrho-ios://scrawl?…: ScrawlKit's setup links (.scrawl() in OpenCodeApp).
 	Legacy opencode:// links are still parsed (the server CLI prints them) but never declared here. -->
 	<key>CFBundleURLTypes</key>
 	<array>

@@ -956,21 +956,20 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
 - **Report a Problem** (Developer Mode only, in the session header's **…** menu): opens a
   small sheet (`ProblemReportSheet`) with an optional note, an off-by-default **Include
   Screenshot** toggle, a one-line summary (`“App logs from the last 10 minutes, this
-  session’s ID, app version and device model”`), **Send** (`openCodePrimaryButton()`,
-  `.confirm` haptic), and **Cancel**. Nothing is uploaded automatically; pressing **Send**
-  uploads the app-wide diagnostics timeline, recent `AppLog` lines, and the previous run
-  (when recent or after an unexpected foreground exit) tagged with the session ID and
-  a hashed server key (`ShareConversation.serverKey(for:)`; never message text, tokens,
-  server addresses, usernames, or pairing codes) to `packages/voice-logs` under
-  `RetryPolicy.send`. It then queues a short `[problem report …]` message (note, report ID,
-  trace link) into the session's family root (else the most recent top-level session)
-  with the full report attached as `report-<id>.md` through the composer's file upload,
-  so the agent reads it with its tools (inline where the server has no uploads), and
-  message IDs derived from the report ID, so a retry can't post twice; a failed upload
-  still sends the report. The
-  sheet shows **Sending…** until both settle, then **Sent** with a short report ID to copy
-  (`.tap` haptic) or **Couldn’t send report** with **Try Again**; a “Sent to session” toast
-  (`.success`, or “Couldn’t send to session” with `.error`) shows over Home.
+  chat’s ID, app version and device model. It goes into your own chat, nowhere else.”`), **Send** (`openCodePrimaryButton()`,
+  `.confirm` haptic), and **Cancel**. Nothing leaves the phone until **Send**, and there is no
+  upload address: the report (the app-wide diagnostics timeline, recent `AppLog` lines, and
+  the previous run when recent or after an unexpected foreground exit, tagged with the session
+  ID and a hashed server key; never message text, tokens, server addresses, usernames, or
+  pairing codes) goes only into the person's own chat, as a short queued `[problem report …]`
+  message to the session's family root (else the most recent top-level session) under
+  `RetryPolicy.send`, with the full report attached as `report-<id>.md` through the composer's
+  file upload (inline where the server has no uploads) and the screenshot as a picture. The
+  message ID is derived from the report ID, so a retry can't post twice. With no chat, Send is
+  off and the sheet points to Troubleshooting's share button. The sheet shows **Sending…**,
+  then **Sent** with a short report ID to copy (`.tap` haptic) or **Couldn’t send report** with
+  **Try Again**; a “Sent to session” toast (`.success`, or “Couldn’t send to session” with
+  `.error`) shows over Home.
 - List actions and deletion exist only for list rows, never subagents, and go through
   Home via `SessionFeature.Action.Delegate`. Child sessions keep “Back to main session”.
 
@@ -1231,10 +1230,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   one-line footers: **Recording and Diagnostics** (Developer Mode, Record Diagnostics,
   Include Transcripts and Touch Probe (docs/motion-tooling.md) while recording in Debug and
   TestFlight builds, Motion Watch and Demo Call Audio with one-line row descriptions
-  when Developer Mode is on, and Troubleshooting), **Team Feedback** (enrollment status for
-  `opencode://team/join` links, Replay Tutorial, and Leave Team Feedback, routing three-finger
-  Scrawl recordings and redacted `ProblemReportBundle` diagnostics to the Problems board's
-  Team Feedback queue), while Developer Mode is on **Tuning** (Mac pairing and
+  when Developer Mode is on, and Troubleshooting), while Developer Mode is on **Tuning** (Mac pairing and
   Playgrounds including Onboarding), then **Server Details** (above).
 - **Connection card** (`ConnectionCard`, `ConnectionMonitor`): an EKG of real
   `/api/info` health checks on an LED grid; system green when connected, orange when slow

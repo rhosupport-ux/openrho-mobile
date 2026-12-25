@@ -170,37 +170,31 @@ struct ProjectIconTests {
     #expect(roundTripped == discovered)
     #expect(roundTripped.resolvedSource == discovered.url)
 
-    // Explicit color choice suppresses automatic URL and OpenCode icons.
+    // Explicit color choice suppresses the automatic URL.
     let colored = OpenCodeProjectIcon(
       url: "https://example.com/icon.png",
       color: "blue"
     )
     #expect(colored.resolvedSource == nil)
-    #expect(ProjectMark.avatarSource(projectID: "012780c4098d08caa4ea8c479ed0a4690489f38d", icon: colored) == nil)
+    #expect(ProjectMark.avatarSource(icon: colored) == nil)
 
-    // User override wins over color, the built-in OpenCode icon, and URL.
+    // User override wins over color and URL.
     let overridden = OpenCodeProjectIcon(
       url: "https://example.com/icon.png",
       override: "data:image/png;base64,iVBORw0KGgo=",
       color: "blue"
     )
     #expect(overridden.resolvedSource == "data:image/png;base64,iVBORw0KGgo=")
-    #expect(ProjectMark.avatarSource(projectID: "012780c4098d08caa4ea8c479ed0a4690489f38d", icon: overridden) == "data:image/png;base64,iVBORw0KGgo=")
+    #expect(ProjectMark.avatarSource(icon: overridden) == "data:image/png;base64,iVBORw0KGgo=")
 
-    // Built-in OpenCode project IDs win over URL when not overridden or colored.
-    for openCodeID in [
-      "012780c4098d08caa4ea8c479ed0a4690489f38d",
-      "476fbfe6befa9e63ddd7f9ae71655999a0104256",
-      "4b0ea68d7af9a6031a7ffda7ad66e0cb83315750",
-    ] {
-      #expect(ProjectMark.avatarSource(projectID: openCodeID, icon: nil) == "https://opencode.ai/favicon.svg")
-      #expect(ProjectMark.avatarSource(projectID: openCodeID, icon: discovered) == "https://opencode.ai/favicon.svg")
-    }
+    // No project has a picture of its own built into the app, whatever its ID.
+    let upstream = OpenCodeProject(id: "4b0ea68d7af9a6031a7ffda7ad66e0cb83315750", name: "opencode", directory: "/code/opencode")
+    #expect(upstream.avatarSource == nil)
 
     // The superseded discovery proposal must not override the shipped URL or hit a nonexistent route.
     let obsolete = Data(#"{"url":"data:current","discovered":{"url":"/api/project/abc/icon?v=1"}}"#.utf8)
     let current = try JSONDecoder().decode(OpenCodeProjectIcon.self, from: obsolete)
-    #expect(ProjectMark.avatarSource(projectID: "abc", icon: current) == "data:current")
+    #expect(ProjectMark.avatarSource(icon: current) == "data:current")
   }
 
   @Test func decodesProjectUpdatedStreamFrame() throws {
@@ -529,7 +523,7 @@ struct ProjectIconTests {
     // External URLs never receive the server's Authorization or custom headers,
     // and scheme-relative `//host` URLs are rejected outright.
     let externalBuilt = ProjectIconLoader.buildURLRequest(
-      for: "https://opencode.ai/favicon.svg",
+      for: "https://example.com/favicon.svg",
       server: server
     )
     #expect(externalBuilt?.isServerRoute == false)
@@ -558,18 +552,6 @@ struct ProjectIconTests {
     #expect(loadedMissing == .missing)
     #expect(fetchCount.value == before404 + 1)
     #expect(missingLoader.cached(missingRequest) == .missing)
-
-    // Built-in OpenCode project IDs resolve without network access even when constrained.
-    constrained.setValue(true)
-    let beforeOpenCode = fetchCount.value
-    let openCodeRequest = OpenCodeProject(
-      id: "012780c4098d08caa4ea8c479ed0a4690489f38d",
-      name: "opencode",
-      directory: "/code/opencode"
-    ).iconRequest(on: server)!
-    let openCodeResult = await loader.load(openCodeRequest)
-    #expect(openCodeResult.icon != nil)
-    #expect(fetchCount.value == beforeOpenCode)
 
     // Unversioned image URLs (`private, no-cache` + `ETag`) send `If-None-Match` and reuse on 304.
     constrained.setValue(false)
@@ -644,6 +626,14 @@ struct ProjectIconTests {
     let data = try #require(cgImage.dataProvider?.data)
     return ([UInt8](data as Data), cgImage.width, cgImage.height, cgImage.bytesPerRow)
   }
+
+  private static let squareSVG = Data("""
+  <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" fill="#131010"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z" fill="white"/>
+  </svg>
+  """.utf8)
+  private static let squareIcon = "data:image/svg+xml;base64,\(squareSVG.base64EncodedString())"
 
   private static func corpusIcon(_ key: String) throws -> ProjectIcon {
     let uri = try #require(Self.corpusDataURIs[key], "missing fixture \(key)")
@@ -756,14 +746,10 @@ struct ProjectIconTests {
       #expect(allBinaryAlpha, "\(key) should have zero antialiased alpha pixels")
     }
 
-    // 9. rasterTile (PNG) & built-in openCodeFaviconSVG.
+    // 9. rasterTile (PNG).
     let raster = try Self.corpusIcon("rasterTile")
     #expect(raster.backing == .fullBleed)
     #expect(!raster.hasTransparentCorners)
-
-    let builtIn = try #require(ProjectIcon(data: ProjectMark.openCodeFaviconSVG))
-    #expect(builtIn.backing == .fullBleed)
-    #expect(!builtIn.hasTransparentCorners)
   }
 
   private func dBrightness(_ bytes: [UInt8], _ offset: Int) -> Int {
@@ -992,7 +978,7 @@ struct ProjectIconTests {
     let loader = ProjectIconLoader(fetch: { _, _, _ in throw URLError(.badURL) },
                                    directory: nil, notificationCenter: center)
     let server = OpenCodeServer(url: "https://example.com", username: "", password: "")
-    let request = ProjectIconRequest(server: server, projectID: "icon", source: ProjectMark.openCodeFaviconURL)
+    let request = ProjectIconRequest(server: server, projectID: "icon", source: Self.squareIcon)
     weak var image: UIImage?
     do {
       let result = await loader.load(request)
@@ -1005,7 +991,7 @@ struct ProjectIconTests {
   }
 
   @Test func asyncRasterizationMatchesSynchronousOutput() async throws {
-    let data = ProjectMark.openCodeFaviconSVG
+    let data = Self.squareSVG
     let asyncResult = try #require(await RuneSVGEngine.rasterizeAsync(data: data, maxSide: 120))
     let syncResult = try #require(RuneSVGEngine.rasterize(data: data, maxSide: 120))
     #expect(asyncResult.cgImage.width == syncResult.cgImage.width)

@@ -27,10 +27,8 @@ struct DiagnosticsView: View {
     .onAppear { enabled = diagnostics.isEnabled() }
   }
 #else
-  @Dependency(\.teamFeedback) private var teamFeedback
   @State private var enabled = false
   @State private var includesTranscripts = false
-  @State private var teamEnrollment: TeamFeedbackEnrollment?
   @Shared(.developerMode) private var developerMode = false
   @Shared(.motionWatch) private var motionWatch = false
   @Shared(.touchProbe) private var touchProbe = false
@@ -43,7 +41,7 @@ struct DiagnosticsView: View {
           send(.developerModeChanged(on))
           reload()
         }))
-        .accessibilityHint("Adds Report a Problem to the chat menu and uploads voice calls to the log server")
+        .accessibilityHint("Adds Report a Problem to the chat menu")
         Toggle("Record Diagnostics", isOn: Binding(get: { enabled }, set: { value in
           enabled = value
           diagnostics.setEnabled(value)
@@ -80,24 +78,8 @@ struct DiagnosticsView: View {
         Text("Recording and Diagnostics")
       } footer: {
         Text(developerMode
-          ? "Adds Report a Problem to the chat menu and uploads voice calls (kept 30 days)."
-          : "Records timing and network metadata on this iPhone; nothing is uploaded while Developer Mode is off.")
-      }
-
-      if developerMode || teamEnrollment != nil {
-        Section {
-          TeamFeedbackSettingsSection(
-            enrollment: teamEnrollment,
-            onReplayTutorial: { teamFeedback.requestReplayTutorial() },
-            onLeave: { teamFeedback.requestLeave() }
-          )
-        } header: {
-          Text("Team Feedback")
-        } footer: {
-          Text(teamEnrollment != nil
-            ? "Hold three fingers anywhere to record voice, taps, drawings, screen frames and redacted diagnostics for the shared Team Feedback queue."
-            : "Open your personal team link to send three-finger Scrawl recordings and redacted diagnostics to the shared Team Feedback queue.")
-        }
+          ? "Adds Report a Problem to the chat menu. A report goes into your own chat; call logs stay on this iPhone."
+          : "Records timing and network metadata on this iPhone. Nothing is uploaded.")
       }
 
       if developerMode {
@@ -121,10 +103,8 @@ struct DiagnosticsView: View {
     .navigationTitle("Developer")
     .screenName("Settings › Developer")
     .navigationBarTitleDisplayMode(.inline)
-    // Recording's toggles only: the timeline itself is Troubleshooting's,
-    // and the keychain's enrollment changes only with Team Feedback.
-    .onReceive(NotificationCenter.default.publisher(for: DiagnosticsRecorder.didChange).receive(on: DispatchQueue.main)) { _ in reloadRecording() }
-    .onReceive(NotificationCenter.default.publisher(for: TeamFeedbackRuntime.didChangeNotification).receive(on: DispatchQueue.main)) { _ in reload() }
+    // Recording's toggles only: the timeline itself is Troubleshooting's.
+    .onReceive(NotificationCenter.default.publisher(for: DiagnosticsRecorder.didChange).receive(on: DispatchQueue.main)) { _ in reload() }
     .onAppear { reload() }
   }
 
@@ -139,12 +119,6 @@ struct DiagnosticsView: View {
 
   @MainActor
   private func reload() {
-    reloadRecording()
-    teamEnrollment = teamFeedback.loadEnrollment()
-  }
-
-  @MainActor
-  private func reloadRecording() {
     enabled = diagnostics.isEnabled()
     includesTranscripts = diagnostics.includesTranscripts()
   }
@@ -234,38 +208,6 @@ struct TuningSettingsSection: View {
     case .retrying: "Reconnecting…"
     case .refused: "Wrong pairing code"
     case .off: tuning.link == nil ? "Not paired" : "Not connected"
-    }
-  }
-}
-
-struct TeamFeedbackSettingsSection: View {
-  var enrollment: TeamFeedbackEnrollment?
-  var onReplayTutorial: () -> Void
-  var onLeave: () -> Void
-
-  @ViewBuilder
-  var body: some View {
-    LabeledContent(
-      "Status",
-      value: enrollment.map { "Enrolled as \($0.displayName)" } ?? "Not enrolled"
-    )
-    .accessibilityElement(children: .combine)
-    .accessibilityIdentifier("team-feedback-status")
-
-    if let enrollment {
-      LabeledContent("Destination", value: "\(enrollment.destinationHost) · Team Feedback")
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("team-feedback-destination")
-
-      Button("Replay Tutorial") {
-        onReplayTutorial()
-      }
-      .accessibilityIdentifier("team-feedback-replay-tutorial")
-
-      Button("Leave Team Feedback", role: .destructive) {
-        onLeave()
-      }
-      .accessibilityIdentifier("team-feedback-leave")
     }
   }
 }
