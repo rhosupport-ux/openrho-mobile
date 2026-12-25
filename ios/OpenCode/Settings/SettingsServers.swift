@@ -67,7 +67,7 @@ struct SettingsServersSection: View {
     }
     .renameServerAlert($renaming) { send(.serverRenamed($0, $1)) }
     .confirmationDialog(
-      "Remove \(removing?.friendlyName ?? "Server")?",
+      "Remove \(removing?.friendlyName ?? "Your Computer")?",
       isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
       titleVisibility: .visible,
       presenting: removing

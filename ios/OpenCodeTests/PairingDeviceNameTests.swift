@@ -93,7 +93,7 @@ struct PairingDeviceNameTests {
     let legacy = #"{"url":"https://18272ed1b352d8aa.opentunnel.xyz","username":"opencode","password":"pw"}"#
     let decoded = try JSONDecoder().decode(OpenCodeServer.self, from: Data(legacy.utf8))
     #expect(decoded.reportedHostname == nil)
-    #expect(decoded.friendlyName == "OpenRho Server")
+    #expect(decoded.friendlyName == "Your Computer")
   }
 
   @Test

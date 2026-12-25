@@ -261,7 +261,7 @@ extension AppFeature.State {
   func failureTitle(defaultPhase: AppFeature.FailureContext.Phase) -> String {
     switch errorPhase ?? defaultPhase {
     case .pair: "Couldn’t Pair"
-    case .connect: "Couldn’t Connect to \(errorContext?.friendlyName ?? "Server")"
+    case .connect: "Couldn’t Connect to \(errorContext?.friendlyName ?? "Your Computer")"
     case .loadSessions: "Couldn’t Load Chats"
     }
   }

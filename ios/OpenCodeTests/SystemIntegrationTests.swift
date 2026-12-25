@@ -97,7 +97,7 @@ struct SessionDirectoryTests {
     #expect(entry.name == "Saved")
     var unnamed = HomeFeature.State(server: OpenCodeServer(url: "http://192.168.1.20:4096", username: "kit", password: "test"), snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
     unnamed.server.name = nil
-    #expect(unnamed.systemPublication.directoryEntry.name == "Server 20")
+    #expect(unnamed.systemPublication.directoryEntry.name == "Computer 20")
     #expect(entry.sessions.map(\.id) == ["ses_newer", "ses_loose", "ses_older"])
     #expect(entry.sessions.map(\.projectName) == ["app", nil, "docs"])
     #expect(entry.pinnedIDs == ["ses_older"])

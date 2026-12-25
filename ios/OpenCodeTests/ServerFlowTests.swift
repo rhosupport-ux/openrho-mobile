@@ -369,7 +369,7 @@ struct ServerFlowTests {
     failedApp.connection = .failed(message: "Offline", context: .init(server: studio, phase: .connect, attempt: 1))
     #expect(failedApp.failureTitle(defaultPhase: .connect) == "Couldn’t Connect to Studio")
     failedApp.connection = .failed(message: "Offline", context: nil)
-    #expect(failedApp.connectFailureTitle == "Couldn’t Connect to Server")
+    #expect(failedApp.connectFailureTitle == "Couldn’t Connect to Your Computer")
     failedApp.connection = .failed(message: "Offline", phase: .pair, context: nil)
     #expect(failedApp.failureTitle(defaultPhase: .connect) == "Couldn’t Pair")
     #expect(AppFeature.State().failureTitle(defaultPhase: .pair) == "Couldn’t Pair")

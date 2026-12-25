@@ -614,7 +614,7 @@ struct AppFeatureTests {
     state.load(paired)
     #expect(state.credentialNamePrompt == "Old Mac")
     state.serverURL = "http://10.0.0.5:4096"
-    #expect(state.credentialNamePrompt == "Server 5")
+    #expect(state.credentialNamePrompt == "Computer 5")
   }
 
   @Test
