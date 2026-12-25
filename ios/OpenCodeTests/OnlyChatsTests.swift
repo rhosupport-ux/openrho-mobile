@@ -59,7 +59,15 @@ struct OnlyChatsTests {
       $0.date.now = Date(timeIntervalSince1970: 100)
       $0.uuid = .incrementing
       $0.continuousClock = TestClock()
-      $0.openCodeClient.transcript = { _, _, _ in try? await Task.sleep(for: .seconds(3600)); return [] }
+      $0.openCodeClient.transcript = { _, _, _ in [] }
+      $0.openCodeClient.events = { _ in AsyncThrowingStream { $0.finish() } }
+      $0.openCodeClient.homeSnapshot = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "offline") }
+      $0.openCodeClient.homeAttention = { _, _, _ in [] }
+      $0.openCodeClient.viewSession = { _, _, _ in }
+      $0.openCodeClient.sessionFamily = { _, root in .init(sessions: [root], activeSessionIDs: []) }
+      $0.openCodeClient.familyPendingRequests = { _, _, _ in .init(permissions: [], forms: []) }
+      $0.openCodeClient.pendingInputs = { _, _ in [] }
+      $0.openCodeClient.runningShells = { _, _ in [] }
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.snapshotRefreshed(snapshot([chat("ses_a")])))
