@@ -259,7 +259,6 @@ nonisolated enum VoiceHandoff {
     framing: String? = nil,
     header kind: Header = .full,
     callLogAttached: Bool = false,
-    callLogURL: String? = nil,
     inlineCallLog: String? = nil,
     appState: VoiceAppState? = nil,
     screenshotAttached: Bool = false,
@@ -270,7 +269,6 @@ nonisolated enum VoiceHandoff {
       var app_state: VoiceAppState?
       var call_log_attached: Bool?
       var call_log_excerpt: String?
-      var call_log_url: String?
       var context: String?
       var screenshot_attached: Bool?
       var instruction: String
@@ -286,7 +284,6 @@ nonisolated enum VoiceHandoff {
       app_state: appState,
       call_log_attached: callLogAttached ? true : nil,
       call_log_excerpt: inlineCallLog,
-      call_log_url: callLogURL,
       context: trimmedContext?.isEmpty == false ? trimmedContext : nil,
       screenshot_attached: screenshotAttached ? true : nil,
       instruction: instruction,

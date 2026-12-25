@@ -155,7 +155,7 @@ struct AppView: View {
     .onOpenURL { url in
       LaunchBloomController.completeColdLaunch()
 #if !APP_STORE
-      // ScrawlKit's `.scrawl()` (OpenCodeApp) owns its setup links.
+      // The upstream recorder's setup links do nothing here.
       let host = url.host?.lowercased()
       if host == "scrawl" || host == "tether" { return }
 #endif

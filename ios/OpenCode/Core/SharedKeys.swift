@@ -735,7 +735,7 @@ extension SharedKey where Self == AppStorageKey<Bool>.Default {
 }
 
 extension SharedKey where Self == AppStorageKey<Bool>.Default {
-  /// Developer Mode: upload voice calls and traces to the log server. Off by
+  /// Developer Mode: Report a Problem, tuning and the call tools; uploads nothing. Off by
   /// default. Keeps the key the voice-only switch used.
   nonisolated static var developerMode: Self {
 #if APP_STORE
@@ -851,15 +851,6 @@ extension SharedKey where Self == KeychainKey<String?>.Default {
 #else
     Self[.keychain("xai-api-key"), default: nil]
 #endif
-  }
-}
-
-extension SharedKey where Self == KeychainKey<String?>.Default {
-
-  /// The random key that owns this iPhone's uploaded voice calls; whoever
-  /// has it can view them. Made on first upload.
-  static var developerModeOwner: Self {
-    Self[.keychain("voice-call-upload-owner"), default: nil]
   }
 }
 

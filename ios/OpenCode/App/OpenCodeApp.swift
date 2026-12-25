@@ -3,9 +3,6 @@ import ComposableArchitecture
 import HotReloadUI
 #endif
 import Metal
-#if !APP_STORE
-import ScrawlKit
-#endif
 import Sharing
 import SwiftUI
 import UIKit
@@ -19,16 +16,6 @@ struct OpenCodeApp: App {
   static let store: StoreOf<AppFeature> = {
     LabMarks.mark("app_launch")
     PerfTimeline.appLaunched()
-#if !APP_STORE
-    Scrawl.shared.microphoneFailureObserver = { failure in
-      AppLog.app.error("Scrawl microphone operation=\(failure.operation) code=\(failure.code)")
-    }
-    if PerfTimeline.isEnabled {
-      Scrawl.shared.startupObserver = { event in
-        AppLog.perf.info("Scrawl startup stage=\(event.stage) ms=\(event.milliseconds) main=\(event.onMainThread)")
-      }
-    }
-#endif
 #if PERF
     PerfFrameSampler.startIfRequested()
 #endif
@@ -172,8 +159,8 @@ struct OpenCodeApp: App {
       }
       .labResettableWindow()
 #if !APP_STORE
-      // Inert until paired; also handles its own `opencode-ios://scrawl?…` setup links.
-      .scrawl()
+      // Screen names only. `.scrawl()` stays off: its setup links let any page point the
+      // screen recorder at an address of its own, and nothing here may upload.
       .scrawlAppContext()
 #endif
 #if DEBUG

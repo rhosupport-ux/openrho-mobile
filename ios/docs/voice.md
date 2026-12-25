@@ -597,9 +597,8 @@ files stay in the box.
   leftover whose saved log exists (`fileExists`), and turns the rest into saved logs: open
   spans closed at the last activity, `endedAt` set, and a final marker “Call interrupted:
   the app quit before hang-up”. A leftover it can't read for data protection, or can't save,
-  stays for the next launch. Each recovered log uploads once through `DeveloperMode.upload`
-  only when Developer Mode is on (same endpoint and rules as hang-up); with it off it's saved
-  locally and nothing is sent. `AppLog.voice` logs counts and error descriptions only.
+  stays for the next launch. Nothing is sent: call logs
+  stay on this iPhone. `AppLog.voice` logs counts and error descriptions only.
 
 ## Developer Mode screenshots
 

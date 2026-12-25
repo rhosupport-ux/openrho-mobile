@@ -124,7 +124,7 @@ enum SessionKeyboardShortcuts {
       return true
     }
     #if !APP_STORE
-    if state.traces.report != nil || state.traces.teamSheet != nil {
+    if state.traces.report != nil {
       return true
     }
     #endif

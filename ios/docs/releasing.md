@@ -68,11 +68,10 @@ rejected for `itms-services` in a block list).
 
 What the App Store build leaves out or changes:
 
-- **Scrawl and Team Feedback** (recorder, problems board uploads, the three-finger gesture,
-  `opencode-ios://scrawl` and `tether` links, `opencode://team/join`): compiled out, not linked.
-- **Developer Mode** and everything it uploads (call logs, Report a Problem, the delegator's
+- **ScrawlKit** (screen names for the recorder, which no build turns on): compiled out, not linked.
+- **Developer Mode** and what it adds (Report a Problem, the delegator's
   `capture_app_screenshot`), Touch Probe, Motion Watch and Demo Call Audio: off, with no way to
-  turn them on. `DeveloperMode` is a stub that uploads nothing.
+  turn them on. `DeveloperMode` is a stub.
 - **Tuning**: no Tuning Panel, gestures, `opencode://tune` pairing or tune socket
   (`TuningAccess.isAvailable` is false); every `Tunable` reads its baked value. Playgrounds
   are unreachable.

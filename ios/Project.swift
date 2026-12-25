@@ -210,7 +210,7 @@ var openCode = AppTarget(
             appKeychain.capability,
             controlsKeychain.capability,
             notifyKeychain.capability,
-            // applinks:opencode.ai removed: OpenRho holds no opencode.ai domain.
+            // No associated domain: OpenRho holds none of the upstream project's.
             // Universal links return with a RHOBEAR domain (adoption doc follow-up).
             .pushNotifications,
             // Communication Notifications is left out until OpenRho runs a notification relay
