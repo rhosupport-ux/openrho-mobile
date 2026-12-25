@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Rulări în chat</string>
     <string name="system_channel_session_updates">Actualizări în chat</string>
     <string name="system_channel_shared_items">Elemente distribuite</string>
+    <string name="system_channel_mail">Poștă</string>
     <string name="system_channel_push_attention">Are nevoie de tine</string>
     <string name="system_channel_push_finished">Încheiat</string>
     <string name="system_channel_push_failed">Eșuat</string>
@@ -205,4 +206,19 @@
     <string name="system_share_sessions_title">Chaturi</string>
     <string name="system_share_pinned_header">Fixate</string>
     <string name="system_share_recents_header">Recente</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d mesaj are nevoie de tine</item>
+        <item quantity="few">%1$d mesaje au nevoie de tine</item>
+        <item quantity="other">%1$d de mesaje au nevoie de tine</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d mesaj nou</item>
+        <item quantity="few">%1$d mesaje noi</item>
+        <item quantity="other">%1$d de mesaje noi</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Nesortat încă. Deschide pagina ca să vezi ce contează.</string>
 </resources>
