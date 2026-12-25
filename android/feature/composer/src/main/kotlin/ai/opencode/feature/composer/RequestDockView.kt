@@ -1188,7 +1188,7 @@ private class DockScope(
             } else {
                 SideBySideOrStacked(spacing = 8.dp) {
                     actionButton(stringResource(R.string.composer_guard_yes_once), primary = true, progress = DockAction.Once, onClick = { answer(OpenCodePermissionReply.Once, null, DockAction.Once) })
-                    actionButton(stringResource(R.string.composer_guard_yes_chat), primary = false, progress = DockAction.Always, onClick = { answer(OpenCodePermissionReply.Always, GuardScope.Chat, DockAction.Always) })
+                    if (!question.spends) actionButton(stringResource(R.string.composer_guard_yes_chat), primary = false, progress = DockAction.Always, onClick = { answer(OpenCodePermissionReply.Always, GuardScope.Chat, DockAction.Always) })
                 }
                 SideBySideOrStacked(spacing = 8.dp) {
                     val mayAlways = pick.scopes(question).isNotEmpty()

@@ -73,6 +73,8 @@ data class GuardQuestion private constructor(
     val first: GuardFinding get() = findings.first()
     val server: GuardFinding? get() = findings.firstOrNull { it.kind == "server" }
     val isAdding: Boolean get() = first.say == "install.connector"
+    /** Money is asked each time: the computer keeps no yes for it, so the card offers none that lasts. */
+    val spends: Boolean get() = findings.any { it.kind == "money" }
     val askedLevel: GuardLevel get() = if (server?.level == "change") GuardLevel.Change else GuardLevel.Look
 
     fun scopes(level: GuardLevel): List<GuardScope> {

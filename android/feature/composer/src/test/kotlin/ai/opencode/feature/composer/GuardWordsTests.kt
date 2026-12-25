@@ -23,6 +23,14 @@ class GuardWordsTests {
     )
 
     @Test
+    fun moneyOffersNoYesThatLasts() {
+        val money = """{"mode":"big","asked":1,"folder":"/w","always":[],
+            "findings":[{"kind":"money","say":"money","title":"spend money","undo":"no","key":"k","allows":"stripe: create_refund","always":[]}]}"""
+        assertTrue(request(money).question!!.spends)
+        assertFalse(request(wholeFolder).question!!.spends)
+    }
+
+    @Test
     fun whoseModelReadsItIsSaidEvenWithNothingElseToAllow() {
         val only = request(
             """{"mode":"big","asked":1798000000000,"folder":"/home/a","always":[],"findings":[],
