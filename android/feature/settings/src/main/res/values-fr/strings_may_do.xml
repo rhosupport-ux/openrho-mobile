@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Ce qu’il peut faire</string>
     <string name="settings_may_do_every_chat">Toutes les discussions</string>
     <string name="settings_may_do_every_chat_footer">Modifiez-le pour une discussion dans son menu. Pour toutes les discussions, modifiez-le sur votre ordinateur.</string>
     <string name="settings_may_do_mode_ask">Me demander d’abord</string>
-    <string name="settings_may_do_mode_big">Demander avant les grandes actions</string>
-    <string name="settings_may_do_mode_go">Avancer tout seul</string>
     <string name="settings_may_do_allowed_header">Toujours autorisé</string>
     <string name="settings_may_do_empty">Rien pour l’instant. Il vous demande à chaque fois.</string>
-    <string name="settings_may_do_take_back">Retirer</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Retirer %1$s</string>
     <string name="settings_may_do_take_back_footer">Retirez-en une, et il vous la demandera à nouveau.</string>

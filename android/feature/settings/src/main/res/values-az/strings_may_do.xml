@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Nə edə bilər</string>
     <string name="settings_may_do_every_chat">Hər çat</string>
     <string name="settings_may_do_every_chat_footer">Bir çat üçün həmin çatın menyusundan dəyişin. Hər çat üçün isə kompüterinizdə dəyişin.</string>
     <string name="settings_may_do_mode_ask">Əvvəlcə məndən soruş</string>
-    <string name="settings_may_do_mode_big">Böyük işlər üçün soruş</string>
-    <string name="settings_may_do_mode_go">Sadəcə icra et</string>
     <string name="settings_may_do_allowed_header">Həmişə icazəli</string>
     <string name="settings_may_do_empty">Hələ heç nə yox. Hər dəfə sizdən soruşur.</string>
-    <string name="settings_may_do_take_back">Geri al</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s geri al</string>
     <string name="settings_may_do_take_back_footer">Birini geri alın, o, yenidən sizdən soruşar.</string>

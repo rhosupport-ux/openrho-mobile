@@ -262,7 +262,6 @@
     <string name="composer_guard_level_live">ဒီဆာဗာကို Live လို့ သတ်မှတ်ထားပါတယ်: လူတွေ အခု သုံးနေကြပါတယ်။ ဒါကြောင့် တစ်ခါတိုင်း မေးပါတယ်၊ အမြဲ ခွင့်ပြုမထားပါ။</string>
     <string name="composer_guard_level_change">အဲ့ဒီမှာ ပြင်နိုင်၊ ပြန်ဖွင့်နိုင်၊ ဖျက်နိုင်ပါတယ်။</string>
     <string name="composer_guard_waits_since">%1$s ကတည်းက စောင့်နေသည်</string>
-    <string name="composer_guard_allowed_from_now">အခုကစလို့ ခွင့်ပြုထားသည်: %1$s။ ဆက်တင်များထဲက ဘာလုပ်ခွင့်ရှိလဲ မှာ ပြန်ရယူပါ။</string>
     <string name="composer_guard_scope_selected">ရွေးထားသည်</string>
     <string name="composer_guard_yes_once">ဟုတ်ကဲ့၊ တစ်ကြိမ်သာ</string>
     <string name="composer_guard_yes_chat">ဟုတ်ကဲ့၊ ဒီစကားပြောခန်းမှာ</string>

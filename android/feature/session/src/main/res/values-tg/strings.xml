@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Боздошта шуд: маблағ нест</string>
     <string name="session_state_stopped_limit">Боздошта шуд: маҳдудияти нақша</string>
     <string name="session_state_stopped_by_you">Боздошта шуд: аз ҷониби шумо</string>
-    <string name="session_state_unknown">Маълум нест</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Мустақим</string>
     <string name="session_pushed_closed">Баста</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">Пинҳон</string>
     <string name="session_guard_menu_title">То чӣ андоза озод кор кунад?</string>
     <string name="session_guard_mode_ask">Аввал аз ман пурсед</string>
-    <string name="session_guard_mode_big">Барои корҳои калон пурсед</string>
-    <string name="session_guard_mode_go">Танҳо пеш равед</string>
-    <string name="session_guard_go_sign_description">Ҳолати «Танҳо пеш равед» фаъол аст. Ҳеҷ чиз пурсида намешавад. Ламс кунед, то дар бораи корҳои калон боз пурсида шавад.</string>
     <string name="session_guard_switch_on_computer">Онро дар компютери худ фаъол кунед</string>
     <string name="session_read_answers_aloud">Ҷавобҳоро бо овози баланд хонед</string>
     <string name="session_export">Содирот</string>

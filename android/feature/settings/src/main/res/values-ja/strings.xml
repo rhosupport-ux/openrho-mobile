@@ -419,7 +419,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%%使用中</string>
     <string name="settings_at_work_now_free">%1$s空き</string>
     <string name="settings_at_work_now_free_of">%1$s空き（%2$s中）</string>
-    <string name="settings_at_work_now_not_known">不明</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">低</string>
     <string name="settings_at_work_now_update">これを表示するには、このパソコンの OpenRho を更新してください</string>

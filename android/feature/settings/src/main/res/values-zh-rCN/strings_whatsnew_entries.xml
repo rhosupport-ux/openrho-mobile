@@ -91,7 +91,6 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">“是”可以只算一次，也可以在整个聊天里都算。</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">始终准确显示你允许了什么、在哪里允许。</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">“不”可以附一句话：写下它应该改做什么。</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">设置 › 它可以做什么 列出每一个长期有效的“是”。点一下就能收回。</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">你的电脑需要 OpenRho 2.6。</string>
     <string name="settings_whatsnew_entry_big_things_example">让智能体删除一个文件夹，看看那张卡片</string>
 

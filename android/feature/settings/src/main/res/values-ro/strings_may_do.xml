@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Ce are voie să facă</string>
     <string name="settings_may_do_every_chat">Fiecare chat</string>
     <string name="settings_may_do_every_chat_footer">Schimbă pentru un chat din meniul acelui chat. Pentru toate chaturile, schimbă de pe calculatorul tău.</string>
     <string name="settings_may_do_mode_ask">Întreabă-mă mai întâi</string>
-    <string name="settings_may_do_mode_big">Întreabă pentru lucruri importante</string>
-    <string name="settings_may_do_mode_go">Execută direct</string>
     <string name="settings_may_do_allowed_header">Permis mereu</string>
     <string name="settings_may_do_empty">Nimic încă. Te întreabă de fiecare dată.</string>
-    <string name="settings_may_do_take_back">Revocă</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Revocă %1$s</string>
     <string name="settings_may_do_take_back_footer">Revocă una și te va întreba din nou.</string>

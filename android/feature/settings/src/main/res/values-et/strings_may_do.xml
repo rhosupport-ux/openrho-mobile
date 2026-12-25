@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Mida ta tohib teha</string>
     <string name="settings_may_do_every_chat">Iga vestlus</string>
     <string name="settings_may_do_every_chat_footer">Muuda seda ühe vestluse jaoks selle menüüs. Kõigi vestluste jaoks muuda seda oma arvutis.</string>
     <string name="settings_may_do_mode_ask">Küsi minult kõigepealt</string>
-    <string name="settings_may_do_mode_big">Küsi suurte asjade jaoks</string>
-    <string name="settings_may_do_mode_go">Lihtsalt tööta</string>
     <string name="settings_may_do_allowed_header">Alati lubatud</string>
     <string name="settings_may_do_empty">Veel midagi pole. Ta küsib sind iga kord.</string>
-    <string name="settings_may_do_take_back">Võta tagasi</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Võta tagasi %1$s</string>
     <string name="settings_may_do_take_back_footer">Võta üks tagasi ja ta küsib sind uuesti.</string>

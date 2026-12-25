@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% þungulað</string>
     <string name="settings_at_work_now_free">%1$s frjálst</string>
     <string name="settings_at_work_now_free_of">%1$s af %2$s frjálst</string>
-    <string name="settings_at_work_now_not_known">Óþekkt</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Lítill</string>
     <string name="settings_at_work_now_update">Uppfærðu OpenRho á þessum netþjunum til að sjá þetta.</string>

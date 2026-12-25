@@ -437,7 +437,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% apkrautas</string>
     <string name="settings_at_work_now_free">Laisvos vietos: %1$s</string>
     <string name="settings_at_work_now_free_of">Laisvos vietos: %1$s iš %2$s</string>
-    <string name="settings_at_work_now_not_known">Nežinoma</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Žemas</string>
     <string name="settings_at_work_now_update">Kad matytumėte tai, atnaujinkite OpenRho šiame serveryje</string>

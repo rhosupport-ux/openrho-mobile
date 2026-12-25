@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Юу хийж болох вэ</string>
     <string name="settings_may_do_every_chat">Бүх чат</string>
     <string name="settings_may_do_every_chat_footer">Нэг чатын хувьд тухайн чатын цэсээс өөрчилнө. Бүх чатын хувьд компьютер дээрээ өөрчилнө үү.</string>
     <string name="settings_may_do_mode_ask">Эхлээд асуух</string>
-    <string name="settings_may_do_mode_big">Том зүйлд асуух</string>
-    <string name="settings_may_do_mode_go">Шууд хийх</string>
     <string name="settings_may_do_allowed_header">Үргэлж зөвшөөрсөн</string>
     <string name="settings_may_do_empty">Одоогоор юу ч алга. Үйл бүрд танаас асууна.</string>
-    <string name="settings_may_do_take_back">Буцааж авах</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s-г буцааж авах</string>
     <string name="settings_may_do_take_back_footer">Нэгийг нь буцааж аввал дахин танаас асууна.</string>

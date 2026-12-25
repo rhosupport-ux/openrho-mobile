@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Зупинено: немає коштів</string>
     <string name="session_state_stopped_limit">Зупинено: ліміт тарифу</string>
     <string name="session_state_stopped_by_you">Зупинено: вами</string>
-    <string name="session_state_unknown">Невідомо</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Опубліковано</string>
     <string name="session_pushed_closed">Закрито</string>
@@ -151,9 +150,6 @@
     <string name="session_menu_thinking_hidden">Приховано</string>
     <string name="session_guard_menu_title">Наскільки вільно діяти?</string>
     <string name="session_guard_mode_ask">Спершу запитувати</string>
-    <string name="session_guard_mode_big">Запитувати про важливе</string>
-    <string name="session_guard_mode_go">Просто діяти</string>
-    <string name="session_guard_go_sign_description">Увімкнено «Просто діяти». Запитів немає. Торкніться, щоб знову запитувати про важливе.</string>
     <string name="session_guard_switch_on_computer">Увімкніть на своєму комп\'ютері</string>
     <string name="session_read_answers_aloud">Читати відповіді вголос</string>
     <string name="session_export">Експортувати</string>

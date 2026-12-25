@@ -203,7 +203,7 @@ data class SessionSheetDetails(
     /** What this session's agent pushed last, if anything. */
     val pushed: PushedSign? = null,
 ) {
-    /** The state in the list's own words; what nobody said is "Not known". */
+    /** The state in the list's own words; what nobody said is "Unknown". */
     val state: AgentState
         get() = AgentState.of(hasPendingRequests, isBusy, session?.reported, pushed, speaks = true) ?: AgentState(AgentState.Name.Unknown)
 

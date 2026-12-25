@@ -265,7 +265,6 @@
     <string name="composer_guard_level_live">Bu server Jonli deb belgilangan: hozir undan odamlar foydalanmoqda. Shuning uchun har gal so‘raladi, hech qachon Doimiy emas.</string>
     <string name="composer_guard_level_change">U yerda o‘zgartirishi, qayta ishga tushirishi va o‘chirishi mumkin.</string>
     <string name="composer_guard_waits_since">%1$s dan beri kutmoqda</string>
-    <string name="composer_guard_allowed_from_now">Endilikda ruxsat berildi: %1$s. Buni Sozlamalar, «Nima qila oladi» orqali bekor qiling.</string>
     <string name="composer_guard_scope_selected">Tanlangan</string>
     <string name="composer_guard_yes_once">Ha, bir marta</string>
     <string name="composer_guard_yes_chat">Ha, ushbu sessiyada</string>

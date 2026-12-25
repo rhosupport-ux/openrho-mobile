@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Ustavljeno: ni dobroimetja</string>
     <string name="session_state_stopped_limit">Ustavljeno: omejitev paketa</string>
     <string name="session_state_stopped_by_you">Ustavljeno: ustavili vi</string>
-    <string name="session_state_unknown">Ni znano</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">V živo</string>
     <string name="session_pushed_closed">Zaprto</string>
@@ -151,9 +150,6 @@
     <string name="session_menu_thinking_hidden">Skrito</string>
     <string name="session_guard_menu_title">Kako prosto lahko deluje?</string>
     <string name="session_guard_mode_ask">Najprej me vprašaj</string>
-    <string name="session_guard_mode_big">Vprašaj za večje stvari</string>
-    <string name="session_guard_mode_go">Kar delaj</string>
-    <string name="session_guard_go_sign_description">Način »Kar delaj« je vklopljen. Za nič ne bo vprašanj. Tapnite, da vas znova vpraša za večje stvari.</string>
     <string name="session_guard_switch_on_computer">Vklopite na svojem računalniku</string>
     <string name="session_read_answers_aloud">Preberi odgovore naglas</string>
     <string name="session_export">Izvozi</string>

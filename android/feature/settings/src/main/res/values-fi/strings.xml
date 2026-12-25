@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% käytössä</string>
     <string name="settings_at_work_now_free">%1$s vapaana</string>
     <string name="settings_at_work_now_free_of">%1$s / %2$s vapaana</string>
-    <string name="settings_at_work_now_not_known">Ei tiedossa</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Matala</string>
     <string name="settings_at_work_now_update">Päivitä OpenRho tässä tietokoneessa, niin näet tämän</string>

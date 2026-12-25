@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% használatban</string>
     <string name="settings_at_work_now_free">%1$s szabad</string>
     <string name="settings_at_work_now_free_of">%1$s szabad ebből: %2$s</string>
-    <string name="settings_at_work_now_not_known">Ismeretlen</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Alacsony</string>
     <string name="settings_at_work_now_update">Frissítse az OpenRho-t ezen a számítógépen a megjelenítéshez</string>

@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Parado: sem créditos</string>
     <string name="session_state_stopped_limit">Parado: limite do plano</string>
     <string name="session_state_stopped_by_you">Parado: por você</string>
-    <string name="session_state_unknown">Desconhecido</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Ao vivo</string>
     <string name="session_pushed_closed">Fechado</string>
@@ -149,9 +148,6 @@
     <string name="session_menu_thinking_hidden">Oculto</string>
     <string name="session_guard_menu_title">Quanta liberdade ele pode ter?</string>
     <string name="session_guard_mode_ask">Perguntar antes</string>
-    <string name="session_guard_mode_big">Perguntar em ações importantes</string>
-    <string name="session_guard_mode_go">Liberdade total</string>
-    <string name="session_guard_go_sign_description">A Liberdade total está ativada. Nada será perguntado. Toque para ser consultado sobre ações importantes novamente.</string>
     <string name="session_guard_switch_on_computer">Ative no seu computador</string>
     <string name="session_read_answers_aloud">Ler respostas em voz alta</string>
     <string name="session_export">Exportar</string>

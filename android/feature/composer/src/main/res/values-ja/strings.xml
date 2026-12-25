@@ -262,7 +262,6 @@
     <string name="composer_guard_level_live">このサーバーは「ライブ」とマークされています：今使われています。そのため毎回尋ねられ、「常に」は選べません。</string>
     <string name="composer_guard_level_change">変更、再起動、削除ができます。</string>
     <string name="composer_guard_waits_since">%1$s から待機中</string>
-    <string name="composer_guard_allowed_from_now">今後許可：%1$s。設定の「何が許可されるか」で取り消しできます。</string>
     <string name="composer_guard_scope_selected">選択済み</string>
     <string name="composer_guard_yes_once">はい、今回のみ</string>
     <string name="composer_guard_yes_chat">はい、このチャット内</string>

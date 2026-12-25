@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% በሥራ ላይ</string>
     <string name="settings_at_work_now_free">%1$s ነጻ</string>
     <string name="settings_at_work_now_free_of">ከ%2$s ውስጥ %1$s ነጻ</string>
-    <string name="settings_at_work_now_not_known">አይታወቅም</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">ዝቅተኛ</string>
     <string name="settings_at_work_now_update">ይህን ለማየት በዚህ አገልጋይ ላይ ያለውን OpenRho ያዘምኑ</string>

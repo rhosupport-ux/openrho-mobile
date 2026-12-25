@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Peatatud: krediiti pole</string>
     <string name="session_state_stopped_limit">Peatatud: plaani piirang</string>
     <string name="session_state_stopped_by_you">Peatasid sina</string>
-    <string name="session_state_unknown">Teadmata</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Suletud</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">Peidetud</string>
     <string name="session_guard_menu_title">Kui vabalt töötab?</string>
     <string name="session_guard_mode_ask">Küsi minult kõigepealt</string>
-    <string name="session_guard_mode_big">Küsi suurte asjade jaoks</string>
-    <string name="session_guard_mode_go">Lihtsalt tööta</string>
-    <string name="session_guard_go_sign_description">Lihtsalt tööta on sees. Küsimusi ei esitata. Puuduta, et suurte asjade kohta uuesti küsida.</string>
     <string name="session_guard_switch_on_computer">Lülita see oma arvutis sisse</string>
     <string name="session_read_answers_aloud">Loe vastused ette</string>
     <string name="session_export">Ekspordi</string>

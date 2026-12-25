@@ -431,7 +431,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% occupé</string>
     <string name="settings_at_work_now_free">%1$s libre</string>
     <string name="settings_at_work_now_free_of">%1$s libre sur %2$s</string>
-    <string name="settings_at_work_now_not_known">Inconnu</string>
     <string name="settings_at_work_now_gigabytes">%1$s Go</string>
     <string name="settings_at_work_now_low">Faible</string>
     <string name="settings_at_work_now_update">Mettez à jour OpenRho sur cet ordinateur pour le voir</string>

@@ -265,7 +265,6 @@
     <string name="composer_guard_level_live">Bu server Live kimi işarələnib: indi istifadə olunur. Buna görə hər dəfə soruşulur, heç vaxt Həmişə yox.</string>
     <string name="composer_guard_level_change">Orada dəyişiklik edə, yenidən başlada və silə bilər.</string>
     <string name="composer_guard_waits_since">%1$s vaxtından bəri gözləyir</string>
-    <string name="composer_guard_allowed_from_now">Artıq icazə verilib: %1$s. Tənzimləmələr, Nə edə bilər bölməsindən ləğv edə bilərsiniz.</string>
     <string name="composer_guard_scope_selected">Seçilib</string>
     <string name="composer_guard_yes_once">Bəli, bir dəfə</string>
     <string name="composer_guard_yes_chat">Bəli, bu çatda</string>

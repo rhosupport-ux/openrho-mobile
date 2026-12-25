@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Leállítva: nincs kredit</string>
     <string name="session_state_stopped_limit">Leállítva: csomagkorlát</string>
     <string name="session_state_stopped_by_you">Leállítva: Ön állította le</string>
-    <string name="session_state_unknown">Ismeretlen</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Élő</string>
     <string name="session_pushed_closed">Lezárt</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">Rejtve</string>
     <string name="session_guard_menu_title">Milyen szabadon dolgozhat?</string>
     <string name="session_guard_mode_ask">Előbb kérdezzen meg</string>
-    <string name="session_guard_mode_big">Nagy lépéseknél kérdezzen</string>
-    <string name="session_guard_mode_go">Csak dolgozzon</string>
-    <string name="session_guard_go_sign_description">A „Csak dolgozzon” be van kapcsolva. Most nem kérdez semmit. Koppintson, hogy újra kérdezzen a nagy lépéseknél.</string>
     <string name="session_guard_switch_on_computer">Kapcsolja be a számítógépén</string>
     <string name="session_read_answers_aloud">Válaszok felolvasása</string>
     <string name="session_export">Exportálás</string>

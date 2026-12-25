@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">វាអាចធ្វើអ្វី</string>
     <string name="settings_may_do_every_chat">គ្រប់ការជជែក</string>
     <string name="settings_may_do_every_chat_footer">ប្តូរវាសម្រាប់ការជជែកមួយក្នុងម៉ឺនុយនៃការជជែកនោះ។ សម្រាប់គ្រប់ការជជែក សូមប្តូរវានៅលើកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="settings_may_do_mode_ask">សួរខ្ញុំជាមុន</string>
-    <string name="settings_may_do_mode_big">សួរមុនធ្វើវ័យធំ</string>
-    <string name="settings_may_do_mode_go">ធ្វើតែម្តង</string>
     <string name="settings_may_do_allowed_header">អនុញ្ញាតជានិច្ច</string>
     <string name="settings_may_do_empty">មិនមានអ្វីទេ។ វាសួរអ្នកទាំងអស់វេីវិញ។</string>
-    <string name="settings_may_do_take_back">នាំចូលមុន</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">នាំចូលមុន %1$s</string>
     <string name="settings_may_do_take_back_footer">នាំចូលមុមួយនេះ វានឹងសួរអ្នកម្តងទៀត។</string>

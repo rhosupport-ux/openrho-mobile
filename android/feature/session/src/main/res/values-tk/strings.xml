@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Durduryldy: kredit ýok</string>
     <string name="session_state_stopped_limit">Durduryldy: meýilnama çägi</string>
     <string name="session_state_stopped_by_you">Durduryldy: siz</string>
-    <string name="session_state_unknown">Belli däl</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Göni</string>
     <string name="session_pushed_closed">Ýapyk</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">Gizlin</string>
     <string name="session_guard_menu_title">Nähili erkin işläp biler?</string>
     <string name="session_guard_mode_ask">Ilki mendän sora</string>
-    <string name="session_guard_mode_big">Uly zatlar üçin sora</string>
-    <string name="session_guard_mode_go">Göni işle</string>
-    <string name="session_guard_go_sign_description">«Göni işle» açyk. Hiç zat soralmaýar. Uly zatlar barada ýene soralmagy üçin basyň.</string>
     <string name="session_guard_switch_on_computer">Kompýuteriňizde açyň</string>
     <string name="session_read_answers_aloud">Jogaplary sesli oka</string>
     <string name="session_export">Eksport</string>

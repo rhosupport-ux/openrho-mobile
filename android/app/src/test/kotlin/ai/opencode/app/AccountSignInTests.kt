@@ -372,7 +372,7 @@ class AccountSignInTests {
         for ((channel, message) in listOf(
             "google" to R.string.app_plans_delete_first,
             "apple" to R.string.app_account_delete_apple_plan,
-            // Not known: no store is named rather than the wrong one.
+            // Unknown: no store is named rather than the wrong one.
             null to R.string.app_account_delete_failed,
             "web" to R.string.app_account_delete_failed,
         )) {

@@ -262,7 +262,6 @@
     <string name="composer_guard_level_live">ម៉ាស៊ីនមេនេះសម្គាល់ថា Live៖ គេប្រើវាឥឡូវនេះ។ ដូច្នេះសួរជារៀងរាល់ដង គ្មានជានិច្ចទេ។</string>
     <string name="composer_guard_level_change">វាអាចកែ ចាប់ផ្តើមឡើងវិញ និងលុបនៅទីនោះ។</string>
     <string name="composer_guard_waits_since">រង់ចាំតាំងពី %1$s</string>
-    <string name="composer_guard_allowed_from_now">អនុញ្ញាតពីឥឡូវនេះទៅ៖ %1$s។ យកវាវិញបាននៅក្នុងការកំណត់ → What May It Do។</string>
     <string name="composer_guard_scope_selected">បានជ្រើសរើស</string>
     <string name="composer_guard_yes_once">បាទ/ចាស តែម្តង</string>
     <string name="composer_guard_yes_chat">បាទ/ចាស ក្នុងការជជែកនេះ</string>
