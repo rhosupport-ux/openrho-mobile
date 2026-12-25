@@ -71,7 +71,7 @@
     <string name="settings_phone_models_search_none">Asnjë model nuk përputhet me “%1$s”.</string>
     <string name="settings_phone_models_search_none_more">Provoni emrin e krijuesit ose më pak fjalë.</string>
     <string name="settings_phone_models_search_offline">Kërkimi ka nevojë për internet. Kontrolloni Wi-Fi ose të dhënat celulare dhe provoni përsëri.</string>
-    <string name="settings_phone_models_search_wrong_key">Hugging Face nuk e pranoi tastin e ruajtur në këtë %1$s. Ngjit një të ri më poshtë.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face nuk e pranoi çelësin e ruajtur në këtë %1$s. Ngjit një të ri më poshtë.</string>
     <string name="settings_phone_models_search_failed">Nuk u kërkua dot në Hugging Face. Provoni përsëri.</string>
     <string name="settings_phone_models_search_gated">Hugging Face kërkon një llogari që ka pranuar kushtet e krijuesit. Hapni faqen e modelit.</string>
     <string name="settings_phone_models_needs_account">Duhet llogari</string>
@@ -85,19 +85,19 @@
     <string name="settings_phone_models_no_check_value">Faqja nuk dha vlerë kontrolli për këtë skedar, prandaj nuk mund të kontrollohet.</string>
     <string name="settings_phone_models_no_version">Faqja nuk emëroi një version të caktuar. Provoni përsëri.</string>
 
-    <string name="settings_phone_models_own_key">Përdor tastin tim</string>
-    <string name="settings_phone_models_key_title">Tasti yt i Hugging Face</string>
-    <string name="settings_phone_models_key_asked">Ky model kërkon një tast</string>
-    <string name="settings_phone_models_key_field">Tasti yt i Hugging Face</string>
-    <string name="settings_phone_models_key_saved">Një tast është ruajtur. Ngjit një tjetër për ta ndryshuar.</string>
+    <string name="settings_phone_models_own_key">Përdor çelësin tim</string>
+    <string name="settings_phone_models_key_title">Çelësi yt i Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Ky model kërkon një çelës</string>
+    <string name="settings_phone_models_key_field">Çelësi yt i Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Një çelës është ruajtur. Ngjit një tjetër për ta ndryshuar.</string>
     <string name="settings_phone_models_key_more">Ruhet vetëm në këtë pajisje (%1$s) dhe përdoret vetëm për modelet që e kërkojnë.</string>
-    <string name="settings_phone_models_key_check">Kontrollo tastin</string>
+    <string name="settings_phone_models_key_check">Kontrollo çelësin</string>
     <string name="settings_phone_models_key_gated">Hugging Face kërkon një llogari që ka pranuar kushtet e krijuesit përpara se ta japë këtë skedar.</string>
-    <string name="settings_phone_models_key_works">Hugging Face e pranon këtë tast.</string>
-    <string name="settings_phone_models_key_wrong">Hugging Face nuk e pranoi atë tast. Kontrolloje në faqe dhe ngjite sërish.</string>
-    <string name="settings_phone_models_key_none">Ende nuk është ruajtur asnjë tast. Ngjit tastin tënd fillimisht.</string>
-    <string name="settings_phone_models_key_offline">Nuk ka internet, ndaj tasti nuk mund të kontrollohet tani. Provo sërish kur të ketë.</string>
-    <string name="settings_phone_models_key_failed">Nuk u kontrollua dot tasti. Provo sërish.</string>
+    <string name="settings_phone_models_key_works">Hugging Face e pranon këtë çelës.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face nuk e pranoi atë çelës. Kontrolloje në faqe dhe ngjite sërish.</string>
+    <string name="settings_phone_models_key_none">Ende nuk është ruajtur asnjë çelës. Ngjit çelësin tënd fillimisht.</string>
+    <string name="settings_phone_models_key_offline">Nuk ka internet, ndaj çelësi nuk mund të kontrollohet tani. Provo sërish kur të ketë.</string>
+    <string name="settings_phone_models_key_failed">Nuk u kontrollua dot çelësi. Provo sërish.</string>
     <string name="settings_phone_models_key_status">Hugging Face u përgjigj %1$d. Provoni më vonë.</string>
 
     <string name="settings_phone_models_line_code">Shkruan dhe kontrollon kod.</string>

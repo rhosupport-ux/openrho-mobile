@@ -18,8 +18,8 @@ struct AgentStateTests {
 
   @Test func whatIsNotKnownIsNeverGuessed() {
     #expect(state(nil, speaks: false) == nil)
-    #expect(state(nil)?.words == "Not known")
-    #expect(state("something-new")?.words == "Not known")
+    #expect(state(nil)?.words == "Unknown")
+    #expect(state("something-new")?.words == "Unknown")
     #expect(state(nil)?.symbol == nil)
     #expect(state("broke-off", "something-new")?.words == "Stopped")
   }

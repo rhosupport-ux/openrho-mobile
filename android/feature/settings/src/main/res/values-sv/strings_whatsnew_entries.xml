@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Ett ja räknas en gång, eller för hela den här chatten.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Visar alltid exakt vad du tillåter, och var.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Nej kan ta med ett ord: skriv vad den ska göra i stället.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Inställningar › Vad den får göra listar varje bestående ja. Ta tillbaka ett med ett tryck.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Inställningar › Behörigheter visar alla varaktiga tillstånd. Ta tillbaka ett med ett tryck.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Kräver OpenRho 2.6 på din dator.</string>
     <string name="settings_whatsnew_entry_big_things_example">Be agenten radera en mapp och se kortet</string>
 

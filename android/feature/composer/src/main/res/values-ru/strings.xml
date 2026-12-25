@@ -271,7 +271,7 @@
     <string name="composer_guard_level_live">Этот сервер отмечен как Live: им сейчас пользуются. Подтверждение запрашивается каждый раз, вариант «Всегда» недоступен.</string>
     <string name="composer_guard_level_change">Может изменять, перезапускать и удалять.</string>
     <string name="composer_guard_waits_since">Ожидает с %1$s</string>
-    <string name="composer_guard_allowed_from_now">Разрешено с этого момента: %1$s. Отозвать можно в разделе «Настройки» → «Что разрешено делать».</string>
+    <string name="composer_guard_allowed_from_now">Разрешено с этого момента: %1$s. Отозвать можно в разделе «Настройки» → «Разрешения».</string>
     <string name="composer_guard_scope_selected">Выбрано</string>
     <string name="composer_guard_yes_once">Да, один раз</string>
     <string name="composer_guard_yes_chat">Да, в этом чате</string>

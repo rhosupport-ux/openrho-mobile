@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Jā skaitās vienreiz vai visai šai sarunai.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Vienmēr rāda tieši to, ko tu atļauj, un kur.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Nē paņem līdzi vārdu: uzraksti, ko tam vajadzētu darīt tā vietā.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Iestatījumi › Ko tas drīkst darīt uzskaita katru ilgstošo jā. Atsauc kādu ar pieskārienu.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Iestatījumi › Atļaujas parāda visas pastāvīgās atļaujas. Atcel jebkuru ar vienu pieskārienu.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Tavā datorā vajadzīga OpenRho 2.6.</string>
     <string name="settings_whatsnew_entry_big_things_example">Palūdz aģentam izdzēst mapi un redzi kartīti</string>
 

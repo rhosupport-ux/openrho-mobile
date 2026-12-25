@@ -99,7 +99,7 @@
     <string name="voice_provider_place_phone">ეს ტელეფონი</string>
     <string name="voice_provider_place_tablet">ეს პლანშეტი</string>
     <string name="voice_provider_brand_computer_account">თქვენი კომპიუტერის ანგარიში</string>
-    <string name="voice_provider_brand_openai_account">თქვენი OpenAI ანგარიში</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s %2$s-ზე</string>
     <string name="voice_provider_subtitle">%1$s-ზე</string>
     <string name="voice_provider_key_row_title">%1$s-ის გასაღები</string>
