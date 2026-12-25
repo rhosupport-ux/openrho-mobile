@@ -11,7 +11,7 @@ import UIKit
 struct ThemePaletteTests {
   @Test func allCuratedThemesResolveLightAndDarkPalettes() {
     #expect(AppTheme.allCases.map(\.rawValue) == [
-      "system", "openrho", "graphite", "pink", "clear", "oc-2", "tokyonight", "catppuccin", "dracula", "rosepine", "github",
+      "system", "openrho", "violet", "graphite", "pink", "clear", "oc-2", "tokyonight", "catppuccin", "dracula", "rosepine", "github",
     ])
 
     for theme in AppTheme.allCases {
@@ -95,13 +95,35 @@ struct ThemePaletteTests {
     #expect(ThemePalette.uiDone.resolvedColor(with: house) == UIColor.systemGreen.resolvedColor(with: house))
   }
 
+  /// Ink by day, silver at night, letters that can be read on both; violet
+  /// only for who picks it. The orb keeps its colour.
+  @Test func theHouseButtonsAreInkByDayAndSilverAtNight() {
+    for (style, house, violet) in [
+      (UIUserInterfaceStyle.light, ThemePalette.openrho.light, ThemePalette.violet.light),
+      (.dark, ThemePalette.openrho.dark, ThemePalette.violet.dark),
+    ] {
+      #expect(house.accent.oklch.C < 0.02 && violet.accent.oklch.C > 0.1)
+      #expect(house.accent.contrastRatio(against: house.canvas) >= 4.5)
+      #expect(house.accent.highContrastForeground.contrastRatio(against: house.accent) >= 4.5)
+      let traits = UITraitCollection { $0.userInterfaceStyle = style; $0.appTheme = .openrho }
+      let choice = UITraitCollection { $0.userInterfaceStyle = style; $0.appTheme = .violet }
+      #expect(ThemePalette.uiOrb.resolvedColor(with: traits) == ThemePalette.uiOrb.resolvedColor(with: choice))
+      #expect(ThemePalette.uiSignal.resolvedColor(with: traits) != ThemePalette.uiAccent.resolvedColor(with: traits))
+    }
+  }
+
   @Test func oklchDerivedSwatchesAndDiffsHaveConsistentPerceptualLightnessAndHue() {
     for theme in AppTheme.allCases where theme != .system {
       let def = ThemePalette.definition(for: theme)
 
       // Dark swatch accent dot sits at L ~= 0.78; light swatch accent dot sits at L ~= 0.52.
-      #expect(abs(def.dark.swatchAccent.oklch.L - 0.78) < 0.015, "\(theme.title) dark swatchAccent L=\(def.dark.swatchAccent.oklch.L)")
-      #expect(abs(def.light.swatchAccent.oklch.L - 0.52) < 0.015, "\(theme.title) light swatchAccent L=\(def.light.swatchAccent.oklch.L)")
+      // The house look's dot is its button: ink by day, silver at night.
+      if theme == .openrho {
+        #expect(def.dark.swatchAccent == def.dark.accent && def.light.swatchAccent == def.light.accent)
+      } else {
+        #expect(abs(def.dark.swatchAccent.oklch.L - 0.78) < 0.015, "\(theme.title) dark swatchAccent L=\(def.dark.swatchAccent.oklch.L)")
+        #expect(abs(def.light.swatchAccent.oklch.L - 0.52) < 0.015, "\(theme.title) light swatchAccent L=\(def.light.swatchAccent.oklch.L)")
+      }
 
       // Swatch ring maintains a crisp perceptual lightness step from swatchCanvas, and the
       // three ThemeSwatchTile palette dots (swatchCanvas, swatchAccent, syntaxKeyword) are distinct.

@@ -212,7 +212,7 @@ fun RhoOrbView(config: RhoOrbConfig, bloom: () -> RhoOrbBloom, modifier: Modifie
             LitOrb(
                 shown,
                 muted = config.isMuted,
-                accent = OpenCodeTheme.colors.accent,
+                accent = OpenCodeTheme.colors.orb,
                 placed = { placed() },
                 still = still,
                 level = {
@@ -226,7 +226,7 @@ fun RhoOrbView(config: RhoOrbConfig, bloom: () -> RhoOrbBloom, modifier: Modifie
         RhoOrbAtWork(
             shown,
             ink = OpenCodeTheme.colors.text,
-            ball = OpenCodeTheme.colors.accent,
+            ball = OpenCodeTheme.colors.orb,
             modifier = Modifier
                 .offset {
                     val at = placed()

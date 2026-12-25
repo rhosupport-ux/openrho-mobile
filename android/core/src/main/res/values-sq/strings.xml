@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistemi</string>
+    <string name="core_theme_violet_title">Vjollcë</string>
     <string name="core_theme_graphite_title">Grafit</string>
     <string name="core_theme_pink_title">Rozë</string>
     <string name="core_theme_clear_title">Ngjyra të qarta</string>

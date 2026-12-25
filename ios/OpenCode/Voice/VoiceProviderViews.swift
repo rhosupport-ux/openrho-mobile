@@ -72,8 +72,8 @@ struct VoiceProviderTile: View {
     case .openAI, .openAIAccount: [Color(red: 0.13, green: 0.72, blue: 0.56), Color(red: 0.04, green: 0.52, blue: 0.42)]
     case .openCode: [Color(white: 0.32), Color(white: 0.12)]
     case .gemini: [Color(red: 0.36, green: 0.47, blue: 1), Color(red: 0.52, green: 0.3, blue: 0.93)]
-    // RHOBEAR fill → accent (`rhobear-design` tokens: #6d5bd0 → #5a46c8).
-    case .rhobear: [Color(red: 0.427, green: 0.357, blue: 0.816), Color(red: 0.353, green: 0.275, blue: 0.784)]
+    // RHOBEAR's own tile is the silver sign on black, like its icon.
+    case .rhobear: [Color(red: 0.184, green: 0.184, blue: 0.2), Color(red: 0.047, green: 0.047, blue: 0.055)]
     case .device: [Color(white: 0.62), Color(white: 0.5)]
     }
   }

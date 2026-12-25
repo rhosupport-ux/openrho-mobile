@@ -99,7 +99,7 @@ sealed interface VoiceProviderTileKind {
             openAI, openAIAccount -> listOf(Color(0.13f, 0.72f, 0.56f), Color(0.04f, 0.52f, 0.42f))
             openCode -> listOf(white(0.32f), white(0.12f))
             gemini -> listOf(Color(0.36f, 0.47f, 1f), Color(0.52f, 0.3f, 0.93f))
-            rho -> listOf(Color(0.427f, 0.357f, 0.816f), Color(0.298f, 0.247f, 0.659f))
+            rho -> listOf(Color(0.184f, 0.184f, 0.2f), Color(0.047f, 0.047f, 0.055f)) // white on black, like the icon
             is device -> listOf(white(0.62f), white(0.5f))
         }
 

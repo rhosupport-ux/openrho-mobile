@@ -835,7 +835,7 @@ struct WorkingIndicator: View {
     HStack(alignment: .firstTextBaseline, spacing: spacing) {
       RhoOrbAtWork(
         activity.orb, size: orbSize, showsWord: false,
-        ink: ThemePalette.text, ball: ThemePalette.accent, good: ThemePalette.syntaxString, bad: ThemePalette.stopped,
+        ink: ThemePalette.text, ball: ThemePalette.orb, good: ThemePalette.syntaxString, bad: ThemePalette.stopped,
         isHidden: activity.phase == .stopping || activity.isHeld || timelineGate?.isPaused == true
       )
       .orbAlone(size: orbSize)

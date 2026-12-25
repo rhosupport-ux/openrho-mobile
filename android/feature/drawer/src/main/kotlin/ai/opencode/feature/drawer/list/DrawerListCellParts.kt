@@ -103,7 +103,7 @@ fun DrawerListOrb(isWorking: Boolean, modifier: Modifier = Modifier) {
         RhoOrbAtWork(
             RhoOrbWork.Thinking,
             ink = OpenCodeTheme.colors.text,
-            ball = OpenCodeTheme.colors.accent,
+            ball = OpenCodeTheme.colors.orb,
             size = DrawerListSessionCell.indicatorSize,
             still = !isWorking || hidden || rememberTouchExplorationEnabled(),
         )

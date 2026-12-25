@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Larmende rum</string>
     <string name="settings_voice_page_normal">Normalt igen</string>
     <string name="settings_voice_page_turns_footer">Du kan afbryde når som helst. Din næste snak starter med dette.</string>
+    <string name="settings_voice_waits_for_call">Gemt. Genstart opkaldet for at bruge det.</string>
+    <string name="settings_voice_restart_call">Genstart opkaldet</string>
     <string name="settings_voice_page_turns_itself">Automatisk</string>
     <string name="settings_voice_page_turns_itself_note">%1$s hører selv, hvornår du er færdig. Der er intet at indstille.</string>
     <string name="settings_voice_page_turns_realtime">Jeg indstiller det selv, med Realtime</string>

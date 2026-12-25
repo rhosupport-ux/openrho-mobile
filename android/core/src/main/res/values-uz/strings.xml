@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Tizim</string>
+    <string name="core_theme_violet_title">Binafsha</string>
     <string name="core_theme_graphite_title">Grafit</string>
     <string name="core_theme_pink_title">Pushti</string>
     <string name="core_theme_clear_title">Aniq ranglar</string>

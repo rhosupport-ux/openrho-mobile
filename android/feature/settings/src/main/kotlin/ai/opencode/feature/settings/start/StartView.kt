@@ -133,7 +133,7 @@ fun StartView(
                         StartPlain(stringResource(R.string.settings_start_later), { send(Action.LookAroundTapped) })
                     }
                 }) {
-                    RhoOrbAtWork(RhoOrbWork.Thinking, ink = OpenCodeTheme.colors.text, ball = OpenCodeTheme.colors.accent, size = 132.dp)
+                    RhoOrbAtWork(RhoOrbWork.Thinking, ink = OpenCodeTheme.colors.text, ball = OpenCodeTheme.colors.orb, size = 132.dp)
                     Spacer(Modifier.height(4.dp))
                     StartTitle(stringResource(R.string.settings_start_connect_title), Modifier.semantics { heading() })
                     StartLead(stringResource(R.string.settings_start_connect_intro))

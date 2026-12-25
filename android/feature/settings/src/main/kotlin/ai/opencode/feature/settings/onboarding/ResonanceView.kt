@@ -309,7 +309,7 @@ private fun ResonanceOrb(screen: ResonanceScreen, scene: ResonanceFieldScene, pa
                 else -> RhoOrbWork.Thinking
             },
             ink = palette.fg,
-            ball = palette.ctaBackground,
+            ball = OpenCodeTheme.colors.orb,
             still = reduceMotion,
             size = side,
             modifier = Modifier.graphicsLayer {

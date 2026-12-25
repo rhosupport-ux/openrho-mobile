@@ -625,7 +625,7 @@ struct RequestDockView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
       errorLine(form.id, isForm: true)
       Button("Review") { store.send(.requestSheetTapped(form.id)) }
-        .openCodePrimaryButton()
+        .openCodePrimaryButton(ownTint: true)
         .tint(Color(.label))
         .foregroundStyle(Color(.systemBackground))
         .frame(maxWidth: .infinity, alignment: .trailing)

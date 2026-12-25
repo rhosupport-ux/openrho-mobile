@@ -155,7 +155,7 @@ struct RhoOrbView: View {
     case .dotted:
       RhoOrbAtWork(
         work, size: placed.radius * 2, isMuted: config.isMuted,
-        showsWord: false, ink: ThemePalette.text, ball: ThemePalette.accent,
+        showsWord: false, ink: ThemePalette.text, ball: ThemePalette.orb,
         isHidden: isHidden || config.mood == .ended, level: voice
       )
       .orbAlone(size: placed.radius * 2)

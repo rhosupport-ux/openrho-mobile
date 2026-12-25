@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Шумна стая</string>
     <string name="settings_voice_page_normal">Обратно към нормалното</string>
     <string name="settings_voice_page_turns_footer">Можете да се намесите по всяко време. Следващият ви разговор започва с това.</string>
+    <string name="settings_voice_waits_for_call">Запазено. Започнете разговора отначало, за да се използва.</string>
+    <string name="settings_voice_restart_call">Започни отначало</string>
     <string name="settings_voice_page_turns_itself">Самостоятелно</string>
     <string name="settings_voice_page_turns_itself_note">%1$s чува самостоятелно кога сте завършили. Няма нищо за настройване.</string>
     <string name="settings_voice_page_turns_realtime">Задавам сам, с Realtime</string>

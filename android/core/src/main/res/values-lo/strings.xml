@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">ລະບົບ</string>
+    <string name="core_theme_violet_title">ສີມ່ວງ</string>
     <string name="core_theme_graphite_title">ກຣາໂຟງ</string>
     <string name="core_theme_pink_title">ສີກຸ້ມ</string>
     <string name="core_theme_clear_title">ລ້າງສີ</string>

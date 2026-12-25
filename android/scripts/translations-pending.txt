@@ -50,8 +50,6 @@ settings_phone_mail_server_more
 settings_phone_mail_title
 settings_phone_mail_unsorted
 settings_phone_mail_usual_password_more
-settings_voice_restart_call
-settings_voice_waits_for_call
 system_channel_mail
 system_mail_needs_you
 system_mail_new

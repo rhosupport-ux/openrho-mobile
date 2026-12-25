@@ -57,7 +57,7 @@ struct StartView<SignIn: View, Computers: View>: View {
       }
     case .connect:
       StartFrame(isCentred: true, onBack: back) {
-        RhoOrbAtWork(.thinking, size: 132, showsWord: false, ink: ThemePalette.text, ball: ThemePalette.accent)
+        RhoOrbAtWork(.thinking, size: 132, showsWord: false, ink: ThemePalette.text, ball: ThemePalette.orb)
           .accessibilityHidden(true)
         StartTitle("Connect your computer")
         StartLead("OpenRho works on your computer. Connect it, and you can talk to it from anywhere.")

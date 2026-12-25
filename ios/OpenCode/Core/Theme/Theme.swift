@@ -12,6 +12,7 @@ import UIKit
 nonisolated enum AppTheme: String, Codable, CaseIterable, Equatable, Hashable, Identifiable, Sendable {
   case system
   case openrho
+  case violet
   case graphite
   case pink
   case clear
@@ -28,6 +29,7 @@ nonisolated enum AppTheme: String, Codable, CaseIterable, Equatable, Hashable, I
     switch self {
     case .system: "System"
     case .openrho: "OpenRho"
+    case .violet: "Violet"
     case .graphite: "Graphite"
     case .pink: "Pink"
     case .clear: "Clear Colors"
@@ -280,6 +282,8 @@ nonisolated struct ThemeVariant: Equatable, Hashable, Sendable {
   var swatchAccent: ThemeRGBA
   /// A theme that says its own; nil keeps the system's green, orange and red.
   var states: ThemeStates? = nil
+  /// The orb's own colour; nil takes `accent`.
+  var orb: ThemeRGBA? = nil
 }
 
 /// What a colour tells you: done, waiting for you, stopped or failed, and a note.
@@ -415,6 +419,7 @@ nonisolated enum ThemePalette {
     switch theme {
     case .system: system
     case .openrho: openrho
+    case .violet: violet
     case .graphite: graphite
     case .pink: pink
     case .clear: clear
@@ -606,6 +611,20 @@ nonisolated enum ThemePalette {
   )
   static let accent = Color(uiColor: uiAccent)
 
+  /// Letters on a button filled with `accent`: white on ink, ink on silver.
+  static let uiOnAccent = dynamicColor(
+    system: { _ in .white },
+    themed: { variant, _ in variant.accent.highContrastForeground }
+  )
+  static let onAccent = Color(uiColor: uiOnAccent)
+
+  /// The orb, and nothing else: its colour stays when the buttons are ink.
+  static let uiOrb = dynamicColor(
+    system: { UIColor.tintColor.resolvedColor(with: $0) },
+    themed: { variant, _ in variant.orb ?? variant.accent }
+  )
+  static let orb = Color(uiColor: uiOrb)
+
   static let uiSendButtonBackground = dynamicColor(
     system: { UIColor.label.resolvedColor(with: $0) },
     themed: { variant, _ in variant.accent }
@@ -623,6 +642,10 @@ nonisolated enum ThemePalette {
     themed: { variant, _ in variant.link }
   )
   static let link = Color(uiColor: uiLink)
+
+  /// The dot on something new to read: a colour, never the buttons' ink.
+  static let uiSignal = uiLink
+  static let signal = link
 
   private static func stateColor(
     system: @escaping @Sendable () -> UIColor,

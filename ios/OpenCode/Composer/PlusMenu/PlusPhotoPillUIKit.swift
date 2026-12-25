@@ -185,7 +185,7 @@ final class PhotoPillView: UIView, UIContextMenuInteractionDelegate {
     suffixLabel.text = "s"
     suffixTintLabel.text = "s"
     for label in [allLabel, wordLabel, suffixLabel] { label.textColor = .label }
-    for label in [addLabel, countLabel, wordTintLabel, suffixTintLabel] { label.textColor = .white }
+    for label in [addLabel, countLabel, wordTintLabel, suffixTintLabel] { label.textColor = ThemePalette.uiOnAccent }
     suffixClip.clipsToBounds = true
     suffixClip.addSubview(suffixLabel)
     suffixClip.addSubview(suffixTintLabel)
@@ -374,7 +374,7 @@ final class PhotoPillView: UIView, UIContextMenuInteractionDelegate {
     let outgoing = countLabel
     let incoming = UILabel()
     incoming.font = metrics.digitFont
-    incoming.textColor = .white
+    incoming.textColor = ThemePalette.uiOnAccent
     incoming.isUserInteractionEnabled = false
     countLabel = incoming
     setCountText(new)

@@ -118,7 +118,7 @@ nonisolated struct LitOrbModel: Sendable {
   }
 }
 
-/// The orb's colours, all made from one: the theme's accent, or red.
+/// The orb's colours, all made from one: the theme's orb colour, or red.
 nonisolated struct LitOrbInk: Sendable {
   struct Tone: Equatable, Sendable {
     var r, g, b: Double
@@ -173,7 +173,7 @@ struct LitOrb: View {
   @Environment(\.scenePhase) private var scenePhase
 
   var body: some View {
-    let accent = ThemePalette.accent.resolve(in: environment).tone
+    let accent = ThemePalette.orb.resolve(in: environment).tone
     TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion || isHidden || scenePhase != .active)) { timeline in
       Canvas { context, size in
         let orb = clock.picture(at: timeline.date.timeIntervalSinceReferenceDate, work: work, isMuted: isMuted, isStill: reduceMotion, level: level)

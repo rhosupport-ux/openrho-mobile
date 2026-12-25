@@ -565,7 +565,7 @@ private struct PrimaryButton: View {
         .foregroundStyle(Color(.systemBackground))
         .frame(maxWidth: .infinity)
     }
-    .openCodePrimaryButton()
+    .openCodePrimaryButton(ownTint: true)
     .tint(Color(.label))
     .accessibilityIdentifier(id ?? title)
   }

@@ -5,11 +5,80 @@
 import Foundation
 
 nonisolated extension ThemePalette {
-  /// The OpenRho house look: plain white ground with the claw's violet accent
-  /// by day, a neutral near-black with the accent lit up at night.
+  /// The OpenRho house look: ink buttons on a plain white ground by day,
+  /// silver ones on a neutral near-black at night. Colour comes from the orb,
+  /// links and what is new.
   static let openrho = ThemeDefinition(
     id: .openrho,
     title: "OpenRho",
+    light: ThemeVariant(
+      canvas: ThemeRGBA(r: 1, g: 1, b: 1) /* #ffffff · oklch(1 0 0deg) */,
+      canvasWeak: ThemeRGBA(r: 0.9608, g: 0.9608, b: 0.9686) /* #f5f5f7 · oklch(0.9707 0.0027 286deg) */,
+      codeBand: ThemeRGBA(r: 0.9554, g: 0.9554, b: 0.9554) /* #f4f4f4 · oklch(0.966 0 0deg) */,
+      userBubble: ThemeRGBA(r: 0.9098, g: 0.9098, b: 0.9294) /* #e8e8ed · oklch(0.9324 0.0067 286deg) */,
+      surfaceStrong: ThemeRGBA(r: 0.8608, g: 0.8608, b: 0.8802) /* #dcdce0 · oklch(0.8944 0.0067 286deg) */,
+      text: ThemeRGBA(r: 0.1137, g: 0.1137, b: 0.1216) /* #1d1d1f · oklch(0.2316 0.0038 286deg) */,
+      bodyText: ThemeRGBA(r: 0.1717, g: 0.1717, b: 0.1794) /* #2c2c2e · oklch(0.2931 0.0035 286deg) */,
+      textStrong: ThemeRGBA(r: 0, g: 0, b: 0) /* #000000 · oklch(0 0 0deg) */,
+      textWeak: ThemeRGBA(r: 0.4314, g: 0.4314, b: 0.451) /* #6e6e73 · oklch(0.5399 0.0077 286deg) */,
+      textTertiary: ThemeRGBA(r: 0.6259, g: 0.6259, b: 0.6394) /* #a0a0a3 · oklch(0.7055 0.0049 286deg) */,
+      border: ThemeRGBA(r: 0, g: 0, b: 0, a: 0.08) /* #000000 · oklch(0 0 0deg) */,
+      borderStrong: ThemeRGBA(r: 0, g: 0, b: 0, a: 0.18) /* #000000 · oklch(0 0 0deg) */,
+      accent: ThemeRGBA(r: 0.1137, g: 0.1137, b: 0.1216) /* #1d1d1f · oklch(0.2316 0.0038 286deg) */,
+      link: ThemeRGBA(r: 0.1216, g: 0.4353, b: 0.6824) /* #1f6fae · oklch(0.5266 0.124 247deg) */,
+      syntaxKeyword: ThemeRGBA(r: 0.5412, g: 0.2196, b: 0.7843) /* #8a38c8 · oklch(0.525 0.2128 306deg) */,
+      syntaxString: ThemeRGBA(r: 0.0745, g: 0.4392, b: 0.2314) /* #13703b · oklch(0.4807 0.1178 152deg) */,
+      syntaxNumber: ThemeRGBA(r: 0.5451, g: 0.3843, b: 0.0745) /* #8b6213 · oklch(0.5262 0.1029 78deg) */,
+      syntaxComment: ThemeRGBA(r: 0.5255, g: 0.5255, b: 0.5451) /* #86868b · oklch(0.6217 0.0074 286deg) */,
+      syntaxType: ThemeRGBA(r: 0.1216, g: 0.4353, b: 0.6824) /* #1f6fae · oklch(0.5266 0.124 247deg) */,
+      diffAddedFill: ThemeRGBA(r: 0.8365, g: 0.9485, b: 0.8621) /* #d5f2dc · oklch(0.934 0.042 152deg) */,
+      diffRemovedFill: ThemeRGBA(r: 1, g: 0.8831, b: 0.8717) /* #ffe1de · oklch(0.934 0.0333 24deg) */,
+      glassDiffAddedFill: ThemeRGBA(r: 0, g: 0.4946, b: 0.249, a: 0.16) /* #007e3f · oklch(0.52 0.1358 152deg) */,
+      glassDiffRemovedFill: ThemeRGBA(r: 0.6661, g: 0.2003, b: 0.2032, a: 0.14) /* #aa3334 · oklch(0.5 0.155 24deg) */,
+      diffAddedText: ThemeRGBA(r: 0.0235, g: 0.4153, b: 0.2091) /* #066a35 · oklch(0.46 0.1178 152deg) */,
+      diffRemovedText: ThemeRGBA(r: 0.6531, g: 0.1498, b: 0.1671) /* #a7262b · oklch(0.48 0.1644 24deg) */,
+      swatchCanvas: ThemeRGBA(r: 0.9803, g: 0.9803, b: 0.9803) /* #fafafa · oklch(0.985 0 0deg) */,
+      swatchRing: ThemeRGBA(r: 0.7745, g: 0.7745, b: 0.7745) /* #c5c5c5 · oklch(0.825 0 0deg) */,
+      swatchAccent: ThemeRGBA(r: 0.1137, g: 0.1137, b: 0.1216) /* #1d1d1f · oklch(0.2316 0.0038 286deg) */,
+      orb: ThemeRGBA(r: 0.3529, g: 0.2745, b: 0.7843) /* #5a46c8 · oklch(0.4934 0.1925 284deg) */
+    ),
+    dark: ThemeVariant(
+      canvas: ThemeRGBA(r: 0.0706, g: 0.0706, b: 0.0706) /* #121212 · oklch(0.1822 0 0deg) */,
+      canvasWeak: ThemeRGBA(r: 0.1137, g: 0.1137, b: 0.1137) /* #1d1d1d · oklch(0.2308 0 0deg) */,
+      codeBand: ThemeRGBA(r: 0.1137, g: 0.1137, b: 0.1137) /* #1d1d1d · oklch(0.2308 0 0deg) */,
+      userBubble: ThemeRGBA(r: 0.1686, g: 0.1686, b: 0.1686) /* #2b2b2b · oklch(0.2891 0 0deg) */,
+      surfaceStrong: ThemeRGBA(r: 0.2275, g: 0.2275, b: 0.2275) /* #3a3a3a · oklch(0.3485 0 0deg) */,
+      text: ThemeRGBA(r: 0.9608, g: 0.9608, b: 0.9686) /* #f5f5f7 · oklch(0.9707 0.0027 286deg) */,
+      bodyText: ThemeRGBA(r: 0.879, g: 0.879, b: 0.8861) /* #e0e0e2 · oklch(0.9076 0.0024 286deg) */,
+      textStrong: ThemeRGBA(r: 1, g: 1, b: 1) /* #ffffff · oklch(1 0 0deg) */,
+      textWeak: ThemeRGBA(r: 0.7176, g: 0.7176, b: 0.7176) /* #b7b7b7 · oklch(0.7794 0 0deg) */,
+      textTertiary: ThemeRGBA(r: 0.4611, g: 0.4611, b: 0.4611) /* #767676 · oklch(0.5644 0 0deg) */,
+      border: ThemeRGBA(r: 1, g: 1, b: 1, a: 0.1) /* #ffffff · oklch(1 0 0deg) */,
+      borderStrong: ThemeRGBA(r: 1, g: 1, b: 1, a: 0.2) /* #ffffff · oklch(1 0 0deg) */,
+      accent: ThemeRGBA(r: 0.7765, g: 0.7843, b: 0.8039) /* #c6c8cd · oklch(0.8327 0.0073 269deg) */,
+      link: ThemeRGBA(r: 0.6039, g: 0.8471, b: 1) /* #9ad8ff · oklch(0.854 0.0834 237deg) */,
+      syntaxKeyword: ThemeRGBA(r: 0.8275, g: 0.651, b: 0.949) /* #d3a6f2 · oklch(0.7924 0.1152 311deg) */,
+      syntaxString: ThemeRGBA(r: 0.5529, g: 0.8941, b: 0.6706) /* #8de4ab · oklch(0.8486 0.1166 154deg) */,
+      syntaxNumber: ThemeRGBA(r: 1, g: 0.8196, b: 0.5294) /* #ffd187 · oklch(0.8847 0.1055 79deg) */,
+      syntaxComment: ThemeRGBA(r: 0.549, g: 0.549, b: 0.549) /* #8c8c8c · oklch(0.6401 0 0deg) */,
+      syntaxType: ThemeRGBA(r: 0.6039, g: 0.8471, b: 1) /* #9ad8ff · oklch(0.854 0.0834 237deg) */,
+      diffAddedFill: ThemeRGBA(r: 0.0711, g: 0.183, b: 0.1136) /* #122f1d · oklch(0.2758 0.048 154deg) */,
+      diffRemovedFill: ThemeRGBA(r: 0.2388, g: 0.1088, b: 0.1111) /* #3d1c1c · oklch(0.2728 0.052 20deg) */,
+      glassDiffAddedFill: ThemeRGBA(r: 0.3203, g: 0.7729, b: 0.5038, a: 0.16) /* #52c580 · oklch(0.74 0.145 154deg) */,
+      glassDiffRemovedFill: ThemeRGBA(r: 0.91, g: 0.4209, b: 0.4382, a: 0.14) /* #e86b70 · oklch(0.68 0.155 20deg) */,
+      diffAddedText: ThemeRGBA(r: 0.5529, g: 0.8941, b: 0.6706) /* #8de4ab · oklch(0.8486 0.1166 154deg) */,
+      diffRemovedText: ThemeRGBA(r: 1, g: 0.6195, b: 0.6196) /* #ff9e9e · oklch(0.7977 0.1161 20deg) */,
+      swatchCanvas: ThemeRGBA(r: 0.0706, g: 0.0706, b: 0.0706) /* #121212 · oklch(0.1822 0 0deg) */,
+      swatchRing: ThemeRGBA(r: 0.2829, g: 0.2829, b: 0.2829) /* #484848 · oklch(0.4022 0 0deg) */,
+      swatchAccent: ThemeRGBA(r: 0.7765, g: 0.7843, b: 0.8039) /* #c6c8cd · oklch(0.8327 0.0073 269deg) */,
+      orb: ThemeRGBA(r: 0.6627, g: 0.6392, b: 1) /* #a9a3ff · oklch(0.7568 0.1306 286deg) */
+    )
+  )
+
+  /// The house look with violet buttons and chips: a choice in Settings › Appearance.
+  static let violet = ThemeDefinition(
+    id: .violet,
+    title: "Violet",
     light: ThemeVariant(
       canvas: ThemeRGBA(r: 1, g: 1, b: 1) /* #ffffff · oklch(1 0 0deg) */,
       canvasWeak: ThemeRGBA(r: 0.9608, g: 0.9608, b: 0.9686) /* #f5f5f7 · oklch(0.9707 0.0027 286deg) */,

@@ -110,7 +110,7 @@ private struct WhatsNewFeatureRow: View {
       if isNew {
         Image(systemName: "circle.fill")
           .font(.system(size: 8))
-          .foregroundStyle(.tint)
+          .foregroundStyle(ThemePalette.signal)
           .accessibilityHidden(true)
       }
     }
@@ -544,7 +544,7 @@ struct WhatsNewButton: View {
       DrawerShortcutLabel(title: "What’s New", systemImage: "gift") {
         Image(systemName: "circle.fill")
           .font(.caption2)
-          .foregroundStyle(.tint)
+          .foregroundStyle(ThemePalette.signal)
           .frame(height: 18)
           .accessibilityHidden(true)
       }

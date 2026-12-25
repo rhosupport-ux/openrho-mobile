@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">시스템</string>
+    <string name="core_theme_violet_title">바이올렛</string>
     <string name="core_theme_graphite_title">그라파이트</string>
     <string name="core_theme_pink_title">핑크</string>
     <string name="core_theme_clear_title">클리어 컬러</string>

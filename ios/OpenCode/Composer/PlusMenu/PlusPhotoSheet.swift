@@ -1095,7 +1095,7 @@ private struct PhotoSelectionButtonStyle: ButtonStyle {
       .overlay(alignment: .bottomTrailing) {
         Text(shownOrder.map(String.init) ?? "")
           .font(.caption.weight(.bold).monospacedDigit())
-          .foregroundStyle(.white)
+          .foregroundStyle(ThemePalette.onAccent)
           .frame(width: PlusMenuTunables.selectionBadgeSize.value, height: PlusMenuTunables.selectionBadgeSize.value)
           .background(Color.accentColor, in: .circle)
           .overlay(Circle().stroke(.white, lineWidth: 1.5))

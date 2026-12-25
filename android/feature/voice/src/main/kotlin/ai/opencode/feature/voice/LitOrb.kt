@@ -157,7 +157,7 @@ internal class LitOrbModel(work: RhoOrbWork, muted: Boolean) {
     }
 }
 
-/** The orb's colours, all made from one: the theme's accent, or red. */
+/** The orb's colours, all made from one: the theme's orb colour, or red. */
 internal class LitOrbInk(accent: Color, red: Double) {
     val base = mixed(deep(accent), RED, red.toFloat().coerceIn(0f, 1f))
     val bodyLit = mixed(base, Color.Black, .70f)

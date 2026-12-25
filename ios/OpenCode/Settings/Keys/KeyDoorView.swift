@@ -184,7 +184,7 @@ private struct KeyDoorScanner: View {
           }
           .foregroundStyle(.black)
           .frame(maxWidth: .infinity)
-          .openCodePrimaryButton()
+          .openCodePrimaryButton(ownTint: true)
           .tint(.white)
         }
         Button(KeyDoorWords.useDigits) { onDigits() }

@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">სისტემა</string>
+    <string name="core_theme_violet_title">იისფერი</string>
     <string name="core_theme_graphite_title">გრაფიტი</string>
     <string name="core_theme_pink_title">ვარდისფერი</string>
     <string name="core_theme_clear_title">სუფთა ფერები</string>

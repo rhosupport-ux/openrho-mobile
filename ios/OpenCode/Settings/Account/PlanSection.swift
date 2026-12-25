@@ -80,6 +80,7 @@ struct PlanSection: View {
           Text("Get \(offer.name)")
         }
       }
+      .openCodeAccentLabel()
       .buttonStyle(.borderedProminent)
       .controlSize(.large)
       .disabled(isBusy)

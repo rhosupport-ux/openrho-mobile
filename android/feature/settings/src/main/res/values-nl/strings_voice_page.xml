@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Lawaaiige kamer</string>
     <string name="settings_voice_page_normal">Terug naar normaal</string>
     <string name="settings_voice_page_turns_footer">Je kunt op elk moment onderbreken. Je volgende spraakoproep begint hiermee.</string>
+    <string name="settings_voice_waits_for_call">Opgeslagen. Start het gesprek opnieuw om het te gebruiken.</string>
+    <string name="settings_voice_restart_call">Gesprek opnieuw starten</string>
     <string name="settings_voice_page_turns_itself">Vanzelf</string>
     <string name="settings_voice_page_turns_itself_note">%1$s hoort vanzelf wanneer je klaar bent. Er is niets in te stellen.</string>
     <string name="settings_voice_page_turns_realtime">Zelf instellen, met Realtime</string>

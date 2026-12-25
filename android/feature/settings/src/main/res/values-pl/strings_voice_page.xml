@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Głośne pomieszczenie</string>
     <string name="settings_voice_page_normal">Powrót do normy</string>
     <string name="settings_voice_page_turns_footer">Możesz przerwać w dowolnym momencie. Twoja następna rozmowa zaczyna się od tego.</string>
+    <string name="settings_voice_waits_for_call">Zapisano. Zacznij rozmowę od nowa, aby z tego skorzystać.</string>
+    <string name="settings_voice_restart_call">Zacznij rozmowę od nowa</string>
     <string name="settings_voice_page_turns_itself">Samodzielnie</string>
     <string name="settings_voice_page_turns_itself_note">%1$s słyszy samodzielnie, gdy skończysz. Nic do ustawienia.</string>
     <string name="settings_voice_page_turns_realtime">Ustawię sam, z Realtime</string>
