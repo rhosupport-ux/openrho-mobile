@@ -66,7 +66,7 @@ class MailReader(private val socket: Socket) : Closeable {
     /** The newest [count] mails, the oldest of them first. */
     fun newest(count: Int, inbox: Inbox): List<RawMail> {
         if (inbox.count == 0L) return emptyList()
-        return mails(ask("FETCH ${maxOf(1, inbox.count - count + 1)}:${inbox.count} $WHAT"))
+        return parsed(ask("FETCH ${maxOf(1, inbox.count - count + 1)}:${inbox.count} $WHAT"))
     }
 
     /** The numbers of the mails after [uid], in order. */
@@ -76,7 +76,7 @@ class MailReader(private val socket: Socket) : Closeable {
         // "5:*" also means the last mail when that is number 3.
         .filter { it > uid }.distinct().sorted()
 
-    fun mails(uids: List<Long>): List<RawMail> = if (uids.isEmpty()) emptyList() else mails(ask("UID FETCH ${uids.joinToString(",")} $WHAT"))
+    fun mails(uids: List<Long>): List<RawMail> = if (uids.isEmpty()) emptyList() else parsed(ask("UID FETCH ${uids.joinToString(",")} $WHAT"))
 
     fun bye() {
         runCatching { ask("LOGOUT") }
@@ -87,7 +87,7 @@ class MailReader(private val socket: Socket) : Closeable {
         runCatching { socket.close() }
     }
 
-    private fun mails(said: List<Answer>): List<RawMail> = said.mapNotNull { line ->
+    private fun parsed(said: List<Answer>): List<RawMail> = said.mapNotNull { line ->
         if (!FETCH.containsMatchIn(line.text)) return@mapNotNull null
         val uid = UID.find(line.text)?.groupValues?.get(1)?.toLongOrNull() ?: return@mapNotNull null
         val bytes = line.blocks.firstOrNull()
