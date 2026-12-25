@@ -67,8 +67,8 @@ class PhoneLibrary(
         const val claimSeconds: Double = 15.0 * 60
 
         /**
-         * How many pieces of a file behind a sign-in are asked for at the same time: their addresses run out,
-         * so they are fetched just before use. A free file's pieces are all handed over at once.
+         * How many pieces are asked for at the same time. A stop throws unfinished pieces away, and a file
+         * behind a sign-in has addresses that run out, so they are fetched just before use.
          */
         const val atOnce: Int = 3
 

@@ -31,8 +31,6 @@ import java.lang.ref.WeakReference
  * Cross-module services installed at the root because they live above the module that calls them.
  */
 internal object AppDependencies {
-    /** Detached uploads. */
-
     fun install(application: Application) {
         val registry = VoiceScreenActivityRegistry()
         val playPlans = PlayPlans(application)

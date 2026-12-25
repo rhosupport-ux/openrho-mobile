@@ -131,7 +131,8 @@ class TraceUploadsFeature : Reducer<TraceUploadsFeature.State, TraceUploadsFeatu
             when {
                 report == null || report.id != action.id || report.phase != State.Report.Phase.Sending -> Reduced(state)
                 // The sheet keeps the note: the share sheet may be closed again without sharing.
-                action.ok -> Reduced(state.copy(crashedLastRun = false, report = report.copy(phase = State.Report.Phase.Composing)))
+                // The crash marker stays too, so another Share still carries the previous run.
+                action.ok -> Reduced(state.copy(report = report.copy(phase = State.Report.Phase.Composing)))
                 else -> Reduced(state.copy(report = report.copy(phase = State.Report.Phase.Failed)))
             }
         }

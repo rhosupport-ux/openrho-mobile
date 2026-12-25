@@ -160,11 +160,11 @@ class PhoneModelFilesTests {
     }
 
     /**
-     * The progress of the whole card is one sum, and every missing piece of every file is handed to the session in
-     * one go, so the app keeps going with all of it while it sleeps.
+     * The progress of the whole card is one sum, and three pieces are on their way at a time, whichever files they
+     * belong to: a stop throws an unfinished piece away, so only a few are ever open.
      */
     @Test
-    fun testProgressIsOneSumAndAllPiecesGoTogether() = runBlocking {
+    fun testProgressIsOneSumAndThreePiecesGoAtOnce() = runBlocking {
         val parts = threeParts()
         val card = makeCard(parts)
         val fake = fake(parts).apply {
@@ -174,8 +174,10 @@ class PhoneModelFilesTests {
         val library = makeLibrary(fake)
 
         val load = async(Dispatchers.Default) { library.load(card) }
-        waitUntil { fake.heldCount == 4 }
+        waitUntil { fake.heldCount == 3 }
         waitUntil { library.state(card) == PhoneModelState.Loading(done = 32, of = 96) }
+        // The last piece waits for one of the three to end.
+        assertEquals(3, fake.heldCount)
 
         fake.releaseAll()
         load.await()

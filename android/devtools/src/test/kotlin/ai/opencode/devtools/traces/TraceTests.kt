@@ -170,7 +170,7 @@ class TraceUploadsTests {
             store.send(Action.SendTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
             // The share sheet opens and the report stays, note and all, until the person closes it.
             store.receive(Action.Shared(id, true), timeout = kotlin.time.Duration.parse("5s")) {
-                it.copy(crashedLastRun = false, report = it.report?.copy(phase = State.Report.Phase.Composing))
+                it.copy(report = it.report?.copy(phase = State.Report.Phase.Composing))
             }
             assertEquals(listOf("confirm"), haptics.value)
             assertEquals("Screenshot is off by default", 0, screenshotCalls.value.size)
