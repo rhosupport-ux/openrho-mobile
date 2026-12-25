@@ -129,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">新增你的 %1$s API 金鑰，即可從這台%2$s通話。</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">這支手機暫時無法把語音轉成文字。請稍後再試。</string>
     <string name="voice_error_microphone_denied">在設定中允許存取麥克風，才能跟你的代理程式說話。</string>
     <string name="voice_error_audio_format_unavailable">不支援此音訊硬體格式。</string>
     <string name="voice_error_audio_engine_rejected">無法啟動通話音訊。請稍後再試。</string>
@@ -193,6 +194,37 @@
     <string name="voice_replay_track_tools">工具</string>
 
     <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">檢查金鑰</string>
+    <string name="voice_maker_problem_add_key">在你的電腦上新增金鑰</string>
+    <string name="voice_maker_problem_no_credit">點數已用完</string>
+    <string name="voice_maker_problem_busy">忙碌中。請稍後再試</string>
+    <string name="voice_maker_problem_too_long">對它來說太長了</string>
+    <string name="voice_maker_problem_unsupported">此模型無法做到</string>
+    <string name="voice_maker_problem_maker_down">沒有回應</string>
+    <string name="voice_maker_says_key_refused">%1$s 不接受你電腦上的金鑰。</string>
+    <string name="voice_maker_says_no_key">%1$s 在你的電腦上沒有金鑰。</string>
+    <string name="voice_maker_says_no_credit">%1$s 沒有剩餘點數了。</string>
+    <string name="voice_maker_says_busy">%1$s 現在很忙。</string>
+    <string name="voice_maker_says_too_long">%1$s 讀不了這麼多文字。</string>
+    <string name="voice_maker_says_unsupported">%1$s 無法用這個聲音朗讀。</string>
+    <string name="voice_maker_says_maker_down">%1$s 沒有回應。</string>
+    <string name="voice_maker_says_no_answer">%1$s 沒有回應。</string>
     <string name="voice_maker_needs_newer_openrho">你的電腦需要更新版的 OpenRho。</string>
+    <string name="voice_maker_reads_instead">%1$s 你的%2$s讀這一則。</string>
+    <string name="voice_maker_writes_instead">%1$s 你的%2$s記下了這個。</string>
+    <string name="voice_maker_error_broken">無法完成音訊</string>
     <string name="voice_maker_error_needs_update">更新你電腦上的 OpenRho</string>
+    <string name="voice_maker_sample_text">你好，我已準備好為你朗讀回答。</string>
+    <string name="voice_maker_price_see">價格：見 %1$s</string>
+    <string name="voice_maker_price_free">免費</string>
+    <string name="voice_maker_price_hour">每小時</string>
+    <string name="voice_maker_price_a_unit">每%1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">輸入 %1$s，輸出 %2$s %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">每%2$s %1$s 點</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">%1$d 個聲音</item>
+    </plurals>
 </resources>

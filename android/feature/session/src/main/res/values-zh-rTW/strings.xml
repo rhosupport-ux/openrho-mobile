@@ -3,16 +3,49 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">執行中</string>
     <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">完成</string>
+    <string name="session_state_pull_request_open">拉取請求已開啟</string>
+    <string name="session_state_merged">已合併</string>
+    <string name="session_state_needs_you">需要你</string>
+    <string name="session_state_needs_you_sign_in">需要你：請登入</string>
+    <string name="session_state_working">工作中</string>
+    <string name="session_state_waiting">等待中</string>
+    <string name="session_state_waiting_timer">等待計時器</string>
     <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">等待計時器，直到 %1$s</string>
     <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">等待額度限制</string>
+    <string name="session_state_waiting_limit_until">等待額度限制，直到 %1$s</string>
+    <string name="session_state_waiting_agent">等待代理程式</string>
+    <string name="session_state_waiting_agent_until">等待代理程式，直到 %1$s</string>
     <string name="session_state_stopped">已停止</string>
     <string name="session_state_stopped_error">已停止：發生錯誤</string>
     <string name="session_state_stopped_credit">已停止：額度不足</string>
     <string name="session_state_stopped_limit">已停止：已達方案上限</string>
     <string name="session_state_stopped_by_you">已停止：由你停止</string>
+    <string name="session_state_unknown">未知</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">上線中</string>
+    <string name="session_pushed_closed">已關閉</string>
+    <string name="session_pushed_draft">草稿</string>
+    <string name="session_pushed_conflict">衝突</string>
+    <string name="session_pushed_checks_failed">檢查失敗</string>
+    <string name="session_pushed_needs_work">需要處理</string>
+    <string name="session_pushed_checks_running">檢查進行中</string>
+    <string name="session_pushed_reviewed">已審閱</string>
+    <string name="session_pushed_pushed">已推送</string>
     <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">已直接推送到 %1$s</string>
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="other">%1$s，%2$d 個檔案，+%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="other">還有 %1$d 個</item>
+    </plurals>
+    <string name="session_pushed_open_site">開啟網站</string>
+    <string name="session_pushed_view_pull_request">查看拉取請求</string>
+    <string name="session_pushed_open_pull_request">開啟拉取請求</string>
     <string name="session_pushed_sign_in">在你的電腦上登入 GitHub，這裡就會顯示檢查結果。</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">顯示執行中的子代理、腳本與 Shell</string>
@@ -21,6 +54,8 @@
     <string name="session_background_work_open_subagent_label">開啟子代理的聊天</string>
     <string name="session_background_work_show_shell_label">顯示 Shell 的輸出</string>
     <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">推薦</string>
+    <string name="session_for_you_placeholder">用你自己的話說</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">顯示目標</string>
     <string name="session_goal_following">目標進行中</string>
@@ -76,9 +111,19 @@
     <string name="session_folder_empty_title">沒有資料夾</string>
     <string name="session_folder_search_empty_title">找不到「%1$s」的結果</string>
     <string name="session_folder_search_empty_message">請檢查拼字或換個關鍵字搜尋。</string>
+    <string name="session_files_title">檔案</string>
+    <string name="session_files_search">搜尋檔案</string>
+    <string name="session_files_menu">更多</string>
+    <string name="session_files_show_hidden">顯示隱藏檔案</string>
+    <string name="session_files_empty">這個資料夾裡沒有內容。</string>
+    <string name="session_files_no_match">沒有這個名稱的檔案。</string>
+    <string name="session_files_open_failed">無法開啟資料夾</string>
+    <string name="session_files_search_failed">無法搜尋這個資料夾</string>
+    <string name="session_files_add_to_message">加入訊息</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">編輯伺服器…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">我們先做什麼？</string>
     <string name="session_starter_prompt_pick_label">填入訊息</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">無法重新命名</string>
@@ -94,6 +139,10 @@
     <string name="session_fork">分支</string>
     <string name="session_toggle_on_description">開啟</string>
     <string name="session_toggle_off_description">關閉</string>
+    <string name="session_menu_thinking">思考</string>
+    <string name="session_menu_thinking_open">一律展開</string>
+    <string name="session_menu_thinking_folded">摺疊</string>
+    <string name="session_menu_thinking_hidden">隱藏</string>
     <string name="session_guard_menu_title">執行的自由度？</string>
     <string name="session_guard_mode_ask">先詢問我</string>
     <string name="session_guard_mode_big">重大操作先詢問</string>
@@ -109,8 +158,18 @@
     <string name="session_sheet_unknown_description">未知</string>
     <string name="session_sheet_context_tokens">%1$s 詞元</string>
     <string name="session_sheet_cost">費用</string>
+    <string name="session_timers">計時器</string>
+    <string name="session_timers_every">每 %1$s</string>
+    <string name="session_timers_next">下一次：%1$s</string>
+    <string name="session_timers_waits">等待 %1$s</string>
+    <string name="session_timers_paused">已暫停</string>
+    <string name="session_timers_last_failed">上次執行失敗</string>
+    <string name="session_timers_options">%1$s 的選項</string>
+    <string name="session_timers_pause">暫停</string>
+    <string name="session_timers_resume">繼續</string>
     <string name="session_timers_delete">刪除計時器</string>
     <string name="session_timers_delete_title">要刪除此計時器嗎？</string>
+    <string name="session_timers_failed">無法變更計時器</string>
     <string name="session_sheet_media">媒體</string>
     <string name="session_sheet_media_value">檔案與連結</string>
     <string name="session_delete_session">刪除聊天</string>
@@ -172,6 +231,7 @@
     <string name="session_menu_export_collapsed_description">已摺疊</string>
     <string name="session_info">聊天資訊</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">在 %1$s 上繼續</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">無法載入聊天</string>
     <string name="session_location_share_failed_title">無法分享位置</string>
@@ -268,11 +328,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">傳送訊息</string>
     <string name="session_stop_description">停止</string>
+    <string name="session_talk_title">與 Rho 對話</string>
     <string name="session_talk_how">說出你想說的話並稍作停頓：Rho 會用語音回答。直接開口或點一下圓球即可停止。</string>
     <string name="session_talk_stays_here">免費，不需要金鑰。你的語音會留在這台裝置上；只有文字會傳到這個對話。</string>
     <string name="session_talk_leaves">不需要金鑰。這台裝置目前還無法自己把你的語言語音轉成文字，所以改由它的語音服務在製造商的伺服器上處理。文字會傳到這個對話。</string>
     <string name="session_talk_needs_key">你選取的聲音尚未設定金鑰。在此之前你可以免費通話。</string>
     <string name="session_talk_needs_update">你選的語音需要你的電腦裝較新的 OpenRho。在那之前你還是可以免費用語音。</string>
+    <string name="session_talk_start">開始對話</string>
     <string name="session_start_voice_call_description">開始語音通話</string>
     <string name="session_model_level_default">預設</string>
 
@@ -311,9 +373,13 @@
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
     <string name="session_chat_needs_newer">更新這台電腦的 OpenRho，才能在這裡開始新的對話。</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">無法開啟 %1$s。訊息在等待。</string>
+    <string name="session_chat_connectors_title">連接器</string>
+    <string name="session_chat_connectors_loading">載入中…</string>
     <string name="session_chat_connectors_empty">這台電腦沒有提供任何連接器。</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">會多讀一點：%1$s 詞元</string>
+    <string name="session_chat_connectors_not_ready">未連線</string>
     <string name="session_chat_connectors_connect_hint">請在你的電腦上連線它。</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">開著的項目會讓每個答案多一點：大約 %1$s 詞元。</string>
@@ -360,7 +426,11 @@
     <string name="session_context_accessibility_value">共 %2$s 詞元，已使用 %1$d%%</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">看看我的「下載」資料夾，告訴我哪些可以刪。先不要更動任何東西。</string>
     <string name="session_no_models_title">還有一件事，在你的電腦上</string>
+    <string name="session_no_models_note">那邊的 OpenRho 會問它該用什麼來思考。選一個，你就能從這裡和它交談。</string>
+    <string name="session_no_models_done">完成，開始</string>
+    <string name="session_starter_set_up">幫我在 OpenRho 裡設定 %1$s。</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">無法更新輸出</string>

@@ -195,4 +195,6 @@
     <string name="server_model_variant_max">最高</string>
     <string name="server_delivery_steering">引導</string>
     <string name="server_delivery_queued">已加入佇列</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">不需網路即可回答</string>
 </resources>

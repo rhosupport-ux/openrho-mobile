@@ -79,6 +79,7 @@
     <string name="composer_request_summary_show_command_action">顯示完整命令</string>
     <string name="composer_request_summary_show_details_action">顯示完整詳細資訊</string>
     <string name="composer_request_show_scope_action">顯示不再詢問的項目</string>
+    <string name="composer_request_always">一律</string>
     <string name="composer_request_sending_description">傳送中</string>
 
     <!-- Request review sheet -->
@@ -154,6 +155,7 @@
     <string name="composer_attachment_menu_files">檔案</string>
     <string name="composer_attachment_menu_location">位置</string>
     <string name="composer_attachment_menu_paste">貼上</string>
+    <string name="composer_attachment_menu_connectors">連接器</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">新聊天</string>
     <string name="composer_autocomplete_skill">技能</string>
