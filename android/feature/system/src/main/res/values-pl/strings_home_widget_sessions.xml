@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Sesje</string>
-    <string name="system_home_widget_sessions_description">Twoje sesje, najpierw te wymagające uwagi</string>
+    <string name="system_home_widget_sessions_title">Czaty</string>
+    <string name="system_home_widget_sessions_description">Twoje czaty, najpierw te, które wymagają uwagi</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d wymaga uwagi</item>
         <item quantity="few">%d wymagają uwagi</item>
@@ -20,7 +20,7 @@
     <string name="system_home_widget_sessions_offline">Brak połączenia · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Brak połączenia</string>
     <string name="system_home_widget_sessions_refresh">Odśwież</string>
-    <string name="system_home_widget_sessions_empty">Jeszcze brak sesji</string>
+    <string name="system_home_widget_sessions_empty">Jeszcze brak czatów</string>
     <string name="system_home_widget_sessions_needs_input">Czeka na twoją odpowiedź</string>
     <string name="system_home_widget_sessions_working_now">Pracuje</string>
     <string name="system_home_widget_sessions_last_seen_working">Ostatni znany stan: pracuje</string>

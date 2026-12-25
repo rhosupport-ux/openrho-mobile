@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Ładowanie agentów…</string>
     <string name="composer_agent_server_default">Domyślny serwera</string>
     <string name="composer_agent_default_title">Domyślny agent</string>
-    <string name="composer_agent_default_footer">Nowe sesje zaczynają się z tym agentem. Każda sesja zapamiętuje twój wybór.</string>
+    <string name="composer_agent_default_footer">Nowe czaty zaczynają się od tego agenta. Każdy czat pamięta tego, którego wybierzesz.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Wizjer</string>
@@ -85,6 +85,7 @@
     <string name="composer_request_summary_show_command_action">Pokaż całe polecenie</string>
     <string name="composer_request_summary_show_details_action">Pokaż wszystkie szczegóły</string>
     <string name="composer_request_show_scope_action">Pokaż, o co nie zapyta ponownie</string>
+    <string name="composer_request_always">Zawsze</string>
     <string name="composer_request_sending_description">Wysyłanie</string>
 
     <!-- Request review sheet -->
@@ -111,7 +112,7 @@
     <string name="composer_model_no_results_message">Sprawdź pisownię lub poszukaj czegoś innego.</string>
     <string name="composer_model_load_failed_title">Nie udało się wczytać modeli</string>
     <string name="composer_model_empty_title">Brak modeli</string>
-    <string name="composer_model_empty_message">Połącz dostawcę w OpenRho na twoim serwerze, a potem spróbuj ponownie.</string>
+    <string name="composer_model_empty_message">Połącz dostawcę w OpenRho na swoim komputerze, a potem spróbuj ponownie.</string>
     <string name="composer_model_unfavorite">Usuń z ulubionych</string>
     <string name="composer_model_favorite">Dodaj do ulubionych</string>
     <string name="composer_model_choose_description">Wybierz model</string>
@@ -163,8 +164,9 @@
     <string name="composer_attachment_menu_files">Pliki</string>
     <string name="composer_attachment_menu_location">Lokalizacja</string>
     <string name="composer_attachment_menu_paste">Wklej</string>
+    <string name="composer_attachment_menu_connectors">Konektory</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nowa sesja</string>
+    <string name="composer_autocomplete_new_session">Nowy czat</string>
     <string name="composer_autocomplete_skill">Umiejętność</string>
     <string name="composer_autocomplete_subagent">Podagent</string>
     <string name="composer_autocomplete_command">Polecenie</string>
@@ -174,7 +176,7 @@
     <string name="composer_autocomplete_skill_description">Umiejętność, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Podagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Plik, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sesja, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Czat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Polecenie, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Polecenie, %1$s, %2$s</string>
     <!-- Send and upload failures -->

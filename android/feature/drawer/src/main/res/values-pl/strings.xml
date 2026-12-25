@@ -16,21 +16,30 @@
     <string name="drawer_catch_up_swipe_keep_unread">Zostaw jako\nnieprzeczytane</string>
 
     <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Dla ciebie</string>
+    <string name="drawer_for_you_leave_description">Wyjdź z „Dla ciebie”</string>
+    <string name="drawer_for_you_later">Później</string>
+    <string name="drawer_for_you_done">Gotowe</string>
+    <string name="drawer_for_you_sent">Wysłano</string>
+    <string name="drawer_for_you_open_action">Zobacz, co agenci ci pokazują i o co pytają</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Zamknij listę sesji</string>
+    <string name="drawer_close_description">Zamknij listę czatów</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Usunąć „%1$s”?</string>
-    <string name="drawer_delete_session_message">Sesja zostanie usunięta z serwera dla wszystkich klientów.</string>
-    <string name="drawer_new_session">Nowa sesja</string>
+    <string name="drawer_delete_session_message">To usunie czat z serwera dla wszystkich klientów.</string>
+    <string name="drawer_new_session">Nowy czat</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Czat</string>
+    <string name="drawer_side_code">Code</string>
+    <string name="drawer_side_label">Czat lub Code</string>
     <string name="drawer_start_voice_call_description">Rozpocznij rozmowę głosową</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Zarchiwizowane</string>
     <string name="drawer_archived_search_placeholder">Szukaj w archiwum</string>
-    <string name="drawer_archived_empty">Brak zarchiwizowanych sesji</string>
+    <string name="drawer_archived_empty">Brak zarchiwizowanych czatów</string>
     <string name="drawer_no_results">Brak wyników</string>
 
     <!-- Session row actions -->
@@ -56,23 +65,23 @@
     <string name="drawer_section_older">Starsze</string>
     <string name="drawer_show_all">Pokaż wszystkie</string>
     <string name="drawer_all_projects">Wszystkie projekty</string>
-    <string name="drawer_new_session_in_project">Nowa sesja w %1$s</string>
+    <string name="drawer_new_session_in_project">Nowy czat w %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d sesja</item>
-        <item quantity="few">%1$d sesje</item>
-        <item quantity="many">%1$d sesji</item>
-        <item quantity="other">%1$d sesji</item>
+        <item quantity="one">%1$d czat</item>
+        <item quantity="few">%1$d czaty</item>
+        <item quantity="many">%1$d czatów</item>
+        <item quantity="other">%1$d czatów</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Przesuwaj, by przeglądać nieprzeczytane i oczekujące sesje</string>
+    <string name="drawer_catch_up_open_action">Przewijaj nieprzeczytane i oczekujące czaty</string>
     <string name="drawer_mark_all_read">Oznacz wszystkie jako przeczytane</string>
     <string name="drawer_whats_new">Co nowego</string>
     <string name="drawer_whats_new_hide">Ukryj</string>
-    <string name="drawer_empty_title">Brak sesji</string>
-    <string name="drawer_empty_message">Zacznij od przycisku „Nowa sesja”.</string>
+    <string name="drawer_empty_title">Jeszcze brak czatów</string>
+    <string name="drawer_empty_message">Zacznij przyciskiem Nowy czat.</string>
     <string name="drawer_search_no_results_title">Brak wyników dla „%1$s”</string>
     <string name="drawer_search_no_results_message">Sprawdź pisownię lub wyszukaj coś innego.</string>
-    <string name="drawer_load_more_description">Ładowanie kolejnych sesji</string>
-    <string name="drawer_load_more_failed">Nie udało się wczytać kolejnych sesji</string>
+    <string name="drawer_load_more_description">Ładowanie kolejnych czatów</string>
+    <string name="drawer_load_more_failed">Nie udało się wczytać kolejnych czatów</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Anuluj wybór</string>
@@ -84,25 +93,25 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Więcej opcji</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">Usunąć %1$d sesję?</item>
-        <item quantity="few">Usunąć %1$d sesje?</item>
-        <item quantity="many">Usunąć %1$d sesji?</item>
-        <item quantity="other">Usunąć %1$d sesji?</item>
+        <item quantity="one">Usunąć %1$d czat?</item>
+        <item quantity="few">Usunąć %1$d czaty?</item>
+        <item quantity="many">Usunąć %1$d czatów?</item>
+        <item quantity="other">Usunąć %1$d czatów?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Sesje zostaną usunięte z serwera dla wszystkich klientów.</string>
+    <string name="drawer_delete_sessions_message">To usunie je z serwera dla wszystkich klientów.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Nieprzeczytane</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Otwórz sesje</string>
+    <string name="drawer_button_open_sessions_description">Otwórz czaty</string>
     <string name="drawer_button_hide_sidebar_description">Ukryj pasek boczny</string>
     <string name="drawer_button_show_sidebar_description">Pokaż pasek boczny</string>
-    <string name="drawer_button_attention_state">Sesja wymaga twojej odpowiedzi</string>
-    <string name="drawer_button_unread_state">Nieprzeczytane sesje</string>
+    <string name="drawer_button_attention_state">Czat czeka na twoją odpowiedź</string>
+    <string name="drawer_button_unread_state">Nieprzeczytane czaty</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Szukaj sesji</string>
+    <string name="drawer_search_description">Szukaj w czatach</string>
     <string name="drawer_search_cancel_description">Anuluj wyszukiwanie</string>
 
     <!-- Pin drop zone -->
@@ -140,6 +149,7 @@
     <string name="drawer_row_muted_state">Wyciszone</string>
     <string name="drawer_row_hidden_state">Ukryte</string>
     <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Otwarty przez %1$s</string>
     <string name="drawer_row_unread_state">Nieprzeczytane</string>
     <string name="drawer_row_unsent_failed_state">Nie udało się wysłać</string>
     <string name="drawer_row_unsent_sending_state">Wysyłanie</string>
@@ -147,28 +157,28 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Nie udało się usunąć „%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">Nie udało się usunąć %1$d sesji</item>
-        <item quantity="few">Nie udało się usunąć %1$d sesji</item>
-        <item quantity="many">Nie udało się usunąć %1$d sesji</item>
-        <item quantity="other">Nie udało się usunąć %1$d sesji</item>
+        <item quantity="one">Nie udało się usunąć %1$d czat</item>
+        <item quantity="few">Nie udało się usunąć %1$d czatów</item>
+        <item quantity="many">Nie udało się usunąć %1$d czatów</item>
+        <item quantity="other">Nie udało się usunąć %1$d czatów</item>
     </plurals>
     <string name="drawer_archive_error">Nie udało się zarchiwizować „%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">Nie udało się zarchiwizować %1$d sesji</item>
-        <item quantity="few">Nie udało się zarchiwizować %1$d sesji</item>
-        <item quantity="many">Nie udało się zarchiwizować %1$d sesji</item>
-        <item quantity="other">Nie udało się zarchiwizować %1$d sesji</item>
+        <item quantity="one">Nie udało się zarchiwizować %1$d czatu</item>
+        <item quantity="few">Nie udało się zarchiwizować %1$d czatów</item>
+        <item quantity="many">Nie udało się zarchiwizować %1$d czatów</item>
+        <item quantity="other">Nie udało się zarchiwizować %1$d czatów</item>
     </plurals>
     <string name="drawer_unarchive_error">Nie udało się przywrócić „%1$s” z archiwum</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">Nie udało się przywrócić %1$d sesji z archiwum</item>
-        <item quantity="few">Nie udało się przywrócić %1$d sesji z archiwum</item>
-        <item quantity="many">Nie udało się przywrócić %1$d sesji z archiwum</item>
-        <item quantity="other">Nie udało się przywrócić %1$d sesji z archiwum</item>
+        <item quantity="one">Nie udało się przywrócić z archiwum %1$d czatu</item>
+        <item quantity="few">Nie udało się przywrócić z archiwum %1$d czatów</item>
+        <item quantity="many">Nie udało się przywrócić z archiwum %1$d czatów</item>
+        <item quantity="other">Nie udało się przywrócić z archiwum %1$d czatów</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Nowa sesja</string>
+    <string name="drawer_session_activity_new_session">Nowy czat</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">teraz</string>
@@ -193,11 +203,12 @@
     <string name="drawer_date_yesterday">Wczoraj</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Pomóż mi ulepszyć ekran sesji. Pokaż, co znajdziesz, i wyjaśnij zmiany.</string>
+    <string name="drawer_appearance_preview_user_text">Pomóż mi ulepszyć ekran czatu. Pokaż, co znajdziesz, i wyjaśnij zmiany.</string>
     <string name="drawer_appearance_preview_assistant_text">Problem z układem jest w `SessionView.swift`. Transkrypcja i pole wiadomości dzielą dostępną wysokość, więc klawiatura dobrze sprawdza, jak układ radzi sobie z brakiem miejsca.</string>
     <string name="drawer_appearance_preview_changes_heading">Co bym zmienił</string>
     <string name="drawer_appearance_preview_change_composer">Utrzymywać pole wiadomości nad klawiaturą.</string>
     <string name="drawer_appearance_preview_change_scroll">Zachowywać pozycję przewijania, gdy napływa tekst.</string>
     <string name="drawer_appearance_preview_change_tools">Zadbać o czytelny **postęp narzędzi**.</string>
     <string name="drawer_notifications_change_error">Nie udało się zmienić powiadomień. Spróbuj ponownie.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Twój komputer wymaga nowszego OpenRho.</string>
 </resources>
