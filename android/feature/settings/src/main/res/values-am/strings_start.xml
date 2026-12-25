@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">ግባ</string>
     <string name="settings_start_you_sign_out">መውጣት</string>
     <string name="settings_start_you_signed_out">ወጥቷል</string>
-    <string name="settings_start_you_signed_out_note">ክፍለ ጊዜዎችዎ በእርስዎ አገልጋይ ላይ ይቀራሉ።</string>
+    <string name="settings_start_you_signed_out_note">ውይይቶችዎ በኮምፒውተርዎ ላይ ይቆያሉ።</string>
     <string name="settings_start_you_about">ስለ እርስዎ</string>
     <string name="settings_start_you_about_note">የሚሰሩት ሥራ፣ እንዴት ማየት እንደፈለጉ፣ ምን ማገናኘት እንዳለብዎ</string>
     <string name="settings_start_you_credit">የRHOBEAR ክሬዲት፦ %1$s ቀርቷል</string>

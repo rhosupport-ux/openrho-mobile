@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">এই ফোনকে ঢুকতে দিন</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s এখনো এই ফোনকে চেনে না। একবার ঢুকতে দিন, তারপর এখানে এর প্রদানকারী দেখতে পাবেন এবং যেকোনো জায়গা থেকে কী যোগ করতে পারবেন।</string>
     <string name="settings_keydoor_start">কোড স্ক্যান করুন</string>
-    <string name="settings_keydoor_hint">কম্পিউটারে OpenRho-তে Machines খুলুন এবং Let a Phone Add Keys বেছে নিন।</string>
+    <string name="settings_keydoor_hint">আপনার কম্পিউটারে, OpenRho-তে \'মেশিন\' খুলুন এবং \'ফোনকে কী যোগ করতে দিন\' বেছে নিন।</string>
     <string name="settings_keydoor_no_camera">ক্যামেরা নেই?</string>
     <string name="settings_keydoor_use_digits">পরিবর্তে নম্বর ব্যবহার করুন</string>
-    <string name="settings_keydoor_without_camera">কম্পিউটারে OpenRho-তে Machines খুলে Let a Phone Add Keys বেছে নিন। নম্বর দিয়েও কাজ হবে।</string>
-    <string name="settings_keydoor_camera_off">কম্পিউটারের কোড স্ক্যান করতে সেটিংসে ক্যামেরার অনুমতি দিন, অথবা পরিবর্তে নম্বর ব্যবহার করুন।</string>
-    <string name="settings_keydoor_digits">কম্পিউটারে কোডের নিচে “No camera?” বেছে নিন এবং এই নম্বরটি লিখুন:</string>
-    <string name="settings_keydoor_answer">তারপর কম্পিউটারে দেখানো চারটি সংখ্যা লিখুন:</string>
+    <string name="settings_keydoor_without_camera">আপনার কম্পিউটারে, OpenRho-তে \'মেশিন\' খুলুন এবং \'ফোনকে কী যোগ করতে দিন\' বেছে নিন। এটি সংখ্যা দিয়েও কাজ করে।</string>
+    <string name="settings_keydoor_camera_off">আপনার কম্পিউটারের কোড স্ক্যান করতে সেটিংসে ক্যামেরার অনুমতি দিন, অথবা পরিবর্তে সংখ্যা ব্যবহার করুন।</string>
+    <string name="settings_keydoor_digits">আপনার কম্পিউটারে, কোডের নিচে “ক্যামেরা নেই?” বেছে নিন এবং এই সংখ্যাটি লিখুন:</string>
+    <string name="settings_keydoor_answer">তারপর আপনার কম্পিউটারে দেখানো চারটি সংখ্যা লিখুন:</string>
     <string name="settings_keydoor_answer_label">চারটি সংখ্যা</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">সঠিক সংখ্যা নয়। আর %1$d চেষ্টা বাকি।</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">পরিবর্তে কোড স্ক্যান করুন</string>
     <string name="settings_keydoor_connecting">%1$s-এর সাথে সংযোগ করা হচ্ছে…</string>
     <string name="settings_keydoor_connected">%1$s-এর সাথে সংযুক্ত</string>
-    <string name="settings_keydoor_other_code">এটি অন্য কোড। কম্পিউটারে Let a Phone Add Keys-এর নিচের কোডটি স্ক্যান করুন।</string>
+    <string name="settings_keydoor_other_code">ওটি অন্য একটি কোড। আপনার কম্পিউটারে \'ফোনকে কী যোগ করতে দিন\'-এর নিচের কোডটি স্ক্যান করুন।</string>
     <string name="settings_keydoor_unsupported">%1$s-এ OpenRho এই কাজের জন্য অনেক পুরনো। সেটি সেখানে আপডেট করুন, তারপর আবার চেষ্টা করুন।</string>
-    <string name="settings_keydoor_closed">কোডটির সময় শেষ হয়েছে। কম্পিউটারে আবার Let a Phone Add Keys বেছে নিন।</string>
-    <string name="settings_keydoor_not_that_computer">%1$s সেই কম্পিউটার নয় যেখানে কোডটি দেখানো হচ্ছে, তাই কিছুই সংযুক্ত হয়নি। আগে সেই কম্পিউটারে যান, তারপর আবার চেষ্টা করুন।</string>
+    <string name="settings_keydoor_closed">ওই কোডের মেয়াদ শেষ হয়ে গেছে। আপনার কম্পিউটারে আবার \'ফোনকে কী যোগ করতে দিন\' বেছে নিন।</string>
+    <string name="settings_keydoor_not_that_computer">%1$s সেই কম্পিউটার নয় যেটিতে কোডটি দেখাচ্ছে, তাই কিছুই সংযুক্ত হয়নি। প্রথমে সেই কম্পিউটারে স্যুইচ করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="settings_keydoor_wrong_digits">তিনবার ভুল হয়েছে। নতুন সংখ্যা দিয়ে আবার শুরু করুন।</string>
     <string name="settings_keydoor_unreachable">%1$s-এ পৌঁছানো যায়নি। এটি চালু আছে এবং OpenRho খোলা আছে কিনা দেখে নিন।</string>
     <string name="settings_keydoor_other">এটি কাজ করেনি। আবার চেষ্টা করুন।</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">এটি API কী মনে হচ্ছে না।</string>
     <string name="settings_keydoor_key_refused">%1$s সেই কী সংরক্ষণ করতে পারেনি।</string>
     <string name="settings_keydoor_key_footer">শুধু %1$s কীটি খুলতে পারে। এটি সেখানেই সংরক্ষিত থাকে, কোনো ফোন সেটি আবার পড়তে পারে না।</string>
-    <string name="settings_keydoor_away_footer">কীগুলো %1$s-এ সংরক্ষিত থাকে। এখান থেকে আপনি OpenAI ও Google-এর কী যোগ করতে পারেন। বাকি সব কাজ হয় আপনার কম্পিউটারেই।</string>
+    <string name="settings_keydoor_away_footer">%1$s-এ কী সেভ করা থাকে। এখান থেকে আপনি OpenAI এবং Google কী যোগ করতে পারবেন। বাকি সবকিছু আপনার কম্পিউটারে করা হয়।</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">সংযোগ</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">কখনো নয়</string>
     <string name="settings_connectors_may_reads">শুধু পড়বে</string>
     <string name="settings_connectors_allow_title">%1$s-এর অনুমতি দেবেন?</string>
-    <string name="settings_connectors_allow_away">এটি আপনার সার্ভারেও আপনাকে জিজ্ঞেস না করেই %1$s ব্যবহার করবে।</string>
+    <string name="settings_connectors_allow_away">এটি আপনাকে না জিজ্ঞেস করেই %1$s ব্যবহার করবে, আপনার কম্পিউটারেও।</string>
     <string name="settings_connectors_no_lock">এই ফোনে কোনো স্ক্রিন লক নেই। Android-এর সেটিংসে একটি সেট করুন, তারপর আবার অনুমতি বেছে নিন।</string>
     <string name="settings_connectors_may_note">জিজ্ঞেস: এজেন্ট ব্যবহার করার আগে বারবার জিজ্ঞেস করবে। অনুমতি: পাঠানোর বা মুছে ফেলার আগেই জিজ্ঞেস করবে। কখনো নয়: কোনো এজেন্ট এটি ব্যবহার করবে না। শুধু পড়বে, যতক্ষণ আপনি না বেছে নিন: এজেন্ট দিয়ে পড়বে, কিছু বদলানোর আগে জিজ্ঞেস করবে।</string>
     <string name="settings_connectors_change_failed">%1$s পরিবর্তন করা যায়নি</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d মিলিসেকেন্ড</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">কোন ফোনগুলো একটি সার্ভারে পৌঁছাতে পারে তা দেখতে বা সরাতে, সেখানকার OpenRho-তে Machines খুলুন।</string>
+    <string name="settings_servers_phones_footer">যেসব ফোন কোনো কম্পিউটারের সাথে সংযোগ করতে পারে সেগুলো দেখতে বা সরাতে, সেখানে OpenRho-তে \'মেশিন\' খুলুন।</string>
     <string name="settings_servers_header">সার্ভার</string>
     <string name="settings_servers_edit_server">%1$s সম্পাদনা করুন…</string>
     <string name="settings_servers_rename_message">এই নামটি শুধু এই %1$s-এ ব্যবহার করা হয়। সার্ভারের নিজের নাম ব্যবহার করতে এটি খালি রাখুন।</string>

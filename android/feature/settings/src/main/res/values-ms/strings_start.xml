@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Log masuk</string>
     <string name="settings_start_you_sign_out">Log keluar</string>
     <string name="settings_start_you_signed_out">Sudah log keluar</string>
-    <string name="settings_start_you_signed_out_note">Sesi anda kekal pada pelayan anda.</string>
+    <string name="settings_start_you_signed_out_note">Sembang anda kekal pada komputer anda.</string>
     <string name="settings_start_you_about">Mengenai anda</string>
     <string name="settings_start_you_about_note">Apa yang anda buat, cara anda mahu melihatnya, apa untuk disambung</string>
     <string name="settings_start_you_credit">Kredit RHOBEAR: baki %1$s</string>

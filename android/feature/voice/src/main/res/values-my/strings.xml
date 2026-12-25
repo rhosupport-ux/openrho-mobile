@@ -190,4 +190,18 @@
     <string name="voice_replay_track_voice">အသံ</string>
     <string name="voice_replay_track_delegator">အလုပ်လွှဲအပ်သူ</string>
     <string name="voice_replay_track_tools">ကိရိယာများ</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">သော့ကို စစ်ပါ</string>
+    <string name="voice_maker_problem_add_key">သင့်ကွန်ပျူတာတွင် သော့ထည့်ပါ</string>
+    <string name="voice_maker_problem_no_credit">ကရက်ဒစ် ကုန်သွားပါပြီ</string>
+    <string name="voice_maker_says_key_refused">%1$s က သင့်ကွန်ပျူတာရှိ သော့ကို လက်မခံပါ။</string>
+    <string name="voice_maker_says_no_key">%1$s အတွက် သင့်ကွန်ပျူတာတွင် သော့ မရှိပါ။</string>
+    <string name="voice_maker_says_no_credit">%1$s တွင် ကရက်ဒစ် မကျန်တော့ပါ။</string>
+    <string name="voice_maker_says_too_long">%1$s က ထိုမျှများသော စာသားကို မဖတ်နိုင်ပါ။</string>
+    <string name="voice_maker_says_unsupported">%1$s သည် ထိုအသံဖြင့် မဖတ်နိုင်ပါ။</string>
+    <string name="voice_maker_reads_instead">%1$s သင့် %2$s က ဤအရာကို ဖတ်ပါမည်။</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%2$s လျှင် ကရက်ဒစ် %1$s</item>
+    </plurals>
 </resources>

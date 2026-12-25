@@ -15,6 +15,8 @@
     <string name="drawer_catch_up_swipe_mark_read">Označi kot\nprebrano</string>
     <string name="drawer_catch_up_swipe_keep_unread">Pusti\nneprebrano</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Zapri seznam sej</string>
 
@@ -22,6 +24,7 @@
     <string name="drawer_delete_session_title">Izbrišem »%1$s«?</string>
     <string name="drawer_delete_session_message">S tem bo seja odstranjena s strežnika za vse odjemalce.</string>
     <string name="drawer_new_session">Nova seja</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">Začni glasovni klic</string>
 
     <!-- Archived page -->
@@ -136,6 +139,7 @@
     <string name="drawer_row_pinned_state">Pripeta</string>
     <string name="drawer_row_muted_state">Utišano</string>
     <string name="drawer_row_hidden_state">Skriti</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">Neprebrano</string>
     <string name="drawer_row_unsent_failed_state">Pošiljanje ni uspelo</string>
     <string name="drawer_row_unsent_sending_state">Pošiljanje</string>

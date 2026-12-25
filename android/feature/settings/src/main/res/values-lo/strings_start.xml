@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">ເຂົ້າສູ່ລະບົບດ້ວຍ %1$s</string>
+    <string name="settings_start_you_sign_in">ເຂົ້າສູ່ລະບົບ</string>
+    <string name="settings_start_you_sign_out">ອອກຈາກລະບົບ</string>
+    <string name="settings_start_you_signed_out">ອອກຈາກລະບົບແລ້ວ</string>
+    <string name="settings_start_you_signed_out_note">ແຊັດຂອງເຈົ້າຍັງຢູ່ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_start_you_credit">ເຄຣດິດ RHOBEAR: ເຫຼືອ %1$s</string>
+    <string name="settings_start_you_credit_unread">ອ່ານເຄຣດິດ RHOBEAR ຂອງເຈົ້າບໍ່ໄດ້ຫວ່າງກີ້ນີ້.</string>
+    <string name="settings_start_you_plan">ແພັກເກດຂອງເຈົ້າ</string>
+    <string name="settings_start_you_plan_cancel">ຍົກເລີກແພັກເກດ</string>
+</resources>

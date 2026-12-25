@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Đã xóa %1$s. Đã giải phóng %2$s.</string>
+    <string name="settings_phone_models_note_deleted">Đã xóa %1$s.</string>
+    <string name="settings_phone_models_empty">Chưa có gì trên %1$s này.</string>
+    <string name="settings_phone_models_empty_offered">Chưa có gì trên %1$s này. Các mô hình trong mục Chạy tốt ở đây sẽ phù hợp.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Tác giả đã gỡ tệp này. Chưa có gì được lưu. Hãy xóa khỏi danh sách.</string>
+    <string name="settings_phone_models_wrong_file">Tệp không khớp mã nhận dạng nên đã bị hủy. Không có gì được giữ lại. Hãy thử lại.</string>
+    <string name="settings_phone_models_remove">Xóa</string>
+    <string name="settings_phone_models_delete_title">Xóa mô hình này?</string>
+    <string name="settings_phone_models_delete_message_empty">Mô hình này sẽ bị xóa khỏi danh sách. Bạn có thể tải lại sau.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face không chấp nhận khóa đã lưu trên %1$s này. Hãy dán khóa mới vào bên dưới.</string>
+    <string name="settings_phone_models_files_none">Mô hình này không có tệp nào mà %1$s này có thể đọc.</string>
+
+    <string name="settings_phone_models_own_key">Dùng khóa của tôi</string>
+    <string name="settings_phone_models_key_title">Khóa Hugging Face của bạn</string>
+    <string name="settings_phone_models_key_asked">Mô hình này yêu cầu khóa</string>
+    <string name="settings_phone_models_key_field">Khóa Hugging Face của bạn</string>
+    <string name="settings_phone_models_key_saved">Đã lưu một khóa. Dán khóa khác để thay đổi.</string>
+    <string name="settings_phone_models_key_check">Kiểm tra khóa</string>
+    <string name="settings_phone_models_key_works">Hugging Face chấp nhận khóa này.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face không chấp nhận khóa đó. Hãy kiểm tra trên trang web, rồi dán lại.</string>
+    <string name="settings_phone_models_key_none">Chưa lưu khóa nào. Hãy dán khóa của bạn trước.</string>
+    <string name="settings_phone_models_key_offline">Không có Internet nên chưa thể kiểm tra khóa lúc này. Hãy thử lại khi có kết nối.</string>
+    <string name="settings_phone_models_key_failed">Không thể kiểm tra khóa. Thử lại.</string>
+</resources>

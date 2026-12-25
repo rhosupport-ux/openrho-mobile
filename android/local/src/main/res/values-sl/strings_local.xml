@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Tega klepeta ni bilo mogoče izbrisati</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Še vedno odgovarja. Najprej ga ustavite ali počakajte.</string>
+    <string name="local_answering_elsewhere">Še vedno odgovarja v drugem klepetu. Najprej ustavite tistega ali počakajte.</string>
+    <string name="local_text_only">Model na napravi %1$s bere samo besedilo. To pošljite na svoj računalnik.</string>
+    <string name="local_no_words">Model se je ustavil, preden je odgovoril. Povejte z drugimi besedami ali izberite večji model.</string>
+    <string name="local_model_stopped">Model na napravi %1$s se je ustavil. Sporočilo pošljite znova ali izberite manjši model.</string>
+    <string name="local_left_the_app">Odgovarjanje se je ustavilo, ko ste zapustili aplikacijo. Model na napravi %1$s lahko odgovarja le, ko je aplikacija odprta.</string>
+    <string name="local_tool_stopped">Ustavljeno</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Prijava je bila zaprta, zato se ni nič spremenilo. Ko boste pripravljeni, tapnite znova.</string>
+    <string name="local_connector_sign_in_failed">Prijava tukaj ni uspela. Če vam je izdelovalec povezovalnika dal ključ, ga prilepite in poskusite znova.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Na tem naslovu ni odgovora. Preverite ga in preverite, ali je naprava %1$s povezana z internetom.</string>
+</resources>

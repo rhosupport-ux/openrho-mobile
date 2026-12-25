@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Nepavyko ištrinti šio pokalbio</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Vis dar atsakoma. Pirmiausia sustabdykite arba palaukite.</string>
+    <string name="local_answering_elsewhere">Vis dar atsakoma kitame pokalbyje. Pirmiausia sustabdykite jį arba palaukite.</string>
+    <string name="local_text_only">Modelis šiame %1$s skaito tik tekstą. Nusiųskite tai į savo kompiuterį.</string>
+    <string name="local_no_words">Modelis sustojo nespėjęs atsakyti. Pasakykite kitais žodžiais arba pasirinkite didesnį modelį.</string>
+    <string name="local_model_stopped">Modelis šiame %1$s sustojo. Siųskite žinutę dar kartą arba pasirinkite mažesnį modelį.</string>
+    <string name="local_left_the_app">Atsakymas nutrūko, kai išėjote iš programos. Modelis šiame %1$s gali atsakyti tik tada, kai programa atidaryta.</string>
+    <string name="local_tool_stopped">Sustabdyta</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Prisijungimas buvo uždarytas, todėl niekas nepasikeitė. Palieskite dar kartą, kai būsite pasiruošę.</string>
+    <string name="local_connector_sign_in_failed">Nepavyko čia prisijungti. Jei sąsajos kūrėjas suteikė raktą, įklijuokite jį ir bandykite dar kartą.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Šiuo adresu niekas neatsakė. Patikrinkite jį ir ar šis %1$s prijungtas prie interneto.</string>
+</resources>

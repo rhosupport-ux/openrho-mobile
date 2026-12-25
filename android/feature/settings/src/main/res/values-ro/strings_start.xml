@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Autentificat cu %1$s</string>
+    <string name="settings_start_you_sign_in">Autentificare</string>
+    <string name="settings_start_you_sign_out">Deconectare</string>
+    <string name="settings_start_you_signed_out">Deconectat</string>
+    <string name="settings_start_you_signed_out_note">Conversațiile tale rămân pe calculatorul tău.</string>
+    <string name="settings_start_you_credit">Credit RHOBEAR: %1$s rămas</string>
+    <string name="settings_start_you_credit_unread">Nu s-a putut citi creditul RHOBEAR chiar acum.</string>
+    <string name="settings_start_you_plan">Planul tău</string>
+    <string name="settings_start_you_plan_cancel">Anulează planul</string>
+</resources>

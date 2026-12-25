@@ -55,6 +55,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Upozornenia</string>
     <string name="settings_email_support">Napísať podpore</string>
+    <string name="settings_privacy_policy">Zásady ochrany súkromia</string>
+    <string name="settings_notifications_kind_other_agents">Pýta sa váš vlastný Claude alebo Codex</string>
     <string name="settings_notifications_off_footer">Dostávajte upozornenia, keď sa relácia dokončí, položí otázku alebo bude potrebovať povolenie.</string>
     <string name="settings_notifications_blocked_footer">Upozornenia pre OpenRho sú v nastaveniach Androidu vypnuté.</string>
     <string name="settings_notifications_unsupported_footer">Tento server nepodporuje upozornenia. Aktualizujte OpenRho na vašom serveri.</string>
@@ -96,6 +98,40 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Povoliť tomuto telefónu pridávať kľúče</string>
+    <string name="settings_keydoor_let_in">Povoliť tento telefón</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s tento telefón zatiaľ nepozná. Povoľte mu raz prístup a uvidíte tu jeho poskytovateľov a budete môcť pridávať kľúče odkiaľkoľvek.</string>
+    <string name="settings_keydoor_start">Naskenovať kód</string>
+    <string name="settings_keydoor_hint">Na počítači otvorte v OpenRho sekciu Zariadenia a vyberte Povoliť telefónu pridávať kľúče.</string>
+    <string name="settings_keydoor_no_camera">Nemáte fotoaparát?</string>
+    <string name="settings_keydoor_use_digits">Použiť radšej číslo</string>
+    <string name="settings_keydoor_without_camera">Na počítači otvorte v OpenRho sekciu Zariadenia a vyberte Povoliť telefónu pridávať kľúče. Funguje to aj s číslom.</string>
+    <string name="settings_keydoor_camera_off">V Nastaveniach povoľte prístup k fotoaparátu a naskenujte kód na počítači, alebo použite radšej číslo.</string>
+    <string name="settings_keydoor_digits">Na počítači vyberte pod kódom možnosť „Nemáte fotoaparát?“ a zadajte toto číslo:</string>
+    <string name="settings_keydoor_answer">Potom zadajte štyri číslice, ktoré sa zobrazia na počítači:</string>
+    <string name="settings_keydoor_answer_label">Štyri číslice</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Nesprávne číslice. Zostáva %1$d pokus.</item>
+        <item quantity="few">Nesprávne číslice. Zostávajú %1$d pokusy.</item>
+        <item quantity="many">Nesprávne číslice. Zostáva %1$d pokusu.</item>
+        <item quantity="other">Nesprávne číslice. Zostáva %1$d pokusov.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Radšej naskenovať kód</string>
+    <string name="settings_keydoor_connecting">Pripájanie k %1$s…</string>
+    <string name="settings_keydoor_connected">Pripojené k %1$s</string>
+    <string name="settings_keydoor_other_code">To je iný kód. Naskenujte ten, ktorý je na počítači pod možnosťou Povoliť telefónu pridávať kľúče.</string>
+    <string name="settings_keydoor_unsupported">OpenRho na %1$s je na toto príliš starý. Aktualizujte ho tam a skúste to znova.</string>
+    <string name="settings_keydoor_closed">Platnosť kódu vypršala. Na počítači znova vyberte Povoliť telefónu pridávať kľúče.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nie je počítač, ktorý zobrazuje kód, takže sa nič nepripojilo. Najprv prepnite na daný počítač a skúste to znova.</string>
+    <string name="settings_keydoor_wrong_digits">Tri nesprávne pokusy. Začnite znova s novými číslicami.</string>
+    <string name="settings_keydoor_unreachable">K %1$s sa nepodarilo pripojiť. Skontrolujte, či je zapnutý a OpenRho otvorený.</string>
+    <string name="settings_keydoor_other">To nefungovalo. Skúste to znova.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s tento telefón zatiaľ nepozná. Najprv mu povoľte pridávať kľúče.</string>
+    <string name="settings_keydoor_key_gone">Tento kľúč sa už na %1$s nenachádza.</string>
+    <string name="settings_keydoor_key_format">Toto nevyzerá ako API kľúč.</string>
+    <string name="settings_keydoor_key_refused">%1$s nedokázal tento kľúč uložiť.</string>
+    <string name="settings_keydoor_key_footer">Kľúč môže otvoriť iba %1$s. Je tam uložený a žiadny telefón ho nemôže spätne prečítať.</string>
+    <string name="settings_keydoor_away_footer">Kľúče sú uložené na %1$s. Odtiaľto môžete pridať kľúče pre OpenAI a Google. Všetko ostatné sa nastavuje na počítači.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Pripojenia</string>
@@ -175,6 +211,16 @@
     <string name="settings_connections_sign_out_title">Odhlásiť sa z %1$s všade?</string>
     <string name="settings_connections_remove_description">%1$s prestane používať tento účet na %2$s.</string>
     <string name="settings_connections_needs_sign_in">Vyžaduje prihlásenie</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">Povolené</string>
+    <string name="settings_connectors_may_ask">Opýtať sa</string>
+    <string name="settings_connectors_may_never">Nikdy</string>
+    <string name="settings_connectors_may_reads">Čítanie</string>
+    <string name="settings_connectors_allow_title">Povoliť %1$s?</string>
+    <string name="settings_connectors_allow_away">Bude používať %1$s bez opýtania, a to aj na vašom počítači.</string>
+    <string name="settings_connectors_no_lock">Tento telefón nemá zámok obrazovky. Nastavte si ho v nastaveniach Androidu a potom znova vyberte možnosť Povolené.</string>
+    <string name="settings_connectors_may_note">Opýtať sa: agenti sa opýtajú zakaždým, než to použijú. Povolené: opýtajú sa len pred odoslaním alebo vymazaním. Nikdy: žiadny agent to nepoužije. Čítanie, kým nevyberiete: agenti pomocou toho čítajú a pred vykonaním zmeny sa opýtajú.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuté</string>
     <string name="settings_value_off">Vypnuté</string>
@@ -307,6 +353,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Ak chcete zobraziť alebo odstrániť telefóny, ktoré sa môžu pripojiť k počítaču, otvorte na ňom OpenRho a prejdite do sekcie Zariadenia.</string>
     <string name="settings_servers_header">Servery</string>
     <string name="settings_servers_edit_server">Upraviť %1$s…</string>
     <string name="settings_servers_rename_message">Názov používa iba tento %1$s. Ak ho necháte prázdne, použije sa názov zo servera.</string>

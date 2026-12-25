@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">বড় কাজে জিজ্ঞেস করুন</string>
     <string name="session_guard_mode_go">জিজ্ঞেস ছাড়াই চালান</string>
     <string name="session_guard_go_sign_description">‘জিজ্ঞেস ছাড়াই চালান’ চালু আছে। কিছুই জিজ্ঞেস করা হয় না। বড় কাজ নিয়ে আবার জিজ্ঞেস করতে ট্যাপ করুন।</string>
-    <string name="session_guard_switch_on_computer">এটি আপনার সার্ভারে চালু করুন</string>
+    <string name="session_guard_switch_on_computer">আপনার কম্পিউটারে এটি চালু করুন</string>
     <string name="session_read_answers_aloud">উত্তর জোরে পড়ুন</string>
     <string name="session_export">রপ্তানি</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">থামো</string>
     <string name="session_talk_title">Rho-র সাথে কথা বলুন</string>
     <string name="session_talk_how">আপনি যা চান বলুন, তারপর চুপ থাকুন: Rho উচ্চস্বরে উত্তর দেবে। মাঝপথে কথা বলুন, নাহয় বলটি ট্যাপ করুন — থামতে।</string>
-    <string name="session_talk_stays_here">ফ্রি, কী লাগবে না। আপনার কণ্ঠ এই ডিভাইসেই থাকে; শুধু শব্দগুলো এই সেশনে যায়।</string>
-    <string name="session_talk_leaves">কী লাগবে না। আপনার ভাষায় এই ডিভাইস এখনো নিজে কথা বুঝে লেখা করতে পারে না, তাই এর স্পিচ সার্ভিস নির্মাতার সার্ভারে সেটা করে। শব্দগুলো এই সেশনে যায়।</string>
+    <string name="session_talk_stays_here">বিনামূল্যে, কোনো কী লাগবে না। আপনার কণ্ঠস্বর এই ডিভাইসেই থাকবে; এই চ্যাটে শুধু শব্দগুলো যাবে।</string>
+    <string name="session_talk_leaves">কোনো কী লাগবে না। এই ডিভাইস এখনও নিজে থেকে আপনার ভাষায় কথাকে শব্দে রূপান্তর করতে পারে না, তাই এর স্পিচ সার্ভিস নির্মাতার সার্ভারে তা করে। শব্দগুলো এই চ্যাটে যাবে।</string>
     <string name="session_talk_needs_key">আপনি যে কণ্ঠ বেছে নিয়েছেন তার কী নেই। তার আগেও আপনি ফ্রিতে কথা বলতে পারেন।</string>
     <string name="session_talk_needs_update">আপনি যে কণ্ঠ বেছে নিয়েছেন, তার জন্য আপনার সার্ভারে নতুন OpenRho দরকার। তার আগেও আপনি ফ্রিতে কথা বলতে পারেন।</string>
     <string name="session_talk_start">কথা বলা শুরু করুন</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">লোড হচ্ছে…</string>
     <string name="session_chat_connectors_empty">এই সার্ভারে কোনো কানেক্টর নেই।</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">একটু বেশি লাগে: %1$s</string>
+    <string name="session_chat_connectors_each">আরেকটু বেশি পড়ে: %1$s টোকেন</string>
     <string name="session_chat_connectors_not_ready">সংযুক্ত নয়</string>
     <string name="session_chat_connectors_connect_hint">এটি আপনার সার্ভারে সংযোগ করুন।</string>
     <!-- %1$s is a rounded number, such as 290. -->

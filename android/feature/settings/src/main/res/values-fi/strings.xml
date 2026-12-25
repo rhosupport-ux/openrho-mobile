@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">Päästä tämä puhelin sisään</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s ei tunne tätä puhelinta vielä. Päästä se sisään kerran, niin näet sen palveluntarjoajat täällä ja voit lisätä avaimia mistä tahansa.</string>
     <string name="settings_keydoor_start">Skannaa koodi</string>
-    <string name="settings_keydoor_hint">Avaa koneellasi OpenRhosta Koneet ja valitse Salli puhelimen lisätä avaimia.</string>
+    <string name="settings_keydoor_hint">Avaa tietokoneellasi OpenRhosta Machines ja valitse Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Ei kameraa?</string>
     <string name="settings_keydoor_use_digits">Käytä numeroa sen sijaan</string>
-    <string name="settings_keydoor_without_camera">Avaa koneellasi OpenRhosta Koneet ja valitse Salli puhelimen lisätä avaimia. Se toimii myös numerolla.</string>
-    <string name="settings_keydoor_camera_off">Salli kameran käyttö asetuksissa ja skannaa koneellasi näkyvä koodi — tai käytä numeroa.</string>
-    <string name="settings_keydoor_digits">Valitse koneellasi koodin alta “Ei kameraa?” ja kirjoita tämä numero:</string>
-    <string name="settings_keydoor_answer">Sitten kirjoita koneesi näyttämä nelinumeroinen koodi:</string>
+    <string name="settings_keydoor_without_camera">Avaa tietokoneellasi OpenRhosta Machines ja valitse Let a Phone Add Keys. Se onnistuu myös numerolla.</string>
+    <string name="settings_keydoor_camera_off">Salli kameran käyttö Asetuksissa skannataksesi koodin tietokoneelta tai käytä sen sijaan numeroa.</string>
+    <string name="settings_keydoor_digits">Valitse tietokoneellasi koodin alta ”Ei kameraa?” ja kirjoita tämä numero:</string>
+    <string name="settings_keydoor_answer">Kirjoita sitten tietokoneesi näyttämät neljä numeroa:</string>
     <string name="settings_keydoor_answer_label">Neljä numeroa</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Koodi ei ollut oikea. Jäljellä %1$d yritys.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Skannaa koodi sen sijaan</string>
     <string name="settings_keydoor_connecting">Yhdistetään kohteeseen %1$s…</string>
     <string name="settings_keydoor_connected">Yhdistetty kohteeseen %1$s</string>
-    <string name="settings_keydoor_other_code">Tämä on eri koodi. Skannaa se, joka on koneellasi kohdassa Salli puhelimen lisätä avaimia.</string>
+    <string name="settings_keydoor_other_code">Tuo on eri koodi. Skannaa tietokoneeltasi koodi kohdasta Let a Phone Add Keys.</string>
     <string name="settings_keydoor_unsupported">OpenRho kohteessa %1$s on liian vanha tähän. Päivitä se siellä ja yritä uudelleen.</string>
-    <string name="settings_keydoor_closed">Tämä koodi on vanhentunut. Valitse koneellasi uudelleen Salli puhelimen lisätä avaimia.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s ei ole se kone, joka näyttää koodin, joten mitään ei yhdistetty. Vaihda ensin tuohon koneeseen ja yritä uudelleen.</string>
+    <string name="settings_keydoor_closed">Koodi on vanhentunut. Valitse tietokoneellasi uudelleen Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ei ole koodia näyttävä tietokone, joten mitään ei yhdistetty. Vaihda ensin kyseiseen tietokoneeseen ja yritä sitten uudelleen.</string>
     <string name="settings_keydoor_wrong_digits">Kolme väärää yrittöä. Aloita alusta uusilla numeroilla.</string>
     <string name="settings_keydoor_unreachable">Yhteyttä kohteeseen %1$s ei saatu. Tarkista, että se on päällä ja OpenRho on auki.</string>
     <string name="settings_keydoor_other">Tämä ei toiminut. Yritä uudelleen.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">Tämä ei näytä API-avaimelta.</string>
     <string name="settings_keydoor_key_refused">%1$s ei onnistunut tallentamaan sitä avainta.</string>
     <string name="settings_keydoor_key_footer">Vain %1$s voi avata avaimen. Se tallennetaan sinne, eikä mikään puhelin saa sitä luettua.</string>
-    <string name="settings_keydoor_away_footer">Avaimet tallennetaan kohteeseen %1$s. Täältä voit lisätä OpenAI- ja Google-avaimet. Kaikki muu hoidetaan koneellasi.</string>
+    <string name="settings_keydoor_away_footer">Avaimet tallennetaan kohteeseen %1$s. Täältä voit lisätä OpenAI- ja Google-avaimia. Kaikki muu tehdään tietokoneellasi.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Yhteydet</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Ei koskaan</string>
     <string name="settings_connectors_may_reads">Lukee</string>
     <string name="settings_connectors_allow_title">Sallitaanko %1$s?</string>
-    <string name="settings_connectors_allow_away">Se käyttää %1$s kysymättä sinua, myös tietokoneellasi.</string>
+    <string name="settings_connectors_allow_away">Se käyttää kohdetta %1$s kysymättä sinulta, myös tietokoneellasi.</string>
     <string name="settings_connectors_no_lock">Tässä puhelimessa ei ole näytön lukitusta. Aseta sellainen Androidin asetuksiin ja valitse sitten Sallittu uudelleen.</string>
     <string name="settings_connectors_may_note">Kysy: agentit kysyvät aina ennen käyttöä. Sallittu: ne kysyvät vain ennen lähetystä tai poistoa. Ei koskaan: mikään agentti ei käytä sitä. Lukee, kunnes valitset: agentit lukevat sillä ja kysyvät ennen muutosten tekemistä.</string>
     <string name="settings_connectors_change_failed">%1$s:n muuttaminen epäonnistui</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Jos haluat nähdä tai poistaa puhelimet, joilla on yhteys palvelimeen, avaa Palvelimet OpenRhossa siellä.</string>
+    <string name="settings_servers_phones_footer">Jos haluat nähdä tai poistaa puhelimet, jotka saavat yhteyden tietokoneeseen, avaa siellä OpenRhosta Machines.</string>
     <string name="settings_servers_header">Palvelimet</string>
     <string name="settings_servers_edit_server">Muokkaa: %1$s…</string>
     <string name="settings_servers_rename_message">Vain tämä %1$s käyttää nimeä. Jätä kenttä tyhjäksi käyttääksesi palvelimen omaa nimeä.</string>

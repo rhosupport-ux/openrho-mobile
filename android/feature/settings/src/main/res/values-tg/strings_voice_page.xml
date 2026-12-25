@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Ин микрофон дар майдони паём аст. Ҳангоми суҳбати зинда худи AI гӯш мекунад: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android шуморо мешунавад ва гап мезанад; модели худи ин чат ҷавоб медиҳад. Бе калид.</string>
+    <string name="settings_voice_page_own_key_note">Бо калиди хусусии %1$s-и шумо</string>
+    <string name="settings_voice_page_key_header">Калидҳо барои суҳбати зинда</string>
+    <string name="settings_voice_page_key_footer">Танҳо ба модели овозии зинда лозим аст. Калиди OpenAI ё xAI дар ин дастгоҳ мемонад, калиди Google дар компютери шумо сабт мешавад. Барои чатҳои шумо ҳар як таъминкунанда мувофиқ аст.</string>
+    <string name="settings_voice_page_key_chats">Калидҳо барои чатҳои шумо</string>
+    <string name="settings_voice_page_key_google">Ин калиди Google аст. Суҳбатҳои Google тавассути компютери шумо кор мекунанд: калидро он ҷо илова кунед.</string>
+    <string name="settings_voice_page_key_chat">Ин калиди %1$s аст. Барои овоз калиди OpenAI лозим аст.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Дар компютери шумо калид лозим аст</string>
+    <string name="settings_voice_page_maker_make_key">Дар %1$s калид созед</string>
+    <string name="settings_voice_page_maker_speaks_footer">Интихоби модел ва сипас овоз ҳамон таврест, ки %1$s ҷавобҳои шуморо мехонад.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Тугмаи пахш як ҷумларо, тақрибан %1$d аломат, аз ҳисоби кредити шумо дар %2$s садо медиҳад.</string>
+    <string name="settings_voice_page_maker_stop">%1$s-ро қатъ кунед</string>
+    <string name="settings_voice_page_maker_play_hint">Як ҷумларо аз ҳисоби кредити шумо дар %1$s садо медиҳад</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Вақте ки суханро тамом мекунед, %1$s бо калид дар компютери шумо суханонатонро менависад. Агар он ҷавоб надиҳад, суханони ин %2$s боқӣ мемонанд.</string>
+    <string name="settings_voice_page_maker_reads_footer">Ҳар як ҷавоби омода дар чате, ки мебинед, мустақилона бо калид дар компютери шумо хонда мешавад. Агар созанда ҷавоб надиҳад, %1$s-и шумо онро мехонад ва хабар медиҳад.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Барои шунидани хониш аз ҷониби созандаи интихобшуда, дар зери ҷавоб «Гӯш кардан»-ро пахш кунед.</string>
+</resources>

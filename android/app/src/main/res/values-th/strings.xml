@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">เชื่อมต่อกับ %1$s ไม่ได้</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">เชื่อมต่อกับ %1$s ไม่ได้</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">เซิร์ฟเวอร์</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">ชื่อ</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">แพ็กเกจในบัญชี Google นี้เป็นของบัญชี RHOBEAR อื่น ลงชื่อเข้าใช้ด้วยบัญชีนั้นเพื่อใช้งาน</string>
     <string name="app_plans_paid_not_open">คุณชำระเงินแล้ว แต่เรายังเปิดแพ็กเกจให้คุณไม่ได้ คุณจะไม่ถูกเก็บเงินซ้ำ</string>
     <string name="app_plans_failed">รับแพ็กเกจไม่ได้ ลองอีกครั้ง</string>
+    <string name="app_plans_you_renews">ต่ออายุ %1$s</string>
+    <string name="app_plans_you_ends">สิ้นสุด %1$s</string>
+    <string name="app_plans_you_google">Google เป็นผู้ดูแลแพ็กเกจนี้ คุณจึงต้องยกเลิกที่หน้าของ Google เอง</string>
+    <string name="app_plans_you_ended">แพ็กเกจของคุณจะสิ้นสุดวันที่ %1$s คุณยังใช้ทุกอย่างได้จนกว่าจะถึงวันนั้น</string>
+    <string name="app_plans_cancel_title">ยกเลิก %1$s ไหม?</string>
+    <string name="app_plans_cancel_did_since">สิ่งที่คุณใช้งานตั้งแต่ %1$s</string>
+    <string name="app_plans_cancel_did">สิ่งที่คุณใช้งาน</string>
+    <string name="app_plans_cancel_until">แพ็กเกจของคุณจะใช้งานได้ถึง %1$s คุณยังใช้ทุกอย่างได้จนกว่าจะถึงวันนั้น หลังจากนั้นเครดิตจากแพ็กเกจนี้จะหมดลง</string>
+    <string name="app_plans_cancel_credit">เครดิตที่คุณซื้อเองจะยังคงอยู่</string>
+    <string name="app_plans_cancel_why">ทำไมถึงยกเลิก? บอกได้หากคุณอยากบอกเรา</string>
+    <string name="app_plans_cancel_why_costs">แพงเกินไป</string>
+    <string name="app_plans_cancel_why_unused">ไม่ค่อยได้ใช้</string>
+    <string name="app_plans_cancel_why_missing">ยังขาดบางอย่างไป</string>
+    <string name="app_plans_cancel_why_broken">บางอย่างใช้งานไม่ได้</string>
+    <string name="app_plans_cancel_why_once">ต้องการใช้แค่ครั้งเดียว</string>
+    <string name="app_plans_cancel_keep">ใช้แพ็กเกจต่อ</string>
+    <string name="app_plans_cancel_at_google">ยกเลิกที่ Google</string>
     <string name="app_plans_delete_first">Google Play ยังต่ออายุแพ็กเกจของคุณอยู่ ยกเลิกที่นั่นก่อน แล้วจึงลบบัญชีของคุณ</string>
     <string name="app_pairing_invalid_code">รหัสนี้ไม่ใช่รหัสจับคู่ของ OpenRho ให้เปิดการตั้งค่า → การจับคู่ใน OpenRho เดสก์ท็อปบนเซิร์ฟเวอร์ของคุณ แล้วสแกนรหัส QR หรือคัดลอกลิงก์ที่นั่น</string>
     <string name="app_pairing_unusable_address">ใช้ “%1$s” จากรหัสจับคู่นี้ไม่ได้ เนื่องจาก%2$s</string>

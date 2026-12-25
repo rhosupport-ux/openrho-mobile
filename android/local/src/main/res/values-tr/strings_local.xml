@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Bu oturum silinemedi</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Hâlâ yanıtlanıyor. Önce durdurun ya da bekleyin.</string>
+    <string name="local_answering_elsewhere">Başka bir oturumda hâlâ yanıtlanıyor. Önce onu durdurun ya da bekleyin.</string>
+    <string name="local_text_only">Bu %1$s üzerindeki model yalnızca metin okur. Bunu bilgisayarınıza gönderin.</string>
+    <string name="local_no_words">Model yanıt vermeden durdu. Mesajı başka sözlerle yazın ya da daha büyük bir model seçin.</string>
+    <string name="local_model_stopped">Bu %1$s üzerindeki model durdu. Mesajı yeniden gönderin ya da daha küçük bir model seçin.</string>
+    <string name="local_left_the_app">Uygulamadan ayrıldığınızda yanıt durdu. Bu %1$s üzerindeki bir model yalnızca uygulama açıkken yanıt verebilir.</string>
+    <string name="local_tool_stopped">Durduruldu</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Oturum açma kapatıldı, bu yüzden hiçbir şey değişmedi. Hazır olduğunuzda yeniden dokunun.</string>
+    <string name="local_connector_sign_in_failed">Burada oturum açılamadı. Bağlayıcının üreticisi size bir anahtar verdiyse yapıştırın ve tekrar deneyin.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Bu adreste yanıt alamadık. Adresi ve bu %1$s internete bağlı mı kontrol edin.</string>
+</resources>

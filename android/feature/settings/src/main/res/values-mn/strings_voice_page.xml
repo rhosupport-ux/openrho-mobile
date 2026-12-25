@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Энэ бол мессеж бичих хэсгийн микрофон юм. Шууд ярианд AI өөрөө сонсдог: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android таныг сонсож, ярина; энэ чатын өөрийнх нь загвар хариулна. Түлхүүр хэрэггүй.</string>
+    <string name="settings_voice_page_own_key_note">Өөрийн %1$s түлхүүрээр</string>
+    <string name="settings_voice_page_key_header">Шууд ярианы түлхүүрүүд</string>
+    <string name="settings_voice_page_key_footer">Зөвхөн шууд дуут загварт л түлхүүр хэрэгтэй. OpenAI эсвэл xAI түлхүүр энэ төхөөрөмж дээр үлдэх ба Google түлхүүр таны компьютерт орно. Таны чатуудад ямар ч үйлчилгээ үзүүлэгч ажиллана.</string>
+    <string name="settings_voice_page_key_chats">Таны чатын түлхүүрүүд</string>
+    <string name="settings_voice_page_key_google">Энэ бол Google түлхүүр. Google яриа таны компьютерээр дамжиж ажилладаг: түлхүүрийг тэнд нэмнэ үү.</string>
+    <string name="settings_voice_page_key_chat">Энэ бол %1$s түлхүүр. Дуу хоолойд OpenAI түлхүүр хэрэгтэй.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Таны компьютер дээр түлхүүр хэрэгтэй</string>
+    <string name="settings_voice_page_maker_make_key">%1$s дээр түлхүүр үүсгэх</string>
+    <string name="settings_voice_page_maker_speaks_footer">Загвар, дараа нь дуу хоолой сонгосноор %1$s таны хариултыг уншина.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Тоглуулах товч нь %2$s дахь таны кредитээс ойролцоогоор %1$d тэмдэгт бүхий нэг өгүүлбэрийг тоглуулна.</string>
+    <string name="settings_voice_page_maker_stop">%1$s-г зогсоох</string>
+    <string name="settings_voice_page_maker_play_hint">%1$s дахь таны кредитээс нэг өгүүлбэр тоглуулна</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Таныг ярихаа болиход %1$s таны компьютер дээрх түлхүүрийг ашиглан үгийг тань бичиж буулгана. Хэрэв хариу өгөхгүй бол энэ %2$s-н үгс үлдэнэ.</string>
+    <string name="settings_voice_page_maker_reads_footer">Таны харж буй чат дахь хариулт бүрийг компьютер дээрх түлхүүрээр өөрөө уншина. Хэрэв үйлчилгээ хариу өгөхгүй бол таны %1$s уншаад, энэ тухай мэдэгдэнэ.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Хариултын доорх Сонсох дээр товшиж, энд сонгосон үйлчилгээгээр уншуулахыг сонсоно уу.</string>
+</resources>

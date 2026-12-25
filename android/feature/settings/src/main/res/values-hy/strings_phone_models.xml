@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s-ը ջնջվել է։ %2$s կրկին ազատ է։</string>
+    <string name="settings_phone_models_note_deleted">%1$s-ը ջնջվել է։</string>
+    <string name="settings_phone_models_empty">Այս %1$s-ում դեռ ոչինչ չկա։</string>
+    <string name="settings_phone_models_empty_offered">Այս %1$s-ում դեռ ոչինչ չկա։ «Լավ է աշխատում այստեղ» բաժնի մոդելները համապատասխանում են։</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Հեղինակը հեռացրել է այս ֆայլը։ Ոչինչ չի պահպանվել։ Հեռացրեք այն ցուցակից։</string>
+    <string name="settings_phone_models_wrong_file">Ֆայլը չհամապատասխանեց իր մատնահետքին և ջնջվեց։ Ոչինչ չի պահպանվել։ Կրկին փորձեք։</string>
+    <string name="settings_phone_models_remove">Հեռացնել</string>
+    <string name="settings_phone_models_delete_title">Ջնջե՞լ այս մոդելը</string>
+    <string name="settings_phone_models_delete_message_empty">Այս մոդելը կհեռացվի ցուցակից։ Ավելի ուշ կարող եք կրկին ստանալ այն։</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face-ը չընդունեց այս %1$s-ում պահված բանալին։ Տեղադրեք նորը ստորև։</string>
+    <string name="settings_phone_models_files_none">Այս մոդելը չունի ֆայլ, որն այս %1$s-ը կարող է կարդալ։</string>
+
+    <string name="settings_phone_models_own_key">Օգտագործել իմ սեփական բանալին</string>
+    <string name="settings_phone_models_key_title">Ձեր Hugging Face բանալին</string>
+    <string name="settings_phone_models_key_asked">Այս մոդելը բանալի է պահանջում</string>
+    <string name="settings_phone_models_key_field">Ձեր Hugging Face բանալին</string>
+    <string name="settings_phone_models_key_saved">Բանալին պահված է։ Տեղադրեք մեկ ուրիշը՝ այն փոխելու համար։</string>
+    <string name="settings_phone_models_key_check">Ստուգել բանալին</string>
+    <string name="settings_phone_models_key_works">Hugging Face-ն ընդունում է այս բանալին։</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face-ը չընդունեց այդ բանալին։ Ստուգեք այն էջում, ապա նորից տեղադրեք։</string>
+    <string name="settings_phone_models_key_none">Դեռ բանալի պահված չէ։ Նախ տեղադրեք ձեր բանալին։</string>
+    <string name="settings_phone_models_key_offline">Համացանց չկա, ուստի բանալին հիմա հնարավոր չէ ստուգել։ Կրկին փորձեք միանալուց հետո։</string>
+    <string name="settings_phone_models_key_failed">Չհաջողվեց ստուգել բանալին։ Կրկին փորձեք։</string>
+</resources>

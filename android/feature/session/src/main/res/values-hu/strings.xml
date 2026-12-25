@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Nagy lépéseknél kérdezzen</string>
     <string name="session_guard_mode_go">Csak dolgozzon</string>
     <string name="session_guard_go_sign_description">A „Csak dolgozzon” be van kapcsolva. Most nem kérdez semmit. Koppintson, hogy újra kérdezzen a nagy lépéseknél.</string>
-    <string name="session_guard_switch_on_computer">Bekapcsolja a kiszolgálóján</string>
+    <string name="session_guard_switch_on_computer">Kapcsolja be a számítógépén</string>
     <string name="session_read_answers_aloud">Válaszok felolvasása</string>
     <string name="session_export">Exportálás</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Leállítás</string>
     <string name="session_talk_title">Beszélgetés a Rho-val</string>
     <string name="session_talk_how">Mondja el, mit szeretne, majd hallgasson el: Rho hangosan válaszol. Szóljon közbe, vagy koppintson a gömbre a leállításhoz.</string>
-    <string name="session_talk_stays_here">Ingyenes, kulcs nem kell. A hangja ezen az eszközön marad; csak a szöveg megy át ebbe a munkamenetbe.</string>
-    <string name="session_talk_leaves">Kulcs nem kell. Ez az eszköz még saját magától a nyelvére nem tudja szöveggé alakítani a beszédet, ezért a beszédszolgálata a gyártó kiszolgálóin végzi ezt. A szöveg megy át ebbe a munkamenetbe.</string>
+    <string name="session_talk_stays_here">Ingyenes, nincs szükség kulcsra. A hangja ezen az eszközön marad; csak a szavak kerülnek ebbe a csevegésbe.</string>
+    <string name="session_talk_leaves">Nincs szükség kulcsra. Ez az eszköz még nem tudja magától szöveggé alakítani a beszédet az Ön nyelvén, így a beszédszolgáltatása a gyártó szerverein teszi ezt. A szavak ebbe a csevegésbe kerülnek.</string>
     <string name="session_talk_needs_key">A választott hanghoz még nincs kulcs. Addig is ingyen beszélgethet.</string>
     <string name="session_talk_needs_update">A választott hanghoz újabb OpenRho kell a kiszolgálóján. Addig is ingyen beszélgethet.</string>
     <string name="session_talk_start">Beszélgetés indítása</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">Betöltés…</string>
     <string name="session_chat_connectors_empty">Ez a kiszolgáló nem kínál csatlakozókat.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Egy kicsit többet olvas be: %1$s token</string>
+    <string name="session_chat_connectors_each">Kicsit többet olvas: %1$s token</string>
     <string name="session_chat_connectors_not_ready">Nincs csatlakoztatva</string>
     <string name="session_chat_connectors_connect_hint">Csatlakoztassa a kiszolgálóján.</string>
     <!-- %1$s is a rounded number, such as 290. -->

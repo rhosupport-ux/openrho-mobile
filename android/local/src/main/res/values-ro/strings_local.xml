@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Nu s-a putut șterge acest chat</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Încă răspunde. Oprește-l mai întâi sau așteaptă.</string>
+    <string name="local_answering_elsewhere">Încă răspunde în alt chat. Oprește-l mai întâi pe acela sau așteaptă.</string>
+    <string name="local_text_only">Modelul de pe acest %1$s citește doar text. Trimite asta pe calculatorul tău.</string>
+    <string name="local_no_words">Modelul s-a oprit înainte să răspundă. Reformulează sau alege un model mai mare.</string>
+    <string name="local_model_stopped">Modelul de pe acest %1$s s-a oprit. Trimite mesajul din nou sau alege un model mai mic.</string>
+    <string name="local_left_the_app">Răspunsul s-a oprit când ai ieșit din aplicație. Un model de pe acest %1$s poate răspunde doar cât timp aplicația este deschisă.</string>
+    <string name="local_tool_stopped">Oprit</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Autentificarea a fost închisă, așa că nu s-a schimbat nimic. Atinge din nou când ești gata.</string>
+    <string name="local_connector_sign_in_failed">Autentificarea nu a funcționat aici. Dacă creatorul conectorului ți-a dat o cheie, lipește-o și încearcă din nou.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Nimic nu a răspuns la această adresă. Verific-o și asigură-te că acest %1$s este conectat la internet.</string>
+</resources>

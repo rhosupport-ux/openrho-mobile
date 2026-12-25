@@ -148,7 +148,7 @@
     <string name="session_guard_mode_big">ကြီးမားတဲ့ ကိစ္စတွေ အရင်မေးပါ</string>
     <string name="session_guard_mode_go">ဆက်လုပ်သွားပါ</string>
     <string name="session_guard_go_sign_description">ဆက်လုပ်သွားပါ မုဒ် ဖွင့်ထားပါတယ်။ ဘာမှ မမေးပါ။ ကိစ္စကြီးတွေကို ပြန်မေးခိုင်းဖို့ နှိပ်ပါ။</string>
-    <string name="session_guard_switch_on_computer">သင့်ဆာဗာမှာ ဒါကို ဖွင့်ပါ</string>
+    <string name="session_guard_switch_on_computer">သင့်ကွန်ပျူတာတွင် ဖွင့်ပါ</string>
     <string name="session_read_answers_aloud">အဖြေများကို အသံထွက်ဖတ်ခြင်း</string>
     <string name="session_export">တင်ပို့ခြင်း။</string>
     <string name="session_export_markdown">Markdown</string>
@@ -330,8 +330,8 @@
     <string name="session_stop_description">ရပ်ပါ။</string>
     <string name="session_talk_title">Rho နဲ့ စကားပြောပါ</string>
     <string name="session_talk_how">လိုအပ်တာကို ပြောပြီး ခဏရပ်လိုက်ပါ — Rho က အသံထွက် ဖြေပေးမယ်။ စကားလွှမ်းပြောတာ ဒါမှမဟုတ် လုံးကို နှိပ်တာနဲ့ ရပ်နိုင်တယ်။</string>
-    <string name="session_talk_stays_here">အခမဲ့၊ သော့ မလိုပါ။ သင့်အသံက ဒီစက်ပေါ်မှာပဲ ရှိနေမယ်။ စကားလုံးတွေပဲ ဒီစက်ရှင်ဆီ ရောက်သွားမယ်။</string>
-    <string name="session_talk_leaves">သော့ မလိုပါ။ ဒီစက်က သင့်ဘာသာစကားအတွက် စကားကို စာသားအဖြစ် ကိုယ်တိုင် မပြောင်းနိုင်သေးလို့၊ ၎င်းရဲ့ အသံဝန်ဆောင်မှုကို ပေးထားသူ့ ဆာဗာတွေမှာ လုပ်ဆောင်ခိုင်းပါတယ်။ စကားလုံးတွေက ဒီစက်ရှင်ဆီ ရောက်သွားပါတယ်။</string>
+    <string name="session_talk_stays_here">အခမဲ့ဖြစ်ပြီး သော့မလိုပါ။ သင့်အသံသည် ဤစက်တွင်သာ ရှိနေမည်ဖြစ်ပြီး စကားလုံးများသာ ဤစကားပြောခန်းသို့ ရောက်ပါမည်။</string>
+    <string name="session_talk_leaves">သော့မလိုပါ။ ဤစက်သည် သင့်ဘာသာစကားဖြင့် စကားသံကို စာသားအဖြစ် သူ့ဘာသာ မပြောင်းနိုင်သေးသောကြောင့် ၎င်း၏ အသံဝန်ဆောင်မှုက ထုတ်လုပ်သူ၏ ဆာဗာများပေါ်တွင် ပြုလုပ်ပေးပါသည်။ စကားလုံးများသည် ဤစကားပြောခန်းသို့ ရောက်ရှိပါမည်။</string>
     <string name="session_talk_needs_key">ရွေးထားတဲ့ အသံမှာ သော့ မရှိသေးပါ။ ဆိုသည်အထိ အခမဲ့ စကားပြောနိုင်ပါတယ်။</string>
     <string name="session_talk_needs_update">ရွေးထားတဲ့ အသံအတွက် သင့်ဆာဗာမှာ OpenRho အသစ် လိုအပ်ပါတယ်။ ဆိုသည်အထိ အခမဲ့ စကားပြောနိုင်ပါတယ်။</string>
     <string name="session_talk_start">စကားပြောရန် စတင်ပါ</string>
@@ -378,7 +378,7 @@
     <string name="session_chat_connectors_loading">တင်နေသည်…</string>
     <string name="session_chat_connectors_empty">ဒီဆာဗာမှာ ချိတ်ဆက်ကိရိယာ မရှိပါ။</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">နည်းနည်း ပိုဖတ်ရသည်: တိုကင် %1$s</string>
+    <string name="session_chat_connectors_each">အနည်းငယ် ပိုဖတ်ပါသည်- တိုကင် %1$s</string>
     <string name="session_chat_connectors_not_ready">မချိတ်ဆက်ထားပါ</string>
     <string name="session_chat_connectors_connect_hint">သင့်ဆာဗာမှာ ချိတ်ဆက်လိုက်ပါ။</string>
     <!-- %1$s is a rounded number, such as 290. -->

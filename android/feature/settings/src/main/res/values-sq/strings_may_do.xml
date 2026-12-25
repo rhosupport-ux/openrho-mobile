@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Çfarë mund të bëjë</string>
+    <string name="settings_may_do_every_chat">Çdo bisedë</string>
+    <string name="settings_may_do_every_chat_footer">Ndryshoje për një bisedë te menyja e asaj bisede. Për çdo bisedë, ndryshoje në kompjuterin tënd.</string>
+    <string name="settings_may_do_mode_ask">Më pyet fillimisht</string>
+    <string name="settings_may_do_mode_big">Pyet për gjëra të mëdha</string>
+    <string name="settings_may_do_mode_go">Vepro lirisht</string>
+    <string name="settings_may_do_allowed_header">Lejuar gjithmonë</string>
+    <string name="settings_may_do_empty">Ende asgjë. Të pyet çdo herë.</string>
+    <string name="settings_may_do_take_back">Tërhiq</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Tërhiq %1$s</string>
+    <string name="settings_may_do_take_back_footer">Tërhiqe njërën dhe të pyet sërish.</string>
+    <string name="settings_may_do_place_chat">Në një bisedë</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">Në dosjen %1$s</string>
+    <string name="settings_may_do_place_one_folder">Në një dosje</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Në %1$s</string>
+    <string name="settings_may_do_place_one_server">Në një server</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Me %1$s</string>
+    <string name="settings_may_do_place_one_connector">Me një lidhës</string>
+    <string name="settings_may_do_place_everywhere">Kudo në këtë kompjuter</string>
+    <string name="settings_may_do_place_computer">Në këtë kompjuter</string>
+    <string name="settings_may_do_load_failed_title">Nuk u ngarkua dot çfarë mund të bëjë</string>
+    <string name="settings_may_do_update_title">Përditëso OpenRho në kompjuterin tënd</string>
+    <string name="settings_may_do_update_description">Versioni i tij nuk e ka ende këtë listë.</string>
+</resources>

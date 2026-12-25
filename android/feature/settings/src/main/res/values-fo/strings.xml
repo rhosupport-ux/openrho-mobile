@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">Lat henda telefoni inn</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s kjenner ikki henda telefoni enn. Lat hen koma inn einu sinni, þá sér tú veitararnar hevra í nør og kan leggja lykler til frå hvør som helst.</string>
     <string name="settings_keydoor_start">Skanna koda</string>
-    <string name="settings_keydoor_hint">Opna Machines í OpenRho á ambætaranum tínum og veldu Lat henda telefoni leggja lykler til.</string>
+    <string name="settings_keydoor_hint">Á telduni opnar tú Machines í OpenRho og velur Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Eingi myndatól?</string>
     <string name="settings_keydoor_use_digits">Brúka eina tølu í staðin</string>
-    <string name="settings_keydoor_without_camera">Opna Machines í OpenRho á ambætaranum tínum og veldu Lat henda telefoni leggja lykler til. Tað virkar einnig með eina tølu.</string>
-    <string name="settings_keydoor_camera_off">Loyva aðgang til myndatól í Innstillingar fyri at skanna koda á ambætaranum tínum, ella brúka eina tølu í staðin.</string>
-    <string name="settings_keydoor_digits">Á ambætaranum tínum, veldu \"Eingi myndatól?\" undir koda og ritið þessa tølu:</string>
-    <string name="settings_keydoor_answer">Síðan ritið fýra tølurnar ambætariðin viser:</string>
+    <string name="settings_keydoor_without_camera">Á telduni opnar tú Machines í OpenRho og velur Let a Phone Add Keys. Tað virkar eisini við einum tali.</string>
+    <string name="settings_keydoor_camera_off">Loyv atgongd til myndatólið í Innstillingum fyri at skanna kotuna á telduni, ella brúka eitt tal í staðin.</string>
+    <string name="settings_keydoor_digits">Á telduni velur tú “No camera?” undir kotuni og skrivar hetta talið:</string>
+    <string name="settings_keydoor_answer">Skriva síðani tey fýra tølini, sum teldan vísir:</string>
     <string name="settings_keydoor_answer_label">Fýra tølur</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Ekki rétt. %1$d reynd eftir.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Skanna koda í staðin</string>
     <string name="settings_keydoor_connecting">Samband við %1$s…</string>
     <string name="settings_keydoor_connected">Samband við %1$s</string>
-    <string name="settings_keydoor_other_code">Tað er annarri koda. Skanna eina undir Lat henda telefoni leggja lykler til á ambætaranum tínum.</string>
+    <string name="settings_keydoor_other_code">Hetta er ein onnur kota. Skanna hana undir Let a Phone Add Keys á telduni.</string>
     <string name="settings_keydoor_unsupported">OpenRho á %1$s er alt for gamalt fyri tað. Uppdaterið tað tarv, síðan royn aftur.</string>
-    <string name="settings_keydoor_closed">Kodan er runnin út. Veldu Lat henda telefoni leggja lykler til á ambætaranum tínum aftur.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s er ikki ambætariðin viser koda, svo nógin var ikki samband. Skiftið til henda ambætaranum fyrst, síðan royn aftur.</string>
+    <string name="settings_keydoor_closed">Henda kotan er gingin út. Vel Let a Phone Add Keys á telduni aftur.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s er ikki teldan, sum vísir kotuna, so einki samband varð fingið. Skift til ta telduna fyrst, og royn so aftur.</string>
     <string name="settings_keydoor_wrong_digits">Trý feil reyndir. Byrja aftur við nýja tølir.</string>
     <string name="settings_keydoor_unreachable">Kundi ikki ná %1$s. Sjekkið at tað er åpend og OpenRho er opin.</string>
     <string name="settings_keydoor_other">Tað virkaði ikki. Royn aftur.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">Tað ser ikki ut sem API-lykil.</string>
     <string name="settings_keydoor_key_refused">%1$s kunne ikki goyma lyklið.</string>
     <string name="settings_keydoor_key_footer">Allein %1$s kan opna lyklið. Tað er goymt tarv, og engan telefoni kan lesa tað aftur.</string>
-    <string name="settings_keydoor_away_footer">Lykler eru goymdir á %1$s. Frá hendi kan tú leggja OpenAI og Google lykler til. Alt annars er gert á ambætaranum tínum.</string>
+    <string name="settings_keydoor_away_footer">Lyklar verða goymdir á %1$s. Herfrá kanst tú leggja OpenAI- og Google-lyklar afturat. Alt annað verður gjørt á telduni.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Sambond</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Aldrei</string>
     <string name="settings_connectors_may_reads">Les</string>
     <string name="settings_connectors_allow_title">Loyva %1$s?</string>
-    <string name="settings_connectors_allow_away">Tað vil brúka %1$s utan at spørgja tær, og á tínum ambætari.</string>
+    <string name="settings_connectors_allow_away">Tað fer at brúka %1$s uttan at spyrja teg, eisini á telduni.</string>
     <string name="settings_connectors_no_lock">Henda telefonin har ikki skjarlás. Set ein í Android-instillingum, vel síðan Loyst afturat.</string>
     <string name="settings_connectors_may_note">Spyr: Agentar spyr hvern gangur áður enn teir brúka tað. Loyst: Teir spyr einungis áður enn teir senda ella strikka. Aldrei: Einungis ingen agentur brúkar tað. Les, inntil tú velur: Agentar lesa við tað og spyrr áður enn teir broyta nokku.</string>
     <string name="settings_connectors_change_failed">Kunnaði ikki broyta %1$s</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">At vísa ella taka burtur telefonar sum kunna naðra einn ambætari, opna masinir í OpenRho taðasta stað.</string>
+    <string name="settings_servers_phones_footer">Fyri at síggja ella taka burtur telefonir, sum hava samband við eina teldu, opnar tú Machines í OpenRho har.</string>
     <string name="settings_servers_header">Ambætarar</string>
     <string name="settings_servers_edit_server">Rætta %1$s…</string>
     <string name="settings_servers_rename_message">Bert núverandi %1$s brúkar navnið. Lat feltið vera tómt fyri at brúka ambætarans egið.</string>

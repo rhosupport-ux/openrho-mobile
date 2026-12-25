@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Stemme</string>
     <string name="voice_replay_track_delegator">Delegering</string>
     <string name="voice_replay_track_tools">Verktøy</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Sjekk nøkkelen</string>
+    <string name="voice_maker_problem_add_key">Legg til en nøkkel på datamaskinen din</string>
+    <string name="voice_maker_problem_no_credit">Kreditten er brukt opp</string>
+    <string name="voice_maker_says_key_refused">%1$s godtok ikke nøkkelen på datamaskinen din.</string>
+    <string name="voice_maker_says_no_key">%1$s har ingen nøkkel på datamaskinen din.</string>
+    <string name="voice_maker_says_no_credit">%1$s har ingen kreditt igjen.</string>
+    <string name="voice_maker_says_too_long">%1$s kunne ikke lese så mye tekst.</string>
+    <string name="voice_maker_says_unsupported">%1$s kan ikke lese med den stemmen.</string>
+    <string name="voice_maker_reads_instead">%1$s Din %2$s leser denne.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kreditt per %2$s</item>
+        <item quantity="other">%1$s kreditter per %2$s</item>
+    </plurals>
 </resources>

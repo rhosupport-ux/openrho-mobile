@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Kopplingar på den här %1$s</string>
+    <string name="settings_phone_connectors_intro">Den här %1$s pratar direkt med en koppling. Det en modell skriver dit lämnar den här %1$s; den frågar dig först varje gång.</string>
+    <string name="settings_phone_connectors_no_model">Ingen modell här kan använda någon än. De som kan visar det på föregående sida.</string>
+    <string name="settings_phone_connectors_ours">Anslut RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Våra egna verktyg. Du loggar in en gång.</string>
+    <string name="settings_phone_connectors_ours_footer">Vissa av dess verktyg använder ditt RHOBEAR-saldo.</string>
+    <string name="settings_phone_connectors_another">En annan, via dess adress</string>
+    <string name="settings_phone_connectors_key">Nyckel</string>
+    <string name="settings_phone_connectors_key_show">Jag har en nyckel till den</string>
+    <string name="settings_phone_connectors_connect">Anslut</string>
+    <string name="settings_phone_connectors_another_footer">Alla MCP-servrar fungerar. Om den kräver inloggning öppnas dess sida. En nyckel stannar på den här %1$s.</string>
+    <string name="settings_phone_connectors_pick">Välj dess verktyg</string>
+    <string name="settings_phone_connectors_on">%1$d av %2$d verktyg aktiverade</string>
+    <string name="settings_phone_connectors_check">Kontrollera igen</string>
+    <string name="settings_phone_connectors_remove">Ta bort</string>
+    <string name="settings_phone_connectors_remove_title">Ta bort den här kopplingen?</string>
+    <string name="settings_phone_connectors_remove_more">Modellerna på den här %1$s kan inte längre använda %2$s, och du loggas ut från den här.</string>
+    <string name="settings_phone_connectors_keep">Behåll den</string>
+    <string name="settings_phone_connectors_footer">En modell på en telefon kan hålla isär upp till %1$d verktyg. Aktivera de du behöver.</string>
+</resources>

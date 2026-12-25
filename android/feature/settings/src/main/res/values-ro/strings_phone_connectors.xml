@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Conectori pe acest %1$s</string>
+    <string name="settings_phone_connectors_intro">Acest %1$s comunică direct cu un conector. Ce îi trimite un model părăsește acest %1$s; de fiecare dată, te întreabă mai întâi.</string>
+    <string name="settings_phone_connectors_no_model">Niciun model de aici nu poate folosi încă unul. Cele care pot menționează asta pe pagina anterioară.</string>
+    <string name="settings_phone_connectors_ours">Conectează RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Instrumentele noastre proprii. Te autentifici o singură dată.</string>
+    <string name="settings_phone_connectors_ours_footer">Unele dintre instrumentele sale folosesc din creditul tău RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Altul, după adresă</string>
+    <string name="settings_phone_connectors_key">Cheie</string>
+    <string name="settings_phone_connectors_key_show">Am o cheie pentru el</string>
+    <string name="settings_phone_connectors_connect">Conectează</string>
+    <string name="settings_phone_connectors_another_footer">Funcționează orice server MCP. Dacă cere autentificare, se deschide pagina acestuia. Cheia rămâne pe acest %1$s.</string>
+    <string name="settings_phone_connectors_pick">Alege-i instrumentele</string>
+    <string name="settings_phone_connectors_on">%1$d din %2$d instrumente activate</string>
+    <string name="settings_phone_connectors_check">Verifică din nou</string>
+    <string name="settings_phone_connectors_remove">Elimină</string>
+    <string name="settings_phone_connectors_remove_title">Elimini acest conector?</string>
+    <string name="settings_phone_connectors_remove_more">Modelele de pe acest %1$s nu mai pot folosi %2$s și vei fi deconectat de aici.</string>
+    <string name="settings_phone_connectors_keep">Păstrează-l</string>
+    <string name="settings_phone_connectors_footer">Un model de pe telefon poate distinge până la %1$d instrumente. Activează-le pe cele de care ai nevoie.</string>
+</resources>

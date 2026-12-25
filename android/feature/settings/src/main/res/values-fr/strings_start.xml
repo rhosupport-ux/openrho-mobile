@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Se connecter</string>
     <string name="settings_start_you_sign_out">Se déconnecter</string>
     <string name="settings_start_you_signed_out">Déconnecté</string>
-    <string name="settings_start_you_signed_out_note">Vos sessions restent sur votre ordinateur.</string>
+    <string name="settings_start_you_signed_out_note">Vos discussions restent sur votre ordinateur.</string>
     <string name="settings_start_you_about">À propos de vous</string>
     <string name="settings_start_you_about_note">Ce que vous faites, comment vous voulez le voir, quoi connecter</string>
     <string name="settings_start_you_credit">Crédit RHOBEAR : %1$s restant</string>

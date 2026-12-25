@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s silindi. %2$s alan açıldı.</string>
+    <string name="settings_phone_models_note_deleted">%1$s silindi.</string>
+    <string name="settings_phone_models_empty">Bu %1$s üzerinde henüz hiçbir şey yok.</string>
+    <string name="settings_phone_models_empty_offered">Bu %1$s üzerinde henüz hiçbir şey yok. Burada iyi çalışır bölümündeki modeller buna uygundur.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Geliştirici bu dosyayı kaldırdı. Hiçbir şey kaydedilmedi. Listeden kaldırın.</string>
+    <string name="settings_phone_models_wrong_file">Dosya parmak iziyle eşleşmediği için atıldı. Hiçbir şey saklanmadı. Tekrar deneyin.</string>
+    <string name="settings_phone_models_remove">Kaldır</string>
+    <string name="settings_phone_models_delete_title">Bu model silinsin mi?</string>
+    <string name="settings_phone_models_delete_message_empty">Bu model listeden çıkarılır. Daha sonra tekrar alabilirsiniz.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face bu %1$s üzerinde kayıtlı anahtarı kabul etmedi. Aşağıya yeni bir tane yapıştırın.</string>
+    <string name="settings_phone_models_files_none">Bu modelde bu %1$s üzerinde okunabilecek dosya yok.</string>
+
+    <string name="settings_phone_models_own_key">Kendi anahtarımı kullan</string>
+    <string name="settings_phone_models_key_title">Hugging Face anahtarınız</string>
+    <string name="settings_phone_models_key_asked">Bu model bir anahtar istiyor</string>
+    <string name="settings_phone_models_key_field">Hugging Face anahtarınız</string>
+    <string name="settings_phone_models_key_saved">Bir anahtar kaydedildi. Değiştirmek için başkasını yapıştırın.</string>
+    <string name="settings_phone_models_key_check">Anahtarı kontrol et</string>
+    <string name="settings_phone_models_key_works">Hugging Face bu anahtarı kabul ediyor.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face bu anahtarı kabul etmedi. Sayfadan kontrol edip tekrar yapıştırın.</string>
+    <string name="settings_phone_models_key_none">Henüz bir anahtar kaydedilmedi. Önce anahtarınızı yapıştırın.</string>
+    <string name="settings_phone_models_key_offline">İnternet olmadığından anahtar şu an kontrol edilemiyor. Bağlantı olduğunda tekrar deneyin.</string>
+    <string name="settings_phone_models_key_failed">Anahtar kontrol edilemedi. Tekrar deneyin.</string>
+</resources>

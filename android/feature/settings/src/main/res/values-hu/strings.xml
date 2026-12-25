@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">Engedje be ezt a telefont</string>
     <string name="settings_keydoor_unknown_phone_description">A(z) %1$s még nem ismeri ezt a telefont. Engedje be egyszer, és itt látja a szolgáltatóit, valamint bárhol hozzáadhat kulcsokat.</string>
     <string name="settings_keydoor_start">Kód beolvasása</string>
-    <string name="settings_keydoor_hint">A számítógépén nyissa meg az OpenRho „Gépek” menüpontját, és engedje meg a telefonnak, hogy kulcsokat adjon hozzá.</string>
+    <string name="settings_keydoor_hint">A számítógépén nyissa meg a Gépek menüt az OpenRho-ban, és válassza a „Telefon engedélyezése kulcsok hozzáadására” lehetőséget.</string>
     <string name="settings_keydoor_no_camera">Nincs kamera?</string>
     <string name="settings_keydoor_use_digits">Használjon inkább számot</string>
-    <string name="settings_keydoor_without_camera">A számítógépén nyissa meg az OpenRho „Gépek” menüpontját, és engedje meg a telefonnak, hogy kulcsokat adjon hozzá. Számmal is működik.</string>
-    <string name="settings_keydoor_camera_off">Engedje meg a kamera használatát a Beállításokban, hogy beolvassa a számítógépén látható kódot, vagy használjon inkább számot.</string>
-    <string name="settings_keydoor_digits">A számítógépén a kód alatt válassza a(z) „Nincs kamera?” elemet, és írja be ezt a számot:</string>
-    <string name="settings_keydoor_answer">Aztán írja be a négy számjegyet, amit a számítógép mutat:</string>
+    <string name="settings_keydoor_without_camera">A számítógépén nyissa meg a Gépek menüt az OpenRho-ban, és válassza a „Telefon engedélyezése kulcsok hozzáadására” lehetőséget. Számmal is működik.</string>
+    <string name="settings_keydoor_camera_off">Engedélyezze a kamera-hozzáférést a Beállításokban a számítógépén lévő kód beolvasásához, vagy használjon inkább egy számot.</string>
+    <string name="settings_keydoor_digits">A számítógépén válassza a kód alatti „Nincs kamera?” lehetőséget, és írja be ezt a számot:</string>
+    <string name="settings_keydoor_answer">Ezután írja be a számítógépén megjelenő négy számjegyet:</string>
     <string name="settings_keydoor_answer_label">Négy számjegy</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Nem jó a számjegy. %1$d próbálkozás maradt.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Inkább olvassa be a kódot</string>
     <string name="settings_keydoor_connecting">Csatlakozás ehhez: %1$s…</string>
     <string name="settings_keydoor_connected">Csatlakoztatva ehhez: %1$s</string>
-    <string name="settings_keydoor_other_code">Ez másik kód. Olvassa be azt, amely a számítógépe „A telefon hozzáadhat kulcsokat” menüpontja alatt látható.</string>
+    <string name="settings_keydoor_other_code">Ez egy másik kód. Olvassa be a számítógépén a „Telefon engedélyezése kulcsok hozzáadására” alatti kódot.</string>
     <string name="settings_keydoor_unsupported">A(z) %1$s OpenRho-ja ehhez túl régi. Frissítse ott, majd próbálja újra.</string>
-    <string name="settings_keydoor_closed">Ez a kód már lejárt. A számítógépén válassza újra: „A telefon hozzáadhat kulcsokat”.</string>
-    <string name="settings_keydoor_not_that_computer">A(z) %1$s nem az a számítógép, amelyiken a kód látható, így nem történt csatlakozás. Előbb váltson arra a számítógépre, aztán próbálja újra.</string>
+    <string name="settings_keydoor_closed">A kód lejárt. Válassza újra a „Telefon engedélyezése kulcsok hozzáadására” lehetőséget a számítógépén.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nem az a számítógép, amelyik a kódot mutatja, így semmi sem lett csatlakoztatva. Előbb váltson arra a számítógépre, majd próbálja újra.</string>
     <string name="settings_keydoor_wrong_digits">Három hibás próbálkozás. Kezdje újra új számjegyekkel.</string>
     <string name="settings_keydoor_unreachable">Nem sikerült elérni: %1$s. Ellenőrizze, hogy be van kapcsolva, és nyitva van-e az OpenRho.</string>
     <string name="settings_keydoor_other">Ez nem működött. Próbálja újra.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">Ez nem tűnik API kulcsnak.</string>
     <string name="settings_keydoor_key_refused">A(z) %1$s nem tudta elmenteni ezt a kulcsot.</string>
     <string name="settings_keydoor_key_footer">Csak a(z) %1$s tudja feloldani a kulcsot. Ott tárolódik, és egy telefon sem tudja visszaolvasni.</string>
-    <string name="settings_keydoor_away_footer">A kulcsokat a(z) %1$s tárolja. Innen OpenAI- és Google-kulcsokat adhat hozzá. A többit a számítógépén kell elvégezni.</string>
+    <string name="settings_keydoor_away_footer">A kulcsok a(z) %1$s számítógépen vannak elmentve. Innen OpenAI- és Google-kulcsokat adhat hozzá. Minden más a számítógépén történik.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Kapcsolatok</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Soha</string>
     <string name="settings_connectors_may_reads">Olvas</string>
     <string name="settings_connectors_allow_title">Engedélyezi ezt: %1$s?</string>
-    <string name="settings_connectors_allow_away">Az ügynökök használni fogják: %1$s, kérdezés nélkül, a kiszolgálóján is.</string>
+    <string name="settings_connectors_allow_away">Kérdezés nélkül fogja használni ezt: %1$s, a számítógépén is.</string>
     <string name="settings_connectors_no_lock">Ezen a telefonon nincs képernyőzár. Állítson be egyet az Android beállításaiban, majd válassza újra a Megengedett lehetőséget.</string>
     <string name="settings_connectors_may_note">Kérdez: az ügynökök minden alkalommal kérdeznek, mielőtt használják. Megengedett: csak küldés vagy törlés előtt kérdeznek. Soha: egyetlen ügynök sem használja. Olvas, amíg Ön mást nem választ: az ügynökök olvasnak vele, és változtatás előtt kérdeznek.</string>
     <string name="settings_connectors_change_failed">Nem sikerült módosítani: %1$s</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Ha meg akarja nézni vagy el akarja távolítani azokat a telefonokat, amelyek elérnek egy kiszolgálót, nyissa meg a Gépek menüt az ottani OpenRho-ban.</string>
+    <string name="settings_servers_phones_footer">A számítógépet elérő telefonok megtekintéséhez vagy eltávolításához nyissa meg ott a Gépek menüt az OpenRho-ban.</string>
     <string name="settings_servers_header">Szerverek</string>
     <string name="settings_servers_edit_server">%1$s szerkesztése…</string>
     <string name="settings_servers_rename_message">A nevet csak ez a %1$s használja. Hagyja üresen, ha a kiszolgáló saját nevét szeretné használni.</string>

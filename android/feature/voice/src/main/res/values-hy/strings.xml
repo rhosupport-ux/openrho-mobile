@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Ձայն</string>
     <string name="voice_replay_track_delegator">Պատվիրակող</string>
     <string name="voice_replay_track_tools">Գործիքներ</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Ստուգել բանալին</string>
+    <string name="voice_maker_problem_add_key">Ավելացնել բանալի ձեր համակարգչում</string>
+    <string name="voice_maker_problem_no_credit">Միջոցները սպառվել են</string>
+    <string name="voice_maker_says_key_refused">%1$s-ը չընդունեց ձեր համակարգչի բանալին։</string>
+    <string name="voice_maker_says_no_key">%1$s-ը ձեր համակարգչում բանալի չունի։</string>
+    <string name="voice_maker_says_no_credit">%1$s-ում այլևս միջոցներ չկան։</string>
+    <string name="voice_maker_says_too_long">%1$s-ը չկարողացավ կարդալ այդքան տեքստ։</string>
+    <string name="voice_maker_says_unsupported">%1$s-ը չի կարող կարդալ այդ ձայնով։</string>
+    <string name="voice_maker_reads_instead">%1$s Սա կարդում է ձեր %2$s-ը։</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s կրեդիտ %2$s-ի համար</item>
+        <item quantity="other">%1$s կրեդիտ %2$s-ի համար</item>
+    </plurals>
 </resources>

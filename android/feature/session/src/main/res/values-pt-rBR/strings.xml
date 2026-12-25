@@ -2,12 +2,24 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Em execução</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <!-- %1$s is a time of day -->
+    <!-- The limit of the person's plan -->
+    <string name="session_state_stopped">Parado</string>
+    <string name="session_state_stopped_error">Parado: erro</string>
+    <string name="session_state_stopped_credit">Parado: sem créditos</string>
+    <string name="session_state_stopped_limit">Parado: limite do plano</string>
+    <string name="session_state_stopped_by_you">Parado: por você</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <!-- %1$s is the name of a branch -->
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Mostrar subagentes, scripts e shells em execução</string>
     <string name="session_background_work_collapsed_description">Recolhido</string>
     <string name="session_background_work_expanded_description">Expandido</string>
     <string name="session_background_work_open_subagent_label">Abrir a sessão do subagente</string>
     <string name="session_background_work_show_shell_label">Mostrar a saída do shell</string>
+    <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Mostrar o objetivo</string>
     <string name="session_goal_following">Seguindo objetivo</string>
@@ -80,6 +92,13 @@
     <string name="session_fork">Bifurcar</string>
     <string name="session_toggle_on_description">Ativado</string>
     <string name="session_toggle_off_description">Desativado</string>
+    <string name="session_guard_menu_title">Quanta liberdade ele pode ter?</string>
+    <string name="session_guard_mode_ask">Perguntar antes</string>
+    <string name="session_guard_mode_big">Perguntar em ações importantes</string>
+    <string name="session_guard_mode_go">Liberdade total</string>
+    <string name="session_guard_go_sign_description">A Liberdade total está ativada. Nada será perguntado. Toque para ser consultado sobre ações importantes novamente.</string>
+    <string name="session_guard_switch_on_computer">Ative no seu computador</string>
+    <string name="session_read_answers_aloud">Ler respostas em voz alta</string>
     <string name="session_export">Exportar</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +107,8 @@
     <string name="session_sheet_unknown_description">Desconhecido</string>
     <string name="session_sheet_context_tokens">%1$s tokens</string>
     <string name="session_sheet_cost">Custo</string>
+    <string name="session_timers_delete">Excluir timer</string>
+    <string name="session_timers_delete_title">Excluir este timer?</string>
     <string name="session_sheet_media">Mídia</string>
     <string name="session_sheet_media_value">Arquivos e links</string>
     <string name="session_delete_session">Excluir sessão</string>
@@ -152,6 +173,7 @@
     <string name="session_menu_export_expanded_description">Expandido</string>
     <string name="session_menu_export_collapsed_description">Recolhido</string>
     <string name="session_info">Informações da sessão</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
     <string name="session_load_failed_title">Não foi possível carregar a sessão</string>
     <string name="session_location_share_failed_title">Não foi possível compartilhar a localização</string>
@@ -260,6 +282,10 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Enviar mensagem</string>
     <string name="session_stop_description">Parar</string>
+    <string name="session_talk_how">Diga o que quiser e faça uma pausa: o Rho responde em voz alta. Fale por cima ou toque na bolinha para interromper.</string>
+    <string name="session_talk_stays_here">Grátis, sem precisar de chave. Sua voz fica neste dispositivo; apenas as palavras vão para este chat.</string>
+    <string name="session_talk_leaves">Não precisa de chave. Este dispositivo ainda não consegue converter fala em texto sozinho no seu idioma, então o serviço de voz faz isso nos servidores do fabricante. As palavras vão para este chat.</string>
+    <string name="session_talk_needs_key">A voz que você escolheu ainda não tem chave. Até lá, você pode falar de graça.</string>
     <string name="session_start_voice_call_description">Iniciar chamada de voz</string>
     <string name="session_model_level_default">Padrão</string>
 
@@ -295,6 +321,11 @@
     <string name="session_move_failed_reason">Não foi possível mover a sessão</string>
     <string name="session_delivery_waiting_to_send">Aguardando envio</string>
     <string name="session_create_failed">Não foi possível criar a sessão.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <!-- %1$s is the connector's name. -->
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Lê um pouco mais: %1$s tokens</string>
+    <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_switch_agent_failed">Não foi possível trocar o agente: %1$s</string>
     <string name="session_switch_model_failed">Não foi possível trocar o modelo: %1$s</string>
     <string name="session_pending_send_now_failed_details">Não foi possível enviar a mensagem pendente agora: %1$s</string>

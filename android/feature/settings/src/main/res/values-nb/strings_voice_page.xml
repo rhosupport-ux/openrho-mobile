@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Det er mikrofonen i meldingsfeltet. I en direktesamtale lytter AI-en selv: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android hører deg og snakker; denne chattens egen modell svarer. Ingen nøkkel.</string>
+    <string name="settings_voice_page_own_key_note">Med din egen %1$s-nøkkel</string>
+    <string name="settings_voice_page_key_header">Nøkler for direktesamtale</string>
+    <string name="settings_voice_page_key_footer">Bare en direkte talemodell trenger én. En OpenAI- eller xAI-nøkkel blir på denne enheten, en Google-nøkkel legges på datamaskinen din. For chattene dine fungerer enhver leverandør.</string>
+    <string name="settings_voice_page_key_chats">Nøkler for chattene dine</string>
+    <string name="settings_voice_page_key_google">Det er en Google-nøkkel. Google-samtaler kjører via datamaskinen din: legg til nøkkelen der.</string>
+    <string name="settings_voice_page_key_chat">Det er en %1$s-nøkkel. Tale trenger en OpenAI-nøkkel.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Trenger en nøkkel på datamaskinen din</string>
+    <string name="settings_voice_page_maker_make_key">Opprett en nøkkel hos %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Velg en modell og deretter en stemme for hvordan %1$s leser svarene dine.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Avspillingsknappen spiller av én setning, ca. %1$d tegn, på din saldo hos %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Stopp %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Spiller av én setning på din saldo hos %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Når du slutter å snakke, skriver %1$s ned ordene dine med nøkkelen på datamaskinen din. Hvis den ikke svarer, blir ordene fra denne %2$s stående.</string>
+    <string name="settings_voice_page_maker_reads_footer">Hvert fullførte svar i chatten du ser på, leses automatisk opp med nøkkelen på datamaskinen din. Hvis leverandøren ikke svarer, leser %1$s det opp og sier fra.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Trykk på Lytt under et svar for å høre det lest opp av leverandøren du velger her.</string>
+</resources>

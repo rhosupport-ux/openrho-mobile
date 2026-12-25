@@ -340,8 +340,8 @@
     <string name="session_stop_description">Спрете</string>
     <string name="session_talk_title">Разговор с Rho</string>
     <string name="session_talk_how">Кажете каквото искате и направете пауза: Rho отговаря на глас. Прекъснете го или докоснете топчето, за да го спрете.</string>
-    <string name="session_talk_stays_here">Безплатно, без нужда от ключ. Гласът ви остава на това устройство; само думите отиват в тази сесия.</string>
-    <string name="session_talk_leaves">Без нужда от ключ. Това устройство все още не може самостоятелно да превръща речта в думи на вашия език, затова гласовата му услуга прави това на сървърите на производителя. Думите отиват в тази сесия.</string>
+    <string name="session_talk_stays_here">Безплатно, не е нужен ключ. Гласът ви остава на това устройство; само думите се изпращат в този чат.</string>
+    <string name="session_talk_leaves">Не е нужен ключ. Това устройство все още не може самостоятелно да превръща речта в думи на вашия език, затова гласовата му услуга прави това на сървърите на производителя. Думите се изпращат в този чат.</string>
     <string name="session_talk_needs_key">Избраният от вас глас все още няма ключ. Дотогава можете да говорите безплатно.</string>
     <string name="session_talk_needs_update">Избраният от вас глас изисква по-нов OpenRho на вашия сървър. Дотогава можете да говорите безплатно.</string>
     <string name="session_talk_start">Започване на разговор</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">Зареждане…</string>
     <string name="session_chat_connectors_empty">Този компютър не предлага конектори.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Използва малко повече: %1$s</string>
+    <string name="session_chat_connectors_each">Чете малко повече: %1$s токена</string>
     <string name="session_chat_connectors_not_ready">Не е свързан</string>
     <string name="session_chat_connectors_connect_hint">Свържете го на вашия компютър.</string>
     <!-- %1$s is a rounded number, such as 290. -->

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">ལཱ་ཡུན་འདི་བཏོན་གཏང་མ་ཚུགས།</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">ད་ལྟོ་ཡང་ལན་རྐྱབ་དོ། དང་པ་བཀག་ ཡང་ན་བསྒུགས།</string>
+    <string name="local_answering_elsewhere">ལཱ་ཡུན་གཞན་ཅིག་ནང་ ད་ལྟོ་ཡང་ལན་རྐྱབ་དོ། དང་པ་འདི་བཀག་ ཡང་ན་བསྒུགས།</string>
+    <string name="local_text_only">%1$s འདི་གི་དཔེ་ཚད་ཀྱིས་ ཡིག་གུ་རྐྱངམ་ཅིག་ལྷགཔ་ཨིན། འདི་ཁྱོད་རའི་གློག་རིག་ལུ་གཏང་།</string>
+    <string name="local_no_words">དཔེ་ཚད་ཀྱིས་ལན་མ་རྐྱབ་པའི་ཧེ་མ་ བཀག་སོང་ཡི། ཚིག་གཞན་ནང་སླབ་ ཡང་ན་ སྦོམ་ཤོས་ཀྱི་དཔེ་ཚད་ཅིག་གདམ་ཁ་རྐྱབས།</string>
+    <string name="local_model_stopped">%1$s འདི་གི་དཔེ་ཚད་བཀག་སོང་ཡི། འཕྲིན་དོན་འདི་ལོག་གཏང་ ཡང་ན་ ཆུང་ཤོས་ཀྱི་དཔེ་ཚད་ཅིག་གདམ་ཁ་རྐྱབས།</string>
+    <string name="local_left_the_app">ཁྱོད་གློག་རིམ་ནང་ལས་ཐོནམ་ད་ ལན་འདི་བཀག་སོང་ཡི། %1$s འདི་གི་དཔེ་ཚད་ཀྱིས་ གློག་རིམ་ཁ་ཕྱེ་སྟེ་ཡོད་པའི་སྐབས་རྐྱངམ་ཅིག་ ལན་རྐྱབ་ཚུགས།</string>
+    <string name="local_tool_stopped">འགག་བཞག་ཡོདཔ།</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">ནང་བསྐྱོད་ཁ་བསྡམས་ཡོདཔ་ལས་ ག་ནི་ཡང་མ་བསྒྱུར། ཁྱོད་གྲ་སྒྲིག་ཡོདཔ་ད་ ལོག་ཨེབ།</string>
+    <string name="local_connector_sign_in_failed">ནཱ་ལུ་ནང་བསྐྱོད་འབད་མ་ཚུགས། གལ་སྲིད་མཐུད་འབྲེལ་བཟོ་མི་གིས་ ཁྱོད་ལུ་ལྡེ་མིག་ཅིག་བྱིན་ཡོད་པ་ཅིན་ འདི་སྦྱར་ཏེ་ ལོག་ཚོད་ལྟ་འབད།</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">ཁ་བྱང་འདི་ལུ་ ག་གིས་ཡང་ལན་མ་རྐྱབ། འདི་དང་ %1$s འདི་ ཨིན་ཊར་ནེཊ་ནང་ཡོདཔ་ཨིནམ་ ཞིབ་དཔྱད་འབད།</string>
+</resources>

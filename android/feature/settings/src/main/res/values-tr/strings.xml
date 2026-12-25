@@ -53,6 +53,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirimler</string>
     <string name="settings_email_support">Desteğe e-posta gönder</string>
+    <string name="settings_privacy_policy">Gizlilik politikası</string>
+    <string name="settings_notifications_kind_other_agents">Kendi Claude veya Codex sorularınız</string>
     <string name="settings_notifications_off_footer">Bir oturum tamamlandığında, soru sorduğunda veya izin gerektiğinde bildirim alın.</string>
     <string name="settings_notifications_blocked_footer">Android ayarlarında OpenRho için bildirimler kapalı.</string>
     <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
@@ -92,6 +94,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Bu telefonun anahtar eklemesine izin ver</string>
+    <string name="settings_keydoor_let_in">Bu telefona izin ver</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s henüz bu telefonu tanımıyor. Bir kez izin verin; sonrasında sağlayıcılarını burada görebilir ve dilediğiniz yerden anahtar ekleyebilirsiniz.</string>
+    <string name="settings_keydoor_start">Kodu tara</string>
+    <string name="settings_keydoor_hint">Bilgisayarınızda OpenRho’da Cihazlar’ı açın ve Bir Telefon Anahtar Eklesin’i seçin.</string>
+    <string name="settings_keydoor_no_camera">Kamera yok mu?</string>
+    <string name="settings_keydoor_use_digits">Bunun yerine numara kullan</string>
+    <string name="settings_keydoor_without_camera">Bilgisayarınızda OpenRho’da Cihazlar’ı açın ve Bir Telefon Anahtar Eklesin’i seçin. Sayıyla da çalışır.</string>
+    <string name="settings_keydoor_camera_off">Bilgisayarınızdaki kodu taramak için Ayarlar’da kamera erişimine izin verin ya da onun yerine sayı kullanın.</string>
+    <string name="settings_keydoor_digits">Bilgisayarınızda kodun altındaki “Kamera yok mu?” seçeneğini seçin ve bu sayıyı yazın:</string>
+    <string name="settings_keydoor_answer">Sonra bilgisayarınızın gösterdiği dört basamağı yazın:</string>
+    <string name="settings_keydoor_answer_label">Dört basamak</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Rakamlar doğru değil. %1$d deneme hakkı kaldı.</item>
+        <item quantity="other">Rakamlar doğru değil. %1$d deneme hakkı kaldı.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Bunun yerine kodu tara</string>
+    <string name="settings_keydoor_connecting">%1$s ile bağlantı kuruluyor…</string>
+    <string name="settings_keydoor_connected">%1$s ile bağlantı kuruldu</string>
+    <string name="settings_keydoor_other_code">Bu başka bir kod. Bilgisayarınızda Bir Telefon Anahtar Eklesin’in altındaki kodu tarayın.</string>
+    <string name="settings_keydoor_unsupported">%1$s üzerindeki OpenRho bunun için çok eski. Orada güncelleyin, ardından tekrar deneyin.</string>
+    <string name="settings_keydoor_closed">Bu kodun süresi doldu. Bilgisayarınızda yeniden Bir Telefon Anahtar Eklesin’i seçin.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s kodu gösteren bilgisayar değil, bu yüzden hiçbir şey bağlanmadı. Önce o bilgisayara geçin, sonra tekrar deneyin.</string>
+    <string name="settings_keydoor_wrong_digits">Üç kez yanlış denendi. Yeni rakamlarla baştan başlayın.</string>
+    <string name="settings_keydoor_unreachable">%1$s cihazına ulaşılamadı. Açık olduğundan ve OpenRho\'nun çalıştığından emin olun.</string>
+    <string name="settings_keydoor_other">İşe yaramadı. Tekrar deneyin.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s henüz bu telefonu tanımıyor. Önce anahtar eklemesine izin verin.</string>
+    <string name="settings_keydoor_key_gone">Bu anahtar artık %1$s üzerinde değil.</string>
+    <string name="settings_keydoor_key_format">Bu bir API anahtarına benzemiyor.</string>
+    <string name="settings_keydoor_key_refused">%1$s bu anahtarı kaydedemedi.</string>
+    <string name="settings_keydoor_key_footer">Anahtarı yalnızca %1$s açabilir. Orada kaydedilir ve hiçbir telefon onu geri okuyamaz.</string>
+    <string name="settings_keydoor_away_footer">Anahtarlar %1$s üzerinde kaydediliyor. Buradan OpenAI ve Google anahtarları ekleyebilirsiniz. Geri kalan her şey bilgisayarınızda yapılıyor.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Bağlantılar</string>
@@ -169,6 +203,16 @@
     <string name="settings_connections_sign_out_title">%1$s oturumu her yerde kapatılsın mı?</string>
     <string name="settings_connections_remove_description">%1$s, %2$s üzerinde bu hesabı kullanmayı bırakır.</string>
     <string name="settings_connections_needs_sign_in">Oturum açılmalı</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">İzinli</string>
+    <string name="settings_connectors_may_ask">Sor</string>
+    <string name="settings_connectors_may_never">Asla</string>
+    <string name="settings_connectors_may_reads">Okur</string>
+    <string name="settings_connectors_allow_title">%1$s için izin verilsin mi?</string>
+    <string name="settings_connectors_allow_away">Siz sormadan, bilgisayarınızda da %1$s kullanacak.</string>
+    <string name="settings_connectors_no_lock">Bu telefonda ekran kilidi yok. Android ayarlarından bir kilit belirleyin, ardından tekrar İzinli seçeneğini seçin.</string>
+    <string name="settings_connectors_may_note">Sor: Ajanlar kullanmadan önce her seferinde sorar. İzinli: Yalnızca göndermeden veya silmeden önce sorarlar. Asla: Hiçbir ajan kullanmaz. Okur (siz seçene kadar): Ajanlar bununla okur ve bir şey değiştirmeden önce sorar.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Açık</string>
     <string name="settings_value_off">Kapalı</string>
@@ -297,6 +341,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Bir bilgisayara erişebilen telefonları görmek veya kaldırmak için orada OpenRho’da Cihazlar’ı açın.</string>
     <string name="settings_servers_header">Sunucular</string>
     <string name="settings_servers_edit_server">%1$s sunucusunu düzenle…</string>
     <string name="settings_servers_rename_message">Bu adı yalnızca bu %1$s kullanır. Sunucunun kendi adını kullanmak için boş bırakın.</string>

@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">Нека овој телефон влезе</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s сè уште не го познава овој телефон. Дозволи му еднаш, па ќе ги гледаш неговите даватели тука и ќе можеш да додаваш клучеви од каде било.</string>
     <string name="settings_keydoor_start">Скенирај го кодот</string>
-    <string name="settings_keydoor_hint">На твојот сервер, отвори „Машини“ во OpenRho и избери „Нека телефон додава клучеви“.</string>
+    <string name="settings_keydoor_hint">На твојот компјутер, отвори Machines во OpenRho и избери Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Нема камера?</string>
     <string name="settings_keydoor_use_digits">Користи број наместу</string>
-    <string name="settings_keydoor_without_camera">На твојот сервер, отвори „Машини“ во OpenRho и избери „Нека телефон додава клучеви“. Работи и со број.</string>
-    <string name="settings_keydoor_camera_off">Дозволи пристап до камерата во Поставки за да го скенираш кодот на серверот, или користи број наместу.</string>
-    <string name="settings_keydoor_digits">На твојот сервер, избери „Нема камера?“ под кодот и внесе го овој број:</string>
-    <string name="settings_keydoor_answer">Потоа внесе ги четирите цифри што ги прикажува серверот:</string>
+    <string name="settings_keydoor_without_camera">На твојот компјутер, отвори Machines во OpenRho и избери Let a Phone Add Keys. Работи и со број.</string>
+    <string name="settings_keydoor_camera_off">Дозволи пристап до камерата во Поставки за да го скенираш кодот на твојот компјутер, или користи број наместо тоа.</string>
+    <string name="settings_keydoor_digits">На твојот компјутер, избери „Нема камера?“ под кодот и внеси го овој број:</string>
+    <string name="settings_keydoor_answer">Потоа внеси ги четирите цифри што ги прикажува твојот компјутер:</string>
     <string name="settings_keydoor_answer_label">Четири цифри</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Цифрите не се точни. Останат %1$d обид.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Скенирај го кодот наместу</string>
     <string name="settings_keydoor_connecting">Се поврзува со %1$s…</string>
     <string name="settings_keydoor_connected">Поврзано со %1$s</string>
-    <string name="settings_keydoor_other_code">Тоа е друг код. Скенирај го оној под „Нека телефон додава клучеви“ на твојот сервер.</string>
+    <string name="settings_keydoor_other_code">Тоа е друг код. Скенирај го оној под Let a Phone Add Keys на твојот компјутер.</string>
     <string name="settings_keydoor_unsupported">OpenRho на %1$s е престар за ова. Ажурирај го таму, па обиди се повторно.</string>
-    <string name="settings_keydoor_closed">Тој код истече. Избери „Нека телефон додава клучеви“ повторно на твојот сервер.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s не е серверот што го прикажува кодот, па ништо не се поврза. Прво префрли се на тој сервер, па обиди се повторно.</string>
+    <string name="settings_keydoor_closed">Тој код истече. Повторно избери Let a Phone Add Keys на твојот компјутер.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s не е компјутерот што го прикажува кодот, па ништо не беше поврзано. Прво префрли се на тој компјутер, па обиди се повторно.</string>
     <string name="settings_keydoor_wrong_digits">Три погрешни обиди. Почни повторно со нови цифри.</string>
     <string name="settings_keydoor_unreachable">Не може да се стигне до %1$s. Провери дали е вклучен и дали OpenRho е отворен.</string>
     <string name="settings_keydoor_other">Не успеа. Обиди се повторно.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">Ова не личи на клуч API.</string>
     <string name="settings_keydoor_key_refused">%1$s не можеше да го зачува тој клуч.</string>
     <string name="settings_keydoor_key_footer">Само %1$s може да го отвори клучот. Тој е зачуван таму и ниеден телефон не може повторно да го прочита.</string>
-    <string name="settings_keydoor_away_footer">Клучевите се зачувуваат на %1$s. Од тука можеш да додаваш клучеви за OpenAI и Google. Сè останато се прави на твојот сервер.</string>
+    <string name="settings_keydoor_away_footer">Клучевите се зачувани на %1$s. Од тука можеш да додадеш клучеви за OpenAI и Google. Сè друго се прави на твојот компјутер.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Врски</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Никогаш</string>
     <string name="settings_connectors_may_reads">Чита</string>
     <string name="settings_connectors_allow_title">Да се дозволи %1$s?</string>
-    <string name="settings_connectors_allow_away">Ќе се користи %1$s без да те праша, и на твојот компјутер.</string>
+    <string name="settings_connectors_allow_away">Ќе користи %1$s без да те праша, и на твојот компјутер.</string>
     <string name="settings_connectors_no_lock">Овој телефон нема заклучување на екранот. Постави такво во поставките на Android, па повторно изberi Дозволено.</string>
     <string name="settings_connectors_may_note">Прашај: агентите прашаат секогаш пред да го користат. Дозволено: прашуваат само пред да испратат или избришат нешто. Никогаш: ниеден агент не го користи. Чита, додека не избереш поинаку: агентите читаат со него и прашаат пред нешто да променат.</string>
     <string name="settings_connectors_change_failed">Не може да се смени %1$s</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">За да ги видиш или отстраниш телефоните што имаат пристап до еден компјутер, отвори ги Машините во OpenRho таму.</string>
+    <string name="settings_servers_phones_footer">За да ги видиш или отстраниш телефоните што можат да се поврзат со компјутер, отвори Machines во OpenRho таму.</string>
     <string name="settings_servers_header">Сервери</string>
     <string name="settings_servers_edit_server">Уреди %1$s…</string>
     <string name="settings_servers_rename_message">Само овој %1$s го користи името. Остави го празно за да се користи името на серверот.</string>

@@ -103,13 +103,13 @@
     <string name="settings_keydoor_let_in">Izinkan ponsel ini masuk</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s belum mengenal ponsel ini. Izinkan sekali, lalu Anda bisa melihat penyedia di sana di sini dan menambah kunci dari mana saja.</string>
     <string name="settings_keydoor_start">Pindai kode</string>
-    <string name="settings_keydoor_hint">Di server Anda, buka Machines di OpenRho lalu pilih Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_hint">Di komputer Anda, buka Machines di OpenRho dan pilih Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Tidak ada kamera?</string>
     <string name="settings_keydoor_use_digits">Gunakan angka saja</string>
-    <string name="settings_keydoor_without_camera">Di server Anda, buka Machines di OpenRho lalu pilih Let a Phone Add Keys. Bisa juga pakai angka.</string>
-    <string name="settings_keydoor_camera_off">Izinkan akses kamera di Pengaturan untuk memindai kode di server Anda, atau pakai angka saja.</string>
-    <string name="settings_keydoor_digits">Di server Anda, pilih “No camera?” di bawah kode lalu ketik angka ini:</string>
-    <string name="settings_keydoor_answer">Lalu ketik empat digit yang ditampilkan server Anda:</string>
+    <string name="settings_keydoor_without_camera">Di komputer Anda, buka Machines di OpenRho dan pilih Let a Phone Add Keys. Bisa juga dengan angka.</string>
+    <string name="settings_keydoor_camera_off">Izinkan akses kamera di Pengaturan untuk memindai kode di komputer Anda, atau gunakan angka.</string>
+    <string name="settings_keydoor_digits">Di komputer Anda, pilih “Tidak ada kamera?” di bawah kode lalu ketik nomor ini:</string>
+    <string name="settings_keydoor_answer">Lalu ketik empat digit yang ditampilkan komputer Anda:</string>
     <string name="settings_keydoor_answer_label">Empat digit</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="other">Digitnya salah. Sisa %1$d percobaan.</item>
@@ -117,10 +117,10 @@
     <string name="settings_keydoor_scan_instead">Pindai kodenya saja</string>
     <string name="settings_keydoor_connecting">Menghubungkan ke %1$s…</string>
     <string name="settings_keydoor_connected">Terhubung ke %1$s</string>
-    <string name="settings_keydoor_other_code">Itu kode yang berbeda. Pindai kode di bawah Let a Phone Add Keys di server Anda.</string>
+    <string name="settings_keydoor_other_code">Itu kode yang berbeda. Pindai kode di bawah Let a Phone Add Keys di komputer Anda.</string>
     <string name="settings_keydoor_unsupported">OpenRho di %1$s terlalu lama untuk ini. Perbarui di sana, lalu coba lagi.</string>
-    <string name="settings_keydoor_closed">Kode itu sudah kedaluwarsa. Pilih Let a Phone Add Keys lagi di server Anda.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s bukan server yang menampilkan kode itu, jadi tidak ada yang terhubung. Beralih ke server itu dulu, lalu coba lagi.</string>
+    <string name="settings_keydoor_closed">Kode itu sudah kedaluwarsa. Pilih lagi Let a Phone Add Keys di komputer Anda.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s bukan komputer yang menampilkan kode, jadi tidak ada yang terhubung. Beralih ke komputer itu dulu, lalu coba lagi.</string>
     <string name="settings_keydoor_wrong_digits">Tiga kali salah. Mulai lagi dengan digit baru.</string>
     <string name="settings_keydoor_unreachable">Tidak bisa menghubungi %1$s. Pastikan servernya menyala dan OpenRho terbuka.</string>
     <string name="settings_keydoor_other">Itu tidak berhasil. Coba lagi.</string>
@@ -129,7 +129,7 @@
     <string name="settings_keydoor_key_format">Itu sepertinya bukan kunci API.</string>
     <string name="settings_keydoor_key_refused">%1$s tidak bisa menyimpan kunci itu.</string>
     <string name="settings_keydoor_key_footer">Hanya %1$s yang bisa membuka kunci itu. Kunci tersimpan di sana, dan ponsel mana pun tidak bisa membacanya lagi.</string>
-    <string name="settings_keydoor_away_footer">Kunci disimpan di %1$s. Dari sini Anda bisa menambah kunci OpenAI dan Google. Sisanya dikerjakan di server Anda.</string>
+    <string name="settings_keydoor_away_footer">Kunci disimpan di %1$s. Dari sini Anda bisa menambahkan kunci OpenAI dan Google. Selebihnya dilakukan di komputer Anda.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Koneksi</string>
@@ -235,7 +235,7 @@
     <string name="settings_connectors_may_never">Jangan pernah</string>
     <string name="settings_connectors_may_reads">Baca</string>
     <string name="settings_connectors_allow_title">Izinkan %1$s?</string>
-    <string name="settings_connectors_allow_away">Agen akan memakai %1$s tanpa bertanya kepada Anda, termasuk di server Anda.</string>
+    <string name="settings_connectors_allow_away">Ini akan menggunakan %1$s tanpa bertanya kepada Anda, di komputer Anda juga.</string>
     <string name="settings_connectors_no_lock">Ponsel ini tidak punya kunci layar. Atur dulu di pengaturan Android, lalu pilih Diizinkan lagi.</string>
     <string name="settings_connectors_may_note">Tanya: agen bertanya setiap kali sebelum menggunakannya. Diizinkan: agen hanya bertanya sebelum mengirim atau menghapus. Jangan pernah: tidak ada agen yang menggunakannya. Baca, sampai Anda memilih: agen membaca dengan ini dan bertanya sebelum mengubah sesuatu.</string>
     <string name="settings_connectors_change_failed">Tidak bisa mengubah %1$s</string>
@@ -377,7 +377,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Untuk melihat atau menghapus ponsel yang bisa menjangkau sebuah server, buka Machines di OpenRho di sana.</string>
+    <string name="settings_servers_phones_footer">Untuk melihat atau menghapus ponsel yang dapat terhubung ke komputer, buka Machines di OpenRho di sana.</string>
     <string name="settings_servers_header">Server</string>
     <string name="settings_servers_edit_server">Sunting %1$s…</string>
     <string name="settings_servers_rename_message">Hanya %1$s ini yang memakai nama ini. Kosongkan untuk memakai nama asli server.</string>

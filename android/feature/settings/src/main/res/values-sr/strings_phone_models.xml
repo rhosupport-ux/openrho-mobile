@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Избрисан је %1$s. %2$s је поново слободно.</string>
+    <string name="settings_phone_models_note_deleted">Избрисан је %1$s.</string>
+    <string name="settings_phone_models_empty">На овом %1$s још нема ничега.</string>
+    <string name="settings_phone_models_empty_offered">На овом %1$s још нема ничега. Модели под „Добро ради овде“ му одговарају.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Аутор је уклонио ову датотеку. Ништа није сачувано. Уклоните је са листе.</string>
+    <string name="settings_phone_models_wrong_file">Датотека се није поклопила са отиском, па је одбачена. Ништа није сачувано. Покушајте поново.</string>
+    <string name="settings_phone_models_remove">Уклони</string>
+    <string name="settings_phone_models_delete_title">Избрисати овај модел?</string>
+    <string name="settings_phone_models_delete_message_empty">Овај модел се уклања са листе. Можете га поново преузети касније.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face није прихватио кључ сачуван на овом %1$s. Налепите нови испод.</string>
+    <string name="settings_phone_models_files_none">Овај модел нема датотеку коју овај %1$s може да прочита.</string>
+
+    <string name="settings_phone_models_own_key">Користи свој кључ</string>
+    <string name="settings_phone_models_key_title">Ваш Hugging Face кључ</string>
+    <string name="settings_phone_models_key_asked">Овај модел захтева кључ</string>
+    <string name="settings_phone_models_key_field">Ваш Hugging Face кључ</string>
+    <string name="settings_phone_models_key_saved">Кључ је сачуван. Налепите други да га промените.</string>
+    <string name="settings_phone_models_key_check">Провери кључ</string>
+    <string name="settings_phone_models_key_works">Hugging Face прихвата овај кључ.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face није прихватио тај кључ. Проверите га на страници, па га поново налепите.</string>
+    <string name="settings_phone_models_key_none">Кључ још није сачуван. Прво налепите свој кључ.</string>
+    <string name="settings_phone_models_key_offline">Нема интернета, па се кључ сада не може проверити. Покушајте поново када га буде било.</string>
+    <string name="settings_phone_models_key_failed">Провера кључа није успела. Покушајте поново.</string>
+</resources>

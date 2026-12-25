@@ -148,7 +148,7 @@
     <string name="session_guard_mode_big">중요한 일만 물어보기</string>
     <string name="session_guard_mode_go">바로 진행</string>
     <string name="session_guard_go_sign_description">‘바로 진행’이 켜져 있어요. 아무것도 묻지 않아요. 큰 작업에 대해 다시 묻고 싶으면 탭하세요.</string>
-    <string name="session_guard_switch_on_computer">컴퓨터에서 켜기</string>
+    <string name="session_guard_switch_on_computer">컴퓨터에서 켜세요</string>
     <string name="session_read_answers_aloud">답변 소리 내어 읽기</string>
     <string name="session_export">내보내기</string>
     <string name="session_export_markdown">Markdown</string>
@@ -330,8 +330,8 @@
     <string name="session_stop_description">중지</string>
     <string name="session_talk_title">Rho와 통화</string>
     <string name="session_talk_how">하고 싶은 말을 말하고 멈추세요. Rho가 음성으로 답변해요. 말하거나 공을 탭하면 중지할 수 있어요.</string>
-    <string name="session_talk_stays_here">무료, 키 불필요. 음성은 이 기기에 남고 말만 이 세션으로 가요.</string>
-    <string name="session_talk_leaves">키가 필요 없어요. 이 기기는 아직 음성을 텍스트로 직접 바꿀 수 없어 제조사 서버를 이용해요. 말은 이 세션으로 가요.</string>
+    <string name="session_talk_stays_here">무료이며 키가 필요하지 않아요. 음성은 이 기기에만 남고, 변환된 텍스트만 이 대화로 전송돼요.</string>
+    <string name="session_talk_leaves">키가 필요하지 않아요. 이 기기 자체에서는 아직 해당 언어의 음성을 텍스트로 변환할 수 없어, 제조사 서버의 음성 서비스를 이용해요. 변환된 텍스트는 이 대화로 전송돼요.</string>
     <string name="session_talk_needs_key">고른 음성에는 아직 키가 없어요. 그 전까지는 무료로 통화할 수 있어요.</string>
     <string name="session_talk_needs_update">고른 음성을 쓰려면 컴퓨터의 OpenRho를 업데이트해야 해요. 그 전까지는 무료로 통화할 수 있어요.</string>
     <string name="session_talk_start">통화 시작</string>
@@ -378,7 +378,7 @@
     <string name="session_chat_connectors_loading">로딩 중…</string>
     <string name="session_chat_connectors_empty">이 컴퓨터에는 커넥터가 없어요.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">조금 더 읽어요: %1$s 토큰</string>
+    <string name="session_chat_connectors_each">조금 더 읽기: %1$s 토큰</string>
     <string name="session_chat_connectors_not_ready">연결 안 됨</string>
     <string name="session_chat_connectors_connect_hint">컴퓨터에서 연결하세요.</string>
     <!-- %1$s is a rounded number, such as 290. -->

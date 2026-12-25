@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Neizdevās izdzēst šo čatu</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Vēl atbild. Vispirms apturi to vai uzgaidi.</string>
+    <string name="local_answering_elsewhere">Vēl atbild citā čatā. Vispirms apturi to vai uzgaidi.</string>
+    <string name="local_text_only">Modelis šajā %1$s lasa tikai tekstu. Nosūti to uz savu datoru.</string>
+    <string name="local_no_words">Modelis apstājās, pirms atbildēja. Pasaki to citiem vārdiem vai izvēlies lielāku modeli.</string>
+    <string name="local_model_stopped">Modelis šajā %1$s apstājās. Nosūti ziņu vēlreiz vai izvēlies mazāku modeli.</string>
+    <string name="local_left_the_app">Atbildēšana apstājās, kad izgāji no lietotnes. Modelis šajā %1$s var atbildēt tikai tad, kad lietotne ir atvērta.</string>
+    <string name="local_tool_stopped">Apturēts</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Pierakstīšanās tika aizvērta, tāpēc nekas nemainījās. Pieskaries vēlreiz, kad būsi gatavs.</string>
+    <string name="local_connector_sign_in_failed">Pierakstīšanās šeit neizdevās. Ja savienotāja veidotājs tev iedeva atslēgu, ielīmē to un mēģini vēlreiz.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Šajā adresē nekas neatbildēja. Pārbaudi to un vai šis %1$s ir pieslēgts internetam.</string>
+</resources>

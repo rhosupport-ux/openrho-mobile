@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Anmelden</string>
     <string name="settings_start_you_sign_out">Abmelden</string>
     <string name="settings_start_you_signed_out">Abgemeldet</string>
-    <string name="settings_start_you_signed_out_note">Deine Sitzungen bleiben auf deinem Server.</string>
+    <string name="settings_start_you_signed_out_note">Deine Chats bleiben auf deinem Computer.</string>
     <string name="settings_start_you_about">Über dich</string>
     <string name="settings_start_you_about_note">Was du tust, wie du es sehen willst, was verbunden werden soll</string>
     <string name="settings_start_you_credit">RHOBEAR-Guthaben: %1$s übrig</string>

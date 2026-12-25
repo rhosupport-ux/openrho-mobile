@@ -196,4 +196,21 @@
     <string name="voice_replay_track_voice">Balsas</string>
     <string name="voice_replay_track_delegator">Deleguotojas</string>
     <string name="voice_replay_track_tools">Įrankiai</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Patikrinti raktą</string>
+    <string name="voice_maker_problem_add_key">Pridėti raktą kompiuteryje</string>
+    <string name="voice_maker_problem_no_credit">Kreditai išnaudoti</string>
+    <string name="voice_maker_says_key_refused">%1$s nepriėmė rakto jūsų kompiuteryje.</string>
+    <string name="voice_maker_says_no_key">%1$s neturi rakto jūsų kompiuteryje.</string>
+    <string name="voice_maker_says_no_credit">%1$s nebeturi kreditų.</string>
+    <string name="voice_maker_says_too_long">%1$s negalėjo perskaityti tiek teksto.</string>
+    <string name="voice_maker_says_unsupported">%1$s negali skaityti tuo balsu.</string>
+    <string name="voice_maker_reads_instead">%1$s Jūsų %2$s skaito šį.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kreditas už %2$s</item>
+        <item quantity="few">%1$s kreditai už %2$s</item>
+        <item quantity="many">%1$s kredito už %2$s</item>
+        <item quantity="other">%1$s kreditų už %2$s</item>
+    </plurals>
 </resources>

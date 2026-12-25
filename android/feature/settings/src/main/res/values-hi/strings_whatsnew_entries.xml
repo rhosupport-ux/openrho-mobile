@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">मॉडल के बगल वाला नाम वह एजेंट है जो जवाब देता है। दूसरा चुनने के लिए इस पर टैप करें।</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">सेटिंग्स › मॉडल उन मॉडल को छिपा देता है जिनका आप कभी उपयोग नहीं करते।</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">सेटिंग्स › सेशन में पूरे जवाब या प्रश्न के लिए हल्की ध्वनियां होती हैं। जब तक आप उन्हें चालू नहीं करते, वे बंद रहती हैं।</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  प्लान ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">छोड़ें और तेज़ करें</string>

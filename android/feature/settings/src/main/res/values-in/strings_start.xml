@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Masuk</string>
     <string name="settings_start_you_sign_out">Keluar</string>
     <string name="settings_start_you_signed_out">Sudah keluar</string>
-    <string name="settings_start_you_signed_out_note">Sesi Anda tetap ada di server Anda.</string>
+    <string name="settings_start_you_signed_out_note">Obrolan Anda tetap ada di komputer Anda.</string>
     <string name="settings_start_you_about">Tentang Anda</string>
     <string name="settings_start_you_about_note">Apa yang Anda lakukan, cara Anda ingin menampilkannya, dan apa yang perlu dihubungkan</string>
     <string name="settings_start_you_credit">Kredit RHOBEAR: sisa %1$s</string>

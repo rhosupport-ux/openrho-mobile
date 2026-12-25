@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">无法连接到 %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">无法连接到 %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">服务器</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">名称</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">此 Google 账号上的套餐属于另一个 RHOBEAR 账号。请用那个账号登录后使用。</string>
     <string name="app_plans_paid_not_open">你已付款，但我们还没能开通你的套餐。你不会被重复收费。</string>
     <string name="app_plans_failed">无法获取套餐。请重试。</string>
+    <string name="app_plans_you_renews">%1$s 续订</string>
+    <string name="app_plans_you_ends">%1$s 结束</string>
+    <string name="app_plans_you_google">此套餐由 Google 管理，请前往 Google 页面取消。</string>
+    <string name="app_plans_you_ended">你的套餐将于 %1$s 结束。在此之前一切权益均保留。</string>
+    <string name="app_plans_cancel_title">取消 %1$s？</string>
+    <string name="app_plans_cancel_did_since">自 %1$s 以来你的使用情况</string>
+    <string name="app_plans_cancel_did">你的使用情况</string>
+    <string name="app_plans_cancel_until">你的套餐有效期至 %1$s。在此之前你可以继续使用全部权益，之后此套餐包含的额度将失效。</string>
+    <string name="app_plans_cancel_credit">你自行购买的额度将继续保留。</string>
+    <string name="app_plans_cancel_why">为什么要取消？不想说也可以。</string>
+    <string name="app_plans_cancel_why_costs">费用太高</string>
+    <string name="app_plans_cancel_why_unused">平时用得不多</string>
+    <string name="app_plans_cancel_why_missing">缺少我需要的功能</string>
+    <string name="app_plans_cancel_why_broken">遇到了功能故障</string>
+    <string name="app_plans_cancel_why_once">只是临时用一次</string>
+    <string name="app_plans_cancel_keep">保留套餐</string>
+    <string name="app_plans_cancel_at_google">前往 Google 取消</string>
     <string name="app_plans_delete_first">Google Play 仍在续订你的套餐。请先在那里取消，再删除账号。</string>
     <string name="app_pairing_invalid_code">这不是 OpenRho 配对码。在你的服务器上打开 OpenRho 桌面端，进入设置 → 配对，然后扫码或复制其链接。</string>
     <string name="app_pairing_unusable_address">无法使用此配对码中的“%1$s”：它%2$s。</string>

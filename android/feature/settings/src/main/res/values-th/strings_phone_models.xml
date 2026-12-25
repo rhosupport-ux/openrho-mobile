@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">ลบ %1$s แล้ว ได้พื้นที่คืน %2$s</string>
+    <string name="settings_phone_models_note_deleted">ลบ %1$s แล้ว</string>
+    <string name="settings_phone_models_empty">ยังไม่มีอะไรใน%1$sนี้</string>
+    <string name="settings_phone_models_empty_offered">ยังไม่มีอะไรใน%1$sนี้ โมเดลใต้ ทำงานได้ดีที่นี่ เหมาะกับเครื่องนี้</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">ผู้สร้างนำไฟล์นี้ออกแล้ว ไม่ได้บันทึกอะไรไว้ เอาออกจากรายการ</string>
+    <string name="settings_phone_models_wrong_file">ไฟล์ไม่ตรงกับลายนิ้วมือ จึงถูกทิ้ง ไม่ได้บันทึกอะไรไว้ ลองอีกครั้ง</string>
+    <string name="settings_phone_models_remove">เอาออก</string>
+    <string name="settings_phone_models_delete_title">ลบโมเดลนี้ไหม?</string>
+    <string name="settings_phone_models_delete_message_empty">โมเดลนี้จะถูกนำออกจากรายการ คุณสามารถรับใหม่ได้ในภายหลัง</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face ไม่ยอมรับคีย์ที่บันทึกไว้ใน%1$sนี้ วางคีย์ใหม่ด้านล่าง</string>
+    <string name="settings_phone_models_files_none">โมเดลนี้ไม่มีไฟล์ที่%1$sนี้อ่านได้</string>
+
+    <string name="settings_phone_models_own_key">ใช้คีย์ของฉันเอง</string>
+    <string name="settings_phone_models_key_title">คีย์ Hugging Face ของคุณ</string>
+    <string name="settings_phone_models_key_asked">โมเดลนี้ต้องใช้คีย์</string>
+    <string name="settings_phone_models_key_field">คีย์ Hugging Face ของคุณ</string>
+    <string name="settings_phone_models_key_saved">มีคีย์บันทึกไว้แล้ว วางคีย์อื่นเพื่อเปลี่ยน</string>
+    <string name="settings_phone_models_key_check">ตรวจสอบคีย์</string>
+    <string name="settings_phone_models_key_works">Hugging Face ยอมรับคีย์นี้</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face ไม่ยอมรับคีย์นั้น ตรวจสอบในหน้าเว็บ แล้ววางอีกครั้ง</string>
+    <string name="settings_phone_models_key_none">ยังไม่ได้บันทึกคีย์ วางคีย์ของคุณก่อน</string>
+    <string name="settings_phone_models_key_offline">ไม่มีอินเทอร์เน็ต จึงตรวจสอบคีย์ไม่ได้ในตอนนี้ ลองอีกครั้งเมื่อมีอินเทอร์เน็ต</string>
+    <string name="settings_phone_models_key_failed">ตรวจสอบคีย์ไม่ได้ ลองอีกครั้ง</string>
+</resources>

@@ -196,4 +196,21 @@
     <string name="voice_replay_track_voice">Glas</string>
     <string name="voice_replay_track_delegator">Delegator</string>
     <string name="voice_replay_track_tools">Orodja</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Preveri ključ</string>
+    <string name="voice_maker_problem_add_key">Dodaj ključ v svoj računalnik</string>
+    <string name="voice_maker_problem_no_credit">Dobroimetje je porabljeno</string>
+    <string name="voice_maker_says_key_refused">%1$s ni sprejel ključa v vašem računalniku.</string>
+    <string name="voice_maker_says_no_key">%1$s nima ključa v vašem računalniku.</string>
+    <string name="voice_maker_says_no_credit">%1$s nima več dobroimetja.</string>
+    <string name="voice_maker_says_too_long">%1$s ni mogel prebrati toliko besedila.</string>
+    <string name="voice_maker_says_unsupported">%1$s ne more brati s tem glasom.</string>
+    <string name="voice_maker_reads_instead">%1$s To bo prebral vaš %2$s.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit na %2$s</item>
+        <item quantity="two">%1$s kredita na %2$s</item>
+        <item quantity="few">%1$s krediti na %2$s</item>
+        <item quantity="other">%1$s kreditov na %2$s</item>
+    </plurals>
 </resources>

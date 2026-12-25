@@ -152,7 +152,7 @@
     <string name="session_guard_mode_big">Pregunta por cosas grandes</string>
     <string name="session_guard_mode_go">Solo adelante</string>
     <string name="session_guard_go_sign_description">«Solo adelante» está activado. No pregunta nada. Toca para que vuelva a preguntar por cosas grandes.</string>
-    <string name="session_guard_switch_on_computer">Actívalo en tu servidor</string>
+    <string name="session_guard_switch_on_computer">Actívalo en tu ordenador</string>
     <string name="session_read_answers_aloud">Leer respuestas en voz alta</string>
     <string name="session_export">Exportar</string>
     <string name="session_export_markdown">Markdown</string>
@@ -350,8 +350,8 @@
     <string name="session_stop_description">Detener</string>
     <string name="session_talk_title">Hablar con Rho</string>
     <string name="session_talk_how">Di lo que quieres y haz una pausa: Rho responde en voz alta. Háblale encima o toca la bola para detenerlo.</string>
-    <string name="session_talk_stays_here">Gratis, sin clave. Tu voz se queda en este dispositivo; solo las palabras van a esta sesión.</string>
-    <string name="session_talk_leaves">Sin clave. Este dispositivo todavía no puede convertir tu voz en texto por sí solo en tu idioma, así que lo hace su servicio de voz en los servidores del fabricante. Las palabras van a esta sesión.</string>
+    <string name="session_talk_stays_here">Gratis, no necesitas clave. Tu voz se queda en este dispositivo; solo las palabras van a este chat.</string>
+    <string name="session_talk_leaves">No necesitas clave. Este dispositivo aún no puede convertir la voz en palabras por sí solo en tu idioma, así que su servicio de voz lo hace en los servidores del fabricante. Las palabras van a este chat.</string>
     <string name="session_talk_needs_key">La voz que elegiste aún no tiene clave. Mientras tanto puedes hablar gratis.</string>
     <string name="session_talk_needs_update">La voz que elegiste necesita una versión más nueva de OpenRho en tu servidor. Mientras tanto puedes hablar gratis.</string>
     <string name="session_talk_start">Empezar a hablar</string>
@@ -398,7 +398,7 @@
     <string name="session_chat_connectors_loading">Cargando…</string>
     <string name="session_chat_connectors_empty">Este servidor no ofrece conectores.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Usa un poco más: %1$s</string>
+    <string name="session_chat_connectors_each">Lee un poco más: %1$s tokens</string>
     <string name="session_chat_connectors_not_ready">No conectado</string>
     <string name="session_chat_connectors_connect_hint">Conéctalo en tu servidor.</string>
     <!-- %1$s is a rounded number, such as 290. -->

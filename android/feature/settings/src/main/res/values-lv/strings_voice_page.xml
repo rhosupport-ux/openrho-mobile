@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Tas ir mikrofons ziņas laukā. Tiešajā sarunā MI klausās pats: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android tevi dzird un runā; atbild šī čata modelis. Bez atslēgas.</string>
+    <string name="settings_voice_page_own_key_note">Ar savu %1$s atslēgu</string>
+    <string name="settings_voice_page_key_header">Atslēgas tiešajām sarunām</string>
+    <string name="settings_voice_page_key_footer">Tā nepieciešama tikai tiešās balss modelim. OpenAI vai xAI atslēga paliek šajā ierīcē, bet Google atslēga glabājas tavā datorā. Taviem čatiem der jebkurš pakalpojumu sniedzējs.</string>
+    <string name="settings_voice_page_key_chats">Atslēgas taviem čatiem</string>
+    <string name="settings_voice_page_key_google">Tā ir Google atslēga. Google sarunas notiek caur tavu datoru: pievieno atslēgu tur.</string>
+    <string name="settings_voice_page_key_chat">Tā ir %1$s atslēga. Balsij nepieciešama OpenAI atslēga.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Nepieciešama atslēga tavā datorā</string>
+    <string name="settings_voice_page_maker_make_key">Izveidot atslēgu vietnē %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Izvēloties modeli un pēc tam balsi, %1$s nolasīs tavas atbildes.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Atskaņošanas poga atskaņo vienu teikumu (aptuveni %1$d rakstzīmes), izmantojot tavu %2$s kredītu.</string>
+    <string name="settings_voice_page_maker_stop">Apturēt %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Atskaņo vienu teikumu, izmantojot tavu %1$s kredītu</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Kad beidz runāt, %1$s pieraksta tavus vārdus, izmantojot atslēgu tavā datorā. Ja tas neatbild, šī %2$s vārdi paliek.</string>
+    <string name="settings_voice_page_maker_reads_footer">Katra pabeigtā atbilde atvērtajā čatā tiek nolasīta automātiski, izmantojot atslēgu tavā datorā. Ja veidotājs neatbild, to nolasa tavs %1$s un par to paziņo.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Pieskaries pie Klausīties zem atbildes, lai to nolasītu šeit izvēlētais veidotājs.</string>
+</resources>

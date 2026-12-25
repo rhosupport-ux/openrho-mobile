@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Hyrje me %1$s</string>
+    <string name="settings_start_you_sign_in">Hyr</string>
+    <string name="settings_start_you_sign_out">Dil</string>
+    <string name="settings_start_you_signed_out">Ke dalë</string>
+    <string name="settings_start_you_signed_out_note">Bisedat e tua mbeten në kompjuterin tënd.</string>
+    <string name="settings_start_you_credit">Krediti RHOBEAR: mbeten %1$s</string>
+    <string name="settings_start_you_credit_unread">Nuk u lexua dot krediti yt RHOBEAR tani.</string>
+    <string name="settings_start_you_plan">Plani yt</string>
+    <string name="settings_start_you_plan_cancel">Anulo planin</string>
+</resources>

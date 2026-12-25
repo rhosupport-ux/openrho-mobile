@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Logi sisse</string>
     <string name="settings_start_you_sign_out">Logi välja</string>
     <string name="settings_start_you_signed_out">Välja logitud</string>
-    <string name="settings_start_you_signed_out_note">Sinu seansid jäävad sinu serverisse.</string>
+    <string name="settings_start_you_signed_out_note">Sinu vestlused jäävad sinu arvutisse.</string>
     <string name="settings_start_you_about">Sinu teave</string>
     <string name="settings_start_you_about_note">Mida sa teed, kuidas sa tahad seda näha, mida ühendada</string>
     <string name="settings_start_you_credit">RHOBEAR krediit: %1$s järel</string>

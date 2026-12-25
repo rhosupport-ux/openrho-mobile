@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Slettet %1$s. %2$s er ledig igjen.</string>
+    <string name="settings_phone_models_note_deleted">Slettet %1$s.</string>
+    <string name="settings_phone_models_empty">Det er ingenting på denne %1$s ennå.</string>
+    <string name="settings_phone_models_empty_offered">Det er ingenting på denne %1$s ennå. Modellene under Kjører bra her passer.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Skaperen fjernet denne filen. Ingenting ble lagret. Fjern den fra listen.</string>
+    <string name="settings_phone_models_wrong_file">Filen stemte ikke med fingeravtrykket sitt, så den ble forkastet. Ingenting ble beholdt. Prøv igjen.</string>
+    <string name="settings_phone_models_remove">Fjern</string>
+    <string name="settings_phone_models_delete_title">Slette denne modellen?</string>
+    <string name="settings_phone_models_delete_message_empty">Denne modellen fjernes fra listen. Du kan hente den igjen senere.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face godtok ikke nøkkelen som er lagret på denne %1$s. Lim inn en ny nedenfor.</string>
+    <string name="settings_phone_models_files_none">Denne modellen har ingen fil denne %1$s kan lese.</string>
+
+    <string name="settings_phone_models_own_key">Bruk min egen nøkkel</string>
+    <string name="settings_phone_models_key_title">Hugging Face-nøkkelen din</string>
+    <string name="settings_phone_models_key_asked">Denne modellen ber om en nøkkel</string>
+    <string name="settings_phone_models_key_field">Hugging Face-nøkkelen din</string>
+    <string name="settings_phone_models_key_saved">En nøkkel er lagret. Lim inn en annen for å endre den.</string>
+    <string name="settings_phone_models_key_check">Sjekk nøkkel</string>
+    <string name="settings_phone_models_key_works">Hugging Face godtar denne nøkkelen.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face godtok ikke den nøkkelen. Sjekk den på nettsiden, og lim den inn på nytt.</string>
+    <string name="settings_phone_models_key_none">Ingen nøkkel er lagret ennå. Lim inn nøkkelen din først.</string>
+    <string name="settings_phone_models_key_offline">Det er ikke internett nå, så nøkkelen kan ikke sjekkes. Prøv igjen når du har nett.</string>
+    <string name="settings_phone_models_key_failed">Kunne ikke sjekke nøkkelen. Prøv igjen.</string>
+</resources>

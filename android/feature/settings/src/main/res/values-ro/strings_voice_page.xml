@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Acesta este microfonul din caseta de mesaj. Într-o discuție în direct, IA ascultă singură: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android te ascultă și vorbește; răspunde chiar modelul acestui chat. Fără cheie.</string>
+    <string name="settings_voice_page_own_key_note">Cu propria ta cheie %1$s</string>
+    <string name="settings_voice_page_key_header">Chei pentru conversații în direct</string>
+    <string name="settings_voice_page_key_footer">Doar un model vocal în direct are nevoie de una. O cheie OpenAI sau xAI rămâne pe acest dispozitiv, iar o cheie Google se adaugă pe calculatorul tău. Pentru chat-urile tale funcționează orice furnizor.</string>
+    <string name="settings_voice_page_key_chats">Chei pentru chat-urile tale</string>
+    <string name="settings_voice_page_key_google">Aceasta este o cheie Google. Discuțiile Google trec prin calculatorul tău: adaugă cheia acolo.</string>
+    <string name="settings_voice_page_key_chat">Aceasta este o cheie %1$s. Vocea are nevoie de o cheie OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Necesită o cheie pe calculatorul tău</string>
+    <string name="settings_voice_page_maker_make_key">Creează o cheie pe %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Alegerea unui model și a unei voci stabilește modul în care %1$s îți citește răspunsurile.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Un buton de redare redă o propoziție, de aproximativ %1$d caractere, din creditul tău de la %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Oprește %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Redă o propoziție din creditul tău de la %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Când te oprești din vorbit, %1$s îți transcrie cuvintele folosind cheia de pe calculatorul tău. Dacă nu răspunde, cuvintele acestui %2$s rămân.</string>
+    <string name="settings_voice_page_maker_reads_footer">Fiecare răspuns finalizat din chatul pe care îl urmărești este citit automat, folosind cheia de pe calculatorul tău. Dacă furnizorul nu răspunde, %1$s al tău îl citește și anunță acest lucru.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Atinge Ascultă sub un răspuns pentru a-l auzi citit de furnizorul pe care îl alegi aici.</string>
+</resources>

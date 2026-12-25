@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Вход</string>
     <string name="settings_start_you_sign_out">Изход</string>
     <string name="settings_start_you_signed_out">Изписан</string>
-    <string name="settings_start_you_signed_out_note">Сесиите ви остават на компютъра ви.</string>
+    <string name="settings_start_you_signed_out_note">Чатовете ви остават на компютъра ви.</string>
     <string name="settings_start_you_about">Относно вас</string>
     <string name="settings_start_you_about_note">Кое правите, как искате да го виждате, какво да се свърже</string>
     <string name="settings_start_you_credit">Кредит RHOBEAR: остават %1$s</string>

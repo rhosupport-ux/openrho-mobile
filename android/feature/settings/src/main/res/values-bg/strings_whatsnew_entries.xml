@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Името до модела е агентът, който отговаря. Натиснете го, за да изберете друг.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Настройки › Модели скрива моделите, които никога не ползвате.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Настройки › Сесии има меки звуци за завършен отговор или за въпрос. Те са изключени, докато не ги включите.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  План ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Пропускане и ускоряване</string>

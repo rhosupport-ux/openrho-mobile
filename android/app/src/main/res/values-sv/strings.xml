@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Kunde inte ansluta till %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Kunde inte ansluta till %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">servern</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Namn</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Abonnemanget på det här Google-kontot hör till ett annat RHOBEAR-konto. Logga in med det för att använda det.</string>
     <string name="app_plans_paid_not_open">Du har betalat, men vi kunde inte öppna ditt abonnemang än. Du betalar inte två gånger.</string>
     <string name="app_plans_failed">Det gick inte att hämta abonnemanget. Försök igen.</string>
+    <string name="app_plans_you_renews">Förnyas %1$s</string>
+    <string name="app_plans_you_ends">Slutar %1$s</string>
+    <string name="app_plans_you_google">Google hanterar det här abonnemanget, så du avslutar det på Googles egen sida.</string>
+    <string name="app_plans_you_ended">Ditt abonnemang slutar %1$s. Du behåller allt fram till dess.</string>
+    <string name="app_plans_cancel_title">Avsluta %1$s?</string>
+    <string name="app_plans_cancel_did_since">Vad du har gjort med det sedan %1$s</string>
+    <string name="app_plans_cancel_did">Vad du har gjort med det</string>
+    <string name="app_plans_cancel_until">Ditt abonnemang gäller fram till %1$s. Du behåller allt fram till dess. Därefter upphör krediten från det här abonnemanget.</string>
+    <string name="app_plans_cancel_credit">Kredit du köpt själv behåller du.</string>
+    <string name="app_plans_cancel_why">Varför? Bara om du vill berätta.</string>
+    <string name="app_plans_cancel_why_costs">Kostar för mycket</string>
+    <string name="app_plans_cancel_why_unused">Jag använder det inte tillräckligt</string>
+    <string name="app_plans_cancel_why_missing">Något saknas</string>
+    <string name="app_plans_cancel_why_broken">Något fungerade inte</string>
+    <string name="app_plans_cancel_why_once">Behövde det bara en gång</string>
+    <string name="app_plans_cancel_keep">Behåll mitt abonnemang</string>
+    <string name="app_plans_cancel_at_google">Avsluta hos Google</string>
     <string name="app_plans_delete_first">Google Play förnyar fortfarande ditt abonnemang. Säg upp det där först och ta sedan bort kontot.</string>
     <string name="app_pairing_invalid_code">Det där är ingen OpenRho-parningskod. Öppna Inställningar → Parning i OpenRho på datorn på din server och skanna sedan QR-koden eller kopiera länken.</string>
     <string name="app_pairing_unusable_address">Kunde inte använda ”%1$s” från parkopplingskoden eftersom den %2$s.</string>

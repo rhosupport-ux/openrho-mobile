@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s pozuldy. %2$s ýene boşady.</string>
+    <string name="settings_phone_models_note_deleted">%1$s pozuldy.</string>
+    <string name="settings_phone_models_empty">Bu %1$s-de entek hiç zat ýok.</string>
+    <string name="settings_phone_models_empty_offered">Bu %1$s-de entek hiç zat ýok. «Şu ýerde gowy işleýär» bölümindäki modeller oňa laýyk gelýär.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Dörediji bu faýly aýyrdy. Hiç zat ýatda saklanmady. Ony sanawdan aýyryň.</string>
+    <string name="settings_phone_models_wrong_file">Faýl barlag yzyna gabat gelmedi we taşlandy. Hiç zat saklanmady. Täzeden synanyşyň.</string>
+    <string name="settings_phone_models_remove">Aýyr</string>
+    <string name="settings_phone_models_delete_title">Bu model pozulsynmy?</string>
+    <string name="settings_phone_models_delete_message_empty">Bu model sanawdan aýrylar. Ony soň ýene alyp bilersiňiz.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face bu %1$s-de ýatda saklanan açary kabul etmedi. Aşakda täzesini goýuň.</string>
+    <string name="settings_phone_models_files_none">Bu modelde bu %1$s-iň okap biljek faýly ýok.</string>
+
+    <string name="settings_phone_models_own_key">Öz açarymy ulan</string>
+    <string name="settings_phone_models_key_title">Hugging Face açaryňyz</string>
+    <string name="settings_phone_models_key_asked">Bu model açar talap edýär</string>
+    <string name="settings_phone_models_key_field">Hugging Face açaryňyz</string>
+    <string name="settings_phone_models_key_saved">Açar ýatda saklandy. Ony üýtgetmek üçin başgasyny goýuň.</string>
+    <string name="settings_phone_models_key_check">Açary barlaň</string>
+    <string name="settings_phone_models_key_works">Hugging Face bu açary kabul edýär.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face bu açary kabul etmedi. Ony sahypada barlaň, soňra täzeden goýuň.</string>
+    <string name="settings_phone_models_key_none">Entek hiç hili açar ýatda saklanmady. Ilki açaryňyzy goýuň.</string>
+    <string name="settings_phone_models_key_offline">Internet ýok, şonuň üçin açary häzir barlap bolmaýar. Internet bolanda täzeden synanyşyň.</string>
+    <string name="settings_phone_models_key_failed">Açary barlap bolmady. Täzeden synanyşyň.</string>
+</resources>

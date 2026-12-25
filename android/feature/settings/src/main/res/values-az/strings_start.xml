@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Daxil ol</string>
     <string name="settings_start_you_sign_out">Çıxış</string>
     <string name="settings_start_you_signed_out">Çıxış olunub</string>
-    <string name="settings_start_you_signed_out_note">Sessiyalarınız serverinizdə qalır.</string>
+    <string name="settings_start_you_signed_out_note">Söhbətləriniz kompüterinizdə qalır.</string>
     <string name="settings_start_you_about">Sizin haqqınızda</string>
     <string name="settings_start_you_about_note">Nə iş görürsüz, bunu necə göstərmək istəyirsiz, nə qoşulmalı</string>
     <string name="settings_start_you_credit">RHOBEAR balansı: %1$s qalıb</string>

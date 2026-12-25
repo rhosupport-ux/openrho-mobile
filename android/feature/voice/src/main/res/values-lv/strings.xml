@@ -194,4 +194,20 @@
     <string name="voice_replay_track_voice">Balss</string>
     <string name="voice_replay_track_delegator">Deleģētājs</string>
     <string name="voice_replay_track_tools">Instrumenti</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Pārbaudīt atslēgu</string>
+    <string name="voice_maker_problem_add_key">Pievienot atslēgu savā datorā</string>
+    <string name="voice_maker_problem_no_credit">Kredīts iztērēts</string>
+    <string name="voice_maker_says_key_refused">%1$s nepieņēma atslēgu tavā datorā.</string>
+    <string name="voice_maker_says_no_key">%1$s nav atslēgas tavā datorā.</string>
+    <string name="voice_maker_says_no_credit">%1$s ir beidzies kredīts.</string>
+    <string name="voice_maker_says_too_long">%1$s nevarēja nolasīt tik daudz teksta.</string>
+    <string name="voice_maker_says_unsupported">%1$s nevar lasīt ar šo balsi.</string>
+    <string name="voice_maker_reads_instead">%1$s Šo nolasa tavs %2$s.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="zero">%1$s kredītu par %2$s</item>
+        <item quantity="one">%1$s kredīts par %2$s</item>
+        <item quantity="other">%1$s kredīti par %2$s</item>
+    </plurals>
 </resources>

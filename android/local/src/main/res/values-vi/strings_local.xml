@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Không xóa được phiên này</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Vẫn đang trả lời. Dừng nó trước, hoặc chờ thêm.</string>
+    <string name="local_answering_elsewhere">Vẫn đang trả lời ở một phiên khác. Dừng phiên đó trước, hoặc chờ thêm.</string>
+    <string name="local_text_only">Mô hình trên %1$s này chỉ đọc văn bản. Hãy gửi nội dung này lên máy tính của bạn.</string>
+    <string name="local_no_words">Mô hình dừng lại trước khi trả lời. Hãy nói lại cách khác, hoặc chọn mô hình lớn hơn.</string>
+    <string name="local_model_stopped">Mô hình trên %1$s này đã dừng. Hãy gửi lại tin nhắn, hoặc chọn mô hình nhỏ hơn.</string>
+    <string name="local_left_the_app">Câu trả lời bị dừng khi bạn rời khỏi ứng dụng. Mô hình trên %1$s này chỉ trả lời được khi ứng dụng còn mở.</string>
+    <string name="local_tool_stopped">Đã dừng</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Đăng nhập đã bị đóng nên không có gì thay đổi. Chạm lại khi bạn sẵn sàng.</string>
+    <string name="local_connector_sign_in_failed">Đăng nhập ở đây không thành công. Nếu bên làm bộ kết nối đã cấp cho bạn một khóa, hãy dán vào rồi thử lại.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Không có gì trả lời ở địa chỉ này. Hãy kiểm tra lại địa chỉ, và xem %1$s này có Internet hay không.</string>
+</resources>

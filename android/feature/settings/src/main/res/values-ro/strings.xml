@@ -54,6 +54,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notificări</string>
     <string name="settings_email_support">Scrie echipei de asistență</string>
+    <string name="settings_privacy_policy">Politică de confidențialitate</string>
+    <string name="settings_notifications_kind_other_agents">Întrebări de la propriul Claude sau Codex</string>
     <string name="settings_notifications_off_footer">Primești o notificare când o sesiune se încheie, pune o întrebare sau necesită permisiune.</string>
     <string name="settings_notifications_blocked_footer">Notificările pentru OpenRho sunt dezactivate în setările Android.</string>
     <string name="settings_notifications_unsupported_footer">Acest server nu suportă notificări. Actualizează OpenRho pe serverul tău.</string>
@@ -94,6 +96,39 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Permite acestui telefon să adauge chei</string>
+    <string name="settings_keydoor_let_in">Permite accesul acestui telefon</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s nu recunoaște încă acest telefon. Permite-i accesul o dată, apoi vei vedea furnizorii aici și vei putea adăuga chei de oriunde.</string>
+    <string name="settings_keydoor_start">Scanează codul</string>
+    <string name="settings_keydoor_hint">Pe calculator, deschide Machines în OpenRho și alege „Let a Phone Add Keys”.</string>
+    <string name="settings_keydoor_no_camera">Fără cameră?</string>
+    <string name="settings_keydoor_use_digits">Folosește în schimb un număr</string>
+    <string name="settings_keydoor_without_camera">Pe calculator, deschide Machines în OpenRho și alege „Let a Phone Add Keys”. Funcționează și cu un număr.</string>
+    <string name="settings_keydoor_camera_off">Permite accesul la cameră în Setări pentru a scana codul de pe calculator sau folosește în schimb un număr.</string>
+    <string name="settings_keydoor_digits">Pe calculator, alege „No camera?” sub cod și introdu acest număr:</string>
+    <string name="settings_keydoor_answer">Apoi introdu cele patru cifre afișate pe calculator:</string>
+    <string name="settings_keydoor_answer_label">Patru cifre</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Cifre incorecte. %1$d încercare rămasă.</item>
+        <item quantity="few">Cifre incorecte. %1$d încercări rămase.</item>
+        <item quantity="other">Cifre incorecte. %1$d de încercări rămase.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Scanează în schimb codul</string>
+    <string name="settings_keydoor_connecting">Se conectează la %1$s…</string>
+    <string name="settings_keydoor_connected">Conectat la %1$s</string>
+    <string name="settings_keydoor_other_code">Acesta este un alt cod. Scanează-l pe cel de sub „Let a Phone Add Keys” de pe calculator.</string>
+    <string name="settings_keydoor_unsupported">Versiunea OpenRho de pe %1$s este prea veche. Actualizeaz-o acolo, apoi încearcă din nou.</string>
+    <string name="settings_keydoor_closed">Acel cod a expirat. Alege din nou „Let a Phone Add Keys” pe calculator.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nu este calculatorul care afișează codul, așa că nu s-a conectat nimic. Comută mai întâi la acel calculator, apoi încearcă din nou.</string>
+    <string name="settings_keydoor_wrong_digits">Trei încercări greșite. Începe din nou cu cifre noi.</string>
+    <string name="settings_keydoor_unreachable">Nu s-a putut contacta %1$s. Verifică dacă este pornit și dacă OpenRho este deschis.</string>
+    <string name="settings_keydoor_other">Nu a funcționat. Încearcă din nou.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s nu recunoaște încă acest telefon. Permite-i mai întâi să adauge chei.</string>
+    <string name="settings_keydoor_key_gone">Acea cheie nu mai există pe %1$s.</string>
+    <string name="settings_keydoor_key_format">Aceasta nu pare să fie o cheie API.</string>
+    <string name="settings_keydoor_key_refused">%1$s nu a putut salva acea cheie.</string>
+    <string name="settings_keydoor_key_footer">Doar %1$s poate deschide cheia. Este salvată acolo și niciun telefon nu o poate citi.</string>
+    <string name="settings_keydoor_away_footer">Cheile sunt salvate pe %1$s. De aici poți adăuga chei OpenAI și Google. Orice altceva se face pe calculator.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Conexiuni</string>
@@ -172,6 +207,16 @@
     <string name="settings_connections_sign_out_title">Te deconectezi de la %1$s peste tot?</string>
     <string name="settings_connections_remove_description">%1$s nu va mai folosi acest cont pe %2$s.</string>
     <string name="settings_connections_needs_sign_in">Necesită autentificare</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">Permis</string>
+    <string name="settings_connectors_may_ask">Întreabă</string>
+    <string name="settings_connectors_may_never">Niciodată</string>
+    <string name="settings_connectors_may_reads">Citire</string>
+    <string name="settings_connectors_allow_title">Permiți %1$s?</string>
+    <string name="settings_connectors_allow_away">Va folosi %1$s fără să te întrebe, și pe calculator.</string>
+    <string name="settings_connectors_no_lock">Acest telefon nu are blocare a ecranului. Configurează una în setările Android, apoi alege din nou Permis.</string>
+    <string name="settings_connectors_may_note">Întreabă: agenții întreabă de fiecare dată înainte de a-l folosi. Permis: întreabă doar înainte de a trimite sau a șterge. Niciodată: niciun agent nu îl folosește. Citire, până alegi: agenții citesc cu el și întreabă înainte de a modifica ceva.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
     <string name="settings_value_off">Dezactivat</string>
@@ -302,6 +347,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Pentru a vedea sau a elimina telefoanele care se pot conecta la un calculator, deschide Machines în OpenRho pe acel calculator.</string>
     <string name="settings_servers_header">Servere</string>
     <string name="settings_servers_edit_server">Editează %1$s…</string>
     <string name="settings_servers_rename_message">Numele e folosit doar aici, pe %1$s. Lasă-l gol ca să se folosească numele serverului.</string>

@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">Deze telefoon binnenlaten</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s kent deze telefoon nog niet. Laten we hem één keer binnenlaten; daarna zie je hier de aanbieders en kun je overal sleutels toevoegen.</string>
     <string name="settings_keydoor_start">De code scannen</string>
-    <string name="settings_keydoor_hint">Open op je computer Machines in OpenRho en kies Laat een telefoon sleutels toevoegen.</string>
+    <string name="settings_keydoor_hint">Open op je computer Machines in OpenRho en kies Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Geen camera?</string>
     <string name="settings_keydoor_use_digits">Toch een nummer gebruiken</string>
-    <string name="settings_keydoor_without_camera">Open op je computer Machines in OpenRho en kies Laat een telefoon sleutels toevoegen. Dit kan ook met een nummer.</string>
-    <string name="settings_keydoor_camera_off">Sta in Instellingen cameratoeegang toe om de code op je computer te scannen, of gebruik een nummer.</string>
-    <string name="settings_keydoor_digits">Kies op je computer onder de code “Geen camera?” en typ dit nummer:</string>
-    <string name="settings_keydoor_answer">Typ dan de vier cijfers die je computer toont:</string>
+    <string name="settings_keydoor_without_camera">Open op je computer Machines in OpenRho en kies Let a Phone Add Keys. Het werkt ook met een nummer.</string>
+    <string name="settings_keydoor_camera_off">Geef in Instellingen toegang tot de camera om de code op je computer te scannen, of gebruik in plaats daarvan een nummer.</string>
+    <string name="settings_keydoor_digits">Kies op je computer “Geen camera?” onder de code en typ dit nummer:</string>
+    <string name="settings_keydoor_answer">Typ daarna de vier cijfers die je computer toont:</string>
     <string name="settings_keydoor_answer_label">Vier cijfers</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Niet de juiste cijfers. %1$d poging over.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Toch de code scannen</string>
     <string name="settings_keydoor_connecting">Verbinding maken met %1$s…</string>
     <string name="settings_keydoor_connected">Verbonden met %1$s</string>
-    <string name="settings_keydoor_other_code">Dit is een andere code. Scan de code onder Laat een telefoon sleutels toevoegen op je computer.</string>
+    <string name="settings_keydoor_other_code">Dat is een andere code. Scan de code onder Let a Phone Add Keys op je computer.</string>
     <string name="settings_keydoor_unsupported">OpenRho op %1$s is hiertoe te oud. Werk het daar bij en probeer het opnieuw.</string>
-    <string name="settings_keydoor_closed">Deze code is verlopen. Kies op je computer opnieuw Laat een telefoon sleutels toevoegen.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s is niet de computer die de code toont, dus er is niets verbonden. Schakel eerst naar die computer en probeer het opnieuw.</string>
+    <string name="settings_keydoor_closed">Die code is verlopen. Kies opnieuw Let a Phone Add Keys op je computer.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s is niet de computer die de code toont, dus er is niets verbonden. Schakel eerst over naar die computer en probeer het opnieuw.</string>
     <string name="settings_keydoor_wrong_digits">Drie keer mislukt. Begin opnieuw met nieuwe cijfers.</string>
     <string name="settings_keydoor_unreachable">Kan geen verbinding maken met %1$s. Controleer of hij aanstaat en of OpenRho open is.</string>
     <string name="settings_keydoor_other">Dat werkte niet. Probeer het opnieuw.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">Dat ziet er niet uit als een API-sleutel.</string>
     <string name="settings_keydoor_key_refused">%1$s kon die sleutel niet opslaan.</string>
     <string name="settings_keydoor_key_footer">Alleen %1$s kan de sleutel openen. Hij wordt daar opgeslagen en geen telefoon kan hem teruglezen.</string>
-    <string name="settings_keydoor_away_footer">Sleutels worden opgeslagen op %1$s. Hier kun je OpenAI- en Google-sleutels toevoegen. Alles anders doe je op je computer.</string>
+    <string name="settings_keydoor_away_footer">Sleutels worden opgeslagen op %1$s. Vanaf hier kun je OpenAI- en Google-sleutels toevoegen. Al het andere doe je op je computer.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Verbindingen</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Nooit</string>
     <string name="settings_connectors_may_reads">Alleen lezen</string>
     <string name="settings_connectors_allow_title">%1$s toestaan?</string>
-    <string name="settings_connectors_allow_away">De agent gebruikt %1$s zonder het te vragen, ook op je server.</string>
+    <string name="settings_connectors_allow_away">Het gebruikt %1$s zonder het te vragen, ook op je computer.</string>
     <string name="settings_connectors_no_lock">Deze telefoon heeft geen schermvergrendeling. Stel er een in via de Android-instellingen en kies dan opnieuw Toegestaan.</string>
     <string name="settings_connectors_may_note">Vragen: agents vragen elke keer voordat ze het gebruiken. Toegestaan: ze vragen alleen voordat ze iets verzenden of verwijderen. Nooit: geen agent gebruikt het. Alleen lezen, tot je kiest: agents lezen ermee en vragen voordat ze iets wijzigen.</string>
     <string name="settings_connectors_change_failed">Kan %1$s niet wijzigen</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Om de telefoons te zien of te verwijderen die een server kunnen bereiken, open je Machines in OpenRho daar.</string>
+    <string name="settings_servers_phones_footer">Om de telefoons te bekijken of te verwijderen die een computer kunnen bereiken, open je daar Machines in OpenRho.</string>
     <string name="settings_servers_header">Servers</string>
     <string name="settings_servers_edit_server">%1$s bewerken…</string>
     <string name="settings_servers_rename_message">Alleen deze %1$s gebruikt de naam. Laat hem leeg om de servernaam te gebruiken.</string>

@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">बड़ी चीज़ों के लिए पूछें</string>
     <string name="session_guard_mode_go">बस शुरू करें</string>
     <string name="session_guard_go_sign_description">Just Go चालू है। कुछ नहीं पूछा जाता। बड़ी चीज़ों के बारे में फिर से पूछने के लिए टैप करें।</string>
-    <string name="session_guard_switch_on_computer">अपने कंप्यूटर पर इसे चालू करें</string>
+    <string name="session_guard_switch_on_computer">इसे अपने कंप्यूटर पर चालू करें</string>
     <string name="session_read_answers_aloud">उत्तर ज़ोर से पढ़ें</string>
     <string name="session_export">निर्यात करें</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">रोकें</string>
     <string name="session_talk_title">Rho से बात करें</string>
     <string name="session_talk_how">जो कहना हो बोलें और रुकें: Rho ज़ोर से जवाब देगा। इसे रोकने के लिए बीच में बात करें या बॉल पर टैप करें।</string>
-    <string name="session_talk_stays_here">मुफ़्त, कोई कुंजी नहीं। आपकी आवाज़ इसी डिवाइस पर रहती है; केवल शब्द इस सेशन में जाते हैं।</string>
-    <string name="session_talk_leaves">कोई कुंजी नहीं। यह डिवाइस आपकी भाषा में आवाज़ को शब्दों में नहीं बदल पाता, इसलिए स्पीच सर्विस निर्माता के सर्वर पर ऐसा करती है। शब्द इस सेशन में जाते हैं।</string>
+    <string name="session_talk_stays_here">मुफ़्त, किसी कुंजी की ज़रूरत नहीं। आपकी आवाज़ इसी डिवाइस पर रहती है; सिर्फ़ शब्द इस चैट में जाते हैं।</string>
+    <string name="session_talk_leaves">किसी कुंजी की ज़रूरत नहीं। यह डिवाइस अभी आपकी भाषा में आवाज़ को अपने आप शब्दों में नहीं बदल सकता, इसलिए इसकी स्पीच सर्विस निर्माता के सर्वर पर ऐसा करती है। शब्द इस चैट में जाते हैं।</string>
     <string name="session_talk_needs_key">आपने चुनी आवाज़ की अभी कोई कुंजी नहीं है। तब तक मुफ़्त में बात कर सकते हैं।</string>
     <string name="session_talk_needs_update">आपने चुनी आवाज़ को आपके सर्वर पर नए OpenRho की ज़रूरत है। तब तक मुफ़्त में बात कर सकते हैं।</string>
     <string name="session_talk_start">बात शुरू करें</string>

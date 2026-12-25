@@ -3,12 +3,12 @@
     <string name="local_this_phone">Bu telefon</string>
     <string name="local_this_tablet">Bu planşet</string>
     <string name="local_chat_gone">Bu sessiya artıq yoxdur</string>
-    <string name="local_chat_delete_failed">Bu sessiya silinə bilmədi</string>
+    <string name="local_chat_delete_failed">Bu çatı silmək mümkün olmadı</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Bu %1$s bu sessiyanı saxlaya bilmədi</string>
     <string name="local_still_answering">Hələ cavablandırılır. Əvvəlcə dayandırın, ya da gözləyin.</string>
-    <string name="local_answering_elsewhere">Başqa sessiyada hələ cavablandırılır. Əvvəlcə onu dayandırın, ya da gözləyin.</string>
-    <string name="local_text_only">Bu %1$s üçün model yalnız mətn oxuyur. Bunu serverinizə göndərin.</string>
+    <string name="local_answering_elsewhere">Hələ də başqa çatda cavab verir. Əvvəlcə onu dayandırın və ya gözləyin.</string>
+    <string name="local_text_only">Bu %1$s-dəki model yalnız mətn oxuyur. Bunu kompüterinizə göndərin.</string>
     <string name="local_no_words">Model cavab verməzdən əvvəl dayandı. Bunu başqa sözlə deyin, ya da daha böyük model seçin.</string>
     <string name="local_model_stopped">Bu %1$s üçün model dayandı. Mesajı yenidən göndərin, ya da daha kiçik model seçin.</string>
     <string name="local_left_the_app">Tətbiqdən çıxdığınızda cavab dayandı. Bu %1$s üçün model yalnız tətbiq açıq olduğu müddətdə cavab verə bilər.</string>

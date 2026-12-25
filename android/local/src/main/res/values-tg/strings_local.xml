@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Ин чатро нест кардан нашуд</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Ҳанӯз ҷавоб медиҳад. Аввал онро қатъ кунед ё интизор шавед.</string>
+    <string name="local_answering_elsewhere">Дар чати дигар ҳанӯз ҷавоб дода истодааст. Аввал онро қатъ кунед ё интизор шавед.</string>
+    <string name="local_text_only">Модели ин %1$s танҳо матнро мехонад. Инро ба компютери худ фиристед.</string>
+    <string name="local_no_words">Модел пеш аз ҷавоб додан қатъ шуд. Бо калимаҳои дигар бигӯед ё модели калонтарро интихоб кунед.</string>
+    <string name="local_model_stopped">Модел дар ин %1$s қатъ шуд. Паёмро бори дигар фиристед ё модели хурдтарро интихоб кунед.</string>
+    <string name="local_left_the_app">Вақте шумо аз барнома баромадед, додани ҷавоб қатъ шуд. Модели ин %1$s танҳо ҳангоми кушода будани барнома метавонад ҷавоб диҳад.</string>
+    <string name="local_tool_stopped">Боздошта шуд</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Воридшавӣ баста шуд, бинобар ин чизе тағйир наёфт. Ҳар вақте омода бошед, аз нав ламс кунед.</string>
+    <string name="local_connector_sign_in_failed">Воридшавӣ дар ин ҷо муваффақ нашуд. Агар созандаи пайвасткунак ба шумо калид дода бошад, онро часбонед ва аз нав кӯшиш кунед.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Дар ин суроға чизе ҷавоб надод. Онро ва пайвасти ин %1$s-ро ба интернет санҷед.</string>
+</resources>

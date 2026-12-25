@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Nuk u fshi dot kjo bisedë</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Ende duke u përgjigjur. Ndaloje fillimisht, ose prit.</string>
+    <string name="local_answering_elsewhere">Ende duke u përgjigjur në një bisedë tjetër. Ndaloje fillimisht atë, ose prit.</string>
+    <string name="local_text_only">Modeli në këtë %1$s lexon vetëm tekst. Dërgoje këtë në kompjuterin tënd.</string>
+    <string name="local_no_words">Modeli u ndal para se të përgjigjej. Thuaje me fjalë të tjera ose zgjidh një model më të madh.</string>
+    <string name="local_model_stopped">Modeli në këtë %1$s u ndal. Dërgoje mesazhin sërish ose zgjidh një model më të vogël.</string>
+    <string name="local_left_the_app">Përgjigjja u ndal kur dole nga aplikacioni. Modeli në këtë %1$s mund të përgjigjet vetëm kur aplikacioni është i hapur.</string>
+    <string name="local_tool_stopped">Ndaluar</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Hyrja u mbyll, kështu që asgjë nuk ndryshoi. Prek sërish kur të jesh gati.</string>
+    <string name="local_connector_sign_in_failed">Hyrja këtu nuk funksionoi. Nëse krijuesi i lidhësit të ka dhënë një tast, ngjite dhe provo sërish.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Asgjë nuk u përgjigj në këtë adresë. Kontrolloje dhe sigurohu që ky %1$s ka internet.</string>
+</resources>

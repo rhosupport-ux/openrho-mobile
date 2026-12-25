@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Не удалось удалить этот чат</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Всё ещё отвечает. Сначала остановите ответ или подождите.</string>
+    <string name="local_answering_elsewhere">Всё ещё отвечает в другом чате. Сначала остановите его или подождите.</string>
+    <string name="local_text_only">Модель на этом %1$s принимает только текст. Отправьте это на свой компьютер.</string>
+    <string name="local_no_words">Модель остановилась, не успев ответить. Сформулируйте иначе или выберите модель побольше.</string>
+    <string name="local_model_stopped">Модель на этом %1$s остановилась. Отправьте сообщение снова или выберите модель поменьше.</string>
+    <string name="local_left_the_app">Ответ прервался, когда вы вышли из приложения. Модель на этом %1$s может отвечать, только пока приложение открыто.</string>
+    <string name="local_tool_stopped">Остановлено</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Окно входа было закрыто, поэтому ничего не изменилось. Нажмите снова, когда будете готовы.</string>
+    <string name="local_connector_sign_in_failed">Войти не удалось. Если разработчик коннектора предоставил ключ, вставьте его и попробуйте снова.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">По этому адресу нет ответа. Проверьте его и убедитесь, что этот %1$s подключён к интернету.</string>
+</resources>

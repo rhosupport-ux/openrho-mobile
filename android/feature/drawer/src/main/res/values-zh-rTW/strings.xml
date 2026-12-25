@@ -12,6 +12,8 @@
     <string name="drawer_catch_up_swipe_mark_read">標示為\n已讀</string>
     <string name="drawer_catch_up_swipe_keep_unread">保持\n未讀</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">關閉工作階段清單</string>
 
@@ -19,6 +21,7 @@
     <string name="drawer_delete_session_title">刪除「%1$s」？</string>
     <string name="drawer_delete_session_message">這會從伺服器刪除此工作階段，所有用戶端都將無法存取。</string>
     <string name="drawer_new_session">新增工作階段</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">開始語音通話</string>
 
     <!-- Archived page -->
@@ -124,6 +127,7 @@
     <string name="drawer_row_pinned_state">已釘選</string>
     <string name="drawer_row_muted_state">已靜音</string>
     <string name="drawer_row_hidden_state">已隱藏</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">未讀</string>
     <string name="drawer_row_unsent_failed_state">無法傳送</string>
     <string name="drawer_row_unsent_sending_state">傳送中</string>

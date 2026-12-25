@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Пайвасткунакҳо дар ин %1$s</string>
+    <string name="settings_phone_connectors_intro">Ин %1$s мустақиман бо пайвасткунак суҳбат мекунад. Он чизе, ки модел ба он менависад, аз ин %1$s берун меравад; ҳар бор аввал аз шумо мепурсад.</string>
+    <string name="settings_phone_connectors_no_model">Дар ин ҷо ҳанӯз ягон модел онро истифода бурда наметавонад. Моделҳое, ки метавонанд, дар саҳифаи қаблӣ нишон дода шудаанд.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR-ро пайваст кунед</string>
+    <string name="settings_phone_connectors_ours_more">Абзорҳои худи мо. Як бор ворид шавед.</string>
+    <string name="settings_phone_connectors_ours_footer">Баъзе аз абзорҳои он кредити RHOBEAR-и шуморо истифода мебаранд.</string>
+    <string name="settings_phone_connectors_another">Дигаре, аз рӯи суроғааш</string>
+    <string name="settings_phone_connectors_key">Калид</string>
+    <string name="settings_phone_connectors_key_show">Барои он калид дорам</string>
+    <string name="settings_phone_connectors_connect">Пайваст кунед</string>
+    <string name="settings_phone_connectors_another_footer">Ҳар сервери MCP кор мекунад. Агар воридшавӣ лозим бошад, саҳифаи он кушода мешавад. Калид дар ин %1$s мемонад.</string>
+    <string name="settings_phone_connectors_pick">Абзорҳои онро интихоб кунед</string>
+    <string name="settings_phone_connectors_on">%1$d аз %2$d абзор фаъол аст</string>
+    <string name="settings_phone_connectors_check">Аз нав санҷед</string>
+    <string name="settings_phone_connectors_remove">Хориҷ кардан</string>
+    <string name="settings_phone_connectors_remove_title">Ин пайвасткунак хориҷ шавад?</string>
+    <string name="settings_phone_connectors_remove_more">Моделҳо дар ин %1$s дигар наметавонанд %2$s-ро истифода баранд ва шумо дар ин ҷо аз он хориҷ мешавед.</string>
+    <string name="settings_phone_connectors_keep">Нигоҳ доред</string>
+    <string name="settings_phone_connectors_footer">Модел дар телефон метавонад то %1$d абзорро фарқ кунад. Онҳоеро, ки лозиманд, фаъол кунед.</string>
+</resources>

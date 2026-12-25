@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Bu, mesaj kutusundaki mikrofondur. Canlı bir konuşmada yapay zeka doğrudan dinler: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android sizi duyar ve konuşur; bu oturumun kendi modeli yanıtlar. Anahtar gerekmez.</string>
+    <string name="settings_voice_page_own_key_note">Kendi %1$s anahtarınızla</string>
+    <string name="settings_voice_page_key_header">Canlı konuşma anahtarları</string>
+    <string name="settings_voice_page_key_footer">Yalnızca canlı bir ses modeli buna ihtiyaç duyar. OpenAI veya xAI anahtarı bu cihazda kalır, Google anahtarı sunucunuza eklenir. Oturumlarınız için herhangi bir sağlayıcı kullanılabilir.</string>
+    <string name="settings_voice_page_key_chats">Oturumlarınız için anahtarlar</string>
+    <string name="settings_voice_page_key_google">Bu bir Google anahtarı. Google konuşmaları sunucunuz üzerinden yürür: anahtarı oraya ekleyin.</string>
+    <string name="settings_voice_page_key_chat">Bu bir %1$s anahtarıdır. Ses için OpenAI anahtarı gerekir.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Sunucunuzda anahtar gerekir</string>
+    <string name="settings_voice_page_maker_make_key">%1$s üzerinde anahtar oluşturun</string>
+    <string name="settings_voice_page_maker_speaks_footer">Önce bir model, ardından bir ses seçtiğinizde %1$s yanıtlarınızı okur.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Oynat düğmesi, %2$s üzerindeki kredinizle yaklaşık %1$d karakterlik bir cümleyi oynatır.</string>
+    <string name="settings_voice_page_maker_stop">%1$s durdur</string>
+    <string name="settings_voice_page_maker_play_hint">%1$s üzerindeki kredinizle bir cümle oynatır</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Konuşmayı durdurduğunuzda, anahtar sunucunuzda olmak üzere %1$s sözlerinizi yazar. Yanıt vermezse bu %2$s sözleri kalır.</string>
+    <string name="settings_voice_page_maker_reads_footer">Baktığınız oturumdaki her tamamlanan yanıt, anahtar sunucunuzda olmak üzere kendi kendine okunur. Üretici yanıt vermezse sizin %1$s okur ve söyler.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Burada seçtiğiniz sağlayıcı tarafından okunmasını dinlemek için bir yanıtın altındaki Dinle seçeneğine dokunun.</string>
+</resources>

@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Bejelentkezés</string>
     <string name="settings_start_you_sign_out">Kijelentkezés</string>
     <string name="settings_start_you_signed_out">Kijelentkezve</string>
-    <string name="settings_start_you_signed_out_note">A munkamenetek a kiszolgálón maradnak.</string>
+    <string name="settings_start_you_signed_out_note">A csevegései a számítógépén maradnak.</string>
     <string name="settings_start_you_about">Önről</string>
     <string name="settings_start_you_about_note">Mit csinál, hogyan szeretné látni, mit csatlakoztasson.</string>
     <string name="settings_start_you_credit">RHOBEAR hitel: %1$s maradt</string>

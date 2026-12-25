@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">ບໍ່ສາມາດລຶບການສົນທະນານີ້ໄດ້</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">ກຳລັງຕອບຢູ່. ຢຸດກ່ອນ ຫຼື ລໍຖ້າ.</string>
+    <string name="local_answering_elsewhere">ກຳລັງຕອບໃນການສົນທະນາອື່ນຢູ່. ຢຸດອັນນັ້ນກ່ອນ ຫຼື ລໍຖ້າ.</string>
+    <string name="local_text_only">ຕົວແບບໃນ %1$s ນີ້ອ່ານໄດ້ສະເພາະຂໍ້ຄວາມເທົ່ານັ້ນ. ສົ່ງອັນນີ້ໄປທີ່ຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="local_no_words">ຕົວແບບຢຸດກ່ອນທີ່ຈະຕອບ. ລອງເວົ້າດ້ວຍຄຳອື່ນ ຫຼື ເລືອກຕົວແບບທີ່ໃຫຍ່ກວ່າ.</string>
+    <string name="local_model_stopped">ຕົວແບບໃນ %1$s ນີ້ຢຸດແລ້ວ. ສົ່ງຂໍ້ຄວາມອີກຄັ້ງ ຫຼື ເລືອກຕົວແບບທີ່ນ້ອຍກວ່າ.</string>
+    <string name="local_left_the_app">ການຕອບຢຸດລົງເມື່ອເຈົ້າອອກຈາກແອັບ. ຕົວແບບໃນ %1$s ນີ້ສາມາດຕອບໄດ້ໃນຂະນະທີ່ແອັບເປີດຢູ່ເທົ່ານັ້ນ.</string>
+    <string name="local_tool_stopped">ຢຸດແລ້ວ</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">ການເຂົ້າສູ່ລະບົບຖືກປິດ, ສະນັ້ນຈຶ່ງບໍ່ມີຫຍັງປ່ຽນແປງ. ແຕະອີກຄັ້ງເມື່ອເຈົ້າພ້ອມແລ້ວ.</string>
+    <string name="local_connector_sign_in_failed">ການເຂົ້າສູ່ລະບົບຢູ່ບ່ອນນີ້ບໍ່ສຳເລັດ. ຖ້າຜູ້ສ້າງການເຊື່ອມຕໍ່ໃຫ້ລະຫັດມາ, ໃຫ້ວາງລະຫັດແລ້ວລອງໃໝ່.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">ບໍ່ມີການຕອບກັບຈາກທີ່ຢູ່ນີ້. ກວດເບິ່ງທີ່ຢູ່ ແລະ ກວດວ່າ %1$s ນີ້ເຊື່ອມຕໍ່ອິນເຕີເນັດຢູ່.</string>
+</resources>

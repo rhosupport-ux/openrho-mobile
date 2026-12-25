@@ -3,12 +3,12 @@
     <string name="local_this_phone">Ovaj telefon</string>
     <string name="local_this_tablet">Ovaj tablet</string>
     <string name="local_chat_gone">Ova sesija više ne postoji</string>
-    <string name="local_chat_delete_failed">Nije uspjelo obrisati ovu sesiju</string>
+    <string name="local_chat_delete_failed">Nije uspjelo brisanje ovog chata</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Nije uspjelo sačuvati ovu sesiju na ovom %1$s</string>
     <string name="local_still_answering">Još uvijek odgovara. Prvo je zaustavi ili sačekaj.</string>
-    <string name="local_answering_elsewhere">Još uvijek odgovara u drugoj sesiji. Prvo je zaustavi ili sačekaj.</string>
-    <string name="local_text_only">Model na ovom %1$s čita samo tekst. Pošalji ovo na server.</string>
+    <string name="local_answering_elsewhere">Još odgovara u drugom chatu. Prvo ga zaustavi ili sačekaj.</string>
+    <string name="local_text_only">Model za ovaj %1$s čita samo tekst. Pošalji ovo na svoj računar.</string>
     <string name="local_no_words">Model je stao prije nego što je odgovorio. Reci to drugim riječima ili odaberi veći model.</string>
     <string name="local_model_stopped">Model na ovom %1$s je stao. Pošalji porunu ponovo ili odaberi manji model.</string>
     <string name="local_left_the_app">Odgovor je stao dok si van aplikacije. Model na ovom %1$s može odgovarati samo dok je aplikacija otvorena.</string>

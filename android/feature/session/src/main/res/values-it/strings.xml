@@ -152,7 +152,7 @@
     <string name="session_guard_mode_big">Chiedi per le cose importanti</string>
     <string name="session_guard_mode_go">Vai pure</string>
     <string name="session_guard_go_sign_description">Vai pure è attivo. Non viene chiesto nulla. Tocca per essere chiesto di nuovo sulle cose importanti.</string>
-    <string name="session_guard_switch_on_computer">Attivalo dal tuo server</string>
+    <string name="session_guard_switch_on_computer">Attivalo dal tuo computer</string>
     <string name="session_read_answers_aloud">Leggi le risposte ad alta voce</string>
     <string name="session_export">Esporta</string>
     <string name="session_export_markdown">Markdown</string>
@@ -350,8 +350,8 @@
     <string name="session_stop_description">Interrompi</string>
     <string name="session_talk_title">Parla con Rho</string>
     <string name="session_talk_how">Di\' ciò che vuoi e fai una pausa: Rho risponde a voce. Parla sopra o tocca la sfera per fermarlo.</string>
-    <string name="session_talk_stays_here">Gratis, nessuna chiave necessaria. La voce resta su questo dispositivo; solo le parole vanno a questa chat.</string>
-    <string name="session_talk_leaves">Nessuna chiave necessaria. Questo dispositivo non sa ancora trasformare la voce in parole nella tua lingua, quindi il servizio vocale lo fa sui server del produttore. Le parole vanno a questa chat.</string>
+    <string name="session_talk_stays_here">Gratis, nessuna chiave necessaria. La tua voce resta su questo dispositivo; solo le parole vanno in questa chat.</string>
+    <string name="session_talk_leaves">Nessuna chiave necessaria. Questo dispositivo non può ancora trasformare la voce in parole da sé nella tua lingua, quindi il suo servizio vocale lo fa sui server del produttore. Le parole vanno in questa chat.</string>
     <string name="session_talk_needs_key">La voce scelta non ha ancora una chiave. Nel frattempo puoi parlare gratis.</string>
     <string name="session_talk_needs_update">La voce scelta richiede una versione più recente di OpenRho sul computer. Nel frattempo puoi parlare gratis.</string>
     <string name="session_talk_start">Inizia a parlare</string>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Не можеше да се избрише овој чет</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Сѐ уште одговара. Прво запри го или почекај.</string>
+    <string name="local_answering_elsewhere">Сѐ уште одговара во друг чет. Прво запри го тој или почекај.</string>
+    <string name="local_text_only">Моделот на овој %1$s чита само текст. Испрати го ова на твојот компјутер.</string>
+    <string name="local_no_words">Моделот запре пред да одговори. Кажи го со други зборови или избери поголем модел.</string>
+    <string name="local_model_stopped">Моделот на овој %1$s запре. Испрати ја пораката повторно или избери помал модел.</string>
+    <string name="local_left_the_app">Одговорот запре кога излезе од апликацијата. Модел на овој %1$s може да одговара само додека апликацијата е отворена.</string>
+    <string name="local_tool_stopped">Запрено</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Најавата беше затворена, па ништо не се смени. Допри повторно кога ќе бидеш подготвен.</string>
+    <string name="local_connector_sign_in_failed">Најавувањето тука не успеа. Ако создавачот на конекторот ти даде клуч, залепи го и обиди се повторно.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Ништо не одговори на оваа адреса. Провери ја и дали овој %1$s има интернет.</string>
+</resources>

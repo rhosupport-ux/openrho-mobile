@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Tai mikrofono mygtukas žinutės laukelyje. Tiesioginiame pokalbyje AI klausosi pats: %1$s.</string>
+    <string name="settings_voice_page_free_note">„Android“ jus girdi ir kalba; atsako paties pokalbio modelis. Be rakto.</string>
+    <string name="settings_voice_page_own_key_note">Su savo %1$s raktu</string>
+    <string name="settings_voice_page_key_header">Raktai tiesioginiams pokalbiams</string>
+    <string name="settings_voice_page_key_footer">Jo reikia tik tiesioginio balso modeliui. „OpenAI“ ar „xAI“ raktas lieka šiame įrenginyje, o „Google“ raktas įvedamas kompiuteryje. Jūsų pokalbiams tinka bet kuris teikėjas.</string>
+    <string name="settings_voice_page_key_chats">Raktai jūsų pokalbiams</string>
+    <string name="settings_voice_page_key_google">Tai „Google“ raktas. „Google“ pokalbiai vyksta per jūsų kompiuterį – pridėkite raktą ten.</string>
+    <string name="settings_voice_page_key_chat">Tai %1$s raktas. Balsui reikalingas „OpenAI“ raktas.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Reikia rakto jūsų kompiuteryje</string>
+    <string name="settings_voice_page_maker_make_key">Sukurkite raktą %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Pasirinkus modelį ir balsą, %1$s skaitys jūsų atsakymus.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Perklausos mygtukas perskaito vieną sakinį (apie %1$d simbolių) iš jūsų %2$s kredito.</string>
+    <string name="settings_voice_page_maker_stop">Stabdyti %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Perskaito vieną sakinį iš jūsų %1$s kredito</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Kai nustosite kalbėti, %1$s užrašys jūsų žodžius naudodamas raktą kompiuteryje. Jei neatsako, lieka šio %2$s žodžiai.</string>
+    <string name="settings_voice_page_maker_reads_footer">Kiekvienas baigtas atsakymas žiūrimame pokalbyje perskaitomas automatiškai, naudojant kompiuteryje esantį raktą. Jei kūrėjas neatsako, jį perskaito jūsų %1$s ir apie tai informuoja.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Palieskite „Klausytis“ po atsakymu, kad jį perskaitytų čia pasirinktas kūrėjas.</string>
+</resources>

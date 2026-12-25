@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">Lase sellel telefonil sisse</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s ei tunne seda telefonit veel. Lase tal üks kord sisse, siis näed siin tema pakkujaid ja saad klahve lisada ükskõik kust.</string>
     <string name="settings_keydoor_start">Skaneeri kood</string>
-    <string name="settings_keydoor_hint">Oma serveris ava OpenRhis Seadmed ja vali Luba telefonil klahve lisada.</string>
+    <string name="settings_keydoor_hint">Ava oma arvutis OpenRhos Machines ja vali Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Kaamerat pole?</string>
     <string name="settings_keydoor_use_digits">Kasuta numberkoodi</string>
-    <string name="settings_keydoor_without_camera">Oma serveris ava OpenRhis Seadmed ja vali Luba telefonil klahve lisada. See töötab ka numberkoodiga.</string>
-    <string name="settings_keydoor_camera_off">Luba Seadetes kaamera ligipääs, et skaneerida serveril näidatud koodi, või kasuta numberkoodi.</string>
-    <string name="settings_keydoor_digits">Oma serveris vali koodi all „Kaamerat pole?“ ja sisesta see number:</string>
-    <string name="settings_keydoor_answer">Siis sisesta neli numbrit, mida server näitab:</string>
+    <string name="settings_keydoor_without_camera">Ava oma arvutis OpenRhos Machines ja vali Let a Phone Add Keys. See töötab ka numbriga.</string>
+    <string name="settings_keydoor_camera_off">Luba seadetes juurdepääs kaamerale, et skaneerida arvutis olev kood, või kasuta hoopis numbrit.</string>
+    <string name="settings_keydoor_digits">Vali arvutis koodi all „Kaamerat pole?“ ja sisesta see number:</string>
+    <string name="settings_keydoor_answer">Seejärel sisesta neli numbrit, mida arvuti näitab:</string>
     <string name="settings_keydoor_answer_label">Neli numbrit</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Valed numbrid. %1$d katse alles.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Parem skaneeri kood</string>
     <string name="settings_keydoor_connecting">%1$s-ga ühendamine…</string>
     <string name="settings_keydoor_connected">%1$s-ga ühendatud</string>
-    <string name="settings_keydoor_other_code">See on teine kood. Skaneeri see, mis on serveris asukohas Luba telefonil klahve lisada.</string>
+    <string name="settings_keydoor_other_code">See on teine kood. Skaneeri kood, mis on arvutis valiku Let a Phone Add Keys all.</string>
     <string name="settings_keydoor_unsupported">OpenRho serveris %1$s on selleks liiga vana. Uuenda see seal ja proovi uuesti.</string>
-    <string name="settings_keydoor_closed">See kood on aegunud. Vali oma serveris uuesti Luba telefonil klahve lisada.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s pole see server, mis koodi näitab, seega midagi ei ühendunud. Vaheta kõigepealt selle serveri juurde, siis proovi uuesti.</string>
+    <string name="settings_keydoor_closed">See kood aegus. Vali arvutis uuesti Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ei ole koodi näitav arvuti, seega midagi ei ühendatud. Lülitu esmalt sellele arvutile ja proovi siis uuesti.</string>
     <string name="settings_keydoor_wrong_digits">Kolm vale katset. Alusta uute numbritega uuesti.</string>
     <string name="settings_keydoor_unreachable">Ei saanud ühendust serveriga %1$s. Kontrolli, et see on sisse lülitatud ja OpenRho on avatud.</string>
     <string name="settings_keydoor_other">See ei töötanud. Proovi uuesti.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">See ei meenuta API klahvi.</string>
     <string name="settings_keydoor_key_refused">Server %1$s ei suutnud seda klahvi salvestada.</string>
     <string name="settings_keydoor_key_footer">Ainult %1$s suudab klahvi avada. See salvestatakse sinna ja ükski telefon ei saa seda tagasi lugeda.</string>
-    <string name="settings_keydoor_away_footer">Klahvid salvestatakse serverisse %1$s. Siit saad lisada OpenAI ja Google klahve. Kõik muu tehakse sinu serveris.</string>
+    <string name="settings_keydoor_away_footer">Võtmed salvestatakse arvutisse %1$s. Siit saad lisada OpenAI ja Google\'i võtmeid. Kõik muu tehakse sinu arvutis.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Ühendused</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Mitte kunagi</string>
     <string name="settings_connectors_may_reads">Loeb</string>
     <string name="settings_connectors_allow_title">Kas lubada %1$s?</string>
-    <string name="settings_connectors_allow_away">See kasutab %1$s ilma sinult küsimata, ka sinu serveris.</string>
+    <string name="settings_connectors_allow_away">See kasutab %1$s sinult küsimata, ka sinu arvutis.</string>
     <string name="settings_connectors_no_lock">Sellel telefonil pole ekraanilukku. Määra see Androidi seadistes ja vali siis uuesti Lubatud.</string>
     <string name="settings_connectors_may_note">Küsi: agendid küsivad iga kord, enne kui seda kasutavad. Lubatud: nad küsivad ainult enne saatmist või kustutamist. Mitte kunagi: ükski agent seda ei kasuta. Loeb, kuni sa midagi ei vali: agendid lugeda sellega ja küsivad enne midagi muutmist.</string>
     <string name="settings_connectors_change_failed">Ei saanud %1$s muuta</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Et näha või eemaldada telefone, mis saavad serveriga ühendust, ava OpenRho seal jaotis Seadmed.</string>
+    <string name="settings_servers_phones_footer">Arvutiga ühendust saavate telefonide vaatamiseks või eemaldamiseks ava seal OpenRhos Machines.</string>
     <string name="settings_servers_header">Serverid</string>
     <string name="settings_servers_edit_server">Muuda %1$s…</string>
     <string name="settings_servers_rename_message">Seda nime kasutab ainult see %1$s. Jäta väli tühjaks, et kasutada serveri enda nime.</string>

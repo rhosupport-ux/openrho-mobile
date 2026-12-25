@@ -107,13 +107,13 @@
     <string name="settings_keydoor_let_in">Autoriser ce téléphone</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s ne connaît pas encore ce téléphone. Autorisez-le une fois, puis vous verrez ses fournisseurs ici et pourrez ajouter des clés de n’importe où.</string>
     <string name="settings_keydoor_start">Scanner le code</string>
-    <string name="settings_keydoor_hint">Sur votre ordinateur, ouvrez Machines dans OpenRho puis choisissez Autoriser un téléphone à ajouter des clés.</string>
+    <string name="settings_keydoor_hint">Sur votre ordinateur, ouvrez Machines dans OpenRho et choisissez « Autoriser un téléphone à ajouter des clés ».</string>
     <string name="settings_keydoor_no_camera">Pas de caméra ?</string>
     <string name="settings_keydoor_use_digits">Utiliser un numéro à la place</string>
-    <string name="settings_keydoor_without_camera">Sur votre ordinateur, ouvrez Machines dans OpenRho puis choisissez Autoriser un téléphone à ajouter des clés. Un numéro fonctionne aussi.</string>
-    <string name="settings_keydoor_camera_off">Autorisez l’accès à la caméra dans les Paramètres pour scanner le code sur votre ordinateur, ou utilisez un numéro.</string>
+    <string name="settings_keydoor_without_camera">Sur votre ordinateur, ouvrez Machines dans OpenRho et choisissez « Autoriser un téléphone à ajouter des clés ». Cela fonctionne aussi avec un numéro.</string>
+    <string name="settings_keydoor_camera_off">Autorisez l’accès à la caméra dans les paramètres pour scanner le code sur votre ordinateur, ou utilisez plutôt un numéro.</string>
     <string name="settings_keydoor_digits">Sur votre ordinateur, choisissez « Pas de caméra ? » sous le code et saisissez ce numéro :</string>
-    <string name="settings_keydoor_answer">Puis saisissez les quatre chiffres affichés par votre ordinateur :</string>
+    <string name="settings_keydoor_answer">Puis saisissez les quatre chiffres affichés sur votre ordinateur :</string>
     <string name="settings_keydoor_answer_label">Quatre chiffres</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Mauvais chiffres. %1$d essai restant.</item>
@@ -123,10 +123,10 @@
     <string name="settings_keydoor_scan_instead">Scanner le code à la place</string>
     <string name="settings_keydoor_connecting">Connexion à %1$s…</string>
     <string name="settings_keydoor_connected">Connecté à %1$s</string>
-    <string name="settings_keydoor_other_code">Ce n’est pas le bon code. Scannez celui sous Autoriser un téléphone à ajouter des clés, sur votre ordinateur.</string>
+    <string name="settings_keydoor_other_code">Ce code est différent. Scannez celui sous « Autoriser un téléphone à ajouter des clés » sur votre ordinateur.</string>
     <string name="settings_keydoor_unsupported">OpenRho sur %1$s est trop ancien pour ça. Mettez-le à jour là-bas, puis réessayez.</string>
-    <string name="settings_keydoor_closed">Ce code a expiré. Choisissez de nouveau Autoriser un téléphone à ajouter des clés sur votre ordinateur.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s n’est pas l’ordinateur qui affiche le code, rien n’a donc été connecté. Sélectionnez d’abord cet ordinateur, puis réessayez.</string>
+    <string name="settings_keydoor_closed">Ce code a expiré. Choisissez à nouveau « Autoriser un téléphone à ajouter des clés » sur votre ordinateur.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s n’est pas l’ordinateur qui affiche le code, rien n’a donc été connecté. Basculez d’abord sur cet ordinateur, puis réessayez.</string>
     <string name="settings_keydoor_wrong_digits">Trois essais infructueux. Recommencez avec de nouveaux chiffres.</string>
     <string name="settings_keydoor_unreachable">Impossible de joindre %1$s. Vérifiez qu’il est allumé et qu’OpenRho est ouvert.</string>
     <string name="settings_keydoor_other">Cela n’a pas marché. Réessayez.</string>
@@ -135,7 +135,7 @@
     <string name="settings_keydoor_key_format">Cela ne ressemble pas à une clé API.</string>
     <string name="settings_keydoor_key_refused">%1$s n’a pas pu enregistrer cette clé.</string>
     <string name="settings_keydoor_key_footer">Seul %1$s peut ouvrir la clé. Elle y est enregistrée, et aucun téléphone ne peut la relire.</string>
-    <string name="settings_keydoor_away_footer">Les clés sont enregistrées sur %1$s. De là, vous pouvez ajouter des clés OpenAI et Google. Tout le reste se fait sur votre ordinateur.</string>
+    <string name="settings_keydoor_away_footer">Les clés sont enregistrées sur %1$s. D’ici, vous pouvez ajouter des clés OpenAI et Google. Tout le reste se fait sur votre ordinateur.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Connexions</string>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_may_never">Jamais</string>
     <string name="settings_connectors_may_reads">Lecture</string>
     <string name="settings_connectors_allow_title">Autoriser %1$s ?</string>
-    <string name="settings_connectors_allow_away">Il l’utilisera %1$s sans vous demander, sur votre serveur aussi.</string>
+    <string name="settings_connectors_allow_away">Il utilisera %1$s sans vous le demander, sur votre ordinateur aussi.</string>
     <string name="settings_connectors_no_lock">Ce téléphone n’a aucun verrouillage d’écran. En réglez un dans les paramètres d’Android, puis choisissez de nouveau Autorisé.</string>
     <string name="settings_connectors_may_note">Demander : les agents demandent à chaque fois avant de l’utiliser. Autorisé : ils ne demandent que avant d’envoyer ou de supprimer. Jamais : aucun agent ne l’utilise. Lecture, tant que vous n’avez pas choisi : les agents lisent avec, et demandent avant de modifier quoi que ce soit.</string>
     <string name="settings_connectors_change_failed">Impossible de modifier %1$s</string>
@@ -389,7 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Pour voir ou supprimer les téléphones qui peuvent joindre un serveur, ouvrez Machines dans OpenRho sur ce serveur.</string>
+    <string name="settings_servers_phones_footer">Pour voir ou supprimer les téléphones qui peuvent accéder à un ordinateur, ouvrez Machines dans OpenRho sur celui-ci.</string>
     <string name="settings_servers_header">Serveurs</string>
     <string name="settings_servers_edit_server">Modifier %1$s…</string>
     <string name="settings_servers_rename_message">Ce nom n’est utilisé que sur %1$s. Laissez le champ vide pour utiliser celui du serveur.</string>

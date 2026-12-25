@@ -154,7 +154,7 @@
     <string name="session_guard_mode_big">Klauskite dėl didelių dalykų</string>
     <string name="session_guard_mode_go">Vykdyti be klausimų</string>
     <string name="session_guard_go_sign_description">Įjungtas beklausimų režimas. Niekas neklausoma. Spustelėkite, kad vėl klausiotumėte apie didelius dalykus.</string>
-    <string name="session_guard_switch_on_computer">Įjunkite savo serveryje.</string>
+    <string name="session_guard_switch_on_computer">Įjunkite savo kompiuteryje</string>
     <string name="session_read_answers_aloud">Skaityti atsakymus balsu</string>
     <string name="session_export">Eksportuoti</string>
     <string name="session_export_markdown">Markdown</string>
@@ -360,8 +360,8 @@
     <string name="session_stop_description">Stabdyti</string>
     <string name="session_talk_title">Kalbėti su Rho</string>
     <string name="session_talk_how">Pasakykite, ką norite, ir pristabdykite: Rho atsakys garsiai. Kalbėkite ant atsakymo arba spustelėkite mygtuką, kad sustabdytumėte.</string>
-    <string name="session_talk_stays_here">Nemokama, raktas nereikalingas. Jūsų balsas lieka šioje įrenginyje; į šį sešaną eina tik žodžiai.</string>
-    <string name="session_talk_leaves">Raktas nereikalingas. Šis įrenginys dar negali konvertuoti balsą į tekstą jūsų kalba, todėl balsų tarnyba veikia gamintojų serveriuose. Žodžiai eina į šį sešaną.</string>
+    <string name="session_talk_stays_here">Nemokama, nereikia rakto. Jūsų balsas lieka šiame įrenginyje; į šį pokalbį patenka tik žodžiai.</string>
+    <string name="session_talk_leaves">Nereikia rakto. Šis įrenginys pats dar negali paversti kalbos žodžiais jūsų kalba, todėl jo kalbos paslauga tai atlieka gamintojo serveriuose. Žodžiai patenka į šį pokalbį.</string>
     <string name="session_talk_needs_key">Pasirinktas balsas dar neturi rakto. Toliau galite kalbėti nemokamai.</string>
     <string name="session_talk_needs_update">Pasirinktam balsui reikia naujesnės OpenRho versijos serveryje. Toliau galite kalbėti nemokamai.</string>
     <string name="session_talk_start">Pradėti kalbėti</string>
@@ -408,7 +408,7 @@
     <string name="session_chat_connectors_loading">Įkeliama…</string>
     <string name="session_chat_connectors_empty">Šiame serveryje nėra sąsajų.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Skaityti daugiau: %1$s žetonų</string>
+    <string name="session_chat_connectors_each">Skaito šiek tiek daugiau: %1$s žetonų</string>
     <string name="session_chat_connectors_not_ready">Neprijungta</string>
     <string name="session_chat_connectors_connect_hint">Įjunkite jį serveryje.</string>
     <!-- %1$s is a rounded number, such as 290. -->

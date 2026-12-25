@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">Pulsuz. Telefonunuzun dilində, endiriləcək heç nə yoxdur</string>
     <string name="settings_voice_page_hears_footer">Bu, mesaj sahəsindəki mikrofondur. Canlı zəngdə AI özü eşidir: %1$s.</string>
     <string name="settings_voice_page_free_title">Pulsuz, bu %1$s üzərində</string>
-    <string name="settings_voice_page_free_note">Android sizi eşidir və danışır; bu sessiyanın öz modeli cavab verir. Açar yoxdur.</string>
+    <string name="settings_voice_page_free_note">Android sizi eşidir və danışır; bu çatın öz modeli cavab verir. Açar tələb olunmur.</string>
     <string name="settings_voice_page_free_footer">Rho «Danışır» bölməsində seçdiyiniz səslə danışır.</string>
     <string name="settings_voice_page_free_value">Sizin sessiyanızın modeli</string>
     <string name="settings_voice_page_own_key_note">Öz %1$s açarınız ilə</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s bitirdiyinizi özü eşidir. Tənzimləyəcək heç nə yoxdur.</string>
     <string name="settings_voice_page_turns_realtime">Özüm tənzimləyirəm, Realtime ilə</string>
     <string name="settings_voice_page_key_header">Canlı zəng üçün açarlar</string>
-    <string name="settings_voice_page_key_footer">Yalnız canlı səs modeli needs one is lazımdır. OpenAI və ya xAI açarı bu cihazda qalır, Google açarı isə serverinizə gedir. Sessiyalarınız üçün istənilən provayder işləyir.</string>
-    <string name="settings_voice_page_key_chats">Sessiyalarınız üçün açarlar</string>
-    <string name="settings_voice_page_key_google">Bu Google açarıdır. Google zəngləri serverinizdən keçir: açarı orada əlavə edin.</string>
+    <string name="settings_voice_page_key_footer">Yalnız canlı səs modeli üçün lazımdır. OpenAI və ya xAI açarı bu cihazda qalır, Google açarı isə kompüterinizdə saxlanılır. Çatlarınız üçün istənilən provayder işləyir.</string>
+    <string name="settings_voice_page_key_chats">Çatlarınız üçün açarlar</string>
+    <string name="settings_voice_page_key_google">Bu, Google açarıdır. Google danışıqları kompüteriniz üzərindən işləyir: açarı ora əlavə edin.</string>
+    <string name="settings_voice_page_key_chat">Bu, %1$s açarıdır. Səs üçün OpenAI açarı lazımdır.</string>
     <string name="settings_voice_page_read_answers">Cavabları səsli oxu</string>
     <string name="settings_voice_page_read_answers_footer">Baxdığınız sessiyadakı hər bitmiş cavab özü oxunur. Onun altındakı dinamik düyməsinə toxunmaq bunu dayandırır.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">Serverinizdə</string>
     <string name="settings_voice_page_maker_own_address">Sizin öz ünvanınız</string>
     <string name="settings_voice_page_maker_add_another">Başqa əlavə et</string>
-    <string name="settings_voice_page_maker_needs_key">Serverinizdə açar tələb edir</string>
+    <string name="settings_voice_page_maker_needs_key">Kompüterinizdə açar lazımdır</string>
     <string name="settings_voice_page_maker_make_key">%1$s vasitəsilə açar yaradın</string>
     <string name="settings_voice_page_maker_asking">%1$s soruşulur…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s cavab vermədi.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">%1$s dayandır</string>
     <string name="settings_voice_page_maker_playing">Səsləndirilir</string>
     <string name="settings_voice_page_maker_play_hint">Öz kreditinizlə %1$s-də tək cümləni səsləndirir</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Danışmağı dayandırdığınızda, %1$s sözlərinizi serverinizdəki açar ilə yazıya alır. Cavab gəlmirsə, bu %2$s-in sözləri saxlanılır.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Danışmağı dayandırdıqda, %1$s kompüterinizdəki açarla sözlərinizi yazır. Cavab verməsə, bu %2$s sözləri qalır.</string>
     <string name="settings_voice_page_maker_who_reads">Kim oxuyur</string>
-    <string name="settings_voice_page_maker_reads_footer">Baxdığınız sessiyada bitən hər cavab avtomatik oxunur, serverinizdəki açar ilə. Maker cavab vermirsə, sizin %1$s onu oxuyur və belə deyir.</string>
+    <string name="settings_voice_page_maker_reads_footer">Baxdığınız çatdakı hər tamamlanmış cavab kompüterinizdəki açarla avtomatik oxunur. İstehsalçı cavab verməsə, sizin %1$s onu oxuyur və bunu bildirir.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Cavabın altındakı Dinləyə toxunun ki, burada seçdiyiniz maker onu oxusun.</string>
     <string name="settings_voice_page_maker_on_this_phone">Bu telefonda</string>
     <string name="settings_voice_page_maker_on_this_tablet">Bu planşetdə</string>

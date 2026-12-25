@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Vraag bij grote dingen</string>
     <string name="session_guard_mode_go">Gewoon werken</string>
     <string name="session_guard_go_sign_description">Gewoon werken staat aan. Er wordt niets gevraagd. Tik om weer gevraagd te worden bij grote dingen.</string>
-    <string name="session_guard_switch_on_computer">Zet dit aan op je computer</string>
+    <string name="session_guard_switch_on_computer">Schakel het in op je computer</string>
     <string name="session_read_answers_aloud">Antwoorden voorlezen</string>
     <string name="session_export">Exporteren</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Stoppen</string>
     <string name="session_talk_title">Met Rho praten</string>
     <string name="session_talk_how">Zeg wat je wilt en pauzeer: Rho antwoordt hardop. Praat eroverheen, of tik op de bal, om te stoppen.</string>
-    <string name="session_talk_stays_here">Gratis, geen sleutel nodig. Je stem blijft op dit apparaat; alleen de woorden gaan naar deze sessie.</string>
-    <string name="session_talk_leaves">Geen sleutel nodig. Dit apparaat kan spraak in jouw taal (nog) niet zelf omzetten in tekst, dus zijn spraakdienst doet dat op de servers van de maker. De woorden gaan naar deze sessie.</string>
+    <string name="session_talk_stays_here">Gratis, geen sleutel nodig. Je stem blijft op dit apparaat; alleen de woorden gaan naar deze chat.</string>
+    <string name="session_talk_leaves">Geen sleutel nodig. Dit apparaat kan spraak in je taal nog niet zelf omzetten in woorden, dus de spraakdienst doet dat op de servers van de maker. De woorden gaan naar deze chat.</string>
     <string name="session_talk_needs_key">De stem die je koos heeft nog geen sleutel. Tot die tijd kun je gratis praten.</string>
     <string name="session_talk_needs_update">De stem die je koos heeft een nieuwere OpenRho op je computer nodig. Tot die tijd kun je gratis praten.</string>
     <string name="session_talk_start">Gesprek starten</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">Laden…</string>
     <string name="session_chat_connectors_empty">Deze computer biedt geen connectors.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Leest een beetje meer: %1$s tokens</string>
+    <string name="session_chat_connectors_each">Leest iets meer: %1$s tokens</string>
     <string name="session_chat_connectors_not_ready">Niet verbonden</string>
     <string name="session_chat_connectors_connect_hint">Verbind hem op je computer.</string>
     <!-- %1$s is a rounded number, such as 290. -->

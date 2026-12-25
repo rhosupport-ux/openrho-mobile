@@ -59,4 +59,13 @@
     <string name="settings_start_choose_computer">Prijungti mano kompiuterį</string>
     <string name="settings_start_choose_computer_note">Jame jau yra mano raktas arba mano ChatGPT</string>
     <string name="settings_start_sign_in_intro">Naujas čia? Tais pačiais mygtukais sukursite ir paskyrą.</string>
+    <string name="settings_start_you_signed_in">Prisijungta su %1$s</string>
+    <string name="settings_start_you_sign_in">Prisijungti</string>
+    <string name="settings_start_you_sign_out">Atsijungti</string>
+    <string name="settings_start_you_signed_out">Atsijungta</string>
+    <string name="settings_start_you_signed_out_note">Jūsų pokalbiai lieka jūsų kompiuteryje.</string>
+    <string name="settings_start_you_credit">RHOBEAR kreditas: liko %1$s</string>
+    <string name="settings_start_you_credit_unread">Ką tik nepavyko perskaityti jūsų RHOBEAR kredito.</string>
+    <string name="settings_start_you_plan">Jūsų planas</string>
+    <string name="settings_start_you_plan_cancel">Atšaukti planą</string>
 </resources>

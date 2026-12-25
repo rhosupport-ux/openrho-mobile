@@ -2,12 +2,24 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Đang chạy</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <!-- %1$s is a time of day -->
+    <!-- The limit of the person's plan -->
+    <string name="session_state_stopped">Đã dừng</string>
+    <string name="session_state_stopped_error">Đã dừng: có lỗi</string>
+    <string name="session_state_stopped_credit">Đã dừng: hết tín dụng</string>
+    <string name="session_state_stopped_limit">Đã dừng: giới hạn gói</string>
+    <string name="session_state_stopped_by_you">Đã dừng: do bạn dừng</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <!-- %1$s is the name of a branch -->
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Hiện tác nhân phụ, script và shell đang chạy</string>
     <string name="session_background_work_collapsed_description">Đã thu gọn</string>
     <string name="session_background_work_expanded_description">Đã mở rộng</string>
     <string name="session_background_work_open_subagent_label">Mở phiên của tác nhân phụ</string>
     <string name="session_background_work_show_shell_label">Hiện đầu ra của shell</string>
+    <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Hiện mục tiêu</string>
     <string name="session_goal_following">Đang theo mục tiêu</string>
@@ -80,6 +92,13 @@
     <string name="session_fork">Tách nhánh</string>
     <string name="session_toggle_on_description">Bật</string>
     <string name="session_toggle_off_description">Tắt</string>
+    <string name="session_guard_menu_title">Cho phép hoạt động thế nào?</string>
+    <string name="session_guard_mode_ask">Hỏi tôi trước</string>
+    <string name="session_guard_mode_big">Hỏi khi có việc lớn</string>
+    <string name="session_guard_mode_go">Cứ làm</string>
+    <string name="session_guard_go_sign_description">Chế độ Cứ làm đang bật. Sẽ không hỏi gì. Chạm để được hỏi lại khi có việc lớn.</string>
+    <string name="session_guard_switch_on_computer">Bật nó lên trên máy tính của bạn</string>
+    <string name="session_read_answers_aloud">Đọc to câu trả lời</string>
     <string name="session_export">Xuất</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +107,8 @@
     <string name="session_sheet_unknown_description">Không rõ</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Chi phí</string>
+    <string name="session_timers_delete">Xóa bộ hẹn giờ</string>
+    <string name="session_timers_delete_title">Xóa bộ hẹn giờ này?</string>
     <string name="session_sheet_media">Đa phương tiện</string>
     <string name="session_sheet_media_value">Tệp và liên kết</string>
     <string name="session_delete_session">Xóa phiên</string>
@@ -148,6 +169,7 @@
     <string name="session_menu_export_expanded_description">Đã mở rộng</string>
     <string name="session_menu_export_collapsed_description">Đã thu gọn</string>
     <string name="session_info">Thông tin phiên</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
     <string name="session_load_failed_title">Không thể tải phiên</string>
     <string name="session_location_share_failed_title">Không thể chia sẻ vị trí</string>
@@ -244,6 +266,10 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Gửi tin nhắn</string>
     <string name="session_stop_description">Dừng</string>
+    <string name="session_talk_how">Nói điều bạn muốn rồi tạm dừng: Rho sẽ trả lời thành tiếng. Hãy nói chèn vào hoặc chạm vào quả cầu để dừng lại.</string>
+    <string name="session_talk_stays_here">Miễn phí, không cần khóa. Giọng nói của bạn ở lại trên thiết bị này; chỉ có phần lời được gửi vào phiên này.</string>
+    <string name="session_talk_leaves">Không cần khóa. Thiết bị này chưa tự chuyển giọng nói thành lời bằng ngôn ngữ của bạn, nên dịch vụ giọng nói của nó làm việc đó trên máy chủ của nhà sản xuất. Phần lời sẽ được gửi vào phiên này.</string>
+    <string name="session_talk_needs_key">Giọng bạn chọn chưa có khóa. Từ giờ đến lúc đó bạn có thể nói chuyện miễn phí.</string>
     <string name="session_start_voice_call_description">Bắt đầu cuộc gọi thoại</string>
     <string name="session_model_level_default">Mặc định</string>
 
@@ -279,6 +305,11 @@
     <string name="session_move_failed_reason">Không thể di chuyển phiên</string>
     <string name="session_delivery_waiting_to_send">Đang chờ gửi</string>
     <string name="session_create_failed">Không thể tạo phiên.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <!-- %1$s is the connector's name. -->
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Đọc thêm một chút: %1$s token</string>
+    <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_switch_agent_failed">Không thể đổi tác nhân: %1$s</string>
     <string name="session_switch_model_failed">Không thể đổi mô hình: %1$s</string>
     <string name="session_pending_send_now_failed_details">Không thể gửi ngay tin nhắn đang chờ: %1$s</string>

@@ -105,12 +105,12 @@
     <string name="settings_keydoor_let_in">Dieses Handy zulassen</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s kennt dieses Handy noch nicht. Lass es einmal zu, dann siehst du seine Anbieter hier und kannst Schlüssel von überall hinzufügen.</string>
     <string name="settings_keydoor_start">Code scannen</string>
-    <string name="settings_keydoor_hint">Öffne auf deinem Computer in OpenRho „Machines“ und wähle „Let a Phone Add Keys“.</string>
+    <string name="settings_keydoor_hint">Öffne auf deinem Computer „Machines“ in OpenRho und wähle „Let a Phone Add Keys“.</string>
     <string name="settings_keydoor_no_camera">Keine Kamera?</string>
     <string name="settings_keydoor_use_digits">Stattdessen eine Zahl verwenden</string>
-    <string name="settings_keydoor_without_camera">Öffne auf deinem Computer in OpenRho „Machines“ und wähle „Let a Phone Add Keys“. Es funktioniert auch mit einer Zahl.</string>
-    <string name="settings_keydoor_camera_off">Erlaube in den Einstellungen den Kamerazugriff, um den Code auf deinem Computer zu scannen, oder verwende stattdessen eine Zahl.</string>
-    <string name="settings_keydoor_digits">Wähle auf deinem Computer unter dem Code „No camera?“ und gib diese Zahl ein:</string>
+    <string name="settings_keydoor_without_camera">Öffne auf deinem Computer „Machines“ in OpenRho und wähle „Let a Phone Add Keys“. Das geht auch mit einer Zahl.</string>
+    <string name="settings_keydoor_camera_off">Erlaube den Kamerazugriff in den Einstellungen, um den Code auf deinem Computer zu scannen, oder verwende stattdessen eine Zahl.</string>
+    <string name="settings_keydoor_digits">Wähle auf deinem Computer unter dem Code „Keine Kamera?“ und gib diese Zahl ein:</string>
     <string name="settings_keydoor_answer">Gib dann die vier Ziffern ein, die dein Computer anzeigt:</string>
     <string name="settings_keydoor_answer_label">Vier Ziffern</string>
     <plurals name="settings_keydoor_wrong">
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Stattdessen Code scannen</string>
     <string name="settings_keydoor_connecting">Verbindung mit %1$s wird hergestellt…</string>
     <string name="settings_keydoor_connected">Mit %1$s verbunden</string>
-    <string name="settings_keydoor_other_code">Das ist ein anderer Code. Scanne den Code unter „Let a Phone Add Keys“ auf deinem Computer.</string>
+    <string name="settings_keydoor_other_code">Das ist ein anderer Code. Scanne den unter „Let a Phone Add Keys“ auf deinem Computer.</string>
     <string name="settings_keydoor_unsupported">OpenRho auf %1$s ist dafür zu alt. Aktualisiere es dort und versuche es erneut.</string>
     <string name="settings_keydoor_closed">Dieser Code ist abgelaufen. Wähle auf deinem Computer erneut „Let a Phone Add Keys“.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s ist nicht der Computer, der den Code anzeigt, daher wurde nichts verbunden. Wechsle zuerst zu diesem Computer und versuche es erneut.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ist nicht der Computer, der den Code anzeigt, daher wurde nichts verbunden. Wechsle zuerst zu diesem Computer und versuche es dann erneut.</string>
     <string name="settings_keydoor_wrong_digits">Drei falsche Versuche. Starte mit neuen Ziffern von vorn.</string>
     <string name="settings_keydoor_unreachable">%1$s konnte nicht erreicht werden. Prüfe, ob das Gerät eingeschaltet und OpenRho geöffnet ist.</string>
     <string name="settings_keydoor_other">Das hat nicht geklappt. Versuche es erneut.</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Nie</string>
     <string name="settings_connectors_may_reads">Lesen</string>
     <string name="settings_connectors_allow_title">%1$s erlauben?</string>
-    <string name="settings_connectors_allow_away">Es verwendet %1$s ohne nachzufragen, auch auf deinem Server.</string>
+    <string name="settings_connectors_allow_away">Es wird %1$s ohne Nachfrage verwenden, auch auf deinem Computer.</string>
     <string name="settings_connectors_no_lock">Dieses Handy hat keine Displaysperre. Richte eine in den Android-Einstellungen ein und wähle dann erneut „Erlaubt“.</string>
     <string name="settings_connectors_may_note">Fragen: Agenten fragen jedes Mal, bevor sie es verwenden. Erlaubt: Sie fragen nur vor dem Senden oder Löschen. Nie: Kein Agent verwendet es. Lesen, bis du wählst: Agenten lesen damit und fragen, bevor sie etwas ändern.</string>
     <string name="settings_connectors_change_failed">%1$s konnte nicht geändert werden</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Um die Handys anzuzeigen oder zu entfernen, die einen Server erreichen können, öffne dort Machines in OpenRho.</string>
+    <string name="settings_servers_phones_footer">Um die Handys anzuzeigen oder zu entfernen, die einen Computer erreichen können, öffne dort „Machines“ in OpenRho.</string>
     <string name="settings_servers_header">Server</string>
     <string name="settings_servers_edit_server">%1$s bearbeiten…</string>
     <string name="settings_servers_rename_message">Der Name gilt nur für dieses %1$s. Lass das Feld leer, um den eigenen Namen des Servers zu verwenden.</string>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">यो च्याट मेटाउन सकिएन</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">अझै जवाफ दिँदैछ। पहिले यसलाई रोक्नुहोस्, वा पर्खनुहोस्।</string>
+    <string name="local_answering_elsewhere">अर्को च्याटमा अझै जवाफ दिँदैछ। पहिले त्यो रोक्नुहोस्, वा पर्खनुहोस्।</string>
+    <string name="local_text_only">यो %1$s मा रहेको मोडेलले पाठ मात्र पढ्छ। यसलाई आफ्नो कम्प्युटरमा पठाउनुहोस्।</string>
+    <string name="local_no_words">जवाफ दिनुअघि नै मोडेल रोकियो। फरक शब्दमा भन्नुहोस्, वा ठूलो मोडेल छान्नुहोस्।</string>
+    <string name="local_model_stopped">यो %1$s मा रहेको मोडेल रोकियो। सन्देश फेरि पठाउनुहोस्, वा सानो मोडेल छान्नुहोस्।</string>
+    <string name="local_left_the_app">तपाईंले एप छोडेपछि जवाफ रोकियो। यो %1$s मा रहेको मोडेलले एप खुला हुँदा मात्र जवाफ दिन सक्छ।</string>
+    <string name="local_tool_stopped">रोकिएको</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">साइन इन बन्द गरियो, त्यसैले केही परिवर्तन भएन। तयार भएपछि फेरि ट्याप गर्नुहोस्।</string>
+    <string name="local_connector_sign_in_failed">यहाँ साइन इन गर्न सकिएन। यदि कनेक्टर निर्माताले तपाईंलाई कुञ्जी दिएको छ भने, त्यसलाई टाँस्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">यो ठेगानामा कुनै जवाफ आएन। यसलाई जाँच्नुहोस्, र यो %1$s इन्टरनेटमा छ कि छैन हेर्नुहोस्।</string>
+</resources>

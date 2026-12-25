@@ -53,6 +53,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Aviseringar</string>
     <string name="settings_email_support">Mejla supporten</string>
+    <string name="settings_privacy_policy">Integritetspolicy</string>
+    <string name="settings_notifications_kind_other_agents">Frågor från egna Claude eller Codex</string>
     <string name="settings_notifications_off_footer">Få en avisering när en session blir klar, ställer en fråga eller behöver behörighet.</string>
     <string name="settings_notifications_blocked_footer">Aviseringar är avstängda för OpenRho i Androids inställningar.</string>
     <string name="settings_notifications_unsupported_footer">Den här servern har inte stöd för aviseringar. Uppdatera OpenRho på din server.</string>
@@ -92,6 +94,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Låt den här telefonen lägga till nycklar</string>
+    <string name="settings_keydoor_let_in">Släpp in den här telefonen</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s känner inte till den här telefonen än. Släpp in den en gång, så ser du dess leverantörer här och kan lägga till nycklar varifrån som helst.</string>
+    <string name="settings_keydoor_start">Skanna koden</string>
+    <string name="settings_keydoor_hint">Öppna Maskiner i OpenRho på datorn och välj Låt en telefon lägga till nycklar.</string>
+    <string name="settings_keydoor_no_camera">Ingen kamera?</string>
+    <string name="settings_keydoor_use_digits">Använd siffror i stället</string>
+    <string name="settings_keydoor_without_camera">Öppna Maskiner i OpenRho på datorn och välj Låt en telefon lägga till nycklar. Det fungerar även med siffror.</string>
+    <string name="settings_keydoor_camera_off">Ge åtkomst till kameran i Inställningar för att skanna koden på datorn, eller använd siffror i stället.</string>
+    <string name="settings_keydoor_digits">Välj ”Ingen kamera?” under koden på datorn och skriv in dessa siffror:</string>
+    <string name="settings_keydoor_answer">Skriv sedan in de fyra siffrorna som visas på datorn:</string>
+    <string name="settings_keydoor_answer_label">Fyra siffror</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Inte rätt siffror. %1$d försök kvar.</item>
+        <item quantity="other">Inte rätt siffror. %1$d försök kvar.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Skanna koden i stället</string>
+    <string name="settings_keydoor_connecting">Ansluter till %1$s…</string>
+    <string name="settings_keydoor_connected">Ansluten till %1$s</string>
+    <string name="settings_keydoor_other_code">Det är en annan kod. Skanna koden under Låt en telefon lägga till nycklar på datorn.</string>
+    <string name="settings_keydoor_unsupported">OpenRho på %1$s är för gammalt för det här. Uppdatera det där och försök igen.</string>
+    <string name="settings_keydoor_closed">Den koden har gått ut. Välj Låt en telefon lägga till nycklar på datorn igen.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s är inte datorn som visar koden, så inget anslöts. Byt till den datorn först och försök igen.</string>
+    <string name="settings_keydoor_wrong_digits">Tre felaktiga försök. Börja om med nya siffror.</string>
+    <string name="settings_keydoor_unreachable">Kunde inte nå %1$s. Kontrollera att den är igång och att OpenRho är öppet.</string>
+    <string name="settings_keydoor_other">Det fungerade inte. Försök igen.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s känner inte till den här telefonen än. Tillåt den att lägga till nycklar först.</string>
+    <string name="settings_keydoor_key_gone">Den nyckeln finns inte kvar på %1$s.</string>
+    <string name="settings_keydoor_key_format">Det där ser inte ut som en API-nyckel.</string>
+    <string name="settings_keydoor_key_refused">%1$s kunde inte spara den nyckeln.</string>
+    <string name="settings_keydoor_key_footer">Bara %1$s kan öppna nyckeln. Den sparas där, och ingen telefon kan läsa den.</string>
+    <string name="settings_keydoor_away_footer">Nycklar sparas på %1$s. Härifrån kan du lägga till nycklar för OpenAI och Google. Allt annat görs på datorn.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Anslutningar</string>
@@ -169,6 +203,16 @@
     <string name="settings_connections_sign_out_title">Logga ut från %1$s överallt?</string>
     <string name="settings_connections_remove_description">%1$s slutar använda det här kontot på %2$s.</string>
     <string name="settings_connections_needs_sign_in">Kräver inloggning</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">Tillåtet</string>
+    <string name="settings_connectors_may_ask">Fråga</string>
+    <string name="settings_connectors_may_never">Aldrig</string>
+    <string name="settings_connectors_may_reads">Läsning</string>
+    <string name="settings_connectors_allow_title">Tillåt %1$s?</string>
+    <string name="settings_connectors_allow_away">Den kommer att använda %1$s utan att fråga, även på datorn.</string>
+    <string name="settings_connectors_no_lock">Den här telefonen har inget skärmlås. Ställ in ett i inställningarna för Android och välj sedan Tillåtet igen.</string>
+    <string name="settings_connectors_may_note">Fråga: agenter frågar varje gång innan de använder den. Tillåtet: de frågar bara innan de skickar eller tar bort. Aldrig: ingen agent använder den. Läsning tills du väljer: agenter läser med den och frågar innan de ändrar något.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">På</string>
     <string name="settings_value_off">Av</string>
@@ -297,6 +341,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Om du vill se eller ta bort telefoner som når en dator öppnar du Maskiner i OpenRho där.</string>
     <string name="settings_servers_header">Servrar</string>
     <string name="settings_servers_edit_server">Redigera %1$s…</string>
     <string name="settings_servers_rename_message">Bara den här %1$s använder namnet. Lämna fältet tomt för att använda serverns eget namn.</string>

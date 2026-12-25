@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">ამ ჩათის წაშლა ვერ მოხერხდა</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">ჯერ კიდევ პასუხობს. ჯერ შეაჩერეთ ან დაელოდეთ.</string>
+    <string name="local_answering_elsewhere">სხვა ჩათში ჯერ კიდევ პასუხობს. ჯერ ის შეაჩერეთ ან დაელოდეთ.</string>
+    <string name="local_text_only">ამ %1$s-ზე მოდელი მხოლოდ ტექსტს კითხულობს. გაუგზავნეთ ეს თქვენს კომპიუტერს.</string>
+    <string name="local_no_words">მოდელი პასუხამდე შეჩერდა. დაწერეთ სხვა სიტყვებით ან აირჩიეთ უფრო დიდი მოდელი.</string>
+    <string name="local_model_stopped">ამ %1$s-ზე მოდელი შეჩერდა. გაგზავნეთ შეტყობინება ხელახლა ან აირჩიეთ უფრო პატარა მოდელი.</string>
+    <string name="local_left_the_app">პასუხის გაცემა შეწყდა, როცა აპიდან გახვედით. ამ %1$s-ზე მოდელს პასუხის გაცემა მხოლოდ მაშინ შეუძლია, როცა აპი გახსნილია.</string>
+    <string name="local_tool_stopped">შეჩერებულია</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">შესვლა დაიხურა, ამიტომ არაფერი შეცვლილა. შეეხეთ ხელახლა, როცა მზად იქნებით.</string>
+    <string name="local_connector_sign_in_failed">აქ შესვლა ვერ მოხერხდა. თუ ინტეგრაციის შემქმნელმა მოგცათ გასაღები, ჩასვით და სცადეთ ხელახლა.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">ამ მისამართზე პასუხი არ არის. შეამოწმეთ ის და ისიც, რომ ეს %1$s ინტერნეტთანაა დაკავშირებული.</string>
+</resources>

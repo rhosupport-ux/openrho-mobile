@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">El nom que hi ha al costat del model és l\'agent que respon. Toca\'l per triar-ne un d\'altre.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Configuració › Models amaga els models que mai no fas servir.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Configuració › Sessions té sons suaus per a una resposta acabada o una pregunta. Estan desactivats fins que els actives.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Pla ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Omet i accelera</string>

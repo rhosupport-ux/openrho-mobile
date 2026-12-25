@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Bu %1$s üzerindeki bağlayıcılar</string>
+    <string name="settings_phone_connectors_intro">Bu %1$s, bir bağlayıcıyla doğrudan iletişim kurar. Bir modelin ona yazdığı veriler bu %1$s dışına çıkar; her seferinde önce size sorar.</string>
+    <string name="settings_phone_connectors_no_model">Buradaki hiçbir model henüz bağlayıcı kullanamıyor. Kullanabilenler bir önceki sayfada belirtilir.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR bağla</string>
+    <string name="settings_phone_connectors_ours_more">Kendi araçlarımız. Bir kez oturum açmanız yeterli.</string>
+    <string name="settings_phone_connectors_ours_footer">Bazı araçları RHOBEAR kredinizi kullanır.</string>
+    <string name="settings_phone_connectors_another">Adresiyle başka bir tane</string>
+    <string name="settings_phone_connectors_key">Anahtar</string>
+    <string name="settings_phone_connectors_key_show">Bunun için anahtarım var</string>
+    <string name="settings_phone_connectors_connect">Bağlan</string>
+    <string name="settings_phone_connectors_another_footer">Herhangi bir MCP sunucusu çalışır. Oturum açılması gerekirse sayfası açılır. Anahtar bu %1$s üzerinde kalır.</string>
+    <string name="settings_phone_connectors_pick">Araçlarını seç</string>
+    <string name="settings_phone_connectors_on">%2$d araçtan %1$d tanesi açık</string>
+    <string name="settings_phone_connectors_check">Tekrar kontrol et</string>
+    <string name="settings_phone_connectors_remove">Kaldır</string>
+    <string name="settings_phone_connectors_remove_title">Bu bağlayıcı kaldırılsın mı?</string>
+    <string name="settings_phone_connectors_remove_more">Bu %1$s üzerindeki modeller artık %2$s kullanamaz ve buradaki oturumunuz kapatılır.</string>
+    <string name="settings_phone_connectors_keep">Kalsın</string>
+    <string name="settings_phone_connectors_footer">Bir telefondaki model en fazla %1$d aracı birbirinden ayırt edebilir. İhtiyacınız olanları açın.</string>
+</resources>

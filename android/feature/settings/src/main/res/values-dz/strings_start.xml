@@ -107,7 +107,7 @@
     <string name="settings_start_you_sign_in">ནང་བསྐྱོད་འབད།</string>
     <string name="settings_start_you_sign_out">ཕྱིར་ཐོན།</string>
     <string name="settings_start_you_signed_out">ཕྱིར་ཐོན་ཡོདཔ།</string>
-    <string name="settings_start_you_signed_out_note">ཁྱོད་ཀྱི་ལཱ་ཡུན་ཚུ་ཁྱོད་ཀྱི་སར་བའི་ཐོག་ལུ་ཡོདཔ་ཨིན།</string>
+    <string name="settings_start_you_signed_out_note">ཁྱོད་ཀྱི་གླེང་མོལ་ཚུ་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ལུསཔ་ཨིན།</string>
     <string name="settings_start_you_about">ཁྱོད་ཀྱི་སྐོར།</string>
     <string name="settings_start_you_about_note">ཁྱོད་ག་ཅི་འབདཝ་ཨིན་ན་དེ། ག་དེ་སྦེ་ལྟ་དགོཔ་ཨིན་ན་དེ། ག་ཅི་མཐུད་དགོཔ་ཨིན་ན་དེ།</string>
     <string name="settings_start_you_credit">RHOBEAR ཚད་གུ: %1$s ལུ་ཡོདཔ།</string>
@@ -118,4 +118,6 @@
     <string name="settings_start_you_computers_some">%1$d མཐུད་ཡོདཔ།</string>
     <string name="settings_start_you_settings">སྒྲིག་སྟངས་ཚུ།</string>
     <string name="settings_start_you_settings_note">ལྟ་སྐོར། སྐད་ཡིག མཐུད་ལམ་ཚུ། དཔེ་ཚད་དང་སྐད།</string>
+    <string name="settings_start_you_plan">ཁྱོད་ཀྱི་འཆར་གཞི།</string>
+    <string name="settings_start_you_plan_cancel">འཆར་གཞི་ཆ་མེད་བཏང་།</string>
 </resources>

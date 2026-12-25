@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">ඒ පණිවිඩ කොටුවේ ඇති මයික්‍රෆෝනයයි. සජීවී කතාබහකදී AI විසින්ම සවන් දෙයි: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android ඔබට සවන් දී කතා කරයි; මෙම චැට් එකේම ආකෘතිය පිළිතුරු දෙයි. යතුරක් නැත.</string>
+    <string name="settings_voice_page_own_key_note">ඔබේම %1$s යතුර සමඟ</string>
+    <string name="settings_voice_page_key_header">සජීවී කතාබස් සඳහා යතුරු</string>
+    <string name="settings_voice_page_key_footer">අවශ්‍ය වන්නේ සජීවී හඬ ආකෘතියකට පමණි. OpenAI හෝ xAI යතුරක් මෙම උපාංගයේ පවතින අතර, Google යතුරක් ඔබේ පරිගණකයට යයි. ඔබේ චැට් සඳහා ඕනෑම සපයන්නෙකු ක්‍රියා කරයි.</string>
+    <string name="settings_voice_page_key_chats">ඔබේ චැට් සඳහා යතුරු</string>
+    <string name="settings_voice_page_key_google">එය Google යතුරකි. Google කතාබස් ධාවනය වන්නේ ඔබේ පරිගණකය හරහාය: යතුර එතැනට එක් කරන්න.</string>
+    <string name="settings_voice_page_key_chat">එය %1$s යතුරකි. හඬ සඳහා OpenAI යතුරක් අවශ්‍ය වේ.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">ඔබේ පරිගණකයේ යතුරක් අවශ්‍යයි</string>
+    <string name="settings_voice_page_maker_make_key">%1$s වෙතින් යතුරක් සාදන්න</string>
+    <string name="settings_voice_page_maker_speaks_footer">%1$s ඔබේ පිළිතුරු කියවන්නේ ආකෘතියක් සහ පසුව හඬක් තෝරා ගැනීමෙනි.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">වාදනය බොත්තමෙන් ඔබේ %2$s ක්‍රෙඩිට් මත අක්ෂර %1$d ක පමණ එක් වාක්‍යයක් වාදනය වේ.</string>
+    <string name="settings_voice_page_maker_stop">%1$s නවත්වන්න</string>
+    <string name="settings_voice_page_maker_play_hint">%1$s හි ඔබේ ක්‍රෙඩිට් මත එක් වාක්‍යයක් වාදනය කරයි</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">ඔබ කතා කිරීම නැවැත්වූ විට, ඔබේ පරිගණකයේ ඇති යතුරෙන් %1$s ඔබේ වචන ලියයි. එය පිළිතුරු නොදෙන්නේ නම්, මෙම %2$s හි වචන පවතී.</string>
+    <string name="settings_voice_page_maker_reads_footer">ඔබ බලන චැට් එකේ අවසන් වූ සෑම පිළිතුරක්ම ඔබේ පරිගණකයේ ඇති යතුරෙන් ඉබේම කියවෙයි. නිෂ්පාදකයා පිළිතුරු නොදෙන්නේ නම්, ඔබේ %1$s එය කියවා ඒ බව පවසයි.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">මෙහි තෝරන නිෂ්පාදකයා ලවා එය කියවා ගැනීමට පිළිතුර යට ඇති \'සවන් දෙන්න\' තට්ටු කරන්න.</string>
+</resources>

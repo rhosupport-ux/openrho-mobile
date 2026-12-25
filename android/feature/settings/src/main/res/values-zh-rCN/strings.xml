@@ -52,6 +52,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
     <string name="settings_email_support">发邮件给支持团队</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_notifications_kind_other_agents">你自己的 Claude 或 Codex 提问</string>
     <string name="settings_notifications_off_footer">会话完成、提出问题或需要权限时接收通知。</string>
     <string name="settings_notifications_blocked_footer">已在 Android 设置中关闭 OpenRho 的通知。</string>
     <string name="settings_notifications_unsupported_footer">此服务器不支持通知。请在你的服务器上更新 OpenRho。</string>
@@ -90,6 +92,37 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">允许此手机添加密钥</string>
+    <string name="settings_keydoor_let_in">允许此手机接入</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s 尚不认识此手机。允许接入一次后，你即可在此处查看其提供商，并随时随地添加密钥。</string>
+    <string name="settings_keydoor_start">扫码</string>
+    <string name="settings_keydoor_hint">在电脑上打开 OpenRho 的“机器”，然后选择“让手机添加密钥”。</string>
+    <string name="settings_keydoor_no_camera">没有相机？</string>
+    <string name="settings_keydoor_use_digits">改用数字代码</string>
+    <string name="settings_keydoor_without_camera">在电脑上打开 OpenRho 的“机器”，然后选择“让手机添加密钥”。用数字也可以。</string>
+    <string name="settings_keydoor_camera_off">在设置中允许使用相机，扫描电脑上的二维码，也可以改用数字。</string>
+    <string name="settings_keydoor_digits">在电脑上，选择二维码下方的“没有相机？”，然后输入这个数字：</string>
+    <string name="settings_keydoor_answer">然后输入电脑上显示的 4 位数字：</string>
+    <string name="settings_keydoor_answer_label">4 位数字</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">数字不正确。还剩 %1$d 次尝试机会。</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">改用扫码</string>
+    <string name="settings_keydoor_connecting">正在连接到 %1$s…</string>
+    <string name="settings_keydoor_connected">已连接到 %1$s</string>
+    <string name="settings_keydoor_other_code">这是另一个二维码。请扫描电脑上“让手机添加密钥”下面的那个。</string>
+    <string name="settings_keydoor_unsupported">%1$s 上的 OpenRho 版本过低。请在电脑上更新后再试。</string>
+    <string name="settings_keydoor_closed">这个二维码已失效。请在电脑上重新选择“让手机添加密钥”。</string>
+    <string name="settings_keydoor_not_that_computer">%1$s 不是显示这个二维码的电脑，所以没有连接成功。请先切换到那台电脑，再试一次。</string>
+    <string name="settings_keydoor_wrong_digits">已输错 3 次。请使用新数字重新开始。</string>
+    <string name="settings_keydoor_unreachable">无法连接到 %1$s。请检查电脑是否已开机且 OpenRho 处于打开状态。</string>
+    <string name="settings_keydoor_other">出现问题，请重试。</string>
+    <string name="settings_keydoor_unknown_phone">%1$s 尚不认识此手机。请先允许其添加密钥。</string>
+    <string name="settings_keydoor_key_gone">%1$s 上已不存在该密钥。</string>
+    <string name="settings_keydoor_key_format">这看起来不像是 API 密钥。</string>
+    <string name="settings_keydoor_key_refused">%1$s 无法保存该密钥。</string>
+    <string name="settings_keydoor_key_footer">只有 %1$s 能使用该密钥。密钥保存在电脑上，任何手机都无法读取。</string>
+    <string name="settings_keydoor_away_footer">密钥保存在 %1$s 上。在这里你可以添加 OpenAI 和 Google 的密钥，其他都在电脑上完成。</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">连接</string>
@@ -166,6 +199,16 @@
     <string name="settings_connections_sign_out_title">在所有设备上退出 %1$s？</string>
     <string name="settings_connections_remove_description">%1$s 将停止在 %2$s 上使用此账户。</string>
     <string name="settings_connections_needs_sign_in">需要登录</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">允许</string>
+    <string name="settings_connectors_may_ask">询问</string>
+    <string name="settings_connectors_may_never">从不</string>
+    <string name="settings_connectors_may_reads">读取</string>
+    <string name="settings_connectors_allow_title">允许 %1$s？</string>
+    <string name="settings_connectors_allow_away">它会直接使用 %1$s，不再询问你，在你的电脑上也一样。</string>
+    <string name="settings_connectors_no_lock">此手机未设置屏幕锁定。请在 Android 设置中进行设置，然后重新选择“允许”。</string>
+    <string name="settings_connectors_may_note">“询问”：智能体每次使用前都会询问。“允许”：仅在发送或删除前询问。“从不”：任何智能体都不得使用。“读取”（更改前）：智能体可读取内容，并在修改前询问。</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">开启</string>
     <string name="settings_value_off">关闭</string>
@@ -292,6 +335,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d 毫秒</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">要查看或移除能连接到电脑的机器，请在那台电脑上打开 OpenRho 的“机器”。</string>
     <string name="settings_servers_header">服务器</string>
     <string name="settings_servers_edit_server">编辑 %1$s…</string>
     <string name="settings_servers_rename_message">只有此 %1$s 使用此名称。留空则使用服务器自己的名称。</string>

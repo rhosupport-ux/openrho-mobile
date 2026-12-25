@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Прашај за големите работи</string>
     <string name="session_guard_mode_go">Само напред</string>
     <string name="session_guard_go_sign_description">Само напред е вклучено. Ништо не се прашува. Допрете за повторно да ве праша за големите работи.</string>
-    <string name="session_guard_switch_on_computer">Вклучи го на твојот сервер</string>
+    <string name="session_guard_switch_on_computer">Вклучи го на твојот компјутер</string>
     <string name="session_read_answers_aloud">Читај ги одговорите на глас</string>
     <string name="session_export">Извоз</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Стоп</string>
     <string name="session_talk_title">Разговарај со Rho</string>
     <string name="session_talk_how">Кажи што сакаш и направи пауза: Rho ти одговара на глас. Прекини го со збор, или со допир на топчето, за да запре.</string>
-    <string name="session_talk_stays_here">Бесплатно, без клуч. Твојот глас останува на овој уред; само зборовите одат во оваа сесија.</string>
-    <string name="session_talk_leaves">Без клуч. Овој уред сè уште не може сам да претвори говор во зборови на твојот јазик, затоа тоа го прави неговата услуга за говор на серверите на производителот. Зборовите одат во оваа сесија.</string>
+    <string name="session_talk_stays_here">Бесплатно, не е потребен клуч. Твојот глас останува на овој уред; само зборовите одат во овој чет.</string>
+    <string name="session_talk_leaves">Не е потребен клуч. Овој уред сѐ уште не може самостојно да претвора говор во зборови на твојот јазик, па неговата услуга за говор го прави тоа на серверите на производителот. Зборовите одат во овој чет.</string>
     <string name="session_talk_needs_key">Избраниот глас сè уште нема клуч. До тогаш можеш бесплатно да разговараш.</string>
     <string name="session_talk_needs_update">Избраниот глас бара понова верзија на OpenRho на твојот сервер. До тогаш можеш бесплатно да разговараш.</string>
     <string name="session_talk_start">Започни разговор</string>

@@ -2,12 +2,24 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Ishlamoqda</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <!-- %1$s is a time of day -->
+    <!-- The limit of the person's plan -->
+    <string name="session_state_stopped">To‘xtatildi</string>
+    <string name="session_state_stopped_error">To‘xtatildi: xatolik</string>
+    <string name="session_state_stopped_credit">To‘xtatildi: kredit yo‘q</string>
+    <string name="session_state_stopped_limit">To‘xtatildi: tarif cheklovi</string>
+    <string name="session_state_stopped_by_you">To‘xtatildi: siz to‘xtatdingiz</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <!-- %1$s is the name of a branch -->
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Ishlayotgan subagentlar, skriptlar va shelllarni ko‘rsatish</string>
     <string name="session_background_work_collapsed_description">Yig\'ilgan</string>
     <string name="session_background_work_expanded_description">Kengaytirilgan</string>
     <string name="session_background_work_open_subagent_label">Subagent sessiyasini ochish</string>
     <string name="session_background_work_show_shell_label">Shell natijasini ko‘rsatish</string>
+    <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Maqsadni ko‘rsatish</string>
     <string name="session_goal_following">Maqsad bajarilmoqda</string>
@@ -80,6 +92,13 @@
     <string name="session_fork">Tarmoqlash</string>
     <string name="session_toggle_on_description">Yoqilgan</string>
     <string name="session_toggle_off_description">O‘chirilgan</string>
+    <string name="session_guard_menu_title">Qanchalik erkin ishlashi mumkin?</string>
+    <string name="session_guard_mode_ask">Avval mendan so‘rash</string>
+    <string name="session_guard_mode_big">Muhim amallarda so‘rash</string>
+    <string name="session_guard_mode_go">Erkin ishlash</string>
+    <string name="session_guard_go_sign_description">Erkin ishlash yoqilgan. Hech narsa so‘ralmaydi. Muhim amallarda yana so‘ralishi uchun bosing.</string>
+    <string name="session_guard_switch_on_computer">Uni kompyuteringizda yoqing</string>
+    <string name="session_read_answers_aloud">Javoblarni ovoz chiqarib o‘qish</string>
     <string name="session_export">Eksport</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +107,8 @@
     <string name="session_sheet_unknown_description">Noma\'lum</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Xarajat</string>
+    <string name="session_timers_delete">Taymerni o‘chirish</string>
+    <string name="session_timers_delete_title">Ushbu taymer o‘chirilsinmi?</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fayllar va havolalar</string>
     <string name="session_delete_session">Seansni o\'chirish</string>
@@ -150,6 +171,7 @@
     <string name="session_menu_export_expanded_description">Kengaytirilgan</string>
     <string name="session_menu_export_collapsed_description">Yig\'ilgan</string>
     <string name="session_info">Sessiya haqida</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
     <string name="session_load_failed_title">Sessiyani yuklab bo‘lmadi</string>
     <string name="session_location_share_failed_title">Joylashuvni ulashib bo‘lmadi</string>
@@ -252,6 +274,10 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Xabar yuborish</string>
     <string name="session_stop_description">To\'xtang</string>
+    <string name="session_talk_how">Gapiring va to‘xtab turing: Rho ovoz chiqarib javob beradi. Uni to‘xtatish uchun gapini bo‘ling yoki sharga bosing.</string>
+    <string name="session_talk_stays_here">Bepul, kalit shart emas. Ovozingiz shu qurilmada qoladi; faqat matnlar shu chatga boradi.</string>
+    <string name="session_talk_leaves">Kalit shart emas. Bu qurilma tilingizdagi gapni matnga hali o‘zi aylantira olmaydi, shuning uchun bu ishni ishlab chiquvchining serverlaridagi ovoz xizmati bajaradi. Matnlar shu chatga boradi.</string>
+    <string name="session_talk_needs_key">Siz tanlagan ovozda hali kalit yo‘q. Ungacha bepul gaplashishingiz mumkin.</string>
     <string name="session_start_voice_call_description">Ovozli qo‘ng‘iroqni boshlash</string>
     <string name="session_model_level_default">Standart</string>
 
@@ -287,6 +313,11 @@
     <string name="session_move_failed_reason">Sessiyani ko‘chirib bo‘lmadi</string>
     <string name="session_delivery_waiting_to_send">Yuborish kutilmoqda</string>
     <string name="session_create_failed">Sessiyani yaratib bo‘lmadi.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <!-- %1$s is the connector's name. -->
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Sal ko‘proq o‘qiydi: %1$s token</string>
+    <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_switch_agent_failed">Agentni almashtirib bo‘lmadi: %1$s</string>
     <string name="session_switch_model_failed">Modelni almashtirib bo‘lmadi: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kutilayotgan xabarni hozir yuborib bo‘lmadi: %1$s</string>

@@ -3,12 +3,12 @@
     <string name="local_this_phone">Tento telefon</string>
     <string name="local_this_tablet">Tento tablet</string>
     <string name="local_chat_gone">Tato relace je pryč</string>
-    <string name="local_chat_delete_failed">Tuto relaci nelze smazat</string>
+    <string name="local_chat_delete_failed">Tento chat se nepodařilo smazat</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Tuto relaci se nepodařilo uložit na tomto %1$s</string>
     <string name="local_still_answering">Stále odpovídá. Nejprve to zastavte, nebo počkejte.</string>
-    <string name="local_answering_elsewhere">Stále odpovídá v jiné relaci. Tu nejprve zastavte, nebo počkejte.</string>
-    <string name="local_text_only">Model na tomto %1$s čte jen text. Pošlete to na server.</string>
+    <string name="local_answering_elsewhere">Stále odpovídá v jiném chatu. Nejprve ho zastavte, nebo počkejte.</string>
+    <string name="local_text_only">Model na tomto %1$s čte pouze text. Pošlete to do svého počítače.</string>
     <string name="local_no_words">Model přestal, než odpověděl. Řekněte to jinak, nebo si vyberte větší model.</string>
     <string name="local_model_stopped">Model na tomto %1$s se zastavil. Pošlete zprávu znovu, nebo si vyberte menší model.</string>
     <string name="local_left_the_app">Odpověď se zastavila, když jste aplikaci opustili. Model na tomto %1$s odpovídá jen když je aplikace otevřená.</string>

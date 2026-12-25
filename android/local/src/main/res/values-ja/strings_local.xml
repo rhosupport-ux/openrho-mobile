@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">このチャットを削除できませんでした</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">回答中です。先に停止するか、お待ちください。</string>
+    <string name="local_answering_elsewhere">別のチャットで回答中です。先にそちらを停止するか、お待ちください。</string>
+    <string name="local_text_only">この%1$sのモデルはテキストのみ読み取れます。パソコンに送信してください。</string>
+    <string name="local_no_words">モデルが回答する前に停止しました。言い回しを変えるか、より大きいモデルを選択してください。</string>
+    <string name="local_model_stopped">この%1$sのモデルが停止しました。メッセージをもう一度送信するか、より小さいモデルを選択してください。</string>
+    <string name="local_left_the_app">アプリを離れたため回答が停止しました。この%1$sのモデルはアプリを開いている間のみ回答できます。</string>
+    <string name="local_tool_stopped">停止</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">サインインが閉じられたため変更はありませんでした。準備ができたらもう一度タップしてください。</string>
+    <string name="local_connector_sign_in_failed">ここでのサインインに失敗しました。コネクタの提供元からキーを受け取っている場合は、貼り付けてもう一度試してください。</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">このアドレスから応答がありませんでした。アドレスと、この%1$sがインターネットに接続されているか確認してください。</string>
+</resources>

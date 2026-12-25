@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Röst</string>
     <string name="voice_replay_track_delegator">Delegerare</string>
     <string name="voice_replay_track_tools">Verktyg</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Kontrollera nyckeln</string>
+    <string name="voice_maker_problem_add_key">Lägg till en nyckel på din dator</string>
+    <string name="voice_maker_problem_no_credit">Saldot är slut</string>
+    <string name="voice_maker_says_key_refused">%1$s godkände inte nyckeln på din dator.</string>
+    <string name="voice_maker_says_no_key">%1$s har ingen nyckel på din dator.</string>
+    <string name="voice_maker_says_no_credit">%1$s har inget saldo kvar.</string>
+    <string name="voice_maker_says_too_long">%1$s kunde inte läsa upp så mycket text.</string>
+    <string name="voice_maker_says_unsupported">%1$s kan inte läsa upp med den rösten.</string>
+    <string name="voice_maker_reads_instead">%1$s Din %2$s läser upp det här.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit per %2$s</item>
+        <item quantity="other">%1$s krediter per %2$s</item>
+    </plurals>
 </resources>

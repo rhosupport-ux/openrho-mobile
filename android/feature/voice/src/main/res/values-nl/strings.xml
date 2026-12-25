@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Stem</string>
     <string name="voice_replay_track_delegator">Delegator</string>
     <string name="voice_replay_track_tools">Hulpmiddelen</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Sleutel controleren</string>
+    <string name="voice_maker_problem_add_key">Sleutel toevoegen op je computer</string>
+    <string name="voice_maker_problem_no_credit">Tegoed verbruikt</string>
+    <string name="voice_maker_says_key_refused">%1$s accepteerde de sleutel op je computer niet.</string>
+    <string name="voice_maker_says_no_key">%1$s heeft geen sleutel op je computer.</string>
+    <string name="voice_maker_says_no_credit">%1$s heeft geen tegoed meer.</string>
+    <string name="voice_maker_says_too_long">%1$s kon zoveel tekst niet voorlezen.</string>
+    <string name="voice_maker_says_unsupported">%1$s kan niet voorlezen met die stem.</string>
+    <string name="voice_maker_reads_instead">%1$s Je %2$s leest deze voor.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s credit per %2$s</item>
+        <item quantity="other">%1$s credits per %2$s</item>
+    </plurals>
 </resources>

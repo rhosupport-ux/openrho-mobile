@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Видалено %1$s. Звільнено %2$s.</string>
+    <string name="settings_phone_models_note_deleted">Видалено %1$s.</string>
+    <string name="settings_phone_models_empty">На цьому %1$s ще нічого немає.</string>
+    <string name="settings_phone_models_empty_offered">На цьому %1$s ще нічого немає. Моделі з розділу «Добре працюють тут» підходять для нього.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Автор видалив цей файл. Нічого не збереглося. Видаліть його зі списку.</string>
+    <string name="settings_phone_models_wrong_file">Файл не відповідав відбитку, тому його було видалено. Нічого не збереглося. Спробуйте ще раз.</string>
+    <string name="settings_phone_models_remove">Видалити</string>
+    <string name="settings_phone_models_delete_title">Видалити цю модель?</string>
+    <string name="settings_phone_models_delete_message_empty">Цю модель буде видалено зі списку. Ви зможете отримати її знову пізніше.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face не прийняв ключ, збережений на цьому %1$s. Вставте новий нижче.</string>
+    <string name="settings_phone_models_files_none">У цієї моделі немає файлів, які може прочитати цей %1$s.</string>
+
+    <string name="settings_phone_models_own_key">Використовувати власний ключ</string>
+    <string name="settings_phone_models_key_title">Ваш ключ Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Ця модель запитує ключ</string>
+    <string name="settings_phone_models_key_field">Ваш ключ Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Ключ збережено. Вставте інший, щоб змінити його.</string>
+    <string name="settings_phone_models_key_check">Перевірити ключ</string>
+    <string name="settings_phone_models_key_works">Hugging Face приймає цей ключ.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face не прийняв цей ключ. Перевірте його на сторінці, а потім вставте знову.</string>
+    <string name="settings_phone_models_key_none">Ключ ще не збережено. Спершу вставте свій ключ.</string>
+    <string name="settings_phone_models_key_offline">Немає інтернету, тому перевірити ключ зараз неможливо. Спробуйте ще раз, коли він з’явиться.</string>
+    <string name="settings_phone_models_key_failed">Не вдалося перевірити ключ. Спробуйте ще раз.</string>
+</resources>

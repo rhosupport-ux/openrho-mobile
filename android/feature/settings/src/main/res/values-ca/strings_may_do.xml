@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Què pot fer</string>
-    <string name="settings_may_do_every_chat">Cada sessió</string>
-    <string name="settings_may_do_every_chat_footer">Canvia-ho per a una sessió al menú d\'aquesta sessió. Per a cada sessió, canvia-ho al teu servidor.</string>
+    <string name="settings_may_do_every_chat">Tots els xats</string>
+    <string name="settings_may_do_every_chat_footer">Canvia-ho per a un xat al menú d\'aquell xat. Per a tots els xats, canvia-ho al teu ordinador.</string>
     <string name="settings_may_do_mode_ask">Pregunta\'m primer</string>
     <string name="settings_may_do_mode_big">Pregunta per coses grans</string>
     <string name="settings_may_do_mode_go">Endavant</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Revoca %1$s</string>
     <string name="settings_may_do_take_back_footer">Si\'n revoca un, te\'l torna a preguntar.</string>
-    <string name="settings_may_do_place_chat">En una sessió</string>
+    <string name="settings_may_do_place_chat">En un xat</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">A la carpeta %1$s</string>
     <string name="settings_may_do_place_one_folder">En una carpeta</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Amb %1$s</string>
     <string name="settings_may_do_place_one_connector">Amb un connector</string>
-    <string name="settings_may_do_place_everywhere">A tot arreu d\'aquest servidor</string>
-    <string name="settings_may_do_place_computer">En aquest servidor</string>
+    <string name="settings_may_do_place_everywhere">A tot arreu en aquest ordinador</string>
+    <string name="settings_may_do_place_computer">En aquest ordinador</string>
     <string name="settings_may_do_load_failed_title">No s\'ha pogut carregar què pot fer</string>
-    <string name="settings_may_do_update_title">Actualitza l\'OpenRho al teu servidor</string>
+    <string name="settings_may_do_update_title">Actualitza OpenRho al teu ordinador</string>
     <string name="settings_may_do_update_description">La seva versió encara no té aquesta llista.</string>
 </resources>

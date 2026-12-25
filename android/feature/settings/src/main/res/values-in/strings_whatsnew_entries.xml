@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Nama di samping model itu agen yang menjawab. Ketuk untuk memilih agen lain.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Pengaturan › Model menyembunyikan model yang tidak pernah Anda pakai.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Pengaturan › Sesi punya suara lembut untuk balasan yang selesai atau pertanyaan baru. Semuanya nonaktif sampai Anda mengaktifkannya.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Paket ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Lewati dan Percepat</string>

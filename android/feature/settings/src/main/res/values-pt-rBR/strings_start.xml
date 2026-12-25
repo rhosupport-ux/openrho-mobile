@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Conectado com %1$s</string>
+    <string name="settings_start_you_sign_in">Entrar</string>
+    <string name="settings_start_you_sign_out">Sair</string>
+    <string name="settings_start_you_signed_out">Desconectado</string>
+    <string name="settings_start_you_signed_out_note">Suas conversas ficam no seu computador.</string>
+    <string name="settings_start_you_credit">Crédito RHOBEAR: restam %1$s</string>
+    <string name="settings_start_you_credit_unread">Não foi possível consultar seu crédito RHOBEAR agora.</string>
+    <string name="settings_start_you_plan">Seu plano</string>
+    <string name="settings_start_you_plan_cancel">Cancelar plano</string>
+</resources>

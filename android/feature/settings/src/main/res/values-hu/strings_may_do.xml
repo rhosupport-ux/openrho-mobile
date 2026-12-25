@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Mit csinálhat?</string>
-    <string name="settings_may_do_every_chat">Minden munkamenet</string>
-    <string name="settings_may_do_every_chat_footer">Egy munkamenetet a munkamenet menüjében módosíthatja. Minden munkamenetre a kiszolgálóján.</string>
+    <string name="settings_may_do_every_chat">Minden csevegés</string>
+    <string name="settings_may_do_every_chat_footer">Egy csevegéshez az adott csevegés menüjében módosíthatja. Minden csevegéshez a számítógépén módosíthatja.</string>
     <string name="settings_may_do_mode_ask">Előbb kérdezzen meg</string>
     <string name="settings_may_do_mode_big">Kérdezzen nagy dolgoknál</string>
     <string name="settings_may_do_mode_go">Csak dolgozzon</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s visszavétele</string>
     <string name="settings_may_do_take_back_footer">Vegyen vissza egyet, és újra megkérdezi.</string>
-    <string name="settings_may_do_place_chat">Egy munkamenetben</string>
+    <string name="settings_may_do_place_chat">Egy csevegésben</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">%1$s mappában</string>
     <string name="settings_may_do_place_one_folder">Egy mappában</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Mivel: %1$s</string>
     <string name="settings_may_do_place_one_connector">Mivel: egyetlen csatlakozó</string>
-    <string name="settings_may_do_place_everywhere">Mindenhol ezen a kiszolgálón</string>
-    <string name="settings_may_do_place_computer">Ezen a kiszolgálón</string>
+    <string name="settings_may_do_place_everywhere">Mindenhol ezen a számítógépen</string>
+    <string name="settings_may_do_place_computer">Ezen a számítógépen</string>
     <string name="settings_may_do_load_failed_title">Nem sikerült betölteni, mit csinálhat</string>
-    <string name="settings_may_do_update_title">Frissítse az OpenRho-ot a kiszolgálóján</string>
+    <string name="settings_may_do_update_title">OpenRho frissítése a számítógépén</string>
     <string name="settings_may_do_update_description">A verziója még nem tartalmazza ezt a listát.</string>
 </resources>

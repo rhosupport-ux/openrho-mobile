@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Ви ввійшли через %1$s</string>
+    <string name="settings_start_you_sign_in">Увійти</string>
+    <string name="settings_start_you_sign_out">Вийти</string>
+    <string name="settings_start_you_signed_out">Ви вийшли</string>
+    <string name="settings_start_you_signed_out_note">Ваші чати залишаються на комп\'ютері.</string>
+    <string name="settings_start_you_credit">Баланс RHOBEAR: залишилося %1$s</string>
+    <string name="settings_start_you_credit_unread">Не вдалося перевірити баланс RHOBEAR.</string>
+    <string name="settings_start_you_plan">Ваш тариф</string>
+    <string name="settings_start_you_plan_cancel">Скасувати тариф</string>
+</resources>

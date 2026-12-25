@@ -2,12 +2,24 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Në ekzekutim</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <!-- %1$s is a time of day -->
+    <!-- The limit of the person's plan -->
+    <string name="session_state_stopped">Ndaluar</string>
+    <string name="session_state_stopped_error">Ndaluar: një gabim</string>
+    <string name="session_state_stopped_credit">Ndaluar: pa kredite</string>
+    <string name="session_state_stopped_limit">Ndaluar: kufiri i planit</string>
+    <string name="session_state_stopped_by_you">Ndaluar: nga ti</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <!-- %1$s is the name of a branch -->
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Trego nënagjentët, skriptet dhe guaskat në ekzekutim</string>
     <string name="session_background_work_collapsed_description">E palosur</string>
     <string name="session_background_work_expanded_description">E zgjeruar</string>
     <string name="session_background_work_open_subagent_label">Hap sesionin e nënagjentit</string>
     <string name="session_background_work_show_shell_label">Trego daljen e guaskës</string>
+    <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Trego objektivin</string>
     <string name="session_goal_following">Duke ndjekur objektivin</string>
@@ -80,6 +92,13 @@
     <string name="session_fork">Degëzo</string>
     <string name="session_toggle_on_description">Aktivizuar</string>
     <string name="session_toggle_off_description">Çaktivizuar</string>
+    <string name="session_guard_menu_title">Sa lirisht mund të punojë?</string>
+    <string name="session_guard_mode_ask">Më pyet fillimisht</string>
+    <string name="session_guard_mode_big">Pyet për gjërat e mëdha</string>
+    <string name="session_guard_mode_go">Vepro lirisht</string>
+    <string name="session_guard_go_sign_description">«Vepro lirisht» është aktive. Nuk pyetesh për asgjë. Prek që të pyetesh sërish për gjërat e mëdha.</string>
+    <string name="session_guard_switch_on_computer">Aktivizoje te kompjuteri yt</string>
+    <string name="session_read_answers_aloud">Lexo përgjigjet me zë</string>
     <string name="session_export">Eksporto</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +107,8 @@
     <string name="session_sheet_unknown_description">I panjohur</string>
     <string name="session_sheet_context_tokens">%1$s tokenë</string>
     <string name="session_sheet_cost">Kostoja</string>
+    <string name="session_timers_delete">Fshi kohëmatësin</string>
+    <string name="session_timers_delete_title">Të fshihet ky kohëmatës?</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Skedarët dhe lidhjet</string>
     <string name="session_delete_session">Fshi sesionin</string>
@@ -150,6 +171,7 @@
     <string name="session_menu_export_expanded_description">E zgjeruar</string>
     <string name="session_menu_export_collapsed_description">E palosur</string>
     <string name="session_info">Informacion për sesionin</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
     <string name="session_load_failed_title">Sesioni nuk u ngarkua dot</string>
     <string name="session_location_share_failed_title">Vendndodhja nuk u nda dot</string>
@@ -252,6 +274,10 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Dërgo mesazhin</string>
     <string name="session_stop_description">Ndalo</string>
+    <string name="session_talk_how">Thuaj çfarë dëshiron dhe bëj një pauzë: Rho përgjigjet me zë. Fol sipër ose prek sferën për ta ndaluar.</string>
+    <string name="session_talk_stays_here">Falas, pa nevojë për çelës. Zëri yt mbetet në këtë pajisje; vetëm fjalët shkojnë në këtë bisedë.</string>
+    <string name="session_talk_leaves">Pa nevojë për çelës. Kjo pajisje nuk mund ta kthejë ende të folurin në fjalë vetë në gjuhën tënde, prandaj shërbimi i saj i zërit e bën këtë në serverët e prodhuesit. Fjalët shkojnë në këtë bisedë.</string>
+    <string name="session_talk_needs_key">Zëri që zgjodhe nuk ka ende një çelës. Deri atëherë mund të flasësh falas.</string>
     <string name="session_start_voice_call_description">Nis thirrje zanore</string>
     <string name="session_model_level_default">E paracaktuar</string>
 
@@ -287,6 +313,11 @@
     <string name="session_move_failed_reason">Nuk u zhvendos dot sesioni</string>
     <string name="session_delivery_waiting_to_send">Në pritje për t’u dërguar</string>
     <string name="session_create_failed">Nuk u krijua dot sesioni.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <!-- %1$s is the connector's name. -->
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Lexon pak më shumë: %1$s tokenë</string>
+    <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_switch_agent_failed">Nuk u ndërrua dot agjenti: %1$s</string>
     <string name="session_switch_model_failed">Nuk u ndërrua dot modeli: %1$s</string>
     <string name="session_pending_send_now_failed_details">Nuk u dërgua dot tani mesazhi në pritje: %1$s</string>

@@ -199,14 +199,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Comprova la tecla</string>
-    <string name="voice_maker_problem_add_key">Afegeix una tecla al teu servidor</string>
+    <string name="voice_maker_problem_add_key">Afegeix una tecla al teu ordinador</string>
     <string name="voice_maker_problem_no_credit">Crèdit esgotat</string>
     <string name="voice_maker_problem_busy">Ocupat. Torna-ho a provar d\'un moment</string>
     <string name="voice_maker_problem_too_long">Massa llarg per a ell</string>
     <string name="voice_maker_problem_unsupported">No és possible amb aquest model</string>
     <string name="voice_maker_problem_maker_down">No respon</string>
-    <string name="voice_maker_says_key_refused">%1$s no ha acceptat la tecla al teu servidor.</string>
-    <string name="voice_maker_says_no_key">%1$s no té cap tecla al teu servidor.</string>
+    <string name="voice_maker_says_key_refused">%1$s no ha acceptat la tecla al teu ordinador.</string>
+    <string name="voice_maker_says_no_key">%1$s no té cap tecla al teu ordinador.</string>
     <string name="voice_maker_says_no_credit">%1$s no li queda crèdit.</string>
     <string name="voice_maker_says_busy">%1$s està ocupat ara mateix.</string>
     <string name="voice_maker_says_too_long">%1$s no ha pogut llegir un text tan llarg.</string>

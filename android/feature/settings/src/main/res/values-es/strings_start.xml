@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Iniciar sesión</string>
     <string name="settings_start_you_sign_out">Cerrar sesión</string>
     <string name="settings_start_you_signed_out">Sesión cerrada</string>
-    <string name="settings_start_you_signed_out_note">Tus sesiones quedan en tu equipo.</string>
+    <string name="settings_start_you_signed_out_note">Tus chats se quedan en tu ordenador.</string>
     <string name="settings_start_you_about">Acerca de ti</string>
     <string name="settings_start_you_about_note">Qué haces, cómo quieres verlo, qué conectar</string>
     <string name="settings_start_you_credit">Crédito de RHOBEAR: %1$s disponible</string>

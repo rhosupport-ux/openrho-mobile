@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Вы вошли через %1$s</string>
+    <string name="settings_start_you_sign_in">Войти</string>
+    <string name="settings_start_you_sign_out">Выйти</string>
+    <string name="settings_start_you_signed_out">Вы вышли</string>
+    <string name="settings_start_you_signed_out_note">Ваши чаты остаются на вашем компьютере.</string>
+    <string name="settings_start_you_credit">Баланс RHOBEAR: осталось %1$s</string>
+    <string name="settings_start_you_credit_unread">Сейчас не удалось проверить баланс RHOBEAR.</string>
+    <string name="settings_start_you_plan">Ваш тариф</string>
+    <string name="settings_start_you_plan_cancel">Отменить тариф</string>
+</resources>

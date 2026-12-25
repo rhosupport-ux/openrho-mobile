@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">ลบแชทนี้ไม่สำเร็จ</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">ยังตอบไม่เสร็จ หยุดก่อนหรือรอสักครู่</string>
+    <string name="local_answering_elsewhere">ยังตอบอยู่ในอีกแชท หยุดแชทนั้นก่อนหรือรอสักครู่</string>
+    <string name="local_text_only">โมเดลใน%1$sนี้อ่านได้เฉพาะข้อความ ส่งไปที่คอมพิวเตอร์ของคุณ</string>
+    <string name="local_no_words">โมเดลหยุดทำงานก่อนจะตอบ ลองเปลี่ยนคำพูด หรือเลือกโมเดลที่ใหญ่ขึ้น</string>
+    <string name="local_model_stopped">โมเดลใน%1$sนี้หยุดทำงาน ส่งข้อความอีกครั้ง หรือเลือกโมเดลที่เล็กลง</string>
+    <string name="local_left_the_app">การตอบหยุดลงเมื่อคุณออกจากแอป โมเดลใน%1$sนี้จะตอบได้เมื่อเปิดแอปอยู่เท่านั้น</string>
+    <string name="local_tool_stopped">หยุดแล้ว</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">การลงชื่อเข้าใช้ถูกปิด จึงไม่มีการเปลี่ยนแปลง แตะอีกครั้งเมื่อคุณพร้อม</string>
+    <string name="local_connector_sign_in_failed">ลงชื่อเข้าใช้ที่นี่ไม่สำเร็จ หากผู้สร้างตัวเชื่อมต่อให้คีย์มา ให้วางคีย์แล้วลองอีกครั้ง</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">ไม่มีการตอบกลับจากที่อยู่นี้ โปรดตรวจสอบที่อยู่ และตรวจดูว่า%1$sนี้เชื่อมต่ออินเทอร์เน็ตอยู่</string>
+</resources>

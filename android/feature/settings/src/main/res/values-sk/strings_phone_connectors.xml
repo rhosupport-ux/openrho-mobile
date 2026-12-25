@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Konektory na tomto %1$s</string>
+    <string name="settings_phone_connectors_intro">Tento %1$s komunikuje s konektorom priamo. To, čo mu model pošle, opustí tento %1$s; zakaždým sa vás najprv opýta.</string>
+    <string name="settings_phone_connectors_no_model">Žiadny model tu zatiaľ konektory nepodporuje. Tie, ktoré to dokážu, to uvádzajú na predchádzajúcej stránke.</string>
+    <string name="settings_phone_connectors_ours">Pripojiť RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Naše vlastné nástroje. Prihlásite sa iba raz.</string>
+    <string name="settings_phone_connectors_ours_footer">Niektoré z jeho nástrojov využívajú váš kredit RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Iný podľa adresy</string>
+    <string name="settings_phone_connectors_key">Kľúč</string>
+    <string name="settings_phone_connectors_key_show">Mám k nemu kľúč</string>
+    <string name="settings_phone_connectors_connect">Pripojiť sa</string>
+    <string name="settings_phone_connectors_another_footer">Funguje akýkoľvek MCP server. Ak vyžaduje prihlásenie, otvorí sa jeho stránka. Kľúč zostane na tomto %1$s.</string>
+    <string name="settings_phone_connectors_pick">Vybrať jeho nástroje</string>
+    <string name="settings_phone_connectors_on">%1$d z %2$d nástrojov zapnutých</string>
+    <string name="settings_phone_connectors_check">Skontrolovať znova</string>
+    <string name="settings_phone_connectors_remove">Odstrániť</string>
+    <string name="settings_phone_connectors_remove_title">Odstrániť tento konektor?</string>
+    <string name="settings_phone_connectors_remove_more">Modely na tomto %1$s už nebudú môcť používať %2$s a budete z neho odhlásení.</string>
+    <string name="settings_phone_connectors_keep">Ponechať</string>
+    <string name="settings_phone_connectors_footer">Model v telefóne dokáže rozlíšiť najviac %1$d nástrojov. Zapnite tie, ktoré potrebujete.</string>
+</resources>

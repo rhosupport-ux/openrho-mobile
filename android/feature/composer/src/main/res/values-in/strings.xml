@@ -198,9 +198,9 @@
     <string name="composer_guard_wipe">menghapus %1$s</string>
     <string name="composer_guard_delete_folder">menghapus seluruh folder %1$s</string>
     <string name="composer_guard_delete_many">menghapus banyak berkas di %1$s</string>
-    <string name="composer_guard_delete_outside">menghapus %1$s, di luar folder sesi ini</string>
+    <string name="composer_guard_delete_outside">menghapus %1$s, di luar folder obrolan ini</string>
     <string name="composer_guard_delete_work">membuang pekerjaan yang tidak tersimpan di Git</string>
-    <string name="composer_guard_overwrite">mengubah %1$s, di luar folder sesi ini</string>
+    <string name="composer_guard_overwrite">mengubah %1$s, di luar folder obrolan ini</string>
     <string name="composer_guard_send_mail">mengirim email atas nama Anda</string>
     <string name="composer_guard_send_web">mengirim sesuatu ke %1$s</string>
     <string name="composer_guard_send_github">memposting di GitHub atas nama Anda</string>
@@ -213,11 +213,11 @@
     <string name="composer_guard_money">membelanjakan uang: %1$s</string>
     <string name="composer_guard_secret_read">membaca %1$s, tempat kunci atau kata sandi berada</string>
     <string name="composer_guard_secret_write">mengubah %1$s, tempat kunci atau kata sandi berada</string>
-    <string name="composer_guard_install_add">memasang %1$s di komputer ini</string>
+    <string name="composer_guard_install_add">menginstal %1$s di komputer ini</string>
     <string name="composer_guard_install_remove">menghapus %1$s dari komputer ini</string>
     <string name="composer_guard_install_connector">menambahkan konektor %1$s</string>
     <string name="composer_guard_system_admin">bekerja sebagai administrator</string>
-    <string name="composer_guard_system_startup">menjalankan sesuatu sendiri di komputer ini</string>
+    <string name="composer_guard_system_startup">menjalankan sesuatu secara otomatis di komputer ini</string>
     <string name="composer_guard_system_firewall">mengubah firewall atau perlindungan virus</string>
     <string name="composer_guard_system_settings">mengubah pengaturan komputer ini</string>
     <string name="composer_guard_rules">mengubah apa yang boleh dilakukan sendiri</string>
@@ -231,6 +231,12 @@
     <string name="composer_guard_connector_send">mengirim sesuatu dengan %1$s</string>
     <string name="composer_guard_connector_delete">menghapus sesuatu di %1$s</string>
     <string name="composer_guard_connector_unmarked">menggunakan %1$s, yang tidak memberi tahu apakah mengubah sesuatu</string>
+    <string name="composer_guard_private">%1$s akan dibaca oleh %2$s melalui %3$s.</string>
+    <string name="composer_guard_private_unknown">%1$s akan dibaca oleh model yang tidak diketahui namanya oleh komputer ini.</string>
+    <string name="composer_guard_private_mail">Email Anda</string>
+    <string name="composer_guard_private_keys">Berkas kunci</string>
+    <string name="composer_guard_private_server">Konten server</string>
+    <string name="composer_guard_private_other">Hal pribadi Anda</string>
     <string name="composer_guard_where">Di mana</string>
     <string name="composer_guard_to">Untuk</string>
     <string name="composer_guard_about">Tentang</string>
@@ -245,7 +251,7 @@
     <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
     <string name="composer_guard_look_only">Hanya melihat</string>
     <string name="composer_guard_may_change">Boleh mengubah</string>
-    <string name="composer_guard_scope_chat">Di sesi ini</string>
+    <string name="composer_guard_scope_chat">Di obrolan ini</string>
     <string name="composer_guard_scope_folder">Di folder ini</string>
     <string name="composer_guard_scope_server">Di server ini</string>
     <string name="composer_guard_scope_connector">Dengan konektor ini</string>
@@ -259,7 +265,7 @@
     <string name="composer_guard_allowed_from_now">Diizinkan sejak sekarang: %1$s. Batalkan di Pengaturan, Yang Boleh Dilakukannya.</string>
     <string name="composer_guard_scope_selected">Dipilih</string>
     <string name="composer_guard_yes_once">Ya, sekali saja</string>
-    <string name="composer_guard_yes_chat">Ya, di sesi ini</string>
+    <string name="composer_guard_yes_chat">Ya, di obrolan ini</string>
     <string name="composer_guard_always">Selalu…</string>
     <string name="composer_guard_asked_each_time">Ditanya setiap kali</string>
     <string name="composer_guard_always_allow">Izinkan selalu</string>

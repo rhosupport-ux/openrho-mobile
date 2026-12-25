@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Không thể kết nối với %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Không thể kết nối với %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">máy chủ</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Tên</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Gói trên Tài khoản Google này thuộc về một tài khoản RHOBEAR khác. Hãy đăng nhập bằng tài khoản đó để dùng.</string>
     <string name="app_plans_paid_not_open">Bạn đã thanh toán, nhưng chúng tôi chưa mở được gói của bạn. Bạn sẽ không phải trả hai lần.</string>
     <string name="app_plans_failed">Không lấy được gói. Hãy thử lại.</string>
+    <string name="app_plans_you_renews">Gia hạn vào %1$s</string>
+    <string name="app_plans_you_ends">Kết thúc vào %1$s</string>
+    <string name="app_plans_you_google">Google quản lý gói này, nên bạn hãy hủy trên trang của Google.</string>
+    <string name="app_plans_you_ended">Gói của bạn kết thúc vào %1$s. Bạn vẫn giữ mọi thứ cho đến lúc đó.</string>
+    <string name="app_plans_cancel_title">Hủy %1$s?</string>
+    <string name="app_plans_cancel_did_since">Những gì bạn đã làm từ %1$s</string>
+    <string name="app_plans_cancel_did">Những gì bạn đã làm</string>
+    <string name="app_plans_cancel_until">Gói của bạn dùng được đến %1$s. Bạn vẫn giữ mọi thứ cho đến lúc đó. Sau đó, tín dụng từ gói này sẽ hết hạn.</string>
+    <string name="app_plans_cancel_credit">Tín dụng bạn tự mua vẫn là của bạn.</string>
+    <string name="app_plans_cancel_why">Vì sao? Bạn chỉ cần chia sẻ nếu muốn.</string>
+    <string name="app_plans_cancel_why_costs">Chi phí quá cao</string>
+    <string name="app_plans_cancel_why_unused">Tôi không dùng nhiều</string>
+    <string name="app_plans_cancel_why_missing">Còn thiếu tính năng</string>
+    <string name="app_plans_cancel_why_broken">Có thứ không hoạt động</string>
+    <string name="app_plans_cancel_why_once">Chỉ cần dùng một lần</string>
+    <string name="app_plans_cancel_keep">Giữ lại gói</string>
+    <string name="app_plans_cancel_at_google">Hủy trên Google</string>
     <string name="app_plans_delete_first">Google Play vẫn đang gia hạn gói của bạn. Hãy hủy ở đó trước, rồi xóa tài khoản.</string>
     <string name="app_pairing_invalid_code">Đó không phải là mã ghép cặp OpenRho. Trong OpenRho desktop trên máy chủ của bạn, mở Cài đặt → Ghép cặp, rồi quét mã QR hoặc sao chép liên kết của nó.</string>
     <string name="app_pairing_unusable_address">Không thể dùng “%1$s” từ mã ghép cặp này vì địa chỉ này %2$s.</string>

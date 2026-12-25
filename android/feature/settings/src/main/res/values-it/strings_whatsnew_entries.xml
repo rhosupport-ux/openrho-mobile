@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Il nome accanto al modello è l\'agente che risponde. Toccalo per sceglierne un altro.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Impostazioni › Modelli nasconde i modelli che non usi mai.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Impostazioni › Sessioni ha suoni discreti per una risposta terminata o una domanda. Sono disattivati finché non li attivi.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Piano ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Salta e accelera</string>

@@ -54,6 +54,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Обавештења</string>
     <string name="settings_email_support">Пошаљи е-пошту подршци</string>
+    <string name="settings_privacy_policy">Политика приватности</string>
+    <string name="settings_notifications_kind_other_agents">Питања вашег Claude или Codex-а</string>
     <string name="settings_notifications_off_footer">Добијајте обавештење кад се сесија заврши, постави питање или тражи дозволу.</string>
     <string name="settings_notifications_blocked_footer">Обавештења за OpenRho су искључена у Android подешавањима.</string>
     <string name="settings_notifications_unsupported_footer">Овај сервер не подржава обавештења. Ажурирајте OpenRho на вашем серверу.</string>
@@ -94,6 +96,39 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Дозволи овом телефону да додаје кључеве</string>
+    <string name="settings_keydoor_let_in">Одобри овај телефон</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s још увек не препознаје овај телефон. Одобрите га једном, па ћете овде видети његове добављаче и моћи ћете да додајете кључеве са било ког места.</string>
+    <string name="settings_keydoor_start">Скенирај код</string>
+    <string name="settings_keydoor_hint">На рачунару отворите Machines у OpenRho-у и изаберите Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_no_camera">Немате камеру?</string>
+    <string name="settings_keydoor_use_digits">Уместо тога користите број</string>
+    <string name="settings_keydoor_without_camera">На рачунару отворите Machines у OpenRho-у и изаберите Let a Phone Add Keys. Ради и помоћу броја.</string>
+    <string name="settings_keydoor_camera_off">Дозволите приступ камери у Подешавањима да бисте скенирали код на рачунару или уместо тога користите број.</string>
+    <string name="settings_keydoor_digits">На рачунару изаберите „No camera?“ испод кода и унесите овај број:</string>
+    <string name="settings_keydoor_answer">Затим унесите четири цифре које приказује ваш рачунар:</string>
+    <string name="settings_keydoor_answer_label">Четири цифре</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Нису праве цифре. Преостао је још %1$d покушај.</item>
+        <item quantity="few">Нису праве цифре. Преостала су још %1$d покушаја.</item>
+        <item quantity="other">Нису праве цифре. Преостало је још %1$d покушаја.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Уместо тога скенирај код</string>
+    <string name="settings_keydoor_connecting">Повезивање са %1$s…</string>
+    <string name="settings_keydoor_connected">Повезано са %1$s</string>
+    <string name="settings_keydoor_other_code">То је други код. Скенирајте онај испод Let a Phone Add Keys на рачунару.</string>
+    <string name="settings_keydoor_unsupported">OpenRho на %1$s је сувише стар за ово. Ажурирајте га тамо, па покушајте поново.</string>
+    <string name="settings_keydoor_closed">Тај код је истекао. Поново изаберите Let a Phone Add Keys на рачунару.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s није рачунар који приказује код, па ништа није повезано. Прво пређите на тај рачунар, па покушајте поново.</string>
+    <string name="settings_keydoor_wrong_digits">Три погрешна покушаја. Почните поново са новим цифрама.</string>
+    <string name="settings_keydoor_unreachable">Повезивање са %1$s није успело. Проверите да ли је укључен и да ли је OpenRho отворен.</string>
+    <string name="settings_keydoor_other">То није успело. Покушајте поново.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s још увек не препознаје овај телефон. Прво му дозволите да додаје кључеве.</string>
+    <string name="settings_keydoor_key_gone">Тај кључ више није на %1$s.</string>
+    <string name="settings_keydoor_key_format">Ово не изгледа као API кључ.</string>
+    <string name="settings_keydoor_key_refused">%1$s не може да сачува тај кључ.</string>
+    <string name="settings_keydoor_key_footer">Само %1$s може да отвори кључ. Сачуван је тамо и ниједан телефон га не може прочитати.</string>
+    <string name="settings_keydoor_away_footer">Кључеви се чувају на %1$s. Одавде можете додати OpenAI и Google кључеве. Све остало се ради на рачунару.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Везе</string>
@@ -172,6 +207,16 @@
     <string name="settings_connections_sign_out_title">Одјавити се са %1$s свуда?</string>
     <string name="settings_connections_remove_description">%1$s престаје да користи овај налог на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Потребна пријава</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">Дозвољено</string>
+    <string name="settings_connectors_may_ask">Питај</string>
+    <string name="settings_connectors_may_never">Никада</string>
+    <string name="settings_connectors_may_reads">Читање</string>
+    <string name="settings_connectors_allow_title">Дозволити %1$s?</string>
+    <string name="settings_connectors_allow_away">Користиће %1$s без питања, такође и на вашем рачунару.</string>
+    <string name="settings_connectors_no_lock">Овај телефон нема закључавање екрана. Подесите га у подешавањима Android-а, па поново изаберите Дозвољено.</string>
+    <string name="settings_connectors_may_note">Питај: агенти питају сваки пут пре коришћења. Дозвољено: питају само пре слања или брисања. Никада: ниједан агент ово не користи. Читање, док не изаберете: агенти читају помоћу овога и питају пре него што нешто измене.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Укључено</string>
     <string name="settings_value_off">Искључено</string>
@@ -302,6 +347,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Да бисте видели или уклонили телефоне који могу да приступе рачунару, отворите Machines у OpenRho-у на њему.</string>
     <string name="settings_servers_header">Сервери</string>
     <string name="settings_servers_edit_server">Уреди %1$s…</string>
     <string name="settings_servers_rename_message">Назив користи само овај %1$s. Оставите празно да се користи назив самог сервера.</string>

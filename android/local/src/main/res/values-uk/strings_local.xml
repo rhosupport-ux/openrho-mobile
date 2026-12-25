@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Не вдалося видалити цей чат</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Ще відповідає. Спершу зупиніть або зачекайте.</string>
+    <string name="local_answering_elsewhere">Ще відповідає в іншому чаті. Спершу зупиніть той чи зачекайте.</string>
+    <string name="local_text_only">Модель на цьому пристрої (%1$s) розуміє лише текст. Надішліть це на свій комп\'ютер.</string>
+    <string name="local_no_words">Модель зупинилася до того, як відповіла. Сформулюйте інакше або виберіть більшу модель.</string>
+    <string name="local_model_stopped">Модель на цьому пристрої (%1$s) зупинилася. Надішліть повідомлення ще раз або виберіть меншу модель.</string>
+    <string name="local_left_the_app">Відповідь зупинилася, коли ви вийшли із застосунку. Модель на цьому пристрої (%1$s) може відповідати лише тоді, коли застосунок відкритий.</string>
+    <string name="local_tool_stopped">Зупинено</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Вхід було закрито, тому нічого не змінилося. Торкніться знову, коли будете готові.</string>
+    <string name="local_connector_sign_in_failed">Увійти тут не вдалося. Якщо розробник конектора надав вам ключ, вставте його та спробуйте знову.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">За цією адресою немає відповіді. Перевірте її та переконайтеся, що цей пристрій (%1$s) підключено до інтернету.</string>
+</resources>

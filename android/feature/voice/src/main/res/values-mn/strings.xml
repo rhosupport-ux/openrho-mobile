@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Дуу хоолой</string>
     <string name="voice_replay_track_delegator">Ажил хуваарилагч</string>
     <string name="voice_replay_track_tools">Хэрэгслүүд</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Түлхүүрийг шалгах</string>
+    <string name="voice_maker_problem_add_key">Компьютер дээрээ түлхүүр нэмэх</string>
+    <string name="voice_maker_problem_no_credit">Кредит дууссан</string>
+    <string name="voice_maker_says_key_refused">%1$s таны компьютер дээрх түлхүүрийг хүлээж авсангүй.</string>
+    <string name="voice_maker_says_no_key">%1$s-д таны компьютер дээр түлхүүр алга.</string>
+    <string name="voice_maker_says_no_credit">%1$s-д кредит үлдээгүй байна.</string>
+    <string name="voice_maker_says_too_long">%1$s тийм их текстийг уншиж чадсангүй.</string>
+    <string name="voice_maker_says_unsupported">%1$s тэр хоолойгоор уншиж чадахгүй.</string>
+    <string name="voice_maker_reads_instead">%1$s Таны %2$s үүнийг уншина.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%2$s тутамд %1$s кредит</item>
+        <item quantity="other">%2$s тутамд %1$s кредит</item>
+    </plurals>
 </resources>

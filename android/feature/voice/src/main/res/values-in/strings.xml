@@ -195,14 +195,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Periksa kunci</string>
-    <string name="voice_maker_problem_add_key">Tambah kunci di server Anda</string>
+    <string name="voice_maker_problem_add_key">Tambah kunci di komputer Anda</string>
     <string name="voice_maker_problem_no_credit">Kredit habis</string>
     <string name="voice_maker_problem_busy">Sibuk. Coba lagi sebentar</string>
     <string name="voice_maker_problem_too_long">Terlalu panjang untuknya</string>
     <string name="voice_maker_problem_unsupported">Tidak bisa dengan model ini</string>
     <string name="voice_maker_problem_maker_down">Tidak menjawab</string>
-    <string name="voice_maker_says_key_refused">%1$s tidak menerima kunci di server Anda.</string>
-    <string name="voice_maker_says_no_key">%1$s tidak punya kunci di server Anda.</string>
+    <string name="voice_maker_says_key_refused">%1$s tidak menerima kunci di komputer Anda.</string>
+    <string name="voice_maker_says_no_key">%1$s tidak memiliki kunci di komputer Anda.</string>
     <string name="voice_maker_says_no_credit">%1$s sudah tidak punya kredit.</string>
     <string name="voice_maker_says_busy">%1$s sedang sibuk sekarang.</string>
     <string name="voice_maker_says_too_long">%1$s tidak bisa membaca teks sebanyak itu.</string>

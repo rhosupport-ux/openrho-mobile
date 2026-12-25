@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s මකා දැමුවා. %2$s නැවත නිදහස් විය.</string>
+    <string name="settings_phone_models_note_deleted">%1$s මකා දැමුවා.</string>
+    <string name="settings_phone_models_empty">මෙම %1$s හි තවම කිසිවක් නැත.</string>
+    <string name="settings_phone_models_empty_offered">මෙම %1$s හි තවම කිසිවක් නැත. \'මෙහි හොඳින් ධාවනය වේ\' යටතේ ඇති ආකෘති මෙයට ගැළපේ.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">නිර්මාපකයා මෙම ගොනුව ඉවත් කර ඇත. කිසිවක් සුරැකුණේ නැත. එය ලැයිස්තුවෙන් ඉවත් කරන්න.</string>
+    <string name="settings_phone_models_wrong_file">ගොනුව එහි ඇඟිලි සලකුණට නොගැළපුණු බැවින් ඉවත දැමීය. කිසිවක් තබා ගත්තේ නැත. නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_remove">ඉවත් කරන්න</string>
+    <string name="settings_phone_models_delete_title">මෙම ආකෘතිය මකන්නද?</string>
+    <string name="settings_phone_models_delete_message_empty">මෙම ආකෘතිය ලැයිස්තුවෙන් ඉවත් වේ. ඔබට පසුව එය නැවත ලබාගත හැක.</string>
+    <string name="settings_phone_models_search_wrong_key">මෙම %1$s හි සුරැකි යතුර Hugging Face පිළිගත්තේ නැත. පහතින් අලුත් එකක් අලවන්න.</string>
+    <string name="settings_phone_models_files_none">මෙම %1$s ට කියවිය හැකි කිසිදු ගොනුවක් මෙම ආකෘතියෙහි නැත.</string>
+
+    <string name="settings_phone_models_own_key">මගේම යතුර භාවිත කරන්න</string>
+    <string name="settings_phone_models_key_title">ඔබේ Hugging Face යතුර</string>
+    <string name="settings_phone_models_key_asked">මෙම ආකෘතියට යතුරක් අවශ්‍යයි</string>
+    <string name="settings_phone_models_key_field">ඔබේ Hugging Face යතුර</string>
+    <string name="settings_phone_models_key_saved">යතුරක් සුරැකී ඇත. එය වෙනස් කිරීමට වෙනත් එකක් අලවන්න.</string>
+    <string name="settings_phone_models_key_check">යතුර පරීක්ෂා කරන්න</string>
+    <string name="settings_phone_models_key_works">Hugging Face මෙම යතුර පිළිගනී.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face එම යතුර පිළිගත්තේ නැත. පිටුවෙන් එය පරීක්ෂා කර නැවත අලවන්න.</string>
+    <string name="settings_phone_models_key_none">තවම යතුරක් සුරැකී නැත. පළමුව ඔබේ යතුර අලවන්න.</string>
+    <string name="settings_phone_models_key_offline">අන්තර්ජාලය නොමැති බැවින් දැන් යතුර පරීක්ෂා කළ නොහැක. සම්බන්ධ වූ පසු නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_phone_models_key_failed">යතුර පරීක්ෂා කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+</resources>

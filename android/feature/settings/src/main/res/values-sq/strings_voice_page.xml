@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Ky është mikrofoni në kutinë e mesazhit. Në një bisedë të drejtpërdrejtë, AI dëgjon vetë: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android të dëgjon dhe flet; përgjigjet vetë modeli i kësaj bisede. Pa tast.</string>
+    <string name="settings_voice_page_own_key_note">Me tastin tënd %1$s</string>
+    <string name="settings_voice_page_key_header">Taste për biseda të drejtpërdrejta</string>
+    <string name="settings_voice_page_key_footer">Vetëm një model zëri i drejtpërdrejtë kërkon një të tillë. Tasti i OpenAI ose xAI mbetet në këtë pajisje, kurse tasti i Google shkon në kompjuterin tënd. Për bisedat e tua funksionon çdo ofrues.</string>
+    <string name="settings_voice_page_key_chats">Taste për bisedat e tua</string>
+    <string name="settings_voice_page_key_google">Ky është një tast Google. Bisedat në Google kalojnë përmes kompjuterit tënd: shtoje tastin atje.</string>
+    <string name="settings_voice_page_key_chat">Ky është një tast %1$s. Zëri kërkon një tast OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Kërkon një tast në kompjuterin tënd</string>
+    <string name="settings_voice_page_maker_make_key">Krijo një tast te %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Zgjedhja e një modeli e pastaj e një zëri përcakton se si %1$s i lexon përgjigjet e tua.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Butoni i luajtjes luan një fjali, rreth %1$d karaktere, duke përdorur kredinë tënde në %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Ndalo %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Luan një fjali duke përdorur kredinë tënde në %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Kur ndalon së foluri, %1$s i shkruan fjalët e tua, me tastin në kompjuterin tënd. Nëse nuk përgjigjet, fjalët e këtij %2$s mbeten.</string>
+    <string name="settings_voice_page_maker_reads_footer">Çdo përgjigje e përfunduar në bisedën që po shikon lexohet vetvetiu, me tastin në kompjuterin tënd. Nëse krijuesi nuk përgjigjet, %1$s yt e lexon dhe e thotë këtë.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Prek Dëgjo poshtë një përgjigjeje për ta dëgjuar të lexuar nga krijuesi që zgjedh këtu.</string>
+</resources>

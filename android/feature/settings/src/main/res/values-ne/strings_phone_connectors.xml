@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">यो %1$s मा कनेक्टरहरू</string>
+    <string name="settings_phone_connectors_intro">यो %1$s ले सिधै कनेक्टरसँग कुराकानी गर्छ। मोडेलले यसमा लेखेका कुरा यो %1$s बाट बाहिर जान्छ; प्रत्येक पटक, यसले पहिले तपाईंलाई सोध्छ।</string>
+    <string name="settings_phone_connectors_no_model">यहाँको कुनै पनि मोडेलले अझै यसलाई प्रयोग गर्न सक्दैन। प्रयोग गर्न सक्ने मोडेलहरूले यसभन्दा अघिल्लो पृष्ठमा त्यसो भन्छन्।</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR जडान गर्नुहोस्</string>
+    <string name="settings_phone_connectors_ours_more">हाम्रा आफ्नै उपकरणहरू। तपाईं एक पटक साइन इन गर्नुहोस्।</string>
+    <string name="settings_phone_connectors_ours_footer">यसका केही उपकरणहरूले तपाईंको RHOBEAR क्रेडिट प्रयोग गर्छन्।</string>
+    <string name="settings_phone_connectors_another">यसको ठेगाना अनुसार अर्को</string>
+    <string name="settings_phone_connectors_key">कुञ्जी</string>
+    <string name="settings_phone_connectors_key_show">मसँग यसको कुञ्जी छ</string>
+    <string name="settings_phone_connectors_connect">जडान गर्नुहोस्</string>
+    <string name="settings_phone_connectors_another_footer">कुनै पनि MCP सर्भरले काम गर्छ। यदि यसलाई साइन इन चाहिन्छ भने, यसको पृष्ठ खुल्छ। कुञ्जी यो %1$s मै रहन्छ।</string>
+    <string name="settings_phone_connectors_pick">यसका उपकरणहरू छान्नुहोस्</string>
+    <string name="settings_phone_connectors_on">%2$d मध्ये %1$d उपकरण चालु</string>
+    <string name="settings_phone_connectors_check">फेरि जाँच गर्नुहोस्</string>
+    <string name="settings_phone_connectors_remove">हटाउनुहोस्</string>
+    <string name="settings_phone_connectors_remove_title">यो कनेक्टर हटाउने?</string>
+    <string name="settings_phone_connectors_remove_more">यो %1$s मा रहेका मोडेलहरूले अब %2$s प्रयोग गर्न सक्ने छैनन्, र तपाईं यहाँबाट यसमा साइन आउट हुनुहुनेछ।</string>
+    <string name="settings_phone_connectors_keep">राख्नुहोस्</string>
+    <string name="settings_phone_connectors_footer">फोनको मोडेलले %1$d वटा सम्म उपकरणहरू अलग राख्न सक्छ। आफूलाई चाहिनेहरू चालु गर्नुहोस्।</string>
+</resources>

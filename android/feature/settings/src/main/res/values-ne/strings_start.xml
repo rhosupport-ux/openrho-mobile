@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">%1$s सँग साइन इन गरिएको</string>
+    <string name="settings_start_you_sign_in">साइन इन गर्नुहोस्</string>
+    <string name="settings_start_you_sign_out">साइन आउट</string>
+    <string name="settings_start_you_signed_out">साइन आउट भयो</string>
+    <string name="settings_start_you_signed_out_note">तपाईंका च्याटहरू तपाईंको कम्प्युटरमै रहन्छन्।</string>
+    <string name="settings_start_you_credit">RHOBEAR क्रेडिट: %1$s बाँकी</string>
+    <string name="settings_start_you_credit_unread">अहिले तपाईंको RHOBEAR क्रेडिट पढ्न सकिएन।</string>
+    <string name="settings_start_you_plan">तपाईंको प्लान</string>
+    <string name="settings_start_you_plan_cancel">प्लान रद्द गर्नुहोस्</string>
+</resources>

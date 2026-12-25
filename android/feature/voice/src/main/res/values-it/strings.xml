@@ -199,14 +199,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Controlla la chiave</string>
-    <string name="voice_maker_problem_add_key">Aggiungi una chiave sul tuo server</string>
+    <string name="voice_maker_problem_add_key">Aggiungi una chiave sul tuo computer</string>
     <string name="voice_maker_problem_no_credit">Credito esaurito</string>
     <string name="voice_maker_problem_busy">Occupato. Riprova tra un momento</string>
     <string name="voice_maker_problem_too_long">Testo troppo lungo</string>
     <string name="voice_maker_problem_unsupported">Non supportato da questo modello</string>
     <string name="voice_maker_problem_maker_down">Non risponde</string>
-    <string name="voice_maker_says_key_refused">%1$s non ha accettato la chiave sul tuo server.</string>
-    <string name="voice_maker_says_no_key">%1$s non ha una chiave sul tuo server.</string>
+    <string name="voice_maker_says_key_refused">%1$s non ha accettato la chiave sul tuo computer.</string>
+    <string name="voice_maker_says_no_key">%1$s non ha una chiave sul tuo computer.</string>
     <string name="voice_maker_says_no_credit">%1$s non ha più credito.</string>
     <string name="voice_maker_says_busy">%1$s è occupato adesso.</string>
     <string name="voice_maker_says_too_long">%1$s non può leggere così tanto testo.</string>

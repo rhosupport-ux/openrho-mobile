@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Ovoz</string>
     <string name="voice_replay_track_delegator">Ish topshiruvchi</string>
     <string name="voice_replay_track_tools">Vositalar</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Kalitni tekshirish</string>
+    <string name="voice_maker_problem_add_key">Kompyuteringizga kalit qo‘shing</string>
+    <string name="voice_maker_problem_no_credit">Kredit tugagan</string>
+    <string name="voice_maker_says_key_refused">%1$s kompyuteringizdagi kalitni qabul qilmadi.</string>
+    <string name="voice_maker_says_no_key">%1$s kompyuteringizda kaliti yo‘q.</string>
+    <string name="voice_maker_says_no_credit">%1$s da kredit qolmadi.</string>
+    <string name="voice_maker_says_too_long">%1$s buncha matnni o‘qiy olmadi.</string>
+    <string name="voice_maker_says_unsupported">%1$s bu ovozda o‘qiy olmaydi.</string>
+    <string name="voice_maker_reads_instead">%1$s Sizning %2$s buni o‘qiydi.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit %2$s ga</item>
+        <item quantity="other">%1$s kredit %2$s ga</item>
+    </plurals>
 </resources>

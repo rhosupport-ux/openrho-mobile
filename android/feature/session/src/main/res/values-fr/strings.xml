@@ -152,7 +152,7 @@
     <string name="session_guard_mode_big">Me demander pour les grandes actions</string>
     <string name="session_guard_mode_go">Avancer tout seul</string>
     <string name="session_guard_go_sign_description">« Avancer tout seul » est activé. Rien ne vous est demandé. Appuyez pour être de nouveau consulté sur les grandes actions.</string>
-    <string name="session_guard_switch_on_computer">Activez-le sur votre serveur</string>
+    <string name="session_guard_switch_on_computer">Activez-le sur votre ordinateur</string>
     <string name="session_read_answers_aloud">Lire les réponses à voix haute</string>
     <string name="session_export">Exporter</string>
     <string name="session_export_markdown">Markdown</string>
@@ -350,8 +350,8 @@
     <string name="session_stop_description">Arrêter</string>
     <string name="session_talk_title">Parler avec Rho</string>
     <string name="session_talk_how">Dites ce que vous voulez et mettez en pause : Rho répond à voix haute. Parlez par-dessus, ou appuyez sur le ballon, pour l’arrêter.</string>
-    <string name="session_talk_stays_here">Gratuit, sans clé. Votre voix reste sur cet appareil ; seuls les mots vont à cette session.</string>
-    <string name="session_talk_leaves">Aucune clé nécessaire. Cet appareil ne sait pas encore convertir la voix en mots dans votre langue tout seul, c’est donc son service vocal qui le fait sur les serveurs du constructeur. Les mots vont à cette session.</string>
+    <string name="session_talk_stays_here">Gratuit, aucune clé nécessaire. Votre voix reste sur cet appareil ; seuls les mots sont envoyés dans cette discussion.</string>
+    <string name="session_talk_leaves">Aucune clé nécessaire. Cet appareil ne peut pas encore transformer la voix en mots lui-même dans votre langue, son service vocal s’en charge donc sur les serveurs du fabricant. Les mots sont envoyés dans cette discussion.</string>
     <string name="session_talk_needs_key">La voix que vous avez choisie n’a pas encore de clé. En attendant, vous pouvez parler gratuitement.</string>
     <string name="session_talk_needs_update">La voix que vous avez choisie demande une version plus récente d’OpenRho sur votre serveur. En attendant, vous pouvez parler gratuitement.</string>
     <string name="session_talk_start">Démarrer la conversation</string>
@@ -398,7 +398,7 @@
     <string name="session_chat_connectors_loading">Chargement…</string>
     <string name="session_chat_connectors_empty">Ce serveur n’offre aucun connecteur.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Utilise un peu plus : %1$s</string>
+    <string name="session_chat_connectors_each">Lit un peu plus : %1$s jetons</string>
     <string name="session_chat_connectors_not_ready">Non connecté</string>
     <string name="session_chat_connectors_connect_hint">Connectez-le sur votre serveur.</string>
     <!-- %1$s is a rounded number, such as 290. -->

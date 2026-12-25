@@ -12,6 +12,8 @@
     <string name="drawer_catch_up_swipe_mark_read">ทำเครื่องหมายว่า\nอ่านแล้ว</string>
     <string name="drawer_catch_up_swipe_keep_unread">คงสถานะ\nยังไม่อ่าน</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">ปิดรายการเซสชัน</string>
 
@@ -19,6 +21,7 @@
     <string name="drawer_delete_session_title">ลบ “%1$s” ไหม?</string>
     <string name="drawer_delete_session_message">เซสชันนี้จะถูกลบจากเซิร์ฟเวอร์และหายไปจากทุกแอปที่เชื่อมต่อ</string>
     <string name="drawer_new_session">เซสชันใหม่</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">เริ่มโทรด้วยเสียง</string>
 
     <!-- Archived page -->
@@ -124,6 +127,7 @@
     <string name="drawer_row_pinned_state">ปักหมุดแล้ว</string>
     <string name="drawer_row_muted_state">ปิดเสียงแล้ว</string>
     <string name="drawer_row_hidden_state">ซ่อนอยู่</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">ยังไม่อ่าน</string>
     <string name="drawer_row_unsent_failed_state">ส่งไม่ได้</string>
     <string name="drawer_row_unsent_sending_state">กำลังส่ง</string>

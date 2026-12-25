@@ -3,12 +3,12 @@
     <string name="local_this_phone">Questo telefono</string>
     <string name="local_this_tablet">Questo tablet</string>
     <string name="local_chat_gone">Questa sessione è stata eliminata</string>
-    <string name="local_chat_delete_failed">Impossibile eliminare questa sessione</string>
+    <string name="local_chat_delete_failed">Impossibile eliminare questa chat</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Impossibile salvare questa sessione su questo %1$s</string>
     <string name="local_still_answering">Sta ancora rispondendo. Interrompila prima, oppure attendi.</string>
-    <string name="local_answering_elsewhere">Sta ancora rispondendo in un\'altra sessione. Interrompi quella prima, oppure attendi.</string>
-    <string name="local_text_only">Il modello su questo %1$s legge solo testo. Invia questo al tuo server.</string>
+    <string name="local_answering_elsewhere">Sta ancora rispondendo in un\'altra chat. Interrompila prima o attendi.</string>
+    <string name="local_text_only">Il modello su questo %1$s legge solo testo. Invialo al tuo computer.</string>
     <string name="local_no_words">Il modello si è fermato prima di rispondere. Prova con altre parole, o scegli un modello più grande.</string>
     <string name="local_model_stopped">Il modello su questo %1$s si è fermato. Invia di nuovo il messaggio, o scegli un modello più piccolo.</string>
     <string name="local_left_the_app">La risposta si è interrotta quando hai lasciato l\'app. Un modello su questo %1$s può rispondere solo con l\'app aperta.</string>

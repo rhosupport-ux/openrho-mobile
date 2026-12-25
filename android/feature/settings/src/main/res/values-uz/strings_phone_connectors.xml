@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Bu %1$sdagi ulagichlar</string>
+    <string name="settings_phone_connectors_intro">Bu %1$s ulagich bilan to‘g‘ridan-to‘g‘ri bog‘lanadi. Model unga yozgan ma’lumot bu %1$sdan tashqariga chiqadi; har safar u avval sizdan so‘raydi.</string>
+    <string name="settings_phone_connectors_no_model">Bu yerdagi birorta model hozircha undan foydalana olmaydi. Foydalana oladiganlari bundan oldingi sahifada ko‘rsatilgan.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR’ni ulash</string>
+    <string name="settings_phone_connectors_ours_more">O‘z vositalarimiz. Bir marta kirasiz.</string>
+    <string name="settings_phone_connectors_ours_footer">Uning ba’zi vositalari sizning RHOBEAR balansingizdan foydalanadi.</string>
+    <string name="settings_phone_connectors_another">Boshqasi, manzili bo‘yicha</string>
+    <string name="settings_phone_connectors_key">Kalit</string>
+    <string name="settings_phone_connectors_key_show">Menda buning uchun kalit bor</string>
+    <string name="settings_phone_connectors_connect">Ulanish</string>
+    <string name="settings_phone_connectors_another_footer">Har qanday MCP serveri ishlaydi. Agar tizimga kirish talab qilinsa, uning sahifasi ochiladi. Kalit bu %1$sda qoladi.</string>
+    <string name="settings_phone_connectors_pick">Vositalarini tanlash</string>
+    <string name="settings_phone_connectors_on">%2$d ta vositadan %1$d tasi yoniq</string>
+    <string name="settings_phone_connectors_check">Qayta tekshirish</string>
+    <string name="settings_phone_connectors_remove">Olib tashlash</string>
+    <string name="settings_phone_connectors_remove_title">Bu ulagich olib tashlansinmi?</string>
+    <string name="settings_phone_connectors_remove_more">Bu %1$sdagi modellar endi %2$s dan foydalana olmaydi va siz bu yerda undan chiqasiz.</string>
+    <string name="settings_phone_connectors_keep">Qoldirish</string>
+    <string name="settings_phone_connectors_footer">Telefondagi model bir vaqtda %1$d tagacha vositani ajrata oladi. Keraklilarini yoqing.</string>
+</resources>

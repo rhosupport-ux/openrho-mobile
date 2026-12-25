@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Ses</string>
     <string name="voice_replay_track_delegator">Görev devredici</string>
     <string name="voice_replay_track_tools">Araçlar</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Anahtarı kontrol edin</string>
+    <string name="voice_maker_problem_add_key">Sunucunuza anahtar ekleyin</string>
+    <string name="voice_maker_problem_no_credit">Kredi tükendi</string>
+    <string name="voice_maker_says_key_refused">%1$s sunucunuzdaki anahtarı kabul etmedi.</string>
+    <string name="voice_maker_says_no_key">%1$s sunucunuzda bir anahtara sahip değil.</string>
+    <string name="voice_maker_says_no_credit">%1$s için kredi kalmadı.</string>
+    <string name="voice_maker_says_too_long">%1$s bu kadar çok metni okuyamadı.</string>
+    <string name="voice_maker_says_unsupported">%1$s bu sesle okuyamıyor.</string>
+    <string name="voice_maker_reads_instead">%1$s Bunu sizin %2$s okuyor.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%2$s başına %1$s kredi</item>
+        <item quantity="other">%2$s başına %1$s kredi</item>
+    </plurals>
 </resources>

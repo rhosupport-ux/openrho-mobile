@@ -52,6 +52,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">အကြောင်းကြားချက်များ</string>
     <string name="settings_email_support">အကူအညီသို့ အီးမေးလ်ပို့ရန်</string>
+    <string name="settings_privacy_policy">ကိုယ်ရေးကိုယ်တာ မူဝါဒ</string>
+    <string name="settings_notifications_kind_other_agents">သင့်ကိုယ်ပိုင် Claude သို့မဟုတ် Codex မေးမြန်းမှုများ</string>
     <string name="settings_notifications_off_footer">စက်ရှင်တစ်ခု ပြီးဆုံးသည့်အခါ၊ မေးခွန်းမေးသည့်အခါ သို့မဟုတ် ခွင့်ပြုချက် လိုအပ်သည့်အခါ အကြောင်းကြားချက် ရယူပါ။</string>
     <string name="settings_notifications_blocked_footer">Android ဆက်တင်များတွင် OpenRho အတွက် အကြောင်းကြားချက်များကို ပိတ်ထားသည်။</string>
     <string name="settings_notifications_unsupported_footer">ဤဆာဗာသည် အကြောင်းကြားချက်များကို ပံ့ပိုးမထားပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
@@ -90,6 +92,37 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">ဤဖုန်းမှ သော့များ ထည့်ခွင့်ပြုရန်</string>
+    <string name="settings_keydoor_let_in">ဤဖုန်းကို ဝင်ခွင့်ပြုပါ</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s သည် ဤဖုန်းကို မသိသေးပါ။ တစ်ကြိမ် ဝင်ခွင့်ပြုလိုက်ပါ၊ ထို့နောက် ၎င်း၏ ဝန်ဆောင်မှုပေးသူများကို ဤနေရာတွင် တွေ့ရမည်ဖြစ်ပြီး မည်သည့်နေရာမှမဆို သော့များ ထည့်နိုင်ပါမည်။</string>
+    <string name="settings_keydoor_start">ကုဒ်ကို စကင်ဖတ်ပါ</string>
+    <string name="settings_keydoor_hint">သင့်ကွန်ပျူတာပေါ်ရှိ OpenRho တွင် Machines ကို ဖွင့်ပြီး Let a Phone Add Keys ကို ရွေးပါ။</string>
+    <string name="settings_keydoor_no_camera">ကင်မရာ မရှိဘူးလား?</string>
+    <string name="settings_keydoor_use_digits">နံပါတ်ကို အစားထိုးသုံးပါ</string>
+    <string name="settings_keydoor_without_camera">သင့်ကွန်ပျူတာပေါ်ရှိ OpenRho တွင် Machines ကို ဖွင့်ပြီး Let a Phone Add Keys ကို ရွေးပါ။ နံပါတ်ဖြင့်လည်း လုပ်ဆောင်နိုင်ပါသည်။</string>
+    <string name="settings_keydoor_camera_off">သင့်ကွန်ပျူတာပေါ်ရှိ ကုဒ်ကို စကင်ဖတ်ရန် ဆက်တင်များတွင် ကင်မရာသုံးခွင့် ပြုပါ၊ သို့မဟုတ် နံပါတ်ကို အစားထိုးသုံးပါ။</string>
+    <string name="settings_keydoor_digits">သင့်ကွန်ပျူတာတွင် ကုဒ်အောက်ရှိ “No camera?” ကို ရွေးပြီး ဤနံပါတ်ကို ရိုက်ထည့်ပါ-</string>
+    <string name="settings_keydoor_answer">ထို့နောက် သင့်ကွန်ပျူတာတွင် ပြထားသော ဂဏန်းလေးလုံးကို ရိုက်ထည့်ပါ-</string>
+    <string name="settings_keydoor_answer_label">ဂဏန်း ၄ လုံး</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">ဂဏန်းများ မမှန်ပါ။ နောက်ထပ် %1$d ကြိမ် စမ်းနိုင်ပါသေးသည်။</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">ကုဒ်ကို အစားထိုး စကင်ဖတ်ပါ</string>
+    <string name="settings_keydoor_connecting">%1$s သို့ ချိတ်ဆက်နေသည်…</string>
+    <string name="settings_keydoor_connected">%1$s သို့ ချိတ်ဆက်ပြီးပါပြီ</string>
+    <string name="settings_keydoor_other_code">ကုဒ် မတူပါ။ သင့်ကွန်ပျူတာပေါ်ရှိ Let a Phone Add Keys အောက်က ကုဒ်ကို စကင်ဖတ်ပါ။</string>
+    <string name="settings_keydoor_unsupported">%1$s ပေါ်ရှိ OpenRho သည် ဗားရှင်း အလွန်ဟောင်းနေပါသည်။ ထိုနေရာတွင် အပ်ဒိတ်လုပ်ပြီး ပြန်ကြိုးစားပါ။</string>
+    <string name="settings_keydoor_closed">ထိုကုဒ် သက်တမ်းကုန်သွားပါပြီ။ သင့်ကွန်ပျူတာတွင် Let a Phone Add Keys ကို နောက်တစ်ကြိမ် ရွေးပါ။</string>
+    <string name="settings_keydoor_not_that_computer">%1$s သည် ကုဒ်ပြထားသော ကွန်ပျူတာ မဟုတ်သဖြင့် မည်သည့်အရာမျှ မချိတ်ဆက်ခဲ့ပါ။ ထိုကွန်ပျူတာသို့ အရင်ပြောင်းပြီးမှ ပြန်ကြိုးစားပါ။</string>
+    <string name="settings_keydoor_wrong_digits">သုံးကြိမ် မှားယွင်းခဲ့သည်။ ဂဏန်းအသစ်များဖြင့် အစမှ ပြန်စပါ။</string>
+    <string name="settings_keydoor_unreachable">%1$s ကို ချိတ်ဆက်၍ မရပါ။ ၎င်းကို ဖွင့်ထားပြီး OpenRho ပွင့်နေခြင်း ရှိမရှိ စစ်ဆေးပါ။</string>
+    <string name="settings_keydoor_other">အဆင်မပြေပါ။ ပြန်ကြိုးစားပါ။</string>
+    <string name="settings_keydoor_unknown_phone">%1$s သည် ဤဖုန်းကို မသိသေးပါ။ သော့များ အရင်ထည့်ခွင့်ပြုပါ။</string>
+    <string name="settings_keydoor_key_gone">ထိုသော့သည် %1$s ပေါ်တွင် မရှိတော့ပါ။</string>
+    <string name="settings_keydoor_key_format">၎င်းသည် API သော့ ပုံစံ မဟုတ်ပါ။</string>
+    <string name="settings_keydoor_key_refused">%1$s သည် ထိုသော့ကို မသိမ်းဆည်းနိုင်ပါ။</string>
+    <string name="settings_keydoor_key_footer">Only %1$s ကသာ သော့ကို ဖွင့်နိုင်သည်။ ၎င်းကို ထိုနေရာတွင် သိမ်းထားပြီး မည်သည့်ဖုန်းကမျှ ပြန်ဖတ်၍ မရပါ။</string>
+    <string name="settings_keydoor_away_footer">သော့များကို %1$s ပေါ်တွင် သိမ်းထားသည်။ ဤနေရာမှ OpenAI နှင့် Google သော့များကို ထည့်နိုင်သည်။ အခြားအရာအားလုံးကို သင့်ကွန်ပျူတာတွင် ပြုလုပ်ရမည်ဖြစ်သည်။</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">ချိတ်ဆက်မှုများ</string>
@@ -166,6 +199,16 @@
     <string name="settings_connections_sign_out_title">နေရာအားလုံးတွင် %1$s မှ အကောင့်ထွက်မလား?</string>
     <string name="settings_connections_remove_description">%1$s သည် %2$s တွင် ဤအကောင့်ကို ဆက်လက်အသုံးပြုတော့မည် မဟုတ်ပါ။</string>
     <string name="settings_connections_needs_sign_in">အကောင့်ဝင်ရန် လိုအပ်သည်</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">ခွင့်ပြုထားသည်</string>
+    <string name="settings_connectors_may_ask">မေးမြန်းရန်</string>
+    <string name="settings_connectors_may_never">ဘယ်တော့မှ မလုပ်ရန်</string>
+    <string name="settings_connectors_may_reads">ဖတ်ရုံသာ</string>
+    <string name="settings_connectors_allow_title">%1$s ကို ခွင့်ပြုမလား?</string>
+    <string name="settings_connectors_allow_away">သင့်ကွန်ပျူတာတွင်လည်း သင့်ကို မမေးဘဲ %1$s ကို အသုံးပြုပါမည်။</string>
+    <string name="settings_connectors_no_lock">ဤဖုန်းတွင် မျက်နှာပြင်လော့ခ် မရှိပါ။ Android ဆက်တင်များတွင် တစ်ခု သတ်မှတ်ပြီးမှ ခွင့်ပြုထားသည် ကို ထပ်ရွေးပါ။</string>
+    <string name="settings_connectors_may_note">မေးမြန်းရန်- အေးဂျင့်များသည် ၎င်းကို မသုံးမီ အမြဲမေးပါမည်။ ခွင့်ပြုထားသည်- ပို့ခြင်း သို့မဟုတ် ဖျက်ခြင်းမပြုမီသာ မေးပါမည်။ ဘယ်တော့မှ မလုပ်ရန်- မည်သည့်အေးဂျင့်မျှ သုံးမည်မဟုတ်ပါ။ ဖတ်ရုံသာ (သင်မရွေးမချင်း)- အေးဂျင့်များသည် ၎င်းဖြင့် ဖတ်ရှုမည်ဖြစ်ပြီး တစ်စုံတစ်ခု မပြောင်းလဲမီ မေးပါမည်။</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ဖွင့်</string>
     <string name="settings_value_off">ပိတ်</string>
@@ -292,6 +335,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">ကွန်ပျူတာသို့ ချိတ်ဆက်နိုင်သည့် ဖုန်းများကို ကြည့်ရန် သို့မဟုတ် ဖယ်ရှားရန် ထိုကွန်ပျူတာရှိ OpenRho တွင် Machines ကို ဖွင့်ပါ။</string>
     <string name="settings_servers_header">ဆာဗာများ</string>
     <string name="settings_servers_edit_server">%1$s ကို တည်းဖြတ်ပါ…</string>
     <string name="settings_servers_rename_message">ဤ %1$s မှာသာ ဤအမည်ကို သုံးပါမည်။ ဆာဗာကိုယ်ပိုင်အမည် သုံးရန် အလွတ်ထားပါ။</string>

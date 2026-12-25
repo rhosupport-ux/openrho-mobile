@@ -2,12 +2,24 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Աշխատում է</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <!-- %1$s is a time of day -->
+    <!-- The limit of the person's plan -->
+    <string name="session_state_stopped">Կանգնեցված է</string>
+    <string name="session_state_stopped_error">Կանգնեցված է՝ սխալ</string>
+    <string name="session_state_stopped_credit">Կանգնեցված է՝ միջոցները սպառվել են</string>
+    <string name="session_state_stopped_limit">Կանգնեցված է՝ պլանի սահմանաչափ</string>
+    <string name="session_state_stopped_by_you">Կանգնեցված է՝ ձեր կողմից</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <!-- %1$s is the name of a branch -->
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Ցույց տալ աշխատող ենթագործակալները, սկրիպտներն ու Shell-երը</string>
     <string name="session_background_work_collapsed_description">Ծալված</string>
     <string name="session_background_work_expanded_description">Ընդարձակված</string>
     <string name="session_background_work_open_subagent_label">Բացել ենթագործակալի նիստը</string>
     <string name="session_background_work_show_shell_label">Ցույց տալ Shell-ի ելքը</string>
+    <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Ցույց տալ նպատակը</string>
     <string name="session_goal_following">Հետևում է նպատակին</string>
@@ -80,6 +92,13 @@
     <string name="session_fork">Ստեղծել ճյուղ</string>
     <string name="session_toggle_on_description">Միացված</string>
     <string name="session_toggle_off_description">Անջատված</string>
+    <string name="session_guard_menu_title">Որքա՞ն ազատ կարող է աշխատել</string>
+    <string name="session_guard_mode_ask">Նախ հարցնել ինձ</string>
+    <string name="session_guard_mode_big">Հարցնել կարևոր բաների դեպքում</string>
+    <string name="session_guard_mode_go">Պարզապես գործել</string>
+    <string name="session_guard_go_sign_description">«Պարզապես գործել»-ը միացված է: Ոչինչ չի հարցվում: Հպեք՝ կարևոր բաների մասին նորից հարցնելու համար:</string>
+    <string name="session_guard_switch_on_computer">Միացրեք ձեր համակարգչում</string>
+    <string name="session_read_answers_aloud">Բարձրաձայն կարդալ պատասխանները</string>
     <string name="session_export">Արտահանում</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +107,8 @@
     <string name="session_sheet_unknown_description">Անհայտ</string>
     <string name="session_sheet_context_tokens">%1$s թոքեն</string>
     <string name="session_sheet_cost">Արժեք</string>
+    <string name="session_timers_delete">Ջնջել ժամաչափը</string>
+    <string name="session_timers_delete_title">Ջնջե՞լ այս ժամաչափը</string>
     <string name="session_sheet_media">Մեդիա</string>
     <string name="session_sheet_media_value">Ֆայլեր և հղումներ</string>
     <string name="session_delete_session">Ջնջել նիստը</string>
@@ -150,6 +171,7 @@
     <string name="session_menu_export_expanded_description">Ընդարձակված</string>
     <string name="session_menu_export_collapsed_description">Ծալված</string>
     <string name="session_info">Նիստի տվյալները</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
     <string name="session_load_failed_title">Չհաջողվեց բեռնել նիստը</string>
     <string name="session_location_share_failed_title">Չհաջողվեց կիսվել տեղանքով</string>
@@ -252,6 +274,10 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Ուղարկել հաղորդագրություն</string>
     <string name="session_stop_description">Կանգնեցնել</string>
+    <string name="session_talk_how">Ասեք ձեր ուզածը և դադար տվեք. Rho-ն կպատասխանի բարձրաձայն: Կանգնեցնելու համար խոսեք նրա խոսելու ընթացքում կամ հպեք գնդակին:</string>
+    <string name="session_talk_stays_here">Անվճար է, բանալի պետք չէ: Ձեր ձայնը մնում է այս սարքում. այս չատ են ուղարկվում միայն բառերը:</string>
+    <string name="session_talk_leaves">Բանալի պետք չէ: Այս սարքը դեռ չի կարող ինքնուրույն ձեր լեզվով խոսքը վերածել բառերի, ուստի խոսքի ծառայությունը դա անում է արտադրողի սերվերներում: Բառերն ուղարկվում են այս չատ:</string>
+    <string name="session_talk_needs_key">Ձեր ընտրած ձայնը դեռ բանալի չունի: Մինչ այդ կարող եք խոսել անվճար:</string>
     <string name="session_start_voice_call_description">Սկսել ձայնային զանգ</string>
     <string name="session_model_level_default">Լռելյայն</string>
 
@@ -287,6 +313,11 @@
     <string name="session_move_failed_reason">Չհաջողվեց տեղափոխել նիստը</string>
     <string name="session_delivery_waiting_to_send">Սպասում է ուղարկման</string>
     <string name="session_create_failed">Չհաջողվեց ստեղծել նիստը։</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <!-- %1$s is the connector's name. -->
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Կարդում է մի փոքր ավելին՝ %1$s թոքեն</string>
+    <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_switch_agent_failed">Չհաջողվեց փոխել գործակալը՝ %1$s</string>
     <string name="session_switch_model_failed">Չհաջողվեց փոխել մոդելը՝ %1$s</string>
     <string name="session_pending_send_now_failed_details">Չհաջողվեց հիմա ուղարկել սպասող հաղորդագրությունը՝ %1$s</string>

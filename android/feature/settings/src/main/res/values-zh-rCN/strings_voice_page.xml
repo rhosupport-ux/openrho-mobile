@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">这就是消息框里的麦克风。在实时通话中，AI 会自己听：%1$s。</string>
+    <string name="settings_voice_page_free_note">Android 负责听你说和开口说；回答由这个会话自己的模型给出。无需密钥。</string>
+    <string name="settings_voice_page_own_key_note">使用你自己的 %1$s 密钥</string>
+    <string name="settings_voice_page_key_header">实时通话用的密钥</string>
+    <string name="settings_voice_page_key_footer">只有实时语音模型才需要。OpenAI 或 xAI 的密钥留在这台设备上，Google 的密钥要放在你的电脑上。会话用哪个提供商都可以。</string>
+    <string name="settings_voice_page_key_chats">会话用的密钥</string>
+    <string name="settings_voice_page_key_google">这是 Google 密钥。Google 通话要通过你的电脑运行：请把密钥添加到电脑上。</string>
+    <string name="settings_voice_page_key_chat">这是 %1$s 密钥。语音需要 OpenAI 密钥。</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">需要在你的电脑上放一个密钥</string>
+    <string name="settings_voice_page_maker_make_key">在 %1$s 创建密钥</string>
+    <string name="settings_voice_page_maker_speaks_footer">先选模型再选声音，%1$s 就是这样朗读你的回答的。</string>
+    <string name="settings_voice_page_maker_paid_play_footer">播放按钮会播放一句话，大约 %1$d 个字符，用你在 %2$s 的额度。</string>
+    <string name="settings_voice_page_maker_stop">停止 %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">用你在 %1$s 的额度播放一句话</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">你停止说话后，%1$s 会用你电脑上的密钥把你说的话转成文字。如果它没有响应，这个 %2$s 的原文会保留下来。</string>
+    <string name="settings_voice_page_maker_reads_footer">你正在看的会话里，每条已完成的回答都会自动朗读，用的是你电脑上的密钥。如果该厂商没有响应，就用你的 %1$s 朗读并告诉你。</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">在回答下面点击“聆听”，就能听到你在这里选的厂商朗读它。</string>
+</resources>

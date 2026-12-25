@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Nie udało się usunąć tego czatu</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Wciąż odpowiada. Najpierw zatrzymaj lub poczekaj.</string>
+    <string name="local_answering_elsewhere">Wciąż odpowiada w innym czacie. Najpierw go zatrzymaj lub poczekaj.</string>
+    <string name="local_text_only">Model na tym %1$s odczytuje tylko tekst. Wyślij to na swój komputer.</string>
+    <string name="local_no_words">Model zatrzymał się przed udzieleniem odpowiedzi. Napisz to innymi słowami lub wybierz większy model.</string>
+    <string name="local_model_stopped">Model na tym %1$s zatrzymał się. Wyślij wiadomość ponownie lub wybierz mniejszy model.</string>
+    <string name="local_left_the_app">Odpowiedź zatrzymała się po wyjściu z aplikacji. Model na tym %1$s może odpowiadać tylko wtedy, gdy aplikacja jest otwarta.</string>
+    <string name="local_tool_stopped">Zatrzymano</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Logowanie zostało zamknięte, więc nic się nie zmieniło. Dotknij ponownie, gdy będziesz gotowy.</string>
+    <string name="local_connector_sign_in_failed">Logowanie tutaj nie powiodło się. Jeśli twórca konektora dał ci klucz, wklej go i spróbuj ponownie.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Brak odpowiedzi pod tym adresem. Sprawdź go oraz upewnij się, że ten %1$s ma połączenie z internetem.</string>
+</resources>

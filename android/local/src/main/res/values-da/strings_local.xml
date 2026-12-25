@@ -3,12 +3,12 @@
     <string name="local_this_phone">Denne telefon</string>
     <string name="local_this_tablet">Denne tablet</string>
     <string name="local_chat_gone">Denne session er væk</string>
-    <string name="local_chat_delete_failed">Kunne ikke slette denne session</string>
+    <string name="local_chat_delete_failed">Kunne ikke slette denne chat</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Kunne ikke gemme denne session på denne %1$s</string>
     <string name="local_still_answering">Besvarer stadig. Stop det først, eller vent.</string>
-    <string name="local_answering_elsewhere">Besvarer stadig i en anden session. Stop den først, eller vent.</string>
-    <string name="local_text_only">Modellen på denne %1$s kan kun læse tekst. Send det til din server.</string>
+    <string name="local_answering_elsewhere">Svarer stadig i en anden chat. Stop den først, eller vent.</string>
+    <string name="local_text_only">Modellen på denne %1$s læser kun tekst. Send dette til din computer.</string>
     <string name="local_no_words">Modellen stoppede, før den svarede. Sig det med andre ord, eller vælg en større model.</string>
     <string name="local_model_stopped">Modellen på denne %1$s stoppede. Send beskeden igen, eller vælg en mindre model.</string>
     <string name="local_left_the_app">Svaret stoppede, da du forlod appen. En model på denne %1$s kan kun svare, mens appen er åben.</string>

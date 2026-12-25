@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">რა უფლება აქვს</string>
-    <string name="settings_may_do_every_chat">ყოველი სესია</string>
-    <string name="settings_may_do_every_chat_footer">ერთი სესიისთვის ეს იმ სესიის მენიუში იცვლება. ყოველი სესიისთვის შეცვალეთ თქვენ სერვერზე.</string>
+    <string name="settings_may_do_every_chat">ყველა ჩატი</string>
+    <string name="settings_may_do_every_chat_footer">ერთი ჩატისთვის შეცვალეთ ამ ჩატის მენიუში. ყველა ჩატისთვის კი თქვენს კომპიუტერზე შეცვალეთ.</string>
     <string name="settings_may_do_mode_ask">ჯერ მკითხოს</string>
     <string name="settings_may_do_mode_big">დიდ საქმეებზე ჰკითხოს</string>
     <string name="settings_may_do_mode_go">შეუფერხებლად იმუშაოს</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s-ის აუქმება</string>
     <string name="settings_may_do_take_back_footer">ერთის აუქმების შემდეგ ის ისევ ჰკითხავს.</string>
-    <string name="settings_may_do_place_chat">ერთ სესიაში</string>
+    <string name="settings_may_do_place_chat">ერთ ჩატში</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">%1$s საქაღალდეში</string>
     <string name="settings_may_do_place_one_folder">ერთ საქაღალდეში</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">%1$s-ით</string>
     <string name="settings_may_do_place_one_connector">ერთ ინტეგრაციაზე</string>
-    <string name="settings_may_do_place_everywhere">ამ სერვერზე ყველგან</string>
-    <string name="settings_may_do_place_computer">ამ სერვერზე</string>
+    <string name="settings_may_do_place_everywhere">ყველგან ამ კომპიუტერზე</string>
+    <string name="settings_may_do_place_computer">ამ კომპიუტერზე</string>
     <string name="settings_may_do_load_failed_title">ნებართვების ჩატვირთვა ვერ მოხერხდა</string>
-    <string name="settings_may_do_update_title">OpenRho-ს განაახლეთ თქვენს სერვერზე</string>
+    <string name="settings_may_do_update_title">განაახლეთ OpenRho თქვენს კომპიუტერზე</string>
     <string name="settings_may_do_update_description">სერვერზე დაყენებული ვერსია ჯერ არ ფლობს ამ სიას.</string>
 </resources>

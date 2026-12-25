@@ -190,4 +190,18 @@
     <string name="voice_replay_track_voice">声</string>
     <string name="voice_replay_track_delegator">デリゲーター</string>
     <string name="voice_replay_track_tools">ツール</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">キーを確認</string>
+    <string name="voice_maker_problem_add_key">パソコンにキーを追加</string>
+    <string name="voice_maker_problem_no_credit">クレジット切れ</string>
+    <string name="voice_maker_says_key_refused">%1$sがパソコンのキーを受け付けませんでした。</string>
+    <string name="voice_maker_says_no_key">パソコンに%1$sのキーがありません。</string>
+    <string name="voice_maker_says_no_credit">%1$sのクレジットが残っていません。</string>
+    <string name="voice_maker_says_too_long">%1$sはこの長さのテキストを読み上げられませんでした。</string>
+    <string name="voice_maker_says_unsupported">%1$sはその声で読み上げられません。</string>
+    <string name="voice_maker_reads_instead">%1$s 代わりに%2$sが読み上げます。</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%2$sあたり%1$sクレジット</item>
+    </plurals>
 </resources>

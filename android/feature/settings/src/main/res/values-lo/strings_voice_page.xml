@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">ນັ້ນແມ່ນໄມໂຄຣໂຟນຢູ່ໃນກ່ອງຂໍ້ຄວາມ. ໃນການລົມສົດ AI ຈະຟັງດ້ວຍຕົນເອງ: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android ຟັງເຈົ້າແລະເວົ້າ; ຕົວແບບຂອງແຊັດນີ້ຕອບ. ບໍ່ຕ້ອງມີລະຫັດ.</string>
+    <string name="settings_voice_page_own_key_note">ດ້ວຍລະຫັດ %1$s ຂອງເຈົ້າເອງ</string>
+    <string name="settings_voice_page_key_header">ລະຫັດສຳລັບການລົມສົດ</string>
+    <string name="settings_voice_page_key_footer">ສະເພາະຕົວແບບສຽງສົດເທົ່ານັ້ນທີ່ຕ້ອງໃຊ້ລະຫັດ. ລະຫັດ OpenAI ຫຼື xAI ຈະຢູ່ເທິງອຸປະກອນນີ້, ລະຫັດ Google ຈະຢູ່ໃນຄອມພິວເຕີຂອງເຈົ້າ. ສຳລັບແຊັດຂອງເຈົ້າ ຜູ້ໃຫ້ບໍລິການໃດກໍໃຊ້ໄດ້.</string>
+    <string name="settings_voice_page_key_chats">ລະຫັດສຳລັບແຊັດຂອງເຈົ້າ</string>
+    <string name="settings_voice_page_key_google">ນັ້ນແມ່ນລະຫັດ Google. ການລົມ Google ແລ່ນຜ່ານຄອມພິວເຕີຂອງເຈົ້າ: ເພີ່ມລະຫັດຢູ່ທີ່ນັ້ນ.</string>
+    <string name="settings_voice_page_key_chat">ນັ້ນແມ່ນລະຫັດ %1$s. ສຽງຕ້ອງໃຊ້ລະຫັດ OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">ຕ້ອງມີລະຫັດຢູ່ໃນຄອມພິວເຕີຂອງເຈົ້າ</string>
+    <string name="settings_voice_page_maker_make_key">ສ້າງລະຫັດຢູ່ %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">ການເລືອກຕົວແບບ ແລ້ວເລືອກສຽງ ແມ່ນວິທີທີ່ %1$s ໃຊ້ອ່ານຄຳຕອບຂອງເຈົ້າ.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">ປຸ່ມຫຼິ້ນຈະຫຼິ້ນໜຶ່ງປະໂຫຍກ, ປະມານ %1$d ຕົວອັກສອນ, ໂດຍໃຊ້ເຄຣດິດຂອງເຈົ້າຢູ່ %2$s.</string>
+    <string name="settings_voice_page_maker_stop">ຢຸດ %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">ຫຼິ້ນໜຶ່ງປະໂຫຍກໂດຍໃຊ້ເຄຣດິດຂອງເຈົ້າຢູ່ %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">ເມື່ອເຈົ້າເຊົາເວົ້າ, %1$s ຈະຂຽນຄຳເວົ້າຂອງເຈົ້າລົງ, ໂດຍໃຊ້ລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ. ຖ້າມັນບໍ່ຕອບ, ຄຳເວົ້າຂອງ %2$s ນີ້ຈະຍັງຄົງຢູ່.</string>
+    <string name="settings_voice_page_maker_reads_footer">ທຸກຄຳຕອບທີ່ສຳເລັດໃນແຊັດທີ່ເຈົ້າເບິ່ງຈະຖືກອ່ານເອງ, ໂດຍໃຊ້ລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ. ຖ້າຜູ້ສ້າງບໍ່ຕອບ, %1$s ຂອງເຈົ້າຈະອ່ານມັນ ແລະ ບອກໃຫ້ຮູ້.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">ແຕະ ຟັງ ຢູ່ກ້ອງຄຳຕອບ ເພື່ອຟັງການອ່ານຈາກຜູ້ສ້າງທີ່ເຈົ້າເລືອກຢູ່ນີ້.</string>
+</resources>

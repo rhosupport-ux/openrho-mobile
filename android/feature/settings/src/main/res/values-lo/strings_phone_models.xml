@@ -66,4 +66,18 @@
     <string name="settings_phone_models_search_more">ແຕ່ລະໄຟລ໌ບອກວ່າມັນຈະແລ່ນຢູ່ນີ້ແນວໃດ ກ່ອນທີ່ເຈົ້າຈະດາວໂຫຼດ.</string>
     <string name="settings_phone_models_search_field">ຊື່ຕົວແບບ ຫຼື ຜູ້ສ້າງ</string>
     <string name="settings_phone_models_search_hint">ພິມຢ່າງໜ້ອຍສອງຕົວອັກສອນ.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face ບໍ່ຍອມຮັບລະຫັດທີ່ບັນທຶກໃນ %1$s ນີ້. ວາງລະຫັດໃໝ່ຢູ່ລຸ່ມນີ້.</string>
+    <string name="settings_phone_models_files_none">ຕົວແບບນີ້ບໍ່ມີໄຟລ໌ທີ່ %1$s ນີ້ອ່ານໄດ້.</string>
+
+    <string name="settings_phone_models_own_key">ໃຊ້ລະຫັດຂອງຂ້ອຍເອງ</string>
+    <string name="settings_phone_models_key_title">ລະຫັດ Hugging Face ຂອງເຈົ້າ</string>
+    <string name="settings_phone_models_key_asked">ຕົວແບບນີ້ຕ້ອງການລະຫັດ</string>
+    <string name="settings_phone_models_key_field">ລະຫັດ Hugging Face ຂອງເຈົ້າ</string>
+    <string name="settings_phone_models_key_saved">ບັນທຶກລະຫັດແລ້ວ. ວາງລະຫັດອື່ນເພື່ອປ່ຽນ.</string>
+    <string name="settings_phone_models_key_check">ກວດລະຫັດ</string>
+    <string name="settings_phone_models_key_works">Hugging Face ຍອມຮັບລະຫັດນີ້.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face ບໍ່ຍອມຮັບລະຫັດນັ້ນ. ກວດເບິ່ງໃນໜ້າ ແລ້ວວາງໃໝ່.</string>
+    <string name="settings_phone_models_key_none">ຍັງບໍ່ໄດ້ບັນທຶກລະຫັດ. ວາງລະຫັດຂອງເຈົ້າກ່ອນ.</string>
+    <string name="settings_phone_models_key_offline">ບໍ່ມີອິນເຕີເນັດ ຈຶ່ງກວດລະຫັດດຽວນີ້ບໍ່ໄດ້. ລອງໃໝ່ເມື່ອມີອິນເຕີເນັດ.</string>
+    <string name="settings_phone_models_key_failed">ກວດລະຫັດບໍ່ໄດ້. ລອງໃໝ່.</string>
 </resources>

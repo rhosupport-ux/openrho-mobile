@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Энэ чатыг устгаж чадсангүй</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Хариулсаар байна. Эхлээд зогсоох эсвэл хүлээнэ үү.</string>
+    <string name="local_answering_elsewhere">Өөр чатад хариулсаар байна. Эхлээд түүнийг зогсооно уу, эсвэл хүлээнэ үү.</string>
+    <string name="local_text_only">Энэ %1$s дээрх загвар зөвхөн текст уншдаг. Үүнийг компьютертээ илгээнэ үү.</string>
+    <string name="local_no_words">Загвар хариулахаасаа өмнө зогссон. Өөр үгээр хэлэх эсвэл илүү том загвар сонгоно уу.</string>
+    <string name="local_model_stopped">Энэ %1$s дээрх загвар зогслоо. Мессежийг дахин илгээх эсвэл жижиг загвар сонгоно уу.</string>
+    <string name="local_left_the_app">Таныг аппаас гарах үед хариулалт зогссон. Энэ %1$s дээрх загвар нь апп нээлттэй үед л хариулж чадна.</string>
+    <string name="local_tool_stopped">Зогссон</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Нэвтрэлтийг хаасан тул юу ч өөрчлөгдсөнгүй. Бэлэн болсон үедээ дахин товшино уу.</string>
+    <string name="local_connector_sign_in_failed">Энд нэвтэрч чадсангүй. Хэрэв холбогч бүтээгч танд түлхүүр өгсөн бол түүнийг буулгаад дахин оролдоно уу.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Энэ хаягаас ямар ч хариу ирсэнгүй. Үүнийг болон энэ %1$s интернэтэд холбогдсон эсэхийг шалгана уу.</string>
+</resources>

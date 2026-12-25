@@ -194,4 +194,20 @@
     <string name="voice_replay_track_voice">Voce</string>
     <string name="voice_replay_track_delegator">Delegator</string>
     <string name="voice_replay_track_tools">Instrumente</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Verifică cheia</string>
+    <string name="voice_maker_problem_add_key">Adaugă o cheie pe calculatorul tău</string>
+    <string name="voice_maker_problem_no_credit">Credit epuizat</string>
+    <string name="voice_maker_says_key_refused">%1$s nu a acceptat cheia de pe calculatorul tău.</string>
+    <string name="voice_maker_says_no_key">%1$s nu are nicio cheie pe calculatorul tău.</string>
+    <string name="voice_maker_says_no_credit">%1$s nu mai are credit.</string>
+    <string name="voice_maker_says_too_long">%1$s nu a putut citi atât de mult text.</string>
+    <string name="voice_maker_says_unsupported">%1$s nu poate citi cu acea voce.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s tău citește acest text.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s credit pe %2$s</item>
+        <item quantity="few">%1$s credite pe %2$s</item>
+        <item quantity="other">%1$s de credite pe %2$s</item>
+    </plurals>
 </resources>

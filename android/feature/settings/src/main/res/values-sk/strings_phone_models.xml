@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Odstránené: %1$s. Uvoľnilo sa %2$s.</string>
+    <string name="settings_phone_models_note_deleted">Odstránené: %1$s.</string>
+    <string name="settings_phone_models_empty">Na tomto %1$s zatiaľ nič nie je.</string>
+    <string name="settings_phone_models_empty_offered">Na tomto %1$s zatiaľ nič nie je. Modely v sekcii Funguje tu dobre sú preň vhodné.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Autor tento súbor stiahol. Nič sa neuložilo. Odstráňte ho zo zoznamu.</string>
+    <string name="settings_phone_models_wrong_file">Súbor sa nezhodoval s kontrolným odtlačkom, preto bol zahodený. Nič sa neuložilo. Skúste to znova.</string>
+    <string name="settings_phone_models_remove">Odstrániť</string>
+    <string name="settings_phone_models_delete_title">Odstrániť tento model?</string>
+    <string name="settings_phone_models_delete_message_empty">Tento model sa odstráni zo zoznamu. Neskôr ho môžete znova získať.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face neprijal kľúč uložený na tomto %1$s. Nižšie prilepte nový.</string>
+    <string name="settings_phone_models_files_none">Tento model nemá žiadny súbor, ktorý by toto %1$s dokázalo prečítať.</string>
+
+    <string name="settings_phone_models_own_key">Použiť vlastný kľúč</string>
+    <string name="settings_phone_models_key_title">Váš kľúč Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Tento model vyžaduje kľúč</string>
+    <string name="settings_phone_models_key_field">Váš kľúč Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Kľúč je uložený. Ak ho chcete zmeniť, prilepte iný.</string>
+    <string name="settings_phone_models_key_check">Skontrolovať kľúč</string>
+    <string name="settings_phone_models_key_works">Hugging Face tento kľúč prijíma.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face tento kľúč neprijal. Skontrolujte ho na stránke a znova ho prilepte.</string>
+    <string name="settings_phone_models_key_none">Zatiaľ nie je uložený žiadny kľúč. Najprv prilepte svoj kľúč.</string>
+    <string name="settings_phone_models_key_offline">Chýba pripojenie na internet, takže kľúč sa teraz nedá skontrolovať. Skúste to znova po pripojení.</string>
+    <string name="settings_phone_models_key_failed">Kľúč sa nepodarilo skontrolovať. Skúste to znova.</string>
+</resources>

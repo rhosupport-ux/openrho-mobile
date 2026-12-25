@@ -3,12 +3,12 @@
     <string name="local_this_phone">Ponsel ini</string>
     <string name="local_this_tablet">Tablet ini</string>
     <string name="local_chat_gone">Sesi ini sudah hilang</string>
-    <string name="local_chat_delete_failed">Gagal menghapus sesi ini</string>
+    <string name="local_chat_delete_failed">Gagal menghapus obrolan ini</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Gagal menyimpan sesi ini di %1$s</string>
     <string name="local_still_answering">Masih menjawab. Hentikan dulu, atau tunggu.</string>
-    <string name="local_answering_elsewhere">Masih menjawab di sesi lain. Hentikan yang itu dulu, atau tunggu.</string>
-    <string name="local_text_only">Model di %1$s hanya membaca teks. Kirim ini ke komputer Anda.</string>
+    <string name="local_answering_elsewhere">Masih menjawab di obrolan lain. Hentikan yang itu dulu, atau tunggu.</string>
+    <string name="local_text_only">Model di %1$s ini hanya membaca teks. Kirim ini ke komputer Anda.</string>
     <string name="local_no_words">Model berhenti sebelum menjawab. Katakan dengan kata lain, atau pilih model lebih besar.</string>
     <string name="local_model_stopped">Model di %1$s berhenti. Kirim ulang pesan, atau pilih model lebih kecil.</string>
     <string name="local_left_the_app">Jawaban berhenti saat Anda keluar dari aplikasi. Model di %1$s hanya bisa menjawab saat aplikasi terbuka.</string>

@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Најави се</string>
     <string name="settings_start_you_sign_out">Одјави се</string>
     <string name="settings_start_you_signed_out">Одјавено</string>
-    <string name="settings_start_you_signed_out_note">Твоите сесии остануваат на твојот компјутер.</string>
+    <string name="settings_start_you_signed_out_note">Твоите разговори остануваат на твојот компјутер.</string>
     <string name="settings_start_you_about">За тебе</string>
     <string name="settings_start_you_about_note">Што правиш, како сакаш да го гледаш, што да се поврзе</string>
     <string name="settings_start_you_credit">Кредит RHOBEAR: %1$s останато</string>

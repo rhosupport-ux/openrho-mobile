@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">Gratis. En el idioma de tu teléfono, sin nada que descargar</string>
     <string name="settings_voice_page_hears_footer">Ese es el micrófono del cuadro de mensajes. En una llamada en vivo la IA escucha por sí sola: %1$s.</string>
     <string name="settings_voice_page_free_title">Gratis, en tu %1$s</string>
-    <string name="settings_voice_page_free_note">Android te escucha y habla; el modelo de esta sesión responde. Sin clave.</string>
+    <string name="settings_voice_page_free_note">Android te escucha y habla; responde el propio modelo de este chat. Sin clave.</string>
     <string name="settings_voice_page_free_footer">Rho habla con la voz que elijas en Habla.</string>
     <string name="settings_voice_page_free_value">El modelo de tu sesión</string>
     <string name="settings_voice_page_own_key_note">Con tu clave de %1$s</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s detecta solo cuándo has terminado. No hay nada que ajustar.</string>
     <string name="settings_voice_page_turns_realtime">Lo ajusto yo, con Realtime</string>
     <string name="settings_voice_page_key_header">Claves para llamadas en vivo</string>
-    <string name="settings_voice_page_key_footer">Solo un modelo de voz en vivo la necesita. Una clave de OpenAI o xAI se queda en este dispositivo; una clave de Google va en tu servidor. Para tus sesiones sirve cualquier proveedor.</string>
-    <string name="settings_voice_page_key_chats">Claves para tus sesiones</string>
-    <string name="settings_voice_page_key_google">Esa es una clave de Google. Las llamadas de Google pasan por tu servidor: añade la clave ahí.</string>
+    <string name="settings_voice_page_key_footer">Solo un modelo de voz en vivo necesita una. La clave de OpenAI o xAI se queda en este dispositivo; la de Google va en tu ordenador. Para tus chats sirve cualquier proveedor.</string>
+    <string name="settings_voice_page_key_chats">Claves para tus chats</string>
+    <string name="settings_voice_page_key_google">Esa es una clave de Google. Las llamadas de Google funcionan a través de tu ordenador: añade la clave allí.</string>
+    <string name="settings_voice_page_key_chat">Esa es una clave de %1$s. La voz necesita una clave de OpenAI.</string>
     <string name="settings_voice_page_read_answers">Leer respuestas en voz alta</string>
     <string name="settings_voice_page_read_answers_footer">Cada respuesta terminada de la sesión que estés viendo se lee sola. Un toque en el altavoz de debajo la detiene.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">En tu servidor</string>
     <string name="settings_voice_page_maker_own_address">Tu propia dirección</string>
     <string name="settings_voice_page_maker_add_another">Añadir otro</string>
-    <string name="settings_voice_page_maker_needs_key">Necesita una clave en tu servidor</string>
+    <string name="settings_voice_page_maker_needs_key">Necesita una clave en tu ordenador</string>
     <string name="settings_voice_page_maker_make_key">Crear una clave en %1$s</string>
     <string name="settings_voice_page_maker_asking">Pidiendo a %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s no respondió.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Detener %1$s</string>
     <string name="settings_voice_page_maker_playing">Reproduciendo</string>
     <string name="settings_voice_page_maker_play_hint">Reproduce una frase con tu crédito en %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Cuando dejes de hablar, %1$s anota tus palabras, con la clave en tu computadora. Si no responde, se quedan las palabras de tu %2$s.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Cuando dejas de hablar, %1$s escribe tus palabras con la clave de tu ordenador. Si no responde, se conservan las palabras de este %2$s.</string>
     <string name="settings_voice_page_maker_who_reads">Quién lee</string>
-    <string name="settings_voice_page_maker_reads_footer">Cada respuesta terminada de la sesión que ves se lee por sí sola, con la clave en tu computadora. Si el proveedor no responde, tu %1$s la lee y te lo dice.</string>
+    <string name="settings_voice_page_maker_reads_footer">Cada respuesta terminada en el chat que estás viendo se lee por sí sola con la clave de tu ordenador. Si el fabricante no responde, tu %1$s la lee y te lo dice.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Toca Escuchar debajo de una respuesta para oírla leída por el proveedor que elijas aquí.</string>
     <string name="settings_voice_page_maker_on_this_phone">En este teléfono</string>
     <string name="settings_voice_page_maker_on_this_tablet">En esta tableta</string>

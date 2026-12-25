@@ -190,4 +190,18 @@
     <string name="voice_replay_track_voice">សំឡេង</string>
     <string name="voice_replay_track_delegator">អ្នកផ្ទេរការងារ</string>
     <string name="voice_replay_track_tools">ឧបករណ៍</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">ពិនិត្យសោ</string>
+    <string name="voice_maker_problem_add_key">បន្ថែមសោលើកុំព្យូទ័ររបស់អ្នក</string>
+    <string name="voice_maker_problem_no_credit">អស់ក្រេឌីត</string>
+    <string name="voice_maker_says_key_refused">%1$s មិនព្រមទទួលសោនៅលើកុំព្យូទ័ររបស់អ្នកទេ។</string>
+    <string name="voice_maker_says_no_key">%1$s គ្មានសោនៅលើកុំព្យូទ័ររបស់អ្នកទេ។</string>
+    <string name="voice_maker_says_no_credit">%1$s គ្មានក្រេឌីតនៅសល់ទេ។</string>
+    <string name="voice_maker_says_too_long">%1$s មិនអាចអានអត្ថបទច្រើនបែបនេះបានទេ។</string>
+    <string name="voice_maker_says_unsupported">%1$s មិនអាចអានដោយប្រើសំឡេងនោះបានទេ។</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s របស់អ្នកអានមួយនេះ។</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%1$s ក្រេឌីតក្នុងមួយ %2$s</item>
+    </plurals>
 </resources>

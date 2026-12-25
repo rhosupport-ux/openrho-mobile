@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Inicia la sessió</string>
     <string name="settings_start_you_sign_out">Tanca la sessió</string>
     <string name="settings_start_you_signed_out">Sessió tancada</string>
-    <string name="settings_start_you_signed_out_note">Les teves sessions es queden al teu ordinador.</string>
+    <string name="settings_start_you_signed_out_note">Els teus xats es queden al teu ordinador.</string>
     <string name="settings_start_you_about">Sobre tu</string>
     <string name="settings_start_you_about_note">Què fas, com vols veure-ho, què connectar</string>
     <string name="settings_start_you_credit">Crèdit RHOBEAR: en queden %1$s</string>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Đó là micro trong ô tin nhắn. Khi đang gọi thoại, AI tự nghe: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android nghe và nói; mô hình riêng của phiên này sẽ trả lời. Không cần khóa.</string>
+    <string name="settings_voice_page_own_key_note">Với khóa %1$s của bạn</string>
+    <string name="settings_voice_page_key_header">Khóa cho cuộc gọi thoại</string>
+    <string name="settings_voice_page_key_footer">Chỉ mô hình giọng nói trực tiếp mới cần khóa. Khóa OpenAI hoặc xAI nằm trên thiết bị này, còn khóa Google thì đặt trên máy tính của bạn. Với các phiên của bạn, nhà cung cấp nào cũng dùng được.</string>
+    <string name="settings_voice_page_key_chats">Khóa cho các phiên của bạn</string>
+    <string name="settings_voice_page_key_google">Đó là khóa Google. Các cuộc gọi thoại Google chạy qua máy tính của bạn: hãy thêm khóa ở đó.</string>
+    <string name="settings_voice_page_key_chat">Đó là khóa %1$s. Giọng nói cần khóa OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Cần khóa trên máy tính của bạn</string>
+    <string name="settings_voice_page_maker_make_key">Tạo khóa ở %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Chọn mô hình rồi chọn giọng là cách %1$s đọc câu trả lời của bạn.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Nút phát sẽ đọc một câu, khoảng %1$d ký tự, trừ vào tiền tín dụng của bạn ở %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Dừng %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Đọc một câu, trừ tiền tín dụng của bạn ở %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Khi bạn ngừng nói, %1$s sẽ chép lại lời bạn, với khóa trên máy tính của bạn. Nếu nó không trả lời, phần lời của %2$s này vẫn còn.</string>
+    <string name="settings_voice_page_maker_reads_footer">Mọi câu trả lời đã xong trong phiên bạn đang xem đều tự được đọc, với khóa trên máy tính của bạn. Nếu nhà cung cấp không trả lời, %1$s của bạn sẽ đọc và cho bạn biết.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Chạm Nghe bên dưới một câu trả lời để nghe nhà cung cấp bạn chọn ở đây đọc.</string>
+</resources>

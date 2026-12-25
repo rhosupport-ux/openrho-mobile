@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Usunięto %1$s. %2$s znów jest wolne.</string>
+    <string name="settings_phone_models_note_deleted">Usunięto %1$s.</string>
+    <string name="settings_phone_models_empty">Na tym %1$s jeszcze nic nie ma.</string>
+    <string name="settings_phone_models_empty_offered">Na tym %1$s jeszcze nic nie ma. Pasują modele z sekcji Dobrze tu działa.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Twórca usunął ten plik. Nic nie zapisano. Usuń go z listy.</string>
+    <string name="settings_phone_models_wrong_file">Plik nie był zgodny z sumą kontrolną i został odrzucony. Nic nie zachowano. Spróbuj ponownie.</string>
+    <string name="settings_phone_models_remove">Usuń</string>
+    <string name="settings_phone_models_delete_title">Usunąć ten model?</string>
+    <string name="settings_phone_models_delete_message_empty">Ten model zniknie z listy. Możesz go pobrać później.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face nie zaakceptował klucza zapisanego na tym %1$s. Wklej poniżej nowy.</string>
+    <string name="settings_phone_models_files_none">Ten model nie ma pliku, który ten %1$s mógłby odczytać.</string>
+
+    <string name="settings_phone_models_own_key">Użyj własnego klucza</string>
+    <string name="settings_phone_models_key_title">Twój klucz Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Ten model wymaga klucza</string>
+    <string name="settings_phone_models_key_field">Twój klucz Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Klucz jest zapisany. Wklej inny, aby go zmienić.</string>
+    <string name="settings_phone_models_key_check">Sprawdź klucz</string>
+    <string name="settings_phone_models_key_works">Hugging Face akceptuje ten klucz.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face nie zaakceptował tego klucza. Sprawdź go na stronie i wklej ponownie.</string>
+    <string name="settings_phone_models_key_none">Brak zapisanego klucza. Najpierw wklej swój klucz.</string>
+    <string name="settings_phone_models_key_offline">Brak internetu, więc nie można teraz sprawdzić klucza. Spróbuj ponownie, gdy będzie dostępny.</string>
+    <string name="settings_phone_models_key_failed">Nie udało się sprawdzić klucza. Spróbuj ponownie.</string>
+</resources>

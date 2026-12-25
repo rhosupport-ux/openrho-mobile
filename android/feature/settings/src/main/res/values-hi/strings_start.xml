@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">साइन इन करें</string>
     <string name="settings_start_you_sign_out">साइन आउट</string>
     <string name="settings_start_you_signed_out">साइन आउट हो गए</string>
-    <string name="settings_start_you_signed_out_note">आपके सेशन आपके कंप्यूटर पर ही रहते हैं।</string>
+    <string name="settings_start_you_signed_out_note">आपकी चैट आपके कंप्यूटर पर ही रहती हैं।</string>
     <string name="settings_start_you_about">आपके बारे में</string>
     <string name="settings_start_you_about_note">आप क्या करते हैं, उसे कैसे दिखाना चाहते हैं, क्या कनेक्ट करना है</string>
     <string name="settings_start_you_credit">RHOBEAR क्रेडिट: %1$s बाकी</string>

@@ -13,6 +13,8 @@
     <string name="drawer_catch_up_swipe_mark_read">O‘qilgan deb\nbelgilash</string>
     <string name="drawer_catch_up_swipe_keep_unread">O‘qilmagan holda\nqoldirish</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Sessiyalar ro‘yxatini yopish</string>
 
@@ -20,6 +22,7 @@
     <string name="drawer_delete_session_title">“%1$s” o‘chirilsinmi?</string>
     <string name="drawer_delete_session_message">Bu sessiyani barcha mijozlar uchun serverdan o‘chiradi.</string>
     <string name="drawer_new_session">Yangi sessiya</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">Ovozli qo‘ng‘iroqni boshlash</string>
 
     <!-- Archived page -->
@@ -128,6 +131,7 @@
     <string name="drawer_row_pinned_state">Mahkamlangan</string>
     <string name="drawer_row_muted_state">Bildirishnomalar o‘chirilgan</string>
     <string name="drawer_row_hidden_state">Yashirilgan</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">O‘qilmagan</string>
     <string name="drawer_row_unsent_failed_state">Yuborib bo‘lmadi</string>
     <string name="drawer_row_unsent_sending_state">Yuborilmoqda</string>
