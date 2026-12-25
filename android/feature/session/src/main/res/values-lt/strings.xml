@@ -104,6 +104,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Pasirinkite, kur pradėti seansą</string>
     <string name="session_draft_computer_choose">Pasirinkite serverį</string>
+    <string name="session_place_copy">Kopijuoti kelią</string>
+    <string name="session_place_whole">Rodyti visą kelią</string>
+    <string name="session_place_search">Ieškokite arba įklijuokite kelią</string>
+    <string name="session_place_open_path">Atidaryti %1$s</string>
     <string name="session_project_choose_folder">Pasirinkite aplanką…</string>
     <string name="session_project_all_projects">Visi projektai</string>
     <string name="session_project_selected_description">Pasirinktas</string>

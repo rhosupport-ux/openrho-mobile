@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Hesin ambætari hevur ikki setusambindingar. Dagfør OpenRho á honum.</string>
     <string name="server_error_archiving_unsupported">Hesin ambætarin stuðlar ikki arkivering. Dagfør OpenRho á tínum ambætara.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Heimamappan hjá tær</string>
+    <string name="server_place_none">Vel eina mappu</string>
+    <string name="server_place_gone">Hendan mappan er burtur. Vel eina aðra.</string>
+    <string name="server_place_on">%1$s á %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho hevur ikki loyvi at fáa samband við eindir á tínum lokalneti. Slá Eindir í nánd til fyri OpenRho í Innstillingum og royn aftur.</string>
 

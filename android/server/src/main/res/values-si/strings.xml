@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">මෙම පරිගණකයට කතාබහ සම්බන්ධක නැත. එහි OpenRho යාවත්කාලීන කරන්න.</string>
     <string name="server_error_archiving_unsupported">මෙම සේවාදායකයට සංරක්ෂණය සඳහා සහාය නැත. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">ඔබේ මුල් ෆෝල්ඩරය</string>
+    <string name="server_place_none">ෆෝල්ඩරයක් තෝරන්න</string>
+    <string name="server_place_gone">මෙම ෆෝල්ඩරය තවදුරටත් නැත. වෙනත් එකක් තෝරන්න.</string>
+    <string name="server_place_on">%2$s හි %1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">ඔබේ දේශීය ජාලයේ උපාංග වෙත සම්බන්ධ වීමට OpenRho හට අවසර නැහැ. සැකසීම් තුළ OpenRho සඳහා අවට උපාංග අවසරය සක්‍රිය කර නැවත උත්සාහ කරන්න.</string>
 

@@ -248,7 +248,7 @@ extension SessionView {
   // MARK: Pickers
 
   var projectPicker: some View {
-    ProjectPickerSheet(store: store)
+    ProjectPickerSheet(store: store, computers: draftComputers)
   }
 
   /// The sheet One Picker falls back to while a docked request holds the composer.

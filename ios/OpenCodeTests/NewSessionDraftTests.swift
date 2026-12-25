@@ -746,6 +746,57 @@ struct NewSessionDraftTests {
     #expect(store.state.draftProject == projects[0], "A failure leaves the draft's project alone")
   }
 
+  /// The chip says a folder is gone only when the computer lists its own
+  /// folder and not this one.
+  @Test func aDraftWhoseFolderIsGoneSaysSo() async {
+    let directory = projects[0].directory
+    let store = TestStore(initialState: draft()) { SessionFeature() } withDependencies: {
+      noSends(&$0)
+      $0.openCodeClient.listDirectory = { _, path throws(OpenCodeClientError) in
+        if path == directory { throw OpenCodeClientError(message: "The server couldn’t list this folder", statusCode: 500) }
+        return OpenCodeDirectoryListing(directory: path ?? "/srv", folders: [])
+      }
+    }
+    await store.send(.placeShown)
+    await store.receive(\.placeChecked) { $0.goneFolder = directory }
+    // An answer about a folder the draft has left changes nothing; the folder coming back does.
+    await store.send(.placeChecked(directory: projects[1].directory, isGone: true))
+    await store.send(.placeChecked(directory: directory, isGone: false)) { $0.goneFolder = nil }
+  }
+
+  @Test(arguments: [nil, 500])
+  func aComputerInTroubleSaysNothingAboutTheFolder(status: Int?) async {
+    let store = TestStore(initialState: draft()) { SessionFeature() } withDependencies: {
+      noSends(&$0)
+      $0.openCodeClient.listDirectory = { _, _ throws(OpenCodeClientError) in
+        throw OpenCodeClientError(message: "No answer", statusCode: status)
+      }
+    }
+    await store.send(.placeShown)
+    await store.finish()
+    #expect(store.state.goneFolder == nil)
+  }
+
+  /// Where a chat runs, in words.
+  @Test func aPlaceSaysItsFolderAndTheComputerOnlyWhenThereIsASecond() {
+    let studio = OpenCodeServer(url: "http://localhost:9", username: "", password: "", name: "Studio PC")
+    let laptop = OpenCodeServer(url: "http://localhost:10", username: "", password: "", name: "Laptop")
+    func title(_ directory: String?, _ project: OpenCodeProject? = nil, computers: [OpenCodeServer]? = nil, isGone: Bool = false) -> String {
+      ChatPlace(directory: directory, project: project, server: studio, computers: computers ?? [studio], isGone: isGone).title
+    }
+    #expect(title("/Users/kit/Downloads") == "Downloads")
+    #expect(title("/Users/kit/Downloads", computers: [studio, laptop]) == "Downloads on Studio PC")
+    for home in ["/Users/kit", "/home/kit", "/root", #"C:\Users\kit"#] { #expect(title(home) == "Your home folder") }
+    #expect(title("/") == "/")
+    #expect(title(nil) == "Choose a folder" && title("") == "Choose a folder")
+    #expect(title("/srv/site", computers: [studio, laptop], isGone: true) == "This folder is gone. Pick another.")
+    let project = OpenCodeProject(id: "p", name: "Tidepool", directory: "/srv/tidepool")
+    #expect(title("/srv/tidepool", project) == "Tidepool")
+    #expect(title("/srv/worktrees/swift-otter", project) == "swift-otter", "A copy elsewhere says its own folder")
+    let long = "/Users/kit/" + String(repeating: "very-long-folder-name/", count: 8) + "site"
+    #expect(title(long) == "site" && ChatPlace(directory: long).directory == long)
+  }
+
   @Test func choosingAFolderMakesItTheDraftsProjectWithoutCreatingASession() async {
     var state = draft(text: "Fix the build")
     state.openProjectPicker()

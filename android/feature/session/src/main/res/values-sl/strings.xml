@@ -104,6 +104,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Izberite, kje se začne seja</string>
     <string name="session_draft_computer_choose">Izberi računalnik</string>
+    <string name="session_place_copy">Kopiraj pot</string>
+    <string name="session_place_whole">Pokaži celotno pot</string>
+    <string name="session_place_search">Iščite ali prilepite pot</string>
+    <string name="session_place_open_path">Odpri %1$s</string>
     <string name="session_project_choose_folder">Izberite mapo…</string>
     <string name="session_project_all_projects">Vsi projekti</string>
     <string name="session_project_selected_description">Izbrana</string>

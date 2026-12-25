@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Այս սերվերում նիստի միակցիչներ չկան։ Թարմացրեք OpenRho-ը դրանում։</string>
     <string name="server_error_archiving_unsupported">Այս սերվերը չի աջակցում արխիվացումը։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Ձեր տնային թղթապանակը</string>
+    <string name="server_place_none">Ընտրեք թղթապանակ</string>
+    <string name="server_place_gone">Այս թղթապանակն այլևս չկա։ Ընտրեք ուրիշը։</string>
+    <string name="server_place_on">%1$s՝ %2$s-ում</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-ին թույլատրված չէ կապվել ձեր տեղական ցանցի սարքերին։ Կարգավորումներում OpenRho-ի համար միացրեք «Մոտակա սարքեր» թույլտվությունը և կրկին փորձեք։</string>
 
