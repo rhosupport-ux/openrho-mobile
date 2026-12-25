@@ -117,6 +117,7 @@ struct AppView: View {
       AccountSheet(store: store.scope(state: \.account, action: \.account))
         .hidesFromScreenshots()
     }
+    .modifier(TerminalsCover(current: store.home?.server, onlyChats: store.home?.onlyChats ?? false))
     .sheet(isPresented: $store.isMailShown) {
       NavigationStack {
         PhoneMailView()
