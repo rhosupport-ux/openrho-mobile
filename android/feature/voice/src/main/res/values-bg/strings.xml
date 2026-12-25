@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Адресът на гласовата услуга е невалиден.</string>
     <string name="voice_error_connection_lost">Гласовата връзка се загуби.</string>
     <string name="voice_error_connection_closed">Гласовата връзка е затворена.</string>
+    <string name="voice_omni_sign_in">Влезте с RHOBEAR, за да говорите с Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni още не е отворен.</string>
     <string name="voice_error_connection_setup">Гласовата връзка не можа да бъде установена.</string>
     <string name="voice_error_safety_filter">Филтър за безопасност прекрати гласовото обаждане.</string>
     <string name="voice_error_audio_reset">Системата нулира аудиото. Започнете обаждането отново.</string>

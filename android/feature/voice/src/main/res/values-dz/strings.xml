@@ -146,6 +146,8 @@
     <string name="voice_error_service_address_invalid">སྐད་ཀྱི་ཞབས་ཏོག་ཁ་བྱང་འདི་ནུས་མེད་ཨིན།</string>
     <string name="voice_error_connection_lost">སྐད་ཀྱི་མཐུད་ལམ་ཆད་སོ་ཡི།</string>
     <string name="voice_error_connection_closed">སྐད་ཀྱི་མཐུད་ལམ་ཁ་བསྡམས་ཡོདཔ།</string>
+    <string name="voice_omni_sign_in">Omni དང་ཁ་སླབ་ནིའི་དོན་ལུ་ RHOBEAR དང་ ནང་བསྐྱོད་འབད།</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ད་ལྟོ་ཁ་མ་ཕྱེ་བས།</string>
     <string name="voice_error_connection_setup">སྐད་ཀྱི་མཐུད་ལམ་གཞི་སྒྲིག་འབད་མ་ཚུགས།</string>
     <string name="voice_error_safety_filter">ཉེན་སྲུང་ཚགས་མ་གིས་སྐད་ཀྱི་བོད་བརྡ་མཇུག་བསྡུ་ཡོདཔ།</string>
     <string name="voice_error_audio_reset">ལམ་ལུགས་ཀྱིས་སྒྲ་སླར་སྒྲིག་འབད་ཡོདཔ། བོད་བརྡ་ལོག་འགོ་བཙུགས།</string>

@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Дуу хоолойн үйлчилгээний хаяг буруу байна.</string>
     <string name="voice_error_connection_lost">Дуут холболт тасарлаа.</string>
     <string name="voice_error_connection_closed">Дуут холболт хаагдсан.</string>
+    <string name="voice_omni_sign_in">Omni-той ярихын тулд RHOBEAR-аар нэвтэрнэ үү.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni хараахан нээгдээгүй байна.</string>
     <string name="voice_error_connection_setup">Дуут холболт үүсгэж чадсангүй.</string>
     <string name="voice_error_safety_filter">Аюулгүй байдлын шүүлтүүр дуут дуудлагыг дуусгалаа.</string>
     <string name="voice_error_audio_reset">Систем аудиог дахин тохирууллаа. Дуудлагыг дахин эхлүүлнэ үү.</string>

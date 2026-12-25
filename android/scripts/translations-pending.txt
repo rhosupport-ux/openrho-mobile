@@ -4,5 +4,3 @@ app_chat_computer_not_in_account
 app_only_single_chats
 server_error_not_from_away
 session_chat_not_on_this_device
-voice_omni_not_open
-voice_omni_sign_in

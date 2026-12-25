@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Ses hizmeti adresi geçersiz.</string>
     <string name="voice_error_connection_lost">Ses bağlantısı kesildi.</string>
     <string name="voice_error_connection_closed">Ses bağlantısı kapalı.</string>
+    <string name="voice_omni_sign_in">Omni ile konuşmak için RHOBEAR ile oturum açın.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni henüz açılmadı.</string>
     <string name="voice_error_connection_setup">Ses bağlantısı kurulamadı.</string>
     <string name="voice_error_safety_filter">Bir güvenlik filtresi sesli aramayı sonlandırdı.</string>
     <string name="voice_error_audio_reset">Ses sistem tarafından sıfırlandı. Aramayı yeniden başlatın.</string>

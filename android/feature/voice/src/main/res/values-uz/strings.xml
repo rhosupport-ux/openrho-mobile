@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Ovoz xizmati manzili yaroqsiz.</string>
     <string name="voice_error_connection_lost">Ovozli ulanish uzildi.</string>
     <string name="voice_error_connection_closed">Ovozli ulanish yopilgan.</string>
+    <string name="voice_omni_sign_in">Omni bilan gaplashish uchun RHOBEAR bilan kiring.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni hali ochilmagan.</string>
     <string name="voice_error_connection_setup">Ovozli ulanishni o‘rnatib bo‘lmadi.</string>
     <string name="voice_error_safety_filter">Xavfsizlik filtri ovozli qo‘ng‘iroqni tugatdi.</string>
     <string name="voice_error_audio_reset">Tizim audioni qayta tikladi. Qo‘ng‘iroqni qayta boshlang.</string>

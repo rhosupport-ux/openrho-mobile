@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Səs xidmətinin ünvanı yanlışdır.</string>
     <string name="voice_error_connection_lost">Səs əlaqəsi kəsildi.</string>
     <string name="voice_error_connection_closed">Səs əlaqəsi bağlıdır.</string>
+    <string name="voice_omni_sign_in">Omni ilə danışmaq üçün RHOBEAR ilə daxil olun.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni hələ açıq deyil.</string>
     <string name="voice_error_connection_setup">Səs əlaqəsini qurmaq mümkün olmadı.</string>
     <string name="voice_error_safety_filter">Təhlükəsizlik filtri səsli zəngi bitirdi.</string>
     <string name="voice_error_audio_reset">Səs sistem tərəfindən sıfırlandı. Zəngi yenidən başladın.</string>

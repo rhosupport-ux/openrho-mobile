@@ -146,6 +146,8 @@
     <string name="voice_error_service_address_invalid">ที่อยู่บริการเสียงไม่ถูกต้อง</string>
     <string name="voice_error_connection_lost">การเชื่อมต่อเสียงหลุด</string>
     <string name="voice_error_connection_closed">การเชื่อมต่อเสียงปิดแล้ว</string>
+    <string name="voice_omni_sign_in">ลงชื่อเข้าใช้ด้วย RHOBEAR เพื่อคุยกับ Omni</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ยังไม่เปิดให้ใช้</string>
     <string name="voice_error_connection_setup">ตั้งค่าการเชื่อมต่อเสียงไม่ได้</string>
     <string name="voice_error_safety_filter">ตัวกรองความปลอดภัยยุติการโทรด้วยเสียง</string>
     <string name="voice_error_audio_reset">ระบบรีเซ็ตเสียงแล้ว โปรดเริ่มโทรอีกครั้ง</string>
