@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">ფოსტა ამ მოწყობილობაზე (%1$s)</string>
+    <string name="settings_phone_mail_intro">ეს მოწყობილობა (%1$s) თავად იღებს თქვენს ფოსტას, ხოლო მასზე არსებული მოდელი გეუბნებათ, რა გჭირდებათ. ჩვენთან ან თქვენს კომპიუტერში არაფერი იგზავნება.</string>
+    <string name="settings_phone_mail_no_model">მიიღეთ მოდელი და ის გეტყვით, რა არის მნიშვნელოვანი.</string>
+    <string name="settings_phone_mail_check">შემოწმება ახლა</string>
+    <string name="settings_phone_mail_checking">მოწმდება…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">ბოლო შემოწმება: %1$s</string>
+    <string name="settings_phone_mail_by_itself">შეამოწმოს თავად</string>
+    <string name="settings_phone_mail_by_itself_footer">დაახლოებით ყოველ 15 წუთში, უფრო იშვიათად, როცა ტელეფონი უძრავად დევს. შეტყობინებას მიიღებთ, როცა რამე დაგჭირდებათ.</string>
+    <string name="settings_phone_mail_no_notices">ამ აპისთვის შეტყობინებები გამორთულია, ამიტომ ვერ მიიღებთ. ჩართეთ ისინი Android-ის პარამეტრებში.</string>
+    <string name="settings_phone_mail_matters">გჭირდებათ</string>
+    <string name="settings_phone_mail_unsorted">ჯერ არ არის დახარისხებული</string>
+    <string name="settings_phone_mail_rest">სასწრაფო არაფერია (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">მოდელი ამბობს: %1$s</string>
+    <string name="settings_phone_mail_no_sender">გამგზავნი არ არის</string>
+    <string name="settings_phone_mail_no_subject">თემა არ არის</string>
+    <string name="settings_phone_mail_boxes">საფოსტო ყუთები</string>
+    <string name="settings_phone_mail_add">საფოსტო ყუთის დამატება</string>
+    <string name="settings_phone_mail_address">ფოსტის მისამართი</string>
+    <string name="settings_phone_mail_app_password">აპის პაროლი</string>
+    <string name="settings_phone_mail_server">სერვერი, მაგალითად imap.example.com</string>
+    <string name="settings_phone_mail_port">პორტი</string>
+    <string name="settings_phone_mail_reads_only">ის მხოლოდ კითხულობს: თქვენს საფოსტო ყუთში არაფერი იცვლება და წერილები წაუკითხავი რჩება. პაროლი ამ მოწყობილობაზე (%1$s) რჩება.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">აპის პაროლი არის პაროლი, რომელსაც %1$s მხოლოდ ამ აპისთვის ქმნის. შეგიძლიათ იქ ნებისმიერ დროს გააუქმოთ. ის ამ მოწყობილობაზე (%2$s) რჩება.</string>
+    <string name="settings_phone_mail_make_password">როგორ შევქმნათ %1$s-ში</string>
+    <string name="settings_phone_mail_no_password_here">%1$s აპებს მხოლოდ საკუთარი შესვლის გვერდით უშვებს. ეს აქ ჯერ არ მუშაობს.</string>
+    <string name="settings_phone_mail_read_why">წაიკითხეთ რატომ %1$s-ში</string>
+    <string name="settings_phone_mail_server_more">თქვენი ფოსტის კომპანიის დახმარების გვერდზე მითითებულია მისი IMAP სერვერი. პორტი თითქმის ყოველთვის 993-ია.</string>
+    <string name="settings_phone_mail_remove">წაშლა</string>
+    <string name="settings_phone_mail_remove_title">წაიშალოს ეს საფოსტო ყუთი?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s-ის პაროლი და ყველაფერი, რაც მისით წაიკითხა, ტოვებს ამ მოწყობილობას (%2$s). თქვენი ფოსტა რჩება იქ, სადაც არის.</string>
+    <string name="settings_phone_mail_keep">დატოვება</string>
+</resources>
