@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Chattkörningar</string>
     <string name="system_channel_session_updates">Chattuppdateringar</string>
     <string name="system_channel_shared_items">Delade objekt</string>
+    <string name="system_channel_mail">Mejl</string>
     <string name="system_channel_push_attention">Behöver dig</string>
     <string name="system_channel_push_finished">Klar</string>
     <string name="system_channel_push_failed">Misslyckades</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Chattar</string>
     <string name="system_share_pinned_header">Fästa</string>
     <string name="system_share_recents_header">Senaste</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d mejl behöver dig</item>
+        <item quantity="other">%1$d mejl behöver dig</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d nytt mejl</item>
+        <item quantity="other">%1$d nya mejl</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Inte sorterat än. Öppna sidan för att se vad som är viktigt.</string>
 </resources>
