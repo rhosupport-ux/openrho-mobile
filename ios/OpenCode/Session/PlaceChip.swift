@@ -28,7 +28,8 @@ struct PlaceChip: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
         .background(place.isGone ? ThemePalette.stopped.opacity(0.12) : Color.primary.opacity(0.07), in: .capsule)
-        // The pill is smaller than its target.
+        // The pill is smaller than its target; two lines in large letters still keep off the path.
+        .padding(.vertical, 4)
         .frame(minHeight: 44)
         .contentShape(.rect)
       }
