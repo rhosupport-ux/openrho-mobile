@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Gratis, på denne %1$s</string>
     <string name="settings_voice_page_free_note">Android hører dig og taler; denne chats egen model svarer. Ingen nøgle.</string>
     <string name="settings_voice_page_free_footer">Rho taler med den stemme, du vælger under Taler.</string>
-    <string name="settings_voice_page_free_value">Din sessions model</string>
+    <string name="settings_voice_page_free_value">Din chats model</string>
     <string name="settings_voice_page_own_key_note">Med din egen %1$s-nøgle</string>
     <string name="settings_voice_page_speaks_talk">I et liveopkald</string>
     <string name="settings_voice_page_speaks_aloud">Læser svar højt</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">Det er en Google-nøgle. Google-tale kører gennem din computer: Tilføj nøglen der.</string>
     <string name="settings_voice_page_key_chat">Det er en %1$s-nøgle. Stemme kræver en OpenAI-nøgle.</string>
     <string name="settings_voice_page_read_answers">Læs svar højt</string>
-    <string name="settings_voice_page_read_answers_footer">Hvert færdigt svar i den session, du kigger på, læses op automatisk. Et tryk på højttaleren under det stopper det.</string>
+    <string name="settings_voice_page_read_answers_footer">Hvert afsluttet svar i den chat, du kigger i, læses automatisk. Et tryk på højttaleren under det stopper det.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Gratis. Dine ord skrives ned på denne %1$s.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Gratis. Din %1$s har allerede stemmerne.</string>
-    <string name="settings_voice_page_maker_on_computer">På din server</string>
+    <string name="settings_voice_page_maker_on_computer">På din computer</string>
     <string name="settings_voice_page_maker_own_address">Din egen adresse</string>
     <string name="settings_voice_page_maker_add_another">Tilføj endnu en</string>
     <string name="settings_voice_page_maker_needs_key">Kræver en nøgle på din computer</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Spørger %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s svarede ikke.</string>
     <string name="settings_voice_page_maker_try_again">Prøv igen</string>
-    <string name="settings_voice_page_maker_needs_update">Opdatér OpenRho på din server for at se, hvad %1$s tilbyder.</string>
+    <string name="settings_voice_page_maker_needs_update">Opdater OpenRho på din computer for at se, hvad %1$s tilbyder.</string>
     <string name="settings_voice_page_maker_speaks_footer">At vælge en model og så en stemme er hvordan %1$s læser dine svar op.</string>
     <string name="settings_voice_page_maker_hears_footer">At vælge en model er hvordan %1$s skriver dine ord ned.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s navngiver ingen modeller. Skriv den, du vil bruge.</string>

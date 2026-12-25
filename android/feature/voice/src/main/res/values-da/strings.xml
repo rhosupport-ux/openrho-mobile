@@ -22,7 +22,7 @@
     <string name="voice_unmute">Slå mikrofonen til</string>
     <string name="voice_stage_pause">Pause</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Sig noget til din session.</string>
+    <string name="voice_transcript_empty">Sig noget til din agent.</string>
     <string name="voice_transcript_you">Dig</string>
     <string name="voice_transcript_user_line_description">Dig: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Lytter</string>
     <string name="voice_status_ending">Afslutter…</string>
     <string name="voice_status_ended">Afsluttet</string>
-    <string name="voice_session_new_title">Ny session</string>
+    <string name="voice_session_new_title">Ny chat</string>
     <string name="voice_call_note_builtin_fallback">Bruger den indbyggede delegator til dette opkald</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,7 +101,7 @@
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">Denne telefon</string>
     <string name="voice_provider_place_tablet">Denne tablet</string>
-    <string name="voice_provider_brand_computer_account">Din servers konto</string>
+    <string name="voice_provider_brand_computer_account">Din computers konto</string>
     <string name="voice_provider_brand_openai_account">Din OpenAI-konto</string>
     <string name="voice_provider_name">%1$s på %2$s</string>
     <string name="voice_provider_subtitle">På %1$s</string>
@@ -109,10 +109,10 @@
     <string name="voice_provider_key_placeholder">%1$s API-nøgle</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Nøgle på din server</string>
+    <string name="voice_key_source_server_row_title">Nøgle på din computer</string>
     <string name="voice_key_source_phone_footer">Opkald bruger din egen OpenAI- eller xAI-nøgle.</string>
-    <string name="voice_key_source_server_footer">Opkald bruger din servers %1$s-nøgle.</string>
-    <string name="voice_key_source_opencode_footer">Opkald faktureres til dit OpenRho Console-arbejdsområde.</string>
+    <string name="voice_key_source_server_footer">Opkald bruger din computers %1$s-nøgle.</string>
+    <string name="voice_key_source_opencode_footer">Opkald faktureres på den konto, din computer er logget ind på.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Opsæt på denne telefon</string>
@@ -120,19 +120,19 @@
     <string name="voice_fix_choose_provider">Vælg udbyder</string>
     <string name="voice_fix_update_opencode">Opdater OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s kræver en nyere version af OpenRho til stemmeopkald.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Din server kræver en nyere version af OpenRho til stemmeopkald.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Din computer skal bruge en nyere OpenRho til stemmeopkald.</string>
     <string name="voice_diagnosis_no_key">%1$s har ingen nøgle til stemmeopkald.</string>
-    <string name="voice_diagnosis_your_server_no_key">Din server har ingen nøgle til stemmeopkald.</string>
+    <string name="voice_diagnosis_your_server_no_key">Din computer har ingen nøgle til stemmeopkald.</string>
     <string name="voice_diagnosis_unreachable">Kunne ikke få forbindelse til %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Kunne ikke få forbindelse til din server.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Kunne ikke nå din computer.</string>
     <string name="voice_diagnosis_failed">%1$s kunne ikke starte opkaldet.</string>
-    <string name="voice_diagnosis_your_server_failed">Din server kunne ikke starte opkaldet.</string>
+    <string name="voice_diagnosis_your_server_failed">Din computer kunne ikke starte opkaldet.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI accepterede ikke nøglen på denne %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Tilføj din %1$s API-nøgle for at ringe fra denne %2$s.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Denne telefon kan ikke lave tale om til tekst lige nu. Prøv igen om et øjeblik.</string>
-    <string name="voice_error_microphone_denied">Tillad adgang til mikrofonen i indstillingerne for at tale med din session.</string>
+    <string name="voice_error_microphone_denied">Tillad adgang til mikrofonen i Indstillinger for at tale med din agent.</string>
     <string name="voice_error_audio_format_unavailable">Lydhardwarens format understøttes ikke.</string>
     <string name="voice_error_audio_engine_rejected">Kunne ikke starte opkaldslyden. Prøv igen om lidt.</string>
     <string name="voice_error_server_unsupported">Denne server kræver en nyere version af OpenRho til stemmeopkald</string>
@@ -180,9 +180,9 @@
     <string name="voice_open_link_card_title">Åbn %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Session</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegerer direkte til sessionen på skærmen. Vælg OpenAI som taleudbyder for at bruge en OpenRho-session.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegerer direkte til sessionen på skærmen. Skift talemodel til GPT-Live for at bruge en OpenRho-session.</string>
+    <string name="voice_delegator_session_fallback">Chat</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live videresender direkte til chatten på skærmen. Vælg en OpenAI-taleudbyder for at bruge en OpenRho-chat.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s videresender direkte til chatten på skærmen. Skift talemodel til GPT-Live for at bruge en OpenRho-chat.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
@@ -211,11 +211,11 @@
     <string name="voice_maker_says_unsupported">%1$s kan ikke læse med den stemme.</string>
     <string name="voice_maker_says_maker_down">%1$s svarer ikke.</string>
     <string name="voice_maker_says_no_answer">%1$s svarede ikke.</string>
-    <string name="voice_maker_needs_newer_openrho">Din server har brug for en nyere OpenRho.</string>
+    <string name="voice_maker_needs_newer_openrho">Din computer skal bruge en nyere OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Din %2$s læser denne.</string>
     <string name="voice_maker_writes_instead">%1$s Din %2$s skrev det ned.</string>
     <string name="voice_maker_error_broken">Kunne ikke færdiggøre lyden</string>
-    <string name="voice_maker_error_needs_update">Opdatér OpenRho på din server</string>
+    <string name="voice_maker_error_needs_update">Opdatér OpenRho på din computer</string>
     <string name="voice_maker_sample_text">Hej, jeg er klar til at læse dine svar.</string>
     <string name="voice_maker_price_see">Pris: se %1$s</string>
     <string name="voice_maker_price_free">Gratis</string>
