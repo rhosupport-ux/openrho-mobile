@@ -27,7 +27,7 @@ extension AppFeature {
           if let server = servers.first(where: { SessionDirectory.serverKey(for: $0.persistenceID) == link.serverKey }) {
             state.chatLink = nil
             state.account.isPresented = false
-            return open(link, on: server.keepingLocalSettings(of: state.knownServers), &state)
+            return open(link.destination, on: server.keepingLocalSettings(of: state.knownServers), &state)
           }
           problem = computerNotInAccountMessage
         case let .failure(error):
@@ -76,15 +76,5 @@ extension AppFeature {
     state.systemActionError = nil
     state.chatLink = link
     return .send(state.account.account == nil ? .account(.opened) : .account(.refreshed))
-  }
-
-  /// Connects as a tap in the account's list does; the chat opens once its list is there.
-  private func open(_ link: SystemAction, on server: OpenCodeServer, _ state: inout State) -> Effect<Action> {
-    state.pendingNotification = nil
-    state.pendingSystemAction = link
-    guard state.home != nil else {
-      return selectServer(server, &state, preservingPending: true, pairing: .first(server, among: state.knownServers))
-    }
-    return switchServer(to: server, &state, preservingPending: true)
   }
 }
