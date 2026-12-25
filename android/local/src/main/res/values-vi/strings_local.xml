@@ -35,4 +35,19 @@
     <string name="local_connector_full">Đang bật %1$d công cụ, và mô hình trên điện thoại không thể phân biệt thêm. Hãy tắt bớt một cái trước.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">%1$s này không lưu được. Hãy kiểm tra xem còn dung lượng trống không.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Hộp thư này đã có ở đây.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Không lưu được hộp thư này trên %1$s này. Còn chỗ trống không?</string>
+    <string name="local_mail_refused_app_password">%1$s không nhận. Nó cần mật khẩu ứng dụng, không phải mật khẩu bạn dùng để đăng nhập.</string>
+    <string name="local_mail_refused">Máy chủ không nhận địa chỉ và mật khẩu này. Một số công ty yêu cầu mật khẩu ứng dụng.</string>
+    <string name="local_mail_no_passwords">%1$s chỉ cho ứng dụng vào qua trang đăng nhập riêng của họ. Điều đó chưa dùng được ở đây.</string>
+    <string name="local_mail_not_mail">%1$s không trả lời như một máy chủ thư. Hãy kiểm tra tên máy chủ.</string>
+    <string name="local_mail_not_safe">%1$s không chứng minh được mình là ai, nên mật khẩu của bạn không được gửi.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">%1$s này hiện không có internet.</string>
+    <string name="local_mail_no_server">Không có máy chủ nào tên %1$s. Hãy kiểm tra tên và internet của bạn.</string>
+    <string name="local_mail_silent">%1$s không trả lời. Hãy thử lại sau một lúc.</string>
+    <string name="local_mail_broke_off">Đường truyền đến %1$s bị ngắt. Hãy thử lại.</string>
 </resources>

@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Chạy cuộc trò chuyện</string>
     <string name="system_channel_session_updates">Cập nhật cuộc trò chuyện</string>
     <string name="system_channel_shared_items">Mục được chia sẻ</string>
+    <string name="system_channel_mail">Thư</string>
     <string name="system_channel_push_attention">Cần bạn</string>
     <string name="system_channel_push_finished">Đã hoàn tất</string>
     <string name="system_channel_push_failed">Thất bại</string>
@@ -179,4 +180,15 @@
     <string name="system_share_sessions_title">Các cuộc trò chuyện</string>
     <string name="system_share_pinned_header">Đã ghim</string>
     <string name="system_share_recents_header">Gần đây</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d thư cần đến bạn</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d thư mới</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Chưa được sắp xếp. Mở trang để xem điều gì quan trọng.</string>
 </resources>
