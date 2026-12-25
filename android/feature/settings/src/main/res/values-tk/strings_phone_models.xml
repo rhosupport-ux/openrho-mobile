@@ -5,7 +5,7 @@
     <string name="settings_phone_models_without_computer">Bu enjamda (%1$s) modeli ulan</string>
     <string name="settings_phone_models_chat">Söhbete başla</string>
     <string name="settings_phone_models_intro">Olar kompýutersiz jogap berýär. Mugt, internetsiz. Birikdirijä ulanmaga rugsat bermeseňiz, sözleriňiz şu enjamda (%1$s) galýar.</string>
-    <string name="settings_phone_models_cannot_run">Söhbet modelleri bu enjamda (%1$s) işlemeýär. Olara has täze görnüşli prosessor gerek. Seslər işleýär.</string>
+    <string name="settings_phone_models_cannot_run">Söhbet modelleri bu enjamda (%1$s) işlemeýär. Olara has täze görnüşli prosessor gerek. Sesler işleýär.</string>
     <string name="settings_phone_models_reading">Bu enjamda (%1$s) näme barlygy barlanylýar</string>
     <string name="settings_phone_models_no_internet">Häzir internet ýok.</string>
     <string name="settings_phone_models_no_internet_more">Eýýäm bar bolan modeller jogap bermegini dowam etdirýär. Ýüklemeler we gözleg Wi-Fi ýa-da mobil maglumaty garaşýar.</string>
@@ -106,7 +106,7 @@
     <string name="settings_phone_models_line_questions_notes">Soraglara jogap berýär we uzyn bellikleri gysgaldýar.</string>
     <string name="settings_phone_models_line_questions_writing">Soraglara jogap berýär we ýazuwyňyzy tertipleýär.</string>
     <string name="settings_phone_models_line_short">Gysga soraglara jogap berýär.</string>
-    <string name="settings_phone_models_voices">Seslər</string>
+    <string name="settings_phone_models_voices">Sesler</string>
     <string name="settings_phone_models_line_voice">Jogaplary iňlis dilinde ses çykaryp okaýar. Alba MacKenna gürleýär, Kyutai tarapyndan döredildi.</string>
     <string name="settings_phone_models_line_quick">Gysga soraglara çalt jogap berýär.</string>
     <string name="settings_phone_models_line_found">Soraglara jogap berýär.</string>
