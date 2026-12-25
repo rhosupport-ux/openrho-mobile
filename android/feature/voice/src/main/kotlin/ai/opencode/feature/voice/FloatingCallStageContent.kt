@@ -77,6 +77,7 @@ import kotlinx.coroutines.delay
  * @param fullness 0 laid out as the card, 1 as the full sheet.
  * @param lineWidth the card's width: the transcript keeps it on the sheet too, so its lines never
  * re-wrap as the shape grows or shrinks.
+ * @param statusShown the status waits until the ball, still shrinking to its place, is clear of it.
  */
 data class FloatingCallStageContentLayout(
     val width: Float,
@@ -84,6 +85,7 @@ data class FloatingCallStageContentLayout(
     val fullness: Float,
     val bloom: FloatingCallStageGeometry.Bloom,
     val lineWidth: Float = width,
+    val statusShown: Float = 1f,
 )
 
 /**
@@ -135,7 +137,7 @@ fun FloatingCallStageContent(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.testTag("floating-call-status"),
+                modifier = Modifier.graphicsLayer { alpha = currentLayout().statusShown }.testTag("floating-call-status"),
             )
             FloatingCallTranscript(store)
             FloatingCallStageControls(store = store)

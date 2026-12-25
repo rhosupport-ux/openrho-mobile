@@ -560,6 +560,7 @@ private struct FloatingCallSurface: View {
     let shown = (asCard ? FloatingCallMath.smooth(0.35, 0.92, grown) : 1) * motion.content
     return FloatingCallStageContent(
       store: store, size: box.size, fullness: layout, bloom: bloom, status: statusText,
+      statusShown: asCard ? FloatingCallMath.smooth(0.9, 1, grown) : 1,
       onMinimize: { store.send(.floatingStage(.minimizeTapped)) }
     )
     .frame(width: box.width, height: box.height)

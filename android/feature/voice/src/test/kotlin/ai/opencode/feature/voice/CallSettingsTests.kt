@@ -19,6 +19,7 @@ import ai.opencode.feature.voice.VoiceFeatureTestSupport.session
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.setAPIKey
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceCall
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceTest
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
@@ -109,14 +110,17 @@ class CallSettingsTests {
     }
 
     @Test fun endingDuringARestartStartsNoCall() = voiceTest { h ->
+        // The old call is still hanging up when End is pressed.
+        val hungUp = CompletableDeferred<Unit>()
         val store = h.store(h.state { State(server, session) }.live()) {
             this[DateClient] = DateClient.constant(date(100))
             this[Clock] = TestClock()
-            voiceCall { copy(end = {}) }
+            voiceCall { copy(end = { hungUp.await() }) }
         }
         store.exhaustive = false
         store.send(Action.RestartTapped)
         store.send(Action.EndTapped) { it.withPhase(State.Phase.Ended) }
+        hungUp.complete(Unit)
         store.receive(Action.RestartReady)
         assertEquals(State.Phase.Ended, store.state.phase)
         h.skipInFlightEffects()
