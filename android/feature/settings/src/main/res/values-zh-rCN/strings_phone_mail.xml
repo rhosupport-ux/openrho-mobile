@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">这%1$s上的邮件</string>
+    <string name="settings_phone_mail_intro">这%1$s会自己收取你的邮件，上面的模型会告诉你哪些需要你处理。没有任何内容会发到我们或你的电脑。</string>
+    <string name="settings_phone_mail_no_model">获取一个模型，它会告诉你什么重要。</string>
+    <string name="settings_phone_mail_check">立即检查</string>
+    <string name="settings_phone_mail_checking">正在检查…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">上次查看：%1$s</string>
+    <string name="settings_phone_mail_by_itself">自动检查</string>
+    <string name="settings_phone_mail_by_itself_footer">大约每 15 分钟一次，手机静止时更少。有需要你处理的邮件时会通知你。</string>
+    <string name="settings_phone_mail_no_notices">此应用的通知已关闭，所以你不会收到通知。请在 Android 设置中打开。</string>
+    <string name="settings_phone_mail_matters">需要你</string>
+    <string name="settings_phone_mail_unsorted">尚未分类</string>
+    <string name="settings_phone_mail_rest">没有紧急的 (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">模型说：%1$s</string>
+    <string name="settings_phone_mail_no_sender">无发件人</string>
+    <string name="settings_phone_mail_no_subject">无主题</string>
+    <string name="settings_phone_mail_boxes">邮箱</string>
+    <string name="settings_phone_mail_add">添加邮箱</string>
+    <string name="settings_phone_mail_address">邮箱地址</string>
+    <string name="settings_phone_mail_app_password">应用专用密码</string>
+    <string name="settings_phone_mail_server">服务器，例如 imap.example.com</string>
+    <string name="settings_phone_mail_port">端口</string>
+    <string name="settings_phone_mail_reads_only">它只读取：你的邮箱不会有任何改动，邮件保持未读。密码只保存在这%1$s上。</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">应用专用密码是 %1$s 专为这个应用生成的密码。你随时可以在那里收回。它只保存在这%2$s上。</string>
+    <string name="settings_phone_mail_make_password">如何在 %1$s 生成</string>
+    <string name="settings_phone_mail_no_password_here">%1$s 只允许应用通过它自己的登录页面进入。这在这里还不能用。</string>
+    <string name="settings_phone_mail_read_why">在 %1$s 了解原因</string>
+    <string name="settings_phone_mail_server_more">你的邮件服务商的帮助页面会写明它的 IMAP 服务器。端口几乎总是 993。</string>
+    <string name="settings_phone_mail_remove">移除</string>
+    <string name="settings_phone_mail_remove_title">移除这个邮箱？</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s 的密码以及用它读取的所有内容都会离开这%2$s。你的邮件仍留在原处。</string>
+    <string name="settings_phone_mail_keep">保留</string>
+</resources>
