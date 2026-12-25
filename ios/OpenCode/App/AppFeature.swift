@@ -51,6 +51,8 @@ struct AppFeature {
     /// A link to one chat, on a computer not saved here: waiting for the account's list, or for the sign-in before it.
     var chatLink: SystemAction?
     var systemActionError: String?
+    /// Mail on this iPhone, opened by its notice.
+    var isMailShown = false
     /// Share-extension items whose server is still connecting.
     var pendingShares: [ReceivedShare] = []
     var shareError: String?
@@ -682,6 +684,10 @@ struct AppFeature {
 
       case let .systemActionReceived(action):
         LaunchBloomController.completeColdLaunch()
+        if action.destination == .mail {
+          state.isMailShown = true
+          return .none
+        }
         let server: OpenCodeServer? = if let key = action.serverKey {
           state.knownServers.first { SessionDirectory.serverKey(for: $0.persistenceID) == key }
         } else { state.home?.server ?? state.savedServer }
@@ -1130,7 +1136,7 @@ struct AppFeature {
     let sessionID: String? = switch action.destination {
     case let .session(id): id
     case .lastViewed: state.lastViewedSessionIDs[home.server.persistenceID]
-    case .draft, .words: nil
+    case .draft, .words, .mail: nil
     }
     if let sessionID, !home.sessions.contains(where: { $0.id == sessionID }) {
       let server = home.server

@@ -200,6 +200,7 @@ var openCode = AppTarget(
         phoneModels.product("PhoneModels"),
         phoneModels.product("PhoneLibrary"),
         phoneModels.product("PhoneConnectors"),
+        phoneModels.product("PhoneMail"),
         localVoice.product(),
     ] + (appStore ? [] : [scrawlKit.product()]),
     embed: [openCodeShare, openCodeWidgets, openCodeNotifications],

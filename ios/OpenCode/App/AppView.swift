@@ -117,6 +117,16 @@ struct AppView: View {
       AccountSheet(store: store.scope(state: \.account, action: \.account))
         .hidesFromScreenshots()
     }
+    .sheet(isPresented: $store.isMailShown) {
+      NavigationStack {
+        PhoneMailView()
+          .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+              Button("Close") { store.isMailShown = false }
+            }
+          }
+      }
+    }
     .errorAlert("Couldn’t Add Shared Items", message: $store.shareError)
     .errorAlert("Couldn’t Open Chat", message: $store.notificationError)
     .errorAlert("Couldn’t Open Chat", message: $store.systemActionError)

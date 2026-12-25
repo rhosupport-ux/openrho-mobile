@@ -248,8 +248,10 @@ struct PhoneModelsView: View {
     Section {
       NavigationLink("Connectors") { PhoneConnectorsView() }
         .accessibilityIdentifier("models-connectors")
+      NavigationLink("Mail") { PhoneMailView() }
+        .accessibilityIdentifier("models-mail")
     } footer: {
-      Text("Give the models on this iPhone something to work with, like a search. They ask you before they use it.")
+      Text("Give the models on this iPhone something to work with, like a search. They ask you before they use it. In Mail, one reads what comes in and says what needs you.")
     }
   }
 

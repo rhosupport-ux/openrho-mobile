@@ -17,6 +17,8 @@ nonisolated struct SystemAction: Equatable, Sendable {
     case draft(projectID: String?)
     /// A New Chat draft with words from a web page typed in, never sent.
     case words(String)
+    /// Mail on this iPhone, from its notice. It needs no server.
+    case mail
   }
 
   /// Which surface made it, for the call trigger log line.

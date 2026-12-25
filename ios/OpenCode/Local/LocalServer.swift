@@ -280,6 +280,13 @@ actor LocalServer {
   /// Lets go of the model in memory, before its file is deleted or another one is chosen.
   func letGo() { live = [:] }
 
+  /// Frees the memory for the mail's model, unless a chat is answering right now.
+  func makeRoom() -> Bool {
+    guard runs.isEmpty else { return false }
+    live = [:]
+    return true
+  }
+
   /// Other tools are on. An “always” was said to a tool by its name, and that name may be another tool’s now.
   func toolsChanged() {
     live = [:]
