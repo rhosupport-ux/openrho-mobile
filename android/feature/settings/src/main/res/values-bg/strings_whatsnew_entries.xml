@@ -4,11 +4,11 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Сесиите на вашия сървър, на вашия телефон. Следете работата им и изпращайте следващата стъпка.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Сдвоете сървър с код или адреса му и превключвайте между сървъри от списъка със сесии.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Чатовете на вашия сървър, на телефона ви. Следете ги докато работят и изпратете следващата стъпка.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Сдвоете сървър с код или с адреса му и превключвайте между сървърите от списъка с чатове.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Изпращайте текст, снимки и файлове или диктувайте вместо да пишете.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Споделяйте от всяко приложение директно в сесия.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Отворете списъка със сесии и продължете оттам, където сте спрели</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Споделяне от всяко приложение директно в чат.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Отворете списъка с чатове и продължете откъдето сте спрели</string>
 
     <!-- 2026-12-22-01-rhobear-sign-in -->
     <string name="settings_whatsnew_entry_rhobear_sign_in_title">Вход с RHOBEAR</string>
@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Говорете от полето за съобщения</string>
-    <string name="settings_whatsnew_entry_talk_summary">С гласов ключ празното поле за съобщение има вълна: натиснете я, за да говорите с агента на тази сесия.</string>
+    <string name="settings_whatsnew_entry_talk_summary">С ключ за глас празното поле за съобщение има вълна: докоснете я, за да говорите с агента на този чат.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Напишете нещо и тя се превръща в „Изпрати“.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">Микрофонът до нея пак записва казаното ви като текст.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">Настройки › Глас работи с вашия собствен OpenAI ключ, право на телефона. Google ключът отива на компютъра.</string>
@@ -41,7 +41,7 @@
 
     <!-- 2026-12-23-04-working-line -->
     <string name="settings_whatsnew_entry_working_line_title">Вижте какво върши</string>
-    <string name="settings_whatsnew_entry_working_line_summary">Докато агентът работи, последният ред в сесията казва какво се случва в момента.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Докато агентът работи, последният ред на чата казва какво се случва в момента.</string>
     <string name="settings_whatsnew_entry_working_line_detail_1">Мисленето и дългите команди броят секундите си.</string>
     <string name="settings_whatsnew_entry_working_line_detail_2">Казва името на файла, който чете или пише, на сайта, който отваря, и командата, която изпълнява.</string>
     <string name="settings_whatsnew_entry_working_line_detail_3">Когато няма нищо за по-дълго или връзката се загуби, той го казва.</string>
@@ -57,13 +57,13 @@
 
     <!-- 2026-12-23-06-read-answers-aloud -->
     <string name="settings_whatsnew_entry_read_answers_aloud_title">Четене на отговори на глас</string>
-    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Един превключвател в Настройки › Глас или в менюто на сесията, и всеки завършен отговор ви се чете.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Един превключвател в Настройки › Глас или в менюто на един чат, и всеки готов отговор се чете на глас.</string>
 
     <!-- 2026-12-23-06-thoughts -->
     <string name="settings_whatsnew_entry_thoughts_title">Вижте какво мисли</string>
     <string name="settings_whatsnew_entry_thoughts_summary">Натиснете реда, на който пише „Мислене“, и четете мислите на модела, както идват.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_1">Когато отговори, те се сгъват в един ред, който можете да отворите отново, дори в стари сесии.</string>
-    <string name="settings_whatsnew_entry_thoughts_detail_2">Настройки › Сесии › Мислене ги държи винаги отворени, сгънати или скрити, на всички ви устройства.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Когато отговаря, те се сгъват на един ред, който можете да отворите отново, дори в стари чатове.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Настройки › Чатове › Мислене ги държи винаги отворени, сгънати или скрити, на всички ви устройства.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_3">След три минути мислене можете да кажете Отговори сега, Мисли по-малко или Продължи.</string>
     <string name="settings_whatsnew_entry_thoughts_detail_4">Когато производителят на модела прати само обобщение или нищо, той го казва.</string>
     <string name="settings_whatsnew_entry_thoughts_example">Мисъл за 43 с</string>
@@ -72,7 +72,7 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_title">Изберете си агент</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Името до модела е агентът, който отговаря. Натиснете го, за да изберете друг.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Настройки › Модели скрива моделите, които никога не ползвате.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Настройки › Сесии има меки звуци за завършен отговор или за въпрос. Те са изключени, докато не ги включите.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Настройки › Чатове има меки звуци за готов отговор или въпрос. Те са изключени, докато не ги включите.</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Пропускане и ускоряване</string>
@@ -88,7 +88,7 @@
     <!-- 2026-12-24-01-big-things -->
     <string name="settings_whatsnew_entry_big_things_title">Пита преди големи неща</string>
     <string name="settings_whatsnew_entry_big_things_summary">Преди агент да изтрие, изпрати, публикува, плати или влезе в друг компютър, една карта казва какво, къде и може ли да се отмени.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_1">Едно „Да“ важи за един път или за цялата тази сесия.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Едно „Да“ важи за веднъж или за целия този чат.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">„Винаги“ показва точно какво разрешавате и къде.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">„Не“ приема и дума: напишете какво да прави вместо това.</string>
     <string name="settings_whatsnew_entry_big_things_detail_4">Настройки › Какво може да прави изброява всяко трайно „Да“. Вземете го обратно с едно натисване.</string>
@@ -100,8 +100,8 @@
     <string name="settings_whatsnew_entry_words_from_a_page_summary">На rhobear.ai бутонът „Отвори в OpenRho“ слага думите в полето за съобщение. Вие ги прочитате, променяте ги и ги изпращате сами.</string>
 
     <!-- 2026-12-24-03-true-states -->
-    <string name="settings_whatsnew_entry_true_states_title">Какво прави всяка сесия</string>
-    <string name="settings_whatsnew_entry_true_states_summary">Всяка сесия в списъка ви показва как е по думите на малка иконка: работи, изчаква и до кога, поиска ви, готова, или спряно и защо.</string>
+    <string name="settings_whatsnew_entry_true_states_title">Какво прави всеки чат</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Всеки чат в списъка ви казва как е по него, с малка картинка: работи, изчаква и до кога, нуждае се от вас, готово, или спряно и защо.</string>
 
     <!-- 2026-12-24-04-pushed-work -->
     <string name="settings_whatsnew_entry_pushed_work_title">Изпратена работа</string>
@@ -109,29 +109,29 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Гласове от всеки производител</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Страницата Глас изброява всеки производител, за който компютърът ви има ключ, за да чете отговори на глас и да записва това, което казвате.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Ключът на един производител остава на компютъра ви: телефонът ви никога не го вижда.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Страницата Глас посочва всеки производител, за който компютърът ви има ключ, за да чете отговорите на глас и да записва какво кажете.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Ключът за един производител остава на компютъра ви: телефонът ви никога не го вижда.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Възпроизведете един глас, преди да го изберете.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ако един производител не отговори, гласът на самия телефон поема работата и ви съобщава това.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Отворете Настройки, Глас, после Говори, изберете производител, изберете глас и допрете за възпроизвеждане.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Добавете ключове от телефона си</string>
-    <string name="settings_whatsnew_entry_keys_summary">Настройки › Ключове показва за кои производители на модели компютърът ви има ключ и тук може да добавите нов. Ключовете се пазят на компютъра ви, не на този телефон.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Настройки › Връзки показва за кои производители на модели компютърът ви има ключ и тук добавя нов. Ключовете се пазят на компютъра ви, не на този телефон.</string>
     <string name="settings_whatsnew_entry_keys_detail_1">Изберете производител, поставете неговия ключ и запазете.</string>
     <string name="settings_whatsnew_entry_keys_detail_2">Няколко ключа за един производител? Изберете който да се използва.</string>
-    <string name="settings_whatsnew_entry_keys_detail_3">Когато сте далеч, първо допуснете този телефон веднъж на компютъра си.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Когато сте далеч, първо разрешете на този телефон веднъж на компютъра си.</string>
     <string name="settings_whatsnew_entry_keys_detail_4">Той може да добави ключ и да избере такъв. Но никога не може да прочете ключ.</string>
-    <string name="settings_whatsnew_entry_keys_example">Добавете ключ за OpenAI, после започнете сесия</string>
+    <string name="settings_whatsnew_entry_keys_example">Добавете ключ за OpenAI и започнете чат</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Четете кода си на телефона</string>
-    <string name="settings_whatsnew_entry_files_page_summary">Менюто … на една сесия има Файлове: собствената й папка, папка по папка, на телефона ви.</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Менюто … на един чат има Файлове: собствената му папка, папка по папка, на телефона ви.</string>
     <string name="settings_whatsnew_entry_files_page_detail_1">Допирете файл, за да го прочетете в цвят, Markdown като страница, изображения и PDF както са.</string>
-    <string name="settings_whatsnew_entry_files_page_detail_2">Търсенето по име намира файл навсякъде в папката на сесията и показва в коя папка е.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Търсенето по име намира файл някъде из папката на чата и казва в коя папка е той.</string>
     <string name="settings_whatsnew_entry_files_page_detail_3">Задръжте файл и изберете Добави към съобщение, за да го сложите в съобщението си, като @ споменаване.</string>
     <string name="settings_whatsnew_entry_files_page_detail_4">Показване на скритите файлове в менюто … показва имената, които започват с точка.</string>
-    <string name="settings_whatsnew_entry_files_page_example">Отворете сесия, допрете … после Файлове</string>
+    <string name="settings_whatsnew_entry_files_page_example">Отворете чат, докоснете … и после Файлове</string>
 
     <!-- 2026-12-24-08-credit -->
     <string name="settings_whatsnew_entry_credit_title">Вашият кредит</string>
@@ -146,7 +146,7 @@
 
     <!-- 2026-12-24-10-my-servers -->
     <string name="settings_whatsnew_entry_my_servers_title">Моите сървъри</string>
-    <string name="settings_whatsnew_entry_my_servers_summary">Всеки компютър, който свържете, има едно място и едно име, а съобщение за него казва за кой става дума.</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Всеки компютър, който свържете, има едно място и едно име, а съобщение за него казва за кой е.</string>
 
     <!-- 2026-12-24-11-your-plan -->
     <string name="settings_whatsnew_entry_your_plan_title">Планът ви в екрана Вие</string>
@@ -158,12 +158,12 @@
 
     <!-- 2026-12-24-13-notifications -->
     <string name="settings_whatsnew_entry_notifications_title">Известия от компютъра ви</string>
-    <string name="settings_whatsnew_entry_notifications_summary">Компютърът ви съобщава на този телефон когато една сесия завърши, зададе въпрос или поиска разрешение — за всяка сесия, която стартира.</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Компютърът ви съобщава на телефона, когато чат завърши, зададе въпрос или поиска разрешение — за всеки чат, който върти на него.</string>
     <string name="settings_whatsnew_entry_notifications_detail_1">Настройки › Известия: изберете за какво. Когато има нужда от вас, когато приключи, когато нещо се обърка.</string>
-    <string name="settings_whatsnew_entry_notifications_detail_2">Вашият собствен Claude или Codex нещо пита на компютъра? Едно допиране отваря приложението му.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Вашият Claude или Codex нещо иска на компютъра? Едно докосване отваря приложението му.</string>
     <string name="settings_whatsnew_entry_notifications_detail_3">Актуализирайте OpenRho на компютъра си до версия, която ги изпраща.</string>
     <string name="settings_whatsnew_entry_notifications_detail_4">Скриване на думите на заключен екрана оставя думите извън известията.</string>
-    <string name="settings_whatsnew_entry_notifications_example">Включете известията, после стартирайте сесия на компютъра си</string>
+    <string name="settings_whatsnew_entry_notifications_example">Включете известията и после пуснете чат на компютъра си</string>
 
     <!-- 2026-12-24-14-licenses -->
     <string name="settings_whatsnew_entry_licenses_title">Лицензи с отворен код</string>
@@ -171,7 +171,7 @@
 
     <!-- 2026-12-24-15-skills-and-connectors -->
     <string name="settings_whatsnew_entry_skills_and_connectors_title">Умения и Connectors, включени или изключени</string>
-    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Настройки вече има страница Умения и страница Connectors. Вижте какво предлага компютърът ви и включете или изключете всяко.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Настройки вече имат страница Умения и страница Конектори. Вижте какво предлага компютърът ви и включвайте или изключвайте всяко едно.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Всеки ред казва какво прави: Готово, Свързване, Нужно е влизане, Изключено или Не се свърза.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Един Connectors, който се изисква вход, показва тук Вход или къде да го направите.</string>
     <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Нищо не се добавя и не се премахва от този телефон.</string>
@@ -180,8 +180,8 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Покажете му изображение, докато говорите</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Добавете изображение в полето за съобщение по време на обаждане и попитайте за него. То отива заедно със следващото, което кажете.</string>
-    <string name="settings_whatsnew_entry_timers_title">Таймери в детайлите за сесия</string>
-    <string name="settings_whatsnew_entry_timers_summary">Вижте таймерите, които една сесия е задавила, и кога всеки от тях следва да стартира. Направете пауза на един или го изтрийте.</string>
+    <string name="settings_whatsnew_entry_timers_title">Таймери в детайлите на чат</string>
+    <string name="settings_whatsnew_entry_timers_summary">Вижте таймерите, които един чат е задал, и кога всеки следващият ще се изпълни. Спрете един или го изтрийте.</string>
 
     <!-- 2026-12-24-17-chat-and-code -->
     <string name="settings_whatsnew_entry_phone_voice_title">Глас, който живее на телефона ви</string>
@@ -189,10 +189,10 @@
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Нищо от това, което чувате, не напуска телефона ви.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Изберете я в Настройки, Глас, Говори, до гласовете на Android.</string>
     <string name="settings_whatsnew_entry_phone_voice_example">Отворете Настройки, Модели на този телефон и изтеглете Alba под Гласове</string>
-    <string name="settings_whatsnew_entry_chat_and_code_title">Сесия и код</string>
-    <string name="settings_whatsnew_entry_chat_and_code_summary">Списъкът вече има два раздела: Сесия за общуване, таймери и вашия агент и Код за създаване на неща.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Сесията започва с малко инструменти. Отворете +, за да включите конектор за една сесия и само за нея.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Чат и код</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Списъкът вече има два раздела: Чат за говорене, таймери и агента ви, и Код за правене на неща.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Чат започва с малко инструменти. Отворете +, за да включите конектор за един чат, и само за него.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Кодът работи както преди, с всеки инструмент.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Компютър, който все още няма раздел Сесия, си запазва списъка такъв, какъвто е бил.</string>
-    <string name="settings_whatsnew_entry_chat_and_code_example">Докоснете Сесия над списъка, после Сесия без заглавие</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Компютър, който още няма раздела Чат, си запазва списъка такъв, какъвто е бил.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Докоснете Чат над списъка и после Нов чат</string>
 </resources>

@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Ново</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Нова сесия</string>
+    <string name="settings_whatsnew_action_new_session">Нов чат</string>
     <string name="settings_whatsnew_action_try_it">Опитайте</string>
-    <string name="settings_whatsnew_action_try_it_hint">Отворете нова сесия с въведена подкана</string>
+    <string name="settings_whatsnew_action_try_it_hint">Отваряне на нов чат с въведена подкана</string>
     <string name="settings_whatsnew_action_choose_model">Изберете модел</string>
     <string name="settings_whatsnew_action_start_call">Започване на обаждане</string>
     <string name="settings_whatsnew_action_set_up_voice">Настройване на гласа</string>
@@ -19,21 +19,21 @@
     <string name="settings_whatsnew_action_open_page">Отворете %1$s</string>
     <string name="settings_whatsnew_page_servers">Сървъри</string>
     <string name="settings_resonance_clipboard_empty">Клипбордът ви е празен</string>
-    <string name="settings_resonance_link_problem">Въведете пълната връзка за сдвояване от Настройки → Сдвояване в OpenRho desktop.</string>
+    <string name="settings_resonance_link_problem">Въведете пълна връзка за сдвояване от Machines → Pair a Phone в OpenRho на вашия компютър (по-стари версии: Settings → Pairing).</string>
     <string name="settings_resonance_scan_code">Сканиране на код</string>
     <string name="settings_resonance_scan_hint">Насочете към кода</string>
     <string name="settings_resonance_paste_link">Поставяне на връзка</string>
     <string name="settings_resonance_no_camera_title">Няма налична камера</string>
     <string name="settings_resonance_camera_off_title">Достъпът до камерата е изключен</string>
     <string name="settings_resonance_camera_off_message">Разрешете достъп до камерата в Настройки, за да сканирате код за сдвояване, или поставете връзката.</string>
-    <string name="settings_resonance_no_camera_message">Копирайте връзката за сдвояване от Настройки → Сдвояване в OpenRho desktop на вашия сървър, след което я поставете тук.</string>
+    <string name="settings_resonance_no_camera_message">Копирайте връзката за сдвояване от Machines → Pair a Phone в OpenRho на вашия компютър (по-стари версии: Settings → Pairing) и я поставете тук.</string>
     <string name="settings_resonance_pairing">Свързване…</string>
-    <string name="settings_resonance_connected">Вашият сървър е свързан.</string>
+    <string name="settings_resonance_connected">Вашият компютър е свързан.</string>
     <string name="settings_resonance_failure_title">Неуспешно сдвояване</string>
     <string name="settings_resonance_copy_error_report">Копиране на доклада за грешката</string>
     <string name="settings_resonance_add_server">Добавете сървър</string>
     <string name="settings_resonance_link_header">Връзка за сдвояване</string>
-    <string name="settings_resonance_link_hint">Копирайте я от **Настройки → Сдвояване** в OpenRho desktop.</string>
+    <string name="settings_resonance_link_hint">Копирайте я от **Machines → Pair a Phone** в OpenRho на вашия компютър.</string>
     <string name="settings_resonance_name_header">Име на сървъра (по избор)</string>
     <string name="settings_resonance_name_label">Име на сървъра</string>
     <string name="settings_resonance_paste">Поставяне</string>
@@ -43,7 +43,7 @@
     <string name="settings_resonance_password_header">Парола (по избор)</string>
     <string name="settings_resonance_hide_password">Скриване на паролата</string>
     <string name="settings_resonance_show_password">Показване на паролата</string>
-    <string name="settings_resonance_password_hint">Използвайте паролата, с която е настроен вашият OpenRho сървър. За да я видите, изпълнете rho service get password на съответния компютър.</string>
+    <string name="settings_resonance_password_hint">Използвайте паролата, с която е настроен сървърът ви в OpenRho. За да я видите, изпълнете rho service get password на този компютър.</string>
     <string name="settings_resonance_address_problem">Въведете валиден HTTP или HTTPS адрес на сървър.</string>
     <string name="settings_resonance_no_link_prompt">Нямате връзка за сдвояване?</string>
     <string name="settings_resonance_enter_address">Въведете адрес на сървър</string>
@@ -58,8 +58,8 @@
     <string name="settings_resonance_header_add">Добавете заглавка</string>
     <string name="settings_resonance_headers_detail">Изпращат се с всяка заявка за прокси пред сървъра, например Cloudflare Access.</string>
     <string name="settings_resonance_pair">Сдвояване</string>
-    <string name="settings_resonance_scan_where">В OpenRho на вашия сървър: Машини, после Сдвояване на телефон.</string>
+    <string name="settings_resonance_scan_where">В OpenRho на вашия компютър: Machines, после Pair a Phone.</string>
     <string name="settings_resonance_scan_older">По-стари OpenRho: Настройки, после Сдвояване.</string>
-    <string name="settings_resonance_pairing_note">Телефонът ви и сървърът ви\nси намират един друг.</string>
+    <string name="settings_resonance_pairing_note">Телефонът ви и компютърът ви\nсе откриват един друг.</string>
     <string name="settings_resonance_connected_picked">Избран за него: %1$s.</string>
 </resources>

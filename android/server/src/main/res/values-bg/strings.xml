@@ -66,21 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Няма връзка със сървъра на OpenRho</string>
     <string name="server_error_folder_gone">Папката вече не съществува</string>
-    <string name="server_error_uploads_unsupported">Този сървър не поддържа прикачени файлове. Актуализирайте OpenRho на вашия сървър.</string>
-    <string name="server_error_chat_connectors_unsupported">Този компютър няма конектори за сесии. Актуализирайте OpenRho на него.</string>
-    <string name="server_error_archiving_unsupported">Този сървър не поддържа архивиране. Актуализирайте OpenRho на вашия сървър.</string>
+    <string name="server_error_uploads_unsupported">Този компютър все още не приема файлове. Актуализирайте OpenRho на него.</string>
+    <string name="server_error_chat_connectors_unsupported">Този компютър няма конектори за чат. Актуализирайте OpenRho на него.</string>
+    <string name="server_error_archiving_unsupported">Този компютър все още не архивира. Актуализирайте OpenRho на него.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho няма разрешение за достъп до устройства в локалната ви мрежа. Включете „Устройства в близост“ за OpenRho в настройките и опитайте отново.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Сесия без заглавие</string>
+    <string name="server_session_title_untitled">Нов чат</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Черупка</string>
     <string name="server_tool_shell_killed">Черупката е прекратена принудително</string>
     <string name="server_tool_shell_exit_code">Командата приключи с код %1$d</string>
-    <string name="server_notice_session_update">Актуализация на сесията</string>
+    <string name="server_notice_session_update">Актуализация на чата</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Неуспешно свързване</string>
@@ -103,8 +103,8 @@
     <string name="server_pairing_origin_path">съдържа път, а сървърът трябва да е в корена на адреса си</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Сървър</string>
-    <string name="server_friendly_name_numbered">Сървър %1$s</string>
+    <string name="server_friendly_name_fallback">Вашият компютър</string>
+    <string name="server_friendly_name_numbered">Компютър %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Връзката прекъсна след изпращането на съобщението, така че то може да е получено.</string>
@@ -115,8 +115,8 @@
     <string name="server_error_load_server_details">Неуспешно зареждане на данните за сървъра</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Създайте нов в OpenRho десктоп (Настройки → Сдвояване).</string>
-    <string name="server_error_pairing_unsupported">Този сървър не поддържа връзки за сдвояване. Актуализирайте OpenRho на вашия сървър или въведете сървъра ръчно.</string>
+    <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Създайте нов в OpenRho на вашия компютър: Машини → Сдвояване на телефон (по-стари версии: Настройки → Сдвояване).</string>
+    <string name="server_error_pairing_unsupported">Този компютър все още не знае връзки за сдвояване. Актуализирайте OpenRho на него или въведете адреса му сами.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Въведете валиден HTTP или HTTPS URL на сървъра.</string>
@@ -131,9 +131,9 @@
     <string name="server_error_list_folder">Сървърът не успя да покаже съдържанието на тази папка</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Неуспешно зареждане на проектите и сесиите</string>
-    <string name="server_error_load_session_family">Неуспешно зареждане на свързаните сесии</string>
-    <string name="server_error_load_session_ancestry">Неуспешно зареждане на родителските сесии на активната сесия</string>
+    <string name="server_error_load_projects_and_sessions">Неуспешно зареждане на проекти и чатове</string>
+    <string name="server_error_load_session_family">Неуспешно зареждане на помощниците на чата</string>
+    <string name="server_error_load_session_ancestry">Неуспешно зареждане на активния чат</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Вече е отговорено другаде</string>

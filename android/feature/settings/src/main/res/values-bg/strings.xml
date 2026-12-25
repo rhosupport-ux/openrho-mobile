@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Търсене на теми</string>
     <string name="settings_themes_no_matches">Няма съответстващи теми</string>
     <string name="settings_themes_preview_description">Преглед на преписа</string>
-    <string name="settings_themes_preview_user_message">Помогни ми да подобря екрана на сесията. Покажи какво откри и обясни промените.</string>
+    <string name="settings_themes_preview_user_message">Помогни ми да подобря екрана на чата. Покажи ми какво намери и обясни промените.</string>
     <string name="settings_themes_preview_reply">Открих проблема с оформлението в %1$s. Преписът и редакторът на съобщения си поделят наличната височина, затова клавиатурата е добър тест за това.</string>
 
     <!-- Language -->
@@ -62,13 +62,13 @@
     <string name="settings_notifications_kind_other_agents">Ваш собствен Claude или Codex пита</string>
     <string name="settings_notifications_hide_words">Скривайте думите на заключен екран</string>
     <string name="settings_notifications_hide_words_summary">Когато думите са скрити, известието казва само че агентът ви е готов или се нуждае от вас.</string>
-    <string name="settings_notifications_off_footer">Получавайте известие, когато сесия завърши, зададе въпрос или изисква разрешение.</string>
+    <string name="settings_notifications_off_footer">Получавайте известие, когато чат приключи, зададе въпрос или поиска разрешение.</string>
     <string name="settings_notifications_blocked_footer">Известията за OpenRho са изключени в настройките на Android.</string>
-    <string name="settings_notifications_unsupported_footer">Този сървър не поддържа известия. Актуализирайте OpenRho на вашия сървър.</string>
+    <string name="settings_notifications_unsupported_footer">Този компютър все още не изпраща известия. Актуализирайте OpenRho на него.</string>
     <string name="settings_notifications_open_android_settings">Отворете настройките на Android</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Сесии</string>
+    <string name="settings_sessions_title">Чатове</string>
     <string name="settings_sessions_composer_header">Редактор на съобщения</string>
     <string name="settings_sessions_return_key_sends">Изпращане с Enter</string>
     <string name="settings_sessions_dictation">Диктуване</string>
@@ -86,15 +86,15 @@
     <string name="settings_sessions_thinking_open">Винаги отворено</string>
     <string name="settings_sessions_thinking_folded">Сгънато</string>
     <string name="settings_sessions_thinking_hidden">Скрито</string>
-    <string name="settings_sessions_new_sessions_header">Нови сесии</string>
+    <string name="settings_sessions_new_sessions_header">Нови чатове</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>
     <string name="settings_sessions_default_agent">Агент по подразбиране</string>
-    <string name="settings_sessions_list_header">Списък със сесии</string>
+    <string name="settings_sessions_list_header">Списък с чатове</string>
     <string name="settings_sessions_group_by">Групиране по</string>
-    <string name="settings_sessions_open_sessions">Отворени сесии</string>
-    <string name="settings_sessions_open_sessions_footer">„Отворени сесии“ задържа сесиите, които отворите, най-отгоре в списъка, докато не ги затворите.</string>
-    <string name="settings_sessions_servers_header">Показване на сесии от</string>
-    <string name="settings_sessions_servers_footer">Списъкът със сесии показва и сесии от другите ви сървъри. Отварянето на някоя от тях превключва към сървъра ѝ.</string>
+    <string name="settings_sessions_open_sessions">Отворени чатове</string>
+    <string name="settings_sessions_open_sessions_footer">„Отворени чатове“ държи чатовете, които отваряте, най-отгоре в списъка, докато ги затворите.</string>
+    <string name="settings_sessions_servers_header">Показва чатове от</string>
+    <string name="settings_sessions_servers_footer">Списъкът с чатове показва и чатовете от другите ви сървъри. Когато отворите такъв, ще премине към неговия сървър.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Покажи %1$d сървър</item>
         <item quantity="other">Покажи всички %1$d сървъра</item>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_no_lock">Този телефон няма заключване на екрана. Задайте такова в настройките на Android и после отново изберете Разрешено.</string>
     <string name="settings_connectors_may_note">Питане: агентите питат всеки път, преди да го използват. Разрешено: питат само преди да изпратят или изтрият. Никога: нито един агент не го използва. Само четене, докато изберете: агентите четат с него и питат, преди да променят нещо.</string>
     <string name="settings_connectors_change_failed">Не можа да се промени %1$s</string>
-    <string name="settings_connectors_unknown_reason">Компютърът не каза какъв е този конектор.</string>
+    <string name="settings_connectors_unknown_reason">Компютърът не каза какво е този конектор.</string>
     <string name="settings_connectors_reason_title">Не можа да се свърже %1$s</string>
     <string name="settings_capabilities_unreachable_title">Няма връзка с %1$s</string>
     <string name="settings_capabilities_unreachable_description">Проверете дали е включен и OpenRho е отворен.</string>
@@ -264,21 +264,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">„%1$s“ е на друг сървър. Изберете агент на този сървър или сменете сървъра.</string>
-    <string name="settings_delegator_mode_footer">Вграденият режим използва OpenAI без сесия. Режимът „Сесия в OpenRho“ работи в сесия на вашия сървър.</string>
+    <string name="settings_delegator_mode_footer">Вграденият работи с OpenAI, без чат. OpenRho Chat работи в чат на вашия компютър.</string>
     <string name="settings_delegator_built_in">Вграден</string>
-    <string name="settings_delegator_opencode_session">Сесия в OpenRho</string>
-    <string name="settings_delegator_target_header">Целева сесия</string>
-    <string name="settings_delegator_target_footer">„Автоматично“ използва сесия „Voice“ на този сървър. „Текуща сесия“ използва тази на екрана.</string>
+    <string name="settings_delegator_opencode_session">Чат на OpenRho</string>
+    <string name="settings_delegator_target_header">Целеви чат</string>
+    <string name="settings_delegator_target_footer">„Автоматично“ използва чат „Гласов“ на този сървър. „Чат на екрана“ използва онзи, който е отворен.</string>
     <string name="settings_delegator_automatic">Автоматично</string>
-    <string name="settings_delegator_viewed_session">Текуща сесия</string>
-    <string name="settings_delegator_search_placeholder">Сесии за търсене</string>
-    <string name="settings_delegator_sessions_header">Изберете сесия</string>
-    <string name="settings_delegator_sessions_footer">Избраната сесия запазва своя модел.</string>
-    <string name="settings_delegator_no_sessions">Няма сесии на този сървър</string>
-    <string name="settings_delegator_no_matching_sessions">Няма съответстващи сесии</string>
-    <string name="settings_delegator_new_session">Нова сесия</string>
+    <string name="settings_delegator_viewed_session">Чат на екрана</string>
+    <string name="settings_delegator_search_placeholder">Търсене на чатове</string>
+    <string name="settings_delegator_sessions_header">Изберете чат</string>
+    <string name="settings_delegator_sessions_footer">Избраният чат запазва модела си.</string>
+    <string name="settings_delegator_no_sessions">Няма чатове на този сървър</string>
+    <string name="settings_delegator_no_matching_sessions">Няма съвпадащи чатове</string>
+    <string name="settings_delegator_new_session">Нов чат</string>
     <string name="settings_delegator_direct">Директно</string>
-    <string name="settings_delegator_direct_session_unavailable">Директно · Сесията не е налична</string>
+    <string name="settings_delegator_direct_session_unavailable">Директно · Чатът не е наличен</string>
     <string name="settings_delegator_another_server">%1$s · Друг сървър</string>
 
     <!-- Voice › Key Editor -->
@@ -322,7 +322,7 @@
     <string name="settings_voice_read_aloud_failed">Този глас не можа да се пусне.</string>
     <string name="settings_voice_key_signed_in">Вписан</string>
     <string name="settings_voice_calls_header">Обаждания</string>
-    <string name="settings_voice_raise_to_talk_hint">Включване или изключване на обаждания през слушалката при вдигане на телефона до ухото в отворена сесия</string>
+    <string name="settings_voice_raise_to_talk_hint">Включва започването на обаждане през слушалката, когато вдигнете телефона до ухото си по време на чат</string>
     <string name="settings_voice_enable">Активиране на гласа</string>
     <string name="settings_voice_model">Модел</string>
     <string name="settings_voice_model_description">Гласов модел</string>
@@ -388,7 +388,7 @@
     <string name="settings_servers_edit_server">Редактиране на %1$s…</string>
     <string name="settings_servers_rename_message">Само този %1$s използва името. Оставете го празно, за да използвате името на самия сървър.</string>
     <string name="settings_servers_remove_title">Премахване на %1$s?</string>
-    <string name="settings_servers_remove_message">Адресът и паролата ще бъдат премахнати от този %1$s. Сесиите на сървъра няма да бъдат засегнати.</string>
+    <string name="settings_servers_remove_message">Това заличава адреса и паролата за този %1$s. Чатовете ви остават на него.</string>
     <string name="settings_servers_remove_server">Премахване на сървър</string>
     <string name="settings_servers_current_server_state">Текущ сървър, %1$s</string>
     <string name="settings_servers_switch_label">Превключване към този сървър</string>
@@ -403,14 +403,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Поставяне</string>
     <string name="settings_pairing_no_camera_title">Няма налична камера</string>
-    <string name="settings_pairing_no_camera_message">Копирайте връзката за сдвояване от Настройки → Сдвояване в десктоп приложението OpenRho на вашия сървър, след което я поставете тук.</string>
+    <string name="settings_pairing_no_camera_message">Копирайте връзката за сдвояване от Машини → Сдвояване на телефон в OpenRho на компютъра ви (по-стари версии: Настройки → Сдвояване) и я поставете тук.</string>
     <string name="settings_pairing_camera_off_title">Достъпът до камерата е изключен</string>
     <string name="settings_pairing_camera_off_message">Разрешете достъп до камерата в Настройки, за да сканирате QR кода, или поставете връзката за сдвояване от десктоп приложението OpenRho.</string>
     <string name="settings_pairing_nothing_to_paste_title">Няма нищо за поставяне</string>
-    <string name="settings_pairing_nothing_to_paste_message">В клипборда няма връзка за сдвояване. Копирайте я от Настройки → Сдвояване в десктоп приложението OpenRho, след което опитайте отново.</string>
+    <string name="settings_pairing_nothing_to_paste_message">В кешпборда ви няма връзка за сдвояване. Копирайте я от Машини → Сдвояване на телефон в OpenRho на компютъра ви (по-стари версии: Настройки → Сдвояване) и опитайте отново.</string>
     <string name="settings_pairing_point_camera">Насочете камерата към QR кода</string>
     <string name="settings_pairing_paste_link">Поставяне на връзка за сдвояване</string>
-    <string name="settings_pairing_computer_hint">На вашия сървър отворете Настройки → Сдвояване в OpenRho за десктоп или изпълнете rho pair в терминал.</string>
+    <string name="settings_pairing_computer_hint">В OpenRho на компютъра си отворете Машини → Сдвояване на телефон (по-стари версии: Настройки → Сдвояване) или изпълнете rho pair в терминал.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">В работа сега</string>
@@ -437,8 +437,8 @@
     <string name="settings_at_work_now_days_ago">преди %1$d д</string>
     <string name="settings_at_work_now_helper_one">и 1 помощник</string>
     <string name="settings_at_work_now_helpers_many">и %1$d помощници</string>
-    <string name="settings_at_work_now_untitled">Сесия без заглавие</string>
-    <string name="settings_at_work_now_opens">Отваря тази сесия</string>
+    <string name="settings_at_work_now_untitled">Нов чат</string>
+    <string name="settings_at_work_now_opens">Отваря този чат</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Ниска</string>

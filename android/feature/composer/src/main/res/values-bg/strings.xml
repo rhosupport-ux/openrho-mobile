@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Зареждане на агенти…</string>
     <string name="composer_agent_server_default">По подразбиране за сървъра</string>
     <string name="composer_agent_default_title">Агент по подразбиране</string>
-    <string name="composer_agent_default_footer">Новите сесии започват с този агент. Всяка сесия запомня кой сте избрали.</string>
+    <string name="composer_agent_default_footer">Новите чатове започват с този агент. Всеки чат помни този, който изберете.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Визьор</string>
@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Проверете правописа или опитайте друго търсене.</string>
     <string name="composer_model_load_failed_title">Неуспешно зареждане на моделите</string>
     <string name="composer_model_empty_title">Няма модели</string>
-    <string name="composer_model_empty_message">Свържете доставчик в OpenRho на вашия сървър, след което опитайте отново.</string>
+    <string name="composer_model_empty_message">Свържете доставчик в OpenRho на своя компютър и опитайте отново.</string>
     <string name="composer_model_unfavorite">Премахване от любими</string>
     <string name="composer_model_favorite">Добавяне в любими</string>
     <string name="composer_model_choose_description">Изберете модел</string>
@@ -160,7 +160,7 @@
     <string name="composer_attachment_menu_paste">Поставяне</string>
     <string name="composer_attachment_menu_connectors">Конектори</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Нова сесия</string>
+    <string name="composer_autocomplete_new_session">Нов чат</string>
     <string name="composer_autocomplete_skill">Умение</string>
     <string name="composer_autocomplete_subagent">Субагент</string>
     <string name="composer_autocomplete_command">Команда</string>
@@ -170,7 +170,7 @@
     <string name="composer_autocomplete_skill_description">Умение, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагент, %1$s</string>
     <string name="composer_autocomplete_file_description">Файл, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Сесия, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Чат, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Команда, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Команда, %1$s, %2$s</string>
     <!-- Send and upload failures -->
