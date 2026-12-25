@@ -72,7 +72,10 @@ class PhoneModelsFeature : Reducer<PhoneModelsFeature.State, PhoneModelsFeature.
 
         /** What nothing has started yet, for one verdict. */
         fun offered(verdict: PhoneModelVerdict): List<PhoneModelOffer> =
-            catalog.filter { it.verdict == verdict && stateOf(it.id) == PhoneModelState.None }
+            catalog.filter { it.verdict == verdict && !it.isVoice && stateOf(it.id) == PhoneModelState.None }
+
+        /** The voices that nothing has started yet. */
+        val offeredVoices: List<PhoneModelOffer> get() = catalog.filter { it.isVoice && stateOf(it.id) == PhoneModelState.None }
 
         /** What this model takes now: all of it when ready, the part that arrived when loading or paused. */
         fun savedBytes(id: String): Long = when (val state = stateOf(id)) {
@@ -146,7 +149,6 @@ class PhoneModelsFeature : Reducer<PhoneModelsFeature.State, PhoneModelsFeature.
                     isReading = state.catalog.isEmpty(),
                     isKeySaved = !shared(SharedKeys.huggingFaceAPIKey).value.isNullOrEmpty(),
                 )
-                if (!next.canRun) return Reduced(next.copy(isReading = false))
                 Reduced(next, read(client))
             }
             Action.Disappeared -> Reduced(
@@ -341,7 +343,7 @@ class PhoneModelsFeature : Reducer<PhoneModelsFeature.State, PhoneModelsFeature.
             usedBytes = next.catalog.sumOf { next.savedBytes(it.id) },
             note = if (ready == null) state.note else localized(R.string.settings_phone_models_note_ready, ready.card.name),
             // The first model is the one that answers, without another tap.
-            inUse = state.inUse ?: ready?.id,
+            inUse = state.inUse ?: ready?.takeUnless { it.isVoice }?.id,
         )
     }
 

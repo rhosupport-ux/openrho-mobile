@@ -9,6 +9,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -683,6 +686,24 @@ class PhoneModelFilesTests {
             "\"usesTools\":false}"
         assertEquals(expected, text)
         library.close()
+    }
+
+    /** The card is written by hand, and the list is the one every program of ours reads. */
+    @Test
+    fun theVoicesCardIsTheSharedList() {
+        val list = Json.parseToJsonElement(File("../../shared/local-voice.json").readText()).jsonObject
+        val card = PhoneModelCard.voices.single()
+        assertNull(card.refusal())
+        assertEquals(
+            list.getValue("files").jsonArray.map { file ->
+                fun said(key: String) = file.jsonObject.getValue(key).jsonPrimitive.content
+                listOf(said("name"), said("url"), said("bytes"), said("sha256"))
+            },
+            card.files.orEmpty().map {
+                val address = "https://huggingface.co/${it.repo ?: card.repo}/resolve/${it.commit ?: card.commit}/${it.from ?: it.path}"
+                listOf(it.path, address, it.bytes.toString(), it.sha256)
+            },
+        )
     }
 
     companion object {

@@ -107,6 +107,8 @@
     <string name="settings_phone_models_line_questions_notes">Answers questions and sums up long notes.</string>
     <string name="settings_phone_models_line_questions_writing">Answers questions and tidies your writing.</string>
     <string name="settings_phone_models_line_short">Answers short questions.</string>
+    <string name="settings_phone_models_voices">Voices</string>
+    <string name="settings_phone_models_line_voice">Reads answers aloud in English. Spoken by Alba MacKenna, made by Kyutai.</string>
     <string name="settings_phone_models_line_quick">Answers short questions, quickly.</string>
     <string name="settings_phone_models_line_found">Answers questions.</string>
 </resources>

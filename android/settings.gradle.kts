@@ -13,6 +13,16 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // The speech engine of :localvoice, from its project's own releases (the sum is checked there).
+        exclusiveContent {
+            forRepository {
+                ivy("https://github.com/k2-fsa/sherpa-onnx/releases/download/") {
+                    patternLayout { artifact("v[revision]/[artifact]-[revision].[ext]") }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeGroup("com.k2fsa.sherpa.onnx") }
+        }
     }
 }
 
@@ -34,4 +44,5 @@ include(
     ":feature:media",
     ":feature:system",
     ":devtools",
+    ":localvoice",
 )

@@ -99,6 +99,8 @@ class MakerReading(
     private val client: ComputerSpeechClient,
     private val scope: CoroutineScope,
     private val audio: MakerAudio = MakerAudio.none,
+    /** How many sentences are asked for before their turn. */
+    private val ahead: Int = 1,
     private val makeSound: MakeSound = MakeSound { data, ended -> ClipSound.make(data, ended) },
     private val fallback: (rest: List<String>, speed: Double) -> SpeechClient.Reading,
 ) {
@@ -198,7 +200,7 @@ class MakerReading(
         made.setRate(speed)
         enter()
         if (!isHeld) play()
-        if (piece + 1 < place.pieces.size) clip(piece + 1)
+        for (next in piece + 1..minOf(piece + ahead, place.pieces.lastIndex)) clip(next)
     }
 
     /** Puts the clip where the reading stands. */
