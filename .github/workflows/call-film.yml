@@ -1,31 +1,41 @@
 # Temporary: films the call as it is, in our app and in the MIT project it comes from, side by side. No key, no secret. Never merged.
-name: Call film (temporary)
+name: Call cure (temporary)
 on:
   push:
-    branches: [chore/call-film]
+    branches: [chore/call-cure]
 permissions:
   contents: read
-concurrency: { group: call-film, cancel-in-progress: true }
+concurrency: { group: call-cure, cancel-in-progress: true }
 jobs:
   android:
-    strategy: { fail-fast: false, matrix: { app: [ours, theirs] } }
+    strategy: { fail-fast: false, matrix: { app: [cured] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
       STORE_SHOTS: shots
-      PKG: ${{ matrix.app == 'ours' && 'ai.rhobear.openrho.debug' || 'ai.opencode.mobilecode.debug' }}
+      PKG: ${{ 'ai.rhobear.openrho.debug' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
-      - if: matrix.app == 'theirs'
+      - if: matrix.app == 'cured'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { repository: anomalyco/opencode-mobile, ref: 34e14353b5925e324426523cb4be295436eaab98, path: theirs, persist-credentials: false }
+        with: { ref: 7066738e7f9592bbd3d9601fd38763d849966d8a, fetch-depth: 0, path: theirs, persist-credentials: false }
       - run: echo "APP=$([ '${{ matrix.app }}' = ours ] && echo . || echo theirs)" >> "$GITHUB_ENV"
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with: { distribution: temurin, java-version: 17 }
       - name: Build
         run: cd $APP/android && for n in 1 2 3; do ./gradlew --no-daemon :app:assembleDebug --console=plain > $GITHUB_WORKSPACE/build.log 2>&1 && exit 0; sleep 40; done; { tail -40 $GITHUB_WORKSPACE/build.log; exit 1; }
+      - name: The buttons test, green on the cure and red on the old card
+        run: |
+          set +e
+          cd $APP/android; t='./gradlew --no-daemon :feature:voice:testDebugUnitTest --console=plain'
+          $t --tests '*FloatingCall*' > green.log 2>&1; g=$?; echo "CURE exit $g"; [ $g = 0 ] || grep -E "FAILED|Error|e: " green.log | head -20
+          git checkout -q e29ce70e0cf74f48f556ce293409c32a576e0a2f^{commit} -- feature/voice/src/main
+          $t --tests '*FloatingCallControlsTests*' > red.log 2>&1; r=$?; echo "OLD CARD exit $r"; grep -E "FAILED|AssertionError|ComparisonFailure|expected" red.log | head -6
+          git checkout -q HEAD -- feature/voice/src/main
+          [ $g = 0 ] && [ $r != 0 ] && grep -q FloatingCallControlsTests red.log
       - name: Boot an Android phone
+        if: always()
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -40,6 +50,7 @@ jobs:
           adb shell wm size 1200x2400; adb shell wm density 460
           adb shell settings put secure show_ime_with_hard_keyboard 0; adb shell settings put global sysui_demo_allowed 1
       - name: Film
+        if: always()
         run: |
           set +e
           python3 $APP/ios/scripts/session-lab.py serve > fixture.log 2>&1 &
@@ -57,15 +68,15 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: "android-${{ matrix.app }}", path: shots, retention-days: 2 }
   iphone:
-    strategy: { fail-fast: false, matrix: { app: [ours, theirs] } }
+    strategy: { fail-fast: false, matrix: { app: [cured] } }
     runs-on: macos-26
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
-      - if: matrix.app == 'theirs'
+      - if: matrix.app == 'cured'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { repository: anomalyco/opencode-mobile, ref: 34e14353b5925e324426523cb4be295436eaab98, path: theirs, persist-credentials: false }
+        with: { ref: 3cbd5a3c0e2f6ad7616af7202ea3fb02e17609c0, path: theirs, persist-credentials: false }
       - name: Compile
         run: |
           set +e
