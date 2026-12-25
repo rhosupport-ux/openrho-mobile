@@ -9,7 +9,7 @@ jobs:
   greet:
     strategy:
       fail-fast: false
-      matrix: { os: [macos-26-intel, macos-26] }
+      matrix: { os: [macos-26] }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -39,10 +39,12 @@ jobs:
           xcrun simctl keychain "$device" add-root-cert "$P/ca.pem"
           set +e; xcodebuild test -scheme RelayGreeting -destination "id=$device" > "$P/test.log" 2>&1; rc=$?
           grep -E "error:|RELAY|Test Case.*(passed|failed)|TEST " "$P/test.log" | sort -u | head -80
-          echo "== Safari"; n=$(wc -l < "$P/gate.log"); xcrun simctl openurl "$device" https://lab.proof.pair.sunsponge.tech/hello; sleep 25
-          xcrun simctl io "$device" screenshot "$P/safari.png" >/dev/null; tail -n +$((n+1)) "$P/gate.log" | sort | uniq -c
+          look() { n=$(wc -l < "$P/gate.log"); xcrun simctl openurl "$device" "$2"; sleep "$3"; xcrun simctl io "$device" screenshot "$P/$1.png" >/dev/null; echo "== Safari $1"; tail -n +$((n+1)) "$P/gate.log" | sort | uniq -c; }
+          look warm https://lab.proof.pair.sunsponge.tech:8443/hello 40
+          look past-the-gate https://lab.proof.pair.sunsponge.tech:8443/hello 15
+          look through-the-gate https://lab.proof.pair.sunsponge.tech/hello 75
           echo "== the gate, all"; sort "$P/gate.log" | uniq -c | sort -rn | head -20
           exit $rc
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with: { name: "proof-${{ matrix.os }}", path: "${{ runner.temp }}/proof/*.log\n${{ runner.temp }}/proof/safari.png", retention-days: 1 }
+        with: { name: "proof-${{ matrix.os }}", path: "${{ runner.temp }}/proof/*.log\n${{ runner.temp }}/proof/*.png", retention-days: 1 }

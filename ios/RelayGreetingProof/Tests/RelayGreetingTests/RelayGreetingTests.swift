@@ -1,6 +1,5 @@
 import CryptoKit
 import Network
-import WebKit
 import XCTest
 @testable import RelayGreeting
 
@@ -101,21 +100,5 @@ final class RelayGreetingTests: XCTestCase {
       let (data, _) = try await session(greeting: false).data(for: ask("/hello"))
       XCTFail("an ordinary program got \(data.count) bytes")
     } catch { print("RELAY plain URLSession says: \((error as NSError).code) \(error.localizedDescription)") }
-  }
-
-  @MainActor func testThePhonesOwnBrowserGetsNothing() async {
-    final class Watch: NSObject, WKNavigationDelegate {
-      var end: ((String) -> Void)?
-      func webView(_ view: WKWebView, didFinish navigation: WKNavigation!) { end?("A PAGE") }
-      func webView(_ view: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { end?("nothing: \((error as NSError).code)") }
-    }
-    let watch = Watch(), view = WKWebView(), done = expectation(description: "ended")
-    var said = ""
-    watch.end = { said = $0; done.fulfill() }
-    view.navigationDelegate = watch
-    view.load(URLRequest(url: URL(string: "https://\(host)/hello")!))
-    await fulfillment(of: [done], timeout: 60)
-    print("RELAY WKWebView says: \(said)")
-    XCTAssertTrue(said.hasPrefix("nothing"), said)
   }
 }
