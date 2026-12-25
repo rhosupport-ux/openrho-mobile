@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Безплатен модел</string>
     <string name="settings_start_brain_here_note">Работи на вашия компютър и не струва нищо. Ще ви покажем как</string>
     <string name="settings_start_keep_title">Чатовете и файловете ви остават при вас.</string>
+    <string name="settings_start_keep_note">Каквото изпратите, отива към избрания от вас модел и към конекторите, които включите.</string>
     <string name="settings_start_keep_action">Изпратете съобщение и вижте къде отива</string>
     <string name="settings_start_hands_title">Дайте му възможност за действие.</string>
     <string name="settings_start_hands_intro">Маркирайте какво може да използва. Можете да го промените по-късно.</string>
