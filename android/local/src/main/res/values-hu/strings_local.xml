@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">Ez a csevegés már nem létezik</string>
     <string name="local_chat_delete_failed">Nem sikerült törölni ezt a csevegést</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Nem sikerült elmenteni ezt a csevegést ezen: %1$s</string>
     <string name="local_still_answering">Még válaszol. Előbb állítsa le, vagy várjon.</string>
     <string name="local_answering_elsewhere">Még válaszol egy másik csevegésben. Előbb állítsa le azt, vagy várjon.</string>
     <string name="local_text_only">A(z) %1$s készüléken futó modell csak szöveget olvas. Küldje el a számítógépére.</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">A válaszadás leállt, amikor kilépett az alkalmazásból. A(z) %1$s készüléken futó modell csak akkor tud válaszolni, ha az alkalmazás nyitva van.</string>
     <string name="local_tool_stopped">Leállítva</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$s még nem tudja átvenni a csevegést. Frissítse ott az OpenRho-t.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Nem sikerült átadni ezt a csevegést: %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">A csevegés modellje már nincs ezen: %1$s. Válasszon másikat.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">A bejelentkezés bezárult, így semmi sem változott. Koppintson újra, ha készen áll.</string>

@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Témák keresése</string>
     <string name="settings_themes_no_matches">Nincs megfelelő téma</string>
     <string name="settings_themes_preview_description">Átirat előnézete</string>
-    <string name="settings_themes_preview_user_message">Segíts javítani a munkamenet képernyőjén. Mutasd meg, mit találsz, és magyarázd el a módosításokat.</string>
+    <string name="settings_themes_preview_user_message">Segítsen javítani a csevegés képernyőjét. Mutassa meg, amit talált, és magyarázza el a változásokat.</string>
     <string name="settings_themes_preview_reply">Megtaláltam az elrendezési hibát itt: %1$s. Az átirat és az üzenetszerkesztő osztozik a rendelkezésre álló magasságon, így a billentyűzettel jól tesztelhető a szűkös hely.</string>
 
     <!-- Language -->
@@ -62,13 +62,13 @@
     <string name="settings_notifications_kind_other_agents">A saját Claude vagy Codex kérdez</string>
     <string name="settings_notifications_hide_words">Szavak elrejtése a zárképernyőn</string>
     <string name="settings_notifications_hide_words_summary">Ha a szavak rejtettek, az értesítés csak annyit ír, hogy az ügynök elkészült, vagy önre vár.</string>
-    <string name="settings_notifications_off_footer">Értesítést kap, ha egy munkamenet befejeződik, kérdést tesz fel vagy engedélyt kér.</string>
+    <string name="settings_notifications_off_footer">Értesítést kap, ha a csevegés befejeződik, kérdést tesz fel, vagy engedélyre vár.</string>
     <string name="settings_notifications_blocked_footer">Az OpenRho értesítései ki vannak kapcsolva az Android beállításaiban.</string>
-    <string name="settings_notifications_unsupported_footer">Ez a kiszolgáló nem támogatja az értesítéseket. Frissítse az OpenRho-t a kiszolgálóján.</string>
+    <string name="settings_notifications_unsupported_footer">Ez a számítógép még nem küld értesítéseket. Frissítse az OpenRho-t rajta.</string>
     <string name="settings_notifications_open_android_settings">Android-beállítások megnyitása</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Munkamenetek</string>
+    <string name="settings_sessions_title">Csevegések</string>
     <string name="settings_sessions_composer_header">Üzenetszerkesztő</string>
     <string name="settings_sessions_return_key_sends">Küldés az Enter billentyűvel</string>
     <string name="settings_sessions_dictation">Diktálás</string>
@@ -86,15 +86,15 @@
     <string name="settings_sessions_thinking_open">Mindig nyitva</string>
     <string name="settings_sessions_thinking_folded">Összecsukva</string>
     <string name="settings_sessions_thinking_hidden">Rejtve</string>
-    <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
+    <string name="settings_sessions_new_sessions_header">Új csevegések</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>
     <string name="settings_sessions_default_agent">Alapértelmezett ügynök</string>
-    <string name="settings_sessions_list_header">Munkamenetlista</string>
+    <string name="settings_sessions_list_header">Csevegéslista</string>
     <string name="settings_sessions_group_by">Csoportosítás</string>
-    <string name="settings_sessions_open_sessions">Nyitott munkamenetek</string>
-    <string name="settings_sessions_open_sessions_footer">A Nyitott munkamenetek a lista tetején tartja a megnyitott munkameneteket, amíg be nem zárja őket.</string>
-    <string name="settings_sessions_servers_header">Munkamenetek megjelenítése innen</string>
-    <string name="settings_sessions_servers_footer">A munkamenetlista a többi szerver munkameneteit is megjeleníti. Ha megnyit egyet, átvált a hozzá tartozó szerverre.</string>
+    <string name="settings_sessions_open_sessions">Megnyitott csevegések</string>
+    <string name="settings_sessions_open_sessions_footer">A „Megnyitott csevegések” a lista tetején tartja az Ön által megnyitott csevegéseket, amíg be nem zárja őket.</string>
+    <string name="settings_sessions_servers_header">Csevegések megjelenítése innen</string>
+    <string name="settings_sessions_servers_footer">A csevegéslista a többi szerver csevegéseit is megjeleníti. Ha megnyit egyet, átvált a szerverére.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Összes szerver megjelenítése (%1$d)</item>
         <item quantity="other">Összes szerver megjelenítése (%1$d)</item>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_no_lock">Ezen a telefonon nincs képernyőzár. Állítson be egyet az Android beállításaiban, majd válassza újra a Megengedett lehetőséget.</string>
     <string name="settings_connectors_may_note">Kérdez: az ügynökök minden alkalommal kérdeznek, mielőtt használják. Megengedett: csak küldés vagy törlés előtt kérdeznek. Soha: egyetlen ügynök sem használja. Olvas, amíg Ön mást nem választ: az ügynökök olvasnak vele, és változtatás előtt kérdeznek.</string>
     <string name="settings_connectors_change_failed">Nem sikerült módosítani: %1$s</string>
-    <string name="settings_connectors_unknown_reason">A kiszolgáló nem mondta meg, hogy mi ez a csatlakozó.</string>
+    <string name="settings_connectors_unknown_reason">A számítógép nem adta meg, hogy mi ez a csatlakozó.</string>
     <string name="settings_connectors_reason_title">Nem sikerült csatlakozni: %1$s</string>
     <string name="settings_capabilities_unreachable_title">Nem sikerült elérni: %1$s</string>
     <string name="settings_capabilities_unreachable_description">Nézze meg, hogy be van-e kapcsolva, és hogy nyitva van-e az OpenRho.</string>
@@ -264,21 +264,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegáló</string>
     <string name="settings_delegator_other_server_note">„%1$s” egy másik kiszolgálón van. Válasszon egyet ezen a kiszolgálón, vagy váltson kiszolgálót.</string>
-    <string name="settings_delegator_mode_footer">A beépített mód az OpenAI-t használja, munkamenet nélkül. Az OpenRho-munkamenet a saját kiszolgálóján, egy munkamenetben működik.</string>
+    <string name="settings_delegator_mode_footer">A Beépített az OpenAI-n fut, csevegés nélkül. Az OpenRho Chat a számítógépén futó csevegésben működik.</string>
     <string name="settings_delegator_built_in">Beépített</string>
-    <string name="settings_delegator_opencode_session">OpenRho-munkamenet</string>
-    <string name="settings_delegator_target_header">Célmunkamenet</string>
-    <string name="settings_delegator_target_footer">Az Automatikus a kiszolgáló „Voice” nevű munkamenetét használja. A Megnyitott munkamenet a képernyőn láthatót.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Csevegés célja</string>
+    <string name="settings_delegator_target_footer">Az Automatikus ezen a szerveren egy „Voice” csevegést használ. A Megtekintett csevegés a képernyőn éppen láthatót.</string>
     <string name="settings_delegator_automatic">Automatikus</string>
-    <string name="settings_delegator_viewed_session">Megnyitott munkamenet</string>
-    <string name="settings_delegator_search_placeholder">Munkamenetek keresése</string>
-    <string name="settings_delegator_sessions_header">Válasszon munkamenetet</string>
-    <string name="settings_delegator_sessions_footer">A kiválasztott munkamenet megtartja a modelljét.</string>
-    <string name="settings_delegator_no_sessions">Nincsenek munkamenetek ezen a kiszolgálón</string>
-    <string name="settings_delegator_no_matching_sessions">Nincs megfelelő munkamenet</string>
-    <string name="settings_delegator_new_session">Új munkamenet</string>
+    <string name="settings_delegator_viewed_session">Megtekintett csevegés</string>
+    <string name="settings_delegator_search_placeholder">Csevegések keresése</string>
+    <string name="settings_delegator_sessions_header">Válasszon csevegést</string>
+    <string name="settings_delegator_sessions_footer">A kiválasztott csevegés megtartja a modelljét.</string>
+    <string name="settings_delegator_no_sessions">Nincs csevegés ezen a szerveren</string>
+    <string name="settings_delegator_no_matching_sessions">Nincs megfelelő csevegés</string>
+    <string name="settings_delegator_new_session">Új csevegés</string>
     <string name="settings_delegator_direct">Közvetlen</string>
-    <string name="settings_delegator_direct_session_unavailable">Közvetlen · A munkamenet nem érhető el</string>
+    <string name="settings_delegator_direct_session_unavailable">Közvetlen · A csevegés nem érhető el</string>
     <string name="settings_delegator_another_server">%1$s · Másik kiszolgáló</string>
 
     <!-- Voice › Key Editor -->
@@ -322,7 +322,7 @@
     <string name="settings_voice_read_aloud_failed">Ezt a hangot nem sikerült lejátszani.</string>
     <string name="settings_voice_key_signed_in">Bejelentkezve</string>
     <string name="settings_voice_calls_header">Hívások</string>
-    <string name="settings_voice_raise_to_talk_hint">Hívásindítás be- és kikapcsolása a beszédhangszórón, ha egy munkamenetben a füléhez emeli a telefont</string>
+    <string name="settings_voice_raise_to_talk_hint">Bekapcsolja a hívás indítását a fülhallgatón, amikor a csevegésben a telefonját a füléhez emeli.</string>
     <string name="settings_voice_enable">Hang engedélyezése</string>
     <string name="settings_voice_model">Modell</string>
     <string name="settings_voice_model_description">Hangmodell</string>
@@ -388,7 +388,7 @@
     <string name="settings_servers_edit_server">%1$s szerkesztése…</string>
     <string name="settings_servers_rename_message">A nevet csak ez a %1$s használja. Hagyja üresen, ha a kiszolgáló saját nevét szeretné használni.</string>
     <string name="settings_servers_remove_title">Eltávolítja ezt: %1$s?</string>
-    <string name="settings_servers_remove_message">Törli a címet és a jelszót erről az eszközről (%1$s). A kiszolgálón lévő munkameneteket nem érinti.</string>
+    <string name="settings_servers_remove_message">Ez elfelejti a címet és a jelszót ezen: %1$s. A csevegései ott maradnak.</string>
     <string name="settings_servers_remove_server">Kiszolgáló eltávolítása</string>
     <string name="settings_servers_current_server_state">Jelenlegi kiszolgáló, %1$s</string>
     <string name="settings_servers_switch_label">Váltás erre a kiszolgálóra</string>
@@ -403,14 +403,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Beillesztés</string>
     <string name="settings_pairing_no_camera_title">Nincs elérhető kamera</string>
-    <string name="settings_pairing_no_camera_message">Másolja ki a párosítási linket a kiszolgálóján futó OpenRho asztali verziójának Beállítások → Párosítás menüpontjából, majd illessze be ide.</string>
+    <string name="settings_pairing_no_camera_message">Másolja ki a párosítási linket az OpenRho Gépek → Telefon párosítása menüpontjából a számítógépén (régebbi verziók: Beállítások → Párosítás), majd illessze be itt.</string>
     <string name="settings_pairing_camera_off_title">Kamerahozzáférés kikapcsolva</string>
     <string name="settings_pairing_camera_off_message">A QR-kód beolvasásához engedélyezze a kamerahozzáférést a Beállításokban, vagy illessze be a párosítási linket az OpenRho asztali verziójából.</string>
     <string name="settings_pairing_nothing_to_paste_title">Nincs mit beilleszteni</string>
-    <string name="settings_pairing_nothing_to_paste_message">A vágólapon nincs párosítási link. Másolja ki az OpenRho asztali verziójának Beállítások → Párosítás menüpontjából, majd próbálja újra.</string>
+    <string name="settings_pairing_nothing_to_paste_message">A vágólapon nincs párosítási link. Másolja ki a Gépek → Telefon párosítása menüpontból a számítógépén lévő OpenRho-ban (régebbi verziók: Beállítások → Párosítás), aztán próbálja újra.</string>
     <string name="settings_pairing_point_camera">Irányítsa a kamerát a QR-kódra</string>
     <string name="settings_pairing_paste_link">Párosítási link beillesztése</string>
-    <string name="settings_pairing_computer_hint">Az Ön kiszolgálóján nyissa meg a Beállítások → Párosítás menüt az OpenRho asztali alkalmazásban, vagy futtassa a rho pair parancsot egy terminálban.</string>
+    <string name="settings_pairing_computer_hint">Az OpenRho-ban a számítógépén nyissa meg a Gépek → Telefon párosítása menüpontot (régebbi verziók: Beállítások → Párosítás), vagy futtassa a rho pair parancsot egy terminálban.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Most munkában</string>
@@ -428,8 +428,8 @@
     <string name="settings_at_work_now_not_known">Ismeretlen</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Alacsony</string>
-    <string name="settings_at_work_now_update">Frissítse az OpenRho-t ezen a kiszolgálón, hogy ezt is lássa</string>
-    <string name="settings_at_work_now_add_computer">Adjon hozzá egy kiszolgálót, hogy lássa az ügynököket.</string>
+    <string name="settings_at_work_now_update">Frissítse az OpenRho-t ezen a számítógépen a megjelenítéshez</string>
+    <string name="settings_at_work_now_add_computer">Adjon hozzá egy számítógépet az ügynökeinek a megtekintéséhez.</string>
     <string name="settings_at_work_now_last_seen">Legutóbb látva: %1$s</string>
     <string name="settings_at_work_now_just_now">most</string>
     <string name="settings_at_work_now_minutes_ago">%1$d perccel ezelőtt</string>
@@ -437,8 +437,8 @@
     <string name="settings_at_work_now_days_ago">%1$d nappal ezelőtt</string>
     <string name="settings_at_work_now_helper_one">és 1 segéd</string>
     <string name="settings_at_work_now_helpers_many">és %1$d segéd</string>
-    <string name="settings_at_work_now_untitled">Névtelen munkamenet</string>
-    <string name="settings_at_work_now_opens">Megnyitja ezt a munkamenetet</string>
+    <string name="settings_at_work_now_untitled">Új csevegés</string>
+    <string name="settings_at_work_now_opens">Ezt a csevegést nyitja meg</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Alacsony</string>

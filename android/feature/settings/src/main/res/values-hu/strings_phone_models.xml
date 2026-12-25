@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Modellek ezen: %1$s</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Modell használata ezen: %1$s</string>
-    <string name="settings_phone_models_chat">Munkamenet indítása</string>
-    <string name="settings_phone_models_cannot_run">A modellek nem futnak ezen: %1$s. Újabb processzorra van szükségük.</string>
+    <string name="settings_phone_models_chat">Csevegés indítása</string>
+    <string name="settings_phone_models_intro">Számítógép nélkül is válaszolnak. Ingyenes, internet nélkül. A szavai ezen maradnak: %1$s, kivéve, ha egy csatlakozónak engedi őket használni.</string>
+    <string name="settings_phone_models_cannot_run">A csevegési modellek nem futnak ezen: %1$s. Újabb típusú processzor kell hozzájuk. A hangoknál igen.</string>
     <string name="settings_phone_models_reading">Ellenőrzés: %1$s tartalma</string>
     <string name="settings_phone_models_no_internet">Most nincs internet.</string>
     <string name="settings_phone_models_no_internet_more">A már itt lévő modellek válaszolnak. A letöltések és a keresés a Wi-Fi-t vagy a mobil adatot várja.</string>

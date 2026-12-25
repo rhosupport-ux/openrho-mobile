@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Ügynökök betöltése…</string>
     <string name="composer_agent_server_default">Kiszolgáló alapértelmezése</string>
     <string name="composer_agent_default_title">Alapértelmezett ügynök</string>
-    <string name="composer_agent_default_footer">Az új munkamenetek ezzel az ügynökkel indulnak. Minden munkamenet megjegyzi a kiválasztott ügynököt.</string>
+    <string name="composer_agent_default_footer">Az új csevegések ezzel az ügynökkel indulnak. Minden csevegés megjegyzi a kiválasztottat.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Kereső</string>
@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Ellenőrizze a helyesírást, vagy keressen másra.</string>
     <string name="composer_model_load_failed_title">Nem sikerült betölteni a modelleket</string>
     <string name="composer_model_empty_title">Nincsenek modellek</string>
-    <string name="composer_model_empty_message">Csatlakoztasson egy szolgáltatót a kiszolgálóján futó OpenRho-ban, majd próbálja újra.</string>
+    <string name="composer_model_empty_message">Csatlakoztasson szolgáltatót az OpenRho-ban ezen a számítógépen, majd próbálja újra.</string>
     <string name="composer_model_unfavorite">Eltávolítás a kedvencekből</string>
     <string name="composer_model_favorite">Kedvencekhez adás</string>
     <string name="composer_model_choose_description">Válasszon modellt</string>
@@ -160,7 +160,7 @@
     <string name="composer_attachment_menu_paste">Beillesztés</string>
     <string name="composer_attachment_menu_connectors">Csatlakozók</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Új munkamenet</string>
+    <string name="composer_autocomplete_new_session">Új csevegés</string>
     <string name="composer_autocomplete_skill">Képesség</string>
     <string name="composer_autocomplete_subagent">Alügynök</string>
     <string name="composer_autocomplete_command">Parancs</string>
@@ -170,7 +170,7 @@
     <string name="composer_autocomplete_skill_description">Képesség, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alügynök, %1$s</string>
     <string name="composer_autocomplete_file_description">Fájl, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Munkamenet, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Csevegés, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Parancs, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Parancs, %1$s, %2$s</string>
     <!-- Send and upload failures -->
