@@ -19,7 +19,8 @@ nonisolated struct PhoneModelsClient: Sendable {
   var load: @Sendable (PhoneModelCard, Bool) async -> PhoneModelFailure? = { _, _ in nil }
   var pause: @Sendable (String) async -> Void = { _ in }
   var resume: @Sendable (String) async -> Void = { _ in }
-  var delete: @Sendable (String) async -> Void = { _ in }
+  /// False when the file could not be deleted: it is still there.
+  var delete: @Sendable (String) async -> Bool = { _ in true }
   /// Space the downloaded models take on this iPhone.
   var usedBytes: @Sendable () async -> Int64 = { 0 }
   var search: @Sendable (String) async -> Result<[PhoneModelSearchHit], PhoneSearchFailure> = { _ in .success([]) }
@@ -62,7 +63,7 @@ nonisolated extension PhoneModelsClient: DependencyKey {
     load: { _, _ in nil },
     pause: { _ in },
     resume: { _ in },
-    delete: { _ in },
+    delete: { _ in true },
     usedBytes: { 4_400_000_000 },
     search: { query in
       guard !query.isEmpty else { return .success([]) }

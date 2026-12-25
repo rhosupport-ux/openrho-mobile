@@ -153,7 +153,7 @@ extension SessionFeature {
 
   func restoredDeliveryJob(for entry: RestoredOutboxEntry, in state: State) -> PromptOutbox.Job {
     let target: SendTarget = if let sessionID = entry.sessionID ?? entry.createdSession?.id ?? state.session?.id {
-      .existing(sessionID: sessionID)
+      .existing(sessionID: sessionID, directory: entry.createdSession?.directory ?? state.session?.directory)
     } else if let chatHome = entry.pending.chatHome {
       // A Chat chat's first message still makes a Chat chat, in the folder of the day it was written.
       .newSession(directory: chatHome, chatHome: chatHome, chatDay: entry.updatedAt)

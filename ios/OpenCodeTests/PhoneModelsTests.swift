@@ -63,6 +63,7 @@ struct PhoneModelsTests {
     let keyCheckResult = LockIsolated<PhoneKeyCheck>(.noKey)
     let keyCheckCalls = LockIsolated(0)
     let terminations = LockIsolated(0)
+    let deleteWorks = LockIsolated(true)
     private let streams = LockIsolated<[AsyncStream<[String: PhoneModelState]>.Continuation]>([])
 
     func client() -> PhoneModelsClient {
@@ -75,7 +76,10 @@ struct PhoneModelsTests {
         },
         pause: { id in self.pauseCalls.withValue { $0.append(id) } },
         resume: { id in self.resumeCalls.withValue { $0.append(id) } },
-        delete: { id in self.deleteCalls.withValue { $0.append(id) } },
+        delete: { id in
+          self.deleteCalls.withValue { $0.append(id) }
+          return self.deleteWorks.value
+        },
         usedBytes: { self.usedBytes.value },
         search: { query in
           self.searchCalls.withValue { $0.append(query) }
@@ -420,6 +424,25 @@ struct PhoneModelsTests {
     #expect(fake.useCalls.value == [nil], "The model in use is let go")
     #expect(store.state.stateOf(qwen.id) == .none)
     #expect(store.state.freedNote?.contains("free again") == true)
+  }
+
+  @Test func aDeleteThatFailsSaysSoAndKeepsTheModel() async {
+    let fake = FakePhoneLibrary()
+    fake.deleteWorks.setValue(false)
+    let qwen = offer()
+    var state = PhoneModelsFeature.State()
+    state.catalog = [qwen]
+    state.states = [qwen.id: .ready]
+    state.usedBytes = qwen.card.bytes
+    state.inUse = qwen.id
+    let store = makeStore(state, fake: fake)
+    await store.send(.deleteConfirmed(qwen.id))
+    await store.receive(.deleteFailed(name: qwen.card.name)) {
+      $0.deleteFailedNote = "Qwen3.5 4B couldn’t be deleted. Try again."
+    }
+    #expect(store.state.stateOf(qwen.id) == .ready)
+    #expect(store.state.inUse == qwen.id)
+    #expect(store.state.freedNote == nil)
   }
 
   @Test func deleteCanBeCancelled() async {

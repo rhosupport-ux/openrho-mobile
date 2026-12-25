@@ -265,6 +265,8 @@ struct VoiceSettingsFeature {
         // One field for every key: it says whose it is, and calls move to that maker's model.
         let owner = VoiceKeyOwner(key: trimmed)
         if let refusal = owner?.refusal(onAccountPage: state.showsOpenAIAccount) {
+          // Typed rather than pasted, its first letters were kept as an OpenAI key.
+          if let begun = state.openAIAPIKey, trimmed.hasPrefix(begun) { state.$openAIAPIKey.withLock { $0 = nil } }
           state.isCheckingKey = false
           state.keyVerificationError = refusal
           return .cancel(id: CancelID.verifyKey)

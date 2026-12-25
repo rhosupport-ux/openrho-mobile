@@ -90,6 +90,11 @@ struct VoicePageTests {
     await store.send(.apiKeyEdited("AIzaFour"))
     #expect(store.state.keyVerificationError == VoiceKeyOwner.google.refusal(onAccountPage: false))
     #expect(store.state.openAIAPIKey == "sk-three", "A Google key is not kept here")
+    for (key, owner) in [("sk-ant-five", VoiceKeyOwner.anthropic), ("sk-or-v1-six", .openRouter)] {
+      await store.send(.apiKeyEdited(key))
+      #expect(store.state.keyVerificationError == owner.refusal(onAccountPage: false))
+      #expect(store.state.openAIAPIKey == "sk-three", "Another maker's key never goes to OpenAI")
+    }
     await store.skipInFlightEffects(strict: false)
   }
 

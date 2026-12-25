@@ -34,6 +34,8 @@ struct PhoneModelsFeature {
     var confirmingDelete: PhoneModelOffer?
     /// "Deleted Qwen3.5 4B. 2.7 GB is free again." A success, said once.
     var freedNote: String?
+    /// "Qwen3.5 4B couldn’t be deleted." The model is still there.
+    var deleteFailedNote: String?
     /// "Qwen3.5 4B is ready." A success, said once.
     var readyNote: String?
 
@@ -163,6 +165,7 @@ struct PhoneModelsFeature {
     case deleteTapped(String)
     case deleteConfirmed(String)
     case deleteCancelled
+    case deleteFailed(name: String)
     case freed(id: String, name: String, bytes: Int64)
     case removeTapped(String)
     case removed(String)
@@ -277,6 +280,7 @@ struct PhoneModelsFeature {
       case .noteDismissed:
         state.readyNote = nil
         state.freedNote = nil
+        state.deleteFailedNote = nil
         return .none
 
       case let .loadTapped(id):
@@ -332,7 +336,10 @@ struct PhoneModelsFeature {
         return .merge(
           .cancel(id: CancelID.load(id)),
           .run { send in
-            await client.delete(id)
+            guard await client.delete(id) else {
+              await send(.deleteFailed(name: name))
+              return
+            }
             await send(.freed(id: id, name: name, bytes: bytes))
           }
           .cancellable(id: CancelID.delete(id))
@@ -342,7 +349,12 @@ struct PhoneModelsFeature {
         state.confirmingDelete = nil
         return .none
 
+      case let .deleteFailed(name):
+        state.deleteFailedNote = "\(name) couldn’t be deleted. Try again."
+        return .none
+
       case let .freed(id, name, bytes):
+        state.deleteFailedNote = nil
         state.freedNote = bytes > 0
           ? "Deleted \(name). \(PhoneBytes.text(bytes)) is free again."
           : "Deleted \(name)."
@@ -368,7 +380,7 @@ struct PhoneModelsFeature {
         guard case let .failed(failure) = state.stateOf(id), failure == .gone else { return .none }
         let client = client
         return .run { send in
-          await client.delete(id)
+          _ = await client.delete(id)
           await send(.removed(id))
         }
         .cancellable(id: CancelID.delete(id))

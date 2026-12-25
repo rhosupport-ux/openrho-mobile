@@ -105,6 +105,34 @@ extension SessionFeatureTests {
     await store.skipInFlightEffects()
   }
 
+  /// The chat was made, one connector refused, the message waited: Retry turns
+  /// on what it still carries, in the chat's folder, before the message goes.
+  @Test
+  func retryTurnsOnTheConnectorsTheFirstTryDidNot() async {
+    let attempts = LockIsolated<[(String, OpenCodeDelivery)]>([])
+    let turnedOn = LockIsolated<[String]>([])
+    var state = makeState(session: testSession(directory: "/chats/one"))
+    state.chatSide = .chat
+    state.chatConnectors.read = ChatConnectors(connectors: [
+      ChatConnector(server: "notes", name: "Notes"), ChatConnector(server: "mail", name: "Mail", on: true),
+    ])
+    var pending = SessionFeature.PendingPrompt(messageID: Self.sentID, text: "hello", attachments: [], requestEpoch: 1)
+    pending.connectors = ["notes", "mail"]
+    state.failedSends = [.init(pending: pending, reason: "Couldn’t turn on notes. The message waits.")]
+    let store = failedSendStore(state, attempts: attempts) { _ throws(OpenCodeClientError) in }
+    store.dependencies.openCodeClient.setChatConnector = { _, directory, _, name, on throws(OpenCodeClientError) in
+      if on { turnedOn.withValue { $0.append("\(directory ?? "nowhere") \(name)") } }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+
+    await store.send(.chatConnectorToggled(server: "mail", on: false))
+    await store.send(.failedSendRetryTapped(Self.sentID))
+    await store.receive(\.promptAdmitted)
+    #expect(turnedOn.value == ["/chats/one notes"], "Mail was turned off since, and stays off")
+    #expect(attempts.value.map(\.0) == [Self.sentID])
+    await store.skipInFlightEffects()
+  }
+
   @Test
   func retryAfterATimeoutTheServerReceivedDoesNotSendTwice() async {
     let session = testSession()

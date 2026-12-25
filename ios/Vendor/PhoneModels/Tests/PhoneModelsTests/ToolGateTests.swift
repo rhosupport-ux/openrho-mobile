@@ -11,12 +11,13 @@ import Testing
   #expect(gate.mustAsk("send_text", .writes))
 }
 
-@Test func aStrangersTextTakesAwayAlwaysForToolsThatWrite() {
+@Test func aStrangersTextTakesAwayAlwaysForEveryTool() {
   var gate = ToolGate(always: ["search", "send_text"])
   #expect(!gate.mustAsk("send_text", .writes))
+  #expect(!gate.mustAsk("search", .reads))
   gate.sawToolOutput()
   #expect(gate.mustAsk("send_text", .writes))
-  #expect(!gate.mustAsk("search", .reads))
+  #expect(gate.mustAsk("search", .reads), "What a search asks for leaves the phone too")
 }
 
 @Test func aNoIsNotRemembered() {

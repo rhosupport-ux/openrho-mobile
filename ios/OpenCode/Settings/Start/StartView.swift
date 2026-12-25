@@ -373,7 +373,7 @@ private struct StartKeep: View {
     }
     .openCodePressStyle()
     .accessibilityLabel("Send a message and watch where it goes")
-    StartLead("Only the model you pick reads what you send it.")
+    StartLead("What you send goes to the model you pick, and to connectors you turn on.")
   }
 
   /// Once a tap: from the laptop to the eye that reads it.

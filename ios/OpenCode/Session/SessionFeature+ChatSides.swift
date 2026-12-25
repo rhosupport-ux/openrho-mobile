@@ -102,6 +102,10 @@ extension SessionFeature {
         return .none
       }
       guard let before = state.chatConnectors.read else { return .none }
+      // Turned off since a message failed: its retry doesn't turn it on again.
+      if !on {
+        for id in state.failedSends.ids { state.failedSends[id: id]?.pending.connectors.removeAll { $0 == server } }
+      }
       let directory = state.effectiveDirectory
       let client = openCodeClient
       let openCodeServer = state.server

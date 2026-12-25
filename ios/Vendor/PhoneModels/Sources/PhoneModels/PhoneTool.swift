@@ -42,7 +42,8 @@ public struct ToolQuestion: Sendable, Equatable {
 /// The rule for asking, kept apart from any model so it can be tested by itself.
 ///
 /// Every tool asks until the person says "always". While a stranger's text is in the chat, "always" does not
-/// count for tools that write: a mail can't use yesterday's yes.
+/// count: a mail can't use yesterday's yes. Not even for a tool that only reads, since what it is asked
+/// goes out to the connector, and could carry this chat's words with it.
 public struct ToolGate: Sendable, Equatable {
   private(set) var always: Set<String> = []
   public private(set) var strangersTextInChat = false
@@ -54,8 +55,7 @@ public struct ToolGate: Sendable, Equatable {
   }
 
   public func mustAsk(_ tool: String, _ effect: PhoneTool.Effect) -> Bool {
-    guard always.contains(tool) else { return true }
-    return effect == .writes && strangersTextInChat
+    !always.contains(tool) || strangersTextInChat
   }
 
   public mutating func record(_ answer: ToolAnswer, for tool: String) {
