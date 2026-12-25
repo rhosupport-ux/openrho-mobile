@@ -5,7 +5,7 @@ android/core/src/main/assets/licenses/licenses.txt.
 Run it from anywhere after a package changed: python3 tools/licenses.py [ios|android]
 The iPhone's packages come from ios/Package.resolved, Android's from the list below.
 """
-import base64, json, pathlib, sys, urllib.error, urllib.request
+import base64, json, pathlib, re, sys, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APACHE = "https://www.apache.org/licenses/LICENSE-2.0.txt"
@@ -71,11 +71,21 @@ def android():
     yield "JLaTeXMath for Android", "https://github.com/noties/jlatexmath-android", github("noties/jlatexmath-android", "master")
 
 
+def unwrap(text):
+    """The same words with the lines a license was broken into joined again: a phone breaks them itself."""
+    lines = []
+    for line in text.splitlines():
+        words, last = line.strip(), lines[-1] if lines else ""
+        joins = len(last) > 45 and bool(words) and not re.match(r"([-*•─]|\(?\w{1,2}[.)] |https?:|Copyright)", words) and not re.search(r"[─=-]{5}", last + words)
+        lines[len(lines) - joins:] = [f"{last} {words}" if joins else words]
+    return "\n".join(lines)
+
+
 def write(name, parts):
     """The same text is printed once, under all the names it holds for."""
     texts = {}
     for title, address, text in parts:
-        texts.setdefault(text, []).append(f"{title}\n{address}".strip())
+        texts.setdefault(unwrap(text), []).append(f"{title}\n{address}".strip())
     line = "\n\n" + "─" * 24 + "\n\n"
     path = ROOT / name
     path.parent.mkdir(parents=True, exist_ok=True)
