@@ -166,6 +166,7 @@ struct WorkingOrderTests {
     let store = TestStore(initialState: SessionFeature.State(
       server: server, session: session, cachedItems: earlier, initialTranscriptRequestIsExternal: true, isRunning: true
     )) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       $0.promptOutbox = outbox
     }
@@ -195,6 +196,7 @@ struct WorkingOrderTests {
     let store = TestStore(initialState: SessionFeature.State(
       server: server, session: session, cachedItems: earlier, initialTranscriptRequestIsExternal: true, isRunning: true
     )) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       $0.promptOutbox = outbox
     }

@@ -20,8 +20,11 @@ extension AppFeature {
   /// A pick an earlier build left of a model this build doesn't offer becomes GPT-Live, so Settings
   /// shows what a call runs on. The address and token RHOBEAR Omni once asked for leave the keychain.
   private func leaveEnginesNotOffered() {
-    @Shared(.voiceEngine) var voiceEngine = .gptLive
-    if voiceEngine != voiceEngine.offered { $voiceEngine.withLock { $0 = $0.offered } }
+    // Reading a preference saves its default: a fresh install has no pick to leave.
+    if defaultAppStorage.object(forKey: "voice-engine") != nil {
+      @Shared(.voiceEngine) var voiceEngine = .gptLive
+      if voiceEngine != voiceEngine.offered { $voiceEngine.withLock { $0 = $0.offered } }
+    }
     @Shared(.rhoVoiceCredential) var credential
     if credential != .empty { $credential.withLock { $0 = .empty } }
   }

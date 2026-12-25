@@ -402,6 +402,7 @@ extension ComposerPersistenceTests {
     let firstStore = TestStore(initialState: initialState) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       $0.uuid = .incrementing
       $0.continuousClock = ImmediateClock()
@@ -441,6 +442,7 @@ extension ComposerPersistenceTests {
     ) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       $0.uuid = .incrementing
       $0.continuousClock = ImmediateClock()

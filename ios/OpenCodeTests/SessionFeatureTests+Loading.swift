@@ -398,6 +398,7 @@ extension SessionFeatureTests {
     var initial = makeState(session: session, initialTranscriptRequestIsExternal: true)
     initial.models = [OpenCodeModel(modelID: "m", providerID: "p", name: "Model")]
     let store = TestStore(initialState: initial) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       $0.dictation.prepare = {}
       $0.openCodeClient.getSession = { _, _ in session }
@@ -660,6 +661,7 @@ extension SessionFeatureTests {
     initial.models = [OpenCodeModel(modelID: "m", providerID: "p", name: "Model")]
     initial.isVisible = true
     let store = TestStore(initialState: initial) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       holdPendingWork(&$0, on: hold.stream)
     }

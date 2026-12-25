@@ -844,6 +844,7 @@ struct RunErrorTests {
     let store = TestStore(initialState: initial) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.uuid = .incrementing
       $0.composerPersistence = firstPersistence
       $0.promptOutbox = PromptOutbox()
@@ -966,6 +967,7 @@ struct RunErrorTests {
     let relaunchedStore = TestStore(initialState: relaunchedState) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = relaunchedPersistence
       $0.promptOutbox = PromptOutbox()
       $0.undeliveredPrompts = UndeliveredPrompts()
