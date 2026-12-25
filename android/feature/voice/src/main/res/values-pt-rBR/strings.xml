@@ -22,7 +22,7 @@
     <string name="voice_unmute">Ativar som</string>
     <string name="voice_stage_pause">Pausar</string>
     <string name="voice_stage_camera">Câmera</string>
-    <string name="voice_transcript_empty">Diga algo para sua sessão.</string>
+    <string name="voice_transcript_empty">Diga algo ao seu agente.</string>
     <string name="voice_transcript_you">Você</string>
     <string name="voice_transcript_user_line_description">Você: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Ouvindo</string>
     <string name="voice_status_ending">Encerrando…</string>
     <string name="voice_status_ended">Encerrada</string>
-    <string name="voice_session_new_title">Nova sessão</string>
+    <string name="voice_session_new_title">Nova conversa</string>
     <string name="voice_call_note_builtin_fallback">Usando o delegador integrado nesta chamada</string>
 
     <!-- Floating call tag and spoken length -->
@@ -103,6 +103,7 @@
     <string name="voice_provider_state_offline">Sem conexão</string>
     <string name="voice_provider_place_phone">Este celular</string>
     <string name="voice_provider_place_tablet">Este tablet</string>
+    <string name="voice_provider_brand_computer_account">Conta do seu computador</string>
     <string name="voice_provider_brand_openai_account">Sua conta OpenAI</string>
     <string name="voice_provider_name">%1$s em %2$s</string>
     <string name="voice_provider_subtitle">Em %1$s</string>
@@ -110,10 +111,10 @@
     <string name="voice_provider_key_placeholder">Chave de API de %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Chave no seu servidor</string>
+    <string name="voice_key_source_server_row_title">Chave no seu computador</string>
     <string name="voice_key_source_phone_footer">As chamadas usam sua própria chave da OpenAI ou xAI.</string>
-    <string name="voice_key_source_server_footer">As chamadas usam a chave de %1$s do seu servidor.</string>
-    <string name="voice_key_source_opencode_footer">As chamadas são cobradas no seu espaço de trabalho do OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">As chamadas usam a chave %1$s do seu computador.</string>
+    <string name="voice_key_source_opencode_footer">As chamadas são cobradas na conta em que seu computador está conectado.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Configurar neste celular</string>
@@ -121,18 +122,19 @@
     <string name="voice_fix_choose_provider">Escolher provedor</string>
     <string name="voice_fix_update_opencode">Atualizar OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s precisa de uma versão mais recente do OpenRho para chamadas de voz.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Seu servidor precisa de uma versão mais recente do OpenRho para chamadas de voz.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Seu computador precisa de um OpenRho mais novo para chamadas de voz.</string>
     <string name="voice_diagnosis_no_key">%1$s não tem uma chave para chamadas de voz.</string>
-    <string name="voice_diagnosis_your_server_no_key">Seu servidor não tem uma chave para chamadas de voz.</string>
+    <string name="voice_diagnosis_your_server_no_key">Seu computador não tem uma chave para chamadas de voz.</string>
     <string name="voice_diagnosis_unreachable">Não foi possível acessar %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Não foi possível acessar seu servidor.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Não foi possível acessar seu computador.</string>
     <string name="voice_diagnosis_failed">%1$s não conseguiu iniciar a chamada.</string>
-    <string name="voice_diagnosis_your_server_failed">Seu servidor não conseguiu iniciar a chamada.</string>
+    <string name="voice_diagnosis_your_server_failed">Seu computador não conseguiu iniciar a chamada.</string>
     <string name="voice_diagnosis_key_rejected">A OpenAI não aceitou a chave neste %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Adicione sua chave de API de %1$s para fazer chamadas deste %2$s.</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">Permita o acesso ao microfone nas configurações para conversar com sua sessão.</string>
+    <string name="voice_free_cannot_hear">Este celular não consegue transformar fala em texto agora. Tente novamente em instantes.</string>
+    <string name="voice_error_microphone_denied">Permita o acesso ao microfone nas Configurações para falar com seu agente.</string>
     <string name="voice_error_audio_format_unavailable">O formato de áudio do dispositivo não é compatível.</string>
     <string name="voice_error_audio_engine_rejected">Não foi possível iniciar o áudio da chamada. Tente novamente em instantes.</string>
     <string name="voice_error_server_unsupported">Este servidor precisa de uma versão mais recente do OpenRho para chamadas de voz</string>
@@ -180,9 +182,9 @@
     <string name="voice_open_link_card_title">Abrir %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Sessão</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delega diretamente à sessão em exibição. Escolha um provedor de voz da OpenAI para usar uma sessão do OpenRho.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delega diretamente à sessão em exibição. Troque o modelo de voz para GPT-Live para usar uma sessão do OpenRho.</string>
+    <string name="voice_delegator_session_fallback">Conversa</string>
+    <string name="voice_delegator_unavailable_gemini">O Gemini Live delega direto para a conversa na tela. Escolha um provedor de voz da OpenAI para usar uma conversa do OpenRho.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s delega direto para a conversa na tela. Troque o modelo de voz para GPT-Live para usar uma conversa do OpenRho.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>
@@ -199,15 +201,38 @@
     <string name="voice_maker_problem_check_key">Verifique a chave</string>
     <string name="voice_maker_problem_add_key">Adicione uma chave no seu computador</string>
     <string name="voice_maker_problem_no_credit">Créditos esgotados</string>
+    <string name="voice_maker_problem_busy">Ocupado. Tente novamente em instantes</string>
+    <string name="voice_maker_problem_too_long">Muito longo para ele</string>
+    <string name="voice_maker_problem_unsupported">Não é possível com este modelo</string>
+    <string name="voice_maker_problem_maker_down">Não responde</string>
     <string name="voice_maker_says_key_refused">%1$s não aceitou a chave no seu computador.</string>
     <string name="voice_maker_says_no_key">%1$s não tem chave no seu computador.</string>
     <string name="voice_maker_says_no_credit">%1$s está sem créditos.</string>
+    <string name="voice_maker_says_busy">%1$s está ocupado agora.</string>
     <string name="voice_maker_says_too_long">%1$s não conseguiu ler tanto texto.</string>
     <string name="voice_maker_says_unsupported">%1$s não consegue ler com essa voz.</string>
+    <string name="voice_maker_says_maker_down">%1$s não está respondendo.</string>
+    <string name="voice_maker_says_no_answer">%1$s não respondeu.</string>
+    <string name="voice_maker_needs_newer_openrho">Seu computador precisa de um OpenRho mais novo.</string>
     <string name="voice_maker_reads_instead">%1$s Seu %2$s lê esta.</string>
+    <string name="voice_maker_writes_instead">%1$s Seu %2$s escreveu isso.</string>
+    <string name="voice_maker_error_broken">Não foi possível concluir o som</string>
+    <string name="voice_maker_error_needs_update">Atualize o OpenRho no seu computador</string>
+    <string name="voice_maker_sample_text">Oi, estou pronto para ler suas respostas.</string>
+    <string name="voice_maker_price_see">Preço: veja %1$s</string>
+    <string name="voice_maker_price_free">Grátis</string>
+    <string name="voice_maker_price_hour">por hora</string>
+    <string name="voice_maker_price_a_unit">por %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s entrada, %2$s saída %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s crédito por %2$s</item>
         <item quantity="many">%1$s créditos por %2$s</item>
         <item quantity="other">%1$s créditos por %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d voz</item>
+        <item quantity="many">%1$d vozes</item>
+        <item quantity="other">%1$d vozes</item>
     </plurals>
 </resources>
