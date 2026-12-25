@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Bu telefon</string>
+    <string name="local_this_tablet">Bu tablet</string>
     <string name="local_chat_gone">Bu sohbet artık mevcut değil</string>
     <string name="local_chat_delete_failed">Bu oturum silinemedi</string>
     <!-- %1$s is “phone” or “tablet”. -->
@@ -10,12 +12,15 @@
     <string name="local_no_words">Model yanıt vermeden durdu. Mesajı başka sözlerle yazın ya da daha büyük bir model seçin.</string>
     <string name="local_model_stopped">Bu %1$s üzerindeki model durdu. Mesajı yeniden gönderin ya da daha küçük bir model seçin.</string>
     <string name="local_left_the_app">Uygulamadan ayrıldığınızda yanıt durdu. Bu %1$s üzerindeki bir model yalnızca uygulama açıkken yanıt verebilir.</string>
+    <string name="local_question_answered">Bu soru zaten yanıtlandı</string>
     <string name="local_tool_stopped">Durduruldu</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s yanıt vermedi.</string>
     <string name="local_hand_over_too_old">%1$s henüz bir sohbeti devralamıyor. Oradaki OpenRho\'u güncelleyin.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
     <string name="local_hand_over_failed">Bu sohbeti %1$s devralamadı. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Bu %1$s üzerinde model yok. Ayarlar\'da Modeller bölümünden edinin.</string>
     <string name="local_model_gone">Bu sohbetin modeli bu %1$s üzerinde artık yok. Başka bir model seçin.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
@@ -23,4 +28,11 @@
     <string name="local_connector_sign_in_failed">Burada oturum açılamadı. Bağlayıcının üreticisi size bir anahtar verdiyse yapıştırın ve tekrar deneyin.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Bu adreste yanıt alamadık. Adresi ve bu %1$s internete bağlı mı kontrol edin.</string>
+    <string name="local_connector_not_a_connector">Bu adres yanıt veriyor ama bir bağlayıcı gibi değil. Size verene danışın.</string>
+    <string name="local_connector_already_here">Bu bağlayıcı zaten burada.</string>
+    <string name="local_connector_no_tools">Bu bağlayıcının henüz aracı yok.</string>
+    <string name="local_connector_bad_address">Bu bir adres değil. https://example.com/mcp gibi görünmeli.</string>
+    <string name="local_connector_full">%1$d araç açık ve telefondaki bir model bundan fazlasını ayırt edemez. Önce birini kapatın.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Bu %1$s bunu kaydedemedi. Yer kalıp kalmadığını kontrol edin.</string>
 </resources>

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Görünüm</string>
     <string name="settings_appearance_mode_header">Mod</string>
+    <string name="settings_appearance_mode_menu">Açık veya Koyu</string>
     <string name="settings_appearance_theme">Tema</string>
 
     <!-- Appearance › Themes -->
@@ -54,7 +55,13 @@
     <string name="settings_notifications_title">Bildirimler</string>
     <string name="settings_email_support">Desteğe e-posta gönder</string>
     <string name="settings_privacy_policy">Gizlilik politikası</string>
+    <string name="settings_licenses_title">Açık Kaynak Lisansları</string>
+    <string name="settings_notifications_kind_needs_you">Size İhtiyacı Var</string>
+    <string name="settings_notifications_kind_finished">Bitti</string>
+    <string name="settings_notifications_kind_failed">Bir Şeyler Ters Gitti</string>
     <string name="settings_notifications_kind_other_agents">Kendi Claude veya Codex sorularınız</string>
+    <string name="settings_notifications_hide_words">Kilit ekranında sözcükleri gizle</string>
+    <string name="settings_notifications_hide_words_summary">Sözcükler gizliyken bildirim yalnızca ajanınızın bittiğini veya size ihtiyaç duyduğunu söyler.</string>
     <string name="settings_notifications_off_footer">Bir sohbet bitince, soru sorunca ya da izin gerektiğinde bildirim alın.</string>
     <string name="settings_notifications_blocked_footer">Android ayarlarında OpenRho için bildirimler kapalı.</string>
     <string name="settings_notifications_unsupported_footer">Bu bilgisayar henüz bildirim göndermiyor. OpenRho\'yu onun üzerinde güncelleyin.</string>
@@ -204,6 +211,29 @@
     <string name="settings_connections_remove_description">%1$s, %2$s üzerinde bu hesabı kullanmayı bırakır.</string>
     <string name="settings_connections_needs_sign_in">Oturum açılmalı</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Beceriler</string>
+    <string name="settings_skills_empty">%1$s üzerinde henüz beceri yok. Orada OpenRho\'dan ekleyin.</string>
+    <string name="settings_skills_load_failed_title">Beceriler Yüklenemedi</string>
+    <string name="settings_skills_loading">Beceriler Yükleniyor</string>
+    <string name="settings_skills_on">Açık</string>
+    <string name="settings_skills_gone">Bu beceri artık yok</string>
+    <string name="settings_skills_turn_failed_on">%1$s açılamadı</string>
+    <string name="settings_skills_turn_failed_off">%1$s kapatılamadı</string>
+    <string name="settings_connectors_title">Bağlayıcılar</string>
+    <string name="settings_connectors_empty">%1$s üzerinde henüz bağlayıcı yok. Orada OpenRho\'dan ekleyin.</string>
+    <string name="settings_connectors_load_failed_title">Bağlayıcılar Yüklenemedi</string>
+    <string name="settings_connectors_loading">Bağlayıcılar Yükleniyor</string>
+    <string name="settings_connectors_state_ready">Hazır</string>
+    <string name="settings_connectors_state_connecting">Bağlanıyor</string>
+    <string name="settings_connectors_state_needs_sign_in">Oturum Açmak Gerekli</string>
+    <string name="settings_connectors_state_off">Kapalı</string>
+    <string name="settings_connectors_state_failed">Bağlanamadı</string>
+    <string name="settings_connectors_sign_in">Oturum Aç</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s üzerinde oturum açın</string>
+    <string name="settings_connectors_change_at_computer">Bunu %1$s üzerinde değiştirin</string>
+    <string name="settings_connectors_try_again">Tekrar Dene</string>
+    <string name="settings_connectors_sign_in_failed">%1$s oturumu açılamadı</string>
+    <string name="settings_connectors_may">Ajanlar %1$s ile neler yapabilir</string>
     <string name="settings_connectors_may_allow">İzinli</string>
     <string name="settings_connectors_may_ask">Sor</string>
     <string name="settings_connectors_may_never">Asla</string>
@@ -212,7 +242,15 @@
     <string name="settings_connectors_allow_away">Siz sormadan, bilgisayarınızda da %1$s kullanacak.</string>
     <string name="settings_connectors_no_lock">Bu telefonda ekran kilidi yok. Android ayarlarından bir kilit belirleyin, ardından tekrar İzinli seçeneğini seçin.</string>
     <string name="settings_connectors_may_note">Sor: Ajanlar kullanmadan önce her seferinde sorar. İzinli: Yalnızca göndermeden veya silmeden önce sorarlar. Asla: Hiçbir ajan kullanmaz. Okur (siz seçene kadar): Ajanlar bununla okur ve bir şey değiştirmeden önce sorar.</string>
+    <string name="settings_connectors_change_failed">%1$s değiştirilemedi</string>
     <string name="settings_connectors_unknown_reason">Bilgisayar bu bağlayıcının ne olduğunu söylemedi.</string>
+    <string name="settings_connectors_reason_title">%1$s Bağlanamadı</string>
+    <string name="settings_capabilities_unreachable_title">%1$s Adresine Ulaşılamadı</string>
+    <string name="settings_capabilities_unreachable_description">Açık olduğunu ve OpenRho\'nun açık olduğunu kontrol edin.</string>
+    <string name="settings_capabilities_unreachable">%1$s adresine ulaşılamadı. Açık olduğunu ve OpenRho\'nun açık olduğunu kontrol edin.</string>
+    <string name="settings_capabilities_update_title">%1$s üzerindeki OpenRho\'yu güncelle</string>
+    <string name="settings_capabilities_update_description">Sürümünde henüz bu liste yok.</string>
+    <string name="settings_capabilities_too_old">Oradaki OpenRho bunun için çok eski. Güncelleyin, sonra tekrar deneyin.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Açık</string>
@@ -278,8 +316,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Android’in diliniz için kullandığı ses</string>
     <string name="settings_voice_read_aloud_numbered">Ses %1$d</string>
     <string name="settings_voice_read_aloud_footer">Android’in metin okuma ayarlarından daha fazla ses indirin.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Ayarlar, Bu %1$s üzerindeki modeller\'de bir tane daha var: %2$s, İngilizce için.</string>
+    <string name="settings_voice_read_aloud_downloaded">İndirildi · İngilizce okur</string>
     <string name="settings_voice_read_aloud_sample">Merhaba, ben Rho. Yanıtlarınızı böyle okuyorum.</string>
     <string name="settings_voice_read_aloud_failed">Bu ses çalınamadı.</string>
+    <string name="settings_voice_key_signed_in">Oturum Açıldı</string>
     <string name="settings_voice_calls_header">Aramalar</string>
     <string name="settings_voice_raise_to_talk_hint">Bir sohbetde telefonu kulağınıza götürdüğünüzde aramayı kulaklıktan başlatmayı açıp kapatır</string>
     <string name="settings_voice_enable">Sesi etkinleştir</string>
@@ -372,8 +413,38 @@
     <string name="settings_pairing_computer_hint">Bilgisayarınızdaki OpenRho\'da Machines → Pair a Phone bölümünü açın (daha eski sürümler: Settings → Pairing) ya da bir terminalde rho pair çalıştırın.</string>
 
     <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Şu An Çalışıyor</string>
+    <string name="settings_at_work_now_checking">Denetleniyor…</string>
+    <string name="settings_at_work_now_at_work">Çalışıyor</string>
+    <string name="settings_at_work_now_quiet">Sessiz</string>
+    <string name="settings_at_work_now_off">Kapalı veya ulaşılamıyor</string>
+    <string name="settings_at_work_now_sign_in_failed">Oturum açılamadı</string>
+    <string name="settings_at_work_now_processor">İşlemci</string>
+    <string name="settings_at_work_now_memory">Bellek</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%%%1$d meşgul</string>
+    <string name="settings_at_work_now_free">%1$s boş</string>
+    <string name="settings_at_work_now_free_of">%2$s içinde %1$s boş</string>
+    <string name="settings_at_work_now_not_known">Bilinmiyor</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Düşük</string>
     <string name="settings_at_work_now_update">Bunu görmek için bu bilgisayarda OpenRho\'yu güncelleyin</string>
     <string name="settings_at_work_now_add_computer">Ajanlarını görmek için bir bilgisayar ekleyin.</string>
+    <string name="settings_at_work_now_last_seen">Son görülme: %1$s</string>
+    <string name="settings_at_work_now_just_now">az önce</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d dk önce</string>
+    <string name="settings_at_work_now_hours_ago">%1$d sa önce</string>
+    <string name="settings_at_work_now_days_ago">%1$d g önce</string>
+    <string name="settings_at_work_now_helper_one">ve 1 yardımcı</string>
+    <string name="settings_at_work_now_helpers_many">ve %1$d yardımcı</string>
     <string name="settings_at_work_now_untitled">Yeni sohbet</string>
     <string name="settings_at_work_now_opens">Bu sohbeti açar</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Düşük</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s ve 1 yardımcı</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s ve %3$d yardımcı</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s ve 1 yardımcı</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s ve %2$d yardımcı</string>
 </resources>
