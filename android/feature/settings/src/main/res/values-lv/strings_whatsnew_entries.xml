@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Sūti tekstu, fotoattēlus un failus vai diktē, nevis raksti.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Kopīgo saturu no jebkuras lietotnes tieši sesijā.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Atver sesiju sarakstu un turpini no turienes, kur pārtrauci</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Pierakstīties ar RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Sasniedz sava konta serverus no jebkuras vietas, bez adreses vai paroles.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Piesakies ar Apple, Google, GitHub vai e-pastā nosūtītu saiti.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Tavi serveri tiek uzskaitīti, tiklīdz OpenRho datorā ir pierakstījies ar to pašu kontu.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Kad serveris neatbild, pirmais ekrāns tagad pasaka, ko mēģināt.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Iestatījumi › Serveri › RHOBEAR konts</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Ziņot par atbildi</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Pasaki RHOBEAR, ja atbilde ir kaitīga vai nepareiza, neizejot no lietotnes.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Vispirms tu redzi tieši to, kas tiek nosūtīts: atbildi un modeli, kas to uzrakstīja.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Tas darbojas bez konta.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Pieskaries pēdējai pogai zem pabeigtas atbildes</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Runā no ziņu lauka</string>
+    <string name="settings_whatsnew_entry_talk_summary">Ar balss atslēgu tukšajā ziņu laukā ir vilnis: pieskaries tam, lai runātu ar šīs sarunas aģentu.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Uzraksti kaut ko, un tas kļūst par Sūtīt.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofons blakus joprojām pieraksta, ko tu saki.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Iestatījumi › Balss pieņem tavu paša OpenAI atslēgu tieši tālrunī. Google atslēga tiek likta datorā.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Iestatījumi › Balss izvēlas arī balsi, kas nolasa tev atbildes.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Klausīšanās sākas uzreiz, arī garām atbildēm un ar izslēgtu zvana skaņu.</string>
+    <string name="settings_whatsnew_entry_talk_example">Pieskaries vilnim tukšā ziņu laukā</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Uzzini, kāpēc esi bezsaistē</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Tavs tālrunis pasaka, kad OpenRho tavā datorā ir aizvērta, kad dators pēdējoreiz bija pieejams vai ka tev nav interneta. Tas savienojas pats, kad viss atgriežas.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Redzi, ko tas dara</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Kamēr aģents strādā, sarunas pēdējā rindiņa pasaka, kas notiek tagad.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Domāšana un garas komandas skaita sekundes.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Tas nosauc failu, ko lasa vai raksta, vietni, ko atver, un komandu, ko izpilda.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Kad kādu laiku nav neviena vārda vai savienojums zūd, tas to pasaka.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Domā, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Zvani ar Google atslēgu</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Ar Google atslēgu tavā datorā pietiek, lai runātu: vilnis zvanu sāk pats.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Vairāk par katru modeli</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Modeļu sarakstā redzams, cik daudz katrs modelis nolasa uzreiz, acs pie tiem, kas redz attēlus, un domāšanas līmenis, ko tas izmanto, līdz tu izvēlies.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Nolasīt atbildes skaļi</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Viens slēdzis iestatījumos, sadaļā Balss, vai sarunas izvēlnē, un katra pabeigtā atbilde tiek tev nolasīta.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Redzi, ko tas domā</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Pieskaries rindiņai ar vārdu Domā un lasi modeļa domas, tiklīdz tās parādās.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Kad tas atbild, tās sakļaujas vienā rindiņā, ko var atvērt vēlreiz, arī vecās sarunās.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Iestatījumi › Sarunas › Domāšana tur tās vienmēr atvērtas, sakļautas vai paslēptas visās tavās ierīcēs.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Pēc trim domāšanas minūtēm vari teikt: Atbildi tagad, Domā mazāk vai Turpini.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Kad modeļa ražotājs sūta tikai kopsavilkumu vai neko, tas to pasaka.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Domāja 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Izvēlies savu aģentu</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Vārds blakus modelim ir aģents, kas atbild. Pieskaries tam, lai izvēlētos citu.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Iestatījumi › Modeļi paslēpj modeļus, ko nekad neizmanto.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Iestatījumi › Sarunas ir maigas skaņas pabeigtai atbildei vai jautājumam. Tās ir izslēgtas, līdz tu tās ieslēdz.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Izlaist un paātrināt</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Kamēr atbilde tiek nolasīta skaļi, lec 15 sekundes atpakaļ vai uz priekšu un padari balsi ātrāku.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Pieskaries ātrumam, lai iegūtu 1,25, 1,5 vai 2 reizes ātrāk. Tas tā paliek nākamajai atbildei.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Līnija rāda, cik daudz nolasīts.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Klausies, tad pieskaries 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Atpakaļ ar vienu pieskārienu</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Kad dators no tava RHOBEAR konta prasa jaunu pierakstīšanos, tā piezīmē ir rakstīts Pierakstīties un tiek atvērts konts, nevis savienošanas skeneris.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Jautā pirms lielām lietām</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Pirms aģents izdzēš, nosūta, publicē, maksā vai ieiet citā datorā, kartīte pasaka, ko, kur un vai to var atsaukt.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Jā skaitās vienreiz vai visai šai sarunai.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Vienmēr rāda tieši to, ko tu atļauj, un kur.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Nē paņem līdzi vārdu: uzraksti, ko tam vajadzētu darīt tā vietā.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Iestatījumi › Ko tas drīkst darīt uzskaita katru ilgstošo jā. Atsauc kādu ar pieskārienu.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Tavā datorā vajadzīga OpenRho 2.6.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Palūdz aģentam izdzēst mapi un redzi kartīti</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Atvērt programmā OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Vietnē rhobear.ai poga „Atvērt programmā OpenRho“ ieliek vārdus tavā ziņu laukā. Tu tos izlasi, izmaini un nosūti pats.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Ko dara katra saruna</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Katra saruna tavā sarakstā ar nelielu zīmējumu pasaka, kā tai klājas: strādā, gaida un līdz kuram laikam, vajag tevi, pabeigta vai apturēta un kāpēc.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Aizsūtītais darbs</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Kad aģents aizsūta zaru vai atver pull request, kartīte virs ziņu lauka to parāda ar pārbaudēm un saiti uz GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Balsis no katra ražotāja</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Balss lapa uzskaita katru ražotāju, kura atslēga ir tavā datorā, lai nolasītu tev atbildes un pierakstītu, ko saki.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Ražotāja atslēga paliek tavā datorā: tavs tālrunis to nekad neredz.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Noklausies balsi, pirms to izvēlies.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ja ražotājs neatbild, pārņem paša tālruņa balss un to pasaka.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Atver Iestatījumi, Balss, tad Runā, izvēlies ražotāju, izvēlies balsi un pieskaries atskaņot.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Pievieno atslēgas no sava tālruņa</string>
+    <string name="settings_whatsnew_entry_keys_summary">Iestatījumi › Atslēgas parāda, kuru modeļu ražotāju atslēgas ir tavam datoram, un pievieno jaunu no šejienes. Atslēgas tiek saglabātas tavā datorā, nevis šajā tālrunī.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Izvēlies ražotāju, ielīmē tā atslēgu un saglabā.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Vairākas viena ražotāja atslēgas? Izvēlies to, kuru izmantot.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">No attāluma vispirms vienreiz ielaid šo tālruni savā datorā.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Tas var pievienot atslēgu un izvēlēties vienu. Tas nekad nevar nolasīt atslēgu.</string>
+    <string name="settings_whatsnew_entry_keys_example">Pievieno OpenAI atslēgu, tad sāc sarunu</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Lasi savu kodu tālrunī</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Sarunas … izvēlnē ir Faili: tās pašas mape, mape pa mapei, tavā tālrunī.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Pieskaries failam, lai to lasītu krāsās, Markdown kā lapu, attēlus un PDF tādus, kādi tie ir.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Meklēšana pēc nosaukuma atrod failu jebkur sarunas mapē un pasaka, kurā mapē tas ir.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Turi failu, un „Pievienot ziņai“ ieliek to tavā ziņā kā @ pieminēšanu.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">„Rādīt paslēptos failus“ izvēlnē … parāda nosaukumus, kas sākas ar punktu.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Atver sarunu, pieskaries … tad Faili</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Tavs kredīts</string>
+    <string name="settings_whatsnew_entry_credit_summary">„Tu“ parāda, cik daudz RHOBEAR kredīta tev ir atlicis, kamēr esi pierakstījies.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafīts, rozā un skaidras krāsas</string>
+    <string name="settings_whatsnew_entry_skins_summary">Trīs jauni izskati, katram sava diena un nakts.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Skaidras krāsas nošķir pabeigtu, gaidošu un apturētu cilvēkiem, kuri sarkano un zaļo redz vienādi.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Gaišs vai tumšs tagad ir viens pieskāriens augšējā labajā stūrī iestatījumos un sadaļā Tu.</string>
+    <string name="settings_whatsnew_entry_skins_example">Iestatījumi › Izskats › Motīvs</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Mani serveri</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Katram savienotajam datoram ir viena vieta un viens nosaukums, un ziņa par to pasaka, kurš tas ir.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Tavs plāns sadaļā Tu</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">„Tu“ rāda plānu, kas tev ir, un kad tas atjaunojas. „Atcelt plānu“ pasaka, ko paturi, tad atver paša Google Play lapu.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Viena poga, trīs formas</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Poga ziņu laukā ir vilnis runāšanai, bulta sūtīšanai un kvadrāts apturēšanai, un tā pārvēršas no vienas otrā.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Paziņojumi no tava datora</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Tavs dators šim tālrunim pasaka, kad saruna beidzas, uzdod jautājumu vai vajag atļauju, par katru sarunu, ko tas vada.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Iestatījumi › Paziņojumi: izvēlies, par ko. Kad tas tevi vajag, kad pabeigts, kad kaut kas nogāja greizi.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Tavs paša Claude vai Codex datorā kaut ko jautā? Pieskāriens atver tā lietotni.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Atjaunini OpenRho savā datorā uz versiju, kas tos sūta.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">„Paslēpt vārdus bloķētajā ekrānā“ patur vārdus ārpus joslas.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Ieslēdz paziņojumus, tad palaid sarunu savā datorā</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Atvērtā koda licences</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Iestatījumi tagad rāda licences visam, no kā veidota OpenRho priekš Android.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Prasmes un savienotāji, ieslēgti vai izslēgti</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Iestatījumos tagad ir lapa Prasmes un lapa Savienotāji. Redzi, ko piedāvā tavs dators, un ieslēdz vai izslēdz katru.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Katra rinda pasaka, ko tā dara: Gatavs, Savienojas, Vajag pieteikties, Izslēgts vai Neizdevās savienoties.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Savienotājs, kam vajag pieteikšanos, šeit saka Pieteikties vai kur to izdarīt.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Nekas netiek pievienots vai noņemts no šī tālruņa.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Atver Iestatījumi › Savienotāji un izslēdz vienu</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Parādi tam attēlu, kamēr runā</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Zvana laikā pievieno attēlu ziņu laukam un pajautā par to. Tas iet līdzi nākamajam, ko pasaki.</string>
+    <string name="settings_whatsnew_entry_timers_title">Taimeri sarunas informācijā</string>
+    <string name="settings_whatsnew_entry_timers_summary">Redzi taimerus, ko saruna uzstādījusi, un kad katrs darbosies nākamreiz. Aptur vienu vai dzēs to.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Balss, kas dzīvo tavā tālrunī</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Lejupielādē Alba vienreiz, un viņa nolasīs tev atbildes angliski, bez interneta.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Nekas, ko dzirdi, neatstāj tavu tālruni.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Izvēlies viņu sadaļā Iestatījumi, Balss, Runā, blakus Android balsīm.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Atver Iestatījumi, Modeļi šajā tālrunī, un lejupielādē Alba sadaļā Balsis</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Saruna un Kods</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Sarakstā tagad ir divas cilnes: Saruna runāšanai, taimeriem un tavam aģentam un Kods būvēšanai.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Saruna sākas ar nedaudziem rīkiem. Atver +, lai ieslēgtu savienotāju vienai sarunai, un tikai tai.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kods darbojas kā agrāk, ar visiem rīkiem.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Dators, kuram vēl nav cilnes Saruna, patur sarakstu tieši tādu, kāds tas bija.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Pieskaries Saruna virs saraksta, tad Jauna saruna</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Tev</string>
+    <string name="settings_whatsnew_entry_for_you_summary">„Apskatīties“ tagad ir „Tev“: saruna parāda vienu apskates vērtu lietu un uzdod vienu jautājumu, kas tai vajadzīgs.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Pieskaries izvēlei vai raksti saviem vārdiem. Tava atbilde nonāk tajā sarunā kā parasta ziņa.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">„Vēlāk“ paglabā kartīti nākamajai reizei. „Gatavs“ to noliek malā, bet „Atsaukt“ atgriež.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Atver „Tev“ virs savām sarunām un atbildi uz pirmo kartīti</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modeļi šajā tālrunī</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modeļi var atbildēt pašā tālrunī, bez maksas un bez interneta. Tavi vārdi paliek tajā, ja vien neļauj savienotājam tos izmantot.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Izvēlies piemērotu modeli, paskaties, cik daudz vietas tas aizņem, un aptur vai turpini tā lejupielādi.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Turpini sarunu savā datorā: sarunas izvēlnē ir „Turpināt uz“ ar datora nosaukumu.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Atver Iestatījumi, tad Modeļi šajā tālrunī</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Tagad darbā</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">„Mani serveri“ ir lapa katram saglabātajam datoram: kā tam klājas un kuras sarunas tajā strādā tieši tagad.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Pieskaries sarunai, lai to atvērtu, arī citā datorā: tālrunis vispirms pārslēdzas uz turieni.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Atver Tu, Mani serveri, tad Tagad darbā</string>
 </resources>

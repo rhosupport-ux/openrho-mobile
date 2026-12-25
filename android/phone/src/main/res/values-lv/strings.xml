@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Modeļu lejupielādes</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Apturēts pie %1$d%%</string>
+    <string name="phone_download_checking">Pārbauda failu…</string>
+    <string name="phone_download_ready">Gatavs</string>
+    <string name="phone_download_failed">Neizdevās lejupielādēt</string>
+    <string name="phone_download_waiting">Gaida</string>
+    <string name="phone_download_pause">Pauzēt</string>
 </resources>

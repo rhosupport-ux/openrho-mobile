@@ -164,7 +164,48 @@
         <item quantity="other">%1$d domas</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s un vēl</string>
+    <string name="transcript_tools_searched_web">Meklēts tīmeklī</string>
+    <string name="transcript_tools_searched_files">Meklēts failos</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Izlasīts: %1$s</string>
+    <string name="transcript_tools_changed_one">Mainīts: %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="zero">Izlasītas %1$d lapas</item>
+        <item quantity="one">Izlasīta %1$d lapa</item>
+        <item quantity="other">Izlasītas %1$d lapas</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="zero">Izlasīti %1$d faili</item>
+        <item quantity="one">Izlasīts %1$d fails</item>
+        <item quantity="other">Izlasīti %1$d faili</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="zero">Mainīti %1$d faili</item>
+        <item quantity="one">Mainīts %1$d fails</item>
+        <item quantity="other">Mainīti %1$d faili</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="zero">Izpildītas %1$d komandas</item>
+        <item quantity="one">Izpildīta %1$d komanda</item>
+        <item quantity="other">Izpildītas %1$d komandas</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="zero">Izpildīti %1$d skripti</item>
+        <item quantity="one">Izpildīts %1$d skripts</item>
+        <item quantity="other">Izpildīti %1$d skripti</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="zero">Pajautāts %1$d aģentiem</item>
+        <item quantity="one">Pajautāts %1$d aģentam</item>
+        <item quantity="other">Pajautāts %1$d aģentiem</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="zero">Izmantots %1$s %2$d reižu</item>
+        <item quantity="one">Izmantots %1$s %2$d reizi</item>
+        <item quantity="other">Izmantots %1$s %2$d reizes</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Jautājums</string>
