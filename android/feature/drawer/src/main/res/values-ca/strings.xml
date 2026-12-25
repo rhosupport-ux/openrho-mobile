@@ -23,22 +23,22 @@
     <string name="drawer_for_you_open_action">Mira què et mostren i et pregunten els teus agents</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Tanca la llista de sessions</string>
+    <string name="drawer_close_description">Tanca la llista de xats</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Vols suprimir «%1$s»?</string>
-    <string name="drawer_delete_session_message">Això suprimeix la sessió del servidor per a tots els clients.</string>
-    <string name="drawer_new_session">Nova sessió</string>
+    <string name="drawer_delete_session_message">Això elimina el xat del servidor per a tots els clients.</string>
+    <string name="drawer_new_session">Xat nou</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Sessió</string>
+    <string name="drawer_side_chat">Xat</string>
     <string name="drawer_side_code">Codi</string>
-    <string name="drawer_side_label">Sessió o Codi</string>
+    <string name="drawer_side_label">Xat o Codi</string>
     <string name="drawer_start_voice_call_description">Inicia una trucada de veu</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Arxivades</string>
     <string name="drawer_archived_search_placeholder">Cerca sessions arxivades</string>
-    <string name="drawer_archived_empty">No hi ha sessions arxivades</string>
+    <string name="drawer_archived_empty">Cap xat arxivat</string>
     <string name="drawer_no_results">Sense resultats</string>
 
     <!-- Session row actions -->
@@ -64,22 +64,22 @@
     <string name="drawer_section_older">Anteriors</string>
     <string name="drawer_show_all">Mostra-ho tot</string>
     <string name="drawer_all_projects">Tots els projectes</string>
-    <string name="drawer_new_session_in_project">Nova sessió a %1$s</string>
+    <string name="drawer_new_session_in_project">Xat nou a %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d sessió</item>
-        <item quantity="many">%1$d sessions</item>
-        <item quantity="other">%1$d sessions</item>
+        <item quantity="one">%1$d xat</item>
+        <item quantity="many">%1$d xats</item>
+        <item quantity="other">%1$d xats</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Llisca per les sessions no llegides i en espera</string>
+    <string name="drawer_catch_up_open_action">Llisca pels xats sense llegir i en espera</string>
     <string name="drawer_mark_all_read">Marca-les totes com a llegides</string>
     <string name="drawer_whats_new">Novetats</string>
     <string name="drawer_whats_new_hide">Amaga</string>
-    <string name="drawer_empty_title">No hi ha sessions</string>
-    <string name="drawer_empty_message">Inicia\'n una amb «Nova sessió».</string>
+    <string name="drawer_empty_title">Encara no hi ha cap xat</string>
+    <string name="drawer_empty_message">Comença’n un amb Xat nou.</string>
     <string name="drawer_search_no_results_title">No hi ha resultats per a «%1$s»</string>
     <string name="drawer_search_no_results_message">Revisa l\'ortografia o prova una altra cerca.</string>
-    <string name="drawer_load_more_description">S\'estan carregant més sessions</string>
-    <string name="drawer_load_more_failed">No s\'han pogut carregar més sessions</string>
+    <string name="drawer_load_more_description">Carregant més xats</string>
+    <string name="drawer_load_more_failed">No s’han pogut carregar més xats</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Cancel·la la selecció</string>
@@ -90,24 +90,24 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Més opcions</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">Vols suprimir %1$d sessió?</item>
-        <item quantity="many">Vols suprimir %1$d sessions?</item>
-        <item quantity="other">Vols suprimir %1$d sessions?</item>
+        <item quantity="one">Vols suprimir %1$d xat?</item>
+        <item quantity="many">Vols suprimir %1$d xats?</item>
+        <item quantity="other">Vols suprimir %1$d xats?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Això les suprimeix del servidor per a tots els clients.</string>
+    <string name="drawer_delete_sessions_message">Això els elimina del servidor per a tots els clients.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Sense llegir</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Obre les sessions</string>
+    <string name="drawer_button_open_sessions_description">Obre els xats</string>
     <string name="drawer_button_hide_sidebar_description">Amaga la barra lateral</string>
     <string name="drawer_button_show_sidebar_description">Mostra la barra lateral</string>
-    <string name="drawer_button_attention_state">Una sessió necessita la teva resposta</string>
-    <string name="drawer_button_unread_state">Sessions sense llegir</string>
+    <string name="drawer_button_attention_state">Un xat necessita la teva entrada</string>
+    <string name="drawer_button_unread_state">Xats sense llegir</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Sessions de cerca</string>
+    <string name="drawer_search_description">Cerca xats</string>
     <string name="drawer_search_cancel_description">Cancel·la la cerca</string>
 
     <!-- Pin drop zone -->
@@ -153,25 +153,25 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">No s\'ha pogut suprimir «%1$s»</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">No s\'ha pogut suprimir %1$d sessió</item>
-        <item quantity="many">No s\'han pogut suprimir %1$d sessions</item>
-        <item quantity="other">No s\'han pogut suprimir %1$d sessions</item>
+        <item quantity="one">No s\'ha pogut suprimir %1$d xat</item>
+        <item quantity="many">No s\'ha pogut suprimir %1$d xats</item>
+        <item quantity="other">No s\'ha pogut suprimir %1$d xats</item>
     </plurals>
     <string name="drawer_archive_error">No s\'ha pogut arxivar «%1$s»</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">No s\'ha pogut arxivar %1$d sessió</item>
-        <item quantity="many">No s\'han pogut arxivar %1$d sessions</item>
-        <item quantity="other">No s\'han pogut arxivar %1$d sessions</item>
+        <item quantity="one">No s\'ha pogut arxivar %1$d xat</item>
+        <item quantity="many">No s\'ha pogut arxivar %1$d xats</item>
+        <item quantity="other">No s\'ha pogut arxivar %1$d xats</item>
     </plurals>
     <string name="drawer_unarchive_error">No s\'ha pogut desarxivar «%1$s»</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">No s\'ha pogut desarxivar %1$d sessió</item>
-        <item quantity="many">No s\'han pogut desarxivar %1$d sessions</item>
-        <item quantity="other">No s\'han pogut desarxivar %1$d sessions</item>
+        <item quantity="one">No s\'ha pogut desarxivar %1$d xat</item>
+        <item quantity="many">No s\'ha pogut desarxivar %1$d xats</item>
+        <item quantity="other">No s\'ha pogut desarxivar %1$d xats</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Nova sessió</string>
+    <string name="drawer_session_activity_new_session">Xat nou</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">ara</string>
@@ -193,12 +193,12 @@
     <string name="drawer_date_yesterday">Ahir</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Ajuda\'m a millorar la pantalla de la sessió. Mostra\'m què hi trobes i explica els canvis.</string>
+    <string name="drawer_appearance_preview_user_text">Ajuda’m a millorar la pantalla del xat. Mostra’m el que trobes i explica els canvis.</string>
     <string name="drawer_appearance_preview_assistant_text">He trobat el problema de disposició a `SessionView.swift`. La transcripció i el redactor comparteixen l\'alçada disponible, així que el teclat és una bona prova d\'estrès.</string>
     <string name="drawer_appearance_preview_changes_heading">El que canviaria</string>
     <string name="drawer_appearance_preview_change_composer">Mantenir el redactor per sobre del teclat.</string>
     <string name="drawer_appearance_preview_change_scroll">Conservar la posició de desplaçament mentre arriba text.</string>
     <string name="drawer_appearance_preview_change_tools">Fer que el **progrés de les eines** sigui fàcil de llegir.</string>
     <string name="drawer_notifications_change_error">No s\'han pogut canviar les notificacions. Torna-ho a provar.</string>
-    <string name="drawer_notifications_needs_newer_openrho">El teu servidor necessita una versió més nova d\'OpenRho.</string>
+    <string name="drawer_notifications_needs_newer_openrho">El teu ordinador necessita un OpenRho més nou.</string>
 </resources>
