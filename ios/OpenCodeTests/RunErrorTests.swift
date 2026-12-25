@@ -1113,6 +1113,7 @@ struct RunErrorTests {
     var initial = state(failedTurn, draft: "/review check")
     initial.autocomplete.chips = [ComposerAutocompleteChip(id: UUID(0), item: .command(command))]
     let store = TestStore(initialState: initial) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 1_000)
       $0.uuid = .incrementing
       $0.openCodeClient.stageRevert = { _, _, _ in
         for await _ in stageGate.stream { break }
