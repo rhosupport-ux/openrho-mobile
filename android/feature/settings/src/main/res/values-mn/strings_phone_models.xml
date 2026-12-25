@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s-г устгалаа. %2$s дахин суларлаа.</string>
+    <string name="settings_phone_models_note_deleted">%1$s-г устгалаа.</string>
+    <string name="settings_phone_models_empty">Энэ %1$s дээр одоогоор юу ч алга.</string>
+    <string name="settings_phone_models_empty_offered">Энэ %1$s дээр одоогоор юу ч алга. «Энд сайн ажиллана» хэсгийн загварууд тохирно.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Бүтээгч энэ файлыг устгасан байна. Юу ч хадгалагдаагүй. Жагсаалтаас арилгана уу.</string>
+    <string name="settings_phone_models_wrong_file">Файл хурууны хээтэйгээ таараагүй тул устгагдлаа. Юу ч хадгалагдаагүй. Дахин оролдоно уу.</string>
+    <string name="settings_phone_models_remove">Арилгах</string>
+    <string name="settings_phone_models_delete_title">Энэ загварыг устгах уу?</string>
+    <string name="settings_phone_models_delete_message_empty">Энэ загвар жагсаалтаас хасагдана. Та дараа нь дахин авах боломжтой.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face энэ %1$s дээр хадгалсан түлхүүрийг зөвшөөрсөнгүй. Шинэ түлхүүр доор буулгана уу.</string>
+    <string name="settings_phone_models_files_none">Энэ загварт энэ %1$s уншиж чадах файл алга.</string>
+
+    <string name="settings_phone_models_own_key">Өөрийн түлхүүрийг ашиглах</string>
+    <string name="settings_phone_models_key_title">Таны Hugging Face түлхүүр</string>
+    <string name="settings_phone_models_key_asked">Энэ загварт түлхүүр шаардлагатай</string>
+    <string name="settings_phone_models_key_field">Таны Hugging Face түлхүүр</string>
+    <string name="settings_phone_models_key_saved">Түлхүүр хадгалагдсан. Өөрчлөхийн тулд өөрийг буулгана уу.</string>
+    <string name="settings_phone_models_key_check">Түлхүүр шалгах</string>
+    <string name="settings_phone_models_key_works">Hugging Face энэ түлхүүрийг зөвшөөрлөө.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face тэр түлхүүрийг зөвшөөрсөнгүй. Хуудсан дээр шалгаад дахин буулгана уу.</string>
+    <string name="settings_phone_models_key_none">Одоогоор түлхүүр хадгалагдаагүй байна. Эхлээд түлхүүрээ буулгана уу.</string>
+    <string name="settings_phone_models_key_offline">Интернэт холболтгүй тул түлхүүрийг одоо шалгах боломжгүй. Холболттой үед дахин оролдоно уу.</string>
+    <string name="settings_phone_models_key_failed">Түлхүүрийг шалгаж чадсангүй. Дахин оролдоно уу.</string>
+</resources>

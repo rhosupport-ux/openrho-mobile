@@ -196,4 +196,21 @@
     <string name="voice_replay_track_voice">Голос</string>
     <string name="voice_replay_track_delegator">Делегатор</string>
     <string name="voice_replay_track_tools">Інструменти</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Перевірити ключ</string>
+    <string name="voice_maker_problem_add_key">Додати ключ на комп\'ютері</string>
+    <string name="voice_maker_problem_no_credit">Кошти вичерпано</string>
+    <string name="voice_maker_says_key_refused">%1$s не прийняв ключ на вашому комп\'ютері.</string>
+    <string name="voice_maker_says_no_key">Для %1$s немає ключа на вашому комп\'ютері.</string>
+    <string name="voice_maker_says_no_credit">У %1$s закінчилися кошти.</string>
+    <string name="voice_maker_says_too_long">%1$s не вдалося прочитати стільки тексту.</string>
+    <string name="voice_maker_says_unsupported">%1$s не може читати цим голосом.</string>
+    <string name="voice_maker_reads_instead">%1$s Ваш %2$s читає це.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s кредит за %2$s</item>
+        <item quantity="few">%1$s кредити за %2$s</item>
+        <item quantity="many">%1$s кредитів за %2$s</item>
+        <item quantity="other">%1$s кредиту за %2$s</item>
+    </plurals>
 </resources>

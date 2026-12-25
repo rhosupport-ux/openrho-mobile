@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Bei Wichtigem fragen</string>
     <string name="session_guard_mode_go">Einfach loslegen</string>
     <string name="session_guard_go_sign_description">„Einfach loslegen“ ist aktiv. Keine Nachfragen. Tippen, um wieder bei Wichtigem gefragt zu werden.</string>
-    <string name="session_guard_switch_on_computer">Auf deinem Server einschalten</string>
+    <string name="session_guard_switch_on_computer">Auf deinem Computer einschalten</string>
     <string name="session_read_answers_aloud">Antworten vorlesen</string>
     <string name="session_export">Exportieren</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Stoppen</string>
     <string name="session_talk_title">Mit Rho sprechen</string>
     <string name="session_talk_how">Sag, was du möchtest, und mach eine Pause: Rho antwortet laut. Sprich einfach dazwischen oder tippe auf den Ball, um zu stoppen.</string>
-    <string name="session_talk_stays_here">Kostenlos, kein Schlüssel nötig. Deine Stimme bleibt auf diesem Gerät; nur die Wörter gehen an diese Sitzung.</string>
-    <string name="session_talk_leaves">Kein Schlüssel nötig. Dieses Gerät kann Sprache in deiner Sprache noch nicht selbst in Wörter umwandeln, daher übernimmt der Sprachdienst das auf den Servern des Herstellers. Die Wörter gehen an diese Sitzung.</string>
+    <string name="session_talk_stays_here">Kostenlos, kein Schlüssel nötig. Deine Stimme bleibt auf diesem Gerät; nur die Wörter gehen an diesen Chat.</string>
+    <string name="session_talk_leaves">Kein Schlüssel nötig. Dieses Gerät kann Sprache in deiner Sprache noch nicht selbst in Wörter umwandeln, daher erledigt das sein Sprachdienst auf den Servern des Herstellers. Die Wörter gehen an diesen Chat.</string>
     <string name="session_talk_needs_key">Für die gewählte Stimme gibt es noch keinen Schlüssel. Bis dahin kannst du kostenlos sprechen.</string>
     <string name="session_talk_needs_update">Die gewählte Stimme erfordert ein neueres OpenRho auf deinem Server. Bis dahin kannst du kostenlos sprechen.</string>
     <string name="session_talk_start">Gespräch starten</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">Wird geladen…</string>
     <string name="session_chat_connectors_empty">Dieser Server bietet keine Konnektoren.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Verbraucht etwas mehr: %1$s</string>
+    <string name="session_chat_connectors_each">Liest etwas mehr: %1$s Tokens</string>
     <string name="session_chat_connectors_not_ready">Nicht verbunden</string>
     <string name="session_chat_connectors_connect_hint">Verbinde es auf deinem Server.</string>
     <!-- %1$s is a rounded number, such as 290. -->

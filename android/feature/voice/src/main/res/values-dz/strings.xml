@@ -190,4 +190,18 @@
     <string name="voice_replay_track_voice">སྐད།</string>
     <string name="voice_replay_track_delegator">ལཱ་འགན་སྤྲོད་མི།</string>
     <string name="voice_replay_track_tools">ལག་ཆ་ཚུ།</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">ལྡེ་མིག་ཞིབ་དཔྱད་འབད།</string>
+    <string name="voice_maker_problem_add_key">ཁྱོད་ཀྱི་གློག་རིག་ནང་ལྡེ་མིག་ཁ་སྐོང་འབད།</string>
+    <string name="voice_maker_problem_no_credit">ཀྲེ་ཌིཊ་རྫོགས་སོང་ནུག།</string>
+    <string name="voice_maker_says_key_refused">%1$s གིས་ཁྱོད་ཀྱི་གློག་རིག་ནང་གི་ལྡེ་མིག་དང་ལེན་མ་འབད།</string>
+    <string name="voice_maker_says_no_key">%1$s ལུ་ཁྱོད་ཀྱི་གློག་རིག་ནང་ལྡེ་མིག་མིན་འདུག།</string>
+    <string name="voice_maker_says_no_credit">%1$s ལུ་ཀྲེ་ཌིཊ་ལྷག་ལུས་མིན་འདུག།</string>
+    <string name="voice_maker_says_too_long">%1$s གིས་ཡིག་གུ་དེ་ཅིག་ལྷག་མ་ཚུགས།</string>
+    <string name="voice_maker_says_unsupported">%1$s གིས་སྐད་དེ་གིས་ལྷག་མི་ཚུགས།</string>
+    <string name="voice_maker_reads_instead">%1$s ཁྱོད་ཀྱི་ %2$s གིས་འདི་ལྷགཔ་ཨིན།</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%2$s རེ་ལུ་ཀྲེ་ཌིཊ་ %1$s</item>
+    </plurals>
 </resources>

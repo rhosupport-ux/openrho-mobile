@@ -107,13 +107,13 @@
     <string name="settings_keydoor_let_in">Consenti l\'accesso a questo telefono</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s non conosce ancora questo telefono. Consentigli l\'accesso una volta, poi vedi i suoi provider qui e puoi aggiungere chiavi da ovunque.</string>
     <string name="settings_keydoor_start">Scansiona il codice</string>
-    <string name="settings_keydoor_hint">Sul computer, apri Macchine in OpenRho e scegli Consenti a un telefono di aggiungere chiavi.</string>
+    <string name="settings_keydoor_hint">Sul tuo computer, apri Macchine in OpenRho e scegli Consenti a un telefono di aggiungere chiavi.</string>
     <string name="settings_keydoor_no_camera">Nessuna fotocamera?</string>
     <string name="settings_keydoor_use_digits">Usa un numero invece</string>
-    <string name="settings_keydoor_without_camera">Sul computer, apri Macchine in OpenRho e scegli Consenti a un telefono di aggiungere chiavi. Funziona anche con un numero.</string>
-    <string name="settings_keydoor_camera_off">Consenti l\'accesso alla fotocamera in Impostazioni per scansionare il codice sul computer, oppure usa un numero.</string>
-    <string name="settings_keydoor_digits">Sul computer, scegli “Nessuna fotocamera?” sotto il codice e digita questo numero:</string>
-    <string name="settings_keydoor_answer">Poi digita le quattro cifre mostrate dal computer:</string>
+    <string name="settings_keydoor_without_camera">Sul tuo computer, apri Macchine in OpenRho e scegli Consenti a un telefono di aggiungere chiavi. Funziona anche con un numero.</string>
+    <string name="settings_keydoor_camera_off">Consenti l\'accesso alla fotocamera in Impostazioni per scansionare il codice sul tuo computer, oppure usa un numero.</string>
+    <string name="settings_keydoor_digits">Sul tuo computer, scegli “Nessuna fotocamera?” sotto il codice e inserisci questo numero:</string>
+    <string name="settings_keydoor_answer">Poi inserisci le quattro cifre mostrate dal tuo computer:</string>
     <string name="settings_keydoor_answer_label">Quattro cifre</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Cifre sbagliate. %1$d tentativo rimasto.</item>
@@ -123,9 +123,9 @@
     <string name="settings_keydoor_scan_instead">Scansiona il codice invece</string>
     <string name="settings_keydoor_connecting">Connessione a %1$s…</string>
     <string name="settings_keydoor_connected">Connesso a %1$s</string>
-    <string name="settings_keydoor_other_code">È un codice diverso. Scansiona quello sotto Consenti a un telefono di aggiungere chiavi sul computer.</string>
+    <string name="settings_keydoor_other_code">È un codice diverso. Scansiona quello sotto Consenti a un telefono di aggiungere chiavi sul tuo computer.</string>
     <string name="settings_keydoor_unsupported">OpenRho su %1$s è troppo datato per questo. Aggiornalo lì, poi riprova.</string>
-    <string name="settings_keydoor_closed">Quel codice è scaduto. Scegli di nuovo Consenti a un telefono di aggiungere chiavi sul computer.</string>
+    <string name="settings_keydoor_closed">Quel codice è scaduto. Scegli di nuovo Consenti a un telefono di aggiungere chiavi sul tuo computer.</string>
     <string name="settings_keydoor_not_that_computer">%1$s non è il computer che mostra il codice, quindi non è stato connesso nulla. Passa prima a quel computer, poi riprova.</string>
     <string name="settings_keydoor_wrong_digits">Tre tentativi sbagliati. Ricomincia con nuove cifre.</string>
     <string name="settings_keydoor_unreachable">Impossibile raggiungere %1$s. Verifica che sia acceso e che OpenRho sia aperto.</string>
@@ -135,7 +135,7 @@
     <string name="settings_keydoor_key_format">Non sembra una chiave API.</string>
     <string name="settings_keydoor_key_refused">%1$s non è riuscito a salvare quella chiave.</string>
     <string name="settings_keydoor_key_footer">Solo %1$s può aprire la chiave. È salvata lì e nessun telefono può leggerla.</string>
-    <string name="settings_keydoor_away_footer">Le chiavi sono salvate su %1$s. Da qui puoi aggiungere chiavi OpenAI e Google. Il resto viene fatto sul computer.</string>
+    <string name="settings_keydoor_away_footer">Le chiavi sono salvate su %1$s. Da qui puoi aggiungere chiavi OpenAI e Google. Tutto il resto viene fatto sul tuo computer.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Connessioni</string>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_may_never">Mai</string>
     <string name="settings_connectors_may_reads">Lettura</string>
     <string name="settings_connectors_allow_title">Consentire %1$s?</string>
-    <string name="settings_connectors_allow_away">Userà %1$s senza chiedertelo, anche sul tuo server.</string>
+    <string name="settings_connectors_allow_away">Userà %1$s senza chiedertelo, anche sul tuo computer.</string>
     <string name="settings_connectors_no_lock">Questo telefono non ha un blocco schermo. Impostane uno nelle impostazioni di Android, poi scegli di nuovo Consentito.</string>
     <string name="settings_connectors_may_note">Chiedi: gli agenti chiedono ogni volta prima di usarlo. Consentito: chiedono solo prima di inviare o eliminare. Mai: nessun agente lo usa. Lettura, finché non scegli: gli agenti leggono con esso e chiedono prima di modificare qualcosa.</string>
     <string name="settings_connectors_change_failed">Impossibile modificare %1$s</string>
@@ -389,7 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Per vedere o rimuovere i telefoni che possono raggiungere un server, apri Machines in OpenRho su quel server.</string>
+    <string name="settings_servers_phones_footer">Per vedere o rimuovere i telefoni che possono raggiungere un computer, apri Macchine in OpenRho su quel computer.</string>
     <string name="settings_servers_header">Server</string>
     <string name="settings_servers_edit_server">Modifica %1$s…</string>
     <string name="settings_servers_rename_message">Il nome viene usato solo su questo %1$s. Lascia il campo vuoto per usare quello del server.</string>

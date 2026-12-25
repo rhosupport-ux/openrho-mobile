@@ -3,12 +3,12 @@
     <string name="local_this_phone">Tämä puhelin</string>
     <string name="local_this_tablet">Tämä tabletti</string>
     <string name="local_chat_gone">Tätä istuntoa ei enää ole</string>
-    <string name="local_chat_delete_failed">Istunnon poistaminen ei onnistunut</string>
+    <string name="local_chat_delete_failed">Tätä keskustelua ei voitu poistaa</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Tämä istunto ei tallentunut tälle laitteelle (%1$s)</string>
     <string name="local_still_answering">Se vastaa yhä. Pysäytä se ensin tai odota.</string>
-    <string name="local_answering_elsewhere">Toinen istunto vastaa yhä. Pysäytä se ensin tai odota.</string>
-    <string name="local_text_only">Tämän laitteen malli lukee vain tekstiä (%1$s). Lähetä se palvelimellesi.</string>
+    <string name="local_answering_elsewhere">Vastataan vielä toisessa keskustelussa. Pysäytä se ensin tai odota.</string>
+    <string name="local_text_only">Tässä %1$s:ssä oleva malli lukee vain tekstiä. Lähetä tämä tietokoneellesi.</string>
     <string name="local_no_words">Malli pysähtyi ennen vastausta. Sano asia toisin sanoin tai valitse suurempi malli.</string>
     <string name="local_model_stopped">Malli tällä laitteella (%1$s) pysähtyi. Lähetä viesti uudelleen tai valitse pienempi malli.</string>
     <string name="local_left_the_app">Vastaus pysähtyi, kun poistuit sovelluksesta. Malli tällä laitteella (%1$s) vastaa vain, kun sovellus on auki.</string>

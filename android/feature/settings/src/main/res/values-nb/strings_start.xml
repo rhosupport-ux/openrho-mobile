@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Logget inn med %1$s</string>
+    <string name="settings_start_you_sign_in">Logg inn</string>
+    <string name="settings_start_you_sign_out">Logg ut</string>
+    <string name="settings_start_you_signed_out">Logget ut</string>
+    <string name="settings_start_you_signed_out_note">Chattene dine blir værende på datamaskinen din.</string>
+    <string name="settings_start_you_credit">RHOBEAR-kreditt: %1$s igjen</string>
+    <string name="settings_start_you_credit_unread">Kunne ikke lese av RHOBEAR-kreditten din akkurat nå.</string>
+    <string name="settings_start_you_plan">Abonnementet ditt</string>
+    <string name="settings_start_you_plan_cancel">Si opp abonnement</string>
+</resources>

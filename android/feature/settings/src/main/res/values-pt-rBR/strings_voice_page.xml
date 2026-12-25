@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Esse é o microfone na caixa de mensagem. Em uma conversa ao vivo, a própria IA escuta: %1$s.</string>
+    <string name="settings_voice_page_free_note">O Android ouve você e fala; o próprio modelo desta conversa responde. Sem chave.</string>
+    <string name="settings_voice_page_own_key_note">Com sua própria chave de %1$s</string>
+    <string name="settings_voice_page_key_header">Chaves para conversas ao vivo</string>
+    <string name="settings_voice_page_key_footer">Apenas um modelo de voz ao vivo precisa de chave. Chaves da OpenAI ou xAI ficam neste dispositivo; chaves do Google vão para o seu computador. Para suas conversas, qualquer provedor funciona.</string>
+    <string name="settings_voice_page_key_chats">Chaves para suas conversas</string>
+    <string name="settings_voice_page_key_google">Essa é uma chave do Google. Conversas do Google passam pelo seu computador: adicione a chave lá.</string>
+    <string name="settings_voice_page_key_chat">Essa é uma chave de %1$s. A voz precisa de uma chave da OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Precisa de uma chave no seu computador</string>
+    <string name="settings_voice_page_maker_make_key">Criar uma chave em %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Escolha um modelo e depois uma voz para definir como %1$s lê suas respostas.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">O botão de reproduzir toca uma frase, cerca de %1$d caracteres, usando seus créditos em %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Parar %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Reproduz uma frase usando seus créditos em %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Quando você para de falar, %1$s escreve suas palavras, usando a chave no seu computador. Se não responder, as palavras deste %2$s permanecem.</string>
+    <string name="settings_voice_page_maker_reads_footer">Cada resposta concluída na conversa que você está vendo é lida sozinha, com a chave no seu computador. Se o provedor não responder, seu %1$s a lê e avisa.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Toque em Ouvir abaixo de uma resposta para escutá-la lida pelo provedor escolhido aqui.</string>
+</resources>

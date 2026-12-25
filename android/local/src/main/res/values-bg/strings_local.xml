@@ -3,12 +3,12 @@
     <string name="local_this_phone">Този телефон</string>
     <string name="local_this_tablet">Този таблет</string>
     <string name="local_chat_gone">Тази сесия е изчезнала</string>
-    <string name="local_chat_delete_failed">Не успяхме да изтрием тази сесия</string>
+    <string name="local_chat_delete_failed">Неуспешно изтриване на този чат</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">Не успяхме да запазим тази сесия на това %1$s</string>
     <string name="local_still_answering">Все още отговаря. Спрете го първо, или изчакайте.</string>
-    <string name="local_answering_elsewhere">Все още отговаря в друга сесия. Спрете тази първо, или изчакайте.</string>
-    <string name="local_text_only">Моделът на това %1$s чете само текст. Изпратете това на вашия компютър.</string>
+    <string name="local_answering_elsewhere">Все още отговаря в друг чат. Спрете го първо или изчакайте.</string>
+    <string name="local_text_only">Моделът на този %1$s чете само текст. Изпратете това на компютъра си.</string>
     <string name="local_no_words">Моделът спря преди да отговори. Кажете го по-друг начин, или изберете по-голям модел.</string>
     <string name="local_model_stopped">Моделът на това %1$s спря. Изпратете съобщението отново, или изберете по-малък модел.</string>
     <string name="local_left_the_app">Отговорът се спря, когато излязохте от приложението. Моделът на това %1$s може да отговори само докато приложението е отворено.</string>

@@ -3,12 +3,12 @@
     <string name="local_this_phone">Aquest mòbil</string>
     <string name="local_this_tablet">Aquesta tauleta</string>
     <string name="local_chat_gone">Aquesta sessió ja no hi és</string>
-    <string name="local_chat_delete_failed">No s\'ha pogut suprimir aquesta sessió</string>
+    <string name="local_chat_delete_failed">No s\'ha pogut suprimir aquest xat</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_chat_save_failed">No s\'ha pogut desar aquesta sessió en aquest %1$s</string>
     <string name="local_still_answering">Encara està responent. Atura-la primer, o espera.</string>
-    <string name="local_answering_elsewhere">Encara està responent en una altra sessió. Atura-la primer, o espera.</string>
-    <string name="local_text_only">El model d\'aquest %1$s només llegeix text. Envia això al teu servidor.</string>
+    <string name="local_answering_elsewhere">Encara està responent en un altre xat. Atura aquell primer o espera.</string>
+    <string name="local_text_only">El model d\'aquest %1$s només llegeix text. Envia-ho al teu ordinador.</string>
     <string name="local_no_words">El model s\'ha aturat abans de respondre. Digues-ho d\'altra manera, o tria un model més gran.</string>
     <string name="local_model_stopped">El model d\'aquest %1$s s\'ha aturat. Envia el missatge de nou, o tria un model més petit.</string>
     <string name="local_left_the_app">La resposta s\'ha aturat quan has sortit de l\'aplicació. Un model d\'aquest %1$s només pot respondre mentre l\'aplicació està oberta.</string>

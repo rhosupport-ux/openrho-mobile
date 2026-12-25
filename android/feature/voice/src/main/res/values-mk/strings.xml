@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Глас</string>
     <string name="voice_replay_track_delegator">Делегатор</string>
     <string name="voice_replay_track_tools">Алатки</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Провери го клучот</string>
+    <string name="voice_maker_problem_add_key">Додај клуч на твојот компјутер</string>
+    <string name="voice_maker_problem_no_credit">Потрошен кредит</string>
+    <string name="voice_maker_says_key_refused">%1$s не го прифати клучот на твојот компјутер.</string>
+    <string name="voice_maker_says_no_key">%1$s нема клуч на твојот компјутер.</string>
+    <string name="voice_maker_says_no_credit">%1$s нема повеќе кредит.</string>
+    <string name="voice_maker_says_too_long">%1$s не можеше да прочита толку многу текст.</string>
+    <string name="voice_maker_says_unsupported">%1$s не може да чита со тој глас.</string>
+    <string name="voice_maker_reads_instead">%1$s Твојот %2$s го чита ова.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s кредит по %2$s</item>
+        <item quantity="other">%1$s кредити по %2$s</item>
+    </plurals>
 </resources>

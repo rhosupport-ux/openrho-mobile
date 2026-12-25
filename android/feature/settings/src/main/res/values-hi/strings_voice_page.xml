@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">मुफ़्त. आपके फ़ोन की भाषा में, डाउनलोड करने के लिए कुछ नहीं.</string>
     <string name="settings_voice_page_hears_footer">वह संदेश बॉक्स में माइक्रोफ़ोन है. लाइव बातचीत में AI खुद सुनता है: %1$s.</string>
     <string name="settings_voice_page_free_title">मुफ़्त, यह %1$s पर</string>
-    <string name="settings_voice_page_free_note">एंड्रॉयड आपको सुनता है और बोलता है; इस सेशन का अपना मॉडल जवाब देता है. कोई कुंजी नहीं है.</string>
+    <string name="settings_voice_page_free_note">Android आपको सुनता है और बोलता है; इस चैट का अपना मॉडल जवाब देता है। कोई कुंजी नहीं।</string>
     <string name="settings_voice_page_free_footer">Rho, Speaks में चुनी गई आवाज़ से बात करता है.</string>
     <string name="settings_voice_page_free_value">आपके सेशन का मॉडल</string>
     <string name="settings_voice_page_own_key_note">अपने %1$s कुंजी के साथ</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s अपने आप सुनता है जब आप खत्म कर लें. सेट करने के लिए कुछ नहीं है.</string>
     <string name="settings_voice_page_turns_realtime">मैं खुद सेट करूँगा, Realtime के साथ</string>
     <string name="settings_voice_page_key_header">लाइव बातचीत के लिए कुंजियाँ</string>
-    <string name="settings_voice_page_key_footer">केवल एक लाइव वॉइस मॉडल को एक कुंजी की ज़रूरत होती है. OpenAI या xAI कुंजी इस डिवाइस पर रहती है, Google कुंजी आपके सर्वर पर जाती है. आपके सेशन के लिए कोई भी प्रोवाइडर काम करता है.</string>
-    <string name="settings_voice_page_key_chats">आपके सेशन के लिए कुंजियाँ</string>
-    <string name="settings_voice_page_key_google">यह Google कुंजी है. Google बातचीत आपके सर्वर के ज़रिए चलती है: वहां कुंजी जोड़ें.</string>
+    <string name="settings_voice_page_key_footer">इसकी ज़रूरत केवल लाइव वॉइस मॉडल को होती है। OpenAI या xAI कुंजी इसी डिवाइस पर रहती है, Google कुंजी आपके कंप्यूटर पर जाती है। आपकी चैट के लिए कोई भी प्रोवाइडर काम करता है।</string>
+    <string name="settings_voice_page_key_chats">आपकी चैट के लिए कुंजियाँ</string>
+    <string name="settings_voice_page_key_google">यह एक Google कुंजी है। Google बातचीत आपके कंप्यूटर के ज़रिए चलती है: कुंजी वहीं जोड़ें।</string>
+    <string name="settings_voice_page_key_chat">यह एक %1$s कुंजी है। आवाज़ के लिए OpenAI कुंजी चाहिए।</string>
     <string name="settings_voice_page_read_answers">उत्तर ज़ोर से पढ़ें</string>
     <string name="settings_voice_page_read_answers_footer">आप जो सेशन देख रहे हैं, उसके हर पूरे जवाब को अपने आप पढ़ा जाता है. इसके नीचे स्पीकर पर टैप करने से यह रुक जाता है.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">अपने सर्वर पर</string>
     <string name="settings_voice_page_maker_own_address">अपना पता</string>
     <string name="settings_voice_page_maker_add_another">एक और जोड़ें</string>
-    <string name="settings_voice_page_maker_needs_key">अपने सर्वर पर एक कुंजी की ज़रूरत है.</string>
+    <string name="settings_voice_page_maker_needs_key">आपके कंप्यूटर पर कुंजी की ज़रूरत है</string>
     <string name="settings_voice_page_maker_make_key">%1$s पर कुंजी बनाएँ</string>
     <string name="settings_voice_page_maker_asking">%1$s से पूछ रहा है…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s ने जवाब नहीं दिया.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">%1$s रोकें</string>
     <string name="settings_voice_page_maker_playing">चल रहा है</string>
     <string name="settings_voice_page_maker_play_hint">एक वाक्य चलाता है आपके क्रेडिट से %1$s पर।</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">जब आप बोलना बंद करते हैं, %1$s आपके शब्द लिखता है, आपके सर्वर पर कुंजी के साथ। अगर इसका जवाब नहीं आता, तो इस %2$s के शब्द रह जाते हैं।</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">जब आप बोलना बंद करते हैं, तो %1$s आपके कंप्यूटर पर मौजूद कुंजी से आपके शब्द लिखता है। अगर यह जवाब नहीं देता, तो इस %2$s के शब्द रह जाते हैं।</string>
     <string name="settings_voice_page_maker_who_reads">कौन पढ़ता है</string>
-    <string name="settings_voice_page_maker_reads_footer">आपके देखे गए सेशन में हर पूरा जवाब अपने आप पढ़ा जाता है, आपके सर्वर पर कुंजी के साथ। अगर निर्माता जवाब नहीं देता, तो आपका %1$s इसे पढ़ता है और कहता है।</string>
+    <string name="settings_voice_page_maker_reads_footer">जिस चैट को आप देख रहे हैं, उसका हर पूरा हुआ जवाब आपके कंप्यूटर पर मौजूद कुंजी से अपने आप पढ़ा जाता है। अगर मेकर जवाब नहीं देता, तो आपका %1$s इसे पढ़ता है और बता देता है।</string>
     <string name="settings_voice_page_maker_reads_tap_footer">जवाब के नीचे सुनें टैप करें, यहाँ चुने गए निर्माता से सुनने के लिए।</string>
     <string name="settings_voice_page_maker_on_this_phone">इस फ़ोन पर</string>
     <string name="settings_voice_page_maker_on_this_tablet">इस टैबलेट पर</string>

@@ -197,14 +197,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">ቁልፉን ፈትሽ</string>
-    <string name="voice_maker_problem_add_key">በእርስዎ አገልጋይ ላይ ቁልፍ ያክሉ</string>
+    <string name="voice_maker_problem_add_key">በኮምፒውተርዎ ላይ ቁልፍ ያክሉ</string>
     <string name="voice_maker_problem_no_credit">ክፍያዎ አልቋል</string>
     <string name="voice_maker_problem_busy">በሥራ ላይ። ትንሽ ቆይተው እንደገና ይሞክሩ</string>
     <string name="voice_maker_problem_too_long">ለዚህ በጣም ረጅም ነው</string>
     <string name="voice_maker_problem_unsupported">በዚህ ሞዴል አይቻልም</string>
     <string name="voice_maker_problem_maker_down">አይመልስም</string>
-    <string name="voice_maker_says_key_refused">%1$s በእርስዎ አገልጋይ ላይ ያለውን ቁልፍ አልቀበለም።</string>
-    <string name="voice_maker_says_no_key">%1$s በእርስዎ አገልጋይ ላይ ቁልፍ የለውም።</string>
+    <string name="voice_maker_says_key_refused">%1$s በኮምፒውተርዎ ላይ ያለውን ቁልፍ አልተቀበለውም።</string>
+    <string name="voice_maker_says_no_key">%1$s በኮምፒውተርዎ ላይ ቁልፍ የለውም።</string>
     <string name="voice_maker_says_no_credit">%1$s ቀሪ ክፍያ የለውም።</string>
     <string name="voice_maker_says_busy">%1$s አሁን በሥራ ላይ ነው።</string>
     <string name="voice_maker_says_too_long">%1$s ያህል ጽሑፍ ማንበብ አልቻለም።</string>

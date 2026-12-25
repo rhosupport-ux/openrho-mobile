@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">ມັນເຮັດຫຍັງໄດ້</string>
-    <string name="settings_may_do_every_chat">ທຸກເຊດຊັນ</string>
-    <string name="settings_may_do_every_chat_footer">ປ່ຽນສະເພາະເຊດຊັນໜຶ່ງໄດ້ໃນເມນູຂອງເຊດຊັນນັ້ນ. ຖ້າຈະປ່ຽນທຸກເຊດຊັນ ໃຫ້ປ່ຽນທີ່ເຊີບເວີຂອງເຈົ້າ.</string>
+    <string name="settings_may_do_every_chat">ທຸກແຊັດ</string>
+    <string name="settings_may_do_every_chat_footer">ປ່ຽນສຳລັບແຊັດໜຶ່ງໃນເມນູຂອງແຊັດນັ້ນ. ສຳລັບທຸກແຊັດ, ປ່ຽນທີ່ຄອມພິວເຕີຂອງເຈົ້າ.</string>
     <string name="settings_may_do_mode_ask">ຖາມຂ້ອຍກ່ອນ</string>
     <string name="settings_may_do_mode_big">ຖາມກ່ອນເມື່ອເຮັດສິ່ງໃຫຍ່</string>
     <string name="settings_may_do_mode_go">ເຮັດເລີຍ</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">ຖອນກັບ %1$s</string>
     <string name="settings_may_do_take_back_footer">ຖອນອັນໃດໜຶ່ງກັບ ມັນກໍຈະຖາມເຈົ້າໃໝ່.</string>
-    <string name="settings_may_do_place_chat">ໃນເຊດຊັນໜຶ່ງ</string>
+    <string name="settings_may_do_place_chat">ໃນແຊັດໜຶ່ງ</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">ໃນໂຟນເດີ %1$s</string>
     <string name="settings_may_do_place_one_folder">ໃນໂຟນເດີໜຶ່ງ</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">ດ້ວຍ %1$s</string>
     <string name="settings_may_do_place_one_connector">ດ້ວຍການເຊື່ອມຕໍ່ໜຶ່ງ</string>
-    <string name="settings_may_do_place_everywhere">ທົ່ວເຊີບເວີນີ້</string>
-    <string name="settings_may_do_place_computer">ໃນເຊີບເວີນີ້</string>
+    <string name="settings_may_do_place_everywhere">ທຸກບ່ອນໃນຄອມພິວເຕີນີ້</string>
+    <string name="settings_may_do_place_computer">ໃນຄອມພິວເຕີນີ້</string>
     <string name="settings_may_do_load_failed_title">ໂຫຼດລາຍການອະນຸຍາດບໍ່ໄດ້</string>
-    <string name="settings_may_do_update_title">ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ</string>
+    <string name="settings_may_do_update_title">ອັບເດດ OpenRho ໃນຄອມພິວເຕີຂອງເຈົ້າ</string>
     <string name="settings_may_do_update_description">ເວີຊັນຂອງມັນຍັງບໍ່ມີລາຍການນີ້.</string>
 </resources>

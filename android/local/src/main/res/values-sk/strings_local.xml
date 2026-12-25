@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Tento čet sa nepodarilo odstrániť</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Stále odpovedá. Najprv to zastavte alebo počkajte.</string>
+    <string name="local_answering_elsewhere">Stále odpovedá v inom čete. Najprv ho zastavte alebo počkajte.</string>
+    <string name="local_text_only">Model pre tento %1$s číta iba text. Pošlite to do svojho počítača.</string>
+    <string name="local_no_words">Model sa zastavil skôr, ako odpovedal. Povedzte to inými slovami alebo vyberte väčší model.</string>
+    <string name="local_model_stopped">Model pre tento %1$s sa zastavil. Pošlite správu znova alebo vyberte menší model.</string>
+    <string name="local_left_the_app">Odpovedanie sa zastavilo, keď ste odišli z aplikácie. Model pre tento %1$s môže odpovedať, len kým je aplikácia otvorená.</string>
+    <string name="local_tool_stopped">Zastavené</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Prihlásenie bolo zatvorené, takže sa nič nezmenilo. Keď budete pripravení, ťuknite znova.</string>
+    <string name="local_connector_sign_in_failed">Prihlásenie sa tu nepodarilo. Ak vám tvorca konektora poskytol kľúč, prilepte ho a skúste to znova.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Na tejto adrese nič neodpovedalo. Skontrolujte ju a uistite sa, že tento %1$s je pripojený k internetu.</string>
+</resources>

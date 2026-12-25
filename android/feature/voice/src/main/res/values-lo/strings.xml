@@ -190,4 +190,18 @@
     <string name="voice_replay_track_voice">ສຽງ</string>
     <string name="voice_replay_track_delegator">ຕົວມອບໝາຍວຽກ</string>
     <string name="voice_replay_track_tools">ເຄື່ອງມື</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">ກວດລະຫັດ</string>
+    <string name="voice_maker_problem_add_key">ເພີ່ມລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ</string>
+    <string name="voice_maker_problem_no_credit">ເຄຣດິດໝົດແລ້ວ</string>
+    <string name="voice_maker_says_key_refused">%1$s ບໍ່ຍອມຮັບລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="voice_maker_says_no_key">%1$s ບໍ່ມີລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="voice_maker_says_no_credit">%1$s ບໍ່ມີເຄຣດິດເຫຼືອ.</string>
+    <string name="voice_maker_says_too_long">%1$s ອ່ານຂໍ້ຄວາມຫຼາຍປານນັ້ນບໍ່ໄດ້.</string>
+    <string name="voice_maker_says_unsupported">%1$s ອ່ານດ້ວຍສຽງນັ້ນບໍ່ໄດ້.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s ຂອງເຈົ້າອ່ານອັນນີ້.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%1$s ເຄຣດິດ ຕໍ່ %2$s</item>
+    </plurals>
 </resources>

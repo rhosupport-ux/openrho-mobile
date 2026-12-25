@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Овоз</string>
     <string name="voice_replay_track_delegator">Супоранда</string>
     <string name="voice_replay_track_tools">Абзорҳо</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Калидро санҷед</string>
+    <string name="voice_maker_problem_add_key">Дар компютери худ калид илова кунед</string>
+    <string name="voice_maker_problem_no_credit">Маблағ тамом шуд</string>
+    <string name="voice_maker_says_key_refused">%1$s калидро дар компютери шумо қабул накард.</string>
+    <string name="voice_maker_says_no_key">%1$s дар компютери шумо калид надорад.</string>
+    <string name="voice_maker_says_no_credit">Дар %1$s маблағ намондааст.</string>
+    <string name="voice_maker_says_too_long">%1$s ин қадар матнро хонда натавонист.</string>
+    <string name="voice_maker_says_unsupported">%1$s бо ин овоз хонда наметавонад.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s-и шумо инро мехонад.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s кредит барои %2$s</item>
+        <item quantity="other">%1$s кредит барои %2$s</item>
+    </plurals>
 </resources>

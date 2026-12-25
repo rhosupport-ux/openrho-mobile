@@ -103,13 +103,13 @@
     <string name="settings_keydoor_let_in">このスマホを許可する</string>
     <string name="settings_keydoor_unknown_phone_description">%1$sはこのスマホをまだ認識していません。一度許可すれば、プロバイダーがここに表示され、どこからでもキーを追加できます。</string>
     <string name="settings_keydoor_start">コードをスキャン</string>
-    <string name="settings_keydoor_hint">パソコンのOpenRhoで「Machines」を開き、「Let a Phone Add Keys」を選んでください。</string>
+    <string name="settings_keydoor_hint">パソコンでOpenRhoの「Machines」を開き、「Let a Phone Add Keys」を選びます。</string>
     <string name="settings_keydoor_no_camera">カメラがない？</string>
     <string name="settings_keydoor_use_digits">代わりに番号を使う</string>
-    <string name="settings_keydoor_without_camera">パソコンのOpenRhoで「Machines」を開き、「Let a Phone Add Keys」を選んでください。番号でも使えます。</string>
-    <string name="settings_keydoor_camera_off">設定でカメラの使用を許可してパソコンのコードをスキャンするか、代わりに番号を使ってください。</string>
-    <string name="settings_keydoor_digits">パソコンで、コードの下にある「No camera?」を選び、この番号を入力してください：</string>
-    <string name="settings_keydoor_answer">次に、パソコンに表示される4桁の番号を入力してください：</string>
+    <string name="settings_keydoor_without_camera">パソコンでOpenRhoの「Machines」を開き、「Let a Phone Add Keys」を選びます。番号を使うこともできます。</string>
+    <string name="settings_keydoor_camera_off">パソコンのコードをスキャンするには「設定」でカメラへのアクセスを許可するか、代わりに番号を使用してください。</string>
+    <string name="settings_keydoor_digits">パソコンでコードの下にある「カメラがない？」を選び、この番号を入力してください：</string>
+    <string name="settings_keydoor_answer">次に、パソコンに表示された4桁の番号を入力してください：</string>
     <string name="settings_keydoor_answer_label">4桁の番号</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="other">番号が違います。残り%1$d回試せます。</item>
@@ -117,10 +117,10 @@
     <string name="settings_keydoor_scan_instead">代わりにコードをスキャン</string>
     <string name="settings_keydoor_connecting">%1$sに接続中…</string>
     <string name="settings_keydoor_connected">%1$sに接続済み</string>
-    <string name="settings_keydoor_other_code">別のコードです。パソコンで「Let a Phone Add Keys」の下にあるコードをスキャンしてください。</string>
+    <string name="settings_keydoor_other_code">これは別のコードです。パソコンの「Let a Phone Add Keys」の下にあるコードをスキャンしてください。</string>
     <string name="settings_keydoor_unsupported">%1$sのOpenRhoはこの対応ができません。そちらで更新してから、もう一度試してください。</string>
-    <string name="settings_keydoor_closed">このコードの有効期限が切れました。パソコンで再度「Let a Phone Add Keys」を選んでください。</string>
-    <string name="settings_keydoor_not_that_computer">%1$sはコードを表示しているサーバーではないため、接続されませんでした。まずそのサーバーに切り替えて、もう一度試してください。</string>
+    <string name="settings_keydoor_closed">コードの有効期限が切れました。パソコンでもう一度「Let a Phone Add Keys」を選んでください。</string>
+    <string name="settings_keydoor_not_that_computer">%1$sはコードを表示しているパソコンではないため、何も接続されませんでした。まずそのパソコンに切り替えてから、もう一度試してください。</string>
     <string name="settings_keydoor_wrong_digits">3回間違えました。新しい番号で最初からやり直してください。</string>
     <string name="settings_keydoor_unreachable">%1$sに接続できませんでした。電源が入いていて、OpenRhoが開いているか確認してください。</string>
     <string name="settings_keydoor_other">できませんでした。もう一度試してください。</string>
@@ -129,7 +129,7 @@
     <string name="settings_keydoor_key_format">APIキーではないようです。</string>
     <string name="settings_keydoor_key_refused">%1$sはそのキーを保存できませんでした。</string>
     <string name="settings_keydoor_key_footer">キーを読み取れるのは%1$sだけです。キーはそこに保存され、どのスマホからも読み取れません。</string>
-    <string name="settings_keydoor_away_footer">キーは%1$sに保存されます。ここから追加できるのはOpenAIとGoogleのキーです。それ以外はパソコンで行ってください。</string>
+    <string name="settings_keydoor_away_footer">キーは%1$sに保存されます。ここからOpenAIとGoogleのキーを追加できます。それ以外はすべてパソコンで行います。</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">接続</string>
@@ -235,7 +235,7 @@
     <string name="settings_connectors_may_never">使用しない</string>
     <string name="settings_connectors_may_reads">読み取り</string>
     <string name="settings_connectors_allow_title">%1$sを許可しますか？</string>
-    <string name="settings_connectors_allow_away">あなたのサーバーでも、確認なしに%1$sを使います。</string>
+    <string name="settings_connectors_allow_away">パソコンでも、確認なしで%1$sを使用します。</string>
     <string name="settings_connectors_no_lock">このスマホに画面ロックがありません。Androidの設定で設定し、もう一度「許可」を選んでください。</string>
     <string name="settings_connectors_may_note">尋ねる：使うたびに尋ねます。許可：送信・削除の前だけ尋ねます。使用しない：どのエージェントも使いません。読み取り：読み取りは行い、変更前に尋ねます。</string>
     <string name="settings_connectors_change_failed">%1$sを変更できませんでした</string>
@@ -377,7 +377,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">そのサーバーにアクセスできるスマホを表示・削除するには、そちらのOpenRhoで「マシン」を開いてください。</string>
+    <string name="settings_servers_phones_footer">パソコンにアクセスできるスマホを確認または削除するには、そのパソコンのOpenRhoで「Machines」を開きます。</string>
     <string name="settings_servers_header">サーバー</string>
     <string name="settings_servers_edit_server">%1$sを編集…</string>
     <string name="settings_servers_rename_message">この名前はこの%1$sでのみ使用されます。空欄にすると、サーバー側の名前を使用します。</string>

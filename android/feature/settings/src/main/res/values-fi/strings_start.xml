@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Kirjaudu</string>
     <string name="settings_start_you_sign_out">Kirjaudu ulos</string>
     <string name="settings_start_you_signed_out">Kirjauduttu ulos</string>
-    <string name="settings_start_you_signed_out_note">Istuntosi säilyvät palvelimellasi.</string>
+    <string name="settings_start_you_signed_out_note">Keskustelusi pysyvät tietokoneellasi.</string>
     <string name="settings_start_you_about">Tietoja sinusta</string>
     <string name="settings_start_you_about_note">Mitä teet, miten haluat nähdä sen, mitä yhdistää</string>
     <string name="settings_start_you_credit">RHOBEAR-krediitti: %1$s jäljellä</string>

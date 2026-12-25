@@ -14,6 +14,8 @@
     <string name="drawer_catch_up_swipe_mark_read">Означи као\nпрочитано</string>
     <string name="drawer_catch_up_swipe_keep_unread">Остави\nнепрочитано</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Затвори листу сесија</string>
 
@@ -21,6 +23,7 @@
     <string name="drawer_delete_session_title">Избрисати „%1$s“?</string>
     <string name="drawer_delete_session_message">Сесија ће бити уклоњена са сервера за све клијенте.</string>
     <string name="drawer_new_session">Нова сесија</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">Започни гласовни позив</string>
 
     <!-- Archived page -->
@@ -132,6 +135,7 @@
     <string name="drawer_row_pinned_state">Закачено</string>
     <string name="drawer_row_muted_state">Утишано</string>
     <string name="drawer_row_hidden_state">Скривено</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">Непрочитано</string>
     <string name="drawer_row_unsent_failed_state">Слање није успело</string>
     <string name="drawer_row_unsent_sending_state">Слање</string>

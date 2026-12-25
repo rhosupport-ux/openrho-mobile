@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Kunde inte ta bort den här chatten</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Svarar fortfarande. Stoppa den först, eller vänta.</string>
+    <string name="local_answering_elsewhere">Svarar fortfarande i en annan chatt. Stoppa den först, eller vänta.</string>
+    <string name="local_text_only">Modellen på denna %1$s läser bara text. Skicka det här till din dator.</string>
+    <string name="local_no_words">Modellen stoppade innan den svarade. Säg det med andra ord, eller välj en större modell.</string>
+    <string name="local_model_stopped">Modellen på denna %1$s stoppade. Skicka meddelandet igen, eller välj en mindre modell.</string>
+    <string name="local_left_the_app">Svaret stoppades när du lämnade appen. En modell på denna %1$s kan bara svara medan appen är öppen.</string>
+    <string name="local_tool_stopped">Stoppad</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Inloggningen stängdes, så inget ändrades. Tryck igen när du är redo.</string>
+    <string name="local_connector_sign_in_failed">Det gick inte att logga in här. Om anslutningens skapare gav dig en nyckel, klistra in den och försök igen.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Inget svarade på den här adressen. Kontrollera den, och att denna %1$s är ansluten till internet.</string>
+</resources>

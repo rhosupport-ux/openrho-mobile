@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">Slip denne telefon ind</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s kender ikke denne telefon endnu. Slip den ind én gang, så du kan se dens udbydere her og tilføje nøgler fra hvor som helst.</string>
     <string name="settings_keydoor_start">Scan koden</string>
-    <string name="settings_keydoor_hint">Åbn Servere i OpenRho på din server og vælg Lad en telefon tilføje nøgler.</string>
+    <string name="settings_keydoor_hint">Åbn Maskiner i OpenRho på din computer, og vælg Lad en telefon tilføje nøgler.</string>
     <string name="settings_keydoor_no_camera">Intet kamera?</string>
     <string name="settings_keydoor_use_digits">Brug et tal i stedet</string>
-    <string name="settings_keydoor_without_camera">Åbn Servere i OpenRho på din server og vælg Lad en telefon tilføje nøgler. Det kan også bruges med et tal.</string>
-    <string name="settings_keydoor_camera_off">Tillad kameraadgang i Indstillinger for at scanne koden på din server, eller brug et tal i stedet.</string>
-    <string name="settings_keydoor_digits">Vælg “Intet kamera?” under koden på din server og skriv dette tal:</string>
-    <string name="settings_keydoor_answer">Skriv derefter de fire cifre, din server viser:</string>
+    <string name="settings_keydoor_without_camera">Åbn Maskiner i OpenRho på din computer, og vælg Lad en telefon tilføje nøgler. Det virker også med et tal.</string>
+    <string name="settings_keydoor_camera_off">Giv adgang til kameraet i Indstillinger for at scanne koden på din computer, eller brug et tal i stedet.</string>
+    <string name="settings_keydoor_digits">Vælg ”Intet kamera?” under koden på din computer, og indtast dette tal:</string>
+    <string name="settings_keydoor_answer">Indtast derefter de fire cifre, som din computer viser:</string>
     <string name="settings_keydoor_answer_label">Fire cifre</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Forkerte cifre. %1$d forsøg tilbage.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Scan koden i stedet</string>
     <string name="settings_keydoor_connecting">Opretter forbindelse til %1$s…</string>
     <string name="settings_keydoor_connected">Forbundet til %1$s</string>
-    <string name="settings_keydoor_other_code">Det er en anden kode. Scan den under Lad en telefon tilføje nøgler på din server.</string>
+    <string name="settings_keydoor_other_code">Det er en anden kode. Scan den under Lad en telefon tilføje nøgler på din computer.</string>
     <string name="settings_keydoor_unsupported">OpenRho på %1$s er for gammelt til det. Opdater det der, og prøv igen.</string>
-    <string name="settings_keydoor_closed">Den kode er udløbet. Vælg Lad en telefon tilføje nøgler på din server igen.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s er ikke den server, der viser koden, så ingen forbindelse blev oprettet. Skift til den server først, og prøv igen.</string>
+    <string name="settings_keydoor_closed">Den kode er udløbet. Vælg Lad en telefon tilføje nøgler på din computer igen.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s er ikke den computer, der viser koden, så intet blev forbundet. Skift til den computer først, og prøv igen.</string>
     <string name="settings_keydoor_wrong_digits">Tre forkerte forsøg. Start forfra med nye cifre.</string>
     <string name="settings_keydoor_unreachable">Kunne ikke nå %1$s. Tjek, at den er tændt, og at OpenRho er åben.</string>
     <string name="settings_keydoor_other">Det virkede ikke. Prøv igen.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">Det ligner ikke en API-nøgle.</string>
     <string name="settings_keydoor_key_refused">%1$s kunne ikke gemme den nøgle.</string>
     <string name="settings_keydoor_key_footer">Kun %1$s kan åbne nøglen. Den gemmes der, og ingen telefon kan læse den igen.</string>
-    <string name="settings_keydoor_away_footer">Nøgler gemmes på %1$s. Herfra kan du tilføje OpenAI- og Google-nøgler. Alt andet gør du på din server.</string>
+    <string name="settings_keydoor_away_footer">Nøgler gemmes på %1$s. Herfra kan du tilføje OpenAI- og Google-nøgler. Alt andet gøres på din computer.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Forbindelser</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Aldrig</string>
     <string name="settings_connectors_may_reads">Læser</string>
     <string name="settings_connectors_allow_title">Tillad %1$s?</string>
-    <string name="settings_connectors_allow_away">Den bruger %1$s uden at spørge dig, også på din server.</string>
+    <string name="settings_connectors_allow_away">Den vil bruge %1$s uden at spørge dig, også på din computer.</string>
     <string name="settings_connectors_no_lock">Denne telefon har ingen skærmlås. Sæt en i Androids indstillinger, og vælg Tilladt igen.</string>
     <string name="settings_connectors_may_note">Spørg: agenter spørger hver gang, før de bruger den. Tilladt: de spørger kun før de sender eller sletter. Aldrig: ingen agent bruger den. Læser, indtil du vælger: agenter læser med den og spørger før de ændrer noget.</string>
     <string name="settings_connectors_change_failed">Kunne ikke ændre %1$s</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">For at se eller fjerne de telefoner, der kan nå en server, skal du åbne Machines i OpenRho der.</string>
+    <string name="settings_servers_phones_footer">For at se eller fjerne de telefoner, der kan få adgang til en computer, skal du åbne Maskiner i OpenRho dér.</string>
     <string name="settings_servers_header">Servere</string>
     <string name="settings_servers_edit_server">Rediger %1$s…</string>
     <string name="settings_servers_rename_message">Kun denne %1$s bruger navnet. Lad feltet stå tomt for at bruge serverens eget.</string>

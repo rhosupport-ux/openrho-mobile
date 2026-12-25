@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Ce are voie să facă</string>
+    <string name="settings_may_do_every_chat">Fiecare chat</string>
+    <string name="settings_may_do_every_chat_footer">Schimbă pentru un chat din meniul acelui chat. Pentru toate chaturile, schimbă de pe calculatorul tău.</string>
+    <string name="settings_may_do_mode_ask">Întreabă-mă mai întâi</string>
+    <string name="settings_may_do_mode_big">Întreabă pentru lucruri importante</string>
+    <string name="settings_may_do_mode_go">Execută direct</string>
+    <string name="settings_may_do_allowed_header">Permis mereu</string>
+    <string name="settings_may_do_empty">Nimic încă. Te întreabă de fiecare dată.</string>
+    <string name="settings_may_do_take_back">Revocă</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Revocă %1$s</string>
+    <string name="settings_may_do_take_back_footer">Revocă una și te va întreba din nou.</string>
+    <string name="settings_may_do_place_chat">Într-un chat</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">În folderul %1$s</string>
+    <string name="settings_may_do_place_one_folder">Într-un folder</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Pe %1$s</string>
+    <string name="settings_may_do_place_one_server">Pe un server</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Cu %1$s</string>
+    <string name="settings_may_do_place_one_connector">Cu un conector</string>
+    <string name="settings_may_do_place_everywhere">Peste tot pe acest calculator</string>
+    <string name="settings_may_do_place_computer">Pe acest calculator</string>
+    <string name="settings_may_do_load_failed_title">Nu s-a putut încărca ce are voie să facă</string>
+    <string name="settings_may_do_update_title">Actualizează OpenRho pe calculatorul tău</string>
+    <string name="settings_may_do_update_description">Versiunea sa nu are încă această listă.</string>
+</resources>

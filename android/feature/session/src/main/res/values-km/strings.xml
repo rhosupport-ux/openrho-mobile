@@ -148,7 +148,7 @@
     <string name="session_guard_mode_big">សួរសម្រាប់កិច្ចការធំ</string>
     <string name="session_guard_mode_go">ធ្វើតែម្តង</string>
     <string name="session_guard_go_sign_description">ធ្វើតែម្តងកំពុងបើក។ គ្មានអ្វីត្រូវសួរទេ។ ប៉ះដើម្បីឱ្យសួរអំពីកិច្ចការធំវិញ។</string>
-    <string name="session_guard_switch_on_computer">បើកវានៅលើម៉ាស៊ីនមេរបស់អ្នក</string>
+    <string name="session_guard_switch_on_computer">បើកវានៅលើកុំព្យូទ័ររបស់អ្នក</string>
     <string name="session_read_answers_aloud">អានចម្លើយឮៗ</string>
     <string name="session_export">នាំចេញ</string>
     <string name="session_export_markdown">Markdown</string>
@@ -330,8 +330,8 @@
     <string name="session_stop_description">ឈប់</string>
     <string name="session_talk_title">និយាយជាមួយ Rho</string>
     <string name="session_talk_how">និយាយអ្វីដែលអ្នកចង់បាន ហើយផ្អាក៖ Rho នឹងឆ្លើយជាសំឡេងឮ។ និយាយត្រួតលើវា ឬប៉ះគ្រាប់បាល់ ដើម្បីឈប់។</string>
-    <string name="session_talk_stays_here">ឥតគិតថ្លៃ មិនត្រូវការសោទេ។ សំឡេងរបស់អ្នកនៅតែលើឧបករណ៍នេះ; មានតែពាក្យទៅសម័យនេះតែប៉ុណ្ណោះ។</string>
-    <string name="session_talk_leaves">មិនត្រូវការសោទេ។ ឧបករណ៍នេះមិនទាន់អាចបំប្លែងសំឡេងទៅជាពាក្យដោយខ្លួនឯងជាភាសារបស់អ្នកបានទេ ដូច្នេះសេវាកម្មសំឡេងរបស់វាធ្វើការងារនេះនៅលើម៉ាស៊ីនមេរបស់អ្នកផលិត។ ពាក្យទាំងនោះនឹងទៅសម័យនេះ។</string>
+    <string name="session_talk_stays_here">ឥតគិតថ្លៃ មិនត្រូវការសោទេ។ សំឡេងរបស់អ្នកនៅលើឧបករណ៍នេះ មានតែពាក្យប៉ុណ្ណោះដែលចូលទៅក្នុងការជជែកនេះ។</string>
+    <string name="session_talk_leaves">មិនត្រូវការសោទេ។ ឧបករណ៍នេះមិនទាន់អាចបម្លែងការនិយាយទៅជាពាក្យដោយខ្លួនឯងជាភាសារបស់អ្នកបានទេ ដូច្នេះសេវាកម្មសំឡេងរបស់វាធ្វើកិច្ចការនេះនៅលើម៉ាស៊ីនមេរបស់អ្នកផលិត។ ពាក្យទាំងនោះត្រូវបានបញ្ជូនទៅការជជែកនេះ។</string>
     <string name="session_talk_needs_key">សំឡេងដែលអ្នកជ្រើសរើសមិនទាន់មានសោទេ។ រហូតដល់ពេលនោះ អ្នកអាចនិយាយបានដោយឥតគិតថ្លៃ។</string>
     <string name="session_talk_needs_update">សំឡេងដែលអ្នកជ្រើសរើសត្រូវការ OpenRho កំណែថ្មីជាងនៅលើម៉ាស៊ីនមេរបស់អ្នក។ រហូតដល់ពេលនោះ អ្នកអាចនិយាយបានដោយឥតគិតថ្លៃ។</string>
     <string name="session_talk_start">ចាប់ផ្ដើមនិយាយ</string>
@@ -378,7 +378,7 @@
     <string name="session_chat_connectors_loading">កំពុងផ្ទុក…</string>
     <string name="session_chat_connectors_empty">ម៉ាស៊ីនមេនេះមិនមានឧបករណ៍តភ្ជាប់ទេ។</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">អានច្រើនឡើងបន្តិច៖ %1$s ថូខិន</string>
+    <string name="session_chat_connectors_each">អានបន្ថែមបន្តិច៖ %1$s ថូខិន</string>
     <string name="session_chat_connectors_not_ready">មិនបានភ្ជាប់</string>
     <string name="session_chat_connectors_connect_hint">ភ្ជាប់វានៅលើម៉ាស៊ីនមេរបស់អ្នក។</string>
     <!-- %1$s is a rounded number, such as 290. -->

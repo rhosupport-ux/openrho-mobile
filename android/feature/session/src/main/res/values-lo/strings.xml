@@ -148,7 +148,7 @@
     <string name="session_guard_mode_big">ຖາມກ່ອນເລື່ອງໃຫຍ່</string>
     <string name="session_guard_mode_go">ເຮັດເລີຍ</string>
     <string name="session_guard_go_sign_description">ເຮັດເລີຍແມ່ນເປີດຢູ່ ບໍ່ຖາມຫຍັງເລີຍ. ແຕະເພື່ອໃຫ້ມັນຖາມເລື່ອງໃຫຍ່ອີກ.</string>
-    <string name="session_guard_switch_on_computer">ເປີດມັນໃນເຊີບເວີຂອງເຈົ້າ</string>
+    <string name="session_guard_switch_on_computer">ເປີດຢູ່ຄອມພິວເຕີຂອງເຈົ້າ</string>
     <string name="session_read_answers_aloud">ອ່ານຄຳຕອບອອກສຽງ</string>
     <string name="session_export">ສົ່ງອອກ</string>
     <string name="session_export_markdown">Markdown</string>
@@ -330,8 +330,8 @@
     <string name="session_stop_description">ຢຸດ</string>
     <string name="session_talk_title">ລົມກັບ Rho</string>
     <string name="session_talk_how">ເວົ້າສິ່ງທີ່ເຈົ້າຢາກແລ້ວຢຸດ: Rho ຈະຕອບດ້ວຍສຽງອອກມາ. ເວົ້າທັບມັນ ຫຼືແຕະໝາກມົນກໍຢຸດໄດ້.</string>
-    <string name="session_talk_stays_here">ຟຣີ ບໍ່ຕ້ອງມີລະຫັດ. ສຽງຂອງເຈົ້າຍັງຄົງຢູ່ໃນອຸປະກອນນີ້; ມີພຽງຄຳເທົ່ານັ້ນທີ່ໄປຮອດເຊດຊັນນີ້.</string>
-    <string name="session_talk_leaves">ບໍ່ຕ້ອງມີລະຫັດ. ອຸປະກອນນີ້ຍັງປ່ຽນສຽງເປັນຄຳພາສາຂອງເຈົ້າດ້ວຍຕົນເອງບໍ່ໄດ້ ສະນັ້ນບໍລິການສຽງຂອງມັນຈະເຮັດເລື່ອງນັ້ນເທິງເຊີບເວີຂອງຜູ້ສ້າງ. ຄຳທີ່ໄດ້ນັ້ນຈະໄປຮອດເຊດຊັນນີ້.</string>
+    <string name="session_talk_stays_here">ຟຣີ, ບໍ່ຕ້ອງໃຊ້ລະຫັດ. ສຽງຂອງເຈົ້າຈະຢູ່ໃນອຸປະກອນນີ້, ມີພຽງຂໍ້ຄວາມເທົ່ານັ້ນທີ່ສົ່ງໄປຍັງແຊັດນີ້.</string>
+    <string name="session_talk_leaves">ບໍ່ຕ້ອງໃຊ້ລະຫັດ. ອຸປະກອນນີ້ຍັງບໍ່ສາມາດປ່ຽນສຽງເວົ້າເປັນຂໍ້ຄວາມດ້ວຍຕົນເອງໃນພາສາຂອງເຈົ້າໄດ້, ດັ່ງນັ້ນບໍລິການສຽງຈຶ່ງເຮັດສິ່ງນັ້ນຢູ່ເຊີບເວີຂອງຜູ້ຜະລິດ. ຂໍ້ຄວາມຈະສົ່ງໄປຍັງແຊັດນີ້.</string>
     <string name="session_talk_needs_key">ສຽງທີ່ເຈົ້າເລືອກຍັງບໍ່ມີລະຫັດ. ຊົ່ວຄາວນີ້ເຈົ້າຍັງເວົ້າໄດ້ຟຣີ.</string>
     <string name="session_talk_needs_update">ສຽງທີ່ເຈົ້າເລືອກຕ້ອງການ OpenRho ໃໝ່ກວ່າໃນເຊີບເວີຂອງເຈົ້າ. ຊົ່ວຄາວນີ້ເຈົ້າຍັງເວົ້າໄດ້ຟຣີ.</string>
     <string name="session_talk_start">ເລີ່ມເວົ້າ</string>
@@ -378,7 +378,7 @@
     <string name="session_chat_connectors_loading">ກຳລັງໂຫຼດ…</string>
     <string name="session_chat_connectors_empty">ເຊີບເວີນີ້ບໍ່ມີການເຊື່ອມຕໍ່ໃຫ້ໃຊ້.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">ອ່ານເພີ່ມຂຶ້ນເລັກນ້ອຍ: %1$s ໂທເຄັນ</string>
+    <string name="session_chat_connectors_each">ອ່ານເພີ່ມອີກໜ້ອຍໜຶ່ງ: %1$s ໂທເຄັນ</string>
     <string name="session_chat_connectors_not_ready">ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່</string>
     <string name="session_chat_connectors_connect_hint">ເຊື່ອມຕໍ່ມັນໃນເຊີບເວີຂອງເຈົ້າ.</string>
     <!-- %1$s is a rounded number, such as 290. -->

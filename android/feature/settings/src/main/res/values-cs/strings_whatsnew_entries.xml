@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Jméno vedle modelu je agent, který odpovídá. Klepnutím na něj vyberete jiného.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Nastavení › Modely skrývá modely, které nikdy nepoužíváte.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Nastavení › Relace má jemné zvuky pro dokončenou odpověď nebo otázku. Jsou vypnuté, dokud je nezapnete.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Tarif ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Přeskočit a zrychlit</string>

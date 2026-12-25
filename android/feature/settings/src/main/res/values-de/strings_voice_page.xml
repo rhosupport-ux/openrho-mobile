@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">Kostenlos. In der Sprache deines Handys, kein Download nötig</string>
     <string name="settings_voice_page_hears_footer">Das ist das Mikrofon im Nachrichtenfeld. Bei einem Live-Gespräch hört die KI selbst zu: %1$s.</string>
     <string name="settings_voice_page_free_title">Kostenlos, auf diesem %1$s</string>
-    <string name="settings_voice_page_free_note">Android hört dir zu und spricht; das Modell dieser Sitzung antwortet. Kein Schlüssel.</string>
+    <string name="settings_voice_page_free_note">Android hört dir zu und spricht; das eigene Modell dieses Chats antwortet. Kein Schlüssel.</string>
     <string name="settings_voice_page_free_footer">Rho spricht mit der Stimme, die du unter „Spricht“ auswählst.</string>
     <string name="settings_voice_page_free_value">Modell deiner Sitzung</string>
     <string name="settings_voice_page_own_key_note">Mit deinem eigenen %1$s-Schlüssel</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s hört von selbst, wenn du fertig bist. Es gibt nichts einzustellen.</string>
     <string name="settings_voice_page_turns_realtime">Selbst einstellen, mit Realtime</string>
     <string name="settings_voice_page_key_header">Schlüssel für Live-Gespräche</string>
-    <string name="settings_voice_page_key_footer">Nur ein Live-Sprachmodell braucht einen. Ein OpenAI- oder xAI-Schlüssel bleibt auf diesem Gerät, ein Google-Schlüssel gehört auf deinen Server. Für deine Chats funktioniert jeder Anbieter.</string>
+    <string name="settings_voice_page_key_footer">Nur ein Live-Sprachmodell braucht einen. Ein OpenAI- oder xAI-Schlüssel bleibt auf diesem Gerät, ein Google-Schlüssel kommt auf deinen Computer. Für deine Chats funktioniert jeder Anbieter.</string>
     <string name="settings_voice_page_key_chats">Schlüssel für deine Chats</string>
-    <string name="settings_voice_page_key_google">Das ist ein Google-Schlüssel. Google-Gespräche laufen über deinen Server: Füge den Schlüssel dort hinzu.</string>
+    <string name="settings_voice_page_key_google">Das ist ein Google-Schlüssel. Google-Sprachanrufe laufen über deinen Computer: Füge den Schlüssel dort hinzu.</string>
+    <string name="settings_voice_page_key_chat">Das ist ein %1$s-Schlüssel. Die Sprachfunktion braucht einen OpenAI-Schlüssel.</string>
     <string name="settings_voice_page_read_answers">Antworten vorlesen</string>
     <string name="settings_voice_page_read_answers_footer">Jede fertige Antwort in der Sitzung, die du dir ansiehst, wird automatisch vorgelesen. Ein Tippen auf den Lautsprecher darunter stoppt sie.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">Auf deinem Server</string>
     <string name="settings_voice_page_maker_own_address">Eigene Adresse</string>
     <string name="settings_voice_page_maker_add_another">Weitere hinzufügen</string>
-    <string name="settings_voice_page_maker_needs_key">Braucht einen Schlüssel auf deinem Server</string>
+    <string name="settings_voice_page_maker_needs_key">Braucht einen Schlüssel auf deinem Computer</string>
     <string name="settings_voice_page_maker_make_key">Schlüssel bei %1$s erstellen</string>
     <string name="settings_voice_page_maker_asking">Fragt %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s hat nicht geantwortet.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">%1$s stoppen</string>
     <string name="settings_voice_page_maker_playing">Wird abgespielt</string>
     <string name="settings_voice_page_maker_play_hint">Spielt einen Satz über dein Guthaben bei %1$s ab</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Wenn du aufhörst zu sprechen, schreibt %1$s deine Worte mit dem Schlüssel auf deinem Server auf. Antwortet der Dienst nicht, bleiben die Worte von diesem %2$s erhalten.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Wenn du aufhörst zu sprechen, schreibt %1$s deine Worte mit dem Schlüssel auf deinem Computer auf. Antwortet es nicht, bleiben die Worte von diesem %2$s erhalten.</string>
     <string name="settings_voice_page_maker_who_reads">Wer vorliest</string>
-    <string name="settings_voice_page_maker_reads_footer">Jede fertige Antwort in der Sitzung, die du dir ansiehst, wird von selbst mit dem Schlüssel auf deinem Server vorgelesen. Antwortet der Anbieter nicht, liest dein %1$s sie vor und sagt Bescheid.</string>
+    <string name="settings_voice_page_maker_reads_footer">Jede fertige Antwort im angezeigten Chat wird mit dem Schlüssel auf deinem Computer von selbst vorgelesen. Antwortet der Anbieter nicht, liest dein %1$s sie vor und weist darauf hin.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Tippe unter einer Antwort auf „Anhören“, um sie vom hier ausgewählten Anbieter vorlesen zu lassen.</string>
     <string name="settings_voice_page_maker_on_this_phone">Auf diesem Handy</string>
     <string name="settings_voice_page_maker_on_this_tablet">Auf diesem Tablet</string>

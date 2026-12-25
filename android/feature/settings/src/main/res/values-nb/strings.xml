@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">La denne telefonen inn</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s kjenner ikke denne telefonen ennå. La den inn én gang, så ser du leverandørene her og kan legge til nøkler fra hvor som helst.</string>
     <string name="settings_keydoor_start">Skann koden</string>
-    <string name="settings_keydoor_hint">På serveren din, åpne Machines i OpenRho og velg La en telefon legge til nøkler.</string>
+    <string name="settings_keydoor_hint">På datamaskinen din åpner du Maskiner i OpenRho og velger La en telefon legge til nøkler.</string>
     <string name="settings_keydoor_no_camera">Ingen kamera?</string>
     <string name="settings_keydoor_use_digits">Bruk et tall i stedet</string>
-    <string name="settings_keydoor_without_camera">På serveren din, åpne Machines i OpenRho og velg La en telefon legge til nøkler. Det fungerer med et tall også.</string>
-    <string name="settings_keydoor_camera_off">Tillat kamera-tilgang i Innstillinger for å skanne koden på serveren din, eller bruk et tall i stedet.</string>
-    <string name="settings_keydoor_digits">På serveren din, velg “Ingen kamera?” under koden og skriv dette tallet:</string>
-    <string name="settings_keydoor_answer">Deretter skriv de fire sifrene serveren viser:</string>
+    <string name="settings_keydoor_without_camera">På datamaskinen din åpner du Maskiner i OpenRho og velger La en telefon legge til nøkler. Det fungerer med et tall også.</string>
+    <string name="settings_keydoor_camera_off">Tillat kameratilgang i Innstillinger for å skanne koden på datamaskinen din, eller bruk et tall i stedet.</string>
+    <string name="settings_keydoor_digits">På datamaskinen din velger du «Ingen kamera?» under koden og taster inn dette tallet:</string>
+    <string name="settings_keydoor_answer">Tast deretter inn de fire sifrene datamaskinen din viser:</string>
     <string name="settings_keydoor_answer_label">Fire siffer</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Ikke de riktige sifrene. %1$d forsøk igjen.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Skann koden i stedet</string>
     <string name="settings_keydoor_connecting">Kobler til %1$s…</string>
     <string name="settings_keydoor_connected">Tilkoblet %1$s</string>
-    <string name="settings_keydoor_other_code">Det er en annen kode. Skann den under La en telefon legge til nøkler på serveren din.</string>
+    <string name="settings_keydoor_other_code">Det er en annen kode. Skann koden under La en telefon legge til nøkler på datamaskinen din.</string>
     <string name="settings_keydoor_unsupported">OpenRho på %1$s er for gammelt til dette. Oppdater det der, deretter prøv igjen.</string>
-    <string name="settings_keydoor_closed">Koden har utløpt. Velg La en telefon legge til nøkler på serveren din igjen.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s er ikke serveren som viser koden, så ingenting ble koblet til. Bytt til den serveren først, deretter prøv igjen.</string>
+    <string name="settings_keydoor_closed">Den koden har utløpt. Velg La en telefon legge til nøkler på datamaskinen din igjen.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s er ikke datamaskinen som viser koden, så ingenting ble koblet til. Bytt til den datamaskinen først, og prøv igjen.</string>
     <string name="settings_keydoor_wrong_digits">Tre feil forsøk. Start på nytt med nye siffer.</string>
     <string name="settings_keydoor_unreachable">Kunne ikke nå %1$s. Kontroller at det er på og at OpenRho er åpent.</string>
     <string name="settings_keydoor_other">Det fungerte ikke. Prøv igjen.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">Det ser ikke ut som en API-nøkkel.</string>
     <string name="settings_keydoor_key_refused">%1$s klarte ikke å lagre den nøkkelen.</string>
     <string name="settings_keydoor_key_footer">Bare %1$s kan åpne nøkkelen. Den er lagret der, og ingen telefon kan lese den tilbake.</string>
-    <string name="settings_keydoor_away_footer">Nøklene er lagret på %1$s. Herfra kan du legge til OpenAI- og Google-nøkler. Alt annet gjøres på serveren din.</string>
+    <string name="settings_keydoor_away_footer">Nøkler lagres på %1$s. Herfra kan du legge til OpenAI- og Google-nøkler. Alt annet gjøres på datamaskinen din.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Tilkoblinger</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Aldri</string>
     <string name="settings_connectors_may_reads">Leser</string>
     <string name="settings_connectors_allow_title">Tillat %1$s?</string>
-    <string name="settings_connectors_allow_away">Den vil bruke %1$s uten å spørre deg, også på serveren din.</string>
+    <string name="settings_connectors_allow_away">Den vil bruke %1$s uten å spørre deg, også på datamaskinen din.</string>
     <string name="settings_connectors_no_lock">Denne telefonen har ingen skjermlås. Sett en inn i Androids innstillinger, og velg Tillatt igjen.</string>
     <string name="settings_connectors_may_note">Spør: agenter spør hver gang før de bruker det. Tillatt: de spør bare før de sender eller sletter. Aldri: ingen agent bruker det. Leser, inntil du velger: agenter leser med det og spør før de endrer noe.</string>
     <string name="settings_connectors_change_failed">Kunne ikke endre %1$s</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">For å se eller fjerne telefonene som kan nå en server, åpne Machines i OpenRho der.</string>
+    <string name="settings_servers_phones_footer">For å se eller fjerne telefonene som kan nå en datamaskin, åpner du Maskiner i OpenRho der.</string>
     <string name="settings_servers_header">Servere</string>
     <string name="settings_servers_edit_server">Rediger %1$s…</string>
     <string name="settings_servers_rename_message">Bare denne %1$s-en bruker navnet. La det stå tomt for å bruke serverens eget navn.</string>

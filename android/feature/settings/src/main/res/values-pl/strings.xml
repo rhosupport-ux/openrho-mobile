@@ -55,6 +55,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Powiadomienia</string>
     <string name="settings_email_support">Napisz do pomocy technicznej</string>
+    <string name="settings_privacy_policy">Polityka prywatności</string>
+    <string name="settings_notifications_kind_other_agents">Pytania od twojego Claude lub Codex</string>
     <string name="settings_notifications_off_footer">Otrzymuj powiadomienia, gdy sesja się zakończy, zada pytanie lub będzie wymagać zgody.</string>
     <string name="settings_notifications_blocked_footer">Powiadomienia dla OpenRho są wyłączone w ustawieniach Androida.</string>
     <string name="settings_notifications_unsupported_footer">Ten serwer nie obsługuje powiadomień. Zaktualizuj OpenRho na swoim serwerze.</string>
@@ -96,6 +98,40 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Zezwól temu telefonowi na dodawanie kluczy</string>
+    <string name="settings_keydoor_let_in">Wpuść ten telefon</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s jeszcze nie zna tego telefonu. Wpuść go raz, aby zobaczyć tutaj dostawców i móc dodawać klucze z dowolnego miejsca.</string>
+    <string name="settings_keydoor_start">Zeskanuj kod</string>
+    <string name="settings_keydoor_hint">Na komputerze otwórz Maszyny w OpenRho i wybierz „Zezwól telefonowi na dodawanie kluczy”.</string>
+    <string name="settings_keydoor_no_camera">Brak aparatu?</string>
+    <string name="settings_keydoor_use_digits">Użyj zamiast tego numeru</string>
+    <string name="settings_keydoor_without_camera">Na komputerze otwórz Maszyny w OpenRho i wybierz „Zezwól telefonowi na dodawanie kluczy”. Możesz też użyć numeru.</string>
+    <string name="settings_keydoor_camera_off">Zezwól na dostęp do aparatu w Ustawieniach, aby zeskanować kod z komputera, lub użyj zamiast tego numeru.</string>
+    <string name="settings_keydoor_digits">Na komputerze wybierz „Brak aparatu?” pod kodem i wpisz ten numer:</string>
+    <string name="settings_keydoor_answer">Następnie wpisz cztery cyfry wyświetlone na komputerze:</string>
+    <string name="settings_keydoor_answer_label">Cztery cyfry</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Nieprawidłowe cyfry. Pozostała %1$d próba.</item>
+        <item quantity="few">Nieprawidłowe cyfry. Pozostały %1$d próby.</item>
+        <item quantity="many">Nieprawidłowe cyfry. Pozostało %1$d prób.</item>
+        <item quantity="other">Nieprawidłowe cyfry. Pozostało %1$d próby.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Zeskanuj kod zamiast tego</string>
+    <string name="settings_keydoor_connecting">Łączenie z %1$s…</string>
+    <string name="settings_keydoor_connected">Połączono z %1$s</string>
+    <string name="settings_keydoor_other_code">To inny kod. Zeskanuj ten z sekcji „Zezwól telefonowi na dodawanie kluczy” na komputerze.</string>
+    <string name="settings_keydoor_unsupported">OpenRho na %1$s jest za stare. Zaktualizuj aplikację na komputerze i spróbuj ponownie.</string>
+    <string name="settings_keydoor_closed">Ten kod wygasł. Wybierz ponownie „Zezwól telefonowi na dodawanie kluczy” na komputerze.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s to nie ten komputer, który wyświetla kod, więc nic nie zostało połączone. Przełącz się najpierw na tamten komputer i spróbuj ponownie.</string>
+    <string name="settings_keydoor_wrong_digits">Trzy nieudane próby. Rozpocznij ponownie z nowymi cyframi.</string>
+    <string name="settings_keydoor_unreachable">Nie udało się połączyć z %1$s. Upewnij się, że komputer jest włączony, a OpenRho otwarte.</string>
+    <string name="settings_keydoor_other">To się nie udało. Spróbuj ponownie.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s jeszcze nie zna tego telefonu. Najpierw zezwól mu na dodawanie kluczy.</string>
+    <string name="settings_keydoor_key_gone">Tego klucza nie ma już na %1$s.</string>
+    <string name="settings_keydoor_key_format">To nie wygląda na klucz API.</string>
+    <string name="settings_keydoor_key_refused">%1$s nie może zapisać tego klucza.</string>
+    <string name="settings_keydoor_key_footer">Tylko %1$s może odczytać ten klucz. Jest tam zapisany i żaden telefon nie może go podejrzeć.</string>
+    <string name="settings_keydoor_away_footer">Klucze są zapisywane na %1$s. Stąd możesz dodawać klucze OpenAI i Google. Wszystko inne konfiguruje się na komputerze.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Połączenia</string>
@@ -175,6 +211,16 @@
     <string name="settings_connections_sign_out_title">Wylogować się z %1$s wszędzie?</string>
     <string name="settings_connections_remove_description">%1$s przestanie używać tego konta na %2$s.</string>
     <string name="settings_connections_needs_sign_in">Wymaga logowania</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">Dozwolone</string>
+    <string name="settings_connectors_may_ask">Pytaj</string>
+    <string name="settings_connectors_may_never">Nigdy</string>
+    <string name="settings_connectors_may_reads">Odczyt</string>
+    <string name="settings_connectors_allow_title">Zezwolić na %1$s?</string>
+    <string name="settings_connectors_allow_away">Będzie używać %1$s bez pytania, również na komputerze.</string>
+    <string name="settings_connectors_no_lock">Ten telefon nie ma blokady ekranu. Ustaw ją w ustawieniach Androida, a następnie ponownie wybierz „Dozwolone”.</string>
+    <string name="settings_connectors_may_note">Pytaj: agenci pytają za każdym razem przed użyciem. Dozwolone: pytają tylko przed wysłaniem lub usunięciem. Nigdy: żaden agent z tego nie korzysta. Odczyt (do momentu wyboru): agenci odczytują dane i pytają przed wprowadzeniem zmian.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Włączone</string>
     <string name="settings_value_off">Wyłączone</string>
@@ -307,6 +353,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Aby zobaczyć lub usunąć telefony, które mogą łączyć się z komputerem, otwórz Maszyny w OpenRho na tym komputerze.</string>
     <string name="settings_servers_header">Serwery</string>
     <string name="settings_servers_edit_server">Edytuj %1$s…</string>
     <string name="settings_servers_rename_message">Tylko ten %1$s używa tej nazwy. Pozostaw puste, aby użyć nazwy serwera.</string>

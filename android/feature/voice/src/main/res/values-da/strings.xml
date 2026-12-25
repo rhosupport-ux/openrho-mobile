@@ -197,14 +197,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Tjek nøgle</string>
-    <string name="voice_maker_problem_add_key">Tilføj en nøgle på din server</string>
+    <string name="voice_maker_problem_add_key">Tilføj en nøgle på din computer</string>
     <string name="voice_maker_problem_no_credit">Kreditten er brugt op</string>
     <string name="voice_maker_problem_busy">Optaget. Prøv igen om et øjeblik</string>
     <string name="voice_maker_problem_too_long">For lang for den</string>
     <string name="voice_maker_problem_unsupported">Ikke muligt med denne model</string>
     <string name="voice_maker_problem_maker_down">Svarer ikke</string>
-    <string name="voice_maker_says_key_refused">%1$s godtog ikke nøglen på din server.</string>
-    <string name="voice_maker_says_no_key">%1$s har ingen nøgle på din server.</string>
+    <string name="voice_maker_says_key_refused">%1$s accepterede ikke nøglen på din computer.</string>
+    <string name="voice_maker_says_no_key">%1$s har ingen nøgle på din computer.</string>
     <string name="voice_maker_says_no_credit">%1$s har ingen kredit tilbage.</string>
     <string name="voice_maker_says_busy">%1$s er optaget lige nu.</string>
     <string name="voice_maker_says_too_long">%1$s kunne ikke læse så meget tekst.</string>

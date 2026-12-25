@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Trình kết nối trên %1$s này</string>
+    <string name="settings_phone_connectors_intro">%1$s này giao tiếp trực tiếp với trình kết nối. Những gì mô hình gửi sẽ rời khỏi %1$s này; mỗi lần gửi đều sẽ hỏi bạn trước.</string>
+    <string name="settings_phone_connectors_no_model">Chưa có mô hình nào ở đây dùng được trình kết nối. Mô hình nào dùng được sẽ có ghi chú ở trang trước.</string>
+    <string name="settings_phone_connectors_ours">Kết nối RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Công cụ của chính chúng tôi. Bạn chỉ cần đăng nhập một lần.</string>
+    <string name="settings_phone_connectors_ours_footer">Một số công cụ sẽ dùng số dư RHOBEAR của bạn.</string>
+    <string name="settings_phone_connectors_another">Trình kết nối khác, theo địa chỉ</string>
+    <string name="settings_phone_connectors_key">Khóa</string>
+    <string name="settings_phone_connectors_key_show">Tôi có khóa</string>
+    <string name="settings_phone_connectors_connect">Kết nối</string>
+    <string name="settings_phone_connectors_another_footer">Tương thích với mọi máy chủ MCP. Nếu cần đăng nhập, trang của máy chủ sẽ mở ra. Khóa chỉ lưu trên %1$s này.</string>
+    <string name="settings_phone_connectors_pick">Chọn công cụ</string>
+    <string name="settings_phone_connectors_on">Đang bật %1$d/%2$d công cụ</string>
+    <string name="settings_phone_connectors_check">Kiểm tra lại</string>
+    <string name="settings_phone_connectors_remove">Xóa</string>
+    <string name="settings_phone_connectors_remove_title">Xóa trình kết nối này?</string>
+    <string name="settings_phone_connectors_remove_more">Các mô hình trên %1$s này sẽ không thể dùng %2$s nữa, và bạn sẽ được đăng xuất tại đây.</string>
+    <string name="settings_phone_connectors_keep">Giữ lại</string>
+    <string name="settings_phone_connectors_footer">Mô hình trên điện thoại có thể phân biệt tối đa %1$d công cụ. Hãy bật những công cụ bạn cần.</string>
+</resources>

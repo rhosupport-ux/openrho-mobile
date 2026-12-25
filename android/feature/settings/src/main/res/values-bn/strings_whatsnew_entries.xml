@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">মডেলের পাশে যে নাম, সেটাই জবাব দেওয়া এজেন্ট। অন্যটা বাছতে সেখানে চাপ দিন।</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">সেটিংস › মডেল থেকে আপনি যা কখনো ব্যবহার করেন না, তা লুকানো থাকে।</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">সেটিংস › সেশনে শেষ হওয়া জাবার বা প্রশ্নের জন্য নরম শব্দ আছে। আপনি চালু করার আগ পর্যন্ত সেগুলো বন্ধ।</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  প্ল্যান ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">এড়িয়ে যান, গতি বাড়ান</string>

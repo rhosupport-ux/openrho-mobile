@@ -196,4 +196,21 @@
     <string name="voice_replay_track_voice">Głos</string>
     <string name="voice_replay_track_delegator">Delegator</string>
     <string name="voice_replay_track_tools">Narzędzia</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Sprawdź klucz</string>
+    <string name="voice_maker_problem_add_key">Dodaj klucz na komputerze</string>
+    <string name="voice_maker_problem_no_credit">Wyczerpano środki</string>
+    <string name="voice_maker_says_key_refused">%1$s nie zaakceptował klucza na twoim komputerze.</string>
+    <string name="voice_maker_says_no_key">%1$s nie ma klucza na twoim komputerze.</string>
+    <string name="voice_maker_says_no_credit">%1$s nie ma już środków.</string>
+    <string name="voice_maker_says_too_long">%1$s nie mógł odczytać tak długiego tekstu.</string>
+    <string name="voice_maker_says_unsupported">%1$s nie może czytać tym głosem.</string>
+    <string name="voice_maker_reads_instead">%1$s Twój %2$s to odczyta.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredyt za %2$s</item>
+        <item quantity="few">%1$s kredyty za %2$s</item>
+        <item quantity="many">%1$s kredytów za %2$s</item>
+        <item quantity="other">%1$s kredytu za %2$s</item>
+    </plurals>
 </resources>

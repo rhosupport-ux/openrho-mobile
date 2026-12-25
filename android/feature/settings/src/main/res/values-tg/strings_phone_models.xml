@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s нест карда шуд. %2$s боз озод шуд.</string>
+    <string name="settings_phone_models_note_deleted">%1$s нест карда шуд.</string>
+    <string name="settings_phone_models_empty">Дар ин %1$s ҳанӯз чизе нест.</string>
+    <string name="settings_phone_models_empty_offered">Дар ин %1$s ҳанӯз чизе нест. Моделҳои қисмати «Хуб кор мекунад» ба он мувофиқанд.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Муаллиф ин файлро бардошт. Ҳеҷ чиз захира нашуд. Онро аз рӯйхат хориҷ кунед.</string>
+    <string name="settings_phone_models_wrong_file">Файл ба изи худ мувофиқат накард ва нест карда шуд. Ҳеҷ чиз нигоҳ дошта нашуд. Аз нав кӯшиш кунед.</string>
+    <string name="settings_phone_models_remove">Хориҷ кардан</string>
+    <string name="settings_phone_models_delete_title">Ин моделро нест мекунед?</string>
+    <string name="settings_phone_models_delete_message_empty">Ин модел аз рӯйхат хориҷ мешавад. Шумо метавонед онро баъдтар боз гиред.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face калиди дар ин %1$s захирашударо қабул накард. Калиди навро дар поён часбонед.</string>
+    <string name="settings_phone_models_files_none">Ин модел файле надорад, ки ин %1$s хонда тавонад.</string>
+
+    <string name="settings_phone_models_own_key">Истифодаи калиди худ</string>
+    <string name="settings_phone_models_key_title">Калиди Hugging Face-и шумо</string>
+    <string name="settings_phone_models_key_asked">Ин модел калид мепурсад</string>
+    <string name="settings_phone_models_key_field">Калиди Hugging Face-и шумо</string>
+    <string name="settings_phone_models_key_saved">Калид захира шудааст. Барои иваз кардан дигареро часбонед.</string>
+    <string name="settings_phone_models_key_check">Калидро санҷед</string>
+    <string name="settings_phone_models_key_works">Hugging Face ин калидро қабул мекунад.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face он калидро қабул накард. Онро дар саҳифа санҷед ва баъд аз нав часбонед.</string>
+    <string name="settings_phone_models_key_none">Ҳанӯз калиде захира нашудааст. Аввал калиди худро часбонед.</string>
+    <string name="settings_phone_models_key_offline">Интернет нест, бинобар ин ҳоло калидро санҷида намешавад. Баъди пайваст шудан аз нав кӯшиш кунед.</string>
+    <string name="settings_phone_models_key_failed">Калидро санҷида нашуд. Аз нав кӯшиш кунед.</string>
+</resources>

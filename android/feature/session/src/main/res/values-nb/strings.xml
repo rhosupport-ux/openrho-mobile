@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Spør om store ting</string>
     <string name="session_guard_mode_go">Kjør bare</string>
     <string name="session_guard_go_sign_description">Kjør bare er på. Ingenting spør om. Trykk for å bli spurt om store ting igjen.</string>
-    <string name="session_guard_switch_on_computer">Slå den på på serveren din</string>
+    <string name="session_guard_switch_on_computer">Slå det på på datamaskinen din</string>
     <string name="session_read_answers_aloud">Les svar høyt</string>
     <string name="session_export">Eksporter</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Stopp</string>
     <string name="session_talk_title">Snakk med Rho</string>
     <string name="session_talk_how">Si hva du vil, og pause: Rho svarer høyt. Snakk over det, eller trykk på ballen, for å stoppe den.</string>
-    <string name="session_talk_stays_here">Gratis, ingen nøkkel nødvendig. Stemmen din blir på denne enheten; bare ordene går til denne sesjonen.</string>
-    <string name="session_talk_leaves">Ingen nøkkel nødvendig. Enheten kan ikke selv omgjøre tale til tekst på ditt språk ennå, så taletjenesten gjør det på produsentens servere. Ordene går til denne sesjonen.</string>
+    <string name="session_talk_stays_here">Gratis, ingen nøkkel trengs. Stemmen din blir på denne enheten; bare ordene sendes til denne chatten.</string>
+    <string name="session_talk_leaves">Ingen nøkkel trengs. Denne enheten kan ikke gjøre tale om til ord selv på språket ditt ennå, så taletjenesten gjør det på produsentens servere. Ordene sendes til denne chatten.</string>
     <string name="session_talk_needs_key">Stemmen du valgt har ennå ingen nøkkel. Inntil da kan du snakke gratis.</string>
     <string name="session_talk_needs_update">Stemmen du valgt trenger en nyere OpenRho på datamaskinen din. Inntil da kan du snakke gratis.</string>
     <string name="session_talk_start">Start snakking</string>

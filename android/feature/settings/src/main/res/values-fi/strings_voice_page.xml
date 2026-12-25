@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">Ilmainen. Puhelimesi kielellä, mitään ei tarvitse ladata</string>
     <string name="settings_voice_page_hears_footer">Se on viestikentän mikrofoni. Äänipuhelussa tekoäly kuuntelee itse: %1$s.</string>
     <string name="settings_voice_page_free_title">Ilmainen, tämä %1$s</string>
-    <string name="settings_voice_page_free_note">Android kuulee sinut ja puhuu; tämän istunnon oma malli vastaa. Ei avainta.</string>
+    <string name="settings_voice_page_free_note">Android kuulee sinut ja puhuu; tämän keskustelun oma malli vastaa. Ei avainta.</string>
     <string name="settings_voice_page_free_footer">Rho puhuu äänellä, jonka valitset kohdasta Puhuu.</string>
     <string name="settings_voice_page_free_value">Istuntosi malli</string>
     <string name="settings_voice_page_own_key_note">Oman %1$s-avaimesi kanssa</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s kuulee itse, kun olet lopettanut. Sille ei tarvitse asettaa mitään.</string>
     <string name="settings_voice_page_turns_realtime">Asetan itse Realtime-tilassa</string>
     <string name="settings_voice_page_key_header">Avaimet äänipuheluun</string>
-    <string name="settings_voice_page_key_footer">Vain äänimalli tarvitsee sen. OpenAI- tai xAI-avain pysyy tällä laitteella, Google-avain lisätään palvelimellesi. Istuntoihisi kelpaa mikä tahansa palveluntarjoaja.</string>
-    <string name="settings_voice_page_key_chats">Avaimet istuntoihisi</string>
-    <string name="settings_voice_page_key_google">Tämä on Google-avain. Google-puhelut kulkevat palvelimesi kautta: lisää avain sinne.</string>
+    <string name="settings_voice_page_key_footer">Vain live-äänimalli tarvitsee avaimen. OpenAI- tai xAI-avain pysyy tällä laitteella, Google-avain lisätään tietokoneellesi. Keskusteluihisi käy mikä tahansa palveluntarjoaja.</string>
+    <string name="settings_voice_page_key_chats">Avaimet keskusteluihisi</string>
+    <string name="settings_voice_page_key_google">Tämä on Google-avain. Google-puhelut toimivat tietokoneesi kautta: lisää avain sinne.</string>
+    <string name="settings_voice_page_key_chat">Tämä on %1$s-avain. Ääni vaatii OpenAI-avaimen.</string>
     <string name="settings_voice_page_read_answers">Lue vastaukset ääneen</string>
     <string name="settings_voice_page_read_answers_footer">Jokainen valmis vastaus istunnossa, jota katsot, luetaan itsestään. Kaiutinkuvaketta napauttamalla sen pysäytät.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">Palvelimellasi</string>
     <string name="settings_voice_page_maker_own_address">Oma osoitteesi</string>
     <string name="settings_voice_page_maker_add_another">Lisää toinen</string>
-    <string name="settings_voice_page_maker_needs_key">Tarvitsee avaimen palvelimellasi</string>
+    <string name="settings_voice_page_maker_needs_key">Vaatii avaimen tietokoneellasi</string>
     <string name="settings_voice_page_maker_make_key">Luo avain osoitteessa %1$s</string>
     <string name="settings_voice_page_maker_asking">Kysytään: %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s ei vastannut.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Pysäytä %1$s</string>
     <string name="settings_voice_page_maker_playing">Toistetaan</string>
     <string name="settings_voice_page_maker_play_hint">Toistaa yhden lauseen omilla krediiteilläsi palvelussa %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Kun lopetat puhumisen, %1$s kirjoittaa sanomaisesi ylös avaimella, joka on palvelimellasi. Jos se ei vastaa, tämän %2$s sanat säilyvät.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Kun lopetat puhumisen, %1$s kirjoittaa sanasi ylös tietokoneellasi olevalla avaimella. Jos se ei vastaa, tämän %2$s sanat säilyvät.</string>
     <string name="settings_voice_page_maker_who_reads">Kuka lukee</string>
-    <string name="settings_voice_page_maker_reads_footer">Jokainen valmis vastaus istunnossa, jota katsot, luetaan itsestään avaimella palvelimellasi. Jos valmistaja ei vastaa, sinun %1$s lukee sen ja kertoo niin.</string>
+    <string name="settings_voice_page_maker_reads_footer">Jokainen katsomasi keskustelun valmis vastaus luetaan itsestään tietokoneellasi olevalla avaimella. Jos valmistaja ei vastaa, %1$s lukee sen ja ilmoittaa siitä.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Napauta vastauksen alla olevaa Kohtaa Kuuntele ja kuulet sen lukeman sillä valmistajan äänellä, jonka valitset täällä.</string>
     <string name="settings_voice_page_maker_on_this_phone">Tässä puhelimessa</string>
     <string name="settings_voice_page_maker_on_this_tablet">Tässä tablettissa</string>

@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Σύνδεση</string>
     <string name="settings_start_you_sign_out">Αποσύνδεση</string>
     <string name="settings_start_you_signed_out">Αποσυνδεθήκατε</string>
-    <string name="settings_start_you_signed_out_note">Οι συνεδρίες σας μένουν στον διακομιστή σας.</string>
+    <string name="settings_start_you_signed_out_note">Οι συνομιλίες σας παραμένουν στον υπολογιστή σας.</string>
     <string name="settings_start_you_about">Σχετικά με εσάς</string>
     <string name="settings_start_you_about_note">Τι κάνετε, πώς θέλετε να το δείτε, τι να συνδέσετε</string>
     <string name="settings_start_you_credit">Πίστωση RHOBEAR: απομένουν %1$s</string>

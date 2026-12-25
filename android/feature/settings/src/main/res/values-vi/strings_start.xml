@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Đã đăng nhập bằng %1$s</string>
+    <string name="settings_start_you_sign_in">Đăng nhập</string>
+    <string name="settings_start_you_sign_out">Đăng xuất</string>
+    <string name="settings_start_you_signed_out">Đã đăng xuất</string>
+    <string name="settings_start_you_signed_out_note">Các phiên của bạn vẫn nằm trên máy tính của bạn.</string>
+    <string name="settings_start_you_credit">Tín dụng RHOBEAR: còn %1$s</string>
+    <string name="settings_start_you_credit_unread">Vừa rồi không đọc được tín dụng RHOBEAR của bạn.</string>
+    <string name="settings_start_you_plan">Gói của bạn</string>
+    <string name="settings_start_you_plan_cancel">Hủy gói</string>
+</resources>

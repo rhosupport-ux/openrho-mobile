@@ -13,6 +13,8 @@
     <string name="drawer_catch_up_swipe_mark_read">Shëno si\ntë lexuar</string>
     <string name="drawer_catch_up_swipe_keep_unread">Mbaje\ntë palexuar</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Mbyll listën e sesioneve</string>
 
@@ -20,6 +22,7 @@
     <string name="drawer_delete_session_title">Të fshihet “%1$s”?</string>
     <string name="drawer_delete_session_message">Kjo e heq sesionin nga serveri për të gjithë klientët.</string>
     <string name="drawer_new_session">Sesion i ri</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">Nis thirrje zanore</string>
 
     <!-- Archived page -->
@@ -128,6 +131,7 @@
     <string name="drawer_row_pinned_state">Të fiksuara</string>
     <string name="drawer_row_muted_state">Pa zë</string>
     <string name="drawer_row_hidden_state">Të fshehura</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">Të palexuara</string>
     <string name="drawer_row_unsent_failed_state">Nuk u dërgua dot</string>
     <string name="drawer_row_unsent_sending_state">Po dërgohet</string>

@@ -197,14 +197,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">কী পরীক্ষা করুন</string>
-    <string name="voice_maker_problem_add_key">আপনার সার্ভারে একটি কী যোগ করুন</string>
+    <string name="voice_maker_problem_add_key">আপনার কম্পিউটারে একটি কী যোগ করুন</string>
     <string name="voice_maker_problem_no_credit">ক্রেডিট শেষ</string>
     <string name="voice_maker_problem_busy">ব্যস্ত। একটু পরে আবার চেষ্টা করুন</string>
     <string name="voice_maker_problem_too_long">এটার জন্য অনেক লম্বা</string>
     <string name="voice_maker_problem_unsupported">এই মডেলে সম্ভব নয়</string>
     <string name="voice_maker_problem_maker_down">উত্তর দিচ্ছে না</string>
-    <string name="voice_maker_says_key_refused">%1$s আপনার সার্ভারের কী গ্রহণ করেনি।</string>
-    <string name="voice_maker_says_no_key">%1$s-এর কোনো কী আপনার সার্ভারে নেই।</string>
+    <string name="voice_maker_says_key_refused">%1$s আপনার কম্পিউটারের কী গ্রহণ করেনি।</string>
+    <string name="voice_maker_says_no_key">আপনার কম্পিউটারে %1$s-এর কোনো কী নেই।</string>
     <string name="voice_maker_says_no_credit">%1$s-এর আর ক্রেডিট নেই।</string>
     <string name="voice_maker_says_busy">%1$s এখন ব্যস্ত।</string>
     <string name="voice_maker_says_too_long">%1$s এতটা পাঠ্য পড়তে পারেনি।</string>

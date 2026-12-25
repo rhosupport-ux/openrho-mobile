@@ -52,6 +52,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Thông báo</string>
     <string name="settings_email_support">Gửi email cho bộ phận hỗ trợ</string>
+    <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="settings_notifications_kind_other_agents">Claude hoặc Codex của bạn hỏi</string>
     <string name="settings_notifications_off_footer">Nhận thông báo khi phiên hoàn tất, đặt câu hỏi hoặc cần cấp quyền.</string>
     <string name="settings_notifications_blocked_footer">Thông báo cho OpenRho đang tắt trong cài đặt Android.</string>
     <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật OpenRho trên máy chủ của bạn.</string>
@@ -90,6 +92,37 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Cho phép điện thoại này thêm khóa</string>
+    <string name="settings_keydoor_let_in">Cho phép điện thoại này kết nối</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s chưa nhận biết điện thoại này. Hãy cho phép kết nối một lần, sau đó bạn sẽ thấy các nhà cung cấp ở đây và có thể thêm khóa từ bất kỳ đâu.</string>
+    <string name="settings_keydoor_start">Quét mã</string>
+    <string name="settings_keydoor_hint">Trên máy tính của bạn, mở Máy tính trong OpenRho rồi chọn Cho phép điện thoại thêm khóa.</string>
+    <string name="settings_keydoor_no_camera">Không có camera?</string>
+    <string name="settings_keydoor_use_digits">Dùng mã số thay thế</string>
+    <string name="settings_keydoor_without_camera">Trên máy tính của bạn, mở Máy tính trong OpenRho rồi chọn Cho phép điện thoại thêm khóa. Bạn cũng có thể làm bằng mã số.</string>
+    <string name="settings_keydoor_camera_off">Cho phép camera trong Cài đặt để quét mã trên máy tính, hoặc dùng mã số thay thế.</string>
+    <string name="settings_keydoor_digits">Trên máy tính, chọn “Không có camera?” bên dưới mã rồi nhập con số này:</string>
+    <string name="settings_keydoor_answer">Rồi nhập bốn chữ số mà máy tính hiện ra:</string>
+    <string name="settings_keydoor_answer_label">Bốn chữ số</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">Chưa đúng chữ số. Còn lại %1$d lần thử.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Quét mã thay thế</string>
+    <string name="settings_keydoor_connecting">Đang kết nối với %1$s…</string>
+    <string name="settings_keydoor_connected">Đã kết nối với %1$s</string>
+    <string name="settings_keydoor_other_code">Đó là mã khác. Hãy quét mã bên dưới Cho phép điện thoại thêm khóa trên máy tính.</string>
+    <string name="settings_keydoor_unsupported">OpenRho trên %1$s đã quá cũ cho việc này. Hãy cập nhật trên máy tính đó rồi thử lại.</string>
+    <string name="settings_keydoor_closed">Mã đó đã hết hiệu lực. Chọn Cho phép điện thoại thêm khóa trên máy tính một lần nữa.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s không phải là máy tính đang hiện mã, nên chưa có gì được kết nối. Hãy chuyển sang máy tính đó trước rồi thử lại.</string>
+    <string name="settings_keydoor_wrong_digits">Đã nhập sai ba lần. Hãy bắt đầu lại với các chữ số mới.</string>
+    <string name="settings_keydoor_unreachable">Không thể kết nối với %1$s. Hãy kiểm tra xem máy tính đã bật và OpenRho đang mở chưa.</string>
+    <string name="settings_keydoor_other">Không thành công. Hãy thử lại.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s chưa nhận biết điện thoại này. Trước tiên hãy cho phép điện thoại thêm khóa.</string>
+    <string name="settings_keydoor_key_gone">Khóa đó không còn trên %1$s nữa.</string>
+    <string name="settings_keydoor_key_format">Đó có vẻ không phải là khóa API.</string>
+    <string name="settings_keydoor_key_refused">%1$s không thể lưu khóa đó.</string>
+    <string name="settings_keydoor_key_footer">Chỉ %1$s mới có thể mở khóa này. Khóa được lưu tại đó và không điện thoại nào có thể đọc lại.</string>
+    <string name="settings_keydoor_away_footer">Các khóa được lưu trên %1$s. Từ đây bạn có thể thêm khóa OpenAI và Google. Mọi việc khác thực hiện trên máy tính của bạn.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Kết nối</string>
@@ -166,6 +199,16 @@
     <string name="settings_connections_sign_out_title">Đăng xuất khỏi %1$s ở mọi nơi?</string>
     <string name="settings_connections_remove_description">%1$s sẽ ngừng dùng tài khoản này trên %2$s.</string>
     <string name="settings_connections_needs_sign_in">Cần đăng nhập</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">Được phép</string>
+    <string name="settings_connectors_may_ask">Hỏi</string>
+    <string name="settings_connectors_may_never">Không bao giờ</string>
+    <string name="settings_connectors_may_reads">Đọc</string>
+    <string name="settings_connectors_allow_title">Cho phép %1$s?</string>
+    <string name="settings_connectors_allow_away">Nó sẽ dùng %1$s mà không hỏi bạn, kể cả trên máy tính của bạn.</string>
+    <string name="settings_connectors_no_lock">Điện thoại này chưa cài khóa màn hình. Hãy thiết lập trong phần cài đặt của Android, rồi chọn lại Được phép.</string>
+    <string name="settings_connectors_may_note">Hỏi: tác nhân luôn hỏi trước khi dùng. Được phép: tác nhân chỉ hỏi trước khi gửi hoặc xóa. Không bao giờ: không tác nhân nào được dùng. Đọc, cho đến khi bạn chọn: tác nhân dùng để đọc và sẽ hỏi trước khi thay đổi điều gì đó.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>
     <string name="settings_value_off">Tắt</string>
@@ -292,6 +335,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Để xem hoặc xóa những điện thoại có thể kết nối tới một máy tính, hãy mở Máy tính trong OpenRho ở đó.</string>
     <string name="settings_servers_header">Máy chủ</string>
     <string name="settings_servers_edit_server">Chỉnh sửa %1$s…</string>
     <string name="settings_servers_rename_message">Chỉ %1$s này dùng tên này. Để trống để dùng tên mặc định của máy chủ.</string>

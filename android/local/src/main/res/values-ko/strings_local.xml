@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">이 채팅을 삭제하지 못했습니다</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">아직 답변 중입니다. 먼저 중지하거나 기다려 주세요.</string>
+    <string name="local_answering_elsewhere">다른 채팅에서 아직 답변 중입니다. 해당 채팅을 먼저 중지하거나 기다려 주세요.</string>
+    <string name="local_text_only">이 %1$s의 모델은 텍스트만 읽을 수 있습니다. 컴퓨터로 보내 보세요.</string>
+    <string name="local_no_words">모델이 답변하기 전에 중지되었습니다. 다른 말로 질문하거나 더 큰 모델을 선택해 보세요.</string>
+    <string name="local_model_stopped">이 %1$s의 모델이 중지되었습니다. 메시지를 다시 보내거나 더 작은 모델을 선택해 보세요.</string>
+    <string name="local_left_the_app">앱을 벗어나 답변이 중지되었습니다. 이 %1$s의 모델은 앱이 열려 있는 동안에만 답변할 수 있습니다.</string>
+    <string name="local_tool_stopped">중지됨</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">로그인 창이 닫혀 변경된 내용이 없습니다. 준비되면 다시 탭해 보세요.</string>
+    <string name="local_connector_sign_in_failed">여기서 로그인하지 못했습니다. 커넥터 제작자가 제공한 키가 있다면 붙여넣고 다시 시도해 보세요.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">이 주소에서 응답이 없습니다. 주소와 이 %1$s의 인터넷 연결을 확인해 보세요.</string>
+</resources>

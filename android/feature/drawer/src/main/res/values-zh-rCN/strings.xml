@@ -12,6 +12,8 @@
     <string name="drawer_catch_up_swipe_mark_read">标为\n已读</string>
     <string name="drawer_catch_up_swipe_keep_unread">保持\n未读</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">关闭会话列表</string>
 
@@ -19,6 +21,7 @@
     <string name="drawer_delete_session_title">删除“%1$s”？</string>
     <string name="drawer_delete_session_message">此会话将从服务器删除，所有客户端都将无法访问。</string>
     <string name="drawer_new_session">新建会话</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">开始语音通话</string>
 
     <!-- Archived page -->
@@ -124,6 +127,7 @@
     <string name="drawer_row_pinned_state">已置顶</string>
     <string name="drawer_row_muted_state">已静音</string>
     <string name="drawer_row_hidden_state">已隐藏</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">未读</string>
     <string name="drawer_row_unsent_failed_state">发送失败</string>
     <string name="drawer_row_unsent_sending_state">正在发送</string>

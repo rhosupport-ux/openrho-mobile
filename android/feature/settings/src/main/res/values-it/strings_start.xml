@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Accedi</string>
     <string name="settings_start_you_sign_out">Esci</string>
     <string name="settings_start_you_signed_out">Disconnesso</string>
-    <string name="settings_start_you_signed_out_note">Le tue sessioni restano sul server.</string>
+    <string name="settings_start_you_signed_out_note">Le tue chat restano sul tuo computer.</string>
     <string name="settings_start_you_about">Informazioni su di te</string>
     <string name="settings_start_you_about_note">Cosa fai, come vuoi vederlo, cosa collegare.</string>
     <string name="settings_start_you_credit">Credito RHOBEAR: %1$s rimanenti</string>

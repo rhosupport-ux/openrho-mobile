@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">操作权限</string>
+    <string name="settings_may_do_every_chat">所有会话</string>
+    <string name="settings_may_do_every_chat_footer">在某个会话的菜单中可单独修改。若要修改所有会话，请在你的服务器上更改。</string>
+    <string name="settings_may_do_mode_ask">先询问我</string>
+    <string name="settings_may_do_mode_big">重要操作先询问</string>
+    <string name="settings_may_do_mode_go">直接执行</string>
+    <string name="settings_may_do_allowed_header">始终允许</string>
+    <string name="settings_may_do_empty">暂无内容。每次都会先询问你。</string>
+    <string name="settings_may_do_take_back">撤销</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">撤销 %1$s</string>
+    <string name="settings_may_do_take_back_footer">撤销某项后，下次执行时会先询问你。</string>
+    <string name="settings_may_do_place_chat">在单个会话中</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">在文件夹 %1$s 中</string>
+    <string name="settings_may_do_place_one_folder">在单个文件夹中</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">在 %1$s 上</string>
+    <string name="settings_may_do_place_one_server">在单个服务器上</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">使用 %1$s</string>
+    <string name="settings_may_do_place_one_connector">使用单个连接器</string>
+    <string name="settings_may_do_place_everywhere">此服务器上的所有位置</string>
+    <string name="settings_may_do_place_computer">在此服务器上</string>
+    <string name="settings_may_do_load_failed_title">无法加载操作权限</string>
+    <string name="settings_may_do_update_title">在服务器上更新 OpenRho</string>
+    <string name="settings_may_do_update_description">该版本暂不支持此列表。</string>
+</resources>

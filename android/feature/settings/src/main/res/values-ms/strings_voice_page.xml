@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">Percuma. Dalam bahasa telefon anda, tiada perlu muat turun.</string>
     <string name="settings_voice_page_hears_footer">Itu mikrofon dalam kotak mesej. Dalam bualan langsung, AI sendiri yang mendengar: %1$s.</string>
     <string name="settings_voice_page_free_title">Percuma pada %1$s ini</string>
-    <string name="settings_voice_page_free_note">Android mendengar anda dan bercakap; model sesi ini menjawab. Tiada kunci.</string>
+    <string name="settings_voice_page_free_note">Android mendengar anda dan bercakap; model sembang ini sendiri menjawab. Tiada kunci.</string>
     <string name="settings_voice_page_free_footer">Rho bercakap dengan suara yang anda pilih di Bercakap.</string>
     <string name="settings_voice_page_free_value">Model sesi anda</string>
     <string name="settings_voice_page_own_key_note">Dengan kunci %1$s anda</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s sendiri yang mendengar apabila anda selesai. Tiada yang perlu diatur.</string>
     <string name="settings_voice_page_turns_realtime">Saya atur sendiri, dengan Realtime</string>
     <string name="settings_voice_page_key_header">Kunci untuk bualan langsung</string>
-    <string name="settings_voice_page_key_footer">Hanya model suara langsung yang memerlukan satu. Kunci OpenAI atau xAI tetap dalam peranti ini, kunci Google ada pada komputer anda. Untuk sesi anda, mana-mana penyedia berfungsi.</string>
-    <string name="settings_voice_page_key_chats">Kunci untuk sesi anda</string>
-    <string name="settings_voice_page_key_google">Itu kunci Google. Bualan Google melalui komputer anda: tambah kunci di sana.</string>
+    <string name="settings_voice_page_key_footer">Hanya model suara langsung memerlukannya. Kunci OpenAI atau xAI kekal pada peranti ini, kunci Google dimasukkan pada komputer anda. Untuk sembang anda, mana-mana penyedia boleh digunakan.</string>
+    <string name="settings_voice_page_key_chats">Kunci untuk sembang anda</string>
+    <string name="settings_voice_page_key_google">Itu kunci Google. Panggilan Google berjalan melalui komputer anda: tambah kunci di sana.</string>
+    <string name="settings_voice_page_key_chat">Itu kunci %1$s. Suara memerlukan kunci OpenAI.</string>
     <string name="settings_voice_page_read_answers">Baca jawapan keras</string>
     <string name="settings_voice_page_read_answers_footer">Setiap jawapan selesai dalam sesi anda dibaca sendiri. Ketik butang suara di bawahnya untuk menghentikannya.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">Pada komputer anda</string>
     <string name="settings_voice_page_maker_own_address">Alamat anda sendiri</string>
     <string name="settings_voice_page_maker_add_another">Tambah lagi</string>
-    <string name="settings_voice_page_maker_needs_key">Perlu kunci pada komputer anda</string>
+    <string name="settings_voice_page_maker_needs_key">Perlukan kunci pada komputer anda</string>
     <string name="settings_voice_page_maker_make_key">Buat kunci di %1$s</string>
     <string name="settings_voice_page_maker_asking">Meminta %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s tidak menjawab.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">Henti %1$s</string>
     <string name="settings_voice_page_maker_playing">Sedang dimainkan</string>
     <string name="settings_voice_page_maker_play_hint">Bermain satu ayat menggunakan kredit anda di %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Apabila anda berhenti bercakap, %1$s menuliskan perkataan anda, dengan kunci di pelayan anda. Jika ia tidak menjawab, perkataan %2$s ini masih ada.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Apabila anda berhenti bercakap, %1$s mencatat kata-kata anda, dengan kunci pada komputer anda. Jika ia tidak menjawab, kata-kata %2$s ini kekal.</string>
     <string name="settings_voice_page_maker_who_reads">Siapa membaca</string>
-    <string name="settings_voice_page_maker_reads_footer">Setiap jawapan selesai dalam sesi yang anda lihat dibaca secara automatik, dengan kunci di pelayan anda. Jika pembuat tidak menjawab, %1$s anda membacanya dan memberitahu anda.</string>
+    <string name="settings_voice_page_maker_reads_footer">Setiap jawapan yang selesai dalam sembang yang anda lihat dibaca secara automatik, dengan kunci pada komputer anda. Jika pembuat tidak menjawab, %1$s anda membacanya dan memberitahunya.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Ketik Dengarkan di bawah jawapan untuk mendengarnya dibaca oleh pembuat yang anda pilih di sini.</string>
     <string name="settings_voice_page_maker_on_this_phone">Pada telefon ini</string>
     <string name="settings_voice_page_maker_on_this_tablet">Pada tablet ini</string>

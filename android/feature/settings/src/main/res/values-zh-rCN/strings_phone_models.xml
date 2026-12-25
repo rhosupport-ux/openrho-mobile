@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">已删除 %1$s。%2$s 又有空间了。</string>
+    <string name="settings_phone_models_note_deleted">已删除 %1$s。</string>
+    <string name="settings_phone_models_empty">此 %1$s 上暂无内容。</string>
+    <string name="settings_phone_models_empty_offered">此 %1$s 上暂无内容。“在此运行良好”下的模型适合它。</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">制作者已下架此文件。未保存任何内容。请将其从列表中移除。</string>
+    <string name="settings_phone_models_wrong_file">文件与指纹不符，已被丢弃。未保留任何内容。请重试。</string>
+    <string name="settings_phone_models_remove">移除</string>
+    <string name="settings_phone_models_delete_title">删除此模型？</string>
+    <string name="settings_phone_models_delete_message_empty">此模型将从列表中移除。你稍后可以重新获取它。</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face 不接受此 %1$s 上保存的密钥。请在下方粘贴新密钥。</string>
+    <string name="settings_phone_models_files_none">此模型没有此 %1$s 可以读取的文件。</string>
+
+    <string name="settings_phone_models_own_key">使用我自己的密钥</string>
+    <string name="settings_phone_models_key_title">你的 Hugging Face 密钥</string>
+    <string name="settings_phone_models_key_asked">此模型需要密钥</string>
+    <string name="settings_phone_models_key_field">你的 Hugging Face 密钥</string>
+    <string name="settings_phone_models_key_saved">密钥已保存。粘贴其他密钥可进行更改。</string>
+    <string name="settings_phone_models_key_check">检查密钥</string>
+    <string name="settings_phone_models_key_works">Hugging Face 接受此密钥。</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face 不接受该密钥。请在页面上检查，然后再次粘贴。</string>
+    <string name="settings_phone_models_key_none">尚未保存密钥。请先粘贴你的密钥。</string>
+    <string name="settings_phone_models_key_offline">当前没有网络，无法检查密钥。有网时请再试一次。</string>
+    <string name="settings_phone_models_key_failed">无法检查密钥。请重试。</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Це мікрофон у полі повідомлення. У живій розмові ШІ слухає сам: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android чує вас і говорить; відповідає модель цього чату. Без ключа.</string>
+    <string name="settings_voice_page_own_key_note">З власним ключем %1$s</string>
+    <string name="settings_voice_page_key_header">Ключі для живих розмов</string>
+    <string name="settings_voice_page_key_footer">Він потрібен лише моделі для живої розмови. Ключ OpenAI або xAI зберігається на цьому пристрої, а ключ Google додається на ваш комп\'ютер. Для чатів підійде будь-який провайдер.</string>
+    <string name="settings_voice_page_key_chats">Ключі для ваших чатів</string>
+    <string name="settings_voice_page_key_google">Це ключ Google. Розмови Google проходять через ваш комп\'ютер: додайте ключ туди.</string>
+    <string name="settings_voice_page_key_chat">Це ключ %1$s. Для голосу потрібен ключ OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Потрібен ключ на вашому комп\'ютері</string>
+    <string name="settings_voice_page_maker_make_key">Створити ключ у %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Вибір моделі, а потім голосу визначає, як %1$s озвучуватиме ваші відповіді.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Кнопка відтворення озвучує одне речення (близько %1$d символів) за кошти вашого балансу в %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Зупинити %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Відтворює одне речення за кошти балансу в %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Коли ви закінчуєте говорити, %1$s записує ваші слова за допомогою ключа на комп\'ютері. Якщо відповіді немає, слова з цього %2$s залишаються.</string>
+    <string name="settings_voice_page_maker_reads_footer">Кожна готова відповідь у відкритому чаті озвучується автоматично за допомогою ключа на вашому комп\'ютері. Якщо сервіс не відповідає, ваш %1$s прочитає її та повідомить про це.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Торкніться «Слухати» під відповіддю, щоб почути її у виконанні обраного тут сервісу.</string>
+</resources>

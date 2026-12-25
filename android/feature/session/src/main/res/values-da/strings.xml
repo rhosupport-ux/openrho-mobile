@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Spørg ved store ting</string>
     <string name="session_guard_mode_go">Bare kør</string>
     <string name="session_guard_go_sign_description">Bare kør er slået til. Der bliver ikke spurgt om noget. Tryk for at blive spurgt om store ting igen.</string>
-    <string name="session_guard_switch_on_computer">Slå det til på din server</string>
+    <string name="session_guard_switch_on_computer">Slå det til på din computer</string>
     <string name="session_read_answers_aloud">Læs svar højt</string>
     <string name="session_export">Eksportér</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Stop</string>
     <string name="session_talk_title">Tal med Rho</string>
     <string name="session_talk_how">Sig, hvad du vil, og tag en pause: Rho svarer højt. Afbryd med stemmen, eller tryk på bolden, for at standse den.</string>
-    <string name="session_talk_stays_here">Gratis, ingen nøgle nødvendig. Din stemme bliver på denne enhed; kun ordene sendes til denne session.</string>
-    <string name="session_talk_leaves">Ingen nøgle nødvendig. Denne enhed kan endnu ikke selv lave tale om til tekst på dit sprog, så dens taletjeneste gør det på udbyderens servere. Ordene sendes til denne session.</string>
+    <string name="session_talk_stays_here">Gratis, ingen nøgle nødvendig. Din stemme bliver på denne enhed; kun ordene sendes til denne chat.</string>
+    <string name="session_talk_leaves">Ingen nøgle nødvendig. Denne enhed kan endnu ikke selv omdanne tale til ord på dit sprog, så dens taletjeneste gør det på producentens servere. Ordene sendes til denne chat.</string>
     <string name="session_talk_needs_key">Den stemme, du valgte, har ingen nøgle endnu. Indtil da kan du tale gratis.</string>
     <string name="session_talk_needs_update">Den stemme, du valgte, kræver en nyere OpenRho på din computer. Indtil da kan du tale gratis.</string>
     <string name="session_talk_start">Start at tale</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">Indlæser…</string>
     <string name="session_chat_connectors_empty">Denne computer tilbyder ingen connectors.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Bruger lidt mere: %1$s</string>
+    <string name="session_chat_connectors_each">Læser lidt mere: %1$s tokens</string>
     <string name="session_chat_connectors_not_ready">Ikke forbundet</string>
     <string name="session_chat_connectors_connect_hint">Forbind den på din computer.</string>
     <!-- %1$s is a rounded number, such as 290. -->

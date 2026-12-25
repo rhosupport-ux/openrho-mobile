@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">A modell melletti név az a ügynök, amely válaszol. Érintse meg, és válasszon másikat.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">A Beállítások › Modellek elrejti azokat a modelleket, amelyeket sosem használ.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">A Beállítások › Munkamenetekben lágy hangok jelzik a befejeződött választ és a kérdést. Kikapcsolva vannak, amíg be nem kapcsolja őket.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Csomag ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Kihagyás és gyorsítás</string>

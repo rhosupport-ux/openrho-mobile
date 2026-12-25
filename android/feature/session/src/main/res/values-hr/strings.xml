@@ -152,7 +152,7 @@
     <string name="session_guard_mode_big">Pitaj za velike stvari</string>
     <string name="session_guard_mode_go">Samo kreni</string>
     <string name="session_guard_go_sign_description">Način Samo kreni je uključen. Ništa se ne pita. Dodirni da te ponovno pitaju za velike stvari.</string>
-    <string name="session_guard_switch_on_computer">Uključi to na svom poslužitelju</string>
+    <string name="session_guard_switch_on_computer">Uključite na svom računalu</string>
     <string name="session_read_answers_aloud">Čitanje odgovora naglas</string>
     <string name="session_export">Izvoz</string>
     <string name="session_export_markdown">Markdown</string>
@@ -350,8 +350,8 @@
     <string name="session_stop_description">Zaustavi</string>
     <string name="session_talk_title">Razgovor s Rhom</string>
     <string name="session_talk_how">Kažite što želite i pauzirajte: Rho odgovara naglas. Prekinite ga govorom ili dodirnite kuglu da ga zaustavite.</string>
-    <string name="session_talk_stays_here">Besplatno, bez ključa. Vaš glas ostaje na ovom uređaju; samo riječi idu u ovu sesiju.</string>
-    <string name="session_talk_leaves">Nije potreban ključ. Ovaj uređaj još sam ne pretvara govor u riječi na vašem jeziku, pa to radi njegova usluga govora na poslužiteljima proizvođača. Riječi idu u ovu sesiju.</string>
+    <string name="session_talk_stays_here">Besplatno, nije potreban ključ. Vaš glas ostaje na ovom uređaju; u ovaj razgovor idu samo riječi.</string>
+    <string name="session_talk_leaves">Nije potreban ključ. Ovaj uređaj još ne može sam pretvoriti govor u riječi na vašem jeziku, pa njegova govorna usluga to radi na poslužiteljima proizvođača. Riječi idu u ovaj razgovor.</string>
     <string name="session_talk_needs_key">Glas koji ste odabrali još nema ključ. Do tada možete razgovarati besplatno.</string>
     <string name="session_talk_needs_update">Glas koji ste odabrali treba noviji OpenRho na vašem računalu. Do tada možete razgovarati besplatno.</string>
     <string name="session_talk_start">Započni razgovor</string>

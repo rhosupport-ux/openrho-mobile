@@ -14,6 +14,8 @@
     <string name="drawer_catch_up_swipe_mark_read">Marcar como\nlida</string>
     <string name="drawer_catch_up_swipe_keep_unread">Manter\nnão lida</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Fechar lista de sessões</string>
 
@@ -21,6 +23,7 @@
     <string name="drawer_delete_session_title">Excluir “%1$s”?</string>
     <string name="drawer_delete_session_message">Isso remove a sessão do servidor para todos os clientes.</string>
     <string name="drawer_new_session">Nova sessão</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">Iniciar chamada de voz</string>
 
     <!-- Archived page -->
@@ -132,6 +135,7 @@
     <string name="drawer_row_pinned_state">Fixada</string>
     <string name="drawer_row_muted_state">Silenciada</string>
     <string name="drawer_row_hidden_state">Escondidos</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">Não lida</string>
     <string name="drawer_row_unsent_failed_state">Não foi possível enviar</string>
     <string name="drawer_row_unsent_sending_state">Enviando</string>

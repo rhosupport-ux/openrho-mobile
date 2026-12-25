@@ -13,6 +13,8 @@
     <string name="drawer_catch_up_swipe_mark_read">කියවූ ලෙස\nසලකුණු කරන්න</string>
     <string name="drawer_catch_up_swipe_keep_unread">නොකියවූ ලෙස\nතබන්න</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">සැසි ලැයිස්තුව වසන්න</string>
 
@@ -20,6 +22,7 @@
     <string name="drawer_delete_session_title">“%1$s” මකන්නද?</string>
     <string name="drawer_delete_session_message">මෙයින් සියලු සේවාලාභීන් සඳහා සැසිය සේවාදායකයෙන් ඉවත් වේ.</string>
     <string name="drawer_new_session">නව සැසිය</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">හඬ ඇමතුමක් අරඹන්න</string>
 
     <!-- Archived page -->
@@ -128,6 +131,7 @@
     <string name="drawer_row_pinned_state">ඉහළ රඳවා ඇති</string>
     <string name="drawer_row_muted_state">නිහඬ කළ</string>
     <string name="drawer_row_hidden_state">සැඟවූ</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">නොකියවූ</string>
     <string name="drawer_row_unsent_failed_state">යැවීමට නොහැකි විය</string>
     <string name="drawer_row_unsent_sending_state">යවමින්</string>

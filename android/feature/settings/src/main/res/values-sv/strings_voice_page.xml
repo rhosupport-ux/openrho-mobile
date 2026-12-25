@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Det är mikrofonen i meddelanderutan. I ett röstsamtal lyssnar AI:n själv: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android hör dig och talar; den här chattens egen modell svarar. Ingen nyckel.</string>
+    <string name="settings_voice_page_own_key_note">Med din egen %1$s-nyckel</string>
+    <string name="settings_voice_page_key_header">Nycklar för röstsamtal</string>
+    <string name="settings_voice_page_key_footer">Bara en modell för röstsamtal behöver en. En OpenAI- eller xAI-nyckel stannar på den här enheten, en Google-nyckel läggs på din dator. För dina chattar fungerar vilken leverantör som helst.</string>
+    <string name="settings_voice_page_key_chats">Nycklar för dina chattar</string>
+    <string name="settings_voice_page_key_google">Det är en Google-nyckel. Google-samtal körs via din dator: lägg till nyckeln där.</string>
+    <string name="settings_voice_page_key_chat">Det är en %1$s-nyckel. Röst behöver en OpenAI-nyckel.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Kräver en nyckel på din dator</string>
+    <string name="settings_voice_page_maker_make_key">Skapa en nyckel hos %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Välj en modell och sedan en röst för hur %1$s ska läsa upp dina svar.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">En spela upp-knapp spelar upp en mening, cirka %1$d tecken, från ditt saldo hos %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Stoppa %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Spelar upp en mening från ditt saldo hos %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">När du slutar prata skriver %1$s ner dina ord med nyckeln på din dator. Om den inte svarar stannar orden från denna %2$s kvar.</string>
+    <string name="settings_voice_page_maker_reads_footer">Varje färdigt svar i chatten du tittar på läses upp automatiskt med nyckeln på din dator. Om tillverkaren inte svarar läser din %1$s upp det och säger till.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Tryck på Lyssna under ett svar för att höra det läsas upp av tillverkaren du väljer här.</string>
+</resources>

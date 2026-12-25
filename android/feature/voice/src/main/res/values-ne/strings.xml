@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">आवाज</string>
     <string name="voice_replay_track_delegator">काम सुम्पने एजेन्ट</string>
     <string name="voice_replay_track_tools">उपकरणहरू</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">कुञ्जी जाँच्नुहोस्</string>
+    <string name="voice_maker_problem_add_key">तपाईंको कम्प्युटरमा कुञ्जी थप्नुहोस्</string>
+    <string name="voice_maker_problem_no_credit">क्रेडिट सकियो</string>
+    <string name="voice_maker_says_key_refused">%1$s ले तपाईंको कम्प्युटरको कुञ्जी स्वीकार गरेन।</string>
+    <string name="voice_maker_says_no_key">%1$s को तपाईंको कम्प्युटरमा कुञ्जी छैन।</string>
+    <string name="voice_maker_says_no_credit">%1$s मा कुनै क्रेडिट बाँकी छैन।</string>
+    <string name="voice_maker_says_too_long">%1$s ले त्यति धेरै पाठ पढ्न सकेन।</string>
+    <string name="voice_maker_says_unsupported">%1$s ले त्यो आवाजमा पढ्न सक्दैन।</string>
+    <string name="voice_maker_reads_instead">%1$s तपाईंको %2$s ले यो पढ्छ।</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">प्रति %2$s %1$s क्रेडिट</item>
+        <item quantity="other">प्रति %2$s %1$s क्रेडिट</item>
+    </plurals>
 </resources>

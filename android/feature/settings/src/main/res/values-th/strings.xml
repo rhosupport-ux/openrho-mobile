@@ -52,6 +52,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">การแจ้งเตือน</string>
     <string name="settings_email_support">ส่งอีเมลถึงฝ่ายสนับสนุน</string>
+    <string name="settings_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="settings_notifications_kind_other_agents">คำถามจาก Claude หรือ Codex ของคุณ</string>
     <string name="settings_notifications_off_footer">รับการแจ้งเตือนเมื่อเซสชันทำงานเสร็จ มีคำถาม หรือต้องการการอนุญาต</string>
     <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ OpenRho ปิดอยู่ในการตั้งค่า Android</string>
     <string name="settings_notifications_unsupported_footer">เซิร์ฟเวอร์นี้ไม่รองรับการแจ้งเตือน อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ</string>
@@ -90,6 +92,37 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">ให้มือถือเครื่องนี้เพิ่มคีย์ได้</string>
+    <string name="settings_keydoor_let_in">อนุญาตมือถือเครื่องนี้</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ยังไม่รู้จักมือถือเครื่องนี้ อนุญาตให้เข้าถึงสักครั้ง แล้วคุณจะเห็นผู้ให้บริการของเครื่องนั้นที่นี่ และสามารถเพิ่มคีย์ได้จากทุกที่</string>
+    <string name="settings_keydoor_start">สแกนรหัส</string>
+    <string name="settings_keydoor_hint">เปิด Machines ใน OpenRho บนคอมพิวเตอร์ของคุณ แล้วเลือก Let a Phone Add Keys</string>
+    <string name="settings_keydoor_no_camera">ไม่มีกล้อง?</string>
+    <string name="settings_keydoor_use_digits">ใช้ตัวเลขแทน</string>
+    <string name="settings_keydoor_without_camera">เปิด Machines ใน OpenRho บนคอมพิวเตอร์ของคุณ แล้วเลือก Let a Phone Add Keys ซึ่งใช้ตัวเลขได้เช่นกัน</string>
+    <string name="settings_keydoor_camera_off">อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อสแกนรหัสบนคอมพิวเตอร์ของคุณ หรือใช้ตัวเลขแทน</string>
+    <string name="settings_keydoor_digits">บนคอมพิวเตอร์ของคุณ ให้เลือก “No camera?” ใต้รหัส แล้วพิมพ์ตัวเลขนี้:</string>
+    <string name="settings_keydoor_answer">จากนั้นพิมพ์เลข 4 หลักที่แสดงบนคอมพิวเตอร์ของคุณ:</string>
+    <string name="settings_keydoor_answer_label">เลข 4 หลัก</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">ตัวเลขไม่ถูกต้อง เหลือให้ลองอีก %1$d ครั้ง</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">สแกนรหัสแทน</string>
+    <string name="settings_keydoor_connecting">กำลังเชื่อมต่อกับ %1$s…</string>
+    <string name="settings_keydoor_connected">เชื่อมต่อกับ %1$s แล้ว</string>
+    <string name="settings_keydoor_other_code">นั่นเป็นคนละรหัสกัน ให้สแกนรหัสใต้ Let a Phone Add Keys บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_keydoor_unsupported">OpenRho บน %1$s เก่าเกินไปสำหรับฟีเจอร์นี้ ให้อัปเดตที่นั่นแล้วลองอีกครั้ง</string>
+    <string name="settings_keydoor_closed">รหัสนั้นหมดอายุแล้ว ให้เลือก Let a Phone Add Keys บนคอมพิวเตอร์ของคุณอีกครั้ง</string>
+    <string name="settings_keydoor_not_that_computer">%1$s ไม่ใช่คอมพิวเตอร์ที่แสดงรหัส จึงไม่มีการเชื่อมต่อ สลับไปที่คอมพิวเตอร์เครื่องนั้นก่อน แล้วลองอีกครั้ง</string>
+    <string name="settings_keydoor_wrong_digits">ลองผิดครบ 3 ครั้งแล้ว เริ่มใหม่อีกครั้งด้วยตัวเลขใหม่</string>
+    <string name="settings_keydoor_unreachable">ไม่สามารถติดต่อ %1$s ได้ ตรวจสอบว่าเปิดเครื่องอยู่และเปิด OpenRho ไว้</string>
+    <string name="settings_keydoor_other">ไม่สำเร็จ ลองอีกครั้ง</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ยังไม่รู้จักมือถือเครื่องนี้ อนุญาตให้เพิ่มคีย์ก่อน</string>
+    <string name="settings_keydoor_key_gone">คีย์นั้นไม่มีอยู่ใน %1$s แล้ว</string>
+    <string name="settings_keydoor_key_format">ดูเหมือนไม่ใช่คีย์ API</string>
+    <string name="settings_keydoor_key_refused">%1$s ไม่สามารถบันทึกคีย์นั้นได้</string>
+    <string name="settings_keydoor_key_footer">มีเพียง %1$s เท่านั้นที่เปิดคีย์ได้ โดยคีย์จะถูกบันทึกไว้ที่นั่น และไม่มีมือถือเครื่องใดอ่านกลับมาได้</string>
+    <string name="settings_keydoor_away_footer">คีย์จะถูกบันทึกไว้ใน %1$s คุณสามารถเพิ่มคีย์ OpenAI และ Google ได้จากที่นี่ ส่วนรายการอื่น ๆ ทั้งหมดจะจัดการบนคอมพิวเตอร์ของคุณ</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">การเชื่อมต่อ</string>
@@ -166,6 +199,16 @@
     <string name="settings_connections_sign_out_title">ออกจากระบบ %1$s ทุกที่ไหม?</string>
     <string name="settings_connections_remove_description">%1$s จะหยุดใช้บัญชีนี้บน %2$s</string>
     <string name="settings_connections_needs_sign_in">ต้องลงชื่อเข้าใช้</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">อนุญาต</string>
+    <string name="settings_connectors_may_ask">ถาม</string>
+    <string name="settings_connectors_may_never">ไม่อนุญาต</string>
+    <string name="settings_connectors_may_reads">อ่าน</string>
+    <string name="settings_connectors_allow_title">อนุญาต %1$s ไหม?</string>
+    <string name="settings_connectors_allow_away">ระบบจะใช้ %1$s โดยไม่ถามคุณ รวมถึงบนคอมพิวเตอร์ของคุณด้วย</string>
+    <string name="settings_connectors_no_lock">มือถือเครื่องนี้ไม่ได้ตั้งล็อกหน้าจอไว้ ให้ตั้งค่าในการตั้งค่าของ Android แล้วเลือก อนุญาต อีกครั้ง</string>
+    <string name="settings_connectors_may_note">ถาม: เอเจนต์จะถามทุกครั้งก่อนใช้งาน อนุญาต: จะถามเฉพาะก่อนส่งหรือลบ ไม่อนุญาต: ไม่มีเอเจนต์ใดใช้งาน อ่าน จนกว่าคุณจะเลือก: เอเจนต์จะอ่านข้อมูลได้และถามก่อนแก้ไขสิ่งใด</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">เปิด</string>
     <string name="settings_value_off">ปิด</string>
@@ -292,6 +335,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d มิลลิวินาที</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">หากต้องการดูหรือเอามือถือที่สามารถเข้าถึงคอมพิวเตอร์ออก ให้เปิด Machines ใน OpenRho บนเครื่องนั้น</string>
     <string name="settings_servers_header">เซิร์ฟเวอร์</string>
     <string name="settings_servers_edit_server">แก้ไข %1$s…</string>
     <string name="settings_servers_rename_message">ใช้ชื่อนี้เฉพาะ %1$s นี้เท่านั้น หากเว้นว่างไว้จะใช้ชื่อของเซิร์ฟเวอร์เอง</string>

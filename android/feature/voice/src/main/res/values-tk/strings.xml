@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Ses</string>
     <string name="voice_replay_track_delegator">Iş tabşyryjy</string>
     <string name="voice_replay_track_tools">Gurallar</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Açary barlaň</string>
+    <string name="voice_maker_problem_add_key">Kompýuteriňize açar goşuň</string>
+    <string name="voice_maker_problem_no_credit">Kredit gutardy</string>
+    <string name="voice_maker_says_key_refused">%1$s kompýuteriňizdäki açary kabul etmedi.</string>
+    <string name="voice_maker_says_no_key">%1$s üçin kompýuteriňizde açar ýok.</string>
+    <string name="voice_maker_says_no_credit">%1$s üçin kredit galmady.</string>
+    <string name="voice_maker_says_too_long">%1$s beýle köp teksti okap bilmedi.</string>
+    <string name="voice_maker_says_unsupported">%1$s bu ses bilen okap bilmeýär.</string>
+    <string name="voice_maker_reads_instead">%1$s Siziň %2$s muny okaýar.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%2$s üçin %1$s kredit</item>
+        <item quantity="other">%2$s üçin %1$s kredit</item>
+    </plurals>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Пријављени сте преко %1$s</string>
+    <string name="settings_start_you_sign_in">Пријавите се</string>
+    <string name="settings_start_you_sign_out">Одјава</string>
+    <string name="settings_start_you_signed_out">Одјављени сте</string>
+    <string name="settings_start_you_signed_out_note">Ваши четови остају на вашем рачунару.</string>
+    <string name="settings_start_you_credit">RHOBEAR кредит: преостало %1$s</string>
+    <string name="settings_start_you_credit_unread">Тренутно није могуће прочитати ваш RHOBEAR кредит.</string>
+    <string name="settings_start_you_plan">Ваш план</string>
+    <string name="settings_start_you_plan_cancel">Откажи план</string>
+</resources>

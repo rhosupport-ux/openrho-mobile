@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Bu xabar maydonidagi mikrofon. Jonli suhbatda AI o‘zi eshitadi: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android sizni eshitadi va gapiradi; javobni shu sessiyaning o‘z modeli beradi. Kalit shart emas.</string>
+    <string name="settings_voice_page_own_key_note">O‘z %1$s kalitingiz bilan</string>
+    <string name="settings_voice_page_key_header">Jonli suhbat uchun kalitlar</string>
+    <string name="settings_voice_page_key_footer">Faqat jonli ovoz modeli bunga muhtoj. OpenAI yoki xAI kaliti shu qurilmada qoladi, Google kaliti esa kompyuteringizga qo‘yiladi. Sessiyalaringiz uchun esa istalgan provayder ishlaydi.</string>
+    <string name="settings_voice_page_key_chats">Sessiyalaringiz uchun kalitlar</string>
+    <string name="settings_voice_page_key_google">Bu Google kaliti. Google orqali suhbatlar kompyuteringizda ishlaydi: kalitni o‘sha yerga qo‘shing.</string>
+    <string name="settings_voice_page_key_chat">Bu %1$s kaliti. Ovoz uchun OpenAI kaliti kerak.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Kompyuteringizda kalit kerak</string>
+    <string name="settings_voice_page_maker_make_key">%1$s da kalit yarating</string>
+    <string name="settings_voice_page_maker_speaks_footer">Model, so‘ng ovoz tanlash — %1$s javoblaringizni shunday o‘qiydi.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Ijro tugmasi bitta gapni, taxminan %1$d belgini, %2$s dagi hisobingizdan ijro etadi.</string>
+    <string name="settings_voice_page_maker_stop">%1$s ni to‘xtatish</string>
+    <string name="settings_voice_page_maker_play_hint">Bitta gapni %1$s dagi hisobingizdan ijro etadi</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Suhbatni to‘xtatganda, %1$s so‘zlaringizni yozib oladi, kalit kompyuteringizda bo‘ladi. Agar javob bermasa, shu %2$s so‘zlari saqlanib qoladi.</string>
+    <string name="settings_voice_page_maker_reads_footer">Ko‘rayotgan sessiyangizdagi har bir tugallangan javob o‘zi o‘qiladi, kalit kompyuteringizda bo‘ladi. Provayder javob bermasa, sizning %1$s o‘qiydi va shunday deb aytadi.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Javob ostidagi Tinglash tugmasini bosib, shu yerda tanlagan provayder o‘qib berishini eshiting.</string>
+</resources>

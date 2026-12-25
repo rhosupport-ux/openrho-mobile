@@ -7,7 +7,6 @@
     <string name="settings_phone_connectors_ours_more">Naši alati. Prijavi se jednom.</string>
     <string name="settings_phone_connectors_ours_footer">Neki od alata RHOBEAR-a koriste tvoj kredit.</string>
     <string name="settings_phone_connectors_another">Još jedan, po adresi</string>
-    <string name="settings_phone_connectors_address_hint">https://primjer.hr/mcp</string>
     <string name="settings_phone_connectors_key">Ključ</string>
     <string name="settings_phone_connectors_key_show">Imam ključ</string>
     <string name="settings_phone_connectors_connect">Poveži se</string>

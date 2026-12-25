@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Kysy isoista asioista</string>
     <string name="session_guard_mode_go">Tee vain</string>
     <string name="session_guard_go_sign_description">Tee vain -tila on päällä. Mitään ei kysytä. Napauta, jos haluat taas kysymykset isoista asioista.</string>
-    <string name="session_guard_switch_on_computer">Ota se käyttöön palvelimellasi</string>
+    <string name="session_guard_switch_on_computer">Kytke se päälle tietokoneellasi</string>
     <string name="session_read_answers_aloud">Lue vastaukset ääneen</string>
     <string name="session_export">Vie</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Pysäytä</string>
     <string name="session_talk_title">Puhu Rhon kanssa</string>
     <string name="session_talk_how">Sano mitä haluat ja lopeta: Rho vastaa ääneen. Puhu sen päälle tai napauta palloa pysäyttääksesi sen.</string>
-    <string name="session_talk_stays_here">Ilmainen, ei avainta. Äänesi pysyy tässä laitteessa; vain sanat lähtevät tähän istuntoon.</string>
-    <string name="session_talk_leaves">Ei avainta. Tämä laite ei osaa vielä muuntaa puhetta sanoiksi kielelläsi, joten sen puhepalvelu tekee sen valmistajan palvelimilla. Sanat lähtevät tähän istuntoon.</string>
+    <string name="session_talk_stays_here">Ilmainen, avainta ei tarvita. Äänesi pysyy tällä laitteella; vain sanat menevät tähän keskusteluun.</string>
+    <string name="session_talk_leaves">Avainta ei tarvita. Tämä laite ei vielä pysty muuntamaan puhetta sanoiksi itse kielelläsi, joten sen puhepalvelu tekee sen valmistajan palvelimilla. Sanat menevät tähän keskusteluun.</string>
     <string name="session_talk_needs_key">Valitsemassasi äänessä ei ole vielä avainta. Siihen astut voit puhua ilmaiseksi.</string>
     <string name="session_talk_needs_update">Valitsemaasi ääntä varten tarvitset uudemmän OpenRhon koneellasi. Siihen astut voit puhua ilmaiseksi.</string>
     <string name="session_talk_start">Aloita puhuminen</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">Ladataan…</string>
     <string name="session_chat_connectors_empty">Tämä palvelin ei tarjoa liitäntöjä.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Lukee vähän lisää: %1$s tokenia</string>
+    <string name="session_chat_connectors_each">Lukee hieman enemmän: %1$s tokenia</string>
     <string name="session_chat_connectors_not_ready">Ei yhdistetty</string>
     <string name="session_chat_connectors_connect_hint">Yhdistä se palvelimellasi.</string>
     <!-- %1$s is a rounded number, such as 290. -->

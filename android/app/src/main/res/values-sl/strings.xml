@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Povezava s strežnikom %1$s ni uspela</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s ni dosegljiv</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">Strežnik</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Ime</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Paket v tem računu Google pripada drugemu računu RHOBEAR. Za uporabo se prijavite z njim.</string>
     <string name="app_plans_paid_not_open">Plačali ste, vendar vašega paketa še nismo mogli odpreti. Ne boste plačali dvakrat.</string>
     <string name="app_plans_failed">Paketa ni bilo mogoče pridobiti. Poskusite znova.</string>
+    <string name="app_plans_you_renews">Podaljša se %1$s</string>
+    <string name="app_plans_you_ends">Konča se %1$s</string>
+    <string name="app_plans_you_google">Ta paket upravlja Google, zato ga prekličete na Googlovi strani.</string>
+    <string name="app_plans_you_ended">Vaš paket se konča %1$s. Do takrat ohranite vse.</string>
+    <string name="app_plans_cancel_title">Prekličem %1$s?</string>
+    <string name="app_plans_cancel_did_since">Kaj ste z njim naredili od %1$s</string>
+    <string name="app_plans_cancel_did">Kaj ste z njim naredili</string>
+    <string name="app_plans_cancel_until">Vaš paket velja do %1$s. Do takrat ohranite vse. Po tem se dobroimetje iz tega paketa izteče.</string>
+    <string name="app_plans_cancel_credit">Dobroimetje, ki ste ga kupili sami, ostane vaše.</string>
+    <string name="app_plans_cancel_why">Zakaj? Samo če želite povedati.</string>
+    <string name="app_plans_cancel_why_costs">Preveč stane</string>
+    <string name="app_plans_cancel_why_unused">Premalo ga uporabljam</string>
+    <string name="app_plans_cancel_why_missing">Nekaj manjka</string>
+    <string name="app_plans_cancel_why_broken">Nekaj ni delovalo</string>
+    <string name="app_plans_cancel_why_once">Potreboval sem ga le enkrat</string>
+    <string name="app_plans_cancel_keep">Ohrani moj paket</string>
+    <string name="app_plans_cancel_at_google">Prekliči pri Googlu</string>
     <string name="app_plans_delete_first">Google Play še podaljšuje vaš paket. Najprej ga prekličite tam, nato izbrišite račun.</string>
     <string name="app_pairing_invalid_code">To ni koda za seznanjanje OpenRho. V namizni aplikaciji OpenRho na svojem strežniku odprite Nastavitve → Seznanjanje, nato skenirajte kodo QR ali kopirajte povezavo.</string>
     <string name="app_pairing_unusable_address">Naslova »%1$s« iz te kode za seznanjanje ni mogoče uporabiti, ker %2$s.</string>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Удалено: %1$s. Освобождено %2$s.</string>
+    <string name="settings_phone_models_note_deleted">Удалено: %1$s.</string>
+    <string name="settings_phone_models_empty">На этом %1$s пока ничего нет.</string>
+    <string name="settings_phone_models_empty_offered">На этом %1$s пока ничего нет. Сюда подойдут модели из раздела «Хорошо подходят».</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Автор удалил этот файл. Ничего не сохранено. Удалите его из списка.</string>
+    <string name="settings_phone_models_wrong_file">Контрольная сумма файла не совпала, поэтому он был удалён. Ничего не сохранено. Попробуйте снова.</string>
+    <string name="settings_phone_models_remove">Удалить</string>
+    <string name="settings_phone_models_delete_title">Удалить эту модель?</string>
+    <string name="settings_phone_models_delete_message_empty">Модель будет удалена из списка. Позже её можно загрузить снова.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face не принял ключ, сохранённый на этом %1$s. Вставьте новый ниже.</string>
+    <string name="settings_phone_models_files_none">У этой модели нет файлов, которые может прочитать этот %1$s.</string>
+
+    <string name="settings_phone_models_own_key">Использовать свой ключ</string>
+    <string name="settings_phone_models_key_title">Ключ Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Для этой модели нужен ключ</string>
+    <string name="settings_phone_models_key_field">Ваш ключ Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Ключ сохранён. Вставьте другой, чтобы изменить его.</string>
+    <string name="settings_phone_models_key_check">Проверить ключ</string>
+    <string name="settings_phone_models_key_works">Hugging Face принимает этот ключ.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face не принял этот ключ. Проверьте его на сайте и вставьте снова.</string>
+    <string name="settings_phone_models_key_none">Ключ ещё не сохранён. Сначала вставьте ключ.</string>
+    <string name="settings_phone_models_key_offline">Нет интернета, поэтому проверить ключ сейчас нельзя. Попробуйте снова, когда появится сеть.</string>
+    <string name="settings_phone_models_key_failed">Не удалось проверить ключ. Попробуйте снова.</string>
+</resources>

@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Was erlaubt ist</string>
-    <string name="settings_may_do_every_chat">Alle Sitzungen</string>
-    <string name="settings_may_do_every_chat_footer">Ändere es für eine Sitzung in deren Menü. Für alle Sitzungen änderst du es auf deinem Server.</string>
+    <string name="settings_may_do_every_chat">Jeder Chat</string>
+    <string name="settings_may_do_every_chat_footer">Für einen Chat im Menü dieses Chats ändern. Für alle Chats an deinem Computer ändern.</string>
     <string name="settings_may_do_mode_ask">Erst nachfragen</string>
     <string name="settings_may_do_mode_big">Bei Größerem nachfragen</string>
     <string name="settings_may_do_mode_go">Einfach loslegen</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s widerrufen</string>
     <string name="settings_may_do_take_back_footer">Widerrufst du etwas, wird wieder nachgefragt.</string>
-    <string name="settings_may_do_place_chat">In einer Sitzung</string>
+    <string name="settings_may_do_place_chat">In einem Chat</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">Im Ordner %1$s</string>
     <string name="settings_may_do_place_one_folder">In einem Ordner</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Mit %1$s</string>
     <string name="settings_may_do_place_one_connector">Mit einem Konnektor</string>
-    <string name="settings_may_do_place_everywhere">Überall auf diesem Server</string>
-    <string name="settings_may_do_place_computer">Auf diesem Server</string>
+    <string name="settings_may_do_place_everywhere">Überall auf diesem Computer</string>
+    <string name="settings_may_do_place_computer">Auf diesem Computer</string>
     <string name="settings_may_do_load_failed_title">Was erlaubt ist, konnte nicht geladen werden</string>
-    <string name="settings_may_do_update_title">OpenRho auf deinem Server aktualisieren</string>
+    <string name="settings_may_do_update_title">OpenRho auf deinem Computer aktualisieren</string>
     <string name="settings_may_do_update_description">In dieser Version gibt es diese Liste noch nicht.</string>
 </resources>

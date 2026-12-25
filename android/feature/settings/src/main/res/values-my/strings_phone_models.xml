@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s ကို ဖျက်လိုက်ပါပြီ။ %2$s နေရာလွတ် ပြန်ရပါပြီ။</string>
+    <string name="settings_phone_models_note_deleted">%1$s ကို ဖျက်လိုက်ပါပြီ။</string>
+    <string name="settings_phone_models_empty">ဤ %1$s တွင် ဘာမှ မရှိသေးပါ။</string>
+    <string name="settings_phone_models_empty_offered">ဤ %1$s တွင် ဘာမှ မရှိသေးပါ။ “ဤနေရာတွင် ကောင်းစွာ အလုပ်လုပ်သည်” အောက်ရှိ မော်ဒယ်များနှင့် ကိုက်ညီပါသည်။</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">ဖန်တီးသူက ဤဖိုင်ကို ဖယ်ရှားလိုက်ပါပြီ။ မည်သည့်အရာမှ မသိမ်းဆည်းထားပါ။ စာရင်းမှ ဖယ်ရှားလိုက်ပါ။</string>
+    <string name="settings_phone_models_wrong_file">ဖိုင်သည် ၎င်း၏ လက်ဗွေရာနှင့် မကိုက်ညီသဖြင့် စွန့်ပစ်လိုက်ပါပြီ။ မည်သည့်အရာမှ မသိမ်းထားပါ။ ပြန်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_remove">ဖယ်ရှားပါ</string>
+    <string name="settings_phone_models_delete_title">ဤမော်ဒယ်ကို ဖျက်မလား?</string>
+    <string name="settings_phone_models_delete_message_empty">ဤမော်ဒယ်ကို စာရင်းမှ ဖယ်ရှားပါမည်။ နောက်မှ ပြန်ယူနိုင်ပါသည်။</string>
+    <string name="settings_phone_models_search_wrong_key">ဤ %1$s တွင် သိမ်းထားသော သော့ကို Hugging Face က လက်မခံပါ။ အောက်တွင် အသစ်တစ်ခု ကူးထည့်ပါ။</string>
+    <string name="settings_phone_models_files_none">ဤမော်ဒယ်တွင် ဤ %1$s ဖတ်နိုင်သော ဖိုင် မရှိပါ။</string>
+
+    <string name="settings_phone_models_own_key">ကိုယ်ပိုင်သော့ကို သုံးပါ</string>
+    <string name="settings_phone_models_key_title">သင့် Hugging Face သော့</string>
+    <string name="settings_phone_models_key_asked">ဤမော်ဒယ်သည် သော့တစ်ခု လိုအပ်ပါသည်</string>
+    <string name="settings_phone_models_key_field">သင့် Hugging Face သော့</string>
+    <string name="settings_phone_models_key_saved">သော့တစ်ခု သိမ်းထားပြီးပါပြီ။ ပြောင်းရန် အခြားတစ်ခု ကူးထည့်ပါ။</string>
+    <string name="settings_phone_models_key_check">သော့ကို စစ်ပါ</string>
+    <string name="settings_phone_models_key_works">Hugging Face က ဤသော့ကို လက်ခံပါသည်။</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face က ထိုသော့ကို လက်မခံပါ။ စာမျက်နှာတွင် စစ်ဆေးပြီးနောက် ထပ်မံ ကူးထည့်ပါ။</string>
+    <string name="settings_phone_models_key_none">သော့ မသိမ်းရသေးပါ။ သင့်သော့ကို အရင် ကူးထည့်ပါ။</string>
+    <string name="settings_phone_models_key_offline">အင်တာနက် မရှိသေးသောကြောင့် သော့ကို အခု မစစ်ဆေးနိုင်ပါ။ အင်တာနက် ရသောအခါ ပြန်ကြိုးစားပါ။</string>
+    <string name="settings_phone_models_key_failed">သော့ကို စစ်ဆေး၍ မရပါ။ ပြန်ကြိုးစားပါ။</string>
+</resources>

@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Rödd</string>
     <string name="voice_replay_track_delegator">Verkúthlutari</string>
     <string name="voice_replay_track_tools">Verkfæri</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Athuga lykilinn</string>
+    <string name="voice_maker_problem_add_key">Bæta við lykli á tölvunni þinni</string>
+    <string name="voice_maker_problem_no_credit">Inneign búin</string>
+    <string name="voice_maker_says_key_refused">%1$s tók ekki við lyklinum á tölvunni þinni.</string>
+    <string name="voice_maker_says_no_key">%1$s er ekki með lykil á tölvunni þinni.</string>
+    <string name="voice_maker_says_no_credit">%1$s á enga inneign eftir.</string>
+    <string name="voice_maker_says_too_long">%1$s gat ekki lesið svona mikinn texta.</string>
+    <string name="voice_maker_says_unsupported">%1$s getur ekki lesið með þessari rödd.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s hjá þér les þetta.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit á %2$s</item>
+        <item quantity="other">%1$s kredit á %2$s</item>
+    </plurals>
 </resources>

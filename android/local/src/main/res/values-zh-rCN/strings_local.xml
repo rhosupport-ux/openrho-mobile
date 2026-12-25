@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">无法删除此会话</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">仍在回答中。请先停止，或稍等。</string>
+    <string name="local_answering_elsewhere">另一个会话仍在回答。请先停止那个，或稍等。</string>
+    <string name="local_text_only">此 %1$s 上的模型只能读取文本。请把这条发送到你的电脑。</string>
+    <string name="local_no_words">模型在回答前就停了。换个说法再说一遍，或选一个更大的模型。</string>
+    <string name="local_model_stopped">此 %1$s 上的模型已停止。重新发送这条消息，或选一个更小的模型。</string>
+    <string name="local_left_the_app">你离开应用后，回答就停了。此 %1$s 上的模型只有在应用打开时才能回答。</string>
+    <string name="local_tool_stopped">已停止</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">登录已关闭，所以没有做任何更改。准备好后再点一次。</string>
+    <string name="local_connector_sign_in_failed">在这里登录没成功。如果连接器的提供方给了你密钥，把它粘贴进来再试一次。</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">这个地址没有响应。请检查地址，以及此 %1$s 是否连着互联网。</string>
+</resources>

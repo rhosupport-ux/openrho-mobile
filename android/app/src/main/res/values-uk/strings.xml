@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Не вдалося підключитися до %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Не вдалося підключитися до %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">сервера</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Назва</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Тариф у цьому обліковому записі Google належить іншому обліковому запису RHOBEAR. Увійдіть у нього, щоб ним користуватися.</string>
     <string name="app_plans_paid_not_open">Ви заплатили, але нам ще не вдалося відкрити ваш тариф. Двічі платити не доведеться.</string>
     <string name="app_plans_failed">Не вдалося отримати тариф. Спробуйте ще раз.</string>
+    <string name="app_plans_you_renews">Поновиться %1$s</string>
+    <string name="app_plans_you_ends">Закінчиться %1$s</string>
+    <string name="app_plans_you_google">Цей тариф оформлено через Google, тому скасувати його можна на сторінці Google.</string>
+    <string name="app_plans_you_ended">Ваш тариф закінчиться %1$s. Доти все залишається у вас.</string>
+    <string name="app_plans_cancel_title">Скасувати %1$s?</string>
+    <string name="app_plans_cancel_did_since">Що ви зробили з ним з %1$s</string>
+    <string name="app_plans_cancel_did">Що ви зробили з ним</string>
+    <string name="app_plans_cancel_until">Ваш тариф діє до %1$s. Доти все залишається у вас. Після цього кредити за цим тарифом закінчаться.</string>
+    <string name="app_plans_cancel_credit">Придбані вами кредити залишаються у вас.</string>
+    <string name="app_plans_cancel_why">Чому? Лише якщо хочете сказати.</string>
+    <string name="app_plans_cancel_why_costs">Занадто дорого</string>
+    <string name="app_plans_cancel_why_unused">Рідко користуюся</string>
+    <string name="app_plans_cancel_why_missing">Чогось не вистачає</string>
+    <string name="app_plans_cancel_why_broken">Щось не працювало</string>
+    <string name="app_plans_cancel_why_once">Знадобилося лише раз</string>
+    <string name="app_plans_cancel_keep">Залишити тариф</string>
+    <string name="app_plans_cancel_at_google">Скасувати в Google</string>
     <string name="app_plans_delete_first">Google Play ще поновлює ваш тариф. Спершу скасуйте його там, а потім видаліть обліковий запис.</string>
     <string name="app_pairing_invalid_code">Це не код сполучення OpenRho. У десктопній версії OpenRho на вашому сервері відкрийте Налаштування → Сполучення, потім скануйте його QR-код або скопіюйте посилання.</string>
     <string name="app_pairing_unusable_address">Не вдалося використати адресу «%1$s» із цього коду сполучення: вона %2$s.</string>

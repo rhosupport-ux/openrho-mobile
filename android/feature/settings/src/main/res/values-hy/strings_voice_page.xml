@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Դա հաղորդագրության դաշտի խոսափողն է։ Ուղիղ զրույցի ժամանակ AI-ն ինքն է լսում՝ %1$s։</string>
+    <string name="settings_voice_page_free_note">Android-ը լսում և խոսում է ձեզ հետ, պատասխանում է այս չատի մոդելը։ Առանց բանալու։</string>
+    <string name="settings_voice_page_own_key_note">Ձեր սեփական %1$s բանալիով</string>
+    <string name="settings_voice_page_key_header">Բանալիներ ուղիղ զրույցի համար</string>
+    <string name="settings_voice_page_key_footer">Այն պետք է միայն ուղիղ ձայնային մոդելին։ OpenAI-ի կամ xAI-ի բանալին մնում է այս սարքում, իսկ Google-ի բանալին՝ ձեր համակարգչում։ Ձեր չատերի համար կաշխատի ցանկացած մատակարար։</string>
+    <string name="settings_voice_page_key_chats">Բանալիներ ձեր չատերի համար</string>
+    <string name="settings_voice_page_key_google">Դա Google-ի բանալի է։ Google-ով զրույցներն անցնում են ձեր համակարգչով. ավելացրեք բանալին այնտեղ։</string>
+    <string name="settings_voice_page_key_chat">Դա %1$s-ի բանալի է։ Ձայնի համար անհրաժեշտ է OpenAI-ի բանալի։</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Պահանջվում է բանալի ձեր համակարգչում</string>
+    <string name="settings_voice_page_maker_make_key">Ստեղծել բանալի %1$s-ում</string>
+    <string name="settings_voice_page_maker_speaks_footer">Մոդել, ապա ձայն ընտրելով՝ %1$s-ը կարդում է ձեր պատասխանները։</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Նվագարկման կոճակը նվագարկում է մեկ նախադասություն (մոտ %1$d նիշ)՝ %2$s-ի ձեր հաշվեկշռի հաշվին։</string>
+    <string name="settings_voice_page_maker_stop">Կանգնեցնել %1$s-ը</string>
+    <string name="settings_voice_page_maker_play_hint">Նվագարկում է մեկ նախադասություն %1$s-ի ձեր հաշվեկշռի հաշվին</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Երբ դադարում եք խոսել, %1$s-ը գրի է առնում ձեր խոսքը՝ օգտագործելով ձեր համակարգչի բանալին։ Եթե այն չի պատասխանում, այս %2$s-ի խոսքերը մնում են։</string>
+    <string name="settings_voice_page_maker_reads_footer">Ձեր դիտած չատի յուրաքանչյուր ավարտված պատասխան կարդացվում է ինքնաբերաբար՝ ձեր համակարգչի բանալիով։ Եթե արտադրողը չի պատասխանում, ձեր %1$s-ն այն կարդում է և հայտնում այդ մասին։</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Հպեք «Լսել» պատասխանի տակ՝ այն այստեղ ընտրված արտադրողի կողմից լսելու համար։</string>
+</resources>

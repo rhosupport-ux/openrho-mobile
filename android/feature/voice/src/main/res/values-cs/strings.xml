@@ -201,14 +201,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Zkontrolovat klíč</string>
-    <string name="voice_maker_problem_add_key">Přidat klíč na svém serveru</string>
+    <string name="voice_maker_problem_add_key">Přidejte klíč na svém počítači</string>
     <string name="voice_maker_problem_no_credit">Kredit došel</string>
     <string name="voice_maker_problem_busy">Vytíženo. Zkuste to znovu za chvíli.</string>
     <string name="voice_maker_problem_too_long">Příliš dlouhé</string>
     <string name="voice_maker_problem_unsupported">Tento model to nepodporuje.</string>
     <string name="voice_maker_problem_maker_down">Neodpovídá</string>
-    <string name="voice_maker_says_key_refused">%1$s nepřijal klíč na vašem serveru.</string>
-    <string name="voice_maker_says_no_key">%1$s nemá klíč na vašem serveru.</string>
+    <string name="voice_maker_says_key_refused">%1$s nepřijal klíč na vašem počítači.</string>
+    <string name="voice_maker_says_no_key">%1$s nemá klíč na vašem počítači.</string>
     <string name="voice_maker_says_no_credit">%1$s došel kredit.</string>
     <string name="voice_maker_says_busy">%1$s je teď vytížené.</string>
     <string name="voice_maker_says_too_long">%1$s nemůže přečíst tolik textu.</string>

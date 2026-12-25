@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Это микрофон в поле сообщения. В голосовом звонке ИИ слушает сам: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android слушает и говорит, отвечает модель этого чата. Ключ не нужен.</string>
+    <string name="settings_voice_page_own_key_note">Со своим ключом %1$s</string>
+    <string name="settings_voice_page_key_header">Ключи для голосовых звонков</string>
+    <string name="settings_voice_page_key_footer">Ключ нужен только для голосовой модели. Ключ OpenAI или xAI хранится на этом устройстве, а ключ Google — на вашем компьютере. Для чатов подойдёт любой провайдер.</string>
+    <string name="settings_voice_page_key_chats">Ключи для ваших чатов</string>
+    <string name="settings_voice_page_key_google">Это ключ Google. Звонки Google работают через ваш компьютер: добавьте ключ на нём.</string>
+    <string name="settings_voice_page_key_chat">Это ключ %1$s. Для голосового режима нужен ключ OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Нужен ключ на вашем компьютере</string>
+    <string name="settings_voice_page_maker_make_key">Создать ключ на %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Выберите модель, затем голос, чтобы %1$s озвучивал ответы.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Кнопка воспроизведения проигрывает одно предложение (около %1$d символов) за счёт вашего баланса в %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Остановить %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Воспроизводит одно предложение за счёт баланса в %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Когда вы закончите говорить, %1$s запишет ваши слова с помощью ключа на компьютере. Если ответа нет, останутся слова из %2$s.</string>
+    <string name="settings_voice_page_maker_reads_footer">Каждый готовый ответ в открытом чате озвучивается автоматически с помощью ключа на компьютере. Если сервис не отвечает, ваш %1$s озвучит текст и сообщит об этом.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Нажмите «Слушать» под ответом, чтобы его озвучил выбранный здесь сервис.</string>
+</resources>

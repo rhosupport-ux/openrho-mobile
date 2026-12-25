@@ -107,13 +107,13 @@
     <string name="settings_keydoor_let_in">Atļaut piekļuvi šim tālrunim</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s vēl nezina šo tālruni. Atļaut to vienreiz, pēc tam tur redzēsi tā pakalpojumus un vari pievienot atslēgas jebkurviet.</string>
     <string name="settings_keydoor_start">Skenēt kodu</string>
-    <string name="settings_keydoor_hint">Datorā atvērt sadaļu Machines programmā OpenRho un izvēlēties \"Atļaut tālrunim pievienot atslēgas\".</string>
+    <string name="settings_keydoor_hint">Savā datorā OpenRho atver Machines un izvēlies Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Nav kameras?</string>
     <string name="settings_keydoor_use_digits">Izmantot skaitli vietā</string>
-    <string name="settings_keydoor_without_camera">Datorā atvērt sadaļu Machines programmā OpenRho un izvēlēties \"Atļaut tālrunim pievienot atslēgas\". Darbojas arī ar skaitli.</string>
-    <string name="settings_keydoor_camera_off">Atļat kameras piekļuvi iestatījumos, lai skenētu kodu datorā, vai izmanto skaitli vietā.</string>
-    <string name="settings_keydoor_digits">Datorā, zem koda, izvēlēties \"Nav kameras?\" un ievadīt šo skaitli:</string>
-    <string name="settings_keydoor_answer">Pēc tam ievadīt četrus ciparus, kurus parāda dators:</string>
+    <string name="settings_keydoor_without_camera">Savā datorā OpenRho atver Machines un izvēlies Let a Phone Add Keys. Tas darbojas arī ar skaitli.</string>
+    <string name="settings_keydoor_camera_off">Iestatījumos atļauj piekļuvi kamerai, lai datorā noskenētu kodu, vai tā vietā izmanto skaitli.</string>
+    <string name="settings_keydoor_digits">Savā datorā zem koda izvēlies „Nav kameras?” un ievadi šo skaitli:</string>
+    <string name="settings_keydoor_answer">Pēc tam ievadi četrus ciparus, ko rāda dators:</string>
     <string name="settings_keydoor_answer_label">Četri cipari</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="zero">Nepareizi cipari. Atlikusi %1$d mēģinājumu.</item>
@@ -123,10 +123,10 @@
     <string name="settings_keydoor_scan_instead">Skenēt kodu vietā</string>
     <string name="settings_keydoor_connecting">Savienojums ar %1$s…</string>
     <string name="settings_keydoor_connected">Savienots ar %1$s</string>
-    <string name="settings_keydoor_other_code">Tas ir cits kods. Skenē kodu, kas ir zem \"Atļaut tālrunim pievienot atslēgas\" datorā.</string>
+    <string name="settings_keydoor_other_code">Tas ir cits kods. Noskenē to, kas datorā redzams zem Let a Phone Add Keys.</string>
     <string name="settings_keydoor_unsupported">OpenRho %1$s ir par vecs šim. Atjaunini to tur un mēģini vēlreiz.</string>
-    <string name="settings_keydoor_closed">Šis kods ir beidzies. Datorā vēlreiz izvēlēties \"Atļaut tālrunim pievienot atslēgas\".</string>
-    <string name="settings_keydoor_not_that_computer">%1$s nav dators, kurš parāda kodu, tāpēc nekas nav savienots. Pirmkārt pāriet uz šo datoru, tad mēģini vēlreiz.</string>
+    <string name="settings_keydoor_closed">Koda derīguma laiks ir beidzies. Savā datorā vēlreiz izvēlies Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nav tas dators, kurā redzams kods, tāpēc nekas netika savienots. Vispirms pārslēdzies uz to datoru un tad mēģini vēlreiz.</string>
     <string name="settings_keydoor_wrong_digits">Trīs nepareizi mēģinājumi. Sāci no jauna ar jauniem cipariem.</string>
     <string name="settings_keydoor_unreachable">Nevar sasakties ar %1$s. Pārbaudi, vai tas ir ieslēgts un OpenRho ir atvērts.</string>
     <string name="settings_keydoor_other">Nekas nestradāja. Mēģini vēlreiz.</string>
@@ -135,7 +135,7 @@
     <string name="settings_keydoor_key_format">Tas nav kā API atslēga.</string>
     <string name="settings_keydoor_key_refused">%1$s nevarēja saglabāt šo atslēgu.</string>
     <string name="settings_keydoor_key_footer">Tikai %1$s var atvērt atslēgu. To ir saglabāts tur, un neviens tālrunis nevar to lasīt atpakaļ.</string>
-    <string name="settings_keydoor_away_footer">Atslēgas ir saglabātas %1$s. No šejienes vari pievienot OpenAI un Google atslēgas. Visu citu daro dators.</string>
+    <string name="settings_keydoor_away_footer">Atslēgas tiek saglabātas %1$s. Šeit vari pievienot OpenAI un Google atslēgas. Viss pārējais tiek darīts datorā.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Savienojumi</string>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_may_never">Nekad</string>
     <string name="settings_connectors_may_reads">Lasīt</string>
     <string name="settings_connectors_allow_title">Atļaut %1$s?</string>
-    <string name="settings_connectors_allow_away">Lietos %1$s bez jautājuma, arī datorā.</string>
+    <string name="settings_connectors_allow_away">Tas izmantos %1$s, tev nejautājot, arī tavā datorā.</string>
     <string name="settings_connectors_no_lock">Šim tālrunim nav ekrāna slēdzija. Iestatiet slēdzu Android iestatījumos, pēc tam izvēlieties Atļauts vēlreiz.</string>
     <string name="settings_connectors_may_note">Jautāt: aģenti jautā katru reizi pirms lietošanas. Atļauts: jautā tikai pirms sūtīšanas vai dzēšanas. Nekad: nekāds aģents to nelieto. Lasīt, līdz izvēlēsies: aģenti to lasa un jautā pirms izmaiņām.</string>
     <string name="settings_connectors_change_failed">Neizdevās mainīt %1$s</string>
@@ -389,7 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Lai redzētu vai noņemtu tālruni, kas var sasniedzēt serveri, atveriet Machines OpenRbo tur.</string>
+    <string name="settings_servers_phones_footer">Lai skatītu vai noņemtu tālruņus, kas var piekļūt datoram, tajā OpenRho atver Machines.</string>
     <string name="settings_servers_header">Serveri</string>
     <string name="settings_servers_edit_server">Rediģēt %1$s…</string>
     <string name="settings_servers_rename_message">Nosaukumu izmanto tikai šis %1$s. Atstāj tukšu, lai izmantotu paša servera nosaukumu.</string>

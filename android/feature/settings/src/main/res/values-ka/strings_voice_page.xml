@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">ეს არის მიკროფონი შეტყობინების ველში. ცოცხალი საუბრისას AI თავად გისმენთ: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android გისმენთ და ლაპარაკობს; ამ ჩატის მოდელი გპასუხობთ. გასაღების გარეშე.</string>
+    <string name="settings_voice_page_own_key_note">თქვენი %1$s-ის გასაღებით</string>
+    <string name="settings_voice_page_key_header">გასაღებები ცოცხალი საუბრისთვის</string>
+    <string name="settings_voice_page_key_footer">ის მხოლოდ ცოცხალი ხმის მოდელს სჭირდება. OpenAI-ს ან xAI-ს გასაღები რჩება ამ მოწყობილობაზე, ხოლო Google-ის გასაღები ინახება თქვენს კომპიუტერზე. თქვენი ჩატებისთვის ნებისმიერი პროვაიდერი გამოდგება.</string>
+    <string name="settings_voice_page_key_chats">გასაღებები თქვენი ჩატებისთვის</string>
+    <string name="settings_voice_page_key_google">ეს არის Google-ის გასაღები. Google-თან საუბარი თქვენი კომპიუტერის გავლით მუშაობს: დაამატეთ გასაღები იქ.</string>
+    <string name="settings_voice_page_key_chat">ეს არის %1$s-ის გასაღები. ხმისთვის საჭიროა OpenAI-ს გასაღები.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">საჭიროებს გასაღებს თქვენს კომპიუტერზე</string>
+    <string name="settings_voice_page_maker_make_key">შექმენით გასაღები %1$s-ზე</string>
+    <string name="settings_voice_page_maker_speaks_footer">მოდელისა და შემდეგ ხმის არჩევით განსაზღვრავთ, თუ როგორ წაიკითხავს %1$s თქვენს პასუხებს.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">დაკვრის ღილაკი დაუკრავს ერთ წინადადებას, დაახლოებით %1$d სიმბოლოს, თქვენი ბალანსით %2$s-ზე.</string>
+    <string name="settings_voice_page_maker_stop">%1$s-ის შეჩერება</string>
+    <string name="settings_voice_page_maker_play_hint">დაუკრავს ერთ წინადადებას თქვენი ბალანსით %1$s-ზე</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">როცა საუბარს დაასრულებთ, %1$s ჩაიწერს თქვენს სიტყვებს თქვენს კომპიუტერზე არსებული გასაღებით. თუ ის არ გიპასუხებთ, დარჩება ამ %2$s-ის სიტყვები.</string>
+    <string name="settings_voice_page_maker_reads_footer">მიმდინარე ჩატში ყოველი დასრულებული პასუხი თავისით იკითხება თქვენს კომპიუტერზე არსებული გასაღებით. თუ შემქმნელი არ პასუხობს, მას თქვენი %1$s წაიკითხავს და შეგატყობინებთ.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">შეეხეთ „მოსმენას“ პასუხის ქვეშ, რათა მოისმინოთ ის აქ არჩეული შემქმნელის წაკითხვით.</string>
+</resources>

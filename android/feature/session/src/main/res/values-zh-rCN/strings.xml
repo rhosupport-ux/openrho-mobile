@@ -2,12 +2,24 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">运行中</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <!-- %1$s is a time of day -->
+    <!-- The limit of the person's plan -->
+    <string name="session_state_stopped">已停止</string>
+    <string name="session_state_stopped_error">已停止：发生错误</string>
+    <string name="session_state_stopped_credit">已停止：余额不足</string>
+    <string name="session_state_stopped_limit">已停止：超出套餐限制</string>
+    <string name="session_state_stopped_by_you">已停止：由你停止</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <!-- %1$s is the name of a branch -->
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">显示运行中的子代理、脚本和 Shell</string>
     <string name="session_background_work_collapsed_description">已折叠</string>
     <string name="session_background_work_expanded_description">已展开</string>
     <string name="session_background_work_open_subagent_label">打开子代理的会话</string>
     <string name="session_background_work_show_shell_label">显示 Shell 输出</string>
+    <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">显示目标</string>
     <string name="session_goal_following">目标进行中</string>
@@ -80,6 +92,13 @@
     <string name="session_fork">创建分支会话</string>
     <string name="session_toggle_on_description">开启</string>
     <string name="session_toggle_off_description">关闭</string>
+    <string name="session_guard_menu_title">允许自主操作的程度？</string>
+    <string name="session_guard_mode_ask">先询问我</string>
+    <string name="session_guard_mode_big">重大操作时询问</string>
+    <string name="session_guard_mode_go">直接执行</string>
+    <string name="session_guard_go_sign_description">已开启“直接执行”。不会询问任何事项。点击可恢复在重大操作时询问。</string>
+    <string name="session_guard_switch_on_computer">在你的服务器上开启它</string>
+    <string name="session_read_answers_aloud">朗读回答</string>
     <string name="session_export">导出</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +107,8 @@
     <string name="session_sheet_unknown_description">未知</string>
     <string name="session_sheet_context_tokens">%1$s 个词元</string>
     <string name="session_sheet_cost">费用</string>
+    <string name="session_timers_delete">删除定时器</string>
+    <string name="session_timers_delete_title">要删除此定时器吗？</string>
     <string name="session_sheet_media">媒体</string>
     <string name="session_sheet_media_value">文件和链接</string>
     <string name="session_delete_session">删除会话</string>
@@ -148,6 +169,7 @@
     <string name="session_menu_export_expanded_description">已展开</string>
     <string name="session_menu_export_collapsed_description">已折叠</string>
     <string name="session_info">会话信息</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
     <string name="session_load_failed_title">无法加载会话</string>
     <string name="session_location_share_failed_title">无法分享位置</string>
@@ -244,6 +266,10 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">发送消息</string>
     <string name="session_stop_description">停止</string>
+    <string name="session_talk_how">说出你想说的内容并稍作停顿：Rho 会语音回答。直接说话打断或轻按圆球即可停止。</string>
+    <string name="session_talk_stays_here">免费，无需密钥。你的语音只留在这台设备上；只有文字会发到这个会话。</string>
+    <string name="session_talk_leaves">无需密钥。这台设备还无法自己把你的语言语音转成文字，所以它的语音服务会在厂商的服务器上完成这一步。文字会发到这个会话。</string>
+    <string name="session_talk_needs_key">你选择的声音暂无密钥。在此之前你可以免费通话。</string>
     <string name="session_start_voice_call_description">发起语音通话</string>
     <string name="session_model_level_default">默认</string>
 
@@ -279,6 +305,11 @@
     <string name="session_move_failed_reason">无法移动会话</string>
     <string name="session_delivery_waiting_to_send">等待发送</string>
     <string name="session_create_failed">无法创建会话。</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <!-- %1$s is the connector's name. -->
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">读取会多一点：%1$s 个词元</string>
+    <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_switch_agent_failed">无法切换智能体：%1$s</string>
     <string name="session_switch_model_failed">无法切换模型：%1$s</string>
     <string name="session_pending_send_now_failed_details">无法立即发送待发送消息：%1$s</string>

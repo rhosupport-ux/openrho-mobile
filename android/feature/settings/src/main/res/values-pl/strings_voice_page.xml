@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">To mikrofon w polu wiadomości. W rozmowie na żywo AI słucha samodzielnie: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android słucha i mówi; odpowiada model tego czatu. Bez klucza.</string>
+    <string name="settings_voice_page_own_key_note">Z własnym kluczem %1$s</string>
+    <string name="settings_voice_page_key_header">Klucze do rozmów na żywo</string>
+    <string name="settings_voice_page_key_footer">Wymaga go tylko model głosu na żywo. Klucz OpenAI lub xAI pozostaje na tym urządzeniu, klucz Google trafia na Twój komputer. W czatach działa dowolny dostawca.</string>
+    <string name="settings_voice_page_key_chats">Klucze do Twoich czatów</string>
+    <string name="settings_voice_page_key_google">To klucz Google. Rozmowy Google działają przez Twój komputer: dodaj klucz tam.</string>
+    <string name="settings_voice_page_key_chat">To klucz %1$s. Głos wymaga klucza OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Wymaga klucza na Twoim komputerze</string>
+    <string name="settings_voice_page_maker_make_key">Utwórz klucz w %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Wybór modelu, a potem głosu określa, jak %1$s czyta odpowiedzi.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Przycisk odtwarzania odtwarza jedno zdanie (ok. %1$d znaków), korzystając ze środków w %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Zatrzymaj %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Odtwarza jedno zdanie, korzystając ze środków w %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Gdy przestaniesz mówić, %1$s zapisze Twoje słowa za pomocą klucza na Twoim komputerze. Jeśli nie odpowie, słowa z tego %2$s pozostaną.</string>
+    <string name="settings_voice_page_maker_reads_footer">Każda gotowa odpowiedź w przeglądanym czacie jest odczytywana automatycznie za pomocą klucza na Twoim komputerze. Jeśli dostawca nie odpowie, odczyta ją Twój %1$s i o tym poinformuje.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Dotknij Słuchaj pod odpowiedzią, aby przeczytał ją wybrany tutaj dostawca.</string>
+</resources>

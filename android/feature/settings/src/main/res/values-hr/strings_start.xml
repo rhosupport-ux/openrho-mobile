@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Prijava</string>
     <string name="settings_start_you_sign_out">Odjava</string>
     <string name="settings_start_you_signed_out">Odjavljeni</string>
-    <string name="settings_start_you_signed_out_note">Vaše sesije ostaju na vašem računalu.</string>
+    <string name="settings_start_you_signed_out_note">Vaši razgovori ostaju na vašem računalu.</string>
     <string name="settings_start_you_about">O vama</string>
     <string name="settings_start_you_about_note">Što radite, kako to želite vidjeti, što povezati</string>
     <string name="settings_start_you_credit">RHOBEAR kredit: preostalo %1$s</string>

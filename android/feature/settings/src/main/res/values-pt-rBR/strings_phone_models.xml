@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s excluído. %2$s livres novamente.</string>
+    <string name="settings_phone_models_note_deleted">%1$s excluído.</string>
+    <string name="settings_phone_models_empty">Ainda não há nada neste %1$s.</string>
+    <string name="settings_phone_models_empty_offered">Ainda não há nada neste %1$s. Os modelos em Funciona bem aqui são compatíveis.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">O criador removeu este arquivo. Nada foi salvo. Remova-o da lista.</string>
+    <string name="settings_phone_models_wrong_file">O arquivo não correspondeu à verificação e foi descartado. Nada foi mantido. Tente novamente.</string>
+    <string name="settings_phone_models_remove">Remover</string>
+    <string name="settings_phone_models_delete_title">Excluir este modelo?</string>
+    <string name="settings_phone_models_delete_message_empty">Este modelo será removido da lista. Você pode obtê-lo novamente depois.</string>
+    <string name="settings_phone_models_search_wrong_key">O Hugging Face não aceitou a chave salva neste %1$s. Cole uma nova abaixo.</string>
+    <string name="settings_phone_models_files_none">Este modelo não tem nenhum arquivo que este %1$s possa ler.</string>
+
+    <string name="settings_phone_models_own_key">Usar minha própria chave</string>
+    <string name="settings_phone_models_key_title">Sua chave do Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Este modelo pede uma chave</string>
+    <string name="settings_phone_models_key_field">Sua chave do Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Uma chave está salva. Cole outra para alterá-la.</string>
+    <string name="settings_phone_models_key_check">Verificar chave</string>
+    <string name="settings_phone_models_key_works">O Hugging Face aceita esta chave.</string>
+    <string name="settings_phone_models_key_wrong">O Hugging Face não aceitou essa chave. Verifique-a na página e cole-a novamente.</string>
+    <string name="settings_phone_models_key_none">Nenhuma chave salva ainda. Cole sua chave primeiro.</string>
+    <string name="settings_phone_models_key_offline">Sem internet, não é possível verificar a chave agora. Tente novamente quando tiver conexão.</string>
+    <string name="settings_phone_models_key_failed">Não foi possível verificar a chave. Tente novamente.</string>
+</resources>

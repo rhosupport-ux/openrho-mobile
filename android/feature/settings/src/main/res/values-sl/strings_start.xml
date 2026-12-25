@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Prijavljeni z %1$s</string>
+    <string name="settings_start_you_sign_in">Prijava</string>
+    <string name="settings_start_you_sign_out">Odjava</string>
+    <string name="settings_start_you_signed_out">Odjavljeni</string>
+    <string name="settings_start_you_signed_out_note">Vaši klepeti ostanejo na vašem računalniku.</string>
+    <string name="settings_start_you_credit">Dobroimetje RHOBEAR: še %1$s</string>
+    <string name="settings_start_you_credit_unread">Dobroimetja RHOBEAR trenutno ni bilo mogoče prebrati.</string>
+    <string name="settings_start_you_plan">Vaš paket</string>
+    <string name="settings_start_you_plan_cancel">Prekliči paket</string>
+</resources>

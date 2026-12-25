@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Þetta er hljóðneminn í skilaboðareitnum. Í beinu samtali hlustar gervigreindin sjálf: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android heyrir í þér og talar; líkan þessa spjalls svarar. Enginn lykill.</string>
+    <string name="settings_voice_page_own_key_note">Með þínum eigin %1$s-lykli</string>
+    <string name="settings_voice_page_key_header">Lyklar fyrir bein samtöl</string>
+    <string name="settings_voice_page_key_footer">Aðeins beint raddlíkan þarf lykil. OpenAI- eða xAI-lykill helst í þessu tæki, Google-lykill fer á tölvuna þína. Allir veitendur virka fyrir spjöllin þín.</string>
+    <string name="settings_voice_page_key_chats">Lyklar fyrir spjöllin þín</string>
+    <string name="settings_voice_page_key_google">Þetta er Google-lykill. Google-samtöl keyra í gegnum tölvuna þína: bættu lyklinum við þar.</string>
+    <string name="settings_voice_page_key_chat">Þetta er %1$s-lykill. Raddnotkun þarf OpenAI-lykil.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Þarfnast lykils á tölvunni þinni</string>
+    <string name="settings_voice_page_maker_make_key">Búa til lykil á %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Með því að velja líkan og síðan rödd les %1$s svörin þín.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Spilahnappur spilar eina setningu, um %1$d stafi, af inneign þinni hjá %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Stöðva %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Spilar eina setningu af inneign þinni hjá %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Þegar þú hættir að tala skrifar %1$s orðin þín niður með lyklinum á tölvunni þinni. Ef ekkert svar kemur standa orðin úr þessu %2$s eftir.</string>
+    <string name="settings_voice_page_maker_reads_footer">Hvert tilbúið svar í spjallinu sem þú skoðar er lesið sjálfkrafa með lyklinum á tölvunni þinni. Ef framleiðandinn svarar ekki les %1$s það og lætur vita.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Pikkaðu á Hlusta undir svari til að heyra framleiðandann sem þú velur hér lesa það.</string>
+</resources>

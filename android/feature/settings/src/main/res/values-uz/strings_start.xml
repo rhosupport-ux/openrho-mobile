@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">%1$s orqali kirdingiz</string>
+    <string name="settings_start_you_sign_in">Kirish</string>
+    <string name="settings_start_you_sign_out">Chiqish</string>
+    <string name="settings_start_you_signed_out">Tizimdan chiqildi</string>
+    <string name="settings_start_you_signed_out_note">Sessiyalaringiz kompyuteringizda qoladi.</string>
+    <string name="settings_start_you_credit">RHOBEAR krediti: %1$s qoldi</string>
+    <string name="settings_start_you_credit_unread">Hozircha RHOBEAR kreditingizni o\'qib bo\'lmadi.</string>
+    <string name="settings_start_you_plan">Tarifingiz</string>
+    <string name="settings_start_you_plan_cancel">Tarifni bekor qilish</string>
+</resources>

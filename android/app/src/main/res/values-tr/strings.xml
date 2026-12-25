@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$s ile bağlantı kurulamadı</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s ile bağlantı kurulamadı</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">Sunucu</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Ad</string>
@@ -151,6 +151,23 @@
     <string name="app_plans_other_account">Bu Google hesabındaki plan başka bir RHOBEAR hesabına ait. Kullanmak için o hesapla giriş yapın.</string>
     <string name="app_plans_paid_not_open">Ödeme yaptınız ama planınızı henüz açamadık. İki kez ödemezsiniz.</string>
     <string name="app_plans_failed">Plan alınamadı. Tekrar deneyin.</string>
+    <string name="app_plans_you_renews">%1$s tarihinde yenilenir</string>
+    <string name="app_plans_you_ends">%1$s tarihinde biter</string>
+    <string name="app_plans_you_google">Bu plan Google üzerinden yönetiliyor, bu yüzden iptal işlemini Google\'ın kendi sayfasından yapabilirsiniz.</string>
+    <string name="app_plans_you_ended">Planınız %1$s tarihinde biter. O zamana kadar her şeyi kullanabilirsiniz.</string>
+    <string name="app_plans_cancel_title">%1$s iptal edilsin mi?</string>
+    <string name="app_plans_cancel_did_since">%1$s tarihinden beri yaptıklarınız</string>
+    <string name="app_plans_cancel_did">Bununla yaptıklarınız</string>
+    <string name="app_plans_cancel_until">Planınız %1$s tarihine kadar geçerlidir. O zamana kadar her şeyi kullanabilirsiniz. Sonrasında bu plandaki krediler biter.</string>
+    <string name="app_plans_cancel_credit">Kendi satın aldığınız kredi sizde kalır.</string>
+    <string name="app_plans_cancel_why">Neden? Yalnızca belirtmek isterseniz.</string>
+    <string name="app_plans_cancel_why_costs">Çok pahalı</string>
+    <string name="app_plans_cancel_why_unused">Yeterince kullanmıyorum</string>
+    <string name="app_plans_cancel_why_missing">Bir şeyler eksik</string>
+    <string name="app_plans_cancel_why_broken">Bir şeyler çalışmadı</string>
+    <string name="app_plans_cancel_why_once">Yalnızca bir kez ihtiyacım vardı</string>
+    <string name="app_plans_cancel_keep">Planımı koru</string>
+    <string name="app_plans_cancel_at_google">Google\'da iptal et</string>
     <string name="app_plans_delete_first">Google Play planınızı hâlâ yeniliyor. Önce orada iptal edin, sonra hesabınızı silin.</string>
     <string name="app_pairing_invalid_code">Bu bir OpenRho eşleştirme kodu değil. Sunucunuzdaki OpenRho masaüstünde Ayarlar → Eşleştirme bölümünü açın, sonra QR kodunu tarayın veya bağlantısını kopyalayın.</string>
     <string name="app_pairing_unusable_address">Bu eşleştirme kodundaki “%1$s” kullanılamadı: %2$s.</string>

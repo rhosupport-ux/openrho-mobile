@@ -197,14 +197,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">कुंजी जाँचें</string>
-    <string name="voice_maker_problem_add_key">अपने सर्वर पर कुंजी जोड़ें</string>
+    <string name="voice_maker_problem_add_key">अपने कंप्यूटर पर कुंजी जोड़ें</string>
     <string name="voice_maker_problem_no_credit">क्रेडिट खत्म हो गया</string>
     <string name="voice_maker_problem_busy">व्यस्त है। थोड़ी देर बाद फिर से कोशिश करें।</string>
     <string name="voice_maker_problem_too_long">बहुत लंबा है</string>
     <string name="voice_maker_problem_unsupported">इस मॉडल के साथ संभव नहीं</string>
     <string name="voice_maker_problem_maker_down">जवाब नहीं दे रहा है</string>
-    <string name="voice_maker_says_key_refused">%1$s ने आपके सर्वर की कुंजी स्वीकार नहीं की।</string>
-    <string name="voice_maker_says_no_key">%1$s के पास आपके सर्वर पर कोई कुंजी नहीं है।</string>
+    <string name="voice_maker_says_key_refused">%1$s ने आपके कंप्यूटर की कुंजी स्वीकार नहीं की।</string>
+    <string name="voice_maker_says_no_key">आपके कंप्यूटर पर %1$s की कोई कुंजी नहीं है।</string>
     <string name="voice_maker_says_no_credit">%1$s के पास कोई क्रेडिट नहीं बचा है।</string>
     <string name="voice_maker_says_busy">%1$s अभी व्यस्त है।</string>
     <string name="voice_maker_says_too_long">%1$s इतना सारा टेक्स्ट नहीं पढ़ पाया।</string>

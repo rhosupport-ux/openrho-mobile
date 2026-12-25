@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">已刪除 %1$s。%2$s 又有空間了。</string>
+    <string name="settings_phone_models_note_deleted">已刪除 %1$s。</string>
+    <string name="settings_phone_models_empty">這台 %1$s 上還沒有任何模型。</string>
+    <string name="settings_phone_models_empty_offered">這台 %1$s 上還沒有任何模型。「在此執行順暢」下面的模型都適合它。</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">發布者已把這個檔案下架。沒有儲存任何東西。請從清單中移除。</string>
+    <string name="settings_phone_models_wrong_file">檔案指紋不符，所以已丟棄。沒有留下任何東西。再試一次。</string>
+    <string name="settings_phone_models_remove">移除</string>
+    <string name="settings_phone_models_delete_title">刪除這個模型？</string>
+    <string name="settings_phone_models_delete_message_empty">這個模型會離開清單。你之後可以重新取得。</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face 不接受這台 %1$s 上儲存的 key。請在下方貼上新的。</string>
+    <string name="settings_phone_models_files_none">這個模型沒有這台 %1$s 讀得的檔案。</string>
+
+    <string name="settings_phone_models_own_key">使用我自己的金鑰</string>
+    <string name="settings_phone_models_key_title">你的 Hugging Face 金鑰</string>
+    <string name="settings_phone_models_key_asked">這個模型需要金鑰</string>
+    <string name="settings_phone_models_key_field">你的 Hugging Face 金鑰</string>
+    <string name="settings_phone_models_key_saved">已儲存一組金鑰。貼上另一組即可修改。</string>
+    <string name="settings_phone_models_key_check">檢查金鑰</string>
+    <string name="settings_phone_models_key_works">Hugging Face 接受這個金鑰。</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face 不接受那組金鑰。請在頁面上確認，然後再貼一次。</string>
+    <string name="settings_phone_models_key_none">還沒儲存任何金鑰。請先貼上你的金鑰。</string>
+    <string name="settings_phone_models_key_offline">現在沒有網際網路，所以無法檢查這組金鑰。有網路時再試一次。</string>
+    <string name="settings_phone_models_key_failed">無法檢查金鑰。再試一次。</string>
+</resources>

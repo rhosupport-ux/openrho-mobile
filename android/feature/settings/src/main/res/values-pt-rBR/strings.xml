@@ -54,6 +54,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notificações</string>
     <string name="settings_email_support">Enviar e-mail ao suporte</string>
+    <string name="settings_privacy_policy">Política de privacidade</string>
+    <string name="settings_notifications_kind_other_agents">Perguntas do seu próprio Claude ou Codex</string>
     <string name="settings_notifications_off_footer">Receba uma notificação quando uma sessão terminar, fizer uma pergunta ou precisar de permissão.</string>
     <string name="settings_notifications_blocked_footer">As notificações do OpenRho estão desativadas nas configurações do Android.</string>
     <string name="settings_notifications_unsupported_footer">Este servidor não suporta notificações. Atualize o OpenRho no seu servidor.</string>
@@ -94,6 +96,39 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Permitir que este celular adicione chaves</string>
+    <string name="settings_keydoor_let_in">Autorizar este celular</string>
+    <string name="settings_keydoor_unknown_phone_description">O %1$s ainda não reconhece este celular. Autorize o acesso uma vez para ver os provedores aqui e poder adicionar chaves de qualquer lugar.</string>
+    <string name="settings_keydoor_start">Escanear o código</string>
+    <string name="settings_keydoor_hint">No seu computador, abra Máquinas no OpenRho e selecione Permitir que um celular adicione chaves.</string>
+    <string name="settings_keydoor_no_camera">Sem câmera?</string>
+    <string name="settings_keydoor_use_digits">Usar um número</string>
+    <string name="settings_keydoor_without_camera">No seu computador, abra Máquinas no OpenRho e selecione Permitir que um celular adicione chaves. Também funciona com um número.</string>
+    <string name="settings_keydoor_camera_off">Permita o acesso à câmera nas configurações para escanear o código no computador ou use um número.</string>
+    <string name="settings_keydoor_digits">No computador, selecione “Sem câmera?” abaixo do código e digite este número:</string>
+    <string name="settings_keydoor_answer">Depois, digite os quatro dígitos mostrados no seu computador:</string>
+    <string name="settings_keydoor_answer_label">Quatro dígitos</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Dígitos incorretos. Resta %1$d tentativa.</item>
+        <item quantity="many">Dígitos incorretos. Restam %1$d tentativas.</item>
+        <item quantity="other">Dígitos incorretos. Restam %1$d tentativas.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Escanear o código em vez disso</string>
+    <string name="settings_keydoor_connecting">Conectando a %1$s…</string>
+    <string name="settings_keydoor_connected">Conectado a %1$s</string>
+    <string name="settings_keydoor_other_code">Esse é outro código. Escaneie o que aparece em Permitir que um celular adicione chaves no computador.</string>
+    <string name="settings_keydoor_unsupported">A versão do OpenRho em %1$s é muito antiga para isso. Atualize o app lá e tente novamente.</string>
+    <string name="settings_keydoor_closed">Esse código expirou. Selecione Permitir que um celular adicione chaves no computador novamente.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s não é o computador que está mostrando o código, então nada foi conectado. Mude para esse computador primeiro e tente novamente.</string>
+    <string name="settings_keydoor_wrong_digits">Três tentativas incorretas. Comece de novo com novos dígitos.</string>
+    <string name="settings_keydoor_unreachable">Não foi possível conectar a %1$s. Verifique se ele está ligado e com o OpenRho aberto.</string>
+    <string name="settings_keydoor_other">Não deu certo. Tente novamente.</string>
+    <string name="settings_keydoor_unknown_phone">O %1$s ainda não reconhece este celular. Autorize-o a adicionar chaves primeiro.</string>
+    <string name="settings_keydoor_key_gone">Essa chave não está mais em %1$s.</string>
+    <string name="settings_keydoor_key_format">Isso não parece uma chave de API.</string>
+    <string name="settings_keydoor_key_refused">O %1$s não conseguiu salvar essa chave.</string>
+    <string name="settings_keydoor_key_footer">Apenas %1$s pode abrir a chave. Ela fica salva lá e nenhum celular pode lê-la de volta.</string>
+    <string name="settings_keydoor_away_footer">As chaves ficam salvas em %1$s. Daqui você pode adicionar chaves da OpenAI e do Google. Todo o resto é feito no seu computador.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Conexões</string>
@@ -172,6 +207,16 @@
     <string name="settings_connections_sign_out_title">Sair de %1$s em todos os lugares?</string>
     <string name="settings_connections_remove_description">%1$s deixará de usar esta conta em %2$s.</string>
     <string name="settings_connections_needs_sign_in">Requer login</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">Permitido</string>
+    <string name="settings_connectors_may_ask">Perguntar</string>
+    <string name="settings_connectors_may_never">Nunca</string>
+    <string name="settings_connectors_may_reads">Leitura</string>
+    <string name="settings_connectors_allow_title">Permitir %1$s?</string>
+    <string name="settings_connectors_allow_away">Ele usará %1$s sem perguntar a você, inclusive no seu computador.</string>
+    <string name="settings_connectors_no_lock">Este celular não tem bloqueio de tela. Configure um nas configurações do Android e selecione Permitido novamente.</string>
+    <string name="settings_connectors_may_note">Perguntar: os agentes perguntam sempre antes de usar. Permitido: eles perguntam só antes de enviar ou excluir. Nunca: nenhum agente usa. Leitura, até você escolher: os agentes fazem leituras com ele e perguntam antes de alterar algo.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Ativado</string>
     <string name="settings_value_off">Desativado</string>
@@ -302,6 +347,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Para ver ou remover os celulares que podem acessar um computador, abra Máquinas no OpenRho nele.</string>
     <string name="settings_servers_header">Servidores</string>
     <string name="settings_servers_edit_server">Editar %1$s…</string>
     <string name="settings_servers_rename_message">Somente este %1$s usa o nome. Deixe em branco para usar o nome do próprio servidor.</string>

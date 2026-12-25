@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">已使用 %1$s 登录</string>
+    <string name="settings_start_you_sign_in">登录</string>
+    <string name="settings_start_you_sign_out">退出登录</string>
+    <string name="settings_start_you_signed_out">已退出登录</string>
+    <string name="settings_start_you_signed_out_note">你的会话都保存在你的电脑上。</string>
+    <string name="settings_start_you_credit">RHOBEAR 余额：剩余 %1$s</string>
+    <string name="settings_start_you_credit_unread">刚刚无法读取你的 RHOBEAR 余额。</string>
+    <string name="settings_start_you_plan">你的套餐</string>
+    <string name="settings_start_you_plan_cancel">取消套餐</string>
+</resources>

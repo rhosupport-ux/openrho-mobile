@@ -190,4 +190,18 @@
     <string name="voice_replay_track_voice">语音</string>
     <string name="voice_replay_track_delegator">委派器</string>
     <string name="voice_replay_track_tools">工具</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">检查密钥</string>
+    <string name="voice_maker_problem_add_key">在你的电脑上添加密钥</string>
+    <string name="voice_maker_problem_no_credit">余额用完了</string>
+    <string name="voice_maker_says_key_refused">%1$s 不接受你电脑上的密钥。</string>
+    <string name="voice_maker_says_no_key">%1$s 在你的电脑上没有密钥。</string>
+    <string name="voice_maker_says_no_credit">%1$s 没有余额了。</string>
+    <string name="voice_maker_says_too_long">%1$s 读不了这么多文本。</string>
+    <string name="voice_maker_says_unsupported">%1$s 无法用那个声音朗读。</string>
+    <string name="voice_maker_reads_instead">%1$s，你的 %2$s 来读这条。</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">每 %2$s %1$s 额度</item>
+    </plurals>
 </resources>

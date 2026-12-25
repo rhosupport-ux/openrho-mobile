@@ -190,4 +190,18 @@
     <string name="voice_replay_track_voice">Suara</string>
     <string name="voice_replay_track_delegator">Pendelegasi</string>
     <string name="voice_replay_track_tools">Alat</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Periksa kunci</string>
+    <string name="voice_maker_problem_add_key">Tambah kunci pada komputer anda</string>
+    <string name="voice_maker_problem_no_credit">Kredit habis</string>
+    <string name="voice_maker_says_key_refused">%1$s tidak menerima kunci pada komputer anda.</string>
+    <string name="voice_maker_says_no_key">%1$s tiada kunci pada komputer anda.</string>
+    <string name="voice_maker_says_no_credit">%1$s tiada baki kredit.</string>
+    <string name="voice_maker_says_too_long">%1$s tidak dapat membaca teks sebanyak itu.</string>
+    <string name="voice_maker_says_unsupported">%1$s tidak dapat membaca dengan suara itu.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s anda membaca yang ini.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%1$s kredit setiap %2$s</item>
+    </plurals>
 </resources>

@@ -203,7 +203,7 @@
     <string name="voice_maker_problem_too_long">Прекасно дълго</string>
     <string name="voice_maker_problem_unsupported">Не е възможно с този модел</string>
     <string name="voice_maker_problem_maker_down">Не отговаря</string>
-    <string name="voice_maker_says_key_refused">%1$s не приема ключа на компютъра ви.</string>
+    <string name="voice_maker_says_key_refused">%1$s не прие ключа на компютъра ви.</string>
     <string name="voice_maker_says_no_key">%1$s няма ключ на компютъра ви.</string>
     <string name="voice_maker_says_no_credit">%1$s няма наличен кредит.</string>
     <string name="voice_maker_says_busy">%1$s е зает сега.</string>

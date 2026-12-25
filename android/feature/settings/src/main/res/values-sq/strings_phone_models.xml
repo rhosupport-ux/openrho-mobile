@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">U fshi %1$s. %2$s u lirua sërish.</string>
+    <string name="settings_phone_models_note_deleted">U fshi %1$s.</string>
+    <string name="settings_phone_models_empty">Ende nuk ka asgjë në këtë %1$s.</string>
+    <string name="settings_phone_models_empty_offered">Ende nuk ka asgjë në këtë %1$s. Modelet te «Funksionon mirë këtu» i përshtaten.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Krijuesi e hoqi këtë skedar. Asgjë nuk u ruajt. Hiqe nga lista.</string>
+    <string name="settings_phone_models_wrong_file">Skedari nuk përputhej me gjurmën e tij, ndaj u hodh poshtë. Asgjë nuk u ruajt. Provo sërish.</string>
+    <string name="settings_phone_models_remove">Hiq</string>
+    <string name="settings_phone_models_delete_title">Të fshihet ky model?</string>
+    <string name="settings_phone_models_delete_message_empty">Ky model hiqet nga lista. Mund ta marrësh sërish më vonë.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face nuk e pranoi tastin e ruajtur në këtë %1$s. Ngjit një të ri më poshtë.</string>
+    <string name="settings_phone_models_files_none">Ky model nuk ka asnjë skedar që ky %1$s mund ta lexojë.</string>
+
+    <string name="settings_phone_models_own_key">Përdor tastin tim</string>
+    <string name="settings_phone_models_key_title">Tasti yt i Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Ky model kërkon një tast</string>
+    <string name="settings_phone_models_key_field">Tasti yt i Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Një tast është ruajtur. Ngjit një tjetër për ta ndryshuar.</string>
+    <string name="settings_phone_models_key_check">Kontrollo tastin</string>
+    <string name="settings_phone_models_key_works">Hugging Face e pranon këtë tast.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face nuk e pranoi atë tast. Kontrolloje në faqe dhe ngjite sërish.</string>
+    <string name="settings_phone_models_key_none">Ende nuk është ruajtur asnjë tast. Ngjit tastin tënd fillimisht.</string>
+    <string name="settings_phone_models_key_offline">Nuk ka internet, ndaj tasti nuk mund të kontrollohet tani. Provo sërish kur të ketë.</string>
+    <string name="settings_phone_models_key_failed">Nuk u kontrollua dot tasti. Provo sërish.</string>
+</resources>

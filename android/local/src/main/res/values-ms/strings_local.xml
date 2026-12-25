@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Tidak dapat memadam sembang ini</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Masih menjawab. Hentikannya dahulu, atau tunggu.</string>
+    <string name="local_answering_elsewhere">Masih menjawab dalam sembang lain. Hentikan yang itu dahulu, atau tunggu.</string>
+    <string name="local_text_only">Model pada %1$s ini membaca teks sahaja. Hantar ini ke komputer anda.</string>
+    <string name="local_no_words">Model berhenti sebelum sempat menjawab. Nyatakan dengan perkataan lain, atau pilih model yang lebih besar.</string>
+    <string name="local_model_stopped">Model pada %1$s ini terhenti. Hantar mesej sekali lagi, atau pilih model yang lebih kecil.</string>
+    <string name="local_left_the_app">Jawapan terhenti apabila anda keluar daripada aplikasi. Model pada %1$s ini hanya boleh menjawab semasa aplikasi dibuka.</string>
+    <string name="local_tool_stopped">Dihentikan</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Log masuk ditutup, jadi tiada apa yang berubah. Ketik lagi apabila anda sedia.</string>
+    <string name="local_connector_sign_in_failed">Log masuk di sini tidak berjaya. Jika pembuat penyambung ada memberi kunci, tampalkannya dan cuba lagi.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Tiada jawapan di alamat ini. Periksa semula alamat, dan pastikan %1$s ini disambungkan ke internet.</string>
+</resources>

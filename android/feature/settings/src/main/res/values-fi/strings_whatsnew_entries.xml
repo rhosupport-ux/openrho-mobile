@@ -73,7 +73,6 @@
     <string name="settings_whatsnew_entry_agents_models_sounds_summary">Nimi mallin vieressä on agentti, joka vastaa. Napauta sitä ja valitse toinen.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Asetukset › Mallit piilottaa mallit, joita et käytä.</string>
     <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Asetukset › Istunnot sisältää pehmeät äänet valmiille vastaukselle tai kysymykselle. Ne ovat pois käytöstä, kunnes otat ne käyttöön.</string>
-    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Paketti ▾</string>
 
     <!-- 2026-12-23-08-play-bar -->
     <string name="settings_whatsnew_entry_play_bar_title">Ohita ja nopeuta</string>

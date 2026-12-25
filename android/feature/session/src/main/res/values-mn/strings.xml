@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Том зүйлд л асуух</string>
     <string name="session_guard_mode_go">Шууд хийх</string>
     <string name="session_guard_go_sign_description">Шууд хийх горим идэвхтэй. Юунаас ч асуухгүй. Том зүйлийг дахин асуулгахын тулд товшино уу.</string>
-    <string name="session_guard_switch_on_computer">Сервер дээр нь идэвхжүүлнэ үү</string>
+    <string name="session_guard_switch_on_computer">Компьютер дээрээ асаана уу</string>
     <string name="session_read_answers_aloud">Хариултыг чанга унших</string>
     <string name="session_export">Экспорт</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Зогс</string>
     <string name="session_talk_title">Rho-той ярих</string>
     <string name="session_talk_how">Хүсэж буй зүйлээ хэлээд түр зогсоо: Rho чангаар хариулна. Дууг нь давуулан хэлэх, эсвэл бөмбөгийг товшиж зогсоо.</string>
-    <string name="session_talk_stays_here">Үнэгүй, түлхүүр хэрэггүй. Таны дуу хоолой энэ төхөөрөмж дээр үлдэнэ; зөвхөн үгс нь энэ сесс рүү очно.</string>
-    <string name="session_talk_leaves">Түлхүүр хэрэггүй. Энэ төхөөрөмж таны хэлний ярианыг үг болгон хөрвүүлэхийг өөрөө хараахан чадахгүй, тиймээс үүнийг түүний яриа үйлчилгээ үүсгэгчийн серверүүд дээр хийнэ. Үгс нь энэ сесс рүү очно.</string>
+    <string name="session_talk_stays_here">Үнэгүй, түлхүүр хэрэггүй. Таны хоолой энэ төхөөрөмж дээр үлдэнэ; зөвхөн үгс нь энэ чат руу очно.</string>
+    <string name="session_talk_leaves">Түлхүүр хэрэггүй. Энэ төхөөрөмж таны хэлээр яриаг өөрөө үг болгож хараахан чадахгүй тул ярианы үйлчилгээ нь үүнийг үйлдвэрлэгчийн сервер дээр хийнэ. Үгс нь энэ чат руу очно.</string>
     <string name="session_talk_needs_key">Сонгосон дуу хоолойд түлхүүр хараахан байхгүй. Тэгтэл та үнэгүй ярьж болно.</string>
     <string name="session_talk_needs_update">Сонгосон дуу хоолойд таны сервер дээрх илүү шинэ OpenRho хэрэгтэй. Тэгтэл та үнэгүй ярьж болно.</string>
     <string name="session_talk_start">Яриа эхлүүлэх</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">Ачааж байна…</string>
     <string name="session_chat_connectors_empty">Энэ сервер ямар ч холбогч санал болгохгүй.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Бага зэрэг унана: %1$s токен</string>
+    <string name="session_chat_connectors_each">Арай ихийг уншина: %1$s токен</string>
     <string name="session_chat_connectors_not_ready">Холбогдоогүй</string>
     <string name="session_chat_connectors_connect_hint">Үүнийг сервер дээрээ холбо.</string>
     <!-- %1$s is a rounded number, such as 290. -->

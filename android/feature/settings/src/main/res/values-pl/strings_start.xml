@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">Zalogowano za pomocą %1$s</string>
+    <string name="settings_start_you_sign_in">Zaloguj się</string>
+    <string name="settings_start_you_sign_out">Wyloguj się</string>
+    <string name="settings_start_you_signed_out">Wylogowano</string>
+    <string name="settings_start_you_signed_out_note">Twoje czaty pozostają na twoim komputerze.</string>
+    <string name="settings_start_you_credit">Środki RHOBEAR: pozostało %1$s</string>
+    <string name="settings_start_you_credit_unread">Nie udało się teraz odczytać środków RHOBEAR.</string>
+    <string name="settings_start_you_plan">Twój plan</string>
+    <string name="settings_start_you_plan_cancel">Anuluj plan</string>
+</resources>

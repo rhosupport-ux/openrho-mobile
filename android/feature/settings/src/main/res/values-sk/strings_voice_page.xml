@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">To je mikrofón v poli správy. Pri živom hovore počúva samotná AI: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android vás počúva a hovorí; odpovedá samotný model tohto četu. Bez kľúča.</string>
+    <string name="settings_voice_page_own_key_note">S vlastným kľúčom %1$s</string>
+    <string name="settings_voice_page_key_header">Kľúče na živé hovory</string>
+    <string name="settings_voice_page_key_footer">Potrebuje ho iba živý hlasový model. Kľúč pre OpenAI alebo xAI zostáva v tomto zariadení, kľúč pre Google patrí do vášho počítača. Pre vaše čety funguje akýkoľvek poskytovateľ.</string>
+    <string name="settings_voice_page_key_chats">Kľúče pre vaše čety</string>
+    <string name="settings_voice_page_key_google">Toto je kľúč pre Google. Hovory cez Google bežia cez váš počítač: pridajte kľúč tam.</string>
+    <string name="settings_voice_page_key_chat">Toto je kľúč pre %1$s. Hlas potrebuje kľúč pre OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Vyžaduje kľúč vo vašom počítači</string>
+    <string name="settings_voice_page_maker_make_key">Vytvoriť kľúč na %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Výberom modelu a potom hlasu určíte, ako %1$s prečíta vaše odpovede.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Tlačidlo prehrávania prehrá jednu vetu, približne %1$d znakov, z vášho kreditu na %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Zastaviť %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Prehrá jednu vetu z vášho kreditu na %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Keď dohovoríte, %1$s zapíše vaše slová pomocou kľúča vo vašom počítači. Ak neodpovie, slová z tohto %2$s zostanú.</string>
+    <string name="settings_voice_page_maker_reads_footer">Každá dokončená odpoveď v čete, ktorý si prezeráte, sa prečíta automaticky pomocou kľúča vo vašom počítači. Ak tvorca neodpovie, prečíta ju váš %1$s a oznámi to.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Ťuknite na Počúvať pod odpoveďou a prečíta ju tvorca, ktorého si tu vyberiete.</string>
+</resources>

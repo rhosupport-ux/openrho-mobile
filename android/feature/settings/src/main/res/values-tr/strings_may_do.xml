@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Neler yapabilir</string>
+    <string name="settings_may_do_every_chat">Her sohbet</string>
+    <string name="settings_may_do_every_chat_footer">Bir sohbet için bunu o sohbetin menüsünden değiştirin. Tüm sohbetler için bilgisayarınızda değiştirin.</string>
+    <string name="settings_may_do_mode_ask">Önce bana sor</string>
+    <string name="settings_may_do_mode_big">Önemli işlemlerde sor</string>
+    <string name="settings_may_do_mode_go">Sormadan devam et</string>
+    <string name="settings_may_do_allowed_header">Her zaman izinli</string>
+    <string name="settings_may_do_empty">Henüz bir şey yok. Her seferinde size sorar.</string>
+    <string name="settings_may_do_take_back">Geri al</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">%1$s iznini geri al</string>
+    <string name="settings_may_do_take_back_footer">Birini geri alırsanız size tekrar sorar.</string>
+    <string name="settings_may_do_place_chat">Bir sohbette</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">%1$s klasöründe</string>
+    <string name="settings_may_do_place_one_folder">Bir klasörde</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">%1$s üzerinde</string>
+    <string name="settings_may_do_place_one_server">Bir sunucuda</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">%1$s ile</string>
+    <string name="settings_may_do_place_one_connector">Bir bağlayıcı ile</string>
+    <string name="settings_may_do_place_everywhere">Bu bilgisayarda her yerde</string>
+    <string name="settings_may_do_place_computer">Bu bilgisayarda</string>
+    <string name="settings_may_do_load_failed_title">Neler yapabileceği yüklenemedi</string>
+    <string name="settings_may_do_update_title">OpenRho\'u bilgisayarınızda güncelleyin</string>
+    <string name="settings_may_do_update_description">Bu sürümde henüz bu liste yok.</string>
+</resources>

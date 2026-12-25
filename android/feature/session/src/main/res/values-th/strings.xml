@@ -2,12 +2,24 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">กำลังทำงาน</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <!-- %1$s is a time of day -->
+    <!-- The limit of the person's plan -->
+    <string name="session_state_stopped">หยุดแล้ว</string>
+    <string name="session_state_stopped_error">หยุดแล้ว: เกิดข้อผิดพลาด</string>
+    <string name="session_state_stopped_credit">หยุดแล้ว: เครดิตหมด</string>
+    <string name="session_state_stopped_limit">หยุดแล้ว: ถึงขีดจำกัดแพ็กเกจ</string>
+    <string name="session_state_stopped_by_you">หยุดแล้ว: โดยคุณ</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <!-- %1$s is the name of a branch -->
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">แสดงตัวแทนย่อย สคริปต์ และเชลล์ที่กำลังทำงาน</string>
     <string name="session_background_work_collapsed_description">ย่อแล้ว</string>
     <string name="session_background_work_expanded_description">ขยายแล้ว</string>
     <string name="session_background_work_open_subagent_label">เปิดเซสชันของตัวแทนย่อย</string>
     <string name="session_background_work_show_shell_label">แสดงผลลัพธ์ของเชลล์</string>
+    <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">แสดงเป้าหมาย</string>
     <string name="session_goal_following">กำลังทำตามเป้าหมาย</string>
@@ -80,6 +92,13 @@
     <string name="session_fork">แตกแขนง</string>
     <string name="session_toggle_on_description">เปิด</string>
     <string name="session_toggle_off_description">ปิด</string>
+    <string name="session_guard_menu_title">ให้ทำงานอิสระแค่ไหน?</string>
+    <string name="session_guard_mode_ask">ถามฉันก่อน</string>
+    <string name="session_guard_mode_big">ถามเรื่องสำคัญ</string>
+    <string name="session_guard_mode_go">ลุยเลย</string>
+    <string name="session_guard_go_sign_description">เปิดโหมดลุยเลยอยู่ จะไม่มีการถาม แตะเพื่อให้ถามเรื่องสำคัญอีกครั้ง</string>
+    <string name="session_guard_switch_on_computer">เปิดใช้งานที่คอมพิวเตอร์ของคุณ</string>
+    <string name="session_read_answers_aloud">อ่านคำตอบออกเสียง</string>
     <string name="session_export">ส่งออก</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +107,8 @@
     <string name="session_sheet_unknown_description">ไม่ทราบ</string>
     <string name="session_sheet_context_tokens">%1$s โทเค็น</string>
     <string name="session_sheet_cost">ค่าใช้จ่าย</string>
+    <string name="session_timers_delete">ลบตัวจับเวลา</string>
+    <string name="session_timers_delete_title">ลบตัวจับเวลานี้ไหม?</string>
     <string name="session_sheet_media">สื่อ</string>
     <string name="session_sheet_media_value">ไฟล์และลิงก์</string>
     <string name="session_delete_session">ลบเซสชัน</string>
@@ -148,6 +169,7 @@
     <string name="session_menu_export_expanded_description">ขยายแล้ว</string>
     <string name="session_menu_export_collapsed_description">ย่อแล้ว</string>
     <string name="session_info">ข้อมูลเซสชัน</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
     <string name="session_load_failed_title">โหลดเซสชันไม่ได้</string>
     <string name="session_location_share_failed_title">แชร์ตำแหน่งไม่ได้</string>
@@ -244,6 +266,10 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">ส่งข้อความ</string>
     <string name="session_stop_description">หยุด</string>
+    <string name="session_talk_how">พูดสิ่งที่ต้องการแล้วหยุดพัก: Rho จะตอบออกเสียง พูดแทรกหรือแตะที่ลูกบอลเพื่อหยุด</string>
+    <string name="session_talk_stays_here">ฟรี ไม่ต้องใช้คีย์ เสียงของคุณจะอยู่ในอุปกรณ์นี้ มีเพียงข้อความที่ส่งไปยังแชทนี้</string>
+    <string name="session_talk_leaves">ไม่ต้องใช้คีย์ อุปกรณ์นี้ยังแปลงเสียงพูดเป็นข้อความเองในภาษาของคุณไม่ได้ บริการเสียงจึงทำหน้าที่นั้นบนเซิร์ฟเวอร์ของผู้ผลิต ข้อความจะส่งไปยังแชทนี้</string>
+    <string name="session_talk_needs_key">เสียงที่คุณเลือกยังไม่มีคีย์ ระหว่างนี้คุณคุยได้ฟรี</string>
     <string name="session_start_voice_call_description">เริ่มโทรด้วยเสียง</string>
     <string name="session_model_level_default">ค่าเริ่มต้น</string>
 
@@ -279,6 +305,11 @@
     <string name="session_move_failed_reason">ย้ายเซสชันไม่ได้</string>
     <string name="session_delivery_waiting_to_send">รอส่ง</string>
     <string name="session_create_failed">สร้างเซสชันไม่ได้</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <!-- %1$s is the connector's name. -->
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">อ่านเพิ่มอีกเล็กน้อย: %1$s โทเค็น</string>
+    <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_switch_agent_failed">เปลี่ยนเอเจนต์ไม่ได้: %1$s</string>
     <string name="session_switch_model_failed">เปลี่ยนโมเดลไม่ได้: %1$s</string>
     <string name="session_pending_send_now_failed_details">ส่งข้อความที่รออยู่ตอนนี้ไม่ได้: %1$s</string>

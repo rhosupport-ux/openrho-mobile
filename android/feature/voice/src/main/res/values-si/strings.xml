@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">හඬ</string>
     <string name="voice_replay_track_delegator">වැඩ පවරන්නා</string>
     <string name="voice_replay_track_tools">මෙවලම්</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">යතුර පරීක්ෂා කරන්න</string>
+    <string name="voice_maker_problem_add_key">ඔබේ පරිගණකයේ යතුරක් එකතු කරන්න</string>
+    <string name="voice_maker_problem_no_credit">ක්‍රෙඩිට් අවසන්</string>
+    <string name="voice_maker_says_key_refused">%1$s ඔබේ පරිගණකයේ යතුර පිළිගත්තේ නැත.</string>
+    <string name="voice_maker_says_no_key">%1$s සඳහා ඔබේ පරිගණකයේ යතුරක් නැත.</string>
+    <string name="voice_maker_says_no_credit">%1$s හි ක්‍රෙඩිට් ඉතිරිව නැත.</string>
+    <string name="voice_maker_says_too_long">%1$s ට මෙතරම් පෙළක් කියවිය නොහැකි විය.</string>
+    <string name="voice_maker_says_unsupported">%1$s ට එම හඬින් කියවිය නොහැක.</string>
+    <string name="voice_maker_reads_instead">%1$s ඔබේ %2$s මෙය කියවයි.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%2$s කට ක්‍රෙඩිට් %1$s ක්</item>
+        <item quantity="other">%2$s කට ක්‍රෙඩිට් %1$s ක්</item>
+    </plurals>
 </resources>

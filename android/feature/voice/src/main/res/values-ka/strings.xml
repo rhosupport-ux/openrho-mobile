@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">ხმა</string>
     <string name="voice_replay_track_delegator">დელეგატორი</string>
     <string name="voice_replay_track_tools">ხელსაწყოები</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">შეამოწმეთ გასაღები</string>
+    <string name="voice_maker_problem_add_key">დაამატეთ გასაღები კომპიუტერზე</string>
+    <string name="voice_maker_problem_no_credit">კრედიტი ამოიწურა</string>
+    <string name="voice_maker_says_key_refused">%1$s-მა არ მიიღო გასაღები თქვენს კომპიუტერზე.</string>
+    <string name="voice_maker_says_no_key">%1$s-ს თქვენს კომპიუტერზე გასაღები არ აქვს.</string>
+    <string name="voice_maker_says_no_credit">%1$s-ს კრედიტი ამოეწურა.</string>
+    <string name="voice_maker_says_too_long">%1$s-მა ამდენი ტექსტი ვერ წაიკითხა.</string>
+    <string name="voice_maker_says_unsupported">%1$s ამ ხმით ვერ წაიკითხავს.</string>
+    <string name="voice_maker_reads_instead">%1$s ამას თქვენი %2$s კითხულობს.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s კრედიტი თითო %2$s</item>
+        <item quantity="other">%1$s კრედიტი თითო %2$s</item>
+    </plurals>
 </resources>

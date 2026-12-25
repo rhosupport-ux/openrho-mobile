@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Přihlásit se</string>
     <string name="settings_start_you_sign_out">Odhlásit se</string>
     <string name="settings_start_you_signed_out">Odhlášeno</string>
-    <string name="settings_start_you_signed_out_note">Vaše relace zůstávají ve vašem počítači.</string>
+    <string name="settings_start_you_signed_out_note">Vaše chaty zůstávají na vašem počítači.</string>
     <string name="settings_start_you_about">O vás</string>
     <string name="settings_start_you_about_note">Co děláte, jak si to chcete prohlížet, co připojit</string>
     <string name="settings_start_you_credit">Kredit RHOBEAR: zbývá %1$s</string>

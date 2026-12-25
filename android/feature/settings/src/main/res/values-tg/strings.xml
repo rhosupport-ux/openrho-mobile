@@ -53,6 +53,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Огоҳиҳо</string>
     <string name="settings_email_support">Ба дастгирӣ почта фиристед</string>
+    <string name="settings_privacy_policy">Сиёсати махфият</string>
+    <string name="settings_notifications_kind_other_agents">Дархостҳои Claude ё Codex-и худатон</string>
     <string name="settings_notifications_off_footer">Вақте сессия анҷом меёбад, савол медиҳад ё ба иҷозат ниёз дорад, огоҳӣ гиред.</string>
     <string name="settings_notifications_blocked_footer">Огоҳиҳо барои OpenRho дар танзимоти Android хомӯш карда шудаанд.</string>
     <string name="settings_notifications_unsupported_footer">Ин сервер огоҳиҳоро дастгирӣ намекунад. OpenRho-ро дар сервери шумо навсозӣ кунед.</string>
@@ -92,6 +94,38 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Иҷозати иловаи калидҳо аз ин телефон</string>
+    <string name="settings_keydoor_let_in">Ба ин телефон иҷозат диҳед</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ин телефонро ҳоло намешиносад. Як бор ба он иҷозат диҳед, баъд таъминкунандагони онро дар ин ҷо мебинед ва метавонед аз дилхоҳ ҷо калидҳоро илова кунед.</string>
+    <string name="settings_keydoor_start">Рамзро скан кунед</string>
+    <string name="settings_keydoor_hint">Дар компютери худ дар OpenRho бахши «Machines»-ро кушоед ва «Let a Phone Add Keys»-ро интихоб кунед.</string>
+    <string name="settings_keydoor_no_camera">Камера нест?</string>
+    <string name="settings_keydoor_use_digits">Ба ҷои ин рақамро истифода баред</string>
+    <string name="settings_keydoor_without_camera">Дар компютери худ дар OpenRho бахши «Machines»-ро кушоед ва «Let a Phone Add Keys»-ро интихоб кунед. Ин бо рақам низ кор мекунад.</string>
+    <string name="settings_keydoor_camera_off">Барои скан кардани рамз дар компютер, дар «Танзимотҳо» ба камера иҷозат диҳед ё ба ҷои ин рақамро истифода баред.</string>
+    <string name="settings_keydoor_digits">Дар компютери худ дар зери рамз «No camera?»-ро интихоб кунед ва ин рақамро ворид кунед:</string>
+    <string name="settings_keydoor_answer">Сипас чор рақамеро, ки компютери шумо нишон медиҳад, ворид кунед:</string>
+    <string name="settings_keydoor_answer_label">Чор рақам</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Рақамҳо нодурустанд. %1$d кӯшиш боқӣ монд.</item>
+        <item quantity="other">Рақамҳо нодурустанд. %1$d кӯшиш боқӣ монд.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Ба ҷои ин рамзро скан кунед</string>
+    <string name="settings_keydoor_connecting">Ба %1$s пайваст шуда истодааст…</string>
+    <string name="settings_keydoor_connected">Ба %1$s пайваст шуд</string>
+    <string name="settings_keydoor_other_code">Ин рамзи дигар аст. Рамзеро, ки дар компютери шумо дар зери «Let a Phone Add Keys» аст, скан кунед.</string>
+    <string name="settings_keydoor_unsupported">OpenRho дар %1$s барои ин хеле кӯҳна аст. Онро дар он ҷо навсозӣ кунед, сипас аз нав кӯшиш кунед.</string>
+    <string name="settings_keydoor_closed">Муҳлати ин рамз гузашт. Дар компютери худ боз «Let a Phone Add Keys»-ро интихоб кунед.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s компютере нест, ки рамзро нишон медиҳад, бинобар ин чизе пайваст нашуд. Аввал ба он компютер гузаред, сипас аз нав кӯшиш кунед.</string>
+    <string name="settings_keydoor_wrong_digits">Се кӯшиши нодуруст. Бо рақамҳои нав аз нав оғоз кунед.</string>
+    <string name="settings_keydoor_unreachable">Ба %1$s пайваст шудан нашуд. Санҷед, ки он фаъол аст ва OpenRho кушода аст.</string>
+    <string name="settings_keydoor_other">Кор накард. Аз нав кӯшиш кунед.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ин телефонро ҳоло намешиносад. Аввал иҷозат диҳед, ки калидҳоро илова кунад.</string>
+    <string name="settings_keydoor_key_gone">Ин калид дигар дар %1$s нест.</string>
+    <string name="settings_keydoor_key_format">Ин ба API калид монанд нест.</string>
+    <string name="settings_keydoor_key_refused">%1$s ин калидро захира карда натавонист.</string>
+    <string name="settings_keydoor_key_footer">Танҳо %1$s метавонад калидро кушояд. Он дар он ҷо захира шудааст ва ягон телефон онро бозпас хонда наметавонад.</string>
+    <string name="settings_keydoor_away_footer">Калидҳо дар %1$s захира мешаванд. Аз ин ҷо шумо метавонед калидҳои OpenAI ва Google-ро илова кунед. Ҳамаи корҳои дигар дар компютери шумо иҷро мешаванд.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Пайвастшавиҳо</string>
@@ -169,6 +203,16 @@
     <string name="settings_connections_sign_out_title">Аз %1$s дар ҳама ҷо хориҷ мешавед?</string>
     <string name="settings_connections_remove_description">%1$s истифодаи ин ҳисобро дар %2$s қатъ мекунад.</string>
     <string name="settings_connections_needs_sign_in">Воридшавӣ лозим</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">Иҷозат дода шудааст</string>
+    <string name="settings_connectors_may_ask">Пурсидан</string>
+    <string name="settings_connectors_may_never">Ҳеҷ гоҳ</string>
+    <string name="settings_connectors_may_reads">Хондан</string>
+    <string name="settings_connectors_allow_title">Ба %1$s иҷозат медиҳед?</string>
+    <string name="settings_connectors_allow_away">Он %1$s-ро бе пурсиши шумо истифода мебарад, дар компютери шумо низ.</string>
+    <string name="settings_connectors_no_lock">Ин телефон қулфи экран надорад. Дар танзимоти Android онро фаъол кунед, сипас аз нав «Иҷозат дода шудааст»-ро интихоб кунед.</string>
+    <string name="settings_connectors_may_note">Пурсидан: агентҳо ҳар дафъа пеш аз истифода мепурсанд. Иҷозат дода шудааст: танҳо пеш аз фиристодан ё нест кардан мепурсанд. Ҳеҷ гоҳ: ягон агент онро истифода намебарад. Хондан, то даме ки интихоб кунед: агентҳо бо он маълумотро мехонанд ва пеш аз тағйир додан мепурсанд.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Фаъол</string>
     <string name="settings_value_off">Хомӯш</string>
@@ -297,6 +341,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Барои дидан ё хориҷ кардани телефонҳое, ки ба компютер дастрасӣ доранд, дар он ҷо дар OpenRho бахши «Machines»-ро кушоед.</string>
     <string name="settings_servers_header">Серверҳо</string>
     <string name="settings_servers_edit_server">%1$s-ро таҳрир кунед…</string>
     <string name="settings_servers_rename_message">Ин номро танҳо ин %1$s истифода мебарад. Барои истифодаи номи худи сервер онро холӣ гузоред.</string>

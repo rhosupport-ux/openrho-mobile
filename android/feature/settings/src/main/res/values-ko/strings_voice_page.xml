@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">무료. 휴대폰 언어 그대로, 다운로드할 필요 없어요.</string>
     <string name="settings_voice_page_hears_footer">메시지 상자의 마이크예요. 실시간 대화에서 AI가 직접 들어요: %1$s.</string>
     <string name="settings_voice_page_free_title">이 %1$s에서 무료</string>
-    <string name="settings_voice_page_free_note">안드로이드가 듣고 말하고, 이 세션의 모델이 답해요. 키는 필요 없어요.</string>
+    <string name="settings_voice_page_free_note">Android가 듣고 말하며, 이 채팅의 모델이 답변해요. 키는 필요 없어요.</string>
     <string name="settings_voice_page_free_footer">Rho는 \'말하기\'에서 고른 목소리로 얘기해요.</string>
     <string name="settings_voice_page_free_value">이 세션의 모델</string>
     <string name="settings_voice_page_own_key_note">본인 %1$s 키를 사용할 때</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$s가 말이 끝났을 때 자동으로 들어요. 설정할 건 없어요.</string>
     <string name="settings_voice_page_turns_realtime">리얼타임으로 직접 설정해요.</string>
     <string name="settings_voice_page_key_header">실시간 대화용 키</string>
-    <string name="settings_voice_page_key_footer">실시간 음성 모델에만 키가 필요해요. OpenAI나 xAI 키는 이 기기에 남고, Google 키는 컴퓨터에 추가하세요. 세션에는 어떤 공급자든 쓸 수 있어요.</string>
-    <string name="settings_voice_page_key_chats">내 세션의 키</string>
-    <string name="settings_voice_page_key_google">Google 키예요. Google 대화는 컴퓨터를 거쳐 진행돼요. 컴퓨터에 키를 추가하세요.</string>
+    <string name="settings_voice_page_key_footer">라이브 음성 모델에만 키가 필요해요. OpenAI나 xAI 키는 이 기기에 저장되고, Google 키는 컴퓨터에 저장돼요. 채팅에는 어떤 공급자든 사용할 수 있어요.</string>
+    <string name="settings_voice_page_key_chats">내 채팅용 키</string>
+    <string name="settings_voice_page_key_google">Google 키예요. Google 대화는 컴퓨터를 통해 실행되므로 컴퓨터에 키를 추가하세요.</string>
+    <string name="settings_voice_page_key_chat">%1$s 키예요. 음성 기능에는 OpenAI 키가 필요해요.</string>
     <string name="settings_voice_page_read_answers">답변을 소리 내어 읽어요</string>
     <string name="settings_voice_page_read_answers_footer">보고 있는 세션의 모든 답변은 자동으로 읽혀요. 아래 스피커를 누르면 멈춰요.</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">컴퓨터에서</string>
     <string name="settings_voice_page_maker_own_address">본인 주소</string>
     <string name="settings_voice_page_maker_add_another">추가</string>
-    <string name="settings_voice_page_maker_needs_key">컴퓨터에 키가 필요해요.</string>
+    <string name="settings_voice_page_maker_needs_key">컴퓨터에 키가 필요해요</string>
     <string name="settings_voice_page_maker_make_key">%1$s에서 키 만들기</string>
     <string name="settings_voice_page_maker_asking">%1$s에게 묻는 중…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s가 답변하지 않았어요.</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">%1$s 중지</string>
     <string name="settings_voice_page_maker_playing">재생 중</string>
     <string name="settings_voice_page_maker_play_hint">%1$s 크레딧으로 문장 하나를 재생합니다.</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">말을 마치면 %1$s가 서버의 키로 받아 적습니다. 답변이 없으면 이 %2$s의 내용이 남습니다.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">말을 마치면 %1$s이(가) 컴퓨터의 키를 사용해 받아 적어요. 응답이 없으면 이 %2$s의 내용이 그대로 남아요.</string>
     <string name="settings_voice_page_maker_who_reads">누가 읽나요</string>
-    <string name="settings_voice_page_maker_reads_footer">보는 세션의 완료된 답변은 서버의 키로 자동으로 읽습니다. 제공자가 답하지 않으면 %1$s가 읽어 줍니다.</string>
+    <string name="settings_voice_page_maker_reads_footer">보고 있는 채팅의 완료된 모든 답변은 컴퓨터의 키를 사용해 자동으로 읽어줘요. 제공업체가 응답하지 않으면 %1$s이(가) 대신 읽고 알려줘요.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">답변 아래 듣기를 탭하면 여기서 고른 제공자가 읽어 주는 내용을 들을 수 있습니다.</string>
     <string name="settings_voice_page_maker_on_this_phone">이 휴대폰</string>
     <string name="settings_voice_page_maker_on_this_tablet">이 태블릿</string>

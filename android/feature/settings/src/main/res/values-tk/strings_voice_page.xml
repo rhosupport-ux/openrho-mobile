@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Bu habar gutusyndaky mikrofon. Göni gepleşikde AI özi diňleýär: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android sizi diňleýär we gürleýär; bu çatyň öz modeli jogap berýär. Açar ýok.</string>
+    <string name="settings_voice_page_own_key_note">Öz %1$s açaryňyz bilen</string>
+    <string name="settings_voice_page_key_header">Göni gepleşik üçin açarlar</string>
+    <string name="settings_voice_page_key_footer">Diňe göni ses modeli üçin açar gerek. OpenAI ýa-da xAI açary bu enjamda galýar, Google açary kompýuteriňize girizilýär. Çatlaryňyz üçin islendik üpjün ediji bolýar.</string>
+    <string name="settings_voice_page_key_chats">Çatlaryňyz üçin açarlar</string>
+    <string name="settings_voice_page_key_google">Bu Google açary. Google gepleşikleri kompýuteriňiz arkaly işleýär: açary şol ýere goşuň.</string>
+    <string name="settings_voice_page_key_chat">Bu %1$s açary. Ses üçin OpenAI açary gerek.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Kompýuteriňizde açar gerek</string>
+    <string name="settings_voice_page_maker_make_key">%1$s-de açar dörediň</string>
+    <string name="settings_voice_page_maker_speaks_footer">Modeli, soňra sesi saýlasaňyz, %1$s jogaplaryňyzy şeýle okaýar.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Aýtdyrmak düwmesi %2$s hasabyňyzdaky balansdan takmynan %1$d simwollyk bir sözlemi aýtdyrýar.</string>
+    <string name="settings_voice_page_maker_stop">%1$s duruz</string>
+    <string name="settings_voice_page_maker_play_hint">%1$s hasabyňyzdaky balansdan bir sözlemi aýtdyrýar</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Gürlemegiňizi bes edeniňizde, %1$s kompýuteriňizdäki açar arkaly sözleriňizi ýazýar. Jogap bermese, bu %2$s sözleri galýar.</string>
+    <string name="settings_voice_page_maker_reads_footer">Seretýän çatyňyzdaky her bir tamamlanan jogap kompýuteriňizdäki açar arkaly awtomatiki okalýar. Eger öndüriji jogap bermese, %1$s ony okaýar we bu barada aýdýar.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Bu ýerde saýlan öndürijiňiziň okamagynda eşitmek üçin jogabyň aşagyndaky «Diňle» düwmesine basyň.</string>
+</resources>

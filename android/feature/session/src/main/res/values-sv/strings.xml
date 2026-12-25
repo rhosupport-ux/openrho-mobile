@@ -2,12 +2,24 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Körs</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <!-- %1$s is a time of day -->
+    <!-- The limit of the person's plan -->
+    <string name="session_state_stopped">Stoppad</string>
+    <string name="session_state_stopped_error">Stoppad: ett fel</string>
+    <string name="session_state_stopped_credit">Stoppad: inget saldo</string>
+    <string name="session_state_stopped_limit">Stoppad: abonnemangsgräns</string>
+    <string name="session_state_stopped_by_you">Stoppad: av dig</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <!-- %1$s is the name of a branch -->
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Visa underagenter, skript och skal som körs</string>
     <string name="session_background_work_collapsed_description">Hopfälld</string>
     <string name="session_background_work_expanded_description">Utfälld</string>
     <string name="session_background_work_open_subagent_label">Öppna underagentens session</string>
     <string name="session_background_work_show_shell_label">Visa skalets utdata</string>
+    <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Visa målet</string>
     <string name="session_goal_following">Följer målet</string>
@@ -80,6 +92,13 @@
     <string name="session_fork">Förgrena</string>
     <string name="session_toggle_on_description">På</string>
     <string name="session_toggle_off_description">Av</string>
+    <string name="session_guard_menu_title">Hur fritt får den arbeta?</string>
+    <string name="session_guard_mode_ask">Fråga mig först</string>
+    <string name="session_guard_mode_big">Fråga vid stora saker</string>
+    <string name="session_guard_mode_go">Kör bara</string>
+    <string name="session_guard_go_sign_description">Kör bara är på. Inga frågor ställs. Tryck för att bli tillfrågad om stora saker igen.</string>
+    <string name="session_guard_switch_on_computer">Slå på det på din dator</string>
+    <string name="session_read_answers_aloud">Läs upp svaren</string>
     <string name="session_export">Exportera</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +107,8 @@
     <string name="session_sheet_unknown_description">okänd</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Kostnad</string>
+    <string name="session_timers_delete">Ta bort timer</string>
+    <string name="session_timers_delete_title">Ta bort den här timern?</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Filer och länkar</string>
     <string name="session_delete_session">Ta bort session</string>
@@ -150,6 +171,7 @@
     <string name="session_menu_export_expanded_description">Utfälld</string>
     <string name="session_menu_export_collapsed_description">Hopfälld</string>
     <string name="session_info">Sessionsinfo</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
     <string name="session_load_failed_title">Kunde inte ladda sessionen</string>
     <string name="session_location_share_failed_title">Kunde inte dela platsen</string>
@@ -252,6 +274,10 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Skicka meddelande</string>
     <string name="session_stop_description">Stoppa</string>
+    <string name="session_talk_how">Säg vad du vill och pausa: Rho svarar högt. Prata i mun på den, eller tryck på bollen, för att stoppa den.</string>
+    <string name="session_talk_stays_here">Gratis, ingen nyckel behövs. Din röst stannar på den här enheten; bara orden skickas till den här chatten.</string>
+    <string name="session_talk_leaves">Ingen nyckel behövs. Den här enheten kan ännu inte omvandla tal till ord på ditt språk själv, så dess taltjänst gör det på tillverkarens servrar. Orden skickas till den här chatten.</string>
+    <string name="session_talk_needs_key">Rösten du valde har ingen nyckel än. Tills dess kan du prata gratis.</string>
     <string name="session_start_voice_call_description">Starta röstsamtal</string>
     <string name="session_model_level_default">Standard</string>
 
@@ -287,6 +313,11 @@
     <string name="session_move_failed_reason">Kunde inte flytta sessionen</string>
     <string name="session_delivery_waiting_to_send">Väntar på att skickas</string>
     <string name="session_create_failed">Kunde inte skapa sessionen.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <!-- %1$s is the connector's name. -->
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Läser lite mer: %1$s token</string>
+    <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_switch_agent_failed">Kunde inte byta agent: %1$s</string>
     <string name="session_switch_model_failed">Kunde inte byta modell: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kunde inte skicka det väntande meddelandet nu: %1$s</string>

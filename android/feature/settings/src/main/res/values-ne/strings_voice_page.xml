@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">त्यो सन्देश बक्सको माइक्रोफोन हो। लाइभ कुराकानीमा AI ले आफैँ सुन्छ: %1$s।</string>
+    <string name="settings_voice_page_free_note">Android ले तपाईंको कुरा सुन्छ र बोल्छ; यस च्याटकै मोडेलले जवाफ दिन्छ। कुञ्जी चाहिँदैन।</string>
+    <string name="settings_voice_page_own_key_note">तपाईंको आफ्नै %1$s कुञ्जीसँग</string>
+    <string name="settings_voice_page_key_header">लाइभ कुराकानीका लागि कुञ्जीहरू</string>
+    <string name="settings_voice_page_key_footer">लाइभ भ्वाइस मोडेललाई मात्र यो चाहिन्छ। OpenAI वा xAI कुञ्जी यो डिभाइसमै रहन्छ, Google कुञ्जी तपाईंको कम्प्युटरमा जान्छ। तपाईंका च्याटहरूका लागि जुनसुकै प्रदायकले काम गर्छ।</string>
+    <string name="settings_voice_page_key_chats">तपाईंका च्याटहरूका लागि कुञ्जीहरू</string>
+    <string name="settings_voice_page_key_google">त्यो Google कुञ्जी हो। Google कुराकानीहरू तपाईंको कम्प्युटर मार्फत चल्छन्: कुञ्जी त्यहीँ थप्नुहोस्।</string>
+    <string name="settings_voice_page_key_chat">त्यो %1$s कुञ्जी हो। भ्वाइसलाई OpenAI कुञ्जी चाहिन्छ।</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">तपाईंको कम्प्युटरमा कुञ्जी चाहिन्छ</string>
+    <string name="settings_voice_page_maker_make_key">%1$s मा कुञ्जी बनाउनुहोस्</string>
+    <string name="settings_voice_page_maker_speaks_footer">पहिले मोडेल र त्यसपछि आवाज छानेर %1$s ले तपाईंका जवाफहरू पढ्छ।</string>
+    <string name="settings_voice_page_maker_paid_play_footer">प्ले बटनले %2$s मा तपाईंको क्रेडिट प्रयोग गरेर लगभग %1$d क्यारेक्टरको एउटा वाक्य चलाउँछ।</string>
+    <string name="settings_voice_page_maker_stop">%1$s रोक्नुहोस्</string>
+    <string name="settings_voice_page_maker_play_hint">%1$s मा तपाईंको क्रेडिटबाट एउटा वाक्य चलाउँछ</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">तपाईंले बोल्न रोकेपछि, %1$s ले तपाईंको कम्प्युटरमा रहेको कुञ्जी प्रयोग गरेर तपाईंका शब्दहरू लेख्छ। यदि यसले जवाफ दिएन भने, यो %2$s का शब्दहरू रहन्छन्।</string>
+    <string name="settings_voice_page_maker_reads_footer">तपाईंले हेरिरहनुभएको च्याटको प्रत्येक पूरा भएको जवाफ तपाईंको कम्प्युटरको कुञ्जी प्रयोग गरेर आफैँ पढिन्छ। यदि निर्माताले जवाफ दिएन भने, तपाईंको %1$s ले पढ्छ र जानकारी दिन्छ।</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">यहाँ तपाईंले रोज्नुभएको निर्माताले पढेको सुन्न कुनै जवाफ मुनि \'सुन्नुहोस्\' मा ट्याप गर्नुहोस्।</string>
+</resources>

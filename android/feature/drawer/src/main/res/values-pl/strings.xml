@@ -15,6 +15,8 @@
     <string name="drawer_catch_up_swipe_mark_read">Oznacz jako\nprzeczytane</string>
     <string name="drawer_catch_up_swipe_keep_unread">Zostaw jako\nnieprzeczytane</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Zamknij listę sesji</string>
 
@@ -22,6 +24,7 @@
     <string name="drawer_delete_session_title">Usunąć „%1$s”?</string>
     <string name="drawer_delete_session_message">Sesja zostanie usunięta z serwera dla wszystkich klientów.</string>
     <string name="drawer_new_session">Nowa sesja</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
     <string name="drawer_start_voice_call_description">Rozpocznij rozmowę głosową</string>
 
     <!-- Archived page -->
@@ -136,6 +139,7 @@
     <string name="drawer_row_pinned_state">Przypięte</string>
     <string name="drawer_row_muted_state">Wyciszone</string>
     <string name="drawer_row_hidden_state">Ukryte</string>
+    <!-- %1$s is the title of the chat that opened this one -->
     <string name="drawer_row_unread_state">Nieprzeczytane</string>
     <string name="drawer_row_unsent_failed_state">Nie udało się wysłać</string>
     <string name="drawer_row_unsent_sending_state">Wysyłanie</string>

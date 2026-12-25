@@ -199,14 +199,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Provjeri ključ</string>
-    <string name="voice_maker_problem_add_key">Dodaj ključ na poslužitelj</string>
+    <string name="voice_maker_problem_add_key">Dodajte ključ na svoje računalo</string>
     <string name="voice_maker_problem_no_credit">Kredit potrošen</string>
     <string name="voice_maker_problem_busy">Zauzeto. Pokušaj ponovno za koji trenutak</string>
     <string name="voice_maker_problem_too_long">Predugačko za čitanje</string>
     <string name="voice_maker_problem_unsupported">Nije moguće s ovim modelom</string>
     <string name="voice_maker_problem_maker_down">Ne odgovara</string>
-    <string name="voice_maker_says_key_refused">%1$s nije prihvatio ključ na vašem poslužitelju.</string>
-    <string name="voice_maker_says_no_key">%1$s nema ključ na vašem poslužitelju.</string>
+    <string name="voice_maker_says_key_refused">%1$s nije prihvatio ključ na vašem računalu.</string>
+    <string name="voice_maker_says_no_key">%1$s nema ključ na vašem računalu.</string>
     <string name="voice_maker_says_no_credit">%1$s više nema kredita.</string>
     <string name="voice_maker_says_busy">%1$s je trenutno zauzet.</string>
     <string name="voice_maker_says_too_long">%1$s ne može pročitati toliko teksta.</string>

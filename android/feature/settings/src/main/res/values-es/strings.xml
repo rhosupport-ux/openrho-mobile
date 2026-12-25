@@ -107,13 +107,13 @@
     <string name="settings_keydoor_let_in">Dejar entrar este teléfono</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s aún no conoce este teléfono. Déjalo entrar una vez y luego verás sus proveedores aquí y podrás añadir claves desde cualquier sitio.</string>
     <string name="settings_keydoor_start">Escanear el código</string>
-    <string name="settings_keydoor_hint">En tu servidor, abre Máquinas en OpenRho y elige Que un teléfono añada claves.</string>
+    <string name="settings_keydoor_hint">En tu ordenador, abre Máquinas en OpenRho y elige Permitir que un teléfono añada claves.</string>
     <string name="settings_keydoor_no_camera">¿Sin cámara?</string>
     <string name="settings_keydoor_use_digits">Usar un número en su lugar</string>
-    <string name="settings_keydoor_without_camera">En tu servidor, abre Máquinas en OpenRho y elige Que un teléfono añada claves. También funciona con un número.</string>
-    <string name="settings_keydoor_camera_off">Permite el acceso a la cámara en Ajustes para escanear el código de tu servidor, o usa un número en su lugar.</string>
-    <string name="settings_keydoor_digits">En tu servidor, elige “¿Sin cámara?” bajo el código y escribe este número:</string>
-    <string name="settings_keydoor_answer">Luego escribe los cuatro dígitos que muestra tu servidor:</string>
+    <string name="settings_keydoor_without_camera">En tu ordenador, abre Máquinas en OpenRho y elige Permitir que un teléfono añada claves. También funciona con un número.</string>
+    <string name="settings_keydoor_camera_off">Permite el acceso a la cámara en Ajustes para escanear el código en tu ordenador, o usa un número en su lugar.</string>
+    <string name="settings_keydoor_digits">En tu ordenador, elige «¿Sin cámara?» debajo del código y escribe este número:</string>
+    <string name="settings_keydoor_answer">Luego escribe los cuatro dígitos que muestra tu ordenador:</string>
     <string name="settings_keydoor_answer_label">Cuatro dígitos</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Esos dígitos no son correctos. Queda %1$d intento.</item>
@@ -123,10 +123,10 @@
     <string name="settings_keydoor_scan_instead">Escanear el código en su lugar</string>
     <string name="settings_keydoor_connecting">Conectando a %1$s…</string>
     <string name="settings_keydoor_connected">Conectado a %1$s</string>
-    <string name="settings_keydoor_other_code">Ese es un código distinto. Escanea el que está bajo Que un teléfono añada claves en tu servidor.</string>
+    <string name="settings_keydoor_other_code">Ese código es diferente. Escanea el que aparece debajo de Permitir que un teléfono añada claves en tu ordenador.</string>
     <string name="settings_keydoor_unsupported">OpenRho en %1$s es demasiado antiguo para esto. Actualízalo allí y luego vuelve a intentarlo.</string>
-    <string name="settings_keydoor_closed">Ese código ha caducado. Elige Que un teléfono añada claves en tu servidor otra vez.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s no es el servidor que muestra el código, así que no se conectó nada. Cambia a ese servidor primero y luego vuelve a intentarlo.</string>
+    <string name="settings_keydoor_closed">Ese código ha caducado. Vuelve a elegir Permitir que un teléfono añada claves en tu ordenador.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s no es el ordenador que muestra el código, así que no se ha conectado nada. Cambia primero a ese ordenador y vuelve a intentarlo.</string>
     <string name="settings_keydoor_wrong_digits">Tres intentos fallidos. Empieza de nuevo con otros dígitos.</string>
     <string name="settings_keydoor_unreachable">No se pudo conectar con %1$s. Comprueba que esté encendido y que OpenRho esté abierto.</string>
     <string name="settings_keydoor_other">No funcionó. Vuelve a intentarlo.</string>
@@ -135,7 +135,7 @@
     <string name="settings_keydoor_key_format">Eso no parece una clave API.</string>
     <string name="settings_keydoor_key_refused">%1$s no pudo guardar esa clave.</string>
     <string name="settings_keydoor_key_footer">Solo %1$s puede abrir la clave. Se guarda allí y ningún teléfono puede volver a leerla.</string>
-    <string name="settings_keydoor_away_footer">Las claves se guardan en %1$s. Desde aquí puedes añadir claves de OpenAI y Google. Todo lo demás se hace en tu servidor.</string>
+    <string name="settings_keydoor_away_footer">Las claves se guardan en %1$s. Desde aquí puedes añadir claves de OpenAI y Google. Todo lo demás se hace en tu ordenador.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Conexiones</string>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_may_never">Nunca</string>
     <string name="settings_connectors_may_reads">Solo leer</string>
     <string name="settings_connectors_allow_title">¿Permitir %1$s?</string>
-    <string name="settings_connectors_allow_away">Usará %1$s sin preguntarte, también en tu servidor.</string>
+    <string name="settings_connectors_allow_away">Usará %1$s sin preguntarte, también en tu ordenador.</string>
     <string name="settings_connectors_no_lock">Este teléfono no tiene bloqueo de pantalla. Configura uno en los ajustes de Android y vuelve a elegir Permitido.</string>
     <string name="settings_connectors_may_note">Preguntar: los agentes preguntan cada vez antes de usarlo. Permitido: solo preguntan antes de enviar o eliminar. Nunca: ningún agente lo usa. Solo leer, hasta que elijas: los agentes leen y preguntan antes de cambiar algo.</string>
     <string name="settings_connectors_change_failed">No se pudo cambiar %1$s</string>
@@ -389,7 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Para ver o quitar los teléfonos que pueden acceder a un servidor, abre Máquinas en OpenRho allí.</string>
+    <string name="settings_servers_phones_footer">Para ver o quitar los teléfonos que pueden acceder a un ordenador, abre Máquinas en OpenRho allí.</string>
     <string name="settings_servers_header">Servidores</string>
     <string name="settings_servers_edit_server">Editar %1$s…</string>
     <string name="settings_servers_rename_message">Solo este %1$s usa el nombre. Déjalo en blanco para usar el nombre del servidor.</string>

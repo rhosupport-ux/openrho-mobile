@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">サインイン</string>
     <string name="settings_start_you_sign_out">サインアウト</string>
     <string name="settings_start_you_signed_out">サインアウト済み</string>
-    <string name="settings_start_you_signed_out_note">セッションはコンピューターに残ります。</string>
+    <string name="settings_start_you_signed_out_note">チャットはパソコンに残ります。</string>
     <string name="settings_start_you_about">あなたについて</string>
     <string name="settings_start_you_about_note">仕事内容、見せ方、接続するもの</string>
     <string name="settings_start_you_credit">RHOBEARクレジット：残り%1$s</string>

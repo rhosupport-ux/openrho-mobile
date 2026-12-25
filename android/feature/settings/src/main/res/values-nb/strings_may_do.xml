@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">Hva kan den gjøre</string>
-    <string name="settings_may_do_every_chat">Hver sesjon</string>
-    <string name="settings_may_do_every_chat_footer">Endre det for én sesjon i den sesjonens meny. For alle sesjoner, endre det på serveren din.</string>
+    <string name="settings_may_do_every_chat">Hver chat</string>
+    <string name="settings_may_do_every_chat_footer">Endre det for én chat i menyen til den chatten. For alle chatter endrer du det på datamaskinen din.</string>
     <string name="settings_may_do_mode_ask">Spør meg først</string>
     <string name="settings_may_do_mode_big">Spør om store ting</string>
     <string name="settings_may_do_mode_go">Kjør bare</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Ta tilbake %1$s</string>
     <string name="settings_may_do_take_back_footer">Ta ett tilbake, så spør den deg igjen.</string>
-    <string name="settings_may_do_place_chat">I én sesjon</string>
+    <string name="settings_may_do_place_chat">I én chat</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">I mappen %1$s</string>
     <string name="settings_may_do_place_one_folder">I én mappe</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">Med %1$s</string>
     <string name="settings_may_do_place_one_connector">Med én tilkobling</string>
-    <string name="settings_may_do_place_everywhere">Overalt på denne serveren</string>
-    <string name="settings_may_do_place_computer">På denne serveren</string>
+    <string name="settings_may_do_place_everywhere">Overalt på denne datamaskinen</string>
+    <string name="settings_may_do_place_computer">På denne datamaskinen</string>
     <string name="settings_may_do_load_failed_title">Kunne ikke laste hva den kan gjøre</string>
-    <string name="settings_may_do_update_title">Oppdater OpenRho på serveren din</string>
+    <string name="settings_may_do_update_title">Oppdater OpenRho på datamaskinen din</string>
     <string name="settings_may_do_update_description">Versjonen har ikke denne listen ennå.</string>
 </resources>

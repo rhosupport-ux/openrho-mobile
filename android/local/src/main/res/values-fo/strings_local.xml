@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Kundi ikki strika hesa setuna</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Svarar enn. Steðga tí fyrst, ella bíða.</string>
+    <string name="local_answering_elsewhere">Svarar enn í einari aðrari setu. Steðga henni fyrst, ella bíða.</string>
+    <string name="local_text_only">Modellið á hesum %1$s lesur bert tekst. Send hetta til tína teldu.</string>
+    <string name="local_no_words">Modellið steðgaði, áðrenn tað svaraði. Sig tað við øðrum orðum, ella vel eitt størri modell.</string>
+    <string name="local_model_stopped">Modellið á hesum %1$s steðgaði. Send boðini aftur, ella vel eitt minni modell.</string>
+    <string name="local_left_the_app">Svarið steðgaði, tá ið tú fór úr forritinum. Eitt modell á hesum %1$s kann bert svara, meðan forritið er opið.</string>
+    <string name="local_tool_stopped">Støðgað</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Innritanin varð stongd, so einki broyttist. Trýst aftur, tá ið tú ert klárt.</string>
+    <string name="local_connector_sign_in_failed">Innritanin her virkaði ikki. Um framleiðarin av sambindingini gav tær ein lykil, set hann inn og royn aftur.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Einki svaraði á hesi adressuni. Kanna hana, og at tín %1$s er á internetinum.</string>
+</resources>

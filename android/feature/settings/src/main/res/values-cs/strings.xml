@@ -109,13 +109,13 @@
     <string name="settings_keydoor_let_in">Vpusťte tento telefon</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s zatím tento telefon nezná. Povolte mu ho jednou a pak uvidíte jeho poskytovatele tady a klíče budete moci přidávat odkudkoli.</string>
     <string name="settings_keydoor_start">Naskenovat kód</string>
-    <string name="settings_keydoor_hint">Na počítači otevřete v OpenRho Stroje a zvolte Povolit telefonu přidávat klíče.</string>
+    <string name="settings_keydoor_hint">Na počítači otevřete v OpenRho Zařízení a zvolte Povolit přidávání klíčů z telefonu.</string>
     <string name="settings_keydoor_no_camera">Nemáte fotoaparát?</string>
     <string name="settings_keydoor_use_digits">Použít raději číslo</string>
-    <string name="settings_keydoor_without_camera">Na počítači otevřete v OpenRho Stroje a zvolte Povolit telefonu přidávat klíče. Funguje to i s číslem.</string>
-    <string name="settings_keydoor_camera_off">Povolte v Nastavení přístup k fotoaparátu a naskenujte kód ze svého počítače, nebo použijte raději číslo.</string>
-    <string name="settings_keydoor_digits">Na počítači vyberte pod kódem „Nemáte fotoaparát?“ a zadejte toto číslo:</string>
-    <string name="settings_keydoor_answer">Pak zadejte čtyři číslice, které vidíte na počítači:</string>
+    <string name="settings_keydoor_without_camera">Na počítači otevřete v OpenRho Zařízení a zvolte Povolit přidávání klíčů z telefonu. Funguje to i s číslem.</string>
+    <string name="settings_keydoor_camera_off">Povolte v Nastavení přístup k fotoaparátu, abyste mohli naskenovat kód na počítači, nebo místo toho použijte číslo.</string>
+    <string name="settings_keydoor_digits">Na počítači zvolte pod kódem „Nemáte fotoaparát?“ a zadejte toto číslo:</string>
+    <string name="settings_keydoor_answer">Pak zadejte čtyři číslice, které počítač ukazuje:</string>
     <string name="settings_keydoor_answer_label">Čtyři číslice</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Špatné číslice. Zbývá %1$d pokus.</item>
@@ -126,10 +126,10 @@
     <string name="settings_keydoor_scan_instead">Raději naskenovat kód</string>
     <string name="settings_keydoor_connecting">Připojování k %1$s…</string>
     <string name="settings_keydoor_connected">Připojeno k %1$s</string>
-    <string name="settings_keydoor_other_code">To je jiný kód. Naskenujte ten pod možností Povolit telefonu přidávat klíče na počítači.</string>
+    <string name="settings_keydoor_other_code">To je jiný kód. Na počítači naskenujte ten z nabídky Povolit přidávání klíčů z telefonu.</string>
     <string name="settings_keydoor_unsupported">OpenRho na %1$s je na to příliš starý. Aktualizujte jej tam a zkuste to znovu.</string>
-    <string name="settings_keydoor_closed">Platnost tohoto kódu vypršela. Zvolte na počítači znovu Povolit telefonu přidávat klíče.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s není počítač, který kód zobrazuje, takže se nic nepřipojilo. Nejprve přepněte na onen počítač a zkuste to znovu.</string>
+    <string name="settings_keydoor_closed">Platnost kódu vypršela. Zvolte na počítači znovu Povolit přidávání klíčů z telefonu.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s není počítač, na kterém se kód zobrazuje, takže se nic nepřipojilo. Nejprve přepněte na daný počítač a zkuste to znovu.</string>
     <string name="settings_keydoor_wrong_digits">Tři špatné pokusy. Začněte znovu s novými číslicemi.</string>
     <string name="settings_keydoor_unreachable">Nelze se připojit k %1$s. Zkontrolujte, že je zapnutý a OpenRho je otevřené.</string>
     <string name="settings_keydoor_other">To fungovalo ne. Zkuste to znovu.</string>
@@ -138,7 +138,7 @@
     <string name="settings_keydoor_key_format">To nevypadá jako API klíč.</string>
     <string name="settings_keydoor_key_refused">%1$s nemohl uložit tento klíč.</string>
     <string name="settings_keydoor_key_footer">Otevřít klíč umí jen %1$s. Uloží se tam a žádný telefon si ho nemůže přečíst zpět.</string>
-    <string name="settings_keydoor_away_footer">Klíče se ukládají na %1$s. Odtud můžete přidávat klíče OpenAI a Google. Vše ostatní se děje na počítači.</string>
+    <string name="settings_keydoor_away_footer">Klíče se ukládají na %1$s. Odtud můžete přidat klíče OpenAI a Google. Vše ostatní se provádí na počítači.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Připojení</string>
@@ -247,7 +247,7 @@
     <string name="settings_connectors_may_never">Nikdy</string>
     <string name="settings_connectors_may_reads">Čte</string>
     <string name="settings_connectors_allow_title">Povolit %1$s?</string>
-    <string name="settings_connectors_allow_away">Bude %1$s používat bez ptaní, i na vašem serveru.</string>
+    <string name="settings_connectors_allow_away">Bude používat %1$s bez ptaní i na vašem počítači.</string>
     <string name="settings_connectors_no_lock">Tento telefon nemá zámek obrazovky. Nastavte si ho v nastavení Androidu a pak znovu vyberte Povoleno.</string>
     <string name="settings_connectors_may_note">Ptát se: agenti se ptají pokaždé, než ho použijí. Povoleno: ptají se jen před odesláním nebo odstraněním. Nikdy: ho žádný agent nepoužije. Čte, dokud si nevyberete: agenti s ním čtou a před změnou něčeho se ptají.</string>
     <string name="settings_connectors_change_failed">Nepodařilo se změnit %1$s</string>
@@ -395,7 +395,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Chcete-li vidět nebo odebrat telefony, které se dostanou k serveru, otevřete v OpenRho tamní Machines.</string>
+    <string name="settings_servers_phones_footer">Chcete-li zobrazit nebo odebrat telefony s přístupem k počítači, otevřete na něm v OpenRho Zařízení.</string>
     <string name="settings_servers_header">Servery</string>
     <string name="settings_servers_edit_server">Upravit %1$s…</string>
     <string name="settings_servers_rename_message">Název používá jen tento %1$s. Pokud pole necháte prázdné, použije se název serveru.</string>

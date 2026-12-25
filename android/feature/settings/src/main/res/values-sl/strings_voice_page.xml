@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">To je mikrofon v polju za sporočilo. V pogovoru v živo UI posluša sama: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android vas posluša in govori, odgovarja pa model tega klepeta. Brez ključa.</string>
+    <string name="settings_voice_page_own_key_note">Z lastnim ključem za %1$s</string>
+    <string name="settings_voice_page_key_header">Ključi za pogovore v živo</string>
+    <string name="settings_voice_page_key_footer">Potrebuje ga le glasovni model v živo. Ključ za OpenAI ali xAI ostane v tej napravi, Googlov ključ pa gre na vaš računalnik. Za vaše klepete deluje kateri koli ponudnik.</string>
+    <string name="settings_voice_page_key_chats">Ključi za vaše klepete</string>
+    <string name="settings_voice_page_key_google">To je Googlov ključ. Googlovi pogovori potekajo prek vašega računalnika: ključ dodajte tam.</string>
+    <string name="settings_voice_page_key_chat">To je ključ za %1$s. Glas potrebuje ključ za OpenAI.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Potrebuje ključ na vašem računalniku</string>
+    <string name="settings_voice_page_maker_make_key">Ustvarite ključ pri %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Z izbiro modela in nato glasu določite, kako %1$s bere vaše odgovore.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Gumb za predvajanje predvaja en stavek (približno %1$d znakov) z vašim dobroimetjem pri %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Ustavi %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Predvaja en stavek z vašim dobroimetjem pri %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Ko nehate govoriti, %1$s zapiše vaše besede s ključem na vašem računalniku. Če ne odgovori, ostanejo besede tega %2$s.</string>
+    <string name="settings_voice_page_maker_reads_footer">Vsak dokončan odgovor v klepetu, ki ga gledate, se samodejno prebere s ključem na vašem računalniku. Če se ponudnik ne odzove, ga prebere vaš %1$s in to sporoči.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Tapnite Poslušaj pod odgovorom, da ga prebere ponudnik, ki ga izberete tukaj.</string>
+</resources>

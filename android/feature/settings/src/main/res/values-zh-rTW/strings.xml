@@ -52,6 +52,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
     <string name="settings_email_support">寄電子郵件給支援團隊</string>
+    <string name="settings_privacy_policy">隱私政策</string>
+    <string name="settings_notifications_kind_other_agents">你自己的 Claude 或 Codex 提問</string>
     <string name="settings_notifications_off_footer">在工作階段完成、提出問題或需要權限時收到通知。</string>
     <string name="settings_notifications_blocked_footer">已在 Android 設定中關閉 OpenRho 的通知。</string>
     <string name="settings_notifications_unsupported_footer">此伺服器不支援通知。請在你的伺服器上更新 OpenRho。</string>
@@ -90,6 +92,37 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">允許這台手機新增金鑰</string>
+    <string name="settings_keydoor_let_in">允許這台手機</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s 還不认识這台手機。先允許一次，你就能在這裡看到它的提供者，並從任何地方新增金鑰。</string>
+    <string name="settings_keydoor_start">掃描配對碼</string>
+    <string name="settings_keydoor_hint">在你的電腦上，開啟 OpenRho 的「機器」，然後選擇「允許手機新增金鑰」。</string>
+    <string name="settings_keydoor_no_camera">沒有相機嗎？</string>
+    <string name="settings_keydoor_use_digits">改用數字</string>
+    <string name="settings_keydoor_without_camera">在你的電腦上，開啟 OpenRho 的「機器」，然後選擇「允許手機新增金鑰」。用數字也可以。</string>
+    <string name="settings_keydoor_camera_off">請在設定中允許使用相機，才能掃描電腦上的配對碼，或改用數字。</string>
+    <string name="settings_keydoor_digits">在電腦上，選擇配對碼下方的「沒有相機嗎？」，然後輸入這組數字：</string>
+    <string name="settings_keydoor_answer">接著輸入電腦上顯示的四位數字：</string>
+    <string name="settings_keydoor_answer_label">四位數字</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">數字不對，還剩 %1$d 次機會。</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">改為掃描配對碼</string>
+    <string name="settings_keydoor_connecting">正在連線到 %1$s…</string>
+    <string name="settings_keydoor_connected">已連線到 %1$s</string>
+    <string name="settings_keydoor_other_code">這是不同的配對碼。請掃描電腦上「允許手機新增金鑰」下方的配對碼。</string>
+    <string name="settings_keydoor_unsupported">%1$s 上的 OpenRho 版本太舊，無法進行这项作業。請在那邊更新，再試一次。</string>
+    <string name="settings_keydoor_closed">這個配對碼已失效。請在電腦上再次選擇「允許手機新增金鑰」。</string>
+    <string name="settings_keydoor_not_that_computer">%1$s 不是顯示這個配對碼的電腦，所以沒有連上。請先切換到那台電腦，再試一次。</string>
+    <string name="settings_keydoor_wrong_digits">連續三次輸入錯誤。請重新開始，取得新的數字。</string>
+    <string name="settings_keydoor_unreachable">無法连到 %1$s。請确认它已開機，且 OpenRho 已開啟。</string>
+    <string name="settings_keydoor_other">這樣行不通。再試一次。</string>
+    <string name="settings_keydoor_unknown_phone">%1$s 還不認識這台手機。請先让它新增金鑰。</string>
+    <string name="settings_keydoor_key_gone">這個金鑰已不在 %1$s 上了。</string>
+    <string name="settings_keydoor_key_format">這看起来不像 API 金鑰。</string>
+    <string name="settings_keydoor_key_refused">%1$s 無法儲存那個金鑰。</string>
+    <string name="settings_keydoor_key_footer">只有 %1$s 能解開這個金鑰。它儲存在那里，任何手機都無法讀回。</string>
+    <string name="settings_keydoor_away_footer">金鑰儲存在 %1$s 上。你可以在这裡新增 OpenAI 和 Google 的金鑰。其他都在你的電腦上完成。</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">連線</string>
@@ -166,6 +199,16 @@
     <string name="settings_connections_sign_out_title">在所有裝置上登出 %1$s？</string>
     <string name="settings_connections_remove_description">%1$s 將不再於 %2$s 上使用此帳戶。</string>
     <string name="settings_connections_needs_sign_in">需要登入</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_connectors_may_allow">允許</string>
+    <string name="settings_connectors_may_ask">詢問</string>
+    <string name="settings_connectors_may_never">永不</string>
+    <string name="settings_connectors_may_reads">讀取</string>
+    <string name="settings_connectors_allow_title">允許 %1$s？</string>
+    <string name="settings_connectors_allow_away">它會直接使用 %1$s，不會再詢問你，在你的電腦上也是。</string>
+    <string name="settings_connectors_no_lock">這台手機沒有設定螢幕鎖定。請在 Android 的設定中設定一組，再重新選擇「允許」。</string>
+    <string name="settings_connectors_may_note">詢問：代理程式每次使用前都會先問你。允許：只有在傳送或刪除前才會問。永不：任何代理程式都不能使用。讀取：在你做出選擇之前，代理程式可以用它讀取，但变更內容前會先問你。</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">開啟</string>
     <string name="settings_value_off">關閉</string>
@@ -292,6 +335,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d 毫秒</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">若要看或移除能连到某台電腦的手機，請在那边開啟 OpenRho 的「機器」。</string>
     <string name="settings_servers_header">伺服器</string>
     <string name="settings_servers_edit_server">編輯 %1$s…</string>
     <string name="settings_servers_rename_message">只有這個 %1$s 會使用這個名稱。留空即可使用伺服器原本的名稱。</string>

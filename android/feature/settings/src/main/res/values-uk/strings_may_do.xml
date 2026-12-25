@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Що дозволено робити</string>
+    <string name="settings_may_do_every_chat">Усі чати</string>
+    <string name="settings_may_do_every_chat_footer">Змініть це для окремого чату в його меню. Для всіх чатів — змініть на комп’ютері.</string>
+    <string name="settings_may_do_mode_ask">Спершу запитувати</string>
+    <string name="settings_may_do_mode_big">Запитувати про важливе</string>
+    <string name="settings_may_do_mode_go">Просто діяти</string>
+    <string name="settings_may_do_allowed_header">Завжди дозволено</string>
+    <string name="settings_may_do_empty">Поки нічого. Запитуватиме щоразу.</string>
+    <string name="settings_may_do_take_back">Відкликати</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Відкликати %1$s</string>
+    <string name="settings_may_do_take_back_footer">Якщо відкликати, запитуватиме знову.</string>
+    <string name="settings_may_do_place_chat">В одному чаті</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">У папці %1$s</string>
+    <string name="settings_may_do_place_one_folder">В одній папці</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">На %1$s</string>
+    <string name="settings_may_do_place_one_server">На одному сервері</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Через %1$s</string>
+    <string name="settings_may_do_place_one_connector">Через один конектор</string>
+    <string name="settings_may_do_place_everywhere">Усюди на цьому комп’ютері</string>
+    <string name="settings_may_do_place_computer">На цьому комп’ютері</string>
+    <string name="settings_may_do_load_failed_title">Не вдалося завантажити дозволені дії</string>
+    <string name="settings_may_do_update_title">Оновіть OpenRho на комп’ютері</string>
+    <string name="settings_may_do_update_description">У цій версії ще немає цього списку.</string>
+</resources>

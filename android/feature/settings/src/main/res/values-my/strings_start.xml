@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_start_you_signed_in">%1$s ဖြင့် အကောင့်ဝင်ထားသည်</string>
+    <string name="settings_start_you_sign_in">အကောင့်ဝင်ပါ</string>
+    <string name="settings_start_you_sign_out">အကောင့်ထွက်ပါ</string>
+    <string name="settings_start_you_signed_out">အကောင့်ထွက်ထားသည်</string>
+    <string name="settings_start_you_signed_out_note">သင့်စကားပြောခန်းများသည် သင့်ကွန်ပျူတာထဲမှာပဲ ရှိနေပါမည်။</string>
+    <string name="settings_start_you_credit">RHOBEAR ကရက်ဒစ်- %1$s ကျန်သည်</string>
+    <string name="settings_start_you_credit_unread">သင့် RHOBEAR ကရက်ဒစ်ကို ယခုလေးတင် မဖတ်နိုင်ပါ။</string>
+    <string name="settings_start_you_plan">သင့်အစီအစဉ်</string>
+    <string name="settings_start_you_plan_cancel">အစီအစဉ် ပယ်ဖျက်ပါ</string>
+</resources>

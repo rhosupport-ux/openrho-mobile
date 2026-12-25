@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Չհաջողվեց ջնջել այս զրույցը</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Դեռ պատասխանում է։ Նախ կանգնեցրեք այն կամ սպասեք։</string>
+    <string name="local_answering_elsewhere">Դեռ պատասխանում է մեկ այլ զրույցում։ Նախ կանգնեցրեք այն կամ սպասեք։</string>
+    <string name="local_text_only">Այս %1$s-ի մոդելը միայն տեքստ է կարդում։ Ուղարկեք սա ձեր համակարգչին։</string>
+    <string name="local_no_words">Մոդելը կանգ առավ նախքան պատասխանելը։ Ասեք այլ բառերով կամ ընտրեք ավելի մեծ մոդել։</string>
+    <string name="local_model_stopped">Այս %1$s-ի մոդելը կանգ առավ։ Կրկին ուղարկեք հաղորդագրությունը կամ ընտրեք ավելի փոքր մոդել։</string>
+    <string name="local_left_the_app">Պատասխանն ընդհատվեց, երբ դուրս եկաք հավելվածից։ Այս %1$s-ի մոդելը կարող է պատասխանել միայն այն ժամանակ, երբ հավելվածը բաց է։</string>
+    <string name="local_tool_stopped">Կանգնեցված է</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Մուտքը փակվեց, ուստի ոչինչ չփոխվեց։ Կրկին հպեք, երբ պատրաստ լինեք։</string>
+    <string name="local_connector_sign_in_failed">Այստեղ մուտք գործել չհաջողվեց։ Եթե միացուցչի ստեղծողը ձեզ բանալի է տվել, տեղադրեք այն և կրկին փորձեք։</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Այս հասցեից պատասխան չեղավ։ Ստուգեք այն և արդյոք այս %1$s-ը միացված է համացանցին։</string>
+</resources>

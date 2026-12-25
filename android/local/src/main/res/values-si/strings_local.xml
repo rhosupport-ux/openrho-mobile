@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">මෙම චැට් එක මැකීමට නොහැකි විය</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">තවමත් පිළිතුරු දෙමින්. පළමුව එය නවත්වන්න, නැතහොත් රැඳී සිටින්න.</string>
+    <string name="local_answering_elsewhere">තවමත් වෙනත් චැට් එකක පිළිතුරු දෙමින්. පළමුව එය නවත්වන්න, නැතහොත් රැඳී සිටින්න.</string>
+    <string name="local_text_only">මෙම %1$s හි ඇති ආකෘතිය කියවන්නේ පෙළ පමණි. මෙය ඔබේ පරිගණකයට යවන්න.</string>
+    <string name="local_no_words">පිළිතුරු දීමට පෙර ආකෘතිය නැවතුණි. වෙනත් වචනවලින් කියන්න, නැතහොත් විශාල ආකෘතියක් තෝරන්න.</string>
+    <string name="local_model_stopped">මෙම %1$s හි ඇති ආකෘතිය නැවතුණි. පණිවිඩය නැවත යවන්න, නැතහොත් කුඩා ආකෘතියක් තෝරන්න.</string>
+    <string name="local_left_the_app">ඔබ යෙදුමෙන් පිට වූ විට පිළිතුර නැවතුණි. මෙම %1$s හි ඇති ආකෘතියකට පිළිතුරු දිය හැක්කේ යෙදුම විවෘතව ඇති විට පමණි.</string>
+    <string name="local_tool_stopped">නැවතුණි</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">පුරනය වීම වසා දැමූ බැවින් කිසිවක් වෙනස් නොවීය. ඔබ සූදානම් වූ විට නැවත තට්ටු කරන්න.</string>
+    <string name="local_connector_sign_in_failed">මෙහි පුරනය වීම සාර්ථක නොවීය. සම්බන්ධකයේ නිර්මාතෘ ඔබට යතුරක් ලබා දුන්නේ නම්, එය අලවා නැවත උත්සාහ කරන්න.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">මෙම ලිපිනයෙන් කිසිදු පිළිතුරක් නොලැබුණි. එය සහ මෙම %1$s අන්තර්ජාලයට සම්බන්ධදැයි පරීක්ෂා කරන්න.</string>
+</resources>

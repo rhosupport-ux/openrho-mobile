@@ -148,7 +148,7 @@
     <string name="session_guard_mode_big">Tanya untuk hal besar</string>
     <string name="session_guard_mode_go">Langsung jalan</string>
     <string name="session_guard_go_sign_description">Langsung jalan aktif. Tidak ada yang ditanyakan. Ketuk untuk kembali ditanya soal hal besar.</string>
-    <string name="session_guard_switch_on_computer">Aktifkan di server Anda</string>
+    <string name="session_guard_switch_on_computer">Aktifkan di komputer Anda</string>
     <string name="session_read_answers_aloud">Baca jawaban nyaring</string>
     <string name="session_export">Ekspor</string>
     <string name="session_export_markdown">Markdown</string>
@@ -330,8 +330,8 @@
     <string name="session_stop_description">Hentikan</string>
     <string name="session_talk_title">Bicara dengan Rho</string>
     <string name="session_talk_how">Katakan apa yang Anda mau lalu jeda: Rho menjawab dengan suara nyaring. Sela bicaranya, atau ketuk bola, untuk menghentikannya.</string>
-    <string name="session_talk_stays_here">Gratis, tanpa kunci. Suara Anda tetap di perangkat ini; hanya kata-katanya yang masuk ke sesi ini.</string>
-    <string name="session_talk_leaves">Tanpa kunci. Perangkat ini belum bisa mengubah ucapan jadi teks sendiri dalam bahasa Anda, jadi layanan suaranya melakukannya di server pembuatnya. Kata-katanya masuk ke sesi ini.</string>
+    <string name="session_talk_stays_here">Gratis, tidak perlu kunci. Suara Anda tetap di perangkat ini; hanya kata-katanya yang dikirim ke obrolan ini.</string>
+    <string name="session_talk_leaves">Tidak perlu kunci. Perangkat ini belum bisa mengubah ucapan menjadi kata-kata sendiri dalam bahasa Anda, sehingga layanan ucapannya memprosesnya di server pembuat. Kata-katanya dikirim ke obrolan ini.</string>
     <string name="session_talk_needs_key">Suara yang Anda pilih belum punya kunci. Sementara itu Anda bisa bicara gratis.</string>
     <string name="session_talk_needs_update">Suara yang Anda pilih butuh OpenRho yang lebih baru di komputer Anda. Sementara itu Anda bisa bicara gratis.</string>
     <string name="session_talk_start">Mulai bicara</string>
@@ -378,7 +378,7 @@
     <string name="session_chat_connectors_loading">Memuat…</string>
     <string name="session_chat_connectors_empty">Komputer ini tidak punya konektor.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Teksnya sedikit lebih panjang: %1$s token</string>
+    <string name="session_chat_connectors_each">Membaca sedikit lebih banyak: %1$s token</string>
     <string name="session_chat_connectors_not_ready">Belum terhubung</string>
     <string name="session_chat_connectors_connect_hint">Hubungkan di komputer Anda.</string>
     <!-- %1$s is a rounded number, such as 290. -->

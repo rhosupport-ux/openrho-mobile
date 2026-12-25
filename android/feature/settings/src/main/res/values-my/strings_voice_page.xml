@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">ဒါက မက်ဆေ့ဂျ်အကွက်ထဲက မိုက်ခရိုဖုန်း ဖြစ်ပါတယ်။ တိုက်ရိုက် စကားပြောရာတွင် AI က သူ့ဘာသာ နားထောင်ပါသည်- %1$s။</string>
+    <string name="settings_voice_page_free_note">Android က နားထောင်ပြီး ပြန်ပြောပေးသည်၊ ဤချက်၏ ကိုယ်ပိုင်မော်ဒယ်က ဖြေပေးသည်။ သော့ မလိုပါ။</string>
+    <string name="settings_voice_page_own_key_note">သင့်ကိုယ်ပိုင် %1$s သော့ဖြင့်</string>
+    <string name="settings_voice_page_key_header">တိုက်ရိုက်စကားပြောရန် သော့များ</string>
+    <string name="settings_voice_page_key_footer">တိုက်ရိုက်အသံမော်ဒယ်အတွက်သာ သော့တစ်ခု လိုအပ်သည်။ OpenAI သို့မဟုတ် xAI သော့သည် ဤစက်တွင် ရှိနေပြီး Google သော့ကို သင့်ကွန်ပျူတာတွင် ထည့်ရမည်။ သင့်ချက်များအတွက် မည်သည့် ဝန်ဆောင်မှုပေးသူမဆို သုံးနိုင်သည်။</string>
+    <string name="settings_voice_page_key_chats">သင့်ချက်များအတွက် သော့များ</string>
+    <string name="settings_voice_page_key_google">ဒါက Google သော့ ဖြစ်သည်။ Google စကားပြောဆိုမှုများသည် သင့်ကွန်ပျူတာမှတစ်ဆင့် လုပ်ဆောင်သဖြင့် သော့ကို ထိုနေရာတွင် ထည့်ပါ။</string>
+    <string name="settings_voice_page_key_chat">ဒါက %1$s သော့ ဖြစ်သည်။ အသံအတွက် OpenAI သော့ လိုအပ်သည်။</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">သင့်ကွန်ပျူတာတွင် သော့ လိုအပ်သည်</string>
+    <string name="settings_voice_page_maker_make_key">%1$s တွင် သော့တစ်ခု ဖန်တီးပါ</string>
+    <string name="settings_voice_page_maker_speaks_footer">မော်ဒယ်နှင့် အသံကို ရွေးချယ်ခြင်းဖြင့် %1$s က သင့်အဖြေများကို ဖတ်ပြပေးမည် ဖြစ်သည်။</string>
+    <string name="settings_voice_page_maker_paid_play_footer">ဖွင့်ရန် ခလုတ်သည် %2$s ရှိ သင့်လက်ကျန်ငွေဖြင့် စာလုံးရေ %1$d ခန့်ရှိသော စာကြောင်းတစ်ကြောင်းကို ဖွင့်ပြပေးသည်။</string>
+    <string name="settings_voice_page_maker_stop">%1$s ကို ရပ်ပါ</string>
+    <string name="settings_voice_page_maker_play_hint">%1$s ရှိ သင့်လက်ကျန်ငွေဖြင့် စာကြောင်းတစ်ကြောင်း ဖွင့်ပြသည်</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">သင် စကားပြောရပ်လိုက်သောအခါ %1$s သည် သင့်ကွန်ပျူတာရှိ သော့ကို သုံးပြီး စာသားအဖြစ် ရေးပေးသည်။ အကယ်၍ အကြောင်းမပြန်ပါက ဤ %2$s ၏ စကားလုံးများ ကျန်ရှိနေမည်။</string>
+    <string name="settings_voice_page_maker_reads_footer">သင်ကြည့်နေသော ချက်ရှိ ပြီးဆုံးသွားသည့် အဖြေတိုင်းကို သင့်ကွန်ပျူတာရှိ သော့ဖြင့် အလိုအလျောက် ဖတ်ပြပေးသည်။ ဖန်တီးသူဘက်မှ အကြောင်းမပြန်ပါက သင့် %1$s က ဖတ်ပြပြီး အသိပေးမည်။</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">ဤနေရာတွင် သင်ရွေးချယ်ထားသော ဖန်တီးသူ ဖတ်ပြသည်ကို ကြားနိုင်ရန် အဖြေအောက်ရှိ နားထောင်ပါ ကို နှိပ်ပါ။</string>
+</resources>

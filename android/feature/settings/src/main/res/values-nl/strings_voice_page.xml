@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">Dat is de microfoon in het berichtvak. In een livegesprek luistert de AI zelf: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android hoort je en praat; het eigen model van deze chat antwoordt. Geen sleutel.</string>
+    <string name="settings_voice_page_own_key_note">Met je eigen %1$s-sleutel</string>
+    <string name="settings_voice_page_key_header">Sleutels voor live praten</string>
+    <string name="settings_voice_page_key_footer">Alleen een live-spraakmodel heeft er een nodig. Een OpenAI- of xAI-sleutel blijft op dit apparaat, een Google-sleutel hoort op je computer. Voor je chats werkt elke aanbieder.</string>
+    <string name="settings_voice_page_key_chats">Sleutels voor je chats</string>
+    <string name="settings_voice_page_key_google">Dat is een Google-sleutel. Google-gesprekken lopen via je computer: voeg de sleutel daar toe.</string>
+    <string name="settings_voice_page_key_chat">Dat is een %1$s-sleutel. Voor spraak is een OpenAI-sleutel nodig.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Heeft een sleutel op je computer nodig</string>
+    <string name="settings_voice_page_maker_make_key">Maak een sleutel aan bij %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Kies een model en daarna een stem om te bepalen hoe %1$s je antwoorden voorleest.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">De afspeelknop speelt één zin af van ongeveer %1$d tekens via je tegoed bij %2$s.</string>
+    <string name="settings_voice_page_maker_stop">%1$s stoppen</string>
+    <string name="settings_voice_page_maker_play_hint">Speelt één zin af via je tegoed bij %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Zodra je stopt met praten, schrijft %1$s je woorden op met de sleutel op je computer. Als er niet wordt geantwoord, blijven de woorden van deze %2$s staan.</string>
+    <string name="settings_voice_page_maker_reads_footer">Elk afgerond antwoord in de chat die je bekijkt wordt vanzelf voorgelezen met de sleutel op je computer. Als de maker niet antwoordt, leest je %1$s het voor en zegt dat erbij.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Tik op Luisteren onder een antwoord om het te laten voorlezen door de maker die je hier kiest.</string>
+</resources>

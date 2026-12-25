@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">То је микрофон у пољу за поруке. Током разговора уживо AI слуша сам: %1$s.</string>
+    <string name="settings_voice_page_free_note">Android вас чује и говори; одговара модел овог чета. Без кључа.</string>
+    <string name="settings_voice_page_own_key_note">Са својим %1$s кључем</string>
+    <string name="settings_voice_page_key_header">Кључеви за разговор уживо</string>
+    <string name="settings_voice_page_key_footer">Потребан је само моделу за глас уживо. OpenAI или xAI кључ остаје на овом уређају, а Google кључ иде на ваш рачунар. За ваше четове одговара било који добављач.</string>
+    <string name="settings_voice_page_key_chats">Кључеви за ваше четове</string>
+    <string name="settings_voice_page_key_google">То је Google кључ. Google разговори иду преко вашег рачунара: додајте кључ тамо.</string>
+    <string name="settings_voice_page_key_chat">То је %1$s кључ. За глас је потребан OpenAI кључ.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">Потребан је кључ на вашем рачунару</string>
+    <string name="settings_voice_page_maker_make_key">Направите кључ на %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">Избором модела, па гласа, одређује се како %1$s чита ваше одговоре.</string>
+    <string name="settings_voice_page_maker_paid_play_footer">Дугме за пуштање пушта једну реченицу, око %1$d знакова, користећи ваш кредит на %2$s.</string>
+    <string name="settings_voice_page_maker_stop">Заустави %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">Пушта једну реченицу користећи ваш кредит на %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Када престанете да говорите, %1$s записује ваше речи помоћу кључа на вашем рачунару. Ако не одговори, речи овог %2$s остају.</string>
+    <string name="settings_voice_page_maker_reads_footer">Сваки завршени одговор у чету који гледате чита се аутоматски, помоћу кључа на вашем рачунару. Ако произвођач не одговори, чита га ваш %1$s и то напомиње.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Додирните „Слушај“ испод одговора да бисте чули како га чита произвођач ког овде изаберете.</string>
+</resources>

@@ -190,4 +190,18 @@
     <string name="voice_replay_track_voice">Giọng nói</string>
     <string name="voice_replay_track_delegator">Tác nhân điều phối</string>
     <string name="voice_replay_track_tools">Công cụ</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Kiểm tra khóa</string>
+    <string name="voice_maker_problem_add_key">Thêm khóa trên máy chủ của bạn</string>
+    <string name="voice_maker_problem_no_credit">Hết tín dụng</string>
+    <string name="voice_maker_says_key_refused">%1$s không chấp nhận khóa trên máy chủ của bạn.</string>
+    <string name="voice_maker_says_no_key">%1$s không có khóa trên máy chủ của bạn.</string>
+    <string name="voice_maker_says_no_credit">%1$s không còn tín dụng.</string>
+    <string name="voice_maker_says_too_long">%1$s không đọc được nhiều văn bản đến vậy.</string>
+    <string name="voice_maker_says_unsupported">%1$s không đọc được với giọng đó.</string>
+    <string name="voice_maker_reads_instead">%1$s %2$s của bạn sẽ đọc mục này.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="other">%1$s tín dụng cho mỗi %2$s</item>
+    </plurals>
 </resources>

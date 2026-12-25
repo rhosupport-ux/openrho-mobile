@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">ለትላልቅ ነገሮች ጠይቅ</string>
     <string name="session_guard_mode_go">ቀጥታ ቀጥል</string>
     <string name="session_guard_go_sign_description">«ቀጥታ ቀጥል» በርቷል። ምንም ነገር አይጠየቅም። ስለ ትላልቅ ነገሮች እንደገና እንዲጠየቁ መታ ያድርጉ።</string>
-    <string name="session_guard_switch_on_computer">በአገልጋይዎ ላይ ያብሩት</string>
+    <string name="session_guard_switch_on_computer">በኮምፒውተርዎ ላይ ያብሩት</string>
     <string name="session_read_answers_aloud">መልሶችን ጮክ ብለህ አንብብ</string>
     <string name="session_export">ላክ</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">አቁም</string>
     <string name="session_talk_title">ከRho ጋር ያውሩ</string>
     <string name="session_talk_how">የሚፈልጉትን ይናገሩና ለአፍታ ያቁሙ፦ Rho በድምፅ ይመልሳል። ለማቆም አቋርጠው ይናገሩ ወይም ኳሱን መታ ያድርጉ።</string>
-    <string name="session_talk_stays_here">ነፃ ነው፣ ቁልፍ አያስፈልግም። ድምፅዎ በዚህ መሣሪያ ላይ ይቆያል፤ ቃላቱ ብቻ ወደዚህ ክፍለ ጊዜ ይሄዳሉ።</string>
-    <string name="session_talk_leaves">ቁልፍ አያስፈልግም። ይህ መሣሪያ እስካሁን ንግግርን በቋንቋዎ በራሱ ወደ ቃላት መለወጥ አይችልም፣ ስለዚህ የንግግር አገልግሎቱ ይህንን በአምራቹ አገልጋዮች ላይ ያደርጋል። ቃላቱ ወደዚህ ክፍለ ጊዜ ይሄዳሉ።</string>
+    <string name="session_talk_stays_here">ነጻ፣ ምንም ቁልፍ አያስፈልግም። ድምፅዎ በዚህ መሣሪያ ላይ ይቆያል፤ ቃላቱ ብቻ ወደዚህ ቻት ይሄዳሉ።</string>
+    <string name="session_talk_leaves">ቁልፍ አያስፈልግም። ይህ መሣሪያ እስካሁን በቋንቋዎ ንግግርን ወደ ቃላት በራሱ መቀየር አይችልም፤ ስለዚህ የድምፅ አገልግሎቱ ይህን በአምራቹ አገልጋዮች ላይ ያከናውናል። ቃላቱ ወደዚህ ቻት ይሄዳሉ።</string>
     <string name="session_talk_needs_key">የመረጡት ድምፅ እስካሁን ቁልፍ የለውም። እስከዚያ ድረስ በነፃ ማውራት ይችላሉ።</string>
     <string name="session_talk_needs_update">የመረጡት ድምፅ በእርስዎ አገልጋይ ላይ አዲስ OpenRho ይፈልጋል። እስከዚያ ድረስ በነፃ ማውራት ይችላሉ።</string>
     <string name="session_talk_start">ማውራት ጀምር</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">በመጫን ላይ…</string>
     <string name="session_chat_connectors_empty">ይህ አገልጋይ ምንም አገናኝ አያቀርብም።</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">ትንሽ ተጨማሪ ይጠቀማል፦ %1$s</string>
+    <string name="session_chat_connectors_each">ትንሽ ተጨማሪ ያነባል፦ %1$s ቶከኖች</string>
     <string name="session_chat_connectors_not_ready">አልተገናኘም</string>
     <string name="session_chat_connectors_connect_hint">በእርስዎ አገልጋይ ላይ ያገናኙት።</string>
     <!-- %1$s is a rounded number, such as 290. -->

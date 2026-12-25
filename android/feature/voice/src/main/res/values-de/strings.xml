@@ -197,14 +197,14 @@
 
     <!-- Voices from every maker: what the computer's speech calls say -->
     <string name="voice_maker_problem_check_key">Schlüssel prüfen</string>
-    <string name="voice_maker_problem_add_key">Schlüssel auf deinem Server hinzufügen</string>
+    <string name="voice_maker_problem_add_key">Schlüssel auf deinem Computer hinzufügen</string>
     <string name="voice_maker_problem_no_credit">Guthaben aufgebraucht</string>
     <string name="voice_maker_problem_busy">Ausgelastet. Versuche es gleich noch einmal</string>
     <string name="voice_maker_problem_too_long">Zu lang dafür</string>
     <string name="voice_maker_problem_unsupported">Mit diesem Modell nicht möglich</string>
     <string name="voice_maker_problem_maker_down">Antwortet nicht</string>
-    <string name="voice_maker_says_key_refused">%1$s hat den Schlüssel auf deinem Server nicht akzeptiert.</string>
-    <string name="voice_maker_says_no_key">%1$s hat keinen Schlüssel auf deinem Server.</string>
+    <string name="voice_maker_says_key_refused">%1$s hat den Schlüssel auf deinem Computer nicht akzeptiert.</string>
+    <string name="voice_maker_says_no_key">%1$s hat keinen Schlüssel auf deinem Computer.</string>
     <string name="voice_maker_says_no_credit">%1$s hat kein Guthaben mehr.</string>
     <string name="voice_maker_says_busy">%1$s ist gerade ausgelastet.</string>
     <string name="voice_maker_says_too_long">%1$s konnte nicht so viel Text vorlesen.</string>

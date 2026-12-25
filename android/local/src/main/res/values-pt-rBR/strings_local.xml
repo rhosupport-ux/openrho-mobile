@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_chat_delete_failed">Não foi possível excluir este chat</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_still_answering">Ainda respondendo. Pare primeiro ou espere.</string>
+    <string name="local_answering_elsewhere">Ainda respondendo em outro chat. Pare aquele primeiro ou espere.</string>
+    <string name="local_text_only">O modelo neste %1$s só lê texto. Envie para o seu computador.</string>
+    <string name="local_no_words">O modelo parou antes de responder. Diga com outras palavras ou escolha um modelo maior.</string>
+    <string name="local_model_stopped">O modelo neste %1$s parou. Envie a mensagem novamente ou escolha um modelo menor.</string>
+    <string name="local_left_the_app">A resposta parou quando você saiu do app. Um modelo neste %1$s só pode responder enquanto o app estiver aberto.</string>
+    <string name="local_tool_stopped">Parado</string>
+    <!-- %1$s is a computer’s name. -->
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <!-- %1$s is “phone” or “tablet”. -->
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">O login foi fechado, então nada mudou. Toque novamente quando estiver pronto.</string>
+    <string name="local_connector_sign_in_failed">Entrar aqui não funcionou. Se o criador do conector forneceu uma chave, cole-a e tente novamente.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Nada respondeu neste endereço. Verifique o endereço e se este %1$s está conectado à internet.</string>
+</resources>

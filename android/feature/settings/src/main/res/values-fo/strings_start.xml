@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Rita inn</string>
     <string name="settings_start_you_sign_out">Rita út</string>
     <string name="settings_start_you_signed_out">Ritað út</string>
-    <string name="settings_start_you_signed_out_note">Setur tínar liggja á tínum ambætara.</string>
+    <string name="settings_start_you_signed_out_note">Tíni kjak verða verandi á tínari teldu.</string>
     <string name="settings_start_you_about">Um tær</string>
     <string name="settings_start_you_about_note">Hvat tú gerir, hvussu tú vilt síggja tað, hvat skal tengjast</string>
     <string name="settings_start_you_credit">RHOBEAR kredittur: %1$s eftir</string>

@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Rødd</string>
     <string name="voice_replay_track_delegator">Arbeiðsbýtari</string>
     <string name="voice_replay_track_tools">Tól</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Kanna lykilin</string>
+    <string name="voice_maker_problem_add_key">Legg ein lykil afturat á telduni tínari</string>
+    <string name="voice_maker_problem_no_credit">Kredittið er uppbrúkt</string>
+    <string name="voice_maker_says_key_refused">%1$s góðkendi ikki lykilin á telduni tínari.</string>
+    <string name="voice_maker_says_no_key">%1$s hevur ongan lykil á telduni tínari.</string>
+    <string name="voice_maker_says_no_credit">%1$s hevur einki kreditt eftir.</string>
+    <string name="voice_maker_says_too_long">%1$s kundi ikki lesa so nógvan tekst.</string>
+    <string name="voice_maker_says_unsupported">%1$s kann ikki lesa við tí røddini.</string>
+    <string name="voice_maker_reads_instead">%1$s Tín %2$s lesur hetta.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredittur pr. %2$s</item>
+        <item quantity="other">%1$s kredittir pr. %2$s</item>
+    </plurals>
 </resources>

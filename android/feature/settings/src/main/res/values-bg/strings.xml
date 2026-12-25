@@ -105,13 +105,13 @@
     <string name="settings_keydoor_let_in">Пуснете този телефон</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s все още не познава този телефон. Пуснете го веднъж, след това ще видите неговите доставчици тук и ще можете да добавяте ключове от навсякъде.</string>
     <string name="settings_keydoor_start">Сканиране на код</string>
-    <string name="settings_keydoor_hint">На компютъра си отворете „Машини“ в OpenRho и изберете „Телефон да добавя ключове“.</string>
+    <string name="settings_keydoor_hint">На компютъра си отворете „Машини“ в OpenRho и изберете „Разрешете на телефон да добавя ключове“.</string>
     <string name="settings_keydoor_no_camera">Нямате камера?</string>
     <string name="settings_keydoor_use_digits">Използвайте номер вместо това</string>
-    <string name="settings_keydoor_without_camera">На компютъра си отворете „Машини“ в OpenRho и изберете „Телефон да добавя ключове“. Става и с номер.</string>
-    <string name="settings_keydoor_camera_off">Разрешете достъпа до камерата в Настройките, за да сканирате кода на компютъра си, или използвайте номер вместо това.</string>
+    <string name="settings_keydoor_without_camera">На компютъра си отворете „Машини“ в OpenRho и изберете „Разрешете на телефон да добавя ключове“. Работи и с номер.</string>
+    <string name="settings_keydoor_camera_off">Разрешете достъп до камерата в „Настройки“, за да сканирате кода от компютъра си, или използвайте номер.</string>
     <string name="settings_keydoor_digits">На компютъра си изберете „Нямате камера?“ под кода и въведете този номер:</string>
-    <string name="settings_keydoor_answer">След това въведете четирите цифри, които компютърът показва:</string>
+    <string name="settings_keydoor_answer">След това въведете четирите цифри, които показва компютърът ви:</string>
     <string name="settings_keydoor_answer_label">Четири цифри</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Грешни цифри. Останал %1$d опит.</item>
@@ -120,10 +120,10 @@
     <string name="settings_keydoor_scan_instead">Сканиране на код вместо това</string>
     <string name="settings_keydoor_connecting">Свързване с %1$s…</string>
     <string name="settings_keydoor_connected">Свързан с %1$s</string>
-    <string name="settings_keydoor_other_code">Това е друг код. Сканирайте този под „Телефон да добавя ключове“ на компютъра си.</string>
+    <string name="settings_keydoor_other_code">Това е друг код. Сканирайте този под „Разрешете на телефон да добавя ключове“ на компютъра си.</string>
     <string name="settings_keydoor_unsupported">OpenRho на %1$s е твърде стар за това. Актуализирайте го там и опитайте отново.</string>
-    <string name="settings_keydoor_closed">Кодът изтече. Изберете отново „Телефон да добавя ключове“ на компютъра си.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s не е компютърът, който показва кода, така че нищо не беше свързано. Преминете първо към онзи компютър и опитайте отново.</string>
+    <string name="settings_keydoor_closed">Този код изтече. Изберете отново „Разрешете на телефон да добавя ключове“ на компютъра си.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s не е компютърът, който показва кода, така че нищо не беше свързано. Първо превключете към този компютър, след което опитайте отново.</string>
     <string name="settings_keydoor_wrong_digits">Три грешни опита. Започнете отново с нови цифри.</string>
     <string name="settings_keydoor_unreachable">Не може да се стигне до %1$s. Проверете дали е включен и OpenRho е отворен.</string>
     <string name="settings_keydoor_other">Това не успя. Опитайте отново.</string>
@@ -132,7 +132,7 @@
     <string name="settings_keydoor_key_format">Това не прилича на API ключ.</string>
     <string name="settings_keydoor_key_refused">%1$s не можа да запази този ключ.</string>
     <string name="settings_keydoor_key_footer">Само %1$s може да отключи ключа. Той се пази там и нито един телефон не може да го прочете.</string>
-    <string name="settings_keydoor_away_footer">Ключовете се пазят на %1$s. Оттук можете да добавяте ключове за OpenAI и Google. Всичко друго се прави на компютъра ви.</string>
+    <string name="settings_keydoor_away_footer">Ключовете се запазват на %1$s. Оттук можете да добавяте ключове за OpenAI и Google. Всичко останало се прави на компютъра ви.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Връзки</string>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_may_never">Никога</string>
     <string name="settings_connectors_may_reads">Само четене</string>
     <string name="settings_connectors_allow_title">Да се разреши ли %1$s?</string>
-    <string name="settings_connectors_allow_away">Ще използва %1$s без да ви пита, дори на вашия компютър.</string>
+    <string name="settings_connectors_allow_away">Ще използва %1$s, без да ви пита, също и на компютъра ви.</string>
     <string name="settings_connectors_no_lock">Този телефон няма заключване на екрана. Задайте такова в настройките на Android и после отново изберете Разрешено.</string>
     <string name="settings_connectors_may_note">Питане: агентите питат всеки път, преди да го използват. Разрешено: питат само преди да изпратят или изтрият. Никога: нито един агент не го използва. Само четене, докато изберете: агентите четат с него и питат, преди да променят нещо.</string>
     <string name="settings_connectors_change_failed">Не можа да се промени %1$s</string>
@@ -383,7 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">За да видите или премахнете телефоните, които имат връзка с компютър, отворете Machines в OpenRho там.</string>
+    <string name="settings_servers_phones_footer">За да видите или премахнете телефоните, които могат да се свързват с даден компютър, отворете „Машини“ в OpenRho на него.</string>
     <string name="settings_servers_header">Сървъри</string>
     <string name="settings_servers_edit_server">Редактиране на %1$s…</string>
     <string name="settings_servers_rename_message">Само този %1$s използва името. Оставете го празно, за да използвате името на самия сървър.</string>

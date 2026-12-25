@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">დიდი საქმეებისას მკითხოს</string>
     <string name="session_guard_mode_go">შეუფერხებლად იმუშაოს</string>
     <string name="session_guard_go_sign_description">შეუფერხებელი რეჟიმი ჩართულია. არაფერს გიკითხავს. შეეხეთ, რომ ისევ დიდი საქმეების შესახებ გკითხოს.</string>
-    <string name="session_guard_switch_on_computer">ჩართეთ თქვენ სერვერზე</string>
+    <string name="session_guard_switch_on_computer">ჩართეთ თქვენს კომპიუტერზე</string>
     <string name="session_read_answers_aloud">პასუხების ხმამაღლა კითხვა</string>
     <string name="session_export">ექსპორტი</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">შეჩერება</string>
     <string name="session_talk_title">Rho-სთან საუბარი</string>
     <string name="session_talk_how">უთქვით, რა გინდათ, და აწყვეტეთ: Rho ხმამაღლა პასუხობს. თქვენც ილაპარაკეთ ან შეეხეთ ბურთს, რომ შეჩერდეს.</string>
-    <string name="session_talk_stays_here">უფასოა, გასაღები არ სჭირდება. თქვენი ხმა მხოლოდ ამ მოწყობილობაზე რჩება; მხოლოდ სიტყვები მიდის ამ სესიაში.</string>
-    <string name="session_talk_leaves">გასაღები არ სჭირდება. ამ მოწყობილობამ ჯერ თქვენს ენაზე ხმა ტექსტად ვერ დააქცია, ამიტომ ამას მისი ხმოვანი სერვისი აკეთებს დამმუშავებლის სერვერებზე. სიტყვები მიდის ამ სესიაში.</string>
+    <string name="session_talk_stays_here">უფასოა, გასაღები არ არის საჭირო. თქვენი ხმა ამ მოწყობილობაზე რჩება; ამ ჩატში მხოლოდ სიტყვები იგზავნება.</string>
+    <string name="session_talk_leaves">გასაღები არ არის საჭირო. ამ მოწყობილობას ჯერ თავისით არ შეუძლია თქვენს ენაზე მეტყველების სიტყვებად ქცევა, ამიტომ მისი მეტყველების სერვისი ამას მწარმოებლის სერვერებზე აკეთებს. სიტყვები ამ ჩატში იგზავნება.</string>
     <string name="session_talk_needs_key">არჩეულ ხმას ჯერ გასაღები არ აქვს. მანამდე უფასოდ შეგიძლიათ ისაუბროთ.</string>
     <string name="session_talk_needs_update">არჩეული ხმისთვის თქვენს სერვერზე უფრო ახალი OpenRho სჭირდება. მანამდე უფასოდ შეგიძლიათ ისაუბროთ.</string>
     <string name="session_talk_start">საუბრის დაწყება</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">იტვირთება…</string>
     <string name="session_chat_connectors_empty">ამ სერვერს ინტეგრაციები არ აქვს.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">წაკითხვაზე ოდნავ მეტია: %1$s ტოკენი</string>
+    <string name="session_chat_connectors_each">კითხულობს ცოტა მეტს: %1$s ტოკენი</string>
     <string name="session_chat_connectors_not_ready">არ არის დაკავშირებული</string>
     <string name="session_chat_connectors_connect_hint">დააკავშირეთ იგი თქვენს სერვერზე.</string>
     <!-- %1$s is a rounded number, such as 290. -->

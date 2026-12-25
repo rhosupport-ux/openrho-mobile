@@ -103,13 +103,13 @@
     <string name="settings_keydoor_let_in">འགྲུལ་འཕྲིན་འདི་ནང་བཙུགས།</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s གིས་འགྲུལ་འཕྲིན་འདི་ཤེས་མ་ཚུགས། ཐེངས་གཅིག་ནང་བཙུགས་ཐོག་ཁྱོད་ཀྱིས་འདིའི་བྱིན་མི་ཚུ་འདིར་མཐོང་ཚུགས་ དེ་ལས་གངས་སར་ལས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཚུགས།</string>
     <string name="settings_keydoor_start">གསང་གྲངས་པར་བཤུས།</string>
-    <string name="settings_keydoor_hint">ཁྱོད་ཀྱི་སར་བ་གུ་ OpenRho ནང་ སར་བ་ཚུ་ཁ་ཕྱེ་ འགྲུལ་འཕྲིན་གིས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག་འདི་འདེམས།</string>
+    <string name="settings_keydoor_hint">ཁྱོད་རའི་གློག་རིག་ནང་ OpenRho གི་ Machines ཁ་ཕྱེ་ཞིནམ་ལས་ Let a Phone Add Keys གདམ་ཁ་རྐྱབས།</string>
     <string name="settings_keydoor_no_camera">པར་ཆས་མེད་ན?</string>
     <string name="settings_keydoor_use_digits">བསྒང་ལས་ཨང་གྲངས་ཅིག་ལག་ལེན་འཐབ།</string>
-    <string name="settings_keydoor_without_camera">ཁྱོད་ཀྱི་སར་བ་གུ་ OpenRho ནང་ སར་བ་ཚུ་ཁ་ཕྱེ་ འགྲུལ་འཕྲིན་གིས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག་འདི་འདེམས། ཨང་གྲངས་ཅིག་མས་ཀྱང་འབདཝ་ཨིན།</string>
-    <string name="settings_keydoor_camera_off">ཁྱོད་ཀྱི་སར་བ་གུའི་ཨང་རྟགས་པར་བཤུས་ནང་ སྒྲིག་སྟངས་ཚུ་ནང་པར་ཆས་ལུ་གནང་བ་བྱིན་ ཡང་ན་བསྒང་ལས་ཨང་གྲངས་ཅིག་ལག་ལེན་འཐབ།</string>
-    <string name="settings_keydoor_digits">ཁྱོད་ཀྱི་སར་བ་གུ་ ཨང་རྟགས་གུར་ཡོད་པའི་ “པར་ཆས་མེད་ན?”འདི་འདེམས་ དེ་ལས་ཨང་འདི་བཀོད།</string>
-    <string name="settings_keydoor_answer">དེ་ལས་ཁྱོད་ཀྱི་སར་བ་གིས་སྟོནམ་ཨང་བཞི་འདི་བཀོད།</string>
+    <string name="settings_keydoor_without_camera">ཁྱོད་རའི་གློག་རིག་ནང་ OpenRho གི་ Machines ཁ་ཕྱེ་ཞིནམ་ལས་ Let a Phone Add Keys གདམ་ཁ་རྐྱབས། འདི་ཨང་གྲངས་ཀྱིས་ཡང་ལཱ་འབད་ཚུགས།</string>
+    <string name="settings_keydoor_camera_off">ཁྱོད་རའི་གློག་རིག་གུ་ཡོད་པའི་གསང་གྲངས་པར་བཤུས་རྐྱབ་ནིའི་དོན་ལུ་ སྒྲིག་སྟངས་ཚུ་ནང་པར་ཆས་ཀྱི་གནང་བ་བྱིན། ཡང་ན་དེའི་ཚབ་ལུ་ཨང་གྲངས་ལག་ལེན་འཐབ།</string>
+    <string name="settings_keydoor_digits">ཁྱོད་རའི་གློག་རིག་གུ་ གསང་གྲངས་འོག་ལུ་ཡོད་པའི་ “པར་ཆས་མེད་ན?” གདམ་ཁ་རྐྱབས་ཞིནམ་ལས་ ཨང་གྲངས་འདི་ཡིག་དཔར་རྐྱབས:</string>
+    <string name="settings_keydoor_answer">དེ་ལས་ ཁྱོད་རའི་གློག་རིག་གིས་སྟོན་མི་ ཨང་བཞི་འདི་ཡིག་དཔར་རྐྱབས:</string>
     <string name="settings_keydoor_answer_label">ཨང་བཞི།</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="other">ཨང་གྲངས་བཀོལ་མ་ཚུགས། ཧ་ལས་ཐེངས་ %1$d ཡོདཔ་ཨིན།</item>
@@ -117,10 +117,10 @@
     <string name="settings_keydoor_scan_instead">བསྒང་ལས་གསང་གྲངས་པར་བཤུས།</string>
     <string name="settings_keydoor_connecting">%1$s ལུ་མཐུད་དོ…</string>
     <string name="settings_keydoor_connected">%1$s ལུ་མཐུད་ཡོདཔ།</string>
-    <string name="settings_keydoor_other_code">ཨང་རྟགས་འདི་མར་མི་ཨིན། ཁྱོད་ཀྱི་སར་བ་གུ་ འགྲུལ་འཕྲིན་གིས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག་གི་འོག་ཡོད་པའི་ཨང་རྟགས་པར་བཤུས།</string>
+    <string name="settings_keydoor_other_code">འདི་གསང་གྲངས་སོ་སོ་ཅིག་ཨིན་པས། ཁྱོད་རའི་གློག་རིག་ནང་ Let a Phone Add Keys འོག་ལུ་ཡོད་མི་འདི་ པར་བཤུས་རྐྱབས།</string>
     <string name="settings_keydoor_unsupported">%1$s གུའི་ OpenRho འདི་ འདི་གི་དོན་ལུ་སྔོཝ་ཨིན། འོ་ན་དེར་དུས་མཐུན་བཟོ་ཐོག་ལོག་ཚོད་ལྟ་འབད།</string>
-    <string name="settings_keydoor_closed">ཨང་རྟགས་འདི་དུས་ཚོད་རྫོགས་ཡོདཔ། ཁྱོད་ཀྱི་སར་བ་གུ་ལས་ལོག་འདེམས་འབད་ འགྲུལ་འཕྲིན་གིས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག</string>
-    <string name="settings_keydoor_not_that_computer">%1$s འདི་ཨང་རྟགས་སྟོནམ་སར་བ་མེན་མཐུད་འབྲེལ་མ་འབད་བཏང་། ག་ལས་སར་བ་དེ་ལུ་གུ་འགྱུར་ དེ་ལས་ལོག་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_keydoor_closed">གསང་གྲངས་དེའི་དུས་ཚོད་རྫོགས་སོང་ནུག། ཁྱོད་རའི་གློག་རིག་ནང་ Let a Phone Add Keys ལོག་གདམ་ཁ་རྐྱབས།</string>
+    <string name="settings_keydoor_not_that_computer">%1$s འདི་ གསང་གྲངས་སྟོན་མི་གློག་རིག་དེ་མེནམ་ལས་ ག་ནི་ཡང་མ་མཐུད། ཧེ་མ་ར་ གློག་རིག་དེ་ལུ་སོར་ཞིནམ་ལས་ བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
     <string name="settings_keydoor_wrong_digits">ཐེངས་གསུམ་ནོར་ཡོདཔ། ཨང་གསརཔ་ཨེབ་གི་ལོག་འགོ་བཙུགས།</string>
     <string name="settings_keydoor_unreachable">%1$s ལུ་ཐོབ་མ་ཚུགས། འདི་ཨོཕ་ཡོདཔ་དང་ OpenRho ཁ་ཕྱེ་ཡོདཔ་ཨིན་ན་ཞིབ་དཔྱད་འབད།</string>
     <string name="settings_keydoor_other">འདི་མ་འགྱོཝ། ལོག་ཚོད་ལྟ་འབད།</string>
@@ -129,7 +129,7 @@
     <string name="settings_keydoor_key_format">འདི API ལྡེ་མིག་ཨེབ་མར་སྣང་མིན་འདུག</string>
     <string name="settings_keydoor_key_refused">%1$s གིས་ལྡེ་མིག་འདི་སྲུང་སྐྱོབས་འབད་མ་ཚུགས།</string>
     <string name="settings_keydoor_key_footer">%1$s གིས་རྐྱངམ་ཅིག་ལྡེ་མིག་འདི་ཁ་ཕྱེ་ཚུགས། དེར་སྲུངས་བཞག་ཡོདཔ་ཨིན་ འགྲུལ་འཕྲིན་ག་ཅིག་གིས་ཀྱང་ལོག་ལྷག་ཚུགས་མི་ཨིན།</string>
-    <string name="settings_keydoor_away_footer">ལྡེ་མིག་ཚུ %1$s གུ་སྲུངས་བཞག་ཡོདཔ། འདིར་ལས་ཁྱོད་ཀྱིས OpenAI དང་ Google གི་ལྡེ་མིག་ཁ་སྐོང་འབད་ཚུགས། དེ་ལས་གཞནམི་ཆ་མཉམ་ཁྱོད་ཀྱི་སར་བ་གུ་འབད་དགོཔ་ཨིན།</string>
+    <string name="settings_keydoor_away_footer">ལྡེ་མིག་ཚུ་ %1$s གུ་བསྲུངས་ཡོདཔ། ནཱ་ལས་ OpenAI དང་ Google གི་ལྡེ་མིག་ཚུ་ཁ་སྐོང་འབད་ཚུགས། གཞན་ཆ་ཚངཔ་ ཁྱོད་རའི་གློག་རིག་གུ་འབདཝ་ཨིན།</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">མཐུད་ལམ་ཚུ།</string>
@@ -235,7 +235,7 @@
     <string name="settings_connectors_may_never">ནམ་ཡང་མེད།</string>
     <string name="settings_connectors_may_reads">ལྸག་ནི</string>
     <string name="settings_connectors_allow_title">%1$s ལུ་གནང་བ་བྱིན་ནི་ཨིན་ན?</string>
-    <string name="settings_connectors_allow_away">ཁྱོད་ལས་མ་འདྲི་པར %1$s ལག་ལེན་འཐབ་འོང་། ཁྱོད་ཀྱི་སར་བ་ནང་ཡང་འབདཝ་ཨིན།</string>
+    <string name="settings_connectors_allow_away">འདི་གིས་ ཁྱོད་ལུ་མ་འདྲི་བར་ %1$s ལག་ལེན་འཐབ་འོང་། ཁྱོད་རའི་གློག་རིག་གུ་ཡང་ཨིན།</string>
     <string name="settings_connectors_no_lock">འགྲུལ་འཕྲིན་འདི་ལུ་བར་ཏ་བསྡམ་གཞི་མེད། Android གྱི་སྒྲིག་སྟངས་ནང་གཅིག་གཞི་སྒྲིག་འབད། ཤུལ་ལས་ལོག་འགད་གནང་ཡོདཔ་གདམ་ཁ་རྐྱབས།</string>
     <string name="settings_connectors_may_note">འདྲི་བ།: ལས་ཚབ་ཚུ་གིས་ལག་ལེན་འཐབ་མ་དང་ རེ་འབད་ཆ་མཉམ་འདྲི་འོང་། གནང་ཡོདཔ།: གཏང་མ་དང་བཏོན་གཏང་མ་དང་ འདྲི་རྐྱངམ་ཅིག་འོང་། ནམ་ཡང་མེད།: ལས་ཚབ་གིས་འབད་མི་འོང་། ལྸག་ནི།: ཁྱོད་གདམ་ཁ་རྐྱབ་ཚུན་ ལས་ཚབ་ཚུ་གིས་དེ་ཐོག་ལྸག་འོང་། ག་དེ་ཞུན་དག་འབད་མ་དང་ འདྲི་འོང་།</string>
     <string name="settings_connectors_change_failed">%1$s ཞུན་དག་འབད་མ་ཚུགས།</string>
@@ -377,7 +377,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">སར་བ་ཅིག་ལུ་ཐོག་ལས་འབྱོར་ཚུགས་པའི་འགྲུལ་འཕྲིན་ཚུ་ལྷོད་ནི་ཡང་ན་རྩ་བསྐྲད་གཏང་ནི་ཨིན་ན་ དེའི་ OpenRho ནང་ Machines ཁ་ཕྱེ་གནང་།</string>
+    <string name="settings_servers_phones_footer">གློག་རིག་ཅིག་ལུ་འབྲེལ་མཐུད་འབད་ཚུགས་པའི་འགྲུལ་འཕྲིན་ཚུ་ བལྟ་ནི་ཡང་ན་རྩ་བསྐྲད་གཏང་ནིའི་དོན་ལུ་ དེ་ཁར་ OpenRho ནང་ Machines ཁ་ཕྱེ།</string>
     <string name="settings_servers_header">སར་བར་ཚུ།</string>
     <string name="settings_servers_edit_server">%1$s ཞུན་དག་འབད…</string>
     <string name="settings_servers_rename_message">%1$s འདི་རྐྱངམ་ཅིག་གིས་མིང་འདི་ལག་ལེན་འཐབ། སར་བར་རང་གི་མིང་ལག་ལེན་འཐབ་ནི་ནི་ཅིག་ སྟོངམ་ཅིག་བཞག།</string>

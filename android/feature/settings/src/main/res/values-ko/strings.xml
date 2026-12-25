@@ -103,12 +103,12 @@
     <string name="settings_keydoor_let_in">이 휴대폰 연결</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s가 이 휴대폰을 아직 몰라요. 한 번 허용하면 여기에 공급자가 표시되고 어디서든 키를 추가할 수 있어요.</string>
     <string name="settings_keydoor_start">코드 스캔</string>
-    <string name="settings_keydoor_hint">컴퓨터에서 OpenRho의 Machines를 열고 휴대폰에 키 추가를 선택하세요.</string>
+    <string name="settings_keydoor_hint">컴퓨터의 OpenRho에서 Machines를 열고 Let a Phone Add Keys를 선택하세요.</string>
     <string name="settings_keydoor_no_camera">카메라 없나요?</string>
     <string name="settings_keydoor_use_digits">숫자 사용하기</string>
-    <string name="settings_keydoor_without_camera">컴퓨터에서 OpenRho의 Machines를 열고 휴대폰에 키 추가를 선택하세요. 숫자로도 할 수 있어요.</string>
-    <string name="settings_keydoor_camera_off">설정에서 카메라 접근을 허용하고 컴퓨터 코드를 스캔하거나 숫자를 사용하세요.</string>
-    <string name="settings_keydoor_digits">컴퓨터에서 코드 아래의 \'카메라 없나요?\'를 선택하고 이 숫자를 입력하세요:</string>
+    <string name="settings_keydoor_without_camera">컴퓨터의 OpenRho에서 Machines를 열고 Let a Phone Add Keys를 선택하세요. 번호로도 가능해요.</string>
+    <string name="settings_keydoor_camera_off">설정에서 카메라 접근을 허용해 컴퓨터의 코드를 스캔하거나, 대신 번호를 사용하세요.</string>
+    <string name="settings_keydoor_digits">컴퓨터의 코드 아래에서 “카메라 없나요?”를 선택하고 이 번호를 입력하세요:</string>
     <string name="settings_keydoor_answer">그런 다음 컴퓨터에 표시된 네 자릿수를 입력하세요:</string>
     <string name="settings_keydoor_answer_label">네 자릿수</string>
     <plurals name="settings_keydoor_wrong">
@@ -117,10 +117,10 @@
     <string name="settings_keydoor_scan_instead">코드 대신 스캔하기</string>
     <string name="settings_keydoor_connecting">%1$s에 연결 중…</string>
     <string name="settings_keydoor_connected">%1$s에 연결됨</string>
-    <string name="settings_keydoor_other_code">다른 코드예요. 컴퓨터의 휴대폰에 키 추가 아래 코드를 스캔하세요.</string>
+    <string name="settings_keydoor_other_code">다른 코드예요. 컴퓨터의 Let a Phone Add Keys 아래에 있는 코드를 스캔하세요.</string>
     <string name="settings_keydoor_unsupported">%1$s의 OpenRho가 이 기능에 너무 오래된 버전이에요. 거기에서 업데이트한 뒤 다시 시도하세요.</string>
-    <string name="settings_keydoor_closed">그 코드는 만료됐어요. 컴퓨터에서 휴대폰에 키 추가를 다시 선택하세요.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s는 코드를 표시하는 컴퓨터가 아니라 연결되지 않았어요. 먼저 해당 컴퓨터로 바꾼 뒤 다시 시도하세요.</string>
+    <string name="settings_keydoor_closed">코드가 만료되었어요. 컴퓨터에서 Let a Phone Add Keys를 다시 선택하세요.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s은(는) 코드가 표시된 컴퓨터가 아니어서 아무것도 연결되지 않았어요. 먼저 해당 컴퓨터로 전환한 후 다시 시도하세요.</string>
     <string name="settings_keydoor_wrong_digits">세 번 틀렸어요. 새로운 숫자로 다시 시작하세요.</string>
     <string name="settings_keydoor_unreachable">%1$s에 연결할 수 없어요. 켜져 있고 OpenRho가 열려 있는지 확인하세요.</string>
     <string name="settings_keydoor_other">안 됐어요. 다시 시도하세요.</string>
@@ -129,7 +129,7 @@
     <string name="settings_keydoor_key_format">API 키 형태가 아니에요.</string>
     <string name="settings_keydoor_key_refused">%1$s가 그 키를 저장하지 못했어요.</string>
     <string name="settings_keydoor_key_footer">키를 열 수 있는 곳은 %1$s뿐이에요. 그곳에 저장되며, 어떤 전화기도 읽어올 수 없어요.</string>
-    <string name="settings_keydoor_away_footer">키는 %1$s에 저장돼요. 여기에서 OpenAI와 Google 키를 추가할 수 있어요. 나머지는 컴퓨터에서 처리합니다.</string>
+    <string name="settings_keydoor_away_footer">키는 %1$s에 저장돼요. 여기에서 OpenAI와 Google 키를 추가할 수 있어요. 그 외 모든 작업은 컴퓨터에서 진행돼요.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">연결</string>
@@ -235,7 +235,7 @@
     <string name="settings_connectors_may_never">사용 안 함</string>
     <string name="settings_connectors_may_reads">읽기</string>
     <string name="settings_connectors_allow_title">%1$s 허용할까요?</string>
-    <string name="settings_connectors_allow_away">여러분의 컴퓨터에서도 묻지 않고 %1$s를 사용해요.</string>
+    <string name="settings_connectors_allow_away">컴퓨터에서도 따로 묻지 않고 %1$s을(를) 사용해요.</string>
     <string name="settings_connectors_no_lock">이 휴대폰에는 화면 잠금이 설정되어 있지 않아요. Android 설정에서 잠금을 설정한 후, 다시 허용을 선택하세요.</string>
     <string name="settings_connectors_may_note">물어보기: 에이전트가 사용할 때마다 먼저 물어봐요. 허용: 보내거나 삭제할 때만 물어봐요. 사용 안 함: 어떤 에이전트도 사용하지 않아요. 읽기: 에이전트가 읽는 데 사용하고, 내용을 바꾸기 전에는 물어봐요.</string>
     <string name="settings_connectors_change_failed">%1$s를 변경하지 못했어요.</string>
@@ -377,7 +377,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">컴퓨터에 연결할 수 있는 휴대폰을 보거나 제거하려면, 거기 있는 OpenRho의 기기 화면을 여세요.</string>
+    <string name="settings_servers_phones_footer">컴퓨터에 연결할 수 있는 휴대폰을 확인하거나 제거하려면, 해당 컴퓨터의 OpenRho에서 Machines를 여세요.</string>
     <string name="settings_servers_header">서버</string>
     <string name="settings_servers_edit_server">%1$s 편집…</string>
     <string name="settings_servers_rename_message">이 이름은 이 %1$s에만 적용돼요. 서버의 원래 이름을 사용하려면 비워 두세요.</string>

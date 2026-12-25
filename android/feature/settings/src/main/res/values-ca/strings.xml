@@ -107,13 +107,13 @@
     <string name="settings_keydoor_let_in">Deixa entrar aquest mòbil</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s encara no coneix aquest mòbil. Deixa-lo entrar una vegada i després veuràs els seus proveïdors aquí i podràs afegir tecles des de qualsevol lloc.</string>
     <string name="settings_keydoor_start">Escaneja el codi</string>
-    <string name="settings_keydoor_hint">Al teu servidor, obre Màquines a l\'OpenRho i tria Deixa que un mòbil afegeixi tecles.</string>
+    <string name="settings_keydoor_hint">Al teu ordinador, obre Màquines a l\'OpenRho i tria «Permet que un mòbil afegeixi claus».</string>
     <string name="settings_keydoor_no_camera">Sense càmera?</string>
     <string name="settings_keydoor_use_digits">Fes servir un número</string>
-    <string name="settings_keydoor_without_camera">Al teu servidor, obre Màquines a l\'OpenRho i tria Deixa que un mòbil afegeixi tecles. També funciona amb un número.</string>
-    <string name="settings_keydoor_camera_off">Permet l\'accés a la càmera a la Configuració per escanejar el codi del teu servidor, o fes servir un número.</string>
-    <string name="settings_keydoor_digits">Al teu servidor, tria «Sense càmera?» sota el codi i escriu aquest número:</string>
-    <string name="settings_keydoor_answer">Després escriu els quatre dígits que mostra el teu servidor:</string>
+    <string name="settings_keydoor_without_camera">Al teu ordinador, obre Màquines a l\'OpenRho i tria «Permet que un mòbil afegeixi claus». També funciona amb un número.</string>
+    <string name="settings_keydoor_camera_off">Permet l\'accés a la càmera a Configuració per escanejar el codi del teu ordinador, o fes servir un número.</string>
+    <string name="settings_keydoor_digits">Al teu ordinador, tria «Sense càmera?» sota el codi i escriu aquest número:</string>
+    <string name="settings_keydoor_answer">Després escriu els quatre dígits que mostra el teu ordinador:</string>
     <string name="settings_keydoor_answer_label">Quatre dígits</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">No són els dígits correctes. Queda %1$d intent.</item>
@@ -123,10 +123,10 @@
     <string name="settings_keydoor_scan_instead">Escaneja el codi</string>
     <string name="settings_keydoor_connecting">S\'està connectant a %1$s…</string>
     <string name="settings_keydoor_connected">Connectat a %1$s</string>
-    <string name="settings_keydoor_other_code">Aquest és un codi diferent. Escaneja el que hi ha sota Deixa que un mòbil afegeixi tecles al teu servidor.</string>
+    <string name="settings_keydoor_other_code">Aquest codi és diferent. Escaneja el que hi ha sota «Permet que un mòbil afegeixi claus» al teu ordinador.</string>
     <string name="settings_keydoor_unsupported">L\'OpenRho de %1$s és massa antic per a això. Actualitza-lo allà i torna-ho a provar.</string>
-    <string name="settings_keydoor_closed">Aquest codi ha caducat. Tria Deixa que un mòbil afegeixi tecles al teu servidor un altre cop.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s no és el servidor que mostra el codi, així que no s\'ha connectat res. Canvia primer a aquest servidor i torna-ho a provar.</string>
+    <string name="settings_keydoor_closed">Aquest codi ha caducat. Torna a triar «Permet que un mòbil afegeixi claus» al teu ordinador.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s no és l\'ordinador que mostra el codi, així que no s\'ha connectat res. Canvia primer a aquell ordinador i torna-ho a provar.</string>
     <string name="settings_keydoor_wrong_digits">Tres intents incorrectes. Torna a començar amb dígits nous.</string>
     <string name="settings_keydoor_unreachable">No s\'ha pogut contactar amb %1$s. Comprova que estigui encès i que l\'OpenRho sigui obert.</string>
     <string name="settings_keydoor_other">No ha funcionat. Torna-ho a provar.</string>
@@ -135,7 +135,7 @@
     <string name="settings_keydoor_key_format">Això no sembla una tecla API.</string>
     <string name="settings_keydoor_key_refused">%1$s no ha pogut guardar aquesta tecla.</string>
     <string name="settings_keydoor_key_footer">Només %1$s pot obrir la tecla. Es guarda allà, i cap mòbil la pot tornar a llegir.</string>
-    <string name="settings_keydoor_away_footer">Les tecles es guarden a %1$s. Des d\'aquí pots afegir tecles d\'OpenAI i de Google. La resta es fa al teu servidor.</string>
+    <string name="settings_keydoor_away_footer">Les claus es desen a %1$s. Des d\'aquí pots afegir claus d\'OpenAI i Google. La resta es fa al teu ordinador.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Connexions</string>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_may_never">Mai</string>
     <string name="settings_connectors_may_reads">Lectura</string>
     <string name="settings_connectors_allow_title">Vols permetre %1$s?</string>
-    <string name="settings_connectors_allow_away">Farà servir %1$s sense preguntar-te, també al teu servidor.</string>
+    <string name="settings_connectors_allow_away">Farà servir %1$s sense preguntar-t\'ho, també al teu ordinador.</string>
     <string name="settings_connectors_no_lock">Aquest mòbil no té cap bloqueig de pantalla. Configura\'n un a la configuració de l\'Android i després torna a triar Permès.</string>
     <string name="settings_connectors_may_note">Pregunta: els agents pregunten cada vegada abans de fer-lo servir. Permès: només pregunten abans d\'enviar o suprimir. Mai: cap agent el fa servir. Lectura, fins que tu decideixis: els agents hi llegeixen i pregunten abans de canviar res.</string>
     <string name="settings_connectors_change_failed">No s\'ha pogut modificar %1$s</string>
@@ -389,7 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Per veure o eliminar els mòbils que poden accedir a un servidor, obre Màquines a l\'OpenRho d\'allà.</string>
+    <string name="settings_servers_phones_footer">Per veure o eliminar els mòbils que poden connectar-se a un ordinador, obre Màquines a l\'OpenRho en aquell ordinador.</string>
     <string name="settings_servers_header">Servidors</string>
     <string name="settings_servers_edit_server">Edita %1$s…</string>
     <string name="settings_servers_rename_message">Només aquest %1$s fa servir el nom. Deixa\'l en blanc per fer servir el del servidor.</string>

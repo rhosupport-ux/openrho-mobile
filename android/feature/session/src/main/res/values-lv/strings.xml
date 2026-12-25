@@ -152,7 +152,7 @@
     <string name="session_guard_mode_big">Jautā par lielām lietām</string>
     <string name="session_guard_mode_go">Tālāk</string>
     <string name="session_guard_go_sign_description">Tālāk ir ieslēgts. Nekas netiek jautāts. Pieskaries, lai atkārtoti jautātu par lielām lietām.</string>
-    <string name="session_guard_switch_on_computer">Ieslēdz to savā serverī</string>
+    <string name="session_guard_switch_on_computer">Ieslēdz to savā datorā</string>
     <string name="session_read_answers_aloud">Lasīt atbildes balsī</string>
     <string name="session_export">Eksportēt</string>
     <string name="session_export_markdown">Markdown</string>
@@ -350,8 +350,8 @@
     <string name="session_stop_description">Apturēt</string>
     <string name="session_talk_title">Saruna ar Rho</string>
     <string name="session_talk_how">Runājiet, ko vēlaties, un pauzējiet: Rho atbild skaļi. Runājiet virs tā vai noklikšķiniet uz sferas, lai apturētu.</string>
-    <string name="session_talk_stays_here">Bezmaksas un bez atslēgas. Balss paliek šajā ierīcē; tikai vāri iet šajā sesijā.</string>
-    <string name="session_talk_leaves">Atslēga nav nepieciešams. Šī ierīce vēl nevar savā valodā pārvērtēt runu par vārdiem, tāpēc runas dienests to daro ražotāja serveros. Vāri iet šajā sesijā.</string>
+    <string name="session_talk_stays_here">Bez maksas, atslēga nav vajadzīga. Tava balss paliek šajā ierīcē; šajā čatā nonāk tikai vārdi.</string>
+    <string name="session_talk_leaves">Atslēga nav vajadzīga. Šī ierīce tavā valodā vēl pati nespēj pārvērst runu vārdos, tāpēc tās runas pakalpojums to dara ražotāja serveros. Vārdi nonāk šajā čatā.</string>
     <string name="session_talk_needs_key">Izvēlētajai balsei vēl nav atslēgas. Turclīk varat runāt bezmaksas.</string>
     <string name="session_talk_needs_update">Izvēlētājai balsei nepieciešams jaunāks OpenRho tavā serverā. Turclīk varat runāt bezmaksas.</string>
     <string name="session_talk_start">Sākt runāt</string>
@@ -398,7 +398,7 @@
     <string name="session_chat_connectors_loading">Notiek ielāde…</string>
     <string name="session_chat_connectors_empty">Šim serverim nav savienotāju.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Lasē vēl trošus: %1$s tokeni</string>
+    <string name="session_chat_connectors_each">Lasa nedaudz vairāk: %1$s tokeni</string>
     <string name="session_chat_connectors_not_ready">Nav savienots</string>
     <string name="session_chat_connectors_connect_hint">Savienojiet to savā serverā.</string>
     <!-- %1$s is a rounded number, such as 290. -->

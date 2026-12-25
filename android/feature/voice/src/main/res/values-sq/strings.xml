@@ -192,4 +192,19 @@
     <string name="voice_replay_track_voice">Zëri</string>
     <string name="voice_replay_track_delegator">Deleguesi</string>
     <string name="voice_replay_track_tools">Mjetet</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Kontrollo tastin</string>
+    <string name="voice_maker_problem_add_key">Shto një tast në kompjuterin tënd</string>
+    <string name="voice_maker_problem_no_credit">Kreditet mbaruan</string>
+    <string name="voice_maker_says_key_refused">%1$s nuk e pranoi tastin në kompjuterin tënd.</string>
+    <string name="voice_maker_says_no_key">%1$s nuk ka tast në kompjuterin tënd.</string>
+    <string name="voice_maker_says_no_credit">%1$s nuk ka më kredite.</string>
+    <string name="voice_maker_says_too_long">%1$s nuk lexoi dot kaq shumë tekst.</string>
+    <string name="voice_maker_says_unsupported">%1$s nuk lexon dot me atë zë.</string>
+    <string name="voice_maker_reads_instead">%1$s Këtë e lexon %2$s yt.</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s kredit për %2$s</item>
+        <item quantity="other">%1$s kredite për %2$s</item>
+    </plurals>
 </resources>

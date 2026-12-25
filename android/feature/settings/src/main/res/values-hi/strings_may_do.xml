@@ -2,8 +2,8 @@
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
     <string name="settings_may_do_title">यह क्या कर सकता है</string>
-    <string name="settings_may_do_every_chat">हर सेशन</string>
-    <string name="settings_may_do_every_chat_footer">एक सेशन के लिए उस सेशन के मेनू से बदलें। हर सेशन के लिए अपने सर्वर पर बदलें।</string>
+    <string name="settings_may_do_every_chat">हर चैट</string>
+    <string name="settings_may_do_every_chat_footer">किसी एक चैट के लिए इसे उस चैट के मेन्यू में बदलें। हर चैट के लिए, इसे अपने कंप्यूटर पर बदलें।</string>
     <string name="settings_may_do_mode_ask">पहले मुझसे पूछें</string>
     <string name="settings_may_do_mode_big">बड़े कामों के लिए पूछें</string>
     <string name="settings_may_do_mode_go">बस शुरू करें</string>
@@ -13,7 +13,7 @@
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s वापस लें</string>
     <string name="settings_may_do_take_back_footer">एक वापस लें, तो यह फिर आपसे पूछेगा।</string>
-    <string name="settings_may_do_place_chat">एक सेशन में</string>
+    <string name="settings_may_do_place_chat">एक चैट में</string>
     <!-- %1$s is a folder’s name -->
     <string name="settings_may_do_place_folder">%1$s फ़ोल्डर में</string>
     <string name="settings_may_do_place_one_folder">एक फ़ोल्डर में</string>
@@ -23,9 +23,9 @@
     <!-- %1$s is a connector’s name -->
     <string name="settings_may_do_place_connector">%1$s के साथ</string>
     <string name="settings_may_do_place_one_connector">एक कनेक्टर के साथ</string>
-    <string name="settings_may_do_place_everywhere">इस सर्वर पर हर जगह</string>
-    <string name="settings_may_do_place_computer">इस सर्वर पर</string>
+    <string name="settings_may_do_place_everywhere">इस कंप्यूटर पर हर जगह</string>
+    <string name="settings_may_do_place_computer">इस कंप्यूटर पर</string>
     <string name="settings_may_do_load_failed_title">यह क्या कर सकता है, लोड नहीं हो सका</string>
-    <string name="settings_may_do_update_title">अपने सर्वर पर OpenRho अपडेट करें</string>
+    <string name="settings_may_do_update_title">अपने कंप्यूटर पर OpenRho अपडेट करें</string>
     <string name="settings_may_do_update_description">इसका संस्करण इसमें अभी नहीं है।</string>
 </resources>

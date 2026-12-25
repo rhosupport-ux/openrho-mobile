@@ -150,7 +150,7 @@
     <string name="session_guard_mode_big">Ρωτάει για τα μεγάλα</string>
     <string name="session_guard_mode_go">Προχωράει μόνο του</string>
     <string name="session_guard_go_sign_description">Το «Προχωράει μόνο του» είναι ενεργό. Δεν σας ρωτάει τίποτα. Πατήστε για να ξαναρωτιέται για τα μεγάλα.</string>
-    <string name="session_guard_switch_on_computer">Ενεργοποιήστε το στον διακομιστή σας</string>
+    <string name="session_guard_switch_on_computer">Ενεργοποιήστε το στον υπολογιστή σας</string>
     <string name="session_read_answers_aloud">Ανάγνωση απαντήσεων</string>
     <string name="session_export">Εξαγωγή</string>
     <string name="session_export_markdown">Markdown</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Διακοπή</string>
     <string name="session_talk_title">Ομιλία με το Rho</string>
     <string name="session_talk_how">Πείτε τι θέλετε και κάντε παύση: το Rho απαντά προφορικά. Πείτε κάτι πάνω του ή πατήστε τη μπάλα για να το σταματήσετε.</string>
-    <string name="session_talk_stays_here">Δωρεάν, χωρίς κλειδί. Η φωνή σας μένει σε αυτή τη συσκευή· μόνο τα λόγια πάνε σε αυτή τη συνεδρία.</string>
-    <string name="session_talk_leaves">Δεν χρειάζεται κλειδί. Αυτή η συσκευή δεν μπορεί ακόμη μόνη της να μετατρέπει την ομιλία σε κείμενο στη γλώσσα σας, γι\' αυτό το κάνει η υπηρεσία ομιλίας της στους διακομιστές του κατασκευαστή. Τα λόγια πάνε σε αυτή τη συνεδρία.</string>
+    <string name="session_talk_stays_here">Δωρεάν, δεν χρειάζεται κλειδί. Η φωνή σας παραμένει σε αυτή τη συσκευή· μόνο οι λέξεις πηγαίνουν σε αυτή τη συνομιλία.</string>
+    <string name="session_talk_leaves">Δεν χρειάζεται κλειδί. Αυτή η συσκευή δεν μπορεί ακόμα να μετατρέψει την ομιλία σε λέξεις από μόνη της στη γλώσσα σας, επομένως η υπηρεσία ομιλίας της το κάνει στους διακομιστές του κατασκευαστή. Οι λέξεις πηγαίνουν σε αυτή τη συνομιλία.</string>
     <string name="session_talk_needs_key">Η φωνή που επιλέξατε δεν έχει ακόμη κλειδί. Έως τότε μπορείτε να μιλάτε δωρεάν.</string>
     <string name="session_talk_needs_update">Η φωνή που επιλέξατε χρειάζεται νεότερο OpenRho στον διακομιστή σας. Έως τότε μπορείτε να μιλάτε δωρεάν.</string>
     <string name="session_talk_start">Έναρξη ομιλίας</string>
@@ -388,7 +388,7 @@
     <string name="session_chat_connectors_loading">Φόρτωση…</string>
     <string name="session_chat_connectors_empty">Αυτός ο διακομιστής δεν προσφέρει συνδετήρες.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Χρησιμοποιεί λίγο παραπάνω: %1$s</string>
+    <string name="session_chat_connectors_each">Διαβάζει λίγο περισσότερο: %1$s διακριτικά</string>
     <string name="session_chat_connectors_not_ready">Δεν είναι συνδεδεμένος</string>
     <string name="session_chat_connectors_connect_hint">Συνδέστε τον στον διακομιστή σας.</string>
     <!-- %1$s is a rounded number, such as 290. -->

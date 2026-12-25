@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">%1$s o‘chirildi. %2$s yana bo‘shadi.</string>
+    <string name="settings_phone_models_note_deleted">%1$s o‘chirildi.</string>
+    <string name="settings_phone_models_empty">Bu %1$s da hali hech narsa yo‘q.</string>
+    <string name="settings_phone_models_empty_offered">Bu %1$s da hali hech narsa yo‘q. «Bu yerda yaxshi ishlaydi» bo‘limidagi modellar unga mos keladi.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Muallif bu faylni olib tashlagan. Hech narsa saqlanmadi. Uni ro‘yxatdan olib tashlang.</string>
+    <string name="settings_phone_models_wrong_file">Fayl nazorat iziga mos kelmadi, shuning uchun tashlab yuborildi. Hech narsa saqlanmadi. Qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_remove">Olib tashlash</string>
+    <string name="settings_phone_models_delete_title">Bu model o‘chirilsinmi?</string>
+    <string name="settings_phone_models_delete_message_empty">Bu model ro‘yxatdan chiqariladi. Uni keyinroq yana olishingiz mumkin.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face bu %1$s da saqlangan kalitni qabul qilmadi. Quyiga yangisini joylashtiring.</string>
+    <string name="settings_phone_models_files_none">Bu modelda ushbu %1$s o‘qiy oladigan fayl yo‘q.</string>
+
+    <string name="settings_phone_models_own_key">O‘z kalitimdan foydalanish</string>
+    <string name="settings_phone_models_key_title">Hugging Face kalitingiz</string>
+    <string name="settings_phone_models_key_asked">Bu model kalit so‘raydi</string>
+    <string name="settings_phone_models_key_field">Hugging Face kalitingiz</string>
+    <string name="settings_phone_models_key_saved">Kalit saqlangan. Uni o‘zgartirish uchun boshqasini joylashtiring.</string>
+    <string name="settings_phone_models_key_check">Kalitni tekshirish</string>
+    <string name="settings_phone_models_key_works">Hugging Face bu kalitni qabul qildi.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face bu kalitni qabul qilmadi. Uni sahifada tekshirib, qayta joylashtiring.</string>
+    <string name="settings_phone_models_key_none">Hali hech qanday kalit saqlanmagan. Avval kalitingizni joylashtiring.</string>
+    <string name="settings_phone_models_key_offline">Internet yo‘q, shuning uchun kalitni hozir tekshirib bo‘lmaydi. Ulanganda qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_key_failed">Kalitni tekshirib bo‘lmadi. Qayta urinib ko‘ring.</string>
+</resources>

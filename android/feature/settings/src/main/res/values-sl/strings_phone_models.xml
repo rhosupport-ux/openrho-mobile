@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Izbrisano: %1$s. %2$s je spet na voljo.</string>
+    <string name="settings_phone_models_note_deleted">Izbrisano: %1$s.</string>
+    <string name="settings_phone_models_empty">Na %1$s še ni ničesar.</string>
+    <string name="settings_phone_models_empty_offered">Na %1$s še ni ničesar. Modeli pod »Dobro deluje tukaj« so primerni za to napravo.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Ustvarjalec je to datoteko umaknil. Nič ni bilo shranjeno. Odstranite jo s seznama.</string>
+    <string name="settings_phone_models_wrong_file">Datoteka se ni ujemala s svojim prstnim odtisom, zato je bila zavržena. Nič ni bilo shranjeno. Poskusite znova.</string>
+    <string name="settings_phone_models_remove">Odstrani</string>
+    <string name="settings_phone_models_delete_title">Izbriši ta model?</string>
+    <string name="settings_phone_models_delete_message_empty">Model bo odstranjen s seznama. Pozneje ga lahko znova prenesete.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face ni sprejel ključa, shranjenega na %1$s. Spodaj prilepite novega.</string>
+    <string name="settings_phone_models_files_none">Ta model nima datoteke, ki jo lahko prebere %1$s.</string>
+
+    <string name="settings_phone_models_own_key">Uporabi lasten ključ</string>
+    <string name="settings_phone_models_key_title">Vaš ključ za Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Ta model zahteva ključ</string>
+    <string name="settings_phone_models_key_field">Vaš ključ za Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Ključ je shranjen. Če ga želite spremeniti, prilepite drugega.</string>
+    <string name="settings_phone_models_key_check">Preveri ključ</string>
+    <string name="settings_phone_models_key_works">Hugging Face sprejema ta ključ.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face ni sprejel tega ključa. Preverite ga na spletni strani in ga znova prilepite.</string>
+    <string name="settings_phone_models_key_none">Noben ključ še ni shranjen. Najprej prilepite svoj ključ.</string>
+    <string name="settings_phone_models_key_offline">Ni internetne povezave, zato ključa zdaj ni mogoče preveriti. Poskusite znova, ko bo na voljo.</string>
+    <string name="settings_phone_models_key_failed">Ključa ni bilo mogoče preveriti. Poskusite znova.</string>
+</resources>

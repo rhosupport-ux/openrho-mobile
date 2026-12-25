@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_note_freed">Raderade %1$s. %2$s är ledigt igen.</string>
+    <string name="settings_phone_models_note_deleted">Raderade %1$s.</string>
+    <string name="settings_phone_models_empty">Det finns inget på den här %1$s än.</string>
+    <string name="settings_phone_models_empty_offered">Det finns inget på den här %1$s än. Modellerna under Körs bra här passar för den.</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_gone">Skaparen tog bort den här filen. Inget sparades. Ta bort den från listan.</string>
+    <string name="settings_phone_models_wrong_file">Filen matchade inte sitt fingeravtryck och togs bort. Inget sparades. Försök igen.</string>
+    <string name="settings_phone_models_remove">Ta bort</string>
+    <string name="settings_phone_models_delete_title">Radera den här modellen?</string>
+    <string name="settings_phone_models_delete_message_empty">Modellen tas bort från listan. Du kan hämta den igen senare.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face godkände inte nyckeln som sparats på den här %1$s. Klistra in en ny nedan.</string>
+    <string name="settings_phone_models_files_none">Den här modellen har ingen fil som den här %1$s kan läsa.</string>
+
+    <string name="settings_phone_models_own_key">Använd min egen nyckel</string>
+    <string name="settings_phone_models_key_title">Din Hugging Face-nyckel</string>
+    <string name="settings_phone_models_key_asked">Den här modellen kräver en nyckel</string>
+    <string name="settings_phone_models_key_field">Din Hugging Face-nyckel</string>
+    <string name="settings_phone_models_key_saved">En nyckel är sparad. Klistra in en annan för att ändra den.</string>
+    <string name="settings_phone_models_key_check">Kontrollera nyckel</string>
+    <string name="settings_phone_models_key_works">Hugging Face godkänner den här nyckeln.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face godkände inte den nyckeln. Kontrollera den på sidan och klistra sedan in den igen.</string>
+    <string name="settings_phone_models_key_none">Ingen nyckel är sparad än. Klistra in din nyckel först.</string>
+    <string name="settings_phone_models_key_offline">Det finns inget internet, så nyckeln kan inte kontrolleras nu. Försök igen när du har anslutning.</string>
+    <string name="settings_phone_models_key_failed">Kunde inte kontrollera nyckeln. Försök igen.</string>
+</resources>

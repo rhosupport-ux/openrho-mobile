@@ -9,7 +9,7 @@
     <string name="settings_voice_page_hears_note">無料。スマホの言語のまま、ダウンロードは不要です</string>
     <string name="settings_voice_page_hears_footer">これはメッセージボックスのマイクです。音声通話中はAI自身が聞きます：%1$s。</string>
     <string name="settings_voice_page_free_title">この%1$sで無料</string>
-    <string name="settings_voice_page_free_note">Androidが声を聞いて読み上げ、このセッションのモデルが答えます。キーは不要です。</string>
+    <string name="settings_voice_page_free_note">Androidが聞き取りと読み上げを行い、このチャットのモデルが回答します。キーは不要です。</string>
     <string name="settings_voice_page_free_footer">Rhoは「読み上げ」で選んだ声で話します。</string>
     <string name="settings_voice_page_free_value">あなたのセッションのモデル</string>
     <string name="settings_voice_page_own_key_note">自分の%1$sキーを使用</string>
@@ -36,9 +36,10 @@
     <string name="settings_voice_page_turns_itself_note">%1$sが話し終えたかを自動で聞き分けます。設定は不要です。</string>
     <string name="settings_voice_page_turns_realtime">Realtimeで自分で設定</string>
     <string name="settings_voice_page_key_header">音声通話用のキー</string>
-    <string name="settings_voice_page_key_footer">必要なのはリアルタイム音声のモデルだけです。OpenAIやxAIのキーは端末に残り、Googleのキーはサーバーに入れます。セッションではどのプロバイダーでも使えます。</string>
-    <string name="settings_voice_page_key_chats">セッション用のキー</string>
-    <string name="settings_voice_page_key_google">Googleのキーです。Googleの音声通話はサーバーを経由します：そちらでキーを追加してください。</string>
+    <string name="settings_voice_page_key_footer">キーが必要なのはライブ音声モデルのみです。OpenAIやxAIのキーはこの端末に保存され、Googleのキーはパソコンに設定します。チャットにはどのプロバイダーでも使えます。</string>
+    <string name="settings_voice_page_key_chats">チャット用のキー</string>
+    <string name="settings_voice_page_key_google">これはGoogleのキーです。Googleの音声通話はパソコンを経由するため、キーはパソコン側に追加してください。</string>
+    <string name="settings_voice_page_key_chat">それは%1$sのキーです。音声にはOpenAIのキーが必要です。</string>
     <string name="settings_voice_page_read_answers">回答を読み上げる</string>
     <string name="settings_voice_page_read_answers_footer">開いているセッションで完了した回答を、自動で読み上げます。下のスピーカーをタップすると止まります。</string>
 
@@ -48,7 +49,7 @@
     <string name="settings_voice_page_maker_on_computer">サーバー上</string>
     <string name="settings_voice_page_maker_own_address">自分のアドレス</string>
     <string name="settings_voice_page_maker_add_another">もう1つ追加</string>
-    <string name="settings_voice_page_maker_needs_key">サーバーにキーが必要</string>
+    <string name="settings_voice_page_maker_needs_key">パソコンにキーが必要です</string>
     <string name="settings_voice_page_maker_make_key">%1$sでキーを作成</string>
     <string name="settings_voice_page_maker_asking">%1$sに問い合わせ中…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$sから回答がありませんでした。</string>
@@ -69,9 +70,9 @@
     <string name="settings_voice_page_maker_stop">%1$s を停止</string>
     <string name="settings_voice_page_maker_playing">再生中</string>
     <string name="settings_voice_page_maker_play_hint">%1$s のクレジットで 1 文を再生します</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">話し終えると、%1$s がお使いのサーバーのキーであなたの言葉を書き起こします。答えがなければ、この %2$s の言葉は残ります。</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">話し終えると、パソコンのキーを使って%1$sが話した言葉を書き起こします。応答がない場合は、この%2$sの言葉が残ります。</string>
     <string name="settings_voice_page_maker_who_reads">読み手</string>
-    <string name="settings_voice_page_maker_reads_footer">表示中のセッションの回答はすべて、お使いのサーバーのキーで自動的に読み上げられます。提供元が応答しなければ、あなたの %1$s が読み上げてお知らせします。</string>
+    <string name="settings_voice_page_maker_reads_footer">表示中のチャットで完了した回答は、パソコンのキーを使って自動で読み上げられます。提供元から応答がない場合は、お使いの%1$sが読み上げてその旨を伝えます。</string>
     <string name="settings_voice_page_maker_reads_tap_footer">回答の下の「再生」をタップすると、ここで選んだ提供元で読み上げを聞けます。</string>
     <string name="settings_voice_page_maker_on_this_phone">このスマホ</string>
     <string name="settings_voice_page_maker_on_this_tablet">このタブレット</string>

@@ -108,7 +108,7 @@
     <string name="settings_start_you_sign_in">Log ind</string>
     <string name="settings_start_you_sign_out">Log ud</string>
     <string name="settings_start_you_signed_out">Logget ud</string>
-    <string name="settings_start_you_signed_out_note">Dine sessioner bliver på din server.</string>
+    <string name="settings_start_you_signed_out_note">Dine chats bliver på din computer.</string>
     <string name="settings_start_you_about">Om dig</string>
     <string name="settings_start_you_about_note">Hvad du laver, hvordan du vil se det, hvad der skal forbindes</string>
     <string name="settings_start_you_credit">RHOBEAR-kredit: %1$s tilbage</string>

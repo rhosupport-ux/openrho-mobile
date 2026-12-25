@@ -107,13 +107,13 @@
     <string name="settings_keydoor_let_in">Pustite ovaj telefon unutra</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s još ne poznaje ovaj telefon. Pustite ga unutra samo jednom, pa ćete ovdje vidjeti njegove pružatelje usluga i dodavati ključeve s bilo kojeg mjesta.</string>
     <string name="settings_keydoor_start">Skeniraj kod</string>
-    <string name="settings_keydoor_hint">Na računalu otvorite Uređaje u aplikaciji OpenRho i odaberite Dozvolite telefonu dodavanje ključeva.</string>
+    <string name="settings_keydoor_hint">Na računalu otvorite Računala u OpenRho i odaberite Dopusti telefonu dodavanje ključeva.</string>
     <string name="settings_keydoor_no_camera">Nema kamere?</string>
     <string name="settings_keydoor_use_digits">Koristite broj umjesto toga</string>
-    <string name="settings_keydoor_without_camera">Na računalu otvorite Uređaje u aplikaciji OpenRho i odaberite Dozvolite telefonu dodavanje ključeva. Radi i s brojem.</string>
-    <string name="settings_keydoor_camera_off">Dozvolite pristup kameri u Postavkama da skenirate kod na računalu ili umjesto toga koristite broj.</string>
-    <string name="settings_keydoor_digits">Na računalu odaberite „Nema kamere?“ ispod koda i upišite ovaj broj:</string>
-    <string name="settings_keydoor_answer">Zatim upišite četiri znamenke koje pokazuje računalo:</string>
+    <string name="settings_keydoor_without_camera">Na računalu otvorite Računala u OpenRho i odaberite Dopusti telefonu dodavanje ključeva. Radi i s brojem.</string>
+    <string name="settings_keydoor_camera_off">Dopustite pristup kameri u Postavkama za skeniranje koda na računalu ili umjesto toga upotrijebite broj.</string>
+    <string name="settings_keydoor_digits">Na računalu odaberite „Nema kamere?” ispod koda i unesite ovaj broj:</string>
+    <string name="settings_keydoor_answer">Zatim unesite četiri znamenke koje prikazuje računalo:</string>
     <string name="settings_keydoor_answer_label">Četiri znamenke</string>
     <plurals name="settings_keydoor_wrong">
         <item quantity="one">Nisu točne znamenke. Još %1$d pokušaj.</item>
@@ -123,10 +123,10 @@
     <string name="settings_keydoor_scan_instead">Skenirajte kod umjesto toga</string>
     <string name="settings_keydoor_connecting">Povezivanje s %1$s…</string>
     <string name="settings_keydoor_connected">Povezano s %1$s</string>
-    <string name="settings_keydoor_other_code">Ovo je drugi kod. Na računalu skenirajte kod pod Dozvolite telefonu dodavanje ključeva.</string>
+    <string name="settings_keydoor_other_code">To je drugi kod. Skenirajte onaj ispod Dopusti telefonu dodavanje ključeva na računalu.</string>
     <string name="settings_keydoor_unsupported">OpenRho na %1$s je za ovo prestar. Ažurirajte ga tamo, pa pokušajte ponovno.</string>
-    <string name="settings_keydoor_closed">Taj je kod istekao. Na računalu ponovno odaberite Dozvolite telefonu dodavanje ključeva.</string>
-    <string name="settings_keydoor_not_that_computer">%1$s nije računalo na kojem se prikazuje kod, pa se ništa nije povezalo. Najprije se prebacite na to računalo, pa pokušajte ponovno.</string>
+    <string name="settings_keydoor_closed">Taj je kod istekao. Ponovno odaberite Dopusti telefonu dodavanje ključeva na računalu.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nije računalo koje prikazuje kod, pa ništa nije povezano. Prvo se prebacite na to računalo, pa pokušajte ponovno.</string>
     <string name="settings_keydoor_wrong_digits">Tri netočna pokušaja. Krenite ponovno s novim znamenkama.</string>
     <string name="settings_keydoor_unreachable">Nije moguće doći do %1$s. Provjerite je li uključen i je li OpenRho otvoren.</string>
     <string name="settings_keydoor_other">To nije uspjelo. Pokušajte ponovno.</string>
@@ -135,7 +135,7 @@
     <string name="settings_keydoor_key_format">Ovo ne izgleda kao ključ API.</string>
     <string name="settings_keydoor_key_refused">%1$s nije uspio spremiti taj ključ.</string>
     <string name="settings_keydoor_key_footer">Samo %1$s može pristupiti ključu. Sprema se tamo i nijedan telefon ga ne može ponovno pročitati.</string>
-    <string name="settings_keydoor_away_footer">Ključevi se spremaju na %1$s. Odavde možete dodati ključeve za OpenAI i Google. Sve ostalo radi se na računalu.</string>
+    <string name="settings_keydoor_away_footer">Ključevi se spremaju na %1$s. Odavde možete dodati OpenAI i Google ključeve. Sve ostalo radi se na vašem računalu.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Veze</string>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_may_never">Nikad</string>
     <string name="settings_connectors_may_reads">Čita</string>
     <string name="settings_connectors_allow_title">Dopustiti %1$s?</string>
-    <string name="settings_connectors_allow_away">Koristit će %1$s bez pitanja, i na vašem poslužitelju.</string>
+    <string name="settings_connectors_allow_away">Koristit će %1$s bez pitanja, i na vašem računalu.</string>
     <string name="settings_connectors_no_lock">Ovaj telefon nema zaključavanje zaslona. Postavite ga u Androidovim postavkama, pa ponovno odaberite Dozvoljeno.</string>
     <string name="settings_connectors_may_note">Pita se: agenti pitaju svaki put prije korištenja. Dozvoljeno: pitaju samo prije slanja ili brisanja. Nikad: nijedan agent ga ne koristi. Čita, dok ne odaberete: agenti čitaju pomoću njega i pitaju prije nego što nešto promijene.</string>
     <string name="settings_connectors_change_failed">Nije uspjelo promijeniti %1$s</string>
@@ -389,7 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
-    <string name="settings_servers_phones_footer">Da vidite ili uklonite telefone koji mogu doći do poslužitelja, otvorite Poslužitelji u OpenRho tamo.</string>
+    <string name="settings_servers_phones_footer">Za prikaz ili uklanjanje telefona koji mogu pristupiti računalu, ondje u OpenRho otvorite Računala.</string>
     <string name="settings_servers_header">Poslužitelji</string>
     <string name="settings_servers_edit_server">Uredi %1$s…</string>
     <string name="settings_servers_rename_message">Taj naziv koristi samo ovaj %1$s. Ako polje ostaviš praznim, koristit će se naziv poslužitelja.</string>

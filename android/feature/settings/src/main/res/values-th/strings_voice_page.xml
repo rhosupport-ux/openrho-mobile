@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">นั่นคือไมโครโฟนในช่องข้อความ ในการคุยสด AI จะฟังด้วยตัวเอง: %1$s</string>
+    <string name="settings_voice_page_free_note">Android จะฟังและพูด โดยมีโมเดลของแชทนี้เป็นผู้ตอบ ไม่ต้องใช้คีย์</string>
+    <string name="settings_voice_page_own_key_note">ด้วยคีย์ %1$s ของคุณเอง</string>
+    <string name="settings_voice_page_key_header">คีย์สำหรับการคุยสด</string>
+    <string name="settings_voice_page_key_footer">เฉพาะโมเดลเสียงสดเท่านั้นที่ต้องใช้คีย์ คีย์ OpenAI หรือ xAI จะอยู่บนอุปกรณ์นี้ คีย์ Google จะอยู่ในคอมพิวเตอร์ของคุณ สำหรับแชทของคุณ สามารถใช้ผู้ให้บริการใดก็ได้</string>
+    <string name="settings_voice_page_key_chats">คีย์สำหรับแชทของคุณ</string>
+    <string name="settings_voice_page_key_google">นั่นคือคีย์ Google การคุยด้วย Google จะทำงานผ่านคอมพิวเตอร์ของคุณ ให้เพิ่มคีย์ที่นั่น</string>
+    <string name="settings_voice_page_key_chat">นั่นคือคีย์ %1$s แต่เสียงต้องใช้คีย์ OpenAI</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">ต้องใช้คีย์บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_voice_page_maker_make_key">สร้างคีย์ที่ %1$s</string>
+    <string name="settings_voice_page_maker_speaks_footer">เลือกโมเดลแล้วตามด้วยเสียง เพื่อให้ %1$s อ่านคำตอบของคุณ</string>
+    <string name="settings_voice_page_maker_paid_play_footer">ปุ่มเล่นจะเล่นหนึ่งประโยค ประมาณ %1$d ตัวอักษร โดยใช้เครดิตของคุณที่ %2$s</string>
+    <string name="settings_voice_page_maker_stop">หยุด %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">เล่นหนึ่งประโยคโดยใช้เครดิตของคุณที่ %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">เมื่อคุณหยุดพูด %1$s จะเขียนสิ่งที่คุณพูดลงไปโดยใช้คีย์บนคอมพิวเตอร์ของคุณ หากไม่มีการตอบกลับ ข้อความของ %2$s นี้จะยังคงอยู่</string>
+    <string name="settings_voice_page_maker_reads_footer">ทุกคำตอบที่เสร็จสิ้นในแชทที่คุณดูจะถูกอ่านโดยอัตโนมัติ โดยใช้คีย์บนคอมพิวเตอร์ของคุณ หากผู้ให้บริการไม่ตอบกลับ %1$s ของคุณจะอ่านและแจ้งให้ทราบ</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">แตะฟังใต้คำตอบเพื่อฟังเสียงอ่านจากผู้ให้บริการที่คุณเลือกที่นี่</string>
+</resources>

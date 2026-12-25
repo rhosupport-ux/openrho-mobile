@@ -154,7 +154,7 @@
     <string name="session_guard_mode_big">Zeptejte se na velké věci</string>
     <string name="session_guard_mode_go">Jedná bez ptaní</string>
     <string name="session_guard_go_sign_description">Režim Jedná bez ptaní je zapnutý. Nic se neptá. Klepnutím se zase bude ptát na velké věci.</string>
-    <string name="session_guard_switch_on_computer">Zapněte to na svém serveru</string>
+    <string name="session_guard_switch_on_computer">Zapněte na svém počítači</string>
     <string name="session_read_answers_aloud">Čtení odpovědí nahlas</string>
     <string name="session_export">Exportovat</string>
     <string name="session_export_markdown">Markdown</string>
@@ -360,8 +360,8 @@
     <string name="session_stop_description">Zastavit</string>
     <string name="session_talk_title">Hovor s Rho</string>
     <string name="session_talk_how">Řekněte, co chcete, a zamlkněte: Rho odpoví nahlas. Mluvte mu do řeči nebo klepněte na kouli a zastavíte ho.</string>
-    <string name="session_talk_stays_here">Zdarma, klíč není potřeba. Váš hlas zůstává v tomto zařízení; do relačky jdou jen slova.</string>
-    <string name="session_talk_leaves">Klíč není potřeba. Toto zařízení ve vašem jazyce ještě samo nepřevede řeč na slova, tak to dělá jeho služba pro řeč na serverech výrobce. Do relačky jdou jen slova.</string>
+    <string name="session_talk_stays_here">Zdarma, klíč není potřeba. Váš hlas zůstává v tomto zařízení; do tohoto chatu se posílají jen slova.</string>
+    <string name="session_talk_leaves">Klíč není potřeba. Toto zařízení zatím samo neumí převést řeč na slova ve vašem jazyce, takže to jeho hlasová služba provádí na serverech výrobce. Slova se posílají do tohoto chatu.</string>
     <string name="session_talk_needs_key">Vybraný hlas zatím nemá klíč. Do té doby můžete mluvit zdarma.</string>
     <string name="session_talk_needs_update">Vybraný hlas potřebuje novější OpenRho ve vašem počítači. Do té doby můžete mluvit zdarma.</string>
     <string name="session_talk_start">Zahájit hovor</string>
@@ -408,7 +408,7 @@
     <string name="session_chat_connectors_loading">Načítání…</string>
     <string name="session_chat_connectors_empty">Tento počítač nenabízí žádné konektory.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Přečte o něco víc: %1$s tokenů</string>
+    <string name="session_chat_connectors_each">Čte o něco více: %1$s tokenů</string>
     <string name="session_chat_connectors_not_ready">Nepřipojeno</string>
     <string name="session_chat_connectors_connect_hint">Připojte ho ve svém počítači.</string>
     <!-- %1$s is a rounded number, such as 290. -->
