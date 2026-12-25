@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Загвар татаж авалт</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%% дээр түр зогссон</string>
+    <string name="phone_download_checking">Файлыг шалгаж байна…</string>
+    <string name="phone_download_ready">Бэлэн</string>
+    <string name="phone_download_failed">Татаж чадсангүй</string>
+    <string name="phone_download_waiting">Хүлээж байна</string>
+    <string name="phone_download_pause">Түр зогсоох</string>
 </resources>
