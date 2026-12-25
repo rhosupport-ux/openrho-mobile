@@ -434,13 +434,15 @@ nonisolated extension OpenCodeClient {
       if failureCategory != nil {
         let locationMissing = OpenCodeClientError.isLocationMissing(status: status, body: data)
         AppLog.network.notice("\(method) \(loggablePath(path)): HTTP \(status)\(locationMissing ? " (location missing)" : "") after \((ContinuousClock.now - started).logSummary)")
+        let refusal = OpenCodeClientError.refusal(in: data)
         throw OpenCodeClientError(
           message: status == 401 ? OpenCodeClientError.rejectedCredentialsMessage
             : locationMissing ? OpenCodeClientError.folderGoneMessage
+            : refusal == "machine_scope" ? OpenCodeClientError.notFromAwayMessage
             : "The server returned HTTP \(status).",
           statusCode: status,
           retryAfter: OpenCodeClientError.retryAfter(http?.value(forHTTPHeaderField: "Retry-After")),
-          refusal: OpenCodeClientError.refusal(in: data)
+          refusal: refusal
         )
       }
       ServerContact.shared.heard(from: server.persistenceID, at: response.url)

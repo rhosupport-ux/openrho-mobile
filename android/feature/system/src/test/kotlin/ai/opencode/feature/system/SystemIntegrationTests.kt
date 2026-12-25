@@ -313,7 +313,17 @@ class SystemActionTests {
         assertEquals(SystemAction.Destination.Words("Blue"), words("prompt=Blue%E2%80%AE%00%F3%A0%81%81"))
         assertEquals(SystemAction.Destination.Draft(null), words("prompt=%20"))
         assertEquals(SystemAction.Destination.Draft(null), words("prompt=" + "a".repeat(SystemAction.WORDS_LIMIT + 1)))
-        assertNull(SystemAction.fromUrl("openrho://session/ses_x"))
+    }
+
+    @Test
+    fun aComputersCodeNamesOneChatAndNeverACall() {
+        val link = SystemAction(serverKey, SystemAction.Destination.Session("ses_x"))
+        assertEquals(link, SystemAction.fromUrl("openrho://session/ses_x?server=$serverKey"))
+        assertEquals(link, SystemAction.fromChatLink(" openrho://session/ses_x?server=$serverKey\n"))
+        assertNull(SystemAction.fromChatLink("openrho://session/ses_x"))
+        assertNull(SystemAction.fromChatLink("openrho://session/ses_x?server=https%3A%2F%2Fhome.example"))
+        assertNull(SystemAction.fromChatLink("openrho://new-session?server=$serverKey"))
+        for (other in listOf("call", "last-session?server=$serverKey", "server/aHR0cHM6Ly9ob21lLmV4YW1wbGU")) assertNull(SystemAction.fromUrl("openrho://$other"))
     }
 
     @Test

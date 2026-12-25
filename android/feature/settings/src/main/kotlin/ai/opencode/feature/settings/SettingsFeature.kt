@@ -119,6 +119,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val switchingTo: OpenCodeServer? = null,
         val connectionErrorMessage: String? = null,
         val credentialsRejected: Boolean = false,
+        /** The computer lets in only single chats: its keys, skills, connectors and notices stay out of sight. */
+        val onlyChats: Boolean = false,
         val notifications: NotificationsStatus = NotificationsStatus(),
         /** What the push shows, fixed as it opens: Settings, What's New from the drawer's row, or Voice from a call's gear. */
         val root: Root = Root.settings,
@@ -169,6 +171,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val switchingTo: OpenCodeServer?,
             val connectionErrorMessage: String?,
             val credentialsRejected: Boolean,
+            val onlyChats: Boolean = false,
         ) : Action
 
         /** Home's notification state changed. */
@@ -330,6 +333,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 switchingTo = action.switchingTo,
                 connectionErrorMessage = action.connectionErrorMessage,
                 credentialsRejected = action.credentialsRejected,
+                onlyChats = action.onlyChats,
                 voice = state.voice.copy(server = action.server),
             )
             // Another computer than the one it was opened for.

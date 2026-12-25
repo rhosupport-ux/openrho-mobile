@@ -32,6 +32,7 @@ fun HomeFeature.State.persistingSnapshot(now: Instant): HomeFeature.State {
         sessions = sessions,
         activeSessionIDs = activeSessionIDs,
         activeSessionParents = parents.ifEmpty { null },
+        onlyChats = if (onlyChats) true else null,
     )
     val existing = snapshots.value[serverID]
     val changed = existing?.snapshot != snapshot

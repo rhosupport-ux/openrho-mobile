@@ -8,6 +8,8 @@ import android.net.Uri
 import ai.opencode.core.strings.localized
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.media.OpenURLClient
+import ai.opencode.feature.system.SessionDirectory
+import ai.opencode.feature.system.SystemAction
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.rhobear.RhobearAccount
@@ -221,6 +223,106 @@ class AccountSignInTests {
         assertEquals("${cloud.url.trimEnd('/')}/v1/machines/m1/c", server?.url)
         assertEquals("Studio", server?.name)
         assertTrue(server != null && RhobearAccountClient.isSignedInServer(server))
+        effects.skipInFlightEffects()
+    }
+
+    private fun savedComputer(machine: String = "m1") =
+        RhobearAccountClient(baseURL = cloud.url).server(RhobearMachine(id = machine, name = "Studio"), RhobearAccount("any"))
+
+    /** The link as the computer writes it: its key is made with the user `opencode`. */
+    private fun chatLink(machine: String = "m1") =
+        SystemAction(SessionDirectory.serverKey("opencode|${savedComputer(machine).url}"), SystemAction.Destination.Session("ses_linked"))
+
+    /** The same chat under the phone's own name for that computer. */
+    private fun waitingChat() = chatLink().copy(serverKey = SessionDirectory.serverKey(savedComputer().persistenceID))
+
+    @Test
+    fun theComputersOwnKeyFindsIt() {
+        val server = RhobearAccountClient(baseURL = "https://api.rhobear.ai").server(RhobearMachine(id = "m1", name = ""), RhobearAccount("any"))
+        assertTrue("sha256 of opencode|https://api.rhobear.ai/v1/machines/m1/c", server.isNamed("cc4c42e01636"))
+        assertTrue(server.isNamed(SessionDirectory.serverKey(server.persistenceID)))
+        assertFalse("the same words for another computer", server.isNamed("1d098243ba77"))
+        val paired = OpenCodeServer(url = "http://studio.local:4096", username = "", password = "")
+        assertFalse("only a computer of the account", paired.isNamed(SessionDirectory.serverKey("opencode|http://studio.local:4096")))
+    }
+
+    @Test
+    fun aLinkOpensItsChatOnASavedComputer() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(shared.appState().apply { savedServers.set(listOf(savedComputer())) }, effects)
+        store.send(AppFeature.Action.SystemActionReceived(chatLink()))
+        assertEquals(savedComputer().url, store.state.connectionAttempt?.server?.url)
+        assertEquals(waitingChat(), store.state.pendingSystemAction)
+        assertNull(store.state.systemActionError)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun aLinkOpensItsChatOnAComputerOnlyTheAccountKnows() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(shared.appState().apply { rhobearAccount.set(RhobearAccount("rho_session_1")) }, effects)
+        store.send(AppFeature.Action.PairingCodeScanned("openrho://session/ses_linked?server=${chatLink().serverKey}"))
+        store.receive(AppFeature.Action.SystemActionReceived(chatLink()))
+        store.receiveCase<AppFeature.Action.Account>() // machines requested
+        store.receiveCase<AppFeature.Action.Account>() // machines loaded
+        assertEquals("${cloud.url.trimEnd('/')}/v1/machines/m1/c", store.state.connectionAttempt?.server?.url)
+        assertEquals("the chat opens once its list is there", waitingChat(), store.state.pendingSystemAction)
+        assertNull(store.state.chatLink)
+        assertNull(store.state.systemActionError)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun aLinkWaitsForTheSignInAndIsForgottenWithTheSheet() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(waitingOn(RhobearPendingSignIn("rho_app_hand_openrho.h1", "rho_app_secret_s1", "apple")), effects)
+        store.send(AppFeature.Action.SystemActionReceived(chatLink()))
+        store.receiveCase<AppFeature.Action.Account>() // opened
+        assertTrue(store.state.account.isPresented)
+        assertNull("nobody was signed in, so no sign-in has ended", store.state.account.error)
+        store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=rho_app_code_c1")))
+        repeat(3) { store.receiveCase<AppFeature.Action.Account>() } // finished, machines requested, machines loaded
+        assertFalse(store.state.account.isPresented)
+        assertEquals("Studio", store.state.connectionAttempt?.server?.name)
+        assertEquals(waitingChat(), store.state.pendingSystemAction)
+
+        val closed = store(shared.appState().copy(chatLink = chatLink()), effects)
+        closed.send(account(AccountAction.Closed))
+        assertNull(closed.state.chatLink)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun aLinkAfterASignInThatEndedSaysSoAndKeepsWaiting() = runBlocking {
+        val ended = WireFixture { Reply.Json(401, """{"error":"unauthorized"}""") }
+        try {
+            val effects = detachedScope(coroutineContext)
+            shared.run { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount("rho_session_old")) }
+            val store = shared.appStore(shared.appState(), effects) {
+                this[RhobearAccountClient] = RhobearAccountClient(baseURL = ended.url)
+            }.apply { exhaustive = false }
+            store.send(AppFeature.Action.SystemActionReceived(chatLink()))
+            store.receive(account(AccountAction.MachinesRequested))
+            store.receiveCase<AppFeature.Action.Account>()
+            assertTrue(store.state.account.isPresented)
+            assertEquals(store.withDependencies { localized(R.string.app_account_signed_out) }, store.state.account.error)
+            assertEquals(chatLink(), store.state.chatLink)
+            effects.skipInFlightEffects()
+        } finally {
+            ended.close()
+        }
+    }
+
+    @Test
+    fun aLinkToAnotherAccountsComputerSaysSo() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(shared.appState().apply { rhobearAccount.set(RhobearAccount("rho_session_1")) }, effects)
+        store.send(AppFeature.Action.SystemActionReceived(chatLink("someone-elses")))
+        store.receiveCase<AppFeature.Action.Account>()
+        store.receiveCase<AppFeature.Action.Account>()
+        assertEquals(localized(R.string.app_chat_computer_not_in_account), store.state.systemActionError)
+        assertNull(store.state.chatLink)
+        assertNull(store.state.connectionAttempt)
         effects.skipInFlightEffects()
     }
 

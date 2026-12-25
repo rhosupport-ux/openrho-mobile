@@ -73,14 +73,24 @@ extension SessionFeature {
   }
 }
 
+nonisolated extension GuardMode {
+  /// A computer that lets in only single chats takes nothing wider from the
+  /// phone, only the way back to asking.
+  static func choices(from now: Self, onlyChats: Bool) -> [Self] {
+    guard onlyChats else { return allCases }
+    return now == .ask ? [] : allCases.filter { $0 == .ask || $0 == now }
+  }
+}
+
 struct GuardChoiceMenu: View {
   let guardState: GuardState
+  let modes: [GuardMode]
   let onPick: (GuardMode) -> Void
 
   var body: some View {
     let current = guardState.now.mode
     Menu {
-      ForEach(GuardMode.allCases, id: \.self) { mode in
+      ForEach(modes, id: \.self) { mode in
         Toggle(isOn: Binding(get: { current == mode }, set: { _ in onPick(mode) })) {
           Text(mode.title)
           Text(detail(mode))

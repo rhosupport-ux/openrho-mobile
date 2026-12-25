@@ -271,7 +271,7 @@ struct FloatingCallStageTests {
     let card = geometry.bloom(in: geometry.frame(at: 1))
     #expect(card.center.y == 360 + 166 && card.radius == 96)
     let sheet = geometry.bloom(in: geometry.frame(at: 2))
-    #expect(sheet.center.y == 70 + 150 && sheet.radius == 76)
+    #expect(sheet.center.y == 70 + 184 && sheet.radius == 112)
   }
 
   @Test func aReleaseSettlesOnTheNearestStageAndAFlickSkipsAhead() {

@@ -17,6 +17,8 @@ struct RequestDockView: View {
   var gesture: RequestPanelGesture? = nil
   /// The session's height limit for the panel (`RequestPanelCap`).
   var cap: CGFloat? = nil
+  /// The computer lets in only single chats.
+  var onlyChats = false
   @State private var ownGesture = RequestPanelGesture()
   /// How far the docked question is folded to its bar: 0 open, 1 folded.
   @State private var collapse: CGFloat = 0
@@ -662,6 +664,7 @@ struct RequestDockView: View {
     } footer: {
       GuardButtons(
         question: question,
+        reach: YesReach(onlyChats: onlyChats, save: permission.save),
         pick: pick,
         sending: responding(permission.id) ? guardSent : nil,
         onAllow: { reply, answer, kind in
@@ -779,7 +782,7 @@ struct RequestDockView: View {
     .requestPermissionButtonShape()
     .openCodeSecondaryButton()
     .accessibilityIdentifier("request-allow-once")
-    if let save = permission.save, !save.isEmpty {
+    if let save = permission.save, !save.isEmpty, YesReach(onlyChats: onlyChats, save: save) == .always {
       let scope = save.joined(separator: ", ")
       Button {
         sentAction = .always

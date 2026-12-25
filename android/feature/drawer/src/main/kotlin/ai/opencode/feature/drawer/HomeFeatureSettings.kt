@@ -66,6 +66,7 @@ private val State.settingsHome: SettingsFeature.Action.HomeChanged
         switchingTo = switchingTo,
         connectionErrorMessage = connectionErrorMessage,
         credentialsRejected = credentialsRejected,
+        onlyChats = onlyChats,
     )
 
 /** What Settings shows of Home's connection while it's up (null while it isn't). */
@@ -193,7 +194,7 @@ internal fun HomeFeature.tryWhatsNew(destination: WhatsNewEntry.Destination, ent
         // Settings pages push on What's New's own stack (WhatsNewFeature).
         is WhatsNewEntry.Destination.Open -> return Reduced(state)
         WhatsNewEntry.Destination.NewSession, is WhatsNewEntry.Destination.Prompt ->
-            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            if (state.onlyChats || state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
         // Before Voice is set up, Settings pushes Voice's page over the entry instead and never
         // asks (`SettingsFeature`); checked again here.
         WhatsNewEntry.Destination.Call -> if (!VoiceRoutePreferences().isAvailable(state.server)) return Reduced(state)

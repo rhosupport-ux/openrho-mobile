@@ -668,7 +668,7 @@ extension SessionView {
   /// in place (`RequestDockView.lastShown`).
   private func requestPanel(isShown: Bool) -> some View {
     RequestPanelCap(cap: requestPanelMaxHeight, gesture: requestPanelGesture) {
-      RequestDockView(store: store, isKeyboardUp: messageFieldFocused, gesture: requestPanelGesture, cap: requestPanelMaxHeight)
+      RequestDockView(store: store, isKeyboardUp: messageFieldFocused, gesture: requestPanelGesture, cap: requestPanelMaxHeight, onlyChats: listContext.onlyChats)
     }
       // The glass's shape, for controls concentric with its corners.
       .containerShape(.rect(cornerRadius: RequestDockView.cornerRadius))

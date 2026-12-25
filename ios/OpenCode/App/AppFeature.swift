@@ -48,6 +48,8 @@ struct AppFeature {
     /// An intent, quick action, Spotlight tap or link, waiting for its
     /// server's home to load.
     var pendingSystemAction: SystemAction?
+    /// A link to one chat, on a computer not saved here: waiting for the account's list, or for the sign-in before it.
+    var chatLink: SystemAction?
     var systemActionError: String?
     /// Mail on this iPhone, opened by its notice.
     var isMailShown = false
@@ -690,12 +692,14 @@ struct AppFeature {
           state.knownServers.first { SessionDirectory.serverKey(for: $0.persistenceID) == key }
         } else { state.home?.server ?? state.savedServer }
         guard let server else {
+          if action.isChatLink { return findComputer(for: action, &state) }
           // Nothing to open before a server is paired; the app is open now.
           if action.serverKey != nil {
             state.systemActionError = serverNoLongerSavedMessage
           }
           return .none
         }
+        state.chatLink = nil
         state.systemActionError = nil
         // As with notifications, a home for this server handles it even
         // while still reconnecting after a cold launch.
@@ -721,7 +725,7 @@ struct AppFeature {
           if action.destination == .lastViewed {
             return .send(.home(.systemActionOpened(.lastViewed, startsCall: action.startsCall, inBackground: action.startsInBackground, origin: action.origin)))
           }
-          state.systemActionError = sessionNoLongerAvailableMessage
+          state.systemActionError = if case let .failure(error) = result, error.refusal == "machine_scope" { chatNotOnThisDeviceMessage } else { sessionNoLongerAvailableMessage }
           return .none
         }
 
@@ -1121,6 +1125,14 @@ struct AppFeature {
       return .none
     }
     state.pendingSystemAction = nil
+    if home.onlyChats {
+      switch action.destination {
+      case .draft, .words:
+        state.systemActionError = onlySingleChatsMessage
+        return .none
+      case .session, .lastViewed, .mail: break
+      }
+    }
     let sessionID: String? = switch action.destination {
     case let .session(id): id
     case .lastViewed: state.lastViewedSessionIDs[home.server.persistenceID]
@@ -1192,6 +1204,9 @@ struct AppFeature {
 }
 
 let serverNoLongerSavedMessage = "This server is no longer saved on this \(ThisDevice.name). Connect to it again to open the chat."
+let chatNotOnThisDeviceMessage = "This chat is no longer on your \(ThisDevice.name)."
+let onlySingleChatsMessage = "This computer shows your \(ThisDevice.name) only the chats you opened from it. Start a new chat on the computer."
+let computerNotInAccountMessage = "This chat’s computer isn’t in your RHOBEAR account. Sign in with the account that computer uses, then open the link again."
 let sessionNoLongerAvailableMessage = "It may have been deleted, or the server may be unavailable."
 
 private var developmentServicePassword: String {
