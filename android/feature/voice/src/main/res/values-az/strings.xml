@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Səsli zəng</string>
     <string name="voice_floating_orb_show_controls">Zəngin idarəetmə düymələrini göstər</string>
     <string name="voice_floating_end_description">Səsli zəngi bitir</string>
-    <string name="voice_floating_control_placeholder_state">Bu prototipdə mövcud deyil</string>
     <string name="voice_floating_duration_description">Zəngin müddəti</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Kiçilt</string>
     <string name="voice_mute">Səssizə al</string>
     <string name="voice_unmute">Səsi aç</string>
-    <string name="voice_stage_pause">Fasilə ver</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Sessiyanıza bir şey deyin.</string>
     <string name="voice_transcript_you">Siz</string>
     <string name="voice_transcript_user_line_description">Siz: %1$s</string>

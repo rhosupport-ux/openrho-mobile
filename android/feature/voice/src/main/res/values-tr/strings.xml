@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Sesli arama</string>
     <string name="voice_floating_orb_show_controls">Arama kontrollerini göster</string>
     <string name="voice_floating_end_description">Sesli aramayı bitir</string>
-    <string name="voice_floating_control_placeholder_state">Bu prototipte mevcut değil</string>
     <string name="voice_floating_duration_description">Arama süresi</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Küçült</string>
     <string name="voice_mute">Sessize al</string>
     <string name="voice_unmute">Sessizden çıkar</string>
-    <string name="voice_stage_pause">Duraklat</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Ajanınıza bir şey söyleyin.</string>
     <string name="voice_transcript_you">Siz</string>
     <string name="voice_transcript_user_line_description">Siz: %1$s</string>

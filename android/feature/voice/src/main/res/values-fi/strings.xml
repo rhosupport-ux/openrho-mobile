@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Äänipuhelu</string>
     <string name="voice_floating_orb_show_controls">Näytä puhelun säätimet</string>
     <string name="voice_floating_end_description">Lopeta äänipuhelu</string>
-    <string name="voice_floating_control_placeholder_state">Ei käytettävissä tässä prototyypissä</string>
     <string name="voice_floating_duration_description">Puhelun kesto</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Pienennä</string>
     <string name="voice_mute">Mykistä</string>
     <string name="voice_unmute">Poista mykistys</string>
-    <string name="voice_stage_pause">Keskeytä</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Sano jotain agentillesi.</string>
     <string name="voice_transcript_you">Sinä</string>
     <string name="voice_transcript_user_line_description">Sinä: %1$s</string>

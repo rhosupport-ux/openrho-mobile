@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Llamada de voz</string>
     <string name="voice_floating_orb_show_controls">Mostrar controles de la llamada</string>
     <string name="voice_floating_end_description">Finalizar llamada de voz</string>
-    <string name="voice_floating_control_placeholder_state">No disponible en este prototipo</string>
     <string name="voice_floating_duration_description">Duración de la llamada</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimizar</string>
     <string name="voice_mute">Silenciar</string>
     <string name="voice_unmute">Dejar de silenciar</string>
-    <string name="voice_stage_pause">Pausar</string>
-    <string name="voice_stage_camera">Cámara</string>
     <string name="voice_transcript_empty">Dile algo a tu agente.</string>
     <string name="voice_transcript_you">Tú</string>
     <string name="voice_transcript_user_line_description">Tú: %1$s</string>

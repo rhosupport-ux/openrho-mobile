@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Stemmeopkald</string>
     <string name="voice_floating_orb_show_controls">Vis opkaldets betjening</string>
     <string name="voice_floating_end_description">Afslut stemmeopkald</string>
-    <string name="voice_floating_control_placeholder_state">Ikke tilgængelig i denne prototype</string>
     <string name="voice_floating_duration_description">Opkaldsvarighed</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimer</string>
     <string name="voice_mute">Slå mikrofonen fra</string>
     <string name="voice_unmute">Slå mikrofonen til</string>
-    <string name="voice_stage_pause">Pause</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Sig noget til din agent.</string>
     <string name="voice_transcript_you">Dig</string>
     <string name="voice_transcript_user_line_description">Dig: %1$s</string>

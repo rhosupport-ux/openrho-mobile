@@ -3,12 +3,20 @@ package ai.opencode.feature.voice
 import ai.opencode.core.motion.MotionFrameAction
 import ai.opencode.core.store.StoreOf
 import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -634,5 +642,72 @@ class FloatingCallTranscriptTests {
         )
         compose(store, width = 160)
         idle(2_000)
+    }
+}
+
+/** The card and the full sheet composed for real: every button on them does what it says. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w420dp-h900dp")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class FloatingCallControlsTests {
+    private class CallStore(initial: VoiceFeature.State) : StoreOf<VoiceFeature.State, VoiceFeature.Action> {
+        val flow = MutableStateFlow(initial)
+        val sent = mutableListOf<VoiceFeature.Action>()
+        override val state: VoiceFeature.State get() = flow.value
+        override val states: Flow<VoiceFeature.State> get() = flow
+        override fun send(action: VoiceFeature.Action) { sent += action }
+    }
+
+    private var composed: ComposeView? = null
+
+    @Before fun frameRate() = ShadowChoreographer.setFrameDelay(Duration.ofMillis(16))
+
+    @After fun dispose() = composed?.disposeComposition() ?: Unit
+
+    private fun idle(millis: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis))
+
+    private fun buttons(view: View): List<SemanticsNode> {
+        fun root(v: View): RootForTest? = v as? RootForTest ?: (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { root(g.getChildAt(it)) } }
+        fun all(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::all)
+        return all(root(view)!!.semanticsOwner.rootSemanticsNode).filter { it.config.getOrNull(SemanticsProperties.Role) == Role.Button }
+    }
+
+    private fun SemanticsNode.name() = config.getOrNull(SemanticsProperties.ContentDescription)?.single()
+
+    @Test fun everyButtonOnTheCardAndTheSheetDoesSomething() {
+        for (fullness in listOf(0f, 1f)) {
+            val store = CallStore(VoiceFeature.State(VoiceFeatureTestSupport.server, VoiceFeatureTestSupport.session).copy(phase = VoiceFeature.State.Phase.Live))
+            var minimized = 0
+            composed?.disposeComposition()
+            val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+            val view = ComposeView(activity)
+            composed = view
+            activity.setContentView(view)
+            view.setContent {
+                val layout = FloatingCallStageContentLayout(388f, 560f, fullness, FloatingCallStageGeometry.Bloom(166.0, 96.0))
+                Box(Modifier.size(388.dp, 560.dp)) { FloatingCallStageContent(store, { layout }, "Listening", { minimized++ }, Modifier.fillMaxSize()) }
+            }
+            idle(100)
+
+            assertEquals(listOf("Minimize", "Mute", "End voice call"), buttons(view).map { it.name() })
+            for (button in buttons(view)) {
+                assertNull("${button.name()} can be pressed", button.config.getOrNull(SemanticsProperties.Disabled))
+                val before = store.sent.size + minimized
+                button.config[SemanticsActions.OnClick].action!!.invoke()
+                assertEquals("${button.name()} does something", before + 1, store.sent.size + minimized)
+            }
+            assertEquals(1, minimized)
+            assertEquals(listOf(VoiceFeature.Action.MuteTapped, VoiceFeature.Action.EndPressed), store.sent)
+
+            val (mute, end) = buttons(view).filter { it.name() != "Minimize" }.map { it.boundsInRoot }
+            assertEquals("One row", mute.top, end.top, 1f)
+            assertEquals("The same size", mute.width, end.width, 1f)
+            assertTrue("Easy to hit", mute.height >= 48 * view.resources.displayMetrics.density)
+            assertTrue("Mute first, End last", end.left > mute.right)
+
+            store.flow.value = store.flow.value.copy(isMuted = true)
+            idle(500)
+            assertEquals(listOf("Minimize", "Unmute", "End voice call"), buttons(view).map { it.name() })
+        }
     }
 }

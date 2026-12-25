@@ -37,8 +37,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.indication
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -49,7 +48,6 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -60,8 +58,9 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -122,7 +121,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.dismiss
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
@@ -1765,30 +1763,24 @@ private fun FloatingCallTag(text: String) {
 }
 
 /**
- * One of the card's controls: an equal circle, centred in an equal share of the row, so every
- * glyph sits on one line.
+ * One of the card's two controls: a button taking an equal share of the row, its glyph and name
+ * side by side.
  *
- * @param isPlaceholder shown so the layout can be judged; needs plumbing that isn't built yet.
- * @param scale how much bigger the circle is drawn than [diameter], read while drawing: the card's
- * controls grow toward the sheet's without being laid out again.
+ * @param spokenName what TalkBack calls it, when that says more than its name.
  */
 @Composable
 internal fun RowScope.FloatingCallControl(
     name: String,
     symbol: SFSymbol,
-    diameter: Float,
+    spokenName: String = name,
     isOn: Boolean = false,
     isEnabled: Boolean = true,
     isDestructive: Boolean = false,
-    isPlaceholder: Boolean = false,
-    scale: () -> Float = { 1f },
     action: () -> Unit,
 ) {
-    val active = !isPlaceholder && isEnabled
-    val placeholderState = stringResource(R.string.voice_floating_control_placeholder_state)
-    // Mute turning on, or every control dimming as the call ends, eases rather than flipping.
+    // Mute turning on, or dimming as the call ends, eases rather than flipping.
     val reduceMotion = rememberReduceMotion()
-    val dim by animateFloatAsState(if (isPlaceholder || !isEnabled) 0.35f else 1f, Motion.swap.animation(reduceMotion = reduceMotion), label = "floatingCallControlDim")
+    val dim by animateFloatAsState(if (isEnabled) 1f else 0.35f, Motion.swap.animation(reduceMotion = reduceMotion), label = "floatingCallControlDim")
     val text = OpenCodeTheme.colors.text
     val background = OpenCodeTheme.colors.canvas
     val fill by animateColorAsState(
@@ -1801,44 +1793,38 @@ internal fun RowScope.FloatingCallControl(
         Motion.easeOut(0.18),
         label = "floatingCallControlEdge",
     )
-    val tint = if (isDestructive) Color.White else if (isOn) background else text
     val shape = RoundedCornerShape(OpenCodeRadius.panel)
-    // The whole share of the row takes the tap; the press shows on the plate only.
-    val interaction = remember { MutableInteractionSource() }
-    Box(
+    // The name and glyph take the full dim and the plate only part of it, so a control that isn't
+    // available still reads as a button on the light card.
+    val plateDim = 1f - (1f - dim) * 0.4f
+    val tint = (if (isDestructive) Color.White else if (isOn) background else text).let { it.copy(alpha = it.alpha * dim / plateDim) }
+    Row(
         Modifier
             .weight(1f)
-            .heightIn(min = max(48f, diameter).dp)
-            .clickable(interactionSource = interaction, indication = null, enabled = active, role = Role.Button, onClick = action)
-            .semantics {
-                contentDescription = name
-                if (isPlaceholder) stateDescription = placeholderState
-                if (!active) disabled()
-            },
-        contentAlignment = Alignment.Center,
+            .fillMaxHeight()
+            .alpha(plateDim)
+            .clip(shape)
+            .background(fill, shape)
+            .border(1.dp, edge, shape)
+            .clickable(enabled = isEnabled, role = Role.Button, onClick = action)
+            .semantics { contentDescription = spokenName }
+            .padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The glyph takes the full dim and the plate only part of it, so a control that isn't
-        // available still reads as a button on the light card.
-        val plateDim = 1f - (1f - dim) * 0.4f
-        Box(
-            Modifier
-                .size(diameter.dp)
-                .graphicsLayer {
-                    val grown = scale()
-                    scaleX = grown
-                    scaleY = grown
-                }
-                .alpha(plateDim)
-                .clip(shape)
-                .background(fill, shape)
-                .indication(interaction, ripple())
-                .border(1.dp, edge, shape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Crossfade(symbol, animationSpec = Motion.swap.animation(reduceMotion = reduceMotion), label = "floatingCallControlGlyph") { shown ->
-                OpenCodeIcon(shown, null, tint = tint.copy(alpha = tint.alpha * dim / plateDim), size = (diameter * 0.38f + 4).dp)
-            }
+        Crossfade(symbol, animationSpec = Motion.swap.animation(reduceMotion = reduceMotion), label = "floatingCallControlGlyph") { shown ->
+            OpenCodeIcon(shown, null, tint = tint, size = 20.dp)
         }
+        // One line, shrinking for a long language or large text before it's cut short.
+        val style = OpenCodeTextStyles.body.copy(fontWeight = FontWeight.SemiBold)
+        BasicText(
+            name,
+            style = style.copy(color = tint),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            autoSize = TextAutoSize.StepBased(minFontSize = style.fontSize * 0.6f, maxFontSize = style.fontSize),
+            modifier = Modifier.weight(1f, fill = false).clearAndSetSemantics {},
+        )
     }
 }
 
