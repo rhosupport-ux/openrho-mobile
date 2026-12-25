@@ -131,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Bu %2$s üzerinden arama yapmak için %1$s API anahtarınızı ekleyin.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Bu telefon şu an konuşmayı yazıya çeviremiyor. Biraz sonra tekrar deneyin.</string>
     <string name="voice_error_microphone_denied">Ajanınızla konuşmak için Ayarlar’da mikrofon erişimine izin verin.</string>
     <string name="voice_error_audio_format_unavailable">Ses donanımının biçimi desteklenmiyor.</string>
     <string name="voice_error_audio_engine_rejected">Arama sesi başlatılamadı. Biraz sonra tekrar deneyin.</string>
@@ -198,16 +199,36 @@
     <string name="voice_maker_problem_check_key">Anahtarı kontrol edin</string>
     <string name="voice_maker_problem_add_key">Sunucunuza anahtar ekleyin</string>
     <string name="voice_maker_problem_no_credit">Kredi tükendi</string>
+    <string name="voice_maker_problem_busy">Meşgul. Biraz sonra tekrar deneyin</string>
+    <string name="voice_maker_problem_too_long">Bunun için çok uzun</string>
+    <string name="voice_maker_problem_unsupported">Bu modelle mümkün değil</string>
+    <string name="voice_maker_problem_maker_down">Yanıt vermiyor</string>
     <string name="voice_maker_says_key_refused">%1$s sunucunuzdaki anahtarı kabul etmedi.</string>
     <string name="voice_maker_says_no_key">%1$s sunucunuzda bir anahtara sahip değil.</string>
     <string name="voice_maker_says_no_credit">%1$s için kredi kalmadı.</string>
+    <string name="voice_maker_says_busy">%1$s şu an meşgul.</string>
     <string name="voice_maker_says_too_long">%1$s bu kadar çok metni okuyamadı.</string>
     <string name="voice_maker_says_unsupported">%1$s bu sesle okuyamıyor.</string>
+    <string name="voice_maker_says_maker_down">%1$s yanıt vermiyor.</string>
+    <string name="voice_maker_says_no_answer">%1$s yanıt vermedi.</string>
     <string name="voice_maker_needs_newer_openrho">Bilgisayarınız daha yeni bir OpenRho sürümü istiyor.</string>
     <string name="voice_maker_reads_instead">%1$s Bunu sizin %2$s okuyor.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s bunu yazdı.</string>
+    <string name="voice_maker_error_broken">Ses tamamlanamadı</string>
     <string name="voice_maker_error_needs_update">OpenRho’u bilgisayarınızda güncelleyin</string>
+    <string name="voice_maker_sample_text">Merhaba, yanıtlarınızı okumaya hazırım.</string>
+    <string name="voice_maker_price_see">Fiyat: %1$s bölümüne bakın</string>
+    <string name="voice_maker_price_free">Ücretsiz</string>
+    <string name="voice_maker_price_hour">saatte</string>
+    <string name="voice_maker_price_a_unit">%1$s başına</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s giriş, %2$s çıkış %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%2$s başına %1$s kredi</item>
         <item quantity="other">%2$s başına %1$s kredi</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d ses</item>
+        <item quantity="other">%1$d ses</item>
     </plurals>
 </resources>
