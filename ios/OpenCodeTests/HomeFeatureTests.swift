@@ -532,6 +532,13 @@ struct HomeFeatureTests {
     swarm.activeSessionIDs = Set(roots.map(\.id))
     #expect(HomeFeature.attentionDirectories(swarm).count == HomeFeature.attentionDirectoryLimit)
     #expect(HomeFeature.attentionDirectories(HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: roots, activeSessionIDs: []))).isEmpty)
+
+    // A run that ended while its command waits in the background: only the computer still says so.
+    var background = roots
+    for index in background.indices { background[index].reported = ReportedState(name: index == 9 ? "works" : "done") }
+    #expect(HomeFeature.attentionDirectories(
+      HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: background, activeSessionIDs: []))
+    ) == ["/projects/dir9"])
   }
 
   @Test func deletingSessionHidesTheRowThenPurgesLocalStateOnceConfirmed() async {

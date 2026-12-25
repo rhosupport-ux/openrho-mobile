@@ -474,8 +474,9 @@ extension HomeFeature {
   /// service graph (MCP servers, watchers, plugins) and keep it for an hour,
   /// so asking about all historical directories on each Home refresh once
   /// booted 152 graphs and ~900 child processes. A request can only pend
-  /// inside a booted graph, and a session blocked on one is still running,
-  /// so running roots, roots already flagged, and the open session cover it.
+  /// inside a booted graph, so running roots, roots already flagged, and the
+  /// open session cover it, with those the computer says work: a run ends
+  /// while its command goes on in the background and may still wait for a yes.
   static func attentionDirectories(_ state: State) -> [String] {
     let busy = state.busySessionIDs
     let hot = state.sessions
@@ -483,6 +484,7 @@ extension HomeFeature {
         busy.contains($0.id)
           || state.attentionSessionIDs.contains($0.id)
           || $0.id == state.sessionDetail?.session?.id
+          || ["works", "needs-you"].contains($0.reported?.name ?? "")
       }
       .sorted { $0.updatedAt > $1.updatedAt }
     var seen: Set<String> = []
