@@ -14,7 +14,7 @@ nonisolated enum SessionChipLayout {
 nonisolated enum SessionLinkTunables {
   /// The Tuning Panel sections it registers (the key segment after the group), in order.
   /// TuningTests checks a group shows exactly its enums' sections.
-  static let sectionTitles = ["Chat Link"]
+  static let sectionTitles = ["Session Link"]
 
   /// The chip's corner radius at body size (17 pt); it scales with the text.
   static let radius = Tunable<CGFloat>("transcript.sessionLink.radius", "Chip corner radius (pt at body size)", default: 4.5, in: 0...10, step: 0.25)
