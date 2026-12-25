@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">རང་བཞིན་གྱིས།</string>
     <string name="settings_voice_page_turns_itself_note">ཁྱོད་ཀྱིས་ མཇུག་བསྡུ་བའི་སྐབས་ %1$s གིས་ རང་བཞིན་གྱིས་ གསན་ནི་ཨིན། གཞི་སྒྲིག་འབད་དགོཔ་མེད།</string>
     <string name="settings_voice_page_turns_realtime">ང་རང་གིས་ Realtime དང་བཅས་ གཞི་སྒྲིག་འབད་ནི།</string>
-    <string name="settings_voice_page_key_header">ཐད་ཀར་ཁ་སླབ་ནིའི་དོན་ལུ་ལྡེ་མིག་ཚུ</string>
-    <string name="settings_voice_page_key_footer">ཐད་ཀར་སྐད་ཀྱི་དཔེ་ཚད་རྐྱངམ་ཅིག་ལུ་དགོཔ་ཨིན། OpenAI ཡང་ན་ xAI ལྡེ་མིག་འདི་ ལག་ཆས་འདི་གུ་ལུས་ནི་དང་ Google ལྡེ་མིག་འདི་ ཁྱོད་ཀྱི་གློག་རིག་གུ་འགྱོཝ་ཨིན། ཁྱོད་ཀྱི་གཏམ་གླེང་ཚུ་གི་དོན་ལུ་ བྱིན་མི་ག་འབད་རུང་ལཱ་འབད་བཏུབ།</string>
-    <string name="settings_voice_page_key_chats">ཁྱོད་ཀྱི་གཏམ་གླེང་ཚུ་གི་དོན་ལུ་ལྡེ་མིག་ཚུ</string>
     <string name="settings_voice_page_key_google">འདི་ Google ལྡེ་མིག་ཨིན། Google ཁ་སླབ་འདི་ ཁྱོད་ཀྱི་གློག་རིག་བརྒྱུད་དེ་འགྱོཝ་ཨིན: ལྡེ་མིག་འདི་དེ་ཁར་བཙུགས།</string>
     <string name="settings_voice_page_key_chat">འདི་ %1$s ལྡེ་མིག་ཅིག་ཨིན། སྐད་ཀྱི་དོན་ལུ་ OpenAI ལྡེ་མིག་དགོ</string>
     <string name="settings_voice_page_read_answers">ལན་ཚུ་སྐད་སྐྱེལ་གྱིས་ཀློགས།</string>

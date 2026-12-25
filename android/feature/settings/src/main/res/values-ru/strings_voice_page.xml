@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Автоматически</string>
     <string name="settings_voice_page_turns_itself_note">%1$s сам понимает, когда вы закончили. Ничего настраивать не нужно.</string>
     <string name="settings_voice_page_turns_realtime">Настроить самому, через Realtime</string>
-    <string name="settings_voice_page_key_header">Ключи для голосовых звонков</string>
-    <string name="settings_voice_page_key_footer">Ключ нужен только для голосовой модели. Ключ OpenAI или xAI хранится на этом устройстве, а ключ Google — на вашем компьютере. Для чатов подойдёт любой провайдер.</string>
-    <string name="settings_voice_page_key_chats">Ключи для ваших чатов</string>
     <string name="settings_voice_page_key_google">Это ключ Google. Звонки Google работают через ваш компьютер: добавьте ключ на нём.</string>
     <string name="settings_voice_page_key_chat">Это ключ %1$s. Для голосового режима нужен ключ OpenAI.</string>
     <string name="settings_voice_page_read_answers">Читать ответы вслух</string>

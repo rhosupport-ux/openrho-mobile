@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Samo</string>
     <string name="settings_voice_page_turns_itself_note">%1$s naslouchá samo, až dopovíte. Nic není nutné nastavit.</string>
     <string name="settings_voice_page_turns_realtime">Nastavím si to sám, přes Realtime</string>
-    <string name="settings_voice_page_key_header">Klíče pro živé hovory</string>
-    <string name="settings_voice_page_key_footer">Klíč potřebuje jen živý hlasový model. Klíč OpenAI nebo xAI zůstává v tomto zařízení, klíč Google patří do vašeho počítače. Pro vaše chaty funguje jakýkoli poskytovatel.</string>
-    <string name="settings_voice_page_key_chats">Klíče pro vaše chaty</string>
     <string name="settings_voice_page_key_google">To je klíč Google. Hovory Google běží přes váš počítač: přidejte klíč tam.</string>
     <string name="settings_voice_page_key_chat">To je klíč pro %1$s. Hlas potřebuje klíč OpenAI.</string>
     <string name="settings_voice_page_read_answers">Číst odpovědi nahlas</string>

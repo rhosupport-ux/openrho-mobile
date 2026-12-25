@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">নিজেই</string>
     <string name="settings_voice_page_turns_itself_note">%1$s নিজেই বুঝে নেয় আপনি কথা শেষ করেছেন। সেট করার মতো কিছু নেই।</string>
     <string name="settings_voice_page_turns_realtime">নিজে সেট করব, Realtime দিয়ে</string>
-    <string name="settings_voice_page_key_header">লাইভ কথার কী</string>
-    <string name="settings_voice_page_key_footer">শুধু লাইভ ভয়েস মডেলের একটি কী প্রয়োজন। OpenAI বা xAI কী এই ডিভাইসে থাকে, Google কী আপনার কম্পিউটারে যায়। আপনার চ্যাটের জন্য যেকোনো প্রদানকারী চলবে।</string>
-    <string name="settings_voice_page_key_chats">আপনার চ্যাটের কী</string>
     <string name="settings_voice_page_key_google">এটি একটি Google কী। Google-এর কথা আপনার কম্পিউটারের মাধ্যমে চলে: কী সেখানে যোগ করুন।</string>
     <string name="settings_voice_page_key_chat">এটি একটি %1$s কী। ভয়েসের জন্য OpenAI কী প্রয়োজন।</string>
     <string name="settings_voice_page_read_answers">উত্তর জোরে পড়ুন</string>

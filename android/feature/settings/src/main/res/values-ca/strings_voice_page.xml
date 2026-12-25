@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Per si sol</string>
     <string name="settings_voice_page_turns_itself_note">%1$s escolta per si sol quan has acabat. No hi ha res a configurar.</string>
     <string name="settings_voice_page_turns_realtime">Ho configuro jo, amb Realtime</string>
-    <string name="settings_voice_page_key_header">Tecles per a trucades en directe</string>
-    <string name="settings_voice_page_key_footer">Només en necessita un model de veu en directe. Una tecla d\'OpenAI o xAI es queda en aquest dispositiu, una de Google va al teu ordinador. Per als teus xats, funciona qualsevol proveïdor.</string>
-    <string name="settings_voice_page_key_chats">Tecles per als teus xats</string>
     <string name="settings_voice_page_key_google">Això és una tecla de Google. Les converses de Google passen pel teu ordinador: afegeix-hi la tecla.</string>
     <string name="settings_voice_page_key_chat">Això és una tecla de %1$s. La veu necessita una tecla d\'OpenAI.</string>
     <string name="settings_voice_page_read_answers">Llegeix les respostes en veu alta</string>

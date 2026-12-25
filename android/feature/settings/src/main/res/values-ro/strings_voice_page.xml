@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Automat</string>
     <string name="settings_voice_page_turns_itself_note">%1$s aude singur când ai terminat. Nu e nimic de setat.</string>
     <string name="settings_voice_page_turns_realtime">Setez eu, cu Realtime</string>
-    <string name="settings_voice_page_key_header">Chei pentru conversații în direct</string>
-    <string name="settings_voice_page_key_footer">Doar un model vocal în direct are nevoie de una. O cheie OpenAI sau xAI rămâne pe acest dispozitiv, iar o cheie Google se adaugă pe calculatorul tău. Pentru chat-urile tale funcționează orice furnizor.</string>
-    <string name="settings_voice_page_key_chats">Chei pentru chat-urile tale</string>
     <string name="settings_voice_page_key_google">Aceasta este o cheie Google. Discuțiile Google trec prin calculatorul tău: adaugă cheia acolo.</string>
     <string name="settings_voice_page_key_chat">Aceasta este o cheie %1$s. Vocea are nevoie de o cheie OpenAI.</string>
     <string name="settings_voice_page_read_answers">Citește răspunsurile cu voce tare</string>

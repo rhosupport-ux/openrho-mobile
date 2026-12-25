@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Tự động</string>
     <string name="settings_voice_page_turns_itself_note">%1$s tự nghe khi bạn nói xong. Không cần đặt gì.</string>
     <string name="settings_voice_page_turns_realtime">Tự đặt, với Realtime</string>
-    <string name="settings_voice_page_key_header">Khóa cho cuộc gọi thoại</string>
-    <string name="settings_voice_page_key_footer">Chỉ mô hình giọng nói trực tiếp mới cần khóa. Khóa OpenAI hoặc xAI nằm trên thiết bị này, còn khóa Google thì đặt trên máy tính của bạn. Với các phiên của bạn, nhà cung cấp nào cũng dùng được.</string>
-    <string name="settings_voice_page_key_chats">Khóa cho các phiên của bạn</string>
     <string name="settings_voice_page_key_google">Đó là khóa Google. Các cuộc gọi thoại Google chạy qua máy tính của bạn: hãy thêm khóa ở đó.</string>
     <string name="settings_voice_page_key_chat">Đó là khóa %1$s. Giọng nói cần khóa OpenAI.</string>
     <string name="settings_voice_page_read_answers">Đọc to câu trả lời</string>

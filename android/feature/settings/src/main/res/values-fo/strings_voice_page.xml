@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Sjálvt</string>
     <string name="settings_voice_page_turns_itself_note">%1$s hoyrir sjálvt, tá ið liðugt er. Tað er einki at seta.</string>
     <string name="settings_voice_page_turns_realtime">Eg seti tað sjálvur, við Realtime</string>
-    <string name="settings_voice_page_key_header">Lyklar til lívandi samrøðu</string>
-    <string name="settings_voice_page_key_footer">Bert eitt lívandi raddmodell hevur brúk fyri einum. Ein OpenAI- ella xAI-lykil verður verandi á hesi eindini, ein Google-lykil fer á tína teldu. Til tíni prát virkar hvør sum helst veitari.</string>
-    <string name="settings_voice_page_key_chats">Lyklar til tíni prát</string>
     <string name="settings_voice_page_key_google">Hetta er ein Google-lykil. Google-samrøður koyra gjøgnum tína teldu: legg lykilin afturat har.</string>
     <string name="settings_voice_page_key_chat">Hetta er ein %1$s-lykil. Rødd krevur ein OpenAI-lykil.</string>
     <string name="settings_voice_page_read_answers">Les svar upp</string>

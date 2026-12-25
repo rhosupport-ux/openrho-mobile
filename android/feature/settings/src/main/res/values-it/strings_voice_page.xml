@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Da sé</string>
     <string name="settings_voice_page_turns_itself_note">%1$s ascolta da sé quando hai finito. Non c\'è nulla da impostare.</string>
     <string name="settings_voice_page_turns_realtime">Lo imposto io, con Realtime</string>
-    <string name="settings_voice_page_key_header">Chiavi per le conversazioni live</string>
-    <string name="settings_voice_page_key_footer">Serve solo per un modello vocale live. Una chiave OpenAI o xAI rimane su questo dispositivo, una chiave Google va sul tuo computer. Per le tue chat funziona qualsiasi provider.</string>
-    <string name="settings_voice_page_key_chats">Chiavi per le tue chat</string>
     <string name="settings_voice_page_key_google">Questa è una chiave Google. Le conversazioni Google passano dal tuo computer: aggiungi la chiave lì.</string>
     <string name="settings_voice_page_key_chat">Questa è una chiave %1$s. Per la voce serve una chiave OpenAI.</string>
     <string name="settings_voice_page_read_answers">Leggi le risposte ad alta voce</string>

@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">自動で</string>
     <string name="settings_voice_page_turns_itself_note">%1$sが話し終えたかを自動で聞き分けます。設定は不要です。</string>
     <string name="settings_voice_page_turns_realtime">Realtimeで自分で設定</string>
-    <string name="settings_voice_page_key_header">音声通話用のキー</string>
-    <string name="settings_voice_page_key_footer">キーが必要なのはライブ音声モデルのみです。OpenAIやxAIのキーはこの端末に保存され、Googleのキーはパソコンに設定します。チャットにはどのプロバイダーでも使えます。</string>
-    <string name="settings_voice_page_key_chats">チャット用のキー</string>
     <string name="settings_voice_page_key_google">これはGoogleのキーです。Googleの音声通話はパソコンを経由するため、キーはパソコン側に追加してください。</string>
     <string name="settings_voice_page_key_chat">それは%1$sのキーです。音声にはOpenAIのキーが必要です。</string>
     <string name="settings_voice_page_read_answers">回答を読み上げる</string>

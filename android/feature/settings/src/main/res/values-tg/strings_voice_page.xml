@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Худкор</string>
     <string name="settings_voice_page_turns_itself_note">%1$s худаш мешунавад, ки шумо тамом кардед. Чизе танзим кардан лозим нест.</string>
     <string name="settings_voice_page_turns_realtime">Худам танзим мекунам, бо Realtime</string>
-    <string name="settings_voice_page_key_header">Калидҳо барои суҳбати зинда</string>
-    <string name="settings_voice_page_key_footer">Танҳо ба модели овозии зинда лозим аст. Калиди OpenAI ё xAI дар ин дастгоҳ мемонад, калиди Google дар компютери шумо сабт мешавад. Барои чатҳои шумо ҳар як таъминкунанда мувофиқ аст.</string>
-    <string name="settings_voice_page_key_chats">Калидҳо барои чатҳои шумо</string>
     <string name="settings_voice_page_key_google">Ин калиди Google аст. Суҳбатҳои Google тавассути компютери шумо кор мекунанд: калидро он ҷо илова кунед.</string>
     <string name="settings_voice_page_key_chat">Ин калиди %1$s аст. Барои овоз калиди OpenAI лозим аст.</string>
     <string name="settings_voice_page_read_answers">Баланд хондани ҷавобҳо</string>

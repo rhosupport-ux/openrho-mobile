@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">अपने आप</string>
     <string name="settings_voice_page_turns_itself_note">%1$s अपने आप सुनता है जब आप खत्म कर लें. सेट करने के लिए कुछ नहीं है.</string>
     <string name="settings_voice_page_turns_realtime">मैं खुद सेट करूँगा, Realtime के साथ</string>
-    <string name="settings_voice_page_key_header">लाइव बातचीत के लिए कुंजियाँ</string>
-    <string name="settings_voice_page_key_footer">इसकी ज़रूरत केवल लाइव वॉइस मॉडल को होती है। OpenAI या xAI कुंजी इसी डिवाइस पर रहती है, Google कुंजी आपके कंप्यूटर पर जाती है। आपकी चैट के लिए कोई भी प्रोवाइडर काम करता है।</string>
-    <string name="settings_voice_page_key_chats">आपकी चैट के लिए कुंजियाँ</string>
     <string name="settings_voice_page_key_google">यह एक Google कुंजी है। Google बातचीत आपके कंप्यूटर के ज़रिए चलती है: कुंजी वहीं जोड़ें।</string>
     <string name="settings_voice_page_key_chat">यह एक %1$s कुंजी है। आवाज़ के लिए OpenAI कुंजी चाहिए।</string>
     <string name="settings_voice_page_read_answers">उत्तर ज़ोर से पढ़ें</string>

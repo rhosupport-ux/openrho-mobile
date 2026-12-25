@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Automatike</string>
     <string name="settings_voice_page_turns_itself_note">%1$s dëgjon vetë kur mbaroni. Nuk ka asgjë për të vendosur.</string>
     <string name="settings_voice_page_turns_realtime">Do ta vendos vetë, me Realtime</string>
-    <string name="settings_voice_page_key_header">Taste për biseda të drejtpërdrejta</string>
-    <string name="settings_voice_page_key_footer">Vetëm një model zëri i drejtpërdrejtë kërkon një të tillë. Tasti i OpenAI ose xAI mbetet në këtë pajisje, kurse tasti i Google shkon në kompjuterin tënd. Për bisedat e tua funksionon çdo ofrues.</string>
-    <string name="settings_voice_page_key_chats">Taste për bisedat e tua</string>
     <string name="settings_voice_page_key_google">Ky është një tast Google. Bisedat në Google kalojnë përmes kompjuterit tënd: shtoje tastin atje.</string>
     <string name="settings_voice_page_key_chat">Ky është një tast %1$s. Zëri kërkon një tast OpenAI.</string>
     <string name="settings_voice_page_read_answers">Lexo përgjigjet me zë të lartë</string>

@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Por sí solo</string>
     <string name="settings_voice_page_turns_itself_note">%1$s detecta solo cuándo has terminado. No hay nada que ajustar.</string>
     <string name="settings_voice_page_turns_realtime">Lo ajusto yo, con Realtime</string>
-    <string name="settings_voice_page_key_header">Claves para llamadas en vivo</string>
-    <string name="settings_voice_page_key_footer">Solo un modelo de voz en vivo necesita una. La clave de OpenAI o xAI se queda en este dispositivo; la de Google va en tu ordenador. Para tus chats sirve cualquier proveedor.</string>
-    <string name="settings_voice_page_key_chats">Claves para tus chats</string>
     <string name="settings_voice_page_key_google">Esa es una clave de Google. Las llamadas de Google funcionan a través de tu ordenador: añade la clave allí.</string>
     <string name="settings_voice_page_key_chat">Esa es una clave de %1$s. La voz necesita una clave de OpenAI.</string>
     <string name="settings_voice_page_read_answers">Leer respuestas en voz alta</string>

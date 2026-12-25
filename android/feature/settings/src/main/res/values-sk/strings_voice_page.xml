@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Automaticky</string>
     <string name="settings_voice_page_turns_itself_note">%1$s samo zistí, keď ste skončili. Nie je tu čo nastaviť.</string>
     <string name="settings_voice_page_turns_realtime">Nastaviť si to cez Realtime</string>
-    <string name="settings_voice_page_key_header">Kľúče na živé hovory</string>
-    <string name="settings_voice_page_key_footer">Potrebuje ho iba živý hlasový model. Kľúč pre OpenAI alebo xAI zostáva v tomto zariadení, kľúč pre Google patrí do vášho počítača. Pre vaše čety funguje akýkoľvek poskytovateľ.</string>
-    <string name="settings_voice_page_key_chats">Kľúče pre vaše čety</string>
     <string name="settings_voice_page_key_google">Toto je kľúč pre Google. Hovory cez Google bežia cez váš počítač: pridajte kľúč tam.</string>
     <string name="settings_voice_page_key_chat">Toto je kľúč pre %1$s. Hlas potrebuje kľúč pre OpenAI.</string>
     <string name="settings_voice_page_read_answers">Čítať odpovede nahlas</string>

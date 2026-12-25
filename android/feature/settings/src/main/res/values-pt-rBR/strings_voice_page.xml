@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Sozinho</string>
     <string name="settings_voice_page_turns_itself_note">%1$s percebe sozinho quando você terminou. Não há nada para configurar.</string>
     <string name="settings_voice_page_turns_realtime">Eu defino, com Realtime</string>
-    <string name="settings_voice_page_key_header">Chaves para conversas ao vivo</string>
-    <string name="settings_voice_page_key_footer">Apenas um modelo de voz ao vivo precisa de chave. Chaves da OpenAI ou xAI ficam neste dispositivo; chaves do Google vão para o seu computador. Para suas conversas, qualquer provedor funciona.</string>
-    <string name="settings_voice_page_key_chats">Chaves para suas conversas</string>
     <string name="settings_voice_page_key_google">Essa é uma chave do Google. Conversas do Google passam pelo seu computador: adicione a chave lá.</string>
     <string name="settings_voice_page_key_chat">Essa é uma chave de %1$s. A voz precisa de uma chave da OpenAI.</string>
     <string name="settings_voice_page_read_answers">Ler respostas em voz alta</string>

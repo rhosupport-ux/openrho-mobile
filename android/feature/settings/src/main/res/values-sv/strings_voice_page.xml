@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">På egen hand</string>
     <string name="settings_voice_page_turns_itself_note">%1$s hör själv när du är klar. Det finns inget att ställa in.</string>
     <string name="settings_voice_page_turns_realtime">Jag ställer in själv, med Realtime</string>
-    <string name="settings_voice_page_key_header">Nycklar för röstsamtal</string>
-    <string name="settings_voice_page_key_footer">Bara en modell för röstsamtal behöver en. En OpenAI- eller xAI-nyckel stannar på den här enheten, en Google-nyckel läggs på din dator. För dina chattar fungerar vilken leverantör som helst.</string>
-    <string name="settings_voice_page_key_chats">Nycklar för dina chattar</string>
     <string name="settings_voice_page_key_google">Det är en Google-nyckel. Google-samtal körs via din dator: lägg till nyckeln där.</string>
     <string name="settings_voice_page_key_chat">Det är en %1$s-nyckel. Röst behöver en OpenAI-nyckel.</string>
     <string name="settings_voice_page_read_answers">Läs upp svar</string>

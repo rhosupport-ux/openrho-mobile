@@ -35,9 +35,6 @@
     <string name="settings_voice_page_turns_itself">Automatiquement</string>
     <string name="settings_voice_page_turns_itself_note">%1$s écoute automatiquement quand vous avez terminé. Rien à régler.</string>
     <string name="settings_voice_page_turns_realtime">Je le configure moi-même, avec Realtime</string>
-    <string name="settings_voice_page_key_header">Clés pour les appels en direct</string>
-    <string name="settings_voice_page_key_footer">Seul un modèle vocal en direct en a besoin. Une clé OpenAI ou xAI reste sur cet appareil, une clé Google va sur votre ordinateur. Pour vos chats, n’importe quel fournisseur convient.</string>
-    <string name="settings_voice_page_key_chats">Clés pour vos chats</string>
     <string name="settings_voice_page_key_google">C’est une clé Google. Les conversations Google passent par votre ordinateur : ajoutez-y la clé.</string>
     <string name="settings_voice_page_key_chat">C’est une clé %1$s. La voix a besoin d’une clé OpenAI.</string>
     <string name="settings_voice_page_read_answers">Lire les réponses à voix haute</string>
