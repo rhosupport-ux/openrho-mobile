@@ -1,14 +1,14 @@
 # Temporary: films the call as it is, in our app and in the MIT project it comes from, side by side. No key, no secret. Never merged.
-name: Call cure (temporary)
+name: Orb film (temporary)
 on:
   push:
-    branches: [chore/call-cure]
+    branches: [chore/orb-film]
 permissions:
   contents: read
-concurrency: { group: call-cure, cancel-in-progress: true }
+concurrency: { group: orb-film, cancel-in-progress: true }
 jobs:
   android:
-    strategy: { fail-fast: false, matrix: { app: [cured] } }
+    strategy: { fail-fast: false, matrix: { app: [lit, dotted] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
@@ -17,24 +17,16 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
-      - if: matrix.app == 'cured'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: c52107ae2739cede740c49d47b4c88a172317503, fetch-depth: 0, path: theirs, persist-credentials: false }
-      - run: echo "APP=$([ '${{ matrix.app }}' = ours ] && echo . || echo theirs)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { ref: a7b78be7439f4f5bf15163d38caec597a19599a1, path: theirs, persist-credentials: false }
+      - run: |
+          echo APP=theirs >> "$GITHUB_ENV"
+          [ '${{ matrix.app }}' = lit ] || sed -i 's/val shown = Lit/val shown = Dotted/' theirs/android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/RhoOrbView.kt
+          grep 'val shown' theirs/android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/RhoOrbView.kt
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with: { distribution: temurin, java-version: 17 }
       - name: Build
         run: cd $APP/android && for n in 1 2 3; do ./gradlew --no-daemon :app:assembleDebug --console=plain > $GITHUB_WORKSPACE/build.log 2>&1 && exit 0; sleep 40; done; { tail -40 $GITHUB_WORKSPACE/build.log; exit 1; }
-      - name: The buttons test, green on the cure and red on the old card
-        run: |
-          set +e
-          cd $APP/android; t='./gradlew --no-daemon :feature:voice:testDebugUnitTest --console=plain'
-          $t --tests '*FloatingCall*' > green.log 2>&1; g=$?; echo "CURE exit $g"; [ $g = 0 ] || grep -E "FAILED|Error|e: " green.log | head -20
-          fails(){ python3 -c "import glob,xml.etree.ElementTree as E; [print(c.get('classname').split('.')[-1], c.get('name'), '|', f.get('message','')[:300], '|', ' '.join(l.strip() for l in (f.text or '').split(chr(10)) if 'ai.opencode' in l)[:500]) for x in glob.glob('feature/voice/build/test-results/testDebugUnitTest/*.xml') for c in E.parse(x).getroot().iter('testcase') for f in c.iter('failure')]"; }; fails
-          git checkout -q e29ce70e0cf74f48f556ce293409c32a576e0a2f^{commit} -- feature/voice/src/main
-          $t --tests '*FloatingCallControlsTests*' > red.log 2>&1; r=$?; echo "OLD CARD exit $r"; fails
-          git checkout -q HEAD -- feature/voice/src/main
-          [ $g = 0 ] && [ $r != 0 ] && grep -q FloatingCallControlsTests red.log
       - name: Boot an Android phone
         if: always()
         run: |
@@ -68,3 +60,34 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: "android-${{ matrix.app }}", path: shots, retention-days: 2 }
+
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { ref: a7b78be7439f4f5bf15163d38caec597a19599a1, path: app, persist-credentials: false }
+      - name: Build, test, film
+        run: |
+          set +e; mkdir -p out; top=/home/builder/work/mw/phone-local/call-film
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+          sim=
+          cp callfilm/CallFilmTests.swift app/ios/OpenCodeUITests/; cd app
+          ios/scripts/ensure-project.sh > /out/project.log 2>&1 || tail -5 /out/project.log
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > /out/build.log 2>&1
+          c=1; echo "BUILD exit "; [  = 0 ] || { grep -A3 "error:" /out/build.log | sort -u | head -60; exit 1; }
+          xcrun simctl boot ; xcrun simctl bootstatus  > /dev/null 2>&1; xcrun simctl status_bar  override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          python3 ios/scripts/session-lab.py serve > /out/fixture.log 2>&1 &
+          sleep 3; bad=0
+          for t in CallFilmTests/testNight CallFilmTests/testDay FloatingCallTests/testFloatingCallStills; do
+            xcrun simctl io  recordVideo --codec h264 --force /out/.mp4 > /dev/null 2>&1 & r=
+            xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -derivedDataPath dd -destination "id=" -only-testing:OpenCodeUITests/ -parallel-testing-enabled NO > /out/.log 2>&1
+            c=1; kill -INT ; wait ; echo " exit "; [  = 0 ] || { bad=1; grep " error: " /out/.log | head -4; }
+          done
+          cp -R ios/.lab-output /out/pictures; rm -f /out/build.log; exit 
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: iphone, path: out, retention-days: 2 }
