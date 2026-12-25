@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">這支手機</string>
+    <string name="local_this_tablet">這台平板</string>
     <string name="local_chat_gone">此聊天已不存在</string>
     <string name="local_chat_delete_failed">無法刪除這個工作階段</string>
     <!-- %1$s is “phone” or “tablet”. -->
@@ -10,12 +12,15 @@
     <string name="local_no_words">模型還沒回答就停止了。換個說法再說一次，或選更大的模型。</string>
     <string name="local_model_stopped">這台 %1$s 上的模型停止了。請重新傳送訊息，或選較小的模型。</string>
     <string name="local_left_the_app">你離開應用程式時，回答就停止了。這台 %1$s 上的模型只有在應用程式開啟時才能回答。</string>
+    <string name="local_question_answered">這個問題已經回答過了</string>
     <string name="local_tool_stopped">已停止</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s 沒有回應。</string>
     <string name="local_hand_over_too_old">%1$s 還無法接手聊天。請在那邊更新 OpenRho。</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
     <string name="local_hand_over_failed">無法將此聊天交給 %1$s。%2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">這台%1$s上還沒有模型。請到「設定」的「模型」取得。</string>
     <string name="local_model_gone">此聊天的模型已不在这台 %1$s 上。請改選其他模型。</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
@@ -23,4 +28,11 @@
     <string name="local_connector_sign_in_failed">在這裡登入沒有成功。如果連線工具的開發者有給你金鑰，請貼上後再試一次。</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">這個位址沒有任何回應。請檢查位址，以及這台 %1$s 有沒有連上網際網路。</string>
+    <string name="local_connector_not_a_connector">這個位址有回應，但不像連接器。請向提供位址的人確認。</string>
+    <string name="local_connector_already_here">這個連接器已經加過了。</string>
+    <string name="local_connector_no_tools">這個連接器還沒有任何工具。</string>
+    <string name="local_connector_bad_address">這不是有效的位址，應類似 https://example.com/mcp。</string>
+    <string name="local_connector_full">已開啟 %1$d 個工具，手機上的模型無法再分辨更多。請先關閉一個。</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">這台%1$s無法儲存。請檢查剩餘空間。</string>
 </resources>
