@@ -48,12 +48,12 @@
     <string name="session_pushed_open_site">Åbn side</string>
     <string name="session_pushed_view_pull_request">Vis pull request</string>
     <string name="session_pushed_open_pull_request">Åbn pull request</string>
-    <string name="session_pushed_sign_in">Log ind på GitHub på din server for at se tjek her.</string>
+    <string name="session_pushed_sign_in">Log ind på GitHub på din computer for at se checks her.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Vis kørende underagenter, scripts og shells</string>
     <string name="session_background_work_collapsed_description">Foldet sammen</string>
     <string name="session_background_work_expanded_description">Udvidet</string>
-    <string name="session_background_work_open_subagent_label">Åbn underagentens session</string>
+    <string name="session_background_work_open_subagent_label">Åbn underagentens chat</string>
     <string name="session_background_work_show_shell_label">Vis shellens output</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Anbefalet</string>
@@ -98,8 +98,8 @@
     <string name="session_delivery_steer">Styr</string>
     <string name="session_delivery_queue">Sæt i kø</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Vælg, hvor sessionen starter</string>
-    <string name="session_draft_computer_choose">Vælg server</string>
+    <string name="session_draft_project_choose_label">Vælg hvor chatten starter</string>
+    <string name="session_draft_computer_choose">Vælg computer</string>
     <string name="session_project_choose_folder">Vælg mappe…</string>
     <string name="session_project_all_projects">Alle projekter</string>
     <string name="session_project_selected_description">Valgt</string>
@@ -130,8 +130,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Kunne ikke omdøbe</string>
     <string name="session_sheet_status_description">Status</string>
-    <string name="session_rename_title">Omdøb session</string>
-    <string name="session_untitled_title">Session</string>
+    <string name="session_rename_title">Omdøb chat</string>
+    <string name="session_untitled_title">Chat</string>
     <string name="session_pin">Fastgør</string>
     <string name="session_pinned">Fastgjort</string>
     <string name="session_unread">Ulæst</string>
@@ -174,11 +174,11 @@
     <string name="session_timers_failed">Kunne ikke ændre timern</string>
     <string name="session_sheet_media">Medier</string>
     <string name="session_sheet_media_value">Filer og links</string>
-    <string name="session_delete_session">Slet session</string>
+    <string name="session_delete_session">Slet chat</string>
     <string name="session_rename_placeholder">Titel</string>
     <string name="session_auto_rename">Omdøb automatisk</string>
     <string name="session_delete_confirm_title">Slet “%1$s”?</string>
-    <string name="session_delete_confirm_message">Dette fjerner sessionen fra serveren for alle klienter.</string>
+    <string name="session_delete_confirm_message">Dette fjerner chatten fra serveren for alle klienter.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Flyt til baggrunden</string>
     <string name="session_move_to_background_hint">Lad arbejdet fortsætte i baggrunden, så agenten kan læse din næste besked</string>
@@ -220,24 +220,24 @@
     <string name="session_dictation_preparing">Forbereder diktering…</string>
     <string name="session_message_placeholder">Besked</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Tilbage til hovedsessionen</string>
-    <string name="session_header_open_from_catch_up_label">Åbn sessionen, og afslut gennemgang</string>
-    <string name="session_header_show_details_label">Vis sessionsdetaljer</string>
+    <string name="session_back_to_main_description">Tilbage til hovedchatten</string>
+    <string name="session_header_open_from_catch_up_label">Åbn chatten og forlad Bliv opdateret</string>
+    <string name="session_header_show_details_label">Vis chatdetaljer</string>
     <string name="session_header_syncing_description">Synkroniserer</string>
     <string name="session_header_last_known_description">Sidst kendt</string>
     <string name="session_menu_more_description">Mere</string>
     <string name="session_unpin">Frigør</string>
-    <string name="session_copy_session_id">Kopier sessions-id</string>
+    <string name="session_copy_session_id">Kopier chat-id</string>
     <string name="session_mark_as_read">Markér som læst</string>
     <string name="session_mark_as_unread">Markér som ulæst</string>
     <string name="session_unmute">Slå notifikationer til</string>
     <string name="session_menu_export_expanded_description">Udvidet</string>
     <string name="session_menu_export_collapsed_description">Foldet sammen</string>
-    <string name="session_info">Sessionsinfo</string>
+    <string name="session_info">Chatinfo</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Fortsæt på %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Kunne ikke indlæse session</string>
+    <string name="session_load_failed_title">Kunne ikke indlæse chatten</string>
     <string name="session_location_share_failed_title">Kunne ikke dele beliggenhed</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Stop denne shell?</string>
@@ -358,7 +358,7 @@
     <string name="session_server_lost">%1$s er slukket eller har intet internet</string>
     <string name="session_server_not_connected">%1$s er ikke forbundet</string>
     <string name="session_server_no_internet">Du har intet internet</string>
-    <string name="session_server_chats_readable">Du kan stadig læse dine chats her</string>
+    <string name="session_server_chats_readable">Dine chats er stadig her at læse</string>
     <string name="session_server_maybe_closed">OpenRho er måske lukket der</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Sidst set: %1$s</string>
@@ -377,11 +377,11 @@
     <string name="session_something_went_wrong_sentence">Noget gik galt.</string>
     <string name="session_load_earlier_failed">Kunne ikke indlæse tidligere beskeder</string>
     <string name="session_move_to_background_failed">Kunne ikke flytte til baggrunden: %1$s</string>
-    <string name="session_move_failed_reason">Kunne ikke flytte sessionen</string>
+    <string name="session_move_failed_reason">Kunne ikke flytte chatten</string>
     <string name="session_delivery_waiting_to_send">Venter på at sende</string>
-    <string name="session_create_failed">Kunne ikke oprette sessionen.</string>
+    <string name="session_create_failed">Kunne ikke oprette chatten.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">Opdater OpenRho på denne computer for at starte noget her.</string>
+    <string name="session_chat_needs_newer">Opdatér OpenRho på denne computer for at starte noget her.</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">Kunne ikke aktivere %1$s. Beskeden venter.</string>
     <string name="session_chat_connectors_title">Connectors</string>
@@ -392,25 +392,25 @@
     <string name="session_chat_connectors_not_ready">Ikke forbundet</string>
     <string name="session_chat_connectors_connect_hint">Forbind den på din computer.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_cost">Bruger lidt mere i alt: %1$s</string>
-    <string name="session_chat_connectors_free">Tilføjer ingenting til et svar.</string>
+    <string name="session_chat_connectors_cost">Det, du har slået til, lægger lidt til hvert svar: ca. %1$s tokens.</string>
+    <string name="session_chat_connectors_free">Alle er slået fra. Slå til det, denne chat har brug for. Hver især lægger lidt til hvert svar.</string>
     <string name="session_switch_agent_failed">Kunne ikke skifte agent: %1$s</string>
     <string name="session_switch_model_failed">Kunne ikke skifte model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kunne ikke sende den afventende besked nu: %1$s</string>
     <string name="session_pending_cancel_failed_details">Kunne ikke annullere den afventende besked: %1$s</string>
     <string name="session_pending_queue_failed_details">Kunne ikke sætte den afventende besked i kø: %1$s</string>
     <string name="session_stopped_before_sent">Afbrudt før afsendelse</string>
-    <string name="session_stop_failed">Kunne ikke stoppe sessionen</string>
+    <string name="session_stop_failed">Kunne ikke stoppe chatten</string>
     <string name="session_undo_message_failed">Kunne ikke fortryde beskeden: %1$s</string>
     <string name="session_revert_failed">Kunne ikke nulstille</string>
     <string name="session_revert_failed_details">Kunne ikke nulstille: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Kunne ikke omdøbe sessionen</string>
-    <string name="session_sheet_compact_failed_title">Kunne ikke komprimere sessionen</string>
-    <string name="session_sheet_fork_failed_title">Kunne ikke forgrene sessionen</string>
+    <string name="session_sheet_rename_failed_title">Kunne ikke omdøbe chatten</string>
+    <string name="session_sheet_compact_failed_title">Kunne ikke komprimere chatten</string>
+    <string name="session_sheet_fork_failed_title">Kunne ikke forgrene chatten</string>
     <string name="session_sheet_save_export_failed">Kunne ikke gemme eksporten</string>
-    <string name="session_sheet_export_failed_title">Kunne ikke eksportere sessionen</string>
+    <string name="session_sheet_export_failed_title">Kunne ikke eksportere chatten</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Serveren understøtter ikke filer</string>
@@ -424,14 +424,14 @@
         <item quantity="other">%1$d filer kunne ikke tilføjes.</item>
     </plurals>
     <string name="session_large_upload_title">Upload %1$s?</string>
-    <string name="session_large_upload_message_one">“%1$s” er en stor fil. Beskeden sendes, når uploaden til din server er færdig.</string>
+    <string name="session_large_upload_message_one">“%1$s” er en stor fil. Beskeden sendes, når uploaden til din computer er færdig.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d fil er stor. Beskeden sendes, når uploaden til din server er færdig.</item>
-        <item quantity="other">%1$d filer er store. Beskeden sendes, når uploaden til din server er færdig.</item>
+        <item quantity="one">%1$d fil er stor. Beskeden sendes, når uploaden til din computer er færdig.</item>
+        <item quantity="other">%1$d filer er store. Beskeden sendes, når uploaden til din computer er færdig.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Ny session</string>
+    <string name="session_new_session_title">Ny chat</string>
     <string name="session_pasted_text_screen_title">Indsat tekst</string>
     <string name="session_pasted_text_viewer_screen_title">Visning af indsat tekst</string>
     <string name="session_context_summary">%1$d%% af %2$s</string>
@@ -439,7 +439,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Kig i mine Downloads og sig til mig, hvad der kan væk. Ændr ikke noget endnu.</string>
-    <string name="session_no_models_title">Én ting tilbage på din computer</string>
+    <string name="session_no_models_title">Én ting tilbage, på din computer</string>
     <string name="session_no_models_note">OpenRho der spørger, hvilket model det skal bruge. Vælg ét, så kan du tale med det herfra.</string>
     <string name="session_no_models_done">Færdig, start</string>
     <string name="session_starter_set_up">Hjælp mig med at sætte %1$s op i OpenRho.</string>
@@ -450,7 +450,7 @@
     <string name="session_shell_stop_failed">Kunne ikke stoppe shell</string>
     <string name="session_quote_remove_description">Fjern citat</string>
     <string name="session_quote_comment_placeholder">Tilføj en valgfri kommentar…</string>
-    <string name="session_media_title">Sessionsmedier</string>
+    <string name="session_media_title">Chatmedier</string>
     <string name="session_media_filter_media">Medier</string>
     <string name="session_media_filter_files">Filer</string>
     <string name="session_media_filter_links">Links</string>
@@ -462,11 +462,11 @@
     <string name="session_media_open_click_label">Åbn</string>
     <string name="session_media_open_link_click_label">Åbn link</string>
     <string name="session_media_empty_media_title">Ingen medier</string>
-    <string name="session_media_empty_media_message">Billeder, videoer og lyd, der deles i denne session, vises her.</string>
+    <string name="session_media_empty_media_message">Billeder, videoer og lyd, der deles i denne chat, vises her.</string>
     <string name="session_media_empty_files_title">Ingen filer</string>
-    <string name="session_media_empty_files_message">Dokumenter og indsat tekst fra denne session vises her.</string>
+    <string name="session_media_empty_files_message">Dokumenter og indsat tekst fra denne chat vises her.</string>
     <string name="session_media_empty_links_title">Ingen links</string>
-    <string name="session_media_empty_links_message">Weblinks, der deles i denne session, vises her.</string>
+    <string name="session_media_empty_links_message">Weblinks, der deles i denne chat, vises her.</string>
     <string name="session_media_earlier_note">Tidligere beskeder er ikke indlæst endnu.</string>
     <string name="session_media_load_earlier">Indlæs tidligere beskeder</string>
     <string name="session_media_loading_earlier">Indlæser…</string>

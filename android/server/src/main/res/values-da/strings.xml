@@ -66,21 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Kunne ikke få forbindelse til OpenRho-serveren</string>
     <string name="server_error_folder_gone">Mappen findes ikke længere</string>
-    <string name="server_error_uploads_unsupported">Denne server understøtter ikke vedhæftede filer. Opdater OpenRho på din server.</string>
-    <string name="server_error_chat_connectors_unsupported">Denne computer har ikke chatconnectors. Opdater OpenRho på den.</string>
-    <string name="server_error_archiving_unsupported">Denne server understøtter ikke arkivering. Opdater OpenRho på din server.</string>
+    <string name="server_error_uploads_unsupported">Denne computer kan ikke modtage filer endnu. Opdater OpenRho på den.</string>
+    <string name="server_error_chat_connectors_unsupported">Denne computer har ingen chat-connectors. Opdater OpenRho på den.</string>
+    <string name="server_error_archiving_unsupported">Denne computer kan endnu ikke arkivere. Opdater OpenRho på den.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho har ikke tilladelse til at kontakte enheder på dit lokale netværk. Slå Enheder i nærheden til for OpenRho i Indstillinger, og prøv igen.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Unavngiven session</string>
+    <string name="server_session_title_untitled">Ny chat</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell blev tvangsafsluttet</string>
     <string name="server_tool_shell_exit_code">Kommandoen afsluttede med kode %1$d</string>
-    <string name="server_notice_session_update">Sessionsopdatering</string>
+    <string name="server_notice_session_update">Chatopdatering</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Forbindelsen mislykkedes</string>
@@ -103,8 +103,8 @@
     <string name="server_pairing_origin_path">indeholder en sti, og serveren skal ligge i roden af adressen</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Din computer</string>
+    <string name="server_friendly_name_numbered">Computer %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Forbindelsen blev afbrudt, efter beskeden blev sendt, så den kan være nået frem.</string>
@@ -115,8 +115,8 @@
     <string name="server_error_load_server_details">Kunne ikke indlæse serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Denne parringskode er udløbet eller er allerede brugt. Lav en ny i OpenRho desktop (Indstillinger → Parring).</string>
-    <string name="server_error_pairing_unsupported">Denne server understøtter ikke parringslinks. Opdater OpenRho på din server, eller tilføj serveren manuelt.</string>
+    <string name="server_error_pairing_expired">Denne parringskode er udløbet eller allerede brugt. Lav en ny i OpenRho på din computer: Maskiner → Par en telefon (ældre versioner: Indstillinger → Parrer).</string>
+    <string name="server_error_pairing_unsupported">Denne computer kender endnu ikke parringslinks. Opdater OpenRho på den, eller indtast adressen selv.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Indtast en gyldig HTTP- eller HTTPS-URL til serveren.</string>
@@ -131,9 +131,9 @@
     <string name="server_error_list_folder">Serveren kunne ikke vise mappens indhold</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Kunne ikke indlæse projekter og sessioner</string>
-    <string name="server_error_load_session_family">Kunne ikke indlæse sessionsfamilien</string>
-    <string name="server_error_load_session_ancestry">Kunne ikke indlæse den aktive sessions overordnede sessioner</string>
+    <string name="server_error_load_projects_and_sessions">Kunne ikke indlæse projekter og chats</string>
+    <string name="server_error_load_session_family">Kunne ikke indlæse chat\'ens hjælpere</string>
+    <string name="server_error_load_session_ancestry">Kunne ikke indlæse den aktive chat</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Allerede besvaret et andet sted</string>

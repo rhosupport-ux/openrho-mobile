@@ -2,10 +2,10 @@
 <resources>
     <string name="local_this_phone">Denne telefon</string>
     <string name="local_this_tablet">Denne tablet</string>
-    <string name="local_chat_gone">Denne session er væk</string>
+    <string name="local_chat_gone">Denne chat er væk</string>
     <string name="local_chat_delete_failed">Kunne ikke slette denne chat</string>
     <!-- %1$s is “phone” or “tablet”. -->
-    <string name="local_chat_save_failed">Kunne ikke gemme denne session på denne %1$s</string>
+    <string name="local_chat_save_failed">Kunne ikke gemme denne chat på denne %1$s</string>
     <string name="local_still_answering">Besvarer stadig. Stop det først, eller vent.</string>
     <string name="local_answering_elsewhere">Svarer stadig i en anden chat. Stop den først, eller vent.</string>
     <string name="local_text_only">Modellen på denne %1$s læser kun tekst. Send dette til din computer.</string>
@@ -16,12 +16,12 @@
     <string name="local_tool_stopped">Stoppet</string>
     <!-- %1$s is a computer’s name. -->
     <string name="local_computer_silent">%1$s svarede ikke.</string>
-    <string name="local_hand_over_too_old">%1$s kan ikke overtage en session endnu. Opdater OpenRho der.</string>
+    <string name="local_hand_over_too_old">%1$s kan ikke overtage en chat endnu. Opdater OpenRho der.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
-    <string name="local_hand_over_failed">Kunne ikke give denne session til %1$s. %2$s</string>
+    <string name="local_hand_over_failed">Kunne ikke give denne chat til %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_no_model">Der er ingen model på denne %1$s. Få en i Indstillinger under Modeller.</string>
-    <string name="local_model_gone">Sessionens model er ikke længere på denne %1$s. Vælg en anden.</string>
+    <string name="local_model_gone">Modellen i denne chat findes ikke længere på denne %1$s. Vælg en anden.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Login\'et blev lukket, så intet ændrede sig. Tryk igen, når du er klar.</string>
