@@ -1,28 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_models_title">यो उपकरण (%1$s) मा मोडेलहरू</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">यो उपकरण (%1$s) मा मोडेल प्रयोग गर्नुहोस्</string>
+    <string name="settings_phone_models_chat">च्याट सुरु गर्नुहोस्</string>
+    <string name="settings_phone_models_intro">यिनले कम्प्युटर बिना जवाफ दिन्छन्। निःशुल्क, इन्टरनेट बिना। कनेक्टरलाई प्रयोग गर्न नदिएसम्म तपाईंका शब्दहरू यही उपकरण (%1$s) मा रहन्छन्।</string>
+    <string name="settings_phone_models_cannot_run">च्याट मोडेलहरू यो उपकरण (%1$s) मा चल्दैनन्। तिनलाई नयाँ किसिमको प्रोसेसर चाहिन्छ। आवाजहरू चल्छन्।</string>
+    <string name="settings_phone_models_reading">यो उपकरण (%1$s) मा के छ भनेर जाँच्दै</string>
+    <string name="settings_phone_models_no_internet">अहिले इन्टरनेट छैन।</string>
+    <string name="settings_phone_models_no_internet_more">पहिल्यै भएका मोडेलहरूले अझै जवाफ दिन्छन्। डाउनलोड र खोजीले Wi-Fi वा मोबाइल डाटाको प्रतीक्षा गर्छन्।</string>
+    <string name="settings_phone_models_note_ready">%1$s तयार छ।</string>
     <string name="settings_phone_models_note_freed">%1$s मेटियो। %2$s फेरि खाली भयो।</string>
     <string name="settings_phone_models_note_deleted">%1$s मेटियो।</string>
+    <string name="settings_phone_models_on_phone">यो उपकरण (%1$s) मा</string>
     <string name="settings_phone_models_empty">यो %1$s मा अझै केही छैन।</string>
     <string name="settings_phone_models_empty_offered">यो %1$s मा अझै केही छैन। \'यहाँ राम्रोसँग चल्छ\' मुनिका मोडेलहरू यसका लागि उपयुक्त छन्।</string>
+    <string name="settings_phone_models_space_none">अहिलेसम्म ठाउँ प्रयोग भएको छैन।</string>
+    <string name="settings_phone_models_space_used">%1$s प्रयोग भयो।</string>
+    <string name="settings_phone_models_space">%1$s प्रयोग भयो, %2$s खाली छ।</string>
+    <string name="settings_phone_models_runs_well_here">यहाँ राम्ररी चल्छ</string>
+    <string name="settings_phone_models_runs_slowly">चल्छ, तर ढिलो</string>
+    <string name="settings_phone_models_runs_slowly_more">यिनले यहीँ जवाफ दिन्छन्, तर हरेक जवाफका लागि तपाईंले धेरै पर्खनुपर्छ।</string>
+    <string name="settings_phone_models_too_big">यो उपकरण (%1$s) का लागि धेरै ठूलो</string>
+    <string name="settings_phone_models_too_big_more">यिनलाई भएभन्दा बढी मेमोरी चाहिन्छ। के-के छन् भनेर तपाईंले थाहा पाउन यहाँ राखिएका हुन्।</string>
+    <string name="settings_phone_models_fits">यो उपकरण (%1$s) मा मिल्छ</string>
+    <string name="settings_phone_models_runs_well">राम्ररी चल्छ</string>
+
+    <string name="settings_phone_models_in_use">प्रयोगमा</string>
+    <string name="settings_phone_models_ready">तयार</string>
+    <string name="settings_phone_models_paused">रोकिएको</string>
+    <string name="settings_phone_models_checking">जाँच्दै</string>
+    <string name="settings_phone_models_checking_file">फाइल जाँच्दै</string>
+    <string name="settings_phone_models_waits_for">%1$s को प्रतीक्षामा</string>
+    <string name="settings_phone_models_paused_at">%1$s मा रोकियो</string>
+    <string name="settings_phone_models_downloading">%1$s डाउनलोड हुँदै</string>
+    <string name="settings_phone_models_download">डाउनलोड</string>
+    <string name="settings_phone_models_pause">रोक्नुहोस्</string>
+    <string name="settings_phone_models_resume">जारी राख्नुहोस्</string>
+    <string name="settings_phone_models_use">प्रयोग गर्नुहोस्</string>
     <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%2$s मध्ये %1$s</string>
+
+    <string name="settings_phone_models_no_space">यसलाई %1$s चाहिन्छ र यो उपकरण (%3$s) मा %2$s खाली छ। ठाउँ खाली गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_phone_models_needs_wifi">डाउनलोडले Wi-Fi को प्रतीक्षा गर्छ। Wi-Fi खोल्नुहोस्, वा मोबाइल डाटामा हुन्छ भन्नुहोस्।</string>
+    <string name="settings_phone_models_offline">अहिले इन्टरनेट छैन। Wi-Fi वा मोबाइल डाटा जाँचेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_phone_models_gated">यो फाइल दिनुअघि Hugging Face ले निर्माताका सर्तहरू स्वीकारेको खाता चाहन्छ। मोडेलको पृष्ठ खोल्नुहोस्, सर्तहरू स्वीकार्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
     <string name="settings_phone_models_gone">निर्माताले यो फाइल हटाए। केही पनि सुरक्षित भएन। यसलाई सूचीबाट हटाउनुहोस्।</string>
     <string name="settings_phone_models_wrong_file">फाइल यसको फिंगरप्रिन्टसँग मेल खाएन, त्यसैले यसलाई हटाइयो। केही पनि राखिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_phone_models_use_mobile">मोबाइल डाटा प्रयोग गर्नुहोस्</string>
+    <string name="settings_phone_models_open_page">पृष्ठ खोल्नुहोस्</string>
     <string name="settings_phone_models_remove">हटाउनुहोस्</string>
+
+    <string name="settings_phone_models_mobile_title">मोबाइल डाटा प्रयोग गर्ने?</string>
+    <string name="settings_phone_models_mobile_message">%1$s %2$s छ। अहिले लिँदा तपाईंको मोबाइल डाटा खर्च हुन्छ।</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi को प्रतीक्षा गर्नुहोस्</string>
     <string name="settings_phone_models_delete_title">यो मोडेल मेट्ने?</string>
+    <string name="settings_phone_models_delete_message">%1$s फर्किन्छ। पछि फेरि लिन सक्नुहुन्छ।</string>
     <string name="settings_phone_models_delete_message_empty">यो मोडेल सूचीबाट हट्नेछ। तपाईं यसलाई पछि फेरि लिन सक्नुहुन्छ।</string>
+    <string name="settings_phone_models_keep">राख्नुहोस्</string>
+
+    <string name="settings_phone_models_search">Hugging Face मा खोज्नुहोस्</string>
+    <string name="settings_phone_models_search_more">हरेक फाइलले तपाईंले लिनुअघि यहाँ कसरी चल्छ भनेर बताउँछ।</string>
+    <string name="settings_phone_models_search_field">मोडेलको नाम वा निर्माता</string>
+    <string name="settings_phone_models_search_hint">कम्तीमा दुई अक्षर लेख्नुहोस्।</string>
+    <string name="settings_phone_models_searching">खोज्दै</string>
+    <string name="settings_phone_models_search_none">“%1$s” सँग मिल्ने कुनै मोडेल छैन।</string>
+    <string name="settings_phone_models_search_none_more">निर्माताको नाम वा कम शब्द प्रयास गर्नुहोस्।</string>
+    <string name="settings_phone_models_search_offline">खोजीलाई इन्टरनेट चाहिन्छ। Wi-Fi वा मोबाइल डाटा जाँचेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face ले यो %1$s मा सुरक्षित गरिएको कुञ्जी स्वीकार गरेन। तल नयाँ टाँस्नुहोस्।</string>
+    <string name="settings_phone_models_search_failed">Hugging Face मा खोज्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_phone_models_search_gated">Hugging Face ले निर्माताका सर्तहरू स्वीकारेको खाता चाहन्छ। मोडेलको पृष्ठ खोल्नुहोस्।</string>
+    <string name="settings_phone_models_needs_account">खाता चाहिन्छ</string>
+
+    <string name="settings_phone_models_files">फाइलहरू</string>
+    <string name="settings_phone_models_files_more">हरेक फाइलले यो उपकरण (%1$s) मा कसरी चल्छ भनेर बताउँछ। चाहिएको डाउनलोड गर्नुहोस्।</string>
+    <string name="settings_phone_models_files_checking">फाइलहरू जाँच्दै</string>
     <string name="settings_phone_models_files_none">यो मोडेलमा यो %1$s ले पढ्न सक्ने कुनै फाइल छैन।</string>
+    <string name="settings_phone_models_files_failed">यो मोडेलका फाइलहरू देखाउन सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_phone_models_add_failed">यो मोडेल थप्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_phone_models_no_check_value">वेबसाइटले यो फाइलको जाँच मान दिएन, त्यसैले यसलाई जाँच्न सकिँदैन।</string>
+    <string name="settings_phone_models_no_version">वेबसाइटले निश्चित संस्करणको नाम दिएन। फेरि प्रयास गर्नुहोस्।</string>
 
     <string name="settings_phone_models_own_key">आफ्नै कुञ्जी प्रयोग गर्नुहोस्</string>
     <string name="settings_phone_models_key_title">तपाईंको Hugging Face कुञ्जी</string>
     <string name="settings_phone_models_key_asked">यो मोडेललाई कुञ्जी चाहिन्छ</string>
     <string name="settings_phone_models_key_field">तपाईंको Hugging Face कुञ्जी</string>
     <string name="settings_phone_models_key_saved">एउटा कुञ्जी सुरक्षित गरिएको छ। बदल्न अर्को टाँस्नुहोस्।</string>
+    <string name="settings_phone_models_key_more">यही उपकरण (%1$s) मा मात्र राखिन्छ, र यो माग्ने मोडेलका लागि मात्र प्रयोग हुन्छ।</string>
     <string name="settings_phone_models_key_check">कुञ्जी जाँच्नुहोस्</string>
+    <string name="settings_phone_models_key_gated">यो फाइल दिनुअघि Hugging Face ले निर्माताका सर्तहरू स्वीकारेको खाता चाहन्छ।</string>
     <string name="settings_phone_models_key_works">Hugging Face ले यो कुञ्जी स्वीकार गर्छ।</string>
     <string name="settings_phone_models_key_wrong">Hugging Face ले त्यो कुञ्जी स्वीकार गरेन। पृष्ठमा जाँच्नुहोस्, अनि फेरि टाँस्नुहोस्।</string>
     <string name="settings_phone_models_key_none">अझै कुनै कुञ्जी सुरक्षित गरिएको छैन। पहिले आफ्नो कुञ्जी टाँस्नुहोस्।</string>
     <string name="settings_phone_models_key_offline">इन्टरनेट छैन, त्यसैले अहिले कुञ्जी जाँच्न सकिँदैन। इन्टरनेट भएपछि फेरि प्रयास गर्नुहोस्।</string>
     <string name="settings_phone_models_key_failed">कुञ्जी जाँच्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_phone_models_key_status">Hugging Face ले %1$d जवाफ दियो। पछि फेरि प्रयास गर्नुहोस्।</string>
+
+    <string name="settings_phone_models_line_code">कोड लेख्छ र जाँच्छ।</string>
+    <string name="settings_phone_models_line_questions_code">प्रश्नहरूको जवाफ दिन्छ र कोडमा मद्दत गर्छ।</string>
+    <string name="settings_phone_models_line_short_writing">छोटा प्रश्नहरूको जवाफ दिन्छ र तपाईंको लेखन मिलाउँछ।</string>
+    <string name="settings_phone_models_line_questions_notes">प्रश्नहरूको जवाफ दिन्छ र लामा टिपोटको सार लेख्छ।</string>
+    <string name="settings_phone_models_line_questions_writing">प्रश्नहरूको जवाफ दिन्छ र तपाईंको लेखन मिलाउँछ।</string>
+    <string name="settings_phone_models_line_short">छोटा प्रश्नहरूको जवाफ दिन्छ।</string>
+    <string name="settings_phone_models_voices">आवाजहरू</string>
+    <string name="settings_phone_models_line_voice">जवाफहरू अंग्रेजीमा ठूलो स्वरमा पढ्छ। Alba MacKenna ले बोलेको, Kyutai ले बनाएको।</string>
+    <string name="settings_phone_models_line_quick">छोटा प्रश्नहरूको जवाफ छिटो दिन्छ।</string>
+    <string name="settings_phone_models_line_found">प्रश्नहरूको जवाफ दिन्छ।</string>
 </resources>
