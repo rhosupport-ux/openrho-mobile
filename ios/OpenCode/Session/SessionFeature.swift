@@ -74,6 +74,12 @@ struct SessionFeature {
     /// nil while drafting a new session; set once the first message creates it.
     var session: OpenCodeSession?
     var draftProject: OpenCodeProject?
+    /// Chat when this screen is a chat of the Chat side; nil is Code, as the app always was.
+    var chatSide: ChatSide?
+    /// The home folder a Chat chat's own folder is made under, once its session has an ID.
+    var chatHome: String?
+    /// The Chat side's connectors: what this chat has, the choices kept before its first message, and a failure.
+    var chatConnectors = ChatConnectorsState()
     var projects: [OpenCodeProject] = []
     /// Prompts offered above an empty draft (the first computer's session).
     var starterPrompts: [String] = []
@@ -769,6 +775,11 @@ struct SessionFeature {
     case agentsRequested
     case agentsResponse(Result<[OpenCodeAutocompleteAgent], OpenCodeClientError>)
     case agentPicked(String)
+    /// The Chat side's connectors (`SessionFeature+ChatSides.swift`).
+    case chatConnectorsRequested
+    case chatConnectorsResponse(Result<ChatConnectors, OpenCodeClientError>)
+    case chatConnectorToggled(server: String, on: Bool)
+    case chatConnectorSet(server: String, on: Bool, error: OpenCodeClientError?)
     case projectButtonTapped
     /// The Project sheet finished sliding away.
     case projectPickerDismissed

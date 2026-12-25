@@ -659,6 +659,7 @@ extension SessionView {
     items.append(store.supportsFileUploads ? .files : .filesNeedUpdate)
     if !wantsLocationAttachment || keepingLocationRowWhileMenuCloses { items.append(.location) }
     if attachmentMenuPress.pasteboardHasImages { items.append(.paste) }
+    if store.chatConnectorsVisible { items.append(.connectors) }
     return items
   }
 
@@ -740,6 +741,10 @@ extension SessionView {
       closeAttachmentMenu()
     case .paste:
       break
+    case .connectors:
+      attachmentMenuRestoresFocus = false
+      showsChatConnectors = true
+      closeAttachmentMenu()
     }
   }
 }

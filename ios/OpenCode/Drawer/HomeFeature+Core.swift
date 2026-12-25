@@ -123,6 +123,7 @@ extension HomeFeature {
 
     case .settingsTapped,
          .sessionDrawerArrived,
+         .chatSideTapped,
          .newSessionTapped,
          .newSessionAsked,
          .serversRequested,

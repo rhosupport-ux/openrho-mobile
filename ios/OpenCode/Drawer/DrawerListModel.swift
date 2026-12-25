@@ -242,6 +242,8 @@ struct DrawerListInputs: Equatable {
   var modelNamesByServer: [String: ModelDisplayNames] = [:]
   /// Session List Options: how the list groups the chats, and the other computers it lists.
   var sessionList: DrawerSessionListOptions? = nil
+  /// The side the drawer shows when the computer has both; nil leaves the list as it always was.
+  var chatSide: ChatSide? = nil
 }
 
 /// Session List Options: the drawer's grouping and the other saved computers it lists.
@@ -447,6 +449,9 @@ extension DrawerListModel {
         for session in other.snapshot.sessions {
           guard session.parentID == nil, !session.isArchived else { continue }
           guard !state.hiddenSessionKeys.contains(prefix + session.id) else { continue }
+          // This phone's own chats stand in Chat; every other computer's by its agent.
+          let remoteSide: ChatSide = other.server.isThisPhone ? .chat : ChatSideModel.side(of: session.agent)
+          if let chatSide = inputs.chatSide, remoteSide != chatSide { continue }
           guard seen.insert(session.id).inserted else { continue }
           let running = other.snapshot.activeSessionIDs.contains(session.id)
           remoteRows[prefix + session.id] = DrawerListRow(

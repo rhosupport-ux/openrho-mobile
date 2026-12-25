@@ -130,7 +130,8 @@ extension HomeView {
       catchUpFocusRequests: catchUpFocusRequests,
       serverSwap: serverSwapTarget,
       modelNamesByServer: modelNamesByServer,
-      sessionList: listOptions
+      sessionList: listOptions,
+      chatSide: store.chatSides.count > 1 ? store.activeChatSide : nil
     )
     let actions = DrawerListActions(
       select: { selectSession($0) },
@@ -674,5 +675,25 @@ enum DrawerTuningRegistration {
     DrawerTunables.register(in: store)
     CatchUpTunables.register(in: store)
     ServerFlowTunables.register(in: store)
+  }
+}
+
+/// Chat or Code, under the computer's name in the drawer. A segmented picker, so VoiceOver reads
+/// one radio per side and the group is named Chat or Code.
+struct DrawerChatSides: View {
+  let sides: [ChatSide]
+  let selected: ChatSide
+  let onPick: (ChatSide) -> Void
+
+  var body: some View {
+    Picker(
+      "Chat or Code",
+      selection: Binding(get: { selected }, set: { onPick($0) })
+    ) {
+      ForEach(sides) { side in
+        Text(side.title).tag(side)
+      }
+    }
+    .pickerStyle(.segmented)
   }
 }

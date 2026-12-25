@@ -74,6 +74,19 @@ nonisolated extension OpenCodeClient {
     client.createSession = { server, directory, id throws(OpenCodeClientError) in
       server.isThisPhone ? try await phone.create(id) : try await computer.createSession(server, directory, id)
     }
+    client.createSessionAsAgent = { server, directory, id, agent throws(OpenCodeClientError) in
+      if server.isThisPhone { return try await phone.create(id) }
+      if let create = computer.createSessionAsAgent { return try await create(server, directory, id, agent) }
+      return try await computer.createSession(server, directory, id)
+    }
+    client.chatConnectors = { server, directory, sessionID throws(OpenCodeClientError) in
+      if server.isThisPhone { throw .chatConnectorsUnsupported }
+      return try await computer.chatConnectors(server, directory, sessionID)
+    }
+    client.setChatConnector = { server, directory, sessionID, serverName, on throws(OpenCodeClientError) in
+      if server.isThisPhone { throw .chatConnectorsUnsupported }
+      try await computer.setChatConnector(server, directory, sessionID, serverName, on)
+    }
     client.getSession = { server, id throws(OpenCodeClientError) in
       server.isThisPhone ? try await phone.session(id) : try await computer.getSession(server, id)
     }

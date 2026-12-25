@@ -405,7 +405,7 @@ struct VoiceFeatureTests {
     defer { forgetTranscripts([ios.id]) }
     var voice = delegatorCall(on: ios)
     voice.tail.record(.user, "Start a session that profiles the scroll view", id: "u1")
-    voice.retargetToDraft(directory: "/Users/kit/ios", model: nil, reason: "you started a new session")
+    voice.retargetToDraft(directory: "/Users/kit/ios", model: nil, reason: "you started a new chat")
     #expect(voice.isOnDraft)
     let requests = LockIsolated<[String]>([]), completed = LockIsolated<[String]>([])
     let store = delegatorStore(voice, requests: requests, completed: completed)

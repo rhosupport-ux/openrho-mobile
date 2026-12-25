@@ -220,6 +220,10 @@ extension HomeFeature.State {
             serverID: server.persistenceID,
             composerPersistence: composerPersistence
           )
+        } else if let chatHome = entry.pending.chatHome {
+          detail.draftProject = nil
+          detail.chatSide = .chat
+          detail.chatHome = chatHome
         } else if !preservesExplicitProject, let directory = entry.directory, !directory.isEmpty {
           detail.draftProject = OpenCodeProject.folder(directory, among: detail.projects)
         }

@@ -116,7 +116,8 @@ extension SessionView {
                     onPick: { store.send(.draftProjectTapped($0)) },
                     onAll: { store.send(.projectButtonTapped) },
                     computers: draftComputers,
-                    onPickComputer: { store.send(.serverPicked($0)) }
+                    onPickComputer: { store.send(.serverPicked($0)) },
+                    showsFolders: !store.isChatSide
                   )
                 }
               }

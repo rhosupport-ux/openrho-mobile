@@ -404,17 +404,29 @@ nonisolated extension OpenCodeClient {
     directory: String,
     id: String?
   ) async throws(OpenCodeClientError) -> OpenCodeSession {
+    try await requestCreateSessionAsAgent(server, directory: directory, id: id, agent: nil)
+  }
+
+  /// Creates a session as `agent` (`POST /api/session` with `agent`), which the engine runs the chat with.
+  @concurrent
+  static func requestCreateSessionAsAgent(
+    _ server: OpenCodeServer,
+    directory: String,
+    id: String?,
+    agent: String?
+  ) async throws(OpenCodeClientError) -> OpenCodeSession {
     struct CreateBody: Encodable {
       struct Location: Encodable { var directory: String }
       var id: String?
       var location: Location
+      var agent: String?
     }
     // With a client-made ID the server returns the existing session on a
     // repeat; without one a retry could create a second.
     let payload: DataPayload<SessionPayload> = try await request(
       path: "/api/session",
       method: "POST",
-      body: encodedBody(CreateBody(id: id, location: .init(directory: directory))),
+      body: encodedBody(CreateBody(id: id, location: .init(directory: directory), agent: agent)),
       idempotency: id == nil ? .unsafe : .idempotent,
       server: server
     )

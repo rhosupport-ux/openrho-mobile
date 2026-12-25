@@ -235,6 +235,8 @@ enum AttachmentMenuItem: Hashable, CaseIterable {
   /// place, dimmed, and a tap says what to do now.
   case filesNeedUpdate
   case location, paste
+  /// Chat beside Code: the Chat side's connectors.
+  case connectors
 
   var title: String {
     switch self {
@@ -243,6 +245,7 @@ enum AttachmentMenuItem: Hashable, CaseIterable {
     case .files, .filesNeedUpdate: "Files"
     case .location: "Location"
     case .paste: "Paste"
+    case .connectors: "Connectors"
     }
   }
 
@@ -253,6 +256,7 @@ enum AttachmentMenuItem: Hashable, CaseIterable {
     case .files, .filesNeedUpdate: "folder"
     case .location: "location"
     case .paste: "doc.on.clipboard"
+    case .connectors: "point.3.connected.trianglepath.dotted"
     }
   }
 

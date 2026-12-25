@@ -34,6 +34,13 @@ func sessionListGroupingOptions(savedServers: Int) -> [SessionListGrouping] {
   SessionListGrouping.allCases.filter { $0 != .server || savedServers > 1 }
 }
 
+extension SharedKey where Self == AppStorageKey<String?> {
+  /// The side the drawer last showed: chat or code. Nil until the first look or a press chooses one.
+  nonisolated static var chatSide: Self {
+    .appStorage("chat-side")
+  }
+}
+
 extension SharedKey where Self == AppStorageKey<SessionListGrouping>.Default {
   /// By computer until the person picks another; with one computer that is the plain list.
   nonisolated static var sessionListGrouping: Self {
