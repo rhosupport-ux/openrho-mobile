@@ -192,6 +192,10 @@
         <item quantity="one">Попита %1$d агент</item>
         <item quantity="other">Попита %1$d агенти</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s използвано %2$d път</item>
+        <item quantity="other">%1$s използвано %2$d пъти</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Въпрос</string>

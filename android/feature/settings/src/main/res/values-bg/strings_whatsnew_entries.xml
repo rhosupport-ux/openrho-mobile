@@ -195,4 +195,22 @@
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Кодът работи както преди, с всеки инструмент.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_3">Компютър, който още няма раздела Чат, си запазва списъка такъв, какъвто е бил.</string>
     <string name="settings_whatsnew_entry_chat_and_code_example">Докоснете Чат над списъка и после Нов чат</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">За вас</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Накратко вече е За вас: чатът ви показва едно нещо, което си струва да видите, и задава единствения въпрос, от който има нужда.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Докоснете избор или пишете със свои думи. Отговорът ви отива в този чат като обикновено съобщение.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">По-късно запазва картата за следващия път. Готово я прибира, а Отмяна я връща.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Отворете За вас над чатовете си и отговорете на първата карта</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Модели на този телефон</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Моделите могат да отговарят на самия телефон, безплатно и без интернет. Думите ви остават там, освен ако не позволите на конектор да ги използва.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Изберете подходящ модел, вижте колко място заема и пауза или продължете изтеглянето му.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Продължете чата на компютъра си: менюто на чата има Продължи на, с името на компютъра.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Отворете Настройки, после Модели на този телефон</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">В момента работи</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Моите сървъри има страница за всеки запазен компютър: как се справя и кои чатове работят на него в момента.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Докоснете чат, за да го отворите, дори на друг компютър: телефонът първо превключва към него.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Отворете Вие, Моите сървъри, после В момента работи</string>
 </resources>
