@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Kunne ikke legge til delte elementer</string>
-    <string name="app_alert_open_session_failed_title">Kunne ikke åpne sesjonen</string>
+    <string name="app_alert_open_session_failed_title">Kunne ikke åpne chatten</string>
     <string name="app_alert_pairing_failed_title">Kunne ikke koble sammen med serveren</string>
     <string name="app_pairing_confirm">Koble sammen</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Rediger %1$s</string>
     <string name="app_servers_remove_description">Fjern %1$s</string>
     <string name="app_servers_remove_confirm_title">Fjerne %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Dette fjerner den lagrede adressen og passordet på denne %1$s. Sesjonene på serveren påvirkes ikke.</string>
+    <string name="app_servers_remove_confirm_message">Dette glemmer adressen og passordet på %1$s. Chater på serveren blir ikke påvirket.</string>
     <string name="app_servers_remove_confirm">Fjern server</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Sjekk at datamaskinen er på, at OpenRho er åpent på den, og at denne telefonen er på samme Wi-Fi.</string>
-    <string name="app_error_check_computer">Sjekk at datamaskinen er på, og at OpenRho er åpent på den.</string>
+    <string name="app_error_check_same_network">Sjekk at datamaskinen er på, at OpenRho er åpen på den, og at denne telefonen er på samme Wi-Fi.</string>
+    <string name="app_error_check_computer">Sjekk at datamaskinen er på, og at OpenRho er åpen på den.</string>
     <string name="app_error_check_address">Sjekk adressen for skrivefeil. Hvis den slutter på .ts.net, slår du på Tailscale på denne telefonen.</string>
     <string name="app_error_check_internet">Sjekk internettforbindelsen til denne telefonen.</string>
     <string name="app_error_phase">Fase: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Valgfritt</string>
     <string name="app_connection_progress_pairing">Kobler sammen</string>
     <string name="app_connection_progress_connecting">Kobler til</string>
-    <string name="app_connection_progress_loading_sessions">Laster sesjoner</string>
+    <string name="app_connection_progress_loading_sessions">Laster chater</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Koble sammen med %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Sammenkobling</string>
     <string name="app_error_phase_connect">Koble til</string>
-    <string name="app_error_phase_load_sessions">Last inn sesjoner</string>
+    <string name="app_error_phase_load_sessions">Last inn chater</string>
     <string name="app_error_candidate_detail">Kandidat %1$d: %2$s</string>
     <string name="app_error_invalid_address">Utilgjengelig (ugyldig adresse)</string>
     <string name="app_error_title_pair">Kunne ikke koble sammen</string>
-    <string name="app_error_title_load_sessions">Kunne ikke laste inn sesjoner</string>
+    <string name="app_error_title_load_sessions">Kunne ikke laste inn chater</string>
     <string name="app_error_title_connect">Kunne ikke koble til %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Kunne ikke koble til %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">serveren</string>
+    <string name="app_resonance_server_fallback_name">Datamaskinen din</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Navn</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,7 +101,7 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Utklippstavlen er tom</string>
     <string name="app_paste_not_a_pairing_link">Dette er ikke en sammenkoblingslenke</string>
-    <string name="app_server_no_longer_saved">Denne serveren er ikke lenger lagret på denne %1$s. Koble til den igjen for å åpne sesjonen.</string>
+    <string name="app_server_no_longer_saved">Denne serveren er ikke lenger lagret på %1$s. Koble til på nytt for å åpne chatten.</string>
     <string name="app_session_no_longer_available">Den kan ha blitt slettet, eller serveren kan være utilgjengelig.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">For å slette kontoen må du logge ut, logge på igjen og slette den innen 5 minutter. Slik vet vi at det er deg.</string>
     <string name="app_account_delete_apple_plan">Du har et abonnement via App Store. Avslutt det der først, og slett deretter kontoen.</string>
     <string name="app_account_delete_failed">Kunne ikke slette kontoen din. Prøv igjen, eller skriv til support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Ingen servere på kontoen din ennå. Åpne OpenRho-skrivebordsappen på serveren din og logg inn der med samme konto.</string>
+    <string name="app_account_no_servers">Ingen servere på kontoen ennå. Åpne OpenRho på datamaskinen din og logg inn der med samme konto.</string>
     <string name="app_account_server_online">Tilkoblet</string>
     <string name="app_account_server_offline">Frakoblet</string>
     <string name="app_account_no_browser">Denne telefonen har ingen nettleser å logge inn med. Installer eller slå på en nettleser, og prøv igjen.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Behold abonnementet mitt</string>
     <string name="app_plans_cancel_at_google">Si opp hos Google</string>
     <string name="app_plans_delete_first">Google Play fornyer fortsatt abonnementet ditt. Si det opp der først, og slett deretter kontoen.</string>
-    <string name="app_pairing_invalid_code">Det er ikke en OpenRho-paringskode. Åpne Innstillinger → Sammenkobling i OpenRho-skrivebordsappen på serveren din, og skann deretter QR-koden eller kopier lenken.</string>
+    <string name="app_pairing_invalid_code">Det er ikke en OpenRho-paringskode. Åpne OpenRho på datamaskinen din, gå til Maskiner → Koble sammen en telefon (eldre versjoner: Innstillinger → Kobler sammen), og skann QR-koden eller kopier lenken.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
-    <string name="app_pairing_loopback">Den serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Koble sammen via Innstillinger → Sammenkobling i OpenRho-skrivebordsappen i stedet. Det fungerer fra alle nettverk.</string>
+    <string name="app_pairing_loopback">Denne serveren lytter bare på localhost, så %1$s kan ikke nå den. Koble sammen fra Maskiner → Koble sammen en telefon i OpenRho på datamaskinen din (eldre versjoner: Innstillinger → Kobler sammen) i stedet. Det fungerer fra hvilket som helst nettverk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveren du delte til, er ikke lenger lagret på denne enheten. Koble til den igjen, og del på nytt.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sist brukt</string>
-    <string name="app_server_form_hint_new">Lim inn paringslenken fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen, eller bruk adressen og passordet OpenRho-serveren din kjører med.</string>
+    <string name="app_server_form_hint_new">Lim inn paringslenken fra Maskiner → Koble sammen en telefon i OpenRho på datamaskinen din (eldre versjoner: Innstillinger → Kobler sammen), eller bruk adressen og passordet som OpenRho-serveren din kjører med.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
-    <string name="app_account_unreachable">Får ikke kontakt med påloggingen akkurat nå. Sjekk internettet, eller koble til serveren din i stedet.</string>
+    <string name="app_account_unreachable">Pålogging kan ikke nås akkurat nå. Sjekk internettet, eller koble til datamaskinen i stedet.</string>
 </resources>

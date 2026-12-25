@@ -4,8 +4,8 @@
     <string name="system_home_widget_needs_you_description">Håndter tillatelser og svar på spørsmål fra startskjermen.</string>
     <string name="system_home_widget_needs_you_caught_up">Helt oppdatert</string>
     <plurals name="system_home_widget_needs_you_working">
-        <item quantity="one">%1$d sesjon arbeider</item>
-        <item quantity="other">%1$d sesjoner arbeider</item>
+        <item quantity="one">%1$d chat arbeider</item>
+        <item quantity="other">%1$d chatter arbeider</item>
     </plurals>
     <string name="system_home_widget_needs_you_position">%1$d av %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Tillat én gang</string>

@@ -22,22 +22,22 @@
     <string name="drawer_for_you_open_action">Se hva agenterne viser deg og spør deg</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Lukk sesjonslisten</string>
+    <string name="drawer_close_description">Lukk chatlisten</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Slette «%1$s»?</string>
-    <string name="drawer_delete_session_message">Dette fjerner sesjonen fra serveren for alle klienter.</string>
-    <string name="drawer_new_session">Ny sesjon</string>
+    <string name="drawer_delete_session_message">Dette fjerner chatten fra serveren for alle klienter.</string>
+    <string name="drawer_new_session">Ny chat</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Sesjon</string>
+    <string name="drawer_side_chat">Chat</string>
     <string name="drawer_side_code">Kode</string>
-    <string name="drawer_side_label">Sesjon eller kode</string>
+    <string name="drawer_side_label">Chat eller Kode</string>
     <string name="drawer_start_voice_call_description">Start talesamtale</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Arkivert</string>
     <string name="drawer_archived_search_placeholder">Søk i arkiverte</string>
-    <string name="drawer_archived_empty">Ingen arkiverte sesjoner</string>
+    <string name="drawer_archived_empty">Ingen arkiverte chatter</string>
     <string name="drawer_no_results">Ingen resultater</string>
 
     <!-- Session row actions -->
@@ -63,21 +63,21 @@
     <string name="drawer_section_older">Eldre</string>
     <string name="drawer_show_all">Vis alle</string>
     <string name="drawer_all_projects">Alle prosjekter</string>
-    <string name="drawer_new_session_in_project">Ny sesjon i %1$s</string>
+    <string name="drawer_new_session_in_project">Ny chat i %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d sesjon</item>
-        <item quantity="other">%1$d sesjoner</item>
+        <item quantity="one">%1$d chat</item>
+        <item quantity="other">%1$d chatter</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Sveip gjennom uleste og ventende sesjoner</string>
+    <string name="drawer_catch_up_open_action">Sveip deg gjennom uleste og ventende chatter</string>
     <string name="drawer_mark_all_read">Merk alle som lest</string>
     <string name="drawer_whats_new">Nyheter</string>
     <string name="drawer_whats_new_hide">Skjul</string>
-    <string name="drawer_empty_title">Ingen sesjoner</string>
-    <string name="drawer_empty_message">Start en med Ny sesjon.</string>
+    <string name="drawer_empty_title">Ingen chatter ennå</string>
+    <string name="drawer_empty_message">Start en med Ny chat.</string>
     <string name="drawer_search_no_results_title">Ingen resultater for «%1$s»</string>
     <string name="drawer_search_no_results_message">Sjekk stavemåten eller prøv et nytt søk.</string>
-    <string name="drawer_load_more_description">Laster flere sesjoner</string>
-    <string name="drawer_load_more_failed">Kunne ikke laste inn flere sesjoner</string>
+    <string name="drawer_load_more_description">Laster flere chatter</string>
+    <string name="drawer_load_more_failed">Kunne ikke laste inn flere chatter</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Avbryt valg</string>
@@ -87,8 +87,8 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Flere alternativer</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">Slette %1$d sesjon?</item>
-        <item quantity="other">Slette %1$d sesjoner?</item>
+        <item quantity="one">Slette %1$d chat?</item>
+        <item quantity="other">Slette %1$d chatter?</item>
     </plurals>
     <string name="drawer_delete_sessions_message">Dette fjerner dem fra serveren for alle klienter.</string>
 
@@ -96,14 +96,14 @@
     <string name="drawer_inbox_unread">Ulest</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Åpne sesjoner</string>
+    <string name="drawer_button_open_sessions_description">Åpne chatter</string>
     <string name="drawer_button_hide_sidebar_description">Skjul sidepanel</string>
     <string name="drawer_button_show_sidebar_description">Vis sidepanel</string>
-    <string name="drawer_button_attention_state">En sesjon trenger svar fra deg</string>
-    <string name="drawer_button_unread_state">Uleste sesjoner</string>
+    <string name="drawer_button_attention_state">En chat trenger inndata fra deg</string>
+    <string name="drawer_button_unread_state">Uleste chatter</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Søk etter sesjoner</string>
+    <string name="drawer_search_description">Søk i chatter</string>
     <string name="drawer_search_cancel_description">Avbryt søk</string>
 
     <!-- Pin drop zone -->
@@ -149,22 +149,22 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Kunne ikke slette «%1$s»</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">Kunne ikke slette %1$d sesjon</item>
-        <item quantity="other">Kunne ikke slette %1$d sesjoner</item>
+        <item quantity="one">Kunne ikke slette %1$d chat</item>
+        <item quantity="other">Kunne ikke slette %1$d chatter</item>
     </plurals>
     <string name="drawer_archive_error">Kunne ikke arkivere «%1$s»</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">Kunne ikke arkivere %1$d sesjon</item>
-        <item quantity="other">Kunne ikke arkivere %1$d sesjoner</item>
+        <item quantity="one">Kunne ikke arkivere %1$d chat</item>
+        <item quantity="other">Kunne ikke arkivere %1$d chatter</item>
     </plurals>
     <string name="drawer_unarchive_error">Kunne ikke hente «%1$s» fra arkivet</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">Kunne ikke hente %1$d sesjon fra arkivet</item>
-        <item quantity="other">Kunne ikke hente %1$d sesjoner fra arkivet</item>
+        <item quantity="one">Kunne ikke hente %1$d chat fra arkiv</item>
+        <item quantity="other">Kunne ikke hente %1$d chatter fra arkiv</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Ny sesjon</string>
+    <string name="drawer_session_activity_new_session">Ny chat</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">nå</string>
@@ -183,12 +183,12 @@
     <string name="drawer_date_yesterday">I går</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Hjelp meg å forbedre sesjonsvisningen. Vis meg hva du finner, og forklar endringene.</string>
+    <string name="drawer_appearance_preview_user_text">Hjelp meg med å forbedre chatskjermen. Vis meg hva du finner, og forklar endringene.</string>
     <string name="drawer_appearance_preview_assistant_text">Jeg fant layoutproblemet i `SessionView.swift`. Samtaleloggen og skrivefeltet deler den tilgjengelige høyden, så tastaturet er en nyttig stresstest.</string>
     <string name="drawer_appearance_preview_changes_heading">Hva jeg ville endret</string>
     <string name="drawer_appearance_preview_change_composer">Hold skrivefeltet over tastaturet.</string>
     <string name="drawer_appearance_preview_change_scroll">Behold rulleposisjonen mens tekst kommer inn.</string>
     <string name="drawer_appearance_preview_change_tools">Gjør **verktøyfremdriften** lett å få oversikt over.</string>
     <string name="drawer_notifications_change_error">Kunne ikke endre varsler. Prøv igjen.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Serveren din trenger en nyere OpenRho</string>
+    <string name="drawer_notifications_needs_newer_openrho">Datamoren din trenger en nyere OpenRho.</string>
 </resources>

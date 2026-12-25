@@ -66,21 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Kunne ikke nå OpenRho-serveren</string>
     <string name="server_error_folder_gone">Mappen finnes ikke lenger</string>
-    <string name="server_error_uploads_unsupported">Denne serveren støtter ikke filvedlegg. Oppdater OpenRho på serveren din.</string>
-    <string name="server_error_chat_connectors_unsupported">Denne serveren har ikke sesjonstilkoblinger. Oppdater OpenRho på den.</string>
-    <string name="server_error_archiving_unsupported">Denne serveren støtter ikke arkivering. Oppdater OpenRho på serveren din.</string>
+    <string name="server_error_uploads_unsupported">Denne datamaskinen tar ikke filer ennå. Oppdater OpenRho på den.</string>
+    <string name="server_error_chat_connectors_unsupported">Denne datamaskinen har ingen chat-tilkoblinger. Oppdater OpenRho på den.</string>
+    <string name="server_error_archiving_unsupported">Denne datamaskinen arkiverer ikke ennå. Oppdater OpenRho på den.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho har ikke tilgang til enheter på lokalnettverket ditt. Slå på Enheter i nærheten for OpenRho i Innstillinger, og prøv igjen.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Sesjon uten tittel</string>
+    <string name="server_session_title_untitled">Ny chat</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Skall</string>
     <string name="server_tool_shell_killed">Skallet ble tvangsavsluttet</string>
     <string name="server_tool_shell_exit_code">Kommandoen ble avsluttet med kode %1$d</string>
-    <string name="server_notice_session_update">Sesjonsoppdatering</string>
+    <string name="server_notice_session_update">Chatoppdatering</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Tilkobling mislyktes</string>
@@ -103,8 +103,8 @@
     <string name="server_pairing_origin_path">har en sti, og serveren må ligge på roten av adressen</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Datamaskinen din</string>
+    <string name="server_friendly_name_numbered">Datamaskin %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Tilkoblingen ble brutt etter at meldingen ble sendt, så den kan ha kommet frem.</string>
@@ -115,8 +115,8 @@
     <string name="server_error_load_server_details">Kunne ikke laste inn serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Denne sammenkoblingskoden har utløpt eller er allerede brukt. Lag en ny i OpenRho-skrivebordsappen (Innstillinger → Sammenkobling).</string>
-    <string name="server_error_pairing_unsupported">Denne serveren støtter ikke paringslenker. Oppdater OpenRho på serveren din, eller legg til serveren manuelt.</string>
+    <string name="server_error_pairing_expired">Denne sammenkoblingskoden har utløpt eller er allerede brukt. Lag en ny i OpenRho på datamaskinen din: Maskiner → Koble sammen en telefon (eldre versjoner: Innstillinger → Kobler sammen).</string>
+    <string name="server_error_pairing_unsupported">Denne datamaskinen kjenner ikke til paringslenker ennå. Oppdater OpenRho på den, eller skriv inn adressen selv.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriv inn en gyldig HTTP- eller HTTPS-URL til serveren.</string>
@@ -131,9 +131,9 @@
     <string name="server_error_list_folder">Serveren kunne ikke vise innholdet i denne mappen</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Kunne ikke laste inn prosjekter og sesjoner</string>
-    <string name="server_error_load_session_family">Kunne ikke laste inn sesjonsfamilien</string>
-    <string name="server_error_load_session_ancestry">Kunne ikke laste inn overordnede sesjoner til den aktive sesjonen</string>
+    <string name="server_error_load_projects_and_sessions">Kunne ikke laste inn prosjekter og chatter</string>
+    <string name="server_error_load_session_family">Kunne ikke laste inn chatens hjelpere</string>
+    <string name="server_error_load_session_ancestry">Kunne ikke laste inn den aktive chatten</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Allerede besvart et annet sted</string>
