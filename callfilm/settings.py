@@ -24,7 +24,8 @@ press(want("Open chats", "the list opens")); press(want("Session rendering lab",
 f = film("call-settings", 150); time.sleep(3)
 press(want("Talk", "the phone sign")); time.sleep(5)
 press(want("Voice call", "the orb")); time.sleep(1.5); shot("1-card"); print("CARD", seen()[:40], flush=True)
-press(want("Settings", "the gear on the card")); time.sleep(1.5); shot("2-voice-page"); print("PAGE", seen()[:60], flush=True)
+press(want("Settings", "the gear on the card")); time.sleep(3); shot("2-voice-page")
+sh("input", "tap", "700", "150"); time.sleep(1.5)  # the reader looks into the window touched last: the page, not the orb; print("PAGE", seen()[:60], flush=True)
 want(WAITS, "nothing waits before a change", wait=3, gone=True)
 press(want("Speaks", "Speaks")); shot("3-speaks"); print("SPEAKS", seen()[:60], flush=True)
 row = [n for n in nodes() if (n["text"] or n["desc"]) == "Voice"]
