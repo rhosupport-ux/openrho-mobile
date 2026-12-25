@@ -93,9 +93,12 @@ struct AppFeature {
         let environment = ProcessInfo.processInfo.environment
         var server = OpenCodeServer(url: address, username: "opencode", password: developmentServicePassword)
         server.name = environment["OPENCODE_LAB_SERVER_NAME"]
-        // More saved servers (comma-separated addresses), for the drawer's title menu.
+        // More saved servers (comma-separated `address` or `address|name`), for the drawer's title menu.
         var others = (environment["OPENCODE_LAB_EXTRA_SERVERS"] ?? "").split(separator: ",").map {
-          OpenCodeServer(url: String($0), username: "opencode", password: "")
+          let parts = $0.split(separator: "|", maxSplits: 1).map(String.init)
+          var other = OpenCodeServer(url: parts[0], username: "opencode", password: "")
+          other.name = parts.count > 1 ? parts[1] : nil
+          return other
         }
         $savedServer.withLock { $0 = server }
         $savedServers.withLock { $0 = [server] + others }

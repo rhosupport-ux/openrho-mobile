@@ -343,6 +343,11 @@ struct AtWorkNowTests {
     await store.skipInFlightEffects(strict: false)
   }
 
+  @Test func memoryCountsAsItIsSold() {
+    let space = OpenCodeServerHealth.Space(total: 64 << 30, free: 32 << 30)
+    #expect(AtWorkNowFeature.spaceWords(space, memory: true).text == "32 GB of 64 GB free")
+  }
+
   @Test func lowMemoryWord() {
     let low = OpenCodeServerHealth.Space(total: 64_000_000_000, free: 3_000_000_000)
     let plenty = OpenCodeServerHealth.Space(total: 64_000_000_000, free: 30_000_000_000)
