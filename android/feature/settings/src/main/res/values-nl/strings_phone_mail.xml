@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Mail op deze %1$s</string>
+    <string name="settings_phone_mail_intro">Deze %1$s haalt je mail zelf op, en een model erop zegt wat je nodig heeft. Er gaat niets naar ons of naar je computer.</string>
+    <string name="settings_phone_mail_no_model">Haal een model en het vertelt je wat telt.</string>
+    <string name="settings_phone_mail_check">Nu controleren</string>
+    <string name="settings_phone_mail_checking">Controleren…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Laatst gekeken: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Zelf controleren</string>
+    <string name="settings_phone_mail_by_itself_footer">Ongeveer elk kwartier, minder vaak als de telefoon stilligt. Je krijgt een melding als er iets is dat jou nodig heeft.</string>
+    <string name="settings_phone_mail_no_notices">Meldingen staan uit voor deze app, dus je krijgt er geen. Zet ze aan in de instellingen van Android.</string>
+    <string name="settings_phone_mail_matters">Heeft je nodig</string>
+    <string name="settings_phone_mail_unsorted">Nog niet gesorteerd</string>
+    <string name="settings_phone_mail_rest">Niets dringends (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Het model zegt: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Geen afzender</string>
+    <string name="settings_phone_mail_no_subject">Geen onderwerp</string>
+    <string name="settings_phone_mail_boxes">Postvakken</string>
+    <string name="settings_phone_mail_add">Postvak toevoegen</string>
+    <string name="settings_phone_mail_address">Mailadres</string>
+    <string name="settings_phone_mail_app_password">App-wachtwoord</string>
+    <string name="settings_phone_mail_server">Server, zoals imap.example.com</string>
+    <string name="settings_phone_mail_port">Poort</string>
+    <string name="settings_phone_mail_reads_only">Het leest alleen: er verandert niets in je postvak en je mail blijft ongelezen. Het wachtwoord blijft op deze %1$s.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Een app-wachtwoord maakt %1$s alleen voor deze app. Je kunt het daar altijd intrekken. Het blijft op deze %2$s.</string>
+    <string name="settings_phone_mail_make_password">Zo maak je er een bij %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s laat apps alleen binnen via de eigen inlogpagina. Dat werkt hier nog niet.</string>
+    <string name="settings_phone_mail_read_why">Lees waarom bij %1$s</string>
+    <string name="settings_phone_mail_server_more">De helppagina van je mailbedrijf noemt de IMAP-server. De poort is bijna altijd 993.</string>
+    <string name="settings_phone_mail_remove">Verwijderen</string>
+    <string name="settings_phone_mail_remove_title">Dit postvak verwijderen?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Het wachtwoord voor %1$s en alles wat daaruit is gelezen verlaten deze %2$s. Je mail blijft waar hij is.</string>
+    <string name="settings_phone_mail_keep">Houden</string>
+</resources>
