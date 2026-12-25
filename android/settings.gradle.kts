@@ -45,4 +45,5 @@ include(
     ":feature:system",
     ":devtools",
     ":localvoice",
+    ":terminal",
 )
