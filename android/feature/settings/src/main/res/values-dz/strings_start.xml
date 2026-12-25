@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">ལཱ་མེད་མི་གཅིག</string>
     <string name="settings_start_brain_here_note">ཁྱོད་རང་གི་སར་བ་ཐོག་ལུ་འཁྱོལཝ་ཨིན། ཟད་འགྲོ་མེད། ག་དྲོམ་སྦེ་འབད་ཨིན་ཨིན་མ་ང་ར་བསྟོན་དོ</string>
     <string name="settings_start_keep_title">ཁྱོད་ཀྱི་ལཱ་ཡུན་དང་ཡིག་སྣོད་ཚུ་ ཁྱོད་དང་ཀུ་རང་ཡོདཔ་ཨིན།</string>
+    <string name="settings_start_keep_note">ཁྱོད་ཀྱིས་ གཏང་མི་དེ་ ཁྱོད་ཀྱིས་སེལ་འཐུ་འབད་མི་ དཔེ་ཚད་དང་ ཁྱོད་ཀྱིས་ཚུགས་མི་ མཐུད་འབྲེལ་ཚུ་ལུ་ འགྱོཝ་ཨིན།</string>
     <string name="settings_start_keep_action">འཕྲིན་དོན་གཅིག་གཏང་ད། ག་ནས་འགྱོཝ་ཨིན་ཨིན་མ་ལྟོས་ད།</string>
     <string name="settings_start_hands_title">ལག་པ་བྱིན།</string>
     <string name="settings_start_hands_intro">ག་ལག་ལེན་འཐབ་ནི་ཨིན་ཨིན་མ་ལུ་མར་ཁུ་བཙུགས། ཤུལ་ལས་བསྒྱུར་ཆོག</string>
@@ -84,6 +85,7 @@
     <string name="settings_start_made_earlier">ང་ར་བཟོ་ཡོདཔ་གྱི་དཔེ།</string>
     <string name="settings_start_imagine_line">འདྲི་བ་རེ་ལུ་པར་གསུམ་རེ།</string>
     <string name="settings_start_voice_line">ཁྱོད་ཀྱི་ཚིག་ཚུ་སྐད་ཐོག་ལས་ལྷགཝ།</string>
+    <string name="settings_start_voice_by">%1$s། ང་བཅས་ཀྱི་ %2$s སྐད་ཅིག་གི་ནང་ལས་ གཅིག་ཨིན། ཧེ་མར་བཟོ་ཡོདཔ།</string>
     <string name="settings_start_search_line">ཁྱོད་ཀྱི་ AI ལན་མ་བཏང་ཧེ་མ་ཐད་ཀར་དྲ་ཚིགས་ལུ་ཞིབ་དཔྱདཝ་ཨིན།</string>
     <string name="settings_start_search_by">ང་རའི་འཚོལ་བཤེར་ལས་ཐོན་པའི་ལན་ཡི་ཐོག། 2026 ཟླ་ 12 ཚེས་ 23</string>
     <string name="settings_start_vision_line">ཁྱོད་ཀྱི་ AI ལུ་མིག།</string>
@@ -118,6 +120,11 @@
     <string name="settings_start_you_computers_some">%1$d མཐུད་ཡོདཔ།</string>
     <string name="settings_start_you_settings">སྒྲིག་སྟངས་ཚུ།</string>
     <string name="settings_start_you_settings_note">ལྟ་སྐོར། སྐད་ཡིག མཐུད་ལམ་ཚུ། དཔེ་ཚད་དང་སྐད།</string>
+    <string name="settings_start_view_title">ཁྱོད་ཀྱིས་ ག་དྲ་ལྟ་ནི་དགའ་མི་ཨིན་ན།</string>
+    <string name="settings_start_view_builder">བཟོ་མི།</string>
+    <string name="settings_start_view_builder_note">ཚིག་ཡིག་དང་ བཀའ་བརྡ་ཚུ་ ང་ལུ་སྟོན།</string>
+    <string name="settings_start_view_results">འབྲས་བུ།</string>
+    <string name="settings_start_view_results_note">ཡར་འཕེལ་དང་ ཚར་ཡོད་པའི་ལས་འགན་ ང་ལུ་སྟོན།</string>
     <string name="settings_start_you_plan">ཁྱོད་ཀྱི་འཆར་གཞི།</string>
     <string name="settings_start_you_plan_cancel">འཆར་གཞི་ཆ་མེད་བཏང་།</string>
 </resources>

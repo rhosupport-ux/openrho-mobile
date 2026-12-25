@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">%1$s འདི་གུ་དཔེ་ཚད་ཅིག་ལག་ལེན་འཐབ།</string>
     <string name="settings_phone_models_chat">ལཱ་ཡུན་ཅིག་འགོ་བཙུགས།</string>
+    <string name="settings_phone_models_intro">དེ་ཚུ་གིས་ གློག་ཀླད་མེདཔ་ར་ ལན་འདེབས་འབདཝ་ཨིན། རིན་མེད་དང་ ཡོངས་འབྲེལ་མེདཔ་ར། འཁྱེར་མི་ཅིག་གིས་ བཀོལ་སྤྱོད་འབད་བཅུག་པ་ཅིན་མ་གཏོགས་ ཁྱོད་ཀྱི་ཚིག་ཚུ་ འ་ནི་ཐབས་འཕྲུལ་ (%1$s) གུ་ལུ་ སྡོད་ནི་ཨིན།</string>
     <string name="settings_phone_models_cannot_run">དཔེ་ཚད་ཚུ་ %1$s འདི་གུ་གཡོག་བཀོལ་མི་ཚུགས། ཚུ་ལུ་པྲོ་སེ་སར་གསརཔ་ཅིག་དགོ།</string>
     <string name="settings_phone_models_reading">%1$s འདི་གུ་ག་ཅི་ཡོད་ཨིན་ན་ཞིབ་དཔྱད་འབད་དོ།</string>
     <string name="settings_phone_models_no_internet">ད་ལྟོ་ཨིན་ཊར་ནེཊ་མེན་འདུག</string>

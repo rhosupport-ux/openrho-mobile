@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">ལམ༌ལུགས</string>
+    <string name="core_theme_graphite_title">གྲ་ཕའིཊ།</string>
     <string name="core_theme_pink_title">པིངཀ</string>
     <string name="core_theme_clear_title">ཚོན་མདངས་གསལ།</string>
     <string name="core_appearance_color_scheme_system_title">ལམ༌ལུགས</string>
