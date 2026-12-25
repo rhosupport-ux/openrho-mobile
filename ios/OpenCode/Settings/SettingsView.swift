@@ -115,30 +115,34 @@ struct SessionSettingsView: View {
           SettingsRow("Models", symbol: "cpu", color: .teal)
         }
         .accessibilityIdentifier("settings-models")
-        NavigationLink {
-          KeysView(server: home.server) { home.send(.settingsKeysSaved) }
-        } label: {
-          SettingsRow("Keys", symbol: "key.fill", color: .brown)
+        if !home.onlyChats {
+          NavigationLink {
+            KeysView(server: home.server) { home.send(.settingsKeysSaved) }
+          } label: {
+            SettingsRow("Keys", symbol: "key.fill", color: .brown)
+          }
+          .accessibilityIdentifier("settings-keys")
         }
-        .accessibilityIdentifier("settings-keys")
         NavigationLink {
           WhatMayItDoView(server: home.server)
         } label: {
           SettingsRow("What May It Do", symbol: "hand.raised.fill", color: .orange)
         }
         .accessibilityIdentifier("settings-what-may-it-do")
-        NavigationLink {
-          SkillsView(server: home.server)
-        } label: {
-          SettingsRow("Skills", symbol: "book.closed", color: .purple)
+        if !home.onlyChats {
+          NavigationLink {
+            SkillsView(server: home.server)
+          } label: {
+            SettingsRow("Skills", symbol: "book.closed", color: .purple)
+          }
+          .accessibilityIdentifier("settings-skills")
+          NavigationLink {
+            ConnectorsView(server: home.server)
+          } label: {
+            SettingsRow("Connectors", symbol: "server.rack", color: .teal)
+          }
+          .accessibilityIdentifier("settings-connectors")
         }
-        .accessibilityIdentifier("settings-skills")
-        NavigationLink {
-          ConnectorsView(server: home.server)
-        } label: {
-          SettingsRow("Connectors", symbol: "server.rack", color: .teal)
-        }
-        .accessibilityIdentifier("settings-connectors")
         NavigationLink {
           VoiceSettingsView(server: home.server, sessions: home.sessions) { home.send(.settings($0)) }
         } label: {
@@ -151,7 +155,7 @@ struct SessionSettingsView: View {
           SettingsRow("Models on this iPhone", symbol: "iphone.gen3", color: .mint)
         }
         .accessibilityIdentifier("settings-phone-models")
-        if let notifications {
+        if let notifications, !home.onlyChats {
           NavigationLink {
             NotificationSettingsView(store: notifications)
           } label: {

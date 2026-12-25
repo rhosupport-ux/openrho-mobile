@@ -93,6 +93,7 @@ data class OpenCodeClientError(
     companion object {
         val UNREACHABLE_MESSAGE: String get() = localized(R.string.server_error_unreachable)
         val FOLDER_GONE_MESSAGE: String get() = localized(R.string.server_error_folder_gone)
+        val NOT_FROM_AWAY_MESSAGE: String get() = localized(R.string.server_error_not_from_away)
 
         /** A 404 whose body is the server's tagged `LocationNotFoundError`. */
         fun isLocationMissing(status: Int, body: ByteArray): Boolean {

@@ -29,8 +29,8 @@ extension SessionView {
           #endif
 
           HStack(alignment: .center, spacing: ComposerTunables.leadingSpacing.value) {
-            // A Chat chat runs with the chat agent: there is no agent to pick.
-            if !store.isChatSide {
+            // A Chat chat runs with the chat agent, and a chat let in alone keeps its own: there is no agent to pick.
+            if !store.isChatSide, !listContext.onlyChats {
               ComposerAgentChip(store: store, isFolded: foldsComposerControls)
             }
             OnePickerChip(

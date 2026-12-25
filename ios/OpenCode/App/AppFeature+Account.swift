@@ -16,6 +16,38 @@ extension AppFeature {
         guard state.home != nil else { return selectServer(server, &state, pairing: .first(server, among: state.knownServers)) }
         return switchServer(to: server, &state)
 
+      case let .account(.machinesLoaded(account, result)):
+        // Another account's late answer changes nothing.
+        guard let link = state.chatLink, [account, nil].contains(state.account.account) else { return .none }
+        let problem: String?
+        switch result {
+        case let .success(machines):
+          @Dependency(\.rhobearAccount) var client
+          let servers = machines.map { client.server($0, account) }
+          if let server = servers.first(where: { SessionDirectory.serverKey(for: $0.persistenceID) == link.serverKey }) {
+            state.chatLink = nil
+            state.account.isPresented = false
+            return open(link.destination, on: server.keepingLocalSettings(of: state.knownServers), &state)
+          }
+          problem = computerNotInAccountMessage
+        case let .failure(error):
+          // The session ended: the sign-in shows, and the chat opens after it.
+          if error.isSignedOut { return state.account.isPresented ? .none : .send(.account(.opened)) }
+          problem = state.account.error
+        }
+        // The open sheet says it, and signing in to the right account there still opens the chat.
+        if state.account.isPresented {
+          state.account.error = problem
+        } else {
+          state.chatLink = nil
+          state.systemActionError = problem
+        }
+        return .none
+
+      case .account(.dismissed):
+        state.chatLink = nil
+        return .none
+
       case .account(.signInFinished(_, .success)):
         return state.home == nil ? .none : .send(.home(.settings(.thinkingSyncRequested)))
 
@@ -37,5 +69,12 @@ extension AppFeature {
         return .none
       }
     }
+  }
+
+  /// A link to a chat on a computer not saved here: found among the account's computers, after signing in if needed.
+  func findComputer(for link: SystemAction, _ state: inout State) -> Effect<Action> {
+    state.systemActionError = nil
+    state.chatLink = link
+    return .send(state.account.account == nil ? .account(.opened) : .account(.refreshed))
   }
 }

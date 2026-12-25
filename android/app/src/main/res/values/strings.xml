@@ -103,6 +103,8 @@
     <string name="app_paste_clipboard_empty">Your clipboard is empty</string>
     <string name="app_paste_not_a_pairing_link">That isn’t a pairing link</string>
     <string name="app_server_no_longer_saved">This server is no longer saved on this %1$s. Connect to it again to open the chat.</string>
+    <string name="app_only_single_chats">This computer shows your %1$s only the chats you opened from it. Start a new chat on the computer.</string>
+    <string name="app_chat_computer_not_in_account">This chat’s computer isn’t in your RHOBEAR account. Sign in with the account that computer uses, then open the link again.</string>
     <string name="app_session_no_longer_available">It may have been deleted, or the server may be unavailable.</string>
 
     <!-- Pairing (AppFeaturePairing) -->

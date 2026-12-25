@@ -55,6 +55,14 @@ extension AppFeature {
   /// link's own name for the computer.
   func pair(withCode text: String, tap: Bool, naming name: String? = nil, _ state: inout State) -> Effect<Action> {
     LaunchBloomController.completeColdLaunch()
+    if let link = SystemAction(chatLink: text) {
+      if tap { haptics.play(.tap) }
+      state.pasteError = nil
+      state.isScanningPairingCode = false
+      // Opened over Home, Home carries on.
+      let closing: Effect<Action> = state.home == nil ? cancelConnection(&state) : .none
+      return .concatenate(closing, .send(.systemActionReceived(link)))
+    }
     state.pasteError = nil
     state.pendingPairing = nil
     state.ignoredPendingPairingCount = 0

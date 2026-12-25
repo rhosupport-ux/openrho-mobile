@@ -75,6 +75,8 @@ struct DrawerListRow: Equatable {
   var muted: Bool
   /// Hidden from the list; it shows only in search results.
   var hidden = false
+  /// The computer lets in only single chats: none is archived or deleted from here.
+  var onlyChats = false
   var unread: Bool
   var isLifted: Bool
   var time: String
@@ -424,6 +426,7 @@ extension DrawerListModel {
         sign: state.pushedSigns[session.id],
         muted: status.isMuted(session.id),
         hidden: !hiddenIDs.isEmpty && hiddenIDs.contains(session.id),
+        onlyChats: state.onlyChats,
         unread: status.isUnread(session),
         isLifted: liftedID == session.id,
         time: day.text(for: session.updatedAt),

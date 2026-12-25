@@ -224,6 +224,11 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val shareNavigationTarget: SharedDraftTarget? = null,
         /** False while a cold launch without a cached list waits for its first snapshot. */
         val snapshotLoaded: Boolean = true,
+        /**
+         * The computer lets in only single chats: nothing here starts, forks, archives or deletes
+         * one, and its own settings stay out of sight.
+         */
+        val onlyChats: Boolean = false,
         /** Whether Voice is set up, as last observed. */
         val systemVoiceAvailable: Boolean = false,
         /** What the voice call's ongoing notification last showed. */
@@ -580,6 +585,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
                     sessions = snapshot.sessions,
                     activeSessionIDs = snapshot.activeSessionIDs,
                     activeSessionParents = snapshot.activeSessionParents ?: emptyMap(),
+                    onlyChats = snapshot.onlyChats == true,
                     sessionPages = SessionPages(older = SessionPageCursor(next = snapshot.nextCursor)),
                     pinnedSessionKeys = shared(SharedKeys.pinnedSessionKeys).value,
                     openSessionKeys = shared(SharedKeys.openSessionKeys).value,
@@ -981,6 +987,12 @@ internal fun HomeFeature.State.syncAbsorbedDraft(detail: SessionFeature.State) {
 
 /** Opens the remembered session for this server, else a draft. */
 fun HomeFeature.State.restoringInitialSession(): HomeFeature.State {
+    val only = if (onlyChats) lastViewedOrNewestSession else null
+    if (only != null) {
+        return markingReadLocally(only).let {
+            it.openingDetail(only, cachedItems = it.cachedTranscriptItems(only), reason = "the app restored it")
+        }
+    }
     if (!isWindowLocal && wasAwayLongEnoughForNewSession(dependency(AppAwayDate).now())) return openingDraft(reason = "you came back after a while")
     val rememberedID = lastViewedSessionIDs[server.persistenceID]
     val session = rememberedID?.let { id -> sessions.firstOrNull { it.id == id } }

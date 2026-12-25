@@ -1,6 +1,7 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.strings.localized
+import ai.opencode.core.ui.ThisDevice
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.cancellable
@@ -52,6 +53,9 @@ internal fun chatConnectorDraft(current: List<String>, server: String, on: Boole
 /** The line an older computer's refusal shows, or null for every other failure. */
 fun chatRefusalMessage(error: OpenCodeClientError): String? =
     if (error.refusal == "machine_scope") localized(R.string.session_chat_needs_newer) else null
+
+/** The computer no longer lets this chat in: refused, not gone. */
+val chatNotOnThisDeviceMessage: String get() = localized(R.string.session_chat_not_on_this_device, ThisDevice.name)
 
 /** Creates a session with its side's agent, or as today when there is none. */
 internal suspend fun OpenCodeClient.createTabsSession(
@@ -106,11 +110,14 @@ internal fun SessionFeature.reduceChatConnectors(state: State, action: Action): 
             val directory = state.effectiveDirectory
             val sessionID = state.session.id
             val client = openCodeClient
+            // Turned off since a message failed: its retry doesn't turn it on again, nor after a restart.
+            val trims = !action.on && state.failedSends.any { action.server in it.pending.connectors }
+            val failedSends = if (!trims) state.failedSends else state.failedSends.map { it.copy(pending = it.pending.copy(connectors = it.pending.connectors - action.server)) }
+            if (trims) failedSends.forEach { undeliveredPrompts.keep(it.pending, it.reason, server.persistenceID, sessionID) }
             Reduced(
                 state.copy(
                     chatConnectors = state.chatConnectors.copy(read = turned(before, action.server, action.on), failed = null),
-                    // Turned off since a message failed: its retry doesn't turn it on again.
-                    failedSends = if (action.on) state.failedSends else state.failedSends.map { it.copy(pending = it.pending.copy(connectors = it.pending.connectors - action.server)) },
+                    failedSends = failedSends,
                 ),
                 Effect.run<Action> { send ->
                     try {

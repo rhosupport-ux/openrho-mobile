@@ -371,7 +371,7 @@ fun DrawerListSessionCell(
                             add(CustomAccessibilityAction(hideLabel) { currentActions.toggleHidden(); true })
                         }
                         if (row.closable) add(CustomAccessibilityAction(closeLabel) { currentActions.close(); true })
-                        if (!row.remote) add(CustomAccessibilityAction(deleteLabel) { currentActions.delete(); true })
+                        if (!row.remote && !(row.onlyChats && row.unsent == null)) add(CustomAccessibilityAction(deleteLabel) { currentActions.delete(); true })
                         if (row.isPinnedSection && !row.remote) {
                             add(CustomAccessibilityAction(moveUpLabel) { currentActions.movePinUp(); true })
                             add(CustomAccessibilityAction(moveDownLabel) { currentActions.movePinDown(); true })

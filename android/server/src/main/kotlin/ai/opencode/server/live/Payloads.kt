@@ -153,6 +153,8 @@ internal data class ServerInfoPayload(
     val pid: Int,
     val urls: List<String>? = null,
     val health: ServerHealthPayload? = null,
+    /** `chats` while a computer reached from away lets in only single chats. */
+    val reach: String? = null,
 ) {
     /**
      * See [requestHealth]; `server.url` is the address that answered. A password, or a server

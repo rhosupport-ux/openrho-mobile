@@ -116,7 +116,7 @@ private fun HomeFeature.sharesReceived(state: State, shares: List<ReceivedShare>
     var newestTarget: SharedDraftTarget = SharedDraftTarget.NewSession
     for (share in shares) {
         val resolved = resolvedShareTarget(share.handoff.target, s.sessions)
-        val target = SharedDraftTarget(resolved.sessionID)
+        val target = SharedDraftTarget(resolved.sessionID ?: if (s.onlyChats) s.lastViewedOrNewestSession?.id else null)
         val drafts = s.sharedDrafts
         drafts[target] = drafts.getOrDefault(target) { SharedComposerDraft() }.appending(sharedComposerDraft(share, resolved.projectID))
         newestTarget = target
@@ -266,7 +266,7 @@ internal fun HomeFeature.openSystemDestination(
 
     if (session == null) {
         // A draft, as New Chat makes one; one already open keeps its text.
-        if (s.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(s)
+        if (s.onlyChats || s.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(s)
         s = s.withCatchUp(null)
         val projectID = (destination as? SystemAction.Destination.Draft)?.projectID
         val project = projectID?.let { id -> s.projects.firstOrNull { it.id == id } }

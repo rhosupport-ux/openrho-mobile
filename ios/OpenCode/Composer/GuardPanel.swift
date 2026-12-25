@@ -118,9 +118,20 @@ nonisolated struct GuardPick: Equatable, Sendable {
   }
 }
 
+/// How far a yes may reach. A computer that lets in only single chats takes
+/// one for this chat at most, and none for good.
+nonisolated enum YesReach: Equatable, Sendable {
+  case once, chat, always
+
+  init(onlyChats: Bool, save: [String]?) {
+    self = !onlyChats ? .always : (save ?? []).isEmpty ? .chat : .once
+  }
+}
+
 /// Yes, Once; Yes, in This Chat; Always; No.
 struct GuardButtons: View {
   let question: GuardQuestion
+  let reach: YesReach
   @Binding var pick: GuardPick
   /// The answer on its way, so only its button shows progress.
   let sending: Sent?
@@ -130,7 +141,7 @@ struct GuardButtons: View {
   enum Sent: Hashable { case once, chat, always, no }
 
   var body: some View {
-    if pick.isChoosingAlways {
+    if pick.isChoosingAlways, reach == .always {
       ViewThatFits(in: .horizontal) {
         HStack(spacing: 8) { choosing }
         VStack(spacing: 8) { choosing }
@@ -143,10 +154,10 @@ struct GuardButtons: View {
     } else {
       ViewThatFits(in: .horizontal) {
         Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-          GridRow { once("Yes, Once"); chat }
-          GridRow { always; no }
+          GridRow { once("Yes, Once"); if reach != .once { chat } else { no } }
+          if reach == .always { GridRow { always; no } } else if reach == .chat { GridRow { no.gridCellColumns(2) } }
         }
-        VStack(spacing: 8) { once("Yes, Once"); chat; always; no }
+        VStack(spacing: 8) { once("Yes, Once"); if reach != .once { chat }; if reach == .always { always }; no }
       }
     }
   }

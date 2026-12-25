@@ -24,7 +24,8 @@ extension HomeFeature.State {
     let parents = SessionActivity.ancestry(of: activeSessionIDs, parents: knownParents)
     let snapshot = OpenCodeHomeSnapshot(
       projects: projects, sessions: sessions, activeSessionIDs: activeSessionIDs,
-      activeSessionParents: parents.isEmpty ? nil : parents, defaultDirectory: defaultDirectory
+      activeSessionParents: parents.isEmpty ? nil : parents, defaultDirectory: defaultDirectory,
+      onlyChats: onlyChats ? true : nil
     )
     let existing = cachedHomeSnapshots[serverID]
     let changed = existing?.snapshot != snapshot

@@ -1,5 +1,7 @@
 # Texts that some languages still lack; people read them in English until then (scripts/translations.py).
 # scripts/translate.py all translates them. Take a name out once every language has it.
+app_chat_computer_not_in_account
+app_only_single_chats
 local_mail_already_here
 local_mail_broke_off
 local_mail_no_passwords
@@ -12,6 +14,8 @@ local_mail_refused_app_password
 local_mail_refused_usual_password
 local_mail_save_failed
 local_mail_silent
+server_error_not_from_away
+session_chat_not_on_this_device
 settings_phone_mail_add
 settings_phone_mail_address
 settings_phone_mail_allow_how
