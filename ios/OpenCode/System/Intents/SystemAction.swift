@@ -19,6 +19,9 @@ nonisolated struct SystemAction: Equatable, Sendable {
     case words(String)
     /// Mail on this iPhone, from its notice. It needs no server.
     case mail
+    /// One of the person's own terminals: `SessionDirectory.serverKey(for:)` of its computer and the `key` of its tile.
+    /// It asks its own computer, so the one in use stays.
+    case terminal(server: String, key: String)
   }
 
   /// Which surface made it, for the call trigger log line.

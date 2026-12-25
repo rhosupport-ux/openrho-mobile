@@ -1,14 +1,14 @@
+import ComposableArchitecture
 import SwiftUI
 
 /// One tap to the person's own terminals on their computers.
 struct DrawerTerminalsRow: View {
-  let current: OpenCodeServer
-  let computers: [OpenCodeServer]
-  @State private var isOpen = false
+  let hasComputers: Bool
+  @Shared(.terminalsDoor) private var door
 
   var body: some View {
-    if !computers.isEmpty {
-      Button { isOpen = true } label: {
+    if hasComputers {
+      Button { $door.withLock { $0 = TerminalsDoor() } } label: {
         Label("Terminals", systemImage: "terminal")
           .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
           .contentShape(.rect)
@@ -16,9 +16,6 @@ struct DrawerTerminalsRow: View {
       .buttonStyle(.plain)
       .padding(.horizontal, DrawerMetrics.textInset)
       .accessibilityIdentifier("drawer-terminals")
-      .fullScreenCover(isPresented: $isOpen) {
-        TerminalsView(current: current, saved: computers) { isOpen = false }
-      }
     }
   }
 }

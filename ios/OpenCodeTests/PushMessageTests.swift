@@ -275,6 +275,15 @@ private func agentMessage(_ data: String) throws -> PushMessage {
   #expect(PushShown.from(try agentMessage(#"{"harness":"codex"}"#))?.kind == .other)
 }
 
+@Test func aTerminalThatNeedsThePersonNamesItself() throws {
+  let message = try #require(PushMessage.parse(
+    #"{"v":1,"type":"terminal","id":"terminal:tmux:hq:@2","time":1000,"attention":true,"title":"claude-a","body":"Needs you","data":{"terminal":"tmux:hq:@2"}}"#
+  ))
+  #expect(message.terminal == "tmux:hq:@2")
+  #expect(PushShown.from(message) == PushShown(kind: .question, title: "claude-a", body: "Needs you"))
+  #expect(PushMessage.parse(#"{"v":1,"type":"turn","data":{"terminal":"a"}}"#)?.terminal == nil)
+}
+
 @Test func onlyClaudeAndCodexHaveAnAppToOpen() throws {
   #expect(try agentMessage(#"{"harness":"claude"}"#).agent?.appURL?.host() == "claude.ai")
   #expect(try agentMessage(#"{"harness":"codex"}"#).agent?.appURL?.host() == "chatgpt.com")

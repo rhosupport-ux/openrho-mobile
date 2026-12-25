@@ -6,9 +6,10 @@ struct TerminalsView: View {
   @State private var store: StoreOf<TerminalsFeature>
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
+  @Shared(.terminalsDoor) private var door
   private let onClose: () -> Void
 
-  init(current: OpenCodeServer, saved: [OpenCodeServer], onClose: @escaping () -> Void) {
+  init(current: OpenCodeServer?, saved: [OpenCodeServer], onClose: @escaping () -> Void) {
     _store = State(initialValue: Store(initialState: TerminalsFeature.State(current: current, saved: saved)) { TerminalsFeature() })
     self.onClose = onClose
   }
@@ -34,6 +35,11 @@ struct TerminalsView: View {
     .animation(Motion.swap.animation(reduceMotion: reducedMotion), value: store.shell == nil)
     .screenName("Terminals")
     .task { store.send(.task) }
+    .onChange(of: door?.wanted, initial: true) { _, wanted in
+      guard let wanted else { return }
+      store.send(.wantedFromOutside(wanted))
+      $door.withLock { $0?.wanted = nil }
+    }
     .onDisappear { store.send(.disappeared) }
     // The lock's own sheet makes the app inactive, never background.
     .onChange(of: scenePhase) { _, phase in store.send(.sceneChanged(isActive: phase != .background)) }

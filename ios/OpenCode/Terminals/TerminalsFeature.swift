@@ -13,14 +13,16 @@ struct TerminalsFeature: Reducer {
     var opening: String?
     var trouble: String?
     var shell: Tile?
+    /// Opens as soon as its computer has listed it.
+    var wanted: TerminalsDoor.Wanted?
     /// Off: the phone’s own lock is enough, and it is not asked for again here.
     @Shared(.terminalsAskForLock) var asksForLock
     var isOnScreen = false
     var isSceneActive = true
 
-    init(current: OpenCodeServer, saved: [OpenCodeServer]) {
-      let inUse = saved.filter { $0.persistenceID == current.persistenceID }
-      let others = saved.filter { $0.persistenceID != current.persistenceID }
+    init(current: OpenCodeServer?, saved: [OpenCodeServer]) {
+      let inUse = saved.filter { $0.persistenceID == current?.persistenceID }
+      let others = saved.filter { $0.persistenceID != current?.persistenceID }
         .sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
       computers = (inUse + others).map { Computer(server: $0) }
     }
@@ -37,6 +39,8 @@ struct TerminalsFeature: Reducer {
     var terminals: [Terminal] = []
 
     var id: String { server.persistenceID }
+    /// As a notification and the Shortcuts app name it.
+    var key: String { SessionDirectory.serverKey(for: server.persistenceID) }
 
     fileprivate mutating func hear(_ listing: Result<TerminalList, OpenCodeClientError>) {
       switch listing {
@@ -91,6 +95,8 @@ struct TerminalsFeature: Reducer {
     case listed(computerID: String, Result<TerminalList, OpenCodeClientError>)
     case tileTapped(String)
     case newTapped(computerID: String)
+    /// From a notification or an icon on the Home Screen.
+    case wantedFromOutside(TerminalsDoor.Wanted)
     case opened(Tile)
     case openFailed(OpenCodeClientError)
     /// 1 is the next one, -1 the one before.
@@ -116,6 +122,7 @@ struct TerminalsFeature: Reducer {
       switch action {
       case .task:
         state.isOnScreen = true
+        forgetComputersTakenAway(state)
         return enter(&state)
 
       case .disappeared:
@@ -148,14 +155,28 @@ struct TerminalsFeature: Reducer {
       case let .listed(id, listing):
         guard let index = state.computers.firstIndex(where: { $0.id == id }) else { return .none }
         state.computers[index].hear(listing)
-        return .none
+        remember(state.computers[index])
+        return found(&state, state.computers[index])
+
+      case let .wantedFromOutside(wanted):
+        if let shell = state.shell, shell.terminal.key == wanted.key, SessionDirectory.serverKey(for: shell.server.persistenceID) == wanted.server {
+          return .none
+        }
+        state.shell = nil
+        state.opening = nil
+        let isKnown = state.computers.contains { $0.key == wanted.server }
+        state.wanted = isKnown ? wanted : nil
+        state.trouble = isKnown ? nil : Self.gone
+        return .merge(.cancel(id: CancelID.open), watch(state))
 
       case let .tileTapped(id):
         guard let tile = state.tiles.first(where: { $0.id == id }) else { return .none }
+        state.wanted = nil
         return open(&state, tile.server, tile.terminal)
 
       case let .newTapped(id):
         guard let computer = state.computers.first(where: { $0.id == id }) else { return .none }
+        state.wanted = nil
         return open(&state, computer.server, nil)
 
       case let .opened(tile):
@@ -230,6 +251,35 @@ struct TerminalsFeature: Reducer {
     .cancellable(id: CancelID.watch, cancelInFlight: true)
   }
 
+  /// The wanted one, once its computer has answered.
+  private func found(_ state: inout State, _ computer: Computer) -> Effect<Action> {
+    guard let wanted = state.wanted, wanted.server == computer.key else { return .none }
+    state.wanted = nil
+    // Its own words stand under its name.
+    guard computer.reach == .here else { return .none }
+    guard let terminal = computer.terminals.first(where: { $0.key == wanted.key }) else {
+      state.trouble = Self.gone
+      return .none
+    }
+    return open(&state, computer.server, terminal)
+  }
+
+  /// For the Shortcuts app, which asks while this page is shut.
+  private func remember(_ computer: Computer) {
+    guard computer.reach == .here else { return }
+    @Shared(.knownTerminals) var known
+    let names = Dictionary(computer.terminals.map { (ScopedID(serverKey: computer.key, id: $0.key).rawValue, $0.displayName) }) { first, _ in first }
+    let next = known.filter { !$0.key.hasPrefix("\(computer.key):") }.merging(names) { _, new in new }
+    if next != known { $known.withLock { $0 = next } }
+  }
+
+  private func forgetComputersTakenAway(_ state: State) {
+    let keys = Set(state.computers.map(\.key))
+    @Shared(.knownTerminals) var known
+    let next = known.filter { name in ScopedID(name.key).map { keys.contains($0.serverKey) } ?? false }
+    if next != known { $known.withLock { $0 = next } }
+  }
+
   /// Nil opens the person's own shell.
   private func open(_ state: inout State, _ server: OpenCodeServer, _ terminal: Terminal?) -> Effect<Action> {
     guard state.lock == .open else { return .none }
@@ -264,10 +314,12 @@ struct TerminalsFeature: Reducer {
     .cancellable(id: CancelID.open, cancelInFlight: true)
   }
 
+  private static let gone = "This terminal is gone."
+
   static func words(_ error: OpenCodeClientError) -> String {
     switch error.refusal {
     case "tmux_missing": "tmux isn’t installed on this computer, so this one can’t open."
-    case "terminal_gone", "terminal_ended": "This terminal is gone."
+    case "terminal_gone", "terminal_ended": gone
     case "folder_missing": "Its folder no longer exists on the computer."
     case "terminals_off": Reach.notAllowed.words ?? error.message
     default: (error.statusCode ?? 0) >= 500 ? "The computer couldn’t open it. Try again." : error.message

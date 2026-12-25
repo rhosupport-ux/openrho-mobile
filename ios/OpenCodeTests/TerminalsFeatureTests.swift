@@ -157,6 +157,55 @@ struct TerminalsFeatureTests {
     await store.finish()
   }
 
+  @Test func oneFromANotificationOpensAsSoonAsItsComputerHasListedIt() async {
+    answer.setValue(.stayedShut)
+    let store = store(laptop)
+    let wanted = TerminalsDoor.Wanted(server: SessionDirectory.serverKey(for: laptop.persistenceID), key: "tmux:a")
+    await store.send(.wantedFromOutside(wanted))
+    await store.send(.task)
+    await store.receive(\.lockAnswered)
+    // Never past the lock.
+    #expect(store.state.shell == nil)
+    #expect(opened.value.isEmpty)
+
+    answer.setValue(.opened)
+    await store.send(.unlockTapped)
+    await store.receive(\.opened)
+    #expect(store.state.shell?.id == "\(laptop.persistenceID) tmux:a")
+    #expect(store.state.wanted == nil)
+    #expect(opened.value.count == 1)
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
+  @Test func oneThatIsGoneSaysSo() async {
+    let store = store()
+    await store.send(.wantedFromOutside(.init(server: SessionDirectory.serverKey(for: studio.persistenceID), key: "tmux:old")))
+    await store.send(.task)
+    await store.receive(\.listed)
+    #expect(store.state.trouble == "This terminal is gone.")
+    #expect(store.state.shell == nil)
+    await store.send(.troubleSeen)
+    await store.send(.wantedFromOutside(.init(server: "a computer taken away", key: "tmux:a")))
+    #expect(store.state.trouble == "This terminal is gone.")
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
+  /// The Shortcuts app asks while the page is shut, and an icon stays when its terminal is not open just now.
+  @Test func theShortcutsAppKnowsTheTerminalsByName() async throws {
+    let store = store()
+    await store.send(.task)
+    await store.receive(\.listed)
+    await store.send(.disappeared)
+    await store.finish()
+    let entities = try await TerminalQuery().suggestedEntities()
+    let entity = try #require(entities.first { $0.name == "claude-a" })
+    #expect(entity.action?.destination == .terminal(server: SessionDirectory.serverKey(for: studio.persistenceID), key: "tmux:a"))
+    let later = try await TerminalQuery().entities(for: ["0123456789ab:tmux:gone"])
+    #expect(later.first?.action?.destination == .terminal(server: "0123456789ab", key: "tmux:gone"))
+  }
+
   @Test func aSwipeGoesRoundAllOfThem() async {
     var other = running
     other.key = "pty:d"
