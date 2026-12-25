@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Εκτέλεση συνομιλιών</string>
     <string name="system_channel_session_updates">Ενημερώσεις συνομιλιών</string>
     <string name="system_channel_shared_items">Κοινοποιημένα στοιχεία</string>
+    <string name="system_channel_mail">Αλληλογραφία</string>
     <string name="system_channel_push_attention">Σας χρειάζεται</string>
     <string name="system_channel_push_finished">Ολοκληρώθηκε</string>
     <string name="system_channel_push_failed">Απέτυχε</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Συνομιλίες</string>
     <string name="system_share_pinned_header">Καρφιτσωμένες</string>
     <string name="system_share_recents_header">Πρόσφατα</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d μήνυμα σας χρειάζεται</item>
+        <item quantity="other">%1$d μηνύματα σας χρειάζονται</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d νέο μήνυμα</item>
+        <item quantity="other">%1$d νέα μηνύματα</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Δεν έχει ταξινομηθεί ακόμα. Ανοίξτε τη σελίδα για να δείτε τι έχει σημασία.</string>
 </resources>

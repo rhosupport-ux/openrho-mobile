@@ -35,4 +35,19 @@
     <string name="local_connector_full">%1$d εργαλεία είναι ενεργά, και ένα μοντέλο στο κινητό δεν μπορεί να διαχειριστεί περισσότερα. Κλείσε ένα πρώτα.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Αυτό το %1$s δεν μπορεί να αποθηκεύσει αυτό. Έλεγξε αν έχει ελεύθερο χώρο.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Αυτό το γραμματοκιβώτιο υπάρχει ήδη.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Δεν ήταν δυνατή η αποθήκευση αυτού του γραμματοκιβωτίου σε αυτή τη συσκευή (%1$s). Έχει μείνει χώρος;</string>
+    <string name="local_mail_refused_app_password">Το %1$s δεν το δέχτηκε. Θέλει κωδικό εφαρμογής, όχι αυτόν με τον οποίο συνδέεστε.</string>
+    <string name="local_mail_refused">Ο διακομιστής δεν δέχτηκε αυτή τη διεύθυνση και τον κωδικό. Κάποιες εταιρείες θέλουν κωδικό εφαρμογής.</string>
+    <string name="local_mail_no_passwords">Το %1$s αφήνει τις εφαρμογές να μπουν μόνο από τη δική του σελίδα σύνδεσης. Αυτό δεν λειτουργεί ακόμα εδώ.</string>
+    <string name="local_mail_not_mail">Το %1$s δεν απάντησε σαν διακομιστής αλληλογραφίας. Ελέγξτε το όνομα του διακομιστή.</string>
+    <string name="local_mail_not_safe">Το %1$s δεν μπόρεσε να αποδείξει ποιο είναι, γι᾽ αυτό ο κωδικός σας δεν στάλθηκε.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Αυτή η συσκευή (%1$s) δεν έχει διαδίκτυο αυτή τη στιγμή.</string>
+    <string name="local_mail_no_server">Δεν υπάρχει διακομιστής με όνομα %1$s. Ελέγξτε το όνομά του και το διαδίκτυό σας.</string>
+    <string name="local_mail_silent">Το %1$s δεν απάντησε. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="local_mail_broke_off">Η σύνδεση με το %1$s διακόπηκε. Δοκιμάστε ξανά.</string>
 </resources>
