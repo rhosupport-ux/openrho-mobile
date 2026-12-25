@@ -8,15 +8,14 @@ import org.junit.Test
 class AppLanguagesTests {
     @Test
     fun `a language nobody who speaks it has read says so in the picker`() {
-        assertTrue(AppLanguages.isMachineMade(Locale.forLanguageTag("ka")))
-        assertTrue(AppLanguages.isMachineMade(Locale.forLanguageTag("si")))
-        assertTrue(AppLanguages.isMachineMade(Locale.forLanguageTag("dz")))
+        for (tag in listOf("ka", "si", "dz", "de", "es", "fr", "ja", "ko", "zh-CN", "zh-TW", "hi", "pt-BR", "ru")) {
+            assertTrue(tag, AppLanguages.isMachineMade(Locale.forLanguageTag(tag)))
+        }
     }
 
     @Test
-    fun `the big languages and English carry no such note`() {
-        for (tag in listOf("en", "de", "es", "fr", "ja", "ko", "zh-CN", "zh-TW", "hi", "pt-BR")) {
-            assertFalse(tag, AppLanguages.isMachineMade(Locale.forLanguageTag(tag)))
-        }
+    fun `English carries no such note`() {
+        assertFalse(AppLanguages.isMachineMade(Locale.forLanguageTag("en")))
+        assertFalse(AppLanguages.isMachineMade(Locale.forLanguageTag("en-GB")))
     }
 }
