@@ -192,6 +192,10 @@
         <item quantity="one">%1$d agent gevraagd</item>
         <item quantity="other">%1$d agents gevraagd</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s %2$d keer gebruikt</item>
+        <item quantity="other">%1$s %2$d keer gebruikt</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Vraag</string>
