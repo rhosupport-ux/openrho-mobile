@@ -261,15 +261,19 @@ class TerminalsFeatureTests {
 
     @Test fun thereIsNoWayPastAChangedMachine() = runTest {
         val machine = OwnMachine.of("Shop", "shop", "me")!!.copy(trusted = "SHA256:one")
+        val given = { shared(TerminalsSharedKeys.givenKeys).value }
         lists = { if (it.isOwnMachine) throw OpenCodeClientError("SHA256:two", 403, refusal = SshTerminals.CHANGED_SERVER) else TerminalList() }
         val store = store()
         store.send(Action.Task)
         store.receive(matches = { it is Action.Listed })
-        store.send(Action.MachineAdded(machine))
+        store.send(Action.MachineAdded(machine, BroughtKey("a key")))
+        assertEquals(mapOf(machine.id to "a key"), given())
         store.receive(matches = { it is Action.Listed && it.computerID == machine.id })
         assertEquals(Reach.ChangedServer, store.state.computers.last().reach)
         store.send(Action.MachineTrusted(machine.id, "SHA256:two"))
         assertEquals("SHA256:one", shared(TerminalsSharedKeys.ownMachines).value.single().trusted)
+        store.send(Action.MachineRemoved(machine.id))
+        assertTrue("the key goes with its computer", given().isEmpty())
         store.send(Action.Disappeared)
         store.finish()
     }

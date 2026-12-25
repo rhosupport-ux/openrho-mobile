@@ -43,6 +43,11 @@ data class OwnMachine(
     }
 }
 
+/** A private key the person brought along. It prints as nothing, so no log can hold it. */
+data class BroughtKey(val text: String) {
+    override fun toString() = "BroughtKey"
+}
+
 val OpenCodeServer.isOwnMachine: Boolean get() = url.startsWith(OwnMachine.SCHEME)
 
 /** The whole line for a shell on the machine: it adds this phone's key and leaves the others alone. */

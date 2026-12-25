@@ -3,6 +3,7 @@ package ai.opencode.feature.terminals
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.terminals.Terminal
 import ai.opencode.server.terminals.TerminalSize
+import ai.opencode.terminal.GivenKey
 import java.io.File
 import java.util.concurrent.TimeUnit
 import org.junit.After
@@ -54,6 +55,33 @@ class OwnMachineTests {
     @Test fun aWindowIsNamedByNumberOnly() {
         assertThrows(IllegalArgumentException::class.java) { SshScripts.attach("@1'; rm x; '", "v", TerminalSize(80, 24)) }
     }
+
+    /** Keys as `ssh-keygen` writes them, made for this test alone. */
+    @Test fun aKeyThePersonHasIsReadOrRefusedWithTheReason() {
+        assumeTrue(File("/usr/bin/ssh-keygen").canExecute())
+        fun made(vararg options: String, passphrase: String = ""): File = File(folder.newFolder(), "key").also { file ->
+            val done = ProcessBuilder("/usr/bin/ssh-keygen", "-q", *options, "-N", passphrase, "-C", "test", "-f", file.path).redirectErrorStream(true).start()
+            assertTrue(done.waitFor(30, TimeUnit.SECONDS))
+            assertEquals(done.inputStream.bufferedReader().readText(), 0, done.exitValue())
+        }
+        fun read(text: String) = GivenKey.read(text, onRefused = { it.name }) { it.line("test") }
+        val kinds = listOf(
+            arrayOf("-t", "ed25519"), arrayOf("-t", "ecdsa", "-b", "256"), arrayOf("-t", "ecdsa", "-b", "384"),
+            arrayOf("-t", "rsa", "-b", "2048"), arrayOf("-t", "rsa", "-b", "2048", "-m", "PEM"),
+        )
+        for (kind in kinds) {
+            val key = made(*kind)
+            assertEquals(kind.joinToString(" "), File("${key.path}.pub").readText().trim(), read("\n" + key.readText().trim()))
+        }
+        assertEquals("HasPassphrase", read(made("-t", "ed25519", passphrase = "secret").readText()))
+        assertEquals("Unreadable", read(""))
+        assertEquals("Unreadable", read(File("${made("-t", "ed25519").path}.pub").readText()))
+        val key = made("-t", "ed25519").readText()
+        assertEquals("Unreadable", read(key.lines().filterIndexed { line, _ -> line != 2 }.joinToString("\n")))
+        assertEquals("no log can hold it", "MachineAdded(machine=${machine()}, key=BroughtKey)", TerminalsFeature.Action.MachineAdded(machine(), BroughtKey(key)).toString())
+    }
+
+    private fun machine() = OwnMachine.of("", "shop", "me")!!
 
     /** The scripts themselves, against the tmux of the machine the tests run on, on a socket of their own. */
     @Test fun aViewShowsOneWindowAndLeavesNothingBehind() {

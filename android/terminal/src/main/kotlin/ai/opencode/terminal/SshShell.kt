@@ -29,7 +29,7 @@ sealed class SshOpened {
     data class NewServer(val fingerprint: String) : SshOpened()
     /** Another key than the one the person said yes to. Nothing was sent, and there is no way past it here. */
     data class ChangedServer(val fingerprint: String) : SshOpened()
-    /** The server doesn't know this phone's key. */
+    /** The server doesn't know the key. */
     data object KeyNotThere : SshOpened()
     data class Unreachable(val cause: Throwable?) : SshOpened()
 }
@@ -52,7 +52,7 @@ class SshShell internal constructor(private val session: SshSession, private val
 
     companion object {
         /** One terminal with a connection of its own. [command] null is the person's own shell. */
-        suspend fun open(address: SshAddress, key: PhoneKey, trusted: String?, command: String?, cols: Int, rows: Int): SshOpened =
+        suspend fun open(address: SshAddress, key: SshKey, trusted: String?, command: String?, cols: Int, rows: Int): SshOpened =
             when (val opened = SshLine.open(address, key, trusted)) {
                 is SshOpened.Line -> opened.line.shell(command, cols, rows, onClose = opened.line::close)?.let(SshOpened::Shell)
                     ?: SshOpened.Unreachable(null).also { opened.line.close() }
@@ -61,7 +61,7 @@ class SshShell internal constructor(private val session: SshSession, private val
     }
 }
 
-/** A connection to one server, signed in with the phone's key, for any number of terminals. */
+/** A connection to one server, signed in with one key, for any number of terminals. */
 class SshLine private constructor(private val client: SshClient) {
     private val broken = CompletableDeferred<Unit>()
     private val watching = CoroutineScope(Dispatchers.IO)
@@ -104,7 +104,7 @@ class SshLine private constructor(private val client: SshClient) {
 
     companion object {
         /** [SshOpened.Line], or why not. */
-        suspend fun open(address: SshAddress, key: PhoneKey, trusted: String?): SshOpened {
+        suspend fun open(address: SshAddress, key: SshKey, trusted: String?): SshOpened {
             var seen: String? = null
             val client = SshClient(
                 SshClientConfig {

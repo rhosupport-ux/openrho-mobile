@@ -112,7 +112,8 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         data object ShellClosed : Action
         data object TroubleSeen : Action
         data class AsksForLockChanged(val asks: Boolean) : Action
-        data class MachineAdded(val machine: OwnMachine) : Action
+        /** [key] null: this phone's own. */
+        data class MachineAdded(val machine: OwnMachine, val key: BroughtKey? = null) : Action
         /** Yes to [fingerprint], the one that was on the screen. */
         data class MachineTrusted(val computerID: String, val fingerprint: String) : Action
         data class MachineRemoved(val computerID: String) : Action
@@ -172,6 +173,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         }
         is Action.MachineAdded -> if (state.lock != Lock.Open) Reduced(state) else {
             val machine = action.machine
+            shared(TerminalsSharedKeys.givenKeys).update { if (action.key == null) it - machine.id else it + (machine.id to action.key.text) }
             shared(TerminalsSharedKeys.ownMachines).update { all -> if (all.any { it.id == machine.id }) all else all + machine }
             watch(if (state.computers.any { it.id == machine.id }) state else state.copy(computers = state.computers + Computer(machine.server)))
         }
@@ -184,6 +186,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         }
         is Action.MachineRemoved -> {
             shared(TerminalsSharedKeys.ownMachines).update { all -> all.filterNot { it.id == action.computerID } }
+            shared(TerminalsSharedKeys.givenKeys).update { it - action.computerID }
             watch(state.copy(computers = state.computers.filterNot { it.id == action.computerID && it.server.isOwnMachine }))
         }
         is Action.AskAgainTapped -> again(state, action.computerID)

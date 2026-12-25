@@ -13,6 +13,7 @@ import ai.opencode.server.terminals.TerminalList
 import ai.opencode.server.terminals.TerminalOpening
 import ai.opencode.server.terminals.TerminalSize
 import ai.opencode.server.terminals.TerminalsClient
+import ai.opencode.terminal.GivenKey
 import ai.opencode.terminal.PhoneKey
 import ai.opencode.terminal.SshLine
 import ai.opencode.terminal.SshOpened
@@ -50,7 +51,7 @@ object SshTerminals : DependencyKey<TerminalsClient> {
     override val testValue: TerminalsClient get() = liveValue
 }
 
-private class SshRoad(private val key: PhoneKey) {
+private class SshRoad(private val phoneKey: PhoneKey) {
     private class Held(val lock: Mutex = Mutex(), var line: SshLine? = null, var leaving: Job? = null, var shells: Int = 0)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -95,6 +96,7 @@ private class SshRoad(private val key: PhoneKey) {
             held.line?.takeIf { it.isUp }?.let { return@withLock it }
             held.line?.close()
             held.line = null
+            val key = shared(TerminalsSharedKeys.givenKeys).value[id]?.let { text -> GivenKey.read(text, onRefused = { null }) { it } } ?: phoneKey
             when (val opened = SshLine.open(machine.address, key, machine.trusted)) {
                 is SshOpened.Line -> opened.line.also { held.line = it }
                 is SshOpened.NewServer -> throw OpenCodeClientError(opened.fingerprint, 403, refusal = SshTerminals.NEW_SERVER)

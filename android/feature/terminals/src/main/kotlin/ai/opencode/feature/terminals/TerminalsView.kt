@@ -140,7 +140,7 @@ internal fun TerminalsPage(store: StoreOf<State, Action>, onPin: (OpenCodeServer
     val state by store.observe { it }
     var adds by rememberSaveable { mutableStateOf(false) }
     if (adds && state.lock == TerminalsFeature.Lock.Open) {
-        AddMachine(onAdd = { adds = false; store.send(Action.MachineAdded(it)) }, onClose = { adds = false })
+        AddMachine(onAdd = { adds = false; store.send(it) }, onClose = { adds = false })
     }
     val grid = rememberLazyGridState()
     val scrollBehavior = rememberOpenCodeLargeTopBarScrollBehavior(grid)

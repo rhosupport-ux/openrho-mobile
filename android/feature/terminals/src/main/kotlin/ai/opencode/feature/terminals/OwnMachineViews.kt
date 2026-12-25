@@ -13,6 +13,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.terminals.TerminalsFeature.Action
 import ai.opencode.feature.terminals.TerminalsFeature.Reach
+import ai.opencode.terminal.GivenKey
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -81,11 +83,14 @@ internal fun MachineAtTheDoor(computer: TerminalsFeature.Computer, send: (Action
 
 /** A machine without OpenRho: what it's called, where it is and who signs in. No password anywhere. */
 @Composable
-internal fun AddMachine(onAdd: (OwnMachine) -> Unit, onClose: () -> Unit) {
+internal fun AddMachine(onAdd: (Action.MachineAdded) -> Unit, onClose: () -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
     var address by rememberSaveable { mutableStateOf("") }
     var user by rememberSaveable { mutableStateOf("") }
-    val machine = OwnMachine.of(name, address, user)
+    // A secret: never in the screen's saved state. Null: this phone's own key.
+    var key by remember { mutableStateOf<String?>(null) }
+    val refused = remember(key) { key?.let { text -> GivenKey.read(text, onRefused = { it }) { null } } }
+    val machine = OwnMachine.of(name, address, user)?.takeIf { refused == null }
     val plain = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri)
     OpenCodeAlertDialog(
         onDismissRequest = onClose,
@@ -96,10 +101,23 @@ internal fun AddMachine(onAdd: (OwnMachine) -> Unit, onClose: () -> Unit) {
                 OpenCodeTextField(address, { address = it }, Modifier.fillMaxWidth().testTag("machine-address"), label = stringResource(R.string.terminals_machine_address), singleLine = true, keyboardOptions = plain)
                 OpenCodeTextField(user, { user = it }, Modifier.fillMaxWidth().testTag("machine-user"), label = stringResource(R.string.terminals_machine_user), singleLine = true, keyboardOptions = plain)
                 OpenCodeTextField(name, { name = it }, Modifier.fillMaxWidth().testTag("machine-name"), label = stringResource(R.string.terminals_machine_name), singleLine = true)
+                val brought = key
+                if (brought == null) {
+                    TextButton(onClick = { key = "" }) { Text(stringResource(R.string.terminals_machine_own_key)) }
+                } else {
+                    OpenCodeTextField(brought, { key = it }, Modifier.fillMaxWidth().testTag("machine-key"), label = stringResource(R.string.terminals_machine_private_key), maxLines = 4, keyboardOptions = plain)
+                    val words = when (refused?.takeIf { brought.isNotBlank() }) {
+                        GivenKey.Refused.Unreadable -> R.string.terminals_machine_key_unreadable
+                        GivenKey.Refused.HasPassphrase -> R.string.terminals_machine_key_passphrase
+                        null -> R.string.terminals_machine_key_words
+                    }
+                    Text(stringResource(words), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
+                    TextButton(onClick = { key = null }) { Text(stringResource(R.string.terminals_machine_phone_key)) }
+                }
             }
         },
         confirmButton = {
-            TextButton(enabled = machine != null, onClick = { machine?.let(onAdd) }) { Text(stringResource(ai.opencode.core.R.string.common_add)) }
+            TextButton(enabled = machine != null, onClick = { machine?.let { onAdd(Action.MachineAdded(it, key?.let(::BroughtKey))) } }) { Text(stringResource(ai.opencode.core.R.string.common_add)) }
         },
         dismissButton = { TextButton(onClick = onClose) { Text(stringResource(ai.opencode.core.R.string.common_cancel)) } },
     )
