@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">무료 모델</string>
     <string name="settings_start_brain_here_note">내 컴퓨터에서 실행되니 비용이 없어요. 방법을 알려드릴게요</string>
     <string name="settings_start_keep_title">채팅과 파일은 모두 내 것으로 남아요.</string>
+    <string name="settings_start_keep_note">보내는 내용은 내가 고른 모델과 켜 둔 커넥터로 전달돼요.</string>
     <string name="settings_start_keep_action">메시지를 보내고 경로를 지켜보세요.</string>
     <string name="settings_start_hands_title">도구를 연결하세요.</string>
     <string name="settings_start_hands_intro">사용할 항목을 선택하세요. 나중에 바꿀 수 있어요.</string>
