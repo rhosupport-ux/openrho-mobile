@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Փոստը այս սարքում (%1$s)</string>
+    <string name="settings_phone_mail_intro">Այս սարքը (%1$s) ինքն է բերում ձեր փոստը, և նրա մոդելը ասում է, թե ինչն է ձեզ պետք։ Մեզ կամ ձեր համակարգչին ոչինչ չի ուղարկվում։</string>
+    <string name="settings_phone_mail_no_model">Ստացեք մոդել, և այն կասի, թե ինչն է կարևոր։</string>
+    <string name="settings_phone_mail_check">Ստուգել հիմա</string>
+    <string name="settings_phone_mail_checking">Ստուգվում է…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Վերջին հայացքը՝ %1$s</string>
+    <string name="settings_phone_mail_by_itself">Ստուգի ինքը</string>
+    <string name="settings_phone_mail_by_itself_footer">Մոտավորապես ամեն 15 րոպեն մեկ, ավելի հազվադեպ, երբ հեռախոսը անշարժ է։ Երբ որևէ բան ձեզ պետք լինի, ծանուցում կստանաք։</string>
+    <string name="settings_phone_mail_no_notices">Այս հավելվածի ծանուցումները անջատված են, ուստի դրանք չեք ստանա։ Միացրեք դրանք Android-ի կարգավորումներում։</string>
+    <string name="settings_phone_mail_matters">Ձեզ է պետք</string>
+    <string name="settings_phone_mail_unsorted">Դեռ չի դասավորվել</string>
+    <string name="settings_phone_mail_rest">Շտապ ոչինչ չկա (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Մոդելն ասում է՝ %1$s</string>
+    <string name="settings_phone_mail_no_sender">Ուղարկող չկա</string>
+    <string name="settings_phone_mail_no_subject">Թեմա չկա</string>
+    <string name="settings_phone_mail_boxes">Փոստարկղեր</string>
+    <string name="settings_phone_mail_add">Ավելացնել փոստարկղ</string>
+    <string name="settings_phone_mail_address">Էլ. փոստի հասցե</string>
+    <string name="settings_phone_mail_app_password">Հավելվածի գաղտնաբառ</string>
+    <string name="settings_phone_mail_server">Սերվեր, օրինակ՝ imap.example.com</string>
+    <string name="settings_phone_mail_port">Պորտ</string>
+    <string name="settings_phone_mail_reads_only">Այն միայն կարդում է․ ձեր փոստարկղում ոչինչ չի փոխվում, և նամակները մնում են չկարդացված։ Գաղտնաբառը մնում է այս սարքում (%1$s)։</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Հավելվածի գաղտնաբառը այն գաղտնաբառն է, որ %1$s-ը ստեղծում է միայն այս հավելվածի համար։ Այն կարող եք ցանկացած ժամանակ չեղարկել այնտեղ։ Այն մնում է այս սարքում (%2$s)։</string>
+    <string name="settings_phone_mail_make_password">Ինչպես ստեղծել %1$s-ում</string>
+    <string name="settings_phone_mail_no_password_here">%1$s-ը հավելվածներին թույլ է տալիս մտնել միայն իր մուտքի էջով։ Սա այստեղ դեռ չի աշխատում։</string>
+    <string name="settings_phone_mail_read_why">Կարդացեք պատճառը %1$s-ում</string>
+    <string name="settings_phone_mail_server_more">Ձեր փոստային ընկերության օգնության էջը նշում է նրա IMAP սերվերը։ Պորտը գրեթե միշտ 993 է։</string>
+    <string name="settings_phone_mail_remove">Հեռացնել</string>
+    <string name="settings_phone_mail_remove_title">Հեռացնե՞լ այս փոստարկղը։</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s-ի գաղտնաբառը և դրանով կարդացված ամեն ինչ դուրս է գալիս այս սարքից (%2$s)։ Ձեր փոստը մնում է այնտեղ, որտեղ կա։</string>
+    <string name="settings_phone_mail_keep">Պահել</string>
+</resources>

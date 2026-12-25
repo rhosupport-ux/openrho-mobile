@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Նիստերի գործարկումներ</string>
     <string name="system_channel_session_updates">Նիստերի թարմացումներ</string>
     <string name="system_channel_shared_items">Կիսված տարրեր</string>
+    <string name="system_channel_mail">Փոստ</string>
     <string name="system_channel_push_attention">Սպասում է ձեզ</string>
     <string name="system_channel_push_finished">Ավարտվել է</string>
     <string name="system_channel_push_failed">Չհաջողվեց</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Նիստեր</string>
     <string name="system_share_pinned_header">Ամրացված</string>
     <string name="system_share_recents_header">Վերջինները</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d նամակ ձեզ է պետք</item>
+        <item quantity="other">%1$d նամակ ձեզ է պետք</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d նոր նամակ</item>
+        <item quantity="other">%1$d նոր նամակ</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Դեռ չի դասավորվել։ Բացեք էջը՝ տեսնելու, թե ինչն է կարևոր։</string>
 </resources>
