@@ -131,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Adja hozzá saját %1$s API kulcsát, hogy ez a %2$s hívásokat indíthasson.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Ez a telefon most nem tudja szöveggé alakítani a beszédet. Próbálja újra egy pillanat múlva.</string>
     <string name="voice_error_microphone_denied">Engedje meg a mikrofon használatát a Beállításokban, hogy beszélhessen az ügynökével.</string>
     <string name="voice_error_audio_format_unavailable">A hangeszköz formátuma nem támogatott.</string>
     <string name="voice_error_audio_engine_rejected">Nem sikerült elindítani a hívás hangját. Próbálja újra egy kis idő múlva.</string>
@@ -198,16 +199,36 @@
     <string name="voice_maker_problem_check_key">Kulcs ellenőrzése</string>
     <string name="voice_maker_problem_add_key">Kulcs hozzáadása a számítógépén</string>
     <string name="voice_maker_problem_no_credit">Elfogyott a kredit</string>
+    <string name="voice_maker_problem_busy">Foglalt. Próbálja újra egy pillanat múlva</string>
+    <string name="voice_maker_problem_too_long">Túl hosszú neki</string>
+    <string name="voice_maker_problem_unsupported">Ezzel a modellel nem lehetséges</string>
+    <string name="voice_maker_problem_maker_down">Nem válaszol</string>
     <string name="voice_maker_says_key_refused">%1$s nem fogadta el a kulcsot a számítógépén.</string>
     <string name="voice_maker_says_no_key">%1$s nem rendelkezik kulccsal a számítógépén.</string>
     <string name="voice_maker_says_no_credit">%1$s kreditje elfogyott.</string>
+    <string name="voice_maker_says_busy">%1$s most foglalt.</string>
     <string name="voice_maker_says_too_long">%1$s nem tudott ennyi szöveget felolvasni.</string>
     <string name="voice_maker_says_unsupported">%1$s nem tud ezzel a hanggal felolvasni.</string>
+    <string name="voice_maker_says_maker_down">%1$s nem válaszol.</string>
+    <string name="voice_maker_says_no_answer">%1$s nem válaszolt.</string>
     <string name="voice_maker_needs_newer_openrho">A számítógépnek újabb OpenRho kell.</string>
     <string name="voice_maker_reads_instead">%1$s Ezt a(z) %2$s olvassa fel.</string>
+    <string name="voice_maker_writes_instead">%1$s Az Ön %2$s ezt jegyezte fel.</string>
+    <string name="voice_maker_error_broken">A hangot nem sikerült befejezni</string>
     <string name="voice_maker_error_needs_update">Frissítse az OpenRho-t a számítógépen</string>
+    <string name="voice_maker_sample_text">Üdvözlöm, készen állok a válaszai felolvasására.</string>
+    <string name="voice_maker_price_see">Ár: lásd %1$s</string>
+    <string name="voice_maker_price_free">Ingyenes</string>
+    <string name="voice_maker_price_hour">óránként</string>
+    <string name="voice_maker_price_a_unit">%1$s alatt</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s be, %2$s ki %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kredit / %2$s</item>
         <item quantity="other">%1$s kredit / %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d hang</item>
+        <item quantity="other">%1$d hang</item>
     </plurals>
 </resources>

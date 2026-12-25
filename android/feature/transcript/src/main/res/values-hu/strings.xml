@@ -192,6 +192,10 @@
         <item quantity="one">%1$d ügynök megkérdezve</item>
         <item quantity="other">%1$d ügynök megkérdezve</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s használva %2$d alkalommal</item>
+        <item quantity="other">%1$s használva %2$d alkalommal</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Kérdés</string>
