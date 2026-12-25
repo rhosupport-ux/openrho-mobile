@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: 40b596778fdefb51f122f9b0639658a1bcac946e, path: theirs, persist-credentials: false }
+        with: { ref: 38c15318de14e822d815a34b42dac7c94d08ecb5, path: theirs, persist-credentials: false }
       - run: |
           echo APP=theirs >> "$GITHUB_ENV"
           [ '${{ matrix.app }}' = lit ] || sed -i 's/val shown = Lit/val shown = Dotted/' theirs/android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/RhoOrbView.kt
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: 40b596778fdefb51f122f9b0639658a1bcac946e, path: app, persist-credentials: false }
+        with: { ref: 38c15318de14e822d815a34b42dac7c94d08ecb5, path: app, persist-credentials: false }
       - name: Build, test, film
         run: |
           set +e; mkdir -p out; top=$PWD
