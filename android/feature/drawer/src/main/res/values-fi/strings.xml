@@ -22,22 +22,22 @@
     <string name="drawer_for_you_open_action">Katso, mitä agenttisi näyttävät ja kysyvät sinulta</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Sulje istuntoluettelo</string>
+    <string name="drawer_close_description">Sulje keskusteluluettelo</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Poistetaanko ”%1$s”?</string>
-    <string name="drawer_delete_session_message">Istunto poistetaan palvelimelta kaikilta asiakkailta.</string>
-    <string name="drawer_new_session">Uusi istunto</string>
+    <string name="drawer_delete_session_message">Tämä poistaa keskustelun palvelimesta kaikista päätelaitteista.</string>
+    <string name="drawer_new_session">Uusi keskustelu</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Istunto</string>
+    <string name="drawer_side_chat">Keskustelu</string>
     <string name="drawer_side_code">Koodi</string>
-    <string name="drawer_side_label">Istunto tai koodi</string>
+    <string name="drawer_side_label">Keskustelu tai koodi</string>
     <string name="drawer_start_voice_call_description">Aloita äänipuhelu</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Arkistoidut</string>
     <string name="drawer_archived_search_placeholder">Hae arkistoiduista</string>
-    <string name="drawer_archived_empty">Ei arkistoituja istuntoja</string>
+    <string name="drawer_archived_empty">Ei arkistoituja keskusteluja</string>
     <string name="drawer_no_results">Ei tuloksia</string>
 
     <!-- Session row actions -->
@@ -63,21 +63,21 @@
     <string name="drawer_section_older">Vanhemmat</string>
     <string name="drawer_show_all">Näytä kaikki</string>
     <string name="drawer_all_projects">Kaikki projektit</string>
-    <string name="drawer_new_session_in_project">Uusi istunto projektissa %1$s</string>
+    <string name="drawer_new_session_in_project">Uusi keskustelu kohteessa %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d istunto</item>
-        <item quantity="other">%1$d istuntoa</item>
+        <item quantity="one">%1$d keskustelu</item>
+        <item quantity="other">%1$d keskustelua</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Selaa lukemattomia ja odottavia istuntoja pyyhkäisemällä</string>
+    <string name="drawer_catch_up_open_action">Vieritä lukemattomien ja odottelevien keskustelujen läpi</string>
     <string name="drawer_mark_all_read">Merkitse kaikki luetuiksi</string>
     <string name="drawer_whats_new">Uutta</string>
     <string name="drawer_whats_new_hide">Piilota</string>
-    <string name="drawer_empty_title">Ei istuntoja</string>
-    <string name="drawer_empty_message">Aloita valitsemalla Uusi istunto.</string>
+    <string name="drawer_empty_title">Ei vielä keskusteluja</string>
+    <string name="drawer_empty_message">Aloita yksi kohdasta Uusi keskustelu.</string>
     <string name="drawer_search_no_results_title">Ei tuloksia haulle ”%1$s”</string>
     <string name="drawer_search_no_results_message">Tarkista oikeinkirjoitus tai kokeile uutta hakua.</string>
-    <string name="drawer_load_more_description">Ladataan lisää istuntoja</string>
-    <string name="drawer_load_more_failed">Lisäistuntojen lataus epäonnistui</string>
+    <string name="drawer_load_more_description">Ladataan lisää keskusteluja</string>
+    <string name="drawer_load_more_failed">Lisää keskusteluja ei voitu ladata</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Peruuta valinta</string>
@@ -87,23 +87,23 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Lisää vaihtoehtoja</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">Poistetaanko %1$d istunto?</item>
-        <item quantity="other">Poistetaanko %1$d istuntoa?</item>
+        <item quantity="one">Poistetaanko %1$d keskustelua?</item>
+        <item quantity="other">Poistetaanko %1$d keskustelua?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Istunnot poistetaan palvelimelta kaikilta asiakkailta.</string>
+    <string name="drawer_delete_sessions_message">Tämä poistaa ne palvelimesta kaikista päätelaitteista.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Lukemattomat</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Avaa istunnot</string>
+    <string name="drawer_button_open_sessions_description">Avaa keskustelut</string>
     <string name="drawer_button_hide_sidebar_description">Piilota sivuvalikko</string>
     <string name="drawer_button_show_sidebar_description">Näytä sivuvalikko</string>
-    <string name="drawer_button_attention_state">Istunnossa tarvitaan sinua</string>
-    <string name="drawer_button_unread_state">Lukemattomia istuntoja</string>
+    <string name="drawer_button_attention_state">Keskustelu tarvitsee vastaustasi</string>
+    <string name="drawer_button_unread_state">Lukemattomat keskustelut</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Hae istuntoja</string>
+    <string name="drawer_search_description">Etsi keskusteluja</string>
     <string name="drawer_search_cancel_description">Peruuta haku</string>
 
     <!-- Pin drop zone -->
@@ -149,22 +149,22 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Istunnon ”%1$s” poistaminen epäonnistui.</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">%1$d istunnon poistaminen epäonnistui</item>
-        <item quantity="other">%1$d istunnon poistaminen epäonnistui</item>
+        <item quantity="one">%1$d keskustelua ei voitu poistaa</item>
+        <item quantity="other">%1$d keskustelua ei voitu poistaa</item>
     </plurals>
     <string name="drawer_archive_error">Istunnon ”%1$s” arkistointi epäonnistui.</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">%1$d istunnon arkistointi epäonnistui</item>
-        <item quantity="other">%1$d istunnon arkistointi epäonnistui</item>
+        <item quantity="one">%1$d keskustelua ei voitu arkistoida</item>
+        <item quantity="other">%1$d keskustelua ei voitu arkistoida</item>
     </plurals>
     <string name="drawer_unarchive_error">Istunnon ”%1$s” palautus arkistosta epäonnistui.</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">%1$d istunnon palautus arkistosta epäonnistui</item>
-        <item quantity="other">%1$d istunnon palautus arkistosta epäonnistui</item>
+        <item quantity="one">%1$d keskustelua ei voitu palauttaa arkistosta</item>
+        <item quantity="other">%1$d keskustelua ei voitu palauttaa arkistosta</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Uusi istunto</string>
+    <string name="drawer_session_activity_new_session">Uusi keskustelu</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">nyt</string>
@@ -183,12 +183,12 @@
     <string name="drawer_date_yesterday">Eilen</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Auta minua parantamaan istuntonäkymää. Näytä, mitä löydät, ja selitä muutokset.</string>
+    <string name="drawer_appearance_preview_user_text">Auta minua parantamaan keskustelunäkymää. Näytä löytämäsi ja selitä muutokset.</string>
     <string name="drawer_appearance_preview_assistant_text">Löysin asetteluongelman tiedostosta `SessionView.swift`. Keskusteluloki ja viestikenttä jakavat käytettävissä olevan korkeuden, joten näppäimistö on hyvä rasitustesti.</string>
     <string name="drawer_appearance_preview_changes_heading">Mitä muuttaisin</string>
     <string name="drawer_appearance_preview_change_composer">Pidä viestikenttä näppäimistön yläpuolella.</string>
     <string name="drawer_appearance_preview_change_scroll">Säilytä vierityskohta tekstin saapuessa.</string>
     <string name="drawer_appearance_preview_change_tools">Tee **työkalujen etenemisestä** helposti silmäiltävää.</string>
     <string name="drawer_notifications_change_error">Ilmoitusasetusten muuttaminen epäonnistui. Yritä uudelleen.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Palvelimesi tarvitsee uudemman OpenRho-version.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Tietokoneesi tarvitsee uudemman OpenRho-version.</string>
 </resources>

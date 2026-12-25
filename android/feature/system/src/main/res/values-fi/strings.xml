@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_new_session">Uusi istunto</string>
+    <string name="system_new_session">Uusi keskustelu</string>
     <string name="system_start_call">Aloita puhelu</string>
-    <string name="system_open_session">Avaa istunto</string>
+    <string name="system_open_session">Avaa keskustelu</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valittu</string>
-    <string name="system_last_viewed_session">Viimeksi katsottu istunto</string>
+    <string name="system_last_viewed_session">Viimeksi nähty keskustelu</string>
 
     <!-- Quick actions (launcher shortcuts) -->
-    <string name="system_quick_action_session_fallback">Istunto</string>
+    <string name="system_quick_action_session_fallback">Keskustelu</string>
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
     <!-- Shortcuts and Ask OpenRho -->
-    <string name="system_session_type_name">Istunto</string>
+    <string name="system_session_type_name">Keskustelu</string>
     <string name="system_project_type_name">Projekti</string>
-    <string name="system_intent_open_session_description">Avaa istunnon OpenRhossa.</string>
-    <string name="system_intent_new_session_description">Aloittaa uuden istunnon OpenRhossa.</string>
+    <string name="system_intent_open_session_description">Avaa keskustelun OpenRhoon.</string>
+    <string name="system_intent_new_session_description">Aloittaa uuden keskustelun OpenRhoon.</string>
     <string name="system_intent_start_voice_call_title">Aloita äänipuhelu</string>
-    <string name="system_intent_start_voice_call_description">Aloittaa äänipuhelun OpenRhon kanssa istunnossa. Jos istuntoa ei ole valittu, puhelu alkaa viimeksi katsomassasi istunnossa.</string>
+    <string name="system_intent_start_voice_call_description">Aloittaa äänipuhelun OpenRhon kanssa keskustelussa. Jos keskustelua ei ole, puhelu alkaa viimeksi nähdymmässä.</string>
     <string name="system_intent_background_call_title">Aloita äänipuhelu taustalla</string>
     <string name="system_intent_background_call_description">Aloittaa äänipuhelun OpenRhon kanssa avaamatta sovellusta. Puhelu näkyy tilapalkissa ja lukitusnäytöllä.</string>
     <string name="system_delivery_type_name">Lähetystapa</string>
     <string name="system_delivery_steer">Ohjaa</string>
     <string name="system_delivery_queue">Lisää jonoon</string>
     <string name="system_ask_title">Kysy OpenRholta</string>
-    <string name="system_ask_description">Lähettää viestin OpenRho-istuntoon avaamatta sovellusta.</string>
+    <string name="system_ask_description">Lähettää viestin OpenRho-keskusteluun avaamatta sovellusta.</string>
     <string name="system_ask_message_title">Viesti</string>
     <string name="system_ask_message_placeholder">Mitä OpenRhon pitäisi tehdä?</string>
-    <string name="system_ask_session_title">Istunto</string>
-    <string name="system_ask_started_new_session">Uusi istunto aloitettu projektissa %1$s</string>
+    <string name="system_ask_session_title">Keskustelu</string>
+    <string name="system_ask_started_new_session">Aloitettiin uusi keskustelu kohteessa %1$s</string>
     <string name="system_ask_queued_for">Lisätty istunnon ”%1$s” jonoon</string>
     <string name="system_ask_sent_to">Lähetetty istuntoon ”%1$s”</string>
-    <string name="system_ask_your_session">istuntosi</string>
+    <string name="system_ask_your_session">sinun keskustelusi</string>
     <string name="system_ask_no_server">Avaa ensin OpenRho ja yhdistä palvelimeen.</string>
-    <string name="system_ask_no_project">Avaa ensin OpenRho ja aloita istunto.</string>
+    <string name="system_ask_no_project">Avaa OpenRho ja aloita ensin keskustelu.</string>
     <string name="system_ask_empty_message">Ei lähetettävää.</string>
     <!-- The server's error message follows. -->
     <string name="system_ask_send_failed">Lähetys OpenRhoen epäonnistui. %1$s</string>
@@ -56,7 +56,7 @@
     <string name="system_recording_stopped">Äänitys lopetettu</string>
     <string name="system_recording_stop">Lopeta äänitys</string>
     <string name="system_recording_stop_title">Lopeta äänitys</string>
-    <string name="system_recording_new_session">Uusi istunto</string>
+    <string name="system_recording_new_session">Uusi keskustelu</string>
 
     <!-- Live Updates: session run -->
     <string name="system_session_working">Työskennellään</string>
@@ -76,8 +76,8 @@
     <!-- Notification channels -->
     <string name="system_channel_voice_calls">Äänipuhelut</string>
     <string name="system_channel_recording">Äänitys</string>
-    <string name="system_channel_session_runs">Istuntojen suoritukset</string>
-    <string name="system_channel_session_updates">Istuntojen päivitykset</string>
+    <string name="system_channel_session_runs">Keskustelujen ajot</string>
+    <string name="system_channel_session_updates">Keskustelujen päivitykset</string>
     <string name="system_channel_shared_items">Jaetut kohteet</string>
     <string name="system_channel_push_attention">Vaatii huomiota</string>
     <string name="system_channel_push_finished">Valmis</string>
@@ -140,14 +140,14 @@
     <string name="system_push_action_open">Avaa</string>
     <string name="system_push_hint_answer">Kirjoita oma vastaus</string>
     <string name="system_push_hint_reply">Vastaa OpenRholle</string>
-    <string name="system_push_send_failed">Lähetys epäonnistui. Avaa istunto napauttamalla.</string>
+    <string name="system_push_send_failed">Lähetys epäonnistui. Napauta avataksesi keskustelu.</string>
 
     <!-- Share sheet: notifications -->
     <string name="system_share_continue_notification_body">Jatka OpenRhossa napauttamalla</string>
 
     <!-- Share sheet -->
-    <string name="system_share_your_server">palvelimesi</string>
-    <string name="system_share_new_session_in_project">Uusi istunto · %1$s</string>
+    <string name="system_share_your_server">omakone</string>
+    <string name="system_share_new_session_in_project">Uusi keskustelu · %1$s</string>
     <string name="system_share_save_failed_message">Yritä uudelleen. Jos ongelma jatkuu, vapauta laitteen tallennustilaa.</string>
     <!-- The session's title, then its project. -->
     <string name="system_share_session_chip_description">%1$s, %2$s</string>
@@ -176,20 +176,20 @@
     <string name="system_share_save_failed_title">Tallennus OpenRhoa varten epäonnistui</string>
     <string name="system_share_continue_description">Jatka OpenRhossa</string>
     <string name="system_share_no_server_title">Yhdistä ensin palvelimeen</string>
-    <string name="system_share_no_server_message">Avaa OpenRho, yhdistä palvelimeesi ja jaa uudelleen.</string>
+    <string name="system_share_no_server_message">Avaa OpenRho ja yhdistä omaan koneeseesi, ja jaa uudelleen.</string>
     <string name="system_share_send_later">Lähetä myöhemmin</string>
     <string name="system_share_saved_continue">Tallennettu. Jatka avaamalla OpenRho</string>
     <string name="system_share_loading_description">Ladataan jaettuja kohteita</string>
     <string name="system_share_image_description">Kuva</string>
     <string name="system_share_image_position_description">Kuva %1$d / %2$d</string>
-    <string name="system_share_search_sessions_description">Hae istuntoja</string>
-    <string name="system_share_new_session_in_project_description">Uusi istunto projektissa %1$s</string>
+    <string name="system_share_search_sessions_description">Etsi keskusteluja</string>
+    <string name="system_share_new_session_in_project_description">Uusi keskustelu kohteessa %1$s</string>
     <string name="system_share_choose_project_description">Valitse istunnon projekti</string>
     <string name="system_share_message_placeholder">Viesti</string>
     <string name="system_share_sent_to">Lähetetty kohteeseen %1$s</string>
     <string name="system_share_sending_description">Lähetetään</string>
     <string name="system_share_sent_description">Lähetetty</string>
-    <string name="system_share_sessions_title">Istunnot</string>
+    <string name="system_share_sessions_title">Keskustelut</string>
     <string name="system_share_pinned_header">Kiinnitetyt</string>
     <string name="system_share_recents_header">Viimeaikaiset</string>
 </resources>
