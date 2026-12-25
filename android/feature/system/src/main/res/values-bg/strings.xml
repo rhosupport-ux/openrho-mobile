@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Изпълнение на чата</string>
     <string name="system_channel_session_updates">Актуализации на чата</string>
     <string name="system_channel_shared_items">Споделени елементи</string>
+    <string name="system_channel_mail">Поща</string>
     <string name="system_channel_push_attention">Нуждае се от вас</string>
     <string name="system_channel_push_finished">Завършено</string>
     <string name="system_channel_push_failed">Неуспешно</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Чатове</string>
     <string name="system_share_pinned_header">Закачени</string>
     <string name="system_share_recents_header">Последни</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d писмо се нуждае от вас</item>
+        <item quantity="other">%1$d писма се нуждаят от вас</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d ново писмо</item>
+        <item quantity="other">%1$d нови писма</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Още не е подредено. Отворете страницата, за да видите кое е важно.</string>
 </resources>

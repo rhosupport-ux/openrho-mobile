@@ -35,4 +35,19 @@
     <string name="local_connector_full">%1$d инструмента са включени, и модел на телефона не може да държи още повече отделно. Първо изключете едно.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Това %1$s не може да запази това. Проверете дали има свободно място.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Тази кутия вече е тук.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Тази кутия не можа да се запише на това устройство (%1$s). Остава ли място?</string>
+    <string name="local_mail_refused_app_password">%1$s не я прие. Иска парола за приложение, а не тази, с която влизате.</string>
+    <string name="local_mail_refused">Сървърът не прие този адрес и парола. Някои компании искат парола за приложение.</string>
+    <string name="local_mail_no_passwords">%1$s пуска приложения само през собствената си страница за вход. Тук това още не работи.</string>
+    <string name="local_mail_not_mail">%1$s не отговори като пощенски сървър. Проверете името на сървъра.</string>
+    <string name="local_mail_not_safe">%1$s не можа да докаже кой е, затова паролата ви не беше изпратена.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Това устройство (%1$s) няма интернет в момента.</string>
+    <string name="local_mail_no_server">Няма сървър с име %1$s. Проверете името му и вашия интернет.</string>
+    <string name="local_mail_silent">%1$s не отговори. Опитайте отново след малко.</string>
+    <string name="local_mail_broke_off">Връзката с %1$s прекъсна. Опитайте отново.</string>
 </resources>
