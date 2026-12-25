@@ -220,4 +220,9 @@
     <string name="settings_whatsnew_entry_talk_while_detail_2">Ask for something new and it waits until the work is done. Only your clear word stops the work.</string>
     <string name="settings_whatsnew_entry_talk_while_detail_3">When the work ends, the call tells you. Needs OpenRho 2.6 or later on your computer.</string>
     <string name="settings_whatsnew_entry_talk_while_example">“How far are you?”</string>
+    <string name="settings_whatsnew_entry_thumbs_title">A Thumb for an Answer</string>
+    <string name="settings_whatsnew_entry_thumbs_summary">Say with one tap whether an answer was good.</string>
+    <string name="settings_whatsnew_entry_thumbs_detail_1">After a thumb down, say what was wrong and let the model try again.</string>
+    <string name="settings_whatsnew_entry_thumbs_detail_2">With a RHOBEAR account, a thumb on one of our models goes to us and helps us make it better. The answer goes along only if you switch it on.</string>
+    <string name="settings_whatsnew_entry_thumbs_example">Tap the thumb under an answer</string>
 </resources>

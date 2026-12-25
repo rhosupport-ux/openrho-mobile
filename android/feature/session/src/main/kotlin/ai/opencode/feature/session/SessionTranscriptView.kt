@@ -197,7 +197,7 @@ fun SessionTranscriptView(
     modifier: Modifier = Modifier,
     /** Server Flow: the server dropped; Working holds still. */
     holdsWorking: Boolean = false,
-    /** False in Catch Up's preview, whose store answers no tap. */
+    /** The thumbs and Report. False in Catch Up's preview, whose store answers no tap. */
     offersReport: Boolean = true,
 ) {
     val context = LocalContext.current
@@ -720,6 +720,7 @@ object SessionTranscriptView {
         is TranscriptAction.ListenMoved -> Action.ListenMoved(action.seconds)
         TranscriptAction.ListenSpeedTapped -> Action.ListenSpeedTapped
         is TranscriptAction.ReportTapped -> Action.ReportTapped(action.replyID, action.texts)
+        is TranscriptAction.VoteTapped -> Action.VoteTapped(action.replyID, action.texts, action.vote)
         is TranscriptAction.QuoteTextTapped -> Action.QuoteTextTapped(action.text)
         is TranscriptAction.LinkMenu -> Action.LinkMenu(action.action, action.url)
         is TranscriptAction.LinkTapped -> Action.LinkTapped(action.url)

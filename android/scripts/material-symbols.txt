@@ -233,6 +233,10 @@ tag                                 # number
 terminal                            # apple.terminal, terminal
 text_format                         # textformat
 text_select_start                   # selection.pin.in.out, character.cursor.ibeam, text.cursor
+thumb_down                          # hand.thumbsdown
+thumb_down fill                     # hand.thumbsdown.fill
+thumb_up                            # hand.thumbsup
+thumb_up fill                       # hand.thumbsup.fill
 toggle_off                          # capsule
 toggle_on                           # switch.2
 touch_app                           # hand.tap
