@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Gratis, en tu %1$s</string>
     <string name="settings_voice_page_free_note">Android te escucha y habla; responde el propio modelo de este chat. Sin clave.</string>
     <string name="settings_voice_page_free_footer">Rho habla con la voz que elijas en Habla.</string>
-    <string name="settings_voice_page_free_value">El modelo de tu sesión</string>
+    <string name="settings_voice_page_free_value">El modelo de tu chat</string>
     <string name="settings_voice_page_own_key_note">Con tu clave de %1$s</string>
     <string name="settings_voice_page_speaks_talk">En una llamada en vivo</string>
     <string name="settings_voice_page_speaks_aloud">Leer respuestas en voz alta</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">Esa es una clave de Google. Las llamadas de Google funcionan a través de tu ordenador: añade la clave allí.</string>
     <string name="settings_voice_page_key_chat">Esa es una clave de %1$s. La voz necesita una clave de OpenAI.</string>
     <string name="settings_voice_page_read_answers">Leer respuestas en voz alta</string>
-    <string name="settings_voice_page_read_answers_footer">Cada respuesta terminada de la sesión que estés viendo se lee sola. Un toque en el altavoz de debajo la detiene.</string>
+    <string name="settings_voice_page_read_answers_footer">Todas las respuestas terminadas del chat que estás viendo se leen por sí solas. Un toque en el altavoz de debajo la detiene.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Gratis. Lo que dices se escribe en tu %1$s.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Gratis. Tu %1$s ya trae las voces.</string>
-    <string name="settings_voice_page_maker_on_computer">En tu servidor</string>
+    <string name="settings_voice_page_maker_on_computer">En tu ordenador</string>
     <string name="settings_voice_page_maker_own_address">Tu propia dirección</string>
     <string name="settings_voice_page_maker_add_another">Añadir otro</string>
     <string name="settings_voice_page_maker_needs_key">Necesita una clave en tu ordenador</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Pidiendo a %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s no respondió.</string>
     <string name="settings_voice_page_maker_try_again">Volver a intentar</string>
-    <string name="settings_voice_page_maker_needs_update">Actualiza OpenRho en tu servidor para ver qué ofrece %1$s.</string>
+    <string name="settings_voice_page_maker_needs_update">Actualiza OpenRho en tu ordenador para ver qué ofrece %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">Elegir un modelo y luego una voz es cómo %1$s lee tus respuestas.</string>
     <string name="settings_voice_page_maker_hears_footer">Elegir un modelo es cómo %1$s escribe lo que dices.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s no lista modelos. Escribe el que quieras.</string>
