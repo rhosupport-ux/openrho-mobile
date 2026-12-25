@@ -1,0 +1,153 @@
+import ComposableArchitecture
+import Foundation
+import Testing
+@testable import OpenCode
+
+/// The page of all terminals. The same as Android's TerminalsFeatureTests.kt.
+@MainActor
+struct TerminalsFeatureTests {
+  private let studio = OpenCodeServer(url: "http://studio.invalid:4096", username: "u", password: "a", name: "Studio")
+  private let laptop = OpenCodeServer(url: "http://laptop.invalid:4096", username: "u", password: "b", name: "Laptop")
+  private let named = Terminal(key: "tmux:a", name: "claude-a", tmux: .init(session: "claude-a", window: "main", index: 0))
+  private let window = Terminal(key: "tmux:b", tmux: .init(session: "work", window: "logs", index: 2))
+  private let running = Terminal(key: "pty:c", id: "pty_c", title: "zsh")
+
+  private let now = LockIsolated(Date(timeIntervalSince1970: 1_800_000_000))
+  private let asked = LockIsolated(0)
+  private let answer = LockIsolated(PhoneLock.Answer.opened)
+  private let opened = LockIsolated<[TerminalOpening]>([])
+  private let reads = LockIsolated(0)
+  private let lists = LockIsolated<[String: Result<[Terminal], OpenCodeClientError>]>([:])
+
+  private func store(_ saved: OpenCodeServer..., clock: any Clock<Duration> = TestClock()) -> TestStoreOf<TerminalsFeature> {
+    let store = TestStore(initialState: TerminalsFeature.State(current: studio, saved: [studio] + saved)) {
+      TerminalsFeature()
+    } withDependencies: {
+      $0.continuousClock = clock
+      $0.date = DateGenerator { [now] in now.value }
+      $0.phoneLock.open = { [asked, answer] _ in
+        asked.withValue { $0 += 1 }
+        return answer.value
+      }
+      $0.terminalsClient.list = { [reads, lists, all = [named, window, running]] server throws(OpenCodeClientError) in
+        reads.withValue { $0 += 1 }
+        return TerminalList(tmux: "ready", terminals: try (lists.value[server.persistenceID] ?? .success(all)).get())
+      }
+      $0.terminalsClient.open = { [opened, named] _, opening throws(OpenCodeClientError) in
+        opened.withValue { $0.append(opening) }
+        if opening.tmux != nil { throw Self.failure(409, "tmux_missing") }
+        var terminal = named
+        terminal.id = "pty_a"
+        return terminal
+      }
+    }
+    store.exhaustivity = .off
+    return store
+  }
+
+  private nonisolated static func failure(_ status: Int, _ refusal: String? = nil) -> OpenCodeClientError {
+    var error = OpenCodeClientError(message: "")
+    error.statusCode = status
+    error.refusal = refusal
+    return error
+  }
+
+  private func id(_ server: OpenCodeServer, _ terminal: Terminal) -> String { TerminalsFeature.Tile(server: server, terminal: terminal).id }
+
+  @Test func nothingIsAskedOfAComputerBeforeThePhoneIsUnlocked() async {
+    answer.setValue(.stayedShut)
+    let store = store()
+    await store.send(.task)
+    await store.receive(\.lockAnswered)
+    #expect(store.state.lock == .shut)
+    answer.setValue(.noLock)
+    await store.send(.unlockTapped)
+    await store.receive(\.lockAnswered)
+    #expect(store.state.lock == .noLock)
+    #expect(reads.value == 0)
+    await store.finish()
+  }
+
+  @Test func theLockIsAskedOnceAnHour() async {
+    let store = store()
+    await store.send(.task)
+    await store.receive(\.listed)
+    await store.send(.sceneChanged(isActive: false))
+    now.withValue { $0 += 3_500 }
+    await store.send(.sceneChanged(isActive: true))
+    #expect(asked.value == 1)
+    await store.send(.tileTapped(id(studio, running)))
+    await store.send(.sceneChanged(isActive: false))
+    now.withValue { $0 += 200 }
+    await store.send(.sceneChanged(isActive: true))
+    // The open shell is not shown behind the question.
+    #expect(store.state.shell == nil)
+    await store.receive(\.lockAnswered)
+    #expect(asked.value == 2)
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
+  @Test(arguments: [401: TerminalsFeature.Reach.signInFailed, 403: .notAllowed, 404: .unsupported, 500: .off])
+  func eachComputerSaysWhyItShowsNothing(status: Int, reach: TerminalsFeature.Reach) async {
+    lists.setValue([laptop.persistenceID: .failure(Self.failure(status))])
+    let store = store(laptop)
+    await store.send(.task)
+    await store.receive(\.listed)
+    await store.receive(\.listed)
+    #expect(store.state.computers.map(\.reach) == [.here, reach])
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
+  @Test func tilesStayWhenOneAnswerIsLost() async {
+    let clock = TestClock()
+    let store = store(clock: clock)
+    await store.send(.task)
+    await store.receive(\.listed)
+    lists.setValue([studio.persistenceID: .failure(Self.failure(503))])
+    await clock.advance(by: .seconds(3))
+    await store.receive(\.listed)
+    #expect(store.state.computers[0].reach == .off)
+    #expect(store.state.computers[0].terminals.count == 3)
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
+  @Test func aTapOpensByNameElseByWindowElseAsItStands() async {
+    let store = store()
+    await store.send(.task)
+    await store.receive(\.listed)
+    await store.send(.tileTapped(id(studio, named)))
+    await store.receive(\.opened)
+    #expect(store.state.shell?.terminal.id == "pty_a")
+    await store.send(.shellClosed)
+    await store.send(.tileTapped(id(studio, window)))
+    await store.receive(\.openFailed)
+    #expect(store.state.shell == nil)
+    #expect(store.state.trouble == "tmux isn’t installed on this computer, so this one can’t open.")
+    await store.send(.tileTapped(id(studio, running)))
+    #expect(store.state.shell?.terminal.id == "pty_c")
+    #expect(opened.value == [TerminalOpening(name: "claude-a"), TerminalOpening(tmux: .init(session: "work", window: "2"))])
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
+  @Test func aSwipeGoesRoundAllOfThem() async {
+    var other = running
+    other.key = "pty:d"
+    other.id = "pty_d"
+    let second = other
+    lists.setValue([studio.persistenceID: .success([running, second])])
+    let store = store()
+    await store.send(.task)
+    await store.receive(\.listed)
+    await store.send(.tileTapped(id(studio, running)))
+    for (step, shown) in [(1, "pty_d"), (1, "pty_c"), (-1, "pty_d")] {
+      await store.send(.swiped(step))
+      #expect(store.state.shell?.terminal.id == shown)
+    }
+    await store.send(.disappeared)
+    await store.finish()
+  }
+}
