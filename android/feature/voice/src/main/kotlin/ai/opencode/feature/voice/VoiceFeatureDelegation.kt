@@ -20,6 +20,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.serialization.json.JsonObject
 
 private typealias Action = VoiceFeature.Action
 private typealias State = VoiceFeature.State
@@ -353,7 +354,7 @@ internal fun VoiceFeature.delegateToDelegator(
 
 /** Rho hears a reason in words, never silence: what went wrong is part of the answer. */
 private suspend fun chatsAnswer(call: VoiceCallEvent.FunctionCall, directory: String, tools: VoiceDelegatorTools): String = try {
-    RhoOmniChats.run(call.name, call.arguments, directory) { name, arguments ->
+    RhoOmniChats.run(call.name, call.arguments as? JsonObject ?: JsonObject(emptyMap()), directory) { name, arguments ->
         tools.run(VoiceDelegator.ToolCall(call.callID, name, arguments.toString()))
     }
 } catch (error: CancellationException) {
