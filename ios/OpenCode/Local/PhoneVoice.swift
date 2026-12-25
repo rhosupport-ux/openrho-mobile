@@ -65,7 +65,10 @@ nonisolated enum PhoneVoice {
               if stop.isAsked { throw CancellationError() }
               let voice = try self.voice ?? LocalVoice(folder: folder)
               self.voice = voice
+              let began = ContinuousClock.now
               let speech = voice.speak(text) { _ in !stop.isAsked }
+              let sound = Double(speech.samples.count) / Double(max(1, speech.sampleRate))
+              AppLog.voice.notice("The phone's voice made \(sound) s of sound in \((ContinuousClock.now - began).description)")
               letGoLater()
               if stop.isAsked { throw CancellationError() }
               guard !speech.samples.isEmpty else { throw VoiceSpeechError.broken }
