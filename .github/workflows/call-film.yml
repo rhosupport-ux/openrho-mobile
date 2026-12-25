@@ -1,0 +1,95 @@
+# Temporary: films the call as it is, in our app and in the MIT project it comes from, side by side. No key, no secret. Never merged.
+name: Call film (temporary)
+on:
+  push:
+    branches: [chore/call-film]
+permissions:
+  contents: read
+concurrency: { group: call-film, cancel-in-progress: true }
+jobs:
+  android:
+    strategy: { fail-fast: false, matrix: { app: [ours, theirs] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      STORE_SHOTS: shots
+      PKG: ${{ matrix.app == 'ours' && 'ai.rhobear.openrho.debug' || 'ai.opencode.mobilecode.debug' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - if: matrix.app == 'theirs'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { repository: anomalyco/opencode-mobile, ref: 34e14353b5925e324426523cb4be295436eaab98, path: theirs, persist-credentials: false }
+      - run: echo "APP=$([ '${{ matrix.app }}' = ours ] && echo . || echo theirs)" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with: { distribution: temurin, java-version: 17 }
+      - name: Build
+        run: cd $APP/android && for n in 1 2 3; do ./gradlew --no-daemon :app:assembleDebug --console=plain > $GITHUB_WORKSPACE/build.log 2>&1 && exit 0; sleep 40; done; { tail -40 $GITHUB_WORKSPACE/build.log; exit 1; }
+      - name: Boot an Android phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          yes | sdkmanager --install "system-images;android-35;google_apis;x86_64" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n walk -k "system-images;android-35;google_apis;x86_64" -d pixel_7 > /dev/null
+          nohup emulator -avd walk -no-audio -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 > emu.log 2>&1 &
+          sleep 15; pgrep -f "emulator.*walk|qemu" > /dev/null || { tail -30 emu.log; exit 1; }
+          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 emu.log; exit 1; }
+          adb shell wm size 1200x2400; adb shell wm density 460
+          adb shell settings put secure show_ime_with_hard_keyboard 0; adb shell settings put global sysui_demo_allowed 1
+      - name: Film
+        run: |
+          set +e
+          python3 $APP/ios/scripts/session-lab.py serve > fixture.log 2>&1 &
+          adb install -g "$(find $APP/android/app/build/outputs/apk -name '*.apk' | head -1)"
+          export STORE_ACTIVITY=$(adb shell cmd package resolve-activity --brief $PKG | tail -1 | tr -d '\r'); echo "$STORE_ACTIVITY"
+          for c in "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" "network -e mobile hide" "network -e wifi show -e level 4 -e fully true" "notifications -e visible false"; do adb shell am broadcast -a com.android.systemui.demo -e command $c > /dev/null; done
+          adb logcat -v time > phone.log 2>/dev/null &
+          curl -s -m 5 http://127.0.0.1:4110/lab/state | head -c 200; echo
+          curl -s -m 5 -X POST -H 'content-type: application/json' -d '{"checkpoint":"markdown"}' http://127.0.0.1:4110/lab/select | head -c 200; echo
+          python3 callfilm/android.py night; a=$?; python3 callfilm/android.py day; b=$?
+          grep -aE "FATAL|AndroidRuntime" phone.log | head -20; tail -5 fixture.log
+          mkdir -p shots; cp "$(find $APP/android/app/build/outputs/apk -name '*.apk' | head -1)" shots/${{ matrix.app }}.apk
+          [ $a = 0 ] && [ $b = 0 ]
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: "android-${{ matrix.app }}", path: shots, retention-days: 2 }
+  iphone:
+    strategy: { fail-fast: false, matrix: { app: [ours, theirs] } }
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - if: matrix.app == 'theirs'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { repository: anomalyco/opencode-mobile, ref: 34e14353b5925e324426523cb4be295436eaab98, path: theirs, persist-credentials: false }
+      - name: Compile
+        run: |
+          set +e
+          APP=$([ '${{ matrix.app }}' = ours ] && echo . || echo theirs); cp callfilm/CallFilmTests.swift $APP/ios/OpenCodeUITests/; cd $APP; echo "APP=$APP" >> "$GITHUB_ENV"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcodebuild -version
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+          ios/scripts/ensure-project.sh > $GITHUB_WORKSPACE/project.log 2>&1 || tail -30 $GITHUB_WORKSPACE/project.log
+          sim=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(sorted((d['name']!='iPhone 17 Pro', d['udid']) for r,l in json.load(sys.stdin)['devices'].items() if 'iOS-26' in r for d in l if d['name'].startswith('iPhone'))[0][1])"); echo "SIM=$sim" >> "$GITHUB_ENV"
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration Debug -destination "id=$sim" -derivedDataPath $GITHUB_WORKSPACE/dd ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > $GITHUB_WORKSPACE/dd.log 2>&1; c=$?
+          [ $c = 0 ] && echo "BUILT for $(uname -m)" || grep -E "error:|ld: |Undefined symbols" $GITHUB_WORKSPACE/dd.log | sort -u | cut -c1-300 | head -60
+          exit $c
+      - name: Film
+        run: |
+          set +e
+          cd $APP; python3 ios/scripts/session-lab.py serve > $GITHUB_WORKSPACE/fixture.log 2>&1 &
+          cd $GITHUB_WORKSPACE/$APP; mkdir -p $GITHUB_WORKSPACE/shots; xcrun simctl boot $SIM; xcrun simctl bootstatus $SIM > /dev/null
+          xcrun simctl status_bar $SIM override --time 9:41 --batteryState charged --batteryLevel 100
+          for t in Night Day; do
+            xcrun simctl io $SIM recordVideo --codec h264 --force $GITHUB_WORKSPACE/shots/call-$t.mp4 > rec.log 2>&1 & r=$!
+            xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -derivedDataPath $GITHUB_WORKSPACE/dd -destination "id=$SIM" -parallel-testing-enabled NO -only-testing:OpenCodeUITests/CallFilmTests/test$t > $GITHUB_WORKSPACE/ui-$t.log 2>&1
+            echo "$t exit $?"; kill -INT $r; wait $r; grep -E "error:|Test Case.*(passed|failed)" $GITHUB_WORKSPACE/ui-$t.log | sort -u | cut -c1-400 | head
+          done
+          cp -R ios/.lab-output/call-film/. $GITHUB_WORKSPACE/shots/; ls $GITHUB_WORKSPACE/shots
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: "iphone-${{ matrix.app }}", path: "shots\n*.log", retention-days: 2 }
