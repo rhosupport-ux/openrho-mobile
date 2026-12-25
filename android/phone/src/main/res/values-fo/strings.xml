@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Niðurtøkur av fyrimyndum</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Steðgað við %1$d%%</string>
+    <string name="phone_download_checking">Kannar fílu…</string>
+    <string name="phone_download_ready">Klárt</string>
+    <string name="phone_download_failed">Fekk ikki tikið niður</string>
+    <string name="phone_download_waiting">Bíðar</string>
+    <string name="phone_download_pause">Steðga fyribils</string>
 </resources>
