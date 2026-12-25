@@ -78,20 +78,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Не удалось подключиться к серверу OpenRho</string>
     <string name="server_error_folder_gone">Папка больше не существует</string>
-    <string name="server_error_uploads_unsupported">Этот сервер не поддерживает прикрепление файлов. Обновите OpenRho на вашем сервере.</string>
-    <string name="server_error_archiving_unsupported">Этот сервер не поддерживает архивирование. Обновите OpenRho на вашем сервере.</string>
+    <string name="server_error_uploads_unsupported">Этот компьютер пока не принимает файлы. Обновите на нём OpenRho.</string>
+    <string name="server_error_chat_connectors_unsupported">На этом компьютере нет чат-коннекторов. Обновите на нём OpenRho.</string>
+    <string name="server_error_archiving_unsupported">Этот компьютер пока не умеет архивировать. Обновите на нём OpenRho.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">У OpenRho нет доступа к устройствам в локальной сети. В настройках разрешите OpenRho доступ к устройствам поблизости и попробуйте снова.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Сессия без названия</string>
+    <string name="server_session_title_untitled">Новый чат</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Оболочка</string>
     <string name="server_tool_shell_killed">Оболочка принудительно завершена</string>
     <string name="server_tool_shell_exit_code">Команда завершилась с кодом %1$d</string>
-    <string name="server_notice_session_update">Обновление сессии</string>
+    <string name="server_notice_session_update">Обновление чата</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Не удалось подключиться</string>
@@ -114,8 +115,8 @@
     <string name="server_pairing_origin_path">содержит путь, а сервер должен находиться в корне адреса</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Сервер</string>
-    <string name="server_friendly_name_numbered">Сервер %1$s</string>
+    <string name="server_friendly_name_fallback">Ваш компьютер</string>
+    <string name="server_friendly_name_numbered">Компьютер %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Соединение прервалось после отправки сообщения. Возможно, оно уже доставлено.</string>
@@ -126,8 +127,8 @@
     <string name="server_error_load_server_details">Не удалось загрузить сведения о сервере</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Срок действия этого кода сопряжения истёк, или он уже был использован. Создайте новый в OpenRho на десктопе (Настройки → Сопряжение).</string>
-    <string name="server_error_pairing_unsupported">Этот сервер не поддерживает ссылки сопряжения. Обновите OpenRho на вашем сервере или добавьте сервер вручную.</string>
+    <string name="server_error_pairing_expired">Код сопряжения истёк или уже был использован. Создайте новый в OpenRho на вашем компьютере: Машины → Создать пару с телефоном (в старых версиях: Настройки → Сопряжение).</string>
+    <string name="server_error_pairing_unsupported">Этот компьютер пока не умеет создавать ссылки сопряжения. Обновите на нём OpenRho или введите его адрес сами.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введите корректный URL сервера с HTTP или HTTPS.</string>
@@ -142,9 +143,9 @@
     <string name="server_error_list_folder">Сервер не смог получить содержимое этой папки</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Не удалось загрузить проекты и сессии</string>
-    <string name="server_error_load_session_family">Не удалось загрузить связанные сессии</string>
-    <string name="server_error_load_session_ancestry">Не удалось загрузить родительские сессии активной сессии</string>
+    <string name="server_error_load_projects_and_sessions">Не удалось загрузить проекты и чаты</string>
+    <string name="server_error_load_session_family">Не удалось загрузить помощников чата</string>
+    <string name="server_error_load_session_ancestry">Не удалось загрузить активный чат</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Ответ уже дан в другом месте</string>
@@ -233,4 +234,6 @@
     <string name="server_model_variant_max">Максимальный</string>
     <string name="server_delivery_steering">Корректировка</string>
     <string name="server_delivery_queued">В очереди</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Отвечает без интернета</string>
 </resources>
