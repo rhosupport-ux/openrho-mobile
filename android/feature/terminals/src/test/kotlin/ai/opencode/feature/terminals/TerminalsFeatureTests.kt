@@ -175,6 +175,40 @@ class TerminalsFeatureTests {
         store.finish()
     }
 
+    @Test fun oneFromANotificationOpensAsSoonAsItsComputerHasListedIt() = runTest {
+        answer = PhoneLock.Answer.StayedShut
+        val store = store(laptop)
+        store.send(Action.WantedFromOutside(TerminalsFeature.Wanted(laptop.persistenceID, "tmux:a")))
+        store.send(Action.Task)
+        store.receive(matches = { it is Action.LockAnswered })
+        // Never past the lock.
+        assertNull(store.state.shell)
+        assertTrue(opened.isEmpty())
+
+        answer = PhoneLock.Answer.Opened
+        store.send(Action.UnlockTapped)
+        store.receive(matches = { it is Action.Opened })
+        assertEquals("${laptop.persistenceID} tmux:a", store.state.shell?.id)
+        assertNull(store.state.wanted)
+        assertEquals(1, opened.size)
+        store.send(Action.Disappeared)
+        store.finish()
+    }
+
+    @Test fun oneThatIsGoneSaysSo() = runTest {
+        val store = store()
+        store.send(Action.WantedFromOutside(TerminalsFeature.Wanted(studio.persistenceID, "tmux:old")))
+        store.send(Action.Task)
+        store.receive(matches = { it is Action.Listed })
+        assertEquals("This terminal is gone.", store.state.trouble)
+        assertNull(store.state.shell)
+        store.send(Action.TroubleSeen)
+        store.send(Action.WantedFromOutside(TerminalsFeature.Wanted("a computer taken away", "tmux:a")))
+        assertEquals("This terminal is gone.", store.state.trouble)
+        store.send(Action.Disappeared)
+        store.finish()
+    }
+
     @Test fun aSwipeGoesRoundAllOfThem() = runTest {
         lists = { TerminalList("ready", listOf(running, running.copy(key = "pty:d", id = "pty_d"))) }
         val store = store()

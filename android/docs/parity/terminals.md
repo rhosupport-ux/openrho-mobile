@@ -10,6 +10,7 @@ The shell is a finished library, unmodified: termlib (ConnectBot, Apache-2.0) he
 | `TerminalsFeature.swift` | `feature/terminals/.../TerminalsFeature.kt` | done | Computers, tiles, the phone's lock once an hour, swipes. |
 | `TerminalsView.swift` | `feature/terminals/.../TerminalsView.kt` | done | The list. |
 | `ShellView.swift` | `feature/terminals/.../ShellView.kt`, `ShellSession.kt` | done | The iPhone uses SwiftTerm's own key row and goes back with a swipe from the left edge (said once); here the row is ours, because termlib has none, and Back is the system's. Another device's size: here the letters shrink to show all of it, on the iPhone the lines are cut at the edge until somebody types. |
+| `SystemAction.swift`, `OpenTerminalIntent` | `SystemAction.kt`, `TerminalShortcut.kt` | done | A notification ("a terminal needs you") and a Home Screen icon open one terminal, always through the lock, without changing the computer in use. Here the icon is a pinned shortcut from holding a tile; on the iPhone the Shortcuts app makes it from Open Terminal. |
 
 ## Tests
 

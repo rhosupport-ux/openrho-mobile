@@ -23,6 +23,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.terminals.Terminal
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -52,7 +55,9 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -79,11 +84,25 @@ import androidx.lifecycle.compose.currentStateAsState
 
 /** Terminals over everything, with its own Back. */
 @Composable
-fun TerminalsPresenter(current: OpenCodeServer?, saved: List<OpenCodeServer>, onClose: () -> Unit) {
+fun TerminalsPresenter(
+    current: OpenCodeServer?,
+    saved: List<OpenCodeServer>,
+    wanted: TerminalsFeature.Wanted?,
+    onTaken: () -> Unit,
+    /** Puts one on the Home Screen: its computer, its key, what it is called. */
+    onPin: (OpenCodeServer, String, String) -> Unit,
+    onClose: () -> Unit,
+) {
     val store = remember { Store(State.of(current, saved), TerminalsFeature()) }
     val shell by store.observe { it.shell }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     LaunchedEffect(store) { store.send(Action.Task) }
+    LaunchedEffect(wanted) {
+        if (wanted != null) {
+            store.send(Action.WantedFromOutside(wanted))
+            onTaken()
+        }
+    }
     LaunchedEffect(lifecycle) { store.send(Action.SceneChanged(lifecycle.isAtLeast(Lifecycle.State.STARTED))) }
     DisposableEffect(store) { onDispose { store.send(Action.Disappeared) } }
     Dialog(
@@ -93,7 +112,7 @@ fun TerminalsPresenter(current: OpenCodeServer?, saved: List<OpenCodeServer>, on
         val open = shell
         if (open == null) {
             DialogSystemBars()
-            TerminalsPage(store, onClose)
+            TerminalsPage(store, onPin, onClose)
         } else {
             LightSignsOnBlack()
             ShellView(open, onSwipe = { store.send(Action.Swiped(it)) }, onClose = { store.send(Action.ShellClosed) })
@@ -116,7 +135,7 @@ private fun LightSignsOnBlack() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun TerminalsPage(store: StoreOf<State, Action>, onClose: () -> Unit) {
+internal fun TerminalsPage(store: StoreOf<State, Action>, onPin: (OpenCodeServer, String, String) -> Unit, onClose: () -> Unit) {
     val state by store.observe { it }
     val grid = rememberLazyGridState()
     val scrollBehavior = rememberOpenCodeLargeTopBarScrollBehavior(grid)
@@ -147,7 +166,7 @@ internal fun TerminalsPage(store: StoreOf<State, Action>, onClose: () -> Unit) {
                         Text(trouble, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.destructive, modifier = Modifier.clickable { store.send(Action.TroubleSeen) })
                     }
                 }
-                state.computers.forEach { computer(it, state.opening, store::send) }
+                state.computers.forEach { computer(it, state.opening, onPin, store::send) }
                 wide("lock") { AsksForLock { store.send(Action.AsksForLockChanged(it)) } }
             }
         }
@@ -169,7 +188,7 @@ private fun AsksForLock(onChange: (Boolean) -> Unit) {
 
 private fun LazyGridScope.wide(key: String, content: @Composable () -> Unit) = item(key = key, span = { GridItemSpan(maxLineSpan) }) { content() }
 
-private fun LazyGridScope.computer(computer: TerminalsFeature.Computer, opening: String?, send: (Action) -> Unit) {
+private fun LazyGridScope.computer(computer: TerminalsFeature.Computer, opening: String?, onPin: (OpenCodeServer, String, String) -> Unit, send: (Action) -> Unit) {
     wide("head ${computer.id}") {
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -200,22 +219,24 @@ private fun LazyGridScope.computer(computer: TerminalsFeature.Computer, opening:
     }
     items(computer.terminals, key = { "${computer.id} ${it.key}" }) { terminal ->
         val id = TerminalsFeature.Tile(computer.server, terminal).id
-        Tile(terminal, isOpening = opening == id, isOld = computer.reach != Reach.Here) { send(Action.TileTapped(id)) }
+        Tile(terminal, isOpening = opening == id, isOld = computer.reach != Reach.Here, onPin = { onPin(computer.server, terminal.key, it) }) { send(Action.TileTapped(id)) }
     }
 }
 
 /** What it is called, how it is doing, and the last lines on its screen. */
 @Composable
-private fun Tile(terminal: Terminal, isOpening: Boolean, isOld: Boolean, onTap: () -> Unit) {
+private fun Tile(terminal: Terminal, isOpening: Boolean, isOld: Boolean, onPin: (String) -> Unit, onTap: () -> Unit) {
     val name = terminal.name ?: terminal.tmux?.let { "${it.session}: ${it.window}" } ?: terminal.title.ifBlank { terminal.program }
     val state = terminal.state?.let { stringResource(it.words) }
     val colors = OpenCodeTheme.colors
+    val pin = stringResource(R.string.terminals_pin)
+    var isHeld by remember { mutableStateOf(false) }
     Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(OpenCodeRadius.card))
             .background(colors.groupedCard)
-            .clickable(enabled = !isOld, role = Role.Button, onClick = onTap)
+            .combinedClickable(enabled = !isOld, role = Role.Button, onLongClickLabel = pin, onLongClick = { isHeld = true }, onClick = onTap)
             .semantics(mergeDescendants = true) { contentDescription = listOfNotNull(name, state).joinToString(", ") }
             .testTag("terminal-tile"),
     ) {
@@ -242,6 +263,12 @@ private fun Tile(terminal: Terminal, isOpening: Boolean, isOld: Boolean, onTap: 
             softWrap = false,
             modifier = Modifier.fillMaxWidth().background(Color.Black).padding(horizontal = 16.dp, vertical = 10.dp).clearAndSetSemantics {},
         )
+        DropdownMenu(expanded = isHeld, onDismissRequest = { isHeld = false }) {
+            DropdownMenuItem(text = { Text(pin) }, onClick = {
+                isHeld = false
+                onPin(name)
+            })
+        }
     }
 }
 

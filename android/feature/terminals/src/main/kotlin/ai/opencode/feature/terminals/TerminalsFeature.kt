@@ -32,6 +32,8 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         val opening: String? = null,
         val trouble: String? = null,
         val shell: Shell? = null,
+        /** Opens as soon as its computer has listed it. */
+        val wanted: Wanted? = null,
         val isOnScreen: Boolean = false,
         val isSceneActive: Boolean = true,
     ) {
@@ -71,6 +73,9 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         val id: String get() = "${server.persistenceID} ${terminal.key}"
     }
 
+    /** One terminal from outside this page: its computer's `persistenceID` and its [Terminal.key]. */
+    data class Wanted(val computerID: String, val key: String)
+
     sealed interface Listing {
         data class Read(val list: TerminalList) : Listing
         data class Failed(val error: OpenCodeClientError) : Listing
@@ -85,6 +90,8 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         data class Listed(val computerID: String, val listing: Listing) : Action
         data class TileTapped(val id: String) : Action
         data class NewTapped(val computerID: String) : Action
+        /** From a notification or a Home Screen shortcut. */
+        data class WantedFromOutside(val wanted: Wanted) : Action
         data class Opened(val server: OpenCodeServer, val terminal: Terminal) : Action
         data class OpenFailed(val error: OpenCodeClientError) : Action
         /** 1 is the next one, -1 the one before. */
@@ -115,11 +122,17 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
             PhoneLock.Answer.StayedShut -> Reduced(state.copy(lock = Lock.Shut))
             PhoneLock.Answer.NoLock -> Reduced(state.copy(lock = Lock.NoLock))
         }
-        is Action.Listed -> Reduced(
+        is Action.Listed -> found(
             state.copy(computers = state.computers.map { if (it.id == action.computerID) it.heard(action.listing) else it }),
+            action.computerID,
         )
-        is Action.TileTapped -> state.tiles.firstOrNull { it.id == action.id }?.let { open(state, it.server, it.terminal) } ?: Reduced(state)
-        is Action.NewTapped -> state.computers.firstOrNull { it.id == action.computerID }?.let { open(state, it.server, null) } ?: Reduced(state)
+        is Action.WantedFromOutside -> when {
+            state.shell?.let { Wanted(it.server.persistenceID, it.terminal.key) } == action.wanted -> Reduced(state)
+            state.computers.none { it.id == action.wanted.computerID } -> watch(state.copy(shell = null, trouble = localized(R.string.terminals_gone)))
+            else -> watch(state.copy(shell = null, opening = null, trouble = null, wanted = action.wanted))
+        }
+        is Action.TileTapped -> state.tiles.firstOrNull { it.id == action.id }?.let { open(state.copy(wanted = null), it.server, it.terminal) } ?: Reduced(state)
+        is Action.NewTapped -> state.computers.firstOrNull { it.id == action.computerID }?.let { open(state.copy(wanted = null), it.server, null) } ?: Reduced(state)
         is Action.Opened -> if (state.opening == null) Reduced(state) else {
             watch(state.copy(opening = null, shell = Shell(action.server, action.terminal)))
         }
@@ -187,6 +200,20 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
             }
         }
         return Reduced(state, Effect.merge(asks).cancellable(CancelID.Watch, cancelInFlight = true))
+    }
+
+    /** The wanted one, once [computerID] has answered. */
+    private fun found(state: State, computerID: String): Reduced<State, Action> {
+        val wanted = state.wanted?.takeIf { it.computerID == computerID } ?: return Reduced(state)
+        val computer = state.computers.first { it.id == computerID }
+        val next = state.copy(wanted = null)
+        val terminal = computer.terminals.firstOrNull { it.key == wanted.key }
+        return when {
+            // Its own words stand under its name.
+            computer.reach != Reach.Here -> Reduced(next)
+            terminal == null -> Reduced(next.copy(trouble = localized(R.string.terminals_gone)))
+            else -> open(next, computer.server, terminal)
+        }
     }
 
     /** Null opens the person's own shell. */

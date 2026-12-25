@@ -193,6 +193,16 @@ class PushNotificationTests {
         assertEquals(PushShown.Kind.Other, PushShown.from(agent("""{"harness":"codex"}"""))!!.kind)
     }
 
+    @Test fun aTerminalThatNeedsThePersonOpensItself() {
+        val message = PushMessage.parse(
+            """{"v":1,"type":"terminal","id":"terminal:tmux:hq:@2","time":1000,"attention":true,"title":"claude-a","body":"Needs you","data":{"terminal":"tmux:hq:@2"}}""",
+        )!!
+        assertEquals("tmux:hq:@2", message.terminal)
+        val shown = PushShown.from(message)!!
+        assertEquals(Triple(PushShown.Kind.Question, "claude-a", "Needs you"), Triple(shown.kind, shown.title, shown.text))
+        assertTrue(shown.actions.isEmpty() && shown.rows.isEmpty())
+    }
+
     @Test fun onlyClaudeAndCodexHaveAnAppToOpen() {
         assertEquals("com.anthropic.claude", agent("""{"harness":"claude"}""").agent?.appPackage)
         assertEquals("com.openai.chatgpt", agent("""{"harness":"codex"}""").agent?.appPackage)

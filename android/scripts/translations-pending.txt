@@ -16,6 +16,7 @@ local_mail_save_failed
 local_mail_silent
 server_error_not_from_away
 session_chat_not_on_this_device
+settings_notifications_kind_terminals
 settings_phone_mail_add
 settings_phone_mail_address
 settings_phone_mail_allow_how
@@ -86,6 +87,7 @@ terminals_no_lock
 terminals_not_allowed
 terminals_not_opened
 terminals_off
+terminals_pin
 terminals_sign_in_failed
 terminals_state_done
 terminals_state_needs_you

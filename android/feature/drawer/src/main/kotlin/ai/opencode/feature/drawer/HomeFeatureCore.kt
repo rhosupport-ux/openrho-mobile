@@ -156,6 +156,7 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     is Action.DictationCommandReceived,
     is Action.SharesReceived,
     is Action.SystemActionOpened,
+    Action.TerminalTaken,
     is Action.SystemPublishRequested,
     -> reduceSystem(state, action)
 

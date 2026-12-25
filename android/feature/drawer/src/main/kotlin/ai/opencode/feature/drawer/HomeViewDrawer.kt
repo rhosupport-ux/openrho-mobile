@@ -94,7 +94,6 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.server.isThisPhone
-import ai.opencode.feature.terminals.TerminalsPresenter
 import ai.opencode.feature.terminals.R as TerminalsR
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -427,9 +426,6 @@ fun HomeDrawer(
                 }
                 val computers = savedServers.filterNot { it.isThisPhone || (onlyChats && it.persistenceID == current.persistenceID) }
                 if (computers.isNotEmpty()) DrawerTerminalsRow { viewState.showsTerminals = true }
-                if (viewState.showsTerminals) {
-                    TerminalsPresenter(computers.firstOrNull { it.persistenceID == current.persistenceID }, computers, onClose = { viewState.showsTerminals = false })
-                }
             }
         }
 
