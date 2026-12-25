@@ -195,4 +195,22 @@
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Codi funciona igual que abans, amb totes les eines.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_3">Un ordinador que encara no té la pestanya Xat manté la llista tal com era.</string>
     <string name="settings_whatsnew_entry_chat_and_code_example">Toca Xat a sobre de la llista i després Xat nou</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Per a tu</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Posa\'t al dia ara és Per a tu: un xat et mostra l\'única cosa que val la pena veure i et fa l\'única pregunta que necessita.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Toca una opció o escriu amb les teves paraules. La teva resposta arriba a aquell xat com un missatge normal.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Més tard guarda la targeta per a la propera vegada. Fet l\'aparta, i Desfés la recupera.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Obre Per a tu sobre els teus xats i respon la primera targeta</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Models en aquest mòbil</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Els models poden respondre al mateix mòbil, gratis i sense internet. Les teves paraules hi queden, tret que deixis que un connector les faci servir.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Tria un model que càpiga, mira quant espai ocupa i posa en pausa o reprèn la baixada.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Continua el xat a l\'ordinador: el menú del xat té Continua a, amb el nom de l\'ordinador.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Obre Configuració i després Models en aquest mòbil</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Treballant ara</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Els meus servidors té una pàgina per a cada ordinador que has desat: com va i quins xats hi treballen ara mateix.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Toca un xat per obrir-lo, fins i tot en un altre ordinador: el mòbil hi canvia primer.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Obre Tu, Els meus servidors i després Treballant ara</string>
 </resources>
