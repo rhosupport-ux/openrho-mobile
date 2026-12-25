@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Stödd: engin kreditt</string>
     <string name="session_state_stopped_limit">Stödd: áskriftsmark</string>
     <string name="session_state_stopped_by_you">Stödd: af þér</string>
-    <string name="session_state_unknown">Óþekkt</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Í lofti</string>
     <string name="session_pushed_closed">Lokað</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">Falin</string>
     <string name="session_guard_menu_title">Hve frjálst mega það vinna?</string>
     <string name="session_guard_mode_ask">Spyrðu mig fyrst</string>
-    <string name="session_guard_mode_big">Spyrðu um stóra hluti</string>
-    <string name="session_guard_mode_go">Áfram</string>
-    <string name="session_guard_go_sign_description">Áfram er í gangi. Engin spurnst. Pikkaðu til að spurt um stóra hluti aftur.</string>
     <string name="session_guard_switch_on_computer">Kveiktu á því á tölvunni þinni</string>
     <string name="session_read_answers_aloud">Lestu svar hátt</string>
     <string name="session_export">Útflutningur</string>

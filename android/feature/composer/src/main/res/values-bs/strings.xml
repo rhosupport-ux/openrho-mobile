@@ -268,7 +268,6 @@
     <string name="composer_guard_level_live">Ovaj server je označen kao Live: trenutno se koristi. Zato se pita svaki put, nikad Uvijek.</string>
     <string name="composer_guard_level_change">Tamo može mijenjati, ponovo pokretati i brisati.</string>
     <string name="composer_guard_waits_since">Čeka od %1$s</string>
-    <string name="composer_guard_allowed_from_now">Od sada dozvoljeno: %1$s. Možeš opozvati u Postavke, Šta smije raditi.</string>
     <string name="composer_guard_scope_selected">Odabrano</string>
     <string name="composer_guard_yes_once">Da, jednom</string>
     <string name="composer_guard_yes_chat">Da, u ovom chatu</string>

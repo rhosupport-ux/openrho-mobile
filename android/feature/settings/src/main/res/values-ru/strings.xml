@@ -437,7 +437,6 @@
     <string name="settings_at_work_now_percent_busy">Загружено на %1$d%%</string>
     <string name="settings_at_work_now_free">Свободно %1$s</string>
     <string name="settings_at_work_now_free_of">Свободно %1$s из %2$s</string>
-    <string name="settings_at_work_now_not_known">Неизвестно</string>
     <string name="settings_at_work_now_gigabytes">%1$s ГБ</string>
     <string name="settings_at_work_now_low">Низкая</string>
     <string name="settings_at_work_now_update">Обновите OpenRho на этом компьютере, чтобы это увидеть</string>

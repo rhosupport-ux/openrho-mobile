@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">已停止：額度不足</string>
     <string name="session_state_stopped_limit">已停止：已達方案上限</string>
     <string name="session_state_stopped_by_you">已停止：由你停止</string>
-    <string name="session_state_unknown">未知</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">上線中</string>
     <string name="session_pushed_closed">已關閉</string>
@@ -145,9 +144,6 @@
     <string name="session_menu_thinking_hidden">隱藏</string>
     <string name="session_guard_menu_title">執行的自由度？</string>
     <string name="session_guard_mode_ask">先詢問我</string>
-    <string name="session_guard_mode_big">重大操作先詢問</string>
-    <string name="session_guard_mode_go">直接執行</string>
-    <string name="session_guard_go_sign_description">「直接執行」已開啟。不會進行任何詢問。點一下即可改為在重大操作時詢問。</string>
     <string name="session_guard_switch_on_computer">在你的電腦上開啟它</string>
     <string name="session_read_answers_aloud">朗讀回答</string>
     <string name="session_export">匯出</string>

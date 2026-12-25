@@ -419,7 +419,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% 繁忙</string>
     <string name="settings_at_work_now_free">%1$s 可用</string>
     <string name="settings_at_work_now_free_of">%2$s 中 %1$s 可用</string>
-    <string name="settings_at_work_now_not_known">未知</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">低</string>
     <string name="settings_at_work_now_update">更新这台电脑上的 OpenRho 后即可看到</string>

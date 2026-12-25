@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">何ができるか</string>
     <string name="settings_may_do_every_chat">すべてのチャット</string>
     <string name="settings_may_do_every_chat_footer">1つのチャットで変更するにはそのチャットのメニューから、すべてのチャットで変更するにはパソコンで行ってください。</string>
     <string name="settings_may_do_mode_ask">まず確認する</string>
-    <string name="settings_may_do_mode_big">大きな操作のみ確認</string>
-    <string name="settings_may_do_mode_go">そのまま進める</string>
     <string name="settings_may_do_allowed_header">常に許可</string>
     <string name="settings_may_do_empty">まだありません。毎回確認します。</string>
-    <string name="settings_may_do_take_back">取り消す</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$sを取り消す</string>
     <string name="settings_may_do_take_back_footer">1つ取り消すと、また確認するようになります。</string>

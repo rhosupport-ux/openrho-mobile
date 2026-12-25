@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Aturat: sense crèdit</string>
     <string name="session_state_stopped_limit">Aturat: límit del pla</string>
     <string name="session_state_stopped_by_you">Aturat: per tu</string>
-    <string name="session_state_unknown">Desconegut</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">En directe</string>
     <string name="session_pushed_closed">Tancat</string>
@@ -149,9 +148,6 @@
     <string name="session_menu_thinking_hidden">Ocult</string>
     <string name="session_guard_menu_title">Amb quanta llibertat pot treballar?</string>
     <string name="session_guard_mode_ask">Pregunta\'m primer</string>
-    <string name="session_guard_mode_big">Pregunta per a coses importants</string>
-    <string name="session_guard_mode_go">Endavant</string>
-    <string name="session_guard_go_sign_description">«Endavant» està activat. No es demana res. Toca per tornar a rebre preguntes sobre coses importants.</string>
     <string name="session_guard_switch_on_computer">Activa-ho al teu ordinador</string>
     <string name="session_read_answers_aloud">Llegeix les respostes en veu alta</string>
     <string name="session_export">Exporta</string>

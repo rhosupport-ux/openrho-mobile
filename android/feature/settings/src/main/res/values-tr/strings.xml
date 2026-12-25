@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%%%1$d meşgul</string>
     <string name="settings_at_work_now_free">%1$s boş</string>
     <string name="settings_at_work_now_free_of">%2$s içinde %1$s boş</string>
-    <string name="settings_at_work_now_not_known">Bilinmiyor</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Düşük</string>
     <string name="settings_at_work_now_update">Bunu görmek için bu bilgisayarda OpenRho\'yu güncelleyin</string>

@@ -268,7 +268,6 @@
     <string name="composer_guard_level_live">Ce serveur est marqué « En direct » : des gens s’en servent en ce moment. On demande donc à chaque fois, jamais « Toujours ».</string>
     <string name="composer_guard_level_change">Il peut y modifier, redémarrer et supprimer.</string>
     <string name="composer_guard_waits_since">En attente depuis %1$s</string>
-    <string name="composer_guard_allowed_from_now">Autorisé désormais : %1$s. Révoquez-le dans les Paramètres, Ce qu’il peut faire.</string>
     <string name="composer_guard_scope_selected">Sélectionnée</string>
     <string name="composer_guard_yes_once">Oui, une fois</string>
     <string name="composer_guard_yes_chat">Oui, dans cette discussion</string>

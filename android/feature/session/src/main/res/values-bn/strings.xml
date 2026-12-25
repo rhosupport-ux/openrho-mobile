@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">থামে গেছে: ক্রেডিট নেই</string>
     <string name="session_state_stopped_limit">থামে গেছে: প্ল্যান লিমিট</string>
     <string name="session_state_stopped_by_you">থামে গেছে: আপনি থামিয়েছেন</string>
-    <string name="session_state_unknown">অজানা</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">লাইভ</string>
     <string name="session_pushed_closed">বন্ধ</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">লুকানো</string>
     <string name="session_guard_menu_title">কতটা স্বাধীনভাবে কাজ করবে?</string>
     <string name="session_guard_mode_ask">আগে আমাকে জিজ্ঞেস করুন</string>
-    <string name="session_guard_mode_big">বড় কাজে জিজ্ঞেস করুন</string>
-    <string name="session_guard_mode_go">জিজ্ঞেস ছাড়াই চালান</string>
-    <string name="session_guard_go_sign_description">‘জিজ্ঞেস ছাড়াই চালান’ চালু আছে। কিছুই জিজ্ঞেস করা হয় না। বড় কাজ নিয়ে আবার জিজ্ঞেস করতে ট্যাপ করুন।</string>
     <string name="session_guard_switch_on_computer">আপনার কম্পিউটারে এটি চালু করুন</string>
     <string name="session_read_answers_aloud">উত্তর জোরে পড়ুন</string>
     <string name="session_export">রপ্তানি</string>

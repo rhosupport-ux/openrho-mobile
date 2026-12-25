@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% зафатен</string>
     <string name="settings_at_work_now_free">%1$s слободно</string>
     <string name="settings_at_work_now_free_of">%1$s од %2$s слободно</string>
-    <string name="settings_at_work_now_not_known">Не е познато</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Ниска</string>
     <string name="settings_at_work_now_update">Ажурирај го OpenRho на овој компјутер за да го видиш ова</string>

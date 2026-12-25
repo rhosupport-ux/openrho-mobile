@@ -419,7 +419,6 @@
     <string name="settings_at_work_now_percent_busy">ໃຊ້ງານແລ້ວ %1$d%%</string>
     <string name="settings_at_work_now_free">ເຫຼືອ %1$s</string>
     <string name="settings_at_work_now_free_of">ເຫຼືອ %1$s ຈາກ %2$s</string>
-    <string name="settings_at_work_now_not_known">ບໍ່ຮູ້ຈັກ</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">ຕ່ຳ</string>
     <string name="settings_at_work_now_update">ອັບເດດ OpenRho ເທິງເຊີບເວີນີ້ ເພື່ອເບິ່ງອັນນີ້</string>

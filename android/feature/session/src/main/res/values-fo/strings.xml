@@ -23,7 +23,6 @@
     <string name="session_state_stopped_credit">Støðgað: ongin kredit</string>
     <string name="session_state_stopped_limit">Støðgað: ætlanarmark</string>
     <string name="session_state_stopped_by_you">Støðgað: av tær</string>
-    <string name="session_state_unknown">Ikki kent</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Lívandi</string>
     <string name="session_pushed_closed">Stongt</string>
@@ -147,9 +146,6 @@
     <string name="session_menu_thinking_hidden">Fjalt</string>
     <string name="session_guard_menu_title">Hvussu frílt kann tað arbeiða?</string>
     <string name="session_guard_mode_ask">Spyr meg fyrst</string>
-    <string name="session_guard_mode_big">Spyr um stórar sakir</string>
-    <string name="session_guard_mode_go">Bara koyr</string>
-    <string name="session_guard_go_sign_description">Bara koyr er tendrað. Einki verður spurt. Trýst fyri at spurt verður um stórar sakir aftur.</string>
     <string name="session_guard_switch_on_computer">Kveik tað á tínari teldu</string>
     <string name="session_read_answers_aloud">Les svar upp</string>
     <string name="session_export">Útflutningur</string>

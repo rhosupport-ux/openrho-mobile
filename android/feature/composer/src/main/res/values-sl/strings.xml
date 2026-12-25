@@ -271,7 +271,6 @@
     <string name="composer_guard_level_live">Ta strežnik je označen kot Live: trenutno ga uporabljajo ljudje. Zato vpraša vsakič, nikoli Vedno.</string>
     <string name="composer_guard_level_change">Tam lahko spreminja, znova zaganja in briše.</string>
     <string name="composer_guard_waits_since">Čaka od %1$s</string>
-    <string name="composer_guard_allowed_from_now">Odslej dovoljeno: %1$s. Prekličite v Nastavitve, Kaj lahko počne.</string>
     <string name="composer_guard_scope_selected">Izbrana</string>
     <string name="composer_guard_yes_once">Da, enkrat</string>
     <string name="composer_guard_yes_chat">Da, v tem klepetu</string>

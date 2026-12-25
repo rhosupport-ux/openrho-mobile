@@ -265,7 +265,6 @@
     <string name="composer_guard_level_live">Denne serveren er merket Live: folk bruker den nå. Så det spørres hver gang, aldri Alltid.</string>
     <string name="composer_guard_level_change">Den kan endre, starte på nytt og slette der.</string>
     <string name="composer_guard_waits_since">Venter siden %1$s</string>
-    <string name="composer_guard_allowed_from_now">Tillatt fra nå av: %1$s. Ta det tilbake i Innstillinger, Hva kan den gjøre.</string>
     <string name="composer_guard_scope_selected">Valgt</string>
     <string name="composer_guard_yes_once">Ja, én gang</string>
     <string name="composer_guard_yes_chat">Ja, i denne chatten</string>

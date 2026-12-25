@@ -91,7 +91,6 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">はいは1回だけの承認か、このチャット全体での承認を選べます。</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">常に、許可する内容とその場所を正確に表示します。</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">いいえを選ぶと、代わりに何をすべきかを書き添えられます。</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">設定 › 許可する操作で、すべての継続的な許可を確認できます。タップで取り消せます。</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">サーバーにOpenRho 2.6が必要です。</string>
     <string name="settings_whatsnew_entry_big_things_example">エージェントにフォルダの削除を依頼して、カードを確認してください</string>
 

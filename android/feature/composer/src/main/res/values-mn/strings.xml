@@ -265,7 +265,6 @@
     <string name="composer_guard_level_live">Энэ сервер Live гэж тэмдэглэгдсэн: хүмүүс яг одоо ашиглаж байна. Тиймээс бүр удаа нь асууна, хэзээ ч Үргэлж биш.</string>
     <string name="composer_guard_level_change">Тэр дээр өөрчлөх, дахин эхлүүлэх, устгах боломжтой.</string>
     <string name="composer_guard_waits_since">%1$s-аас хойш хүлээж байна</string>
-    <string name="composer_guard_allowed_from_now">Одооноос зөвшөөрсөн: %1$s. Үүнийг Тохиргооны «Юу хийж чадах вэ» хэсгээр буцаана.</string>
     <string name="composer_guard_scope_selected">Сонгосон</string>
     <string name="composer_guard_yes_once">Тийм, нэг удаа</string>
     <string name="composer_guard_yes_chat">Тийм, энэ чатад</string>

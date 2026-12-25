@@ -437,7 +437,6 @@
     <string name="settings_at_work_now_percent_busy">Obciążenie: %1$d%%</string>
     <string name="settings_at_work_now_free">Wolne: %1$s</string>
     <string name="settings_at_work_now_free_of">Wolne: %1$s z %2$s</string>
-    <string name="settings_at_work_now_not_known">Nieznane</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Niska</string>
     <string name="settings_at_work_now_update">Zaktualizuj OpenRho na tym komputerze, żeby to zobaczyć</string>

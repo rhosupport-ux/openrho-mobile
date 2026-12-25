@@ -13,8 +13,8 @@ extension GuardMode {
   var title: String {
     switch self {
     case .ask: "Ask Me First"
-    case .big: "Ask for Big Things"
-    case .go: "Just Go"
+    case .big: "Ask Before Big Changes"
+    case .go: "Full Access"
     }
   }
 
@@ -115,7 +115,7 @@ struct JustGoSign: View {
   var body: some View {
     Button(action: onEnd) {
       HStack(spacing: 6) {
-        Text("Just Go")
+        Text("Full Access")
         Image(systemName: "xmark")
           .imageScale(.small)
       }
@@ -130,8 +130,8 @@ struct JustGoSign: View {
       .contentShape(.capsule)
     }
     .buttonStyle(.plain)
-    .accessibilityLabel("Just Go is on. Nothing is asked.")
-    .accessibilityHint("Ends it: big things are asked again")
+    .accessibilityLabel("Full Access is on. Nothing is asked.")
+    .accessibilityHint("Ends it: big changes are asked again")
     .accessibilityValue(ends.map { "Until \($0.formatted(date: .omitted, time: .shortened))" } ?? "")
     .accessibilityIdentifier("session-just-go")
   }

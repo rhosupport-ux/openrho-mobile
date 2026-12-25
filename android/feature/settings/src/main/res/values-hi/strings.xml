@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% व्यस्त</string>
     <string name="settings_at_work_now_free">%1$s खाली</string>
     <string name="settings_at_work_now_free_of">%2$s में से %1$s खाली</string>
-    <string name="settings_at_work_now_not_known">अज्ञात</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">कम</string>
     <string name="settings_at_work_now_update">यह देखने के लिए इस कंप्यूटर पर OpenRho अपडेट करें</string>

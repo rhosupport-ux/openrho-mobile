@@ -425,7 +425,6 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% koormatud</string>
     <string name="settings_at_work_now_free">%1$s vaba</string>
     <string name="settings_at_work_now_free_of">%1$s / %2$s vaba</string>
-    <string name="settings_at_work_now_not_known">Teadmata</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Madal</string>
     <string name="settings_at_work_now_update">Selle nägemiseks uuenda OpenRho selles serveris</string>
