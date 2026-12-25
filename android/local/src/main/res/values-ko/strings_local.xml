@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">이 채팅은 더 이상 없어요</string>
     <string name="local_chat_delete_failed">이 채팅을 삭제하지 못했습니다</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">이 채팅을 이 %1$s에 저장할 수 없어요</string>
     <string name="local_still_answering">아직 답변 중입니다. 먼저 중지하거나 기다려 주세요.</string>
     <string name="local_answering_elsewhere">다른 채팅에서 아직 답변 중입니다. 해당 채팅을 먼저 중지하거나 기다려 주세요.</string>
     <string name="local_text_only">이 %1$s의 모델은 텍스트만 읽을 수 있습니다. 컴퓨터로 보내 보세요.</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">앱을 벗어나 답변이 중지되었습니다. 이 %1$s의 모델은 앱이 열려 있는 동안에만 답변할 수 있습니다.</string>
     <string name="local_tool_stopped">중지됨</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$s는 아직 채팅을 넘겨받을 수 없어요. 그 컴퓨터의 OpenRho를 업데이트하세요.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">이 채팅을 %1$s에 넘길 수 없어요. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">이 채팅의 모델은 이 %1$s에 더 이상 없어요. 다른 모델을 선택하세요.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">로그인 창이 닫혀 변경된 내용이 없습니다. 준비되면 다시 탭해 보세요.</string>
