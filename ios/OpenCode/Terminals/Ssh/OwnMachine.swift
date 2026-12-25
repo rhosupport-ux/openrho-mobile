@@ -10,6 +10,13 @@ nonisolated struct OwnMachine: Codable, Equatable, Identifiable, Sendable {
   var user: String
   /// The fingerprint the person said yes to. Any other one is a hard stop.
   var trusted: String?
+  /// Bought with the person's account, by its ID there: it comes and goes with the account.
+  var boughtID: String?
+  /// What the account knows of a bought one's fingerprints.
+  var hostKeys: [String] = []
+
+  /// The account's word goes before the person's: a server set up anew has new keys there.
+  var fingerprints: Set<String> { hostKeys.isEmpty ? Set([trusted].compactMap(\.self)) : Set(hostKeys) }
 
   var address: SshAddress { SshAddress(host: host, port: port, user: user) }
 
@@ -41,6 +48,14 @@ nonisolated struct OwnMachine: Codable, Equatable, Identifiable, Sendable {
     self.user = who
     let called = name.trimmingCharacters(in: .whitespaces)
     self.name = called.isEmpty ? self.host : called
+  }
+
+  /// Nil while it can't be reached by ssh.
+  init?(_ server: RhobearServer) {
+    guard let host = server.host else { return nil }
+    self.init(name: server.name ?? "", address: "\(host.contains(":") ? "[\(host)]" : host):\(server.port ?? 22)", user: server.user ?? "")
+    boughtID = server.id
+    hostKeys = (server.hostKeys ?? []).filter { $0.hasPrefix("SHA256:") }
   }
 
   /// The whole line for a shell on the machine: it adds this iPhone's key and leaves the others alone.

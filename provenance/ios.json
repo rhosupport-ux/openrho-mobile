@@ -1169,6 +1169,53 @@
         "ios/OpenCodeTests/PhoneModelsLiveTests.swift",
         "ios/OpenCodeTests/PhoneModelsTests.swift"
       ]
+    },
+    {
+      "id": "ios-my-terminals",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "My Terminals: the person’s own terminals on every paired computer, on a computer reached by ssh and on a server bought with the account; the unmodified terminal view and ssh library of each platform, one key made on the phone.",
+      "modified_upstream_files": [
+        "ios/Licenses/licenses.txt",
+        "ios/OpenCode/App/AppFeature.swift",
+        "ios/OpenCode/App/AppView.swift",
+        "ios/OpenCode/Core/KeychainStorage.swift",
+        "ios/OpenCode/Drawer/HomeFeature+System.swift",
+        "ios/OpenCode/Drawer/HomeView.swift",
+        "ios/OpenCode/Server/OpenCodeClientError.swift",
+        "ios/OpenCode/Server/RhobearAccount.swift",
+        "ios/OpenCode/System/Intents/SystemAction.swift",
+        "ios/OpenCode/System/Notifications/PushMessage.swift",
+        "ios/OpenCode/System/Notifications/PushShown.swift",
+        "ios/OpenCode/System/Notifications/SessionNotifications.swift",
+        "ios/OpenCodeTests/PushMessageTests.swift",
+        "ios/OpenCodeTests/RhobearAccountTests.swift",
+        "ios/Package.resolved",
+        "ios/Project.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Drawer/DrawerTerminalsRow.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-25-01-terminals.swift",
+        "ios/OpenCode/Terminals/ShellView.swift",
+        "ios/OpenCode/Terminals/Ssh/GivenKey.swift",
+        "ios/OpenCode/Terminals/Ssh/OwnMachine.swift",
+        "ios/OpenCode/Terminals/Ssh/OwnMachineViews.swift",
+        "ios/OpenCode/Terminals/Ssh/PhoneKey.swift",
+        "ios/OpenCode/Terminals/Ssh/SshLine.swift",
+        "ios/OpenCode/Terminals/Ssh/SshScripts.swift",
+        "ios/OpenCode/Terminals/Ssh/SshTerminals.swift",
+        "ios/OpenCode/Terminals/TerminalConnection.swift",
+        "ios/OpenCode/Terminals/TerminalsClient.swift",
+        "ios/OpenCode/Terminals/TerminalsDoor.swift",
+        "ios/OpenCode/Terminals/TerminalsFeature.swift",
+        "ios/OpenCode/Terminals/TerminalsView.swift",
+        "ios/OpenCodeTests/OwnMachineTests.swift",
+        "ios/OpenCodeTests/TerminalConnectionTests.swift",
+        "ios/OpenCodeTests/TerminalsClientTests.swift",
+        "ios/OpenCodeTests/TerminalsFeatureTests.swift"
+      ]
     }
   ],
   "excluded_upstream_assets": [

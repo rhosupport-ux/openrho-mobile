@@ -22,9 +22,9 @@ struct TerminalsFeature: Reducer {
 
     init(current: OpenCodeServer?, saved: [OpenCodeServer], machines: [OwnMachine] = []) {
       let inUse = saved.filter { $0.persistenceID == current?.persistenceID }
-      let others = (saved.filter { $0.persistenceID != current?.persistenceID } + machines.map(\.server))
-        .sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
-      computers = (inUse + others).map { Computer(server: $0) }
+      let others = (saved.filter { $0.persistenceID != current?.persistenceID }.map { Computer(server: $0) } + machines.map(Computer.init))
+        .sorted { $0.server.displayName.localizedCaseInsensitiveCompare($1.server.displayName) == .orderedAscending }
+      computers = inUse.map { Computer(server: $0) } + others
     }
 
     var isWatching: Bool { isOnScreen && isSceneActive && lock == .open && shell == nil }
@@ -40,6 +40,14 @@ struct TerminalsFeature: Reducer {
     var hasTmux = true
     /// A fingerprint, or the line for this iPhone’s key: what the words of an ssh `reach` speak of.
     var detail: String?
+    var isBought = false
+
+    init(server: OpenCodeServer) { self.server = server }
+
+    init(_ machine: OwnMachine) {
+      self.init(server: machine.server)
+      isBought = machine.boughtID != nil
+    }
 
     var id: String { server.persistenceID }
     /// As a notification and the Shortcuts app name it.
@@ -77,6 +85,10 @@ struct TerminalsFeature: Reducer {
     case changedServer
     /// By ssh, and it doesn’t know this iPhone’s key yet.
     case keyNotThere
+    /// A bought server: the account is putting this iPhone’s key there.
+    case lettingIn, notLetIn
+    /// The account holds as many keys as it can.
+    case tooManyKeys
 
     init?(atTheDoor error: OpenCodeClientError) {
       switch error.refusal {
@@ -88,7 +100,12 @@ struct TerminalsFeature: Reducer {
     }
 
     /// Asked again only when the person says so: a server shuts out whoever keeps failing at its door.
-    var waitsForPerson: Bool { self == .newServer || self == .changedServer || self == .keyNotThere }
+    var waitsForPerson: Bool {
+      switch self {
+      case .newServer, .changedServer, .keyNotThere, .lettingIn, .notLetIn, .tooManyKeys: true
+      case .waiting, .here, .off, .notAllowed, .unsupported, .signInFailed: false
+      }
+    }
 
     /// Nil while it is waited for and when it is there.
     var words: String? {
@@ -104,6 +121,9 @@ struct TerminalsFeature: Reducer {
         "Stopped: another computer answers at this address than the one you trusted. Nothing was sent to it. It may have been set up anew, or someone stands in between. If you know why, remove it here and add it again. It shows this fingerprint now:"
       case .keyNotThere:
         "This computer doesn’t know your iPhone yet. Run this line once in a terminal on it, signed in as the same user. It adds this iPhone’s key and changes nothing else."
+      case .lettingIn: "Letting this iPhone in…"
+      case .notLetIn: "This server hasn’t let your iPhone in yet. It may be off or still starting."
+      case .tooManyKeys: "Your account already holds as many keys as it can. Remove one on your account page, then try again."
       }
     }
   }
@@ -143,14 +163,19 @@ struct TerminalsFeature: Reducer {
     case machineTrusted(computerID: String, fingerprint: String)
     case machineRemoved(computerID: String)
     case askAgainTapped(computerID: String)
+    case serversRead([RhobearServer])
+    /// How a bought server answered with this iPhone’s key on it.
+    case letIn(computerID: String, Result<TerminalList, OpenCodeClientError>)
+    case letInFailed(computerID: String, isFull: Bool)
   }
 
-  nonisolated private enum CancelID: Hashable, Sendable { case watch, open }
+  nonisolated private enum CancelID: Hashable, Sendable { case watch, open, servers, letIn(String) }
 
   @Dependency(\.terminalsClient) private var client
   @Dependency(\.phoneLock) private var phoneLock
   @Dependency(\.continuousClock) private var clock
   @Dependency(\.date) private var date
+  @Dependency(\.rhobearAccount) private var cloud
 
   /// Asked again after an hour.
   private static let staysOpen: TimeInterval = 60 * 60
@@ -185,7 +210,7 @@ struct TerminalsFeature: Reducer {
           @Shared(.terminalsOpenedAt) var openedAt
           $openedAt.withLock { $0 = date.now }
           state.lock = .open
-          return watch(state)
+          return entered(&state)
         case .stayedShut: state.lock = .shut
         case .noLock: state.lock = .noLock
         }
@@ -193,6 +218,7 @@ struct TerminalsFeature: Reducer {
 
       case let .listed(id, listing):
         guard let index = state.computers.firstIndex(where: { $0.id == id }) else { return .none }
+        if case let .failure(error) = listing, Reach(atTheDoor: error) == .keyNotThere, let letsIn = letIn(&state, index, error) { return letsIn }
         state.computers[index].hear(listing)
         remember(state.computers[index])
         return found(&state, state.computers[index])
@@ -256,7 +282,7 @@ struct TerminalsFeature: Reducer {
         @Shared(.givenKeys) var givenKeys
         $givenKeys.withLock { $0[machine.id] = key?.text }
         if !machines.contains(where: { $0.id == machine.id }) { $machines.withLock { $0.append(machine) } }
-        if !state.computers.contains(where: { $0.id == machine.id }) { state.computers.append(Computer(server: machine.server)) }
+        if !state.computers.contains(where: { $0.id == machine.id }) { state.computers.append(Computer(machine)) }
         return watch(state)
 
       case let .machineTrusted(id, fingerprint):
@@ -278,8 +304,93 @@ struct TerminalsFeature: Reducer {
 
       case let .askAgainTapped(id):
         return again(&state, id)
+
+      case let .serversRead(servers):
+        return takeIn(&state, servers) ? watch(state) : .none
+
+      case let .letIn(id, listing):
+        guard let index = state.computers.firstIndex(where: { $0.id == id }) else { return .none }
+        if case let .failure(error) = listing, Reach(atTheDoor: error) == .keyNotThere { return notLetIn(&state, index, .notLetIn) }
+        state.computers[index].hear(listing)
+        remember(state.computers[index])
+        let opens = found(&state, state.computers[index])
+        return .merge(opens, watch(state))
+
+      case let .letInFailed(id, isFull):
+        guard let index = state.computers.firstIndex(where: { $0.id == id }) else { return .none }
+        return notLetIn(&state, index, isFull ? .tooManyKeys : .notLetIn)
       }
     }
+  }
+
+  /// The page is open: the account says which servers it bought. A phone signed out of it knows none.
+  private func entered(_ state: inout State) -> Effect<Action> {
+    @Shared(.rhobearAccount) var account
+    guard let account else {
+      _ = takeIn(&state, [])
+      return watch(state)
+    }
+    let reads = Effect<Action>.run { [cloud] send in
+      // What is known stays when the cloud can't be asked.
+      if let servers = try? await cloud.servers(account) { await send(.serversRead(servers)) }
+    }
+    return .merge(watch(state), reads.cancellable(id: CancelID.servers, cancelInFlight: true))
+  }
+
+  /// Whether anything changed.
+  private func takeIn(_ state: inout State, _ servers: [RhobearServer]) -> Bool {
+    @Shared(.ownMachines) var machines
+    let before = Dictionary(machines.map { ($0.id, $0) }) { first, _ in first }
+    var bought: [OwnMachine] = []
+    for var machine in servers.compactMap({ OwnMachine($0) }) where !bought.contains(where: { $0.id == machine.id }) {
+      machine.trusted = before[machine.id]?.trusted
+      bought.append(machine)
+    }
+    let now = machines.filter { own in own.boughtID == nil && !bought.contains { $0.id == own.id } } + bought
+    guard now != machines else { return false }
+    $machines.withLock { $0 = now }
+    state.computers = state.computers.compactMap { computer in
+      guard computer.server.isOwnMachine else { return computer }
+      guard let machine = now.first(where: { $0.id == computer.id }) else { return nil }
+      return machine == before[machine.id] ? computer : Computer(machine)
+    }
+    for machine in now where !state.computers.contains(where: { $0.id == machine.id }) { state.computers.append(Computer(machine)) }
+    forgetComputersTakenAway(state)
+    return true
+  }
+
+  /// Few and further apart: a server shuts out whoever keeps failing at its door.
+  private static let letInWaits: [Duration] = [.seconds(1), .seconds(4), .seconds(10), .seconds(20), .seconds(30)]
+
+  /// A bought server that doesn’t know this iPhone’s key gets it from the account, with nothing for the person to do.
+  private func letIn(_ state: inout State, _ index: Int, _ error: OpenCodeClientError) -> Effect<Action>? {
+    @Shared(.rhobearAccount) var account
+    let computer = state.computers[index]
+    guard computer.isBought, let account else { return nil }
+    state.computers[index].reach = .lettingIn
+    state.computers[index].terminals = []
+    return .run { [cloud, client, clock] send in
+      do throws(RhobearAccountError) { try await cloud.letIn(account, publicKey: error.message) } catch {
+        return await send(.letInFailed(computerID: computer.id, isFull: error.code == "too_many_ssh_keys"))
+      }
+      var listing: Result<TerminalList, OpenCodeClientError> = .failure(error)
+      for wait in Self.letInWaits {
+        try await clock.sleep(for: wait)
+        listing = await Self.ask(client, computer.server)
+        guard case let .failure(error) = listing, Reach(atTheDoor: error) == .keyNotThere else { break }
+      }
+      await send(.letIn(computerID: computer.id, listing))
+    }
+    .cancellable(id: CancelID.letIn(computer.id), cancelInFlight: true)
+  }
+
+  private func notLetIn(_ state: inout State, _ index: Int, _ reach: Reach) -> Effect<Action> {
+    state.computers[index].reach = reach
+    return found(&state, state.computers[index])
+  }
+
+  private static func ask(_ client: TerminalsClient, _ server: OpenCodeServer) async -> Result<TerminalList, OpenCodeClientError> {
+    do throws(OpenCodeClientError) { return .success(try await client.list(server)) } catch { return .failure(error) }
   }
 
   private func again(_ state: inout State, _ id: String) -> Effect<Action> {
@@ -300,7 +411,7 @@ struct TerminalsFeature: Reducer {
   private func enter(_ state: inout State) -> Effect<Action> {
     if state.lock == .asking { return .none }
     if isFresh { state.lock = .open }
-    return state.lock == .open ? watch(state) : ask(&state)
+    return state.lock == .open ? entered(&state) : ask(&state)
   }
 
   private func ask(_ state: inout State) -> Effect<Action> {
@@ -316,8 +427,7 @@ struct TerminalsFeature: Reducer {
     return .merge(state.computers.filter { !$0.reach.waitsForPerson }.map { computer in
       .run { [client, clock] send in
         while !Task.isCancelled {
-          let listing: Result<TerminalList, OpenCodeClientError>
-          do throws(OpenCodeClientError) { listing = .success(try await client.list(computer.server)) } catch { listing = .failure(error) }
+          let listing = await Self.ask(client, computer.server)
           await send(.listed(computerID: computer.id, listing))
           if case let .failure(error) = listing, Reach(atTheDoor: error) != nil { return }
           try await clock.sleep(for: .seconds(3))

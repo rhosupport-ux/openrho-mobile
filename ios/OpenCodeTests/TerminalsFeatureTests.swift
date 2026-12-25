@@ -260,6 +260,75 @@ struct TerminalsFeatureTests {
     await store.finish()
   }
 
+  /// RHOBEAR's cloud as far as these tests ask it: one bought server, and what it says to this iPhone's key.
+  private func cloud(asked: LockIsolated<[String]>, letsIn: LockIsolated<(Int, String)>) -> RhobearAccountClient {
+    RhobearAccountClient { request in
+      let method = request.httpMethod ?? ""
+      asked.withValue { $0.append(method) }
+      let bought =
+        #"{"keys":[],"servers":[{"id":"s1","name":"Shop server","host":"192.0.2.7","port":22,"user":"space","hostKeys":["SHA256:one","SHA256:two"]}]}"#
+      let (status, body) = method == "GET" ? (200, bought) : letsIn.value
+      return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
+    }
+  }
+
+  @Test func aBoughtServerStandsThereAndLetsThePhoneInByItself() async throws {
+    @Shared(.rhobearAccount) var account
+    $account.withLock { $0 = RhobearAccount(token: "t") }
+    @Shared(.ownMachines) var machines
+    let shop = try #require(OwnMachine(name: "", address: "192.0.2.7", user: "space")).id
+    lists.setValue([shop: Self.atTheDoor(SshTerminals.Refusal.keyNotThere, "ecdsa-sha2-nistp256 AAAA openrho-iphone")])
+    let clock = TestClock()
+    let asked = LockIsolated<[String]>([])
+    let store = store(clock: clock)
+    store.dependencies.rhobearAccount = cloud(asked: asked, letsIn: LockIsolated((201, "{}")))
+    await store.send(.task)
+    await store.receive(\.serversRead)
+    #expect(machines.map(\.fingerprints) == [["SHA256:one", "SHA256:two"]])
+    #expect(store.state.computers.last?.server.displayName == "Shop server")
+    await store.receive { $0[case: \.listed]?.computerID == shop }
+    #expect(store.state.computers.last?.reach == .lettingIn)
+    await clock.advance(by: .seconds(1))
+    lists.setValue([:])
+    await clock.advance(by: .seconds(4))
+    await store.receive(\.letIn)
+    #expect(store.state.computers.last?.reach == .here)
+    #expect(asked.value == ["GET", "POST"])
+    $account.withLock { $0 = nil }
+    await store.send(.disappeared)
+    await store.send(.task)
+    #expect(store.state.computers.map(\.server.displayName) == ["Studio"], "it goes with the account")
+    #expect(machines.isEmpty)
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
+  @Test func aBoughtServerThatStaysShutSaysSo() async throws {
+    @Shared(.rhobearAccount) var account
+    $account.withLock { $0 = RhobearAccount(token: "t") }
+    let own = try #require(OwnMachine(name: "Mine", address: "mine", user: "me"))
+    @Shared(.ownMachines) var machines
+    $machines.withLock { $0 = [own] }
+    let shop = try #require(OwnMachine(name: "", address: "192.0.2.7", user: "space")).id
+    lists.setValue([shop: Self.atTheDoor(SshTerminals.Refusal.keyNotThere, "a key")])
+    let clock = TestClock()
+    let letsIn = LockIsolated((409, #"{"error":"too_many_ssh_keys"}"#))
+    let store = store(clock: clock)
+    store.dependencies.rhobearAccount = cloud(asked: LockIsolated([]), letsIn: letsIn)
+    await store.send(.task)
+    await store.receive(\.letInFailed)
+    #expect(store.state.computers.last?.reach == .tooManyKeys)
+    letsIn.setValue((409, #"{"error":"ssh_key_exists"}"#))
+    await store.send(.askAgainTapped(computerID: shop))
+    await store.receive { $0[case: \.listed]?.computerID == shop }
+    for _ in 0..<5 { await clock.advance(by: .seconds(30)) }
+    await store.receive(\.letIn)
+    #expect(store.state.computers.last?.reach == .notLetIn)
+    #expect(machines.filter { $0.boughtID == nil } == [own], "the person's own machine stays")
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
   @Test func thereIsNoWayPastAChangedMachine() async throws {
     var machine = try #require(OwnMachine(name: "Shop", address: "shop", user: "me"))
     machine.trusted = "SHA256:one"

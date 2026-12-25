@@ -37,7 +37,7 @@ nonisolated final class SshLine: Sendable {
   var isUp: Bool { channel.isActive }
 
   /// Throws an `SshRefusal`.
-  static func open(_ address: SshAddress, key: NIOSSHPrivateKey, trusted: String?) async throws -> SshLine {
+  static func open(_ address: SshAddress, key: NIOSSHPrivateKey, trusted: Set<String>) async throws -> SshLine {
     let loop = MultiThreadedEventLoopGroup.singleton.next()
     let signedIn = loop.makePromise(of: Void.self)
     let door = SshDoor(signedIn: signedIn)
@@ -204,10 +204,10 @@ nonisolated private final class SshSignIn: NIOSSHClientUserAuthenticationDelegat
 }
 
 nonisolated private final class SshHostCheck: NIOSSHClientServerAuthenticationDelegate {
-  private let trusted: String?
+  private let trusted: Set<String>
   private let signedIn: EventLoopPromise<Void>
 
-  init(trusted: String?, signedIn: EventLoopPromise<Void>) {
+  init(trusted: Set<String>, signedIn: EventLoopPromise<Void>) {
     self.trusted = trusted
     self.signedIn = signedIn
   }
@@ -216,8 +216,8 @@ nonisolated private final class SshHostCheck: NIOSSHClientServerAuthenticationDe
 
   func validateHostKey(hostKey: NIOSSHPublicKey, validationCompletePromise: EventLoopPromise<Void>) {
     let seen = SshLine.fingerprint(hostKey)
-    if seen == trusted { return validationCompletePromise.succeed() }
-    let refusal: SshRefusal = trusted == nil ? .newServer(seen) : .changedServer(seen)
+    if trusted.contains(seen) { return validationCompletePromise.succeed() }
+    let refusal: SshRefusal = trusted.isEmpty ? .newServer(seen) : .changedServer(seen)
     signedIn.fail(refusal)
     validationCompletePromise.fail(refusal)
   }

@@ -13,13 +13,15 @@ struct MachineAtTheDoor: View {
     VStack(alignment: .leading, spacing: 12) {
       Text(computer.reach.words ?? "")
         .foregroundStyle(computer.reach == .changedServer ? ThemePalette.stopped : ThemePalette.secondaryText)
-      Text(verbatim: shown)
-        .font(.footnote.monospaced())
-        .textSelection(.enabled)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(ThemePalette.userBubble, in: .rect(cornerRadius: 16))
-        .accessibilityIdentifier("machine-detail")
+      if !detail.isEmpty {
+        Text(verbatim: shown)
+          .font(.footnote.monospaced())
+          .textSelection(.enabled)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(16)
+          .background(ThemePalette.userBubble, in: .rect(cornerRadius: 16))
+          .accessibilityIdentifier("machine-detail")
+      }
       switch computer.reach {
       case .newServer:
         Button("Trust This Computer") { send(.machineTrusted(computerID: computer.id, fingerprint: detail)) }
@@ -31,6 +33,9 @@ struct MachineAtTheDoor: View {
           Button("Try Again") { send(.askAgainTapped(computerID: computer.id)) }
             .openCodeSecondaryButton()
         }
+      case .notLetIn, .tooManyKeys:
+        Button("Try Again") { send(.askAgainTapped(computerID: computer.id)) }
+          .openCodeSecondaryButton()
       default: EmptyView()
       }
     }

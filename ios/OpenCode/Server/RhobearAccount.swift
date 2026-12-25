@@ -70,6 +70,17 @@ nonisolated struct RhobearPlan: Equatable, Codable, Sendable {
   static let none = Self(active: false)
 }
 
+/// A server the account bought, with where it is reached by ssh; no `host` while it has no address yet.
+nonisolated struct RhobearServer: Equatable, Decodable, Sendable {
+  var id: String
+  var name: String?
+  var host: String?
+  var port: Int?
+  var user: String?
+  /// The server's own keys as it told the cloud (`SHA256:…`), any of which is it; none when the cloud doesn't know.
+  var hostKeys: [String]?
+}
+
 /// Why somebody cancels, in the cloud's own words for it.
 nonisolated enum CancelReason: String, CaseIterable, Sendable {
   case costs, unused, missing, broken, once
@@ -151,6 +162,25 @@ nonisolated struct RhobearAccountClient: Sendable {
     struct Answer: Decodable { var machines: [RhobearMachine] }
     let answer: Answer = try await call("GET", ["v1", "machines"], account: account)
     return answer.machines
+  }
+
+  /// `GET /v1/account/ssh-keys`: the servers the account bought, none from a cloud that doesn't list them yet.
+  func servers(_ account: RhobearAccount) async throws(RhobearAccountError) -> [RhobearServer] {
+    struct Answer: Decodable { var servers: [RhobearServer]? }
+    let answer: Answer = try await call("GET", ["v1", "account", "ssh-keys"], account: account)
+    return answer.servers ?? []
+  }
+
+  /// `POST /v1/account/ssh-keys`: the account's servers let this phone's `publicKey` in. One that is there already is fine.
+  func letIn(_ account: RhobearAccount, publicKey: String) async throws(RhobearAccountError) {
+    struct Answer: Decodable {}
+    do throws(RhobearAccountError) {
+      let _: Answer = try await call(
+        "POST", ["v1", "account", "ssh-keys"], account: account, body: ["publicKey": publicKey, "label": "OpenRho on iPhone"]
+      )
+    } catch {
+      if error.code != "ssh_key_exists" { throw error }
+    }
   }
 
   /// `GET /v1/inference/credit`: what is left of the account's credit, in US dollars. Never a guess: no number is malformed.

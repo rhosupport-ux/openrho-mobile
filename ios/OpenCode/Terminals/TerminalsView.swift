@@ -115,7 +115,7 @@ struct TerminalsView: View {
           .labelStyle(.iconOnly)
           .openCodeTapTarget()
       }
-      if computer.server.isOwnMachine {
+      if computer.server.isOwnMachine, !computer.isBought {
         Menu("Options", systemImage: "ellipsis") {
           Button("Remove This Computer", systemImage: "trash", role: .destructive) { store.send(.machineRemoved(computerID: computer.id)) }
         }
@@ -125,7 +125,7 @@ struct TerminalsView: View {
     }
     .frame(minHeight: 44)
     .padding(.top, 12)
-    if computer.reach == .waiting { ProgressView() }
+    if computer.reach == .waiting || computer.reach == .lettingIn { ProgressView() }
     if computer.reach.waitsForPerson {
       MachineAtTheDoor(computer: computer) { store.send($0) }
     } else if let words = computer.words {
