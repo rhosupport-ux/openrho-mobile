@@ -1187,7 +1187,6 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                             StarterPromptList(s.starterPrompts, onPick = { store.send(Action.StarterPromptTapped(it)) })
                         } else {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                if (!isComposingDraft && !hasCall) EmptyChatOrb()
                                 DraftProjectList(
                                     identity = s.taskIdentity,
                                     projects = s.recentProjects,

@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">語音通話</string>
     <string name="voice_floating_orb_show_controls">顯示通話控制項</string>
     <string name="voice_floating_end_description">結束語音通話</string>
-    <string name="voice_floating_control_placeholder_state">此原型尚不支援</string>
     <string name="voice_floating_duration_description">通話時間</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">最小化</string>
     <string name="voice_mute">靜音</string>
     <string name="voice_unmute">取消靜音</string>
-    <string name="voice_stage_pause">暫停</string>
-    <string name="voice_stage_camera">相機</string>
     <string name="voice_transcript_empty">對你的工作階段說點話吧。</string>
     <string name="voice_transcript_you">你</string>
     <string name="voice_transcript_user_line_description">你：%1$s</string>

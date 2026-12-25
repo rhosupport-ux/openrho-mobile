@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Spraakoproep</string>
     <string name="voice_floating_orb_show_controls">Oproepbediening tonen</string>
     <string name="voice_floating_end_description">Spraakoproep beëindigen</string>
-    <string name="voice_floating_control_placeholder_state">Niet beschikbaar in dit prototype</string>
     <string name="voice_floating_duration_description">Oproepduur</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimaliseren</string>
     <string name="voice_mute">Dempen</string>
     <string name="voice_unmute">Dempen opheffen</string>
-    <string name="voice_stage_pause">Pauzeren</string>
-    <string name="voice_stage_camera">Camera</string>
     <string name="voice_transcript_empty">Zeg iets tegen je sessie.</string>
     <string name="voice_transcript_you">Jij</string>
     <string name="voice_transcript_user_line_description">Jij: %1$s</string>

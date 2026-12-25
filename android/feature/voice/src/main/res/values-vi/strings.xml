@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Cuộc gọi thoại</string>
     <string name="voice_floating_orb_show_controls">Hiện các nút điều khiển cuộc gọi</string>
     <string name="voice_floating_end_description">Kết thúc cuộc gọi thoại</string>
-    <string name="voice_floating_control_placeholder_state">Chưa có trong bản thử nghiệm này</string>
     <string name="voice_floating_duration_description">Thời lượng cuộc gọi</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Thu nhỏ</string>
     <string name="voice_mute">Tắt tiếng</string>
     <string name="voice_unmute">Bật tiếng</string>
-    <string name="voice_stage_pause">Tạm dừng</string>
-    <string name="voice_stage_camera">Camera</string>
     <string name="voice_transcript_empty">Hãy nói gì đó với phiên của bạn.</string>
     <string name="voice_transcript_you">Bạn</string>
     <string name="voice_transcript_user_line_description">Bạn: %1$s</string>

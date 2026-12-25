@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Голосовий дзвінок</string>
     <string name="voice_floating_orb_show_controls">Показати керування дзвінком</string>
     <string name="voice_floating_end_description">Завершити голосовий дзвінок</string>
-    <string name="voice_floating_control_placeholder_state">Недоступно в цьому прототипі</string>
     <string name="voice_floating_duration_description">Тривалість дзвінка</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Згорнути</string>
     <string name="voice_mute">Вимкнути мікрофон</string>
     <string name="voice_unmute">Увімкнути мікрофон</string>
-    <string name="voice_stage_pause">Пауза</string>
-    <string name="voice_stage_camera">Камера</string>
     <string name="voice_transcript_empty">Скажіть щось у своїй сесії.</string>
     <string name="voice_transcript_you">Ви</string>
     <string name="voice_transcript_user_line_description">Ви: %1$s</string>

@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Panggilan suara</string>
     <string name="voice_floating_orb_show_controls">Tunjukkan kawalan panggilan</string>
     <string name="voice_floating_end_description">Tamatkan panggilan suara</string>
-    <string name="voice_floating_control_placeholder_state">Tidak tersedia dalam prototaip ini</string>
     <string name="voice_floating_duration_description">Tempoh panggilan</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimumkan</string>
     <string name="voice_mute">Senyapkan</string>
     <string name="voice_unmute">Nyahsenyap</string>
-    <string name="voice_stage_pause">Jeda</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Katakan sesuatu kepada sesi anda.</string>
     <string name="voice_transcript_you">Anda</string>
     <string name="voice_transcript_user_line_description">Anda: %1$s</string>

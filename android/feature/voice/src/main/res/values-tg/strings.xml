@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Занги овозӣ</string>
     <string name="voice_floating_orb_show_controls">Идоракунии зангро нишон диҳед</string>
     <string name="voice_floating_end_description">Занги овозиро анҷом диҳед</string>
-    <string name="voice_floating_control_placeholder_state">Дар ин намуна дастрас нест</string>
     <string name="voice_floating_duration_description">Давомнокии занг</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Хурд кунед</string>
     <string name="voice_mute">Садоро хомӯш кунед</string>
     <string name="voice_unmute">Садоро фаъол кунед</string>
-    <string name="voice_stage_pause">Таваққуф</string>
-    <string name="voice_stage_camera">Камера</string>
     <string name="voice_transcript_empty">Ба сессияи худ чизе гӯед.</string>
     <string name="voice_transcript_you">Шумо</string>
     <string name="voice_transcript_user_line_description">Шумо: %1$s</string>

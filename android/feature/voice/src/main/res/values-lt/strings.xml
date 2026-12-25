@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Balso skambutis</string>
     <string name="voice_floating_orb_show_controls">Rodyti skambučio valdiklius</string>
     <string name="voice_floating_end_description">Baigti balso skambutį</string>
-    <string name="voice_floating_control_placeholder_state">Šiame prototipe nepasiekiama</string>
     <string name="voice_floating_duration_description">Skambučio trukmė</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Sumažinti</string>
     <string name="voice_mute">Nutildyti</string>
     <string name="voice_unmute">Įjungti garsą</string>
-    <string name="voice_stage_pause">Pristabdyti</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Pasakykite ką nors savo seanse.</string>
     <string name="voice_transcript_you">Jūs</string>
     <string name="voice_transcript_user_line_description">Jūs: %1$s</string>

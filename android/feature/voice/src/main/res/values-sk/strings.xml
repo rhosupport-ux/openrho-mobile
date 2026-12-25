@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Hlasový hovor</string>
     <string name="voice_floating_orb_show_controls">Zobraziť ovládanie hovoru</string>
     <string name="voice_floating_end_description">Ukončiť hlasový hovor</string>
-    <string name="voice_floating_control_placeholder_state">V tomto prototype nie je dostupné</string>
     <string name="voice_floating_duration_description">Trvanie hovoru</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimalizovať</string>
     <string name="voice_mute">Stlmiť</string>
     <string name="voice_unmute">Zrušiť stlmenie</string>
-    <string name="voice_stage_pause">Pozastaviť</string>
-    <string name="voice_stage_camera">Fotoaparát</string>
     <string name="voice_transcript_empty">Povedzte niečo svojej relácii.</string>
     <string name="voice_transcript_you">Vy</string>
     <string name="voice_transcript_user_line_description">Vy: %1$s</string>

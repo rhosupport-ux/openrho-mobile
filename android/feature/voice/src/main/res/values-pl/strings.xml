@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Rozmowa głosowa</string>
     <string name="voice_floating_orb_show_controls">Pokaż przyciski rozmowy</string>
     <string name="voice_floating_end_description">Zakończ rozmowę głosową</string>
-    <string name="voice_floating_control_placeholder_state">Niedostępne w tym prototypie</string>
     <string name="voice_floating_duration_description">Czas rozmowy</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Zminimalizuj</string>
     <string name="voice_mute">Wycisz</string>
     <string name="voice_unmute">Wyłącz wyciszenie</string>
-    <string name="voice_stage_pause">Wstrzymaj</string>
-    <string name="voice_stage_camera">Aparat</string>
     <string name="voice_transcript_empty">Powiedz coś w swojej sesji.</string>
     <string name="voice_transcript_you">Ty</string>
     <string name="voice_transcript_user_line_description">Ty: %1$s</string>

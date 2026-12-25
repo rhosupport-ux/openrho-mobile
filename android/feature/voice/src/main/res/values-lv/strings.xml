@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Balss zvans</string>
     <string name="voice_floating_orb_show_controls">Rādīt zvana vadīklas</string>
     <string name="voice_floating_end_description">Beigt balss zvanu</string>
-    <string name="voice_floating_control_placeholder_state">Šajā prototipā nav pieejams</string>
     <string name="voice_floating_duration_description">Zvana ilgums</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimizēt</string>
     <string name="voice_mute">Apklusināt</string>
     <string name="voice_unmute">Noņemt apklusināšanu</string>
-    <string name="voice_stage_pause">Pauzēt</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Pasaki kaut ko savai sesijai.</string>
     <string name="voice_transcript_you">Tu</string>
     <string name="voice_transcript_user_line_description">Tu: %1$s</string>

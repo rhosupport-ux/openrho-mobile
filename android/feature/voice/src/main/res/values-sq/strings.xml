@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Thirrje zanore</string>
     <string name="voice_floating_orb_show_controls">Trego kontrollet e thirrjes</string>
     <string name="voice_floating_end_description">Mbyll thirrjen zanore</string>
-    <string name="voice_floating_control_placeholder_state">Nuk disponohet në këtë prototip</string>
     <string name="voice_floating_duration_description">Kohëzgjatja e thirrjes</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimizo</string>
     <string name="voice_mute">Hesht</string>
     <string name="voice_unmute">Hiq heshtjen</string>
-    <string name="voice_stage_pause">Ndalo përkohësisht</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Thuaji diçka sesionit tënd.</string>
     <string name="voice_transcript_you">Ti</string>
     <string name="voice_transcript_user_line_description">Ti: %1$s</string>

@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Raddsímtal</string>
     <string name="voice_floating_orb_show_controls">Sýna stjórntæki símtals</string>
     <string name="voice_floating_end_description">Ljúka raddsímtali</string>
-    <string name="voice_floating_control_placeholder_state">Ekki tiltækt í þessari frumgerð</string>
     <string name="voice_floating_duration_description">Lengd símtals</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Lágmarka</string>
     <string name="voice_mute">Þagga</string>
     <string name="voice_unmute">Hætta að þagga</string>
-    <string name="voice_stage_pause">Gera hlé</string>
-    <string name="voice_stage_camera">Myndavél</string>
     <string name="voice_transcript_empty">Segðu eitthvað við setuna þína.</string>
     <string name="voice_transcript_you">Þú</string>
     <string name="voice_transcript_user_line_description">Þú: %1$s</string>

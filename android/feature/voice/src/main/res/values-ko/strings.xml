@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">음성 통화</string>
     <string name="voice_floating_orb_show_controls">통화 제어 버튼 표시</string>
     <string name="voice_floating_end_description">음성 통화 종료</string>
-    <string name="voice_floating_control_placeholder_state">이 프로토타입에서는 사용할 수 없어요</string>
     <string name="voice_floating_duration_description">통화 시간</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">최소화</string>
     <string name="voice_mute">음소거</string>
     <string name="voice_unmute">음소거 해제</string>
-    <string name="voice_stage_pause">일시 정지</string>
-    <string name="voice_stage_camera">카메라</string>
     <string name="voice_transcript_empty">세션에 말을 걸어 보세요.</string>
     <string name="voice_transcript_you">나</string>
     <string name="voice_transcript_user_line_description">나: %1$s</string>

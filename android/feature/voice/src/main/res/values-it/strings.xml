@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Chiamata vocale</string>
     <string name="voice_floating_orb_show_controls">Mostra i controlli della chiamata</string>
     <string name="voice_floating_end_description">Termina chiamata vocale</string>
-    <string name="voice_floating_control_placeholder_state">Non disponibile in questo prototipo</string>
     <string name="voice_floating_duration_description">Durata della chiamata</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Riduci</string>
     <string name="voice_mute">Silenzia</string>
     <string name="voice_unmute">Riattiva</string>
-    <string name="voice_stage_pause">Pausa</string>
-    <string name="voice_stage_camera">Fotocamera</string>
     <string name="voice_transcript_empty">Di\' qualcosa alla tua sessione.</string>
     <string name="voice_transcript_you">Tu</string>
     <string name="voice_transcript_user_line_description">Tu: %1$s</string>

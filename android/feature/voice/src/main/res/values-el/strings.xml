@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Φωνητική κλήση</string>
     <string name="voice_floating_orb_show_controls">Εμφάνιση χειριστηρίων κλήσης</string>
     <string name="voice_floating_end_description">Τερματισμός φωνητικής κλήσης</string>
-    <string name="voice_floating_control_placeholder_state">Μη διαθέσιμο σε αυτό το πρωτότυπο</string>
     <string name="voice_floating_duration_description">Διάρκεια κλήσης</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Ελαχιστοποίηση</string>
     <string name="voice_mute">Σίγαση</string>
     <string name="voice_unmute">Άρση σίγασης</string>
-    <string name="voice_stage_pause">Παύση</string>
-    <string name="voice_stage_camera">Κάμερα</string>
     <string name="voice_transcript_empty">Πείτε κάτι στη συνεδρία σας.</string>
     <string name="voice_transcript_you">Εσείς</string>
     <string name="voice_transcript_user_line_description">Εσείς: %1$s</string>

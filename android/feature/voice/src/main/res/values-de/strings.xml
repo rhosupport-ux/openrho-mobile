@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Sprachanruf</string>
     <string name="voice_floating_orb_show_controls">Anrufsteuerung anzeigen</string>
     <string name="voice_floating_end_description">Sprachanruf beenden</string>
-    <string name="voice_floating_control_placeholder_state">In diesem Prototyp nicht verfügbar</string>
     <string name="voice_floating_duration_description">Anrufdauer</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimieren</string>
     <string name="voice_mute">Stummschalten</string>
     <string name="voice_unmute">Stummschaltung aufheben</string>
-    <string name="voice_stage_pause">Pause</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Sag etwas zu deiner Sitzung.</string>
     <string name="voice_transcript_you">Du</string>
     <string name="voice_transcript_user_line_description">Du: %1$s</string>

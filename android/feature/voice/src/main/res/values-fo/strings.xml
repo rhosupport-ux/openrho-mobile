@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Raddsamrøða</string>
     <string name="voice_floating_orb_show_controls">Vís stýringina fyri samrøðuna</string>
     <string name="voice_floating_end_description">Enda raddsamrøðu</string>
-    <string name="voice_floating_control_placeholder_state">Ikki tøkt í hesi royndarútgávuni</string>
     <string name="voice_floating_duration_description">Samrøðulongd</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minka</string>
     <string name="voice_mute">Doyv</string>
     <string name="voice_unmute">Tendra</string>
-    <string name="voice_stage_pause">Steðga fyribils</string>
-    <string name="voice_stage_camera">Myndatól</string>
     <string name="voice_transcript_empty">Sig okkurt við tína setu.</string>
     <string name="voice_transcript_you">Tú</string>
     <string name="voice_transcript_user_line_description">Tú: %1$s</string>

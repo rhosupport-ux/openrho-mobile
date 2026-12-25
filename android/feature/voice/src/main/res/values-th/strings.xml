@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">โทรด้วยเสียง</string>
     <string name="voice_floating_orb_show_controls">แสดงปุ่มควบคุมการโทร</string>
     <string name="voice_floating_end_description">วางสายการโทรด้วยเสียง</string>
-    <string name="voice_floating_control_placeholder_state">ยังใช้ไม่ได้ในรุ่นต้นแบบนี้</string>
     <string name="voice_floating_duration_description">ระยะเวลาการโทร</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">ย่อ</string>
     <string name="voice_mute">ปิดเสียง</string>
     <string name="voice_unmute">เปิดเสียง</string>
-    <string name="voice_stage_pause">หยุดชั่วคราว</string>
-    <string name="voice_stage_camera">กล้อง</string>
     <string name="voice_transcript_empty">ลองพูดกับเซสชันของคุณ</string>
     <string name="voice_transcript_you">คุณ</string>
     <string name="voice_transcript_user_line_description">คุณ: %1$s</string>

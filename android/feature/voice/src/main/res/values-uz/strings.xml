@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Ovozli qo‘ng‘iroq</string>
     <string name="voice_floating_orb_show_controls">Qo‘ng‘iroq boshqaruvlarini ko‘rsatish</string>
     <string name="voice_floating_end_description">Ovozli qo‘ng‘iroqni tugatish</string>
-    <string name="voice_floating_control_placeholder_state">Bu prototipda mavjud emas</string>
     <string name="voice_floating_duration_description">Qo‘ng‘iroq davomiyligi</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Kichraytirish</string>
     <string name="voice_mute">Ovozni o‘chirish</string>
     <string name="voice_unmute">Ovozni yoqish</string>
-    <string name="voice_stage_pause">Pauza</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Sessiyangizga biror narsa ayting.</string>
     <string name="voice_transcript_you">Siz</string>
     <string name="voice_transcript_user_line_description">Siz: %1$s</string>
