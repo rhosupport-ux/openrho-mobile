@@ -3,7 +3,7 @@ package ai.opencode.core.sharing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** Settings › Sessions › Verbosity: how much of a run of tool calls the transcript starts with open. */
+/** Settings › Chats › Verbosity: how much of a run of tool calls the transcript starts with open. */
 @Serializable
 enum class TranscriptVerbosity {
     /** One “Used N tools” line. */

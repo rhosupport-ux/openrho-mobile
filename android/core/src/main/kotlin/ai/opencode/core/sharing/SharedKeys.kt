@@ -40,16 +40,16 @@ object SharedKeys {
     val hidesNotificationWords = SharedKey.appStorage("hides-notification-words", false)
     val sendVoiceAsAudio = SharedKey.appStorage("send-voice-as-audio", false)
 
-    /** Settings › Sessions › Thinking. [ThinkingView.Folded] by default; the account keeps it the same on every device. */
+    /** Settings › Chats › Thinking. [ThinkingView.Folded] by default; the account keeps it the same on every device. */
     val thinkingView = SharedKey.appStorage("thinking-view", ThinkingView.Folded)
 
     /** [thinkingView] was changed here and the account doesn't have it yet. */
     val thinkingViewUnsent = SharedKey.appStorage("thinking-view-unsent", false)
 
-    /** Settings › Sessions › Verbosity. [TranscriptVerbosity.Medium] by default. */
+    /** Settings › Chats › Verbosity. [TranscriptVerbosity.Medium] by default. */
     val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Medium)
 
-    /** Settings › Sessions › Dictation: the composer shows the mic. On by default. */
+    /** Settings › Chats › Dictation: the composer shows the mic. On by default. */
     val dictation = SharedKey.appStorage("dictation", true)
 
     /** The file viewer's Wrap Lines choice, kept across files and launches. Off by default. */
@@ -67,7 +67,7 @@ object SharedKeys {
     /** Raise to Talk: raising the phone to your ear on a session starts an earpiece call. Off by default. */
     val raiseToTalk = SharedKey.appStorage("raise-to-talk", false)
 
-    /** Settings › Sessions › Agent Selection: the composer shows the agent and sends with the one picked. On by default. */
+    /** Settings › Chats › Agent Selection: the composer shows the agent and sends with the one picked. On by default. */
     val agentSelection = SharedKey.appStorage("agent-selection", true)
 
     /** Agent Selection: the agent new sessions start with (an agent ID); empty is the server's default. */

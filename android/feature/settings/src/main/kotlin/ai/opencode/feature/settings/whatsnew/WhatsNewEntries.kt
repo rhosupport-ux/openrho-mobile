@@ -62,7 +62,7 @@ data class WhatsNewEntry(
     sealed interface SettingsDestination {
         /** Settings › Appearance › Themes. */
         data object Themes : SettingsDestination
-        /** Settings › Sessions (the transcript and the composer). */
+        /** Settings › Chats (the transcript and the composer). */
         data object Sessions : SettingsDestination
         /** Settings › Connections. */
         data object Connections : SettingsDestination

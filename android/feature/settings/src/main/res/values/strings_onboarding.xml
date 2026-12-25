@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">New</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">New Session</string>
+    <string name="settings_whatsnew_action_new_session">New Chat</string>
     <string name="settings_whatsnew_action_try_it">Try It</string>
-    <string name="settings_whatsnew_action_try_it_hint">Open a new session with the prompt typed in</string>
+    <string name="settings_whatsnew_action_try_it_hint">Open a new chat with the prompt typed in</string>
     <string name="settings_whatsnew_action_choose_model">Choose a Model</string>
     <string name="settings_whatsnew_action_start_call">Start a Call</string>
     <string name="settings_whatsnew_action_set_up_voice">Set Up Voice</string>

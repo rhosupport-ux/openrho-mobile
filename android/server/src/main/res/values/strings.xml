@@ -79,7 +79,7 @@
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell was killed</string>
     <string name="server_tool_shell_exit_code">Command exited with code %1$d</string>
-    <string name="server_notice_session_update">Session update</string>
+    <string name="server_notice_session_update">Chat update</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Connection failed</string>
@@ -130,9 +130,9 @@
     <string name="server_error_list_folder">The server couldn’t list this folder</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Couldn’t load projects and sessions</string>
-    <string name="server_error_load_session_family">Couldn’t load the session family</string>
-    <string name="server_error_load_session_ancestry">Couldn’t load active session ancestry</string>
+    <string name="server_error_load_projects_and_sessions">Couldn’t load projects and chats</string>
+    <string name="server_error_load_session_family">Couldn’t load the chat’s helpers</string>
+    <string name="server_error_load_session_ancestry">Couldn’t load the active chat</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Already answered elsewhere</string>

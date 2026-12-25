@@ -32,7 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 /**
- * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking), Sound Effects and
+ * Settings › Chats: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking), Sound Effects and
  * the default agent, and Session List (Group By, Open Sessions) and Show Sessions From (a switch per saved
  * server, the first five until Show All) while Session List Options is on. Replaces Settings › Composer.
  */

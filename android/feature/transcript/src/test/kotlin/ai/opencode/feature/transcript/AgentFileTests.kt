@@ -165,7 +165,7 @@ class ToolSummaryTests {
         )
         val other = OpenCodeTranscriptItem.Notice("n3", "Shell finished · swift build", kind = shellFinished)
         assertEquals("Updates · Explore failed", label(listOf(finished, failed, other)))
-        val updates = (1..2).map { OpenCodeTranscriptItem.Notice("u$it", "Session update · Rebased") }
+        val updates = (1..2).map { OpenCodeTranscriptItem.Notice("u$it", "Chat update · Rebased") }
         assertEquals("Only shells and subagents are counted", "Updates", label(updates))
     }
 

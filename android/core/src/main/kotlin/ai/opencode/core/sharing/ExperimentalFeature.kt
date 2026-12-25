@@ -66,7 +66,7 @@ enum class ExperimentalFeature(
     sessionLiveActivity(
         "session-live-activity", R.string.core_experiment_session_live_activity_title, ExperimentalGroup.drawer, "platter.filled.top.iphone",
     ),
-    /** Settings › Sessions. */
+    /** Settings › Chats. */
     soundEffects("sound-effects", R.string.core_experiment_sound_effects_title, null, "speaker.wave.2.fill"),
     serverAddressLinks("server-address-links", R.string.core_experiment_server_address_links_title, ExperimentalGroup.drawer, "link"),
 

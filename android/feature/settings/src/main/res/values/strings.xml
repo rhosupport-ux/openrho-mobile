@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Search Themes</string>
     <string name="settings_themes_no_matches">No Matching Themes</string>
     <string name="settings_themes_preview_description">Transcript preview</string>
-    <string name="settings_themes_preview_user_message">Help me improve the session screen. Show me what you find and explain the changes.</string>
+    <string name="settings_themes_preview_user_message">Help me improve the chat screen. Show me what you find and explain the changes.</string>
     <string name="settings_themes_preview_reply">I found the layout issue in %1$s. The transcript and composer share the available height, so the keyboard is a useful stress test.</string>
 
     <!-- Language -->
@@ -64,13 +64,13 @@
     <string name="settings_notifications_kind_other_agents">Your Own Claude or Codex Asks</string>
     <string name="settings_notifications_hide_words">Hide words on the lock screen</string>
     <string name="settings_notifications_hide_words_summary">With hidden words, a notification says only that your agent is done or needs you.</string>
-    <string name="settings_notifications_off_footer">Get a notification when a session finishes, asks a question or needs permission.</string>
+    <string name="settings_notifications_off_footer">Get a notification when a chat finishes, asks a question or needs permission.</string>
     <string name="settings_notifications_blocked_footer">Notifications are turned off for OpenRho in Android settings.</string>
     <string name="settings_notifications_unsupported_footer">This computer doesn’t send notifications yet. Update OpenRho on it.</string>
     <string name="settings_notifications_open_android_settings">Open Android Settings</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sessions</string>
+    <string name="settings_sessions_title">Chats</string>
     <string name="settings_sessions_composer_header">Composer</string>
     <string name="settings_sessions_return_key_sends">Return Key Sends</string>
     <string name="settings_sessions_dictation">Dictation</string>
@@ -91,12 +91,12 @@
     <string name="settings_sessions_new_sessions_header">New Chats</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>
-    <string name="settings_sessions_list_header">Session List</string>
+    <string name="settings_sessions_list_header">Chat List</string>
     <string name="settings_sessions_group_by">Group By</string>
-    <string name="settings_sessions_open_sessions">Open Sessions</string>
-    <string name="settings_sessions_open_sessions_footer">Open Sessions keeps the sessions you open at the top of the list until you close them.</string>
-    <string name="settings_sessions_servers_header">Show Sessions From</string>
-    <string name="settings_sessions_servers_footer">The session list also shows sessions from your other servers. Opening one switches to its server.</string>
+    <string name="settings_sessions_open_sessions">Open Chats</string>
+    <string name="settings_sessions_open_sessions_footer">Open Chats keeps the chats you open at the top of the list until you close them.</string>
+    <string name="settings_sessions_servers_header">Show Chats From</string>
+    <string name="settings_sessions_servers_footer">The chat list also shows chats from your other servers. Opening one switches to its server.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Show All %1$d Servers</item>
         <item quantity="other">Show All %1$d Servers</item>
@@ -268,21 +268,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">“%1$s” is on another server. Pick one on this server, or switch servers.</string>
-    <string name="settings_delegator_mode_footer">Built-in runs on OpenAI, without a session. OpenRho Session works in a session on your computer.</string>
+    <string name="settings_delegator_mode_footer">Built-in runs on OpenAI, without a chat. OpenRho Chat works in a chat on your computer.</string>
     <string name="settings_delegator_built_in">Built-in</string>
-    <string name="settings_delegator_opencode_session">OpenRho Session</string>
-    <string name="settings_delegator_target_header">Session Target</string>
-    <string name="settings_delegator_target_footer">Automatic uses a “Voice” session on this server. Viewed Session uses the one on screen.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Chat Target</string>
+    <string name="settings_delegator_target_footer">Automatic uses a “Voice” chat on this server. Viewed Chat uses the one on screen.</string>
     <string name="settings_delegator_automatic">Automatic</string>
-    <string name="settings_delegator_viewed_session">Viewed Session</string>
-    <string name="settings_delegator_search_placeholder">Search Sessions</string>
-    <string name="settings_delegator_sessions_header">Pick a Session</string>
-    <string name="settings_delegator_sessions_footer">A picked session keeps its model.</string>
-    <string name="settings_delegator_no_sessions">No Sessions on This Server</string>
-    <string name="settings_delegator_no_matching_sessions">No Matching Sessions</string>
-    <string name="settings_delegator_new_session">New session</string>
+    <string name="settings_delegator_viewed_session">Viewed Chat</string>
+    <string name="settings_delegator_search_placeholder">Search Chats</string>
+    <string name="settings_delegator_sessions_header">Pick a Chat</string>
+    <string name="settings_delegator_sessions_footer">A picked chat keeps its model.</string>
+    <string name="settings_delegator_no_sessions">No Chats on This Server</string>
+    <string name="settings_delegator_no_matching_sessions">No Matching Chats</string>
+    <string name="settings_delegator_new_session">New Chat</string>
     <string name="settings_delegator_direct">Direct</string>
-    <string name="settings_delegator_direct_session_unavailable">Direct · Session unavailable</string>
+    <string name="settings_delegator_direct_session_unavailable">Direct · Chat unavailable</string>
     <string name="settings_delegator_another_server">%1$s · Another server</string>
 
 
@@ -326,7 +326,7 @@
     <string name="settings_voice_read_aloud_failed">Couldn’t play this voice.</string>
     <string name="settings_voice_key_signed_in">Signed In</string>
     <string name="settings_voice_calls_header">Calls</string>
-    <string name="settings_voice_raise_to_talk_hint">Toggle starting a call through the earpiece when you raise your phone to your ear on a session</string>
+    <string name="settings_voice_raise_to_talk_hint">Toggle starting a call through the earpiece when you raise your phone to your ear on a chat</string>
     <string name="settings_voice_enable">Enable Voice</string>
     <string name="settings_voice_model">Model</string>
     <string name="settings_voice_model_description">Voice Model</string>
@@ -395,7 +395,7 @@
     <string name="settings_servers_edit_server">Edit %1$s…</string>
     <string name="settings_servers_rename_message">Only this %1$s uses the name. Leave it blank to use the server’s own.</string>
     <string name="settings_servers_remove_title">Remove %1$s?</string>
-    <string name="settings_servers_remove_message">This forgets the address and password on this %1$s. Your sessions stay on it.</string>
+    <string name="settings_servers_remove_message">This forgets the address and password on this %1$s. Your chats stay on it.</string>
     <string name="settings_servers_remove_server">Remove Server</string>
     <string name="settings_servers_current_server_state">Current server, %1$s</string>
     <string name="settings_servers_switch_label">Switch to this server</string>
@@ -446,7 +446,7 @@
     <string name="settings_at_work_now_helper_one">and 1 helper</string>
     <string name="settings_at_work_now_helpers_many">and %1$d helpers</string>
     <string name="settings_at_work_now_untitled">New Chat</string>
-    <string name="settings_at_work_now_opens">Opens this session</string>
+    <string name="settings_at_work_now_opens">Opens this chat</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Low</string>

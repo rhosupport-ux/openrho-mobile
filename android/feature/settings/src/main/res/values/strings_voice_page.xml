@@ -10,9 +10,9 @@
     <string name="settings_voice_page_hears_note">Free. In your phone’s language, nothing to download</string>
     <string name="settings_voice_page_hears_footer">That is the microphone in the message box. In a live talk the AI listens itself: %1$s.</string>
     <string name="settings_voice_page_free_title">Free, on This %1$s</string>
-    <string name="settings_voice_page_free_note">Android hears you and speaks; this session’s own model answers. No key.</string>
+    <string name="settings_voice_page_free_note">Android hears you and speaks; this chat’s own model answers. No key.</string>
     <string name="settings_voice_page_free_footer">Rho talks with the voice you pick under Speaks.</string>
-    <string name="settings_voice_page_free_value">Your session’s model</string>
+    <string name="settings_voice_page_free_value">Your chat’s model</string>
     <string name="settings_voice_page_own_key_note">With your own %1$s key</string>
     <string name="settings_voice_page_speaks_talk">In a live talk</string>
     <string name="settings_voice_page_speaks_aloud">Reading answers aloud</string>
@@ -41,7 +41,7 @@
     <string name="settings_voice_page_key_chats">Keys for Your Chats</string>
     <string name="settings_voice_page_key_google">That is a Google key. Google talks run through your computer: add the key there.</string>
     <string name="settings_voice_page_read_answers">Read Answers Aloud</string>
-    <string name="settings_voice_page_read_answers_footer">Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it.</string>
+    <string name="settings_voice_page_read_answers_footer">Every finished answer in the chat you look at is read by itself. A tap on the speaker under it stops it.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Free. Your words are written down on this %1$s.</string>
@@ -72,7 +72,7 @@
     <string name="settings_voice_page_maker_play_hint">Plays one sentence on your credit at %1$s</string>
     <string name="settings_voice_page_maker_hears_footer_with_pick">When you stop talking, %1$s writes your words down, with the key on your computer. If it doesn’t answer, the words of this %2$s stay.</string>
     <string name="settings_voice_page_maker_who_reads">Who Reads</string>
-    <string name="settings_voice_page_maker_reads_footer">Every finished answer in the session you look at is read by itself, with the key on your computer. If the maker doesn’t answer, your %1$s reads it and says so.</string>
+    <string name="settings_voice_page_maker_reads_footer">Every finished answer in the chat you look at is read by itself, with the key on your computer. If the maker doesn’t answer, your %1$s reads it and says so.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Tap Listen under an answer to hear it read by the maker you pick here.</string>
     <string name="settings_voice_page_maker_on_this_phone">On This Phone</string>
     <string name="settings_voice_page_maker_on_this_tablet">On This Tablet</string>

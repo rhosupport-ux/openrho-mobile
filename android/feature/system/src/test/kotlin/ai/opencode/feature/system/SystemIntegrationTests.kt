@@ -118,7 +118,7 @@ class SystemEntityQueryTests {
             listOf(SessionEntity.LAST_VIEWED_ID, SessionEntity.NEW_SESSION_ID, "$serverKey:ses_older", "$serverKey:ses_newer", "$serverKey:ses_loose"),
             suggested.map { it.id },
         )
-        assertEquals("Last Viewed Session", suggested[0].title)
+        assertEquals("Last Viewed Chat", suggested[0].title)
         assertEquals("Older work", suggested[0].detail)
         assertEquals("app", suggested[1].detail)
         assertEquals("docs", suggested[2].detail)
@@ -247,7 +247,7 @@ class SessionControlTests {
         assertTrue(server.projects.all { it.directory.isEmpty() })
         assertTrue(server.name.isEmpty())
         // The configuration's suggestions and stored choices still resolve.
-        assertEquals(listOf("Last Viewed Session", "New Chat", "Scratch"), copy.suggestedSessionEntities().take(3).map { it.title })
+        assertEquals(listOf("Last Viewed Chat", "New Chat", "Scratch"), copy.suggestedSessionEntities().take(3).map { it.title })
         assertEquals(listOf("Older work"), copy.sessionEntities(listOf("$serverKey:ses_older")).map { it.title })
         assertEquals("app", SessionEntity.newSession(server).detail)
     }
@@ -272,9 +272,9 @@ class SessionControlTests {
         val gone = SessionEntity(id = "$serverKey:ses_gone", title = "Deleted work", detail = null)
         assertEquals("Deleted work", SessionControlValue.of(gone, directory()).title)
 
-        assertEquals("Last Viewed Session", SessionControlValue.of(null, directory()).title)
+        assertEquals("Last Viewed Chat", SessionControlValue.of(null, directory()).title)
         assertNull(SessionControlValue.of(null, directory()).targetID)
-        assertEquals("Last Viewed Session", SessionControlValue.of(SessionEntity.lastViewed(null), SessionDirectory()).title)
+        assertEquals("Last Viewed Chat", SessionControlValue.of(SessionEntity.lastViewed(null), SessionDirectory()).title)
         val new = SessionControlValue.of(SessionEntity.newSession(null), SessionDirectory())
         assertEquals("New Chat", new.title)
         assertTrue(new.isNewSession)
@@ -449,7 +449,7 @@ class SystemPromptSenderTests {
         val result = SystemPromptSender.send("Hi", SessionEntity.NEW_SESSION_ID, OpenCodeDelivery.Steer, directory(), listOf(server), client(sent))
         assertEquals(listOf("/work/app"), sent.created)
         assertEquals(listOf("ses_created"), sent.prompts.map { it.first })
-        assertEquals("Started a new session in app", result.confirmation)
+        assertEquals("Started a new chat in app", result.confirmation)
     }
 
     @Test

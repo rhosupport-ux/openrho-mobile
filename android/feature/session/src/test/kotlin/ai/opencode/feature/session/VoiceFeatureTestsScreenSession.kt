@@ -363,7 +363,7 @@ class VoiceFeatureTestsScreenSession {
         store.send(Action.VoiceTapped)
         // The call starts at once, on the draft, while its session is made.
         assertEquals(VoiceWorkTarget(server = server, sessionID = null, directory = "/project"), store.state.voice?.target)
-        assertEquals("New session", store.state.voice?.sessionTitle)
+        assertEquals("New Chat", store.state.voice?.sessionTitle)
         assertEquals(true, store.state.callSessionID?.startsWith("ses_"))
         assertFalse("The call's session is being made there", store.state.canChooseProject)
         repeat(200) { if (creates.value.isEmpty()) settle(1) }

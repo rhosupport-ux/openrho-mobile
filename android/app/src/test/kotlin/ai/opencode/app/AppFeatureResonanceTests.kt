@@ -289,7 +289,7 @@ class AppFeatureResonanceTests {
         val unnamed = screen(idle.copy(connection = AppFeature.State.Connection.Failed("Refused")))
         assertEquals("Couldn’t Connect to Server", unnamed.failureTitle)
         val sessions = screen(idle.copy(connection = AppFeature.State.Connection.Failed("Gone", phase = AppFeature.FailureContext.Phase.LoadSessions)))
-        assertEquals("Couldn’t Load Sessions", sessions.failureTitle)
+        assertEquals("Couldn’t Load Chats", sessions.failureTitle)
 
         val pairingError = screen(idle.copy(pairingError = "Not a pairing code"))
         assertEquals(ResonanceScreen.Page.Failure, pairingError.page)
