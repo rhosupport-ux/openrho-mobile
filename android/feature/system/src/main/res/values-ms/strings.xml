@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Pelaksanaan sesi</string>
     <string name="system_channel_session_updates">Kemas kini sesi</string>
     <string name="system_channel_shared_items">Item dikongsi</string>
+    <string name="system_channel_mail">Mel</string>
     <string name="system_channel_push_attention">Perlukan anda</string>
     <string name="system_channel_push_finished">Selesai</string>
     <string name="system_channel_push_failed">Gagal</string>
@@ -179,4 +180,15 @@
     <string name="system_share_sessions_title">Sesi</string>
     <string name="system_share_pinned_header">Disematkan</string>
     <string name="system_share_recents_header">Terkini</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d mel memerlukan anda</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d mel baharu</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Belum disusun. Buka halaman untuk melihat apa yang penting.</string>
 </resources>
