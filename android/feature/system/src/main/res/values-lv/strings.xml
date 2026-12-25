@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Sesiju izpilde</string>
     <string name="system_channel_session_updates">Sesiju atjauninājumi</string>
     <string name="system_channel_shared_items">Kopīgotie vienumi</string>
+    <string name="system_channel_mail">Pasts</string>
     <string name="system_channel_push_attention">Nepieciešama uzmanība</string>
     <string name="system_channel_push_finished">Pabeigts</string>
     <string name="system_channel_push_failed">Neizdevās</string>
@@ -205,4 +206,19 @@
     <string name="system_share_sessions_title">Sesijas</string>
     <string name="system_share_pinned_header">Piespraustās</string>
     <string name="system_share_recents_header">Nesen lietotie</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="zero">%1$d vēstuļu vajag jūs</item>
+        <item quantity="one">%1$d vēstuli vajag jūs</item>
+        <item quantity="other">%1$d vēstules vajag jūs</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="zero">%1$d jaunu vēstuļu</item>
+        <item quantity="one">%1$d jauna vēstule</item>
+        <item quantity="other">%1$d jaunas vēstules</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Vēl nav sakārtots. Atveriet lapu, lai redzētu, kas ir svarīgi.</string>
 </resources>

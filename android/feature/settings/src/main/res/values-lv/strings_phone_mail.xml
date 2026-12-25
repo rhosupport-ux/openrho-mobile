@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Pasts šajā ierīcē (%1$s)</string>
+    <string name="settings_phone_mail_intro">Šī ierīce (%1$s) pati ielādē jūsu pastu, un tajā esošs modelis pasaka, kam vajag jūs. Nekas netiek sūtīts mums vai jūsu datoram.</string>
+    <string name="settings_phone_mail_no_model">Iegūstiet modeli, un tas pateiks, kas ir svarīgi.</string>
+    <string name="settings_phone_mail_check">Pārbaudīt tagad</string>
+    <string name="settings_phone_mail_checking">Pārbauda…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Pēdējais skatiens: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Pārbaudīt pašam</string>
+    <string name="settings_phone_mail_by_itself_footer">Apmēram ik pēc 15 minūtēm, retāk, kad tālrunis guļ mierā. Saņemsiet paziņojumu, kad kaut kas jūs prasīs.</string>
+    <string name="settings_phone_mail_no_notices">Šīs lietotnes paziņojumi ir izslēgti, tāpēc jūs tos nesaņemsiet. Ieslēdziet tos Android iestatījumos.</string>
+    <string name="settings_phone_mail_matters">Vajag jūs</string>
+    <string name="settings_phone_mail_unsorted">Vēl nav sakārtots</string>
+    <string name="settings_phone_mail_rest">Nekā steidzama (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Modelis saka: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Nav sūtītāja</string>
+    <string name="settings_phone_mail_no_subject">Nav tēmas</string>
+    <string name="settings_phone_mail_boxes">Pastkastes</string>
+    <string name="settings_phone_mail_add">Pievienot pastkasti</string>
+    <string name="settings_phone_mail_address">E-pasta adrese</string>
+    <string name="settings_phone_mail_app_password">Lietotnes parole</string>
+    <string name="settings_phone_mail_server">Serveris, piemēram, imap.example.com</string>
+    <string name="settings_phone_mail_port">Ports</string>
+    <string name="settings_phone_mail_reads_only">Tā tikai lasa: jūsu pastkastē nekas nemainās, un vēstules paliek nelasītas. Parole paliek šajā ierīcē (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Lietotnes parole ir parole, ko %1$s izveido tikai šai lietotnei. Jūs varat to tur jebkurā brīdī atsaukt. Tā paliek šajā ierīcē (%2$s).</string>
+    <string name="settings_phone_mail_make_password">Kā to izveidot pie %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s ielaiž lietotnes tikai caur savu pieteikšanās lapu. Tas šeit vēl nedarbojas.</string>
+    <string name="settings_phone_mail_read_why">Izlasiet, kāpēc, pie %1$s</string>
+    <string name="settings_phone_mail_server_more">Jūsu pasta uzņēmuma palīdzības lapā ir norādīts tā IMAP serveris. Ports gandrīz vienmēr ir 993.</string>
+    <string name="settings_phone_mail_remove">Noņemt</string>
+    <string name="settings_phone_mail_remove_title">Vai noņemt šo pastkasti?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Parole priekš %1$s un viss, kas ar to lasīts, pamet šo ierīci (%2$s). Jūsu pasts paliek tur, kur ir.</string>
+    <string name="settings_phone_mail_keep">Paturēt</string>
+</resources>
