@@ -245,7 +245,10 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
                 store.send(SettingsFeature.Action.PagePushed(SettingsPage.Connections))
             }
             SettingsDivider()
-            SettingsRow(words.where, symbol = "info.circle", showsChevron = false) { showsWhere = !showsWhere }
+            SettingsRowFrame(onClick = { showsWhere = !showsWhere }) {
+                OpenCodeIcon(SFSymbol.InfoCircle, contentDescription = null, size = 20.dp, tint = OpenCodeTheme.colors.secondaryText)
+                SettingsRowText(words.where, null, Modifier.weight(1f))
+            }
         }
         settingsSection(key = "calls", header = words.calls) { CallRows(state, store, voice, settings) }
     }

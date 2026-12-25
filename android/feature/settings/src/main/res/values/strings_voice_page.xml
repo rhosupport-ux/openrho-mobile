@@ -41,7 +41,7 @@
     <string name="settings_voice_page_where">Where keys are kept</string>
     <string name="settings_voice_page_where_kept">A key you paste stays on this device. Google’s is kept on your computer.</string>
     <string name="settings_voice_page_on">On</string>
-    <string name="settings_voice_page_rhobear_free">Free voice on this device</string>
+    <string name="settings_voice_page_rhobear_free">Free, built in</string>
     <string name="settings_voice_page_on_phone">On this phone</string>
     <string name="settings_voice_page_on_tablet">On this tablet</string>
     <string name="settings_voice_page_not_connected">Not connected</string>
