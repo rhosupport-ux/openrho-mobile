@@ -1,31 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_models_title">โมเดลบน%1$sนี้</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">ใช้โมเดลบน%1$sนี้</string>
     <string name="settings_phone_models_chat">เริ่มแชท</string>
     <string name="settings_phone_models_intro">โมเดลพวกนี้ตอบได้โดยไม่ต้องใช้คอมพิวเตอร์ ฟรี ไม่ต้องใช้อินเทอร์เน็ต คำพูดของคุณยังอยู่%1$sนี้เอง จนกว่าคุณจะอนุญาตให้ตัวเชื่อมต่อบางตัวใช้มัน</string>
     <string name="settings_phone_models_cannot_run">โมเดลแชทเรียกใช้บน %1$s นี้ไม่ได้ ต้องใช้หน่วยประมวลผลแบบใหม่กว่า ส่วนเสียงใช้ได้</string>
+    <string name="settings_phone_models_reading">กำลังตรวจสอบสิ่งที่มีบน%1$sนี้</string>
+    <string name="settings_phone_models_no_internet">ตอนนี้ไม่มีอินเทอร์เน็ต</string>
+    <string name="settings_phone_models_no_internet_more">โมเดลที่มีอยู่แล้วยังตอบได้ การดาวน์โหลดและการค้นหารอ Wi-Fi หรือข้อมูลมือถือ</string>
+    <string name="settings_phone_models_note_ready">%1$s พร้อมแล้ว</string>
     <string name="settings_phone_models_note_freed">ลบ %1$s แล้ว ได้พื้นที่คืน %2$s</string>
     <string name="settings_phone_models_note_deleted">ลบ %1$s แล้ว</string>
+    <string name="settings_phone_models_on_phone">บน%1$sนี้</string>
     <string name="settings_phone_models_empty">ยังไม่มีอะไรใน%1$sนี้</string>
     <string name="settings_phone_models_empty_offered">ยังไม่มีอะไรใน%1$sนี้ โมเดลใต้ ทำงานได้ดีที่นี่ เหมาะกับเครื่องนี้</string>
+    <string name="settings_phone_models_space_none">ยังไม่ได้ใช้พื้นที่</string>
+    <string name="settings_phone_models_space_used">ใช้ไป %1$s</string>
+    <string name="settings_phone_models_space">ใช้ไป %1$s ว่าง %2$s</string>
+    <string name="settings_phone_models_runs_well_here">ทำงานได้ดีที่นี่</string>
+    <string name="settings_phone_models_runs_slowly">ทำงานได้ แต่ช้า</string>
+    <string name="settings_phone_models_runs_slowly_more">โมเดลเหล่านี้ตอบที่นี่ได้ แต่คุณต้องรอนานขึ้นในแต่ละครั้ง</string>
+    <string name="settings_phone_models_too_big">ใหญ่เกินไปสำหรับ%1$sนี้</string>
+    <string name="settings_phone_models_too_big_more">โมเดลเหล่านี้ต้องการหน่วยความจำมากกว่าที่มี แสดงไว้เพื่อให้คุณรู้ว่ามีอะไรบ้าง</string>
+    <string name="settings_phone_models_fits">เหมาะกับ%1$sนี้</string>
+    <string name="settings_phone_models_runs_well">ทำงานได้ดี</string>
+
+    <string name="settings_phone_models_in_use">กำลังใช้</string>
+    <string name="settings_phone_models_ready">พร้อม</string>
+    <string name="settings_phone_models_paused">หยุดชั่วคราวแล้ว</string>
+    <string name="settings_phone_models_checking">กำลังตรวจสอบ</string>
+    <string name="settings_phone_models_checking_file">กำลังตรวจสอบไฟล์</string>
+    <string name="settings_phone_models_waits_for">รอ %1$s</string>
+    <string name="settings_phone_models_paused_at">หยุดชั่วคราวที่ %1$s</string>
+    <string name="settings_phone_models_downloading">กำลังดาวน์โหลด %1$s</string>
+    <string name="settings_phone_models_download">ดาวน์โหลด</string>
+    <string name="settings_phone_models_pause">หยุดชั่วคราว</string>
+    <string name="settings_phone_models_resume">ทำต่อ</string>
+    <string name="settings_phone_models_use">ใช้</string>
     <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s จาก %2$s</string>
+
+    <string name="settings_phone_models_no_space">ต้องใช้ %1$s แต่%3$sนี้ว่างเพียง %2$s เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
+    <string name="settings_phone_models_needs_wifi">การดาวน์โหลดรอ Wi-Fi เปิด Wi-Fi หรือตอบตกลงเพื่อใช้ข้อมูลมือถือ</string>
+    <string name="settings_phone_models_offline">ตอนนี้ไม่มีอินเทอร์เน็ต ตรวจสอบ Wi-Fi หรือข้อมูลมือถือ แล้วลองอีกครั้ง</string>
+    <string name="settings_phone_models_gated">Hugging Face ต้องการบัญชีที่ยอมรับข้อกำหนดของผู้สร้างก่อนจะให้ไฟล์นี้ เปิดหน้าของโมเดล ยอมรับ แล้วลองอีกครั้ง</string>
     <string name="settings_phone_models_gone">ผู้สร้างนำไฟล์นี้ออกแล้ว ไม่ได้บันทึกอะไรไว้ เอาออกจากรายการ</string>
     <string name="settings_phone_models_wrong_file">ไฟล์ไม่ตรงกับลายนิ้วมือ จึงถูกทิ้ง ไม่ได้บันทึกอะไรไว้ ลองอีกครั้ง</string>
+    <string name="settings_phone_models_use_mobile">ใช้ข้อมูลมือถือ</string>
+    <string name="settings_phone_models_open_page">เปิดหน้า</string>
     <string name="settings_phone_models_remove">เอาออก</string>
+
+    <string name="settings_phone_models_mobile_title">ใช้ข้อมูลมือถือไหม</string>
+    <string name="settings_phone_models_mobile_message">%1$s คือ %2$s การรับตอนนี้จะใช้ข้อมูลมือถือของคุณ</string>
+    <string name="settings_phone_models_wait_wifi">รอ Wi-Fi</string>
     <string name="settings_phone_models_delete_title">ลบโมเดลนี้ไหม?</string>
+    <string name="settings_phone_models_delete_message">%1$s จะกลับมา คุณรับอีกครั้งได้ภายหลัง</string>
     <string name="settings_phone_models_delete_message_empty">โมเดลนี้จะถูกนำออกจากรายการ คุณสามารถรับใหม่ได้ในภายหลัง</string>
+    <string name="settings_phone_models_keep">เก็บไว้</string>
+
+    <string name="settings_phone_models_search">ค้นหา Hugging Face</string>
+    <string name="settings_phone_models_search_more">แต่ละไฟล์บอกว่าจะทำงานอย่างไรที่นี่ก่อนที่คุณจะรับ</string>
+    <string name="settings_phone_models_search_field">ชื่อโมเดลหรือผู้สร้าง</string>
+    <string name="settings_phone_models_search_hint">พิมพ์อย่างน้อยสองตัวอักษร</string>
+    <string name="settings_phone_models_searching">กำลังค้นหา</string>
+    <string name="settings_phone_models_search_none">ไม่มีโมเดลที่ตรงกับ “%1$s”</string>
+    <string name="settings_phone_models_search_none_more">ลองชื่อผู้สร้าง หรือใช้คำให้น้อยลง</string>
+    <string name="settings_phone_models_search_offline">การค้นหาต้องใช้อินเทอร์เน็ต ตรวจสอบ Wi-Fi หรือข้อมูลมือถือ แล้วลองอีกครั้ง</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face ไม่ยอมรับคีย์ที่บันทึกไว้ใน%1$sนี้ วางคีย์ใหม่ด้านล่าง</string>
+    <string name="settings_phone_models_search_failed">ค้นหาบน Hugging Face ไม่ได้ ลองอีกครั้ง</string>
+    <string name="settings_phone_models_search_gated">Hugging Face ต้องการบัญชีที่ยอมรับข้อกำหนดของผู้สร้าง เปิดหน้าของโมเดล</string>
+    <string name="settings_phone_models_needs_account">ต้องมีบัญชี</string>
+
+    <string name="settings_phone_models_files">ไฟล์</string>
+    <string name="settings_phone_models_files_more">แต่ละไฟล์บอกว่าจะทำงานอย่างไรบน%1$sนี้ ดาวน์โหลดไฟล์ที่ต้องการ</string>
+    <string name="settings_phone_models_files_checking">กำลังตรวจสอบไฟล์</string>
     <string name="settings_phone_models_files_none">โมเดลนี้ไม่มีไฟล์ที่%1$sนี้อ่านได้</string>
+    <string name="settings_phone_models_files_failed">แสดงไฟล์ของโมเดลนี้ไม่ได้ ลองอีกครั้ง</string>
+    <string name="settings_phone_models_add_failed">เพิ่มโมเดลนี้ไม่ได้ ลองอีกครั้ง</string>
+    <string name="settings_phone_models_no_check_value">เว็บไซต์ไม่ได้ให้ค่าตรวจสอบสำหรับไฟล์นี้ จึงตรวจสอบไม่ได้</string>
+    <string name="settings_phone_models_no_version">เว็บไซต์ไม่ได้ระบุเวอร์ชันที่แน่นอน ลองอีกครั้ง</string>
 
     <string name="settings_phone_models_own_key">ใช้คีย์ของฉันเอง</string>
     <string name="settings_phone_models_key_title">คีย์ Hugging Face ของคุณ</string>
     <string name="settings_phone_models_key_asked">โมเดลนี้ต้องใช้คีย์</string>
     <string name="settings_phone_models_key_field">คีย์ Hugging Face ของคุณ</string>
     <string name="settings_phone_models_key_saved">มีคีย์บันทึกไว้แล้ว วางคีย์อื่นเพื่อเปลี่ยน</string>
+    <string name="settings_phone_models_key_more">เก็บไว้บน%1$sนี้เท่านั้น และใช้กับโมเดลที่ขอเท่านั้น</string>
     <string name="settings_phone_models_key_check">ตรวจสอบคีย์</string>
+    <string name="settings_phone_models_key_gated">Hugging Face ต้องการบัญชีที่ยอมรับข้อกำหนดของผู้สร้างก่อนจะให้ไฟล์นี้</string>
     <string name="settings_phone_models_key_works">Hugging Face ยอมรับคีย์นี้</string>
     <string name="settings_phone_models_key_wrong">Hugging Face ไม่ยอมรับคีย์นั้น ตรวจสอบในหน้าเว็บ แล้ววางอีกครั้ง</string>
     <string name="settings_phone_models_key_none">ยังไม่ได้บันทึกคีย์ วางคีย์ของคุณก่อน</string>
     <string name="settings_phone_models_key_offline">ไม่มีอินเทอร์เน็ต จึงตรวจสอบคีย์ไม่ได้ในตอนนี้ ลองอีกครั้งเมื่อมีอินเทอร์เน็ต</string>
     <string name="settings_phone_models_key_failed">ตรวจสอบคีย์ไม่ได้ ลองอีกครั้ง</string>
+    <string name="settings_phone_models_key_status">Hugging Face ตอบกลับ %1$d ลองอีกครั้งภายหลัง</string>
+
+    <string name="settings_phone_models_line_code">เขียนและตรวจโค้ด</string>
+    <string name="settings_phone_models_line_questions_code">ตอบคำถามและช่วยเรื่องโค้ด</string>
+    <string name="settings_phone_models_line_short_writing">ตอบคำถามสั้นๆ และเกลางานเขียนของคุณ</string>
+    <string name="settings_phone_models_line_questions_notes">ตอบคำถามและสรุปบันทึกยาวๆ</string>
+    <string name="settings_phone_models_line_questions_writing">ตอบคำถามและเกลางานเขียนของคุณ</string>
+    <string name="settings_phone_models_line_short">ตอบคำถามสั้นๆ</string>
+    <string name="settings_phone_models_voices">เสียง</string>
+    <string name="settings_phone_models_line_voice">อ่านคำตอบออกเสียงเป็นภาษาอังกฤษ เสียงของ Alba MacKenna สร้างโดย Kyutai</string>
+    <string name="settings_phone_models_line_quick">ตอบคำถามสั้นๆ อย่างรวดเร็ว</string>
+    <string name="settings_phone_models_line_found">ตอบคำถาม</string>
 </resources>

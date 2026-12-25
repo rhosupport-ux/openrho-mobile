@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">โทรศัพท์เครื่องนี้</string>
+    <string name="local_this_tablet">แท็บเล็ตเครื่องนี้</string>
     <string name="local_chat_gone">ไม่มีแชทนี้แล้ว</string>
     <string name="local_chat_delete_failed">ลบแชทนี้ไม่สำเร็จ</string>
     <!-- %1$s is “phone” or “tablet”. -->
@@ -10,12 +12,15 @@
     <string name="local_no_words">โมเดลหยุดทำงานก่อนจะตอบ ลองเปลี่ยนคำพูด หรือเลือกโมเดลที่ใหญ่ขึ้น</string>
     <string name="local_model_stopped">โมเดลใน%1$sนี้หยุดทำงาน ส่งข้อความอีกครั้ง หรือเลือกโมเดลที่เล็กลง</string>
     <string name="local_left_the_app">การตอบหยุดลงเมื่อคุณออกจากแอป โมเดลใน%1$sนี้จะตอบได้เมื่อเปิดแอปอยู่เท่านั้น</string>
+    <string name="local_question_answered">คำถามนี้ได้รับคำตอบแล้ว</string>
     <string name="local_tool_stopped">หยุดแล้ว</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s ไม่ตอบกลับ</string>
     <string name="local_hand_over_too_old">%1$s ยังรับช่วงต่อแชทไม่ได้ อัปเดต OpenRho ที่นั่นก่อน</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
     <string name="local_hand_over_failed">ส่งต่อแชทนี้ให้ %1$s ไม่ได้ %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">ยังไม่มีโมเดลใน%1$sนี้ ไปรับได้ที่การตั้งค่า หัวข้อโมเดล</string>
     <string name="local_model_gone">โมเดลของแชทนี้ไม่อยู่บน%1$sนี้แล้ว เลือกอันอื่น</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
@@ -23,4 +28,11 @@
     <string name="local_connector_sign_in_failed">ลงชื่อเข้าใช้ที่นี่ไม่สำเร็จ หากผู้สร้างตัวเชื่อมต่อให้คีย์มา ให้วางคีย์แล้วลองอีกครั้ง</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">ไม่มีการตอบกลับจากที่อยู่นี้ โปรดตรวจสอบที่อยู่ และตรวจดูว่า%1$sนี้เชื่อมต่ออินเทอร์เน็ตอยู่</string>
+    <string name="local_connector_not_a_connector">ที่อยู่นี้ตอบกลับ แต่ไม่เหมือนตัวเชื่อมต่อ ลองถามคนที่ให้ที่อยู่นี้กับคุณ</string>
+    <string name="local_connector_already_here">ตัวเชื่อมต่อนี้มีอยู่แล้ว</string>
+    <string name="local_connector_no_tools">ตัวเชื่อมต่อนี้ยังไม่มีเครื่องมือ</string>
+    <string name="local_connector_bad_address">นี่ไม่ใช่ที่อยู่ ควรมีรูปแบบเหมือน https://example.com/mcp</string>
+    <string name="local_connector_full">เปิดเครื่องมืออยู่ %1$d รายการ และโมเดลในโทรศัพท์แยกแยะได้ไม่มากกว่านี้ โปรดปิดหนึ่งรายการก่อน</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">%1$s นี้บันทึกไม่ได้ ตรวจสอบว่ายังมีพื้นที่ว่างเหลืออยู่</string>
 </resources>

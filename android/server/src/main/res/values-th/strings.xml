@@ -195,4 +195,6 @@
     <string name="server_model_variant_max">สูงสุด</string>
     <string name="server_delivery_steering">ปรับทิศทาง</string>
     <string name="server_delivery_queued">อยู่ในคิว</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">ตอบโดยไม่ต้องใช้อินเทอร์เน็ต</string>
 </resources>

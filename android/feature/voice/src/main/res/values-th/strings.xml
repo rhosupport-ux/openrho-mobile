@@ -129,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">เพิ่มคีย์ API %1$s ของคุณเพื่อโทรจาก%2$sเครื่องนี้</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">ตอนนี้โทรศัพท์เครื่องนี้แปลงเสียงเป็นข้อความไม่ได้ ลองใหม่อีกสักครู่</string>
     <string name="voice_error_microphone_denied">อนุญาตการใช้ไมโครโฟนในการตั้งค่าเพื่อพูดกับเอเจนต์ของคุณ</string>
     <string name="voice_error_audio_format_unavailable">ไม่รองรับรูปแบบเสียงของฮาร์ดแวร์</string>
     <string name="voice_error_audio_engine_rejected">เริ่มเสียงการโทรไม่ได้ ลองอีกครั้งในอีกสักครู่</string>
@@ -196,15 +197,34 @@
     <string name="voice_maker_problem_check_key">ตรวจสอบคีย์</string>
     <string name="voice_maker_problem_add_key">เพิ่มคีย์บนคอมพิวเตอร์ของคุณ</string>
     <string name="voice_maker_problem_no_credit">เครดิตหมดแล้ว</string>
+    <string name="voice_maker_problem_busy">ไม่ว่าง ลองใหม่อีกสักครู่</string>
+    <string name="voice_maker_problem_too_long">ยาวเกินไปสำหรับมัน</string>
+    <string name="voice_maker_problem_unsupported">ทำไม่ได้กับโมเดลนี้</string>
+    <string name="voice_maker_problem_maker_down">ไม่ตอบ</string>
     <string name="voice_maker_says_key_refused">%1$s ไม่ยอมรับคีย์บนคอมพิวเตอร์ของคุณ</string>
     <string name="voice_maker_says_no_key">%1$s ไม่มีคีย์บนคอมพิวเตอร์ของคุณ</string>
     <string name="voice_maker_says_no_credit">%1$s ไม่มีเครดิตเหลือแล้ว</string>
+    <string name="voice_maker_says_busy">%1$s ไม่ว่างในขณะนี้</string>
     <string name="voice_maker_says_too_long">%1$s อ่านข้อความยาวขนาดนั้นไม่ได้</string>
     <string name="voice_maker_says_unsupported">%1$s อ่านด้วยเสียงนั้นไม่ได้</string>
+    <string name="voice_maker_says_maker_down">%1$s ไม่ตอบ</string>
+    <string name="voice_maker_says_no_answer">%1$s ไม่ตอบกลับ</string>
     <string name="voice_maker_needs_newer_openrho">คอมพิวเตอร์ของคุณต้องมี OpenRho เวอร์ชันใหม่กว่า</string>
     <string name="voice_maker_reads_instead">%1$s %2$s ของคุณจะอ่านข้อความนี้แทน</string>
+    <string name="voice_maker_writes_instead">%1$s %2$sของคุณจดสิ่งนี้ไว้</string>
+    <string name="voice_maker_error_broken">ทำเสียงให้เสร็จไม่ได้</string>
     <string name="voice_maker_error_needs_update">อัปเดต OpenRho บนคอมพิวเตอร์ของคุณ</string>
+    <string name="voice_maker_sample_text">สวัสดี ฉันพร้อมอ่านคำตอบให้คุณแล้ว</string>
+    <string name="voice_maker_price_see">ราคา: ดู %1$s</string>
+    <string name="voice_maker_price_free">ฟรี</string>
+    <string name="voice_maker_price_hour">ต่อชั่วโมง</string>
+    <string name="voice_maker_price_a_unit">ต่อ%1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">เข้า %1$s ออก %2$s %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%1$s เครดิตต่อ%2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">%1$d เสียง</item>
     </plurals>
 </resources>

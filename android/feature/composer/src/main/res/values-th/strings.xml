@@ -79,6 +79,7 @@
     <string name="composer_request_summary_show_command_action">แสดงคำสั่งเต็ม</string>
     <string name="composer_request_summary_show_details_action">แสดงรายละเอียดทั้งหมด</string>
     <string name="composer_request_show_scope_action">แสดงสิ่งที่จะไม่ถามอีก</string>
+    <string name="composer_request_always">เสมอ</string>
     <string name="composer_request_sending_description">กำลังส่ง</string>
 
     <!-- Request review sheet -->
@@ -154,6 +155,7 @@
     <string name="composer_attachment_menu_files">ไฟล์</string>
     <string name="composer_attachment_menu_location">ตำแหน่ง</string>
     <string name="composer_attachment_menu_paste">วาง</string>
+    <string name="composer_attachment_menu_connectors">ตัวเชื่อมต่อ</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">แชทใหม่</string>
     <string name="composer_autocomplete_skill">ทักษะ</string>
