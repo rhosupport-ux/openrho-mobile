@@ -115,11 +115,34 @@ def languages():
     return sorted(p.name[7:] for p in ROOT.glob("app/src/main/res/values-*") if re.fullmatch(r"values-[a-z]{2,3}(-r[A-Z]{2})?", p.name))
 
 
+# The same word in English, wherever it is used, must not come out as the word for another one of these.
+SAME_ENGLISH_APART = ["cancel", "dismiss", "delete", "stop", "sign out", "allow", "deny", "not now", "don't allow", "pay", "keep"]
+
+
+def by_english(english):
+    names = {}
+    for name, word in english.items():
+        key = word.casefold().rstrip(".…! ")
+        if key in SAME_ENGLISH_APART:
+            names.setdefault(key, []).append(name)
+    return names
+
+
 def clashes(english, per_language):
     problems = []
+    words = by_english(english)
     groups = [(f"{p}:{line}", names) for p, line, names in dialogs()] + [("the shared words", ALWAYS_APART)]
     for qualifier, own in per_language.items():
         values = {**english, **own}
+        said = {}
+        for key, names in words.items():
+            for name in names:
+                word = values.get(name, "").casefold().rstrip(".…! ")
+                if word and not "%" in word:
+                    said.setdefault(word, set()).add(key)
+        for word, keys in said.items():
+            if len(keys) > 1:
+                problems.append(f"{qualifier or 'en'}: '{word}' is the translation of both {' and '.join(sorted(repr(k) for k in keys))}")
         for where, names in groups:
             seen = {}
             for name in names:
