@@ -60,7 +60,7 @@ tap("Scan the code on my computer"); maybe("While using the app", 8)
 for _ in range(20):
     time.sleep(2)
     if find("Message"): break
-say("chat"); maybe("Open sessions", 4); say("chats"); maybe("total miles", 4, exact=False) or back(); time.sleep(3); say("before-call")
+say("chat"); maybe("Open chats", 4); say("chats"); maybe("total miles", 4, exact=False) or back(); time.sleep(3); say("before-call")
 
 f, r = film("call", 175), sound("call")
 time.sleep(1); tap("Talk"); shot("call-0"); maybe("While using the app", 6); maybe("Allow", 6); maybe("Start Call", 2)

@@ -782,7 +782,7 @@ class VoiceFeatureTestsDelegation {
 
         store.send(Action.Start)
         store.receive(Action.CallEnded::class) {
-            it.withPhase(State.Phase.Failed("Allow microphone access in Settings to talk to your session."))
+            it.withPhase(State.Phase.Failed("Allow microphone access in Settings to talk to your agent."))
         }
         store.finish()
     }

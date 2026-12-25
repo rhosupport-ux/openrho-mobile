@@ -260,7 +260,7 @@ class InboxSidebarTests {
         gate.finish()
         store.receiveArchiveResponse()
         store.receiveArchiveResponse()
-        assertEquals("Couldn’t archive 2 sessions", store.state.inboxSidebarStatus.archiveError?.title)
+        assertEquals("Couldn’t archive 2 chats", store.state.inboxSidebarStatus.archiveError?.title)
         store.skipInFlightEffects()
     }
 

@@ -258,7 +258,7 @@ class NewSessionDraftTests {
         createdStore.exhaustive = false
         createdStore.send(HomeFeature.Action.NewSessionTapped)
         assertEquals(3, createdStore.state.detailGeneration)
-        assertEquals(DictationActivityAttributes.ContentState(title = "New session", startedAt = Instant.EPOCH), createdStore.state.dictationActivity)
+        assertEquals(DictationActivityAttributes.ContentState(title = "New Chat", startedAt = Instant.EPOCH), createdStore.state.dictationActivity)
         assertEquals(1, createdStore.state.sessionDetail?.navigationID)
         assertNull(createdStore.state.sessionDetail?.session)
         assertEquals(SessionFeature.State.TaskIdentity(server.persistenceID, 3, null), createdStore.state.sessionDetail?.taskIdentity)

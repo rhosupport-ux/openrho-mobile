@@ -67,12 +67,12 @@ say("after-chat")
 
 # 4. A thing that wants an answer.
 ask("Run this shell command and nothing else: touch /tmp/made-by-the-walk", 20); [time.sleep(4) for _ in range(40) if not find("Yes, once") and not find("Yes, Once")]; say("asks-me"); maybe("Yes, once", 3) or maybe("Yes, Once", 3); done(120); say("asked-done")
-maybe("Open sessions", 4); say("chats"); close()
+maybe("Open chats", 4); say("chats"); close()
 
 # 5. Every page, by day and by night.
-PAGES = (("Appearance", 1), ("Language", 0), ("Sessions", 1), ("Keys", 1), ("Models", 1), ("Skills", 1), ("Connectors", 1), ("What May It Do", 0), ("Voice", 1), ("Notifications", 1), ("What’s New", 3), ("Open-Source Licenses", 0))
+PAGES = (("Appearance", 1), ("Language", 0), ("Chats", 1), ("Keys", 1), ("Models", 1), ("Skills", 1), ("Connectors", 1), ("What May It Do", 0), ("Voice", 1), ("Notifications", 1), ("What’s New", 3), ("Open-Source Licenses", 0))
 def pages(tag):
-    front(); maybe("Chat", 4); shot(f"{tag}-chats"); maybe("Open sessions", 4); say(f"{tag}-list")
+    front(); maybe("Chat", 4); shot(f"{tag}-chats"); maybe("Open chats", 4); say(f"{tag}-list")
     if maybe("For You", 3): say(f"{tag}-for-you")
     front(); maybe("Look around", 4); page(f"{tag}-look"); maybe("Servers", 4); shot(f"{tag}-look-servers"); maybe("All", 3)
     maybe("You", 4); page(f"{tag}-you")

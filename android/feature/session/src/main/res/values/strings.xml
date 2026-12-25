@@ -53,7 +53,7 @@
     <string name="session_background_work_show_label">Show running subagents, scripts and shells</string>
     <string name="session_background_work_collapsed_description">Collapsed</string>
     <string name="session_background_work_expanded_description">Expanded</string>
-    <string name="session_background_work_open_subagent_label">Open the subagent’s session</string>
+    <string name="session_background_work_open_subagent_label">Open the subagent’s chat</string>
     <string name="session_background_work_show_shell_label">Show the shell’s output</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Recommended</string>
@@ -98,7 +98,7 @@
     <string name="session_delivery_steer">Steer</string>
     <string name="session_delivery_queue">Queue</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Choose where the session starts</string>
+    <string name="session_draft_project_choose_label">Choose where the chat starts</string>
     <string name="session_draft_computer_choose">Choose Computer</string>
     <string name="session_project_choose_folder">Choose Folder…</string>
     <string name="session_project_all_projects">All Projects</string>
@@ -130,8 +130,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Couldn’t rename</string>
     <string name="session_sheet_status_description">Status</string>
-    <string name="session_rename_title">Rename Session</string>
-    <string name="session_untitled_title">Session</string>
+    <string name="session_rename_title">Rename Chat</string>
+    <string name="session_untitled_title">Chat</string>
     <string name="session_pin">Pin</string>
     <string name="session_pinned">Pinned</string>
     <string name="session_unread">Unread</string>
@@ -174,11 +174,11 @@
     <string name="session_timers_failed">Couldn’t Change the Timer</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Files and Links</string>
-    <string name="session_delete_session">Delete Session</string>
+    <string name="session_delete_session">Delete Chat</string>
     <string name="session_rename_placeholder">Title</string>
     <string name="session_auto_rename">Auto Rename</string>
     <string name="session_delete_confirm_title">Delete “%1$s”?</string>
-    <string name="session_delete_confirm_message">This removes the session from the server for all clients.</string>
+    <string name="session_delete_confirm_message">This removes the chat from the server for all clients.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Move to Background</string>
     <string name="session_move_to_background_hint">Keep the running work going in the background so the agent reads your next message</string>
@@ -220,24 +220,24 @@
     <string name="session_dictation_preparing">Preparing dictation…</string>
     <string name="session_message_placeholder">Message</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Back to main session</string>
-    <string name="session_header_open_from_catch_up_label">Open the session and leave Catch Up</string>
-    <string name="session_header_show_details_label">Show session details</string>
+    <string name="session_back_to_main_description">Back to main chat</string>
+    <string name="session_header_open_from_catch_up_label">Open the chat and leave Catch Up</string>
+    <string name="session_header_show_details_label">Show chat details</string>
     <string name="session_header_syncing_description">Syncing</string>
     <string name="session_header_last_known_description">Last known</string>
     <string name="session_menu_more_description">More</string>
     <string name="session_unpin">Unpin</string>
-    <string name="session_copy_session_id">Copy Session ID</string>
+    <string name="session_copy_session_id">Copy Chat ID</string>
     <string name="session_mark_as_read">Mark as Read</string>
     <string name="session_mark_as_unread">Mark as Unread</string>
     <string name="session_unmute">Unmute</string>
     <string name="session_menu_export_expanded_description">Expanded</string>
     <string name="session_menu_export_collapsed_description">Collapsed</string>
-    <string name="session_info">Session Info</string>
+    <string name="session_info">Chat Info</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Continue on %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Couldn’t Load Session</string>
+    <string name="session_load_failed_title">Couldn’t Load Chat</string>
     <string name="session_location_share_failed_title">Couldn’t Share Location</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Stop This Shell?</string>
@@ -340,8 +340,8 @@
     <string name="session_stop_description">Stop</string>
     <string name="session_talk_title">Talk with Rho</string>
     <string name="session_talk_how">Say what you want and pause: Rho answers out loud. Talk over it, or tap the ball, to stop it.</string>
-    <string name="session_talk_stays_here">Free, no key needed. Your voice stays on this device; only the words go to this session.</string>
-    <string name="session_talk_leaves">No key needed. This device can’t turn speech into words by itself in your language yet, so its speech service does that on the maker’s servers. The words go to this session.</string>
+    <string name="session_talk_stays_here">Free, no key needed. Your voice stays on this device; only the words go to this chat.</string>
+    <string name="session_talk_leaves">No key needed. This device can’t turn speech into words by itself in your language yet, so its speech service does that on the maker’s servers. The words go to this chat.</string>
     <string name="session_talk_needs_key">The voice you picked has no key yet. Until then you can talk for free.</string>
     <string name="session_talk_needs_update">The voice you picked needs a newer OpenRho on your computer. Until then you can talk for free.</string>
     <string name="session_talk_start">Start Talking</string>
@@ -377,26 +377,26 @@
     <string name="session_something_went_wrong_sentence">Something went wrong.</string>
     <string name="session_load_earlier_failed">Couldn’t load earlier messages</string>
     <string name="session_move_to_background_failed">Couldn’t move to background: %1$s</string>
-    <string name="session_move_failed_reason">Couldn’t move session</string>
+    <string name="session_move_failed_reason">Couldn’t move the chat</string>
     <string name="session_delivery_waiting_to_send">Waiting to send</string>
-    <string name="session_create_failed">Couldn’t create the session.</string>
+    <string name="session_create_failed">Couldn’t create the chat.</string>
     <string name="session_switch_agent_failed">Couldn’t switch agent: %1$s</string>
     <string name="session_switch_model_failed">Couldn’t switch model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Couldn’t send the pending message now: %1$s</string>
     <string name="session_pending_cancel_failed_details">Couldn’t cancel the pending message: %1$s</string>
     <string name="session_pending_queue_failed_details">Couldn’t queue the pending message: %1$s</string>
     <string name="session_stopped_before_sent">Interrupted before it was sent</string>
-    <string name="session_stop_failed">Couldn’t stop session</string>
+    <string name="session_stop_failed">Couldn’t stop the chat</string>
     <string name="session_undo_message_failed">Couldn’t undo the message: %1$s</string>
     <string name="session_revert_failed">Couldn’t revert</string>
     <string name="session_revert_failed_details">Couldn’t revert: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Couldn’t Rename Session</string>
-    <string name="session_sheet_compact_failed_title">Couldn’t Compact Session</string>
-    <string name="session_sheet_fork_failed_title">Couldn’t Fork Session</string>
+    <string name="session_sheet_rename_failed_title">Couldn’t Rename Chat</string>
+    <string name="session_sheet_compact_failed_title">Couldn’t Compact Chat</string>
+    <string name="session_sheet_fork_failed_title">Couldn’t Fork Chat</string>
     <string name="session_sheet_save_export_failed">Couldn’t save export</string>
-    <string name="session_sheet_export_failed_title">Couldn’t Export Session</string>
+    <string name="session_sheet_export_failed_title">Couldn’t Export Chat</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server doesn’t support files</string>
@@ -436,7 +436,7 @@
     <string name="session_shell_stop_failed">Couldn’t stop shell</string>
     <string name="session_quote_remove_description">Remove Quote</string>
     <string name="session_quote_comment_placeholder">Add an optional comment…</string>
-    <string name="session_media_title">Session Media</string>
+    <string name="session_media_title">Chat Media</string>
     <string name="session_media_filter_media">Media</string>
     <string name="session_media_filter_files">Files</string>
     <string name="session_media_filter_links">Links</string>
@@ -448,11 +448,11 @@
     <string name="session_media_open_click_label">Open</string>
     <string name="session_media_open_link_click_label">Open link</string>
     <string name="session_media_empty_media_title">No Media</string>
-    <string name="session_media_empty_media_message">Images, videos and audio shared in this session show up here.</string>
+    <string name="session_media_empty_media_message">Images, videos and audio shared in this chat show up here.</string>
     <string name="session_media_empty_files_title">No Files</string>
-    <string name="session_media_empty_files_message">Documents and pasted text from this session show up here.</string>
+    <string name="session_media_empty_files_message">Documents and pasted text from this chat show up here.</string>
     <string name="session_media_empty_links_title">No Links</string>
-    <string name="session_media_empty_links_message">Web links shared in this session show up here.</string>
+    <string name="session_media_empty_links_message">Web links shared in this chat show up here.</string>
     <string name="session_media_earlier_note">Earlier messages aren’t loaded yet.</string>
     <string name="session_media_load_earlier">Load Earlier Messages</string>
     <string name="session_media_loading_earlier">Loading…</string>

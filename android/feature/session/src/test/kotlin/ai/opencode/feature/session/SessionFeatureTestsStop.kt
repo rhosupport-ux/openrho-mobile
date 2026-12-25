@@ -36,7 +36,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 class SessionFeatureTestsStop {
-    private val couldntStop = OpenCodeTranscriptItem.Info(id = "info-00000000-0000-0000-0000-000000000000", text = "Couldn’t stop session")
+    private val couldntStop = OpenCodeTranscriptItem.Info(id = "info-00000000-0000-0000-0000-000000000000", text = "Couldn’t stop the chat")
     private val missing = OpenCodeClientError(message = "Missing", statusCode = 404)
     private val unavailable = OpenCodeClientError(message = "The server returned HTTP 503.", statusCode = 503)
 
@@ -382,7 +382,7 @@ class SessionFeatureTestsStop {
         store.settleEffects()
         assertFalse(
             store.state.items.any { it is OpenCodeTranscriptItem.Info && it.text == SessionFeature.stopFailedText },
-            "No “Couldn’t stop session” for a Stop that took",
+            "No “Couldn’t stop the chat” for a Stop that took",
         )
         h.skipInFlightEffects()
     }

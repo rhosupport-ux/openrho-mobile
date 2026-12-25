@@ -43,7 +43,7 @@ class TranscriptEntryTests {
 
     @Test
     fun goalObjectiveReadsAsTheUsersMessage() {
-        val goal = OpenCodeTranscriptItem.Notice("goal", "Session update · Goal: Ship it", goal = "Ship it")
+        val goal = OpenCodeTranscriptItem.Notice("goal", "Chat update · Goal: Ship it", goal = "Ship it")
         val entries = TranscriptEntry.build(listOf(tool("read"), goal, tool("build")))
         assertEquals(listOf("group-read", "goal", "group-build"), entries.map { it.id })
         val message = TranscriptUserMessage.from(entries[1])

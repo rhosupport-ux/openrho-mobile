@@ -276,10 +276,10 @@ object VoiceSessionDelegator {
         }
         return when (short) {
             "ios_voice_say" -> null
-            "ios_voice_open_session" -> "Opening session"
+            "ios_voice_open_session" -> "Opening chat"
             "ios_voice_pin_session" ->
-                if (args?.get("pinned") == OpenCodeJSONValue.Bool(false)) "Unpinning session" else "Pinning session"
-            "ios_voice_watch_session" -> "Watching session"
+                if (args?.get("pinned") == OpenCodeJSONValue.Bool(false)) "Unpinning chat" else "Pinning chat"
+            "ios_voice_watch_session" -> "Watching chat"
             "ios_voice_end_call" -> "Ending call"
             "read" -> fileName("path")?.let { "Reading $it" } ?: "Reading file"
             "edit" -> fileName("path")?.let { "Editing $it" } ?: "Editing file"

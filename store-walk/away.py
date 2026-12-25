@@ -38,9 +38,9 @@ print("LOCK OFF", sh("locksettings", "clear", "--old", CODE).strip(), flush=True
 for _ in range(4):
     if find("You") and find("Look around"): break
     back()
-maybe("Chat", 4); maybe("Open sessions", 4); say("chats"); maybe("Orders of the week", 5, exact=False); time.sleep(3); say("chat")
+maybe("Chat", 4); maybe("Open chats", 4); say("chats"); maybe("Orders of the week", 5, exact=False); time.sleep(3); say("chat")
 g = film("timers", 100)
-maybe("More", 5); shot("chat-menu"); maybe("Session Info", 4, exact=False) or maybe("Info", 3, exact=False); time.sleep(3); say("sheet")
+maybe("More", 5); shot("chat-menu"); maybe("Chat Info", 12); time.sleep(3); say("sheet")
 if not find("Timers"): swipe(600, 1900, 600, 900); say("sheet-2")
 if maybe("Options for Read new orders", 5): shot("timer-menu"); maybe("Pause", 4); time.sleep(3); say("timer-paused")
 if maybe("Options for Read new orders", 5): maybe("Resume", 4); time.sleep(3); say("timer-resumed")

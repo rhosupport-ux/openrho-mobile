@@ -175,7 +175,7 @@ class VoiceSessionDelegatorTestsProgress {
         }
         assertTrue(eventually(5.seconds) { listing.value })
         assertEquals(
-            listOf(listOf("d1", "looking through your sessions"), listOf("d1", null), listOf("d1", "looking through your sessions")),
+            listOf(listOf("d1", "looking through your chats"), listOf("d1", null), listOf("d1", "looking through your chats")),
             activities.value,
         )
 

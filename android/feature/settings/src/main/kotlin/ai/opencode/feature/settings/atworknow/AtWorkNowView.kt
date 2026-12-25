@@ -204,7 +204,7 @@ private fun ComputerBlock(
                     ?: stringResource(R.string.settings_at_work_now_checking),
                 low = false,
             )
-            SpaceLine(stringResource(R.string.settings_at_work_now_memory), health.memory)
+            SpaceLine(stringResource(R.string.settings_at_work_now_memory), health.memory, memory = true)
             SpaceLine(stringResource(R.string.settings_at_work_now_disk), health.disk)
         } else if (AtWorkNowFeature.showsUpdateLine(computer)) {
             Text(
@@ -237,8 +237,8 @@ private fun ComputerBlock(
 }
 
 @Composable
-private fun SpaceLine(label: String, space: OpenCodeServerHealth.Space?) {
-    val (words, low) = AtWorkNowFeature.spaceWords(space)
+private fun SpaceLine(label: String, space: OpenCodeServerHealth.Space?, memory: Boolean = false) {
+    val (words, low) = AtWorkNowFeature.spaceWords(space, memory)
     HealthLine(label, AtWorkNowFeature.freeFraction(space), words, low)
 }
 

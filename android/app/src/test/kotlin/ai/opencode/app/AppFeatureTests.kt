@@ -123,7 +123,7 @@ class AppFeatureTests {
     fun notificationForRemovedServerDoesNotConnect() = runTest {
         val store = store(shared.appState())
         store.send(AppFeature.Action.NotificationOpened(NotificationDestination(serverKey = "removed", sessionID = "ses_missing"))) {
-            it.copy(notificationError = "This server is no longer saved on this phone. Connect to it again to open the session.")
+            it.copy(notificationError = "This server is no longer saved on this phone. Connect to it again to open the chat.")
         }
         assertNull(store.state.home)
         store.finish()
@@ -1441,7 +1441,7 @@ class AppFeatureTests {
         store.send(AppFeature.Action.HomeResponse(firstID, Result.failure(OpenCodeClientError("A snapshot failed"))))
         assertNull(store.state.home)
         assertEquals(AppFeature.State.Connection.LoadingHome(second), store.state.connection)
-        assertEquals("Loading sessions", store.state.connectionProgressLabel)
+        assertEquals("Loading chats", store.state.connectionProgressLabel)
         assertEquals(second.id, store.state.connectingServerID)
 
         store.send(AppFeature.Action.HomeResponse(secondID, Result.success(secondHome)))

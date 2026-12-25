@@ -22,7 +22,7 @@
     <string name="voice_unmute">Unmute</string>
     <string name="voice_stage_pause">Pause</string>
     <string name="voice_stage_camera">Camera</string>
-    <string name="voice_transcript_empty">Say something to your session.</string>
+    <string name="voice_transcript_empty">Say something to your agent.</string>
     <string name="voice_transcript_you">You</string>
     <string name="voice_transcript_user_line_description">You: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Listening</string>
     <string name="voice_status_ending">Ending…</string>
     <string name="voice_status_ended">Ended</string>
-    <string name="voice_session_new_title">New session</string>
+    <string name="voice_session_new_title">New Chat</string>
     <string name="voice_call_note_builtin_fallback">Using built-in delegator for this call</string>
 
     <!-- Floating call tag and spoken length -->
@@ -132,7 +132,7 @@
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">This phone can’t turn speech into words right now. Try again in a moment.</string>
-    <string name="voice_error_microphone_denied">Allow microphone access in Settings to talk to your session.</string>
+    <string name="voice_error_microphone_denied">Allow microphone access in Settings to talk to your agent.</string>
     <string name="voice_error_audio_format_unavailable">The audio hardware format is not supported.</string>
     <string name="voice_error_audio_engine_rejected">Couldn’t start call audio. Try again in a moment.</string>
     <string name="voice_error_server_unsupported">This server needs a newer OpenRho for voice calls</string>
@@ -180,9 +180,9 @@
     <string name="voice_open_link_card_title">Open %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Session</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegates straight to the session on screen. Choose an OpenAI Voice Provider to use an OpenRho session.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegates straight to the session on screen. Switch Voice Model to GPT-Live to use an OpenRho session.</string>
+    <string name="voice_delegator_session_fallback">Chat</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live delegates straight to the chat on screen. Choose an OpenAI Voice Provider to use an OpenRho chat.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s delegates straight to the chat on screen. Switch Voice Model to GPT-Live to use an OpenRho chat.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>

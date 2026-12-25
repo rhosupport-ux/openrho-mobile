@@ -8,8 +8,8 @@ def adb(*a, text=True):
     try: return subprocess.run(["adb", *a], capture_output=True, text=text, timeout=60).stdout
     except subprocess.TimeoutExpired: print("PANIC the phone stopped answering at", a[0], a[1], flush=True); sys.exit(1)
 def sh(*a): return adb("shell", *a)
-def nodes():
-    sh("uiautomator", "dump", "/sdcard/ui.xml")
+def nodes(*every):
+    sh("uiautomator", "dump", *every, "/sdcard/ui.xml")
     xml = adb("exec-out", "cat", "/sdcard/ui.xml")
     try: root = ET.fromstring(xml)
     except ET.ParseError: return []
@@ -33,7 +33,10 @@ def shot(name):
     absent(name)
 def seen(): return [(n["text"] or n["desc"])[:60].replace(SECRET, "***") for n in nodes() if n["text"] or n["desc"]]
 def find(label, exact=True, last=False):
-    hits = [n for n in nodes() for v in (n["text"], n["desc"]) if v and (v == label if exact else label.lower() in v.lower())]
+    # A menu that leaves the keyboard alone is a window of its own, which the plain dump leaves out.
+    for every in ((), ("--windows",)):
+        hits = [n for n in nodes(*every) for v in (n["text"], n["desc"]) if v and (v == label if exact else label.lower() in v.lower())]
+        if hits: break
     return (hits[-1] if last else hits[0]) if hits else None
 def need(label, wait=40, exact=True, last=False):
     end = time.time() + wait

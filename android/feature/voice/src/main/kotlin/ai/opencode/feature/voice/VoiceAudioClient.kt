@@ -234,7 +234,7 @@ class VoiceAudioPrestart(
 }
 
 sealed class VoiceAudioError(message: String) : Exception(message) {
-    data object microphoneDenied : VoiceAudioError("Allow microphone access in Settings to talk to your session.") {
+    data object microphoneDenied : VoiceAudioError("Allow microphone access in Settings to talk to your agent.") {
         /** [message] as the person reads it; [message] itself stays English for comparisons. */
         val displayMessage: String get() = localized(R.string.voice_error_microphone_denied)
     }

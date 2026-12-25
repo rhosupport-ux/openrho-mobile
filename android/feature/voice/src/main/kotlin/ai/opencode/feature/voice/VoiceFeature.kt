@@ -600,7 +600,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
 
         companion object {
             /** The title a call names an untitled session by; it also goes to the voice agent, so it stays English. */
-            const val newSessionTitle = "New session"
+            const val newSessionTitle = "New Chat"
 
             /** [title] as the person reads it: [newSessionTitle] in the app's language. */
             fun displayTitle(title: String): String = if (title == newSessionTitle) localized(R.string.voice_session_new_title) else title

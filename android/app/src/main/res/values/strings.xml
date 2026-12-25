@@ -8,7 +8,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Couldn’t Add Shared Items</string>
-    <string name="app_alert_open_session_failed_title">Couldn’t Open Session</string>
+    <string name="app_alert_open_session_failed_title">Couldn’t Open Chat</string>
     <string name="app_alert_pairing_failed_title">Couldn’t Pair with Server</string>
     <string name="app_pairing_confirm">Pair</string>
 
@@ -32,7 +32,7 @@
     <string name="app_servers_edit_description">Edit %1$s</string>
     <string name="app_servers_remove_description">Remove %1$s</string>
     <string name="app_servers_remove_confirm_title">Remove %1$s?</string>
-    <string name="app_servers_remove_confirm_message">This forgets the address and password on this %1$s. Sessions on the server are not affected.</string>
+    <string name="app_servers_remove_confirm_message">This forgets the address and password on this %1$s. Chats on the server are not affected.</string>
     <string name="app_servers_remove_confirm">Remove Server</string>
 
     <!-- Connection error card -->
@@ -72,7 +72,7 @@
     <string name="app_server_form_name_placeholder">Optional</string>
     <string name="app_connection_progress_pairing">Pairing</string>
     <string name="app_connection_progress_connecting">Connecting</string>
-    <string name="app_connection_progress_loading_sessions">Loading sessions</string>
+    <string name="app_connection_progress_loading_sessions">Loading chats</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Pair with %1$s?</string>
@@ -85,11 +85,11 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Pair</string>
     <string name="app_error_phase_connect">Connect</string>
-    <string name="app_error_phase_load_sessions">Load sessions</string>
+    <string name="app_error_phase_load_sessions">Load chats</string>
     <string name="app_error_candidate_detail">Candidate %1$d: %2$s</string>
     <string name="app_error_invalid_address">Unavailable (invalid address)</string>
     <string name="app_error_title_pair">Couldn’t Pair</string>
-    <string name="app_error_title_load_sessions">Couldn’t Load Sessions</string>
+    <string name="app_error_title_load_sessions">Couldn’t Load Chats</string>
     <string name="app_error_title_connect">Couldn’t connect to %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Couldn’t Connect to %1$s</string>
@@ -102,7 +102,7 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Your clipboard is empty</string>
     <string name="app_paste_not_a_pairing_link">That isn’t a pairing link</string>
-    <string name="app_server_no_longer_saved">This server is no longer saved on this %1$s. Connect to it again to open the session.</string>
+    <string name="app_server_no_longer_saved">This server is no longer saved on this %1$s. Connect to it again to open the chat.</string>
     <string name="app_session_no_longer_available">It may have been deleted, or the server may be unavailable.</string>
 
     <!-- Pairing (AppFeaturePairing) -->

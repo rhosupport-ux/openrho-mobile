@@ -53,7 +53,7 @@ object OpenCodeShortcuts {
             "New Chat", SFSymbol.SquareAndPencil,
             listOf("New OpenRho session", "Start a new session in OpenRho", "New OpenRho session in <project>"),
         ),
-        AppShortcut("Open Session", SFSymbol.BubbleLeft, listOf("Open <session> in OpenRho", "Show <session> in OpenRho")),
+        AppShortcut("Open Chat", SFSymbol.BubbleLeft, listOf("Open <chat> in OpenRho", "Show <chat> in OpenRho")),
     )
 
     sealed interface Feature {

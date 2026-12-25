@@ -40,7 +40,7 @@ sealed interface SettingsPage {
     data object Appearance : SettingsPage
     data object Themes : SettingsPage
     data object Language : SettingsPage
-    /** Settings › Sessions: the transcript and composer preferences. */
+    /** Settings › Chats: the transcript and composer preferences. */
     data object Sessions : SettingsPage
     /** Settings › Connections: the server's providers and their connections. */
     data object Connections : SettingsPage

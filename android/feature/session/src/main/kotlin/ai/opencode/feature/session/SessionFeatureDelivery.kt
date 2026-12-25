@@ -49,7 +49,7 @@ data class FailedSend(
 
     companion object {
         /** Saved with the send and compared in [isFolderGone], so it stays English; [displayReason] shows it. */
-        const val moveFailedReason = "Couldn’t move session"
+        const val moveFailedReason = "Couldn’t move the chat"
     }
 }
 
