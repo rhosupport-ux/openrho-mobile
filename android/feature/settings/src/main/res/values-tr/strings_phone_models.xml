@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_chat">Sohbet başlat</string>
+    <string name="settings_phone_models_intro">Bilgisayar olmadan yanıt verirler. Ücretsiz, internetsiz. Sözleriniz, bir bağlayıcının bunları kullanmasına izin vermedikçe bu %1$s üzerinde kalır.</string>
+    <string name="settings_phone_models_cannot_run">Sohbet modelleri bu %1$s üzerinde çalışamaz. Daha yeni bir tür işlemci gerekir. Sesliler çalışır.</string>
     <string name="settings_phone_models_note_freed">%1$s silindi. %2$s alan açıldı.</string>
     <string name="settings_phone_models_note_deleted">%1$s silindi.</string>
     <string name="settings_phone_models_empty">Bu %1$s üzerinde henüz hiçbir şey yok.</string>

@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Ajanlar yükleniyor…</string>
     <string name="composer_agent_server_default">Sunucu varsayılanı</string>
     <string name="composer_agent_default_title">Varsayılan ajan</string>
-    <string name="composer_agent_default_footer">Yeni oturumlar bu ajanla başlar. Her oturum seçtiğiniz ajanı hatırlar.</string>
+    <string name="composer_agent_default_footer">Yeni sohbetler bu ajanla başlar. Her sohbet seçtiğiniz ajanı hatırlar.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Vizör</string>
@@ -107,7 +107,7 @@
     <string name="composer_model_no_results_message">Yazımı kontrol edin veya yeni bir arama yapın.</string>
     <string name="composer_model_load_failed_title">Modeller yüklenemedi</string>
     <string name="composer_model_empty_title">Model yok</string>
-    <string name="composer_model_empty_message">Sunucunuzdaki OpenRho\'da bir sağlayıcı bağlayın, sonra tekrar deneyin.</string>
+    <string name="composer_model_empty_message">Bilgisayarınızdaki OpenRho\'da bir sağlayıcı bağlayın, sonra tekrar deneyin.</string>
     <string name="composer_model_unfavorite">Favorilerden kaldır</string>
     <string name="composer_model_favorite">Favorilere ekle</string>
     <string name="composer_model_choose_description">Model seç</string>
@@ -158,7 +158,7 @@
     <string name="composer_attachment_menu_location">Konum</string>
     <string name="composer_attachment_menu_paste">Yapıştır</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Yeni oturum</string>
+    <string name="composer_autocomplete_new_session">Yeni sohbet</string>
     <string name="composer_autocomplete_skill">Beceri</string>
     <string name="composer_autocomplete_subagent">Alt temsilci</string>
     <string name="composer_autocomplete_command">Komut</string>
@@ -168,7 +168,7 @@
     <string name="composer_autocomplete_skill_description">Beceri, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alt temsilci, %1$s</string>
     <string name="composer_autocomplete_file_description">Dosya, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Oturum, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Sohbet, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Komut, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Komut, %1$s, %2$s</string>
     <!-- Send and upload failures -->

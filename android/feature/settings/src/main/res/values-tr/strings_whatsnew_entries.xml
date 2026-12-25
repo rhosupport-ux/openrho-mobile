@@ -4,9 +4,98 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sunucunuzdaki oturumlar telefonunuzda. Çalışmalarını takip edin ve sonraki adımı gönderin.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Bir sunucuyu kodla veya adresiyle eşleştirin, oturum listesinden sunucular arasında geçiş yapın.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sunucunuzdaki sohbetler, telefonunuzda. Çalışırken yanlarından takip edin ve sıradaki adımı gönderin.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Bir sunucuyu kodla veya adresiyle eşleştirin ve sohbet listesinden sunucular arasında geçiş yapın.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Metin, fotoğraf ve dosya gönderin ya da yazmak yerine sesli yazmayı kullanın.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Dilediğiniz uygulamadan doğrudan bir oturuma içerik paylaşın.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Oturum listesini açın ve kaldığınız yerden devam edin</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Herhangi bir uygulamadan doğrudan bir sohbete paylaşın.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Sohbet listesini açın ve kaldığınız yerden devam edin</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+
+    <!-- 2026-12-23-01-report-a-reply -->
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_summary">Ses tuşu sayesinde boş mesaj kutusunda bir dalga belirir: bu sohbetin ajanıyla konuşmak için dokunun.</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_summary">Ajan çalışırken sohbetin son satırı şu anda ne olduğunu söyler.</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+
+    <!-- 2026-12-23-05-model-facts -->
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Ayarlar › Ses’te ya da bir sohbetin menüsünde tek bir anahtar; her biten yanıt size okunur.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Yanıtlandığında düşünceler tek bir satıra katlanır, istediğinizde tekrar açarsınız; eski sohbetlerde de böyledir.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Ayarlar › Sohbetler › Düşünme, hepsini tüm cihazlarınızda her zaman açık tutar; katlanmış ya da gizli olabilir.</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Ayarlar › Sohbetler, biten bir yanıt veya gelen bir soru için yumuşak sesler sunar. Siz açana kadar kapalıdır.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+
+    <!-- 2026-12-23-09-sign-in-again -->
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_detail_1">Bir evet tek sefer için ya da bu sohbetin tamamı için sayılır.</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Her sohbet ne yapıyor</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Listedeki her sohbet, küçük bir çizimle durumunu söyler: çalışıyor, ne zamana kadar bekleyecek, sizi bekliyor, bitti ya da durdu ve neden.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Ses sayfası, bilgisayarınızın anahtarı olan tüm üreticileri listeler: yanıtları size okur ve söylediğinizi yazıya döker.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Bir üreticinin anahtarı bilgisayarınızda kalır: telefonunuz onu hiç görmez.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_summary">Ayarlar › Bağlantılar, bilgisayarınızın anahtarı olan model üreticilerini gösterir ve buradan yeni bir tane ekler. Anahtarlar bu telefonda değil, bilgisayarınızda saklanır.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Uzaktayken önce bilgisayarınızda bu telefona bir kez izin verin.</string>
+    <string name="settings_whatsnew_entry_keys_example">Bir OpenAI anahtarı ekleyin, sonra bir sohbet başlatın</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_summary">Bir sohbetin … menüsünde Dosyalar var: kendi klasörü, klasör klasör, telefonunuzda.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Ada göre arama, sohbetin klasörünün her yerinden bir dosya bulur ve hangi klasörde olduğunu söyler.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Bir sohbet açın, … seçin, sonra Dosyalar</string>
+
+    <!-- 2026-12-24-08-credit -->
+
+    <!-- 2026-12-24-09-skins -->
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_summary">Bağladığınız her bilgisayarın bir adresi ve bir adı vardır; biriyle ilgili bir mesaj hangisi olduğunu söyler.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+
+    <!-- 2026-12-24-12-message-button -->
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Bilgisayarınızdan gelen bildirimler</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Bilgisayarınız çalıştırdığı her sohbet için, sohbet bitince, soru sorunca veya izin gerektiğinde telefonu bilgilendirir.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Bilgisayarınızdaki Claude ya da Codex bir şey mi soruyor? Dokununca uygulaması açılır.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Bunları gönderen bir sürüme güncelleyin bilgisayarınızdaki OpenRho’yu.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Bildirimleri açın, sonra bilgisayarınızda bir sohbet başlatın</string>
+
+    <!-- 2026-12-24-14-licenses -->
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Ayarlar’da artık bir Beceri sayfası ve bir Bağlayıcılar sayfası var. Bilgisayarınızın neler sunduğuna bakın, her birini açın veya kapatın.</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_timers_title">Bir sohbetin ayrıntılarındaki zamanlayıcılar</string>
+    <string name="settings_whatsnew_entry_timers_summary">Bir sohbetin kurduğu zamanlayıcıları ve her birinin sıradaki çalışma zamanını görün. Birini duraklatın ya da silin.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_chat_and_code_title">Sohbet ve kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Listede artık iki sekme var: konuşma, zamanlayıcılar ve ajanınız için Sohbet; bir şeyler yapmak için Kod.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Sohbet az araçla başlar. Bir sohbete, yalnızca o sohbete bağlayıcı açmak için + açın.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Sohbet sekmesi henüz olmayan bir bilgisayarda liste eski haliyle kalır.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Listenin üstündeki Sohbet’e dokunun, sonra Yeni sohbet</string>
 </resources>
