@@ -255,6 +255,7 @@ extension HomeFeature {
       }
       state.sessions = snapshot.sessions + carried
       if let offersForYou = snapshot.offersForYou { state.offersForYou = offersForYou }
+      if let onlyChats = snapshot.onlyChats { state.onlyChats = onlyChats }
       if !keepsOlderPages, !state.sessionPages.older.isLoading,
          state.sessionPages.older.next != snapshot.nextCursor || state.sessionPages.older.failed {
         state.sessionPages.older.next = snapshot.nextCursor
@@ -396,7 +397,14 @@ extension HomeFeature {
           detailReconnected
         )
       }
-    return .merge(attention, ancestry, prefetch, refreshChanged, voiceSnapshot, detailActivity, subagentRuns, searchesServer, detailReconnected)
+    // No chat can start here: an untouched draft gives way to one that is let in.
+    let onlyChat: Effect<Action> = if state.onlyChats, let detail = state.sessionDetail, detail.isDraft,
+      detail.voice == nil, !detail.hasPromptContent, let chat = state.lastViewedOrNewestSession {
+      .send(.sessionTapped(chat.id))
+    } else {
+      .none
+    }
+    return .merge(attention, ancestry, prefetch, refreshChanged, voiceSnapshot, detailActivity, subagentRuns, searchesServer, detailReconnected, onlyChat)
   }
 
   @inline(never)

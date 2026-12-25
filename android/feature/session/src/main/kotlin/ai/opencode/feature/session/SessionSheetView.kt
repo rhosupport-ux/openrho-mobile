@@ -142,6 +142,8 @@ data class SessionListContext(
     val elsewhere: DrawerBadge? = null,
     /** Server Flow: the server dropped; a pill above the composer says so. */
     val connection: ServerConnectionNotice? = null,
+    /** The computer lets in only single chats: none is forked or deleted from here. */
+    val onlyChats: Boolean = false,
 ) {
     companion object {
         const val globalProjectID = "global"
@@ -287,7 +289,7 @@ private fun SessionSheetContent(
             )
         }
         MediaCard(onMediaTapped)
-        if (isListRow) {
+        if (isListRow && !context.onlyChats) {
             DeleteRow(enabled = state.operation == null) { sheet.send(SessionSheetFeature.Action.DeleteTapped) }
         }
     }
@@ -547,7 +549,7 @@ private fun Tiles(
                 send(SessionSheetFeature.Action.CompactTapped)
             }
         }
-        add {
+        if (!context.onlyChats) add {
             ActionTile(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch, state.operation == SessionSheetFeature.Operation.Forking, isBusy, "fork") {
                 send(SessionSheetFeature.Action.ForkTapped)
             }

@@ -1,2 +1,6 @@
 # Texts that some languages still lack; people read them in English until then (scripts/translations.py).
 # scripts/translate.py all translates them. Take a name out once every language has it.
+app_chat_computer_not_in_account
+app_only_single_chats
+server_error_not_from_away
+session_chat_not_on_this_device

@@ -42,6 +42,9 @@ struct HomeFeature {
     }
     /// The server's agents put up For You cards, so Catch Up is the For You feed.
     var offersForYou = false
+    /// The computer lets in only single chats: nothing here starts, forks,
+    /// archives or deletes one, and its own settings stay out of sight.
+    var onlyChats = false
     @ObservationStateIgnored var activeSessionIDs: Set<String> {
       didSet {
         syncObservedBusyTopIDs()
@@ -588,6 +591,7 @@ struct HomeFeature {
       activeSessionIDs = snapshot.activeSessionIDs
       activeSessionParents = snapshot.activeSessionParents ?? [:]
       sessionPages.older.next = snapshot.nextCursor
+      onlyChats = snapshot.onlyChats ?? false
       syncObservedBusyTopIDs()
       restoreTranscriptCache()
       restoreInitialSession()
@@ -596,7 +600,10 @@ struct HomeFeature {
     mutating func restoreInitialSession() {
       @Dependency(\.appAwayDate) var appAwayDate
       let awayLong = wasAwayLongEnoughForNewSession(now: appAwayDate.now)
-      if awayLong, let chosen = openAtLaunchDetail(reason: "you came back after a while") {
+      if onlyChats, let session = lastViewedOrNewestSession {
+        markReadLocally(session)
+        sessionDetail = makeDetail(for: session, cachedItems: cachedTranscriptItems(for: session), reason: "the app restored it")
+      } else if awayLong, let chosen = openAtLaunchDetail(reason: "you came back after a while") {
         sessionDetail = chosen
       } else if awayLong, openAtLaunch == .newSession {
         // Open at Launch's New Chat; Last Session restores below.

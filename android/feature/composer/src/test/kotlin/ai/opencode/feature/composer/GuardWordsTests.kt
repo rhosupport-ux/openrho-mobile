@@ -34,6 +34,14 @@ class GuardWordsTests {
         assertNull(request(wholeFolder).privateRead)
     }
 
+    @Test
+    fun aComputerWithOnlySingleChatsTakesNoYesForGood() {
+        assertEquals(YesReach.Always, YesReach(onlyChats = false, save = listOf("rm *")))
+        assertEquals(YesReach.Always, YesReach(onlyChats = false, save = null))
+        assertEquals(YesReach.Chat, YesReach(onlyChats = true, save = emptyList()))
+        assertEquals("what it would keep reaches past this chat", YesReach.Once, YesReach(onlyChats = true, save = listOf("rm *")))
+    }
+
     private val wholeFolder = """
         {"mode":"big","asked":1798000000000,"folder":"/home/a/holiday","command":"rm -r summer","always":["folder","everywhere"],
          "findings":[{"kind":"delete","say":"delete.folder","title":"delete a whole folder","target":"/home/a/holiday/summer","count":12,

@@ -208,7 +208,7 @@ internal fun selectionActions(
         if (!state.isHidden(session.id)) allHidden = false
     }
 
-    val main = listOf(
+    val main = listOfNotNull(
         DrawerRowMenuItem(
             if (anyUnread) localized(R.string.drawer_mark_as_read) else localized(R.string.drawer_mark_as_unread),
             if (anyUnread) SFSymbol.EnvelopeOpen else SFSymbol.EnvelopeBadge,
@@ -222,13 +222,13 @@ internal fun selectionActions(
             }
             selection.clear()
         },
-        DrawerRowMenuItem(localized(R.string.drawer_archive), SFSymbol.Archivebox) {
+        if (state.onlyChats) null else DrawerRowMenuItem(localized(R.string.drawer_archive), SFSymbol.Archivebox) {
             for (session in sessions) {
                 store.send(HomeFeature.Action.InboxSidebar(InboxSidebarFeature.Action.ArchiveTapped(session.id, session.title)))
             }
             selection.clear()
         },
-        DrawerRowMenuItem(localized(CoreR.string.common_delete), SFSymbol.Trash) {
+        if (state.onlyChats) null else DrawerRowMenuItem(localized(CoreR.string.common_delete), SFSymbol.Trash) {
             if (ids.size == 1) {
                 // One session asks in the existing words ([ai.opencode.feature.drawer.HomeDeleteConfirmation]).
                 store.send(HomeFeature.Action.DeleteSessionTapped(ids[0]))

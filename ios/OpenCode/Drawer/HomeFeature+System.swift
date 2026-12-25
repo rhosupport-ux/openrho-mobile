@@ -46,7 +46,8 @@ extension HomeFeature {
       guard !shares.isEmpty else { return .none }
       var newestTarget: SharedDraftTarget = .newSession
       for share in shares {
-        let (target, projectID) = state.resolvedShareTarget(share.handoff.target)
+        var (target, projectID) = state.resolvedShareTarget(share.handoff.target)
+        if state.onlyChats, target == .newSession, let chat = state.lastViewedOrNewestSession { target = .session(chat.id) }
         state.sharedDrafts[target, default: SharedComposerDraft()].append(SharedComposerDraft(share, projectID: projectID))
         newestTarget = target
       }
@@ -115,7 +116,7 @@ extension HomeFeature {
 
     guard let session else {
       // A draft, as New Chat makes one; one already open keeps its text.
-      guard state.connectionStatus != .disconnected else { return .none }
+      guard state.connectionStatus != .disconnected, !state.onlyChats else { return .none }
       state.catchUp = nil
       let projectID: String? = if case let .draft(projectID) = destination { projectID } else { nil }
       let project = projectID.flatMap { id in state.projects.first { $0.id == id } }

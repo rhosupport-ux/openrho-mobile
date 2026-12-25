@@ -33,6 +33,8 @@ struct RhobearAccountTests {
   func everyRouteStaysUnderTheComputersRelayAddress() throws {
     let server = client([:]).server(studio, account)
     #expect(server.url == "https://api.rhobear.ai/v1/machines/m1/c")
+    // The computer writes this key into its links: sha256 of opencode|https://api.rhobear.ai/v1/machines/m1/c.
+    #expect(SessionDirectory.serverKey(for: server.persistenceID) == "cc4c42e01636")
     #expect(server.endpoint(path: "/api/info")?.absoluteString == "https://api.rhobear.ai/v1/machines/m1/c/api/info")
     #expect(
       server.endpoint(path: "/api/fs/read/a b.png", query: [URLQueryItem(name: "location[directory]", value: "/w")])?.path(percentEncoded: true)
@@ -432,6 +434,97 @@ struct RhobearAccountTests {
     await store.receive(\.homeResponse)
     #expect(asked.withLock { $0 }.allSatisfy { $0 == "https://api.rhobear.ai/v1/machines/m1/c/api/info" })
     #expect(store.state.home?.server.friendlyName == "Studio")
+    await store.skipInFlightEffects(strict: false)
+  }
+
+  // MARK: A link to one chat
+
+  private func chatLink(on machine: String = "m1") -> SystemAction {
+    let key = SessionDirectory.serverKey(for: client([:]).server(RhobearMachine(id: machine, name: "", online: true), account).persistenceID)
+    return SystemAction(serverKey: key, destination: .session("ses_linked"))
+  }
+
+  private func linkStore(_ state: AppFeature.State, _ answers: [String: (Int, String)]) -> TestStoreOf<AppFeature> {
+    let cloud = client(answers)
+    let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+      $0.rhobearAccount = cloud
+      $0.openCodeClient.health = { _ in }
+      $0.openCodeClient.homeSnapshot = { _ in
+        .init(projects: [], sessions: [.init(id: "ses_linked", title: "Linked", projectID: "p", directory: "/w", updatedAt: .init(timeIntervalSince1970: 1))], activeSessionIDs: [])
+      }
+      $0.openCodeClient.transcript = { _, _, _ in try? await Task.sleep(for: .seconds(3600)); return [] }
+    }
+    store.exhaustivity = .off
+    return store
+  }
+
+  private let studioListed = ["GET /v1/machines": (200, #"{"machines":[{"id":"m2","name":"Laptop","online":true},{"id":"m1","name":"Studio","online":true}]}"#)]
+
+  @Test
+  func aLinkOpensItsChatOnAComputerOnlyTheAccountKnows() async {
+    var state = AppFeature.State()
+    state.account.$account.withLock { $0 = account }
+    let store = linkStore(state, studioListed)
+    await store.send(.systemActionReceived(chatLink()))
+    #expect(store.state.systemActionError == nil)
+    await store.receive(\.homeResponse)
+    #expect(store.state.home?.server.friendlyName == "Studio")
+    await store.receive(\.home.systemActionOpened)
+    await store.receive(.home(.sessionTapped("ses_linked")))
+    #expect(store.state.chatLink == nil && store.state.pendingSystemAction == nil)
+    await store.skipInFlightEffects(strict: false)
+  }
+
+  @Test
+  func aLinkWaitsForTheSignIn() async {
+    let store = linkStore(AppFeature.State(), studioListed)
+    await store.send(.systemActionReceived(chatLink()))
+    await store.receive(\.account.opened)
+    #expect(store.state.account.isPresented && store.state.chatLink == chatLink())
+    store.state.account.$account.withLock { $0 = account }
+    await store.send(.account(.refreshed))
+    await store.receive(.home(.sessionTapped("ses_linked")))
+    #expect(!store.state.account.isPresented && store.state.home?.server.friendlyName == "Studio")
+    await store.skipInFlightEffects(strict: false)
+  }
+
+  @Test
+  func aClosedSignInForgetsTheLink() async {
+    let closed = linkStore(AppFeature.State(), studioListed)
+    await closed.send(.systemActionReceived(chatLink()))
+    await closed.receive(\.account.opened)
+    await closed.send(.account(.dismissed))
+    #expect(closed.state.chatLink == nil)
+    await closed.skipInFlightEffects(strict: false)
+  }
+
+  @Test
+  func aLinkToAnotherAccountsComputerSaysSo() async {
+    var state = AppFeature.State()
+    state.account.$account.withLock { $0 = account }
+    let store = linkStore(state, studioListed)
+    await store.send(.systemActionReceived(chatLink(on: "someone-elses")))
+    await store.receive(\.account.machinesLoaded)
+    #expect(store.state.systemActionError == computerNotInAccountMessage)
+    #expect(store.state.chatLink == nil && store.state.connectionAttempt == nil)
+    await store.skipInFlightEffects(strict: false)
+  }
+
+  @Test
+  func theScannerTakesAChatsLinkAndNoOtherOne() async throws {
+    let key = try #require(chatLink().serverKey)
+    let text = "openrho://session/ses_linked?server=\(key)"
+    #expect(SystemAction(chatLink: " \(text)\n") == chatLink())
+    #expect(SystemAction(chatLink: "openrho://session/ses_linked") == nil)
+    #expect(SystemAction(chatLink: "openrho://new-session?server=\(key)") == nil)
+    var state = AppFeature.State()
+    state.isScanningPairingCode = true
+    state.account.$account.withLock { $0 = account }
+    let store = linkStore(state, studioListed)
+    await store.send(.pairingCodeScanned(text))
+    #expect(!store.state.isScanningPairingCode && store.state.errorMessage == nil)
+    await store.receive(.systemActionReceived(chatLink()))
+    await store.receive(.home(.sessionTapped("ses_linked")))
     await store.skipInFlightEffects(strict: false)
   }
 

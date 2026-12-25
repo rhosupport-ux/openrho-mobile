@@ -18,8 +18,8 @@ nonisolated extension OpenCodeClient {
     )
     async let active: DataPayload<[String: ActiveSessionPayload]> = request(path: "/api/session/active", server: server)
     // What the server can do decides what the first list shows (For You),
-    // so its version comes with it.
-    async let version = knownServerVersion(server)
+    // so its version comes with it, and from away how much of it is let in.
+    async let about = aboutServer(server)
 
     do {
       let (projectPayloads, sessionPayload, activePayload) = try await (projects, sessions, active)
@@ -33,7 +33,8 @@ nonisolated extension OpenCodeClient {
         activeSessionIDs: activeIDs,
         activeSessionParents: parents.isEmpty ? nil : parents,
         nextCursor: sessionPayload.data.isEmpty ? nil : sessionPayload.cursor?.next,
-        offersForYou: await OpenCodeThinkingAsk.isTaken(by: version)
+        offersForYou: await OpenCodeThinkingAsk.isTaken(by: about.version),
+        onlyChats: await about.onlyChats
       )
     } catch let error as OpenCodeClientError {
       throw error
@@ -42,11 +43,15 @@ nonisolated extension OpenCodeClient {
     }
   }
 
-  private static func knownServerVersion(_ server: OpenCodeServer) async -> String? {
-    if let version = await OpenCodeReadCache.shared.serverVersion(server.persistenceID) { return version }
-    guard let info: ServerInfoPayload = try? await request(path: "/api/info", timeout: 3, server: server) else { return nil }
+  /// The version is read once; how much is let in can change while the app
+  /// runs, so from away it is read with every list.
+  private static func aboutServer(_ server: OpenCodeServer) async -> (version: String?, onlyChats: Bool?) {
+    let known = await OpenCodeReadCache.shared.serverVersion(server.persistenceID)
+    let isAway = !server.relayPath.isEmpty
+    if let known, !isAway { return (known, nil) }
+    guard let info: ServerInfoPayload = try? await request(path: "/api/info", timeout: 3, server: server) else { return (known, nil) }
     await OpenCodeReadCache.shared.storeServerVersion(info.version, for: server.persistenceID)
-    return info.version
+    return (info.version, isAway ? info.reach == "chats" : nil)
   }
 
   /// Maximum concurrent `/api/session/{id}` metadata reads while walking

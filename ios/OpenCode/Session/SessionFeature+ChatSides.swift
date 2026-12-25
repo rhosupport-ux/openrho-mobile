@@ -38,7 +38,7 @@ extension SessionFeature.State {
 
 /// The line an older computer's refusal shows, or nil for every other failure.
 nonisolated func chatRefusalMessage(_ error: OpenCodeClientError) -> String? {
-  error.refusal == "machine_scope" ? "Update OpenRho on this computer to start something here." : nil
+  error.refusal == "machine_scope" ? "This computer doesn’t take new chats from away. Start it there, or update OpenRho on it." : nil
 }
 
 nonisolated extension OpenCodeClient {
@@ -103,8 +103,12 @@ extension SessionFeature {
       }
       guard let before = state.chatConnectors.read else { return .none }
       // Turned off since a message failed: its retry doesn't turn it on again.
-      if !on {
+      if !on, state.failedSends.contains(where: { $0.pending.connectors.contains(server) }) {
         for id in state.failedSends.ids { state.failedSends[id: id]?.pending.connectors.removeAll { $0 == server } }
+        // Kept again, all of them in their order: after a restart they come back from there.
+        for failed in state.failedSends {
+          undeliveredPrompts.keep(failed.pending, reason: failed.reason, serverKey: state.server.persistenceID, sessionID: sessionID)
+        }
       }
       let directory = state.effectiveDirectory
       let client = openCodeClient

@@ -119,13 +119,19 @@ extension SessionFeatureTests {
     var pending = SessionFeature.PendingPrompt(messageID: Self.sentID, text: "hello", attachments: [], requestEpoch: 1)
     pending.connectors = ["notes", "mail"]
     state.failedSends = [.init(pending: pending, reason: "Couldn’t turn on notes. The message waits.")]
-    let store = failedSendStore(state, attempts: attempts) { _ throws(OpenCodeClientError) in }
+    let kept = UndeliveredPrompts()
+    kept.keep(pending, reason: state.failedSends[0].reason, serverKey: state.server.persistenceID, sessionID: state.session?.id)
+    let store = failedSendStore(state, kept: kept, attempts: attempts) { _ throws(OpenCodeClientError) in }
     store.dependencies.openCodeClient.setChatConnector = { _, directory, _, name, on throws(OpenCodeClientError) in
       if on { turnedOn.withValue { $0.append("\(directory ?? "nowhere") \(name)") } }
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
 
     await store.send(.chatConnectorToggled(server: "mail", on: false))
+    #expect(
+      kept.entries(serverKey: state.server.persistenceID, sessionID: state.session?.id).map(\.pending.connectors) == [["notes"]],
+      "What a restart brings back has it off too"
+    )
     await store.send(.failedSendRetryTapped(Self.sentID))
     await store.receive(\.promptAdmitted)
     #expect(turnedOn.value == ["/chats/one notes"], "Mail was turned off since, and stays off")
