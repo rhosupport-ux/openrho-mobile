@@ -14,7 +14,7 @@ nonisolated enum SystemPromptSender {
 
     /// What Siri says once it's sent.
     var confirmation: String {
-      if isNewSession { return "Started a new session in \(sessionTitle)" }
+      if isNewSession { return "Started a new chat in \(sessionTitle)" }
       return delivery == .queue ? "Queued for “\(sessionTitle)”" : "Sent to “\(sessionTitle)”"
     }
   }
@@ -24,7 +24,7 @@ nonisolated enum SystemPromptSender {
     var errorDescription: String? { message }
 
     static let noServer = Self(message: "Open OpenRho and connect to a server first.")
-    static let noProject = Self(message: "Open OpenRho and start a session first.")
+    static let noProject = Self(message: "Open OpenRho and start a chat first.")
     static let emptyMessage = Self(message: "There’s nothing to send.")
   }
 
@@ -47,11 +47,11 @@ nonisolated enum SystemPromptSender {
 
     var session: (id: String, title: String)?
     if let scoped {
-      session = (scoped.id, entry?.session(scoped.id)?.title ?? "your session")
+      session = (scoped.id, entry?.session(scoped.id)?.title ?? "your chat")
     } else if target != SessionEntity.newSessionID, let last = entry?.lastViewed {
       session = (last.id, last.title)
     }
-    // New Session, or Last Viewed with nothing viewed yet.
+    // New Chat, or Last Viewed with nothing viewed yet.
     let project = session == nil ? entry?.projects.first : nil
     if session == nil, project == nil { throw Failure.noProject }
     let title = project?.name ?? session?.title ?? ""

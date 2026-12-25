@@ -204,7 +204,7 @@ final class MotionAuditTests: SessionLabUITestCase {
       case .markRead:
         try await self.sessionMenu("Mark as Read")
       case .catchUp:
-        let drawer = self.button("Open sessions")
+        let drawer = self.button("Open chats")
         try await self.waitUntilStill([drawer])
         drawer.tapDrawn()
         let catchUp = self.app.buttons["drawer-catch-up"]
@@ -618,7 +618,7 @@ final class MotionAuditTests: SessionLabUITestCase {
       _ = try await self.fixture(path: "/lab/other-session", body: ["action": "done", "ms": 200])
       try await Task.sleep(for: .seconds(1.2))
     } scenario: {
-      let drawer = self.button("Open sessions")
+      let drawer = self.button("Open chats")
       if drawer.waitForExistence(timeout: 5) {
         try await self.waitUntilStill([drawer])
         drawer.tapDrawn()
@@ -765,7 +765,7 @@ final class MotionAuditTests: SessionLabUITestCase {
   /// glass controls can report themselves not hittable (iOS 27), and `tap`
   /// would swipe whatever scrolls to reveal them.
   private func switchTo(_ sessionID: String, settle: Double = 1.5) async throws {
-    let drawer = button("Open sessions")
+    let drawer = button("Open chats")
     let row = drawerRow(sessionID)
     let list = transcriptList
     let width = app.windows.firstMatch.frame.width

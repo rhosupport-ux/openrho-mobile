@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -22,6 +24,10 @@ struct AppFeature {
     var pasteError: String?
     /// The first-run Resonance onboarding (`ResonanceFeature`).
     var resonance = ResonanceFeature.State()
+    /// The first start around that pairing, and the three tabs.
+    var start = StartFeature.State()
+    /// The RHOBEAR account and its computers (`AppFeature+Account.swift`).
+    var account = AccountFeature.State()
     /// Share Screen with Agents' socket (experimental).
     var clientTools = ClientToolsFeature.State()
     /// Its second socket, for a call's delegator session in another directory.
@@ -87,9 +93,12 @@ struct AppFeature {
         let environment = ProcessInfo.processInfo.environment
         var server = OpenCodeServer(url: address, username: "opencode", password: developmentServicePassword)
         server.name = environment["OPENCODE_LAB_SERVER_NAME"]
-        // More saved servers (comma-separated addresses), for the drawer's title menu.
+        // More saved servers (comma-separated `address` or `address|name`), for the drawer's title menu.
         var others = (environment["OPENCODE_LAB_EXTRA_SERVERS"] ?? "").split(separator: ",").map {
-          OpenCodeServer(url: String($0), username: "opencode", password: "")
+          let parts = $0.split(separator: "|", maxSplits: 1).map(String.init)
+          var other = OpenCodeServer(url: parts[0], username: "opencode", password: "")
+          other.name = parts.count > 1 ? parts[1] : nil
+          return other
         }
         $savedServer.withLock { $0 = server }
         $savedServers.withLock { $0 = [server] + others }
@@ -250,7 +259,7 @@ struct AppFeature {
       switch connection {
       case .pairing: "Pairing"
       case .connecting: "Connecting"
-      case .loadingHome: "Loading sessions"
+      case .loadingHome: "Loading chats"
       default: nil
       }
     }
@@ -275,7 +284,7 @@ struct AppFeature {
     /// action alerts. Read by what must not appear beneath it (the drawer, a
     /// client tool's consent card).
     var presentsOverApp: Bool {
-      isEditingServer || isScanningPairingCode
+      isEditingServer || isScanningPairingCode || account.isPresented
         || pendingPairing != nil || pairingError != nil
         || shareError != nil || notificationError != nil || systemActionError != nil
     }
@@ -361,7 +370,9 @@ struct AppFeature {
     case runActiveConnectionTestTapped
     case loadInstantDiagnosis
     case copyTextTapped(String)
+    case start(StartFeature.Action)
     case resonance(ResonanceFeature.Action)
+    case account(AccountFeature.Action)
     case clientTools(ClientToolsFeature.Action)
     case voiceOpenSession(VoiceOpenSessionFeature.Action)
     case delegatorClientTools(ClientToolsFeature.Action)
@@ -388,7 +399,7 @@ struct AppFeature {
     enum Phase: String, Equatable, Sendable {
       case pair = "Pair"
       case connect = "Connect"
-      case loadSessions = "Load sessions"
+      case loadSessions = "Load chats"
     }
 
     let phase: Phase
@@ -481,9 +492,9 @@ struct AppFeature {
 
   private var builtBody: some Reducer<State, Action> {
     let home = homeChain
-    let full = watchingResonance(
+    let full = watchingStart(watchingResonance(
       CombineReducers { fullBody(home: home) }.boxed()
-    )
+    ))
     return Reduce { state, action in
       switch Self.classifyAppStreamAction(&state, action) {
       case .drop:
@@ -535,13 +546,13 @@ struct AppFeature {
     guard oldServer != state.server else { return effect }
     // Dismissing the credential sheet can send unchanged field bindings.
     // Only an actual edit invalidates the in-flight connection attempt.
-    guard state.connectionAttempt != nil else { return effect }
+    guard let attempt = state.connectionAttempt else { return effect }
     // While connecting a manual entry, a text field flushing its final
     // value after Connect (the keyboard was still up) retries with the
     // completed entry instead of silently abandoning the attempt.
     if state.manualEntryDraft != nil {
       state.manualEntryDraft = state.server
-      return .merge(effect, connect(&state))
+      return .merge(effect, connect(&state, pairing: attempt.pairing))
     }
     return .merge(effect, cancelConnection(&state))
   }
@@ -565,6 +576,10 @@ struct AppFeature {
     )
     Scope(state: \.resonance, action: \.resonance) { ResonanceFeature() }
     resonanceRequests
+    Scope(state: \.account, action: \.account) { AccountFeature() }
+    accountRequests
+    Scope(state: \.start, action: \.start) { StartFeature() }
+    startRequests
     // The pairing's drawer never opens under anything the app presents.
     Reduce { state, _ in
       guard state.home?.drawerOpenRequest != nil, state.isPresentingAnything else { return .none }
@@ -603,7 +618,7 @@ struct AppFeature {
   @inline(never)
   private func reduceAppCore(into state: inout State, action: Action) -> Effect<Action> {
     switch action {
-      case .binding, .resonance, .clientTools, .delegatorClientTools, .voiceDelegatorLocated, .voiceOpenSession:
+      case .binding, .resonance, .start, .account, .clientTools, .delegatorClientTools, .voiceDelegatorLocated, .voiceOpenSession:
         return .none
 
       case let .copyTextTapped(text):
@@ -771,7 +786,7 @@ struct AppFeature {
         // edit of the server in use reconnects it, which ends its Home first.
         let target = state.server
         let keepsHome = state.keepsHome(switchingTo: target)
-        return connect(&state, keepingHome: keepsHome)
+        return connect(&state, keepingHome: keepsHome, pairing: .first(target, among: state.knownServers))
 
       case .addServerTapped:
         beginNewServer(&state)
@@ -833,6 +848,10 @@ struct AppFeature {
         return returnToPreviousServer(&state)
 
       case let .serverTapped(server):
+        if server.isThisPhone {
+          state.resonance.isFirstRun = false
+          state.resonance.isShowing = false
+        }
         return selectServer(server, &state)
 
       case let .serverDeleted(server):
@@ -868,6 +887,13 @@ struct AppFeature {
 
       case let .home(.serverSwitchTapped(server)):
         return switchServer(to: server, &state)
+
+      case let .home(.sessionOnServerTapped(server, sessionID)):
+        state.home?.isSettingsShown = false
+        return open(.session(sessionID), on: server, &state)
+
+      case let .home(.newSessionOnServerTapped(server)):
+        return open(.draft(projectID: nil), on: server, &state)
 
       case let .serverSwitchTimedOut(attemptID):
         return serverSwitchTimedOut(attemptID, &state)
@@ -1092,7 +1118,7 @@ struct AppFeature {
     let sessionID: String? = switch action.destination {
     case let .session(id): id
     case .lastViewed: state.lastViewedSessionIDs[home.server.persistenceID]
-    case .draft: nil
+    case .draft, .words: nil
     }
     if let sessionID, !home.sessions.contains(where: { $0.id == sessionID }) {
       let server = home.server
@@ -1159,7 +1185,7 @@ struct AppFeature {
   }
 }
 
-let serverNoLongerSavedMessage = "This server is no longer saved on this \(ThisDevice.name). Connect to it again to open the session."
+let serverNoLongerSavedMessage = "This server is no longer saved on this \(ThisDevice.name). Connect to it again to open the chat."
 let sessionNoLongerAvailableMessage = "It may have been deleted, or the server may be unavailable."
 
 private var developmentServicePassword: String {

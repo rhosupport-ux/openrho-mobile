@@ -14,7 +14,7 @@ nonisolated enum ShareSuggestion {
       recipients: nil,
       outgoingMessageType: .outgoingMessageText,
       content: nil,
-      speakableGroupName: INSpeakableString(spokenPhrase: name.isEmpty ? "New session" : name),
+      speakableGroupName: INSpeakableString(spokenPhrase: name.isEmpty ? "New Chat" : name),
       conversationIdentifier: ShareConversation.identifier(serverKey: serverKey, sessionID: sessionID),
       serviceName: nil,
       sender: nil,

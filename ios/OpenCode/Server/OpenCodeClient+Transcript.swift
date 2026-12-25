@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import Synchronization
 
@@ -14,6 +16,7 @@ nonisolated extension OpenCodeClient {
     }
 
     private final class Box: Sendable {
+      nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
       struct State: Sendable {
         var outcome: Outcome?
         var adopted = false
@@ -254,7 +257,8 @@ nonisolated extension OpenCodeClient {
     _ error: ErrorPayload,
     messageID: String = "",
     time: MessagePayload.MessageTimePayload? = nil,
-    beforeReply: Bool = false
+    beforeReply: Bool = false,
+    model: OpenCodeModelRef? = nil
   ) -> OpenCodeRunError {
     let resetAt: Date? = {
       guard let delay = error.retryAfterMs, delay > 0, delay <= OpenCodeRunError.maxRetryAfterMs else { return nil }
@@ -269,7 +273,8 @@ nonisolated extension OpenCodeClient {
       status: error.status,
       beforeReply: beforeReply,
       retryAfterMs: error.retryAfterMs,
-      resetAt: resetAt
+      resetAt: resetAt,
+      providerID: model?.providerID
     )
   }
 
@@ -297,6 +302,7 @@ nonisolated extension OpenCodeClient {
 
     case "assistant":
       var textOrdinal = 0
+      var thoughtOrdinal = 0
       var parts: [OpenCodeTranscriptItem] = (message.content ?? []).compactMap { part in
         switch part.type {
         case "text":
@@ -304,6 +310,16 @@ nonisolated extension OpenCodeClient {
           textOrdinal += 1
           guard let text = part.text?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty else { return nil }
           return .assistantMarkdown(id: partID, blocks: OpenCodeMarkdownBlock.blocks(from: text))
+        case "reasoning":
+          let partID = OpenCodeThought.id(message.id, thoughtOrdinal)
+          thoughtOrdinal += 1
+          let thought = OpenCodeThought(
+            text: part.text ?? "",
+            startedAt: part.time?.created.map { Date(timeIntervalSince1970: $0 / 1_000) },
+            completedAt: part.time?.completed.map { Date(timeIntervalSince1970: $0 / 1_000) },
+            model: message.model?.ref
+          )
+          return thought.saysSomething ? .thought(id: partID, thought: thought) : nil
         case "tool":
           let partID = "\(message.id)-tool-\(part.id ?? "unknown")"
           let state = part.state
@@ -327,10 +343,10 @@ nonisolated extension OpenCodeClient {
         }
       }
       if let error = message.error {
-        parts.append(.runError(id: "\(message.id)-error", error: runError(error, messageID: message.id, time: message.time)))
+        parts.append(.runError(id: "\(message.id)-error", error: runError(error, messageID: message.id, time: message.time, model: message.model?.ref)))
       } else if let retry = message.retry, let error = retry.error {
         parts.append(.runRetry(id: "\(message.id)-retry", retry: OpenCodeRunRetry(
-          attempt: retry.attempt ?? 1, at: Date(timeIntervalSince1970: retry.at / 1_000), error: runError(error, messageID: message.id)
+          attempt: retry.attempt ?? 1, at: Date(timeIntervalSince1970: retry.at / 1_000), error: runError(error, messageID: message.id, model: message.model?.ref)
         )))
       }
       return parts
@@ -661,7 +677,7 @@ nonisolated extension OpenCodeClient {
     let kind = actor.map { actor in
       TranscriptNoticeKind(source: actor, outcome: failed ? .failed : state == "cancelled" ? .cancelled : .finished)
     }
-    let label = kind?.heading(agent: metadata?["agent"]?.string) ?? "Session update"
+    let label = kind?.heading(agent: metadata?["agent"]?.string) ?? "Chat update"
     return .notice(id: id, text: "\(label) · \(description)", isError: failed, kind: kind)
   }
 }

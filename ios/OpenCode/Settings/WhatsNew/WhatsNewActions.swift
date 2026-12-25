@@ -5,7 +5,7 @@ extension WhatsNewEntry.Destination {
   /// The page's button: what it does, in Title Case.
   func title(voiceAvailable: Bool) -> String {
     switch self {
-    case .newSession: "New Session"
+    case .newSession: "New Chat"
     case .prompt: "Try It"
     case .modelList: "Choose a Model"
     case .call: voiceAvailable ? "Start a Call" : "Set Up Voice"
@@ -16,7 +16,7 @@ extension WhatsNewEntry.Destination {
 
   /// What the button does where its title alone doesn't say.
   var hint: String? {
-    if case .prompt = self { "Opens a new session with the prompt typed in" } else { nil }
+    if case .prompt = self { "Opens a new chat with the prompt typed in" } else { nil }
   }
 }
 
@@ -24,10 +24,10 @@ extension WhatsNewEntry.SettingsDestination {
   var title: String {
     switch self {
     case .themes: "Themes"
-    case .sessions: "Sessions"
+    case .sessions: "Chats"
     case .voice: "Voice"
     case .notifications: "Notifications"
-    case .servers: "Servers"
+    case .servers: "My Servers"
     case .experimental: "Experimental"
     case let .experiment(id): ExperimentalFeature(rawValue: id)?.title ?? "Experimental"
     case .developer: "Developer"

@@ -27,7 +27,7 @@ struct BottomChromeTests {
   }
 }
 
-/// A New Session draft's composer collapsing (146 → 96 pt) while the session
+/// A New Chat draft's composer collapsing (146 → 96 pt) while the session
 /// it became settles in: the reader at the end rides each drawn height in the
 /// same call, with no settle spring or pin to catch up after
 /// a hitch.

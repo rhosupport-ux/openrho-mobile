@@ -6,6 +6,7 @@ import UIKit
 /// from `0` to `1` as the drag approaches the commit threshold, and
 /// at the threshold the circle fills solid white with a quick pop.
 private final class CatchUpProgressCircleView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let diameter: CGFloat = 56
   private let tint: UIColor
   private let disc = CAShapeLayer()
@@ -106,26 +107,59 @@ private final class CatchUpProgressCircleView: UIView {
   }
 }
 
+/// What letting go does with the card, as its overlay says it.
+enum CatchUpSwipeLabel: Equatable {
+  case markRead, keepUnread, done, sent, later
+
+  static func right(_ kind: CatchUpFeature.CardKind, isAnswering: Bool = false) -> Self {
+    if isAnswering { return .sent }
+    return switch kind {
+    case .chat: .markRead
+    case .shows: .done
+    case .asks: .later
+    }
+  }
+
+  static func left(_ kind: CatchUpFeature.CardKind) -> Self { kind == .chat ? .keepUnread : .later }
+
+  var title: String {
+    switch self {
+    case .markRead: "Mark as\nRead"
+    case .keepUnread: "Keep\nUnread"
+    case .done: "Done"
+    case .sent: "Sent"
+    case .later: "Later"
+    }
+  }
+
+  /// It settles the card, rather than leaving it for another time.
+  var settles: Bool { self != .keepUnread && self != .later }
+  var tint: UIColor { settles ? CatchUpMetrics.readColor : CatchUpMetrics.keepColor }
+}
+
 /// A single tinted surface follows the whole card, with a Slack-style progress
 /// circle and bold label in the top-leading (Mark as Read) or top-trailing
 /// (Keep Unread) corner that fills solid at the commit threshold.
 final class CatchUpSwipeOverlay: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
+  let label: CatchUpSwipeLabel
   private let tint: UIColor
   private let wash = CAGradientLayer()
   private let circle: CatchUpProgressCircleView
   private var usesOpaqueWash: Bool?
   private var lastDistance: CGFloat = -1
 
-  init(title: String, tint: UIColor, leading: Bool) {
-    self.tint = tint
-    self.circle = CatchUpProgressCircleView(tint: tint, isRead: leading)
+  init(_ swipe: CatchUpSwipeLabel, leading: Bool) {
+    self.label = swipe
+    self.tint = swipe.tint
+    self.circle = CatchUpProgressCircleView(tint: tint, isRead: swipe.settles)
     super.init(frame: .zero)
     layer.insertSublayer(wash, at: 0)
     wash.startPoint = CGPoint(x: 0, y: 0)
     wash.endPoint = CGPoint(x: 1, y: 1)
 
     let label = UILabel()
-    label.text = title
+    label.text = swipe.title
     label.font = UIFontMetrics(forTextStyle: .title1).scaledFont(for: .systemFont(ofSize: 28, weight: .bold))
     label.adjustsFontForContentSizeCategory = true
     label.textColor = .white
@@ -209,8 +243,8 @@ final class CatchUpStackController {
   unowned let content: UIView
   let showPreview: (String?) -> Void
   private let previewDim = UIView()
-  private let readBadge = CatchUpSwipeOverlay(title: "Mark as\nRead", tint: CatchUpMetrics.readColor, leading: true)
-  private let keepBadge = CatchUpSwipeOverlay(title: "Keep\nUnread", tint: CatchUpMetrics.keepColor, leading: false)
+  private var readBadge = CatchUpSwipeOverlay(.markRead, leading: true)
+  private var keepBadge = CatchUpSwipeOverlay(.keepUnread, leading: false)
   var dragContentSnapshot: UIView?
   @Dependency(\.haptics) var haptics
   var stage: CatchUpStage?
@@ -256,6 +290,21 @@ final class CatchUpStackController {
     previewDim.isAccessibilityElement = false
     previewDim.translatesAutoresizingMaskIntoConstraints = false
 
+    installBadges()
+  }
+
+  /// The two overlays as the open card's kind words them.
+  private func refreshBadges() {
+    let kind = stage?.kind ?? .chat
+    guard readBadge.label != .right(kind) || keepBadge.label != .left(kind) else { return }
+    readBadge.removeFromSuperview()
+    keepBadge.removeFromSuperview()
+    readBadge = CatchUpSwipeOverlay(.right(kind), leading: true)
+    keepBadge = CatchUpSwipeOverlay(.left(kind), leading: false)
+    installBadges()
+  }
+
+  private func installBadges() {
     for badge in [readBadge, keepBadge] {
       badge.translatesAutoresizingMaskIntoConstraints = false
       dragCard.addSubview(badge)
@@ -268,9 +317,12 @@ final class CatchUpStackController {
     }
   }
 
-  isolated deinit {
-    settleLink?.invalidate()
-    finishClock?.stop()
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      settleLink?.invalidate()
+      finishClock?.stop()
+    }
   }
 
   /// Call once the hosted session views are installed: the dim covers the
@@ -474,7 +526,7 @@ final class CatchUpStackController {
     from startOffset: CGPoint = .zero,
     velocity: CGPoint = .zero
   ) -> CGAffineTransform {
-    let direction: CGFloat = disposition == .markRead ? 1 : -1
+    let direction: CGFloat = disposition == .keepUnread ? -1 : 1
     let width = max(container.bounds.width, 1)
     let targetX = direction * width * 1.85
     let startY = startOffset.y * CatchUpTunables.rubberBand.value
@@ -489,6 +541,7 @@ final class CatchUpStackController {
   func beginDragSurface(afterScreenUpdates: Bool = false) {
     dragContentSnapshot?.removeFromSuperview()
     dragContentSnapshot = nil
+    refreshBadges()
     card.transform = .identity
     let wasHidden = card.alpha < 0.01
     if wasHidden { card.alpha = 1 }
@@ -524,7 +577,7 @@ final class CatchUpStackController {
     readBadge.update(distance: offset > 0 ? offset : 0, threshold: targetDistance, reducedMotion: reducedMotion, animatedPop: animatedPop)
     keepBadge.update(distance: offset < 0 ? -offset : 0, threshold: targetDistance, reducedMotion: reducedMotion, animatedPop: animatedPop)
     if progress > 0.01 {
-      let tone = (offset >= 0 ? CatchUpMetrics.readColor : CatchUpMetrics.keepColor)
+      let tone = (offset >= 0 ? readBadge : keepBadge).label.tint
         .resolvedColor(with: card.traitCollection)
       dragCard.layer.borderColor = tone.withAlphaComponent(0.45 + 0.50 * progress).cgColor
     } else {

@@ -25,7 +25,7 @@ final class HeaderCompareTests: SessionLabUITestCase {
     try await Task.sleep(for: .milliseconds(800))
     try await markSyncPoint()
     tap(sheetTitle)
-    let alert = app.alerts["Rename Session"]
+    let alert = app.alerts["Rename Chat"]
     let field = alert.textFields.firstMatch
     XCTAssertTrue(field.waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(500))

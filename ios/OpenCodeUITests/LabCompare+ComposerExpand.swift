@@ -15,7 +15,7 @@ extension LabCompareTests {
     try await reset(mode: "markdown")
     _ = try await fixture(path: "/lab/models", body: ["catalog": "picker"])
     launch(arguments: ["-lab-reset-model-preferences"])
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     let title = app.buttons["session-title"]
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()

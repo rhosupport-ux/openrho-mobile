@@ -47,6 +47,10 @@ struct ComposerCatchUpClearanceTests {
     let inCard = ComposerTunables.bottomPadding(keyboard: 0, safeBottom: 0)
     #expect(inCard == 0)
     #expect(CatchUpMetrics.composerClearance.bottom + inCard == 12)
+    // Over the tabs: a gap above them, never under them.
+    let overTabs = ComposerTunables.bottomPadding(keyboard: 0, safeBottom: -ComposerTunables.gapAboveTabs)
+    #expect(overTabs == 8)
+    #expect(ComposerTunables.bottomPadding(keyboard: 1, safeBottom: -ComposerTunables.gapAboveTabs) == 8)
     // The keys up: the keyboard gap either way.
     #expect(ComposerTunables.bottomPadding(keyboard: 1, safeBottom: 34) == 8)
     #expect(ComposerTunables.bottomPadding(keyboard: 1, safeBottom: 0) == 8)

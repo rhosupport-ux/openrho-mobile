@@ -170,6 +170,7 @@ enum DrawerRevealPhase: Equatable {
 /// on screen.
 @MainActor @Observable
 final class DrawerKeyboardMonitor {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = DrawerKeyboardMonitor()
 
   private var isKeyboardVisible = false
@@ -229,7 +230,7 @@ final class DrawerKeyboardMonitor {
   }
 }
 
-/// `-lab-drawer-controls-trace`: where the drawer's New Session and Settings
+/// `-lab-drawer-controls-trace`: where the drawer's New Chat and Settings
 /// have stood, for UI tests. `top` is the controls' resting top edge in the
 /// drawer (the window's, unscaled by its depth), `highest` the highest it has
 /// ever been laid out since launch, so a test can tell they never rose with
@@ -300,6 +301,7 @@ private struct DrawerBottomEdgeTraceInspector: UIViewRepresentable {
   }
 
   final class InspectorView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var trace: DrawerControlsTrace?
 
     override var accessibilityValue: String? {

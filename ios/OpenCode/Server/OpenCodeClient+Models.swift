@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 nonisolated struct OpenCodeProject: Equatable, Codable, Identifiable, Sendable {
@@ -60,11 +62,12 @@ nonisolated struct OpenCodeProject: Equatable, Codable, Identifiable, Sendable {
   }
 }
 
-/// One folder on the server and the folders directly inside it, as
+/// One folder on the server, its folders and files directly inside it, as
 /// absolute paths (`GET /api/fs/list`).
 nonisolated struct OpenCodeDirectoryListing: Equatable, Sendable {
   var directory: String
   var folders: [String]
+  var files: [String] = []
 }
 
 /// One entry in a folder on a paired machine, as a full machine path
@@ -97,10 +100,15 @@ nonisolated struct OpenCodeModel: Equatable, Identifiable, Sendable {
   var catalogID: String? = nil
   /// Reasoning variants (`low`, `high`, `max`, …), in the server's order.
   var variants: [String] = []
+  /// The variant a request without one behaves as, when the server knows: what
+  /// shows until the person picks a level.
+  var defaultVariant: String?
   /// `canonical`: the provider this one stands for (a Console connection's
   /// `console-…` names its upstream), for its icon.
   var canonicalProviderID: String? = nil
   var providerName: String? = nil
+  /// `thoughts: "summary"`: its maker sends a summary, not the thoughts themselves.
+  var summarizesThoughts = false
 
   var providerTitle: String { providerName ?? ModelProviderGroup.title(for: providerID) }
 
@@ -228,9 +236,12 @@ extension [OpenCodeModel] {
 nonisolated enum ModelVariant {
   private static let order = ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"]
 
-  static func label(_ id: String) -> String {
+  /// `offered`: the model's variants. One that only switches thinking off or on
+  /// has no levels to name.
+  static func label(_ id: String, offered: [String] = []) -> String {
     switch id {
     case "none": "Off"
+    case "high" where offered.count == 2 && offered.contains("none"): "On"
     case "xhigh": "Extra High"
     case "max": "Max"
     default: id.prefix(1).uppercased() + id.dropFirst()
@@ -269,14 +280,29 @@ nonisolated struct OpenCodeSession: Equatable, Codable, Identifiable, Sendable {
   var agent: String? = nil
   /// Spend in USD for this session alone (`Session.Info.cost`).
   var cost: Double? = nil
-  /// Always Notify: the notify plugin notifies when any of its runs ends, not
-  /// only ones prompted from this phone (`metadata.notification.always`).
-  var alwaysNotify = false
   /// A staged undo (V2's `Session.Revert`): this message and everything after
   /// it are hidden until a new prompt drops them or Redo brings them back.
   var revertMessageID: String? = nil
   /// When the session was archived (`time.archived`); nil while it isn't.
   var archivedMilliseconds: Int64? = nil
+  /// What the session's agent put up for the person to see or answer
+  /// (`metadata.forYou`).
+  var forYou: ForYouCard? = nil
+  /// The title of the chat that opened this one (`metadata["openrho/startedBy"]`).
+  var startedBy: String? = nil
+  /// What it does and why it is quiet, by the computer's word; nil from one that doesn't say.
+  var reported: ReportedState? = nil
+}
+
+/// The chat's `state` on the computer. An unknown name or reason is kept, and shown as not known.
+nonisolated struct ReportedState: Codable, Equatable, Sendable {
+  var name: String
+  var reason: String? = nil
+  /// When a wait ends, in milliseconds since 1970.
+  var until: Double? = nil
+
+  /// Something of the chat still goes on and may wait for a yes, though its run may have ended.
+  var mayAsk: Bool { name == "works" || name == "needs-you" || (name == "sleeps" && reason == "agent") }
 }
 
 nonisolated extension OpenCodeSession {
@@ -287,7 +313,8 @@ nonisolated extension OpenCodeSession {
 
 // In an extension, so the memberwise initializer stays synthesized.
 nonisolated extension OpenCodeSession {
-  /// Home snapshots cached by earlier builds have no `alwaysNotify`.
+  /// Home snapshots cached by earlier builds carry keys this one doesn't read
+  /// (an old session's Always Notify flag), which decode as nothing.
   init(from decoder: any Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     id = try container.decode(String.self, forKey: .id)
@@ -301,9 +328,11 @@ nonisolated extension OpenCodeSession {
     parentID = try container.decodeIfPresent(String.self, forKey: .parentID)
     agent = try container.decodeIfPresent(String.self, forKey: .agent)
     cost = try container.decodeIfPresent(Double.self, forKey: .cost)
-    alwaysNotify = try container.decodeIfPresent(Bool.self, forKey: .alwaysNotify) ?? false
     revertMessageID = try container.decodeIfPresent(String.self, forKey: .revertMessageID)
     archivedMilliseconds = try container.decodeIfPresent(Int64.self, forKey: .archivedMilliseconds)
+    forYou = try? container.decodeIfPresent(ForYouCard.self, forKey: .forYou)
+    startedBy = try? container.decodeIfPresent(String.self, forKey: .startedBy)
+    reported = try? container.decodeIfPresent(ReportedState.self, forKey: .reported)
   }
 }
 
@@ -411,6 +440,8 @@ nonisolated struct OpenCodeHomeSnapshot: Equatable, Codable, Sendable {
   /// The folder the server was started in (`GET /api/location`), kept with
   /// the saved snapshot; nil until the server has said.
   var defaultDirectory: String? = nil
+  /// The server's agents can put up For You cards; nil in older saved ones.
+  var offersForYou: Bool? = nil
 }
 
 /// One page of root, unarchived sessions, newest first (`GET /api/session`).

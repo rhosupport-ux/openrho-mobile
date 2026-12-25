@@ -61,7 +61,7 @@ nonisolated enum ShareComposition {
     var title: String {
       switch self {
       case let .session(session): session.title
-      case .newSession: "New Session"
+      case .newSession: "New Chat"
       }
     }
 
@@ -74,7 +74,7 @@ nonisolated enum ShareComposition {
   }
 
   /// A suggestion's session when it names one this server offers, else the
-  /// session last viewed, else a New Session in the latest project.
+  /// session last viewed, else a New Chat in the latest project.
   static func initialDestination(_ targets: ShareTargets, conversation: String?) -> Destination? {
     if let conversation, let named = ShareConversation.parse(conversation),
        named.serverKey == nil || named.serverKey == ShareConversation.serverKey(for: targets.serverID),
@@ -168,15 +168,14 @@ nonisolated enum ShareComposition {
   }
 
   /// What a send asks for, or nil when the sheet can't send there itself (a
-  /// New Session in a project whose folder the app hasn't published).
+  /// New Chat in a project whose folder the app hasn't published).
   static func request(
     to destination: Destination,
     messageID: String,
     newSessionID: String,
     text: String,
     images: [ShareSendRequest.Image],
-    files: [ComposerStagedFile],
-    callbackURL: URL?
+    files: [ComposerStagedFile]
   ) -> ShareSendRequest? {
     let target: ShareSendRequest.Target
     switch destination {
@@ -187,7 +186,7 @@ nonisolated enum ShareComposition {
       target = .newSession(id: newSessionID, directory: directory)
     }
     return ShareSendRequest(
-      target: target, messageID: messageID, text: text, images: images, files: files, callbackURL: callbackURL
+      target: target, messageID: messageID, text: text, images: images, files: files
     )
   }
 

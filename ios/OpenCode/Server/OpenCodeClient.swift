@@ -1,9 +1,19 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import UIKit
 
 nonisolated struct OpenCodeClient: Sendable {
   var health: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> Void
+  /// `/api/info`'s health, from the address that answers first; a probe that
+  /// never moves the address the app uses.
+  var atWorkInfo: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> OpenCodeAtWorkInfo
+  /// Every chat whose agent runs on the computer right now.
+  var activeSessionIDs: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> Set<String>
+  /// One chat's title, folder and parent at the address a health probe found:
+  /// a probe read that never moves the address the app uses.
+  var atWorkSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> OpenCodeSession
   /// Redeems a one-time `opencode pair` link for a token-authenticated server,
   /// including the other addresses the server reports it listens on.
   var redeemPairing: @Sendable (_ link: OpenCodePairingLink) async throws(OpenCodeClientError) -> OpenCodeServer
@@ -67,9 +77,25 @@ nonisolated struct OpenCodeClient: Sendable {
   /// pending steering messages in the next one (`resume=true`); queued ones
   /// stay parked. True when a run was going; false for the idle no-op.
   var interrupt: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Bool
+  /// Asks the running thought to end or to go lower; the turn goes on. False when nothing was running.
+  var askThinking: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ ask: OpenCodeThinkingAsk) async throws(OpenCodeClientError) -> Bool = { _, _, _ in false }
+  /// The first start's answers, into the computer's About you.
+  var tellAboutYou: @Sendable (_ server: OpenCodeServer, _ answers: StartAnswers) async throws(OpenCodeClientError) -> Void = { _, _ in }
+  /// Whether this server knows `askThinking`: an older one would only stop the turn.
+  var takesThinkingAsks: @Sendable (_ server: OpenCodeServer) async -> Bool = { _ in false }
   /// `id`, when given, names the session: creating it again returns the
   /// same one, so a retry after a lost response can't make a second.
   var createSession: @Sendable (_ server: OpenCodeServer, _ directory: String, _ id: String?) async throws(OpenCodeClientError) -> OpenCodeSession
+  /// Creates a session as `agent`, for the Chat side; nil keeps [createSession] as it was.
+  var createSessionAsAgent: (@Sendable (_ server: OpenCodeServer, _ directory: String, _ id: String?, _ agent: String) async throws(OpenCodeClientError) -> OpenCodeSession)? = nil
+  /// A Chat chat's connectors (`GET /api/experimental/chat-connectors`); a computer without the route says so.
+  var chatConnectors: @Sendable (_ server: OpenCodeServer, _ directory: String?, _ sessionID: String?) async throws(OpenCodeClientError) -> ChatConnectors = { _, _, _ throws(OpenCodeClientError) in
+    throw .chatConnectorsUnsupported
+  }
+  /// Turns one connector on or off in one Chat chat.
+  var setChatConnector: @Sendable (_ server: OpenCodeServer, _ directory: String?, _ sessionID: String, _ serverName: String, _ on: Bool) async throws(OpenCodeClientError) -> Void = { _, _, _, _, _ throws(OpenCodeClientError) in
+    throw .chatConnectorsUnsupported
+  }
   var deleteSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   var sessionFamily: @Sendable (_ server: OpenCodeServer, _ root: OpenCodeSession) async throws(OpenCodeClientError) -> OpenCodeSessionFamily
   var modelCatalog: @Sendable (_ server: OpenCodeServer, _ directory: String?) async throws(OpenCodeClientError) -> OpenCodeModelCatalog
@@ -90,12 +116,19 @@ nonisolated struct OpenCodeClient: Sendable {
   /// `message` tells the agent what to do instead; with one, a denial
   /// lets it continue rather than ending its step.
   var replyPermission: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ requestID: String, _ reply: OpenCodePermissionReply, _ message: String?) async throws(OpenCodeClientError) -> Void
+  /// A yes to a big thing: where it holds, and on another computer how far it goes.
+  var allowGuarded: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ requestID: String, _ reply: OpenCodePermissionReply, _ answer: GuardAnswer) async throws(OpenCodeClientError) -> Void
+  /// How freely this chat's agent works; nil from a computer that has no such choice.
+  var guardState: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> GuardState? = { _, _ in nil }
+  var guardEverywhere: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> GuardState? = { _ in nil }
+  var setGuardMode: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ mode: GuardMode) async throws(OpenCodeClientError) -> Void
+  var guardGrants: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [GuardGrant]
+  var removeGuardGrant: @Sendable (_ server: OpenCodeServer, _ id: String) async throws(OpenCodeClientError) -> Void
+  /// What agents pushed: one chat, or with nil every chat; nil from a computer without it.
+  var pushedWork: @Sendable (_ server: OpenCodeServer, _ sessionID: String?) async throws(OpenCodeClientError) -> PushedWork? = { _, _ in nil }
   var replyForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ answer: [String: OpenCodeFormValue]) async throws(OpenCodeClientError) -> Void
   var cancelForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ message: String?) async throws(OpenCodeClientError) -> Void
   var getSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> OpenCodeSession
-  /// Whether the server loaded the notify plugin, read from `GET /api/plugin`
-  /// at the server's default location (global plugins load in every location).
-  var notifyPluginStatus: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> OpenCodeNotifyPluginStatus
   /// Location-scoped: pass only the open session's directory.
   var runningShells: @Sendable (_ server: OpenCodeServer, _ directory: String) async throws(OpenCodeClientError) -> [OpenCodeShell]
   /// One shell's status, including exited ones the server still retains.
@@ -120,9 +153,27 @@ nonisolated struct OpenCodeClient: Sendable {
   var archiveSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void = { _, _ in }
   /// Restores an archived session (`PATCH {archived: false}`), as desktop's Unarchive does.
   var unarchiveSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void = { _, _ in }
-  /// Turns Always Notify on (with the phone's callback) or off (nil), keeping
-  /// the session's other metadata.
-  var setAlwaysNotify: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ callbackURL: URL?) async throws(OpenCodeClientError) -> Void
+  /// Signs this phone up at the computer's own push sender and answers the
+  /// computer's public key (`PUT /api/experimental/push/device/<id>`).
+  var registerPushDevice: @Sendable (
+    _ server: OpenCodeServer, _ ref: String, _ callbackURL: URL, _ expiresAt: Date,
+    _ publicKey: String, _ name: String, _ level: String, _ off: [String]
+  ) async throws(OpenCodeClientError) -> String
+  /// Stops the computer sending this phone notifications.
+  var removePushDevice: @Sendable (_ server: OpenCodeServer, _ ref: String) async throws(OpenCodeClientError) -> Void
+  /// Whether the computer sends notifications itself; false from one too old.
+  var offersPush: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> Bool
+  /// The sessions the computer sends no notifications for to this phone; nil
+  /// when it doesn't know the phone.
+  var mutedPushSessions: @Sendable (
+    _ server: OpenCodeServer, _ ref: String
+  ) async throws(OpenCodeClientError) -> Set<String>?
+  /// Silences one session for this phone, or lets it follow the phone's choice again.
+  var setPushSessionMuted: @Sendable (
+    _ server: OpenCodeServer, _ ref: String, _ sessionID: String, _ muted: Bool
+  ) async throws(OpenCodeClientError) -> Void
+  /// Takes the For You card `cardID` off the session, or puts `restored` back.
+  var updateForYou: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ cardID: String, _ restored: ForYouCard?) async throws(OpenCodeClientError) -> Void = { _, _, _, _ in }
   /// Queues a compaction; it runs after the session's current run.
   var compactSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   /// Undoes from a message on (V2's `revert/stage`, as the TUI's `/undo`):
@@ -143,12 +194,33 @@ nonisolated struct OpenCodeClient: Sendable {
     OpenCodeServerCapabilities(location: nil, mcpServers: [], skills: [], accounts: [])
   }
   var setMCPConnected: @Sendable (_ server: OpenCodeServer, _ name: String, _ connected: Bool) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
+  /// The server's MCP servers and their status (`GET /api/mcp`), for Settings › Connectors.
+  var mcpServers: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [OpenCodeMCPServer] = { _ in [] }
+  /// What agents may do with a connector (`PUT /api/experimental/mcp/{server}/may`).
+  var setConnectorMay: @Sendable (
+    _ server: OpenCodeServer, _ name: String, _ may: OpenCodeMCPServer.May
+  ) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
+  /// Turns a skill on or off (`POST /api/experimental/skill/{id}/turn`).
+  var setSkillEnabled: @Sendable (
+    _ server: OpenCodeServer, _ id: String, _ on: Bool
+  ) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
   var startIntegrationOAuth: @Sendable (_ server: OpenCodeServer, _ integrationID: String) async throws(OpenCodeClientError) -> OpenCodeOAuthAttempt = { _, _ throws(OpenCodeClientError) in
     throw OpenCodeClientError(message: "Sign-in isn’t available.")
   }
   var integrationOAuthStatus: @Sendable (_ server: OpenCodeServer, _ integrationID: String, _ attemptID: String) async throws(OpenCodeClientError) -> OpenCodeOAuthStatus = { _, _, _ in .pending }
   var completeIntegrationOAuth: @Sendable (_ server: OpenCodeServer, _ integrationID: String, _ attemptID: String, _ code: String) async throws(OpenCodeClientError) -> Void = { _, _, _, _ in }
   var cancelIntegrationOAuth: @Sendable (_ server: OpenCodeServer, _ integrationID: String, _ attemptID: String) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
+  /// Every provider the computer can connect and the sign-ins it holds
+  /// (`GET /api/integration`), for Settings › Keys.
+  var integrations: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [OpenCodeIntegration] = { _ in [] }
+  /// Saves an API key on the computer (`POST /api/integration/{id}/connect/key`).
+  var connectIntegrationKey: @Sendable (
+    _ server: OpenCodeServer, _ integrationID: String, _ key: String
+  ) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
+  /// Makes one saved credential the one in use.
+  var activateIntegrationCredential: @Sendable (
+    _ server: OpenCodeServer, _ credentialID: String
+  ) async throws(OpenCodeClientError) -> Void = { _, _ in }
   var skills: @Sendable (_ server: OpenCodeServer, _ directory: String?) async throws(OpenCodeClientError) -> [OpenCodeAutocompleteSkill] = { _, _ in [] }
   /// Agents available in `directory` (`GET /api/agent`).
   var agents: @Sendable (_ server: OpenCodeServer, _ directory: String?) async throws(OpenCodeClientError) -> [OpenCodeAutocompleteAgent] = { _, _ in [] }
@@ -186,8 +258,14 @@ nonisolated struct OpenCodeClient: Sendable {
 
 nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
 
-  static let liveValue = Self(
+  /// The phone itself answers for its own row in the server list; every other server goes over the network.
+  static let liveValue = network.answering(for: ThisPhone.server, models: ThisPhone.catalog)
+
+  static let network = Self(
     health: requestHealth,
+    atWorkInfo: requestAtWorkInfo,
+    activeSessionIDs: requestActiveSessionIDs,
+    atWorkSession: requestAtWorkSession,
     redeemPairing: requestRedeemPairing,
     homeSnapshot: requestHomeSnapshotSharingWindows,
     activeSessionParents: requestActiveSessionParents,
@@ -216,7 +294,15 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     isSessionActive: requestIsSessionActive,
     runMessages: requestRunMessages,
     interrupt: requestInterrupt,
+    askThinking: requestAskThinking,
+    tellAboutYou: requestTellAboutYou,
+    takesThinkingAsks: { server in
+      await OpenCodeThinkingAsk.isTaken(by: OpenCodeReadCache.shared.serverVersion(server.persistenceID))
+    },
     createSession: requestCreateSession,
+    createSessionAsAgent: requestCreateSessionAsAgent,
+    chatConnectors: requestChatConnectors,
+    setChatConnector: requestSetChatConnector,
     deleteSession: requestDeleteSession,
     sessionFamily: requestSessionFamily,
     modelCatalog: requestModelCatalog,
@@ -228,10 +314,16 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     setPendingInputDelivery: requestSetPendingInputDelivery,
     cancelPendingInput: requestCancelPendingInput,
     replyPermission: requestReplyPermission,
+    allowGuarded: requestAllowGuarded,
+    guardState: requestGuardState,
+    guardEverywhere: requestGuardEverywhere,
+    setGuardMode: requestSetGuardMode,
+    guardGrants: requestGuardGrants,
+    removeGuardGrant: requestRemoveGuardGrant,
+    pushedWork: requestPushedWork,
     replyForm: requestReplyForm,
     cancelForm: requestCancelForm,
     getSession: requestGetSession,
-    notifyPluginStatus: requestNotifyPluginStatus,
     runningShells: requestRunningShells,
     shell: requestShell,
     shellOutput: requestShellOutput,
@@ -245,7 +337,12 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     moveSession: requestMoveSession,
     archiveSession: requestArchiveSession,
     unarchiveSession: requestUnarchiveSession,
-    setAlwaysNotify: requestSetAlwaysNotify,
+    registerPushDevice: requestRegisterPushDevice,
+    removePushDevice: requestRemovePushDevice,
+    offersPush: requestOffersPush,
+    mutedPushSessions: requestMutedPushSessions,
+    setPushSessionMuted: requestSetPushSessionMuted,
+    updateForYou: requestUpdateForYou,
     compactSession: requestCompactSession,
     stageRevert: requestStageRevert,
     clearRevert: requestClearRevert,
@@ -254,10 +351,16 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     historyPage: requestHistoryPage,
     serverCapabilities: requestServerCapabilities,
     setMCPConnected: requestSetMCPConnected,
+    mcpServers: requestMCPServers,
+    setConnectorMay: requestSetConnectorMay,
+    setSkillEnabled: requestSetSkillEnabled,
     startIntegrationOAuth: requestStartIntegrationOAuth,
     integrationOAuthStatus: requestIntegrationOAuthStatus,
     completeIntegrationOAuth: requestCompleteIntegrationOAuth,
     cancelIntegrationOAuth: requestCancelIntegrationOAuth,
+    integrations: requestIntegrations,
+    connectIntegrationKey: requestConnectIntegrationKey,
+    activateIntegrationCredential: requestActivateIntegrationCredential,
     skills: requestSkills,
     agents: requestAgents,
     primaryAgents: requestPrimaryAgents,
@@ -283,21 +386,46 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
   /// Context reads ride along with page refreshes; tests opt in to them.
   static var testValue: Self {
     let testImages = DecodedImageCache()
-    var client = liveValue
+    var client = network
+    client.atWorkInfo = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
+    client.activeSessionIDs = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
+    client.atWorkSession = { _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
     client.beginTranscript = { _, _, _, _ in nil }
     client.activeSessionParents = { _, _, _ in [:] }
     client.contextUsage = { _, _ in .inconclusive }
     client.moveToBackground = { _, _ in }
+    client.takesThinkingAsks = { _ in false }
+    client.askThinking = { _, _, _ in false }
+    client.tellAboutYou = { _, _ in }
+    // Read beside every page refresh, as the ones above: a test that means one of them says so.
+    client.guardState = { _, _ in nil }
+    client.guardEverywhere = { _ in nil }
+    client.pushedWork = { _, _ in nil }
+    client.offersPush = { _ in false }
+    client.mutedPushSessions = { _, _ in nil }
+    client.setPushSessionMuted = { _, _, _, _ in }
+    client.removePushDevice = { _, _ in }
+    client.updateForYou = { _, _, _, _ in }
     client.runningJobs = { _, _ in [] }
     client.cancelJob = { _, _ in }
     client.defaultDirectory = { _ in nil }
     client.moveSession = { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
     client.serverCapabilities = { _ in OpenCodeServerCapabilities(location: nil, mcpServers: [], skills: [], accounts: []) }
     client.setMCPConnected = { _, _, _ in }
+    client.mcpServers = { _ in [] }
+    client.setConnectorMay = { _, _, _ in }
+    client.setSkillEnabled = { _, _, _ in }
     client.startIntegrationOAuth = { _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
     client.integrationOAuthStatus = { _, _, _ in .pending }
     client.completeIntegrationOAuth = { _, _, _, _ in }
     client.cancelIntegrationOAuth = { _, _, _ in }
+    client.integrations = { _ in [] }
+    client.connectIntegrationKey = { _, _, _ throws(OpenCodeClientError) in
+      throw OpenCodeClientError(message: "Unstubbed")
+    }
+    client.activateIntegrationCredential = { _, _ throws(OpenCodeClientError) in
+      throw OpenCodeClientError(message: "Unstubbed")
+    }
     client.skills = { _, _ in [] }
     client.agents = { _, _ in [] }
     client.primaryAgents = { _, _ in [] }

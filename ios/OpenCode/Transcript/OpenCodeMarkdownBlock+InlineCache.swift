@@ -7,6 +7,7 @@ nonisolated extension OpenCodeMarkdownBlock {
   /// Each table is bounded by entries and source bytes (its values grow with
   /// their source), and a memory warning empties all three.
   final class InlineCache: Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     static let shared = InlineCache()
 
     struct Entry: Sendable {

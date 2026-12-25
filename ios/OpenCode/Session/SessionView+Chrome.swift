@@ -75,6 +75,7 @@ nonisolated enum ModelProviderGroup {
     case "amazon-bedrock": "Amazon Bedrock"
     case "google-vertex": "Google Vertex"
     case "azure": "Azure"
+    case "rhobear": "RHOBEAR"
     default:
       providerID.split(separator: "-").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
     }

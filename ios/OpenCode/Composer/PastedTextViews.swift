@@ -193,6 +193,7 @@ private struct PlainTextView: UIViewRepresentable {
   func updateUIView(_ view: BoundedPlainTextView, context: Context) {}
 
   final class BoundedPlainTextView: UITextView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     override var accessibilityValue: String? {
       get {
         let storage = textStorage

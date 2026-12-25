@@ -288,6 +288,7 @@ extension TranscriptListViewController {
 
   /// A growing row's edge on the promotion's spring, owned by its row.
   final class SpringEdgeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var item: ItemID?
   }
 

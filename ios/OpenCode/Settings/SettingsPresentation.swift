@@ -114,6 +114,7 @@ struct SettingsPresentation: ViewModifier {
       onServerAction: { store.send($0) },
       focusesServers: focusesServers,
       voicePage: store.settingsVoicePage,
+      keysPage: store.settingsKeys,
       notifications: store.notificationPermission == nil ? nil : store,
       home: store,
       navigator: navigator,
@@ -348,6 +349,7 @@ struct SettingsNavigationReader: UIViewControllerRepresentable {
   func updateUIViewController(_ controller: Reader, context: Context) { controller.navigator = navigator }
 
   final class Reader: UIViewController {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var navigator: SettingsNavigator
 
     init(navigator: SettingsNavigator) {

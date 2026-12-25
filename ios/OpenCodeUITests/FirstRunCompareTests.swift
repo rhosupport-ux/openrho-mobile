@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 // test-tier: settings
 import Foundation
 import XCTest
@@ -20,7 +22,7 @@ final class FirstRunCompareTests: FixtureUITestCase {
   /// Finding 4 (and the welcome copy): the onboarding as a new user sees it.
   func testWelcome() async throws {
     launchFresh()
-    XCTAssertTrue(app.buttons["Scan Code"].waitForExistence(timeout: 15))
+    XCTAssertTrue(app.buttons["Show me"].waitForExistence(timeout: 15))
     try await Task.sleep(for: .seconds(1))
     try await markSyncPoint(.now)
     try await Task.sleep(for: .seconds(4))
@@ -30,7 +32,11 @@ final class FirstRunCompareTests: FixtureUITestCase {
   /// Finding 9: Paste with an empty clipboard (the scanner's Paste Link; the simulator has no camera).
   func testWelcomePasteEmptyClipboard() async throws {
     launchFresh()
-    let scan = app.buttons["Scan Code"]
+    let skip = app.buttons["Skip"]
+    XCTAssertTrue(skip.waitForExistence(timeout: 15))
+    tap(skip)
+    tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Connect my computer'")).firstMatch)
+    let scan = app.buttons["Scan the code on my computer"]
     XCTAssertTrue(scan.waitForExistence(timeout: 15))
     tap(scan)
     let paste = app.buttons.matching(NSPredicate(format: "label == 'Paste Link'")).firstMatch

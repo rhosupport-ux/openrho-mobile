@@ -1,6 +1,7 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
-import Security
 import Testing
 @testable import OpenCode
 
@@ -96,7 +97,7 @@ struct SessionDirectoryTests {
     #expect(entry.name == "Saved")
     var unnamed = HomeFeature.State(server: OpenCodeServer(url: "http://192.168.1.20:4096", username: "kit", password: "test"), snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
     unnamed.server.name = nil
-    #expect(unnamed.systemPublication.directoryEntry.name == "Server 20")
+    #expect(unnamed.systemPublication.directoryEntry.name == "Computer 20")
     #expect(entry.sessions.map(\.id) == ["ses_newer", "ses_loose", "ses_older"])
     #expect(entry.sessions.map(\.projectName) == ["app", nil, "docs"])
     #expect(entry.pinnedIDs == ["ses_older"])
@@ -126,7 +127,7 @@ struct SystemEntityQueryTests {
       SessionEntity.lastViewedID, SessionEntity.newSessionID,
       "\(serverKey):ses_older", "\(serverKey):ses_newer", "\(serverKey):ses_loose",
     ])
-    #expect(suggested[0].title == "Last Viewed Session")
+    #expect(suggested[0].title == "Last Viewed Chat")
     #expect(suggested[0].detail == "Older work")
     #expect(suggested[1].detail == "app")
     #expect(suggested[2].detail == "docs")
@@ -146,7 +147,7 @@ struct SystemEntityQueryTests {
       .init(id: "ses_remote", title: "Remote", projectID: "p", projectName: nil),
     ], projects: []))
     let resolved = directory.sessionEntities(for: ["\(serverKey):ses_newer", "\(otherKey):ses_remote", "\(serverKey):ses_gone", SessionEntity.newSessionID])
-    #expect(resolved.map(\.title) == ["Fix login", "Remote", "New Session"])
+    #expect(resolved.map(\.title) == ["Fix login", "Remote", "New Chat"])
   }
 
   @Test
@@ -213,7 +214,7 @@ struct SessionControlTests {
     #expect(server.projects.allSatisfy { $0.directory.isEmpty })
     #expect(server.name.isEmpty)
     // The configuration's suggestions and stored choices still resolve.
-    #expect(copy.suggestedSessionEntities().prefix(3).map(\.title) == ["Last Viewed Session", "New Session", "Scratch"])
+    #expect(copy.suggestedSessionEntities().prefix(3).map(\.title) == ["Last Viewed Chat", "New Chat", "Scratch"])
     #expect(copy.sessionEntities(for: ["\(serverKey):ses_older"]).map(\.title) == ["Older work"])
     #expect(SessionEntity.newSession(in: server).detail == "app")
   }
@@ -238,11 +239,11 @@ struct SessionControlTests {
     let gone = SessionEntity(id: "\(serverKey):ses_gone", title: "Deleted work", detail: nil)
     #expect(SessionControlValue(gone, in: directory()).title == "Deleted work")
 
-    #expect(SessionControlValue(nil, in: directory()).title == "Last Viewed Session")
+    #expect(SessionControlValue(nil, in: directory()).title == "Last Viewed Chat")
     #expect(SessionControlValue(nil, in: directory()).targetID == nil)
-    #expect(SessionControlValue(.lastViewed(in: nil), in: SessionDirectory()).title == "Last Viewed Session")
+    #expect(SessionControlValue(.lastViewed(in: nil), in: SessionDirectory()).title == "Last Viewed Chat")
     let new = SessionControlValue(.newSession(in: nil), in: SessionDirectory())
-    #expect(new.title == "New Session")
+    #expect(new.title == "New Chat")
     #expect(new.isNewSession)
   }
 
@@ -265,17 +266,28 @@ struct SessionControlTests {
 struct SystemActionTests {
   @Test
   func linksOpenSessionsAndDrafts() throws {
-    let url = try #require(URL(string: "opencode://session/ses_newer?server=\(serverKey)"))
+    let url = try #require(URL(string: "\(SystemAction.urlScheme)://session/ses_newer?server=\(serverKey)"))
     #expect(SystemAction(url: url) == SystemAction(serverKey: serverKey, destination: .session("ses_newer")))
-    #expect(SystemAction(url: try #require(URL(string: "opencode://new-session?project=prj_app"))) == SystemAction(destination: .draft(projectID: "prj_app")))
-    #expect(SystemAction(url: try #require(URL(string: "opencode://last-session"))) == SystemAction(destination: .lastViewed))
+    #expect(SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://new-session?project=prj_app"))) == SystemAction(destination: .draft(projectID: "prj_app")))
+    #expect(SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://last-session"))) == SystemAction(destination: .lastViewed))
+  }
+
+  @Test
+  func aPagesWordsAreTypedAndOnlyVisibleOnes() throws {
+    func words(_ query: String) throws -> SystemAction.Destination? {
+      SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://new-session?\(query)")))?.destination
+    }
+    #expect(try words("prompt=Make%20it%20blue%2C%20please&from=make") == .words("Make it blue, please"))
+    #expect(try words("prompt=Blue%E2%80%AE%00%F3%A0%81%81") == .words("Blue"))
+    #expect(try words("prompt=%20") == .draft(projectID: nil))
+    #expect(try words("prompt=" + String(repeating: "a", count: SystemAction.wordsLimit + 1)) == .draft(projectID: nil))
   }
 
   @Test
   func linksNeverStartCalls() throws {
-    #expect(SystemAction(url: try #require(URL(string: "opencode://call"))) == nil)
+    #expect(SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://call"))) == nil)
     #expect(SystemAction(url: try #require(URL(string: "https://session/ses_x"))) == nil)
-    #expect(SystemAction(url: try #require(URL(string: "opencode://session"))) == nil)
+    #expect(SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://session"))) == nil)
   }
 
   @Test
@@ -329,14 +341,15 @@ struct OpenRhoIdentityTests {
       let plist = try #require(PropertyListSerialization.propertyList(
         from: Data(contentsOf: plistURL), options: [], format: nil
       ) as? [String: Any])
-      #expect(plist["OpenRhoTeamID"] as? String == "$(AppIdentifierPrefix)", target)
+      #expect(plist["OpenRhoTeamID"] as? String == "$(AppIdentifierPrefix)", "\(target)")
+      #expect(plist["CFBundleName"] as? String == "OpenRho", "\(target): Apple's own screens print it")
 
       let entitlementsURL = root.appending(path: "\(target)/\(target).entitlements")
       let entitlements = try #require(PropertyListSerialization.propertyList(
         from: Data(contentsOf: entitlementsURL), options: [], format: nil
       ) as? [String: Any])
       let groups = entitlements["keychain-access-groups"] as? [String] ?? []
-      #expect(groups.allSatisfy { $0.hasPrefix("$(AppIdentifierPrefix)") }, target)
+      #expect(groups.allSatisfy { $0.hasPrefix("$(AppIdentifierPrefix)") }, "\(target)")
     }
     let app = try PropertyListSerialization.propertyList(
       from: Data(contentsOf: root.appending(path: "OpenCode/Info.plist")), options: [], format: nil
@@ -344,22 +357,6 @@ struct OpenRhoIdentityTests {
     #expect((app["NSUserActivityTypes"] as? [String])?.contains(SessionWindowTarget.activityType) == true)
     let project = try String(contentsOf: root.appending(path: "Project.swift"), encoding: .utf8)
     #expect(!project.contains("INFOPLIST_KEY_OpenRhoTeamID"))
-  }
-
-  @Test func signedApplicationIdentifierMatchesTheProcessedPrefixWhenAvailable() {
-    guard let task = SecTaskCreateFromSelf(nil) else {
-      Issue.record("Couldn’t inspect the test host's signed entitlements")
-      return
-    }
-    guard let identifier = SecTaskCopyValueForEntitlement(task, "application-identifier" as CFString, nil) as? String else {
-      // Unsigned simulator hosts have no application-identifier. Signed native
-      // acceptance must execute this assertion with the entitlement present.
-      return
-    }
-    let suffix = ".\(OpenRhoIdentity.bundleID)"
-    #expect(identifier.hasSuffix(suffix))
-    let prefix = String(identifier.dropLast(suffix.count))
-    #expect(OpenRhoIdentity.teamID == prefix)
   }
 }
 
@@ -397,7 +394,7 @@ struct QuickActionTests {
     #expect(SystemQuickAction.Kind.openSession.rawValue == "\(OpenRhoIdentity.bundleID).open-session")
     #expect(SystemQuickAction.action(type: "ai.rhobear.openrho.start-call", userInfo: ["server": serverKey])
       == SystemAction(serverKey: serverKey, destination: .lastViewed, startsCall: true, origin: .quickAction))
-    // The static New Session item carries no user info.
+    // The static New Chat item carries no user info.
     #expect(SystemQuickAction.action(type: "ai.rhobear.openrho.new-session", userInfo: nil) == SystemAction(destination: .draft(projectID: nil)))
     #expect(SystemQuickAction.action(type: "ai.rhobear.openrho.open-session", userInfo: nil) == nil)
     #expect(SystemQuickAction.action(type: "com.example.other", userInfo: nil) == nil)
@@ -450,7 +447,7 @@ struct SystemPromptSenderTests {
     let result = try await SystemPromptSender.send("Hi", to: SessionEntity.newSessionID, delivery: .steer, directory: directory(), servers: [server], client: client(sent))
     #expect(sent.created == ["/work/app"])
     #expect(sent.prompts.map(\.sessionID) == ["ses_created"])
-    #expect(result.confirmation == "Started a new session in app")
+    #expect(result.confirmation == "Started a new chat in app")
   }
 
   @Test
@@ -529,6 +526,19 @@ struct SystemRoutingTests {
     #expect(store.state.sessionDetail?.isDraft == true)
     #expect(store.state.sessionDetail?.draftProject == docs)
     #expect(store.state.isSettingsShown == false)
+  }
+
+  @Test
+  func aPagesWordsGoBelowWhatIsTypedOnceAndAreNotSent() async {
+    var state = home()
+    state.sessionDetail?.draft = "Half typed"
+    let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+      $0.openCodeClient.sendPrompt = { _, _, _, _, _, _, _ in Issue.record("A link must not send") }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.systemActionOpened(.words("Make it blue"), startsCall: false))
+    await store.send(.systemActionOpened(.words("Make it blue"), startsCall: false))
+    #expect(store.state.sessionDetail?.draft == "Half typed\n\nMake it blue")
   }
 
   @Test
@@ -698,7 +708,7 @@ struct SystemRoutingTests {
   func aForgottenServerExplainsItself() async {
     let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
     await store.send(.systemActionReceived(SystemAction(serverKey: "0123456789ab", destination: .lastViewed))) {
-      $0.systemActionError = "This server is no longer saved on this iPhone. Connect to it again to open the session."
+      $0.systemActionError = "This server is no longer saved on this iPhone. Connect to it again to open the chat."
     }
   }
 

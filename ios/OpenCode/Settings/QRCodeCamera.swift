@@ -30,6 +30,7 @@ struct QRCodeCamera: UIViewRepresentable {
   }
 
   final class CameraView: UIView, AVCaptureMetadataOutputObjectsDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var scansOnce = false
     var onScanned: ((String) -> Void)?
     private let capture = CaptureSession()

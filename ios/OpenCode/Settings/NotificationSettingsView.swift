@@ -1,75 +1,60 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Settings → Notifications: this iPhone's permission and whether the server
-/// runs the notify plugin, with a way to have OpenCode install it.
+/// Settings → Notifications: this iPhone's permission, whether the computer
+/// sends notifications to it and about what, and In-App Notices.
 struct NotificationSettingsView: View {
   let store: StoreOf<HomeFeature>
   @Shared(.inAppNoticeMode) private var noticeMode: InAppNoticeMode
+  @AppStorage(NotificationContent.hidesWordsKey, store: UserDefaults(suiteName: AppGroup.identifier))
+  private var hidesWords = false
+
+  private var isBlocked: Bool { store.notificationPermission == .disabled }
+  private var isUnsupported: Bool { store.isPushOffered == false }
+
+  private var footer: String {
+    if isUnsupported { return "Update OpenRho on this computer to get notifications." }
+    if isBlocked { return "Notifications are off. Turn on Allow Notifications in iOS Settings." }
+    if store.isNotificationsOn {
+      return "A notification says what it is about: the chat, the question, or how the answer begins. It travels locked, and only this \(ThisDevice.name) can open it."
+    }
+    return "Get a notification when a chat finishes, asks a question or needs permission."
+  }
 
   var body: some View {
     List {
       Section {
-        HStack {
-          Text("Allow Notifications")
-          Spacer()
-          Text(store.notificationPermission == .enabled ? "On" : "Off").foregroundStyle(.secondary)
-        }
-        .accessibilityElement(children: .combine)
-        if store.notificationPermission != .enabled {
-          Button(store.notificationPermission == .disabled ? "Open iOS Settings" : "Turn On Notifications") {
-            store.send(.enableNotificationsTapped)
+        Toggle("Notifications", isOn: Binding(
+          get: { store.isNotificationsOn },
+          set: { store.send(.notificationsToggled($0)) }
+        ))
+        .disabled(isUnsupported || isBlocked || store.isChangingPushSetting)
+        .accessibilityIdentifier("notifications-switch")
+
+        if store.isNotificationsOn {
+          ForEach(PushKind.allCases) { kind in
+            Toggle(kind.title, isOn: Binding(
+              get: { !store.pushSetting.leavesOut(kind) },
+              set: { store.send(.notificationKindToggled(kind, $0)) }
+            ))
+            .disabled(store.isChangingPushSetting)
+            .accessibilityIdentifier("notifications-kind-\(kind.rawValue)")
           }
-          .disabled(store.isRequestingNotifications)
+
+          Toggle("Hide Words on the Lock Screen", isOn: $hidesWords)
+            .accessibilityIdentifier("notifications-hide-words")
+        }
+
+        if isBlocked, !isUnsupported {
+          Button("Open iOS Settings") { store.send(.openNotificationSettingsTapped) }
         }
         if let error = store.notificationSetupError {
-          Text(error).font(.footnote).foregroundStyle(.red)
+          Text(error).font(.footnote).foregroundStyle(ThemePalette.stopped)
         }
       } header: {
         Text("This \(ThisDevice.name)")
       } footer: {
-        if store.notificationPermission == .disabled {
-          Text("Notifications are off. Turn on Allow Notifications in iOS Settings.")
-        } else {
-          Text("Notifications pass through a relay that keeps nothing: no account, no history, no logs. Only sessions started on this \(ThisDevice.name) notify it.")
-        }
-      }
-
-      Section {
-        HStack {
-          Text("Notify Plugin")
-          Spacer()
-          switch store.notifyPlugin {
-          case .checking, nil:
-            ProgressView().controlSize(.small)
-          case .checked(.active):
-            Text("Installed").foregroundStyle(.secondary)
-          case .checked(.inactive):
-            Text("Not running").foregroundStyle(.secondary)
-          case .checked(.missing):
-            Text("Not installed").foregroundStyle(.secondary)
-          case .failed:
-            Text("Couldn’t check status").foregroundStyle(.secondary)
-          }
-        }
-        .accessibilityElement(children: .combine)
-        if store.notifyPlugin == .checked(.missing) || store.notifyPlugin == .checked(.inactive) {
-          Button("Set Up with OpenRho") { store.send(.notifyPluginSetUpTapped) }
-            .disabled(store.connectionStatus == .disconnected)
-        }
-        Button("Check Again") { store.send(.notifyPluginCheckRequested) }
-          .disabled(store.notifyPlugin == .checking)
-      } header: {
-        Text("Server")
-      } footer: {
-        switch store.notifyPlugin {
-        case .checked(.missing), .checked(.inactive):
-          Text("Set Up opens a new session with a prompt asking OpenRho to add the plugin to your global config. Review it, tap Send, then check again.")
-        case .checked(.active):
-          Text("Sessions you start on this \(ThisDevice.name) notify you when they finish.")
-        default:
-          Text("The server needs the OpenRho notify plugin to send notifications.")
-        }
+        Text(footer)
       }
 
       Section {
@@ -87,7 +72,7 @@ struct NotificationSettingsView: View {
         }
         .accessibilityIdentifier("experimental-in-app-notices")
       } footer: {
-        Text("Names sessions needing your input or finishing at the drawer button.")
+        Text("Names chats needing your input or finishing at the drawer button.")
       }
     }
     .navigationTitle("Notifications")
@@ -95,7 +80,7 @@ struct NotificationSettingsView: View {
     .navigationBarTitleDisplayMode(.inline)
     .task {
       store.send(.notificationSettingsRequested)
-      store.send(.notifyPluginCheckRequested)
+      store.send(.notificationOfferRequested)
     }
   }
 }

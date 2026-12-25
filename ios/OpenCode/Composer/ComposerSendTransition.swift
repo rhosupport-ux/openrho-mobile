@@ -303,6 +303,7 @@ struct SendLandingProbe: UIViewRepresentable {
 }
 
 final class SendLandingMarker: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var itemID = ""
 }
 

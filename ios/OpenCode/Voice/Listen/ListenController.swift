@@ -1,113 +1,15 @@
-import AVFoundation
 import Dependencies
 import Foundation
+import Sharing
 import SwiftUI
 
-/// What a reply's Listen button does to the words: code fences collapse to a
-/// sentence and the markdown skin comes off, so the synthesizer reads prose,
-/// never punctuation. This is the voice delegator's canonical cleaner — one
-/// way a reply becomes speech everywhere.
-nonisolated enum ListenText {
-  static func spoken(from markdown: String) -> String {
-    VoiceSessionDelegator.spokenReply(from: markdown)
-  }
-}
-
-/// Plays a synthesized clip; faked in tests. Pause and resume act on the
-/// current clip; `play` returns when it finishes.
-nonisolated struct ListenPlaybackBackend: Sendable {
-  var play: @Sendable (_ id: UUID, _ wav: Data) async throws -> Void
-  var pause: @MainActor @Sendable () -> Void
-  var resume: @MainActor @Sendable () -> Void
-  var stop: @MainActor @Sendable (_ id: UUID) -> Void
-}
-
-nonisolated extension ListenPlaybackBackend {
-  static let live = Self(
-    play: { id, data in try await ListenAudioPlayer.shared.play(id: id, data: data) },
-    pause: { ListenAudioPlayer.shared.pause() },
-    resume: { ListenAudioPlayer.shared.resume() },
-    stop: { id in ListenAudioPlayer.shared.stop(id: id) }
-  )
-}
-
-@MainActor
-private final class ListenAudioPlayer: NSObject, AVAudioPlayerDelegate {
-  fileprivate static let shared = ListenAudioPlayer()
-
-  private var current: (id: UUID, player: AVAudioPlayer, continuation: CheckedContinuation<Void, any Error>)?
-
-  func play(id: UUID, data: Data) async throws {
-    try Task.checkCancellation()
-    if let current { stop(id: current.id) }
-    let audioPlayer = try AVAudioPlayer(data: data)
-    audioPlayer.delegate = self
-    audioPlayer.prepareToPlay()
-    guard audioPlayer.play() else { throw ListenError.playback }
-    try await withTaskCancellationHandler {
-      try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
-        if Task.isCancelled {
-          audioPlayer.stop()
-          audioPlayer.delegate = nil
-          continuation.resume(throwing: CancellationError())
-        } else {
-          current = (id, audioPlayer, continuation)
-        }
-      }
-    } onCancel: {
-      Task { @MainActor in self.stop(id: id) }
-    }
-  }
-
-  func pause() { current?.player.pause() }
-  func resume() { current?.player.play() }
-
-  func stop(id: UUID) {
-    guard let current, current.id == id else { return }
-    self.current = nil
-    current.player.stop()
-    current.player.delegate = nil
-    current.continuation.resume(throwing: CancellationError())
-  }
-
-  nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-    // Only the player's identity crosses to the main actor: AVAudioPlayer isn't Sendable.
-    let finished = ObjectIdentifier(player)
-    Task { @MainActor in
-      guard let current = self.current, ObjectIdentifier(current.player) == finished else { return }
-      self.current = nil
-      current.continuation.resume()
-    }
-  }
-
-  nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error _: (any Error)?) {
-    let failed = ObjectIdentifier(player)
-    Task { @MainActor in
-      guard let current = self.current, ObjectIdentifier(current.player) == failed else { return }
-      self.current = nil
-      current.continuation.resume(throwing: ListenError.playback)
-    }
-  }
-}
-
-nonisolated enum ListenError: Error, Equatable, LocalizedError, Sendable {
-  case playback
-  case synthesis
-
-  var errorDescription: String? {
-    switch self {
-    case .playback: "Couldn’t play the reply."
-    case .synthesis: "Couldn’t read the reply aloud."
-    }
-  }
-}
-
-/// The one place a reply plays aloud. Owned by the transcript list and
+/// The one place a reply is read aloud. Owned by the transcript list and
 /// injected into rows through the environment, like the inline audio player.
-/// One clip at a time: a new tap stops the old. Listen never touches the
+/// One reply at a time: a new tap stops the old. Listen never touches the
 /// coding session — no delegation, no message, no agent.
 @MainActor @Observable
 final class ListenController {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// The app's controller, reached through `\.listen`; tests build their own
   /// with fakes.
   fileprivate static let shared = ListenController(speech: .liveValue)
@@ -119,27 +21,34 @@ final class ListenController {
     case failed
   }
 
+  /// No sound for this long says what is going on; for `patience`, the reading
+  /// stops and says why. A tap never waits on silence.
+  static let quiet: Duration = .milliseconds(1500)
+  static let patience: Duration = .seconds(10)
+
   /// The reply being read and how far it is; nil when idle.
   private(set) var active: (entryID: String, phase: Phase)?
-  /// The system voice and rate the cache key records.
-  private let voiceID = "system"
-  private let rate: Float = 0.5
+  private var words: String?
+  /// How much of it was read, 0 to 1. Its own property: it moves with every word.
+  private(set) var progress = 0.0
 
   private let speech: SpeechClient
-  private let cache: ListenCache
-  private let backend: ListenPlaybackBackend
-  /// The retained operation makes cancellation deterministic; its UUID fences
-  /// delayed synthesis and playback callbacks from a replacement.
-  private var operation: (id: UUID, task: Task<Void, Never>)?
+  private let clock: any Clock<Duration>
+  /// Reads in place of the person's pick after that one made no sound.
+  private var standIn: (pick: String, voice: String)?
+  private var reading: SpeechClient.Reading?
+  private var hearing: Task<Void, Never>?
+  private var silence: Task<Void, Never>?
+  private var sounded = false
+  private var startedItself = false
+  /// Why this device's own voice reads in place of the picked maker, for as long as it does.
+  private var standInNote: String?
+  /// Fences a stopped reading's late events from the one that replaced it.
+  private var generation = 0
 
-  init(
-    speech: SpeechClient,
-    cache: ListenCache = ListenCache(),
-    backend: ListenPlaybackBackend = .live
-  ) {
+  init(speech: SpeechClient, clock: any Clock<Duration> = ContinuousClock()) {
     self.speech = speech
-    self.cache = cache
-    self.backend = backend
+    self.clock = clock
   }
 
   /// The button's state for a reply: nil (idle, a speaker), or its phase.
@@ -147,75 +56,169 @@ final class ListenController {
     active?.entryID == entryID ? active?.phase : nil
   }
 
+  /// What to say beside a reply's button: why there is no sound, or not yet.
+  func note(for entryID: String) -> String? {
+    active?.entryID == entryID ? words : nil
+  }
+
   func toggle(entryID: String, text: String) {
-    if let current = active, current.entryID == entryID {
-      switch current.phase {
-      case .playing:
-        backend.pause()
-        active = (entryID, .paused)
-      case .paused:
-        backend.resume()
-        active = (entryID, .playing)
-      case .loading:
-        // Tapping while it prepares stops it.
-        stop()
-      case .failed:
-        start(entryID: entryID, text: text)
-      }
-      return
+    guard let current = active, current.entryID == entryID else { return start(entryID: entryID, text: text) }
+    switch current.phase {
+    case .playing:
+      reading?.pause()
+      hold()
+    case .paused:
+      active = (entryID, .playing)
+      watchSilence()
+      reading?.resume()
+    case .loading:
+      // Tapping while it prepares stops it.
+      stop()
+    case .failed:
+      start(entryID: entryID, text: text)
     }
-    start(entryID: entryID, text: text)
+  }
+
+  /// The play bar's jumps: about so many seconds on, or back.
+  func move(_ seconds: Double) {
+    reading?.move(seconds)
+    if active?.phase == .playing { watchSilence() }
+  }
+
+  /// The play bar's speed: the next one, kept for the next reply.
+  func faster() {
+    @Shared(.listenSpeed) var speed
+    let next = ListenPlace.faster(speed)
+    $speed.withLock { $0 = next }
+    reading?.setSpeed(next)
+    if active?.phase == .playing { watchSilence() }
   }
 
   func stop() {
-    cancelOperation()
+    end()
     active = nil
   }
 
-  private func cancelOperation() {
-    guard let operation else { return }
-    self.operation = nil
-    operation.task.cancel()
-    backend.stop(operation.id)
+  /// Read Answers Aloud: the answer that just finished takes over from any other.
+  func readFinished(entryID: String, text: String) {
+    start(entryID: entryID, text: text)
+    startedItself = active != nil
+  }
+
+  /// The person asked something new: an answer that reads by itself ends.
+  func stopReadingItself() {
+    if startedItself { stop() }
+  }
+
+  private func end() {
+    generation += 1
+    hearing?.cancel()
+    silence?.cancel()
+    reading = nil
+    sounded = false
+    startedItself = false
+    standInNote = nil
+    words = nil
+  }
+
+  private func hold() {
+    silence?.cancel()
+    words = nil
+    if let entryID = active?.entryID { active = (entryID, .paused) }
+  }
+
+  private func say(_ text: String) {
+    words = text
+    AccessibilityNotification.Announcement(text).post()
   }
 
   private func start(entryID: String, text: String) {
-    cancelOperation()
-    let id = UUID()
+    end()
+    let pieces = ListenText.pieces(of: text)
+    guard !pieces.isEmpty else {
+      active = nil
+      return
+    }
+    @Shared(.listenVoice) var picked
+    @Shared(.listenSpeed) var speed
+    let voice = standIn?.pick == picked ? standIn?.voice ?? picked : picked
+    AppLog.voice.notice(
+      "Listen: \(pieces.count) sentences, \(text.count) characters, \(voice.isEmpty ? "automatic" : "chosen") voice"
+    )
     active = (entryID, .loading)
-    let key = ListenCache.key(messageID: entryID, text: text, voice: voiceID, rate: rate)
-    let task = Task {
+    progress = 0
+    let mine = generation
+    let began = ContinuousClock.now
+    let reading = speech.read(pieces, voice, speed)
+    self.reading = reading
+    watchSilence()
+    hearing = Task {
       do {
-        try Task.checkCancellation()
-        let wav: Data
-        if let cached = cache.load(key: key) {
-          wav = cached
-        } else {
-          let audio = try await speech.synthesize(id, text)
-          guard operation?.id == id else { throw CancellationError() }
-          wav = audio.wavData()
-          cache.save(wav, key: key)
+        for try await event in reading.events {
+          guard generation == mine else { return }
+          switch event {
+          case .sounding:
+            if !sounded { AppLog.voice.notice("Listen sounds after \((ContinuousClock.now - began).description)") }
+            sounded = true
+            silence?.cancel()
+            active = (entryID, .playing)
+            words = speech.isSilenced() ? "Your volume is all the way down." : standInNote
+          case .waiting:
+            watchSilence()
+          case .paused:
+            hold()
+          case let .reached(part):
+            progress = part
+          case let .note(text):
+            standInNote = text
+            say(text)
+          }
         }
-        try Task.checkCancellation()
-        guard operation?.id == id else { throw CancellationError() }
-        active = (entryID, .playing)
-        try await backend.play(id, wav)
-        guard operation?.id == id else { return }
-        operation = nil
-        active = nil
-      } catch is CancellationError {
-        // A newer tap or stop owns its newer state. Cancellation of the current
-        // operation itself (including empty speech) must not strand loading.
-        guard operation?.id == id else { return }
-        operation = nil
-        active = nil
+        guard generation == mine, !Task.isCancelled else { return }
+        guard sounded else { return fail(.noSound) }
+        AppLog.voice.notice("Listen finished after \((ContinuousClock.now - began).description)")
+        stop()
       } catch {
-        guard operation?.id == id else { return }
-        operation = nil
-        active = (entryID, .failed)
+        guard generation == mine else { return }
+        if let error = error as? ListenError { fail(error) } else { stop() }
       }
     }
-    operation = (id, task)
+  }
+
+  /// Runs until the next sound, or a pause.
+  private func watchSilence() {
+    silence?.cancel()
+    let mine = generation
+    silence = Task {
+      try? await clock.sleep(for: Self.quiet)
+      guard generation == mine, !Task.isCancelled else { return }
+      say("Getting the voice ready…")
+      try? await clock.sleep(for: Self.patience - Self.quiet)
+      guard generation == mine, !Task.isCancelled else { return }
+      fail(.noSound)
+    }
+  }
+
+  private func fail(_ error: ListenError) {
+    guard let entryID = active?.entryID else { return }
+    AppLog.voice.error("Listen failed: \(String(describing: error)), \(sounded ? "midway" : "before any sound")")
+    end()
+    active = (entryID, .failed)
+    switch error {
+    case .audioBusy:
+      say("A call has the sound. Tap ! to retry.")
+    case .noSound:
+      say("No sound. Tap ! for another voice.")
+      @Shared(.listenVoice) var picked
+      let pick = picked
+      if standIn?.pick == pick {
+        standIn = nil
+      } else {
+        Task {
+          if let voice = await speech.another(pick) { standIn = (pick, voice) }
+        }
+      }
+    }
   }
 }
 
@@ -231,7 +234,7 @@ nonisolated extension ListenClient: DependencyKey {
   )
 
   static let testValue = Self(
-    controller: { ListenController(speech: .testValue, backend: .init(play: { _, _ in }, pause: {}, resume: {}, stop: { _ in })) },
+    controller: { ListenController(speech: .testValue) },
     stop: {}
   )
 }

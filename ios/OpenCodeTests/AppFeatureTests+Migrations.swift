@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -88,10 +90,10 @@ extension AppFeatureTests {
     defer { defaults.removePersistentDomain(forName: suite) }
     defaults.set(all, forKey: "experimental-all")
     defaults.set(true, forKey: "experimental-agent-selection")
-    defaults.set(true, forKey: "experimental-hide-models")
+    defaults.set(true, forKey: "experimental-in-app-browser")
     if all {
       defaults.set(savedBeforeAll, forKey: "experimental-all-saved-agent-selection")
-      defaults.set(false, forKey: "experimental-all-saved-hide-models")
+      defaults.set(false, forKey: "experimental-all-saved-in-app-browser")
     }
     let store = TestStore(initialState: AppFeature.State()) { AppFeature() } withDependencies: {
       $0.defaultAppStorage = defaults
@@ -101,7 +103,7 @@ extension AppFeatureTests {
     await store.send(.task)
     #expect(defaults.bool(forKey: "experimental-agent-selection") == staysOn)
     #expect(defaults.bool(forKey: "experimental-all") == all, "All Experiments stays as it was")
-    #expect(defaults.bool(forKey: "experimental-hide-models"), "other experiments stay on")
+    #expect(defaults.bool(forKey: "experimental-in-app-browser"), "other experiments stay on")
     #expect(defaults.object(forKey: "experimental-all-saved-agent-selection") == nil, "All no longer reads it")
     #expect(defaults.bool(forKey: "agent-selection-left-all"))
   }

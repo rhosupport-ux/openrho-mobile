@@ -204,16 +204,11 @@ change must keep, and the tests that pin them.
   the header and the composer (`fittedEmptyHeight` + `CenteredRow`), riding the
   keyboard's curve at half-travel so it stays centered when the keyboard shows or
   hides. Cached transcripts draw immediately and refresh quietly, without a loading row.
-  Cold loads remain blank for 300 ms, then the 48 pt `bubble.left.and.bubble.right` glyph
-  (Dynamic Type scaled, the settled empty state's glyph) fades in on `Motion.swap`. Once it appears,
-  it stays for at least 400 ms from the start of the entrance. Content lays out immediately
-  underneath; after any remaining hold, the transcript fades in on `Motion.swap` on the frame the
-  glyph starts leaving on its quicker exit,
-  without a wipe, glow, rocking, blur or layout movement (`MarkLoadingTiming`,
-  `TranscriptMarkHandoff`, OC-516). While waiting the glyph pulses as OC-430's did: a cosine
-  breath down to 0.45 opacity and 0.94 scale over one `AmbientClock` breath (`LoadingGlyphPulse`, Kit on build 538
-  preferred it to the wireframe).
-  Reduce Motion holds a steady 0.5 dim and uses the same fades. Loads ending within the delay skip the indicator
+  Cold loads remain blank for 250 ms, then grey shapes of a session (`LoadingSession`: a message at the
+  trailing edge, an answer below it, twice, with the light of every other loading bar) fade in. Once they
+  appear, content lays out immediately underneath, and the transcript fades in on `Motion.swap` on the frame
+  they start leaving on its quicker exit, without layout movement (`MarkLoadingTiming`,
+  `TranscriptMarkHandoff`, OC-516). Reduce Motion stands still. Loads ending within the delay skip the indicator
   and hand-off entirely. Empty results use the same hand-off to the settled empty state.
   The wait and hold use `mark.loading.*`; the pulse's depth uses `transcript.empty.breath*`
   Tunables and its period `Motion.breathPeriod`.
@@ -259,9 +254,9 @@ change must keep, and the tests that pin them.
   (drawer, Catch Up, call orb, sheets, zoom, browser, keyboard composer, Plus menu)
   releases its own stuck blocker the same way; see
   [transcript-touch-audit.md](transcript-touch-audit.md#november-5-safety-net-touchrecovery).
-  **Launch cover** (`LaunchBloomController`, OC-525): iOS's launch screen is plain
-  `LaunchBackground` (black in dark, white in light, no image). A cold launch still waiting
-  for content keeps exactly that colour over the window, with nothing drawn on it, so the
+  **Launch cover** (`LaunchBloomController`, OC-525): iOS's launch screen is Rho's orb
+  (`LaunchMark`) on `LaunchBackground` (black in dark, white in light). A cold launch still waiting
+  for content keeps exactly that picture over the window, so the
   system splash hands off invisibly; when content is ready (or on a touch) it cuts straight
   to it. If content isn't ready after `launch.timeout` (1.5 s, e.g. an unreachable server
   with no cached home) it cuts anyway, to the app's own loading or offline state. `launch.fade.duration` allows a crossfade of up to 120 ms (default 0, a hard cut);
@@ -421,7 +416,9 @@ change must keep, and the tests that pin them.
   loads it again on its next repaint. Standalone `MarkdownImage` blocks read cached
   images synchronously on first layout and mark `imageContentRevised` before async load,
   failure, or retry height changes.
-- **Tool groups** (`InlineToolGroupHeader`, `InlineToolRow`): “Used 12 tools”, a red
+- **Tool groups** (`InlineToolGroupHeader`, `InlineToolRow`): what they did in words
+  (`ToolSummary`: “Searched the web, read 6 pages”, past two kinds “, and more”; a script by
+  the calls it made), a red
   “· 1 failed” when a call failed, flush with the prose edge, no caret. Opened, rows
   sit on the code band (`TranscriptBand`, 28 pt pitch): regular names, muted details,
   mono only for commands, failed rows red, running names pulse calmly, Denied in
@@ -514,6 +511,11 @@ change must keep, and the tests that pin them.
 - **Copy button**: a finished reply ends with one (`TranscriptEntry.replyEnd`) that
   copies the turn's text as Markdown (playing `.tap`); a running reply gets it when the
   session stops.
+- **Report This Reply** (OpenRho): the last button of that row opens `ReplyReportFeature`'s
+  sheet. It shows exactly what leaves the phone, the reply (cut as it is sent) and the model
+  that wrote it (`modelName(ofReply:)`: after a switch, the one before it), takes a reason and an
+  optional line, and posts it to RHOBEAR's public safety channel with no sign-in
+  (`RhobearAccountClient.report`). A failure keeps the words. `ReplyReportTests`.
 - **Agent-sent messages** glow on arrival (`AgentMessageReveal`, K4 Inner glow): Voice
   messages, prompts forwarded from another session (`OpenCodePromptSource`), and a
   subagent's first prompt. `TranscriptUserMessage.isFromAgent` is the one test; typed
@@ -539,11 +541,34 @@ change must keep, and the tests that pin them.
 ## Working line
 
 - Working (inline, at the Used N rows' size) always means the main session's own run.
-  The text stays still, centred with the orb, and VoiceOver reads only the text. It leads with the activity orb
-  (`WorkingIndicator`): Starting Up for 1.4 s from a run this screen saw start,
-  Thinking, Waiting for Input on a pending request, then a 0.55 s Done or Failed
+  The line says what happens now (`WorkingNow`): “Thinking, 4 min 12 s”, “Reading notes.md”,
+  “Running npm test, 8 s”, “Writing the answer”, “Waiting for the model, 3 s”. Words that
+  were flowing and stop for 30 s read “No word for 30 s”; a dropped server “Connection
+  lost. Trying again”. The seconds come from `SessionScrollEdgeBridge.workingArrival`, so
+  they outlive scrolling; a light crosses the words every 1.2 s while the run works, and a
+  run that starts with the row's motion paused reads again what paused it
+  (`watchWorkingLine`, logged as `working_line`). What was already going on when the screen opened shows none.
+  It is centred with the orb, and VoiceOver reads it without the seconds. It leads with our dotted orb
+  (`RhoOrbAtWork`, `WorkingActivity.orb`): Thinking, Searching, Using a Tool, Writing, Waiting
+  for You on a pending request, then a 1 s Done or Failed
   flash when a run the server answered ends. A run that answers after an earlier
   run's error in the same turn ends Done, and that error row stays put.
+- **Thoughts.** While the model thinks, a tap on the line opens its thoughts under the reply
+  (`ThoughtView`): quieter type, a frame of at most 320 pt that follows the newest words,
+  Copy. When the thought ends it folds to “Thought for 43 s” among the tools around it
+  (it isn't counted as one), and opens again there, also in old sessions. A model whose maker
+  sends no words reads “This model does not share its thoughts.”; one that sends a summary
+  (`OpenCodeModel.summarizesThoughts`) says so. **Settings › Chats › Thinking** is Always
+  Open, Folded (the default) or Hidden (`@Shared(.thinkingView)`), kept in the RHOBEAR account
+  for every device. A tap counts for the running turn; the next one follows Settings again.
+  While a folded thought runs, its three newest lines stand under the line
+  (`ThoughtPeek`) and go when it ends; a model that sends no words shows none. The same
+  pick is in the session's … menu. Listen, calls, Copy of a reply and the New divider never use a thought.
+- **A long thought** (`ThinkingOffer`): after 3 minutes of one thought the line adds “Still
+  thinking.” with Answer Now, Think Less (when the model has a lower level) and Keep Going.
+  Each goes to `POST /api/session/:id/interrupt?think=answer|less`; Keep Going only puts the
+  offer away. Offered once per thought, and only by OpenRho 2.6 or later: an older server
+  would stop the turn.
 - It then hands off to the reply's copy button in the same row (D-25,
   `WorkingHandoffPose`); `WorkingLineRow` lays out like the reply end, so nothing
   moves. A turn without text only fades it out; Reduce Motion cross-fades.

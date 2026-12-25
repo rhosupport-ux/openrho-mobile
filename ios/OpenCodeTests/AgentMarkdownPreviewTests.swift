@@ -337,7 +337,8 @@ struct AgentMarkdownPreviewTests {
       guard let view = scroll(), view.contentSize.height > view.bounds.height else { return false }
       let rowHeight = (view.contentSize.height - 2 * TranscriptMetrics.standard) / 100
       let target = TranscriptMetrics.standard + 41.5 * rowHeight
-      return abs(view.bounds.midY - target) < rowHeight && abs(view.contentOffset.x) < 1
+      let visible = view.bounds.inset(by: view.adjustedContentInset)
+      return abs(visible.midY - target) < rowHeight && abs(view.contentOffset.x) < 1
     })
     #expect(scroll() === original)
 

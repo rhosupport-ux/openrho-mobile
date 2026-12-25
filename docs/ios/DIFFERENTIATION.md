@@ -69,22 +69,14 @@ haptic envelopes and the tool-to-cue mapping contract are unchanged.
 ## The orb
 
 Wisp's orb (a refractive lens over a 40×40 LED lattice with phosphor trails and gaze) is
-replaced by the Rho orb (`RhoOrb.metal`, `RhoOrbSim.swift`), original work informed by
-the approved rho1 reference's glass-sphere identity, not by Wisp's composition:
-
-- A glass sphere on the midnight ground: house tint per phase, one upper-left key light,
-  a fresnel rim that takes the speaking voice's colour.
-- A waveform ring instead of the dot lattice: the agent's arc runs across the top in the
-  house violet `#b9adff`, yours across the bottom in ice, each stepping out with its
-  64-step trace.
-- Phase signals: a winding arc while connecting; a sweep while thinking, with a scan band
-  for reads and chasing sparks for shells and edits; a slow double beat while a request
-  waits; dimmed when the call ends. A new tool flashes one ring.
+replaced by the house's own dotted orb (`RhoOrbAtWork`, `ios/OpenCode/Core/RhoOrb/`): a
+dithered ball with three smaller balls in orbit, copied unchanged from rhobear-design
+`parts/orb-at-work` (tag orb-at-work-v1). It is the call's orb and the sign on the Working
+line, the same one the desktop, the web and Android show.
 
 Kept behavior, verified against the upstream seams: the call-moment mapping
-(`RhoOrbConfig.rhoPhase`, pinned by `RhoOrbTests`), the orb→card→sheet One Shape bloom
-and glass feathering, mute dimming, scripted scenes for the lab, Reduce Motion holding a
-still pose with levels still reading, the 87 pt resting size, and no per-frame reducer
+(`RhoOrbConfig.rhoPhase`, pinned by `RhoOrbTests`), the orb→card→sheet One Shape bloom,
+mute shown on the orb, scripted scenes for the lab, Reduce Motion holding a still pose, the 87 pt resting size, and no per-frame reducer
 actions. The same-size screen evidence for the orb is part of the live-check gate below —
 no frame of it is claimed here.
 
@@ -94,10 +86,9 @@ no frame of it is claimed here.
   `VoiceCallClient` seam (`OpenCode/Voice/Rho/`): server-driven engine/model/voice
   discovery and authenticated session negotiation, no hard-coded model, URL or key name,
   entitlement-gated with honest unavailable states until the server is configured.
-- Listen rides every assistant row (including history): batch synthesis through a
-  replaceable speech client, cached by message id + revision + voice + settings, replays
-  never regenerate, and it never invokes the coding agent (`Voice/Listen/`,
-  `ListenControllerTests`). First-clause streaming playback remains deferred.
+- Listen rides every assistant row (including history): sentence by sentence
+  through a replaceable speech client, with a reason and another voice when there is no
+  sound, and it never invokes the coding agent (`Voice/Listen/`, `ListenControllerTests`).
 - The RHOBEAR entitlement boundary reads the one ledger; no iOS-side balance or store
   state exists.
 

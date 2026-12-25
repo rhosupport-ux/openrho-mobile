@@ -76,8 +76,11 @@ final class UserBubbleSelectionTextView: UITextView, UITextViewDelegate {
   @available(*, unavailable)
   required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-  isolated deinit {
-    tearDownAttachments()
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      tearDownAttachments()
+    }
   }
 
   override func copy(_ sender: Any?) {
@@ -338,6 +341,7 @@ final class UserBubbleSelectionTextView: UITextView, UITextViewDelegate {
 /// consuming touches, so tapping elsewhere ends selection while letting the
 /// tapped control or scroll view act normally.
 private final class OutsideSelectionTapRecognizer: UIGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private weak var targetView: UserBubbleSelectionTextView?
   private var startPoint: CGPoint?
 

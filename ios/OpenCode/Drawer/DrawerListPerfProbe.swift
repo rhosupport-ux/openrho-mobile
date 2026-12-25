@@ -74,6 +74,7 @@ enum DrawerListPerfProbe {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private var link: CADisplayLink?
 
     override func didMoveToWindow() {

@@ -24,7 +24,7 @@ nonisolated enum SessionLinkTunables {
   static let fill = Tunable<Double>("transcript.sessionLink.fill", "Chip fill opacity", default: 0.08, in: 0.02...0.25, step: 0.005)
 
   /// The radius options on the decision after D-131, at body size.
-  static let options = TuningPresets("transcript.sessionLink", "Session Links", [
+  static let options = TuningPresets("transcript.sessionLink", "Chat Links", [
     TuningPreset("3 pt", radius.preset(3)),
     TuningPreset("4.5 pt", radius.preset(4.5)),
     TuningPreset("6 pt", radius.preset(6)),

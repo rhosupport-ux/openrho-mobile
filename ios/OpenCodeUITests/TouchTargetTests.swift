@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import UIKit
 import XCTest
@@ -354,7 +356,7 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
       let point = edge == 0 ? CGPoint(x: frame.midX, y: frame.minY + 3.5) : edges(frame)[1]
       XCTAssertGreaterThanOrEqual(frame.maxY - frame.minY - 3.5, 44, "\(frame) leaves 44 pt below the grabber")
       tap(at: point)
-      let alert = app.alerts["Rename Session"]
+      let alert = app.alerts["Rename Chat"]
       XCTAssertTrue(alert.waitForExistence(timeout: 3), "A tap at \(point) on \(title.frame) renames")
       tap(alert.buttons["Cancel"])
       try await waitUntil(timeout: 3) { !alert.exists }
@@ -367,22 +369,28 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
     // 1. The first run's onboarding and its Add Server sheet at ax5 (dark)
     app.terminate()
     launch(arguments: Config.all[3].arguments, environment: ["OPENCODE_PASSWORD": "", "OPENCODE_LAB_FRESH_INSTALL": "1"])
-    let heading = app.staticTexts["Pair with your server"]
+    let heading = app.staticTexts["This is OpenRho."]
     XCTAssertTrue(heading.waitForExistence(timeout: 10))
     try await Task.sleep(for: .milliseconds(600))
     saveScreenshot("after-onboarding-ax5-dark")
     try runAccessibilityAudit()
 
-    // The steps scroll above the actions; both actions stay in reach.
-    let scanButton = app.buttons["Scan Code"]
-    XCTAssertTrue(scanButton.isHittable)
-    _ = assertTarget(scanButton, "Scan Code")
-    let manualButton = app.buttons["Add Server Manually"]
+    // The words scroll above the actions; both actions stay in reach.
+    let showButton = app.buttons["Show me"]
+    XCTAssertTrue(showButton.isHittable)
+    _ = assertTarget(showButton, "Show me")
+    let skipButton = app.buttons["Skip"]
+    XCTAssertTrue(skipButton.isHittable)
+    _ = assertTarget(skipButton, "Skip")
+    tap(skipButton)
+    let connect = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Connect my computer'")).firstMatch
+    XCTAssertTrue(connect.waitForExistence(timeout: 5))
+    _ = assertTarget(connect, "Connect my computer")
+    saveScreenshot("after-start-choose-ax5-dark")
+    tap(connect)
+    let manualButton = app.buttons["Type its address"]
     XCTAssertTrue(manualButton.waitForExistence(timeout: 5))
-    XCTAssertTrue(manualButton.isHittable)
-    _ = assertTarget(manualButton, "Add Server Manually")
-    XCTAssertFalse(app.staticTexts["1, Run in your terminal"].exists, "The CLI steps stay hidden from VoiceOver while Desktop shows")
-    saveScreenshot("after-onboarding-bottom-ax5-dark")
+    _ = assertTarget(manualButton, "Type its address")
     tap(manualButton)
     let paste = app.buttons["Paste"]
     XCTAssertTrue(paste.waitForExistence(timeout: 5))
@@ -399,7 +407,7 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
         sessionTitle.height, 68,
         "\(config.name): session header capsule expands for two lines at ax5 (\(sessionTitle.size))"
       )
-      _ = assertTarget(button("Open sessions"), "Open sessions")
+      _ = assertTarget(button("Open chats"), "Open chats")
       _ = assertTarget(app.buttons["session-menu"], "session-menu")
       let replyCopy = app.buttons["reply-copy"].firstMatch
       if replyCopy.exists {
@@ -415,21 +423,21 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
     callEnvironment["OPENCODE_LAB_VOICE_DEMO"] = "1"
     callEnvironment["OPENCODE_LAB_VOICE_MUTE_OUTPUT"] = "1"
     try await open("complete", arguments: Config.all[3].arguments, environment: callEnvironment)
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     if !openSessions.isHittable, app.frame.contains(openSessions.frame) {
       openSessions.tapDrawn()
     } else {
       tap(openSessions)
     }
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     XCTAssertTrue(newSession.waitForExistence(timeout: 8))
     try await Task.sleep(for: .milliseconds(800))
-    let newSessionFrame = assertTarget(newSession, "New Session")
+    let newSessionFrame = assertTarget(newSession, "New Chat")
     XCTAssertLessThanOrEqual(
       newSessionFrame.height, 76,
-      "New Session pill stays on one line at ax5 instead of wrapping into a vertical stack (\(newSessionFrame.size))"
+      "New Chat pill stays on one line at ax5 instead of wrapping into a vertical stack (\(newSessionFrame.size))"
     )
-    XCTAssertGreaterThanOrEqual(newSessionFrame.width, 130, "New Session keeps its words beside the call button (\(newSessionFrame.size))")
+    XCTAssertGreaterThanOrEqual(newSessionFrame.width, 130, "New Chat keeps its words beside the call button (\(newSessionFrame.size))")
     _ = assertTarget(app.buttons["drawer-call"], "drawer-call")
     _ = assertTarget(app.buttons["Settings"], "Settings")
     let drawerSearch = app.buttons["drawer-search"]
@@ -439,14 +447,14 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
       "Closed drawer search exposes a single drawer-search accessibility element"
     )
     XCTAssertEqual(
-      app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Search sessions'")).count, 1,
-      "Closed drawer search does not add a duplicate sibling Search sessions node"
+      app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Search chats'")).count, 1,
+      "Closed drawer search does not add a duplicate sibling Search chats node"
     )
     saveScreenshot("after-drawer-ax5-dark")
     try runAccessibilityAudit()
 
     tap(drawerSearch)
-    let searchField = app.textFields["Search sessions"]
+    let searchField = app.textFields["Search chats"]
     XCTAssertTrue(searchField.waitForExistence(timeout: 5))
     let cancelSearch = app.buttons["drawer-search-cancel"].exists ? app.buttons["drawer-search-cancel"] : app.buttons["Cancel"]
     XCTAssertTrue(cancelSearch.waitForExistence(timeout: 5))

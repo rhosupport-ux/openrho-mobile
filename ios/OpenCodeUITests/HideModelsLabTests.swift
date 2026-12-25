@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 
@@ -7,12 +9,6 @@ import XCTest
 /// picker catalog; paced for the prototype video.
 @MainActor
 final class HideModelsLabTests: SessionLabUITestCase {
-  override var launchEnvironment: [String: String] {
-    var environment = super.launchEnvironment
-    environment["OPENCODE_LAB_EXPERIMENTS"] = "hide-models"
-    return environment
-  }
-
   private var title: XCUIElement { app.buttons["session-title"] }
   private var modelChip: XCUIElement { app.buttons["composer-model"] }
   private var pickerBar: XCUIElement { app.descendants(matching: .any)["model-list"] }
@@ -34,7 +30,7 @@ final class HideModelsLabTests: SessionLabUITestCase {
     _ = try await fixture(path: "/lab/models", body: ["catalog": "picker"])
     launch(arguments: interfaceStyleArguments("dark") + ["-tuning-enabled", "NO"]
       + (fresh ? ["-lab-reset-model-preferences"] : []) + arguments)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
       tap(drawerRow("ses_approval_root"))

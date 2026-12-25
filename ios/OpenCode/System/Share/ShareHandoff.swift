@@ -34,17 +34,17 @@ nonisolated struct ShareTargets: Codable, Equatable, Sendable {
   var serverID: String
   var serverName: String
   var lastViewedSessionID: String?
-  /// Where New Session drafts start: the most recently used project.
+  /// Where New Chat drafts start: the most recently used project.
   var newSessionProject: Project?
   var pinned: [Session]
   var recents: [Session]
-  /// Projects a New Session can start in, most recently used first.
+  /// Projects a New Chat can start in, most recently used first.
   var projects: [Project]? = nil
 
   /// Every session offered, pinned first.
   var sessions: [Session] { pinned + recents }
 
-  /// Where a New Session can start: `projects`, else the one remembered.
+  /// Where a New Chat can start: `projects`, else the one remembered.
   var newSessionProjects: [Project] {
     if let projects, !projects.isEmpty { return projects }
     return newSessionProject.map { [$0] } ?? []
@@ -80,7 +80,7 @@ nonisolated struct ShareHandoff: Codable, Equatable, Sendable, Identifiable {
 
   enum Target: Codable, Equatable, Hashable, Sendable {
     /// The project travels along so a deleted session can fall back to a
-    /// New Session draft in the same place.
+    /// New Chat draft in the same place.
     case session(id: String, projectID: String)
     case newSession(projectID: String?)
   }
@@ -116,7 +116,7 @@ nonisolated struct ShareHandoff: Codable, Equatable, Sendable, Identifiable {
   /// The ID the share sheet tried to send it under, so the app's send can't
   /// land twice if that try reached the server after all.
   var messageID: String? = nil
-  /// The New Session the share sheet may have created trying, so the app's
+  /// The New Chat the share sheet may have created trying, so the app's
   /// send finds it rather than making a second.
   var newSessionID: String? = nil
 

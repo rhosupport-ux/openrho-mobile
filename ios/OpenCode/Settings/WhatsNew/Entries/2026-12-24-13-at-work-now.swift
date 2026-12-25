@@ -1,0 +1,3 @@
+nonisolated extension WhatsNewShipped {
+  static let atWorkNow: WhatsNewEntry = .feature(id: "at-work-now", day: "2026-12-24", title: "At Work Now", symbol: "desktopcomputer", tint: .indigo, summary: "My Servers has a page for every computer you saved: how it is doing, and the chats working on it right now.", details: ["Each computer says At Work, Quiet, Off or not reachable, or Sign-in failed.", "Processor, Memory and Disk show a thin bar and the numbers behind it; a computer low on memory or disk says Low.", "The chats at work show their title and folder; helpers count under their top chat, as “and 3 helpers”.", "Tap a chat to open it, even on another computer: the phone switches there first."], example: "You › My Servers › At Work Now")
+}

@@ -46,7 +46,7 @@ struct ImageDrawingFeature {
     var message: String {
       switch self {
       case .flatten: "Couldn’t create the image. Try again."
-      case .prompt: "This session’s message doesn’t take attachments right now."
+      case .prompt: "This chat’s message doesn’t take attachments right now."
       }
     }
   }
@@ -254,6 +254,7 @@ private struct InkCanvas: UIViewRepresentable {
   }
 
   final class Surface: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var pixels: CGSize = .zero
     var drawing = ImageDrawing()
     var commit: ((ImageDrawing.Stroke) -> Void)?

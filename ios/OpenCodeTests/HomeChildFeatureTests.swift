@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -38,56 +40,157 @@ struct HomeChildFeatureTests {
     await store.finish()
   }
 
-  @Test(arguments: [NotificationPermission.enabled, .disabled, .notDetermined])
-  func notificationPermissionDecisionIsOwnedByChild(_ permission: NotificationPermission) async {
-    var state = HomeNotificationsFeature.State(server: server)
-    state.status.notificationPermission = .notDetermined
-    let prepared = LockIsolated<[OpenCodeServer]>([])
-    let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
-      $0.notificationPermission.request = { permission }
-      $0.sessionNotifications.prepare = { server in prepared.withValue { $0.append(server) } }
-    }
-    await store.send(.enableNotificationsTapped) { $0.status.isRequestingNotifications = true }
-    await store.receive(.notificationPermissionRequested(permission)) {
-      $0.status.isRequestingNotifications = false
-      if permission == .notDetermined {
-        $0.status.notificationSetupError = "Couldn’t request permission. Try again."
-      }
-    }
-    if permission == .notDetermined {
-      await store.receive(.notificationPermissionLoaded(permission))
-    } else {
-      await store.receive(.notificationPermissionLoaded(permission)) {
-        $0.status.notificationPermission = permission
-      }
-    }
-    await store.finish()
-    #expect(prepared.value == (permission == .enabled ? [server] : []))
-  }
-
-  @Test func notificationPluginCheckCancelsThePreviousRead() async {
-    let clock = TestClock()
-    let calls = LockIsolated(0)
+  @Test func notificationsSettingsReadsThePermissionAndTheChoice() async {
+    let saved = PushSetting(isOn: false, off: [.finished])
     let store = TestStore(initialState: HomeNotificationsFeature.State(server: server)) {
       HomeNotificationsFeature()
     } withDependencies: {
-      $0.openCodeClient.notifyPluginStatus = { _ throws(OpenCodeClientError) in
-        let call = calls.withValue { $0 += 1; return $0 }
-        do {
-          try await clock.sleep(for: .seconds(call == 1 ? 2 : 1))
-        } catch {
-          throw OpenCodeClientError(message: "Cancelled")
-        }
-        return call == 1 ? .missing : .active
+      $0.notificationPermission.status = { .enabled }
+      $0.sessionNotifications.setting = { _ in saved }
+    }
+    await store.send(.notificationSettingsRequested)
+    await store.receive(.pushSettingLoaded(saved)) {
+      $0.status.setting = saved
+    }
+    await store.receive(.notificationPermissionLoaded(.enabled)) {
+      $0.status.notificationPermission = .enabled
+    }
+    await store.finish()
+  }
+
+  @Test func withoutARelayThePageReadsNothing() async {
+    let store = TestStore(initialState: HomeNotificationsFeature.State(server: server)) {
+      HomeNotificationsFeature()
+    } withDependencies: {
+      $0.sessionNotifications.isAvailable = false
+      $0.notificationPermission.status = {
+        Issue.record("A build with no relay must not read the permission")
+        return .notDetermined
+      }
+      $0.sessionNotifications.isOffered = { _ in
+        Issue.record("A build with no relay must not ask the computer")
+        return nil
       }
     }
-    await store.send(.notifyPluginCheckRequested) { $0.status.notifyPlugin = .checking }
-    await store.send(.notifyPluginCheckRequested)
-    await clock.advance(by: .seconds(1))
-    await store.receive(.notifyPluginChecked(.active)) { $0.status.notifyPlugin = .checked(.active) }
-    await clock.advance(by: .seconds(1))
+    await store.send(.notificationSettingsRequested)
+    await store.send(.notificationOfferRequested)
     await store.finish()
-    #expect(calls.value == 2)
+  }
+
+  @Test func turningOnAsksForPermissionWhenNeverAskedThenSavesTheChoice() async {
+    var state = HomeNotificationsFeature.State(server: server)
+    state.status.notificationPermission = .notDetermined
+    state.status.setting = PushSetting(isOn: false)
+    let wanted = PushSetting(isOn: true)
+    let told = LockIsolated<[PushSetting]>([])
+    let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
+      $0.notificationPermission.status = { .notDetermined }
+      $0.notificationPermission.request = { .enabled }
+      $0.sessionNotifications.setSetting = { requested, setting in
+        #expect(requested == server)
+        told.withValue { $0.append(setting) }
+        return .told
+      }
+    }
+    await store.send(.notificationsToggled(true)) {
+      $0.status.setting = wanted
+      $0.status.isChanging = true
+    }
+    await store.receive(.notificationsChanged(.enabled, wanted, nil)) {
+      $0.status.notificationPermission = .enabled
+      $0.status.setting = wanted
+      $0.status.isChanging = false
+    }
+    await store.finish()
+    #expect(told.value == [wanted])
+  }
+
+  @Test func turningOnWithoutPermissionKeepsItOffAndAsksNothing() async {
+    var state = HomeNotificationsFeature.State(server: server)
+    state.status.notificationPermission = .disabled
+    state.status.setting = PushSetting(isOn: false)
+    let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
+      $0.notificationPermission.status = { .disabled }
+      $0.notificationPermission.request = {
+        Issue.record("Denied permission must use Settings, not ask again")
+        return .disabled
+      }
+      $0.sessionNotifications.setSetting = { _, _ in
+        Issue.record("Nothing is told while the permission is off")
+        return .told
+      }
+    }
+    await store.send(.notificationsToggled(true)) {
+      $0.status.setting = PushSetting(isOn: true)
+      $0.status.isChanging = true
+    }
+    await store.receive(.notificationsChanged(.disabled, PushSetting(isOn: false), nil)) {
+      $0.status.setting = PushSetting(isOn: false)
+      $0.status.isChanging = false
+    }
+    await store.finish()
+  }
+
+  @Test(arguments: [
+    (PushTold.failed, "Couldn’t change notifications. Try again."), (.tooOld, "Your computer needs a newer OpenRho."),
+  ])
+  func aRefusedChangeKeepsTheChoiceAndSaysWhy(_ answer: PushTold, _ words: String) async {
+    var state = HomeNotificationsFeature.State(server: server)
+    state.status.notificationPermission = .enabled
+    state.status.setting = PushSetting(isOn: true)
+    let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
+      $0.notificationPermission.status = { .enabled }
+      $0.sessionNotifications.setSetting = { _, _ in answer }
+    }
+    await store.send(.notificationKindToggled(.finished, false)) {
+      $0.status.setting = PushSetting(isOn: true, off: [.finished])
+      $0.status.isChanging = true
+    }
+    await store.receive(.notificationsChanged(
+      .enabled, PushSetting(isOn: true), words
+    )) {
+      $0.status.setting = PushSetting(isOn: true)
+      $0.status.isChanging = false
+      $0.status.error = words
+    }
+    await store.finish()
+  }
+
+  @Test func pickingWhatToBeNotifiedAboutSavesIt() async {
+    var state = HomeNotificationsFeature.State(server: server)
+    state.status.notificationPermission = .enabled
+    state.status.setting = PushSetting(isOn: true)
+    let wanted = PushSetting(isOn: true, off: [.finished])
+    let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
+      $0.notificationPermission.status = { .enabled }
+      $0.sessionNotifications.setSetting = { _, setting in setting == wanted ? .told : .failed }
+    }
+    await store.send(.notificationKindToggled(.finished, false)) {
+      $0.status.setting = wanted
+      $0.status.isChanging = true
+    }
+    await store.receive(.notificationsChanged(.enabled, wanted, nil)) {
+      $0.status.setting = wanted
+      $0.status.isChanging = false
+    }
+    await store.finish()
+  }
+
+  @Test(arguments: [true, false, Bool?.none])
+  func theComputerIsAskedWhetherItSendsNotifications(_ isOffered: Bool?) async {
+    let store = TestStore(initialState: HomeNotificationsFeature.State(server: server)) {
+      HomeNotificationsFeature()
+    } withDependencies: {
+      $0.sessionNotifications.isOffered = { requested in
+        #expect(requested == server)
+        return isOffered
+      }
+    }
+    await store.send(.notificationOfferRequested)
+    // No answer leaves what was known, which is nothing yet.
+    let isKnown: ((inout HomeNotificationsFeature.State) throws -> Void)? = isOffered.map { answer in { $0.status.isOffered = answer } }
+    await store.receive(.notificationOfferLoaded(isOffered), assert: isKnown)
+    await store.finish()
   }
 
   @Test func connectionRetriesReplaceThePreviousTimerWithoutDisconnecting() async {
@@ -121,20 +224,18 @@ struct HomeChildFeatureTests {
       $0.isEventStreamLive = false
       $0.lastKnownActivityDeadline = now.addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     // A second failure inside the grace stays Reconnecting.
-    await store.send(.connectionLost) { $0.recoveryFailures = 2 }
+    await store.send(.connectionLost)
     await clock.advance(by: .seconds(2.5))
     await store.receive(.reconnectingGraceElapsed) { $0.showsRecovery = true }
-    await clock.advance(by: .seconds(9.5))
+    await clock.advance(by: .seconds(2.5))
     await store.receive(.offlineGraceElapsed(pathDown: false)) {
       $0.connectionStatus = .disconnected
       $0.isRecovering = false
       $0.showsRecovery = false
-      $0.recoveryFailures = 0
     }
-    await clock.advance(by: .seconds(HomeFeature.lastKnownActivityLifetime - 12))
+    await clock.advance(by: .seconds(HomeFeature.lastKnownActivityLifetime - 5))
     await store.receive(.lastKnownActivityExpired) { $0.lastKnownActivityDeadline = nil }
     await store.finish()
   }
@@ -267,25 +368,21 @@ struct HomeChildFeatureTests {
       $0.isEventStreamLive = false
       $0.lastKnownActivityDeadline = now.addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     await clock.advance(by: .seconds(1))
     second.continuation.yield(.connected)
     await store.receive(.serverConnected(server)) {
       $0.isEventStreamLive = true
       $0.isRecovering = false
-      $0.recoveryFailures = 0
     }
     #expect(subscriptions.value == 2)
     await store.send(.connectionLost) {
       $0.isEventStreamLive = false
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     await store.send(.sceneEnteredBackground) {
       $0.isInBackground = true
       $0.isRecovering = false
-      $0.recoveryFailures = 0
     }
     await clock.advance(by: .seconds(HomeFeature.lastKnownActivityLifetime))
     await store.receive(.lastKnownActivityExpired) { $0.lastKnownActivityDeadline = nil }

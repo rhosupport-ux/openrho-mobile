@@ -9,11 +9,8 @@ nonisolated struct ShareInboxClient: Sendable {
   /// Publishes the sessions the share sheet offers: builds them off the
   /// main actor and writes only what changed.
   var publishTargets: @Sendable (ShareTargetsPublication) -> Void
-  /// Shares the current server's credentials with the share sheet, so it
-  /// can send. `keepsCallback` keeps the server's last callback when this
-  /// one has none (it isn't known yet); otherwise a nil callback clears it
-  /// (notifications are off).
-  var publishCredentials: @Sendable (_ credentials: ShareCredentials, _ keepsCallback: Bool) -> Void
+  /// Shares the current server's credentials with the share sheet, so it can send.
+  var publishCredentials: @Sendable (_ credentials: ShareCredentials) -> Void
   /// Forgets published sessions and credentials for a server that is no
   /// longer saved.
   var removeTargets: @Sendable (_ serverID: String) -> Void
@@ -50,8 +47,8 @@ nonisolated extension ShareInboxClient: DependencyKey {
           written.setValue(targets)
         }
       },
-      publishCredentials: { credentials, keepsCallback in
-        queue.async { ShareCredentials.publish(credentials, to: store, keepsCallback: keepsCallback) }
+      publishCredentials: { credentials in
+        queue.async { ShareCredentials.publish(credentials, to: store) }
       },
       removeTargets: { serverID in
         queue.async {
@@ -88,21 +85,15 @@ nonisolated extension ShareInboxClient: DependencyKey {
   static let testValue = Self(
     consume: { [] },
     publishTargets: { _ in },
-    publishCredentials: { _, _ in },
+    publishCredentials: { _ in },
     removeTargets: { _ in }
   )
 }
 
 nonisolated extension ShareCredentials {
-  /// Writes `credentials` unless the item already holds them. With
-  /// `keepsCallback` and no callback, the server's last one stays.
-  static func publish(_ credentials: ShareCredentials, to store: ShareCredentialStore, keepsCallback: Bool = true) {
-    let stored = store.load()
-    var credentials = credentials
-    if keepsCallback, credentials.callbackURL == nil, let stored, stored.serverID == credentials.serverID {
-      credentials.callbackURL = stored.callbackURL
-    }
-    guard stored != credentials else { return }
+  /// Writes `credentials` unless the item already holds them.
+  static func publish(_ credentials: ShareCredentials, to store: ShareCredentialStore) {
+    guard store.load() != credentials else { return }
     store.save(credentials)
   }
 }
@@ -124,7 +115,7 @@ nonisolated struct SharedComposerDraft: Equatable, Sendable {
   var parkedFiles: [ComposerFileAttachment] = []
   var location: SharedLocation?
   var chips: [ComposerAutocompleteChip] = []
-  /// Where a New Session draft should start.
+  /// Where a New Chat draft should start.
   var projectID: String?
   /// Continue in OpenCode: the composer takes the keyboard when it opens.
   var focusesComposer = false
@@ -134,7 +125,7 @@ nonisolated struct SharedComposerDraft: Equatable, Sendable {
 
   struct Send: Equatable, Sendable {
     var messageID: String?
-    /// A New Session the share sheet may already have created.
+    /// A New Chat the share sheet may already have created.
     var sessionID: String?
   }
 

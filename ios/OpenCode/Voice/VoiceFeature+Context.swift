@@ -80,7 +80,7 @@ extension VoiceFeature {
   static var savedServers: [OpenCodeServer] {
     @Shared(.savedServers) var servers
     @Shared(.savedServer) var current
-    return servers + [current].compactMap { $0 }
+    return (servers + [current].compactMap { $0 }).filter { !$0.isThisPhone }
   }
 
   /// How long optional context (a session's recent messages) may hold back
@@ -139,6 +139,9 @@ extension VoiceFeature {
       otherDelegatorRequestsInFlight: otherRequests,
       screen: state.screenVisibility
     )
+    if !state.waitingPictures.isEmpty {
+      text += "\nThe user put \(state.waitingPictures.count) picture(s) in the message box: they go with the message you send, and the session's agent sees them."
+    }
     if let move = state.lastMove, case let ago = now.timeIntervalSince(move.at), ago >= 0, ago <= VoiceHandoff.recentMoveWindow {
       text += "\n" + VoiceHandoff.recentMove(from: move.title, sessionID: move.sessionID, secondsAgo: Int(ago))
     }

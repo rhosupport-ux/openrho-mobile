@@ -7,7 +7,7 @@ import XCTest
 /// the handle's, even at the leading edge.
 @MainActor
 final class DrawerTextSelectionLabTests: SessionLabUITestCase {
-  private var closeCard: XCUIElement { app.buttons["Close session list"] }
+  private var closeCard: XCUIElement { app.buttons["Close chat list"] }
   private var keyboardTrace: XCUIElement { app.descendants(matching: .any)["drawer-keyboard-trace"] }
 
   private func trace() -> [String: CGFloat] { labValues(keyboardTrace) }

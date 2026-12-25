@@ -16,7 +16,7 @@ final class DrawerSessionPagesCompareTests: SessionLabUITestCase {
     try await reset(mode: "intro")
     _ = try await fixture(path: "/lab/session-history", body: ["count": 120])
     launch(arguments: interfaceStyleArguments(LabCompare.appearance ?? "dark"))
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     try await openDrawer(timeout: 20)
     try await Task.sleep(for: .seconds(1.5))
 

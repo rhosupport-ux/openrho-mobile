@@ -182,19 +182,13 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Calls and dictation ask for the microphone as they start; a call's first ask also asks for
-     * notifications, for its ongoing notification.
+     * Calls and dictation ask for the microphone as they start ([askForMicrophone]).
      */
     private fun registerPermissionRequesters() {
         removeRequesters.forEach { it() }
         removeRequesters = listOf(
-            dependency(VoiceMicrophonePermission).register {
-                val granted = requestMicrophone()
-                val notifications = dependency(NotificationPermissionClient)
-                if (granted && notifications.status() == NotificationPermission.NotDetermined) notifications.request()
-                granted
-            },
-            dependency(DictationPermissionClient).register { requestMicrophone() },
+            dependency(VoiceMicrophonePermission).register { askForMicrophone(dependency(NotificationPermissionClient), ::requestMicrophone) },
+            dependency(DictationPermissionClient).register { askForMicrophone(dependency(NotificationPermissionClient), ::requestMicrophone) },
             dependency(LocalNetworkPermission).register { requestLocalNetwork() },
         )
     }
@@ -317,3 +311,13 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/**
+ * The microphone, then on the first grant notifications too: the notice shown while a call or a
+ * dictation runs, with the way back to it. Only the microphone decides. A dictation comes here only
+ * while the microphone isn't allowed yet (LiveDictation.record), so an allowed press meets no question.
+ */
+internal suspend fun askForMicrophone(notifications: NotificationPermissionClient, microphone: suspend () -> Boolean): Boolean {
+    val granted = microphone()
+    if (granted && notifications.status() == NotificationPermission.NotDetermined) notifications.request()
+    return granted
+}

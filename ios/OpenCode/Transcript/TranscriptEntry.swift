@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 #if DEBUG
@@ -187,6 +189,12 @@ nonisolated enum TranscriptEntry: Identifiable, Equatable, Sendable {
         entries.append(.single(item))
       case .tool, .notice:
         append(item, to: .tools)
+      case .thought(_, let thought) where thought.isLive:
+        flush()
+        entries.append(.single(item))
+      case .thought(let id, var thought):
+        thought.isSummary = thought.model.flatMap { models.model(for: $0) }?.summarizesThoughts == true
+        append(.thought(id: id, thought: thought), to: .tools)
       case .userText, .userImages, .userFiles:
         endReply()
         turnHasRunError = false
@@ -235,7 +243,7 @@ nonisolated enum TranscriptEntry: Identifiable, Equatable, Sendable {
       case let .tool(_, call) where call.name == "question"
         && (call.questions != nil || call.status == .running || call.status == .streaming):
         call.status == .running || call.status == .streaming ? .passes : .breaks
-      case .tool, .notice: .run("tools")
+      case .tool, .notice, .thought: .run("tools")
       case .userText, .userImages, .userFiles: .run("user:\(promptID(for: item) ?? item.id)")
       case .sendFailure, .runRetry: .passes
       default: .breaks

@@ -893,6 +893,7 @@ nonisolated extension DependencyValues {
 /// Asks for time to finish sending when the app leaves the foreground.
 @MainActor
 private final class BackgroundSendTask {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var id = UIBackgroundTaskIdentifier.invalid
 
   init() {

@@ -123,7 +123,7 @@ struct DrawerHeaderBackdrop: View {
   }
 }
 
-/// Behind New Session and Settings at the drawer's bottom: rows run on behind
+/// Behind New Chat and Settings at the drawer's bottom: rows run on behind
 /// the upper `controlsReach` of the glass buttons, then blur and fade into the
 /// drawer's colour all the way through the bottom safe area to the screen's
 /// bottom edge, so no row below the buttons or behind their lower edge stays

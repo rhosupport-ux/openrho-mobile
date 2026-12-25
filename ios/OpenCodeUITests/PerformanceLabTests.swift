@@ -51,7 +51,7 @@ final class PerformanceLabTests: GauntletUITestCase {
     options.iterationCount = 7
     var index = 2
     measure(metrics: [XCTClockMetric(), XCTMemoryMetric(application: app)], options: options) {
-      tap(button("Open sessions"))
+      tap(button("Open chats"))
       tap(drawerRow(gauntletSessionID(index)))
       XCTAssertTrue(text(containing: "Done. The composer stays reachable").waitForExistence(timeout: 15))
       index = index == 2 ? 3 : 2
@@ -64,11 +64,11 @@ final class PerformanceLabTests: GauntletUITestCase {
     var environment = launchEnvironment
     environment["OPENCODE_LAB_DISABLE_TRANSCRIPT_DISK_CACHE"] = "1"
     launch(environment: environment)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 15))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 15))
     let options = XCTMeasureOptions()
     options.iterationCount = 7
     measure(metrics: [XCTClockMetric()], options: options) {
-      tap(button("Open sessions"))
+      tap(button("Open chats"))
       let search = drawerSearchField()
       tap(search)
       search.typeText("Heavy session")
@@ -77,7 +77,7 @@ final class PerformanceLabTests: GauntletUITestCase {
       // Relaunch restores the remembered root from the injected home snapshot.
       app.terminate()
       launch(environment: environment)
-      XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 15))
+      XCTAssertTrue(button("Open chats").waitForExistence(timeout: 15))
     }
     capture("perf-heavy")
   }
@@ -245,7 +245,7 @@ final class PerformanceLabTests: GauntletUITestCase {
     for idx in [8, 7, 6, 5] {
       try await openDrawer()
       tap(drawerRow(gauntletSessionID(idx)))
-      try await waitUntil(timeout: 5) { self.button("Open sessions").exists }
+      try await waitUntil(timeout: 5) { self.button("Open chats").exists }
       XCTAssertTrue(text(containing: "Done. The composer stays reachable").waitForExistence(timeout: 10))
     }
     let switchSequence = [8, 7, 6, 5]
@@ -258,7 +258,7 @@ final class PerformanceLabTests: GauntletUITestCase {
         try await openDrawer()
         tap(drawerRow(targetID))
         try await waitForMark("session_first_frame", sessionID: targetID, after: before)
-        try await waitUntil(timeout: 5) { self.button("Open sessions").exists }
+        try await waitUntil(timeout: 5) { self.button("Open chats").exists }
       }
     }
 
@@ -295,7 +295,7 @@ final class PerformanceLabTests: GauntletUITestCase {
       if !row.isHittable { app.swipeUp() }
       tap(row)
       try await waitForMark("session_first_frame", sessionID: targetID, after: before)
-      try await waitUntil(timeout: 5) { self.button("Open sessions").exists }
+      try await waitUntil(timeout: 5) { self.button("Open chats").exists }
     }
 
     try await summarizeSwitchingMetrics(prefix: "cached-and-subagent")

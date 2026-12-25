@@ -97,6 +97,7 @@ enum PerfFrameSampler {
 
 @MainActor
 private final class PerfFrameLink {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = PerfFrameLink()
   private static let windowMs = 500.0
 
@@ -170,6 +171,7 @@ enum PerfFrameLatency {
 
 @MainActor
 private final class PerfLatencyLink {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = PerfLatencyLink()
 
   private var link: CADisplayLink?

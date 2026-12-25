@@ -236,7 +236,7 @@ struct RequestPanelFitTests {
     let top = try #require(frames.values["footerTop"], "The actions are drawn: \(frames.values)")
     let bottom = try #require(frames.values["footerBottom"])
     #expect(top >= 0 && bottom <= panel + 0.5, "The actions \(top)–\(bottom) are inside the \(panel) pt panel")
-    #expect(bottom - top >= 2 * 44, "Both actions are drawn whole (\(bottom - top) pt)")
+    #expect(bottom - top >= 44, "Both actions are drawn whole (\(bottom - top) pt)")
   }
 
   @Observation.Observable

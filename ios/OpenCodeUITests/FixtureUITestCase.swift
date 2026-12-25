@@ -70,7 +70,7 @@ class FixtureUITestCase: XCTestCase {
     try await reset(mode: mode)
     launch(arguments: launchArguments, environment: environment)
 
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     XCTAssertTrue(openSessions.waitForExistence(timeout: 20))
     // XCTest can call the header's drawer button unhittable (at accessibility
     // text sizes, say) while it's drawn on screen and takes taps: tap where
@@ -90,7 +90,7 @@ class FixtureUITestCase: XCTestCase {
     )).firstMatch
     // The list may still be loading behind a drawer that's already open; tap
     // again only if the drawer didn't open (its button is still on screen).
-    if !session.waitForExistence(timeout: 3), !app.buttons["New Session"].exists, openSessions.exists { openDrawer() }
+    if !session.waitForExistence(timeout: 3), !app.buttons["New Chat"].exists, openSessions.exists { openDrawer() }
     XCTAssertTrue(session.waitForExistence(timeout: 15))
     return session
   }
@@ -125,7 +125,7 @@ class FixtureUITestCase: XCTestCase {
 
   /// The drawer's search field, opened from the search button in its header.
   func drawerSearchField() -> XCUIElement {
-    let field = app.textFields["Search sessions"]
+    let field = app.textFields["Search chats"]
     if !field.exists { tap(app.buttons["drawer-search"]) }
     XCTAssertTrue(field.waitForExistence(timeout: 3))
     return field
@@ -141,7 +141,7 @@ class FixtureUITestCase: XCTestCase {
   /// the list. Rows exist from the drawer's first frame but only become
   /// hittable once the content card has moved off them.
   func openDrawer(timeout: TimeInterval = 10) async throws {
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitUntil(timeout: timeout) { self.firstDrawerRow.isHittable }
   }
 
@@ -154,7 +154,7 @@ class FixtureUITestCase: XCTestCase {
   /// the session card beside it (near its top, clear of the orb), so the
   /// session is in front again.
   func startCallFromDrawer(closesDrawer: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
-    let open = button("Open sessions")
+    let open = button("Open chats")
     // Just after `start` the drawer is still closing over the session (with
     // Reduce Motion off), its button not back yet: wait for it to settle
     // shut or open rather than skip opening it.
@@ -172,13 +172,13 @@ class FixtureUITestCase: XCTestCase {
   /// Taps the session card beside the open drawer, near its top, clear of
   /// a floating call's orb, and waits for the drawer to close.
   func closeSessionDrawer(file: StaticString = #filePath, line: UInt = #line) {
-    let card = app.buttons["Close session list"]
+    let card = app.buttons["Close chat list"]
     XCTAssertTrue(card.waitForExistence(timeout: 5), file: file, line: line)
     card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)).tap()
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5), "The drawer closed", file: file, line: line)
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5), "The drawer closed", file: file, line: line)
   }
 
-  /// Taps New Session or Settings at the open drawer's foot. The composer's
+  /// Taps New Chat or Settings at the open drawer's foot. The composer's
   /// keyboard, held beside the drawer (`DrawerKeyboardHold`), is still
   /// reported where the system put it, over those controls, so XCTest calls
   /// them unhittable: with the keys up, tap where the control is drawn.

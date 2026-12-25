@@ -143,7 +143,7 @@ private struct ActivityGlyph: View {
   DictationLiveActivity()
 } contentStates: {
   DictationActivityAttributes.ContentState(title: "Fix flaky upload test", startedAt: .now.addingTimeInterval(-42))
-  DictationActivityAttributes.ContentState(title: "New session", startedAt: .now.addingTimeInterval(-7))
+  DictationActivityAttributes.ContentState(title: "New Chat", startedAt: .now.addingTimeInterval(-7))
 }
 
 #Preview("Sample", as: .content, using: DictationActivityAttributes(serverID: "", isSample: true)) {

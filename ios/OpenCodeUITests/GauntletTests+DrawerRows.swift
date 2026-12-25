@@ -187,8 +187,8 @@ extension GauntletTests {
       // and all, and so does choosing a session.
       drawerSearchField().typeText("composer")
       try await waitUntil(timeout: 5) { !self.drawerRow(self.id(1)).exists }
-      tap(app.buttons["Close session list"])
-      XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+      tap(app.buttons["Close chat list"])
+      XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
       try await waitUntil(timeout: 3) { !self.app.keyboards.firstMatch.exists }
       try await openDrawer()
       XCTAssertTrue(title.waitForExistence(timeout: 3), "Reopened, the drawer shows its title")
@@ -196,7 +196,7 @@ extension GauntletTests {
       drawerSearchField().typeText("composer")
       try await waitUntil(timeout: 5) { !self.drawerRow(self.id(1)).exists }
       tap(drawerRow(id(2)))
-      XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+      XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
       try await openDrawer()
       XCTAssertTrue(title.waitForExistence(timeout: 3), "Choosing a session ends the search")
       XCTAssertTrue(drawerRow(id(1)).exists)
@@ -347,7 +347,7 @@ extension GauntletTests {
     XCTAssertFalse(lift.exists, "Unpin leaves no lifted row behind")
     XCTAssertFalse(cover.exists, "or a cover")
     XCTAssertGreaterThan(try app.inkFraction(in: drawerRow(id(6)).frame), 0.005, "The row paints in its new place")
-    XCTAssertTrue(button("New Session").isHittable)
+    XCTAssertTrue(button("New Chat").isHittable)
     capture("hold-unpinned")
   }
 
@@ -390,7 +390,7 @@ extension GauntletTests {
       appearanceOverride = appearance
       try await connectDrawer()
       tap(drawerRow(id(1)))
-      XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+      XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
       try await Task.sleep(for: .milliseconds(600))
       let window = app.windows.firstMatch.frame
       let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 24, dy: window.height * 0.45))
@@ -402,7 +402,7 @@ extension GauntletTests {
           thenHoldForDuration: 2.0
         )
       }
-      XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 3), "Released short of halfway, it falls back shut")
+      XCTAssertTrue(button("Open chats").waitForExistence(timeout: 3), "Released short of halfway, it falls back shut")
       app.terminate()
     }
   }
@@ -419,7 +419,7 @@ extension GauntletTests {
     let start = message.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
     start.press(forDuration: 1.0, thenDragTo: start.withOffset(CGVector(dx: 220, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.3)
     try await Task.sleep(for: .milliseconds(600))
-    XCTAssertTrue(button("Open sessions").exists, "The drawer stayed shut")
+    XCTAssertTrue(button("Open chats").exists, "The drawer stayed shut")
     XCTAssertFalse(drawerRow(id(1)).isHittable)
     XCTAssertTrue(app.keyboards.firstMatch.exists, "The hold's editing wasn't cancelled")
     capture("composer-hold-then-slide-\(appearance)")
@@ -566,7 +566,7 @@ extension GauntletTests {
       withVelocity: .fast,
       thenHoldForDuration: 0
     )
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 3), "The pan over a row closes the drawer")
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 3), "The pan over a row closes the drawer")
     XCTAssertFalse(app.buttons["Delete"].exists)
     XCTAssertTrue(title.label.contains(Self.gauntletTitles[0]), "The row under the pan stays closed")
     capture("drawer-close-pan-closed-\(appearance)")
@@ -578,7 +578,7 @@ extension GauntletTests {
     let delete = app.buttons["Delete"]
     XCTAssertTrue(delete.waitForExistence(timeout: 3))
     tap(delete)
-    XCTAssertTrue(text(containing: "removes the session from the server for all clients").waitForExistence(timeout: 3))
+    XCTAssertTrue(text(containing: "removes the chat from the server for all clients").waitForExistence(timeout: 3))
     capture("drawer-delete-confirmation-\(appearance)")
     tap(app.buttons.matching(identifier: "Delete").allElementsBoundByIndex.last ?? app.buttons["Delete"])
     try await waitUntil(timeout: 3) { !target.exists }

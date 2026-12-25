@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 extension SessionFeature {
@@ -60,6 +62,17 @@ extension SessionFeature {
       appendInfo(&state, Self.stopFailedText)
       return .none
 
+    case let .thinkingRanLong(thoughtID):
+      guard state.isRunning, state.liveThought?.id == thoughtID, state.thinkingOffer?.thoughtID != thoughtID else { return .none }
+      state.thinkingOffer = ThinkingOffer(thoughtID: thoughtID, canThinkLess: state.canThinkLess)
+      return .none
+
+    case let .thinkingAskTapped(thoughtID, ask):
+      return thinkingAsked(ask, thoughtID: thoughtID, in: &state)
+
+    case let .thinkingAskFailed(sessionID, thoughtID):
+      return thinkingAskFailed(sessionID: sessionID, thoughtID: thoughtID, in: &state)
+
     case let .sessionCreated(session):
       // Heard once; a draft's Stop may already have moved here.
       guard state.session?.id != session.id else { return .none }
@@ -89,7 +102,10 @@ extension SessionFeature {
       let call: Effect<Action> = state.voice?.isOnDraft == true
         ? .send(.voice(.presented(.draftSessionCreated(session))))
         : .none
-      return .merge(startPendingWork(&state, attempt: .initial), call)
+      // The chat's own connectors replace the choices kept before it existed.
+      let connectors: Effect<Action> = state.isChatSide ? .send(.chatConnectorsRequested) : .none
+      if state.isChatSide { state.chatConnectors.draft = [] }
+      return .merge(startPendingWork(&state, attempt: .initial), call, connectors)
 
     case let .promptFailed(sessionID, error, pending):
       guard Self.ownsDelivery(sessionID: sessionID, messageID: pending.messageID, in: state) else { return .none }
@@ -109,7 +125,7 @@ extension SessionFeature {
         if !state.hasPendingLocalPrompt { state.isAwaitingReply = false }
         return publishCache(state)
       }
-      markFailed(pending, reason: error.message, in: &state)
+      markFailed(pending, reason: chatRefusalMessage(error) ?? error.message, in: &state)
       // Only clear Working when no other local send is still moving.
       if !state.hasMovingLocalPrompt { state.isAwaitingReply = false }
       haptics.play(.error)
@@ -160,7 +176,7 @@ extension SessionFeature {
   /// after that, it's offered for Retry.
   nonisolated static let sendRetryPolicy = RetryPolicy.send
   nonisolated static let stoppedReason = "Interrupted before it was sent"
-  nonisolated static let stopFailedText = "Couldn’t stop session"
+  nonisolated static let stopFailedText = "Couldn’t stop the chat"
   /// Once the server has taken Stop, the session's state is read at these
   /// gaps in case the stream misses the run's end: about 15 s in all.
   nonisolated static let interruptSettleDelays: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]

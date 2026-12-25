@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 import UIKit
@@ -87,7 +89,7 @@ extension SessionLabTests {
     let send = button("Send message")
     try await waitUntil(timeout: 4) { send.isEnabled }
     tap(send)
-    let working = app.staticTexts["Working"]
+    let working = app.staticTexts["working-line"]
     XCTAssertTrue(working.waitForExistence(timeout: 5))
 
     message.typeText("Use the staging bucket instead")

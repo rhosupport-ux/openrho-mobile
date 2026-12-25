@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Sharing
 import SwiftUI
 
@@ -29,6 +31,15 @@ struct SettingsServersSection: View {
 
   var body: some View {
     Section {
+      NavigationLink {
+        // The phone's own chats need no page about how their computer is doing.
+        AtWorkNowView(current: current.isThisPhone ? nil : current, saved: savedServers.filter { !$0.isThisPhone }) { server, sessionID in
+          send(.sessionOnServerTapped(server, sessionID))
+        }
+      } label: {
+        SettingsRow("At Work Now", symbol: "desktopcomputer", color: .indigo)
+      }
+      .accessibilityIdentifier("settings-at-work-now")
       ForEach(servers, id: \.persistenceID) { server in
         row(server, isCurrent: server.persistenceID == current.persistenceID)
       }
@@ -47,19 +58,23 @@ struct SettingsServersSection: View {
         Text("Add Server")
       }
       .accessibilityIdentifier("settings-add-server")
+      Button("RHOBEAR Account") { send(.accountRequested) }
+        .accessibilityIdentifier("settings-rhobear-account")
     } header: {
-      Text("Servers")
+      Text("My Servers")
+    } footer: {
+      Text("To see or remove the phones that can reach a computer, open Machines in OpenRho there.")
     }
     .renameServerAlert($renaming) { send(.serverRenamed($0, $1)) }
     .confirmationDialog(
-      "Remove \(removing?.friendlyName ?? "Server")?",
+      "Remove \(removing?.friendlyName ?? "Your Computer")?",
       isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
       titleVisibility: .visible,
       presenting: removing
     ) { server in
       Button("Remove Server", role: .destructive) { send(.serverRemovalConfirmed(server)) }
     } message: { _ in
-      Text("This forgets the address and password on this iPhone. Sessions on the server are not affected.")
+      Text("This forgets the address and password on this iPhone. Your chats stay on it.")
     }
   }
 
@@ -73,7 +88,7 @@ struct SettingsServersSection: View {
             Text(server.friendlyName)
               .foregroundStyle(.primary)
               .lineLimit(1)
-            Text(server.host)
+            Text(server.isThisPhone ? "Answers without internet" : server.host)
               .font(.footnote)
               .foregroundStyle(.secondary)
               .lineLimit(1)
@@ -112,11 +127,13 @@ struct SettingsServersSection: View {
     Button("Rename…", systemImage: "pencil") {
       renaming = ServerRenamePrompt(server)
     }
-    Button("Edit…", systemImage: "slider.horizontal.3") {
-      send(.editServerRequested(server))
+    if !server.isThisPhone {
+      Button("Edit…", systemImage: "slider.horizontal.3") {
+        send(.editServerRequested(server))
+      }
     }
-    // The server in use can't be removed; switch away first.
-    if !isCurrent {
+    // The server in use can't be removed; switch away first. The phone leaves with its last model.
+    if !isCurrent, !server.isThisPhone {
       Button("Remove…", systemImage: "trash", role: .destructive) {
         removing = server
       }

@@ -107,6 +107,7 @@ private struct Source {
 
 @MainActor
 private final class Recorder {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var sources: [Source] = []
   private var link: CADisplayLink?
   private var until: CFTimeInterval = 0

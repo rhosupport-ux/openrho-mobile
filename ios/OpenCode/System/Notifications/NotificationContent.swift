@@ -7,7 +7,7 @@ nonisolated enum NotificationContent {
   struct Verified: Sendable {
     var ref: String
     var box: String
-    var payload: NotificationCrypto.Payload
+    var message: PushMessage
   }
 
   /// The v2 fields as they arrived, not yet authenticated.
@@ -27,8 +27,8 @@ nonisolated enum NotificationContent {
 
   static func placeholder(_ original: UNNotificationContent) -> UNMutableNotificationContent {
     let content = UNMutableNotificationContent()
-    content.title = "OpenRho"
-    content.body = "New activity"
+    content.title = PushShown.placeholderTitle
+    content.body = PushShown.placeholderBody
     content.sound = original.sound
     return content
   }
@@ -45,9 +45,9 @@ nonisolated enum NotificationContent {
     _ envelope: Envelope,
     sharedKey: (String) throws -> SymmetricKey = { try NotificationKeyStore.live.sharedKey(ref: $0) }
   ) -> Verified? {
-    guard let payload = try? NotificationCrypto.open(box: envelope.box, ref: envelope.ref, key: sharedKey(envelope.ref))
+    guard let message = try? NotificationCrypto.open(box: envelope.box, ref: envelope.ref, key: sharedKey(envelope.ref))
     else { return nil }
-    return Verified(ref: envelope.ref, box: envelope.box, payload: payload)
+    return Verified(ref: envelope.ref, box: envelope.box, message: message)
   }
 
   /// The session `content(_:verified:)` wrote into the thread after verifying,
@@ -61,18 +61,36 @@ nonisolated enum NotificationContent {
     return NotificationCrypto.isValid(sessionID: sessionID) ? sessionID : nil
   }
 
-  static func content(_ original: UNNotificationContent, verified: Verified?) -> UNMutableNotificationContent {
+  /// "Hide Words on the Lock Screen", kept where the extension that writes the notification reads it.
+  static let hidesWordsKey = "notifications.hidesWords"
+  static var hidesWords: Bool {
+    guard AppGroup.containerURL != nil else { return false }
+    return UserDefaults(suiteName: AppGroup.identifier)?.bool(forKey: hidesWordsKey) ?? false
+  }
+
+  static func content(
+    _ original: UNNotificationContent, verified: Verified?, hidesWords: Bool = hidesWords
+  ) -> UNMutableNotificationContent {
     let content = placeholder(original)
     // Keep the encrypted envelope so the app authenticates independently on tap.
     // No clear siblings (including the separate local-share router) survive.
     if let envelope = original.userInfo["opencode"] as? [String: Any] {
       content.userInfo = ["opencode": envelope.filter { ["v", "ref", "box"].contains($0.key) }]
     }
-    guard let verified else { return content }
-    content.title = verified.payload.title
-    content.body = verified.payload.body
+    guard let verified, let shown = PushShown.from(verified.message) else { return content }
+    if hidesWords {
+      content.title = PushShown.placeholderTitle
+      content.body = shown.hiddenBody
+    } else {
+      content.title = shown.title
+      content.body = shown.body
+    }
     content.userInfo = ["opencode": ["v": 2, "ref": verified.ref, "box": verified.box]]
-    content.threadIdentifier = "\(verified.ref):\(verified.payload.sessionID)"
+    if let sessionID = verified.message.sessionID {
+      content.threadIdentifier = "\(verified.ref):\(sessionID)"
+    } else {
+      content.threadIdentifier = verified.ref
+    }
     return content
   }
 }

@@ -370,6 +370,7 @@ private struct ComposerKeyboardProbe: UIViewRepresentable {
   static func dismantleUIView(_ view: Probe, coordinator: ()) { view.detach() }
 
   final class Marker: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var progress: ComposerKeyboardProgress?
     override var center: CGPoint {
       didSet { if center != oldValue { progress?.wake() } }
@@ -381,6 +382,7 @@ private struct ComposerKeyboardProbe: UIViewRepresentable {
   }
 
   final class Probe: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     let progress: ComposerKeyboardProgress
     var focusIntent = false
     private var marker: Marker?

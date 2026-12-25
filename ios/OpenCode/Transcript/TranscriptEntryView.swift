@@ -189,7 +189,7 @@ private struct AgentThinkingGlow: View {
   }
 }
 
-/// The collapsed Used N header: “Used 12 tools”, or a red “· 1 failed”.
+/// The collapsed header: “Searched the web, read 6 pages”, or a red “· 1 failed”.
 private struct InlineToolGroupHeaderLabel: View {
   var header: InlineToolGroupHeader
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -198,7 +198,7 @@ private struct InlineToolGroupHeaderLabel: View {
     if dynamicTypeSize.isAccessibilitySize {
       let title = Text(verbatim: header.title).foregroundStyle(.secondary)
       let fact: Text? = header.failed > 0
-        ? Text(verbatim: " · \(header.failed) failed").foregroundStyle(.red)
+        ? Text(verbatim: " · \(header.failed) failed").foregroundStyle(ThemePalette.stopped)
         : nil
       let cue = header.cue.map { Text(verbatim: " · \($0)").foregroundStyle(.secondary) }
       // No empty text: it would be an accessibility element with no frame.
@@ -226,7 +226,7 @@ private struct InlineToolGroupHeaderLabel: View {
             numericValue: Double(header.failed),
             font: rollingFont
           )
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
         }
         if let cue = header.cue {
           Text(verbatim: " · \(cue)")
@@ -296,7 +296,10 @@ struct TranscriptEntryView: View {
         inlineToolGroupView(tools: tools)
       case let .replyEnd(id, blocks):
         LinkPreviewReplyEnd(blocks: blocks, key: rowID ?? entry.id, entryID: entry.id, disclosure: disclosure) {
-          ReplyActions(blocks: blocks, entryID: id) { send(.copyTextTapped($0)) }
+          ReplyActions(
+            blocks: blocks, entryID: id,
+            onReport: { send(.reportReplyTapped(entryID: id, text: $0)) }
+          ) { send(.copyTextTapped($0)) }
         }
       }
     }
@@ -323,8 +326,8 @@ struct TranscriptEntryView: View {
       info.outputTokens.map { "\(input.formatted()) in · \($0.formatted()) out" }
     }
     let rule = TranscriptRule(
-      lineStyle: failed ? AnyShapeStyle(.red.opacity(0.5)) : AnyShapeStyle(.quaternary),
-      labelStyle: failed ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary)
+      lineStyle: failed ? AnyShapeStyle(ThemePalette.stopped.opacity(0.5)) : AnyShapeStyle(.quaternary),
+      labelStyle: failed ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(.secondary)
     ) {
       if info.status == .running {
         ProgressView().controlSize(.mini)
@@ -358,7 +361,7 @@ struct TranscriptEntryView: View {
       if failed, let message = info.errorMessage {
         Text(message)
           .font(.footnote)
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
           .textSelection(.enabled)
           .frame(maxWidth: .infinity, alignment: .leading)
       }
@@ -377,12 +380,17 @@ struct TranscriptEntryView: View {
     }
   }
 
-  /// The collapsed row's label and quiet cue. With tools, “Used 12 tools”;
+  /// The collapsed row's label and quiet cue. With tools, what they did (`ToolSummary`);
   /// a lone notice says what it was (“Shell finished”), several of one kind
   /// are counted (“2 subagents finished”), and any other notices are Updates.
   static func toolGroupLabel(_ tools: [OpenCodeTranscriptItem]) -> (text: String, cue: String?) {
-    let toolCount = tools.count { if case .tool = $0 { true } else { false } }
-    if toolCount == 0 {
+    let calls = tools.compactMap { if case let .tool(_, call) = $0 { call } else { nil } }
+    let thoughts = tools.compactMap { if case let .thought(_, thought) = $0 { thought } else { nil } }
+    if thoughts.count == tools.count, let last = thoughts.last {
+      let seconds = thoughts.compactMap(\.seconds).reduce(0, +)
+      return (seconds > 0 ? "Thought for \(WorkingNow.time(seconds))" : last.title, nil)
+    }
+    if calls.isEmpty {
       let notices = tools.compactMap { item -> (heading: String, kind: TranscriptNoticeKind?)? in
         guard case let .notice(_, text, _, kind) = item else { return nil }
         return (TranscriptNoticeKind.heading(ofNotice: text), kind)
@@ -396,7 +404,7 @@ struct TranscriptEntryView: View {
     }
     let denied = tools.contains { if case let .tool(_, call) = $0 { call.decline == .denied } else { false } }
     // A denied call is an answer: a quiet cue, like a failed notice's.
-    return ("Used \(toolCount) \(toolCount == 1 ? "tool" : "tools")", toolGroupFailedNotices(tools) ?? (denied ? "Denied" : nil))
+    return (ToolSummary.of(calls), toolGroupFailedNotices(tools) ?? (denied ? "Denied" : nil))
   }
 
   /// The collapsed row's quiet cue: what failed among the group's background
@@ -452,7 +460,7 @@ struct TranscriptEntryView: View {
         .frame(maxWidth: .infinity, alignment: .center)
     case let .notice(_, text, isError, _):
       Text(text).font(.footnote)
-        .foregroundStyle(isError ? Color.red : Color.secondary)
+        .foregroundStyle(isError ? ThemePalette.stopped : Color.secondary)
         .frame(maxWidth: .infinity, alignment: .leading)
 
     case let .runError(id, error):
@@ -470,6 +478,11 @@ struct TranscriptEntryView: View {
 
     case .runRetry:
       EmptyView()
+
+    case let .thought(_, thought):
+      TranscriptBand(verticalPadding: InlineRowMetrics.bandPadding) {
+        ThoughtView(thought: thought) { send(.copyTextTapped($0)) }
+      }
     }
   }
 
@@ -502,7 +515,7 @@ struct TranscriptEntryView: View {
           needsInput: child?.needsInput == true
         )))
         .environment(\.agentActivityScope, agentActivityScope)
-        .frame(width: 18, height: 20)
+        .frame(width: 20, height: 20)
         .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: TranscriptMetrics.compact) {
           Text(child?.title ?? name).font(.subheadline.weight(.medium))
@@ -511,7 +524,7 @@ struct TranscriptEntryView: View {
               .fixedSize(horizontal: false, vertical: true)
           }
           if call.status == .error {
-            Text("Failed").font(.caption.weight(.medium)).foregroundStyle(.red)
+            Text("Failed").font(.caption.weight(.medium)).foregroundStyle(ThemePalette.stopped)
           }
         }
         Spacer(minLength: 0)
@@ -534,16 +547,17 @@ struct TranscriptEntryView: View {
     .disabled(!isKnown)
     .accessibilityIdentifier("subagent-task")
     .accessibilityValue(call.status == .error ? "Failed" : running ? "Running" : "Completed")
-    .accessibilityHint(!isKnown ? "" : "Opens the subagent’s session")
+    .accessibilityHint(!isKnown ? "" : "Opens the subagent’s chat")
   }
 
   // MARK: Inline Rows
 
-  /// “Used 12 tools”, opening to one row per tool on the band code
+  /// “Searched the web, read 6 pages”, opening to one row per tool on the band code
   /// and tables use. Grouping, notices and counting are unchanged.
   private func inlineToolGroupView(tools: [OpenCodeTranscriptItem]) -> some View {
     let key = rowID ?? entry.id
-    var isExpanded = disclosure.toolGroups.contains(key)
+    let startsOpen = disclosure.opensThoughts && tools.contains { if case .thought = $0 { true } else { false } }
+    var isExpanded = disclosure.toolGroups.contains(key) != startsOpen
 #if DEBUG
     if TranscriptDisclosureState.labExpandsTools { isExpanded = !isExpanded }
 #endif
@@ -553,7 +567,7 @@ struct TranscriptEntryView: View {
     // Rows read every script's calls: built only for a band that shows, never
     // for a collapsed group, which is drawn again on every scroll and update.
     let rows = isExpanded ? InlineToolRow.rows(tools) : []
-    let toggle = { disclosure.toggle(\.toolGroups, key, in: entry.id, crossFades: true) }
+    let toggle = { disclosure.toggle(\.toolGroups, key, in: entry.id, crossFades: true, startsOpen: startsOpen) }
     return VStack(alignment: .leading, spacing: TranscriptMetrics.clustered) {
       Button(action: toggle) {
         InlineToolGroupHeaderLabel(header: header)
@@ -562,6 +576,7 @@ struct TranscriptEntryView: View {
       }
       .buttonStyle(.plain)
       .accessibilityLabel(header.spoken)
+      .accessibilityIdentifier(header.identifier)
       .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
 
       if !images.isEmpty {
@@ -593,7 +608,12 @@ struct TranscriptEntryView: View {
   private func toolBand(_ rows: [InlineToolRow]) -> some View {
     TranscriptBand(verticalPadding: InlineRowMetrics.bandPadding) {
       VStack(alignment: .leading, spacing: 0) {
-        ForEach(rows) { row in inlineToolRow(row) }
+        if rows.allSatisfy({ if case .thought = $0.kind { true } else { false } }) {
+          // The header already said it is a thought: its words follow.
+          ForEach(rows) { row in thoughtBody(row) }
+        } else {
+          ForEach(rows) { row in inlineToolRow(row) }
+        }
       }
     }
   }
@@ -607,6 +627,21 @@ struct TranscriptEntryView: View {
     case .notice:
       inlineRowLabel(row, expanded: false)
         .accessibilityElement(children: .combine)
+    case .thought:
+      let expanded = disclosure.tools.contains(row.id) != disclosure.opensThoughts
+      VStack(alignment: .leading, spacing: 0) {
+        Button {
+          disclosure.toggle(\.tools, row.id, in: entry.id, crossFades: true, startsOpen: disclosure.opensThoughts)
+        } label: {
+          inlineRowLabel(row, expanded: false)
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+        .accessibilityHint(expanded ? "Hides the thoughts" : "Shows the thoughts")
+        if expanded {
+          thoughtBody(row).padding(.top, TranscriptMetrics.compact).disclosedTransition()
+        }
+      }
     case let .tool(call):
       inlineRowDisclosure(row, bodies: [(row.id, call)])
     case let .reads(calls):
@@ -614,6 +649,14 @@ struct TranscriptEntryView: View {
     case let .script(_, scripts):
       // Any of a script's rows opens the script: its code and what it printed.
       inlineRowDisclosure(row, bodies: Array(zip(row.memberIDs, scripts)))
+    }
+  }
+
+  @ViewBuilder
+  private func thoughtBody(_ row: InlineToolRow) -> some View {
+    if case let .thought(thought) = row.kind {
+      ThoughtView(thought: thought) { send(.copyTextTapped($0)) }
+        .padding(.vertical, InlineRowMetrics.rowPadding)
     }
   }
 
@@ -644,20 +687,20 @@ struct TranscriptEntryView: View {
   private func inlineRowLabel(_ row: InlineToolRow, expanded: Bool) -> some View {
     HStack(alignment: .firstTextBaseline, spacing: 6) {
       Text(row.name)
-        .foregroundStyle(row.isFailed ? AnyShapeStyle(.red) : AnyShapeStyle(ThemePalette.text))
+        .foregroundStyle(row.isFailed ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(ThemePalette.text))
         .modifier(InlineRowPulse(isActive: row.isRunning))
         .layoutPriority(1)
       if let detail = row.detail {
         Text(detail)
           .font(row.detailIsCommand ? TranscriptMetrics.toolFont : .subheadline)
-          .foregroundStyle(row.isFailed ? AnyShapeStyle(.red) : AnyShapeStyle(ThemePalette.secondaryText))
+          .foregroundStyle(row.isFailed ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(ThemePalette.secondaryText))
           .lineLimit(expanded || dynamicTypeSize.isAccessibilitySize ? nil : 1)
       }
       if let count = row.repeatCount {
         // A script's loop: one row, counted.
         Text(verbatim: "×\(count)")
           .monospacedDigit()
-          .foregroundStyle(row.isFailed ? AnyShapeStyle(.red) : AnyShapeStyle(ThemePalette.tertiaryText))
+          .foregroundStyle(row.isFailed ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(ThemePalette.tertiaryText))
           .fixedSize()
           .accessibilityLabel("\(count) times")
       }
@@ -813,7 +856,7 @@ struct TranscriptEntryView: View {
           } else if let error = call.error {
             Label(error, systemImage: "exclamationmark.circle.fill")
               .font(TranscriptMetrics.toolFont)
-              .foregroundStyle(.red)
+              .foregroundStyle(ThemePalette.stopped)
               .textSelection(.enabled)
               .fixedSize(horizontal: false, vertical: true)
           }
@@ -950,7 +993,7 @@ struct ReplyCopyGlyph: View {
 }
 
 /// The reply's Listen glyph beside Copy, in the same 44 pt slot language: a
-/// speaker at rest, a spinner while the clip renders, pause/play while it
+/// speaker at rest, a spinner until the first sound, pause/play while it
 /// sounds, and a mark when it failed (a tap retries).
 private struct ReplyListenGlyph: View {
   let phase: ListenController.Phase?
@@ -981,16 +1024,22 @@ private struct ReplyListenGlyph: View {
   }
 }
 
-/// Under a finished reply: copy the whole reply as Markdown, or listen to it.
+/// Under a finished reply: copy the whole reply as Markdown, listen to it, or report it.
 private struct ReplyActions: View {
   let blocks: [OpenCodeMarkdownBlock]
   let entryID: String
+  var onReport: (String) -> Void = { _ in }
   var onCopy: (String) -> Void = { _ in }
   /// Injected by the transcript list; nil in previews and settings rows,
   /// where the Listen button stays hidden.
   @Environment(\.listenController) private var listenController
   @State private var copied = false
   @State private var copyGeneration = 0
+
+  private var isReading: Bool {
+    let phase = listenController?.phase(for: entryID)
+    return phase == .playing || phase == .paused
+  }
 
   var body: some View {
     HStack(spacing: 0) {
@@ -1011,6 +1060,7 @@ private struct ReplyActions: View {
       }
       .accessibilityIdentifier("reply-copy")
       if let listenController {
+        if isReading { ReplyJumpButton(controller: listenController, isForward: false) }
         Button {
           listenController.toggle(
             entryID: entryID,
@@ -1026,6 +1076,38 @@ private struct ReplyActions: View {
           Label(listenLabel(for: listenController.phase(for: entryID)), systemImage: "speaker.wave.2")
         }
         .accessibilityIdentifier("reply-listen")
+        if isReading {
+          ReplyJumpButton(controller: listenController, isForward: true)
+          ReplySpeedButton(controller: listenController)
+          if listenController.note(for: entryID) == nil { ReplyListenProgress(controller: listenController) }
+        }
+      }
+      // The bar takes the row while it reads.
+      if !isReading {
+        Button {
+          onReport(OpenCodeMarkdownBlock.markdown(from: blocks))
+        } label: {
+          Image(systemName: "exclamationmark.bubble")
+            .font(.subheadline)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .foregroundStyle(.secondary)
+            .frame(width: 44)
+            .rowHitTarget(top: TranscriptMetrics.flowHalf, bottom: ReplyCopyGlyph.targetBottom, leading: 0)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Report This Reply")
+        .accessibilityShowsLargeContentViewer {
+          Label("Report This Reply", systemImage: "exclamationmark.bubble")
+        }
+        .accessibilityIdentifier("reply-report")
+      }
+      // One line in the row's own height, so it never moves the transcript.
+      if let note = listenController?.note(for: entryID) {
+        Text(note)
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
       }
     }
     .padding(.leading, ReplyCopyGlyph.leading)

@@ -58,9 +58,25 @@ only retargeting a call reads it to timestamp the move.
   own).
 - Servers are managed in one place: Settings › server page › Servers
   (`SettingsServersSection`): switch, Rename…, Edit… (address, password, headers),
-  Remove… (confirmed, not the current one), Add Server (scan or address). While the
+  Remove… (confirmed, not the current one), Add Server (scan or address), and RHOBEAR
+  Account (below). While the
   current server won't connect, Edit is offered outright. Scanner and form present as
   overlays over Settings, not sheets.
+- **At Work Now** (`Settings/AtWorkNow/`): the Servers section's first row opens a page
+  with one block per saved computer, the one in use first then by name. Each block says
+  At Work, Quiet, Off or not reachable, or Sign-in failed; shows Processor, Memory and
+  Disk as a thin bar and words; then the sessions running there, their folder, and
+  “and N helpers” under their top session. Every computer is asked on its own
+  (`/api/info` with `health`, then `/api/session/active`) every 5 seconds while the
+  page is visible and the app is active; a health answer without `cpu.busy` is asked
+  again after 2 seconds, and no percent is guessed. Session titles are read once and
+  kept. A failed ask keeps what was seen, greyed with “Last seen …”. Both asks are
+  probes: they race the saved addresses with the probe timeout and never change the
+  server in use or its chosen address. A computer without `health` says “Update OpenRho
+  on this computer to see this” and still lists its sessions. Tapping a session opens
+  it; on another computer, `sessionOnServerTapped` switches there first and opens it
+  after the switch. A session's helpers count under the top session even when the top
+  session itself isn't running, in which case its title is read too.
 - Status shows only for a confirmed outage (`.disconnected`, see Grace before it shows): the title dims to
   secondary (chevron tertiary; secondary under Increase Contrast), accessibility value
   “Offline”. Retry lives in the title menu (Try Again); nothing sits beside the title.
@@ -103,7 +119,13 @@ everyone since p217.
 - **The pill.** A session whose server drops shows a glass pill above the composer
   (`ServerConnectionPill`, `ServerConnectionNotice`): “Reconnecting to <name>…”, then
   “Couldn’t connect to <name>” with Try Again, or “Couldn’t sign in to <name>” with
-  Pair Again. Tapping it does its action; Edit Server… is in its context menu.
+  Pair Again, or Sign In when the computer came from the RHOBEAR account: that opens the
+  account sheet, where there is nothing to pair. When it's known why, it says that instead (`ServerAbsence`): “You have no
+  internet”, or, for a signed-in computer, what the relay answers at `GET /v1/machines/:id`:
+  “OpenRho is closed on <name>”, “Phone access is off on <name>”, “<name> is off or has no
+  internet”, or “<name> isn’t connected” from an OpenRho that never says; with when it was
+  last seen. Asked once the quiet grace ends and every 10 s while the app is in front, so
+  a computer that comes back is connected at once, not after the stream's backoff. Tapping it does its action; Edit Server… is in its context menu.
 - **Grace before it shows.** Most drops recover in a moment (a Wi-Fi handoff, a VPN
   waking after unlock, a cold launch racing the server's addresses), so the pill and
   the drawer title read `HomeConnectionFeature.State.displayedStatus`, which stays
@@ -113,10 +135,10 @@ everyone since p217.
   on a return from the background. A retry from a pill already on screen shows at once.
   The reducer owns the timer (`CancelID.connectionGrace`), so it's one clock for the
   quiet grace and for Offline. Then
-  Reconnecting; Offline (`.disconnected`) once `serverFlow.offlineGrace` (12 s) has
-  passed with two failed attempts, or after `serverFlow.unsatisfiedOfflineGrace` (4 s)
+  Reconnecting; Offline (`.disconnected`) once `serverFlow.offlineGrace` (5 s) has
+  passed, however few attempts failed (one that hangs kept it Reconnecting for good), or after `serverFlow.unsatisfiedOfflineGrace` (4 s)
   with no network path at all. A 401 shows at once. Try Again skips the quiet grace
-  (the person asked) and restarts the 12 s. Hearing from the server (`serverConnected`
+  (the person asked) and restarts the 5 s. Hearing from the server (`serverConnected`
   or a snapshot) ends the reconnect and its timer (`CancelID.connectionGrace`); a live
   stream also lifts Offline back to a (quiet) reconnect until the snapshot lands.
   Settings' connection card keeps the raw status, with its own short delay.
@@ -138,6 +160,36 @@ everyone since p217.
 - Tests: `ServerFlowTests` (reducer), `ServerFlowLabTests` (gauntlet fixture: the swap
   and switch back, the pill), `LabCompareTests/testServerSwap` (the clip).
 
+### RHOBEAR Account
+
+`AccountSheet` (`Settings/Account/`), from the first page, the Servers screen and Settings › Servers.
+Signed out: Sign in with Apple, Google or GitHub (only what `GET /v1/auth/rhobear/options` offers), or
+an emailed link. Signed in: the account's computers (`GET /v1/machines`), Sign Out and Delete Account….
+
+- **Out and back.** `RhobearAccountClient.start` answers a handoff and a secret; the page opens in iOS's
+  own sign-in sheet (`WebSignInClient`, `ASWebAuthenticationSession`) and comes back on
+  `openrho://auth/done`. An emailed link comes back through `onOpenURL`. Only the phone holding the
+  secret can finish; another phone's link says so, and a stray failure link changes nothing.
+- **Your servers.** A computer is an ordinary `OpenCodeServer` at `https://api.rhobear.ai/v1/machines/<id>/c`
+  with the session as its `Authorization` header and no password. That path is part of its address:
+  `OpenCodeServer.relayPath` keeps it in front of every route.
+- **Signing out** (or a session the cloud ended) forgets the session and every server it signed in, and
+  leaves the Home of one that is open. The session is in the Keychain (`SharedKey.rhobearAccount`), never
+  in a log.
+- **Delete Account…** deletes the whole RHOBEAR account after the person says they need no copy of their
+  data. The cloud asks for a sign-in within the last 5 minutes; the sheet says what to do.
+- **Plan (`PlanFeature`, `PlanSection`), only in a build with `STORE_PLANS=1`:** the account's plan whoever bills it, or
+  Lite, Pro and Max through the App Store while it has none. The cloud is asked before the store's sheet opens and opens
+  the plan itself after asking Apple; the phone only hands the transaction in, and finishes it once the cloud has it.
+  Prices are the store's own. The app never mentions buying anywhere else.
+- **Your plan (`YourPlan`), on You, same builds:** the plan's name and the day it renews. Cancel plan stands only
+  where Apple bills it and opens Cancel Pro? (`KeepOrCancel`): what was done with it, in the cloud's own counts
+  (`GET /v1/billing/plan/tokens`; none, or no answer, and those lines aren't there), what stays, why (five answers, none
+  ticked beforehand, sent to `POST /v1/billing/plan/tokens/why` on the way out and never waited for), and two buttons
+  that weigh the same, Keep my plan and Cancel at Apple (Apple's own page). Your plan ends on a day is said only once the
+  cloud says it no longer renews.
+- Tests: `RhobearAccountTests`, `StorePlansTests`.
+
 ### First Run (Resonance)
 
 The first run, with no saved server, is `ResonanceView` (`Settings/Onboarding/Resonance*.swift`),
@@ -154,12 +206,29 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   lifts, a wake along a drag. Under Reduce Motion time stops: states cross-fade and the display
   link stops once settled. `OPENCODE_LAB_FIELD_TIME=<s>` (DEBUG) renders each scene `s` seconds
   in and holds it, for stills against the design.
-- **Pages, from real state** (`AppFeature.State.resonanceScreen`): Pair with your computer
-  (Desktop or CLI steps; the CLI's `opencode pair --remote` copies), Scan Code (the live camera
+- **The opening** (`ResonanceOpeningPage`). “This is OpenRho.” over the field, Show me and Skip. On a
+  short screen or over xLarge text the page flows as at accessibility sizes, so the mark never meets
+  the words. Everything after it belongs to the first start.
+- **The first start** (`Settings/Start`, `StartFeature`, wired in `AppFeature+Start.swift`). Four
+  scenes, then two rows: Connect my computer (sign in, the code, its address, or the link to send)
+  and Look around first. Every page has a way past and a way back, and nobody lands in pairing.
+  Pages, samples and the catalog come from `shared/first-start/start.json`, the same file on both
+  phones; samples are marked as examples and nothing in it names a price. `StartOverlay` draws it
+  over the opening, whose field rests while covered.
+- **Chat, Look around, You** (`App/StartTabsView.swift`). The app's bar, with or without a computer
+  (then Chat is an example). Chat stays mounted under the other two; the bar leaves while somebody
+  types or Settings is open, and a session or computer opened from elsewhere brings Chat back.
+  You asks `GET /v1/inference/credit` each time it opens and shows what is left (rounded down), or that it
+  couldn’t be read; nothing is remembered and nothing is sold there.
+- **About you** (`StartAnswers`, kept on the phone as `start-answers.json`). Each computer is told
+  once when it opens (`OpenCodeClient.tellAboutYou`): only what it doesn't know, unless changed
+  under You; a no to remembering stays a no. A computer that can't be told is asked again next time.
+- **Pages, from real state** (`AppFeature.State.resonanceScreen`): the opening, Scan Code (the live camera
   behind the viewfinder; Camera Access Is Off with Open Settings and Paste Link; No Camera
   Available with Paste Link only, as on the simulator), Pairing… with Cancel, Connected to
   <name>, and a failure (Couldn’t Pair, Couldn’t Connect to <name>, Couldn’t Load Sessions) with
-  Try Again, Copy Error Report and Cancel back. A failed Paste Link says why in place of the
+  Try Again, Copy Error Report and Cancel back; when nothing answered it adds what to try
+  (`ConnectionDiagnosis.advice`), never over an answer the server gave. A failed Paste Link says why in place of the
   scanner's hint. Add Server Manually opens the design's sheet (a pairing link or an address, and
   an optional name); an address that fails opens the full server form with what was typed. A
   pairing link opened from outside asks in the design's alert over a blurred page and field.
@@ -205,7 +274,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   first frame), else a draft; a newly connected server opens a draft. What a launch or
   a return after 60 minutes in the background (`HomeFeature.newSessionAfterAway`, timed
   from `appLeftAt`, which outlives the process) shows is **Open at Launch**'s choice
-  (below). Under **New Session**, coming back or launching after the hour opens a draft
+  (below). Under **New Chat**, coming back or launching after the hour opens a draft
   instead (`HomeFeature+NewSessionAfterAway.swift`); Last Viewed still names the old
   session. A warm return decides on the way in (`sceneWillEnterForeground`, the scene's
   background → inactive), before the app draws its first frame and before it's
@@ -219,14 +288,14 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   notification, a link, Spotlight) wins.
 - **Open at Launch** (Jay's request, then Kit's: one setting) is one value per server,
   `OpenAtLaunch` (`HomeFeature+OpenAtLaunch.swift`, `@Shared(.openAtLaunchChoices)`,
-  server persistence ID → choice), set in **Settings › Sessions › Open at Launch** or
+  server persistence ID → choice), set in **Settings › Chats › Open at Launch** or
   from a session's ⋯ menu:
   - **Last Session** (the default, `OpenAtLaunch.defaultBase`, one constant to flip
     back): never switches. A launch or a return after any absence stays on, or
     restores, the last viewed session; with nothing remembered, a draft.
-  - **New Session**: #349's rule above, a draft after the hour.
+  - **New Chat**: #349's rule above, a draft after the hour.
   - **A chosen session** (`.session(id, unchecked:)`, shown in the picker by its title,
-    and only while one is chosen): opens wherever New Session would open a draft (a
+    and only while one is chosen): opens wherever New Chat would open a draft (a
     launch with nothing remembered, a launch after the hour, and a warm return after
     the hour); a launch within the hour still restores Last Viewed. `returnedToApp`
     returns it and `returnToApp` opens it through `openViewedSession`, so it becomes
@@ -235,7 +304,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   - The ⋯ menu's **Open at Launch** (a checkmarked toggle under Mute;
     `HomeFeature.Action.toggleOpenAtLaunch`) chooses its session, moving it from any
     other; unchecking it returns to the choice it replaced (`unchecked`), as does
-    choosing New Session or Last Session in Settings
+    choosing New Chat or Last Session in Settings
     (`HomeSettingsFeature.Action.openAtLaunchChanged`). The footer reads “What the app
     shows when you open it, or come back after an hour away.”
   - The same exceptions win over every choice: a live call or recording, and anything
@@ -248,16 +317,13 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   lands is `AppFeature.PairingArrival` (`AppFeature+Pairing.swift`), decided when the
   code is redeemed. The install's first computer ever (`InstallHistory` isn't
   `.paired`; removing every computer doesn't reset it) opens a ready session (t485): `HomeFeature.Action.firstComputerPaired` makes a new draft in
-  `firstSessionProject`, the most recently used project that isn't the home folder or
-  root (`OpenCodeProject.isHomeFolder`; servers file stray sessions there), with
-  `SessionFeature.State.firstSessionStarters` as starter prompts. They stand above the
-  draft's recent projects under “Try Asking” (`StarterPromptList`) until the person
-  composes; a tap types one in, unsent (`starterPromptTapped`). Once the composer has
-  anything to send, the reducer clears them for good. On a brand-new server with no
-  non-home project and no root sessions, it opens a ready home draft (named “Home”,
-  hydrating late when `defaultDirectoryLoaded` arrives) with
-  `SessionFeature.State.firstHomeSessionStarters`; when sessions already exist it lands
-  as any new computer does. Every pairing that lands plays the
+  `firstSessionProject`, the computer's home folder (where Downloads is), else the most recently
+  used project, with `SessionFeature.State.firstSessionStarters(hands:)` as starter prompts: one
+  safe first job, then what was ticked under “Give it hands”. They stand as cards under
+  “What shall we do first?” (`StarterPromptList`), in the middle of the page and in the place of the
+  draft's recent projects, until the person composes; a tap types one in, unsent (`starterPromptTapped`). Once the composer has anything to send, the reducer
+  clears them for good. While that computer has no model yet (`lacksModels`), `OneThingLeft` stands
+  there instead and leaves by itself once it has one. Every pairing that lands plays the
   handshake: `.success` (the scan itself only taps) and a VoiceOver announcement
   naming the computer; nothing else shows on screen. Any other computer paired
   for the first time (no saved server is it or shares one of its addresses) opens
@@ -312,7 +378,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   whose baseline is now Sidebar Grey.
 - The drawer's controls line up with the session beside it (an iPad's sidebar, or the
   phone's drawer open over the card): search's centre sits on the session header
-  buttons' centre line, and New Session and Settings on the resting composer's, level
+  buttons' centre line, and New Chat and Settings on the resting composer's, level
   with its +. Their vertical room is derived from those metrics, not tuned.
 - A row runs while its session or any session in its family runs (each subagent
   runs its own); shells never count. Running state comes only from
@@ -399,10 +465,15 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   (`drawer.projectIcon.size`, `drawer.projectIcon.cornerRadius = 5.5`, `drawer.projectIcon.gap = 9`;
   also shown via `ProjectIconTile` in `DraftProjectList`, `ProjectPickerSheet`, `InboxSidebarList`,
   and `ArchivedSessionsPage`)
-  followed by the one-line session title and the trailing status indicator (`DrawerListActivityRing`
-  when running, turned by a `RenderServerLoop` so it's still turning after its cell is reused or the
-  app comes back from the background, orange dot when waiting, blue dot when unread; running never replaces the
-  project tile). Display names resolve in priority order: `name`, then `repository`
+  followed by the one-line session title, its state under it when known, and a blue dot
+  when unread. The state is a hand-drawn symbol and one or two words (`AgentState`,
+  `StateSymbolUIView`; strokes and movements from `shared/state-symbols/state-symbols.json`,
+  the same file Android reads): Done, Pull request open, Merged, Needs you, Waiting for …,
+  Working, Stopped: …. An open request or a run comes first, then the computer's own word
+  (`state` on each session), which a pushed branch (`GET /api/vcs/pushed`, asked on connect
+  and when a run ends) turns into Pull request open or Merged. Not known shows nothing,
+  never a guess. A new state draws itself once; only Working keeps moving, and nothing moves
+  under Reduce Motion or off screen. The Inbox Sidebar shows the same line. Display names resolve in priority order: `name`, then `repository`
   (git-remote repo name), then the folder basename (`host:path` remotes without `user@`
   have no `repository` and fall back to the folder name). Icon precedence matches desktop:
   user `icon.override`, then a chosen `icon.color` tile, then the built-in OpenCode icon
@@ -458,9 +529,9 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
 - Header: a `safeAreaInset` with `DrawerHeaderBackdrop`. Scroll-under-header progress is
   clamped to `0...DrawerTunables.fade` and held in `DrawerHeaderScrollState`, which only
   `DrawerHeaderBackdrop` reads so scrolling never invalidates `HomeView` or the drawer
-  list. Footer (New Session pill and Settings cog) uses the system scroll edge
+  list. Footer (New Chat pill and Settings cog) uses the system scroll edge
   (`drawer.edge.bottom.mode = .system`).
-  New Session's symbol reads centred on the pill's round end at every text size: its
+  New Chat's symbol reads centred on the pill's round end at every text size: its
   blurred optical centre sits on the end-cap's centre (`DrawerNewSessionLabel`: leading
   `(footerHeight − glyph) / 2` less `drawer.footer.glyphBearing`, scaled; the symbol lifted
   `drawer.footer.glyphRise`, scaled; trailing `drawer.footer.padding`; OC-477,
@@ -469,22 +540,23 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   one call button and the drawer's voice action: the leading half of one glass capsule
   with Settings (`DrawerFooterTrailing`, `GlassEffectContainer` and
   `glassEffectUnion(id: "footer")`, each half a `footerHeight` square), one row with
-  New Session: `[ New Session ]   [ Call | Settings ]`. It replaced the session
+  New Chat: `[ New Chat ]   [ Call | Settings ]`. It replaced the session
   composer's call button (Ryan, Simon and Sebastian, #mooey: calling is a global action,
   not a composer one). A full-width bar above the row (#387) went back into the capsule;
-  its live-call behaviour stayed. It shows only with Voice set up and something to call (`drawerOffersCall`), or while a
+  its live-call behaviour stayed. It shows, with or without a voice set up, while there is something to call (`drawerOffersCall`) or a
   call is live (`drawerCallIsLive`, `drawerShowsCallButton`); without it the capsule is
   Settings' circle alone, the call's half folding into it (`Motion.layout`). The raised
   tap strip (`drawerControlsRaisedTargets`) has a call slot while it shows, acting as the
   button does.
-  Idle, a tap (`drawerCallTapped`) sends the top screen's own `voiceTapped` (a pushed
+  Idle, a tap (`drawerCallTapped`) sends the top screen's own `talkTapped` (which calls, or
+  without a voice opens Talk's sheet; [composer.md](composer.md)) (a pushed
   subagent's, else the session's), so dictation yields first and a subagent asks the
   root, and leaves the drawer open under the orb. With nothing behind the drawer to call
   (no session, or a draft with no project) it takes Start Voice Call's Last Viewed path
   (`openSystemDestination(.lastViewed, startsCall: true)`); with no session to fall back
   on either, the drawer offers no call rather than open a project picker behind itself.
   It plays no haptic of its own: the call's start (`callStarted`) does. The Delegator
-  setting applies as to any call. Disabled while disconnected, like New Session.
+  setting applies as to any call. Disabled while disconnected, like New Chat.
   During a call, and until an ended or failed call lets go of the screen (its exit, or its
   failure card closed: `drawerCallIsLive` is `sessionDetail.voice != nil`, as the
   composer's call button used to wait), it shows a green `phone.badge.waveform.fill` (VoiceOver
@@ -500,20 +572,20 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   ending with the drawer open flies into that circle fading, since the button is glass
   (`FloatingCallCenter.drawerCallButton`, `landingButton`). With the drawer shut the
   session screen has no call button, so a call ending fades where it rests.
-  At accessibility text sizes New Session becomes a circle like its neighbours when its
+  At accessibility text sizes New Chat becomes a circle like its neighbours when its
   words don't fit even at their 0.7 minimum scale (measured against a hidden copy of the
   label at that scale), named by the Large Content Viewer, not “New S…”. Beside the Call
   button and Settings they fit on a phone about 414 pt wide or wider; narrower phones get
   the circle (`DrawerNewSessionFitTests`).
   The footer's Spacer is its gap (`Spacer(minLength: 12)` in a zero-spacing row), so it
-  doesn't take a second spacing New Session's words need.
+  doesn't take a second spacing New Chat's words need.
   Rows scrolled under the footer never take a touch across its full height
   (`DrawerListCollectionView.footerBand = safeArea.bottom + footerReach`, active
   whenever search isn't focused): the list turns away touches behind both the bar and
-  the raised upper half of the buttons, so a tap aimed at New Session, Call or
+  the raised upper half of the buttons, so a tap aimed at New Chat, Call or
   Settings — or catching a margin, gap, corner or disabled button — can't open a
   session row behind it. A turned-away tap that reaches `DrawerListController.view`
-  instead of the SwiftUI controls is mapped back to New Session, Call or Settings by
+  instead of the SwiftUI controls is mapped back to New Chat, Call or Settings by
   `DrawerFooterHitTarget` (`DrawerListActions.footerTapped`, yielding to
   `DirectionalPanGestureRecognizer`), and margins/gaps are swallowed
   (`DrawerFooterTapTests`). `drawerControlsRaisedTargets` stays inside
@@ -525,7 +597,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   opening, while open and after closing, within 1 pt.
 - **List**: a `UICollectionView` (compositional list layout, diffable data source;
   `DrawerListController`, hosted by `DrawerListView`). Only the list is UIKit: the glass
-  title, search, New Session and Settings stay SwiftUI, and Catch Up, What’s New, the
+  title, search, New Chat and Settings stay SwiftUI, and Catch Up, What’s New, the
   deletion error and the empty state are SwiftUI in `UIHostingConfiguration` cells. The
   controller reads Home’s state itself with `withObservationTracking` and flushes on the
   layout pass, so a change and the reveal land in the same frame and a pin drop is laid
@@ -796,10 +868,10 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   be found, the keys stay and step down once the drawer rests open. Typing never reaches
   the composer while held (`isHeld`). Catch Up, the iPad sidebar, and a pushed subagent
   dismiss the keyboard instead. Known gap: the keys can lag the card by a frame; tests
-  record it as an expected failure. New Session and Settings take their bottom inset
+  record it as an expected failure. New Chat and Settings take their bottom inset
   from the window's safe area (`onWindowBottomInset`), never the keyboard's, so the
   controls never strand mid-screen above the keys (OC-528).
-  Accessibility still reports held keys at the system's frame, over New Session and
+  Accessibility still reports held keys at the system's frame, over New Chat and
   Settings, so UI tests tap them with `tapDrawerFooter` (OC-560).
   `DrawerKeyboardLabTests`, `DrawerKeyboardTests.testTheKeysSlideWithTheCard`,
   `DrawerKeyboardTests.keysReframedUnderTheSlideComeBackToTheScreen`,
@@ -814,7 +886,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   cached projects with no folder reads until **Choose Folder…** is opened. It uses
   inset-grouped action and project rows, secondary footnote paths truncated in the
   middle, and a reserved checkmark column (`projectPicker.rows.*`).
-- New Session's visible recent folders keep their slots for the current draft visit,
+- New Chat's visible recent folders keep their slots for the current draft visit,
   including recency refreshes. A new draft identity or server resets every slot to
   that draft's current recency order, even when the list stays on screen.
   A choice outside those five replaces the last slot;
@@ -863,7 +935,9 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   (tap to rename), project, directory, model, context (a ring that turns orange from
   80% of the window and red from 95%, hidden when the window is unknown), cost (a root
   includes its subagents), a **Media** row (Session Media, which replaces the sheet;
-  [media.md](media.md#session-media)), then Compact, Fork, Export (Markdown or JSON),
+  [media.md](media.md#session-media)), above it the **Timers** this session set on its computer, when
+  there are any (`SessionTimersCard`, `SessionTimersClient`, `/api/experimental/automation`): when each
+  runs next, Pause or Resume, Delete after “Delete this timer?”; a refused change is said and undone, then Compact, Fork, Export (Markdown or JSON),
   Pin, Mark as Read/Unread, Mute, Delete. The title's rename target grows downward over the location line to 44 pt
   or more as drawn: the sheet's grabber takes touches just above it.
 - The glass **…** button opens the same actions as a menu
@@ -882,21 +956,20 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
 - **Report a Problem** (Developer Mode only, in the session header's **…** menu): opens a
   small sheet (`ProblemReportSheet`) with an optional note, an off-by-default **Include
   Screenshot** toggle, a one-line summary (`“App logs from the last 10 minutes, this
-  session’s ID, app version and device model”`), **Send** (`openCodePrimaryButton()`,
-  `.confirm` haptic), and **Cancel**. Nothing is uploaded automatically; pressing **Send**
-  uploads the app-wide diagnostics timeline, recent `AppLog` lines, and the previous run
-  (when recent or after an unexpected foreground exit) tagged with the session ID and
-  a hashed server key (`ShareConversation.serverKey(for:)`; never message text, tokens,
-  server addresses, usernames, or pairing codes) to `packages/voice-logs` under
-  `RetryPolicy.send`. It then queues a short `[problem report …]` message (note, report ID,
-  trace link) into the session's family root (else the most recent top-level session)
-  with the full report attached as `report-<id>.md` through the composer's file upload,
-  so the agent reads it with its tools (inline where the server has no uploads), and
-  message IDs derived from the report ID, so a retry can't post twice; a failed upload
-  still sends the report. The
-  sheet shows **Sending…** until both settle, then **Sent** with a short report ID to copy
-  (`.tap` haptic) or **Couldn’t send report** with **Try Again**; a “Sent to session” toast
-  (`.success`, or “Couldn’t send to session” with `.error`) shows over Home.
+  chat’s ID, app version and device model. It goes into your own chat, nowhere else.”`), **Send** (`openCodePrimaryButton()`,
+  `.confirm` haptic), and **Cancel**. Nothing leaves the phone until **Send**, and there is no
+  upload address: the report (the app-wide diagnostics timeline, recent `AppLog` lines, and
+  the previous run when recent or after an unexpected foreground exit, tagged with the session
+  ID and a hashed server key; never message text, tokens, server addresses, usernames, or
+  pairing codes) goes only into the person's own chat, as a short queued `[problem report …]`
+  message to the session's family root (else the most recent top-level session) under
+  `RetryPolicy.send`, with the full report attached as `report-<id>.md` through the composer's
+  file upload (inline where the server has no uploads) and the screenshot as a picture. The
+  message ID is derived from the report ID, so a retry can't post twice. With no chat, Send is
+  off and the sheet points to Troubleshooting's share button. The sheet shows **Sending…**,
+  then **Sent** with a short report ID to copy (`.tap` haptic) or **Couldn’t send report** with
+  **Try Again**; a “Sent to session” toast (`.success`, or “Couldn’t send to session” with
+  `.error`) shows over Home.
 - List actions and deletion exist only for list rows, never subagents, and go through
   Home via `SessionFeature.Action.Delegate`. Child sessions keep “Back to main session”.
 
@@ -1005,7 +1078,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   `Motion.surface`; a swipe's release commits by `MotionRelease.shouldCommit` and settles
   from the finger's speed. Reduce Motion cross-fades, a swipe's release included. Every way
   in sets `HomeFeature.State.isSettingsShown`.
-- Root (D-145 option 2): the connection card; then Appearance, Sessions, Voice, and
+- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Keys, What May It Do (every lasting yes, taken back with a tap), Skills, Connectors, Voice, and
   Notifications; What’s New, **Controls & Shortcuts** (`settings-controls-and-shortcuts`) and
   **Send Feedback** (`settings-feedback`); Server Details while
   that experiment is on; then
@@ -1014,21 +1087,28 @@ window and every path below is off there (`SceneWindows.isSupported`,
   Off for Developer Mode), footer “Unfinished features, diagnostics, and live tuning.”; then
   the version line. The old Advanced page is gone: every experiment is in Experimental and
   Developer holds only the developer tools.
+- **Keys** page (`KeysView`, `KeysFeature`, `OpenCode/Settings/Keys/`): the makers this
+  computer holds a key for (`GET /api/integration`; never the key), **Add a Key** (choose
+  the maker, paste, save) and a pick between several. From away the key door
+  (`KeyDoorFeature`, Let This Phone Add Keys) lets this phone in once; at home the ordinary
+  calls are used. It can add a key and pick one, never read one. Saving asks every chat with
+  no models for them again.
 - In the App Store build (`APP_STORE`, docs/releasing.md#app-store-build) the root is the
   connection card, **Server Details** under it, the preferences, then **Controls & Shortcuts**
   (`settings-controls-and-shortcuts`), **About**
-  (`settings-about`, `AboutView`: version, build, Privacy Policy, Support, Record
+  (`settings-about`, `AboutView`: version, build, Privacy Policy, Open-Source Licenses (`LicensesView`, written by
+  `tools/licenses.py`), Support, Record
   Diagnostics and Troubleshooting), **Send Feedback** (`settings-feedback`) and **Privacy
   Policy** (`settings-privacy-policy`,
   `AppLinks.privacyPolicy`), and the version line. No What’s New, Experimental or Developer.
 - **Controls & Shortcuts** page (`ControlsAndShortcutsView`, `ControlsAndShortcutsFeature`),
   in both builds: where to find every system piece the app ships, so App Review (or anyone)
   can find and try it. Spec: [system-integrations.md](system-integrations.md#controls--shortcuts-page).
-- **Sessions** page (`SessionsSettingsView`, `Settings › Sessions`, D-145 option 2):
+- **Sessions** page (`SessionsSettingsView`, `Settings › Chats`, D-145 option 2):
   regular preferences for the session screen, grouped by where they act.
-  - **Open at Launch** (`settings-open-at-launch`): New Session, Last Session, or the
+  - **Open at Launch** (`settings-open-at-launch`): New Chat, Last Session, or the
     session chosen from its ⋯ menu (see Open at Launch above).
-  - **New Sessions:** **Start In** (`@Shared(.newSessionStart)`, `NewSessionStart`), as Rune
+  - **New Chats:** **Start In** (`@Shared(.newSessionStart)`, `NewSessionStart`), as Rune
     desktop's “New sessions start in”. **Default Directory** (the default) starts a draft
     that names no folder in the folder the server was started in (`GET /api/location`,
     read on every connect into `HomeFeature.Action.defaultDirectoryLoaded` and kept with
@@ -1036,11 +1116,17 @@ window and every path below is off there (`SceneWindows.isSupported`,
     the project with the newest session. A folder asked for (the voice agent, the first
     computer paired) or a restored unsent draft's folder still wins. The footer names the
     folder once known.
+  - **Thinking** (`@Shared(.thinkingView)`): Always Open, Folded or Hidden
+    ([Working line](transcript.md#working-line)). Signed in to RHOBEAR it is the account's
+    (`/v1/account/settings`, key `thinking`): read when Home opens and after a sign-in, sent
+    on a change; one that couldn't be sent waits in `@Shared(.thinkingViewUnsent)`.
   - **Composer:** **Return Key Sends** (`@Shared(.returnKeySends)`, off by default, footer
     `“⌘↩︎ always sends.”`). Return inserts a new line unless enabled. **Send Voice as Audio**
     (`@Shared(.sendVoiceAsAudio)`, off by default per device) sends the recording to
     compatible models on a direct [dictation](composer.md#dictation) send. **Default Agent**
-    follows while Agent Selection is on.
+    follows.
+  - **Sound Effects** (`settings-sound-effects`), off by default
+    ([experiments.md](experiments.md#sound-effects-oc-588-d-142)).
   - Graduated experiments join the section for where they act; a new area gets a section
     here before it gets its own page.
 - **Appearance** page (`AppearanceSettingsView`, `ThemesSettingsView`, `Theme.swift`,
@@ -1050,23 +1136,32 @@ window and every path below is off there (`SceneWindows.isSupported`,
   D-110), pushing **Themes** (`Settings › Appearance › Themes`). On **Themes**, the top of
   the screen is an edge-to-edge live session-timeline stage (`AppearanceTranscriptPreview`,
   rendering real `TranscriptMessageRow` views in the theme's own canvas, D-109) while the
-  curated starter **Theme** list (`System`, `OpenCode`, `Tokyo Night`, `Catppuccin`,
-  `Dracula`, `Rosé Pine`, `GitHub` — generated by `scripts/generate-themes.ts` from
-  `packages/ui/src/theme/themes/*.json`, showing only each theme's three-dot swatch and
+  curated starter **Theme** list (`System`, `OpenRho`, the house skins `Graphite`, `Pink` and
+  `Clear Colors` — generated by `scripts/generate-openrho-theme.py` from `shared/skins/skins.json`;
+  then `Classic`, `Tokyo Night`, `Catppuccin`, `Dracula`, `Rosé Pine`, `GitHub` — generated by
+  `scripts/generate-themes.ts` from `packages/ui/src/theme/themes/*.json`; showing only each theme's three-dot swatch and
   name) scrolls independently below across a progressive-blur soft scroll edge
   (`ThemesSoftEdgeBackdrop`, tunable via `AppearanceTunables`
   `settings.themes.softEdgeHeight`/`.softEdgeBlur` in `.tuningContext(.settings)`). Choosing
   a theme or mode cross-fades the Settings surfaces (`SettingsThemeSurface`), preview, and
   window traits (`AppThemeTrait` with `affectsColorAppearance = true`) live in place without
   cell teardown; `System` delegates directly to UIKit system colours and is pixel-identical
-  to default iOS.
-- **Notifications** page: this iPhone's notification permission; **Server**, whether the
-  server runs the notify plugin (`GET /api/plugin`, read each time the page opens) with
-  **Set Up with OpenCode** while it's missing or not running and **Check Again**; and the
-  **In-App Notices** picker (`Off`, `Needs Input`, `All Activity`). Set Up takes What's
-  New's Try It path: the new-session draft, keeping anything typed, gets
-  `HomeFeature.notifyPluginSetUpPrompt` (`opencode plugin add opencode-mobile-notifications`,
-  dropping the old private-repo entry) for the user to review and send.
+  to default iOS. State colours have names (`ThemePalette.done`, `.waiting`, `.stopped`, `.note`): the
+  system's green, orange, red and blue, or a skin's own, so Clear Colors keeps them apart for every
+  kind of colour blindness. **Light or Dark** (`AppearanceModeMenu`) also stands at the top right of
+  Settings and of You.
+- **Notifications** page (`NotificationSettingsView`, `HomeNotificationsFeature`): one
+  switch for this iPhone and the computer in use, while it's on, a
+  switch per kind (`PushKind`: **It Needs You**, **Finished**, **Something Went Wrong**,
+  **Your Own Claude or Codex Asks**; the computer is told the ones left out as `off`), and **Hide Words on the Lock
+  Screen**. Turning it on asks for iOS's permission when it was never asked, and turning it
+  off removes this phone from that computer (`DELETE /api/experimental/push/device/<ref>`).
+  A computer too old for the route says **Update OpenRho on this computer to get
+  notifications.**; a permission denied in iOS Settings shows **Open iOS Settings**. The
+  **In-App Notices** picker (`Off`, `Needs Input`, `All Activity`) follows. The page's
+  choice is per computer (`SessionNotifications.Saved.settings`, by `persistenceID`) and
+  is only saved once the computer has taken it. The row is hidden while the build has no
+  relay or APNs environment (`SessionNotifications.isAvailable`).
 - **Voice** page (`VoiceSettingsView`, `VoiceSettingsFeature`): the dot scope plays a
   simulated exchange while Voice is on, above the **Voice** switch. For GPT-Live and
   Realtime, one **Voice Provider** row (`VoiceProviderPage.swift`) comes first: who runs
@@ -1083,7 +1178,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   action use the same route availability. The full precedence table is in
   [voice.md](voice.md#engines-and-settings).
 - **Server Details** page (OC-513, D-125 Overview Tiles;
-  `ServerDetails.swift` reducer, `ServerDetailsView.swift`, `ServerDetailsTrays.swift`,
+  `ServerCapabilities.swift` reducer, `ServerDetailsView.swift`, `ServerDetailsTrays.swift`,
   `ServerBrand.swift`): the last row of Settings › Developer (p217), keyed by the server's
   `persistenceID` so a server switch opens a fresh page. One unscoped read each of
   `GET /api/mcp`, `/api/skill`, and `/api/integration` (no `location`, so it never fans out).
@@ -1103,6 +1198,28 @@ window and every path below is off there (`SceneWindows.isSupported`,
   server sends no logos: known services use bundled marks (`mcp-*`, `provider-*` in
   `ProviderIcons.xcassets`), others a monogram tile. The server has no plan or usage route.
   Pull to refresh.
+- **Skills** and **Connectors** pages (`SkillsView.swift`, `ConnectorsView.swift`, both on
+  `ServerCapabilitiesFeature` with `page` `.skills` / `.connectors`): two rows right after
+  What May It Do. Skills reads `GET /api/skill` and lists each skill's name, one line of what
+  it is for, and a switch; `on` missing on an older computer means no switch and the state
+  **On**. A switch moves at once, is locked while
+  `POST /api/experimental/skill/{id}/turn` runs, and goes back with one sentence when it
+  fails; 404 reads “This skill is gone” and rereads the list. Two quick presses: the last wish
+  wins, never two calls at once for one row. Connectors reads `GET /api/mcp` and lists each
+  server's name, its state in words (**Ready**, **Connecting**, **Needs Sign-In**, **Off**,
+  **Couldn’t Connect**) and a switch, on for Ready and Connecting. **Needs Sign-In** offers
+  **Sign In** where today's code can sign in; from away or without an integration it says
+  **Sign in on your computer** / **Change this at your computer**. **Couldn’t Connect** shows
+  its reason on a tap and **Try Again**. From away a phone the computer doesn't know yet gets
+  one **Let This Phone In** row opening `KeyDoorFeature`, then the list loads by itself.
+  Each page says its own words for a first load, a computer that is off, an empty list, and an
+  old computer without the route, with **Try Again** where trying helps; an old list stays
+  while a new one loads. Nothing is added or removed from the phone. A computer that sends `may` with a connector gets a
+  menu under it while it isn't Off: **Allowed**, **Ask**, **Never**, and **Reads** only until one is
+  chosen (`PUT /api/experimental/mcp/{server}/may`); the choice shows at once and is read back from
+  the computer when it refuses. From away **Allowed** says in one sentence what it means and then takes the
+  phone's own lock (`PhoneLock`); **Ask** and **Never** need neither. Without `may` there is no menu. The overview page keeps
+  its look and uses the same reducer.
 - **Experimental** page (`ExperimentalSettingsView`, `Settings › Experimental`): the
   experiments in open groups by `ExperimentalGroup` (Composer, Calls, Drawer, Transcript;
   [experiments.md](experiments.md#settings)), nothing else.
@@ -1113,10 +1230,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   one-line footers: **Recording and Diagnostics** (Developer Mode, Record Diagnostics,
   Include Transcripts and Touch Probe (docs/motion-tooling.md) while recording in Debug and
   TestFlight builds, Motion Watch and Demo Call Audio with one-line row descriptions
-  when Developer Mode is on, and Troubleshooting), **Team Feedback** (enrollment status for
-  `opencode://team/join` links, Replay Tutorial, and Leave Team Feedback, routing three-finger
-  Scrawl recordings and redacted `ProblemReportBundle` diagnostics to the Problems board's
-  Team Feedback queue), while Developer Mode is on **Tuning** (Mac pairing and
+  when Developer Mode is on, and Troubleshooting), while Developer Mode is on **Tuning** (Mac pairing and
   Playgrounds including Onboarding), then **Server Details** (above).
 - **Connection card** (`ConnectionCard`, `ConnectionMonitor`): an EKG of real
   `/api/info` health checks on an LED grid; system green when connected, orange when slow
@@ -1209,7 +1323,7 @@ the contract is <https://blhp.app/docs/feedback.md>, which rejects unknown field
   the page's foot (`.safeAreaBar(edge: .bottom)`, so it stays in reach above the scroll
   edge), labelled by what it does: “Try It” for a prompt (VoiceOver hint “Opens a new
   session with the prompt typed in”), “Open Themes” for a Settings page, “Manage Servers”,
-  “Start a Call” or “Set Up Voice”, “Choose a Model”, “New Session”. Entries without one
+  “Start a Call” or “Set Up Voice”, “Choose a Model”, “New Chat”. Entries without one
   show no button. A smaller change with a `tryIt` opens a page too (the same
   `WhatsNewDetail`); the rest stay plain rows. The button sends
   `WhatsNewFeature.Action.tryTapped(_:from:)` with the entry's ID: a Settings page pushes
@@ -1241,26 +1355,39 @@ the contract is <https://blhp.app/docs/feedback.md>, which rejects unknown field
 
 ## Notifications and the app badge
 
-- Notifications are opt-in and anonymous. Composer sends (never voice delegations)
-  attach `metadata.notification.callbackURL` (`PromptNotification`); the server's notify
-  plugin (`packages/notify-plugin`) encrypts the title, body, session ID and status on
-  the user's server, for this phone. The app automatically exchanges P-256 public keys
-  directly with the plugin over the saved server's HTTPS connection (never via the relay);
-  it uses a saved HTTPS alternate if the current address is HTTP. No additional setting
-  or pairing code. With no secure enrollment, the updated plugin sends only a generic alert.
+- Notifications are opt-in and anonymous. The computer sends them by itself, for every
+  chat: this phone signs up at `PUT /api/experimental/push/device/<ref>` with its sealed
+  relay callback, the callback's expiry, its model name, its level (`all` or `attention`)
+  and its P-256 public key, and the computer answers its own key. `SessionNotifications`
+  signs up after a connection is there and the permission stands (`register`), when the
+  permission is granted, and when the choice changes; a change of the APNs token signs up
+  anew. Only a computer that answered its public key and took ours is counted as signed
+  up; a refused sign-up leaves the phone's choice as it was and is tried again on the
+  next connection. Removing a computer tells it this phone is gone, once, without waiting
+  (`forget`).
 - The stateless relay (`anomalyco/opencode-notify-relay`) receives a sealed callback on `/v2/notify`
-  and forwards only ciphertext and a random ref under “OpenCode” / “New activity”. The
+  and forwards only ciphertext and a ref under “OpenRho” / “New activity”. The
   notification extension authenticates and decrypts locally before showing a preview or
-  counting it. A failed or unavailable key leaves the placeholder; a tap routes only
-  from verified content. Removing the server forgets the ref, key and cached callback.
+  counting it (`NotificationCrypto.open` → `PushMessage` → `PushShown`). A failed or
+  unavailable key leaves the placeholder; a tap routes only from verified content.
+  Removing the server forgets the ref, key and cached callback.
   The app reads keys off the main actor (`NotificationKeysClient`) and caches each
-  ref's derived key until it is paired again or removed. Clearing delivered
-  notifications reads the session from the `<ref>:<sessionID>` thread the extension
-  wrote after verifying, decrypting only when it isn't there.
-  Empty `NOTIFY_RELAY_URL` hides notifications. OpenRho ships it empty until it runs its own relay;
-  Settings then shows Notifications as "Not available yet" (`settings-notifications-unavailable`). The share sheet keeps and sends no relay callback either
-  (`ShareCredentials.keepsRelayCallbacks`), including one an earlier install saved. Older plugins do not understand v2 URLs;
-  deploy the relay first, then update the plugin and app. See the relay's README for its protocol.
+  ref's derived key until it is signed up again or removed. A silent push
+  (`didReceiveRemoteNotification`) opens the box; a `clear` removes the notifications it
+  names (`DeliveredNotifications.clear`) and the handler is always called. A tap opens
+  `message.sessionID`; without one, or with a box that cannot be opened, the app just
+  opens. Clearing delivered notifications reads the session from the `<ref>:<sessionID>`
+  thread the extension wrote after verifying, decrypting only when it isn't there. `PushLedger` (the App
+  Group's defaults) keeps a later `time` and remembers a clear for a day: a message older
+  than its clear shows silent and passive as “Already answered”, and a cleared session leaves
+  the badge ledger once none of its notifications is left.
+  Empty `NOTIFY_RELAY_URL` hides notifications, and their row in Settings. OpenRho ships it empty until it
+  runs its own relay. The share sheet keeps and sends no relay callback, including one an
+  earlier install saved. See the relay's README for its protocol.
+  The ref is this phone's ID at that computer: once the computer let the phone in, both work it
+  out from their two public keys (`KeyDoor.pushID`), so from away a phone can only sign itself up
+  or off; before that it is random and works at home only. When the ID changes, the old one is
+  dropped at the computer at the next sign-up (`dropRetired`).
 - The app badge (`AppIconBadge.swift`) is Catch Up's count for the server in use.
   Publish `appBadgeLedger` only once list and attention reads have settled on a live
   connection, so outages hold the last count. Permission requests include `.badge`, and

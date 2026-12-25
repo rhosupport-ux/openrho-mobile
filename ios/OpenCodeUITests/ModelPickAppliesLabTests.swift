@@ -152,7 +152,7 @@ final class ModelPickAppliesLabTests: SessionLabUITestCase {
     _ = try await fixture(path: "/lab/models", body: ["catalog": "picker"])
     _ = try await fixture(path: "/lab/other-session", body: ["action": "add"])
     launch(arguments: interfaceStyleArguments("dark") + ["-lab-reset-model-preferences"])
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
       tap(drawerRow(root))

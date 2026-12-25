@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import CoreFoundation
 import Foundation
 import notify
@@ -453,7 +455,7 @@ final class LabCompareTests: SessionLabUITestCase {
   /// seconds in.
   func testLongRunningShellWorkingLine() async throws {
     try await openLabSession("move-background")
-    let working = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch
+    let working = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch
     XCTAssertTrue(working.waitForExistence(timeout: 10))
     try await markSyncPoint(.now)
     try await Task.sleep(for: .seconds(6))
@@ -481,12 +483,12 @@ final class LabCompareTests: SessionLabUITestCase {
     try await markSyncEnd()
   }
 
-  /// The drawer's footer at rest (OC-477): New Session's symbol against the
+  /// The drawer's footer at rest (OC-477): New Chat's symbol against the
   /// pill's leading end. One mark once the drawer has settled.
   func testOpticalInsetsDrawer() async throws {
     try await openLabSession("background-work")
     try await openDrawer()
-    let newSession = button("New Session")
+    let newSession = button("New Chat")
     try await waitUntilStill([newSession])
     try await Task.sleep(for: .seconds(0.6))
     try await markSyncPoint(.now)
@@ -639,7 +641,7 @@ final class LabCompareTests: SessionLabUITestCase {
     try await markSyncPoint()
     tap(button("Send message"))
     XCTAssertTrue(app.staticTexts["Final streamed message"].waitForExistence(timeout: 15))
-    try await waitUntil(timeout: 8) { !self.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch.exists }
+    try await waitUntil(timeout: 8) { !self.app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch.exists }
     try await Task.sleep(for: .seconds(1.5))
     try await markSyncEnd()
   }
@@ -776,7 +778,7 @@ final class LabCompareTests: SessionLabUITestCase {
     // Relaunched on the other session, the lab session has nothing cached.
     app.terminate()
     launch()
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     try await Task.sleep(for: .seconds(3))
     try await returnThroughTheDrawer(to: "ses_approval_root", marked: true)
     try await Task.sleep(for: .seconds(2))
@@ -800,7 +802,7 @@ final class LabCompareTests: SessionLabUITestCase {
   func returnThroughTheDrawer(to sessionID: String, marked: Bool = false, openPause: Double = 0.8) async throws {
     let row = drawerRow(sessionID)
     if marked { try await markSyncPoint() }
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitUntil(timeout: 8) { row.exists && row.isHittable }
     try await Task.sleep(for: .seconds(openPause))
     if marked { try await markSyncPoint() }
@@ -889,7 +891,7 @@ final class LabCompareTests: SessionLabUITestCase {
     try await Task.sleep(for: .seconds(0.8))
     try await markSyncPoint()
     tap(send)
-    XCTAssertTrue(app.staticTexts["Working"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["working-line"].waitForExistence(timeout: 5))
     try await Task.sleep(for: .seconds(1.5))
     message.typeText("Use the staging bucket instead")
     try await waitUntil(timeout: 4) { send.label == "Steer message" && send.isEnabled }
@@ -1025,7 +1027,7 @@ final class LabCompareTests: SessionLabUITestCase {
     try await Task.sleep(for: .seconds(0.8))
     try await returnThroughTheDrawer(to: "ses_lab_other_upload")
     let row = drawerRow("ses_approval_root")
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitUntil(timeout: 8) { row.exists && row.isHittable }
     try await Task.sleep(for: .seconds(0.6))
     _ = try await fixture(path: "/lab/queue-tail", body: ["count": 0, "pageDelayMs": 1800])
@@ -1045,7 +1047,7 @@ final class LabCompareTests: SessionLabUITestCase {
     try await Task.sleep(for: .seconds(0.8))
     try await returnThroughTheDrawer(to: "ses_lab_other_upload")
     let row = drawerRow("ses_approval_root")
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitUntil(timeout: 8) { row.exists && row.isHittable }
     try await Task.sleep(for: .seconds(0.6))
     _ = try await fixture(path: "/lab/queue-tail", body: ["count": 0, "pageDelayMs": 1800])
@@ -1087,7 +1089,7 @@ final class LabCompareTests: SessionLabUITestCase {
     let drawerTitle = app.descendants(matching: .any)["drawer-title"]
     XCTAssertTrue(drawerTitle.waitForExistence(timeout: 5))
     tap(drawerTitle)
-    let deadServer = app.buttons["Server 1"].exists ? app.buttons["Server 1"] : app.switches["Server 1"]
+    let deadServer = app.buttons["Computer 1"].exists ? app.buttons["Computer 1"] : app.switches["Computer 1"]
     XCTAssertTrue(deadServer.waitForExistence(timeout: 5))
     tap(deadServer)
 
@@ -1163,7 +1165,7 @@ final class LabCompareTests: SessionLabUITestCase {
   func testDrawerDotArrival() async throws {
     try await openLabSession("intro", launchArguments: interfaceStyleArguments(LabCompare.appearance ?? "dark"))
     XCTAssertTrue(transcriptList.waitForExistence(timeout: 10))
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     XCTAssertTrue(openSessions.waitForExistence(timeout: 5))
     _ = try await fixture(path: "/lab/other-session", body: ["action": "add"])
     try await waitUntilStill([openSessions])
@@ -1184,7 +1186,7 @@ final class LabCompareTests: SessionLabUITestCase {
     XCTAssertTrue(text(containing: "Review detail 12:").waitForExistence(timeout: 10))
     try await Task.sleep(for: .seconds(1))
 
-    let header = button("Open sessions").frame.maxY
+    let header = button("Open chats").frame.maxY
     let middle = transcriptList.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
     let anchorText = "Review detail 8:"
     for _ in 0..<15 {
@@ -1235,7 +1237,7 @@ final class LabCompareTests: SessionLabUITestCase {
     // so cold keyboard launch does not jitter the recorded open transition.
     let origin = app.coordinate(withNormalizedOffset: .zero)
     origin.withOffset(CGVector(dx: search.frame.midX, dy: search.frame.midY)).tap()
-    let field = app.textFields["Search sessions"]
+    let field = app.textFields["Search chats"]
     XCTAssertTrue(field.waitForExistence(timeout: 3))
     XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(450))
@@ -1453,7 +1455,7 @@ final class LabCompareTests: SessionLabUITestCase {
       arguments: interfaceStyleArguments(LabCompare.appearance ?? "dark"),
       environment: env
     )
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     try await openDrawer()
     let catchUp = app.buttons["drawer-catch-up"]
     let whatsNew = app.buttons["drawer-whats-new"]

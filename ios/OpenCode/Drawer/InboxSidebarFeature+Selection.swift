@@ -107,7 +107,7 @@ extension InboxSidebarFeature {
       AppLog.network.notice("Bulk archive failed count=\(failures.count) of=\(archived.count + failures.count): \(first.error.logSummary)")
       let message = failures.count == 1
         ? "Couldn’t archive “\(first.title)”. \(first.error.message)"
-        : "Couldn’t archive \(failures.count) sessions. \(first.error.message)"
+        : "Couldn’t archive \(failures.count) chats. \(first.error.message)"
       return failed(&state, message)
 
     case .selectAllTapped, .readTapped, .muteTapped, .archiveTapped, .deleteTapped, .deleteConfirmed, .deleteFinished:
@@ -187,7 +187,9 @@ extension HomeFeature {
       }
       // Muted cards leave the stack unless one is on screen.
       state.reconcileCatchUp()
-      return .none
+      let sessionNotifications = sessionNotifications
+      let server = state.server
+      return .run { _ in await sessionNotifications.syncMuted(server) }
 
     case .archiveTapped:
       let selected = state.inboxSidebarSelectedSessions()
@@ -256,7 +258,7 @@ extension HomeFeature {
       }
       state.deletionError = failures.count == 1
         ? "Couldn’t delete “\(first.backup.session.title)”. \(first.error.message)"
-        : "Couldn’t delete \(failures.count) sessions. \(first.error.message)"
+        : "Couldn’t delete \(failures.count) chats. \(first.error.message)"
       haptics.play(.error)
       return .run { send in
         try await clock.sleep(for: .seconds(3))

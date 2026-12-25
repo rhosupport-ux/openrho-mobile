@@ -17,6 +17,8 @@ import UIKit.UIGestureRecognizerSubclass
 struct DrawerRowInteraction {
   var sessionID: String
   var reorderable: Bool = true
+  /// A hold opens a menu. Another computer's chat has none to open.
+  var holdsMenu: Bool = true
   var pinDrag: DrawerPinDrag? = nil
   var select: () -> Void
   /// A finger rested on the row (`Coordinator.pressDelay`) ahead of a tap;
@@ -36,7 +38,9 @@ struct DrawerRowInteraction {
     coordinator.rowView = view
     Coordinator.coordinators.add(coordinator)
     view.sessionID = coordinator.row.sessionID
-    view.addInteraction(UIContextMenuInteraction(delegate: coordinator))
+    if coordinator.row.holdsMenu {
+      view.addInteraction(UIContextMenuInteraction(delegate: coordinator))
+    }
     let drag = UIDragInteraction(delegate: coordinator)
     drag.isEnabled = coordinator.row.reorderable
     view.addInteraction(drag)
@@ -56,6 +60,7 @@ struct DrawerRowInteraction {
   }
 
   final class DrawerRowView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var sessionID = ""
     var onAttach: (() -> Void)?
     /// Leaving the window (the drawer's list dropped it) ends any hold.
@@ -87,6 +92,7 @@ struct DrawerRowInteraction {
   /// the row but never opens its menu (the finger lifted early) still
   /// releases the lift.
   final class LiftTouchObserver: UIGestureRecognizer {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     /// The row's view, and whether the touch is the hold's first finger.
     private let began: (UIView?, Bool) -> Void
     private let ended: (_ cancelled: Bool) -> Void
@@ -130,6 +136,7 @@ struct DrawerRowInteraction {
     UIGestureRecognizerDelegate
   {
     final class DraggedPin {
+      nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
       let id: String
       /// The preview is animating into the gap; the row reappears when it lands.
       var landing = false
@@ -140,8 +147,11 @@ struct DrawerRowInteraction {
     init(row: DrawerRowInteraction) { self.row = row }
     @objc func selectRow() { row.select() }
 
-    isolated deinit {
-      releaseHeld()
+    // swiftlang/swift#88036; see ConnectionMonitor
+    nonisolated deinit {
+      cleanUpOnMain {
+        releaseHeld()
+      }
     }
 
     /// The observer watches alongside every other recognizer on the row.
@@ -972,6 +982,7 @@ struct StackEntry {
 /// surface casts the dragged row's shadow (`drawer.pin.liftShadow`), so it
 /// reads as lifted on a white drawer too; the dragged row casts its own.
 final class DrawerLiftView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let surface = UIView()
   private let content: UIImageView
 

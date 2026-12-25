@@ -26,17 +26,29 @@ struct VoiceSettingsFeature {
     @Shared(.callVoice) var callVoice = .default
     @Shared(.raiseToTalk) var raiseToTalk = false
     @Shared(.callSoundPack) var callSoundPack
+    @Shared(.voiceTurns) var voiceTurns
+    @Shared(.listenSpeed) var listenSpeed
     @Shared(.openAIAPIKey) var openAIAPIKey: String?
     @Shared(.xaiAPIKey) var xaiAPIKey: String?
     @Shared(.verifiedVoiceKeyFingerprint) var verifiedKeyFingerprint: String?
-    /// Rho Omni's configuration and last catalog answer, for its Settings row.
-    @Shared(.rhoVoiceCredential) var rhoVoiceCredential
-    @Shared(.rhoVoiceCatalogAnswer) var rhoVoiceCatalogAnswer: RhoVoiceCatalogAnswer?
-    @Shared(.rhoVoiceEntitlement) var rhoVoiceEntitlement: RhoVoiceEntitlement?
+    @Shared(.talkWay) var talkWay
+    @Shared(.voiceMakersByServer) var voiceMakersByServer: [String: VoiceMakerPicks]
+    /// The computer's makers, as it last answered.
+    var makersAnswer: VoiceMakersAnswer = .noAnswer
+    /// Each maker's models, as it last answered, by maker.
+    var makerModels: [String: VoiceMakerModelsAnswer] = [:]
+    /// Each model's voices, by "maker|model".
+    var makerVoices: [String: VoiceMakerVoicesAnswer] = [:]
+    /// The sample playing now, by "maker|model|voice": a second tap stops it.
+    var previewingMakerVoice: String?
+    var makerSampleError: String?
     var isEditingKey = false
     var revealsKey = false
     var isCheckingKey = false
     var keyVerificationError: String?
+    /// Your OpenAI Account is on screen: the key edited there is OpenAI's,
+    /// whatever model calls use.
+    var showsOpenAIAccount = false
     var previewingVoice: CallVoice?
     var previewError: String?
     init(server: OpenCodeServer? = nil, sessions: [OpenCodeSession] = []) {
@@ -44,8 +56,13 @@ struct VoiceSettingsFeature {
       self.sessions = sessions
     }
 
+    /// The model whose key is edited and verified.
+    var keyEngine: VoiceEngine {
+      showsOpenAIAccount && voiceEngine.provider != .openAI ? .gptLive : voiceEngine
+    }
+
     var activeProvider: VoiceProvider {
-      voiceEngine.provider
+      keyEngine.provider
     }
 
     /// The model alone while Voice Provider names who runs it.
@@ -54,17 +71,28 @@ struct VoiceSettingsFeature {
     }
 
     /// The Voice Provider row stands in for the key row. Grok always uses
-    /// this iPhone's xAI key, so it keeps its key row; Rho Omni keeps its own
-    /// RHOBEAR Omni setup row (gateway, account, catalog) instead.
-    var showsProviderRow: Bool { voiceEngine != .grok && voiceEngine != .rhobearOmni }
+    /// this iPhone's xAI key, so it keeps its key row.
+    var showsProviderRow: Bool { voiceEngine != .grok }
 
-    /// Rho Omni's availability, from configuration and the catalog probe only.
-    var rhoVoiceAvailability: RhoVoiceAvailability {
-      RhoVoiceAvailability.resolve(
-        gateway: rhoVoiceCredential.gateway, token: rhoVoiceCredential.token,
-        answer: rhoVoiceCatalogAnswer, entitlement: rhoVoiceEntitlement
-      )
+    var offersFreeTalk: Bool {
+      @Dependency(\.freeTalk) var freeTalk
+      return freeTalk.isOffered()
     }
+
+    /// Calls run on this device alone; `route` is the way with a key.
+    var talksFree: Bool { TalkWay.isFree(talkWay, hasPhoneKey: hasOpenAIKey, voiceServer: voiceServer) }
+
+    /// A live voice model could take a call now.
+    var ownKeyIsReady: Bool { showsProviderRow ? providerCatalog.active.isReady : route.isAvailable }
+
+    /// What the person picked for `part` on the computer in front.
+    func makerPick(_ part: VoiceMakerPart) -> VoiceMakerPick? {
+      guard let server = connectedServer else { return nil }
+      return voiceMakersByServer[server.persistenceID]?[part]
+    }
+
+    /// Whether the computer knows the makers at all: a 404 shows today's page.
+    var showsVoiceMakers: Bool { makersAnswer.showsMakers }
 
     var serverVoiceSupport: ServerVoiceSupport {
       broker.support(in: serverVoiceSupportByServer)
@@ -73,8 +101,7 @@ struct VoiceSettingsFeature {
     var route: VoiceRoute {
       broker.route(
         engine: voiceEngine, support: serverVoiceSupport, hasOpenAIKey: hasOpenAIKey,
-        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-        rhoVoiceReady: rhoVoiceAvailability.isReady
+        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       )
     }
 
@@ -83,12 +110,12 @@ struct VoiceSettingsFeature {
     }
 
     var activeAPIKey: String {
-      (voiceEngine.apiKey(openAI: openAIAPIKey, xAI: xaiAPIKey) ?? "")
+      (keyEngine.apiKey(openAI: openAIAPIKey, xAI: xaiAPIKey) ?? "")
         .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     var isActiveKeyVerified: Bool {
-      voiceEngine.hasVerifiedAPIKey(
+      keyEngine.hasVerifiedAPIKey(
         openAI: openAIAPIKey,
         xAI: xaiAPIKey,
         verifiedFingerprint: verifiedKeyFingerprint
@@ -99,7 +126,7 @@ struct VoiceSettingsFeature {
       if case let .server(providerName) = keySource {
         return .onServer(providerName: providerName)
       }
-      if keySource == .openCode { return .onServer(providerName: "OpenCode") }
+      if keySource == .openCode { return .onServer(providerName: "Signed In") }
       guard !activeAPIKey.isEmpty else { return .missing }
       if isCheckingKey { return .checking }
       if keyVerificationError != nil { return .invalid }
@@ -125,6 +152,7 @@ struct VoiceSettingsFeature {
     case task
     case voiceModeEnabledChanged(Bool)
     case voiceEngineChanged(VoiceEngine)
+    case talkWaySelected(TalkWay)
     case routeChanged
     case keyRowTapped
     case apiKeyEdited(String)
@@ -138,11 +166,27 @@ struct VoiceSettingsFeature {
     case voicePickerDisappeared
     case raiseToTalkChanged(Bool)
     case callSoundPackSelected(VoiceCallSoundPack)
+    case turnsChanged(VoiceTurns)
+    case listenSpeedPicked(Double)
     case providerPageAppeared
+    case openAIAccountShown(Bool)
     case voiceModelsLoaded(serverID: String, asked: Int, ServerVoiceModelsAnswer)
     case voiceDelegatorChoiceChanged(VoiceDelegatorChoice)
     case delegatorPageAppeared
     case delegatorSessionsLoaded([OpenCodeSession])
+    case makersAsked
+    case makersLoaded(VoiceMakersAnswer)
+    case makerModelsAsked(String)
+    case makerModelsLoaded(maker: String, VoiceMakerModelsAnswer)
+    case makerVoicesAsked(maker: String, model: String)
+    case makerVoicesLoaded(maker: String, model: String, VoiceMakerVoicesAnswer)
+    case makerChoiceMade(part: VoiceMakerPart, VoiceMakerPick)
+    case makerChoiceCleared(VoiceMakerPart)
+    case makerSampleTapped(maker: VoiceMaker, model: String, voice: VoiceMakerVoice)
+    case makerSampleFinished
+    case makerSampleFailed(String)
+    case makerSampleStopped
+    case makerKeyPageOpened(String)
   }
 
   nonisolated enum CancelID: Hashable, Sendable {
@@ -150,6 +194,10 @@ struct VoiceSettingsFeature {
     case voicePreview
     case voiceModels(serverID: String)
     case delegatorSessions
+    case makers
+    case makerModels(String)
+    case makerVoices(String)
+    case makerSample
   }
 
   @Dependency(\.continuousClock) private var clock
@@ -157,14 +205,17 @@ struct VoiceSettingsFeature {
   @Dependency(\.voicePreview) private var voicePreview
   @Dependency(\.serverVoice) var serverVoice
   @Dependency(\.openCodeClient) private var openCodeClient
+  @Dependency(\.computerSpeech) private var computerSpeech
+  @Dependency(\.openURL) private var openURL
 
   var body: some Reducer<State, Action> {
     Reduce { state, action in
       switch action {
       case .task:
         let voiceServers = checkVoiceServers([state.connectedServer].compactMap { $0 })
-        guard state.voiceModeEnabled, state.keySource.isPhoneKey else { return voiceServers }
-        return .merge(voiceServers, verifyCurrentKey(state: &state, debounce: true))
+        let makers = askMakers(&state)
+        guard state.voiceModeEnabled, state.keySource.isPhoneKey else { return .merge(voiceServers, makers) }
+        return .merge(voiceServers, makers, verifyCurrentKey(state: &state, debounce: true))
 
       case let .voiceModeEnabledChanged(on):
         if state.voiceModeEnabled != on {
@@ -183,26 +234,12 @@ struct VoiceSettingsFeature {
         guard state.keySource.isPhoneKey else { return .none }
         return verifyCurrentKey(state: &state, debounce: true)
 
+      case let .talkWaySelected(way):
+        if state.talkWay != way { state.$talkWay.withLock { $0 = way } }
+        return .none
+
       case let .voiceEngineChanged(engine):
-        @Shared(.voiceEngineMigratedToGPTLive) var migrated = false
-        if !migrated {
-          $migrated.withLock { $0 = true }
-        }
-        let previousProvider = state.activeProvider
-        if state.voiceEngine != engine {
-          state.$voiceEngine.withLock { $0 = engine }
-        }
-        if previousProvider != engine.provider {
-          state.revealsKey = false
-        }
-        state.isCheckingKey = false
-        state.keyVerificationError = nil
-        state.previewError = nil
-        let stopEffect = stopPreview(&state)
-        guard state.voiceModeEnabled, state.keySource.isPhoneKey else {
-          return .merge(.cancel(id: CancelID.verifyKey), stopEffect)
-        }
-        return .merge(stopEffect, verifyCurrentKey(state: &state, debounce: true))
+        return pick(engine, state: &state)
 
       case .routeChanged:
         if !state.keySource.isPhoneKey {
@@ -223,10 +260,26 @@ struct VoiceSettingsFeature {
         return .none
 
       case let .apiKeyEdited(rawValue):
-        // The selected model's provider: Your OpenAI Account edits it while a server takes calls too.
-        let provider = state.activeProvider
         let trimmed = rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
         let saved = trimmed.isEmpty ? nil : trimmed
+        // One field for every key: it says whose it is, and calls move to that maker's model.
+        let owner = VoiceKeyOwner(key: trimmed)
+        if let refusal = owner?.refusal(onAccountPage: state.showsOpenAIAccount) {
+          // Typed rather than pasted, its first letters were kept as an OpenAI key.
+          if let begun = state.openAIAPIKey, trimmed.hasPrefix(begun) { state.$openAIAPIKey.withLock { $0 = nil } }
+          state.isCheckingKey = false
+          state.keyVerificationError = refusal
+          return .cancel(id: CancelID.verifyKey)
+        }
+        var move = Effect<Action>.none
+        if let engine = owner?.engine, engine.provider != state.activeProvider {
+          // Typed rather than pasted, its first letters went to the other maker's key.
+          if let begun = state.openAIAPIKey, trimmed.hasPrefix(begun) { state.$openAIAPIKey.withLock { $0 = nil } }
+          if let begun = state.xaiAPIKey, trimmed.hasPrefix(begun) { state.$xaiAPIKey.withLock { $0 = nil } }
+          move = pick(engine, state: &state)
+        }
+        // The selected model's provider: Your OpenAI Account edits it while a server takes calls too.
+        let provider = state.activeProvider
         switch provider {
         case .openAI:
           if state.openAIAPIKey != saved {
@@ -236,7 +289,7 @@ struct VoiceSettingsFeature {
           if state.xaiAPIKey != saved {
             state.$xaiAPIKey.withLock { $0 = saved }
           }
-        // Rho Omni has no phone key: its account lives in RHOBEAR Omni settings.
+        // RHOBEAR's own voice never takes a key.
         case .rhobear:
           break
         }
@@ -249,8 +302,8 @@ struct VoiceSettingsFeature {
             stopPreview(&state)
           )
         }
-        guard state.voiceModeEnabled else { return .cancel(id: CancelID.verifyKey) }
-        return verifyCurrentKey(state: &state, debounce: true)
+        guard state.voiceModeEnabled else { return .merge(move, .cancel(id: CancelID.verifyKey)) }
+        return .merge(move, verifyCurrentKey(state: &state, debounce: true))
 
       case .toggleRevealKeyTapped:
         state.revealsKey.toggle()
@@ -263,7 +316,7 @@ struct VoiceSettingsFeature {
         return verifyCurrentKey(state: &state, debounce: false)
 
       case let .keyVerificationFinished(key, model, result):
-        guard state.activeAPIKey == key, state.voiceEngine.modelID == model else {
+        guard state.activeAPIKey == key, state.keyEngine.modelID == model else {
           return .none
         }
         state.isCheckingKey = false
@@ -332,6 +385,20 @@ struct VoiceSettingsFeature {
         state.$callSoundPack.withLock { $0 = pack }
         return .none
 
+      case let .turnsChanged(turns):
+        guard state.voiceTurns != turns else { return .none }
+        state.$voiceTurns.withLock { $0 = turns }
+        return .none
+
+      case let .listenSpeedPicked(speed):
+        guard state.listenSpeed != speed else { return .none }
+        state.$listenSpeed.withLock { $0 = speed }
+        return .none
+
+      case let .openAIAccountShown(shown):
+        state.showsOpenAIAccount = shown
+        return .none
+
       case .providerPageAppeared:
         return checkVoiceServers(state.otherSavedServers)
 
@@ -355,8 +422,144 @@ struct VoiceSettingsFeature {
       case let .delegatorSessionsLoaded(sessions):
         state.sessions = sessions
         return .none
+
+      case .makersAsked:
+        return askMakers(&state)
+
+      case let .makersLoaded(answer):
+        state.makersAnswer = answer
+        return .none
+
+      case let .makerModelsAsked(maker):
+        guard let server = state.connectedServer else { return .none }
+        return .run { [computerSpeech] send in
+          let answer = await computerSpeech.models(server, maker)
+          await send(.makerModelsLoaded(maker: maker, answer))
+        }
+        .cancellable(id: CancelID.makerModels(maker), cancelInFlight: true)
+
+      case let .makerModelsLoaded(maker, answer):
+        state.makerModels[maker] = answer
+        return .none
+
+      case let .makerVoicesAsked(maker, model):
+        guard let server = state.connectedServer else { return .none }
+        let key = VoiceMakerSample.key(maker: maker, model: model, voice: "")
+        return .run { [computerSpeech] send in
+          let answer = await computerSpeech.voices(server, maker, model)
+          await send(.makerVoicesLoaded(maker: maker, model: model, answer))
+        }
+        .cancellable(id: CancelID.makerVoices(key), cancelInFlight: true)
+
+      case let .makerVoicesLoaded(maker, model, answer):
+        state.makerVoices[VoiceMakerSample.key(maker: maker, model: model, voice: "")] = answer
+        return .none
+
+      case let .makerChoiceMade(part, pick):
+        guard let server = state.connectedServer else { return .none }
+        state.$voiceMakersByServer.withLock { picks in
+          var forServer = picks[server.persistenceID] ?? VoiceMakerPicks()
+          forServer[part] = pick
+          picks[server.persistenceID] = forServer
+        }
+        state.makerSampleError = nil
+        return stopMakerSample(&state)
+
+      case let .makerChoiceCleared(part):
+        guard let server = state.connectedServer else { return .none }
+        state.$voiceMakersByServer.withLock { picks in
+          guard var forServer = picks[server.persistenceID] else { return }
+          forServer[part] = nil
+          picks[server.persistenceID] = forServer.isEmpty ? nil : forServer
+        }
+        return stopMakerSample(&state)
+
+      case let .makerSampleTapped(maker, model, voice):
+        guard let server = state.connectedServer else { return .none }
+        let key = VoiceMakerSample.key(maker: maker.id, model: model, voice: voice.id)
+        if state.previewingMakerVoice == key { return stopMakerSample(&state) }
+        state.previewingMakerVoice = key
+        state.makerSampleError = nil
+        return .run { [computerSpeech] send in
+          do {
+            // The maker's own recording costs nothing.
+            let clip = if let address = voice.sample {
+              try await computerSpeech.sample(address)
+            } else {
+              try await computerSpeech.speak(server, VoiceSpeechRequest(
+                maker: maker.id, model: model, voice: voice.id, text: VoiceMakerWire.sampleText
+              ))
+            }
+            try await computerSpeech.play(clip)
+            await send(.makerSampleFinished)
+          } catch is CancellationError {
+            return
+          } catch {
+            guard !Task.isCancelled else { return }
+            AppLog.voice.error("Voice maker sample failed: \(VoiceCallUserMessage.diagnosticSummary(for: error))")
+            await send(.makerSampleFailed(VoiceMakerSay.why(error, maker: maker.name)))
+          }
+        }
+        .cancellable(id: CancelID.makerSample, cancelInFlight: true)
+
+      case .makerSampleFinished:
+        state.previewingMakerVoice = nil
+        return .none
+
+      case let .makerSampleFailed(why):
+        state.previewingMakerVoice = nil
+        state.makerSampleError = why
+        return .none
+
+      case .makerSampleStopped:
+        state.makerSampleError = nil
+        return stopMakerSample(&state)
+
+      case let .makerKeyPageOpened(address):
+        guard let url = URL(string: address) else { return .none }
+        return .run { _ in await openURL(url) }
       }
     }
+  }
+
+  private func askMakers(_ state: inout State) -> Effect<Action> {
+    guard let server = state.connectedServer else { return .none }
+    return .run { [computerSpeech] send in
+      let answer = await computerSpeech.makers(server)
+      await send(.makersLoaded(answer))
+    }
+    .cancellable(id: CancelID.makers, cancelInFlight: true)
+  }
+
+  private func stopMakerSample(_ state: inout State) -> Effect<Action> {
+    guard state.previewingMakerVoice != nil else { return .none }
+    state.previewingMakerVoice = nil
+    return .merge(
+      .cancel(id: CancelID.makerSample),
+      .run { [computerSpeech] _ in await computerSpeech.stop() }
+    )
+  }
+
+  private func pick(_ engine: VoiceEngine, state: inout State) -> Effect<Action> {
+    @Shared(.voiceEngineMigratedToGPTLive) var migrated = false
+    if !migrated {
+      $migrated.withLock { $0 = true }
+    }
+    let previousProvider = state.activeProvider
+    if state.voiceEngine != engine {
+      state.$voiceEngine.withLock { $0 = engine }
+    }
+    if previousProvider != engine.provider {
+      state.revealsKey = false
+    }
+    state.isCheckingKey = false
+    state.keyVerificationError = nil
+    state.previewError = nil
+    let stopEffect = stopPreview(&state)
+    guard state.voiceModeEnabled, state.keySource.isPhoneKey else {
+      return .merge(.cancel(id: CancelID.verifyKey), stopEffect)
+    }
+    return .merge(stopEffect, verifyCurrentKey(state: &state, debounce: true))
   }
 
   private func stopPreview(_ state: inout State) -> Effect<Action> {
@@ -372,7 +575,7 @@ struct VoiceSettingsFeature {
 
   private func verifyCurrentKey(state: inout State, debounce: Bool) -> Effect<Action> {
     let key = state.activeAPIKey
-    let model = state.voiceEngine.modelID
+    let model = state.keyEngine.modelID
     guard !key.isEmpty else {
       state.isCheckingKey = false
       state.keyVerificationError = nil
@@ -419,369 +622,6 @@ struct VoiceSettingsFeature {
   }
 }
 
-/// Voice: its own page, with the call's dot scope at rest above the switch,
-/// model, provider key, voice, and options.
-struct VoiceSettingsView: View {
-  var server: OpenCodeServer? = nil
-  var sessions: [OpenCodeSession] = []
-  /// The page under Voice a failed call's card opens.
-  var opensPage: VoiceSettingsPage? = nil
-  var send: (HomeFeature.SettingsAction) -> Void = { _ in }
-
-  var body: some View {
-    AdvancedSettingsView(server: server, sessions: sessions, opensPage: opensPage, send: send)
-      .navigationTitle("Voice")
-      .screenName("Settings › Voice")
-  }
-}
-
-/// The Voice page's content:
-/// 1. Enable Voice
-/// 2. The Voice Provider row (`VoiceProviderSettingsRow`) and Model; for
-///    Grok, Model (provider plus model) and its xAI Key row. Then Voice
-/// 3. Options: Raise to Talk and Call History
-struct AdvancedSettingsView: View {
-  var send: (HomeFeature.SettingsAction) -> Void = { _ in }
-  /// A failed call's card: the Voice Provider page, or Your OpenAI Account
-  /// under it, pushed on arrival.
-  var opensPage: VoiceSettingsPage?
-  /// What the page's store is first made with.
-  private let server: OpenCodeServer?
-  private let sessions: [OpenCodeSession]
-  @State private var showsProvider = false
-  @State private var openedPage = false
-  @Environment(\.raiseToEar) private var raiseToEar
-  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-  @Environment(\.accessibilityReduceMotion) private var reducedMotion
-  @State private var storeSlot = MadeOnce<StoreOf<VoiceSettingsFeature>>()
-
-  init(
-    server: OpenCodeServer? = nil,
-    sessions: [OpenCodeSession] = [],
-    opensPage: VoiceSettingsPage? = nil,
-    send: @escaping (HomeFeature.SettingsAction) -> Void = { _ in }
-  ) {
-    self.send = send
-    self.opensPage = opensPage
-    self.server = server
-    self.sessions = sessions
-  }
-
-  /// Made once for the page's lifetime: this `init` runs on every render of
-  /// the page above, and a store built here opened its shared keys each time.
-  private var store: StoreOf<VoiceSettingsFeature> {
-    storeSlot.make {
-      Store(initialState: VoiceSettingsFeature.State(server: server, sessions: sessions)) {
-        VoiceSettingsFeature()
-      }
-    }
-  }
-
-  private var showsRaiseToTalk: Bool {
-#if DEBUG
-    if ProcessInfo.processInfo.environment["OPENCODE_LAB_RAISE_TO_TALK_SUPPORTED"] == "1" {
-      return true
-    }
-#endif
-    return raiseToEar.isSupported()
-  }
-
-  var body: some View {
-    List {
-      scopeSection
-      enableSection
-      if store.voiceModeEnabled {
-        configurationSection
-      }
-      optionsSection
-    }
-    .listSectionSpacing(.compact)
-    .navigationBarTitleDisplayMode(.inline)
-    .task {
-      store.send(.task)
-    }
-    // The server that brokers calls, asked again when it changes.
-    .task(id: store.broker.server?.persistenceID) {
-      guard store.broker.server != nil else { return }
-      send(.checkServerVoiceSupport)
-    }
-    .onChange(of: store.keySource) { _, _ in
-      store.send(.routeChanged)
-    }
-    .navigationDestination(isPresented: $showsProvider) {
-      VoiceProviderDetailPage(store: store, send: send, opensAccount: opensPage == .account)
-    }
-    .onAppear {
-      guard !openedPage, store.showsProviderRow, opensPage == .provider || opensPage == .account else { return }
-      openedPage = true
-      showsProvider = true
-    }
-  }
-
-  private var scopeSection: some View {
-    Section {
-      DotScopeView(mode: .preview(active: store.voiceModeEnabled))
-        .frame(height: 96)
-        .clipShape(.rect(cornerRadius: 22, style: .continuous))
-        .listRowInsets(EdgeInsets())
-        .listRowBackground(Color.clear)
-        .accessibilityHidden(true)
-    }
-  }
-
-  private var enableSection: some View {
-    Section {
-      Toggle(
-        "Enable Voice",
-        isOn: Binding(
-          get: { store.voiceModeEnabled },
-          set: { on in
-            withAnimation(Motion.layout.animation(on ? .enter : .exit, reduceMotion: reducedMotion)) {
-              store.send(.voiceModeEnabledChanged(on))
-              send(.voiceModeEnabledChanged(on))
-            }
-          }
-        )
-      )
-      .accessibilityIdentifier("voice-enable-toggle")
-    } footer: {
-      if !store.voiceModeEnabled {
-        Text(voiceFooterText)
-      }
-    }
-  }
-
-  private var configurationSection: some View {
-    Section {
-      if store.showsProviderRow {
-        VoiceProviderSettingsRow(store: store, send: send)
-      }
-      if store.route != .server(.geminiLive) {
-        modelRow
-      }
-      if store.voiceEngine == .rhobearOmni {
-        rhoOmniRow
-      } else if !store.showsProviderRow {
-        keyRow
-#if !APP_STORE
-        if store.isEditingKey, store.keySource.isPhoneKey {
-          // The key, revealed or about to be, out of every screenshot.
-          VoiceKeyEditor(store: store, send: send).hidesFromScreenshots()
-        }
-#endif
-      }
-      if store.voiceEngine != .rhobearOmni {
-        voicePickerRow
-      }
-      if store.showsDelegatorRow {
-        VoiceDelegatorSettingsRow(store: store, send: send)
-      }
-    } footer: {
-      Text(voiceFooterText)
-    }
-  }
-
-  private var optionsSection: some View {
-    Section {
-      if store.voiceModeEnabled, showsRaiseToTalk {
-        Toggle(
-          "Raise to Talk",
-          isOn: Binding(
-            get: { store.raiseToTalk },
-            set: {
-              store.send(.raiseToTalkChanged($0))
-              send(.raiseToTalkChanged($0))
-            }
-          )
-        )
-        .accessibilityHint("Raise your iPhone to your ear on a session to start a call through the earpiece")
-        .accessibilityIdentifier("voice-raise-to-talk")
-      }
-      if store.voiceModeEnabled {
-        Picker(
-          "Call Sounds",
-          selection: Binding(get: { store.callSoundPack }, set: { store.send(.callSoundPackSelected($0)) })
-        ) {
-          ForEach(VoiceCallSoundPack.allCases) { pack in
-            Text(pack.title).tag(pack)
-          }
-        }
-        .accessibilityIdentifier("voice-call-sounds")
-      }
-      NavigationLink {
-        VoiceCallLogList()
-      } label: {
-        Text("Call History")
-      }
-      .accessibilityIdentifier("diagnostics-history")
-    }
-  }
-
-  private var voiceFooterText: String {
-    store.voiceEngine == .rhobearOmni
-      ? "Calls use your RHOBEAR account on the configured voice gateway."
-      : store.keySource.footer
-  }
-
-  /// Settings › Voice, Rho Omni selected: the gateway/account/catalog setup.
-  private var rhoOmniRow: some View {
-    NavigationLink {
-      RhoVoiceSettingsView()
-    } label: {
-      LabeledContent("RHOBEAR Omni", value: store.rhoVoiceAvailability.label)
-    }
-    .accessibilityIdentifier("rho-omni-row")
-  }
-
-  private var modelRow: some View {
-    Menu {
-      ForEach(VoiceProvider.callable) { provider in
-        Section(provider.name) {
-          Picker(
-            provider.name,
-            selection: Binding(
-              get: { store.voiceEngine },
-              set: {
-                store.send(.voiceEngineChanged($0))
-                send(.voiceEngineChanged($0))
-              }
-            )
-          ) {
-            ForEach(provider.engines) { engine in
-              Text(engine.title).tag(engine)
-            }
-          }
-        }
-      }
-    } label: {
-      Group {
-        if dynamicTypeSize.isAccessibilitySize {
-          VStack(alignment: .leading, spacing: 2) {
-            Text("Model")
-              .foregroundStyle(.primary)
-            HStack(spacing: 5) {
-              Text(store.modelRowValue)
-                .foregroundStyle(.secondary)
-              Image(systemName: "chevron.up.chevron.down")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .accessibilityHidden(true)
-            }
-          }
-        } else {
-          HStack(spacing: 8) {
-            Text("Model")
-              .foregroundStyle(.primary)
-            Spacer(minLength: 8)
-            Text(store.modelRowValue)
-              .foregroundStyle(.secondary)
-              .lineLimit(1)
-            Image(systemName: "chevron.up.chevron.down")
-              .font(.caption.weight(.semibold))
-              .foregroundStyle(.tertiary)
-              .accessibilityHidden(true)
-          }
-        }
-      }
-      .frame(minHeight: 28)
-      .contentShape(.rect)
-    }
-    .buttonStyle(.plain)
-    .accessibilityElement(children: .combine)
-    .accessibilityLabel("Voice Model")
-    .accessibilityValue(store.modelRowValue)
-    .accessibilityIdentifier("voice-model-picker")
-  }
-
-  @ViewBuilder
-  private var keyRow: some View {
-    if store.keySource.isPhoneKey {
-      Button {
-        withAnimation(Motion.layout.animation(reduceMotion: reducedMotion)) {
-          _ = store.send(.keyRowTapped)
-        }
-      } label: {
-        Group {
-          if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 4) {
-              Text(store.keyRowTitle)
-                .foregroundStyle(.primary)
-              keyStatusAccessory
-            }
-          } else {
-            HStack(spacing: 8) {
-              Text(store.keyRowTitle)
-                .foregroundStyle(.primary)
-              Spacer(minLength: 8)
-              keyStatusAccessory
-            }
-          }
-        }
-        .frame(minHeight: 28)
-        .contentShape(.rect)
-      }
-      .buttonStyle(.plain)
-      .accessibilityElement(children: .combine)
-      .accessibilityLabel(store.keyRowTitle)
-      .accessibilityValue(store.keyBadgeTitle)
-      .accessibilityHint("Tap to edit your \(store.activeProvider.name) API key")
-      .accessibilityIdentifier("voice-key-row")
-    } else {
-      LabeledContent(store.keyRowTitle, value: store.keyBadgeTitle)
-        .accessibilityIdentifier("voice-key-row")
-    }
-  }
-
-  private var keyStatusAccessory: some View {
-    HStack(spacing: 6) {
-      switch store.keyStatus {
-      case .verified:
-        Image(systemName: "checkmark.circle.fill")
-          .font(.subheadline)
-          .foregroundStyle(.green)
-          .accessibilityHidden(true)
-        Text("Verified")
-          .foregroundStyle(.secondary)
-      case .checking:
-        ProgressView()
-          .controlSize(.small)
-        Text("Checking…")
-          .foregroundStyle(.secondary)
-      case .saved:
-        Text("Saved")
-          .foregroundStyle(.secondary)
-      case .invalid:
-        Image(systemName: "exclamationmark.circle.fill")
-          .font(.subheadline)
-          .foregroundStyle(.orange)
-          .accessibilityHidden(true)
-        Text("Saved")
-          .foregroundStyle(.secondary)
-      case .missing:
-        Text("Missing")
-          .foregroundStyle(.secondary)
-      case let .onServer(providerName):
-        Text(providerName)
-          .foregroundStyle(.secondary)
-      }
-      Image(systemName: "chevron.right")
-        .font(.caption.weight(.semibold))
-        .foregroundStyle(.tertiary)
-        .rotationEffect(.degrees(store.isEditingKey ? 90 : 0))
-        .accessibilityHidden(true)
-    }
-  }
-
-  private var voicePickerRow: some View {
-    NavigationLink {
-      CallVoicePicker(store: store, send: send)
-    } label: {
-      LabeledContent("Voice", value: CallVoicePicker.rowValue(store.callVoice, engine: store.voiceEngine))
-    }
-    .accessibilityIdentifier("voice-picker-row")
-  }
-}
-
 /// Settings → Voice → Voice: the voices the selected model offers, each with a
 /// preview button that speaks a short cached TTS sample.
 struct CallVoicePicker: View {
@@ -817,7 +657,7 @@ struct CallVoicePicker: View {
         Section {
           Label(previewError, systemImage: "exclamationmark.circle.fill")
             .font(.subheadline)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .accessibilityIdentifier("voice-preview-error")
         }
       }
@@ -868,8 +708,7 @@ struct CallVoicePicker: View {
       .accessibilityIdentifier("call-voice-\(voice.rawValue)")
       .accessibilityAddTraits(isSelected ? .isSelected : [])
 
-#if !APP_STORE
-      // Previews speak through the phone's own key, which the App Store build doesn't keep.
+      // Previews speak through the phone's own key.
       Button {
         store.send(.previewVoiceTapped(voice))
       } label: {
@@ -897,17 +736,11 @@ struct CallVoicePicker: View {
       .accessibilityValue(isPlaying ? "Playing" : "")
       .accessibilityHint(store.previewDisabledHint ?? "")
       .accessibilityIdentifier("voice-preview-\(voice.rawValue)")
-#endif
     }
   }
 
   private func footerText(selected: CallVoice, engine: VoiceEngine) -> String {
-#if APP_STORE
-    let canPreview = true
-#else
-    let canPreview = store.canPreviewVoices
-#endif
-    if !canPreview {
+    if !store.canPreviewVoices {
       return "Add your \(store.activeProvider.name) key in Voice settings to preview voices."
     }
     if Self.isMissing(store.callVoice, on: engine) {

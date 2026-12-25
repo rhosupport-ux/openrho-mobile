@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -417,7 +419,7 @@ struct SessionTranscriptView: View {
     let isFailedFinale = working?.phase == WorkingActivity.Phase.failed
     let sentNow: Bool? = store.isDraft || store.draftBecameSessionID != nil ? true : nil
     let (entries, newMessages) = cache.resolveEntries(
-      visibleItems: visibleItems,
+      visibleItems: store.state.withThoughts(visibleItems),
       allItems: store.items,
       revision: revision,
       showsWorking: showsWorking,
@@ -445,7 +447,9 @@ struct SessionTranscriptView: View {
       showsEmptyState: store.showsEmptyState,
       isRunning: showsWorking,
       hasPendingRequests: store.hasPendingRequests,
+      callOwnsAudio: store.callOwnsAudio,
       working: working,
+      opensThoughts: store.thinkingView == .open,
       actionableRunErrorID: actionableErrorID,
       actionableRunErrorActions: actionableErrorID == nil ? [] : store.actionableRunErrorActions,
       subagents: store.transcriptSubagents,
@@ -546,13 +550,23 @@ struct SessionTranscriptView: View {
   private func workingActivity(at now: TimeInterval, visibleItems: [OpenCodeTranscriptItem]) -> WorkingActivity? {
     let run = store.workingRun
     let key = store.workingOrbKey
+    // The growing reply's last row: its length says whether words still come.
+    let growing = visibleItems.last.flatMap { store.liveText[$0.id]?.utf8.count } ?? 0
+    if !store.isRunning { scrollEdgeBridge.workingRunEnded() }
     let running = store.isRunning ? WorkingActivity(
       phase: store.isInterrupting ? .stopping : .running,
       startedAt: run.startID.map { scrollEdgeBridge.workingRunTime(token($0), now: now) },
       needsInput: store.hasPendingRequests,
       key: key,
       retry: WorkingActivity.retry(in: visibleItems),
-      isHeld: holdsWorking
+      isHeld: holdsWorking,
+      arrival: scrollEdgeBridge.workingArrival(
+        .of(visibleItems, thought: store.liveThought), textLength: growing, sawRunStart: run.startID != nil, now: Date()
+      ),
+      showsThought: store.liveThought == nil || store.thinkingView == .hidden ? nil : store.showsLiveThought,
+      peek: store.thoughtPeek,
+      offer: store.openThinkingOffer,
+      isChecking: store.refresh != nil
     ) : nil
     // The flash plays on through events that trail the run's end.
     let started = run.finale.map { scrollEdgeBridge.workingRunTime(token($0.id), now: now) }
@@ -755,11 +769,13 @@ struct SyncingSessionTitle: View {
 /// input”) with the house text swap when the status changes.
 struct WorkingIndicator: View {
   var activity = WorkingActivity()
+  /// Opens or closes the running thought.
+  var toggleThought: (() -> Void)?
   @Environment(\.dynamicTypeSize) var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.transcriptTimelineGate) private var timelineGate
-  /// The subagent cards' orb, scaled with the body text it leads.
-  @ScaledMetric(relativeTo: .body) private var orbSize: CGFloat = 18
+  /// Scaled with the body text it leads. Large enough to be seen as the ball it is.
+  @ScaledMetric(relativeTo: .body) private var orbSize: CGFloat = 32
   /// Body's cap height: the orb centres on the capitals, not the line box.
   @ScaledMetric(relativeTo: .body) private var capHeight: CGFloat = 12
   @ScaledMetric(relativeTo: .body) var spacing: CGFloat = 8
@@ -768,7 +784,6 @@ struct WorkingIndicator: View {
     activity.retry != nil && activity.phase == .running && !activity.needsInput
   }
 
-  // iOS exposes reasoning as the existing Working label rather than a separate Thought row.
   private var shimmers: Bool {
     !reduceMotion && timelineGate?.isPaused != true && !activity.isHeld &&
       activity.phase == .running && !activity.needsInput && !isRetrying
@@ -783,11 +798,17 @@ struct WorkingIndicator: View {
         let center = -0.25 + 1.5 * min(phase / 0.85, 1)
         let stops = (0...16).map { index in
           let x = Double(index) / 16
-          let strength = max(0, 1 - abs(x - center) / 0.24)
-          return Gradient.Stop(color: ThemePalette.text.opacity(0.55 + 0.45 * strength), location: CGFloat(x))
+          let strength = max(0, 1 - abs(x - center) / 0.3)
+          return Gradient.Stop(color: ThemePalette.text.opacity(0.4 + 0.6 * strength), location: CGFloat(x))
         }
-        Text(activity.title)
+        Text(activity.line(at: context.date))
+          .monospacedDigit()
           .foregroundStyle(LinearGradient(stops: stops, startPoint: .leading, endPoint: .trailing))
+      }
+    } else if activity.arrival != nil {
+      TimelineView(.periodic(from: .now, by: 1)) { context in
+        Text(activity.line(at: context.date))
+          .monospacedDigit()
       }
     } else {
       Text(activity.title)
@@ -812,7 +833,15 @@ struct WorkingIndicator: View {
 
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: spacing) {
-      AgentActivityGlyph(source: .session(activity), size: orbSize, isPaused: activity.phase == .stopping || activity.isHeld)
+      RhoOrbAtWork(
+        activity.orb, size: orbSize, showsWord: false,
+        ink: ThemePalette.text, ball: ThemePalette.accent, good: ThemePalette.syntaxString, bad: ThemePalette.stopped,
+        isHidden: activity.phase == .stopping || activity.isHeld || timelineGate?.isPaused == true
+      )
+      .orbAlone(size: orbSize)
+        // Larger than its line: it reaches into the space around it and moves nothing.
+        .padding(.vertical, -orbSize * 0.19)
+        .padding(.leading, -orbSize * 0.12)
         .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + capHeight / 2 }
         .accessibilityHidden(true)
       ZStack(alignment: .leading) {
@@ -826,6 +855,9 @@ struct WorkingIndicator: View {
           .transition(statusTransition)
         } else {
           statusText
+            // The seconds are for the eye.
+            .accessibilityLabel(activity.title)
+            .accessibilityIdentifier("working-line")
             .id(activity.title)
             .transition(statusTransition)
         }
@@ -833,10 +865,28 @@ struct WorkingIndicator: View {
       .foregroundStyle(.secondary)
       .animation(HouseMotion.easeOut(reduceMotion ? HouseMotion.reducedDuration : HouseMotion.durationInstant), value: activity.title)
       .animation(HouseMotion.easeOut(reduceMotion ? HouseMotion.reducedDuration : HouseMotion.durationInstant), value: isRetrying)
+      if let isOpen = activity.showsThought, let toggleThought, activity.phase == .running, !activity.needsInput, !isRetrying {
+        Button(action: toggleThought) {
+          Image(systemName: "chevron.right")
+            .font(.caption.weight(.semibold))
+            .rotationEffect(.degrees(isOpen ? 90 : 0))
+            .foregroundStyle(ThemePalette.tertiaryText)
+            // The words beside it take the tap too.
+            .padding(.leading, 200)
+            .padding(.trailing, 16)
+            .padding(.vertical, 14)
+            .contentShape(.rect)
+            .padding(.leading, -200)
+            .padding(.trailing, -16)
+            .padding(.vertical, -14)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isOpen ? "Hide Thoughts" : "Show Thoughts")
+        .accessibilityIdentifier("working-thoughts")
+      }
     }
     // The size of the Used N rows around it, a step heavier so it reads as live.
-    // VoiceOver finds the text alone, on its own frame: the orb's glow spills
-    // past the line's.
+    // VoiceOver finds the text alone, on its own frame.
     .font(TranscriptMetrics.metaFont(weight: .medium, dynamicTypeSize: dynamicTypeSize))
   }
 }
@@ -848,6 +898,8 @@ struct WorkingIndicator: View {
 /// glyph sharpens in where the reply's copy button then takes over.
 struct WorkingLineRow: View {
   var activity: WorkingActivity
+  var toggleThought: (() -> Void)?
+  var askThinking: (String, OpenCodeThinkingAsk?) -> Void = { _, _ in }
   @Environment(\.accessibilityReduceMotion) var reduceMotion
   @Environment(\.scenePhase) var scenePhase
   @Environment(\.transcriptTimelineGate) private var timelineGate
@@ -864,8 +916,16 @@ struct WorkingLineRow: View {
 #if DEBUG
       let _ = WorkingHandoffTrace.shared.observe(pose, finale: activity.finaleStartedAt)
 #endif
-      line(pose)
-        .frame(maxWidth: .infinity, alignment: .leading)
+      VStack(alignment: .leading, spacing: 0) {
+        line(pose)
+          .frame(maxWidth: .infinity, alignment: .leading)
+        if let peek = activity.peek, activity.phase == .running, !activity.needsInput, !activity.isHeld {
+          ThoughtPeek(text: peek, open: toggleThought ?? {})
+        }
+        if let offer = activity.offer, activity.phase == .running, !activity.needsInput, !activity.isHeld {
+          ThinkingOfferRow(offer: offer) { askThinking(offer.thoughtID, $0) }
+        }
+      }
     }
     .padding(.top, TranscriptMetrics.flowHalf)
     .padding(.bottom, TranscriptMetrics.turnHalf)
@@ -878,11 +938,12 @@ struct WorkingLineRow: View {
       .scaleEffect(pose.copyScale)
       .accessibilityHidden(true)
       .padding(.leading, ReplyCopyGlyph.leading)
+      .frame(maxWidth: .infinity, alignment: .leading)
       .overlay(alignment: .leading) {
         // Shrinks about the copy glyph's centre, 9 pt in, where the orb sits.
         let scale = pose.indicatorScale
-        WorkingIndicator(activity: activity)
-          .fixedSize()
+        WorkingIndicator(activity: activity, toggleThought: toggleThought)
+          .fixedSize(horizontal: false, vertical: true)
           .blur(radius: pose.indicatorBlur)
           .scaleEffect(scale, anchor: .leading)
           .offset(x: Self.copyCentre * (1 - scale))

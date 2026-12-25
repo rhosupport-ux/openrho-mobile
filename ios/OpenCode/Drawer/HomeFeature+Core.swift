@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -7,7 +9,7 @@ extension HomeFeature {
       state.absorbSharedDrafts()
       switch action {
       case .snapshotRefreshed, .defaultDirectoryLoaded,
-           .serverEvent(.sessionRenamed), .serverEvent(.sessionDeleted), .serverEvent(.sessionArchiveChanged),
+           .serverEvent(.sessionRenamed), .serverEvent(.forYouChanged), .serverEvent(.sessionDeleted), .serverEvent(.sessionArchiveChanged),
            .serverEvent(.projectUpdated), .serverEvent(.sessionMoved),
            .sessionDetail(.presented(.missingFolderMoved)),
            .sessionDetail(.presented(.sessionCreated)), .deleteSessionConfirmed,
@@ -27,16 +29,22 @@ extension HomeFeature {
 
     case .notificationSettingsRequested,
          .notificationPermissionLoaded,
-         .enableNotificationsTapped,
-         .notificationPermissionRequested,
-         .notificationSettingsOpened,
-         .notifyPluginCheckRequested,
-         .notifyPluginChecked,
-         .notifyPluginSetUpTapped:
+         .pushSettingLoaded,
+         .notificationOfferRequested,
+         .notificationOfferLoaded,
+         .notificationsToggled,
+         .notificationKindToggled,
+         .notificationsChanged,
+         .openNotificationSettingsTapped,
+         .notificationSettingsOpened:
       return reduceNotifications(into: &state, action: action)
 
-    case .task,
-         .transcriptCacheFlushRequested,
+    // The other computers' chats are read when the app starts, comes back, or
+    // the drawer opens, at most every `otherServersFreshSeconds`.
+    case .task, .sceneBecameActive:
+      return .merge(reduceConnection(into: &state, action: action), readOtherServers(&state))
+
+    case .transcriptCacheFlushRequested,
          .sceneEnteredBackground,
          .sceneWillEnterForeground,
          .connectionLost,
@@ -46,14 +54,15 @@ extension HomeFeature {
          .snapshotRetryRequested,
          .lastKnownActivityExpired,
          .retryConnectionTapped,
-         .sceneBecameActive,
          .reconnectingGraceElapsed,
          .offlineGraceElapsed,
+         .absenceLearned,
          .networkRerouted,
          .snapshotRefreshed,
          .defaultDirectoryLoaded,
+         .computerAgentsLoaded,
          .activeAncestryResolved,
-         .attentionRefreshed:
+         .attentionRefreshed, .pushedSignsLoaded:
       return reduceConnection(into: &state, action: action)
 
     case let .serverEvent(event):
@@ -65,7 +74,8 @@ extension HomeFeature {
     case .serverSwitchNoteActionTapped:
       guard let note = state.serverSwitchNote else { return .none }
       state.serverSwitchNote = nil
-      return .send(note.reason == .signInFailed ? .pairServerRequested : .serverSwitchTapped(note.server))
+      guard note.reason == .signInFailed else { return .send(.serverSwitchTapped(note.server)) }
+      return .send(RhobearAccountClient.isSignedIn(note.server) ? .accountRequested : .pairServerRequested)
 
     case let .sessionActivitySettled(sessionID, items):
       noteSessionActivitySettled(&state, sessionID: sessionID, items: items)
@@ -114,7 +124,10 @@ extension HomeFeature {
 
     case .settingsTapped,
          .sessionDrawerArrived,
+         .chatSideTapped,
          .newSessionTapped,
+         .newSessionAsked,
+         .serversRequested,
          .drawerCallTapped,
          .selectedTranscriptResponse,
          .transcriptPrefetched,
@@ -136,6 +149,7 @@ extension HomeFeature {
          .playgroundReplaceState,
          .pairedComputerOpened,
          .firstComputerPaired,
+         .closeSession,
          .drawerOpenRequestHandled:
       return reduceDrawer(into: &state, action: action)
 
@@ -153,8 +167,12 @@ extension HomeFeature {
     case .whatsNew(.buttonTapped):
       // Pushed over the open drawer, like Settings.
       state.settingsVoicePage = nil
+      state.settingsKeys = false
       state.isSettingsShown = true
       return .none
+
+    case .settingsKeysSaved:
+      return keysSaved(state)
 
     case let .whatsNew(.tryTapped(destination, entryID)):
       return tryWhatsNew(destination, from: entryID, &state)
@@ -205,8 +223,17 @@ extension HomeFeature {
     case let .inboxSidebar(.selection(selectionAction)):
       return reduceInboxSelection(into: &state, action: selectionAction)
 
-    case .binding, .sessionDetail(.dismiss), .serverSwitchTapped,
-         .editServerRequested, .serverRemovalConfirmed, .pairServerRequested, .addServerRequested,
+    case let .otherServerSnapshotLoaded(server, snapshot):
+      let id = server.persistenceID
+      @Shared(.savedServers) var savedServers: [OpenCodeServer]
+      guard savedServers.contains(where: { $0.persistenceID == id }), id != state.server.persistenceID else { return .none }
+      state.$cachedHomeSnapshots.withLock {
+        $0[id] = CachedHomeSnapshot(serverID: id, snapshot: snapshot, capturedAt: snapshotDate.now)
+      }
+      return .none
+
+    case .binding, .sessionDetail(.dismiss), .serverSwitchTapped, .sessionOnServerTapped, .newSessionOnServerTapped,
+         .editServerRequested, .serverRemovalConfirmed, .pairServerRequested, .addServerRequested, .accountRequested,
          .openIOSSettingsRequested,
          .whatsNew, .feedback, .inboxSidebar:
       return .none
@@ -215,5 +242,56 @@ extension HomeFeature {
       return .none
 #endif
     }
+  }
+}
+
+extension HomeFeature {
+  /// Session List Options: the other saved computers the list shows whose chats
+  /// weren't just read or asked for.
+  func otherServersToRead(_ state: State) -> [OpenCodeServer] {
+    @Shared(.savedServers) var savedServers: [OpenCodeServer]
+    guard sessionListOptionsOn(
+      experimentOn: experimentalFeatures(.sessionList),
+      savedServers: savedServers.count
+    ) else { return [] }
+    @Shared(.sessionListHiddenServerIDs) var hiddenServerIDs: Set<String>
+    let now = snapshotDate.now
+    return savedServers.filter { server in
+      let id = server.persistenceID
+      let last = [state.cachedHomeSnapshots[id]?.capturedAt, state.otherServerReads[id]].compactMap(\.self).max()
+      guard id != state.server.persistenceID, !hiddenServerIDs.contains(id) else { return false }
+      guard let last else { return true }
+      return now.timeIntervalSince(last) >= Self.otherServersFreshSeconds
+    }
+  }
+
+  /// Session List Options: asks each stale computer for its chats, remembering when.
+  func readOtherServers(_ state: inout State) -> Effect<Action> {
+    let stale = otherServersToRead(state)
+    guard !stale.isEmpty else { return .none }
+    let now = snapshotDate.now
+    for server in stale { state.otherServerReads[server.persistenceID] = now }
+    let client = openCodeClient
+    return .merge(stale.map { server in
+      .run { send in
+        do {
+          await send(.otherServerSnapshotLoaded(server, try await client.homeSnapshot(server)))
+        } catch {
+          AppLog.network.notice("Other computer's chats not read status=\((error as? OpenCodeClientError)?.statusCode ?? 0)")
+        }
+      }
+    })
+    .cancellable(id: CancelID.otherServers, cancelInFlight: true)
+  }
+
+  /// Session List Options: an opened chat joins the top of Open; one already
+  /// there keeps its place.
+  func noteSessionOpened(_ session: OpenCodeSession, into state: inout State) {
+    guard session.parentID == nil, experimentalFeatures(.sessionList) else { return }
+    @Shared(.sessionListShowsOpen) var showsOpen: Bool
+    guard showsOpen else { return }
+    let key = state.server.persistenceID + "|" + session.id
+    guard !state.openSessionKeys.contains(key) else { return }
+    state.$openSessionKeys.withLock { $0.insert(key, at: 0) }
   }
 }

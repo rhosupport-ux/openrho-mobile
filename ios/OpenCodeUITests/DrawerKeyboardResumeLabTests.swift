@@ -11,7 +11,7 @@ import XCTest
 final class DrawerKeyboardResumeLabTests: SessionLabUITestCase {
   private var keyboard: XCUIElement { app.keyboards.firstMatch }
   private var message: XCUIElement { answerField(named: "Message") }
-  private var closeCard: XCUIElement { app.buttons["Close session list"] }
+  private var closeCard: XCUIElement { app.buttons["Close chat list"] }
 
   func testClosingTheDrawerAfterResumingKeepsTheKeysOnScreen() async throws {
     try await start(mode: "background-work", launchArguments: interfaceStyleArguments("dark"))
@@ -23,7 +23,7 @@ final class DrawerKeyboardResumeLabTests: SessionLabUITestCase {
       XCTAssertTrue(keyboard.waitForExistence(timeout: 5), "Round \(round): the composer takes the keyboard")
       try await Task.sleep(for: .milliseconds(500))
 
-      button("Open sessions").tap()
+      button("Open chats").tap()
       try await waitUntil(timeout: 5) { self.closeCard.exists }
       try await Task.sleep(for: .milliseconds(800))
 

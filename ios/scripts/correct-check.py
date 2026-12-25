@@ -8,7 +8,7 @@ It also runs the lints that live beside it, with their self-tests: lab launch
 switches stay DEBUG-only (lab_switch_check.py), source paths named in docs exist
 (doc_path_check.py), OpenCode/'s subsystem layout (restructure.py), Liquid Glass
 (glass_check.py, test_glass_check.py), `#expect` conditions Swift Testing
-drops (expect_check.py, test_expect_check.py), the merge drivers (merge-driver.py), and the
+drops (expect_check.py, test_expect_check.py), the app's own name (app_name_check.py), the merge drivers (merge-driver.py), and the
 UI test quarantine file (quarantine.py --check).
 
 Line-level exceptions must sit on the offending line with a reason, an expiry
@@ -29,6 +29,7 @@ import sys
 import unittest
 from pathlib import Path
 
+import app_name_check
 import doc_path_check
 import expect_check
 import lab_switch_check
@@ -357,7 +358,6 @@ PRIVATE_SINGLETON_ALLOWLIST = {
     ("OpenCode/Diagnostics/TouchProbe.swift", "fileprivate static let shared = TouchProbeRuntime()"),  # DEBUG touch-probe window hook
     ("OpenCode/Drawer/CatchUpStack+Gestures.swift", "fileprivate static let shared = CatchUpSwipeTrace()"),  # DEBUG Catch Up swipe trace
     ("OpenCode/Drawer/CatchUpDriftField.swift", 'nonisolated private static let shared = DotScopeMetalShared.make(fragment: "catchUpDriftFragment")'),  # compiled Metal fragment pipeline
-    ("OpenCode/Session/AgentActivity/AgentActivityGlyph.swift", "fileprivate static let shared = AgentActivityGlyphModels()"),  # 60 Hz glyph model pool
     ("OpenCode/Settings/ConnectionScope.swift", 'nonisolated private static let shared = DotScopeMetalShared.make(fragment: "connectionScopeFragment")'),  # compiled Metal fragment pipeline
     ("OpenCode/Voice/DotScopeView.swift", 'nonisolated private static let shared = DotScopeMetalShared.make(fragment: "dotScopeFragment")'),  # compiled Metal fragment pipeline
 }
@@ -1716,7 +1716,7 @@ def record_ratchets() -> int:
 
 def check_drawer_footer_hits(swift_sources: dict[str, list[str]], errors: list[str]) -> None:
     """Guard the two invariants that prevent drawer session rows from stealing
-    New Session / Call / Settings taps:
+    New Chat / Call / Settings taps:
     1. `drawerControlsRaisedTargets` stays inside (before) `.ignoresSafeArea()`
        in `drawerContent`, so `DrawerNavigation`'s `NavigationStack` never
        shifts the raised targets upward by the bottom safe area.
@@ -1753,7 +1753,7 @@ def check_drawer_footer_hits(swift_sources: dict[str, list[str]], errors: list[s
             errors.append(
                 f"{drawer_rel}:{overlay_line}: [drawer-footer-hits] `drawerControlsRaisedTargets` sits "
                 f"outside `.ignoresSafeArea()`; `DrawerNavigation`'s bottom safe area lifts it above "
-                f"New Session and Settings so rows beneath take their taps. Keep the overlay inside `.ignoresSafeArea()`."
+                f"New Chat and Settings so rows beneath take their taps. Keep the overlay inside `.ignoresSafeArea()`."
             )
 
     list_rel = "OpenCode/Drawer/DrawerListController.swift"
@@ -1762,7 +1762,7 @@ def check_drawer_footer_hits(swift_sources: dict[str, list[str]], errors: list[s
         if "DrawerListCollectionView(" not in joined or "footerBand" not in joined:
             errors.append(
                 f"{list_rel}:1: [drawer-footer-hits] `DrawerListController` must use "
-                f"`DrawerListCollectionView` with `footerBand` so rows scrolled beneath New Session, "
+                f"`DrawerListCollectionView` with `footerBand` so rows scrolled beneath New Chat, "
                 f"Call and Settings can never take touches."
             )
 
@@ -1843,6 +1843,7 @@ def main() -> int:
     for lint in (lab_switch_check, doc_path_check, restructure):
         lint.check(errors)
     expect_check.check(errors)
+    app_name_check.check(errors)
     if (ROOT / "docs/code-health/passes").exists():
         errors.append(
             "docs/code-health/passes:1: [code-health] Pass records live on the code-health branch, not main: "

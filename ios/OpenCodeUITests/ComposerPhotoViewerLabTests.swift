@@ -18,7 +18,7 @@ final class ComposerPhotoViewerLabTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: "markdown")
     launch(arguments: interfaceStyleArguments(appearance) + ["-lab-photo-fixture"] + arguments)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       let row = drawerRow("ses_approval_root")
       if !row.waitForExistence(timeout: 2) || !row.isHittable {

@@ -20,7 +20,7 @@ nonisolated enum TuningPlayground: String, CaseIterable, Identifiable, Codable, 
   var title: String {
     switch self {
     case .transcript: "Transcript"
-    case .sessionList: "Session List"
+    case .sessionList: "Chat List"
     case .composer: "Composer"
     case .motion: "Motion"
     }

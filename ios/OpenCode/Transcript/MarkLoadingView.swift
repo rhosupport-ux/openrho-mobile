@@ -3,7 +3,7 @@ import SwiftUI
 /// How long a load waits before the mark shows, and how long it stays once
 /// it has. Its fades are `Motion.swap`'s.
 nonisolated enum MarkLoadingTunables {
-  static let appearDelay = Tunable<Double>("mark.loading.delay", "Wait before showing", default: 0.3, in: 0...1, step: 0.01)
+  static let appearDelay = Tunable<Double>("mark.loading.delay", "Wait before showing", default: 0.25, in: 0...1, step: 0.01)
   static let minimumTime = Tunable<Double>("mark.loading.minimum", "Minimum time shown", default: 0.4, in: 0...1, step: 0.01)
 }
 
@@ -39,14 +39,13 @@ nonisolated struct MarkLoadingTiming: Equatable {
   }
 }
 
-/// The still chat-bubbles loading glyph after one delayed fade.
+/// Grey shapes of a session (`LoadingSession`) after one delayed fade.
 /// Its original loading timestamp also drives the leaving copy. Hosted cells can't read `scenePhase`, so the
 /// list passes `isHidden` for a background scene, a hidden list or an off-screen row.
 struct MarkLoadingView: View {
   var loadingSince: TimeInterval?
   var isHidden = false
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  @ScaledMetric(relativeTo: .largeTitle) private var scaledGlyphBase: CGFloat = 48
   @State private var settled = false
 
   var body: some View {
@@ -54,9 +53,7 @@ struct MarkLoadingView: View {
     let paused = Self.isPaused(loadingSince: loadingSince, isHidden: isHidden, settled: settled, reducedMotion: isReduced)
     TimelineView(.animation(minimumInterval: 1.0 / 60, paused: paused)) { context in
       let now = AnimationTimeScale.shared.referenceNow(at: context.date.timeIntervalSinceReferenceDate)
-      Image(systemName: "bubble.left.and.bubble.right")
-        .font(.system(size: glyphPointSize, weight: .regular))
-        .foregroundStyle(.secondary)
+      LoadingSession()
         .opacity(timing.opacity(at: now))
         .onChange(of: timing.isSettled(at: now), initial: true) { _, value in settled = value }
     }
@@ -70,10 +67,6 @@ struct MarkLoadingView: View {
   /// No frame clock after the single entrance, in either motion setting.
   nonisolated static func isPaused(loadingSince: TimeInterval?, isHidden: Bool, settled: Bool, reducedMotion: Bool) -> Bool {
     isHidden || loadingSince == nil || settled
-  }
-
-  private var glyphPointSize: CGFloat {
-    scaledGlyphBase * (EmptyStateTunables.glyphSize.value / EmptyStateTunables.glyphSize.defaultValue)
   }
 
   private var isReduced: Bool {

@@ -339,6 +339,7 @@ extension TranscriptListViewController {
 /// placedObstruction, insetBottom]`, the sent row's and the composer's drawn
 /// edges in window points, posted as `sent-row-trace`.
 @MainActor final class SentRowTrace: NSObject {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let isEnabled = ProcessInfo.processInfo.arguments.contains("-lab-sent-image-trace")
   private static var window = LabTraceWindow(identifier: "sent-row-trace", label: "Sent row trace")
   private static var current: SentRowTrace?

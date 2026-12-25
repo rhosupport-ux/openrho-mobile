@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -134,7 +136,7 @@ nonisolated enum ComposerTunables {
   )
 
   /// How far the resting composer sits off the screen's bottom edge, and the
-  /// pills off it (p551). The drawer's New Session and Settings follow the
+  /// pills off it (p551). The drawer's New Chat and Settings follow the
   /// bottom gap (`drawerFooterBottom`); the keyboard gap stays.
   static let bottomSpacing = TuningPresets("composer.bottomSpacing", "Bottom Spacing", [
     // Snug: 20 pt off the edge, the same as the side margin.
@@ -153,10 +155,17 @@ nonisolated enum ComposerTunables {
     return max(gap, -windowBottom)
   }
 
+  /// Chat, Look around and You sit under the chat (`StartTabs`) and take the
+  /// screen's bottom edge: the composer rests this far above them.
+  static let gapAboveTabs: CGFloat = 8
+  /// The tabs' own height; they step aside while somebody types.
+  static let tabsHeight: CGFloat = 50
+
   /// The composer area's bottom padding: the resting gap at `keyboard` 0,
   /// the keyboard gap at 1. `safeBottom` is the bottom safe area the area
   /// stands on: the window's, or 0 in Catch Up's card, which stands clear of
-  /// it on its own clearance (`CatchUpMetrics.composerClearance`).
+  /// it on its own clearance (`CatchUpMetrics.composerClearance`),
+  /// or below 0 over the tabs, by the gap the composer keeps to them.
   static func bottomPadding(keyboard progress: CGFloat, safeBottom: CGFloat?) -> CGFloat {
     let rest = restingBottomGap(windowBottom: safeBottom)
     return rest + (keyboardGap.value - rest) * progress
@@ -497,31 +506,37 @@ enum ComposerTrailingControl: Equatable {
   case send(enabled: Bool)
   case stop
   case mic
+  /// Nothing written: two-way voice with this chat's agent.
+  case talk
+  /// On a call: the same place ends it.
+  case endCall
 }
 
 extension ComposerTrailingControl {
-  var symbolName: String {
+  /// The message button's shape; the mic is a control of its own.
+  var glyph: MessageButtonGlyph? {
     switch self {
-    case .send: "arrow.up"
-    case .stop: "stop.fill"
-    case .mic: "mic"
+    case .send: .send
+    case .stop, .endCall: .stop
+    case .talk: .voice
+    case .mic: nil
     }
   }
 
   var foreground: Color {
     switch self {
     case .mic: .secondary
-    case .send(enabled: false): Color(.secondaryLabel)
-    case .send(enabled: true): ThemePalette.sendButtonForeground
-    case .stop: Color(.systemBackground)
+    case .send, .talk: ThemePalette.sendButtonForeground
+    case .stop, .endCall: Color(.label)
     }
   }
 
   var background: AnyShapeStyle {
     switch self {
-    case .send(enabled: true): AnyShapeStyle(ThemePalette.sendButtonBackground)
-    case .stop: AnyShapeStyle(Color(.label))
-    case .send, .mic: AnyShapeStyle(Color.clear)
+    case .send, .talk: AnyShapeStyle(ThemePalette.sendButtonBackground)
+    // Neutral, so stopping never looks like the next step.
+    case .stop, .endCall: AnyShapeStyle(Color(.secondarySystemFill))
+    case .mic: AnyShapeStyle(Color.clear)
     }
   }
 
@@ -530,36 +545,44 @@ extension ComposerTrailingControl {
     case .send: "Send message"
     case .stop: "Stop"
     case .mic: "Dictate message"
+    case .talk: "Talk"
+    case .endCall: "End call"
     }
   }
 }
 
 struct ComposerControls: Equatable {
   enum MicPlacement: Equatable { case none, leading, trailing }
+  /// What the empty composer's trailing place does with voice.
+  enum Talk: Equatable { case none, offered, onCall }
   struct DictationControls: Equatable { var isFinishing: Bool }
 
   var trailing: ComposerTrailingControl
   var secondaryMic: MicPlacement
   var dictation: DictationControls?
 
-  /// The composer offers no call: calls start from the drawer's Call button.
-  /// Empty and idle, a dimmed Send holds its place with dictation beside it
-  /// and lights up as you type; during a run Stop takes the place.
+  /// Empty and idle, Talk (the wave) stands in Send's place with dictation
+  /// beside it, and turns into Send as you type; during a run Stop takes the
+  /// place, and on a call End does. Where no talk is offered (an attachment
+  /// that failed, a call still landing) a dimmed Send holds the place.
   static func make(
     isDictating: Bool,
     isFinishing: Bool,
     isRunning: Bool,
     canSend: Bool,
     expanded: Bool,
-    keepsSendVisible: Bool = false
+    keepsSendVisible: Bool = false,
+    talk: Talk = .none
   ) -> Self {
     let dictation = isDictating || isFinishing ? DictationControls(isFinishing: isFinishing) : nil
     let trailing: ComposerTrailingControl = if canSend {
       .send(enabled: true)
+    } else if talk == .onCall && dictation == nil {
+      .endCall
     } else if isRunning {
       .stop
     } else if keepsSendVisible && dictation == nil {
-      .send(enabled: false)
+      talk == .offered ? .talk : .send(enabled: false)
     } else {
       .mic
     }
@@ -675,6 +698,8 @@ struct ComposerControlLabel: View {
   var visualOffsetX: CGFloat = 0
   /// Lifts the glyph, not its circle, in proportion to its size.
   var glyphRise: CGFloat = 0
+  /// The one button a screen is mostly used through.
+  var isLarge = false
   @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
   /// The circle grows with the glyph up to the 44 pt slot, so large text
   /// never clips it or spills it past the composer. The metric reads the
@@ -682,7 +707,7 @@ struct ComposerControlLabel: View {
   @ScaledMetric(relativeTo: .body) var diameter: CGFloat = 34
 
   private var tunedDiameter: CGFloat {
-    min(diameter * (ComposerTunables.buttonDiameter.value / 34), 44)
+    isLarge ? 48 : min(diameter * (ComposerTunables.buttonDiameter.value / 34), 44)
   }
 
   private var iconTransition: AnyTransition {
@@ -721,28 +746,6 @@ struct ComposerControlLabel: View {
     // Its buttons pin their own VoiceOver frames.
     .openCodeTapTarget(accessibility: false)
     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-  }
-}
-
-/// One fixed control: composite the enabled disc and arrow before dimming it,
-/// so the black arrow stays black as the empty button fades to 30%.
-struct ComposerSendLabel: View {
-  let enabled: Bool
-  let showsProgress: Bool
-  let reducedMotion: Bool
-  let visualOffsetX: CGFloat
-
-  var body: some View {
-    ComposerControlLabel(
-      systemImage: "arrow.up", showsProgress: showsProgress,
-      font: .body.weight(.medium), foreground: ThemePalette.sendButtonForeground,
-      background: AnyShapeStyle(ThemePalette.sendButtonBackground), reducedMotion: reducedMotion,
-      visualOffsetX: visualOffsetX
-    )
-    .compositingGroup()
-    .opacity(enabled ? 1 : ComposerTunables.emptySendOpacity.value)
-    .accessibilityElement(children: .ignore)
-    .animation(Motion.swap.animation(enabled ? .enter : .exit, reduceMotion: reducedMotion), value: enabled)
   }
 }
 

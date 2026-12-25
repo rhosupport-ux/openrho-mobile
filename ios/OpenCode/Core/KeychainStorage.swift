@@ -64,15 +64,32 @@ nonisolated struct KeychainStorage: Hashable, Sendable {
       return
     }
     // Update in place so a failed write never loses the stored credential.
-    let update = [kSecValueData as String: data] as CFDictionary
+    let update = [kSecValueData as String: data, kSecAttrAccessible as String: accessibility(key)] as CFDictionary
     let status = SecItemUpdate(baseQuery(key) as CFDictionary, update)
     if status == errSecSuccess { return }
     guard status == errSecItemNotFound else { throw Error.writeFailed }
     var attributes = baseQuery(key)
     attributes[kSecValueData as String] = data
-    attributes[kSecAttrAccessible as String] =
-      thisDeviceOnly ? kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly : kSecAttrAccessibleAfterFirstUnlock
+    attributes[kSecAttrAccessible as String] = accessibility(key)
     guard SecItemAdd(attributes as CFDictionary, nil) == errSecSuccess else { throw Error.writeFailed }
+  }
+
+  /// Keys that belong to this iPhone alone: a backup never brings them to
+  /// another one. The key door's own key, a sign-in and the Hugging Face key.
+  static let staysOnThisDevice: Set = ["key-door", "rhobear-account", "rhobear-pending-sign-in", "huggingface-api-key"]
+
+  func isThisDeviceOnly(_ key: String) -> Bool { thisDeviceOnly || Self.staysOnThisDevice.contains(key) }
+
+  private func accessibility(_ key: String) -> CFString {
+    isThisDeviceOnly(key) ? kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly : kSecAttrAccessibleAfterFirstUnlock
+  }
+
+  /// Marks the items an earlier version saved without it. The values stay as they are.
+  func keepOnThisDevice() {
+    guard memory == nil else { return }
+    for key in Self.staysOnThisDevice {
+      SecItemUpdate(baseQuery(key) as CFDictionary, [kSecAttrAccessible as String: accessibility(key)] as CFDictionary)
+    }
   }
 
   /// The items the App Store build copies from a TestFlight install: the
@@ -110,6 +127,7 @@ nonisolated struct KeychainStorage: Hashable, Sendable {
   func hash(into hasher: inout Hasher) { hasher.combine(identity) }
 
   final class Memory: Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let storage = Mutex<[String: Data]>([:])
     private let beforeWrite: (@Sendable () throws -> Void)?
 

@@ -20,7 +20,7 @@ final class SentImageFlightLabTests: SessionLabUITestCase {
     launch(arguments: interfaceStyleArguments(LabCompare.appearance ?? "dark") + [
       "-lab-photo-fixture", "-lab-sent-image-trace", "-lab-expand-trace", "-voice-mode-enabled", "<false/>",
     ] + (variant == "reduced" ? ["-lab-reduce-motion", "YES"] : []))
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     let title = app.buttons["session-title"]
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       let row = drawerRow("ses_approval_root")
@@ -100,7 +100,7 @@ final class SentImageFlightLabTests: SessionLabUITestCase {
     launch(arguments: interfaceStyleArguments(LabCompare.appearance ?? "dark") + [
       "-lab-photo-fixture", "-lab-sent-image-trace", "-lab-scroll-trace", "-voice-mode-enabled", "<false/>",
     ])
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     let title = app.buttons["session-title"]
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       let row = drawerRow("ses_approval_root")

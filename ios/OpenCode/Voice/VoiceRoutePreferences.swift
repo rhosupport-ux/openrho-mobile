@@ -13,14 +13,11 @@ struct VoiceRoutePreferences: Equatable {
   @Shared(.voiceServerChoice) var voiceServer
   @Shared(.serverVoiceSupportByServer) var support: [String: ServerVoiceSupport]
   @Shared(.voiceModelsByServer) var voiceModels: [String: ServerVoiceModelsAnswer]
-  /// Rho Omni's availability inputs (`RhoVoiceAvailability`): Home's call
-  /// entry points resolve the same route the call itself would.
-  @Shared(.rhoVoiceCredential) var rhoCredential
-  @Shared(.rhoVoiceCatalogAnswer) var rhoCatalogAnswer: RhoVoiceCatalogAnswer?
-  @Shared(.rhoVoiceEntitlement) var rhoEntitlement: RhoVoiceEntitlement?
+  @Shared(.talkWay) var talkWay
 
   func route(server: OpenCodeServer) -> VoiceRoute {
     let hasOpenAIKey = !(openAIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    if TalkWay.isFree(talkWay, hasPhoneKey: hasOpenAIKey, voiceServer: voiceServer) { return .onDevice }
     let (broker, _) = VoiceBroker.resolve(
       choice: voiceServer, provider: provider,
       connected: server, saved: VoiceFeature.savedServers,
@@ -28,11 +25,7 @@ struct VoiceRoutePreferences: Equatable {
     )
     return broker.route(
       engine: engine, support: broker.support(in: support), hasOpenAIKey: hasOpenAIKey,
-      hasXAIKey: !(xaiKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-      rhoVoiceReady: RhoVoiceAvailability.resolve(
-        gateway: rhoCredential.gateway, token: rhoCredential.token,
-        answer: rhoCatalogAnswer, entitlement: rhoEntitlement
-      ).isReady
+      hasXAIKey: !(xaiKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     )
   }
 

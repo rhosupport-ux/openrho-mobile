@@ -56,8 +56,8 @@ struct InboxSidebarArchivedRow: View {
 
   /// “1 session”, “12 sessions”, “More than 50 sessions”.
   static func spokenCount(_ count: String) -> String {
-    if count.hasSuffix("+") { return "More than \(count.dropLast()) sessions" }
-    return count == "1" ? "1 session" : "\(count) sessions"
+    if count.hasSuffix("+") { return "More than \(count.dropLast()) chats" }
+    return count == "1" ? "1 chat" : "\(count) chats"
   }
 }
 
@@ -80,7 +80,7 @@ struct ArchivedSessionsPage: View {
         if let error {
           Text(error)
             .font(.footnote)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .listRowBackground(Color.clear)
         }
         ForEach(rows) { row in
@@ -99,7 +99,7 @@ struct ArchivedSessionsPage: View {
             Button("Delete", systemImage: "trash") {
               store.send(.inboxSidebar(.archived(.deleteSwiped(sessionID: row.id))))
             }
-            .tint(.red)
+            .tint(ThemePalette.stopped)
           }
           .accessibilityIdentifier("archived-row-\(row.id)")
         }
@@ -153,7 +153,7 @@ private struct ArchivedSessionsFooter: View {
           .task(id: rowCount) { send(.loadMoreRequested) }
       case .failed:
         HStack {
-          Text("Couldn’t load more archived sessions")
+          Text("Couldn’t load more archived chats")
             .font(.footnote)
             .foregroundStyle(.secondary)
           Spacer(minLength: 8)
@@ -178,14 +178,14 @@ private struct ArchivedSessionsEmpty: View {
     let query = archived.trimmedQuery
     if query.isEmpty ? archived.sessions == nil && archived.page.failed : archived.search?.page.failed == true {
       ContentUnavailableView {
-        Label("Couldn’t load archived sessions", systemImage: "exclamationmark.triangle")
+        Label("Couldn’t load archived chats", systemImage: "exclamationmark.triangle")
       } actions: {
         Button("Try Again", action: retry)
       }
     } else if query.isEmpty ? archived.sessions == nil : archived.search?.page.isLoading == true {
-      ProgressView()
+      LoadingPage()
     } else if query.isEmpty {
-      ContentUnavailableView("No Archived Sessions", systemImage: "archivebox")
+      ContentUnavailableView("No Archived Chats", systemImage: "archivebox")
     } else {
       ContentUnavailableView.search(text: query)
     }

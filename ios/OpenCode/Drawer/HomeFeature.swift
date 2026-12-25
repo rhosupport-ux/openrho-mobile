@@ -40,6 +40,8 @@ struct HomeFeature {
     var sessions: [OpenCodeSession] {
       didSet { syncObservedBusyTopIDs() }
     }
+    /// The server's agents put up For You cards, so Catch Up is the For You feed.
+    var offersForYou = false
     @ObservationStateIgnored var activeSessionIDs: Set<String> {
       didSet {
         syncObservedBusyTopIDs()
@@ -275,6 +277,8 @@ struct HomeFeature {
     @ObservationStateIgnored var sessionSnapshotOrder: [String] = []
     @Shared(.cachedTranscriptSnapshots) var cachedTranscriptSnapshots: CachedTranscriptSnapshots
     var attentionSessionIDs: Set<String> = []
+    /// What each chat pushed, by its newest branch.
+    var pushedSigns: [String: PushedSign] = [:]
     /// Runs that started (true) or ended (false) since the last snapshot
     /// landed, re-applied over the next one, whose `/api/session/active` may
     /// have been read before they happened. Like the desktop client's
@@ -283,10 +287,25 @@ struct HomeFeature {
     /// them, since it may have missed events.
     @ObservationStateIgnored var runChangesDuringRefresh: [String: Bool] = [:]
     @Shared(.pinnedSessionKeys) var pinnedSessionKeys: [String]
+    /// Session List Options: chats opened and not closed since, the last opened
+    /// first, keyed `serverID|sessionID` as the pins are.
+    @Shared(.openSessionKeys) var openSessionKeys: [String]
+    /// Session List Options: when each other saved computer's chats were last
+    /// asked for, so opening the drawer doesn't ask again too soon.
+    @ObservationStateIgnored var otherServerReads: [String: Date] = [:]
     @Shared(.lastViewedSessionIDs) var lastViewedSessionIDs: [String: String]
     @Shared(.openAtLaunchChoices) var openAtLaunchChoices: [String: OpenAtLaunch]
     @Shared(.openAtLaunchSessionIDs) var openAtLaunchSessionIDs: [String: String]
     @Shared(.appLeftAt) var appLeftAt: Date?
+    /// The side the drawer last showed, kept per phone; nil until the first look or a press.
+    @Shared(.chatSide) var storedChatSide: String?
+    /// The computer whose agent list had the chat agent (`noteChatAgent`).
+    var chatAgentServer: String?
+
+    var chatSide: ChatSide? {
+      get { storedChatSide.flatMap(ChatSide.init(rawValue:)) }
+      set { $storedChatSide.withLock { $0 = newValue?.rawValue } }
+    }
     /// `detailGeneration` when the app left: anything opened since (a
     /// notification, a link) wins over the new session a long absence opens.
     @ObservationStateIgnored var detailGenerationWhenLeft: Int?
@@ -326,22 +345,19 @@ struct HomeFeature {
       var sentAt: Date
     }
     @Shared(.initializedInboxServerIDs) var initializedInboxServerIDs: Set<String>
-    typealias NotifyPluginCheck = HomeNotificationsFeature.NotifyPluginCheck
     var notificationPermission: NotificationPermission? {
       get { notificationState.notificationPermission }
       set { notificationState.notificationPermission = newValue }
     }
-    var isRequestingNotifications: Bool {
-      get { notificationState.isRequestingNotifications }
-      set { notificationState.isRequestingNotifications = newValue }
-    }
-    var notificationSetupError: String? {
-      get { notificationState.notificationSetupError }
-      set { notificationState.notificationSetupError = newValue }
-    }
-    var notifyPlugin: NotifyPluginCheck? {
-      get { notificationState.notifyPlugin }
-      set { notificationState.notifyPlugin = newValue }
+    /// This phone's choice for the computer in use.
+    var pushSetting: PushSetting { notificationState.setting }
+    /// Whether the computer sends notifications at all; nil until it answers.
+    var isPushOffered: Bool? { notificationState.isOffered }
+    var isChangingPushSetting: Bool { notificationState.isChanging }
+    var notificationSetupError: String? { notificationState.error }
+    /// The switch: on only while this phone's choice, the permission and the computer agree.
+    var isNotificationsOn: Bool {
+      notificationState.setting.isOn && notificationPermission == .enabled && notificationState.isOffered != false
     }
     var pendingDeletion: OpenCodeSession?
     var pendingRename: SessionRenamePrompt?
@@ -350,8 +366,12 @@ struct HomeFeature {
     /// Settings, pushed full screen over the drawer and the session; Back
     /// returns to whichever was showing.
     var isSettingsShown = false
+    /// Counts the asks for Settings at its servers.
+    var serversRequest = 0
     /// The Voice page Settings opens at, from a failed call's card.
     var settingsVoicePage: VoiceSettingsPage?
+    /// Keys is pushed at once: an empty chat's Add a Key asked for it.
+    var settingsKeys = false
     @Presents var sessionDetail: SessionFeature.State?
 #if !APP_STORE
     /// Settings → Experimental → Onboarding Playground, full screen over Settings.
@@ -426,9 +446,10 @@ struct HomeFeature {
     /// Settings pushed as Settings, never as What’s New (a call needing Voice
     /// set up, Check API Key, the cog): the push shows its Settings root even
     /// if What’s New was the page up (`SettingsPresentation` swaps to it).
-    mutating func showSettings(at voicePage: VoiceSettingsPage? = nil) {
+    mutating func showSettings(at voicePage: VoiceSettingsPage? = nil, keys: Bool = false) {
       whatsNew.isPresented = false
       settingsVoicePage = voicePage
+      settingsKeys = keys
       isSettingsShown = true
     }
 
@@ -578,7 +599,7 @@ struct HomeFeature {
       if awayLong, let chosen = openAtLaunchDetail(reason: "you came back after a while") {
         sessionDetail = chosen
       } else if awayLong, openAtLaunch == .newSession {
-        // Open at Launch's New Session; Last Session restores below.
+        // Open at Launch's New Chat; Last Session restores below.
         sessionDetail = makeDraft(reason: "you came back after a while")
       } else if let rememberedID = lastViewedSessionIDs[server.persistenceID],
          let session = sessions.first(where: { $0.id == rememberedID }) {
@@ -732,7 +753,7 @@ struct HomeFeature {
     case lastKnownActivityExpired
     case retryConnectionTapped
     /// Grace timers and scene activation: see `HomeConnectionFeature.Action`.
-    case sceneBecameActive, reconnectingGraceElapsed, offlineGraceElapsed(pathDown: Bool)
+    case sceneBecameActive, reconnectingGraceElapsed, offlineGraceElapsed(pathDown: Bool), absenceLearned(ServerAbsence?)
     /// Server Flow: the note's Try Again or Pair Again.
     case serverSwitchNoteActionTapped
     /// The network path came back or moved to another interface.
@@ -741,6 +762,10 @@ struct HomeFeature {
     // Handled by AppFeature, from the drawer's server list and Settings:
     /// Connects to another saved server.
     case serverSwitchTapped(OpenCodeServer)
+    /// Opens a chat that runs on a saved computer: switching there first.
+    case sessionOnServerTapped(OpenCodeServer, String)
+    /// A new chat on a saved computer: switching there first.
+    case newSessionOnServerTapped(OpenCodeServer)
     /// Renames a saved server in place, without reconnecting.
     case serverRenamed(OpenCodeServer, String)
     /// Opens a saved server's address, credentials and headers for editing.
@@ -751,21 +776,34 @@ struct HomeFeature {
     case pairServerRequested
     /// Opens the form for a server entered by address.
     case addServerRequested
+    /// Opens the RHOBEAR account: sign in, or the account's servers.
+    case accountRequested
     /// Opens this app's iOS Settings page (e.g. for Local Network permission).
     case openIOSSettingsRequested
     case notificationSettingsRequested
     case notificationPermissionLoaded(NotificationPermission)
-    case enableNotificationsTapped
-    case notificationPermissionRequested(NotificationPermission)
+    /// This phone's saved choice, read with the permission.
+    case pushSettingLoaded(PushSetting)
+    /// Asks the computer whether it sends notifications at all.
+    case notificationOfferRequested
+    case notificationOfferLoaded(Bool?)
+    case notificationsToggled(Bool)
+    case notificationKindToggled(PushKind, Bool)
+    case notificationsChanged(NotificationPermission, PushSetting, String?)
+    case openNotificationSettingsTapped
     case notificationSettingsOpened(Bool)
-    case notifyPluginCheckRequested
-    case notifyPluginChecked(OpenCodeNotifyPluginStatus?)
-    /// Opens a draft whose prompt asks OpenCode to install the plugin.
-    case notifyPluginSetUpTapped
     case settingsTapped
+    /// A key was saved in Settings › Keys: the chats without models ask again.
+    case settingsKeysSaved
     /// The drawer visually reached the other edge: its haptic.
     case sessionDrawerArrived(isOpen: Bool)
+    /// The drawer's Chat or Code control.
+    case chatSideTapped(ChatSide)
     case newSessionTapped
+    /// Look Around: a new session with this in its message box, for the person to send.
+    case newSessionAsked(String)
+    /// You, My computers: Settings at its servers.
+    case serversRequested
     /// The drawer's call button: a call on the session behind the drawer.
     case drawerCallTapped
     /// A computer paired for the first time: open the drawer on its sessions.
@@ -775,6 +813,10 @@ struct HomeFeature {
     /// The view opened the drawer `drawerOpenRequest` asked for.
     case drawerOpenRequestHandled
     case sessionTapped(String)
+    /// Session List Options: Close on a chat in Open.
+    case closeSession(server: OpenCodeServer, sessionID: String)
+    /// Session List Options: another saved computer's chats, read for the drawer.
+    case otherServerSnapshotLoaded(OpenCodeServer, OpenCodeHomeSnapshot)
     case togglePin(String)
     case toggleMute(String)
     /// Clears a legacy `hidden-sessions.json` entry; Hide itself is retired in favour of Archive.
@@ -802,8 +844,11 @@ struct HomeFeature {
     case snapshotRefreshed(OpenCodeHomeSnapshot)
     /// The folder the server was started in (`GET /api/location`).
     case defaultDirectoryLoaded(String)
+    /// The agents the computer lists, read on every connect (`HomeFeature+ChatSides.swift`).
+    case computerAgentsLoaded(server: String, [OpenCodeAutocompleteAgent])
     case activeAncestryResolved([String: String])
     case attentionRefreshed(Set<String>)
+    case pushedSignsLoaded(serverID: String, [String: PushedSign])
     case sessionDetail(PresentationAction<SessionFeature.Action>)
 #if !APP_STORE
     case onboardingPlayground(PresentationAction<OnboardingPlaygroundFeature.Action>)
@@ -872,9 +917,9 @@ struct HomeFeature {
   }
 
   nonisolated enum CancelID: Hashable {
-    case events, refresh, activeAncestry, attention, prefetch, selectedTranscript, deletionError, voiceCallCommands, dictationCommands
+    case events, refresh, activeAncestry, attention, pushedSigns, prefetch, selectedTranscript, deletionError, voiceCallCommands, dictationCommands
     case snapshotRetry, lastKnownActivity
-    case networkPath, connectionGrace
+    case networkPath, connectionGrace, absence
     case inAppNotice
     case liveUpdatesAfterLeaving
     case sessionActivityWait
@@ -884,7 +929,9 @@ struct HomeFeature {
     case deleteSession(String)
     case bulkDelete
     case viewReceipt(String)
+    case forYou(String)
     case sessionSearch, olderSessions
+    case otherServers
   }
 
   /// Mark All as Read receipts in flight at once.
@@ -915,6 +962,8 @@ struct HomeFeature {
   /// How many uncached rows to warm after each snapshot. Rows that need you
   /// or are running come first; the rest by recency.
   static let prefetchCount = 3
+  /// Session List Options: how long another computer's chats stay fresh.
+  static let otherServersFreshSeconds: TimeInterval = 30
   /// Bounds the in-memory transcripts so long drawer browsing cannot keep an
   /// unbounded second copy of history.
   static let transcriptMemoryLimit = 8
@@ -983,7 +1032,11 @@ struct HomeFeature {
   var body: some Reducer<State, Action> {
     Reduce { state, action in
       let reduce = bodyCache.reduce ?? bodyCache.install { builtBody }
-      return reduce(&state, action)
+      let effect = reduce(&state, action)
+      // The first look is stored once, after the list is really read.
+      state.noteChatAgent()
+      state.noteFirstChatSide()
+      return effect
     }
   }
 

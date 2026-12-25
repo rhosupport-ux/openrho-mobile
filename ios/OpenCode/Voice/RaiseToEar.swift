@@ -20,6 +20,7 @@ import UIKit
 /// flicker at the ear never flips the call to the loudspeaker.
 @MainActor
 final class RaiseToEarDetector {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// How long the phone must be up and covered before it counts as raised.
   /// At 350 ms a finger or palm passing over the sensor while reading
   /// could start a call.
@@ -280,6 +281,7 @@ final class RaiseToEarDetector {
 /// turns it off under one still listening (its parent).
 @MainActor
 final class ProximityMonitoring {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = ProximityMonitoring { on in
     UIDevice.current.isProximityMonitoringEnabled = on
     return UIDevice.current.isProximityMonitoringEnabled

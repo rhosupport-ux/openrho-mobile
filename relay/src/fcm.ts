@@ -18,7 +18,7 @@ const ACCESS_TOKEN_LIFETIME_MS = 50 * 60_000
 /**
  * Data-only, so the app's messaging service always runs and builds the notification itself, like the iOS
  * notification service extension. HIGH priority is what wakes a dozing phone, and the TTL matches APNs' one hour.
- * The generic message carries no data at all: the app shows "OpenCode: New activity" for it.
+ * The generic message carries no data at all: the app shows "OpenRho: New activity" for it.
  *
  * A silent box goes at NORMAL priority, because Android deprioritizes an app whose high-priority messages show
  * no notification. It can wait for a dozing phone's next maintenance window.

@@ -19,7 +19,7 @@ final class CatchUpSwipeLabTests: SessionLabUITestCase {
     try await openDrawer()
     let catchUp = app.buttons["drawer-catch-up"]
     XCTAssertTrue(catchUp.waitForExistence(timeout: 5))
-    try await waitUntil(timeout: 5) { (catchUp.value as? String) == "2 sessions" }
+    try await waitUntil(timeout: 5) { (catchUp.value as? String) == "2 chats" }
     try await waitUntilStill([catchUp])
     tap(catchUp)
 

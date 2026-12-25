@@ -25,6 +25,7 @@ nonisolated extension DependencyValues {
 
 @MainActor
 private final class IdleTimerHold {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = IdleTimerHold()
   private var isHeld = false
 

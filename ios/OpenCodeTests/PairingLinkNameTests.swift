@@ -24,7 +24,7 @@ struct PairingLinkNameTests {
   func withoutANameNothingChanges(text: String) throws {
     let link = try #require(OpenCodePairingLink.decode(text))
     #expect(link == OpenCodePairingLink(origin: "https://box.example", code: "abc"))
-    #expect(link.deepLinkURL?.absoluteString == "opencode-ios://pair?code=abc&url=https://box.example")
+    #expect(link.deepLinkURL?.absoluteString == "openrho-ios://pair?code=abc&url=https://box.example")
   }
 
   @Test(arguments: [

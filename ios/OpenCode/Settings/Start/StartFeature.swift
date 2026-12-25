@@ -1,0 +1,211 @@
+import ComposableArchitecture
+import Foundation
+
+/// The first start: who we are, short scenes, then how to begin, before
+/// anything is paired; and the three tabs the app keeps afterwards (Chat, Look
+/// Around, You). Pairing itself stays the onboarding's: `Request.scan` hands
+/// over to its scanner (`AppFeature+Start.swift`).
+@Reducer
+struct StartFeature {
+  nonisolated enum Page: Int, Equatable, Sendable { case open, show, choose, signIn, connect, link }
+  nonisolated enum Scene: Int, CaseIterable, Equatable, Sendable { case job, tools, models, keep, hands, server }
+  nonisolated enum Tab: Equatable, Sendable { case chat, look, you }
+
+  @ObservableState
+  struct State: Equatable {
+    var page = Page.open
+    var scene = Scene.job
+    /// The tool whose sample stands in the scenes.
+    var tool = "imagine"
+    /// Which sample of a tool shows; the one that fits their job until another is asked for.
+    var samples: [String: Int] = [:]
+    var brain = "ours"
+    /// Counts the taps on the laptop, so each one plays its message again.
+    var sent = 0
+    var tab = Tab.chat
+    /// No computer yet, but looking around: the tabs show in place of the first start.
+    var isLookingAround: Bool
+    /// You, About you, open.
+    var isAboutOpen = false
+    /// Look Around: one of our tools, or nil for the whole catalog.
+    var shelf: String?
+    var kind: StartCatalog.Kind?
+    var query = ""
+    var openCard: String?
+    @Shared(.startAnswers) var answers: StartAnswers
+
+    init() {
+      isLookingAround = false
+      isLookingAround = answers.lookedAround
+    }
+
+    /// Which sample of `tool` shows.
+    func sampleIndex(_ tool: String, in catalog: StartCatalog) -> Int {
+      let last = max(0, catalog.samples(of: tool).count - 1)
+      return min(max(0, samples[tool] ?? catalog.fitting(tool, job: answers.job)), last)
+    }
+  }
+
+  nonisolated enum Request: Equatable, Sendable {
+    case scan
+    case enterAddress
+    /// A new session with the text in the message box, for the person to send.
+    case ask(String)
+    /// The computers: the list, or how to connect the first one.
+    case computers
+    case settings
+    case signOut
+    case signIn
+  }
+
+  enum Action: Equatable {
+    case go(Page)
+    case next
+    case back
+    case jobPicked(String)
+    case toolPicked(String)
+    case samplePicked(tool: String, index: Int)
+    case viewPicked(String)
+    case modePicked(AppearanceColorScheme)
+    case aboutTapped(Bool)
+    case brainPicked(String)
+    case messageSent
+    case handTapped(String)
+    case lookAroundTapped
+    case tabPicked(Tab)
+    case shelfPicked(String?)
+    case kindPicked(StartCatalog.Kind?)
+    case queryChanged(String)
+    case cardTapped(String?)
+    case asked(Request)
+    /// A computer has heard these answers.
+    case told(String, StartAnswers)
+  }
+
+  @Dependency(\.haptics) var haptics
+
+  var body: some Reducer<State, Action> {
+    Reduce(core)
+  }
+
+  private func core(into state: inout State, action: Action) -> Effect<Action> {
+    switch action {
+    case let .go(page):
+      state.page = page
+      if page == .show { state.scene = .job }
+      state.isLookingAround = false
+
+    case .next:
+      if let next = Scene(rawValue: state.scene.rawValue + 1) { state.scene = next } else { state.page = .choose }
+
+    case .back:
+      goBack(&state)
+
+    case let .jobPicked(id):
+      answer(&state) { $0.job = id }
+      // Its samples start over at the ones that fit.
+      state.samples = [:]
+      haptics.play(.selection)
+
+    case let .viewPicked(id):
+      answer(&state) { $0.view = id }
+      haptics.play(.selection)
+
+    case let .modePicked(mode):
+      @Shared(.appearanceColorScheme) var appearanceColorScheme = .system
+      $appearanceColorScheme.withLock { $0 = mode }
+      haptics.play(.selection)
+
+    case let .aboutTapped(isOpen):
+      state.isAboutOpen = isOpen
+
+    case let .toolPicked(id):
+      state.tool = id
+      haptics.play(.selection)
+
+    case let .samplePicked(tool, index):
+      state.samples[tool] = index
+
+    case let .brainPicked(id):
+      state.brain = id
+      haptics.play(.selection)
+
+    case .messageSent:
+      state.sent += 1
+
+    case let .handTapped(name):
+      state.$answers.withLock { answers in
+        if let index = answers.hands.firstIndex(of: name) { answers.hands.remove(at: index) } else { answers.hands.append(name) }
+      }
+      haptics.play(.selection)
+
+    case .lookAroundTapped:
+      state.$answers.withLock { $0.lookedAround = true }
+      state.isLookingAround = true
+      state.tab = .look
+      state.openCard = nil
+
+    case let .tabPicked(tab):
+      // The tab already showing goes back to its start.
+      if tab == state.tab {
+        state.openCard = nil
+        state.isAboutOpen = false
+      }
+      state.tab = tab
+
+    case let .shelfPicked(id):
+      state.shelf = id
+      state.openCard = nil
+      haptics.play(.selection)
+
+    case let .kindPicked(kind):
+      state.kind = kind
+      haptics.play(.selection)
+
+    case let .queryChanged(text):
+      state.query = text
+
+    case let .cardTapped(id):
+      state.openCard = id
+
+    case .asked(.ask):
+      state.tab = .chat
+      state.openCard = nil
+
+    case .asked:
+      break
+
+    case let .told(server, heard):
+      guard state.answers.job == heard.job, state.answers.view == heard.view else { break }
+      state.$answers.withLock { _ = $0.told.insert(server) }
+    }
+    return .none
+  }
+
+  private func goBack(_ state: inout State) {
+    switch state.page {
+    case .open:
+      break
+    case .show:
+      if let earlier = Scene(rawValue: state.scene.rawValue - 1) { state.scene = earlier } else { state.page = .open }
+    case .choose:
+      state.page = .show
+      state.scene = .server
+    case .signIn, .connect:
+      // From the tabs, back to them.
+      if state.answers.lookedAround { state.isLookingAround = true } else { state.page = .choose }
+    case .link:
+      state.page = .connect
+    }
+  }
+
+  /// Said again under You, it replaces what the computers have heard.
+  private func answer(_ state: inout State, _ change: (inout StartAnswers) -> Void) {
+    let replaces = state.isAboutOpen
+    state.$answers.withLock { answers in
+      change(&answers)
+      answers.replaces = answers.replaces || replaces
+      answers.told = []
+    }
+  }
+}
