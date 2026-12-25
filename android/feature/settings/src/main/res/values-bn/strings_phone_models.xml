@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">এই %1$s-এ মডেল ব্যবহার করুন</string>
     <string name="settings_phone_models_chat">সেশন শুরু করুন</string>
+    <string name="settings_phone_models_intro">এগুলো কম্পিউটার ছাড়াই উত্তর দেয়। বিনামূল্যে, ইন্টারনেট ছাড়া। আপনি কোনো কানেক্টরকে ব্যবহার করতে না দিলে আপনার কথা এই ডিভাইসেই (%1$s) থাকে।</string>
     <string name="settings_phone_models_cannot_run">এই %1$s-এ মডেল চলবে না। এদের নতুন ধরনের প্রসেসর লাগে।</string>
     <string name="settings_phone_models_reading">এই %1$s-এ কী আছে দেখা হচ্ছে</string>
     <string name="settings_phone_models_no_internet">এখন ইন্টারনেট নেই।</string>

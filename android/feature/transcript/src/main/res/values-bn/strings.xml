@@ -192,6 +192,10 @@
         <item quantity="one">%1$d এজেন্টকে জিজ্ঞেস করেছে</item>
         <item quantity="other">%1$d এজেন্টকে জিজ্ঞেস করেছে</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s %2$d বার ব্যবহার করা হয়েছে</item>
+        <item quantity="other">%1$s %2$d বার ব্যবহার করা হয়েছে</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">প্রশ্ন</string>
