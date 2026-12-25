@@ -1,9 +1,11 @@
 package ai.opencode.feature.settings.whatsnew.entries
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewShipped
+import ai.opencode.feature.system.notifications.SessionNotifications
 
 // Android keeps it by hand. Add its line here in file-name order, newest first.
 
@@ -25,7 +27,7 @@ private var builtForLanguage: String? = null
 private var builtEntries: List<WhatsNewEntry> = emptyList()
 
 private fun buildEntries(): List<WhatsNewEntry> =
-    listOf(
+    listOfNotNull(
         WhatsNewShipped.atWorkNow,
         WhatsNewShipped.voiceOnThisPhone,
         WhatsNewShipped.modelsOnThisPhone,
@@ -35,9 +37,9 @@ private fun buildEntries(): List<WhatsNewEntry> =
         WhatsNewShipped.pictureInACall,
         WhatsNewShipped.skillsAndConnectors,
         WhatsNewShipped.licenses,
-        WhatsNewShipped.notifications,
+        WhatsNewShipped.notifications.takeIf { SessionNotifications.RELAY_URL.isNotEmpty() },
         WhatsNewShipped.messageButton,
-        WhatsNewShipped.yourPlan,
+        WhatsNewShipped.yourPlan.takeIf { LaunchFeatures.storePlans },
         WhatsNewShipped.myServers,
         WhatsNewShipped.skins,
         WhatsNewShipped.credit,

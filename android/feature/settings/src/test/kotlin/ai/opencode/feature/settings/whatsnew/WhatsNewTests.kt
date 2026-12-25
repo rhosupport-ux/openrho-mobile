@@ -254,6 +254,7 @@ class WhatsNewTests {
         assertTrue("OpenRho's own notes start at 1.0", entries.any { it.id == "openrho-1-0" && it.kind == WhatsNewEntry.Kind.feature })
         assertEquals(entries.size, WhatsNewEntry.features.size + WhatsNewEntry.developerFeatures.size + WhatsNewEntry.smallerChanges.size)
         assertFalse("Report a Problem is gone from the app", entries.any { it.id == "problem-reports" })
+        assertFalse("Nothing is announced that this build can't do", entries.any { it.id == "notifications" || it.id == "your-plan" })
         val session = Regex("\\bsessions?\\b", RegexOption.IGNORE_CASE)
         for (entry in entries) {
             assertTrue(entry.title.isNotEmpty() && entry.summary.isNotEmpty())

@@ -61,4 +61,25 @@ class PhoneConnectorsTests {
         }
         store.finish()
     }
+
+    @Test fun aClosedSignInPageIsCancelledByHand() = runTest {
+        val client = PhoneConnectorsClient(add = { _, _ -> kotlinx.coroutines.awaitCancellation() })
+        val store = TestStore(State(), PhoneConnectorsFeature(), this) { this[PhoneConnectorsClient] = client }
+        store.send(Action.OursTapped) { it.copy(working = "adding") }
+        store.send(Action.CancelTapped) { it.copy(working = null) }
+        store.finish()
+    }
+
+    @Test fun signingOutTakesOnlyOurOwnConnectorAway() = runTest {
+        val removed = mutableListOf<String>()
+        val client = PhoneConnectorsClient(
+            all = { listOf(card, card.copy(id = "2", address = PhoneConnectorCard.OURS)) },
+            remove = { id ->
+                removed += id
+                PhoneConnectorsAnswer.Success(emptyList())
+            },
+        )
+        client.forgetOurs()
+        assertEquals(listOf("2"), removed)
+    }
 }

@@ -8,6 +8,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.settings.HomeSettingsFeature
+import ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsClient
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearAccountError
@@ -242,7 +243,8 @@ private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, Ap
         account = state.account.copy(machines = null, isLoadingMachines = false, credit = null, isDeleting = false, isSigningOut = false),
         plans = PlansFlow(),
     )
-    val effects = mutableListOf<Effect<AppFeature.Action>>()
+    val connectors = dependency(PhoneConnectorsClient)
+    val effects = mutableListOf<Effect<AppFeature.Action>>(Effect.run<AppFeature.Action> { connectors.forgetOurs() })
     for (server in next.knownServers.filter(RhobearAccountClient::isSignedInServer)) {
         val removed = serverDeleted(next, server)
         next = removed.state

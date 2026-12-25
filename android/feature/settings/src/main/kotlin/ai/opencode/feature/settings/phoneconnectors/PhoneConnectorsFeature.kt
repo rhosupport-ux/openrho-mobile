@@ -23,6 +23,11 @@ data class PhoneConnectorsClient(
     /** Whether a model that can use tools is on this phone. */
     val hasModel: suspend () -> Boolean = { true },
 ) {
+    /** Our own connector is signed in with the RHOBEAR account, so it leaves the phone with it. */
+    suspend fun forgetOurs() {
+        for (card in all()) if (card.isOurs) remove(card.id)
+    }
+
     companion object Key : DependencyKey<PhoneConnectorsClient> {
         override val liveValue: PhoneConnectorsClient by lazy {
             val phone = dependency(ThisPhone)
@@ -91,6 +96,7 @@ class PhoneConnectorsFeature : Reducer<PhoneConnectorsFeature.State, PhoneConnec
         data object RemoveConfirmed : Action
         data object RemoveCancelled : Action
         data class Changed(val answer: PhoneConnectorsAnswer) : Action
+        data object CancelTapped : Action
         data object Disappeared : Action
     }
 
@@ -149,6 +155,9 @@ class PhoneConnectorsFeature : Reducer<PhoneConnectorsFeature.State, PhoneConnec
                     is PhoneConnectorsAnswer.Failure -> Reduced(next.copy(problem = answer.problem.words))
                 }
             }
+
+            // A closed sign-in page says nothing, so the wait for it ends by hand.
+            Action.CancelTapped -> Reduced(state.copy(working = null), Effect.cancel(CancelID.Change))
 
             Action.Disappeared -> Reduced(
                 state.copy(working = null, key = ""),

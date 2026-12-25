@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.phoneconnectors
 
+import ai.opencode.core.R as CoreR
 import ai.opencode.core.store.Store
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeAlertDialog
@@ -186,7 +187,10 @@ private fun ConnectorSection(card: PhoneConnectorCard, working: String?, send: (
             TextButton(onClick = { send(Action.RenewTapped(card.id)) }, enabled = !locked) {
                 Text(stringResource(R.string.settings_phone_connectors_check))
             }
-            if (working == card.id) CircularProgressIndicator(Modifier.padding(horizontal = 8.dp))
+            if (working == card.id) {
+                CircularProgressIndicator(Modifier.padding(horizontal = 8.dp))
+                TextButton(onClick = { send(Action.CancelTapped) }) { Text(stringResource(CoreR.string.common_cancel)) }
+            }
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = { send(Action.RemoveTapped(card.id)) }, enabled = !locked) {
                     Text(stringResource(R.string.settings_phone_connectors_remove), color = OpenCodeTheme.colors.destructive)
@@ -236,7 +240,10 @@ private fun Another(state: State, send: (Action) -> Unit) {
                         style = SettingsText.title.copy(fontWeight = FontWeight.SemiBold),
                     )
                 }
-                if (state.working == State.ADDING) CircularProgressIndicator()
+                if (state.working == State.ADDING) {
+                    CircularProgressIndicator()
+                    TextButton(onClick = { send(Action.CancelTapped) }) { Text(stringResource(CoreR.string.common_cancel)) }
+                }
             }
         }
     }
