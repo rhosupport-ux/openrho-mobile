@@ -9,6 +9,7 @@ import ai.opencode.server.chat.firstSide
 import ai.opencode.server.chat.sideOf
 import ai.opencode.server.chat.sidesOf
 import ai.opencode.server.isThisPhone
+import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import ai.opencode.server.model.OpenCodeSession
 
 /*
@@ -27,6 +28,12 @@ val HomeFeature.State.chatSides: List<ChatSide>
             chatAgentServer == server.persistenceID ||
             sessions.any { it.agent == CHAT_AGENT },
     )
+
+/** The list the computer gave on connect, for when no chat has read one. An answer of the computer before says nothing. */
+internal fun HomeFeature.State.notingComputerAgents(agents: List<OpenCodeAutocompleteAgent>, serverID: String): HomeFeature.State {
+    if (serverID != server.persistenceID || agents.isEmpty()) return this
+    return copy(chatAgentServer = if (agents.any { it.id == CHAT_AGENT }) serverID else null)
+}
 
 /** Whether the list holds a root chat that is not a Chat chat. */
 val HomeFeature.State.hasCodeChat: Boolean
