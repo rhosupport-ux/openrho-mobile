@@ -33,6 +33,8 @@ extension HomeFeature {
          (observed.idleMilliseconds ?? -1) > (session.idleMilliseconds ?? -1) {
         session.idleMilliseconds = observed.idleMilliseconds
       }
+      // Nobody's answer: a card that asks only waits for later.
+      let disposition = disposition == .markRead && state.catchUpCardKind == .asks ? .keepUnread : disposition
       catchUp.dismissFront(
         session: session,
         disposition: disposition,
@@ -42,7 +44,7 @@ extension HomeFeature {
       let seenBeforeCard = state.sessionDetail?.session?.id == sessionID ? state.sessionDetail?.catchUpOpeningSeen : nil
       let cancelBackground = openCatchUpCard(&state)
       // The card's flight plays its own haptic (CatchUpStackController).
-      guard disposition == .markRead else {
+      guard disposition != .keepUnread else {
         // Kept unread: what the card showed is still new next time.
         if let seenBeforeCard {
           state.sessionSnapshots[sessionID]?.seenItemIDs = seenBeforeCard
@@ -52,17 +54,30 @@ extension HomeFeature {
       }
       state.markReadLocally(session)
       state.clearUnseenBaseline(for: session.id)
-      return .merge(cancelBackground, acknowledgeView(session, server: state.server))
+      state.setForYou(nil, for: session.id)
+      // An answer takes the card down on the server by itself.
+      let takesDown: Effect<Action> = if disposition == .markRead, let card = session.forYou {
+        updateForYou(sessionID: session.id, cardID: card.id, restored: nil, server: state.server)
+      } else {
+        .none
+      }
+      return .merge(cancelBackground, acknowledgeView(session, server: state.server), takesDown)
 
     case .catchUp(.undoTapped):
       guard let card = state.catchUpState.consumeLastUndone() else { return .none }
       if card.disposition == .markRead, let session = state.sessions.first(where: { $0.id == card.sessionID }) {
         state.markUnreadLocally(session)
       }
+      var putsBack: Effect<Action> = .none
+      if card.disposition == .markRead, let forYou = card.forYou {
+        state.setForYou(forYou, for: card.sessionID)
+        putsBack = updateForYou(sessionID: card.sessionID, cardID: forYou.id, restored: forYou, server: state.server)
+      }
       // A receipt still in flight would otherwise clear the restored unread.
       return .merge(
         openCatchUpCard(&state),
-        .cancel(id: CancelID.viewReceipt(card.sessionID))
+        .cancel(id: CancelID.viewReceipt(card.sessionID)),
+        putsBack
       )
 
     case .catchUp(.exitTapped):
@@ -122,6 +137,17 @@ extension HomeFeature {
     default:
       return .none
     }
+  }
+
+  /// Done and its Undo, for every client. What the server says next stands,
+  /// so a failure needs no word: the next read of the list brings the card back.
+  private func updateForYou(
+    sessionID: String, cardID: String, restored: ForYouCard?, server: OpenCodeServer
+  ) -> Effect<Action> {
+    .run { [openCodeClient] _ in
+      try? await openCodeClient.updateForYou(server, sessionID, cardID, restored)
+    }
+    .cancellable(id: CancelID.forYou(sessionID), cancelInFlight: true)
   }
 
   /// Back to the drawer Catch Up was opened from (a sidebar returns on its own).

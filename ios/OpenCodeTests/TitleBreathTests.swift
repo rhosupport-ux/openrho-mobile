@@ -224,7 +224,7 @@ struct TitleHoldTests {
   /// With nothing breathing, a new title shows at once, and a draft keeps
   /// its identity as it becomes its session.
   @Test func aTitleWithoutABreathShowsAtOnce() {
-    var hold = TitleHold(identity: "draft-3", title: "New Session", isBreathing: false)
+    var hold = TitleHold(identity: "draft-3", title: "New Chat", isBreathing: false)
     hold.update(identity: "draft-3", title: "Fix the upload test", isBreathing: false, now: 10)
     #expect(hold.shown == "Fix the upload test")
     #expect(hold.wakeAt == nil)

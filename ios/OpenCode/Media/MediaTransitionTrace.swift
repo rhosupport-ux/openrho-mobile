@@ -11,6 +11,7 @@ import UIKit
 /// (`t`: seconds since the phase began, so steps compare per 120 Hz frame).
 @MainActor
 final class MediaTransitionTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let isEnabled = ProcessInfo.processInfo.arguments.contains("-lab-media-trace")
 
   private struct Phase {

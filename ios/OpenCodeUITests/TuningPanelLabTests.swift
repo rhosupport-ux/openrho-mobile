@@ -115,7 +115,7 @@ final class TuningPanelLabTests: GauntletUITestCase {
     // In the session, the panel shows the session's own groups.
     try await waitUntil(timeout: 3) { title.label == "Session" && !self.app.buttons["tuning-group-drawer"].exists }
     try await waitUntil(timeout: 3) { self.value("session.header.blurRadius") == "4.5" }
-    tap(self.button("Open sessions"))
+    tap(self.button("Open chats"))
     try await beat(1.6)
     try await waitUntil(timeout: 3) { title.label == "Drawer" }
 

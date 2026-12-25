@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -171,6 +173,7 @@ struct VoiceServerPickerTests {
     #expect(store.state.providerCatalog.unavailable.isEmpty, "Servers not heard from aren't listed")
 
     await store.send(.task)
+    await store.receive(.makersLoaded(.noAnswer))
     await clock.advance(by: .seconds(1))
     await store.receive(.voiceModelsLoaded(serverID: server.persistenceID, asked: 0, .listed([gptLive]))) {
       $0.$voiceModelsByServer.withLock { $0[server.persistenceID] = .listed([gptLive]) }
@@ -203,6 +206,7 @@ struct VoiceServerPickerTests {
 
     round.setValue(2)
     await store.send(.task)
+    await store.receive(.makersLoaded(.noAnswer))
     await clock.advance(by: .seconds(1))
     await store.receive(.voiceModelsLoaded(serverID: server.persistenceID, asked: 0, .listed([gptLive])))
     await store.send(.providerPageAppeared)
@@ -264,9 +268,9 @@ struct VoiceServerPickerTests {
     let settings = VoiceSettingsFeature.State(server: server)
     settings.$voiceModelsByServer.withLock { $0 = [server.persistenceID: .listed([hosted]), studio.persistenceID: .listed([gptLive])] }
     #expect(settings.keySource == .openCode)
-    #expect(settings.keyRowTitle == "Key on Your Server")
-    #expect(settings.keyBadgeTitle == "OpenCode")
-    #expect(settings.keySource.footer == "Calls are billed to your server’s OpenCode Console workspace.")
+    #expect(settings.keyRowTitle == "Key on Your Computer")
+    #expect(settings.keyBadgeTitle == "Signed In")
+    #expect(settings.keySource.footer == "Calls are billed to the account your computer is signed in to.")
 
     settings.$voiceModelsByServer.withLock { $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "opencode", available: false)]) }
     #expect(settings.keySource == .server(providerName: "OpenAI"), "A listing without the connection")
@@ -274,7 +278,7 @@ struct VoiceServerPickerTests {
 
     settings.$voiceEngine.withLock { $0 = .realtime }
     #expect(settings.keySource == .server(providerName: "OpenAI"), "OpenCode hosts only GPT-Live there")
-    #expect(settings.keySource.footer == "Calls use your server’s OpenAI key.")
+    #expect(settings.keySource.footer == "Calls use your computer’s OpenAI key.")
     settings.$voiceEngine.withLock { $0 = .gptLive }
 
     settings.$voiceServer.withLock { $0 = VoiceServerChoice(studio) }
@@ -351,6 +355,70 @@ struct VoiceServerPickerTests {
     #expect(settings.keySource == .server(providerName: "OpenAI"))
     #expect(SessionFeature.State(server: server, session: session).voiceRoute == .server(.openAI(.gptLive)))
     #expect(preferences.route(server: server) == .server(.openAI(.gptLive)))
+  }
+
+  /// The wave on a picked computer whose OpenRho is older than voice calls:
+  /// the sheet says to update it, and its button opens that computer's page.
+  @Test func theWaveOnAComputerTooOldForCallsAsksForTheUpdate() async {
+    resetSharedState()
+    defer { resetSharedState() }
+    save([server, studio], choice: VoiceServerChoice(studio))
+    savePhoneKey()
+    setSupport([server.persistenceID: .supported, studio.persistenceID: .unsupported])
+    let store = TestStore(initialState: SessionFeature.State(server: server, session: session)) { SessionFeature() }
+
+    await store.send(.talkTapped(.composer)) { $0.talkNeed = .update }
+    #expect(store.state.voice == nil)
+    await store.send(\.binding.talkNeed, nil) { $0.talkNeed = nil }
+    await store.send(.talkSetupClosed)
+
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.talkTapped(.composer)) { $0.talkNeed = .update }
+    await store.send(.talkSetupTapped) {
+      $0.talkNeed = nil
+      $0.continuesTalkSetup = true
+    }
+    await store.send(.talkSetupClosed) { $0.continuesTalkSetup = false }
+    await store.receive(.delegate(.openVoiceSettings(.provider)))
+    #expect(store.state.voice == nil)
+    await store.skipInFlightEffects(strict: false)
+  }
+
+  /// A key on this phone can't start a call that was picked to run elsewhere: the sheet
+  /// says so, and its button opens the page where the pick is made.
+  @Test func theWaveOnAPickWithoutItsKeyOpensThePickNotThePhoneKey() async {
+    resetSharedState()
+    defer { resetSharedState() }
+    @Shared(.voiceModelsByServer) var voiceModels: [String: ServerVoiceModelsAnswer]
+    @Shared(.serverVoiceProvider) var serverVoiceProvider = .openAI
+
+    // The picked computer has no key for its voice.
+    save([server, studio], choice: VoiceServerChoice(studio))
+    $voiceModels.withLock { $0[studio.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)]) }
+    await expectTheWaveOpensThePick()
+
+    // Google's voice is picked, and the computer has no Google key.
+    save([server])
+    $serverVoiceProvider.withLock { $0 = .geminiLive }
+    $voiceModels.withLock { $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gemini-3.8-live", provider: "google", available: false)]) }
+    await expectTheWaveOpensThePick()
+
+    // Nothing is picked: then an OpenAI key on this phone is what's missing.
+    $serverVoiceProvider.withLock { $0 = .openAI }
+    $voiceModels.withLock { $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)]) }
+    #expect(SessionFeature.State(server: server, session: session).missingTalkKey == .key)
+  }
+
+  private func expectTheWaveOpensThePick(sourceLocation: SourceLocation = #_sourceLocation) async {
+    let store = TestStore(initialState: SessionFeature.State(server: server, session: session)) { SessionFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.talkTapped(.composer))
+    #expect(store.state.talkNeed == .voice, sourceLocation: sourceLocation)
+    #expect(store.state.voice == nil, sourceLocation: sourceLocation)
+    await store.send(.talkSetupTapped)
+    await store.send(.talkSetupClosed)
+    await store.receive(.delegate(.openVoiceSettings(.provider)))
+    await store.skipInFlightEffects(strict: false)
   }
 
   // MARK: Calls

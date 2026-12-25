@@ -157,7 +157,7 @@ private struct RenameSessionAlertModifier: ViewModifier {
   func body(content: Content) -> some View {
     content
       .alert(
-        "Rename Session",
+        "Rename Chat",
         isPresented: Binding(
           get: { prompt != nil },
           set: { if !$0, prompt != nil { onCancel() } }

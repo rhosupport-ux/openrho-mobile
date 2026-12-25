@@ -49,7 +49,9 @@ struct AppView: View {
       // The first run's onboarding, over the app while its first pairing
       // lands: one view from Scan to Connected, so the field never restarts.
       if showsResonance {
-        ResonanceView(store: store)
+        ResonanceView(store: store, isCovered: store.showsStart || store.looksAround)
+          .transition(.opacity)
+        StartOverlay(store: store)
           .transition(.opacity)
       }
     }
@@ -108,9 +110,16 @@ struct AppView: View {
       )
       .hidesFromScreenshots()
     }
+    .sheet(isPresented: Binding(
+      get: { store.account.isPresented },
+      set: { if !$0 { store.send(.account(.dismissed)) } }
+    )) {
+      AccountSheet(store: store.scope(state: \.account, action: \.account))
+        .hidesFromScreenshots()
+    }
     .errorAlert("Couldn’t Add Shared Items", message: $store.shareError)
-    .errorAlert("Couldn’t Open Session", message: $store.notificationError)
-    .errorAlert("Couldn’t Open Session", message: $store.systemActionError)
+    .errorAlert("Couldn’t Open Chat", message: $store.notificationError)
+    .errorAlert("Couldn’t Open Chat", message: $store.systemActionError)
     .errorAlert(
       "Couldn’t Pair with Server",
       message: Binding(
@@ -146,7 +155,7 @@ struct AppView: View {
     .onOpenURL { url in
       LaunchBloomController.completeColdLaunch()
 #if !APP_STORE
-      // ScrawlKit's `.scrawl()` (OpenCodeApp) owns its setup links.
+      // The upstream recorder's setup links do nothing here.
       let host = url.host?.lowercased()
       if host == "scrawl" || host == "tether" { return }
 #endif
@@ -159,6 +168,10 @@ struct AppView: View {
 #if !APP_STORE
       if tuningOverlay.open(url) { return }
 #endif
+      if RhobearAccountClient.callback(url) != nil {
+        store.send(.account(.linkOpened(url)))
+        return
+      }
       if let action = SystemAction(url: url) {
         store.send(.systemActionReceived(action))
         return
@@ -202,10 +215,12 @@ struct AppView: View {
     if store.resonance.landing == .none, let homeStore = store.scope(\.home, action: \.home) {
       // While the onboarding's Connected beat holds, Home waits: parts of it
       // live in windows of their own, which would show over the onboarding.
-      HomeView(
-        store: homeStore,
-        isBlockedByAppOverlay: store.presentsOverApp || showsResonance
-      )
+      StartTabs(store: store, hasComputer: true) {
+        HomeView(
+          store: homeStore,
+          isBlockedByAppOverlay: store.presentsOverApp || showsResonance || store.start.tab != .chat
+        )
+      }
     } else if !showsResonance {
       connectionView
     }
@@ -268,7 +283,7 @@ struct AppView: View {
         }
       }
       .background(Color(.systemBackground))
-      .navigationTitle("Servers")
+      .navigationTitle("My Servers")
       .screenName("Servers")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
@@ -331,6 +346,15 @@ struct AppView: View {
   private var pairingActionsButtons: some View {
     VStack(spacing: 12) {
       Button {
+        store.send(.account(.opened))
+      } label: {
+        Text(store.account.account == nil ? "Sign in with RHOBEAR" : "My Servers")
+          .pairingActionLabel(prominent: false)
+      }
+      .buttonStyle(.plain)
+      .disabled(store.connectionProgressLabel != nil)
+
+      Button {
         store.send(.addServerTapped)
       } label: {
         Text("Enter a Server Manually")
@@ -377,7 +401,7 @@ struct AppView: View {
             store.send(.serverTapped(server))
           } label: {
             HStack(spacing: 14) {
-              Image(systemName: server.isSecure ? "lock.fill" : "server.rack")
+              Image(systemName: server.isThisPhone ? "iphone.gen3" : server.isSecure ? "lock.fill" : "server.rack")
                 .font(.subheadline)
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .foregroundStyle(.secondary)
@@ -455,13 +479,14 @@ struct AppView: View {
     ) { server in
       Button("Remove Server", role: .destructive) { store.send(.serverDeleted(server)) }
     } message: { _ in
-      Text("This forgets the address and password on this \(ThisDevice.name). Sessions on the server are not affected.")
+      Text("This forgets the address and password on this \(ThisDevice.name). Chats on the server are not affected.")
     }
   }
 
   /// The address when the name doesn't say it, a username other than the
   /// default, and whether it's the server in use.
   private func serverRowDetail(_ server: OpenCodeServer) -> String? {
+    if server.isThisPhone { return "Answers without internet" }
     var parts: [String] = []
     if server.displayName != server.host { parts.append(server.host) }
     if server.username != "opencode" { parts.append(server.username) }
@@ -596,7 +621,7 @@ struct AppView: View {
 
   private var editHint: String {
     guard let editing = store.editingSavedServer else {
-      return "Paste the pairing link from Settings › Pairing in OpenRho desktop, or use the address and password your OpenRho server runs with."
+      return "Paste the pairing link from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), or use the address and password your OpenRho server runs with."
     }
     return editing.usesPairingToken
       ? "Changes are saved once this server connects. This server was paired, so its password is a session token; scan a new pairing code instead of changing it."
@@ -642,7 +667,7 @@ struct AppView: View {
           Image(systemName: "minus.circle.fill")
             .font(.body)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .frame(width: 44, height: 44)
             .contentShape(.rect)
         }
@@ -679,7 +704,7 @@ struct AppView: View {
       Group {
         if let problem = store.headerProblem {
           Text(problem)
-            .foregroundStyle(Color.red)
+            .foregroundStyle(ThemePalette.stopped)
             .modifier(HeaderErrorReveal())
         } else {
           Text("Sent with every request, for a proxy in front of the server such as Cloudflare Access.")

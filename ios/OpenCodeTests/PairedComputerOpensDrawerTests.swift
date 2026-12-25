@@ -40,7 +40,7 @@ struct PairedComputerOpensDrawerTests {
     #expect(store.state.sessionDetail?.isDraft == true)
   }
 
-  /// New Session before the view opens the drawer: the request is dropped,
+  /// New Chat before the view opens the drawer: the request is dropped,
   /// so the drawer never opens over the fresh draft.
   @Test func aNewSessionBeforeTheDrawerOpensDropsIt() async {
     let store = store(home([session("recent", updated: 30)]))
@@ -48,7 +48,7 @@ struct PairedComputerOpensDrawerTests {
       $0.drawerOpenRequest = $0.detailGeneration
     }
     await store.send(.newSessionTapped) {
-      $0.sessionDetail = $0.makeDraft(reason: "you tapped New Session")
+      $0.sessionDetail = $0.makeDraft(reason: "you tapped New Chat")
       $0.drawerOpenRequest = nil
     }
     #expect(!store.state.opensDrawerForPairing)

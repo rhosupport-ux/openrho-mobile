@@ -86,14 +86,14 @@ nonisolated extension CallVoice {
 nonisolated extension VoiceProvider: CaseIterable, Codable, Hashable, Identifiable {
   static var allCases: [Self] { [.openAI, .xAI, .rhobear] }
 
-  /// The providers Settings offers models from. The App Store build calls only
-  /// through a server, which runs OpenAI (and Gemini, as a provider of its own),
-  /// so Grok, which needs this iPhone's xAI key, isn't offered. RHOBEAR needs no
-  /// phone key — its account lives on the configured gateway — so it is.
+  /// The providers Settings offers models from. RHOBEAR's own waits for its
+  /// server: nobody could set it up. The App Store build asks before
+  /// a provider first hears a call (`VoiceAIConsent`), and doesn't name xAI yet,
+  /// so Grok isn't offered there.
 #if APP_STORE
-  static var callable: [Self] { [.openAI, .rhobear] }
+  static var callable: [Self] { [.openAI] }
 #else
-  static var callable: [Self] { allCases }
+  static var callable: [Self] { [.openAI, .xAI] }
 #endif
 
   var id: Self { self }
@@ -203,6 +203,10 @@ nonisolated struct VoicePreviewCache: Sendable {
 nonisolated struct VoicePreviewClient: Sendable {
   var play: @Sendable (_ voice: CallVoice, _ provider: VoiceProvider, _ apiKey: String) async throws -> Void
   var stop: @Sendable () async -> Void
+  /// A clip a computer made, played whole through the same player: a second
+  /// tap stops it.
+  var playClip: @Sendable (_ audio: Data) async throws -> Void = { _ in }
+  var stopClip: @Sendable () async -> Void = {}
 }
 
 nonisolated extension VoicePreviewClient: DependencyKey {
@@ -238,6 +242,12 @@ nonisolated extension VoicePreviewClient: DependencyKey {
         try await coordinator.play(voice: voice, provider: provider, apiKey: apiKey)
       },
       stop: {
+        await coordinator.stop()
+      },
+      playClip: { audio in
+        try await coordinator.play(clip: audio)
+      },
+      stopClip: {
         await coordinator.stop()
       }
     )
@@ -355,6 +365,24 @@ actor VoicePreviewCoordinator {
     await stopAudio()
   }
 
+  /// A clip from the computer, played whole: a stop, a pause or a newer clip
+  /// ends it where it is.
+  func play(clip: Data) async throws {
+    let id = UUID()
+    activeID = id
+    await stopAudio()
+    do {
+      try await playAudio(clip)
+    } catch is CancellationError {
+      throw CancellationError()
+    } catch {
+      if Task.isCancelled || activeID != id { throw CancellationError() }
+      throw VoicePreviewError.failed
+    }
+    guard activeID == id else { throw CancellationError() }
+    activeID = nil
+  }
+
   private func cancel(id: UUID) async {
     guard activeID == id else { return }
     activeID = nil
@@ -379,6 +407,7 @@ actor VoicePreviewCoordinator {
 
 @MainActor
 private final class VoicePreviewAudioPlayer: NSObject, AVAudioPlayerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = VoicePreviewAudioPlayer()
 
   private var player: AVAudioPlayer?

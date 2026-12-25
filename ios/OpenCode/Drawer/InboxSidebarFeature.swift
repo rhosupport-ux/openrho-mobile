@@ -118,6 +118,7 @@ nonisolated struct InboxSidebarRow: Equatable, Identifiable, Sendable {
   var project: String? { resolvedProject?.name }
   var resolvedProject: OpenCodeProject? = nil
   var line: Line
+  var state: AgentState? = nil
   var unread: Bool
   var updatedAt: Date
 }
@@ -187,6 +188,7 @@ extension HomeFeature.State {
         title: session.title,
         resolvedProject: project.isEmpty ? nil : resolved,
         line: line,
+        state: agentState(for: session, indicator: indicator, status: status),
         unread: status.isUnread(session) && !status.isMuted(session.id),
         updatedAt: session.updatedAt
       )

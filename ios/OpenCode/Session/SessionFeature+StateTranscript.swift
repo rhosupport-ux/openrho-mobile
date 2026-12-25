@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Synchronization
@@ -176,4 +178,46 @@ extension SessionFeature.State {
       !isDraft && initialTranscriptIsFresh && items.isEmpty && queuedInputs.isEmpty
         && !isRunning && !isTranscriptLoading && !hasEarlierItems && earlierHistoryError == nil
     }
+}
+
+extension SessionFeature.State {
+  /// The running thought is open under the reply: the person's choice for this turn, else Settings'.
+  var showsLiveThought: Bool {
+    guard liveThought != nil, isRunning, thinkingView != .hidden else { return false }
+    if let choice = thoughtChoice, choice.run == workingRun.startID { return choice.isOpen }
+    return thinkingView == .open
+  }
+
+  /// What runs under the Working line while the model thinks, when its thoughts are folded: their
+  /// newest words, a few lines' worth. A model that sends none shows none.
+  var thoughtPeek: String? {
+    guard let id = liveThought?.id, isRunning, thinkingView == .folded, !showsLiveThought,
+          let words = thoughtWords, words.id == id
+    else { return nil }
+    let text = words.text.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard text.count > 400 else { return text.nonEmpty }
+    let tail = text.suffix(400)
+    return String(tail.firstIndex(where: \.isWhitespace).map { tail[$0...] } ?? tail).trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  /// `items` as the Thinking setting has them, the running thought last while it is open.
+  /// Its words are read only then: closed, they redraw nothing.
+  func withThoughts(_ items: [OpenCodeTranscriptItem]) -> [OpenCodeTranscriptItem] {
+    guard thinkingView != .hidden else {
+      return items.contains(where: \.isThought) ? items.filter { !$0.isThought } : items
+    }
+    guard let id = liveThought?.id else { return items }
+    // From OpenRho 2.6 on a read brings the running thought too.
+    var items = items
+    var read: OpenCodeThought?
+    if case .thought(id, let thought)? = items.last {
+      read = thought
+      items.removeLast()
+    }
+    guard showsLiveThought else { return items }
+    let words = thoughtWords.flatMap { $0.id == id ? $0 : nil } ?? ThoughtWords(id: id)
+    return items + [.thought(id: id, thought: OpenCodeThought(
+      text: words.shown(read: read?.text), startedAt: words.startedAt, isLive: true
+    ))]
+  }
 }

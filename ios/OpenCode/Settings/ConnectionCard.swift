@@ -307,7 +307,7 @@ struct ConnectionStatusPresentation: Equatable {
   var isAlert: Bool { status == .offline || status == .signInFailed }
 
   var foregroundStyle: AnyShapeStyle {
-    isAlert ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary)
+    isAlert ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(.secondary)
   }
 }
 

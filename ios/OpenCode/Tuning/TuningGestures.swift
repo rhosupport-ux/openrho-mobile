@@ -81,6 +81,7 @@ enum TuningGestures {
 
   /// Never in the way: recognizes with every other recognizer.
   private final class SimultaneousDelegate: NSObject, UIGestureRecognizerDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
       true
     }
@@ -103,6 +104,7 @@ enum TuningGestures {
   }
 
   private final class Target: NSObject {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private static var key: UInt8 = 0
     let handler: @MainActor (UIGestureRecognizer) -> Void
 

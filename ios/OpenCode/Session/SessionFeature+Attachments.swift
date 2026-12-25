@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 extension SessionFeature {
@@ -92,6 +94,11 @@ extension SessionFeature {
         forgetSharedSend(&state)
       }
       haptics.play(.error)
+      return .none
+
+    case .composerAttachments(.fileSupportRetried):
+      let serverID = state.server.persistenceID
+      state.$uploadUnsupportedServerIDs.withLock { _ = $0.remove(serverID) }
       return .none
 
     case let .composerAttachments(.fileRetryTapped(id)):

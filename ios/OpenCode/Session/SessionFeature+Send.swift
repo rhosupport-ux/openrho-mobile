@@ -27,6 +27,10 @@ extension SessionFeature {
     var mentions: OpenCodeAutocompleteMentions?
     /// Chosen autocomplete chips carried with the prompt for edit/restore.
     var chips: [ComposerAutocompleteChip] = []
+    /// The Chat side's connectors to turn on before this message goes; empty on Code.
+    var connectors: [String] = []
+    /// The home folder a Chat chat’s first message makes its chat under; nil on Code.
+    var chatHome: String?
   }
 
   /// Sends, failed sends, run errors, and undo.
@@ -50,6 +54,14 @@ extension SessionFeature {
       // Dictated into the draft, then sent: the audio held for another
       // press isn't needed.
       return .merge(releaseDictationHold(.sent), sendComposer(delivery: delivery, in: &state))
+
+    case let .forYouChoiceTapped(choice):
+      guard let card = state.shownForYou, card.choices.contains(choice), state.answeredForYouID != card.id else { return .none }
+      haptics.play(.tap)
+      return submit(
+        messageID: serverID.messageID(), text: choice.label, attachments: [], files: [],
+        delivery: .steer, isRetry: false, in: &state
+      )
 
     case let .failedSendRetryTapped(id):
       // A move on its way sends it again once the session has moved.
@@ -296,7 +308,7 @@ extension SessionFeature {
       forgetSharedSend(&state)
       return .none
     }
-    if state.session == nil, state.draftProject == nil {
+    if state.session == nil, state.draftProject == nil, !(state.isChatSide && state.chatHome != nil) {
       forgetSharedSend(&state)
       state.openProjectPicker()
       return .none
@@ -331,7 +343,10 @@ extension SessionFeature {
     if case let .command(cmd) = autocompleteResolution {
       state.sharedMessageID = nil
       let existingSessionID = state.session?.id
-      let draftDirectory = state.draftProject?.directory
+      let chatHome = state.isChatSide ? state.chatHome : nil
+      let draftDirectory = chatHome == nil ? state.draftProject?.directory : nil
+      let chatDay = date.now
+      let connectors = state.chatConnectors.draft
       let clientSessionID: String? = if existingSessionID == nil {
         state.sharedSessionID ?? state.callSessionID ?? serverID.sessionID()
       } else {
@@ -357,6 +372,22 @@ extension SessionFeature {
             let sessionID: String
             if let existingSessionID {
               sessionID = existingSessionID
+            } else if let chatHome, let clientSessionID {
+              let folder = ChatSideModel.chatFolder(home: chatHome, day: chatDay, id: clientSessionID)
+              let created = try await openCodeClient.createTabsSession(server, folder, clientSessionID, ChatSideModel.chatAgent)
+              await send(.sessionCreated(created))
+              for name in connectors {
+                do throws(OpenCodeClientError) {
+                  try await openCodeClient.setChatConnector(server, folder, created.id, name, true)
+                } catch {
+                  throw OpenCodeClientError(
+                    message: "Couldn’t turn on \(name). The message waits.",
+                    statusCode: error.statusCode,
+                    refusal: error.refusal
+                  )
+                }
+              }
+              sessionID = created.id
             } else if let draftDirectory {
               let created = try await openCodeClient.createSession(server, draftDirectory, clientSessionID)
               await send(.sessionCreated(created))
@@ -374,10 +405,13 @@ extension SessionFeature {
             )
             await send(.autocomplete(.commandFinished(.success(sessionID))))
           } catch {
+            let said = chatRefusalMessage(error).map {
+              OpenCodeClientError(message: $0, refusal: error.refusal)
+            } ?? error
             await send(
               .autocomplete(
                 .commandFinished(
-                  .failure(ComposerCommandFailure(error: error, draft: savedDraft))
+                  .failure(ComposerCommandFailure(error: said, draft: savedDraft))
                 )
               )
             )
@@ -502,15 +536,19 @@ extension SessionFeature {
     page: PageShareRequest? = nil,
     mentions: OpenCodeAutocompleteMentions? = nil,
     chips: [ComposerAutocompleteChip] = [],
+    connectors: [String] = [],
     isRetry: Bool,
     in state: inout State
   ) -> Effect<Action> {
     let target: SendTarget
     if let session = state.session {
-      target = .existing(sessionID: session.id)
+      target = .existing(sessionID: session.id, directory: session.directory)
+    } else if state.isChatSide, let chatHome = state.chatHome {
+      // A Chat chat's folder is made by the computer when it creates the session, named for its ID.
+      target = .newSession(directory: chatHome, chatHome: chatHome, chatDay: date.now)
     } else if let directory = persistedDraftDirectory(for: messageID, isRetry: isRetry, in: state) ?? state.draftProject?.directory {
       state.draftProject = OpenCodeProject.folder(directory, among: state.projects)
-      target = .newSession(directory: directory)
+      target = .newSession(directory: directory, chatHome: nil, chatDay: nil)
     } else {
       return .none
     }
@@ -519,6 +557,7 @@ extension SessionFeature {
     let cancelRevert = state.settleRevertForNewPrompt()
     // Like a chat app, sending reads everything above it.
     state.noteOwnSend()
+    if let card = state.shownForYou { state.answeredForYouID = card.id }
     // The composer's model as it is now, even for a retry: a pick made
     // since the send failed goes with it.
     let model = state.sendModel
@@ -549,7 +588,10 @@ extension SessionFeature {
     let pending = PendingPrompt(
       messageID: messageID, text: text, attachments: attachments, files: files,
       wasRunning: wasRunning, delivery: delivery, requestEpoch: requestEpoch, model: model, agent: agent, page: page,
-      mentions: mentions, chips: chips
+      mentions: mentions, chips: chips,
+      // Once the chat exists, only a retry still has some to turn on: its first try stopped before it could.
+      connectors: state.isChatSide ? (state.session == nil ? state.chatConnectors.draft : connectors) : [],
+      chatHome: state.session == nil && state.isChatSide ? state.chatHome : nil
     )
     if wasRunning {
       enqueueRunningPrompt(pending, in: &state)
@@ -580,7 +622,7 @@ extension SessionFeature {
       state.queuedAgentPicks[messageID] = nil
     }
     let backgroundKey = delivery == .steer ? claimAutoBackground(for: messageID, in: &state) : nil
-    // A New Session the share sheet may already have made is the one this creates.
+    // A New Chat the share sheet may already have made is the one this creates.
     let newSessionID = state.sharedSessionID
     state.sharedSessionID = nil
     return .merge(
@@ -658,7 +700,7 @@ extension SessionFeature {
     let job = Self.deliveryJob(
       to: target, server: server, reconcileFirst: reconcileFirst,
       client: openCodeClient, clock: clock, networkPath: networkPath, undeliveredPrompts: undeliveredPrompts,
-      sessionNotifications: sessionNotifications, pageReader: pageReader
+      pageReader: pageReader
     )
     let destination = switch lane {
     case let .session(id): id
@@ -669,7 +711,7 @@ extension SessionFeature {
         + "\(pending.attachments.count) attachments, \(pending.files.count) files, \(pending.delivery.rawValue)"
     )
     // Enqueued now, in the order of the taps; the effect only listens.
-    let directory: String? = if case let .newSession(dir) = target { dir } else { nil }
+    let directory: String? = if case let .newSession(dir, _, _) = target { dir } else { nil }
     let statuses = promptOutbox.enqueue(
       pending, lane: lane, serverKey: server.persistenceID,
       backgroundKey: backgroundKey, newSessionID: newSessionID, directory: directory, job: job

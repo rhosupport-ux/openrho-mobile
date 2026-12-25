@@ -24,7 +24,7 @@ final class SystemIntegrationTests: SessionLabUITestCase {
     try await reset(mode: "intro")
     if let title { try await renameSession(to: title) }
     launch()
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     XCTAssertFalse(header.exists, "The launch opens a draft")
     // Home publishes quick actions and Spotlight items half a second after
     // the list loads.
@@ -87,7 +87,7 @@ final class SystemIntegrationTests: SessionLabUITestCase {
       XCTFail("The recent session is a quick action")
       throw CancellationError()
     }
-    XCTAssertTrue(springboard.buttons["New Session"].exists, "The static New Session item leads")
+    XCTAssertTrue(springboard.buttons["New Chat"].exists, "The static New Chat item leads")
     return item
   }
 
@@ -109,7 +109,7 @@ final class SystemIntegrationTests: SessionLabUITestCase {
     capture("quick-action-cold")
   }
 
-  /// Adds the Open Session control in Control Center's editor: its
+  /// Adds the Open Chat control in Control Center's editor: its
   /// configuration lists the server's sessions, which the widgets extension
   /// reads from the copy the app keeps for it.
   func testControlCenterOffersTheSessionsForASessionControl() async throws {
@@ -146,8 +146,8 @@ final class SystemIntegrationTests: SessionLabUITestCase {
       try await Task.sleep(for: .seconds(1.5))
       captureScreen("control-gallery-search")
     }
-    let control = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Open Session'")).firstMatch
-    guard control.waitForExistence(timeout: 8) else { throw XCTSkip("Couldn’t find the Open Session control") }
+    let control = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Open Chat'")).firstMatch
+    guard control.waitForExistence(timeout: 8) else { throw XCTSkip("Couldn’t find the Open Chat control") }
     control.tap()
     try await Task.sleep(for: .seconds(2.5))
     captureScreen("open-session-configuration")
@@ -155,13 +155,13 @@ final class SystemIntegrationTests: SessionLabUITestCase {
     let session = springboard.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", sessionTitle)).firstMatch
     if !session.waitForExistence(timeout: 5) {
       // The configuration may show the parameter first; open its picker.
-      let parameter = springboard.buttons["Last Viewed Session"]
+      let parameter = springboard.buttons["Last Viewed Chat"]
       if parameter.waitForExistence(timeout: 5) { parameter.tap() }
       try await Task.sleep(for: .seconds(2))
       captureScreen("open-session-picker")
     }
     XCTAssertTrue(session.waitForExistence(timeout: 8), "The configuration lists the server's sessions")
-    XCTAssertTrue(springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'New Session'")).firstMatch.exists)
+    XCTAssertTrue(springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'New Chat'")).firstMatch.exists)
     // Last Viewed Session's subtitle names the same session; its own row comes last.
     let titles = springboard.staticTexts.matching(NSPredicate(format: "label == %@", sessionTitle))
     titles.element(boundBy: titles.count - 1).tap()

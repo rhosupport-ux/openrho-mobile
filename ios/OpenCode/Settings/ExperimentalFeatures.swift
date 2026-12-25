@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Dependencies
 import Foundation
 import Sharing
@@ -28,7 +30,7 @@ nonisolated extension ExperimentalFeature {
   /// it, Welcome Preview) and of ones now always on (Composer Autocomplete,
   /// Server Flow, New Plus Menu, Project Icons, Image Link Previews, Living
   /// Orb, New Messages Divider, Open Links from Calls, Audio in Calls, Server
-  /// Details, Server Voice, One Picker), with the call-style migration's
+  /// Details, Server Voice, One Picker, Hide Unused Models), with the call-style migration's
   /// markers. Nothing reads them; they're cleared at launch.
   static let retiredKeys = [
     "experimental-session-switcher", "experimental-server-title-switch",
@@ -41,7 +43,7 @@ nonisolated extension ExperimentalFeature {
   ] + [
     "image-link-previews", "living-orb", "new-messages-divider",
     "open-links-from-calls", "audio-in-calls", "server-details", "server-voice",
-    "one-picker",
+    "one-picker", "hide-models",
   ].flatMap {
     ["experimental-\($0)", "experimental-all-skip-\($0)", "experimental-all-saved-\($0)"]
   }
@@ -65,7 +67,6 @@ nonisolated struct ExperimentalFeatures: Sendable {
   func callAsFunction(_ feature: ExperimentalFeature) -> Bool { isEnabled(feature) }
 }
 
-#if !APP_STORE
 private nonisolated final class ExperimentalFeaturesCache: Sendable {
   private struct Box: @unchecked Sendable {
     weak var defaults: UserDefaults?
@@ -131,24 +132,20 @@ private nonisolated final class ExperimentalFeaturesCache: Sendable {
     return value
   }
 }
-#endif
 
 nonisolated extension ExperimentalFeatures: DependencyKey {
-#if !APP_STORE
   private static let cache = ExperimentalFeaturesCache()
-#endif
 
   static let liveValue = ExperimentalFeatures { feature in
+    if feature.isShipped { return true }
 #if APP_STORE
-    // The App Store build has no Experimental page: every experiment is off.
-    return false
-#else
-#if DEBUG || PERF
+    // The App Store build has no Experimental page: what is still on it is off.
+    if feature.group != nil { return false }
+#elseif DEBUG || PERF
     if labEnabled.contains(feature) { return true }
 #endif
     @Dependency(\.defaultAppStorage) var defaults
     return cache.isEnabled(feature, in: defaults)
-#endif
   }
 
 #if DEBUG || PERF

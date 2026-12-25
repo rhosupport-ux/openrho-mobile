@@ -35,7 +35,7 @@ struct SessionDrawerContainer<Content: View, Drawer: View, Chrome: View, Behind:
   /// A drag on the open drawer toward the card, which reveals the rows' times.
   var onReveal: (DrawerRevealPhase) -> Void = { _ in }
   /// The window's bottom safe area, never the keyboard's, for the drawer's
-  /// New Session and Settings (OC-528).
+  /// New Chat and Settings (OC-528).
   var onWindowBottomInset: (CGFloat) -> Void = { _ in }
   /// The session the card shows, or is about to show once a session chosen
   /// in the drawer has loaded (`nil` for a draft). A drawer that closes on
@@ -141,6 +141,7 @@ protocol CatchUpControllable: AnyObject {
 final class SessionDrawerViewController<Content: View, Drawer: View, Chrome: View, Behind: View>: UIViewController,
   UIGestureRecognizerDelegate, CatchUpControllable
 {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onPresentationChanged: (Bool) -> Void = { _ in }
   /// Fires once each time the drawer reaches the other side, the frame it
   /// first lands within a point of the edge. A drag that falls back, or a
@@ -361,7 +362,7 @@ final class SessionDrawerViewController<Content: View, Drawer: View, Chrome: Vie
     addChild(drawerHost)
     drawerHost.view.translatesAutoresizingMaskIntoConstraints = false
     drawerHost.view.backgroundColor = .clear
-    // The drawer never makes room for the keyboard: New Session and Settings
+    // The drawer never makes room for the keyboard: New Chat and Settings
     // stay pinned to its bottom (it covers them while search has it), and
     // its inset can't go stale and strand them mid-drawer. Dragging the list
     // puts search's keyboard away.
@@ -419,7 +420,7 @@ final class SessionDrawerViewController<Content: View, Drawer: View, Chrome: Vie
 
     dimmingView.translatesAutoresizingMaskIntoConstraints = false
     dimmingView.backgroundColor = DrawerScrim.color
-    dimmingView.accessibilityLabel = "Close session list"
+    dimmingView.accessibilityLabel = "Close chat list"
     dimmingView.accessibilityTraits = .button
     dimmingView.onActivate = { [weak self] in self?.closeDrawer() }
     cardView.addSubview(dimmingView)
@@ -711,7 +712,7 @@ final class SessionDrawerViewController<Content: View, Drawer: View, Chrome: Vie
     guard presented != isPresented, sidebarShown == nil || !presented else { return }
     isPresented = presented
     // The drawer button opens it; a programmatic close is a session row,
-    // New Session, Catch Up or What’s New taking the card back, and those
+    // New Chat, Catch Up or What’s New taking the card back, and those
     // navigation taps stay quiet. Closing by hand (a drag, a tap on the
     // card, Escape) plays through `endDrag` and `closeDrawer`.
     if presented { onCommitted() }

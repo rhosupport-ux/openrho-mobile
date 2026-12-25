@@ -1,12 +1,12 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Testing
 import UIKit
 @testable import OpenCode
 
-/// The drawer's Working ring and Server Flow's placeholder sweep keep moving
-/// (`RenderServerLoop`): back in a window, through cell reuse (UIKit strips
-/// the loop and the busy flag doesn't change), after the app was suspended
-/// (Core Animation can drop a loop or leave it attached but still), and
-/// never under Reduce Motion.
+/// The list's orb and Server Flow's placeholder sweep keep moving: back in a
+/// window, through cell reuse, after the app was suspended, and never under
+/// Reduce Motion.
 @MainActor
 struct DrawerSpinnerTests {
   private let actions = DrawerListRowActions(
@@ -14,10 +14,10 @@ struct DrawerSpinnerTests {
     togglePin: {}, rename: {}, toggleRead: {}, archive: {}, delete: {}, movePinUp: {}, movePinDown: {}
   )
 
-  private func row(_ indicator: HomeFeature.State.Indicator, reducedMotion: Bool = false) -> DrawerListRow {
+  private func row(_ indicator: HomeFeature.State.Indicator, state: AgentState?, reducedMotion: Bool = false) -> DrawerListRow {
     DrawerListRow(
       session: OpenCodeSession(id: "ses_spinner", title: "Spinner", projectID: "project", directory: "/work", updatedAt: .now),
-      isPinnedSection: false, selected: false, indicator: indicator, muted: false, unread: false, isLifted: false,
+      isPinnedSection: false, selected: false, indicator: indicator, state: state, muted: false, unread: false, isLifted: false,
       time: "Now", project: nil,
       server: OpenCodeServer(url: "https://fixture.invalid", username: "", password: ""),
       reducedMotion: reducedMotion, increasedContrast: false, style: DrawerListStyle()
@@ -43,101 +43,34 @@ struct DrawerSpinnerTests {
     NotificationCenter.default.post(name: UIScene.willEnterForegroundNotification, object: scene)
   }
 
-  private func spin(_ ring: DrawerListActivityRing) -> CAAnimation? {
-    ring.layer.animation(forKey: "spin")
+  private func symbol(in view: UIView) -> StateSymbolUIView? {
+    view as? StateSymbolUIView ?? view.subviews.lazy.compactMap { self.symbol(in: $0) }.first
   }
 
-  private func findRing(in cell: DrawerListSessionCell) throws -> DrawerListActivityRing {
-    var stack: [UIView] = [cell]
-    while let view = stack.popLast() {
-      if let ring = view as? DrawerListActivityRing { return ring }
-      stack += view.subviews
-    }
-    throw RingMissing()
-  }
-
-  private struct RingMissing: Error {}
-
-  @Test func theRingTurnsOnlyInAWindow() throws {
-    try withWindow { host in
-      let ring = DrawerListActivityRing(frame: CGRect(x: 0, y: 0, width: 14, height: 14))
-      ring.isSpinning = true
-      #expect(spin(ring) == nil, "Nothing turns off screen")
-      host.addSubview(ring)
-      let turn = try #require(spin(ring) as? CABasicAnimation)
-      #expect(turn.repeatCount == .infinity)
-      #expect(turn.isRemovedOnCompletion == false)
-      ring.removeFromSuperview()
-      #expect(spin(ring) == nil)
-      host.addSubview(ring)
-      #expect(spin(ring) != nil, "Back in a window, it turns again")
-      ring.isSpinning = false
-      #expect(spin(ring) == nil)
-    }
-  }
-
-  /// A suspension can drop the loop, or leave it on the layer without
-  /// moving: coming back to the foreground puts a fresh copy on either way.
-  @Test func theRingTurnsAgainAfterTheAppComesBack() throws {
-    try withWindow { host in
-      let ring = DrawerListActivityRing(frame: CGRect(x: 0, y: 0, width: 14, height: 14))
-      host.addSubview(ring)
-      ring.isSpinning = true
-      let stalled = try #require(spin(ring))
-      resumeScene()
-      let fresh = try #require(spin(ring))
-      #expect(fresh !== stalled, "An attached loop isn't trusted to be moving")
-
-      ring.layer.removeAllAnimations()
-      resumeScene()
-      #expect(spin(ring) != nil, "A dropped loop comes back")
-
-      ring.isSpinning = false
-      resumeScene()
-      #expect(spin(ring) == nil, "A ring that shouldn't turn stays still")
-    }
-  }
-
-  /// Fresh copies are phase-locked to the layer's clock, so putting one on
-  /// never jumps the ring, and every ring turns in step.
-  @Test func aFreshCopyLandsWhereTheOldOneWas() throws {
-    try withWindow { host in
-      let ring = DrawerListActivityRing(frame: CGRect(x: 0, y: 0, width: 14, height: 14))
-      host.addSubview(ring)
-      ring.isSpinning = true
-      let turn = try #require(spin(ring))
-      let now = ring.layer.convertTime(CACurrentMediaTime(), from: nil)
-      let expected = now.truncatingRemainder(dividingBy: turn.duration)
-      let drift = abs(turn.timeOffset - expected)
-      #expect(min(drift, turn.duration - drift) < 0.05, "Phase \(turn.timeOffset) vs clock \(expected)")
-    }
-  }
-
-  @Test func aReusedRowKeepsItsRingTurning() throws {
+  @Test func aRowShowsItsStateAndNothingWhenNotKnown() throws {
     try withWindow { host in
       let style = DrawerListStyle()
-      let cell = DrawerListSessionCell(frame: CGRect(x: 0, y: 0, width: 300, height: style.rowHeight + style.row.rowGap))
-      cell.configure(row(.running), actions: actions, pinDrag: nil, iconClient: ProjectIconClient())
+      let cell = DrawerListSessionCell(frame: CGRect(x: 0, y: 0, width: 300, height: 64))
+      func show(_ row: DrawerListRow) {
+        cell.configure(row, actions: actions, pinDrag: nil, iconClient: ProjectIconClient())
+        cell.layoutIfNeeded()
+      }
       host.addSubview(cell)
-      let ring = try findRing(in: cell)
-      #expect(spin(ring) != nil)
+      show(row(.running, state: .works))
+      let symbol = try #require(self.symbol(in: cell))
+      #expect(symbol.name == "works" && symbol.isMoving)
+      show(row(.none, state: .done))
+      #expect(symbol.name == "done")
+      show(row(.running, state: .works, reducedMotion: true))
+      #expect(symbol.name == "works" && !symbol.isMoving, "Under Reduce Motion it stands still")
+      show(row(.none, state: nil))
+      #expect(symbol.name == nil)
 
-      // UIKit's reuse takes the loop off; the row it's reused for is busy
-      // too, so the ring's flag is set to what it already was.
-      cell.prepareForReuse()
-      #expect(spin(ring) == nil, "UIKit's prepareForReuse strips layer animations")
-      cell.configure(row(.running), actions: actions, pinDrag: nil, iconClient: ProjectIconClient())
-      #expect(spin(ring) != nil, "Reused for another busy row, it turns again")
-
-      cell.configure(row(.unread), actions: actions, pinDrag: nil, iconClient: ProjectIconClient())
-      #expect(spin(ring) == nil)
-      cell.configure(row(.running), actions: actions, pinDrag: nil, iconClient: ProjectIconClient())
-      #expect(spin(ring) != nil, "Busy again")
-
-      cell.configure(row(.running, reducedMotion: true), actions: actions, pinDrag: nil, iconClient: ProjectIconClient())
-      #expect(spin(ring) == nil, "Still under Reduce Motion")
-      resumeScene()
-      #expect(spin(ring) == nil, "Coming back doesn't start it under Reduce Motion")
+      let traits = cell.traitCollection
+      #expect(
+        DrawerListSessionCell.height(for: row(.none, state: nil), traits: traits) == style.rowHeight + style.row.rowGap,
+        "Not known takes no room"
+      )
     }
   }
 
@@ -145,21 +78,21 @@ struct DrawerSpinnerTests {
     try withWindow { host in
       let style = DrawerListStyle()
       let cell = DrawerListGhostCell(frame: CGRect(x: 0, y: 0, width: 300, height: style.rowHeight + style.row.rowGap))
-      cell.configure(index: 0, style: style, reducedMotion: false)
+      cell.configure(index: 0, style: style, reducedMotion: false, waits: false)
       host.addSubview(cell)
       cell.layoutIfNeeded()
-      let sweep = try #require(cell.contentView.subviews.first?.layer.sublayers?.first)
+      let sweep = try #require(cell.contentView.subviews.first?.subviews.first?.layer.sublayers?.first)
       let stalled = try #require(sweep.animation(forKey: "sweep") as? CABasicAnimation)
       #expect(stalled.isRemovedOnCompletion == false, "Suspension doesn't take it off")
       resumeScene()
       #expect(sweep.animation(forKey: "sweep") !== stalled)
 
       cell.prepareForReuse()
-      cell.configure(index: 1, style: style, reducedMotion: false)
+      cell.configure(index: 1, style: style, reducedMotion: false, waits: false)
       cell.layoutIfNeeded()
       #expect(sweep.animation(forKey: "sweep") != nil, "A reused placeholder sweeps again")
 
-      cell.configure(index: 0, style: style, reducedMotion: true)
+      cell.configure(index: 0, style: style, reducedMotion: true, waits: false)
       cell.layoutIfNeeded()
       #expect(sweep.animation(forKey: "sweep") == nil, "Held under Reduce Motion")
     }

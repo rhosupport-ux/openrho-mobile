@@ -955,7 +955,7 @@ private struct FailedSendLabelStyle: LabelStyle {
     HStack(spacing: 4) {
       configuration.icon
         .imageScale(.small)
-        .foregroundStyle(.red)
+        .foregroundStyle(ThemePalette.stopped)
         .accessibilityHidden(true)
       configuration.title
         .foregroundStyle(.secondary)

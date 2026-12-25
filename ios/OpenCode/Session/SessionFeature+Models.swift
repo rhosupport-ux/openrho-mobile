@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 extension SessionFeature {
@@ -60,6 +62,8 @@ extension SessionFeature {
       if !catalog.models.isEmpty || state.models.isEmpty, state.models != catalog.models {
         state.models = catalog.models
       }
+      let lacksModels = !state.starterPrompts.isEmpty && state.models.isEmpty
+      if state.lacksModels != lacksModels { state.lacksModels = lacksModels }
       // A pick whose provider or model went away (often one saved before a
       // relaunch) falls back to the session's model rather than fail the send.
       if let pending = state.pendingModel, !state.models.isEmpty, !Self.catalog(state.models, offers: pending) {
@@ -103,7 +107,7 @@ extension SessionFeature {
       return .none
 
     case let .modelPickedWithLevel(model, explicitLevel, ticked):
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       let normalized = explicitLevel.flatMap { $0 != "default" && scale.levels.contains($0) ? $0 : nil }
       let ref = model.ref(variant: normalized)
       let changes = state.currentModel.map(model.matches) != true || state.currentLevel != normalized
@@ -126,7 +130,7 @@ extension SessionFeature {
       return effect
 
     case let .modelRowLevelChanged(model, level):
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       guard scale.isAdjustable else { return .none }
       let normalized = level.flatMap { $0 != "default" && scale.levels.contains($0) ? $0 : nil }
       let storedVariant = normalized ?? "default"
@@ -171,6 +175,9 @@ extension SessionFeature {
 
     case let .draftProjectTapped(project):
       return pickProject(project, byHand: true, &state)
+
+    case let .serverPicked(server):
+      return .send(.delegate(.switchServer(server)))
 
     case let .starterPromptTapped(text):
       // Typed in, not sent: the person sends it, as with What’s New’s Try It.
@@ -261,6 +268,9 @@ extension SessionFeature {
       state.jobChangesDuringRefresh = [:]
       state.stoppingIDs = []
       state.shellOutput = nil
+      state.replyReport = nil
+      state.talkNeed = nil
+      state.isCheckingTalk = false
       // The parent's page never stays over a subagent (or back).
       let closesPage = closeBrowser(&state)
       state.movedWorkKeys = []
@@ -419,6 +429,9 @@ extension SessionFeature {
     case .sendFeedbackTapped:
       return .send(.delegate(.sendFeedback))
 
+    case .addKeyTapped:
+      return .send(.delegate(.openKeysSettings))
+
     case let .sessionMenu(action):
       guard state.ensureSessionSheet() else { return .none }
       return .send(.sessionSheet(action))
@@ -445,12 +458,6 @@ extension SessionFeature {
         return .send(.delegate(.toggleMute(sessionID)))
       case .toggleOpenAtLaunch:
         return .send(.delegate(.toggleOpenAtLaunch(sessionID)))
-      case let .alwaysNotifyChanged(isOn):
-        if let index = state.familySessions.firstIndex(where: { $0.id == sessionID }) {
-          state.familySessions[index].alwaysNotify = isOn
-        }
-        if state.session?.id == sessionID { state.session?.alwaysNotify = isOn }
-        return .none
       case .archiveSession:
         return .send(.delegate(.archiveSession(sessionID)))
       case .deleteSession:
@@ -463,6 +470,9 @@ extension SessionFeature {
 
     case .agentsRequested, .agentsResponse, .agentPicked, .agentApplied:
       return reduceAgents(&state, action)
+
+    case .chatConnectorsRequested, .chatConnectorsResponse, .chatConnectorToggled, .chatConnectorSet:
+      return reduceChatConnectors(&state, action)
 
     default:
       passes = true

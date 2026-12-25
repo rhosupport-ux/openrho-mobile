@@ -264,10 +264,10 @@ struct SessionRowMenuTests {
       $0.pendingRename = nil
     }
     await store.receive(\.renameSessionResponse) {
-      $0.deletionError = "Couldn’t rename session. Offline"
+      $0.deletionError = "Couldn’t rename the chat. Offline"
     }
     #expect(store.state.sessions[0].title == "Audit fixes")
-    #expect(list(store.state).deletionError == "Couldn’t rename session. Offline")
+    #expect(list(store.state).deletionError == "Couldn’t rename the chat. Offline")
     #expect(haptics.value == ["tap", "error"])
     await clock.advance(by: .seconds(3))
     await store.receive(\.clearDeletionError) {
@@ -277,7 +277,7 @@ struct SessionRowMenuTests {
     failure.setValue("  ")
     await store.send(.renameSessionSubmitted(sessionID: "ses_a", title: "Another name"))
     await store.receive(\.renameSessionResponse) {
-      $0.deletionError = "Couldn’t rename session"
+      $0.deletionError = "Couldn’t rename the chat"
     }
     await clock.advance(by: .seconds(3))
     await store.receive(\.clearDeletionError) {
@@ -489,7 +489,8 @@ struct SessionRowMenuTests {
       loaded: false
     )
     #expect(state.hasConnected == false)
-    #expect(list(state).sections[.recents] == [])
+    // Until the first read is over, grey shapes hold the rows' place.
+    #expect(list(state).sections[.recents]?.allSatisfy(\.isGhost) == true)
     state.snapshotLoaded = true
     #expect(list(state).sections[.recents] == [.empty])
   }

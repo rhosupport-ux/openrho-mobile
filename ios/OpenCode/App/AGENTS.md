@@ -8,7 +8,7 @@ Spec: [docs/architecture.md](../../docs/architecture.md).
 - `AppFeature.swift` (top-level TCA reducer routing between `OnboardingPlaygroundFeature` and `HomeFeature`, URL/intent handoffs, and scene lifecycle).
 - `AppFeature+Migrations.swift` (preferences from earlier builds, moved once at launch: voice engine, Model Picker, and the old OpenCode Console sign-in's removal).
 - `AppView.swift` (root window hierarchy, tuning overlay attachment, and top-level transition between onboarding and home).
-- `LaunchBloom.swift` (the blank cold-launch cover matching iOS's launch screen, cut to content when ready; the name remains for existing cancellation/replay callers).
+- `LaunchBloom.swift` (the cold-launch cover with the orb, matching iOS's launch screen, cut to content when ready; the name remains for existing cancellation/replay callers).
 - **Does not belong here:** Feature state or server logic (belongs in `Drawer/`, `Session/`, `Settings/`, or `Server/`), or reusable primitives (`Core/`).
 
 ## Canonical primitives (reuse, don't duplicate)

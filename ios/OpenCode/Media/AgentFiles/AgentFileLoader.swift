@@ -328,6 +328,7 @@ nonisolated final class StreamingFileLoader: NSObject, AVAssetResourceLoaderDele
   private var loads: [Int: AVAssetResourceLoadingRequest] = [:]
   private var tasks: [ObjectIdentifier: URLSessionDataTask] = [:]
   private var session: URLSession!
+  private let isClosed = Mutex(false)
 
   init(request: URLRequest, server: OpenCodeServer? = nil, mime: String?, fileName: String) {
     self.request = AgentFileLoader.authorizedRequest(request, server: server)
@@ -355,7 +356,16 @@ nonisolated final class StreamingFileLoader: NSObject, AVAssetResourceLoaderDele
 
   /// Breaks the session's strong reference to this delegate.
   func invalidate() {
-    session.invalidateAndCancel()
+    isClosed.withLock {
+      $0 = true
+      session.invalidateAndCancel()
+    }
+  }
+
+  /// A task for one byte range, or nil once closed. AVFoundation can still ask on `queue` while the viewer closes, and
+  /// a task made in an invalidated session ends the app.
+  func task(for request: URLRequest) -> URLSessionDataTask? {
+    isClosed.withLock { $0 ? nil : session.dataTask(with: request) }
   }
 
   /// The Range header for one AVFoundation request.
@@ -377,7 +387,7 @@ nonisolated final class StreamingFileLoader: NSObject, AVAssetResourceLoaderDele
     } else {
       ranged.setValue("bytes=0-1", forHTTPHeaderField: "Range")
     }
-    let task = session.dataTask(with: ranged)
+    guard let task = task(for: ranged) else { return false }
     loads[task.taskIdentifier] = loadingRequest
     tasks[ObjectIdentifier(loadingRequest)] = task
     task.resume()

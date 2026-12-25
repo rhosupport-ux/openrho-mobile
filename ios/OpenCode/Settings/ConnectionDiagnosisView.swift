@@ -67,7 +67,7 @@ struct ConnectionDiagnosisCard: View {
     HStack(alignment: .firstTextBaseline, spacing: 8) {
       Image(systemName: diagnosis?.cause == .serverReachableNow ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(diagnosis?.cause == .serverReachableNow ? .green : .orange)
+        .foregroundStyle(diagnosis?.cause == .serverReachableNow ? ThemePalette.done : ThemePalette.waiting)
         .accessibilityHidden(true)
       Text(diagnosis?.headline ?? title)
         .font(.headline)
@@ -225,8 +225,8 @@ struct ConnectionDiagnosisCard: View {
   private func checkColor(_ status: ConnectionDiagnosis.CheckStatus) -> Color {
     switch status {
     case .pass: .secondary
-    case .warn: .orange
-    case .fail: .red
+    case .warn: ThemePalette.waiting
+    case .fail: ThemePalette.stopped
     }
   }
 
@@ -284,7 +284,7 @@ struct ServerDiagnosticsSection: View {
         ForEach(diagnosis.checks) { check in
           LabeledContent(check.title) {
             Text(check.detail)
-              .foregroundStyle(check.status == .fail ? .red : .secondary)
+              .foregroundStyle(check.status == .fail ? ThemePalette.stopped : .secondary)
               .multilineTextAlignment(.trailing)
           }
           .font(.footnote)

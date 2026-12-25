@@ -2,10 +2,9 @@ import Dependencies
 import SwiftUI
 import Sharing
 
-/// Settings → Voice → Call History: saved calls and uploaded diagnostics.
+/// Settings → Voice → Call History: the calls saved on this iPhone.
 struct VoiceCallLogList: View {
   @Dependency(\.voiceCallLog) private var voiceCallLog
-  @Shared(.developerMode) private var developerMode = false
   @State private var logs: [VoiceCallLog] = []
   /// Saved calls are read off the main actor; until then nothing shows.
   @State private var loaded = false
@@ -43,22 +42,10 @@ struct VoiceCallLogList: View {
     .screenName("Settings › Voice › History")
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
-      if developerMode || !logs.isEmpty {
+      if !logs.isEmpty {
         ToolbarItem(placement: .topBarTrailing) {
           Menu("History options", systemImage: "ellipsis") {
-#if !APP_STORE
-            if developerMode {
-              Link(destination: DeveloperMode.webURL) {
-                Label("Open on the Web", systemImage: "safari")
-              }
-              ShareLink(item: DeveloperMode.webURL) {
-                Label("Share Link", systemImage: "square.and.arrow.up")
-              }
-            }
-#endif
-            if !logs.isEmpty {
-              Button("Delete All", systemImage: "trash", role: .destructive) { confirmingDeleteAll = true }
-            }
+            Button("Delete All", systemImage: "trash", role: .destructive) { confirmingDeleteAll = true }
           }
           .accessibilityIdentifier("diagnostics-history-options")
         }

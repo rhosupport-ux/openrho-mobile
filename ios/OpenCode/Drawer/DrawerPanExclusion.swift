@@ -133,6 +133,7 @@ private struct WindowControlsProbe: UIViewRepresentable {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onChange: (CGFloat) -> Void = { _ in }
     private var reported: CGFloat = 0
     /// Pinned to the corner-adapted safe area's leading edge, so the window

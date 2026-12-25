@@ -113,7 +113,7 @@ struct DiagnosticsTroubleshootingView: View {
     let stream = events.last(where: { $0.kind == .stream })
 
     return VStack(alignment: .leading, spacing: 8) {
-      LabeledContent("Last session open", value: open?.sessionID ?? "—")
+      LabeledContent("Last chat open", value: open?.sessionID ?? "—")
       LabeledContent("Tap → first frame", value: duration(from: open, to: frame))
       LabeledContent("Tap → first fresh content", value: duration(from: open, to: fresh))
         .accessibilityElement(children: .combine)
@@ -157,7 +157,7 @@ struct DiagnosticsTroubleshootingView: View {
             .foregroundStyle(.secondary)
         }
         if let category = event.errorCategory {
-          Text(category.description).font(.caption).foregroundStyle(.red)
+          Text(category.description).font(.caption).foregroundStyle(ThemePalette.stopped)
         }
       }
       .accessibilityElement(children: .combine)

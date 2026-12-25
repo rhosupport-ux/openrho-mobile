@@ -909,7 +909,7 @@ struct BackgroundWorkPanel: View {
           BackgroundWorkRow(
             title: agent.title,
             identifier: "background-subagent-\(agent.id)",
-            accessibilityHint: "Opens the subagent’s session",
+            accessibilityHint: "Opens the subagent’s chat",
             onTap: { onOpenSubagent(agent.id) },
             stopLabel: "Stop Subagent",
             stopIdentifier: "background-subagent-stop-\(agent.id)",

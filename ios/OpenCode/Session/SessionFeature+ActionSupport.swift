@@ -26,8 +26,10 @@ extension SessionFeature {
   }
 
   enum SendTarget {
-    case existing(sessionID: String)
-    case newSession(directory: String)
+    /// `directory`: the chat's folder, where its connectors are turned on.
+    case existing(sessionID: String, directory: String?)
+    /// A new session: `directory`, or a Chat chat's own folder under `chatHome`, made once its ID is known.
+    case newSession(directory: String, chatHome: String?, chatDay: Date?)
   }
 }
 

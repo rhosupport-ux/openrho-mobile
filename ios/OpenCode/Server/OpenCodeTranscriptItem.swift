@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import CryptoKit
 import Dependencies
 import Foundation
@@ -214,6 +216,60 @@ nonisolated enum OpenCodePromptSource: Equatable, Codable, Sendable {
   }
 }
 
+/// What a model thought before it went on. The times are the server's; one
+/// without an end is still running, was cut off, or is older.
+nonisolated struct OpenCodeThought: Equatable, Codable, Sendable {
+  /// Trimmed, but for the space more words may follow; empty when the model's maker sends none.
+  var text: String
+  var startedAt: Date?
+  var completedAt: Date?
+  var model: OpenCodeModelRef?
+  /// Its maker sent a summary instead; set as the list is built, like a model switch's name.
+  var isSummary = false
+  /// On its way right now, opened from the Working line.
+  var isLive = false
+
+  init(
+    text: String, startedAt: Date? = nil, completedAt: Date? = nil, model: OpenCodeModelRef? = nil,
+    isSummary: Bool = false, isLive: Bool = false
+  ) {
+    self.text = completedAt == nil ? String(text.drop(while: \.isWhitespace)) : text.trimmingCharacters(in: .whitespacesAndNewlines)
+    self.startedAt = startedAt
+    self.completedAt = completedAt
+    self.model = model
+    self.isSummary = isSummary
+    self.isLive = isLive
+  }
+
+  /// The same in a read and on the stream.
+  static func id(_ messageID: String, _ ordinal: Int) -> String { "\(messageID)-reasoning-\(ordinal)" }
+
+  /// How long it took, at least a second.
+  var seconds: Int? {
+    guard let startedAt, let completedAt else { return nil }
+    return max(1, Int(completedAt.timeIntervalSince(startedAt)))
+  }
+
+  /// Without words, one that never ended or was over in under a second is nothing to show.
+  var saysSomething: Bool {
+    if !text.isEmpty { return true }
+    guard let completedAt else { return false }
+    return startedAt.map { completedAt.timeIntervalSince($0) >= 1 } ?? true
+  }
+
+  var title: String { seconds.map { "Thought for \(WorkingNow.time($0))" } ?? "Thought" }
+
+  /// Its first line, without the marks some makers set around it.
+  var headline: String? {
+    text.split(whereSeparator: \.isNewline).first.map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "*# ")) }?.nonEmpty
+  }
+
+  /// What opens under it: its words, or why there are none.
+  var body: String {
+    text.isEmpty ? "This model does not share its thoughts." : text.trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+}
+
 nonisolated enum OpenCodeTranscriptItem: Equatable, Codable, Identifiable, Sendable {
   /// `source` is set when an agent sent it; optional so older snapshots still load.
   case userText(id: String, text: String, source: OpenCodePromptSource? = nil)
@@ -223,6 +279,7 @@ nonisolated enum OpenCodeTranscriptItem: Equatable, Codable, Identifiable, Senda
   /// `inProgress` travels with the row through the transcript caches. Older
   /// snapshots and rows from history have no marker.
   case assistantMarkdown(id: String, blocks: [OpenCodeMarkdownBlock], inProgress: Bool? = nil)
+  case thought(id: String, thought: OpenCodeThought)
   case tool(id: String, call: OpenCodeToolCall)
   /// `info` is optional so transcript snapshots saved before compaction
   /// states were decoded still load.
@@ -255,6 +312,7 @@ nonisolated enum OpenCodeTranscriptItem: Equatable, Codable, Identifiable, Senda
     case let .userImages(id, _): id
     case let .userFiles(id, _): id
     case let .assistantMarkdown(id, _, _): id
+    case let .thought(id, _): id
     case let .tool(id, _): id
     case let .compaction(id, _): id
     case let .info(id, _): id
@@ -265,6 +323,10 @@ nonisolated enum OpenCodeTranscriptItem: Equatable, Codable, Identifiable, Senda
     case let .runRetry(id, _): id
     case let .undone(id, _): id
     }
+  }
+
+  var isThought: Bool {
+    if case .thought = self { true } else { false }
   }
 
   var isInProgressText: Bool {
@@ -293,21 +355,4 @@ nonisolated struct OpenCodeCompaction: Equatable, Codable, Sendable {
 nonisolated struct OpenCodeTranscriptPage: Equatable, Sendable {
   var items: [OpenCodeTranscriptItem]
   var next: String?
-}
-
-// Note: @DependencyClient is deliberately not used — the macro's generated
-// unimplemented endpoints throw `any Error`, which is incompatible with our
-// typed `throws(OpenCodeClientError)` signatures.
-/// The server half of notifications (`packages/notify-plugin`).
-nonisolated enum OpenCodeNotifyPluginStatus: Equatable, Sendable {
-  case active
-  /// Listed but not running, e.g. still installing or failed to load.
-  case inactive
-  case missing
-
-  static let pluginID = "opencode-notify-callback"
-  /// What `opencode.json` lists to install it: the npm package.
-  static let packageEntry = "opencode-mobile-notifications"
-  /// The private-repo entry earlier builds asked for; setup replaces it.
-  static let legacyPackageEntry = "github:anomalyco/opencode-ios#main::path:packages/notify-plugin"
 }

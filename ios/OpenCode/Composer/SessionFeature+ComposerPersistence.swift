@@ -100,7 +100,7 @@ extension SessionFeature {
            let created = entry.createdSession ?? entry.sessionID.map({
              OpenCodeSession(
                id: $0,
-               title: "New Session",
+               title: "New Chat",
                projectID: state.draftProject?.id ?? "",
                directory: entry.directory ?? state.draftProject?.directory ?? "",
                updatedAt: entry.updatedAt
@@ -121,7 +121,11 @@ extension SessionFeature {
             state.outboxDraftID = draftID
           }
           guard state.outboxDraftID == draftID else { continue }
-          if let directory = entry.directory, !directory.isEmpty {
+          if let chatHome = entry.pending.chatHome {
+            state.draftProject = nil
+            state.chatSide = .chat
+            state.chatHome = chatHome
+          } else if let directory = entry.directory, !directory.isEmpty {
             state.draftProject = OpenCodeProject.folder(directory, among: state.projects)
           }
         }
@@ -149,9 +153,12 @@ extension SessionFeature {
 
   func restoredDeliveryJob(for entry: RestoredOutboxEntry, in state: State) -> PromptOutbox.Job {
     let target: SendTarget = if let sessionID = entry.sessionID ?? entry.createdSession?.id ?? state.session?.id {
-      .existing(sessionID: sessionID)
+      .existing(sessionID: sessionID, directory: entry.createdSession?.directory ?? state.session?.directory)
+    } else if let chatHome = entry.pending.chatHome {
+      // A Chat chat's first message still makes a Chat chat, in the folder of the day it was written.
+      .newSession(directory: chatHome, chatHome: chatHome, chatDay: entry.updatedAt)
     } else {
-      .newSession(directory: entry.directory ?? state.draftProject?.directory ?? "")
+      .newSession(directory: entry.directory ?? state.draftProject?.directory ?? "", chatHome: nil, chatDay: nil)
     }
     return Self.deliveryJob(
       to: target,
@@ -161,7 +168,6 @@ extension SessionFeature {
       clock: clock,
       networkPath: networkPath,
       undeliveredPrompts: undeliveredPrompts,
-      sessionNotifications: sessionNotifications,
       pageReader: pageReader
     )
   }

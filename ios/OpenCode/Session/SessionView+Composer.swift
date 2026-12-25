@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -6,6 +8,12 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 extension SessionView {
+  /// The computers a new chat can start on: the one in use first, only while a
+  /// second is saved.
+  var draftComputers: [OpenCodeServer] {
+    guard savedServers.count > 1 else { return [] }
+    return [store.server] + savedServers.filter { $0.persistenceID != store.server.persistenceID }
+  }
 
   var composerArea: some View {
     ComposerKeyboardMorph(
@@ -90,20 +98,28 @@ extension SessionView {
           .frame(height: 0)
           .overlay(alignment: .bottom) {
             if showsDraftProjects {
-              VStack(spacing: StarterPromptTunables.listGap.value) {
+              VStack(spacing: 0) {
                 if showsStarterPrompts {
+                  let under = headerHeight + 50
                   StarterPromptList(prompts: store.starterPrompts) { store.send(.starterPromptTapped($0)) }
+                    // In the middle of the page, as the question they are.
+                    .visualEffect { list, room in list.offset(y: -max(0, (room.frame(in: .global).minY - under) / 2)) }
                     .transition(.opacity)
+                } else {
+                  if !isComposingDraft, store.voice == nil { EmptySessionOrb().transition(.opacity) }
+                  DraftProjectList(
+                    identity: store.taskIdentity,
+                    server: store.server,
+                    projects: store.recentProjects,
+                    chosen: store.draftProject,
+                    isComposing: isComposingDraft,
+                    onPick: { store.send(.draftProjectTapped($0)) },
+                    onAll: { store.send(.projectButtonTapped) },
+                    computers: draftComputers,
+                    onPickComputer: { store.send(.serverPicked($0)) },
+                    showsFolders: !store.isChatSide
+                  )
                 }
-                DraftProjectList(
-                  identity: store.taskIdentity,
-                  server: store.server,
-                  projects: store.recentProjects,
-                  chosen: store.draftProject,
-                  isComposing: isComposingDraft,
-                  onPick: { store.send(.draftProjectTapped($0)) },
-                  onAll: { store.send(.projectButtonTapped) }
-                )
               }
               .transition(.opacity)
                     .hiddenUnderComposerPanel(composerPanelCovers)
@@ -137,6 +153,7 @@ extension SessionView {
       .animation(composerColumnAnimation(opening: !queuedMessages.isEmpty), value: queuedMessages.map(\.id))
       .animation(composerColumnAnimation(opening: store.hasBackgroundWork), value: store.hasBackgroundWork)
       .animation(composerColumnAnimation(opening: callCapsuleStatus != nil), value: callCapsuleStatus)
+      .animation(composerColumnAnimation(opening: shownPushedWork != nil), value: shownPushedWork)
   }
 
   /// A row joining or leaving the composer's column (the pill row, the
@@ -204,7 +221,12 @@ extension SessionView {
   }
 
   var hasComposerPills: Bool {
-    store.hasBackgroundWork || !queuedMessages.isEmpty || callCapsuleStatus != nil
+    store.hasBackgroundWork || !queuedMessages.isEmpty || callCapsuleStatus != nil || shownPushedWork != nil
+  }
+
+  /// Makes way for typing and for a question that waits.
+  private var shownPushedWork: PushedWork? {
+    messageFieldFocused || docksRequest ? nil : store.shownPushedWork
   }
 
   /// The call's status pill: reconnecting, or a lost call.
@@ -215,6 +237,10 @@ extension SessionView {
 
   /// The pill rows' layout and where Jump to latest stands: `ComposerPillRows`.
   @ViewBuilder private var composerPillStack: some View {
+    if let work = shownPushedWork {
+      PushedCard(work: work) { store.send(.pushed($0)) }
+        .motionMicroTransition()
+    }
     let hasActivity = store.hasBackgroundWork
     let hasQueued = !queuedMessages.isEmpty
     let callStatus = callCapsuleStatus
@@ -367,7 +393,8 @@ extension SessionView {
       isRunning: store.isRunning,
       canSend: canSendWithReserved,
       expanded: expanded,
-      keepsSendVisible: true
+      keepsSendVisible: true,
+      talk: composerTalk
     )
     // A floating call holds the mic: the composer offers only typing.
     if callOwnsAudio || callLanding, controls.trailing == .mic || controls.secondaryMic != .none {
@@ -375,6 +402,14 @@ extension SessionView {
       controls.secondaryMic = .none
     }
     return (expanded, controls)
+  }
+
+  /// Talk only stands in a box with nothing in it: words, a picture or a file
+  /// (one still uploading or failed too) keep Send there.
+  private var composerTalk: ComposerControls.Talk {
+    if callOwnsAudio { return .onCall }
+    let isEmpty = !store.hasPromptContent && !hasComposerAttachments
+    return isEmpty && !callLanding && callStore == nil && store.offersTalk ? .offered : .none
   }
 
   private var composerPinnedExpanded: Bool {
@@ -817,12 +852,12 @@ extension SessionView {
                 // Hidden without animation when the draft has text so a
                 // programmatic insert (Quote, Share, paste) never cross-fades
                 // "Message" over the new words while the composer expands.
-                Text(bar?.placeholder ?? "Message")
+                Text(bar?.placeholder ?? messagePlaceholder)
                   .font(ComposerTunables.textStyle.value.font)
                   .lineLimit(1)
                   .foregroundStyle(Color(.placeholderText))
                   .composerFocusProbe(.placeholder)
-                  .id(bar?.placeholder ?? "Message")
+                  .id(bar?.placeholder ?? messagePlaceholder)
                   .transition(RequestBarSwap.transition(reducedMotion: reducedMotion))
                   #if DEBUG
                   .background { if ComposerExpandTrace.isEnabled { ComposerExpandProbeView(role: .placeholder) } }
@@ -998,7 +1033,7 @@ extension SessionView {
           .padding(.horizontal, 14)
           .composerFolds()
         } else if let dictationError = store.dictationError {
-          Text(dictationError).font(.footnote).foregroundStyle(.red)
+          Text(dictationError).font(.footnote).foregroundStyle(ThemePalette.stopped)
             .padding(.horizontal, 14)
             .composerFolds()
         }

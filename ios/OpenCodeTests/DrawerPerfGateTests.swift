@@ -456,5 +456,181 @@ struct DrawerPerfGateTests {
     #expect(DrawerPerfProbe.drawerBodyEvaluations == 0, "\(DrawerPerfProbe.drawerBodyEvaluations) drawer evaluations for 9 keystrokes")
     #expect(DrawerPerfProbe.homeBodyEvaluations == 0)
   }
+
+  // MARK: Session List Options
+
+  private func listInputs(sessionList: DrawerSessionListOptions? = nil) -> DrawerListInputs {
+    DrawerListInputs(
+      selectedSessionID: nil, reducedMotion: false, increasedContrast: false,
+      isDrawerVisible: true, customBottom: false, hardBottomEdge: false, topGap: 0, bottomGap: 0,
+      style: DrawerListStyle(), sessionList: sessionList
+    )
+  }
+
+  private func itemKeys(_ model: DrawerListModel) -> [String] {
+    [DrawerListSection.pinned, .recents].flatMap { section in
+      (model.sections[section] ?? []).map { item in
+        switch item {
+        case let .session(id): "session-\(id)"
+        case let .header(kind): "header-\(kind)"
+        case let .computerHeader(serverID, _): "computer-\(serverID)"
+        case let .projectHeader(projectID, _): "project-\(projectID)"
+        case .footer: "footer"
+        case .empty: "empty"
+        case .archived: "archived"
+        case let .ghost(index): "ghost-\(index)"
+        default: "other"
+        }
+      }
+    }
+  }
+
+  private func build(_ state: HomeFeature.State, _ options: DrawerSessionListOptions) -> DrawerListModel {
+    DrawerListModel.build(state: state, inputs: listInputs(sessionList: options), liftedID: nil, catchUpMounted: false, whatsNewMounted: false)
+  }
+
+  /// A second computer's chats, grouped under its name; the one in use first,
+  /// each computer's chats newest first, and no row naming its computer again.
+  @Test func sessionListGroupsByComputer() {
+    let other = OpenCodeServer(url: "http://localhost:10", username: "", password: "")
+    let state = home([session("a1", updated: 1), session("a3", updated: 3)])
+    let theirs = OpenCodeHomeSnapshot(projects: [], sessions: [session("r2", updated: 2), session("r4", updated: 4)], activeSessionIDs: [])
+    let options = DrawerSessionListOptions(showsOpen: true, grouping: .server, otherServers: [DrawerOtherServer(server: other, snapshot: theirs)])
+    let model = build(state, options)
+    #expect(itemKeys(model) == [
+      "computer-\(server.persistenceID)", "session-a3", "session-a1",
+      "computer-\(other.persistenceID)", "session-r4", "session-r2",
+    ])
+    #expect(model.rows.values.allSatisfy { $0.serverName == nil }, "Under a computer, no row names it again")
+  }
+
+  /// The other computers follow the one in use, each by its newest chat.
+  @Test func sessionListComputerGroupingOrdersTheOthersByTheirNewestChat() {
+    let second = OpenCodeServer(url: "http://localhost:10", username: "", password: "")
+    let third = OpenCodeServer(url: "http://localhost:11", username: "", password: "")
+    let state = home([session("a1", updated: 1)])
+    let options = DrawerSessionListOptions(
+      showsOpen: true,
+      grouping: .server,
+      otherServers: [
+        DrawerOtherServer(server: second, snapshot: .init(projects: [], sessions: [session("b1", updated: 2)], activeSessionIDs: [])),
+        DrawerOtherServer(server: third, snapshot: .init(projects: [], sessions: [session("c1", updated: 9)], activeSessionIDs: [])),
+      ]
+    )
+    #expect(itemKeys(build(state, options)) == [
+      "computer-\(server.persistenceID)", "session-a1",
+      "computer-\(third.persistenceID)", "session-c1",
+      "computer-\(second.persistenceID)", "session-b1",
+    ])
+  }
+
+  /// One computer left with Computer chosen: the list looks as with None.
+  @Test func sessionListComputerGroupingWithOneComputerLooksLikeNone() {
+    let state = home((1...3).map { session("s\($0)", updated: TimeInterval($0)) })
+    let computer = build(state, DrawerSessionListOptions(showsOpen: true, grouping: .server))
+    let none = build(state, DrawerSessionListOptions(showsOpen: true, grouping: .none))
+    #expect(itemKeys(computer) == itemKeys(none))
+    #expect(!computer.sections.values.joined().contains { if case .computerHeader = $0 { return true } else { return false } })
+    #expect(computer.rows.values.allSatisfy { $0.serverName == nil })
+  }
+
+  /// A computer whose chats are all pinned or hidden gets no empty header.
+  @Test func sessionListComputerGroupingSkipsAComputerWithNothingToShow() {
+    let other = OpenCodeServer(url: "http://localhost:10", username: "", password: "")
+    let theirs = OpenCodeHomeSnapshot(projects: [], sessions: [session("r1", updated: 5)], activeSessionIDs: [])
+    let options = DrawerSessionListOptions(showsOpen: true, grouping: .server, otherServers: [DrawerOtherServer(server: other, snapshot: theirs)])
+    var pinned = home([session("a1", updated: 1)])
+    pinned.$pinnedSessionKeys.withLock { $0 = ["\(other.persistenceID)|r1"] }
+    #expect(itemKeys(build(pinned, options)) == [
+      "header-pinned", "session-r1", "computer-\(server.persistenceID)", "session-a1",
+    ])
+    var hidden = home([session("a1", updated: 1)])
+    hidden.$hiddenSessionKeys.withLock { $0 = ["\(other.persistenceID)|r1"] }
+    #expect(itemKeys(build(hidden, options)) == ["computer-\(server.persistenceID)", "session-a1"])
+  }
+
+  /// A chat both computers list stands once, under the one in use.
+  @Test func sessionListComputerGroupingShowsAChatSavedUnderTwoComputersOnce() {
+    let other = OpenCodeServer(url: "http://localhost:10", username: "", password: "")
+    let state = home([session("a1", updated: 1)])
+    let options = DrawerSessionListOptions(
+      showsOpen: true,
+      grouping: .server,
+      otherServers: [DrawerOtherServer(server: other, snapshot: .init(projects: [], sessions: [session("a1", updated: 8)], activeSessionIDs: []))]
+    )
+    let model = build(state, options)
+    #expect(itemKeys(model) == ["computer-\(server.persistenceID)", "session-a1"])
+    #expect(model.rows["a1"]?.remote == false, "It is this computer's chat")
+  }
+
+  /// The computer's name joins the small line only for another computer, and
+  /// never while the list groups by computer.
+  @Test func sessionListNamesAnotherComputerInTheSmallLine() {
+    let other = OpenCodeServer(url: "http://localhost:10", username: "", password: "", name: "Studio")
+    let state = home([session("a1", updated: 1)])
+    let options = DrawerSessionListOptions(
+      showsOpen: true,
+      grouping: .none,
+      otherServers: [DrawerOtherServer(server: other, snapshot: .init(projects: [], sessions: [session("r1", updated: 2)], activeSessionIDs: []))]
+    )
+    let flat = build(state, options)
+    #expect(flat.rows["r1"]?.serverName == "Studio")
+    #expect(flat.rows["a1"]?.serverName == state.server.friendlyName, "In a mixed list every chat says its computer, as on Android")
+    #expect(build(state, DrawerSessionListOptions(showsOpen: true, grouping: .none)).rows["a1"]?.serverName == nil, "One computer: no name needed")
+    #expect(flat.rows["r1"]?.detail?.contains("Studio") == true)
+    let grouped = build(state, DrawerSessionListOptions(showsOpen: true, grouping: .server, otherServers: options.otherServers))
+    #expect(grouped.rows["r1"]?.serverName == nil)
+  }
+
+  /// Another computer's chat opens by switching there, and only there.
+  @Test func sessionListMarksAnotherComputersChatRemote() {
+    let other = OpenCodeServer(url: "http://localhost:10", username: "", password: "")
+    let state = home([session("a1", updated: 1)])
+    let options = DrawerSessionListOptions(
+      showsOpen: true,
+      grouping: .none,
+      otherServers: [DrawerOtherServer(server: other, snapshot: .init(projects: [], sessions: [session("r1", updated: 2)], activeSessionIDs: ["r1"]))]
+    )
+    let model = build(state, options)
+    #expect(model.rows["r1"]?.remote == true)
+    #expect(model.rows["r1"]?.indicator == .running, "Its running state comes from its last read")
+    #expect(model.rows["a1"]?.remote == false)
+  }
+
+  /// The computers listed: saved, not the one in use, not hidden, and each
+  /// with its last read.
+  @Test func drawerOtherServersSkipsTheOneInUseAndHidden() {
+    let other = OpenCodeServer(url: "http://localhost:10", username: "", password: "")
+    let third = OpenCodeServer(url: "http://localhost:11", username: "", password: "")
+    let cached = [
+      other.persistenceID: CachedHomeSnapshot(serverID: other.persistenceID, snapshot: .init(projects: [], sessions: [session("r1", updated: 2)], activeSessionIDs: [])),
+      third.persistenceID: CachedHomeSnapshot(serverID: third.persistenceID, snapshot: .init(projects: [], sessions: [], activeSessionIDs: [])),
+      server.persistenceID: CachedHomeSnapshot(serverID: server.persistenceID, snapshot: .init(projects: [], sessions: [], activeSessionIDs: [])),
+    ]
+    let listed = drawerOtherServers(
+      savedServers: [server, other, third],
+      hiddenServerIDs: [third.persistenceID],
+      cachedSnapshots: cached,
+      currentServerID: server.persistenceID
+    )
+    #expect(listed.map(\.server.persistenceID) == [other.persistenceID])
+    #expect(listed.first?.snapshot.sessions.map(\.id) == ["r1"])
+    #expect(drawerOtherServers(savedServers: [server, other], hiddenServerIDs: [], cachedSnapshots: [:], currentServerID: server.persistenceID).isEmpty,
+            "A computer never read has nothing to list")
+  }
+
+  /// The experiment, or a second saved computer, puts the list's options up;
+  /// Computer needs that second one.
+  @Test func sessionListOptionsNeedTheExperimentOrASecondComputer() {
+    #expect(!sessionListOptionsOn(experimentOn: false, savedServers: 1))
+    #expect(sessionListOptionsOn(experimentOn: true, savedServers: 1))
+    #expect(sessionListOptionsOn(experimentOn: false, savedServers: 2))
+    #expect(sessionListGroupingOptions(savedServers: 1) == [.none, .date, .project])
+    #expect(sessionListGroupingOptions(savedServers: 2) == [.none, .date, .project, .server])
+    #expect(SessionListGrouping.server.title == "Computer")
+    #expect(SessionListGrouping.server.shown(savedServers: 1) == .none)
+    #expect(SessionListGrouping.server.shown(savedServers: 2) == .server)
+    #expect(SessionListGrouping.date.shown(savedServers: 1) == .date)
+  }
   #endif
 }

@@ -10,6 +10,7 @@ import UIKit
 /// an iPad drag out to a new window.
 @MainActor
 final class DrawerLiftedRow {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let id: String
   let view: DrawerLiftedRowView
   /// The row's centre minus where the finger first touched it, in window
@@ -106,6 +107,7 @@ final class DrawerLiftedRow {
 /// A lifted row's frozen bitmap over its raised surface, with the lift's
 /// grow and shadow.
 final class DrawerLiftedRowView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let row: DrawerLiftView
 
   init(image: UIImage, raised: Bool) {

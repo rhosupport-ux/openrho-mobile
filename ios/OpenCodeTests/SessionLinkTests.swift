@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
 import SwiftUI
@@ -94,7 +96,7 @@ struct SessionLinkTests {
   @Test func longTitlesAreShortened() {
     let title = String(repeating: "a", count: 60)
     #expect(SessionLinkTarget.session(title: title, parentID: nil).label(for: Self.id).count == SessionLinkTarget.maximumTitle)
-    #expect(SessionLinkTarget.session(title: " ", parentID: nil).label(for: Self.id) == "New Session")
+    #expect(SessionLinkTarget.session(title: " ", parentID: nil).label(for: Self.id) == "New Chat")
     #expect(SessionLinkTarget.missing.label(for: Self.id) == "ses_ea0c…KB2l")
   }
 
@@ -102,7 +104,7 @@ struct SessionLinkTests {
     let url = SessionLink.url(id: Self.id, title: "HOME")
     #expect(LinkMenuAction.offers(url))
     #expect(LinkMenuAction.actions(for: url, experimental: .testValue) == [.copySessionID])
-    #expect(LinkMenuText.accessibilityName(.openSession, url: url, among: [url]) == "Open session HOME")
+    #expect(LinkMenuText.accessibilityName(.openSession, url: url, among: [url]) == "Open chat HOME")
     #expect(LinkMenuText.accessibilityName(.copySessionID, url: url, among: [url]) == "Copy ID")
     #expect(InlineLinkText.decorate(AttributedString("x"), style: .address, isGrowing: false) == nil)
     var text = AttributedString("HOME")
@@ -343,7 +345,7 @@ struct SessionLinkTests {
     let failures = LockIsolated(1)
     let store = TestStore(initialState: home()) { HomeFeature() } withDependencies: {
       $0.openCodeClient.getSession = { _, id throws(OpenCodeClientError) in
-        if failures.withValue({ defer { $0 -= 1 }; return $0 > 0 }) {
+        if failures.withValue({ left in defer { left -= 1 }; return left > 0 }) {
           throw OpenCodeClientError(message: "Unavailable", statusCode: 503)
         }
         return OpenCodeSession(id: id, title: "OPENCODE", projectID: "p", directory: "/p", updatedAt: .now)
@@ -364,7 +366,7 @@ struct SessionLinkTests {
     // The row's sends reach the screen, and the screen's links reach the rows.
     func appear() async {
       rows.sessionLinksAppeared([Self.id], row: "a")
-      for action in sent.withValue({ defer { $0 = [] }; return $0 }) {
+      for action in sent.withValue({ waiting in defer { waiting = [] }; return waiting }) {
         await store.send(.sessionDetail(.presented(action)))
       }
       rows.configuration.sessionLinks = store.state.sessionDetail?.sessionLinks ?? [:]

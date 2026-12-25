@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Dependencies
 import Foundation
 
@@ -78,10 +80,36 @@ nonisolated extension OpenCodeClient {
     }
   }
 
+  /// `GET /api/info`'s `health`, from a computer that reports it. Each
+  /// part is optional: a field the computer can't measure is left out.
+  struct ServerHealthPayload: Decodable, Sendable {
+    struct CPU: Decodable, Sendable {
+      var cores: Int?
+      var busy: Double?
+    }
+
+    struct Space: Decodable, Sendable {
+      var total: Int64?
+      var free: Int64?
+    }
+
+    var cpu: CPU?
+    var memory: Space?
+    var disk: Space?
+
+    var health: OpenCodeServerHealth {
+      OpenCodeServerHealth(
+        cpu: cpu.map { OpenCodeServerHealth.CPU(cores: $0.cores, busy: $0.busy) },
+        memory: memory.map { OpenCodeServerHealth.Space(total: $0.total, free: $0.free) },
+        disk: disk.map { OpenCodeServerHealth.Space(total: $0.total, free: $0.free) }
+      )
+    }
+  }
+
   // Required fields that only OpenCode reports make decoding reject other
   // servers, even though the values themselves are never read.
-  /// V2 `GET /api/info`: the fields every V2 server sends, and the
-  /// addresses it listens on.
+  /// V2 `GET /api/info`: the fields every V2 server sends, the
+  /// addresses it listens on, and how it is doing.
   struct ServerInfoPayload: Decodable, Sendable {
     struct Paths: Decodable, Sendable { var tmp: String }
     var version: String
@@ -89,6 +117,7 @@ nonisolated extension OpenCodeClient {
     var urls: [String]?
     var hostname: String? = nil
     var paths: Paths? = nil
+    var health: ServerHealthPayload? = nil
 
     /// See `requestHealth`; `server.url` is the address that answered. A
     /// password, or a server with one address, needs nothing more. Without a
@@ -171,23 +200,35 @@ nonisolated extension OpenCodeClient {
     var parentID: String?
     var agent: String?
     var cost: Double?
-    var metadata: SessionMetadataPayload?
     var revert: RevertPayload?
+    var state: Tolerant<ReportedState>?
+    var metadata: SessionMetadataPayload?
+  }
+
+  /// A shape this app can't read is nothing, and never fails what holds it.
+  struct Tolerant<Value: Decodable & Sendable>: Decodable, Sendable {
+    var value: Value?
+    init(from decoder: any Decoder) throws { value = try? Value(from: decoder) }
   }
 
   struct RevertPayload: Decodable, Sendable { var messageID: String }
 
   /// Only what the app reads from free-form session metadata; anything else,
-  /// or another shape, decodes as off rather than failing the session.
+  /// or another shape, decodes as none rather than failing the session.
   struct SessionMetadataPayload: Decodable, Sendable {
-    private enum Keys: String, CodingKey { case notification }
-    private enum NotificationKeys: String, CodingKey { case always }
-    var alwaysNotify: Bool
+    private enum Keys: String, CodingKey {
+      case forYou
+      case startedBy = "openrho/startedBy"
+    }
+    private struct OtherChat: Decodable { var title: String }
+    var forYou: ForYouCard?
+    /// The title of the chat that opened this one.
+    var startedBy: String?
 
     init(from decoder: any Decoder) throws {
-      let notification = try? decoder.container(keyedBy: Keys.self)
-        .nestedContainer(keyedBy: NotificationKeys.self, forKey: .notification)
-      alwaysNotify = (try? notification?.decodeIfPresent(Bool.self, forKey: .always)) == true
+      let metadata = try? decoder.container(keyedBy: Keys.self)
+      forYou = try? metadata?.decodeIfPresent(ForYouCard.self, forKey: .forYou)
+      startedBy = (try? metadata?.decodeIfPresent(OtherChat.self, forKey: .startedBy))?.title.nonEmpty
     }
   }
 
@@ -217,6 +258,8 @@ nonisolated extension OpenCodeClient {
     var capabilities: Capabilities?
     var limit: Limit?
     var variants: [Variant]?
+    var defaultVariant: String?
+    var thoughts: String?
 
     // An audio-capable model behind a Chat Completions route still receives
     // an unsupported-file error. Mirror the server's audio protocol gate.
@@ -257,8 +300,12 @@ nonisolated extension OpenCodeClient {
         contextLimit: limit?.context.flatMap { $0 > 0 ? $0 : nil },
         catalogID: id.flatMap { $0 == modelID ? nil : $0 },
         variants: (variants ?? []).map(\.id).filter { $0 != "default" },
+        defaultVariant: defaultVariant.flatMap { level in
+          level != "default" && (variants ?? []).contains { $0.id == level } ? level : nil
+        },
         canonicalProviderID: canonical,
-        providerName: providerNames[providerID]
+        providerName: providerNames[providerID],
+        summarizesThoughts: thoughts == "summary"
       )
     }
   }
@@ -591,8 +638,10 @@ nonisolated extension OpenCodeClient {
         name = try c.decodeIfPresent(String.self, forKey: .name)
         state = try c.decodeIfPresent(ToolStatePayload.self, forKey: .state)
         time = try c.decodeIfPresent(PartTime.self, forKey: .time)
+      case "reasoning":
+        text = try c.decodeIfPresent(String.self, forKey: .text)
+        time = try c.decodeIfPresent(PartTime.self, forKey: .time)
       default:
-        // Skip `"reasoning"` text and encrypted state payloads.
         break
       }
     }

@@ -59,7 +59,12 @@ final class AgentRevealAndOrbTests: SessionLabUITestCase {
   /// Mean distance in luminance from the frame's first pixel: how much ink shows.
   private func contrast(in frame: CGRect) throws -> Double {
     let pixels = try app.rgba(in: frame)
-    func luminance(_ o: Int) -> Double { 0.299 * Double(pixels[o]) + 0.587 * Double(pixels[o + 1]) + 0.114 * Double(pixels[o + 2]) }
+    func luminance(_ o: Int) -> Double {
+      let red = 0.299 * Double(pixels[o])
+      let green = 0.587 * Double(pixels[o + 1])
+      let blue = 0.114 * Double(pixels[o + 2])
+      return red + green + blue
+    }
     let background = luminance(0)
     let count = pixels.count / 4
     return stride(from: 0, to: pixels.count, by: 4).reduce(0) { $0 + abs(luminance($1) - background) } / Double(count)

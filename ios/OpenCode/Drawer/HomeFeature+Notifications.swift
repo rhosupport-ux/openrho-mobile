@@ -2,17 +2,11 @@ import ComposableArchitecture
 import Foundation
 
 extension HomeFeature {
-  /// Asks the user's own OpenCode to install the plugin; they review it before sending.
-  static let notifyPluginSetUpPrompt = """
-    Set up OpenCode iOS notifications on this server. Run `opencode plugin add \
-    \(OpenCodeNotifyPluginStatus.packageEntry)`, which installs the plugin and adds it to my global OpenCode \
-    config. If that command isn't available, add "\(OpenCodeNotifyPluginStatus.packageEntry)" to the "plugins" \
-    array of ~/.config/opencode/opencode.json (or opencode.jsonc, whichever exists), keeping every other entry \
-    and any comments. If the config lists "\(OpenCodeNotifyPluginStatus.legacyPackageEntry)", remove that entry. \
-    Don't restart the server: OpenCode reloads config changes on its own. Then confirm a plugin with ID \
-    "\(OpenCodeNotifyPluginStatus.pluginID)" is active (`opencode api get /api/plugin`). If it's listed but not \
-    active, tell me why (the server log says) before changing anything else. Tell me if anything went wrong.
-    """
+  /// Signs this phone up at the computer, when notifications are on and allowed.
+  func registerForPush(_ server: OpenCodeServer) -> Effect<Action> {
+    let sessionNotifications = sessionNotifications
+    return .run { _ in await sessionNotifications.register(server) }
+  }
 
   func reduceNotifications(into state: inout State, action: Action) -> Effect<Action> {
     switch action {
@@ -20,12 +14,14 @@ extension HomeFeature {
       let changed = state.notificationPermission != permission
       // Share credentials and the app badge belong to Home's cross-feature publication.
       let credentials = changed && state.hasConnected ? publishShareCredentials(state.server) : .none
-      return .merge(credentials, changed && permission == .enabled ? publishAppBadge(state) : .none)
+      let badge = changed && permission == .enabled ? publishAppBadge(state) : .none
+      let register = changed && permission == .enabled ? registerForPush(state.server) : .none
+      return .merge(credentials, badge, register)
 
-    case .notifyPluginSetUpTapped:
-      // Try It's path: onto the new-session draft, keeping anything already typed there.
-      return tryWhatsNew(.prompt(HomeFeature.notifyPluginSetUpPrompt), from: "notification-plugin-setup", &state)
-
+    case let .notificationsChanged(permission, _, _):
+      // Granting permission in the prompt above signs this phone up at once.
+      guard permission == .enabled, state.notificationPermission != .enabled else { return .none }
+      return registerForPush(state.server)
 
     default:
       return .none

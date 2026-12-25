@@ -16,6 +16,7 @@ extension HapticsClient {
 /// lightest feedback instead.
 @MainActor
 final class LiveFieldHaptics {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = LiveFieldHaptics()
 
   private let supportsHaptics = CHHapticEngine.capabilitiesForHardware().supportsHaptics

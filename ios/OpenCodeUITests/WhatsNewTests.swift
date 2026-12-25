@@ -22,7 +22,7 @@ final class WhatsNewTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: "complete")
     launch(arguments: interfaceStyleArguments(appearance))
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     try await openDrawer()
   }
 
@@ -210,7 +210,7 @@ final class WhatsNewTests: SessionLabUITestCase {
     let composer = app.textViews.matching(NSPredicate(format: "value CONTAINS %@", "Draw a flowchart")).firstMatch
     XCTAssertTrue(composer.waitForExistence(timeout: 5), "The prompt waits in the new session's composer")
     try await waitUntil(timeout: 5) { composer.isHittable }
-    XCTAssertTrue(app.buttons["draft-title"].label.hasPrefix("New Session"), "A new session")
+    XCTAssertTrue(app.buttons["draft-title"].label.hasPrefix("New Chat"), "A new session")
     try await Task.sleep(for: .seconds(1.5))
     capture("try-it-prompt")
     let after = try await promptPosts()

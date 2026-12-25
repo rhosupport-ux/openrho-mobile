@@ -8,7 +8,7 @@ import UIKit
 /// recent sessions to fill the rest.
 nonisolated struct SystemQuickAction: Equatable, Sendable {
   static let limit = 4
-  /// New Session is declared in Info.plist, so it shows before first launch.
+  /// New Chat is declared in Info.plist, so it shows before first launch.
   static let staticCount = 1
 
   enum Kind: String, Sendable {
@@ -82,6 +82,7 @@ extension UIApplicationShortcutItem {
 /// Receives quick actions while the app is running; a cold launch's arrives
 /// in `NotificationAppDelegate.application(_:configurationForConnecting:options:)`.
 final class SystemSceneDelegate: UIResponder, UIWindowSceneDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   func windowScene(
     _ windowScene: UIWindowScene,
     performActionFor shortcutItem: UIApplicationShortcutItem,

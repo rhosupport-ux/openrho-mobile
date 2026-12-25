@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 extension SessionFeature {
@@ -21,6 +23,24 @@ extension SessionFeature {
       guard state.voice != nil else { return .none }
       return .send(.voice(.presented(.atEarChanged(atEar))))
 
+    case .thoughtTapped:
+      guard state.liveThought != nil, state.thinkingView != .hidden else { return .none }
+      let isOpen = !state.showsLiveThought
+      if isOpen { haptics.play(.selection) }
+      state.thoughtChoice = ThoughtChoice(run: state.workingRun.startID, isOpen: isOpen)
+      return .none
+
+    case let .thinkingViewChanged(next):
+      guard state.thinkingView != next else { return .none }
+      state.$thinkingView.withLock { $0 = next }
+      state.thoughtChoice = nil
+      // The account hears of it with the next look at its settings.
+      @Shared(.rhobearAccount) var account
+      @Shared(.thinkingViewUnsent) var unsent
+      let isSignedIn = account != nil
+      $unsent.withLock { $0 = isSignedIn }
+      return .none
+
     case let .copyTextTapped(text):
       guard !text.isEmpty else { return .none }
       haptics.play(.tap)
@@ -35,6 +55,9 @@ extension SessionFeature {
       state.composerFocusRequest += 1
       haptics.play(.tap)
       return .none
+
+    case .talkTapped, .talkChecked, .talkSetupTapped, .talkFreeTapped, .talkSetupClosed:
+      return reduceTalk(&state, action)
 
     case .voiceTapped:
       if state.voice != nil {
@@ -110,6 +133,10 @@ extension SessionFeature {
       state.modelApplied(model, sessionID: sessionID)
       return .none
 
+    case let .voice(.presented(.delegate(.picturesSent(ids)))):
+      state.pendingAttachments.removeAll { ids.contains($0.id) }
+      return .none
+
     case let .modelApplied(sessionID, model):
       state.modelApplied(model, sessionID: sessionID)
       return .none
@@ -166,6 +193,13 @@ extension SessionFeature {
       if state.activePicker != .project { state.folderBrowser = nil }
       // Session Media's history reads end with its sheet.
       if state.activePicker != .media { state.sessionMedia = nil }
+      if state.activePicker != .files, state.filesPage != nil {
+        state.filesPage = nil
+        if state.focusComposerAfterFilesPage {
+          state.focusComposerAfterFilesPage = false
+          state.composerFocusRequest += 1
+        }
+      }
       return .none
 
     case let .folderBrowser(.presented(.delegate(.selected(directory)))):
@@ -193,25 +227,28 @@ extension SessionFeature {
          .sendTapped, .sharedSendRequested, .queueTapped, .returnKeyTapped, .commandReturnTapped, .nonSendNewlineInserted, .dictation, .sceneActiveChanged,
          .sceneEnteredBackground, .pollingPauseChanged, .browser, .linkMenu, .linkTapped,
          .universalLinkResponse, .sessionLinksAppeared, .visibleScreenChanged, .deferredSendReady, .interruptTapped, .interruptAcknowledged,
+         .thinkingRanLong, .thinkingAskTapped, .thinkingAskFailed, .guardChoice, .pushed,
          .interruptFailed, .interruptResumed, .runStateRead, .strandedSteerSendFailed, .sessionCreated,
          .promptFailed, .promptAdmitted, .promptEchoResponse, .remotePromptMissing, .replyCompleted,
          .transcriptResponse, .modelButtonTapped, .modelListOpened, .modelListClosed, .modelsResponse, .catalogChanged,
          .modelPicked, .modelPickedWithLevel, .modelLevelPicked, .modelRowLevelChanged,
          .variantPicked, .toggleFavoriteModel, .showAllModelsToggled, .agentsRequested, .agentsResponse, .agentPicked, .agentApplied,
-         .projectButtonTapped, .projectPicked,
+         .chatConnectorsRequested, .chatConnectorsResponse, .chatConnectorToggled, .chatConnectorSet,
+         .projectButtonTapped, .projectPicked, .serverPicked,
          .draftProjectTapped, .starterPromptTapped, .familyPicked, .subagentTapped, .familyRefreshRequested, .familyResponse, .sessionSnapshotUpdated,
          .familyRunStateChanged, .activeSessionsRead, .familySessionRenamed, .familySessionDeleted, .shellsResponse,
          .shellStarted, .shellEnded, .jobsResponse, .jobUpdated, .stopScriptTapped, .stopSubagentTapped, .stopFinished, .shellOutputTapped, .shellOutput,
+         .reportReplyTapped, .replyReport,
          .moveToBackgroundFinished, .autoBackgroundClaimLapsed, .composerAttachments,
-         .failedSendRetryTapped, .failedSendEditTapped, .failedSendDeleteTapped,
+         .forYouChoiceTapped, .failedSendRetryTapped, .failedSendEditTapped, .failedSendDeleteTapped,
          .failedSendMoveTapped, .missingFolderMoved, .missingFolderMoveFailed, .sessionMoved,
          .runErrorActionTapped, .lastMessageUndone, .revertToHereTapped,
          .messageReverted, .redoTapped, .redone, .revertChanged,
          .pendingRequestsResponse, .requestsConnectionChanged, .pendingInputsResponse,
          .pendingInputsRequested, .inputQueueChanged, .pendingInputSendNowTapped,
          .pendingInputMoveToQueueTapped, .pendingInputCancelTapped, .pendingInputUpdateFailed,
-         .inputEnqueued, .inputCancelled, .requestsChanged, .requestDock, .sessionInfoTapped, .reportProblemTapped, .sendFeedbackTapped, .sessionMenu,
-         .sessionSheet, .sessionMediaTapped, .sessionMedia, .delegate:
+         .inputEnqueued, .inputCancelled, .requestsChanged, .requestDock, .sessionInfoTapped, .reportProblemTapped, .sendFeedbackTapped, .addKeyTapped, .sessionMenu,
+         .sessionSheet, .sessionMediaTapped, .sessionMedia, .filesPageTapped, .filesPage, .delegate:
       passes = true
       return .none
     }
@@ -307,6 +344,19 @@ extension SessionFeature {
         cancelAutoRunID: CancelID.autocompleteAutoRun
       )
     )
+  }
+
+  /// Puts a file in the message the way choosing it from `@` does: its
+  /// chip on its own word, with the caret after it.
+  func addFileMention(_ file: OpenCodeAutocompleteFile, _ state: inout State) -> Effect<Action> {
+    let chip = ComposerAutocompleteChip(id: uuid(), item: .file(file))
+    let separator = state.draft.isEmpty || state.draft.last?.isWhitespace == true ? "" : " "
+    state.draft += separator + chip.token + " "
+    state.autocomplete.chips.append(chip)
+    state.autocomplete.setCaret(offset: nil, draftLength: (state.draft as NSString).length)
+    state.focusComposerAfterFilesPage = true
+    haptics.play(.tap)
+    return draftEdited(&state)
   }
 
   private func reduceAutocomplete(_ action: ComposerAutocompleteAction, _ state: inout State) -> Effect<Action> {

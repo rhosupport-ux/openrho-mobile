@@ -42,7 +42,7 @@ final class InAppNoticeLabTests: SessionLabUITestCase {
 
   func testAllUpdatesNamesARequestThenAFinishedRun() async throws {
     try await startLab(mode: "all")
-    let resting = button("Open sessions").frame
+    let resting = button("Open chats").frame
 
     try await otherSession("input")
     XCTAssertTrue(notice.waitForExistence(timeout: 8))
@@ -52,7 +52,7 @@ final class InAppNoticeLabTests: SessionLabUITestCase {
     assertNoticeOnScreen(buttonAt: resting)
     capture("needs-input")
     try await waitUntil(timeout: 9) { !self.notice.exists || !self.notice.isHittable }
-    XCTAssertEqual(button("Open sessions").value as? String, "A session needs your input", "It folds back into its dot")
+    XCTAssertEqual(button("Open chats").value as? String, "A chat needs your input", "It folds back into its dot")
 
     try await otherSession("done", ms: 800)
     XCTAssertTrue(notice.waitForExistence(timeout: 8))
@@ -70,7 +70,7 @@ final class InAppNoticeLabTests: SessionLabUITestCase {
   func testLongSessionNameTruncatesOnScreen() async throws {
     let title = "Refactor the authentication middleware so expired refresh tokens retry exactly once"
     try await startLab(mode: "needs-input", uploadTitle: title)
-    let drawer = button("Open sessions")
+    let drawer = button("Open chats")
     let resting = drawer.frame
 
     try await otherSession("input")
@@ -91,7 +91,7 @@ final class InAppNoticeLabTests: SessionLabUITestCase {
   /// `resting` is the drawer button's frame before the notice arrived.
   private func assertNoticeOnScreen(buttonAt resting: CGRect, file: StaticString = #filePath, line: UInt = #line) {
     let screen = app.windows.firstMatch.frame
-    let drawer = button("Open sessions").frame
+    let drawer = button("Open chats").frame
     let label = notice.frame
     XCTAssertGreaterThanOrEqual(resting.minX, screen.minX, "The button rests on screen", file: file, line: line)
     XCTAssertEqual(drawer.minX, resting.minX, accuracy: 1, "The capsule starts where the button was", file: file, line: line)
@@ -108,7 +108,7 @@ final class InAppNoticeLabTests: SessionLabUITestCase {
     try await otherSession("done", ms: 500)
     try await Task.sleep(for: .seconds(3))
     XCTAssertFalse(notice.exists, "Done is quiet in this mode")
-    XCTAssertEqual(button("Open sessions").value as? String, "Unread sessions")
+    XCTAssertEqual(button("Open chats").value as? String, "Unread chats")
 
     try await otherSession("input")
     XCTAssertTrue(notice.waitForExistence(timeout: 8))
@@ -118,7 +118,7 @@ final class InAppNoticeLabTests: SessionLabUITestCase {
   func testOffShowsOnlyTheDot() async throws {
     try await startLab(mode: nil)
     try await otherSession("input")
-    try await waitUntil(timeout: 8) { self.button("Open sessions").value as? String == "A session needs your input" }
+    try await waitUntil(timeout: 8) { self.button("Open chats").value as? String == "A chat needs your input" }
     XCTAssertFalse(notice.exists)
   }
 }

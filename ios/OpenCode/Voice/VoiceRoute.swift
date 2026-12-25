@@ -1,9 +1,12 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 // The change record lives in provenance/ios.json.
 import Foundation
+import Sharing
 
 /// The only precedence table for a new call. Never contains a phone key.
 nonisolated enum VoiceRoute: Equatable, Sendable {
+  /// This device hears and speaks, the session's own model answers (`FreeCallCoordinator`): no key, no voice model.
+  case onDevice
   case server(Server)
   case phoneKey(VoiceEngine)
   case unavailable(Reason)
@@ -16,27 +19,18 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
   enum Server: Equatable, Sendable {
     case openAI(OpenAI)
     case geminiLive
-    /// RHOBEAR Omni: brokered by the configured RHOBEAR voice gateway, not by
-    /// an OpenCode server. `RealtimeSocket` negotiates it via `RhoVoiceClient`.
+    /// RHOBEAR Omni. No route resolves to it until its server answers (`VoiceEngine.offered`).
     case rhobearOmni
   }
 
   enum Reason: Equatable, Sendable {
     case missingPhoneKey(VoiceEngine)
     case serverUnsupported
-    /// Rho Omni is selected but the gateway/account/catalog isn't ready. Never
-    /// falls back to another engine: the person picked Rho.
-    case rhoVoiceNotReady
 
     var message: String {
       switch self {
-#if APP_STORE
-      case .missingPhoneKey: "Couldn’t find an OpenRho server for voice calls. Set up voice on your server to call."
-#else
       case let .missingPhoneKey(engine): "Add your \(engine.provider.name) API key in Settings to use Voice."
-#endif
       case .serverUnsupported: ServerVoiceError.unsupportedServerNotice
-      case .rhoVoiceNotReady: "RHOBEAR Omni isn’t ready. Check its setup in Settings › Voice."
       }
     }
   }
@@ -48,24 +42,9 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     serverVoiceSupport: ServerVoiceSupport,
     hasOpenAIKey: Bool,
     hasXAIKey: Bool,
-    fallsBackToPhoneKey: Bool = true,
-    rhoVoiceReady: Bool = false
+    fallsBackToPhoneKey: Bool = true
   ) -> Self {
-    // Rho Omni is its own route in every build: it never uses a phone key or
-    // an OpenCode server's broker, and it never silently becomes another
-    // engine. Unready is a straight answer, not a fallback.
-    if selectedEngine == .rhobearOmni {
-      return rhoVoiceReady ? .server(.rhobearOmni) : .unavailable(.rhoVoiceNotReady)
-    }
-#if APP_STORE
-    // The App Store build calls only through a server (Server Voice): there are
-    // no keys on the phone, so no phone-key route and no Grok.
-    let selectedEngine = selectedEngine == .grok ? VoiceEngine.gptLive : selectedEngine
-    guard serverVoiceEnabled else { return .unavailable(.missingPhoneKey(selectedEngine)) }
-    guard serverVoiceSupport != .unsupported else { return .unavailable(.serverUnsupported) }
-    if serverVoiceProvider == .geminiLive { return .server(.geminiLive) }
-    return .server(.openAI(selectedEngine == .gptLive ? .gptLive : .realtime))
-#else
+    let selectedEngine = selectedEngine.offered
     // Server Voice never owns Grok, including when Gemini is selected on the server.
     if selectedEngine == .grok {
       return hasXAIKey ? .phoneKey(.grok) : .unavailable(.missingPhoneKey(.grok))
@@ -80,7 +59,6 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     if serverVoiceEnabled, !fallsBackToPhoneKey { return .unavailable(.serverUnsupported) }
     // Automatic falls back only after a confirmed unsupported route.
     return hasOpenAIKey ? .phoneKey(selectedEngine) : .unavailable(.missingPhoneKey(selectedEngine))
-#endif
   }
 
   var isAvailable: Bool {
@@ -103,15 +81,22 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     case let .phoneKey(engine): engine
     case let .server(.openAI(model)): model.engine
     case .server(.rhobearOmni): .rhobearOmni
-    case .server(.geminiLive), .unavailable: nil
+    case .onDevice, .server(.geminiLive), .unavailable: nil
     }
   }
 
-  var logEngine: String { engine?.rawValue ?? (self == .server(.geminiLive) ? "gemini-live" : "unavailable") }
+  var logEngine: String {
+    if let engine { return engine.rawValue }
+    return switch self {
+    case .onDevice: "on-device"
+    case .server(.geminiLive): "gemini-live"
+    default: "unavailable"
+    }
+  }
   var provider: ServerVoiceProvider {
     switch self {
     case .server(.geminiLive): .geminiLive
-    case .server(.rhobearOmni), .unavailable(.rhoVoiceNotReady): .rhobear
+    case .server(.rhobearOmni): .rhobear
     default: .openAI
     }
   }
@@ -121,7 +106,9 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     switch self {
     case .server(.openAI): .server(providerName: "OpenAI")
     case .server(.geminiLive), .unavailable(.serverUnsupported): .server(providerName: "Gemini Live")
-    case .server(.rhobearOmni), .unavailable(.rhoVoiceNotReady): .server(providerName: "RHOBEAR")
+    case .server(.rhobearOmni): .server(providerName: "RHOBEAR")
+    // Never asked for: a call on this device needs no key.
+    case .onDevice: .phone(.openAI)
     case let .phoneKey(engine), let .unavailable(.missingPhoneKey(engine)): .phone(engine.provider)
     }
   }
@@ -135,11 +122,12 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     // the server's `/api/experimental/voice/session`, so `serverVoice` stays
     // nil; the attached server is recorded as the session's target instead.
     let isRho = self == .server(.rhobearOmni)
+    @Shared(.voiceTurns) var turns
     return RealtimeSessionConfig(
       engine: engine, model: modelID, voice: voice,
       instructions: VoiceInstructions.build(context, route: self),
       tools: engine == .gptLive ? [] : VoiceInstructions.tools,
-      isAtEar: isAtEar, serverVoice: isServer && !isRho ? server : nil,
+      turns: turns, isAtEar: isAtEar, serverVoice: isServer && !isRho ? server : nil,
       provider: provider, liveDelegation: usesBrokerDelegator ? delegation : .client,
       unboundSpeechUsesInstructions: unboundSpeechUsesInstructions,
       rhoTargetServerID: isRho ? VoiceDelegatorWorkspace.serverID(server) : nil,
@@ -162,7 +150,7 @@ nonisolated struct VoiceBroker: Equatable, Sendable {
   /// Chosen automatically: a server without the voice routes falls back to
   /// the phone's key. A pick never does.
   let isAutomatic: Bool
-  /// The provider the broker runs: the picked one, OpenAI automatically.
+  /// The provider the broker runs: the picked one, or the one Automatic found.
   let provider: ServerVoiceProvider
 
   init(
@@ -198,11 +186,11 @@ nonisolated struct VoiceBroker: Equatable, Sendable {
   }
 
   /// The route a new call on `engine` takes through this broker.
-  func route(engine: VoiceEngine, support: ServerVoiceSupport, hasOpenAIKey: Bool, hasXAIKey: Bool, rhoVoiceReady: Bool = false) -> VoiceRoute {
+  func route(engine: VoiceEngine, support: ServerVoiceSupport, hasOpenAIKey: Bool, hasXAIKey: Bool) -> VoiceRoute {
     VoiceRoute.resolve(
       selectedEngine: engine, serverVoiceEnabled: isEnabled, serverVoiceProvider: provider,
       serverVoiceSupport: support, hasOpenAIKey: hasOpenAIKey, hasXAIKey: hasXAIKey,
-      fallsBackToPhoneKey: !isEnabled || isAutomatic, rhoVoiceReady: rhoVoiceReady
+      fallsBackToPhoneKey: !isEnabled || isAutomatic
     )
   }
 }

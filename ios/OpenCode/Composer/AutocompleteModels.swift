@@ -5,6 +5,11 @@ nonisolated struct OpenCodeAutocompleteSkill: Equatable, Hashable, Codable, Send
   var id: String
   var name: String
   var description: String?
+  /// Whether the skill is on; missing on a computer from before it.
+  var on: Bool? = nil
+
+  /// The switch's state; a computer that doesn't say is On.
+  var isOn: Bool { on ?? true }
 }
 
 /// A subagent returned by `GET /api/agent` (`!hidden && mode != "primary"`).
@@ -87,7 +92,7 @@ nonisolated struct OpenCodeAutocompleteSession: Equatable, Hashable, Codable, Se
   init(id: String, title: String, project: String, updatedAt: Date) {
     self.id = id
     let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-    self.title = trimmed.isEmpty ? "New Session" : trimmed
+    self.title = trimmed.isEmpty ? "New Chat" : trimmed
     self.project = project
     self.updatedAt = updatedAt
   }
@@ -230,7 +235,7 @@ nonisolated struct AutocompleteItem: Equatable, Hashable, Codable, Sendable, Ide
     case .skill: "Skill, \(title)"
     case .agent: "Subagent, \(title)"
     case .file: "File, \(title), \(label)"
-    case .session: "Session, \(title), \(label)"
+    case .session: "Chat, \(title), \(label)"
     case .command:
       if label.isEmpty || label == "Command" {
         "Command, \(title)"

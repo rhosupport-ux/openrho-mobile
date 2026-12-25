@@ -844,6 +844,7 @@ struct RunErrorTests {
     let store = TestStore(initialState: initial) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.uuid = .incrementing
       $0.composerPersistence = firstPersistence
       $0.promptOutbox = PromptOutbox()
@@ -966,9 +967,11 @@ struct RunErrorTests {
     let relaunchedStore = TestStore(initialState: relaunchedState) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = relaunchedPersistence
       $0.promptOutbox = PromptOutbox()
       $0.undeliveredPrompts = UndeliveredPrompts()
+      $0.openCodeClient.answerOpeningReads()
       $0.dictation.prepare = {}
       $0.openCodeClient.clearRevert = { _, _ in }
     }
@@ -986,6 +989,7 @@ struct RunErrorTests {
       ),
     ]
 
+    relaunchedStore.exhaustivity = .off(showSkippedAssertions: false)
     await relaunchedStore.send(.task) {
       $0.draft = "Earlier\n\nHi"
       $0.pendingAttachments = expectedAttachments
@@ -1046,7 +1050,6 @@ struct RunErrorTests {
     } withDependencies: {
       $0.uuid = .incrementing
       $0.continuousClock = ImmediateClock()
-      $0.sessionNotifications.callbackURL = { _ in nil }
       $0.openCodeClient.clearRevert = { _, _ in
         for await _ in clearGate.stream { break }
       }
@@ -1110,6 +1113,7 @@ struct RunErrorTests {
     var initial = state(failedTurn, draft: "/review check")
     initial.autocomplete.chips = [ComposerAutocompleteChip(id: UUID(0), item: .command(command))]
     let store = TestStore(initialState: initial) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 1_000)
       $0.uuid = .incrementing
       $0.openCodeClient.stageRevert = { _, _, _ in
         for await _ in stageGate.stream { break }

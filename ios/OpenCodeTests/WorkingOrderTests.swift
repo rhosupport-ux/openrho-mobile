@@ -166,6 +166,11 @@ struct WorkingOrderTests {
     let store = TestStore(initialState: SessionFeature.State(
       server: server, session: session, cachedItems: earlier, initialTranscriptRequestIsExternal: true, isRunning: true
     )) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
+      $0.openCodeClient.answerOpeningReads()
+      $0.openCodeClient.getSession = { [session] _, _ in session }
+      $0.openCodeClient.transcript = { _, _, _ in [] }
+      $0.openCodeClient.message = { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Offline") }
       $0.promptOutbox = outbox
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
@@ -194,6 +199,11 @@ struct WorkingOrderTests {
     let store = TestStore(initialState: SessionFeature.State(
       server: server, session: session, cachedItems: earlier, initialTranscriptRequestIsExternal: true, isRunning: true
     )) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
+      $0.openCodeClient.answerOpeningReads()
+      $0.openCodeClient.getSession = { [session] _, _ in session }
+      $0.openCodeClient.transcript = { _, _, _ in [] }
+      $0.openCodeClient.message = { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Offline") }
       $0.promptOutbox = outbox
     }
     store.exhaustivity = .off(showSkippedAssertions: false)

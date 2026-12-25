@@ -20,11 +20,11 @@ struct SessionSheetFeature {
     var failure: Failure?
     /// Auto Rename failed: the title stays and says so briefly, no alert.
     var autoRenameFailed = false
-    /// Always Notify is being written; the switch shows the value it's moving to.
-    var alwaysNotifyPending: Bool?
     /// The composer's pick waiting for the next send: compaction applies it
     /// first, as the TUI does.
     var pendingModel: OpenCodeModelRef?
+    /// The timers this session set. Empty until the computer names some.
+    var timers: [SessionTimer] = []
 
     init(server: OpenCodeServer, sessionID: String) {
       self.server = server
@@ -69,12 +69,16 @@ struct SessionSheetFeature {
     case readTapped
     case muteTapped
     case openAtLaunchTapped
-    case alwaysNotifyToggled(Bool)
-    case alwaysNotifyFinished(Bool, OpenCodeClientError?)
     case archiveTapped
     case deleteTapped
     case deleteConfirmed
     case failureDismissed
+    case timersRequested
+    /// Nil when the computer didn't say: what is shown stays.
+    case timersLoaded([SessionTimer]?)
+    case timerPauseTapped(SessionTimer)
+    case timerDeleteTapped(SessionTimer)
+    case timerFailed(OpenCodeClientError)
     case delegate(Delegate)
 
     @CasePathable
@@ -87,7 +91,6 @@ struct SessionSheetFeature {
       case toggleRead
       case toggleMute
       case toggleOpenAtLaunch
-      case alwaysNotifyChanged(Bool)
       case archiveSession
       case deleteSession
     }
@@ -97,10 +100,9 @@ struct SessionSheetFeature {
   @Dependency(\.uuid) var uuid
   @Dependency(\.haptics) var haptics
   @Dependency(\.continuousClock) var clock
-  @Dependency(\.sessionNotifications) var sessionNotifications
-  @Dependency(\.notificationPermission) var notificationPermission
   @Dependency(\.sessionExport) var sessionExport
   @Dependency(\.pasteboard) var pasteboard
+  @Dependency(\.sessionTimersClient) var sessionTimers
 
   var body: some Reducer<State, Action> {
     BindingReducer()
@@ -170,7 +172,7 @@ struct SessionSheetFeature {
           }
           .cancellable(id: CancelID.autoRenameFailure, cancelInFlight: true)
         }
-        if let error { return fail(&state, title: "Couldn’t Rename Session", error) }
+        if let error { return fail(&state, title: "Couldn’t Rename Chat", error) }
         return .send(.delegate(.renamed(title)))
 
       case .autoRenameFailureCleared:
@@ -193,7 +195,7 @@ struct SessionSheetFeature {
 
       case let .compactFinished(error, model):
         state.operation = nil
-        if let error { return fail(&state, title: "Couldn’t Compact Session", error) }
+        if let error { return fail(&state, title: "Couldn’t Compact Chat", error) }
         haptics.play(.success)
         return .send(.delegate(.compacted(model)))
 
@@ -214,7 +216,7 @@ struct SessionSheetFeature {
         return .send(.delegate(.forked(session)))
 
       case let .forkFinished(.failure(error)):
-        return fail(&state, title: "Couldn’t Fork Session", error)
+        return fail(&state, title: "Couldn’t Fork Chat", error)
 
       case let .exportTapped(format, title):
         guard state.operation == nil else { return .none }
@@ -243,7 +245,7 @@ struct SessionSheetFeature {
         return .none
 
       case let .exportFinished(.failure(error)):
-        return fail(&state, title: "Couldn’t Export Session", error)
+        return fail(&state, title: "Couldn’t Export Chat", error)
 
       case .exportDismissed:
         guard let file = state.exportedFile else { return .none }
@@ -272,42 +274,6 @@ struct SessionSheetFeature {
       case .archiveTapped:
         return .send(.delegate(.archiveSession))
 
-      case let .alwaysNotifyToggled(isOn):
-        guard state.alwaysNotifyPending == nil else { return .none }
-        state.alwaysNotifyPending = isOn
-        let (server, sessionID, notifications) = (state.server, state.sessionID, sessionNotifications)
-        let permission = notificationPermission
-        return .run { send in
-          do throws(OpenCodeClientError) {
-            var callbackURL: URL?
-            if isOn {
-              // Never asked yet: iOS Settings has no Notifications row for the
-              // app until it asks, so ask here rather than send people there.
-              if await permission.status() == .notDetermined {
-                _ = await permission.request()
-              }
-              // The same callback a send attaches: nil when notifications are off.
-              callbackURL = await notifications.callbackURL(server)
-              guard callbackURL != nil else {
-                throw OpenCodeClientError(message: "Turn on notifications in Settings first.")
-              }
-            }
-            try await openCodeClient.setAlwaysNotify(server, sessionID, callbackURL)
-            await send(.alwaysNotifyFinished(isOn, nil))
-          } catch {
-            await send(.alwaysNotifyFinished(isOn, error))
-          }
-        }
-
-      case let .alwaysNotifyFinished(isOn, error):
-        state.alwaysNotifyPending = nil
-        if let error {
-          state.failure = Failure(title: isOn ? "Couldn’t Turn On Always Notify" : "Couldn’t Turn Off Always Notify", message: error.message)
-          haptics.play(.error)
-          return .none
-        }
-        return .send(.delegate(.alwaysNotifyChanged(isOn)))
-
       case .deleteTapped:
         state.confirmsDeletion = true
         return .none
@@ -319,11 +285,56 @@ struct SessionSheetFeature {
       case .failureDismissed:
         state.failure = nil
         return .none
+
+      case .timersRequested:
+        return loadTimers(state)
+
+      case let .timersLoaded(timers):
+        if let timers { state.timers = timers }
+        return .none
+
+      case let .timerPauseTapped(timer):
+        guard let index = state.timers.firstIndex(where: { $0.id == timer.id }) else { return .none }
+        haptics.play(.tap)
+        let paused = !timer.isPaused
+        state.timers[index].status = paused ? "paused" : "active"
+        return change(state) { [sessionTimers, server = state.server] () throws(OpenCodeClientError) in
+          try await sessionTimers.setPaused(server, timer.id, paused)
+        }
+
+      case let .timerDeleteTapped(timer):
+        guard state.timers.contains(where: { $0.id == timer.id }) else { return .none }
+        haptics.play(.tap)
+        state.timers.removeAll { $0.id == timer.id }
+        return change(state) { [sessionTimers, server = state.server] () throws(OpenCodeClientError) in
+          try await sessionTimers.delete(server, timer.id)
+        }
+
+      case let .timerFailed(error):
+        return fail(&state, title: "Couldn’t Change the Timer", error)
       }
     }
   }
 
   nonisolated enum CancelID: Hashable, Sendable { case autoRenameFailure }
+
+  private func loadTimers(_ state: State) -> Effect<Action> {
+    .run { [sessionTimers, server = state.server, sessionID = state.sessionID] send in
+      await send(.timersLoaded(sessionTimers.list(server, sessionID)))
+    }
+  }
+
+  /// Sends the change, then shows what the computer has: also when it refused.
+  private func change(_ state: State, _ work: @escaping @Sendable () async throws(OpenCodeClientError) -> Void) -> Effect<Action> {
+    .run { [sessionTimers, server = state.server, sessionID = state.sessionID] send in
+      do throws(OpenCodeClientError) {
+        try await work()
+      } catch {
+        await send(.timerFailed(error))
+      }
+      await send(.timersLoaded(sessionTimers.list(server, sessionID)))
+    }
+  }
 
   private func fail(_ state: inout State, title: String, _ error: OpenCodeClientError) -> Effect<Action> {
     state.operation = nil

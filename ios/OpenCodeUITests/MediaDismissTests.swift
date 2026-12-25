@@ -251,7 +251,7 @@ final class MediaDismissTests: SessionLabUITestCase {
     let sent = app.buttons["Open attached image"]
     // Clear of the header and the composer: a SwiftUI image under the
     // header still reads as hittable. Short drags, so it can't overshoot.
-    let header = app.buttons["Open sessions"]
+    let header = app.buttons["Open chats"]
     let composer = app.descendants(matching: .any)["session-composer"]
     for _ in 0..<12 {
       guard sent.exists else {

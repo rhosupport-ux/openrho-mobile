@@ -4,8 +4,8 @@ import SwiftUI
 /// The tray a Server Details tile or banner opens: one job per tray, zooming
 /// out of what was tapped.
 struct ServerDetailsTray: View {
-  let store: StoreOf<ServerDetailsFeature>
-  let tray: ServerDetailsFeature.Tray
+  let store: StoreOf<ServerCapabilitiesFeature>
+  let tray: ServerCapabilitiesFeature.Tray
 
   var body: some View {
     NavigationStack {
@@ -42,7 +42,7 @@ private struct CloseButton: ToolbarContent {
 // MARK: MCP servers
 
 struct MCPServersTray: View {
-  let store: StoreOf<ServerDetailsFeature>
+  let store: StoreOf<ServerCapabilitiesFeature>
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
@@ -52,7 +52,7 @@ struct MCPServersTray: View {
       ForEach(servers) { mcp in
         NavigationLink(value: mcp.name) {
           MCPServerRow(mcp: mcp) {
-            if let action = ServerDetailsFeature.Action.primaryAction(for: mcp) { store.send(action) }
+            if let action = ServerCapabilitiesFeature.Action.primaryAction(for: mcp) { store.send(action) }
           }
         }
         .accessibilityIdentifier("server-details-row-\(mcp.name)")
@@ -107,7 +107,7 @@ private struct MCPServerRow: View {
 
 /// One MCP server: its status, the full error when it failed, and one action.
 struct MCPServerTray: View {
-  let store: StoreOf<ServerDetailsFeature>
+  let store: StoreOf<ServerCapabilitiesFeature>
   let name: String
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -170,8 +170,8 @@ struct MCPServerTray: View {
               .padding(14)
               .background {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                  .fill(.red.opacity(0.1))
-                  .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.red.opacity(0.25), lineWidth: 0.5))
+                  .fill(ThemePalette.stopped.opacity(0.1))
+                  .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(ThemePalette.stopped.opacity(0.25), lineWidth: 0.5))
               }
               .accessibilityIdentifier("server-details-error")
           }
@@ -226,7 +226,7 @@ struct MCPServerTray: View {
       .accessibilityIdentifier("server-details-action")
     default:
       Button {
-        if let action = ServerDetailsFeature.Action.primaryAction(for: mcp) { store.send(action) }
+        if let action = ServerCapabilitiesFeature.Action.primaryAction(for: mcp) { store.send(action) }
       } label: {
         Text(Self.actionTitle(mcp.status)).frame(maxWidth: .infinity)
       }

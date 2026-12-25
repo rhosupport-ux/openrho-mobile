@@ -17,6 +17,9 @@ nonisolated extension OpenCodeClient {
       server: server
     )
     async let active: DataPayload<[String: ActiveSessionPayload]> = request(path: "/api/session/active", server: server)
+    // What the server can do decides what the first list shows (For You),
+    // so its version comes with it.
+    async let version = knownServerVersion(server)
 
     do {
       let (projectPayloads, sessionPayload, activePayload) = try await (projects, sessions, active)
@@ -29,13 +32,21 @@ nonisolated extension OpenCodeClient {
         sessions: roots,
         activeSessionIDs: activeIDs,
         activeSessionParents: parents.isEmpty ? nil : parents,
-        nextCursor: sessionPayload.data.isEmpty ? nil : sessionPayload.cursor?.next
+        nextCursor: sessionPayload.data.isEmpty ? nil : sessionPayload.cursor?.next,
+        offersForYou: await OpenCodeThinkingAsk.isTaken(by: version)
       )
     } catch let error as OpenCodeClientError {
       throw error
     } catch {
-      throw OpenCodeClientError(message: "Couldn’t load projects and sessions")
+      throw OpenCodeClientError(message: "Couldn’t load projects and chats")
     }
+  }
+
+  private static func knownServerVersion(_ server: OpenCodeServer) async -> String? {
+    if let version = await OpenCodeReadCache.shared.serverVersion(server.persistenceID) { return version }
+    guard let info: ServerInfoPayload = try? await request(path: "/api/info", timeout: 3, server: server) else { return nil }
+    await OpenCodeReadCache.shared.storeServerVersion(info.version, for: server.persistenceID)
+    return info.version
   }
 
   /// Maximum concurrent `/api/session/{id}` metadata reads while walking
@@ -80,7 +91,7 @@ nonisolated extension OpenCodeClient {
       label: "GET /api/session/\(id)"
     ) { _ throws(OpenCodeClientError) in
       if Task.isCancelled {
-        throw OpenCodeClientError(message: "Couldn’t load active session ancestry")
+        throw OpenCodeClientError(message: "Couldn’t load the active chat")
       }
       if await OpenCodeReadCache.shared.isSessionMissing(id, for: key) {
         return nil
@@ -96,7 +107,7 @@ nonisolated extension OpenCodeClient {
           server: key,
           limit: activeAncestryConcurrency
         ) else {
-          return .failure(OpenCodeClientError(message: "Couldn’t load active session ancestry"))
+          return .failure(OpenCodeClientError(message: "Couldn’t load the active chat"))
         }
         let outcome: Result<OpenCodeSession?, OpenCodeClientError>
         do {
@@ -109,13 +120,13 @@ nonisolated extension OpenCodeClient {
           await OpenCodeReadCache.shared.storeMissingSession(id, for: key)
           outcome = .success(nil)
         } catch {
-          outcome = .failure((error as? OpenCodeClientError) ?? OpenCodeClientError(message: "Couldn’t load active session ancestry"))
+          outcome = .failure((error as? OpenCodeClientError) ?? OpenCodeClientError(message: "Couldn’t load the active chat"))
         }
         await OpenCodeReadCache.shared.releaseLookupPermit(server: key)
         return outcome
       }
       if Task.isCancelled {
-        throw OpenCodeClientError(message: "Couldn’t load active session ancestry")
+        throw OpenCodeClientError(message: "Couldn’t load the active chat")
       }
       return try result.get()
     }
@@ -181,7 +192,7 @@ nonisolated extension OpenCodeClient {
           if let parent { known[id] = .some(parent) } else { known[id] = .some(nil) }
         }
       } catch {
-        throw (error as? OpenCodeClientError) ?? OpenCodeClientError(message: "Couldn’t load active session ancestry")
+        throw (error as? OpenCodeClientError) ?? OpenCodeClientError(message: "Couldn’t load the active chat")
       }
     }
   }
@@ -247,7 +258,7 @@ nonisolated extension OpenCodeClient {
     } catch let error as OpenCodeClientError {
       throw error
     } catch {
-      throw OpenCodeClientError(message: "Couldn’t load the session family")
+      throw OpenCodeClientError(message: "Couldn’t load the chat’s helpers")
     }
   }
 
@@ -326,7 +337,7 @@ nonisolated extension OpenCodeClient {
   static func session(from payload: SessionPayload) -> OpenCodeSession {
     OpenCodeSession(
       id: payload.id,
-      title: payload.title?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty ?? "Untitled session",
+      title: payload.title?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty ?? "New Chat",
       projectID: payload.projectID,
       directory: payload.location.directory,
       updatedAt: Date(timeIntervalSince1970: payload.time.updated / 1_000),
@@ -336,9 +347,12 @@ nonisolated extension OpenCodeClient {
       parentID: payload.parentID,
       agent: payload.agent,
       cost: payload.cost,
-      alwaysNotify: payload.metadata?.alwaysNotify == true,
       revertMessageID: payload.revert?.messageID,
-      archivedMilliseconds: payload.time.archived.map { Int64($0) }
+      archivedMilliseconds: payload.time.archived.map { Int64($0) },
+      // A fork or subagent carries its parent's metadata, not its card.
+      forYou: payload.metadata?.forYou.flatMap { $0.sessionID == payload.id ? $0 : nil },
+      startedBy: payload.metadata?.startedBy,
+      reported: payload.state?.value
     )
   }
 }

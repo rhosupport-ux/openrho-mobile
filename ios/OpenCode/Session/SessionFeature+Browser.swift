@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -196,7 +198,13 @@ extension SessionFeature {
       // A page opening is a later navigation than any tap still waiting.
       return dropLinkProbe(&state)
 
-    case .shellOutput, .browser:
+    case let .reportReplyTapped(entryID, text):
+      guard !text.isEmpty else { return .none }
+      let replyID = String(entryID.trimmingPrefix("reply-end-"))
+      state.replyReport = ReplyReportFeature.State(id: replyID, reply: text, model: state.modelName(ofReply: replyID))
+      return .none
+
+    case .shellOutput, .replyReport, .browser:
       return .none
 
     case let .autoBackgroundClaimLapsed(messageID, requestEpoch):

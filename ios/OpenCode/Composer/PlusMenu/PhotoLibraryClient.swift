@@ -439,6 +439,7 @@ nonisolated extension PhotoLibraryClient: DependencyKey {
   }
 
   private final class LibraryObserver: NSObject, PHPhotoLibraryChangeObserver, Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     let changed: @Sendable () -> Void
 
     init(changed: @escaping @Sendable () -> Void) {

@@ -19,7 +19,7 @@ final class AppIconBadgeUITests: SessionLabUITestCase {
     try await otherSession("add")
     try await otherSession("input")
     try await otherSession("done", ms: 500)
-    try await waitUntil(timeout: 10) { self.button("Open sessions").value as? String == "A session needs your input" }
+    try await waitUntil(timeout: 10) { self.button("Open chats").value as? String == "A chat needs your input" }
     try await Task.sleep(for: .seconds(1.5))
 
     // Badges show only once notifications are allowed.

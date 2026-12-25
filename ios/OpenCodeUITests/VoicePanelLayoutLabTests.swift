@@ -89,7 +89,7 @@ final class VoicePanelLayoutLabTests: SessionLabUITestCase {
     XCTAssertTrue(status.waitForExistence(timeout: 3))
     try await Task.sleep(for: .seconds(1.2))
 
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     let search = app.buttons["drawer-search"]
     XCTAssertTrue(search.waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(600))

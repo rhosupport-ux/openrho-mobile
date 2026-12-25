@@ -23,6 +23,7 @@ extension MediaZoomSourceView {
 
 @MainActor @Observable
 final class MediaZoomSources {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = MediaZoomSources()
   @ObservationIgnored private let views = NSHashTable<UIView>.weakObjects()
   /// The media up full screen.
@@ -98,12 +99,14 @@ final class MediaZoomSources {
 }
 
 private final class MediaZoomImageView: UIImageView, MediaZoomSourceView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var mediaIDs: [String] = [] {
     didSet { if mediaIDs != oldValue { applyVisibility() } }
   }
 }
 
 private final class MediaZoomAnchorView: UIView, MediaZoomSourceView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var mediaIDs: [String] = [] {
     didSet { if mediaIDs != oldValue { applyVisibility() } }
   }
@@ -202,6 +205,7 @@ extension View {
 /// content needs from the presentation.
 @MainActor @Observable
 final class MediaViewerState {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// What's on screen, for the flight back into the transcript.
   private(set) var sourceID: String?
   /// The image on screen, flown in and out in place of the content.
@@ -363,6 +367,7 @@ nonisolated struct MediaDismissDrag: Equatable, Sendable {
 }
 
 final class MediaViewerController: UIViewController, UIGestureRecognizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   enum Style {
     /// Flies out of its source and is dragged down to dismiss.
     case photos

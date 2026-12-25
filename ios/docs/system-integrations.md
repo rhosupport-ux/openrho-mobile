@@ -26,7 +26,7 @@ extension. Code lives in `OpenCode/System/Intents/`, `OpenCodeShare/`, and
   spends the single-use code.
 - `AppFeature.systemActionReceived` resolves the server like notifications do
   (switching servers, fetching a session the list lacks). Home's `systemActionOpened`
-  opens the session (`sessionTapped`), a draft (as New Session), or a call (the call
+  opens the session (`sessionTapped`), a draft (as New Chat), or a call (the call
   button's `voiceTapped`). Keep that one path; never add a second router.
 - Links only open. Never let a URL start a call or send a message.
 - `AppFeature` holds system actions until Home's list has loaded (`snapshotLoaded`).
@@ -55,7 +55,7 @@ extension. Code lives in `OpenCode/System/Intents/`, `OpenCodeShare/`, and
 
 ## Intents and quick actions
 
-- **Start Voice Call** defaults to Last Viewed Session, then New Session; without Voice
+- **Start Voice Call** defaults to Last Viewed Session, then New Chat; without Voice
   set up it opens Settings.
 - **Start Voice Call in Background** (App Shortcut “Background Call”, experimental
   `backgroundCallIntent`) is for the Action button: an `AudioRecordingIntent` and
@@ -68,7 +68,7 @@ extension. Code lives in `OpenCode/System/Intents/`, `OpenCodeShare/`, and
   takes the activity over (`awaitCall`). The experiment off, a cold launch (nothing
   listening on `SystemActionInbox`), a refused activity, or no call within 8 s
   ends the activity and `continueInForeground`s to Start Voice Call's path.
-- At most four quick actions: static New Session (Info.plist), Start Call while Voice is
+- At most four quick actions: static New Chat (Info.plist), Start Call while Voice is
   set up, then recent sessions.
 - Ask OpenCode runs in the background with the saved server's credentials
   (`SystemPromptSender`) and requires an unlocked phone.
@@ -77,7 +77,7 @@ extension. Code lives in `OpenCode/System/Intents/`, `OpenCodeShare/`, and
 
 - **Start Call** and **Open Session** are configured with a session
   (`SessionControlConfiguration`, a `SessionEntity`: Last Viewed by default, New
-  Session, pinned and recent). **New Session** takes none.
+  Session, pinned and recent). **New Chat** takes none.
 - Configuration queries run in the widgets extension, which compiles
   `SystemAction.swift`, `ControlIntents.swift`, `SystemEntities.swift`, and
   `SessionDirectory.swift` with `OPENCODE_WIDGETS` and reads
@@ -123,6 +123,8 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   (`ActivityAuthorizationInfo`, read again each time the app comes back) the button is
   disabled and the footer says so. One line each says when the real ones show (dictation,
   calls).
+- **The first start ends with Siri's tip** ("Call OpenRho", `SiriTipView` under the first jobs,
+  `StarterPrompts.swift`): it shows the first phrase of `StartVoiceCallIntent`.
 - **Siri & Shortcuts:** one phrase per App Shortcut every build has, `ShortcutsLink()`, the
   Home Screen quick action and Spotlight. Keep the phrases in step with `AppShortcuts.swift`.
 - **Share:** one line. **Notifications:** opens iOS's notification settings through
@@ -139,7 +141,7 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
 ## Share extension (`OpenCodeShare`, D-38)
 
 - A composer: the shared content large at top, session chips above an app-style
-  composer (New Session first, then Pinned, Recents, a search sheet), Send, and
+  composer (New Chat first, then Pinned, Recents, a search sheet), Send, and
   **Continue in OpenCode**. Opens on a suggestion's session, else last viewed.
 - It compiles only Foundation / AVFAudio / Observation files from the app (`OpenCodeServer`,
   `ShareHandoff`, `SharedImageEncoder`, `ComposerFileStaging`, `SharedItemLoader`,
@@ -190,9 +192,9 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   `ShareComposition.Roles` keeps a copy of their defaults and `ShareMotion` builds the
   same curves, poses and press from it; `ShareSendMotionTests` fails if a role's
   default changes without the copy.
-- **Send** (`ShareSender`): create a New Session with a client-made `ses_` ID, upload
+- **Send** (`ShareSender`): create a New Chat with a client-made `ses_` ID, upload
   files up to 25 MB (`/api/experimental/fs/write`), post the prompt with a client-made
-  message ID and the notify callback in the app's wire format (`ShareSenderTests` vs
+  message ID in the app's wire format (`ShareSenderTests` vs
   `OpenCodeClient.promptBody`). Retry connection failures and busy answers on a 20 s
   budget; try other addresses once. On success: checkmark, `.sensoryFeedback(.success)`
   (the one exception to the haptics rule), donate, a local “sent” notification that
@@ -211,8 +213,8 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   queue in `ShareInboxClient.live`, never on the main thread. Home hands over
   `ShareTargetsPublication` on every change; the queue builds the targets from it and
   skips ones identical to the last written. `share-targets.json` never holds secrets. On upgrade the app and extension keep the
-  saved server but discard legacy plaintext-capable push callbacks. The share sheet uses
-  the app's encrypted callback; it does not receive the notification decryption key.
+  saved server but discard the push callback an earlier install kept. The share sheet
+  never sends one, and it does not receive the notification decryption key.
 - The extension's Info.plist mirrors the app's ATS exceptions
   (`ShareCredentialsTests.extensionTransportSecurityMatchesTheApp`), and its
   `NSExtensionActivationRule` predicate accepts up to 10 files or `public.json` items,
@@ -334,6 +336,32 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   `tailscale serve` (`https://<mac>.<tailnet>.ts.net:<port>/file.mp3`; the phone is on the
   tailnet). A server route that streams a workspace file to the phone would remove that
   step; it isn't built.
+
+## Push notifications
+
+- The engine seals one JSON message for this phone (`rho/push.md`): `v`, `type`,
+  `id`, `time`, `sessionID`, `directory`, `attention`, `title`, `body`, `data`.
+  `NotificationCrypto.open` returns `PushMessage`, the one reader of that JSON; it
+  needs only `v` and `type` and leaves out a key of the wrong type.
+- `PushShown.from` turns a message into a title and one line by kind (permission,
+  question, finished, failed, other), using Android’s `system_push_*` words. A known
+  type without its data, an unknown `type`, or an unknown `v` shows the message’s
+  own `title` and `body`; without a `body` it shows “New activity”. Hidden words are
+  “OpenRho” and one line by kind; no session title or command.
+- A message of type `agent` is the person’s own Claude or Codex asking in its own app. It never
+  has an answer here; a tap opens that app through its universal link (`PushMessage.Agent.appURL`,
+  `universalLinksOnly`), and without the app it opens OpenRho.
+- The thread is `<ref>:<sessionID>`, or only `<ref>` without a session. A tap
+  authenticates the box again and opens the session; with no session it opens the app.
+- `PushLedger` (App Group defaults, beside `AppBadgeLedger`) keeps order: a later
+  `time` wins, and a clear is remembered for a day. The service extension makes a
+  message older than its clear silent, passive and “Already answered”, and removes a
+  notification Notification Center still holds under the same id by opening its box.
+  A clear arrives silently to the app, which removes what it names through
+  `DeliveredNotifications.clear(_:ref:)` and takes a session off the badge ledger when
+  none of its notifications is left.
+- The extension’s Info.plist needs no background mode; the app’s
+  `UIBackgroundModes` has `remote-notification` beside `audio` for the silent clear.
 
 ## Verifying
 

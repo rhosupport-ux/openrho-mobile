@@ -12,6 +12,9 @@ import UIKit
 nonisolated enum AppTheme: String, Codable, CaseIterable, Equatable, Hashable, Identifiable, Sendable {
   case system
   case openrho
+  case graphite
+  case pink
+  case clear
   case opencode = "oc-2"
   case tokyonight
   case catppuccin
@@ -25,6 +28,9 @@ nonisolated enum AppTheme: String, Codable, CaseIterable, Equatable, Hashable, I
     switch self {
     case .system: "System"
     case .openrho: "OpenRho"
+    case .graphite: "Graphite"
+    case .pink: "Pink"
+    case .clear: "Clear Colors"
     case .opencode: "Classic"
     case .tokyonight: "Tokyo Night"
     case .catppuccin: "Catppuccin"
@@ -272,6 +278,16 @@ nonisolated struct ThemeVariant: Equatable, Hashable, Sendable {
   var swatchCanvas: ThemeRGBA
   var swatchRing: ThemeRGBA
   var swatchAccent: ThemeRGBA
+  /// A theme that says its own; nil keeps the system's green, orange and red.
+  var states: ThemeStates? = nil
+}
+
+/// What a colour tells you: done, waiting for you, stopped or failed, and a note.
+nonisolated struct ThemeStates: Equatable, Hashable, Sendable {
+  var done: ThemeRGBA
+  var waiting: ThemeRGBA
+  var stopped: ThemeRGBA
+  var note: ThemeRGBA
 }
 
 /// Light and dark variants for a theme in `AppTheme`.
@@ -399,6 +415,9 @@ nonisolated enum ThemePalette {
     switch theme {
     case .system: system
     case .openrho: openrho
+    case .graphite: graphite
+    case .pink: pink
+    case .clear: clear
     case .opencode: opencode
     case .tokyonight: tokyonight
     case .catppuccin: catppuccin
@@ -513,6 +532,12 @@ nonisolated enum ThemePalette {
   )
   static let userBubble = Color(uiColor: uiUserBubble)
 
+  /// The house card (`--rb-card`): what the first start, Look around and You lay on the canvas.
+  static let houseCard = Color(uiColor: dynamicColor(
+    system: { UIColor.secondarySystemBackground.resolvedColor(with: $0) },
+    themed: { variant, traits in traits.accessibilityContrast == .high ? variant.surfaceStrong : variant.canvasWeak }
+  ))
+
   static let uiInlineCodeFill = dynamicColor(
     system: { UIColor.tertiarySystemFill.resolvedColor(with: $0) },
     themed: { variant, _ in variant.surfaceStrong }
@@ -598,6 +623,31 @@ nonisolated enum ThemePalette {
     themed: { variant, _ in variant.link }
   )
   static let link = Color(uiColor: uiLink)
+
+  private static func stateColor(
+    system: @escaping @Sendable () -> UIColor,
+    _ keyPath: KeyPath<ThemeStates, ThemeRGBA> & Sendable
+  ) -> UIColor {
+    UIColor { traits in
+      resolvedVariant(for: traits).states?[keyPath: keyPath].uiColor ?? system().resolvedColor(with: traits)
+    }
+  }
+
+  /// Went well: finished, connected, approved.
+  static let uiDone = stateColor(system: { .systemGreen }, \.done)
+  static let done = Color(uiColor: uiDone)
+
+  /// Waits for you, or needs care.
+  static let uiWaiting = stateColor(system: { .systemOrange }, \.waiting)
+  static let waiting = Color(uiColor: uiWaiting)
+
+  /// Stopped, failed, or takes something away.
+  static let uiStopped = stateColor(system: { .systemRed }, \.stopped)
+  static let stopped = Color(uiColor: uiStopped)
+
+  /// Something new to read.
+  static let uiNote = stateColor(system: { .systemBlue }, \.note)
+  static let note = Color(uiColor: uiNote)
 
   static let uiSyntaxKeyword = syntaxColor(\.syntaxKeyword)
   static let syntaxKeyword = Color(uiColor: uiSyntaxKeyword)
@@ -685,6 +735,8 @@ nonisolated enum ThemePalette {
         let apply = {
           window.traitOverrides.appTheme = theme
           window.overrideUserInterfaceStyle = style
+          // Buttons, links, and sheets take the theme's accent, not system blue.
+          window.tintColor = theme == .system ? nil : ThemePalette.uiAccent
           window.updateTraitsIfNeeded()
         }
         if animated {

@@ -24,7 +24,7 @@ final class NewSessionLabTests: SessionLabUITestCase {
   private func openNewSession(_ arguments: [String], environment: [String: String]? = nil) async throws {
     try await start(mode: "markdown", launchArguments: arguments, environment: environment)
     try await openDrawer()
-    tap(button("New Session"))
+    tap(button("New Chat"))
     XCTAssertTrue(allProjects.waitForExistence(timeout: 8))
     try await waitUntilStill([allProjects, row("Session lab")])
   }
@@ -42,7 +42,7 @@ final class NewSessionLabTests: SessionLabUITestCase {
     let tasksBefore = (try await fetchLabState()["windowMarks"] as? [[String: Any]] ?? [])
       .filter { $0["name"] as? String == "session_task_started" }.count
     try await openDrawer()
-    tap(button("New Session"))
+    tap(button("New Chat"))
     XCTAssertTrue(allProjects.waitForExistence(timeout: 5))
     try await waitUntilStill([allProjects, model])
     let settleDeadline = Date().addingTimeInterval(1.5)
@@ -70,8 +70,8 @@ final class NewSessionLabTests: SessionLabUITestCase {
       XCTAssertTrue(row("Session lab").isSelected, "The newest project is chosen")
       XCTAssertTrue(app.buttons["Choose model"].exists, "The model stays in the composer")
       let header = app.descendants(matching: .any)["draft-title"]
-      XCTAssertTrue(header.exists, "A quiet New Session capsule tops the draft")
-      XCTAssertTrue(header.label.contains("New Session") && header.label.contains("Session lab"), header.label)
+      XCTAssertTrue(header.exists, "A quiet New Chat capsule tops the draft")
+      XCTAssertTrue(header.label.contains("New Chat") && header.label.contains("Session lab"), header.label)
       capture("new-session-\(appearance)")
 
       tap(row("harbor-api"))
@@ -117,7 +117,7 @@ final class NewSessionLabTests: SessionLabUITestCase {
   }
 
   /// Sending from a draft holds everything still: the header's one capsule
-  /// keeps its place as the draft becomes its session (New Session reads
+  /// keeps its place as the draft becomes its session (New Chat reads
   /// the same, the session menu fades into a kept slot), and the
   /// transcript's insets never change, so the bubble and Working don't jump.
   func testSendingFromADraftHoldsTheHeaderAndTranscriptStill() async throws {

@@ -219,6 +219,8 @@ nonisolated enum DictationError: Error, LocalizedError, Equatable {
   case microphoneDenied
   case localeUnsupported
   case audioFormatUnavailable
+  /// The picked maker wrote nothing down: why, and who did it instead.
+  case maker(String)
 
   static let avfAudioErrorDomain = "com.apple.coreaudio.avfaudio"
   private static let audioErrorDomains: Set<String> = [
@@ -237,6 +239,7 @@ nonisolated enum DictationError: Error, LocalizedError, Equatable {
     case .microphoneDenied: "Microphone access is off for OpenRho. Enable it in Settings."
     case .localeUnsupported: "Dictation isn’t available for your language yet."
     case .audioFormatUnavailable: "Couldn’t start dictation right now"
+    case let .maker(sentence): sentence
     }
   }
 
@@ -372,7 +375,7 @@ nonisolated struct DictationModel: Sendable {
 
 nonisolated extension DictationEngine {
   static func live(audio: DictationAudio) -> Self {
-    let speech = SpeechSetup()
+    let speech = SpeechSetup.shared
     return Self(
       isPermissionGranted: { AVAudioApplication.shared.recordPermission == .granted },
       requestPermission: { await AVAudioApplication.requestRecordPermission() },
@@ -418,7 +421,7 @@ nonisolated extension DictationEngine {
 
 /// A transcriber and its analyzer with the model loaded, and the audio
 /// format it takes. Used by one recording's closures.
-nonisolated private final class LoadedSpeech: @unchecked Sendable {
+nonisolated final class LoadedSpeech: @unchecked Sendable {
   let transcriber: SpeechTranscriber
   let analyzer: SpeechAnalyzer
   let format: AVAudioFormat
@@ -431,7 +434,19 @@ nonisolated private final class LoadedSpeech: @unchecked Sendable {
 }
 
 /// The speech model's locale, install and audio format, resolved once.
-private actor SpeechSetup {
+actor SpeechSetup {
+  fileprivate static let shared = SpeechSetup()
+
+  /// The free call hears with the same model and shares its install.
+  static func loaded() async throws -> LoadedSpeech { try await shared.loadedModel() }
+
+  /// Whether the model knows the person's language, rather than falling back to English.
+  static func hearsThisLanguage() async -> Bool {
+    guard SpeechTranscriber.isAvailable else { return false }
+    let language = Locale.current.language.languageCode
+    return await SpeechTranscriber.supportedLocales.contains { $0.language.languageCode == language }
+  }
+
   /// A new analyzer with the model loaded, ready for audio.
   func loadedModel() async throws -> LoadedSpeech {
     let (transcriber, format) = try await setup()
@@ -533,9 +548,18 @@ nonisolated final class DictationInput: Sendable {
   /// About two minutes of 48 kHz mono Float32 bounds what waits for a model that never loads.
   private static let maxPendingBytes = 48_000 * 120 * MemoryLayout<Float>.size
   private let stream: ShareAudioStreamBuffer
+  /// Writes the whole press down when it ends; this device's own words show until then.
+  let maker: (server: OpenCodeServer, pick: VoiceMakerPick)?
 
-  init(capturesAudio: Bool = false) {
-    stream = ShareAudioStreamBuffer(capacity: Self.maxPendingBytes, capturesAudio: capturesAudio)
+  init(capturesAudio: Bool = false, maker: (server: OpenCodeServer, pick: VoiceMakerPick)? = nil) {
+    self.maker = maker
+    stream = ShareAudioStreamBuffer(capacity: Self.maxPendingBytes, capturesAudio: capturesAudio || maker != nil)
+  }
+
+  /// Keeps the recording for the maker where this device has no model for the language.
+  func recordOnly(from source: AVAudioFormat) {
+    guard let target = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 16_000, channels: 1, interleaved: true) else { return }
+    stream.connect(converter: ShareAudioBufferConverter(from: source, targetFormat: target), deliver: { _ in }, finish: {})
   }
 
   func takeAudio() -> Data? { stream.takeAudio() }
@@ -869,7 +893,8 @@ struct DictationFeature {
     let recording = state.recording
     // The mic starts now, from the touch: the effect below runs on the main
     // actor, after the press's redraw, and only adopts the press's recording.
-    let input = DictationInput(capturesAudio: capturesAudio)
+    // A press that goes out as sound needs nobody to write it down.
+    let input = DictationInput(capturesAudio: capturesAudio, maker: capturesAudio ? nil : VoiceMakerChoices.pick(.hears))
     let press = dictation.begin(input)
     state.press = press
     return .run { send in
@@ -882,7 +907,7 @@ struct DictationFeature {
         for try await transcript in transcripts {
           await send(.updated(transcript, recording: recording))
         }
-        await send(.stopped(errorMessage: nil, recording: recording, audio: input.takeAudio()))
+        await send(.stopped(errorMessage: nil, recording: recording, audio: capturesAudio ? input.takeAudio() : nil))
       } catch is CancellationError {
         // Stopped before it reached the mic, or yielded the session to a call:
         // over, with no words. (A cancelled effect sends nothing.)

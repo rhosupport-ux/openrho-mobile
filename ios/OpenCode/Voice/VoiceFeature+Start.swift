@@ -4,6 +4,11 @@ import ComposableArchitecture
 import Foundation
 
 extension VoiceFeature.State {
+  /// The free call says what its session writes.
+  func hearsContent(of sessionID: String) -> Bool {
+    activeRoute == .onDevice && !phase.isTerminal && target.sessionID == sessionID
+  }
+
   mutating func setActiveRoute(
     _ route: VoiceRoute,
     usesDelegator: Bool,
@@ -18,7 +23,87 @@ extension VoiceFeature.State {
 /// Starting a call on its route: Server Voice's probe, the phone key's
 /// preflight, then the session.
 extension VoiceFeature {
+  /// A new call's clean slate, whatever it runs on.
+  private func beginCall(_ state: inout State) {
+    haptics.voice(.callStarted)
+    state.callLogID = voiceCallLog.recorder == nil ? nil : uuid()
+    state.phase = .connecting
+    AppLog.voice.notice("Call starting")
+    // Every call opens a fresh, unmuted microphone.
+    state.isMuted = false
+    state.isAudioInterrupted = false
+    state.isReconnecting = false
+    state.isAssistantSpeaking = false
+    state.connectedAt = nil
+    state.callNote = nil
+    state.clearLiveReply()
+    state.adoptedDraftSessionID = nil
+    // A new call explains itself to each session again.
+    state.handoffs = [:]
+    state.sessionDelegator.resetForCallStart()
+    // What this conversation said so far is an earlier call's now.
+    state.previousCallTail = state.tail.lines
+    // Call Memory: what this call knows of earlier ones, fixed for the call.
+    state.callMemory = experimentalFeatures(.voiceCallMemory)
+      ? VoiceCallMemory.recall(records: state.transcripts, serverID: state.target.server.id, key: state.transcriptKey, now: now)
+      : nil
+    state.visitedSessionIDs = []
+    state.lastMove = nil
+    // What the user said about looking held for that call only: a new call
+    // assumes they aren't looking.
+    state.userLooking = false
+    state.startedTarget = state.target
+    state.startedViewing = state.viewing
+  }
+
+  /// Talk without a key: this device hears and speaks (`FreeCallCoordinator`), the session's own model answers.
+  private func startFreeCall(_ state: inout State) -> Effect<Action> {
+    beginCall(&state)
+    state.setActiveRoute(.onDevice, usesDelegator: false)
+    state.callPlace = nil
+    state.diagnosesFailure = true
+    state.delegatorResponseID = nil
+    state.atEarBox.current = state.isAtEar
+    let atEar = state.isAtEar
+    return .run { send in
+      // The call's audio starts with the tap; the call adopts it once its ears are ready.
+      let preparedAudio = await voiceAudio.prepare(atEar)
+      do {
+        try Task.checkCancellation()
+        let events = try await voiceCall.startFree(atEar)
+        await voiceAudio.discardPrepared(preparedAudio)
+        await deliver(events, send: send)
+      } catch {
+        await voiceAudio.discardPrepared(preparedAudio)
+        if !Task.isCancelled { await haptics.cancelPendingVoiceStart() }
+        if !(error is CancellationError) {
+          AppLog.voice.error("Voice call start failed: \(VoiceCallUserMessage.diagnosticSummary(for: error))")
+        }
+        await send(.callEnded(errorMessage: VoiceCallUserMessage.message(for: error, didConnect: false)))
+      }
+    }
+    .cancellable(id: CancelID.call, cancelInFlight: true)
+  }
+
+  /// A started call's events until it ends, and how it ended.
+  private func deliver(_ events: AsyncThrowingStream<VoiceCallEvent, any Error>, send: Send<Action>) async {
+    do {
+      for try await event in events {
+        await send(.callEvent(event))
+      }
+      await send(.callEnded(errorMessage: nil))
+    } catch RealtimeClientError.dropped {
+      await send(.callDropped)
+    } catch {
+      if !(error is CancellationError) {
+        AppLog.voice.error("Voice call ended with error: \(VoiceCallUserMessage.diagnosticSummary(for: error))")
+      }
+      await send(.callEnded(errorMessage: VoiceCallUserMessage.message(for: error, didConnect: true)))
+    }
+  }
+
   func startCall(_ state: inout State) -> Effect<Action> {
+    if state.talksFree { return startFreeCall(&state) }
     let target = state.target
     let selectedEngine = state.resolvedEngine
     let openAIKey = state.callAPIKey(for: .gptLive)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -53,12 +138,10 @@ extension VoiceFeature {
     let asksModels = serverVoiceEnabled && selectedEngine != .grok && selectedEngine != .rhobearOmni
       && [nil, .noAnswer].contains(state.voiceModelsByServer[modelsServer.persistenceID])
     let modelsEpoch = VoiceModelsCache.epoch(of: modelsServer.persistenceID)
-    let rhoVoiceReady = state.rhoVoiceReady
     let resolve: @Sendable (VoiceBroker, ServerVoiceSupport) -> VoiceRoute = { broker, support in
       broker.route(
         engine: selectedEngine, support: support,
-        hasOpenAIKey: !openAIKey.isEmpty, hasXAIKey: !xaiKey.isEmpty,
-        rhoVoiceReady: rhoVoiceReady
+        hasOpenAIKey: !openAIKey.isEmpty, hasXAIKey: !xaiKey.isEmpty
       )
     }
     /// Automatic, once `server` turns out to have no voice routes: the next
@@ -104,35 +187,7 @@ extension VoiceFeature {
     }
 #endif
     let key = selectedEngine == .grok ? xaiKey : openAIKey
-    haptics.voice(.callStarted)
-    state.callLogID = voiceCallLog.recorder == nil ? nil : uuid()
-    state.phase = .connecting
-    AppLog.voice.notice("Call starting")
-    // Every call opens a fresh, unmuted microphone.
-    state.isMuted = false
-    state.isAudioInterrupted = false
-    state.isReconnecting = false
-    state.isAssistantSpeaking = false
-    state.connectedAt = nil
-    state.callNote = nil
-    state.clearLiveReply()
-    state.adoptedDraftSessionID = nil
-    // A new call explains itself to each session again.
-    state.handoffs = [:]
-    state.sessionDelegator.resetForCallStart()
-    // What this conversation said so far is an earlier call's now.
-    state.previousCallTail = state.tail.lines
-    // Call Memory: what this call knows of earlier ones, fixed for the call.
-    state.callMemory = experimentalFeatures(.voiceCallMemory)
-      ? VoiceCallMemory.recall(records: state.transcripts, serverID: target.server.id, key: state.transcriptKey, now: now)
-      : nil
-    state.visitedSessionIDs = []
-    state.lastMove = nil
-    // What the user said about looking held for that call only: a new call
-    // assumes they aren't looking.
-    state.userLooking = false
-    state.startedTarget = target
-    state.startedViewing = state.viewing
+    beginCall(&state)
     let delegatorEnabled = voiceDelegator.isEnabled && key != "lab"
     let sessionDelegatorEligible = experimentalFeatures(.voiceSessionDelegator)
       && state.voiceDelegatorChoice.usesOpenCodeSession
@@ -237,8 +292,9 @@ extension VoiceFeature {
         case .noKey:
           // Only a list that names the call's model without a key says so.
           // Automatic moves on as it would have, had it known.
+          // The same computer may still hold another provider's key.
           guard let next = repicked(readiness),
-            next.server?.persistenceID != modelsServer.persistenceID
+            next.server?.persistenceID != modelsServer.persistenceID || next.provider != broker.provider
           else {
             AppLog.voice.notice("Server voice models: no key; call not started")
             await fail(ServerVoiceError.missingKeyNotice)
@@ -267,10 +323,6 @@ extension VoiceFeature {
       }
 
       @Sendable func startWithPhoneKey(_ context: VoiceInstructions.Context) async throws -> AsyncThrowingStream<VoiceCallEvent, any Error> {
-#if APP_STORE
-        // No phone-key calls in the App Store build: only Server Voice places them.
-        throw RealtimePreflightError.service(VoiceRoute.Reason.missingPhoneKey(selectedEngine).message)
-#else
         guard !key.isEmpty else {
           throw RealtimePreflightError.service(VoiceRoute.Reason.missingPhoneKey(selectedEngine).message)
         }
@@ -284,7 +336,6 @@ extension VoiceFeature {
           unboundSpeechUsesInstructions: usesSessionDelegatorForRoute(phoneRoute)
         )
         return try await voiceCall.start(key, config)
-#endif
       }
 
       @Sendable func startOnServer(
@@ -360,6 +411,7 @@ extension VoiceFeature {
       let events: AsyncThrowingStream<VoiceCallEvent, any Error>
       do {
         try Task.checkCancellation()
+        try VoiceAIConsent.require(for: route)
         switch route {
         case .server:
           do {
@@ -374,11 +426,15 @@ extension VoiceFeature {
             let useSession = usesSessionDelegatorForRoute(route)
             await send(.callRouteResolved(route, usesDelegator: useBuiltIn, usesSessionDelegator: useSession))
             context.managesSessions = useBuiltIn || useSession
+            try VoiceAIConsent.require(for: route)
             switch route {
             case .server:
               events = try await startOnServer(route: route, brokerServer: brokerServer, readiness: readiness, context: &context)
             case .phoneKey:
               events = try await startWithPhoneKey(context)
+            case .onDevice:
+              // `startFreeCall` runs these; one that lands here has no maker to call.
+              throw RealtimePreflightError.service("This call couldn’t start. Tap the wave to try again.")
             case let .unavailable(reason):
               throw RealtimePreflightError.service(reason.message)
             }
@@ -391,6 +447,9 @@ extension VoiceFeature {
             unboundSpeechUsesInstructions: usesSessionDelegatorForRoute(route)
           )
           events = try await voiceCall.start(key, config)
+        case .onDevice:
+          // `startFreeCall` runs these; one that lands here has no maker to call.
+          throw RealtimePreflightError.service("This call couldn’t start. Tap the wave to try again.")
         case let .unavailable(reason):
           throw RealtimePreflightError.service(reason.message)
         }
@@ -398,6 +457,10 @@ extension VoiceFeature {
         await voiceAudio.discardPrepared(preparedAudio)
         // Cancelled by a hang-up, which ends it, or by a newer start whose tap must stay.
         if !Task.isCancelled { await haptics.cancelPendingVoiceStart() }
+        if let needed = error as? VoiceAIConsent.Needed {
+          await send(.aiConsentNeeded(needed.provider))
+          return
+        }
         if !(error is CancellationError) {
           AppLog.voice.error("Voice call start failed: \(VoiceCallUserMessage.diagnosticSummary(for: error))")
         }
@@ -406,19 +469,7 @@ extension VoiceFeature {
       }
       // Adopted by the call; anything left wasn't (a scripted call).
       await voiceAudio.discardPrepared(preparedAudio)
-      do {
-        for try await event in events {
-          await send(.callEvent(event))
-        }
-        await send(.callEnded(errorMessage: nil))
-      } catch RealtimeClientError.dropped {
-        await send(.callDropped)
-      } catch {
-        if !(error is CancellationError) {
-          AppLog.voice.error("Voice call ended with error: \(VoiceCallUserMessage.diagnosticSummary(for: error))")
-        }
-        await send(.callEnded(errorMessage: VoiceCallUserMessage.message(for: error, didConnect: true)))
-      }
+      await deliver(events, send: send)
     }
     .cancellable(id: CancelID.call, cancelInFlight: true)
   }

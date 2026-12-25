@@ -155,16 +155,6 @@ actor ProjectIconLoader: CoalescedLoaderActor {
     priorETag: String?
   ) async -> ProjectIconResult {
     let source = rawSource.trimmingCharacters(in: .whitespacesAndNewlines)
-    if source == ProjectMark.openCodeFaviconURL {
-      let icon = await Self.decodeBytes(ProjectMark.openCodeFaviconSVG)
-      let entry = Entry(icon: icon, expires: cache.now() + Self.immutableLifetime)
-      cache.store(
-        entry,
-        disk: .make(icon: icon, expires: entry.expires),
-        key: key
-      )
-      return entry.result
-    }
     if source.lowercased().hasPrefix("data:image/") {
       let icon = await Self.decodeDataURI(source)
       let lifetime = icon == nil ? Self.missingLifetime : Self.immutableLifetime

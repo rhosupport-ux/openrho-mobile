@@ -24,7 +24,9 @@ struct SessionStackPage {
 /// would): going back is instant.
 @MainActor
 final class SessionPageStack: NSObject {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private final class Page {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     let id: Int
     /// Unclipped shadow wrapper inserted directly into `card`.
     let container: UIView

@@ -21,7 +21,7 @@ final class VoiceLinkCompareTests: SessionLabUITestCase {
 
   func testBlipThenSustainedDip() async throws {
     try await start(mode: "markdown")
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     XCTAssertTrue(drawerCallButton.waitForExistence(timeout: 5))
     try await Task.sleep(for: .seconds(1))
     try await markSyncPoint()

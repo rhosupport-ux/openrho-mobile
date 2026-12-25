@@ -96,7 +96,7 @@ struct NewSessionDraftTests {
     #expect(order.projects != original)
   }
 
-  /// Settings › Sessions › Start In: Default Directory (the default) starts
+  /// Settings › Chats › Start In: Default Directory (the default) starts
   /// in the folder the server was started in; Recent Project, or a server
   /// that hasn't said, in the project with the newest session. A folder
   /// asked for wins either way.
@@ -274,7 +274,7 @@ struct NewSessionDraftTests {
     #expect(store.state.sessionDetail?.currentModelName == "Cirrus 4")
     #expect(store.state.sessionDetail?.currentLevelScale != nil)
 
-    // 2. New Session from a draft gets a new taskIdentity and loads models when .task runs.
+    // 2. New Chat from a draft gets a new taskIdentity and loads models when .task runs.
     await store.send(.newSessionTapped) {
       $0.detailGeneration = 2
       $0.sessionDetail = SessionFeature.State(
@@ -326,16 +326,7 @@ struct NewSessionDraftTests {
     #expect(store.state.sessionDetail?.currentModelName == "Cirrus 4")
     #expect(store.state.sessionDetail?.currentLevelScale != nil)
 
-    // 4. Notify plugin "Set Up" over a draft keeps what's typed there and adds its prompt below.
-    await store.send(.notifyPluginSetUpTapped) {
-      $0.drawerCloseRequests += 1
-      $0.sessionDetail?.typeBelow(HomeFeature.notifyPluginSetUpPrompt)
-    }
-    #expect(store.state.sessionDetail?.draft.hasPrefix("Try this") == true)
-    #expect(store.state.sessionDetail?.draft.contains(OpenCodeNotifyPluginStatus.packageEntry) == true)
-    #expect(store.state.sessionDetail?.taskIdentity == SessionFeature.State.TaskIdentity(serverID: server.persistenceID, visit: 3, sessionID: nil))
-
-    // 5. Voice/deep-link openDraft from a draft gets a new taskIdentity and loads models.
+    // 4. Voice/deep-link openDraft from a draft gets a new taskIdentity and loads models.
     await store.send(.sessionDetail(.presented(.delegate(.openDraft(projects[1].directory))))) {
       $0.detailGeneration = 4
       $0.sessionDetail = SessionFeature.State(
@@ -558,7 +549,7 @@ struct NewSessionDraftTests {
     }
     await createdStore.send(.newSessionTapped) {
       $0.detailGeneration = 3
-      $0.dictationActivity = .init(title: "New session", startedAt: Date(timeIntervalSince1970: 0))
+      $0.dictationActivity = .init(title: "New Chat", startedAt: Date(timeIntervalSince1970: 0))
       var next = SessionFeature.State(
         server: self.server,
         draftProject: self.projects[0],

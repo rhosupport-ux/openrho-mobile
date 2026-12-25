@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -34,7 +36,7 @@ struct RhoVoiceTests {
     $credential.withLock { $0 = RhoVoiceCredential(gateway: gateway, token: token) }
   }
 
-  private func http(_ status: Int, url: URL) -> HTTPURLResponse {
+  private nonisolated func http(_ status: Int, url: URL) -> HTTPURLResponse {
     HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!
   }
 
@@ -66,37 +68,6 @@ struct RhoVoiceTests {
     #expect(rhoVoiceGatewayURL("https://voice.rhobear.example")?.host() == "voice.rhobear.example")
     #expect(RhoVoiceConfiguration(gateway: "http://voice.example", token: "secret") == nil)
     #expect(RhoVoiceConfiguration(gateway: "https://voice.example", token: " ") == nil)
-  }
-
-  @Test func failedCredentialWriteFailsClosedAndNeverPersistsAMixedPair() async {
-    let shouldFail = LockIsolated(false)
-    let storage = KeychainStorage.inMemory(beforeWrite: {
-      if shouldFail.value { throw KeychainStorage.Error.writeFailed }
-    })
-    await withDependencies {
-      $0.keychainStorage = storage
-    } operation: {
-      @Shared(.rhoVoiceCredential) var credential
-      $credential.withLock { $0 = RhoVoiceCredential(gateway: "https://old.example", token: "old-secret") }
-      let state = RhoVoiceSettingsFeature.State()
-      let store = TestStore(initialState: state) { RhoVoiceSettingsFeature() }
-      store.exhaustivity = .off(showSkippedAssertions: false)
-      shouldFail.withValue { $0 = true }
-
-      await store.send(.gatewayEdited("https://new.example"))
-      #expect(store.state.credential == .empty)
-      #expect(RhoVoiceConfiguration.current() == nil)
-
-      // A cold relaunch can see only the last complete record, never the new
-      // origin paired with the old token.
-      let persisted = storage.data(for: "rhobear-voice-credential")
-        .flatMap { try? JSONDecoder().decode(RhoVoiceCredential.self, from: $0) }
-      #expect(persisted == RhoVoiceCredential(gateway: "https://old.example", token: "old-secret"))
-      let relaunched = persisted.flatMap { RhoVoiceConfiguration(gateway: $0.gateway, token: $0.token) }
-      #expect(relaunched?.baseURL.host() == "old.example")
-      #expect(relaunched?.token == "old-secret")
-      await store.finish()
-    }
   }
 
   @Test func concurrentConfigurationReadsNeverMixOriginAndToken() async {

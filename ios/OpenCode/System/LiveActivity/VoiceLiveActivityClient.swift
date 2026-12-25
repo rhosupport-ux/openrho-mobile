@@ -122,6 +122,7 @@ nonisolated struct LiveActivityStatus: Equatable, Sendable {
 /// diagnostics timeline, so a phone report shows why an activity didn't show.
 @MainActor
 final class LiveVoiceActivity {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   typealias Content = VoiceCallActivityAttributes.ContentState
 
   fileprivate static let shared = LiveVoiceActivity(system: .live)
@@ -499,6 +500,7 @@ final class LiveVoiceActivity {
 /// heartbeat while an activity is showing.
 @MainActor
 final class LiveActivityRunner {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let clock: any Clock<Duration>
   private var heartbeat: Task<Void, Never>?
   private var tail: Task<Void, Never>?

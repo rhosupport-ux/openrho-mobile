@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -69,7 +71,11 @@ extension HomeFeature {
       state.unsettleNotices()
       return .merge(returned, refreshSnapshot(&state))
 
-    case .reconnectingGraceElapsed, .offlineGraceElapsed:
+    case .reconnectingGraceElapsed, .offlineGraceElapsed, .absenceLearned:
+      return .none
+
+    case let .computerAgentsLoaded(server, agents):
+      state.noteComputerAgents(agents, server: server)
       return .none
 
     case let .defaultDirectoryLoaded(directory):
@@ -96,6 +102,10 @@ extension HomeFeature {
     case let .activeAncestryResolved(parents):
       return reduceActiveAncestryResolved(parents, into: &state)
 
+    case let .pushedSignsLoaded(serverID, signs):
+      if state.server.persistenceID == serverID { state.pushedSigns = signs }
+      return .none
+
     case let .attentionRefreshed(sessionIDs):
       return reduceAttentionRefreshed(sessionIDs, into: &state)
 
@@ -114,7 +124,9 @@ extension HomeFeature {
     eventStreamFocus.publish(sceneWindow.id, state.streamFocusSessionIDs)
     let voiceLiveActivity = voiceLiveActivity
     let dictationLiveActivity = dictationLiveActivity
+    @Shared(.rhobearAccount) var account
     return .merge(
+      account == nil ? .none : .send(.settings(.thinkingSyncRequested)),
       state.isConnected
         ? .merge(refreshAttention(state), resolveActiveAncestry(state))
         : refreshSnapshot(&state),
@@ -138,7 +150,7 @@ extension HomeFeature {
     // Leaving the app is when the share sheet becomes reachable: it
     // offers these sessions and sends with this server's credentials.
     shareInbox.publishTargets(state.shareTargetsPublication)
-    shareInbox.publishCredentials(ShareCredentials(server: state.server), true)
+    shareInbox.publishCredentials(ShareCredentials(server: state.server))
     return .merge(
       .run { _ in
         await transcriptCachePersistence.flush()
@@ -163,16 +175,24 @@ extension HomeFeature {
     let connected = server
     return .merge(
       .send(.serverEvent(.connected)),
-      // Where Settings › Sessions › Start In's Default Directory starts,
+      // Where Settings › Chats › Start In's Default Directory starts,
       // read again on every connect as Rune desktop does.
       .run { send in
         if let directory = await openCodeClient.defaultDirectory(connected) {
           await send(.defaultDirectoryLoaded(directory))
         }
       },
+      // Chat beside Code shows as soon as the computer is there: a chat opened at launch has no
+      // agent chip, so nobody else would ask.
+      .run { send in
+        guard let agents = try? await openCodeClient.primaryAgents(connected, nil), !agents.isEmpty else { return }
+        await send(.computerAgentsLoaded(server: connected.persistenceID, agents))
+      },
       state.sessionDetail == nil ? .none : .send(.sessionDetail(.presented(.eventStreamConnected(server)))),
       forwardToSubagents(state, .eventStreamConnected(server)),
-      publishShareCredentials(server)
+      publishShareCredentials(server),
+      // A computer that was reinstalled, or forgot this phone, is signed up again.
+      registerForPush(server)
     )
   }
 
@@ -234,6 +254,7 @@ extension HomeFeature {
           && (keepsOlderPages || session.id == openRootID || state.isPinned(session.id) || adopted.contains(session.id))
       }
       state.sessions = snapshot.sessions + carried
+      if let offersForYou = snapshot.offersForYou { state.offersForYou = offersForYou }
       if !keepsOlderPages, !state.sessionPages.older.isLoading,
          state.sessionPages.older.next != snapshot.nextCursor || state.sessionPages.older.failed {
         state.sessionPages.older.next = snapshot.nextCursor
@@ -345,6 +366,7 @@ extension HomeFeature {
         .cancel(id: CancelID.snapshotRetry),
         .cancel(id: CancelID.lastKnownActivity),
         .cancel(id: CancelID.connectionGrace),
+        .cancel(id: CancelID.absence),
         unattributed ? refreshSnapshot(&state) : .none
       )
       // The open screen hears the server is back, a draft too: a draft that
@@ -452,8 +474,10 @@ extension HomeFeature {
   /// service graph (MCP servers, watchers, plugins) and keep it for an hour,
   /// so asking about all historical directories on each Home refresh once
   /// booted 152 graphs and ~900 child processes. A request can only pend
-  /// inside a booted graph, and a session blocked on one is still running,
-  /// so running roots, roots already flagged, and the open session cover it.
+  /// inside a booted graph, so running roots, roots already flagged, and the
+  /// open session cover it, with those the computer says work or wait for a
+  /// helper: a run ends while its command goes on in the background and may
+  /// still wait for a yes.
   static func attentionDirectories(_ state: State) -> [String] {
     let busy = state.busySessionIDs
     let hot = state.sessions
@@ -461,12 +485,23 @@ extension HomeFeature {
         busy.contains($0.id)
           || state.attentionSessionIDs.contains($0.id)
           || $0.id == state.sessionDetail?.session?.id
+          || $0.reported?.mayAsk == true
       }
       .sorted { $0.updatedAt > $1.updatedAt }
     var seen: Set<String> = []
     return hot.compactMap { seen.insert($0.directory).inserted ? $0.directory : nil }
       .prefix(attentionDirectoryLimit)
       .map { $0 }
+  }
+
+  /// Asked when the stream connects and when a run ends, never on a timer.
+  func refreshPushedSigns(_ state: State) -> Effect<Action> {
+    let server = state.server
+    return .run { send in
+      guard let work = try? await openCodeClient.pushedWork(server, nil) else { return }
+      await send(.pushedSignsLoaded(serverID: server.persistenceID, work.signs))
+    }
+    .cancellable(id: CancelID.pushedSigns, cancelInFlight: true)
   }
 
   func refreshAttention(_ state: State) -> Effect<Action> {

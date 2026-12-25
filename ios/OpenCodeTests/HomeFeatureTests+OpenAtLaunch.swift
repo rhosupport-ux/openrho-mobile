@@ -3,8 +3,8 @@ import Foundation
 import Testing
 @testable import OpenCode
 
-/// Open at Launch (Settings › Sessions, and the ⋯ menu's toggle): per server,
-/// what a launch or a long absence opens. New Session, Last Session (the
+/// Open at Launch (Settings › Chats, and the ⋯ menu's toggle): per server,
+/// what a launch or a long absence opens. New Chat, Last Session (the
 /// default), or one chosen session; anything opened on the way in wins.
 nonisolated private let leftAt = Date(timeIntervalSince1970: 80_000)
 
@@ -233,7 +233,7 @@ extension HomeFeatureTests {
     await store.skipInFlightEffects()
   }
 
-  /// Settings › Sessions: New Session or Last Session replaces a chosen
+  /// Settings › Chats: New Chat or Last Session replaces a chosen
   /// session; picking the chosen one again changes nothing. This server only.
   @Test func settingsChoosesForThisServerOnly() async {
     let server = Self.launchServer

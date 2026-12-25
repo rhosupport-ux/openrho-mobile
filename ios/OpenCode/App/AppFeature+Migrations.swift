@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -12,21 +14,20 @@ extension AppFeature {
     shareInbox.syncDictation(experimentalFeatures(.shareSheetDictation))
     removeRetiredOrbStyles()
     removeConsoleSignInIfNeeded()
-#if APP_STORE
-    leavePhoneKeyCalls()
-#endif
+    leaveEnginesNotOffered()
   }
 
-#if APP_STORE
-  /// The App Store build calls only through a server: Grok (the phone's xAI
-  /// key) becomes GPT-Live, and a This iPhone pick chooses automatically.
-  private func leavePhoneKeyCalls() {
-    @Shared(.voiceEngine) var voiceEngine = .gptLive
-    if voiceEngine == .grok { $voiceEngine.withLock { $0 = .gptLive } }
-    @Shared(.voiceServerChoice) var voiceServer
-    if voiceServer == .phone { $voiceServer.withLock { $0 = .automatic } }
+  /// A pick an earlier build left of a model this build doesn't offer becomes GPT-Live, so Settings
+  /// shows what a call runs on. The address and token RHOBEAR Omni once asked for leave the keychain.
+  private func leaveEnginesNotOffered() {
+    // Reading a preference saves its default: a fresh install has no pick to leave.
+    if defaultAppStorage.object(forKey: "voice-engine") != nil {
+      @Shared(.voiceEngine) var voiceEngine = .gptLive
+      if voiceEngine != voiceEngine.offered { $voiceEngine.withLock { $0 = $0.offered } }
+    }
+    @Shared(.rhoVoiceCredential) var credential
+    if credential != .empty { $credential.withLock { $0 = .empty } }
   }
-#endif
 
   /// The voice orb is Wisp's alone: the old style pick and saved presets go.
   private func removeRetiredOrbStyles() {

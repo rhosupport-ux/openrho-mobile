@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import UIKit
 
 /// What a session cell does, as closures: the cell never holds a store.
@@ -15,15 +17,18 @@ struct DrawerListRowActions {
   var delete: () -> Void
   var movePinUp: () -> Void
   var movePinDown: () -> Void
+  /// Session List Options: Close on an Open row; nil elsewhere.
+  var close: (() -> Void)? = nil
 }
 
 /// A drawer session row, laid out by hand. The project tile, the fading
-/// title, the status (a Core Animation ring or a dot), the selected
+/// title, the state (its symbol and words) under it, the unread dot, the selected
 /// highlight and the time the reveal slides in all live in `slide`, which
 /// the time reveal moves; the touch surface (`DrawerRowInteraction`'s row
 /// view and coordinator: tap, hold menu, lift to pin or reorder) stays put
 /// over the row, where `DrawerPinDrag` finds and moves this cell.
 final class DrawerListSessionCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let slide = UIView()
   private let fill = UIView()
   private let outline = CAShapeLayer()
@@ -31,7 +36,8 @@ final class DrawerListSessionCell: UICollectionViewCell {
   private let tile = DrawerListProjectTile()
   private let title = DrawerListTitleView()
   private let dot = UIImageView()
-  private let ring = DrawerListActivityRing()
+  private let symbol = StateSymbolUIView()
+  private let words = UILabel()
   private let time = UILabel()
   private let surface = DrawerRowInteraction.DrawerRowView()
   private var coordinator: DrawerRowInteraction.Coordinator?
@@ -78,7 +84,10 @@ final class DrawerListSessionCell: UICollectionViewCell {
     slide.addSubview(title)
     dot.contentMode = .center
     slide.addSubview(dot)
-    slide.addSubview(ring)
+    symbol.isUserInteractionEnabled = false
+    slide.addSubview(symbol)
+    words.numberOfLines = 1
+    slide.addSubview(words)
     time.numberOfLines = 1
     time.textColor = .secondaryLabel
     time.textAlignment = .right
@@ -156,7 +165,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
       reducedMotion: row.reducedMotion
     )
 
-    if let project = row.project {
+    if let project = row.shownProject {
       tile.isHidden = false
       tile.reducedMotion = row.reducedMotion
       tile.increasedContrast = row.increasedContrast
@@ -183,7 +192,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     bar.isHidden = selection != .bar
     bar.backgroundColor = tintColor
 
-    applyIndicator(row, animated: previous?.session.id == row.session.id && previous?.indicator != row.indicator)
+    applyIndicator(row, animated: previous?.session.id == row.session.id)
     if previous?.session.id != row.session.id { isHeld = false }
     applyHidden()
 
@@ -191,26 +200,36 @@ final class DrawerListSessionCell: UICollectionViewCell {
     element.accessibilityLabel = row.session.title
     element.accessibilityValue = row.accessibilityValue
     element.accessibilityTraits = row.selected ? [.button, .selected] : .button
-    var custom = [
-      UIAccessibilityCustomAction(name: row.isPinnedSection ? "Unpin" : "Pin") { _ in actions.togglePin(); return true },
-      UIAccessibilityCustomAction(name: "Rename") { _ in actions.rename(); return true },
-      UIAccessibilityCustomAction(name: row.unread ? "Mark as Read" : "Mark as Unread") { _ in actions.toggleRead(); return true },
-    ]
-    if row.hidden, let unhide = actions.unhide {
-      custom.append(UIAccessibilityCustomAction(name: "Unhide") { _ in unhide(); return true })
+    var custom: [UIAccessibilityCustomAction] = []
+    if row.remote {
+      // Another computer's chat: a tap opens it there, and nothing changes it from here.
+      element.accessibilityTraits = .button
+    } else {
+      custom = [
+        UIAccessibilityCustomAction(name: row.isPinnedSection ? "Unpin" : "Pin") { _ in actions.togglePin(); return true },
+        UIAccessibilityCustomAction(name: "Rename") { _ in actions.rename(); return true },
+        UIAccessibilityCustomAction(name: row.unread ? "Mark as Read" : "Mark as Unread") { _ in actions.toggleRead(); return true },
+      ]
+      if row.hidden, let unhide = actions.unhide {
+        custom.append(UIAccessibilityCustomAction(name: "Unhide") { _ in unhide(); return true })
+      }
+      custom += [
+        UIAccessibilityCustomAction(name: "Archive") { _ in actions.archive(); return true },
+        UIAccessibilityCustomAction(name: "Delete") { _ in actions.delete(); return true },
+      ]
+      if row.isPinnedSection {
+        custom.append(UIAccessibilityCustomAction(name: "Move Up") { _ in actions.movePinUp(); return true })
+        custom.append(UIAccessibilityCustomAction(name: "Move Down") { _ in actions.movePinDown(); return true })
+      }
     }
-    custom += [
-      UIAccessibilityCustomAction(name: "Archive") { _ in actions.archive(); return true },
-      UIAccessibilityCustomAction(name: "Delete") { _ in actions.delete(); return true },
-    ]
-    if row.isPinnedSection {
-      custom.append(UIAccessibilityCustomAction(name: "Move Up") { _ in actions.movePinUp(); return true })
-      custom.append(UIAccessibilityCustomAction(name: "Move Down") { _ in actions.movePinDown(); return true })
+    if row.closable, let close = actions.close {
+      custom.append(UIAccessibilityCustomAction(name: "Close") { _ in close(); return true })
     }
     element.accessibilityCustomActions = custom
     element.activate = actions.select
 
-    let reflow = previous.map { $0.indicator == .none } != (row.indicator == .none) && previous?.session.id == row.session.id
+    let reflow = previous?.session.id == row.session.id
+      && (previous?.indicator == .unread) != (row.indicator == .unread) || (previous?.detail == nil) != (row.detail == nil)
     setNeedsLayout()
     // The title makes room for the status on the indicator's own spring.
     if reflow, window != nil, !row.reducedMotion {
@@ -257,12 +276,17 @@ final class DrawerListSessionCell: UICollectionViewCell {
   private func configureInteraction(_ row: DrawerListRow, actions: DrawerListRowActions, pinDrag: DrawerPinDrag?) {
     let interaction = DrawerRowInteraction(
       sessionID: row.session.id,
-      pinDrag: pinDrag,
+      reorderable: !row.remote,
+      holdsMenu: !row.remote,
+      pinDrag: row.remote ? nil : pinDrag,
       select: actions.select,
-      pressed: actions.pressed,
+      pressed: { [weak self] in
+        self?.symbol.press()
+        actions.pressed()
+      },
       menu: actions.menu,
-      beginDrag: actions.beginDrag,
-      windowTarget: row.style.row.opensWindows
+      beginDrag: row.remote ? nil : actions.beginDrag,
+      windowTarget: row.style.row.opensWindows && !row.remote
         ? SessionWindowTarget(serverID: row.server.persistenceID, sessionID: row.session.id) : nil,
       lifted: actions.lifted,
       reducedMotion: row.reducedMotion
@@ -278,23 +302,36 @@ final class DrawerListSessionCell: UICollectionViewCell {
   }
 
   private func applyIndicator(_ row: DrawerListRow, animated: Bool) {
-    let change = {
-      self.ring.alpha = row.indicator == .running ? 1 : 0
-      self.dot.alpha = row.indicator == .attention || row.indicator == .unread ? 1 : 0
-    }
-    ring.isSpinning = row.indicator == .running && !row.reducedMotion
-    ring.opaqueTail = UIAccessibility.isReduceTransparencyEnabled || row.increasedContrast
+    let urgent = row.state?.name == .needsYou
+    let ink: UIColor = row.selected && row.style.row.selection == .tint ? .white : urgent ? .label : .secondaryLabel
+    words.font = Self.wordsFont(traitCollection)
+    words.text = row.detail
+    words.textColor = ink
+    symbol.tintColor = ink
+    symbol.isStill = row.reducedMotion
+    // Another chat's state never draws itself as if this one's had changed.
+    if !animated { symbol.name = nil }
+    symbol.name = row.state?.symbol
+
     let config = UIImage.SymbolConfiguration(textStyle: .caption2)
     dot.image = UIImage(systemName: "circle.fill", withConfiguration: config)?.withRenderingMode(.alwaysTemplate)
-    dot.tintColor = row.indicator == .attention ? .systemOrange : tintColor
-    // The dot and the ring arrive on `Motion.microIn` and leave on
-    // `microOut`, cross-fading (`Motion.reduced`) under Reduce Motion.
+    dot.tintColor = tintColor
+    let change = { self.dot.alpha = row.indicator == .unread ? 1 : 0 }
+    // The dot arrives on `Motion.microIn` and leaves on `microOut`,
+    // cross-fading (`Motion.reduced`) under Reduce Motion.
     if animated, window != nil {
-      Motion.microIn.animate(row.indicator == .none ? .exit : .enter, reduceMotion: row.reducedMotion, animations: change)
+      Motion.microIn.animate(row.indicator == .unread ? .enter : .exit, reduceMotion: row.reducedMotion, animations: change)
     } else {
       change()
     }
   }
+
+  private static func wordsFont(_ traits: UITraitCollection) -> UIFont {
+    DrawerListFonts.font(.caption1, weight: .regular, traits: traits)
+  }
+
+  /// The small line under the title.
+  private static func wordsHeight(_ traits: UITraitCollection) -> CGFloat { ceil(wordsFont(traits).lineHeight) }
 
   /// The time reveal: the row slides toward the card, its time riding in on
   /// the leading side. Under Reduce Motion the row
@@ -368,9 +405,10 @@ final class DrawerListSessionCell: UICollectionViewCell {
     let style = row.style
     let font = DrawerListFonts.font(style.row.rowFont.uiTextStyle, weight: row.selected ? .semibold : .regular, traits: traits)
     var line = ceil(font.lineHeight)
-    if row.project != nil {
+    if row.shownProject != nil {
       line = max(line, DrawerListProjectTile.side(base: style.row.projectIconSize, category: traits.preferredContentSizeCategory))
     }
+    if row.detail != nil { line += wordsHeight(traits) + 4 }
     return max(style.rowHeight, line) + style.row.rowGap
   }
 
@@ -418,20 +456,25 @@ final class DrawerListSessionCell: UICollectionViewCell {
     bar.layer.cornerRadius = 1.5
 
     let lineHeight = max(title.lineHeight, tile.isHidden ? 0 : tile.side)
-    let lineMidY = (height - lineHeight) / 2 + lineHeight / 2
+    let wordsHeight = row.detail == nil ? 0 : Self.wordsHeight(traitCollection)
+    let middle = height / 2
+    let lineMidY = middle - wordsHeight / 2
 
     var x = style.textInset
     if !tile.isHidden {
-      place(tile, CGRect(x: x, y: lineMidY - tile.side / 2, width: tile.side, height: tile.side))
+      place(tile, CGRect(x: x, y: middle - tile.side / 2, width: tile.side, height: tile.side))
       x += tile.side + style.row.projectIconGap
     }
     let indicator = Self.indicatorSize
-    let statusInset = row.indicator == .none ? 0 : indicator + style.row.statusGap
+    let statusInset = row.indicator == .unread ? indicator + style.row.statusGap : 0
     let titleMaxX = width - style.trailingInset - statusInset
     place(title, CGRect(x: x, y: lineMidY - lineHeight / 2, width: max(0, titleMaxX - x), height: lineHeight))
-    let indicatorX = width - style.trailingInset - indicator
-    place(ring, CGRect(x: indicatorX + 2, y: lineMidY - 7, width: 14, height: 14))
-    place(dot, CGRect(x: indicatorX, y: lineMidY - indicator / 2, width: indicator, height: indicator))
+    place(dot, CGRect(x: width - style.trailingInset - indicator, y: middle - indicator / 2, width: indicator, height: indicator))
+    let side = wordsHeight
+    let wordsY = lineMidY + lineHeight / 2
+    place(symbol, CGRect(x: x, y: wordsY, width: side, height: side))
+    let wordsX = row.state?.symbol == nil ? x : x + side + 4
+    place(words, CGRect(x: wordsX, y: wordsY, width: max(0, titleMaxX - wordsX), height: wordsHeight))
 
     // Right-aligned in the gutter the slide opens, `spacing` before the row.
     let timeSize = time.sizeThatFits(CGSize(width: CGFloat.greatestFiniteMagnitude, height: height))
@@ -442,6 +485,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
 /// The session row as VoiceOver and UI tests see it: one Button over the
 /// row, with its state as the value and the menu's actions as custom actions.
 final class DrawerListRowAccessibilityView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var activate: (() -> Void)?
 
   override func accessibilityActivate() -> Bool {

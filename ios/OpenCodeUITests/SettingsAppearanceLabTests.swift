@@ -249,7 +249,7 @@ final class SettingsAppearanceLabTests: SessionLabUITestCase {
     let composerRow = app.buttons["settings-sessions"]
     XCTAssertTrue(composerRow.waitForExistence(timeout: 5))
     tap(composerRow)
-    XCTAssertTrue(app.navigationBars["Sessions"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.navigationBars["Chats"].waitForExistence(timeout: 5))
 
     let toggle = app.switches["settings-return-key-sends"]
     XCTAssertTrue(toggle.waitForExistence(timeout: 5))
@@ -266,7 +266,7 @@ final class SettingsAppearanceLabTests: SessionLabUITestCase {
     capture("settings-return-key-sends-off-dark")
     saveScreenshotIfRequested("settings-return-key-sends-off-dark.png")
 
-    tap(app.navigationBars["Sessions"].buttons.firstMatch)
+    tap(app.navigationBars["Chats"].buttons.firstMatch)
     XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
     tap(settingsBackButton)
     let row = drawerRow("ses_approval_root")

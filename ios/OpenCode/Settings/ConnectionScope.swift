@@ -39,6 +39,7 @@ struct ConnectionScopeView: View {
 
 /// Rasterises the trace on the CPU each frame and draws the lit grid.
 final class ConnectionScopeRenderer: NSObject, MTKViewDelegate, DotScopeMetalRenderer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private struct Uniforms {
     var grid: SIMD4<Float>
     var origin: SIMD4<Float>
@@ -286,8 +287,8 @@ nonisolated enum ConnectionTraceTint {
   static func colors(for status: ConnectionHealth.Status, dark: Bool, highContrast: Bool) -> (main: SIMD4<Float>, core: SIMD4<Float>)? {
     let color: UIColor
     switch status {
-    case .connected: color = .systemGreen
-    case .slow, .unstable: color = .systemOrange
+    case .connected: color = ThemePalette.uiDone
+    case .slow, .unstable: color = ThemePalette.uiWaiting
     case .reconnecting, .switching, .offline, .signInFailed: return nil
     }
     let traits = UITraitCollection(traitsFrom: [

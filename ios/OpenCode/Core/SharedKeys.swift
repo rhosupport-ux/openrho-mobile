@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Dependencies
 import Foundation
@@ -559,6 +561,7 @@ nonisolated struct ProtectedFileStorage: Hashable, Sendable {
   func hash(into hasher: inout Hasher) { hasher.combine(identity) }
 
   final class Memory: Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let storage = Mutex<Data?>(nil)
     private let refusing = Mutex(false)
     private let attempts = Mutex(0)
@@ -600,8 +603,29 @@ nonisolated struct ProtectedFileStorage: Hashable, Sendable {
 
 extension SharedKey where Self == KeychainKey<OpenCodeServer?>.Default {
   /// The last successfully connected server, restored on launch.
-  static var savedServer: Self {
+  nonisolated static var savedServer: Self {
     Self[.keychain("saved-server"), default: nil]
+  }
+}
+
+extension SharedKey where Self == KeychainKey<KeyDoorKeys?>.Default {
+  /// The phone's own key for the key door, and the computers that let it in. Nil until the first time.
+  nonisolated static var keyDoor: Self {
+    Self[.keychain("key-door"), default: nil]
+  }
+}
+
+extension SharedKey where Self == KeychainKey<RhobearAccount?>.Default {
+  /// The RHOBEAR account this phone is signed in with (Your servers).
+  static var rhobearAccount: Self {
+    Self[.keychain("rhobear-account"), default: nil]
+  }
+}
+
+extension SharedKey where Self == KeychainKey<AccountFeature.PendingSignIn?>.Default {
+  /// A RHOBEAR sign-in that hasn't come back yet, with the secret that finishes it.
+  static var rhobearPendingSignIn: Self {
+    Self[.keychain("rhobear-pending-sign-in"), default: nil]
   }
 }
 
@@ -711,7 +735,7 @@ extension SharedKey where Self == AppStorageKey<Bool>.Default {
 }
 
 extension SharedKey where Self == AppStorageKey<Bool>.Default {
-  /// Developer Mode: upload voice calls and traces to the log server. Off by
+  /// Developer Mode: Report a Problem, tuning and the call tools; uploads nothing. Off by
   /// default. Keeps the key the voice-only switch used.
   nonisolated static var developerMode: Self {
 #if APP_STORE
@@ -755,7 +779,7 @@ extension SharedKey where Self == AppStorageKey<Bool>.Default {
 }
 
 extension SharedKey where Self == AppStorageKey<NewSessionStart>.Default {
-  /// Settings › Sessions › Start In. Defaults to the server's default
+  /// Settings › Chats › Start In. Defaults to the server's default
   /// directory, as on Rune desktop.
   static var newSessionStart: Self {
     Self[.appStorage("new-session-start"), default: .defaultDirectory]
@@ -810,31 +834,23 @@ extension SharedKey where Self == KeychainKey<String?>.Default {
   /// Your own OpenAI project key for voice calls; never sent to the OpenCode
   /// server. Empty/nil disables Voice.
   static var openAIAPIKey: Self {
-#if APP_STORE
-    // The App Store build keeps no keys on the phone (calls use Server Voice):
-    // an item nothing writes, so a key a TestFlight install saved is never read.
-    Self[.keychain("app-store-no-openai-key"), default: nil]
-#else
     Self[.keychain("openai-api-key"), default: nil]
-#endif
+  }
+
+  /// Your own Hugging Face key, for a model behind the maker's terms. Kept on
+  /// this iPhone only; never sent to the OpenCode server.
+  nonisolated static var huggingFaceAPIKey: Self {
+    Self[.keychain("huggingface-api-key"), default: nil]
   }
 
   /// Your own xAI key for Grok Voice calls; never sent to the OpenCode server.
   static var xaiAPIKey: Self {
 #if APP_STORE
+    // Grok isn't offered in the App Store build: an item nothing writes.
     Self[.keychain("app-store-no-xai-key"), default: nil]
 #else
     Self[.keychain("xai-api-key"), default: nil]
 #endif
-  }
-}
-
-extension SharedKey where Self == KeychainKey<String?>.Default {
-
-  /// The random key that owns this iPhone's uploaded voice calls; whoever
-  /// has it can view them. Made on first upload.
-  static var developerModeOwner: Self {
-    Self[.keychain("voice-call-upload-owner"), default: nil]
   }
 }
 
@@ -1156,7 +1172,7 @@ extension SharedKey where Self == BackgroundFileStorageKey<[String: String]>.Def
 }
 
 extension SharedKey where Self == BackgroundFileStorageKey<[String: OpenAtLaunch]>.Default {
-  /// Settings › Sessions › Open at Launch, per server persistence ID. A
+  /// Settings › Chats › Open at Launch, per server persistence ID. A
   /// server with no entry reads `OpenAtLaunch.defaultChoice`.
   static var openAtLaunchChoices: Self {
     Self[BackgroundFileStorageKey(.documentsDirectory.appending(component: "open-at-launch.json")), default: [:]]

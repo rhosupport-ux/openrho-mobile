@@ -92,7 +92,7 @@ final class LivingOrbLabTests: SessionLabUITestCase {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments(appearance) + ["-lab-stage-trace"])
     let scale = max(0.1, LabCompare.configuredTimeScale)
     let beat: (Double) -> Duration = { .milliseconds(Int(($0 * 1000 / scale).rounded())) }
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     let call = drawerCallButton
     XCTAssertTrue(call.waitForExistence(timeout: 8))
     try await waitUntilStill([call])
@@ -145,7 +145,7 @@ final class LivingOrbLabTests: SessionLabUITestCase {
     try await Task.sleep(for: beat(1.2))
 
     // Hang up from the card.
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitUntilStill([call])
     callAt.tap()
     XCTAssertTrue(orb.waitForExistence(timeout: 8))
@@ -158,7 +158,7 @@ final class LivingOrbLabTests: SessionLabUITestCase {
     try await Task.sleep(for: beat(1.2))
 
     // Hang up at rest, from outside the orb (the Live Activity's End).
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitUntilStill([call])
     callAt.tap()
     XCTAssertTrue(orb.waitForExistence(timeout: 8))
@@ -226,7 +226,7 @@ final class LivingOrbLabTests: SessionLabUITestCase {
     let scale = max(0.1, LabCompare.configuredTimeScale)
     // The drawer stays open: each call lifts out of its Call button and
     // each hang-up lands back in it.
-    tap(self.button("Open sessions"))
+    tap(self.button("Open chats"))
     let call = drawerCallButton
     XCTAssertTrue(call.waitForExistence(timeout: 8))
     try await waitUntilStill([call])
@@ -317,7 +317,7 @@ final class LivingOrbLabTests: SessionLabUITestCase {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments("dark"))
     // The drawer stays open: each call lifts out of its Call button and
     // each hang-up lands back in it.
-    tap(self.button("Open sessions"))
+    tap(self.button("Open chats"))
     let call = drawerCallButton
     XCTAssertTrue(call.waitForExistence(timeout: 8))
     try await waitUntilStill([call])

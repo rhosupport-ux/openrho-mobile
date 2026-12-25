@@ -12,7 +12,7 @@ final class LinkIconsLabTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: "link-icons")
     launch(arguments: interfaceStyleArguments(appearance) + ["-lab-link-previews", "-lab-link-icons", style] + arguments)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     let title = app.buttons["session-title"]
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
@@ -126,7 +126,7 @@ final class LinkIconsLabTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: "link-icons")
     launch(arguments: ["-lab-link-previews"])
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     let title = app.buttons["session-title"]
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()

@@ -30,16 +30,16 @@ nonisolated struct OpenCodeControlInfo: Identifiable, Sendable {
   let summary: LocalizedStringResource
 
   static let newSession = Self(
-    id: OpenCodeControlKind.newSession, title: "New Session", symbol: "square.and.pencil",
-    summary: "Opens a new OpenRho session."
+    id: OpenCodeControlKind.newSession, title: "New Chat", symbol: "square.and.pencil",
+    summary: "Opens a new OpenRho chat."
   )
   static let openSession = Self(
-    id: OpenCodeControlKind.openSession, title: "Open Session", symbol: "bubble.left",
-    summary: "Opens a session you choose."
+    id: OpenCodeControlKind.openSession, title: "Open Chat", symbol: "bubble.left",
+    summary: "Opens a chat you choose."
   )
   static let startCall = Self(
     id: OpenCodeControlKind.startCall, title: "Start Call", symbol: "waveform",
-    summary: "Starts a voice call in a session you choose, or the one you viewed last."
+    summary: "Starts a voice call in a chat you choose, or the one you viewed last."
   )
   static let all = [newSession, openSession, startCall]
 }
@@ -47,10 +47,10 @@ nonisolated struct OpenCodeControlInfo: Identifiable, Sendable {
 /// Which session a Start Call or Open Session control is for. Unset means
 /// Last Viewed Session, the query's default.
 struct SessionControlConfiguration: ControlConfigurationIntent {
-  static let title: LocalizedStringResource = "Choose Session"
+  static let title: LocalizedStringResource = "Choose Chat"
   static let isDiscoverable = false
 
-  @Parameter(title: "Session")
+  @Parameter(title: "Chat")
   var session: SessionEntity?
 
   init() {}
@@ -66,12 +66,12 @@ struct SessionControlConfiguration: ControlConfigurationIntent {
 
 struct StartCallControlIntent: AppIntent {
   static let title: LocalizedStringResource = "Start Call"
-  static let description = IntentDescription("Starts a voice call in the session the control is set up for.")
+  static let description = IntentDescription("Starts a voice call in the chat the control is set up for.")
   static let supportedModes: IntentModes = .foreground
   static let isDiscoverable = false
 
   /// A `SessionEntity` ID; nil is Last Viewed Session.
-  @Parameter(title: "Session")
+  @Parameter(title: "Chat")
   var target: String?
 
   init() {}
@@ -89,13 +89,13 @@ struct StartCallControlIntent: AppIntent {
 }
 
 struct OpenSessionControlIntent: AppIntent {
-  static let title: LocalizedStringResource = "Open Session"
-  static let description = IntentDescription("Opens the session the control is set up for.")
+  static let title: LocalizedStringResource = "Open Chat"
+  static let description = IntentDescription("Opens the chat the control is set up for.")
   static let supportedModes: IntentModes = .foreground
   static let isDiscoverable = false
 
   /// A `SessionEntity` ID; nil is Last Viewed Session.
-  @Parameter(title: "Session")
+  @Parameter(title: "Chat")
   var target: String?
 
   init() {}
@@ -111,8 +111,8 @@ struct OpenSessionControlIntent: AppIntent {
 }
 
 struct NewSessionControlIntent: AppIntent {
-  static let title: LocalizedStringResource = "New Session"
-  static let description = IntentDescription("Opens a new OpenRho session.")
+  static let title: LocalizedStringResource = "New Chat"
+  static let description = IntentDescription("Opens a new OpenRho chat.")
   static let supportedModes: IntentModes = .foreground
   static let isDiscoverable = false
 
@@ -151,14 +151,14 @@ nonisolated struct SessionControlValue: Equatable, Sendable {
     let current = entity.flatMap { directory.sessionEntities(for: [$0.id]).first }
     switch entity?.id {
     case nil, SessionEntity.lastViewedID:
-      title = "Last Viewed Session"
+      title = "Last Viewed Chat"
       detail = nil
     case SessionEntity.newSessionID:
-      title = "New Session"
+      title = "New Chat"
       detail = nil
     default:
       let title = current?.title ?? entity?.title ?? ""
-      self.title = title.isEmpty ? "Session" : title
+      self.title = title.isEmpty ? "Chat" : title
       detail = current?.detail ?? entity?.detail
     }
   }

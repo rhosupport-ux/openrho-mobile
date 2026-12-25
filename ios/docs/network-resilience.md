@@ -313,8 +313,8 @@ until REST echoes them or the run settles.
 The batcher keeps the stream's work to what the app shows: it projects text to
 Markdown only for sessions on screen, bounds live tool output, input and metadata as
 REST windows do (`OpenCodeToolBounds`, 20,000 characters per string, 100 items per
-collection) so a settled read matches the live row, and decodes reasoning frames
-without their text, which nothing shows.
+collection) so a settled read matches the live row. A thought's words go out with their
+whole text so far, like a reply's, and are read by the screen only while it is open.
 
 Before it overflows, the direct stream sheds load. `EventBatcher` reads the
 buffer's free slots from each yield; while half or more of the buffer is waiting
@@ -503,8 +503,8 @@ addresses. A voice call's log notes the network from the same monitor
 ### What screens show
 
 `HomeConnectionFeature` owns the grace windows (docs/drawer-and-settings.md,
-Server Flow): quiet for 2 s (`serverFlow.pill.grace`), then Reconnecting, then Offline after 12 s with two
-failed attempts or 4 s without a network path; a 401 at once. Settings ›
+Server Flow): quiet for 2 s (`serverFlow.pill.grace`), then Reconnecting, then Offline after 5 s,
+or 4 s without a network path, or as soon as the relay says a computer is away; a 401 at once. Settings ›
 Developer › Troubleshooting summarises the last address race (route, time,
 addresses tried), the last path change and how often the stream watchdog fired.
 
@@ -522,7 +522,7 @@ stream a failed snapshot marks Home disconnected.
 
 Opening an uncached session reads its transcript for the tap
 (`CancelID.selectedTranscript`), riding out drops on `.request`. Any other
-navigation (New Session, a voice draft, Catch Up, a deletion, another tap)
+navigation (New Chat, a voice draft, Catch Up, a deletion, another tap)
 cancels that read and its retries, and an answer that still arrives belongs
 only to the detail the tap opened (`selectedTranscriptFetch`, matched on
 `detailGeneration`, which counts every move, since a live call keeps
@@ -588,7 +588,7 @@ take the request twice without a second effect.
 | --- | --- | --- | --- | --- | --- |
 | Address probe (`health`) | GET `/api/info` | yes | 3.5 s | once, all addresses raced | once (`.once`), all addresses raced at once, first verified answer wins (`ServerLinkClient.probe`); no redirects |
 | Pairing | GET `/auth/connect/{code}` | **no** (spends the code) | 15 s | once | once |
-| Home snapshot, ancestry, attention, family, models, inbox, shells, session, transcript, message, history, context, export, plugin, session search | GET | yes | 10–60 s | once | `.request` (a failed snapshot with a live stream is tried again on Home's own 1–30 s backoff) |
+| Home snapshot, ancestry, attention, family, models, inbox, shells, session, transcript, message, history, context, export, session search | GET | yes | 10–60 s | once | `.request` (a failed snapshot with a live stream is tried again on Home's own 1–30 s backoff) |
 | Send a prompt (outbox, composer) | POST `/prompt` with `id` | yes (server dedupes) | 30 s | outbox: 1, 2, 4, 8, 15 s, any 5xx and any status-less error | outbox owns retries on `.send`; client calls inside it `.once`; reconcile by ID before each retry unless no connection was made |
 | Create a session | POST `/api/session` with `id` | yes | 10 s | outbox: as above; voice/Siri/`create_session`: once, no ID | client-made ID everywhere; `.request` |
 | Voice `send_message`, `send_call_log`, Siri | POST `/prompt` with `id` | yes | 30 s | **once** | `.request`, same ID; a prompt that may have arrived (on any attempt) is read back by ID before it's called a failure, and otherwise reported as possibly arrived, with its ID (`sendPromptConfirming`, also Realtime's delegations); Siri's create and send share one 30 s budget |
@@ -596,8 +596,9 @@ take the request twice without a second effect.
 | Reply after settling (voice) | GET `/message` | yes | 10 s | 150/400 ms re-reads for any error | `.request` for drops; quick re-reads only for projection lag |
 | Read receipt | POST `/view` | yes (newest watermark) | 10 s | once | `.request` |
 | Switch model | POST `/model` | yes (sets a value) | 10 s | once | `.request` |
-| Enroll encrypted notification previews | POST `/api/rpc/mobile-notifications/pair` | yes (same callback and public key) | 3 s | once | `.once`, HTTPS only, no redirects; failure never blocks the prompt or sends a plaintext preview |
-| Rename to a typed title, notification metadata | PATCH | yes (sets a value) | 10 s | once | `.request` |
+| Sign this phone up for a computer's pushes | PUT `/api/experimental/push/device/{id}` | yes (same callback and public key) | 3 s | — | `.once`, no redirects; a refused sign-up leaves the phone's choice as it was, and never blocks a send |
+| Remove this phone, mute one chat | DELETE `/api/experimental/push/device/{id}`, DELETE `…/session/{id}` | yes (a repeat answers 404) | 3 s | — | `.once`, no redirects; a failed mute sync waits for the next change |
+| Rename to a typed title | PATCH | yes (sets a value) | 10 s | once | `.request` |
 | Auto Rename | PATCH `title: ""` | **no** (runs and bills the title model again) | 60 s | once | only if never sent or 408/429/503 |
 | Inbox delivery (Send Now, Move to Queue) | PATCH `/inbox/{id}` | **no** (a repeat answers 409) | 10 s | once | only if never sent or 408/429/503; after an ambiguous failure or a 409, the inbox read decides |
 | Stop (interrupt, `resume=true`) | POST | no | 10 s | own loop, 0.5–4 s | Stop's own loop on `.request`, client calls `.once`; after an ambiguous failure it reads the session (active, inbox) before trying again, and a failed read waits for the next retry |
@@ -611,6 +612,7 @@ take the request twice without a second effect.
 | Server Details MCP connect, Retry (experimental) | POST `/api/experimental/mcp/{name}/connect` | **no** (stops then starts the server) | 30 s | — | `.request`, only if never sent or 408/429/503 |
 | Server Details MCP disconnect (experimental) | POST `/api/experimental/mcp/{name}/disconnect` | yes (stops if running, sets Off) | 30 s | — | `.request` |
 | Server Details sign-in (experimental) | GET `/api/integration/{id}`, POST `…/connect/oauth`, GET or POST `…/{attempt}[/complete]`, DELETE `…/{attempt}` | reads yes; start, complete, cancel **no** | 15–30 s | — | `.request` for reads and unsent writes; the attempt's 2 s polling runs under `.once` |
+| Settings › Keys | GET `/api/integration`; POST `…/{id}/connect/key`, `…/credential/{id}/activate` | reads yes; connect and activate **no** | 15–30 s | — | `.request` for the read and for unsent writes; from away the key door's sealed send instead |
 | Upload | GET `/api/info`, POST `/experimental/fs/write` to a fresh path | yes (same path) | 120 s idle | once | `/api/info` and the write on `.send`; same path each attempt; a success counts as hearing from the server and a connection failure's wait ends when it does |
 | Share sheet send (`ShareSender`, the extension's own process) | POST `/api/session` with `id`, GET `/api/info`, POST `/experimental/fs/write`, POST `/prompt` with `id` | yes (client IDs, same upload path) | 20 s (uploads 120 s idle) | none: the extension only saved shares | its own loop (the extension can't link `NetworkRetry`): connection failures and 408/429/502–504/520–530 with 0.5–4 s backoff and `Retry-After`, one 20 s budget for the whole send, the server's other addresses tried once after a connection failure; then Try Again (same IDs) or Send Later, which hands the message to the app's outbox and `.send` under the tried ID |
 | Event stream | GET `/api/event` (SSE) | yes | 4.5 s to open, 45 s silent | forever, 1–15 s, fixed per-server jitter | forever on `.stream` (1–2 s, then to 5 min); races the addresses first; reroute and answers wake it and reset the backoff; restart on reroute, return and Try Again; REST resync |

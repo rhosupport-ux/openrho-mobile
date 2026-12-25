@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -192,9 +194,8 @@ struct NewMessagesTests {
   @Test func whatFitsWhileAwayIsMeasuredAgainAsMoreArrives() async {
     var state = SessionFeature.State(server: server, session: session("ses_away"), cachedItems: [user("m1"), reply("m2"), reply("m3")])
     state.noteOpening(seen: ["m1", "m2"])
-    let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
-      $0.continuousClock = ImmediateClock()
-    }
+    let items = state.items
+    let store = TestStore(initialState: state) { SessionFeature() } withDependencies: { stub(&$0) { items } }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.newMessagesFit(generation: store.state.newMessages?.generation ?? 0))
     #expect(store.state.newMessages == nil)
@@ -409,12 +410,17 @@ struct NewMessagesTests {
     #expect(state.newMessagesFolded == NewMessagesFold(itemID: "msg_a-tool-q1", lastItemID: "msg_a-tool-q1", count: 3))
     let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
       $0.continuousClock = TestClock()
+      $0.date = .constant(Date(timeIntervalSince1970: 1_000))
     }
     await store.send(.contentBatch(sessionID: "ses_away", events: [.reasoningDelta(messageID: "msg_a", ordinal: 0)])) {
       $0.isExternallyActive = true; $0.streamIsHealthy = true; $0.streamSupportsProjection = true
       $0.workingRun = WorkingRun(counter: 1, startID: 1, key: "ses_away", sawStart: true, startTurn: "u1", baseline: "msg_a-tool-q1")
+      $0.liveThought = LiveThought(id: "msg_a-reasoning-0", heard: Date(timeIntervalSince1970: 1_000))
+      $0.thoughtWords = ThoughtWords(id: "msg_a-reasoning-0")
     }
     await store.send(.contentBatch(sessionID: "ses_away", events: [.toolSucceeded(messageID: "msg_a", toolID: "q1", output: [], metadata: [:])])) {
+      $0.liveThought = nil
+      $0.thoughtWords = nil
       $0.projectedMessageIDs = ["msg_a"]; $0.lastProjectedMessageID = "msg_a"; $0.items[2] = question(.completed)
       $0.newMessagesFolded = nil; $0.newMessagesGeneration = 1
       $0.newMessages = NewMessagesMark(itemID: "msg_a-tool-q1", lastItemID: "msg_a-tool-q1", generation: 1)
@@ -823,6 +829,8 @@ struct NewMessagesTests {
       var home = HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [current, unread], activeSessionIDs: []))
       home.markReadLocally(unread)
       let detailStore = TestStore(initialState: home.makeDetail(for: unread, externalTranscript: true)) { SessionFeature() } withDependencies: { stub(&$0) { items } }
+      // Showing the chat starts its opening reads; they are not what this is about.
+      detailStore.exhaustivity = .off(showSkippedAssertions: false)
       await detailStore.send(.transcriptResponse(sessionID: unread.id, .success(items), pageCursor: nil)) {
         $0.initialTranscriptRequestIsExternal = false; $0.initialTranscriptIsFresh = true; $0.isLoading = false
         $0.items = items; $0.newMessagesGeneration = 1

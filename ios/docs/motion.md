@@ -103,7 +103,7 @@ Per Apple's ProMotion guidance ([Optimizing iPhone and iPad apps to support ProM
 | High-impact interactive springs & flights (`SessionDrawerContainer`, `BackSwipe`, `CatchUpStack`, `PhotoFlights`, `DrawerKeyboardHold`, `MotionDisplayLink`) | `CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)` | Apple's recommended high-impact animation range on ProMotion displays (fast spatial translations and gesture releases). |
 | Lab & diagnostics traces (`TranscriptMotionTrace`, `PerfFrameSampler`, `PerfTimeline`, `MediaTransitionTrace`, `GlassMorphTrace`) | `CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)` | Observes both 60 Hz and 120 Hz cadences without forcing minimum 80 Hz when only 60 Hz content is moving. |
 | Transcript follower (`DisplayLinkTarget.link` in `TranscriptListViewController.swift`) | `main`'s default rate (no `> 60 Hz` request) | `BottomSpring.step` uses a discrete per-callback acceleration cap, so a higher callback rate would change its trajectory; it opts in only when rewritten on the continuous `SpringSolver` (§4). |
-| Ambient glyphs (`ActivityRing`, `AgentActivityGlyph`, `ShellGlyph`) | `TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: ...))` | 60 Hz by Kit's choice (Oct 17): looks better than 30 Hz even though Apple's table would allow lower for small/ambient indicators; avoids doubling to 120 Hz under `CADisableMinimumFrameDurationOnPhone`. |
+| Ambient glyphs (`ActivityRing`, `ShellGlyph`) | `TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: ...))` | 60 Hz by Kit's choice (Oct 17): looks better than 30 Hz even though Apple's table would allow lower for small/ambient indicators; avoids doubling to 120 Hz under `CADisableMinimumFrameDurationOnPhone`. |
 
 ---
 

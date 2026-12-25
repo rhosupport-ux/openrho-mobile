@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 /// Features still being tried out on phones: listed in Settings → Experimental,
 /// off by default, and kept on this iPhone.
 /// The cases are the whole list, in Settings order; `row` gives each one's
@@ -7,7 +9,6 @@
 nonisolated enum ExperimentalFeature: String, CaseIterable, Identifiable, Sendable {
   // Composer
   case agentSelection = "agent-selection"
-  case hideModels = "hide-models"
   case shareSheetDictation = "share-sheet-dictation"
   // Calls
   case backgroundCallIntent = "background-call-intent"
@@ -16,6 +17,7 @@ nonisolated enum ExperimentalFeature: String, CaseIterable, Identifiable, Sendab
   case voiceCallMemory = "voice-call-memory"
   // Drawer
   case inboxSidebar = "inbox-sidebar"
+  case sessionList = "session-list"
   case sessionLiveActivity = "session-live-activity"
   case soundEffects = "sound-effects"
   // Transcript
@@ -25,24 +27,24 @@ nonisolated enum ExperimentalFeature: String, CaseIterable, Identifiable, Sendab
 
   private var row: Row {
     switch self {
-    // Adds a chip to every composer: only for those who ask for it.
-    case .agentSelection:
-      Row("Agent Selection", .composer, "person.crop.circle", "Choose Build, Plan, or your own", joinsAll: false)
-    case .hideModels: Row("Hide Unused Models", .composer, "eye.slash")
+    // On for everyone (`isShipped`).
+    case .agentSelection: Row("Agent Selection", nil, "person.crop.circle")
     case .shareSheetDictation:
       Row("Share Sheet Dictation", .composer, "mic", "Dictate in the share sheet")
     // Starts the microphone with the app in the background.
     case .backgroundCallIntent:
       Row("Background Action Button Call", .calls, "button.programmable", "Calls start without opening the app", joinsAll: false)
-    case .voiceSessionDelegator: Row("OpenRho Session Delegator", .calls, "bubble.left.and.bubble.right")
+    case .voiceSessionDelegator: Row("OpenRho Chat Delegator", .calls, "bubble.left.and.bubble.right")
     // Sends a picture of the app to the agent.
     case .shareScreenWithAgents:
       Row("Share Screen with Agents", .calls, "rectangle.on.rectangle", "Agents may ask to see it", joinsAll: false)
     // Calls start from earlier calls and can search them.
     case .voiceCallMemory: Row("Call Memory", .calls, "brain.head.profile", "Calls remember earlier calls")
     case .inboxSidebar: Row("Inbox Sidebar", .drawer, "tray")
-    case .sessionLiveActivity: Row("Session Live Activity", .drawer, "platter.filled.top.iphone", "Follow runs on the Lock Screen")
-    case .soundEffects: Row("Sound Effects", .drawer, "speaker.wave.2.fill", "Soft sounds for replies and requests")
+    case .sessionList: Row("Chat List Options", .drawer, "list.bullet")
+    case .sessionLiveActivity: Row("Chat Live Activity", .drawer, "platter.filled.top.iphone", "Follow runs on the Lock Screen")
+    // Settings › Chats, in every build.
+    case .soundEffects: Row("Sound Effects", nil, "speaker.wave.2.fill")
     case .inAppBrowser: Row("In-App Browser", .transcript, "safari")
     case .nativeMermaid:
       Row("Native Mermaid", .transcript, "point.3.connected.trianglepath.dotted", "Stream diagrams with Rune’s engine")
@@ -64,12 +66,16 @@ nonisolated enum ExperimentalFeature: String, CaseIterable, Identifiable, Sendab
   /// stay a choice of their own, and for switches outside the pane.
   var joinsAll: Bool { row.joinsAll && group != nil }
 
+  /// On for everyone, with no switch. It keeps its case so a reducer test can leave it out.
+  var isShipped: Bool { self == .agentSelection }
+
   /// Whether this experiment is on in a view (`@Shared(.experimental(self))`
   /// or `OPENCODE_LAB_EXPERIMENTS` in DEBUG/PERF lab runs).
-  /// Always false in the App Store build, which has no Experimental page.
+  /// False in the App Store build, which has no Experimental page, unless it has left that page.
   func isActive(_ stored: Bool) -> Bool {
+    if isShipped { return true }
 #if APP_STORE
-    false
+    return group == nil && stored
 #else
 #if DEBUG || PERF
     if ExperimentalFeatures.labEnabled.contains(self) { return true }

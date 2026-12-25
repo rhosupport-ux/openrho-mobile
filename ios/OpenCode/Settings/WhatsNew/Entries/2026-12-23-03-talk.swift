@@ -1,0 +1,3 @@
+nonisolated extension WhatsNewShipped {
+  static let talk: WhatsNewEntry = .feature(id: "talk", day: "2026-12-23", title: "Talk From the Message Box", symbol: "waveform", tint: .indigo, summary: "With a voice key, the empty message box has a wave: tap it to speak with this chat’s agent.", details: ["Write something and it turns into Send.", "The microphone beside it still writes what you say.", "Settings › Voice takes your own OpenAI key, right on your phone. A Google key goes on your computer.", "Settings › Voice also picks the voice that reads answers to you.", "Listen starts at once, also on long answers and with the ring switch on silent."], example: "Tap the wave in an empty message box")
+}

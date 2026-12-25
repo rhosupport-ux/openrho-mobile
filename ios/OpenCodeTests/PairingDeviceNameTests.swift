@@ -59,9 +59,9 @@ struct PairingDeviceNameTests {
     let fromHostname = try await OpenCodeClient.liveValue.redeemPairing(unnamedLink)
     // Kept in reportedHostname rather than pretending to be a user-chosen name.
     #expect(fromHostname.name == nil)
-    #expect(fromHostname.reportedHostname == "Olive Box")
-    #expect(fromHostname.defaultName == "Olive Box")
-    #expect(fromHostname.friendlyName == "Olive Box")
+    #expect(fromHostname.reportedHostname == "olive-box")
+    #expect(fromHostname.defaultName == "olive-box")
+    #expect(fromHostname.friendlyName == "olive-box")
 
     // Re-pairing an already-named saved server keeps the user's custom name.
     let saved = OpenCodeServer(url: fromHostname.url, username: "opencode", password: "old", name: "My Custom Box")
@@ -71,15 +71,15 @@ struct PairingDeviceNameTests {
 
     // Re-pairing an unnamed server lets a freshly updated reportedHostname or a new Console link.name win.
     let oldReported = OpenCodeServer(url: fromHostname.url, username: "opencode", password: "old", reportedHostname: "Old Box")
-    #expect(fromHostname.keepingLocalSettings(of: [oldReported]).reportedHostname == "Olive Box")
-    #expect(fromHostname.keepingLocalSettings(of: [oldReported]).friendlyName == "Olive Box")
+    #expect(fromHostname.keepingLocalSettings(of: [oldReported]).reportedHostname == "olive-box")
+    #expect(fromHostname.keepingLocalSettings(of: [oldReported]).friendlyName == "olive-box")
 
     // Device name and explicit link name both win over /api/info reportedHostname.
     let deviceLink = try #require(OpenCodePairingLink.decode("opencode-ios://pair?code=with-device&url=\(fixture.server.url)"))
     let fromDevice = try await OpenCodeClient.liveValue.redeemPairing(deviceLink)
     #expect(fromDevice.name == "Olive’s Mac")
     #expect(fromDevice.friendlyName == "Olive’s Mac")
-    #expect(fromDevice.reportedHostname == "Olive Box")
+    #expect(fromDevice.reportedHostname == "olive-box")
 
     let namedLink = try #require(OpenCodePairingLink.decode("opencode-ios://pair?code=no-device&url=\(fixture.server.url)&name=Work"))
     let fromLink = try await OpenCodeClient.liveValue.redeemPairing(namedLink)
@@ -93,14 +93,14 @@ struct PairingDeviceNameTests {
     let legacy = #"{"url":"https://18272ed1b352d8aa.opentunnel.xyz","username":"opencode","password":"pw"}"#
     let decoded = try JSONDecoder().decode(OpenCodeServer.self, from: Data(legacy.utf8))
     #expect(decoded.reportedHostname == nil)
-    #expect(decoded.friendlyName == "OpenRho Server")
+    #expect(decoded.friendlyName == "Your Computer")
   }
 
   @Test
   func hostnameCleaningSkipsBlankIPsCloudIPsLocalhostAndOpenTunnel() {
-    #expect(OpenCodeServer.displayName(fromHostname: "olive-box") == "Olive Box")
-    #expect(OpenCodeServer.displayName(fromHostname: "MacBook-Pro.local.") == "MacBook Pro")
-    #expect(OpenCodeServer.displayName(fromHostname: "dev_server.tail1234.ts.net") == "Dev Server")
+    #expect(OpenCodeServer.displayName(fromHostname: "olive-box") == "olive-box")
+    #expect(OpenCodeServer.displayName(fromHostname: "MacBook-Pro.local.") == "MacBook-Pro")
+    #expect(OpenCodeServer.displayName(fromHostname: "dev_server.tail1234.ts.net") == "dev_server.tail1234.ts.net")
     #expect(OpenCodeServer.displayName(fromHostname: "   ") == nil)
     #expect(OpenCodeServer.displayName(fromHostname: "localhost") == nil)
     #expect(OpenCodeServer.displayName(fromHostname: "localhost.localdomain") == nil)

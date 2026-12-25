@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 
@@ -21,6 +23,8 @@ final class TranscriptDisclosureState {
   /// `-lab-expand-tools` opens Used N groups by default, for captures.
   static let labExpandsTools = ProcessInfo.processInfo.arguments.contains("-lab-expand-tools")
 #endif
+  /// Settings › Chats › Thinking is Always Open: what holds thoughts starts open, and its set names what the reader closed.
+  private(set) var opensThoughts = false
   @ObservationIgnored private let haptics: HapticsClient
   /// The list's: runs a toggle in a row as one motion (see
   /// `TranscriptListViewController.toggleDisclosure`). Without it the
@@ -48,9 +52,10 @@ final class TranscriptDisclosureState {
     _ id: String,
     in entryID: String,
     crossFades: Bool = false,
-    playHaptic: Bool = true
+    playHaptic: Bool = true,
+    startsOpen: Bool = false
   ) {
-    let opening = !self[keyPath: set].contains(id)
+    let opening = self[keyPath: set].contains(id) == startsOpen
     if opening, playHaptic { haptics.play(.selection) }
     let now = AnimationTimeScale.shared.now()
     // A tap mid-motion carries on from where the band is.
@@ -73,6 +78,14 @@ final class TranscriptDisclosureState {
   /// Motions with no edge to follow (Reduce Motion, a row off screen) start now.
   func startMotions(at time: CFTimeInterval) {
     for (id, motion) in motions where motion.start == nil && motion.edge == nil { motions[id]?.start = time }
+  }
+
+  /// What the reader opened or closed by hand meant something else before: it starts over.
+  func setOpensThoughts(_ opens: Bool) {
+    guard opens != opensThoughts else { return }
+    toolGroups.removeAll()
+    tools.removeAll()
+    opensThoughts = opens
   }
 
   func reset() {
@@ -118,6 +131,7 @@ final class TranscriptDisclosureState {
 /// update), so the band draws from this clock instead.
 struct BandMotion {
   final class Edge {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var layer: CALayer?
     let from: CGFloat
     let to: CGFloat

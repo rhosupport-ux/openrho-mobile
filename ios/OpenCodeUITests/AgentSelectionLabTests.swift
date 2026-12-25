@@ -3,7 +3,7 @@ import XCTest
 
 /// Agent Selection (experimental, OC-511): the agent chip lists the lab's
 /// primary agents (not its subagents or hidden ones), a pick goes to the
-/// server (`POST …/agent`) before the prompt, and Settings › Sessions offers
+/// server (`POST …/agent`) before the prompt, and Settings › Chats offers
 /// a Default Agent. Paced for a demo recording.
 @MainActor
 final class AgentSelectionLabTests: SessionLabUITestCase {
@@ -38,7 +38,7 @@ final class AgentSelectionLabTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: "markdown")
     launch(arguments: interfaceStyleArguments("dark") + ["-tuning-enabled", "NO"])
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
       tap(drawerRow("ses_approval_root"))
@@ -74,13 +74,13 @@ final class AgentSelectionLabTests: SessionLabUITestCase {
     }
     try await pause(2.5)
 
-    // Settings › Sessions › Default Agent.
+    // Settings › Chats › Default Agent.
     try await openDrawer()
     tapDrawerFooter(app.buttons["Settings"])
     XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
     try await pause(1)
     tap(app.buttons["settings-sessions"])
-    XCTAssertTrue(app.navigationBars["Sessions"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.navigationBars["Chats"].waitForExistence(timeout: 5))
     try await pause(1.5)
     let picker = app.buttons["settings-default-agent"]
     XCTAssertTrue(picker.waitForExistence(timeout: 5))

@@ -2,6 +2,7 @@ import QuartzCore
 
 /// Holds a display link's callback without retaining the owner.
 final class DisplayLinkTarget: NSObject {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let onTick: (CADisplayLink) -> Void
   init(onTick: @escaping (CADisplayLink) -> Void) { self.onTick = onTick }
 

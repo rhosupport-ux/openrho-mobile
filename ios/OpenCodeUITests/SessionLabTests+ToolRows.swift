@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 import UIKit
@@ -13,10 +15,10 @@ extension SessionLabTests {
       tap(button("Send message"))
       XCTAssertTrue(button("Stop").waitForExistence(timeout: 3))
       XCTAssertTrue(app.keyboards.firstMatch.exists)
-      XCTAssertTrue(text(containing: "Working").waitForExistence(timeout: 3))
+      XCTAssertTrue(app.staticTexts["working-line"].waitForExistence(timeout: 3))
       XCTAssertTrue(app.staticTexts["Final streamed message"].waitForExistence(timeout: 15))
       try await waitUntil(timeout: 8) {
-        !self.button("Stop").exists && !self.text(containing: "Working").exists
+        !self.button("Stop").exists && !self.app.staticTexts["working-line"].exists
       }
       XCTAssertEqual(message.value as? String, "")
       capture("send-idle-controls-\(appearance)")

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Observation
@@ -175,12 +177,25 @@ struct TranscriptStreamWorkTests {
     let live = id(at: start, 9999)
     // Settle what the first batch of a run writes.
     store.send(batch(.reasoningStarted(messageID: live, ordinal: 0)))
+    // Its first words tell the Working line so, then at most once a second.
+    store.send(batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "Hm. ")))
     store.send(.pendingRequestsResponse(sessionID: session.id, .success(.init(permissions: [], forms: []))))
     store.send(.viewAcknowledged(sessionID: session.id, idle: 50))
 
+    // Hidden, a thought's words redraw nothing. Folded, the newest run under
+    // the Working line; open, all of them stand in the transcript.
+    @Shared(.thinkingView) var view
+    let before = view
+    defer { $view.withLock { $0 = before } }
+    $view.withLock { $0 = .hidden }
     for _ in 0..<10 {
-      #expect(!invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0))))
+      #expect(!invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "more "))))
     }
+    $view.withLock { $0 = .folded }
+    #expect(invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "peeked"))))
+    store.send(.thoughtTapped)
+    #expect(invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "seen"))))
+    $view.withLock { $0 = .hidden }
     #expect(!invalidates(store, .pendingRequestsResponse(sessionID: session.id, .success(.init(permissions: [], forms: [])))))
     #expect(!invalidates(store, .viewAcknowledged(sessionID: session.id, idle: 50)))
     let tally = NewMessagesMark.Tally()

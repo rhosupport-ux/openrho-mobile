@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 /// A saved server: where it is, and how to authorize. Foundation only, so the
@@ -137,7 +139,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   }
 
   /// Fallback label when only an ephemeral OpenTunnel host is known.
-  static let openTunnelFallbackName = "OpenRho Server"
+  static let openTunnelFallbackName = "Your Computer"
 
   /// Whether `host` (with or without a port) is an ephemeral OpenTunnel address
   /// (`*.opentunnel.xyz`), whose random subdomain isn't a readable server name.
@@ -171,7 +173,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   }
 
   /// A cleaned display label derived from `GET /api/info`'s `hostname`
-  /// (e.g. `"olive-box"` → `"Olive Box"`, `"my-mac.local"` → `"My Mac"`).
+  /// (e.g. `"olive-box"`, `"my-mac.local"` → `"my-mac"`).
   /// Returns nil for blank values, IP addresses, cloud default `ip-a-b-c-d`
   /// names, `localhost`, and OpenTunnel hosts.
   static func displayName(fromHostname raw: String) -> String? {
@@ -181,8 +183,8 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
     if HostAddress(host: trimmed)?.isIP == true || trimmed.contains(":") { return nil }
     guard let first = trimmed.split(separator: ".").first, !first.isEmpty else { return nil }
     if first.lowercased() == "localhost" || isCloudDefaultIPHostname(first) { return nil }
-    let label = formattedHostLabel(first)
-    return label.isEmpty ? nil : label
+    // As the computer's own Machines page shows it.
+    return trimmed.lowercased().hasSuffix(".local") ? String(trimmed.dropLast(6)) : trimmed
   }
 
   /// Matches AWS/cloud auto-generated IP hostnames such as `ip-10-0-0-5` or `ip-172-31-42-9`.
@@ -204,7 +206,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   /// else the first label of a tailnet (`basebook.tail1234.ts.net`), Bonjour
   /// (`basebook.local`), `.exe.xyz`, or other readable domain listed among
   /// `candidateURLs`. Otherwise the address in use, shortened the same way
-  /// (ephemeral OpenTunnel hosts fall back to `"OpenCode Server"`).
+  /// (ephemeral OpenTunnel hosts fall back to `"Your Computer"`).
   var defaultName: String {
     if let reported = reportedHostname?.trimmingCharacters(in: .whitespacesAndNewlines), !reported.isEmpty {
       return reported
@@ -213,7 +215,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   }
 
   /// A host name's first label ("basebook" of basebook.tail1234.ts.net:4443),
-  /// `"OpenCode Server"` for ephemeral OpenTunnel hosts, or the whole address for an IP.
+  /// `"Your Computer"` for ephemeral OpenTunnel hosts, or the whole address for an IP.
   static func machineName(_ host: String) -> String {
     let address = host.hasPrefix("[")
       ? host
@@ -307,17 +309,37 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
     password.range(of: #"^[0-9]{10,}\.[A-Za-z0-9_-]{20,}$"#, options: .regularExpression) != nil
   }
 
-  /// `path` on this server, replacing any query or fragment in the saved
+  /// `path` on this server, replacing any path, query or fragment in the saved
+  /// address, except a signed-in computer's `relayPath`: that path is its
   /// address. Nil unless the trimmed address is HTTP(S) with a host.
   func endpoint(path: String, query: [URLQueryItem] = []) -> URL? {
     guard var components = URLComponents(string: url.trimmingCharacters(in: .whitespacesAndNewlines)),
           ["http", "https"].contains(components.scheme?.lowercased() ?? ""),
           components.host?.isEmpty == false
     else { return nil }
-    components.path = path
+    components.percentEncodedPath = Self.encodedPath(path)
+    components.percentEncodedPath = relayPath + components.percentEncodedPath
     components.queryItems = query.isEmpty ? nil : query
     components.fragment = nil
     return components.url
+  }
+
+  /// Each part is decoded and encoded once, so a part already escaped as one
+  /// (`a%2Fb`) stays one part and a raw space becomes `%20`.
+  private static func encodedPath(_ path: String) -> String {
+    path.split(separator: "/", omittingEmptySubsequences: false).map { part in
+      let decoded = String(part).removingPercentEncoding ?? String(part)
+      return decoded.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(["/"])) ?? String(part)
+    }
+    .joined(separator: "/")
+  }
+
+  /// `/v1/machines/<id>/c` for one of the account's computers
+  /// (`RhobearAccountClient.server`), or empty for any other address.
+  var relayPath: String {
+    guard var path = URLComponents(string: url.trimmingCharacters(in: .whitespacesAndNewlines))?.percentEncodedPath else { return "" }
+    if path.hasSuffix("/") { path.removeLast() }
+    return path.range(of: "^/v1/machines/[^/]+/c$", options: .regularExpression) == nil ? "" : path
   }
 
   /// The `Authorization` header value, or nil when no password is set.

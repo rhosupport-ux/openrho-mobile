@@ -3,29 +3,21 @@
 import Foundation
 
 /// What the share sheet needs to send on its own: the server it offers
-/// sessions on (address, password, custom headers) and the relay callback
-/// that tells this phone when the run ends. The app writes it to a keychain
-/// item in the App Group's access group whenever it publishes the share
+/// sessions on (address, password, custom headers). The app writes it to a
+/// keychain item in the App Group's access group whenever it publishes the share
 /// sheet's sessions (`ShareTargets`), and removes it with the server.
 nonisolated struct ShareCredentials: Codable, Equatable, Sendable {
-  // v1 retained a plaintext-capable push callback. The server credentials still work.
+  // v1 carried a plaintext-capable push callback; the server credentials still work.
   static let currentVersion = 2
-  /// OpenRho runs no notification relay, so no relay callback is kept or sent from the share
-  /// sheet, including one an earlier install saved (Project.swift NOTIFY_RELAY_URL).
-  static let keepsRelayCallbacks = false
 
   var version = Self.currentVersion
   /// `OpenCodeServer.persistenceID`; matches `ShareTargets.serverID`.
   var serverID: String
   var server: OpenCodeServer
-  /// The notify relay's callback for this server, when notifications are on:
-  /// a send from the share sheet asks for the same "done" push as the app's.
-  var callbackURL: URL?
 
-  init(server: OpenCodeServer, callbackURL: URL? = nil) {
+  init(server: OpenCodeServer) {
     serverID = server.persistenceID
     self.server = server
-    self.callbackURL = callbackURL
   }
 }
 
@@ -53,16 +45,11 @@ nonisolated struct ShareCredentialStore: Sendable {
       load: {
         guard let data = store.data(for: "server"),
               var credentials = try? JSONDecoder().decode(ShareCredentials.self, from: data) else { return nil }
-        if credentials.version == 1 {
-          credentials.callbackURL = nil
-          credentials.version = ShareCredentials.currentVersion
-        }
-        if !ShareCredentials.keepsRelayCallbacks { credentials.callbackURL = nil }
+        // An earlier install's saved item carries a callback this build doesn't send.
+        if credentials.version == 1 { credentials.version = ShareCredentials.currentVersion }
         return credentials.version == ShareCredentials.currentVersion ? credentials : nil
       },
       save: { credentials in
-        var credentials = credentials
-        if !ShareCredentials.keepsRelayCallbacks { credentials.callbackURL = nil }
         guard let data = try? JSONEncoder().encode(credentials) else { return }
         store.set(data, for: "server")
       },
