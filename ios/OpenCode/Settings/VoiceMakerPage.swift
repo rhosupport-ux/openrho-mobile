@@ -222,6 +222,13 @@ private struct TypedNameRow: View {
   }
 }
 
+/// One drawn character for each voice of ours. Another maker's voice with the same name is somebody else.
+func voiceFace(maker: String, voice: String) -> String? {
+  let ours = ["alba", "michael", "fantine", "june", "rowan", "wren", "cal", "otis", "rhett"]
+  guard maker == "rhobear", ours.contains(voice) else { return nil }
+  return "VoiceFace\(voice.capitalized)"
+}
+
 /// Settings › Voice › a model's voices: a tap picks one, its play button speaks
 /// one short sentence through the computer.
 struct VoiceMakerVoicesPage: View {
@@ -317,6 +324,13 @@ struct VoiceMakerVoicesPage: View {
         pick(voice)
       } label: {
         HStack(spacing: 10) {
+          if let face = voiceFace(maker: maker.id, voice: voice.id) {
+            Image(face)
+              .resizable()
+              .frame(width: 28, height: 28)
+              .clipShape(Circle())
+              .accessibilityHidden(true)
+          }
           VStack(alignment: .leading, spacing: 2) {
             Text(voice.name)
               .foregroundStyle(Color.primary)

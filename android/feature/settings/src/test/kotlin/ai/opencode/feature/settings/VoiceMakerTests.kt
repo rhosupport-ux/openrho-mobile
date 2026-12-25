@@ -37,6 +37,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -474,5 +475,12 @@ class VoiceMakerTests {
         assertNull(store.state.previewingMakerVoice)
         assertEquals(0, spoke.get())
         store.finish()
+    }
+
+    @Test
+    fun `only our own maker's voices wear a face`() {
+        assertNotNull(voiceFace("rhobear", "june"))
+        assertNull(voiceFace("openai", "michael"))
+        assertNull(voiceFace("rhobear", "marius"))
     }
 }
