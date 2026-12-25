@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Wähle, wo der Chat startet</string>
     <string name="session_draft_computer_choose">Computer wählen</string>
+    <string name="session_place_copy">Pfad kopieren</string>
+    <string name="session_place_whole">Ganzen Pfad anzeigen</string>
+    <string name="session_place_search">Suchen oder Pfad einfügen</string>
+    <string name="session_place_open_path">%1$s öffnen</string>
     <string name="session_project_choose_folder">Ordner auswählen…</string>
     <string name="session_project_all_projects">Alle Projekte</string>
     <string name="session_project_selected_description">Ausgewählt</string>

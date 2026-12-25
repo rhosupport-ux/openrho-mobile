@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">ເລືອກບ່ອນເລີ່ມເຊດຊັນ</string>
     <string name="session_draft_computer_choose">ເລືອກເຊີບເວີ</string>
+    <string name="session_place_copy">ສຳເນົາເສັ້ນທາງ</string>
+    <string name="session_place_whole">ສະແດງເສັ້ນທາງທັງໝົດ</string>
+    <string name="session_place_search">ຊອກຫາ ຫຼື ວາງເສັ້ນທາງ</string>
+    <string name="session_place_open_path">ເປີດ %1$s</string>
     <string name="session_project_choose_folder">ເລືອກໂຟນເດີ…</string>
     <string name="session_project_all_projects">ໂຄງການທັງໝົດ</string>
     <string name="session_project_selected_description">ເລືອກແລ້ວ</string>

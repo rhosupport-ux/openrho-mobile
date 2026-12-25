@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Deze computer heeft geen chat-connectors. Werk OpenRho daar bij.</string>
     <string name="server_error_archiving_unsupported">Deze computer kan nog niet archiveren. Werk OpenRho daar bij.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Je thuismap</string>
+    <string name="server_place_none">Kies een map</string>
+    <string name="server_place_gone">Deze map is weg. Kies een andere.</string>
+    <string name="server_place_on">%1$s op %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor OpenRho in Instellingen en probeer het opnieuw.</string>
 

@@ -76,6 +76,12 @@
     <string name="server_error_chat_connectors_unsupported">Ovaj server nema konektore za sesije. Ažuriraj OpenRho na njemu.</string>
     <string name="server_error_archiving_unsupported">Ovaj server ne podržava arhiviranje. Ažuriraj OpenRho na svom serveru.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Vaša početna fascikla</string>
+    <string name="server_place_none">Odaberite fasciklu</string>
+    <string name="server_place_gone">Ove fascikle više nema. Odaberite drugu.</string>
+    <string name="server_place_on">%1$s na %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nema dozvolu za pristup uređajima na lokalnoj mreži. U postavkama uključi dozvolu Uređaji u blizini za OpenRho pa pokušaj ponovo.</string>
 

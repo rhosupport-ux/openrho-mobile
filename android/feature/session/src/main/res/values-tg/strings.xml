@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Ҷои оғози сессияро интихоб кунед</string>
     <string name="session_draft_computer_choose">Интихоби компютер</string>
+    <string name="session_place_copy">Нусха гирифтани масир</string>
+    <string name="session_place_whole">Нишон додани масири пурра</string>
+    <string name="session_place_search">Ҷустуҷӯ кунед ё масирро гузоред</string>
+    <string name="session_place_open_path">Кушодани %1$s</string>
     <string name="session_project_choose_folder">Папкаро интихоб кунед…</string>
     <string name="session_project_all_projects">Ҳамаи лоиҳаҳо</string>
     <string name="session_project_selected_description">Интихобшуда</string>
