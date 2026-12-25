@@ -583,6 +583,7 @@ struct HomeView: View {
         .padding(.top, 8)
         .padding(.horizontal, DrawerMetrics.textInset)
       }
+      DrawerTerminalsRow()
     }
     .windowControlsClearance()
   }

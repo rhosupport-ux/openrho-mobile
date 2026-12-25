@@ -70,6 +70,17 @@ nonisolated struct RhobearPlan: Equatable, Codable, Sendable {
   static let none = Self(active: false)
 }
 
+/// A server the account bought, with where it is reached by ssh; no `host` while it has no address yet.
+nonisolated struct RhobearServer: Equatable, Decodable, Sendable {
+  var id: String
+  var name: String?
+  var host: String?
+  var port: Int?
+  var user: String?
+  /// The server's own keys as it told the cloud (`SHA256:…`), any of which is it; none when the cloud doesn't know.
+  var hostKeys: [String]?
+}
+
 /// Why somebody cancels, in the cloud's own words for it.
 nonisolated enum CancelReason: String, CaseIterable, Sendable {
   case costs, unused, missing, broken, once
@@ -151,6 +162,29 @@ nonisolated struct RhobearAccountClient: Sendable {
     struct Answer: Decodable { var machines: [RhobearMachine] }
     let answer: Answer = try await call("GET", ["v1", "machines"], account: account)
     return answer.machines
+  }
+
+  /// `GET /v1/account/ssh-keys`: the servers the account bought, none from a cloud that doesn't list them yet.
+  func servers(_ account: RhobearAccount) async throws(RhobearAccountError) -> [RhobearServer] {
+    struct Answer: Decodable { var servers: [RhobearServer]? }
+    let answer: Answer = try await call("GET", ["v1", "account", "ssh-keys"], account: account)
+    return answer.servers ?? []
+  }
+
+  /// `POST /v1/account/ssh-keys`: the account's servers let this phone's `publicKey` in. How each took it, by its ID:
+  /// `on_server`, `offline` (it goes there when the server is back), `not_supported` or `failed`. Empty when it was there already.
+  func letIn(_ account: RhobearAccount, publicKey: String) async throws(RhobearAccountError) -> [String: String] {
+    struct Place: Decodable { var id: String; var keys: String? }
+    struct Answer: Decodable { var servers: [Place]? }
+    do throws(RhobearAccountError) {
+      let answer: Answer = try await call(
+        "POST", ["v1", "account", "ssh-keys"], account: account, body: ["publicKey": publicKey, "label": "OpenRho on iPhone"]
+      )
+      return Dictionary((answer.servers ?? []).map { ($0.id, $0.keys ?? "") }) { first, _ in first }
+    } catch {
+      if error.code == "ssh_key_exists" { return [:] }
+      throw error
+    }
   }
 
   /// `GET /v1/inference/credit`: what is left of the account's credit, in US dollars. Never a guess: no number is malformed.
