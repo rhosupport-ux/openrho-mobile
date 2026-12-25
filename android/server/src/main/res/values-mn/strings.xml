@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Энэ серверт сессийн холбогч алга. Дээр нь OpenRho-г шинэчилнэ үү.</string>
     <string name="server_error_archiving_unsupported">Энэ сервер архивлахыг дэмждэггүй. Сервер дээрээ OpenRho-ийг шинэчлэнэ үү.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Таны үндсэн фолдер</string>
+    <string name="server_place_none">Фолдер сонгоно уу</string>
+    <string name="server_place_gone">Энэ фолдер алга болсон. Өөрийг сонгоно уу.</string>
+    <string name="server_place_on">%2$s дээрх %1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-д дотоод сүлжээний төхөөрөмжүүдтэй холбогдох зөвшөөрөл алга. Тохиргооноос OpenRho-ийн «Ойролцоох төхөөрөмжүүд» зөвшөөрлийг идэвхжүүлээд дахин оролдоно уу.</string>
 

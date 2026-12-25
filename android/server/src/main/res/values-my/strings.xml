@@ -64,6 +64,12 @@
     <string name="server_error_chat_connectors_unsupported">ဤဆာဗာတွင် စက်ရှင် connector မရှိပါ။ ၎င်းပေါ်တွင် OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
     <string name="server_error_archiving_unsupported">ဤဆာဗာသည် မော်ကွန်းသိမ်းဆည်းခြင်းကို မပံ့ပိုးပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">သင့်ပင်မဖိုင်တွဲ</string>
+    <string name="server_place_none">ဖိုင်တွဲတစ်ခု ရွေးပါ</string>
+    <string name="server_place_gone">ဤဖိုင်တွဲ မရှိတော့ပါ။ အခြားတစ်ခု ရွေးပါ။</string>
+    <string name="server_place_on">%2$s ပေါ်ရှိ %1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho သည် သင့်စက်တွင်းကွန်ရက်ရှိ စက်များကို ချိတ်ဆက်ခွင့် မရှိပါ။ ဆက်တင်များတွင် OpenRho အတွက် အနီးအနားရှိစက်များ ခွင့်ပြုချက်ကို ဖွင့်ပြီး ပြန်ကြိုးစားပါ။</string>
 

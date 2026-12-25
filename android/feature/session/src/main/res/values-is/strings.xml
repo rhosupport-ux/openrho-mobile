@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Veldu hvar setan hefst</string>
     <string name="session_draft_computer_choose">Veldu netþjón</string>
+    <string name="session_place_copy">Afrita slóð</string>
+    <string name="session_place_whole">Sýna alla slóðina</string>
+    <string name="session_place_search">Leitaðu eða límdu inn slóð</string>
+    <string name="session_place_open_path">Opna %1$s</string>
     <string name="session_project_choose_folder">Veldu möppu…</string>
     <string name="session_project_all_projects">Öll verkefni</string>
     <string name="session_project_selected_description">Valið</string>

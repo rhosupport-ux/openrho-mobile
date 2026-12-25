@@ -64,6 +64,12 @@
     <string name="server_error_chat_connectors_unsupported">ເຊີບເວີນີ້ບໍ່ມການເຊື່ອມຕໍ່ເຊດຊັນ. ອັບເດດ OpenRho ໃນເຊີບເວີນັ້ນ.</string>
     <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການເກັບໃສ່ຄັງ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">ໂຟນເດີຫຼັກຂອງທ່ານ</string>
+    <string name="server_place_none">ເລືອກໂຟນເດີ</string>
+    <string name="server_place_gone">ໂຟນເດີນີ້ບໍ່ມີແລ້ວ. ເລືອກອັນອື່ນ.</string>
+    <string name="server_place_on">%1$s ຢູ່ %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງເຈົ້າ. ເປີດສິດອຸປະກອນໃກ້ຄຽງໃຫ້ OpenRho ໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
 

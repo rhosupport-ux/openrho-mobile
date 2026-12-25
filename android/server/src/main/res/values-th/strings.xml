@@ -64,6 +64,12 @@
     <string name="server_error_chat_connectors_unsupported">คอมพิวเตอร์เครื่องนี้ยังไม่มีการเชื่อมต่อแชท อัปเดต OpenRho บนเครื่องนั้น</string>
     <string name="server_error_archiving_unsupported">คอมพิวเตอร์เครื่องนี้ยังไม่รองรับการจัดเก็บ อัปเดต OpenRho บนเครื่องนั้น</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">โฟลเดอร์หลักของคุณ</string>
+    <string name="server_place_none">เลือกโฟลเดอร์</string>
+    <string name="server_place_gone">โฟลเดอร์นี้ไม่มีแล้ว เลือกโฟลเดอร์อื่น</string>
+    <string name="server_place_on">%1$s บน %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ไม่ได้รับอนุญาตให้เชื่อมต่ออุปกรณ์ในเครือข่ายภายในของคุณ เปิดสิทธิ์อุปกรณ์ใกล้เคียงให้ OpenRho ในการตั้งค่า แล้วลองอีกครั้ง</string>
 
