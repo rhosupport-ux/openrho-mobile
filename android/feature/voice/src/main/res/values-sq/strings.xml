@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Jashtë linje</string>
     <string name="voice_provider_place_phone">Ky telefon</string>
     <string name="voice_provider_place_tablet">Ky tablet</string>
+    <string name="voice_provider_brand_computer_account">Llogaria e kompjuterit tuaj</string>
     <string name="voice_provider_brand_openai_account">Llogaria jote OpenAI</string>
     <string name="voice_provider_name">%1$s në %2$s</string>
     <string name="voice_provider_subtitle">Në %1$s</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Shto tastin tënd API të %1$s për të bërë thirrje nga ky %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Ky telefon nuk e kthen dot fjalimin në fjalë tani. Provoni përsëri pas pak.</string>
     <string name="voice_error_microphone_denied">Lejo qasjen te mikrofoni te cilësimet për të folur me sesionin tënd.</string>
     <string name="voice_error_audio_format_unavailable">Formati i pajisjes audio nuk mbështetet.</string>
     <string name="voice_error_audio_engine_rejected">Audioja e thirrjes nuk u nis dot. Provo sërish pas pak.</string>
@@ -197,14 +199,36 @@
     <string name="voice_maker_problem_check_key">Kontrollo tastin</string>
     <string name="voice_maker_problem_add_key">Shto një tast në kompjuterin tënd</string>
     <string name="voice_maker_problem_no_credit">Kreditet mbaruan</string>
+    <string name="voice_maker_problem_busy">I zënë. Provoni përsëri pas pak</string>
+    <string name="voice_maker_problem_too_long">Shumë i gjatë për të</string>
+    <string name="voice_maker_problem_unsupported">Nuk mundet me këtë model</string>
+    <string name="voice_maker_problem_maker_down">Nuk përgjigjet</string>
     <string name="voice_maker_says_key_refused">%1$s nuk e pranoi tastin në kompjuterin tënd.</string>
     <string name="voice_maker_says_no_key">%1$s nuk ka tast në kompjuterin tënd.</string>
     <string name="voice_maker_says_no_credit">%1$s nuk ka më kredite.</string>
+    <string name="voice_maker_says_busy">%1$s është i zënë tani.</string>
     <string name="voice_maker_says_too_long">%1$s nuk lexoi dot kaq shumë tekst.</string>
     <string name="voice_maker_says_unsupported">%1$s nuk lexon dot me atë zë.</string>
+    <string name="voice_maker_says_maker_down">%1$s nuk përgjigjet.</string>
+    <string name="voice_maker_says_no_answer">%1$s nuk u përgjigj.</string>
+    <string name="voice_maker_needs_newer_openrho">Kompjuteri juaj ka nevojë për një OpenRho më të ri.</string>
     <string name="voice_maker_reads_instead">%1$s Këtë e lexon %2$s yt.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s juaj e shkroi këtë.</string>
+    <string name="voice_maker_error_broken">Zëri nuk u plotësua dot</string>
+    <string name="voice_maker_error_needs_update">Përditësoni OpenRho në kompjuterin tuaj</string>
+    <string name="voice_maker_sample_text">Përshëndetje, jam gati t’ju lexoj përgjigjet.</string>
+    <string name="voice_maker_price_see">Çmimi: shihni %1$s</string>
+    <string name="voice_maker_price_free">Falas</string>
+    <string name="voice_maker_price_hour">në orë</string>
+    <string name="voice_maker_price_a_unit">për %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s hyrje, %2$s dalje %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kredit për %2$s</item>
         <item quantity="other">%1$s kredite për %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d zë</item>
+        <item quantity="other">%1$d zëra</item>
     </plurals>
 </resources>

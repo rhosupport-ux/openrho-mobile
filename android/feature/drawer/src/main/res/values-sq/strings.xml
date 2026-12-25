@@ -14,6 +14,12 @@
     <string name="drawer_catch_up_swipe_keep_unread">Mbaje\ntë palexuar</string>
 
     <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Për ju</string>
+    <string name="drawer_for_you_leave_description">Dil nga Për ju</string>
+    <string name="drawer_for_you_later">Më vonë</string>
+    <string name="drawer_for_you_done">U krye</string>
+    <string name="drawer_for_you_sent">U dërgua</string>
+    <string name="drawer_for_you_open_action">Shihni çfarë ju tregojnë dhe çfarë ju pyesin agjentët tuaj</string>
 
     <!-- Drawer container -->
     <string name="drawer_close_description">Mbyll listën e sesioneve</string>
@@ -23,6 +29,9 @@
     <string name="drawer_delete_session_message">Kjo e heq sesionin nga serveri për të gjithë klientët.</string>
     <string name="drawer_new_session">Sesion i ri</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Bisedë</string>
+    <string name="drawer_side_code">Kodi</string>
+    <string name="drawer_side_label">Bisedë ose kod</string>
     <string name="drawer_start_voice_call_description">Nis thirrje zanore</string>
 
     <!-- Archived page -->
@@ -132,6 +141,7 @@
     <string name="drawer_row_muted_state">Pa zë</string>
     <string name="drawer_row_hidden_state">Të fshehura</string>
     <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Nisur nga %1$s</string>
     <string name="drawer_row_unread_state">Të palexuara</string>
     <string name="drawer_row_unsent_failed_state">Nuk u dërgua dot</string>
     <string name="drawer_row_unsent_sending_state">Po dërgohet</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Ruaje pozicionin e lëvizjes ndërsa vjen teksti.</string>
     <string name="drawer_appearance_preview_change_tools">Bëje **ecurinë e mjeteve** të lehtë për t’u lexuar.</string>
     <string name="drawer_notifications_change_error">Nuk u ndryshuan dot njoftimet. Provo sërish.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Kompjuteri juaj ka nevojë për një OpenRho më të ri.</string>
 </resources>

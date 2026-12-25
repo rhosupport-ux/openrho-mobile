@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Nuk u arrit dot serveri OpenRho</string>
     <string name="server_error_folder_gone">Dosja nuk ekziston më</string>
     <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitje skedarësh. Përditëso OpenRho në serverin tënd.</string>
+    <string name="server_error_chat_connectors_unsupported">Ky kompjuter nuk ka lidhës bisede. Përditësoni OpenRho në të.</string>
     <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenRho në serverin tënd.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -207,4 +208,6 @@
     <string name="server_model_variant_max">Maksimal</string>
     <string name="server_delivery_steering">Udhëzim</string>
     <string name="server_delivery_queued">Në radhë</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Përgjigje pa internet</string>
 </resources>
