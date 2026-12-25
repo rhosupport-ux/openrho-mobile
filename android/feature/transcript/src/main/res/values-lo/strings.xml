@@ -158,7 +158,34 @@
         <item quantity="other">%1$d ຄວາມຄິດ</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s ແລະ ອື່ນໆ</string>
+    <string name="transcript_tools_searched_web">ຄົ້ນຫາໃນເວັບ</string>
+    <string name="transcript_tools_searched_files">ຄົ້ນຫາໃນໄຟລ໌</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">ອ່ານ %1$s</string>
+    <string name="transcript_tools_changed_one">ປ່ຽນ %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">ອ່ານ %1$d ໜ້າ</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">ອ່ານ %1$d ໄຟລ໌</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">ປ່ຽນ %1$d ໄຟລ໌</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">ແລ່ນ %1$d ຄຳສັ່ງ</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">ແລ່ນ %1$d ສະຄຣິບ</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">ຖາມ %1$d ເອເຢັນ</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">ໃຊ້ %1$s %2$d ຄັ້ງ</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">ຄຳຖາມ</string>

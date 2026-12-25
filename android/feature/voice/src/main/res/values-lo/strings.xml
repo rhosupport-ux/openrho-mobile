@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">ອອບລາຍ</string>
     <string name="voice_provider_place_phone">ໂທລະສັບນີ້</string>
     <string name="voice_provider_place_tablet">ແທັບເລັດນີ້</string>
+    <string name="voice_provider_brand_computer_account">ບັນຊີຂອງຄອມພິວເຕີເຈົ້າ</string>
     <string name="voice_provider_brand_openai_account">ບັນຊີ OpenAI ຂອງເຈົ້າ</string>
     <string name="voice_provider_name">%1$s ໃນ %2$s</string>
     <string name="voice_provider_subtitle">ໃນ %1$s</string>
@@ -128,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">ເພີ່ມລະຫັດ API %1$s ຂອງເຈົ້າ ເພື່ອໂທຈາກ%2$sນີ້.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">ໂທລະສັບເຄື່ອງນີ້ປ່ຽນສຽງເວົ້າເປັນຄຳບໍ່ໄດ້ໃນຕອນນີ້. ລອງໃໝ່ໃນຄາວໜຶ່ງ.</string>
     <string name="voice_error_microphone_denied">ອະນຸຍາດໃຫ້ໃຊ້ໄມໂຄຣໂຟນໃນການຕັ້ງຄ່າເພື່ອລົມກັບເຊດຊັນຂອງເຈົ້າ.</string>
     <string name="voice_error_audio_format_unavailable">ບໍ່ຮອງຮັບຮູບແບບສຽງຂອງອຸປະກອນ.</string>
     <string name="voice_error_audio_engine_rejected">ເລີ່ມສຽງການໂທບໍ່ໄດ້. ລໍຖ້າຈັກໜ້ອຍແລ້ວລອງໃໝ່.</string>
@@ -195,13 +197,34 @@
     <string name="voice_maker_problem_check_key">ກວດລະຫັດ</string>
     <string name="voice_maker_problem_add_key">ເພີ່ມລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ</string>
     <string name="voice_maker_problem_no_credit">ເຄຣດິດໝົດແລ້ວ</string>
+    <string name="voice_maker_problem_busy">ບໍ່ວ່າງ. ລອງໃໝ່ໃນຄາວໜຶ່ງ</string>
+    <string name="voice_maker_problem_too_long">ຍາວເກີນໄປສຳລັບມັນ</string>
+    <string name="voice_maker_problem_unsupported">ເຮັດບໍ່ໄດ້ກັບໂມເດວນີ້</string>
+    <string name="voice_maker_problem_maker_down">ບໍ່ຕອບ</string>
     <string name="voice_maker_says_key_refused">%1$s ບໍ່ຍອມຮັບລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
     <string name="voice_maker_says_no_key">%1$s ບໍ່ມີລະຫັດໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
     <string name="voice_maker_says_no_credit">%1$s ບໍ່ມີເຄຣດິດເຫຼືອ.</string>
+    <string name="voice_maker_says_busy">%1$s ບໍ່ວ່າງໃນຕອນນີ້.</string>
     <string name="voice_maker_says_too_long">%1$s ອ່ານຂໍ້ຄວາມຫຼາຍປານນັ້ນບໍ່ໄດ້.</string>
     <string name="voice_maker_says_unsupported">%1$s ອ່ານດ້ວຍສຽງນັ້ນບໍ່ໄດ້.</string>
+    <string name="voice_maker_says_maker_down">%1$s ບໍ່ຕອບ.</string>
+    <string name="voice_maker_says_no_answer">%1$s ບໍ່ໄດ້ຕອບ.</string>
+    <string name="voice_maker_needs_newer_openrho">ຄອມພິວເຕີຂອງເຈົ້າຕ້ອງການ OpenRho ທີ່ໃໝ່ກວ່າ.</string>
     <string name="voice_maker_reads_instead">%1$s %2$s ຂອງເຈົ້າອ່ານອັນນີ້.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s ຂອງເຈົ້າຂຽນສິ່ງນີ້ລົງ.</string>
+    <string name="voice_maker_error_broken">ເຮັດສຽງໃຫ້ຈົບບໍ່ໄດ້</string>
+    <string name="voice_maker_error_needs_update">ອັບເດດ OpenRho ໃນຄອມພິວເຕີຂອງເຈົ້າ</string>
+    <string name="voice_maker_sample_text">ສະບາຍດີ, ຂ້ອຍພ້ອມອ່ານຄຳຕອບຂອງເຈົ້າແລ້ວ.</string>
+    <string name="voice_maker_price_see">ລາຄາ: ເບິ່ງ %1$s</string>
+    <string name="voice_maker_price_free">ຟຣີ</string>
+    <string name="voice_maker_price_hour">ຕໍ່ຊົ່ວໂມງ</string>
+    <string name="voice_maker_price_a_unit">ຕໍ່ %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ເຂົ້າ, %2$s ອອກ %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%1$s ເຄຣດິດ ຕໍ່ %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">%1$d ສຽງ</item>
     </plurals>
 </resources>
