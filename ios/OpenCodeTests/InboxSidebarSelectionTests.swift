@@ -278,7 +278,7 @@ struct InboxSidebarSelectionTests {
     let a = index("a", in: initial)
     await store.receive(\.inboxSidebar.selection.archiveFinished) {
       $0.inboxSidebarStatus.archivedIDs = []
-      $0.inboxSidebarStatus.archiveError = "Couldn’t archive 2 sessions. Offline"
+      $0.inboxSidebarStatus.archiveError = "Couldn’t archive 2 chats. Offline"
       $0.sessions[a].archivedMilliseconds = 1_000_000
       $0.locallyViewedMilliseconds["a"] = 2_000
       $0.$sessionReadDates.withLock { $0[initial.sessionKey("a")] = Date(timeIntervalSince1970: 500) }
@@ -390,7 +390,7 @@ struct InboxSidebarSelectionTests {
       // Back where each was.
       $0.sessions = initial.sessions.filter { $0.id != "b" }
       $0.recentlyDeletedIDs = ["b"]
-      $0.deletionError = "Couldn’t delete 2 sessions. Offline"
+      $0.deletionError = "Couldn’t delete 2 chats. Offline"
       $0.persistSnapshot(at: Self.snapshotDate)
     }
     #expect(haptics.value == ["confirm", "error"])
