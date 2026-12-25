@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_start_intro">บอกมันสิ่งที่คุณต้องการ\nมันทำงานให้เองบนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_start_models_title">ใช้โมเดลอะไรก็ได้: ของเรา คีย์ของคุณเอง หรือฟรีบนคอมพิวเตอร์ของคุณเอง</string>
+    <string name="settings_start_brain_here_note">รันบนคอมพิวเตอร์ของคุณ ไม่เสียค่าใช้จ่าย เราทำให้ดู</string>
+    <string name="settings_start_keep_title">แชทและไฟล์ของคุณอยู่กับคุณ</string>
+    <string name="settings_start_server_intro">เซิร์ฟเวอร์คือคอมพิวเตอร์ที่เปิดทิ้งไว้ เอเจนต์ของคุณทำงานต่อได้ที่นั่น แม้เครื่องของคุณจะปิด</string>
+    <string name="settings_start_choose_sign_in_note">Apple, Google, GitHub หรืออีเมล มันหาคอมพิวเตอร์ของคุณเอง</string>
+    <string name="settings_start_choose_computer">เชื่อมต่อคอมพิวเตอร์ของฉัน</string>
+    <string name="settings_start_connect_title">เชื่อมต่อคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_start_connect_intro">OpenRho ทำงานบนคอมพิวเตอร์ของคุณ เชื่อมต่อแล้วคุยกับมันได้ทุกที่</string>
+    <string name="settings_start_connect_scan">สแกนรหัสบนคอมพิวเตอร์ของฉัน</string>
+    <string name="settings_start_connect_signed_in">ลงชื่อเข้าใช้บนคอมพิวเตอร์ด้วยไหม? แล้วมันจะโผล่มาที่นี่เอง</string>
+    <string name="settings_start_link_title">เปิดสิ่งนี้บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_start_tab_chat">แชท</string>
+    <string name="settings_start_print_by">ทำไว้ก่อนหน้านี้ด้วยเอนจิน 3D ของเรา ตัวแก้ไขรันบนคอมพิวเตอร์หรือ iPad ของคุณ</string>
+    <string name="settings_start_servers_line">คอมพิวเตอร์ที่เปิดทิ้งไว้ AI ของคุณเลยทำงานต่อไป แม้เครื่องของคุณจะปิด</string>
+    <string name="settings_start_card_skill">AI ของคุณเรียนรู้สิ่งนี้ มันรันบนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_start_card_model">เลือกใช้ได้ในทุกแชท ด้วยคีย์ของคุณเองหรือแพ็กเกจของคุณ</string>
+    <string name="settings_start_card_ours">AI ของคุณใช้มันจากคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_start_ask_model">เลือกใช้ได้ในแชท</string>
+    <string name="settings_start_sample_note">แชทตัวอย่างสำหรับดูเท่านั้น รูปภาพและคำตอบของจริง</string>
     <string name="settings_start_you_signed_in">ลงชื่อเข้าใช้ด้วย %1$s</string>
     <string name="settings_start_you_sign_in">ลงชื่อเข้าใช้</string>
     <string name="settings_start_you_sign_out">ลงชื่อออก</string>

@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">กำลังโหลดเอเจนต์…</string>
     <string name="composer_agent_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>
     <string name="composer_agent_default_title">เอเจนต์เริ่มต้น</string>
-    <string name="composer_agent_default_footer">เซสชันใหม่จะเริ่มด้วยเอเจนต์นี้ แต่ละเซสชันจะจำเอเจนต์ที่คุณเลือกไว้</string>
+    <string name="composer_agent_default_footer">แชทใหม่จะเริ่มต้นด้วยเอเจนต์นี้ แต่ละแชทจะจำเอเจนต์ที่คุณเลือกไว้</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">ช่องมองภาพ</string>
@@ -105,7 +105,7 @@
     <string name="composer_model_no_results_message">ตรวจสอบตัวสะกดหรือลองค้นหาใหม่</string>
     <string name="composer_model_load_failed_title">โหลดโมเดลไม่ได้</string>
     <string name="composer_model_empty_title">ไม่มีโมเดล</string>
-    <string name="composer_model_empty_message">เชื่อมต่อผู้ให้บริการใน OpenRho บนเซิร์ฟเวอร์ของคุณ แล้วลองอีกครั้ง</string>
+    <string name="composer_model_empty_message">เชื่อมต่อผู้ให้บริการใน OpenRho บนคอมพิวเตอร์ของคุณ แล้วลองอีกครั้ง</string>
     <string name="composer_model_unfavorite">เลิกชื่นชอบ</string>
     <string name="composer_model_favorite">ชื่นชอบ</string>
     <string name="composer_model_choose_description">เลือกโมเดล</string>
@@ -155,7 +155,7 @@
     <string name="composer_attachment_menu_location">ตำแหน่ง</string>
     <string name="composer_attachment_menu_paste">วาง</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">เซสชันใหม่</string>
+    <string name="composer_autocomplete_new_session">แชทใหม่</string>
     <string name="composer_autocomplete_skill">ทักษะ</string>
     <string name="composer_autocomplete_subagent">ตัวแทนย่อย</string>
     <string name="composer_autocomplete_command">คำสั่ง</string>
@@ -165,7 +165,7 @@
     <string name="composer_autocomplete_skill_description">ทักษะ, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ตัวแทนย่อย, %1$s</string>
     <string name="composer_autocomplete_file_description">ไฟล์, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">เซสชัน, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">แชท, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">คำสั่ง, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">คำสั่ง, %1$s, %2$s</string>
     <!-- Send and upload failures -->

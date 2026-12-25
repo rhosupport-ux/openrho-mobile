@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_new_session">เซสชันใหม่</string>
+    <string name="system_new_session">แชทใหม่</string>
     <string name="system_start_call">เริ่มโทร</string>
-    <string name="system_open_session">เปิดเซสชัน</string>
+    <string name="system_open_session">เปิดแชท</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">เลือกแล้ว</string>
-    <string name="system_last_viewed_session">เซสชันที่ดูล่าสุด</string>
+    <string name="system_last_viewed_session">แชทที่ดูล่าสุด</string>
 
     <!-- Quick actions (launcher shortcuts) -->
-    <string name="system_quick_action_session_fallback">เซสชัน</string>
+    <string name="system_quick_action_session_fallback">แชท</string>
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
     <!-- Shortcuts and Ask OpenRho -->
-    <string name="system_session_type_name">เซสชัน</string>
+    <string name="system_session_type_name">แชท</string>
     <string name="system_project_type_name">โปรเจกต์</string>
-    <string name="system_intent_open_session_description">เปิดเซสชันใน OpenRho</string>
-    <string name="system_intent_new_session_description">เริ่มเซสชันใหม่ใน OpenRho</string>
+    <string name="system_intent_open_session_description">เปิดแชทใน OpenRho.</string>
+    <string name="system_intent_new_session_description">เริ่มแชทใหม่ใน OpenRho.</string>
     <string name="system_intent_start_voice_call_title">เริ่มโทรด้วยเสียง</string>
-    <string name="system_intent_start_voice_call_description">เริ่มโทรด้วยเสียงกับ OpenRho ในเซสชัน หากไม่ได้เลือกเซสชัน จะใช้เซสชันที่คุณดูล่าสุด</string>
+    <string name="system_intent_start_voice_call_description">เริ่มโทรด้วยเสียงกับ OpenRho ในแชท ถ้าไม่ได้ระบุแชท การโทรจะเริ่มในแชทล่าสุดที่คุณเปิดดู</string>
     <string name="system_intent_background_call_title">เริ่มโทรด้วยเสียงเบื้องหลัง</string>
     <string name="system_intent_background_call_description">เริ่มโทรด้วยเสียงกับ OpenRho โดยไม่เปิดแอป การโทรจะแสดงในแถบสถานะและหน้าจอล็อก</string>
     <string name="system_delivery_type_name">วิธีส่ง</string>
     <string name="system_delivery_steer">ชี้นำ</string>
     <string name="system_delivery_queue">เข้าคิว</string>
     <string name="system_ask_title">ถาม OpenRho</string>
-    <string name="system_ask_description">ส่งข้อความไปยังเซสชัน OpenRho โดยไม่เปิดแอป</string>
+    <string name="system_ask_description">ส่งข้อความไปยังแชทของ OpenRho โดยไม่ต้องเปิดแอป</string>
     <string name="system_ask_message_title">ข้อความ</string>
     <string name="system_ask_message_placeholder">อยากให้ OpenRho ทำอะไร?</string>
-    <string name="system_ask_session_title">เซสชัน</string>
-    <string name="system_ask_started_new_session">เริ่มเซสชันใหม่ใน %1$s แล้ว</string>
+    <string name="system_ask_session_title">แชท</string>
+    <string name="system_ask_started_new_session">เริ่มแชทใหม่ใน %1$s</string>
     <string name="system_ask_queued_for">เข้าคิวสำหรับ “%1$s” แล้ว</string>
     <string name="system_ask_sent_to">ส่งไปยัง “%1$s” แล้ว</string>
-    <string name="system_ask_your_session">เซสชันของคุณ</string>
+    <string name="system_ask_your_session">แชทของคุณ</string>
     <string name="system_ask_no_server">เปิด OpenRho แล้วเชื่อมต่อกับเซิร์ฟเวอร์ก่อน</string>
-    <string name="system_ask_no_project">เปิด OpenRho แล้วเริ่มเซสชันก่อน</string>
+    <string name="system_ask_no_project">เปิด OpenRho และเริ่มแชทก่อน</string>
     <string name="system_ask_empty_message">ไม่มีข้อความที่จะส่ง</string>
     <!-- The server's error message follows. -->
     <string name="system_ask_send_failed">ส่งไปยัง OpenRho ไม่ได้ %1$s</string>
@@ -56,7 +56,7 @@
     <string name="system_recording_stopped">หยุดบันทึกเสียงแล้ว</string>
     <string name="system_recording_stop">หยุดบันทึกเสียง</string>
     <string name="system_recording_stop_title">หยุดบันทึกเสียง</string>
-    <string name="system_recording_new_session">เซสชันใหม่</string>
+    <string name="system_recording_new_session">แชทใหม่</string>
 
     <!-- Live Updates: session run -->
     <string name="system_session_working">การทำงาน</string>
@@ -76,8 +76,8 @@
     <!-- Notification channels -->
     <string name="system_channel_voice_calls">โทรด้วยเสียง</string>
     <string name="system_channel_recording">กำลังบันทึกเสียง</string>
-    <string name="system_channel_session_runs">การทำงานของเซสชัน</string>
-    <string name="system_channel_session_updates">การอัปเดตเซสชัน</string>
+    <string name="system_channel_session_runs">การรันแชท</string>
+    <string name="system_channel_session_updates">การอัปเดตแชท</string>
     <string name="system_channel_shared_items">รายการที่แชร์</string>
     <string name="system_channel_push_attention">รอคุณดำเนินการ</string>
     <string name="system_channel_push_finished">เสร็จสิ้นแล้ว</string>
@@ -131,14 +131,14 @@
     <string name="system_push_action_open">เปิด</string>
     <string name="system_push_hint_answer">พิมพ์คำตอบของคุณ</string>
     <string name="system_push_hint_reply">ตอบกลับ OpenRho</string>
-    <string name="system_push_send_failed">ส่งไม่ได้ แตะเพื่อเปิดเซสชัน</string>
+    <string name="system_push_send_failed">ส่งไม่ได้ แตะเพื่อเปิดแชท</string>
 
     <!-- Share sheet: notifications -->
     <string name="system_share_continue_notification_body">แตะเพื่อดำเนินการต่อใน OpenRho</string>
 
     <!-- Share sheet -->
-    <string name="system_share_your_server">เซิร์ฟเวอร์ของคุณ</string>
-    <string name="system_share_new_session_in_project">เซสชันใหม่ · %1$s</string>
+    <string name="system_share_your_server">คอมพิวเตอร์ของคุณ</string>
+    <string name="system_share_new_session_in_project">แชทใหม่ · %1$s</string>
     <string name="system_share_save_failed_message">ลองอีกครั้ง หากยังเกิดปัญหา ให้เพิ่มพื้นที่ว่างในอุปกรณ์นี้</string>
     <!-- The session's title, then its project. -->
     <string name="system_share_session_chip_description">%1$s, %2$s</string>
@@ -163,20 +163,20 @@
     <string name="system_share_save_failed_title">บันทึกไว้สำหรับ OpenRho ไม่ได้</string>
     <string name="system_share_continue_description">ดำเนินการต่อใน OpenRho</string>
     <string name="system_share_no_server_title">เชื่อมต่อเซิร์ฟเวอร์ก่อน</string>
-    <string name="system_share_no_server_message">เปิด OpenRho และเชื่อมต่อกับเซิร์ฟเวอร์ของคุณ จากนั้นแชร์อีกครั้ง</string>
+    <string name="system_share_no_server_message">เปิด OpenRho และเชื่อมต่อกับคอมพิวเตอร์ของคุณ แล้วแชร์อีกครั้ง</string>
     <string name="system_share_send_later">ส่งภายหลัง</string>
     <string name="system_share_saved_continue">บันทึกแล้ว เปิด OpenRho เพื่อดำเนินการต่อ</string>
     <string name="system_share_loading_description">กำลังโหลดรายการที่แชร์</string>
     <string name="system_share_image_description">รูปภาพ</string>
     <string name="system_share_image_position_description">รูปภาพ %1$d จาก %2$d</string>
-    <string name="system_share_search_sessions_description">ค้นหาเซสชัน</string>
-    <string name="system_share_new_session_in_project_description">เซสชันใหม่ใน %1$s</string>
+    <string name="system_share_search_sessions_description">ค้นหาแชท</string>
+    <string name="system_share_new_session_in_project_description">แชทใหม่ใน %1$s</string>
     <string name="system_share_choose_project_description">เลือกโปรเจกต์ของเซสชัน</string>
     <string name="system_share_message_placeholder">ข้อความ</string>
     <string name="system_share_sent_to">ส่งไปยัง %1$s แล้ว</string>
     <string name="system_share_sending_description">กำลังส่ง</string>
     <string name="system_share_sent_description">ส่งแล้ว</string>
-    <string name="system_share_sessions_title">เซสชัน</string>
+    <string name="system_share_sessions_title">แชท</string>
     <string name="system_share_pinned_header">ปักหมุดแล้ว</string>
     <string name="system_share_recents_header">ล่าสุด</string>
 </resources>
