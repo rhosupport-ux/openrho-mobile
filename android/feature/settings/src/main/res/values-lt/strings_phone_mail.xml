@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Paštas šiame įrenginyje (%1$s)</string>
+    <string name="settings_phone_mail_intro">Šis įrenginys (%1$s) pats atsisiunčia jūsų paštą, o jame esantis modelis pasako, kam reikia jūsų. Niekas nesiunčiama mums ar jūsų kompiuteriui.</string>
+    <string name="settings_phone_mail_no_model">Gaukite modelį ir jis pasakys, kas svarbu.</string>
+    <string name="settings_phone_mail_check">Tikrinti dabar</string>
+    <string name="settings_phone_mail_checking">Tikrinama…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Paskutinė apžvalga: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Tikrinti pačiam</string>
+    <string name="settings_phone_mail_by_itself_footer">Maždaug kas 15 minučių, rečiau, kai telefonas ramiai guli. Gausite pranešimą, kai kam nors reikės jūsų.</string>
+    <string name="settings_phone_mail_no_notices">Šios programos pranešimai išjungti, todėl jų negausite. Įjunkite juos „Android“ nustatymuose.</string>
+    <string name="settings_phone_mail_matters">Reikia jūsų</string>
+    <string name="settings_phone_mail_unsorted">Dar nerūšiuota</string>
+    <string name="settings_phone_mail_rest">Nieko skubaus (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Modelis sako: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Nėra siuntėjo</string>
+    <string name="settings_phone_mail_no_subject">Nėra temos</string>
+    <string name="settings_phone_mail_boxes">Pašto dėžutės</string>
+    <string name="settings_phone_mail_add">Pridėti dėžutę</string>
+    <string name="settings_phone_mail_address">El. pašto adresas</string>
+    <string name="settings_phone_mail_app_password">Programos slaptažodis</string>
+    <string name="settings_phone_mail_server">Serveris, pavyzdžiui, imap.example.com</string>
+    <string name="settings_phone_mail_port">Prievadas</string>
+    <string name="settings_phone_mail_reads_only">Jis tik skaito: jūsų dėžutėje niekas nesikeičia, o laiškai lieka neperskaityti. Slaptažodis lieka šiame įrenginyje (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Programos slaptažodis – tai slaptažodis, kurį %1$s sukuria tik šiai programai. Galite jį ten bet kada atšaukti. Jis lieka šiame įrenginyje (%2$s).</string>
+    <string name="settings_phone_mail_make_password">Kaip jį sukurti: %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s įleidžia programas tik per savo prisijungimo puslapį. Čia tai dar neveikia.</string>
+    <string name="settings_phone_mail_read_why">Skaitykite kodėl: %1$s</string>
+    <string name="settings_phone_mail_server_more">Jūsų pašto bendrovės pagalbos puslapyje nurodytas jos IMAP serveris. Prievadas beveik visada 993.</string>
+    <string name="settings_phone_mail_remove">Pašalinti</string>
+    <string name="settings_phone_mail_remove_title">Pašalinti šią dėžutę?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s slaptažodis ir viskas, kas juo perskaityta, palieka šį įrenginį (%2$s). Jūsų laiškai lieka ten, kur yra.</string>
+    <string name="settings_phone_mail_keep">Palikti</string>
+</resources>
