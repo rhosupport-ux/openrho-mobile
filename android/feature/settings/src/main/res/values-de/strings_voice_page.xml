@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">Kostenlos, auf diesem %1$s</string>
     <string name="settings_voice_page_free_note">Android hört dir zu und spricht; das eigene Modell dieses Chats antwortet. Kein Schlüssel.</string>
     <string name="settings_voice_page_free_footer">Rho spricht mit der Stimme, die du unter „Spricht“ auswählst.</string>
-    <string name="settings_voice_page_free_value">Modell deiner Sitzung</string>
+    <string name="settings_voice_page_free_value">Das Modell deines Chats</string>
     <string name="settings_voice_page_own_key_note">Mit deinem eigenen %1$s-Schlüssel</string>
     <string name="settings_voice_page_speaks_talk">Im Live-Gespräch</string>
     <string name="settings_voice_page_speaks_aloud">Antworten vorlesen</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">Das ist ein Google-Schlüssel. Google-Sprachanrufe laufen über deinen Computer: Füge den Schlüssel dort hinzu.</string>
     <string name="settings_voice_page_key_chat">Das ist ein %1$s-Schlüssel. Die Sprachfunktion braucht einen OpenAI-Schlüssel.</string>
     <string name="settings_voice_page_read_answers">Antworten vorlesen</string>
-    <string name="settings_voice_page_read_answers_footer">Jede fertige Antwort in der Sitzung, die du dir ansiehst, wird automatisch vorgelesen. Ein Tippen auf den Lautsprecher darunter stoppt sie.</string>
+    <string name="settings_voice_page_read_answers_footer">Jede abgeschlossene Antwort im Chat, den du gerade ansiehst, wird von selbst vorgelesen. Ein Tippen auf den Lautsprecher darunter stoppt sie.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Kostenlos. Deine Worte werden auf diesem %1$s mitgeschrieben.</string>
     <string name="settings_voice_page_maker_free_speaks_note">Kostenlos. Dein %1$s hat die Stimmen bereits.</string>
-    <string name="settings_voice_page_maker_on_computer">Auf deinem Server</string>
+    <string name="settings_voice_page_maker_on_computer">Auf deinem Computer</string>
     <string name="settings_voice_page_maker_own_address">Eigene Adresse</string>
     <string name="settings_voice_page_maker_add_another">Weitere hinzufügen</string>
     <string name="settings_voice_page_maker_needs_key">Braucht einen Schlüssel auf deinem Computer</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">Fragt %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s hat nicht geantwortet.</string>
     <string name="settings_voice_page_maker_try_again">Erneut versuchen</string>
-    <string name="settings_voice_page_maker_needs_update">Aktualisiere OpenRho auf deinem Server, um zu sehen, was %1$s anbietet.</string>
+    <string name="settings_voice_page_maker_needs_update">Aktualisiere OpenRho auf deinem Computer, um zu sehen, was %1$s bietet.</string>
     <string name="settings_voice_page_maker_speaks_footer">Wähle ein Modell und dann eine Stimme, damit %1$s deine Antworten vorliest.</string>
     <string name="settings_voice_page_maker_hears_footer">Wähle ein Modell, damit %1$s deine Worte mitschreibt.</string>
     <string name="settings_voice_page_maker_names_no_models">%1$s nennt keine Modelle. Gib das gewünschte Modell ein.</string>

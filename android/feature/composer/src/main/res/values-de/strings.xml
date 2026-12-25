@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Agenten werden geladen…</string>
     <string name="composer_agent_server_default">Serverstandard</string>
     <string name="composer_agent_default_title">Standardagent</string>
-    <string name="composer_agent_default_footer">Neue Sitzungen starten mit diesem Agenten. Jede Sitzung merkt sich deine Auswahl.</string>
+    <string name="composer_agent_default_footer">Neue Chats starten mit diesem Agenten. Jeder Chat merkt sich den, den du auswählst.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Sucher</string>
@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Prüfe die Schreibweise oder suche nach etwas anderem.</string>
     <string name="composer_model_load_failed_title">Modelle konnten nicht geladen werden</string>
     <string name="composer_model_empty_title">Keine Modelle</string>
-    <string name="composer_model_empty_message">Verbinde einen Anbieter in OpenRho auf deinem Server und versuche es dann erneut.</string>
+    <string name="composer_model_empty_message">Verbinde einen Anbieter in OpenRho auf deinem Computer und versuche es dann erneut.</string>
     <string name="composer_model_unfavorite">Favorit entfernen</string>
     <string name="composer_model_favorite">Als Favorit markieren</string>
     <string name="composer_model_choose_description">Modell auswählen</string>
@@ -160,7 +160,7 @@
     <string name="composer_attachment_menu_paste">Einfügen</string>
     <string name="composer_attachment_menu_connectors">Konnektoren</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Neue Sitzung</string>
+    <string name="composer_autocomplete_new_session">Neuer Chat</string>
     <string name="composer_autocomplete_skill">Fähigkeit</string>
     <string name="composer_autocomplete_subagent">Unteragent</string>
     <string name="composer_autocomplete_command">Befehl</string>
@@ -170,7 +170,7 @@
     <string name="composer_autocomplete_skill_description">Fähigkeit, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Unteragent, %1$s</string>
     <string name="composer_autocomplete_file_description">Datei, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sitzung, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Chat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Befehl, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Befehl, %1$s, %2$s</string>
     <!-- Send and upload failures -->

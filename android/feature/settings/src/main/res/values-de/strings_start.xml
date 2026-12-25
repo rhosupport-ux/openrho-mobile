@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_start_title">Das ist OpenRho.</string>
-    <string name="settings_start_intro">Sag ihm, was du willst.\nEs erledigt die Arbeit auf deinem eigenen Computer.</string>
+    <string name="settings_start_intro">Sag ihm, was du willst.\nEr macht die Arbeit – auf deinem eigenen Computer.</string>
     <string name="settings_start_show">Zeig es mir</string>
     <string name="settings_start_skip">Überspringen</string>
     <string name="settings_start_next">Weiter</string>
@@ -21,7 +21,7 @@
     <string name="settings_start_another">Noch eins zeigen</string>
     <string name="settings_start_play">Abspielen</string>
     <string name="settings_start_pause">Pause</string>
-    <string name="settings_start_models_title">Nutze jedes Modell: unsere, deinen eigenen Schlüssel oder kostenlose auf deinem Computer.</string>
+    <string name="settings_start_models_title">Nutze jedes Modell: unsere, deinen eigenen Schlüssel oder kostenlose auf deinem eigenen Computer.</string>
     <string name="settings_start_models_intro">Das Modell ist der Kopf dahinter. Du kannst es jederzeit wechseln.</string>
     <string name="settings_start_brain_ours">Unsere</string>
     <string name="settings_start_brain_ours_note">Ein Konto, zahle nur, was du nutzt</string>
@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Ein kostenloses</string>
     <string name="settings_start_brain_here_note">Läuft auf deinem Computer, kostet nichts. Wir zeigen dir, wie</string>
     <string name="settings_start_keep_title">Deine Chats und Dateien bleiben bei dir.</string>
+    <string name="settings_start_keep_note">Was du sendest, geht an das Modell, das du auswählst, und an Konnektoren, die du einschaltest.</string>
     <string name="settings_start_keep_action">Sende eine Nachricht und sieh, wohin sie geht</string>
     <string name="settings_start_hands_title">Gib ihm Hände.</string>
     <string name="settings_start_hands_intro">Wähle aus, was es nutzen darf. Du kannst das später ändern.</string>
@@ -47,7 +48,7 @@
     <string name="settings_start_hand_files">Öffnet deine Dateien</string>
     <string name="settings_start_hand_code">Arbeitet an deinem Code</string>
     <string name="settings_start_server_title">Ein Agent, der nie schläft.</string>
-    <string name="settings_start_server_intro">Ein Server ist ein Computer, der immer an bleibt. Dein Agent arbeitet dort weiter, während deiner aus ist.</string>
+    <string name="settings_start_server_intro">Ein Server ist ein Computer, der immer läuft. Dein Agent arbeitet dort weiter, während dein Computer aus ist.</string>
     <string name="settings_start_server_note">Deine Server erscheinen hier, und du steuerst sie von diesem Handy aus.</string>
     <string name="settings_start_server_shut">Deiner ist aus</string>
     <string name="settings_start_server_report">Bericht geschrieben</string>
@@ -55,17 +56,17 @@
     <string name="settings_start_server_site">Website aktualisiert</string>
     <string name="settings_start_choose_title">Wie möchtest du starten?</string>
     <string name="settings_start_choose_sign_in">Mit RHOBEAR anmelden</string>
-    <string name="settings_start_choose_sign_in_note">Apple, Google, GitHub oder E-Mail. Findet deinen Computer von selbst</string>
+    <string name="settings_start_choose_sign_in_note">Apple, Google, GitHub oder E-Mail. Er findet deinen Computer von selbst</string>
     <string name="settings_start_choose_computer">Meinen Computer verbinden</string>
     <string name="settings_start_choose_computer_note">Hat bereits meinen Schlüssel oder mein ChatGPT</string>
     <string name="settings_start_sign_in_intro">Neu hier? Mit denselben Buttons erstellst du dein Konto.</string>
-    <string name="settings_start_connect_title">Server verbinden</string>
-    <string name="settings_start_connect_intro">OpenRho läuft auf deinem Server. Verbinde ihn, um von überall mit ihm zu sprechen.</string>
-    <string name="settings_start_connect_scan">Code auf meinem Server scannen</string>
+    <string name="settings_start_connect_title">Verbinde deinen Computer</string>
+    <string name="settings_start_connect_intro">OpenRho arbeitet auf deinem Computer. Verbinde ihn, und du kannst von überall damit reden.</string>
+    <string name="settings_start_connect_scan">Code auf meinem Computer scannen</string>
     <string name="settings_start_connect_link">Ich habe ihn noch nicht: Link senden</string>
-    <string name="settings_start_connect_signed_in">Auf dem Server auch angemeldet? Dann erscheint er hier automatisch.</string>
+    <string name="settings_start_connect_signed_in">Auch am Computer angemeldet? Dann erscheint er hier von selbst.</string>
     <string name="settings_start_connect_address">Adresse eingeben</string>
-    <string name="settings_start_link_title">Auf deinem Server öffnen</string>
+    <string name="settings_start_link_title">Das auf deinem Computer öffnen</string>
     <string name="settings_start_link_intro">OpenRho ist kostenlos. Installiere es und scanne den Code von hier aus.</string>
     <string name="settings_start_link_send">An mich selbst senden</string>
     <string name="settings_start_link_scan">Ist installiert: Code scannen</string>
@@ -90,18 +91,18 @@
     <string name="settings_start_vision_line">Augen für deine KI.</string>
     <string name="settings_start_vision_by">Visions eigene Worte. Die Bilder haben wir selbst erstellt.</string>
     <string name="settings_start_print_line">Nach etwas fragen. Druckdatei erhalten.</string>
-    <string name="settings_start_print_by">Zuvor von unserer 3D-Engine erstellt. Der Editor läuft auf deinem Server oder iPad.</string>
-    <string name="settings_start_servers_line">Ein Server, der an bleibt, damit deine KI weiterarbeitet, wenn deiner aus ist.</string>
+    <string name="settings_start_print_by">Früher von unserer 3D-Engine erstellt. Der Editor läuft auf deinem Computer oder iPad.</string>
+    <string name="settings_start_servers_line">Ein Computer, der immer läuft, damit deine KI weiterarbeitet, wenn dein Computer aus ist.</string>
     <string name="settings_start_servers_size">%1$d GB Arbeitsspeicher</string>
     <string name="settings_start_servers_size_note">Ab %1$d Kernen und %2$d GB Festplatte</string>
-    <string name="settings_start_card_skill">Deine KI lernt das. Es läuft auf deinem Server.</string>
-    <string name="settings_start_card_model">In jeder Sitzung wählbar, mit eigenem Schlüssel oder Tarif.</string>
+    <string name="settings_start_card_skill">Deine KI lernt das. Es läuft auf deinem Computer.</string>
+    <string name="settings_start_card_model">Wähle es in jedem Chat, mit deinem eigenen Schlüssel oder deinem Tarif.</string>
     <string name="settings_start_card_works">Einmal anmelden. Deine KI fragt nach, bevor sie etwas sendet, ändert oder löscht.</string>
-    <string name="settings_start_card_ours">Deine KI verwendet es von deinem Server aus.</string>
+    <string name="settings_start_card_ours">Deine KI nutzt es von deinem Computer aus.</string>
     <string name="settings_start_ask_setup">Meine KI bitten, es einzurichten</string>
     <string name="settings_start_ask_setup_text">Hilf mir, %1$s in OpenRho einzurichten.</string>
-    <string name="settings_start_ask_model">In einer Sitzung auswählen</string>
-    <string name="settings_start_sample_note">Eine Beispielsitzung, nur zum Ansehen. Das Bild und die Antwort sind echt.</string>
+    <string name="settings_start_ask_model">Wähle es in einem Chat</string>
+    <string name="settings_start_sample_note">Ein Beispiel-Chat, nur zum Ansehen. Das Bild und die Antwort sind echt.</string>
     <string name="settings_start_sample_ask">Ein kleiner Pflanztopf als Fuchs auf einem sonnigen Balkon, bitte</string>
     <string name="settings_start_sample_answer">Hier ist es.</string>
     <string name="settings_start_you_signed_in">Angemeldet mit %1$s</string>
