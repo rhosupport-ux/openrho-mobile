@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_page_hears_footer">那是訊息框裡的麥克風。即時通話時由 AI 自己聽：%1$s。</string>
+    <string name="settings_voice_page_free_note">Android 負責聽你說話並唸出來，這個工作階段的模型負責回答。不需要金鑰。</string>
+    <string name="settings_voice_page_own_key_note">用你自己的 %1$s 金鑰</string>
+    <string name="settings_voice_page_key_header">即時通話用的金鑰</string>
+    <string name="settings_voice_page_key_footer">只有即時語音模型需要。OpenAI 或 xAI 的金鑰留在這台裝置上，Google 的金鑰要放在你的電腦上。工作階段用哪家提供者都行。</string>
+    <string name="settings_voice_page_key_chats">工作階段用的金鑰</string>
+    <string name="settings_voice_page_key_google">這是 Google 的金鑰。Google 的通話是透過你的電腦跑的：請在電腦上新增這個金鑰。</string>
+    <string name="settings_voice_page_key_chat">這是 %1$s 的金鑰。語音需要 OpenAI 金鑰。</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_needs_key">需要在你的電腦上放金鑰</string>
+    <string name="settings_voice_page_maker_make_key">在 %1$s 建立金鑰</string>
+    <string name="settings_voice_page_maker_speaks_footer">先選模型、再選聲音，%1$s 就這樣念出你的答案。</string>
+    <string name="settings_voice_page_maker_paid_play_footer">播放按鈕會唸一句話，大約 %1$d 個字，用你在 %2$s 的額度播放。</string>
+    <string name="settings_voice_page_maker_stop">停止 %1$s</string>
+    <string name="settings_voice_page_maker_play_hint">用你在 %1$s 的額度唸一句話</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">你停止說話後，%1$s 會把你說的話打成字，靠的是你電腦上的金鑰。如果它沒有回應，就會留著這個 %2$s 的文字。</string>
+    <string name="settings_voice_page_maker_reads_footer">你檢視的工作階段裡，每則已完成的答案都會自動唸出來，靠的是你電腦上的金鑰。如果這家沒有回應，就用你的 %1$s 唸，並會跟你說一聲。</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">在答案下方點「聆聽」，就會用你在這裡選的那家的聲音唸出來。</string>
+</resources>
