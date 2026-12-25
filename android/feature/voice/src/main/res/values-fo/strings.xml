@@ -99,7 +99,7 @@
     <string name="voice_provider_place_phone">Henda telefonin</string>
     <string name="voice_provider_place_tablet">Hesin teldilin</string>
     <string name="voice_provider_brand_computer_account">Konto hjá teldu tíni</string>
-    <string name="voice_provider_brand_openai_account">Tín OpenAI-konta</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s á %2$s</string>
     <string name="voice_provider_subtitle">Á %1$s</string>
     <string name="voice_provider_key_row_title">%1$s-lykill</string>

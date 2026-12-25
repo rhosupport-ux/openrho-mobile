@@ -303,7 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
-    <string name="settings_voice_account_title">Вашият акаунт в OpenAI</string>
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">На този телефон</string>
     <string name="settings_voice_account_place_tablet">На този таблет</string>
     <string name="settings_voice_account_key_footer">Обажданията използват вашия акаунт в OpenAI вместо сървър.</string>
@@ -426,7 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% натоварен</string>
     <string name="settings_at_work_now_free">%1$s свободни</string>
     <string name="settings_at_work_now_free_of">%1$s от %2$s свободни</string>
-    <string name="settings_at_work_now_not_known">Не е известно</string>
+    <string name="settings_at_work_now_not_known">Неизвестен</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Ниска</string>
     <string name="settings_at_work_now_update">Актуализирайте OpenRho на този компютър, за да видите това</string>

@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Et ja gælder én gang, eller hele denne chat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Altid viser præcis hvad du tillader, og hvor.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Nej kan tages med en besked: skriv hvad den skal gøre i stedet.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Indstillinger › Hvad må den gør viser alle varige jaer. Tag et tilbage med et tryk.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Indstillinger › Tilladelser viser alle varige tilladelser. Træk en tilbage med et tryk.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Kræver OpenRho 2.6 på din server.</string>
     <string name="settings_whatsnew_entry_big_things_example">Bed agenten om at slette en mappe og se kortet</string>
 

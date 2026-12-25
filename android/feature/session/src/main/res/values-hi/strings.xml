@@ -147,9 +147,9 @@
     <string name="session_menu_thinking_hidden">छिपा हुआ</string>
     <string name="session_guard_menu_title">यह कितनी स्वतंत्रता से काम करे?</string>
     <string name="session_guard_mode_ask">पहले मुझसे पूछें</string>
-    <string name="session_guard_mode_big">बड़ी चीज़ों के लिए पूछें</string>
-    <string name="session_guard_mode_go">बस शुरू करें</string>
-    <string name="session_guard_go_sign_description">Just Go चालू है। कुछ नहीं पूछा जाता। बड़ी चीज़ों के बारे में फिर से पूछने के लिए टैप करें।</string>
+    <string name="session_guard_mode_big">बड़े बदलावों से पहले पूछें</string>
+    <string name="session_guard_mode_go">पूरा ऐक्सेस</string>
+    <string name="session_guard_go_sign_description">“पूरा ऐक्सेस” चालू है। कुछ नहीं पूछा जाता। बड़े बदलावों से पहले फिर से पूछा जाए, इसके लिए टैप करें।</string>
     <string name="session_guard_switch_on_computer">इसे अपने कंप्यूटर पर चालू करें</string>
     <string name="session_read_answers_aloud">उत्तर ज़ोर से पढ़ें</string>
     <string name="session_export">निर्यात करें</string>
