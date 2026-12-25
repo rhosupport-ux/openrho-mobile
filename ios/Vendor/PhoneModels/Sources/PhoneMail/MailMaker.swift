@@ -18,6 +18,8 @@ public struct MailMaker: Sendable, Equatable {
   public static let all = [
     MailMaker(name: "Gmail", host: "imap.gmail.com", help: URL(string: "https://support.google.com/accounts/answer/185833")!, domains: ["gmail.com", "googlemail.com"]),
     MailMaker(name: "iCloud", host: "imap.mail.me.com", help: URL(string: "https://support.apple.com/en-us/102654")!, domains: ["icloud.com", "me.com", "mac.com"]),
+    // Yahoo Japan is another company with its own server: it must come before "yahoo." below.
+    MailMaker(name: "Yahoo Japan", host: "imap.mail.yahoo.co.jp", help: URL(string: "https://support.yahoo-net.jp/PccMail/s/")!, domains: ["yahoo.co.jp"]),
     MailMaker(
       name: "Yahoo", host: "imap.mail.yahoo.com", help: URL(string: "https://help.yahoo.com/kb/SLN15241.html")!,
       domains: ["ymail.com", "rocketmail.com"], starts: ["yahoo."]

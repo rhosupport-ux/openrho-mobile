@@ -113,6 +113,8 @@ public actor PhoneMailBook {
   private lazy var mail: PhoneMail = (try? JSONDecoder().decode(PhoneMail.self, from: Data(contentsOf: file))) ?? PhoneMail()
   private var watchers: [UUID: AsyncStream<PhoneMail>.Continuation] = [:]
   private var looking: Task<Void, Never>?
+  /// Mails the model failed on in this run: they wait for the next start, they do not hold up the others.
+  private var gaveUp: Set<String> = []
 
   public init(
     file: URL, passwords: PhoneMailPasswords, open: @escaping @Sendable (String, Int) async throws -> any MailLine,
@@ -216,7 +218,8 @@ public actor PhoneMailBook {
   }
 
   private func sort() async throws {
-    for item in mail.items where item.matters == nil {
+    var failures = 0
+    for item in mail.items where item.matters == nil && !gaveUp.contains(item.id) {
       guard let words = item.words else { continue }
       try Task.checkCancellation()
       let answer: String?
@@ -225,10 +228,15 @@ public actor PhoneMailBook {
       } catch let error as CancellationError {
         throw error
       } catch {
-        // The model was stopped or didn't fit into memory: the rest waits for the next look.
+        // This one mail failed (too long for the model, or the model went away): the next ones still get their turn.
+        // Three failures in a row mean the model is gone: the rest waits for the next look.
         try Task.checkCancellation()
-        return
+        gaveUp.insert(item.id)
+        failures += 1
+        if failures >= 3 { return }
+        continue
       }
+      failures = 0
       guard let answer else { return }
       guard let verdict = MailJudge.verdict(answer) else { continue }
       try change { mail in

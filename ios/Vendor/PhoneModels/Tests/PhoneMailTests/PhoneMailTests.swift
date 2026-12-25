@@ -120,6 +120,24 @@ import Testing
     #expect(MailJudge.verdict(#"Here: {"notify": true, "line": "Pay\nnow"}"#) == MailVerdict(matters: true, line: "Pay now"))
   }
 
+  @Test func oneMailTheModelFailsOnDoesNotStopTheOlderOnes() async throws {
+    struct DoesNotFit: Error {}
+    let book = book { mail in
+      if mail.contains("too long") { throw DoesNotFit() }
+      return matters(mail)
+    }
+    await server.put(1, "A <a@example.com>", "urgent old", "x")
+    await server.put(2, "B <b@example.com>", "urgent middle", "x")
+    await server.put(3, "C <c@example.com>", "too long, newest", "x")
+    try await addMine(book)
+    _ = try await book.check(seen: false)
+    let sorted = await book.state().items.filter { $0.matters == true }.map(\.subject)
+    #expect(sorted == ["urgent middle", "urgent old"])
+    let before = await asked.all.filter { $0.contains("too long") }.count
+    _ = try await book.check(seen: false)
+    #expect(await asked.all.filter { $0.contains("too long") }.count == before, "Not asked again in this run")
+  }
+
   @Test func aLookCutShortStillTellsWhatCameIn() async throws {
     let book = book { _ in
       try await Task.sleep(for: .seconds(60))
@@ -281,6 +299,7 @@ import Testing
   @Test func theServerIsFilledInForTheOnesWeKnow() {
     #expect(MailMaker.of("a@Gmail.com")?.host == "imap.gmail.com")
     #expect(MailMaker.of("a@yahoo.co.uk")?.host == "imap.mail.yahoo.com")
+    #expect(MailMaker.of("a@yahoo.co.jp")?.host == "imap.mail.yahoo.co.jp")
     #expect(MailMaker.of("a@gmx.de")?.host == "imap.gmx.net")
     #expect(MailMaker.of("a@hotmail.com")?.takesPassword == false)
     #expect(MailMaker.of("a@yahoo.example.com") == nil)
