@@ -707,7 +707,7 @@ class FloatingCallControlsTests {
 
             store.flow.value = store.flow.value.copy(isMuted = true)
             idle(500)
-            assertEquals(listOf("Minimize", "Unmute", "End voice call"), buttons(view).map { it.name() })
+            assertEquals(listOf("Settings", "Minimize", "Unmute", "End voice call"), buttons(view).map { it.name() })
         }
     }
 }
