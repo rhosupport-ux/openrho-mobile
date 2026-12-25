@@ -210,6 +210,12 @@
     <string name="settings_whatsnew_entry_phone_models_detail_2">Go on with the chat at your computer: the chat’s menu has Continue on, with the computer’s name.</string>
     <string name="settings_whatsnew_entry_phone_models_example">Open Settings, then Models on this phone</string>
     <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_terminals_title">Your Terminals</string>
+    <string name="settings_whatsnew_entry_terminals_summary">The terminals that run on your computer, on your phone: one tap, and you are in.</string>
+    <string name="settings_whatsnew_entry_terminals_detail_1">Each one shows its last lines and how it is doing: Working, Needs you, Done or Stopped.</string>
+    <string name="settings_whatsnew_entry_terminals_detail_2">Esc, Ctrl, Tab and the arrows stand above the keyboard. Pinch for larger letters, swipe for the next terminal.</string>
+    <string name="settings_whatsnew_entry_terminals_detail_3">What runs there goes on when you put the phone away. The phone asks for your face, finger or code before it opens them.</string>
+    <string name="settings_whatsnew_entry_terminals_example">Chats › Terminals</string>
     <string name="settings_whatsnew_entry_at_work_now_title">At Work Now</string>
     <string name="settings_whatsnew_entry_at_work_now_summary">My Servers has a page for every computer you saved: how it is doing, and the chats working on it right now.</string>
     <string name="settings_whatsnew_entry_at_work_now_detail_1">Tap a chat to open it, even on another computer: the phone switches there first.</string>

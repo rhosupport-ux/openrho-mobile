@@ -425,10 +425,10 @@ fun HomeDrawer(
                         modifier = Modifier.padding(top = 8.dp, start = DrawerMetrics.textInset),
                     )
                 }
-                val computers = savedServers.filterNot { it.isThisPhone }
+                val computers = savedServers.filterNot { it.isThisPhone || (onlyChats && it.persistenceID == current.persistenceID) }
                 if (computers.isNotEmpty()) DrawerTerminalsRow { viewState.showsTerminals = true }
                 if (viewState.showsTerminals) {
-                    TerminalsPresenter(current.takeUnless { it.isThisPhone }, computers, onClose = { viewState.showsTerminals = false })
+                    TerminalsPresenter(computers.firstOrNull { it.persistenceID == current.persistenceID }, computers, onClose = { viewState.showsTerminals = false })
                 }
             }
         }

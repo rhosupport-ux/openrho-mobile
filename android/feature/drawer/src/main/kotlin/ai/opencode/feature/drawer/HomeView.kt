@@ -438,9 +438,10 @@ private fun HomeSessionStack(
             is StackEntry.Subagent -> {
                 val child = subagent(entry.navigationID)
                 val project by child.observe { SessionListContext.project(it.session, store.state.projects) }
+                val onlyChats by store.observe { it.onlyChats }
                 SessionView(
                     child,
-                    listContext = SessionListContext(project = project),
+                    listContext = SessionListContext(project = project, onlyChats = onlyChats),
                     onBack = {
                         val index = store.state.subagentStack.indexOfFirst { it.navigationID == entry.navigationID }
                         if (index >= 0) store.send(HomeFeature.Action.SubagentsPopped(index))

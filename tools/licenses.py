@@ -66,6 +66,7 @@ def android():
         ("AndroidX, Jetpack Compose, CameraX, Media3 and Glance", "https://developer.android.com/jetpack/androidx"),
         ("Kotlin, kotlinx.coroutines and kotlinx.serialization", "https://kotlinlang.org"),
         ("OkHttp and Okio", "https://square.github.io/okhttp"),
+        ("Ktor and kotlin-logging", "https://ktor.io"),
         ("Coil", "https://coil-kt.github.io/coil"),
         ("Firebase Cloud Messaging", "https://firebase.google.com"),
         ("ZXing", "https://github.com/zxing/zxing"),
@@ -73,7 +74,10 @@ def android():
     ):
         yield name, address, apache
     yield "WebRTC", "https://webrtc.org", base64.b64decode(web("https://webrtc.googlesource.com/src/+/refs/heads/main/LICENSE?format=TEXT")).decode().strip()
+    yield "termlib, for the terminals", "https://github.com/connectbot/termlib", github("connectbot/termlib", "main")
+    yield "libvterm, inside termlib", "https://github.com/neovim/libvterm", web("https://raw.githubusercontent.com/connectbot/termlib/main/lib/src/main/cpp/libvterm/LICENSE")
     yield "JLaTeXMath for Android", "https://github.com/noties/jlatexmath-android", github("noties/jlatexmath-android", "master")
+    yield "MCP Kotlin SDK", "https://github.com/modelcontextprotocol/kotlin-sdk", github("modelcontextprotocol/kotlin-sdk", "0.17.0")
 
 
 def unwrap(text):
