@@ -50,12 +50,12 @@
     <string name="session_pushed_open_site">Otvori stranicu</string>
     <string name="session_pushed_view_pull_request">Prikaži zahtjev za spajanje</string>
     <string name="session_pushed_open_pull_request">Otvori zahtjev za spajanje</string>
-    <string name="session_pushed_sign_in">Prijavite se na GitHub na svom poslužitelju da biste ovdje vidjeli provjere.</string>
+    <string name="session_pushed_sign_in">Prijavite se na GitHub na svom računalu da ovdje vidite provjere.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Prikaži aktivne subagente, skripte i ljuske</string>
     <string name="session_background_work_collapsed_description">Sažeto</string>
     <string name="session_background_work_expanded_description">Prošireno</string>
-    <string name="session_background_work_open_subagent_label">Otvori sesiju subagenta</string>
+    <string name="session_background_work_open_subagent_label">Otvori razgovor subagenta</string>
     <string name="session_background_work_show_shell_label">Prikaži izlaz ljuske</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <string name="session_for_you_recommended">Preporučeno</string>
@@ -100,8 +100,8 @@
     <string name="session_delivery_steer">Usmjeri</string>
     <string name="session_delivery_queue">Stavi u red čekanja</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Odaberite gdje sesija počinje</string>
-    <string name="session_draft_computer_choose">Odaberite poslužitelj</string>
+    <string name="session_draft_project_choose_label">Odaberi gdje razgovor počinje</string>
+    <string name="session_draft_computer_choose">Odaberi računalo</string>
     <string name="session_project_choose_folder">Odaberite mapu…</string>
     <string name="session_project_all_projects">Svi projekti</string>
     <string name="session_project_selected_description">Odabrano</string>
@@ -132,8 +132,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nije moguće preimenovati</string>
     <string name="session_sheet_status_description">Status</string>
-    <string name="session_rename_title">Preimenuj sesiju</string>
-    <string name="session_untitled_title">Sesija</string>
+    <string name="session_rename_title">Preimenuj razgovor</string>
+    <string name="session_untitled_title">Razgovor</string>
     <string name="session_pin">Prikvači</string>
     <string name="session_pinned">Prikvačeno</string>
     <string name="session_unread">Nepročitano</string>
@@ -176,11 +176,11 @@
     <string name="session_timers_failed">Tajmer se nije moglo promijeniti</string>
     <string name="session_sheet_media">Mediji</string>
     <string name="session_sheet_media_value">Datoteke i veze</string>
-    <string name="session_delete_session">Izbriši sesiju</string>
+    <string name="session_delete_session">Izbriši razgovor</string>
     <string name="session_rename_placeholder">Naslov</string>
     <string name="session_auto_rename">Automatski preimenuj</string>
     <string name="session_delete_confirm_title">Izbrisati „%1$s”?</string>
-    <string name="session_delete_confirm_message">Time se sesija uklanja s poslužitelja za sve klijente.</string>
+    <string name="session_delete_confirm_message">Time se razgovor uklanja s poslužitelja za sve klijente.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Premjesti u pozadinu</string>
     <string name="session_move_to_background_hint">Nastavi trenutačni rad u pozadini kako bi agent pročitao tvoju sljedeću poruku</string>
@@ -224,24 +224,24 @@
     <string name="session_dictation_preparing">Priprema diktiranja…</string>
     <string name="session_message_placeholder">Poruka</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Povratak na glavnu sesiju</string>
-    <string name="session_header_open_from_catch_up_label">Otvori sesiju i napusti pregled novosti</string>
-    <string name="session_header_show_details_label">Prikaži pojedinosti sesije</string>
+    <string name="session_back_to_main_description">Nazad na glavni razgovor</string>
+    <string name="session_header_open_from_catch_up_label">Otvori razgovor i izađi iz Pregleda novosti</string>
+    <string name="session_header_show_details_label">Prikaži detalje razgovora</string>
     <string name="session_header_syncing_description">Sinkronizacija</string>
     <string name="session_header_last_known_description">Zadnje poznato</string>
     <string name="session_menu_more_description">Više</string>
     <string name="session_unpin">Otkvači</string>
-    <string name="session_copy_session_id">Kopiraj ID sesije</string>
+    <string name="session_copy_session_id">Kopiraj ID razgovora</string>
     <string name="session_mark_as_read">Označi kao pročitano</string>
     <string name="session_mark_as_unread">Označi kao nepročitano</string>
     <string name="session_unmute">Uključi zvuk</string>
     <string name="session_menu_export_expanded_description">Prošireno</string>
     <string name="session_menu_export_collapsed_description">Sažeto</string>
-    <string name="session_info">Podaci o sesiji</string>
+    <string name="session_info">Info o razgovoru</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <string name="session_hand_over">Nastavi na %1$s</string>
     <!-- Session screen -->
-    <string name="session_load_failed_title">Nije moguće učitati sesiju</string>
+    <string name="session_load_failed_title">Učitavanje razgovora nije uspjelo</string>
     <string name="session_location_share_failed_title">Nije moguće podijeliti lokaciju</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Zaustaviti ovu ljusku?</string>
@@ -353,7 +353,7 @@
     <string name="session_talk_stays_here">Besplatno, nije potreban ključ. Vaš glas ostaje na ovom uređaju; u ovaj razgovor idu samo riječi.</string>
     <string name="session_talk_leaves">Nije potreban ključ. Ovaj uređaj još ne može sam pretvoriti govor u riječi na vašem jeziku, pa njegova govorna usluga to radi na poslužiteljima proizvođača. Riječi idu u ovaj razgovor.</string>
     <string name="session_talk_needs_key">Glas koji ste odabrali još nema ključ. Do tada možete razgovarati besplatno.</string>
-    <string name="session_talk_needs_update">Glas koji ste odabrali treba noviji OpenRho na vašem računalu. Do tada možete razgovarati besplatno.</string>
+    <string name="session_talk_needs_update">Glas koji ste odabrali zahtijeva noviji OpenRho na vašem računalu. Do tada možete razgovarati besplatno.</string>
     <string name="session_talk_start">Započni razgovor</string>
     <string name="session_start_voice_call_description">Pokreni glasovni poziv</string>
     <string name="session_model_level_default">Zadano</string>
@@ -368,7 +368,7 @@
     <string name="session_server_lost">%1$s je isključen ili nema internet</string>
     <string name="session_server_not_connected">%1$s nije povezan</string>
     <string name="session_server_no_internet">Nemate internet</string>
-    <string name="session_server_chats_readable">Vaši su razgovori i dalje ovdje za čitanje</string>
+    <string name="session_server_chats_readable">Vaši razgovori i dalje su ovdje za čitanje</string>
     <string name="session_server_maybe_closed">OpenRho je ondje možda zatvoren</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Zadnji put viđen: %1$s</string>
@@ -387,9 +387,9 @@
     <string name="session_something_went_wrong_sentence">Nešto nije u redu.</string>
     <string name="session_load_earlier_failed">Nije moguće učitati ranije poruke</string>
     <string name="session_move_to_background_failed">Nije moguće premjestiti u pozadinu: %1$s</string>
-    <string name="session_move_failed_reason">Nije moguće premjestiti sesiju</string>
+    <string name="session_move_failed_reason">Premještanje razgovora nije uspjelo</string>
     <string name="session_delivery_waiting_to_send">Čeka se slanje</string>
-    <string name="session_create_failed">Nije moguće stvoriti sesiju.</string>
+    <string name="session_create_failed">Stvaranje razgovora nije uspjelo.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
     <string name="session_chat_needs_newer">Ažurirajte OpenRho na ovom računalu da ovdje pokrenete nešto.</string>
     <!-- %1$s is the connector's name. -->
@@ -400,27 +400,27 @@
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Čita malo više: %1$s tokena</string>
     <string name="session_chat_connectors_not_ready">Nije povezano</string>
-    <string name="session_chat_connectors_connect_hint">Povežite ga na svom računalu.</string>
+    <string name="session_chat_connectors_connect_hint">Povežite ga na svoje računalo.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Ono što je uključeno malo dodaje svakom odgovoru: oko %1$s tokena.</string>
-    <string name="session_chat_connectors_free">Sve isključeno. Uključite ono što ovoj sesiji treba. Svaki dodaje malo svakom odgovoru.</string>
+    <string name="session_chat_connectors_free">Sve isključeno. Uključite što ovaj razgovor treba. Svaki dodaje malo svakom odgovoru.</string>
     <string name="session_switch_agent_failed">Nije moguće promijeniti agenta: %1$s</string>
     <string name="session_switch_model_failed">Nije moguće promijeniti model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Nije moguće sada poslati poruku na čekanju: %1$s</string>
     <string name="session_pending_cancel_failed_details">Nije moguće otkazati poruku na čekanju: %1$s</string>
     <string name="session_pending_queue_failed_details">Nije moguće staviti poruku na čekanju u red čekanja: %1$s</string>
     <string name="session_stopped_before_sent">Prekinuto prije slanja</string>
-    <string name="session_stop_failed">Nije moguće zaustaviti sesiju</string>
+    <string name="session_stop_failed">Zaustavljanje razgovora nije uspjelo</string>
     <string name="session_undo_message_failed">Nije moguće poništiti poruku: %1$s</string>
     <string name="session_revert_failed">Nije moguće vratiti</string>
     <string name="session_revert_failed_details">Nije moguće vratiti: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Nije moguće preimenovati sesiju</string>
-    <string name="session_sheet_compact_failed_title">Nije moguće sažeti sesiju</string>
-    <string name="session_sheet_fork_failed_title">Nije moguće odvojiti u novu sesiju</string>
+    <string name="session_sheet_rename_failed_title">Preimenovanje razgovora nije uspjelo</string>
+    <string name="session_sheet_compact_failed_title">Sažimanje razgovora nije uspjelo</string>
+    <string name="session_sheet_fork_failed_title">Odvajanje razgovora u novu sesiju nije uspjelo</string>
     <string name="session_sheet_save_export_failed">Nije moguće spremiti izvoz</string>
-    <string name="session_sheet_export_failed_title">Nije moguće izvesti sesiju</string>
+    <string name="session_sheet_export_failed_title">Izvoz razgovora nije uspjelo</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Poslužitelj ne podržava datoteke</string>
@@ -435,15 +435,15 @@
         <item quantity="other">Nije moguće dodati %1$d datoteka.</item>
     </plurals>
     <string name="session_large_upload_title">Prenijeti %1$s?</string>
-    <string name="session_large_upload_message_one">„%1$s” je velika datoteka. Poruka će se poslati kad završi prijenos na vaš poslužitelj.</string>
+    <string name="session_large_upload_message_one">„%1$s” je velika datoteka. Poruka će se poslati kad završi prenošenje na vaše računalo.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d datoteka je velika. Poruka će se poslati kad završi prijenos na vaš poslužitelj.</item>
-        <item quantity="few">%1$d datoteke su velike. Poruka će se poslati kad završi prijenos na vaš poslužitelj.</item>
-        <item quantity="other">%1$d datoteka je velikih. Poruka će se poslati kad završi prijenos na vaš poslužitelj.</item>
+        <item quantity="one">%1$d datoteka je velika. Poruka će se poslati kad završi prenošenje na vaše računalo.</item>
+        <item quantity="few">%1$d datoteke su velike. Poruka će se poslati kad završi prenošenje na vaše računalo.</item>
+        <item quantity="other">%1$d datoteka je velikih. Poruka će se poslati kad završi prenošenje na vaše računalo.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Nova sesija</string>
+    <string name="session_new_session_title">Novi razgovor</string>
     <string name="session_pasted_text_screen_title">Zalijepljeni tekst</string>
     <string name="session_pasted_text_viewer_screen_title">Preglednik zalijepljenog teksta</string>
     <string name="session_context_summary">%1$d%% od %2$s</string>
@@ -451,7 +451,7 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Pregledaj moja Preuzimanja i reci što se može obrisati. Još ništa ne mijenjaj.</string>
-    <string name="session_no_models_title">Još jedna stvar na vašem računalu</string>
+    <string name="session_no_models_title">Još samo jedno, na vašem računalu</string>
     <string name="session_no_models_note">OpenRho ondje pita kojim bi modelom trebao razmišljati. Odaberite jedan i odavde s njim možete razgovarati.</string>
     <string name="session_no_models_done">Gotovo, započni</string>
     <string name="session_starter_set_up">Pomozi mi postaviti %1$s u OpenRho.</string>
@@ -462,7 +462,7 @@
     <string name="session_shell_stop_failed">Nije moguće zaustaviti ljusku</string>
     <string name="session_quote_remove_description">Ukloni citat</string>
     <string name="session_quote_comment_placeholder">Dodaj neobavezan komentar…</string>
-    <string name="session_media_title">Mediji sesije</string>
+    <string name="session_media_title">Mediji razgovora</string>
     <string name="session_media_filter_media">Mediji</string>
     <string name="session_media_filter_files">Datoteke</string>
     <string name="session_media_filter_links">Veze</string>
@@ -474,11 +474,11 @@
     <string name="session_media_open_click_label">Otvori</string>
     <string name="session_media_open_link_click_label">Otvori poveznicu</string>
     <string name="session_media_empty_media_title">Nema medija</string>
-    <string name="session_media_empty_media_message">Slike, videozapisi i zvuk podijeljeni u ovoj sesiji prikazuju se ovdje.</string>
+    <string name="session_media_empty_media_message">Slike, videi i zvuk podijeljeni u ovom razgovoru pojavljuju se ovdje.</string>
     <string name="session_media_empty_files_title">Nema datoteka</string>
-    <string name="session_media_empty_files_message">Dokumenti i zalijepljeni tekst iz ove sesije prikazuju se ovdje.</string>
+    <string name="session_media_empty_files_message">Dokumenti i zalijepljeni tekst iz ovog razgovora pojavljuju se ovdje.</string>
     <string name="session_media_empty_links_title">Nema veza</string>
-    <string name="session_media_empty_links_message">Web veze podijeljene u ovoj sesiji prikazat će se ovdje.</string>
+    <string name="session_media_empty_links_message">Mrežne veze podijeljene u ovom razgovoru pojavljuju se ovdje.</string>
     <string name="session_media_earlier_note">Ranije poruke još nisu učitane.</string>
     <string name="session_media_load_earlier">Učitaj ranije poruke</string>
     <string name="session_media_loading_earlier">Učitavanje…</string>

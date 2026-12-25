@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Učitavanje agenata…</string>
     <string name="composer_agent_server_default">Zadano na poslužitelju</string>
     <string name="composer_agent_default_title">Zadani agent</string>
-    <string name="composer_agent_default_footer">Nove sesije počinju s ovim agentom. Svaka sesija pamti vaš odabir.</string>
+    <string name="composer_agent_default_footer">Novi razgovori započinju ovim agentom. Svaki razgovor pamti onoga koji odaberete.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Tražilo</string>
@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Provjerite pravopis ili pokušajte novu pretragu.</string>
     <string name="composer_model_load_failed_title">Nije moguće učitati modele</string>
     <string name="composer_model_empty_title">Nema modela</string>
-    <string name="composer_model_empty_message">Poveži pružatelja usluga u aplikaciji OpenRho na svom poslužitelju, a zatim pokušaj ponovno.</string>
+    <string name="composer_model_empty_message">Povežite pružatelja usluga u OpenRho-u na svom računalu, zatim pokušajte ponovno.</string>
     <string name="composer_model_unfavorite">Ukloni iz omiljenih</string>
     <string name="composer_model_favorite">Dodaj u omiljene</string>
     <string name="composer_model_choose_description">Odaberite model</string>
@@ -163,7 +163,7 @@
     <string name="composer_attachment_menu_paste">Zalijepi</string>
     <string name="composer_attachment_menu_connectors">Konektori</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nova sesija</string>
+    <string name="composer_autocomplete_new_session">Novi razgovor</string>
     <string name="composer_autocomplete_skill">Vještina</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Naredba</string>
@@ -173,7 +173,7 @@
     <string name="composer_autocomplete_skill_description">Vještina, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Datoteka, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sesija, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Razgovor, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Naredba, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Naredba, %1$s, %2$s</string>
     <!-- Send and upload failures -->

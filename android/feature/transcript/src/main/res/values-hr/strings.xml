@@ -19,9 +19,9 @@
 
     <!-- Transcript list rows -->
     <string name="transcript_history_loading_description">Učitavanje ranijih poruka</string>
-    <string name="transcript_empty_loading_description">Učitavanje sesije</string>
+    <string name="transcript_empty_loading_description">Učitavanje razgovora</string>
     <string name="transcript_empty_title">Još nema poruka</string>
-    <string name="transcript_empty_subtitle">Započni sesiju u nastavku</string>
+    <string name="transcript_empty_subtitle">Pišite dolje da započnete</string>
     <string name="transcript_compaction_queued">Sažimanje u redu čekanja</string>
 
     <!-- Code blocks -->
@@ -78,7 +78,7 @@
     <string name="transcript_tool_failed">Neuspješno</string>
     <string name="transcript_tool_running">U tijeku</string>
     <string name="transcript_tool_completed">Dovršeno</string>
-    <string name="transcript_subagent_open_click_label">Otvori sesiju subagenta</string>
+    <string name="transcript_subagent_open_click_label">Otvori razgovor subagenta</string>
     <string name="transcript_tool_group_failed_count">%1$d neuspješnih</string>
     <string name="transcript_expanded">Prošireno</string>
     <string name="transcript_collapsed">Sažeto</string>
@@ -235,7 +235,7 @@
     <string name="transcript_failed_send_move_to">Premjesti u %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">Nova sesija</string>
+    <string name="transcript_session_link_new_session">Novi razgovor</string>
     <string name="transcript_links_to_description">Veza na %1$s</string>
     <string name="transcript_link_preview_video">Video</string>
     <string name="transcript_link_preview_post">Objava</string>

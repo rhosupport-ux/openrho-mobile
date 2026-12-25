@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Sesije</string>
-    <string name="system_home_widget_sessions_description">Vaše sesije, najprije one koje vas trebaju</string>
+    <string name="system_home_widget_sessions_title">Razgovori</string>
+    <string name="system_home_widget_sessions_description">Vaši razgovori, najprije oni koji vas trebaju</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d vas treba</item>
         <item quantity="few">%d vas trebaju</item>
@@ -18,7 +18,7 @@
     <string name="system_home_widget_sessions_offline">Izvan mreže · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Izvan mreže</string>
     <string name="system_home_widget_sessions_refresh">Osvježi</string>
-    <string name="system_home_widget_sessions_empty">Još nema sesija</string>
+    <string name="system_home_widget_sessions_empty">Još nema razgovora</string>
     <string name="system_home_widget_sessions_needs_input">Potreban je vaš unos</string>
     <string name="system_home_widget_sessions_working_now">U tijeku</string>
     <string name="system_home_widget_sessions_last_seen_working">Zadnje poznato: u tijeku</string>

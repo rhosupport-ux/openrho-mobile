@@ -72,21 +72,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nije moguće pristupiti poslužitelju OpenRho</string>
     <string name="server_error_folder_gone">Mapa više ne postoji</string>
-    <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava datotečne privitke. Ažuriraj OpenRho na svom poslužitelju.</string>
-    <string name="server_error_chat_connectors_unsupported">Ovaj poslužitelj nema poveznike za sesije. Ažurirajte OpenRho na njemu.</string>
-    <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažuriraj OpenRho na svom poslužitelju.</string>
+    <string name="server_error_uploads_unsupported">Ovo računalo još ne prima datoteke. Ažuriraj OpenRho na njemu.</string>
+    <string name="server_error_chat_connectors_unsupported">Ovo računalo nema konektore za razgovore. Ažuriraj OpenRho na njemu.</string>
+    <string name="server_error_archiving_unsupported">Ovo računalo još ne arhivira. Ažuriraj OpenRho na njemu.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nema dopuštenje za pristup uređajima na lokalnoj mreži. U postavkama uključite dopuštenje Uređaji u blizini za OpenRho pa pokušajte ponovno.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Sesija bez naslova</string>
+    <string name="server_session_title_untitled">Novi razgovor</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Ljuska</string>
     <string name="server_tool_shell_killed">Ljuska je prisilno zaustavljena</string>
     <string name="server_tool_shell_exit_code">Naredba je završila s kodom %1$d</string>
-    <string name="server_notice_session_update">Ažuriranje sesije</string>
+    <string name="server_notice_session_update">Ažuriranje razgovora</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Povezivanje nije uspjelo</string>
@@ -109,8 +109,8 @@
     <string name="server_pairing_origin_path">sadrži putanju, a poslužitelj mora biti u korijenu svoje adrese</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Poslužitelj</string>
-    <string name="server_friendly_name_numbered">Poslužitelj %1$s</string>
+    <string name="server_friendly_name_fallback">Vaše računalo</string>
+    <string name="server_friendly_name_numbered">Računalo %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Veza je prekinuta nakon slanja poruke pa je poruka možda stigla.</string>
@@ -121,8 +121,8 @@
     <string name="server_error_load_server_details">Nije moguće učitati pojedinosti o poslužitelju</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Napravite novi u OpenRho desktopu (Postavke → Uparivanje).</string>
-    <string name="server_error_pairing_unsupported">Ovaj poslužitelj ne podržava poveznice za uparivanje. Ažuriraj OpenRho na svom poslužitelju ili ručno unesi poslužitelj.</string>
+    <string name="server_error_pairing_expired">Ovaj je kod za uparivanje istekao ili je već iskorišten. Napravi novi u OpenRhu na svom računalu: Uređaji → Upari telefon (starije verzije: Postavke → Uparivanje).</string>
+    <string name="server_error_pairing_unsupported">Ovo računalo još ne poznaje poveznice za uparivanje. Ažuriraj OpenRho na njemu ili sam unesi njegovu adresu.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesite valjani HTTP ili HTTPS URL poslužitelja.</string>
@@ -137,9 +137,9 @@
     <string name="server_error_list_folder">Poslužitelj nije mogao prikazati sadržaj ove mape</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Nije moguće učitati projekte i sesije</string>
-    <string name="server_error_load_session_family">Nije moguće učitati povezane sesije</string>
-    <string name="server_error_load_session_ancestry">Nije moguće učitati lanac nadređenih sesija aktivne sesije</string>
+    <string name="server_error_load_projects_and_sessions">Nije moguće učitati projekte i razgovore</string>
+    <string name="server_error_load_session_family">Nije moguće učitati pomoćnike razgovora</string>
+    <string name="server_error_load_session_ancestry">Nije moguće učitati aktivni razgovor</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Već odgovoreno drugdje</string>

@@ -22,7 +22,7 @@
     <string name="voice_unmute">Uključi zvuk</string>
     <string name="voice_stage_pause">Pauziraj</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Recite nešto svojoj sesiji.</string>
+    <string name="voice_transcript_empty">Recite nešto svom agentu.</string>
     <string name="voice_transcript_you">Vi</string>
     <string name="voice_transcript_user_line_description">Vi: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Sluša</string>
     <string name="voice_status_ending">Završavanje…</string>
     <string name="voice_status_ended">Završeno</string>
-    <string name="voice_session_new_title">Nova sesija</string>
+    <string name="voice_session_new_title">Novi razgovor</string>
     <string name="voice_call_note_builtin_fallback">Za ovaj se poziv koristi ugrađeni delegator</string>
 
     <!-- Floating call tag and spoken length -->
@@ -103,7 +103,7 @@
     <string name="voice_provider_state_offline">Izvan mreže</string>
     <string name="voice_provider_place_phone">Ovaj telefon</string>
     <string name="voice_provider_place_tablet">Ovaj tablet</string>
-    <string name="voice_provider_brand_computer_account">Račun poslužitelja</string>
+    <string name="voice_provider_brand_computer_account">Račun na vašem računalu</string>
     <string name="voice_provider_brand_openai_account">Vaš OpenAI račun</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
@@ -111,10 +111,10 @@
     <string name="voice_provider_key_placeholder">Ključ API za %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Ključ na vašem poslužitelju</string>
+    <string name="voice_key_source_server_row_title">Ključ na vašem računalu</string>
     <string name="voice_key_source_phone_footer">Pozivi koriste vaš ključ za OpenAI ili xAI.</string>
-    <string name="voice_key_source_server_footer">Pozivi koriste ključ za %1$s s vašeg poslužitelja.</string>
-    <string name="voice_key_source_opencode_footer">Pozivi se naplaćuju vašem radnom prostoru u OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">Pozivi koriste ključ za %1$s s vašeg računala.</string>
+    <string name="voice_key_source_opencode_footer">Pozivi se naplaćuju računu na koji je prijavljeno vaše računalu.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Postavi na ovom telefonu</string>
@@ -122,19 +122,19 @@
     <string name="voice_fix_choose_provider">Odaberite pružatelja usluga</string>
     <string name="voice_fix_update_opencode">Ažuriraj OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s treba noviji OpenRho za glasovne pozive.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Vaš poslužitelj treba noviji OpenRho za glasovne pozive.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Vaše računalu treba noviji OpenRho za glasovne pozive.</string>
     <string name="voice_diagnosis_no_key">%1$s nema ključ za glasovne pozive.</string>
-    <string name="voice_diagnosis_your_server_no_key">Vaš poslužitelj nema ključ za glasovne pozive.</string>
+    <string name="voice_diagnosis_your_server_no_key">Vaše računalu nema ključa za glasovne pozive.</string>
     <string name="voice_diagnosis_unreachable">Nije moguće povezati se s %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Nije moguće povezati se s vašim poslužiteljem.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Nije moguće doći do vašeg računala.</string>
     <string name="voice_diagnosis_failed">%1$s nije uspio pokrenuti poziv.</string>
-    <string name="voice_diagnosis_your_server_failed">Vaš poslužitelj nije uspio pokrenuti poziv.</string>
+    <string name="voice_diagnosis_your_server_failed">Vaše računalu nije moglo pokrenuti poziv.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI nije prihvatio ključ spremljen na ovaj %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Dodajte svoj ključ API za %1$s kako biste ovaj %2$s mogli koristiti za pozive.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">Ovaj telefon trenutno ne može pretvoriti govor u tekst. Pokušaj ponovno za koji trenutak.</string>
-    <string name="voice_error_microphone_denied">Dopustite pristup mikrofonu u postavkama za razgovor sa svojom sesijom.</string>
+    <string name="voice_error_microphone_denied">Dozvolite pristup mikrofonu u Postavkama da biste razgovarali s agentom.</string>
     <string name="voice_error_audio_format_unavailable">Zvučni format uređaja nije podržan.</string>
     <string name="voice_error_audio_engine_rejected">Nije moguće pokrenuti zvuk poziva. Pokušajte ponovno za trenutak.</string>
     <string name="voice_error_server_unsupported">Ovaj poslužitelj treba noviji OpenRho za glasovne pozive</string>
@@ -182,9 +182,9 @@
     <string name="voice_open_link_card_title">Otvoriti %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Sesija</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live prenosi zadatke izravno sesiji na zaslonu. Odaberite OpenAI kao pružatelja glasovnih usluga da biste koristili OpenRho sesiju.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s prenosi zadatke izravno sesiji na zaslonu. Promijenite glasovni model na GPT-Live da biste koristili OpenRho sesiju.</string>
+    <string name="voice_delegator_session_fallback">Razgovor</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live delegira izravno na razgovor na zaslonu. Odaberite pružatelja glasovnih usluga OpenAI da biste koristili OpenRho razgovor.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s delegira izravno na razgovor na zaslonu. Promijenite glasovni model u GPT-Live da biste koristili OpenRho razgovor.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
@@ -213,11 +213,11 @@
     <string name="voice_maker_says_unsupported">%1$s ne može čitati tim glasom.</string>
     <string name="voice_maker_says_maker_down">%1$s ne odgovara.</string>
     <string name="voice_maker_says_no_answer">%1$s nije odgovorio.</string>
-    <string name="voice_maker_needs_newer_openrho">Vaš poslužitelj treba noviji OpenRho.</string>
+    <string name="voice_maker_needs_newer_openrho">Vaše računalu treba noviji OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Ovo čita vaš %2$s.</string>
     <string name="voice_maker_writes_instead">%1$s Ovo je zapisao vaš %2$s.</string>
     <string name="voice_maker_error_broken">Zvuk nije dovršen</string>
-    <string name="voice_maker_error_needs_update">Ažuriraj OpenRho na poslužitelju</string>
+    <string name="voice_maker_error_needs_update">Ažurirajte OpenRho na svom računalu</string>
     <string name="voice_maker_sample_text">Bok, spreman sam pročitati vaše odgovore.</string>
     <string name="voice_maker_price_see">Cijena: pogledaj %1$s</string>
     <string name="voice_maker_price_free">Besplatno</string>
