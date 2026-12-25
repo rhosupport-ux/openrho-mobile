@@ -135,6 +135,7 @@ class VoiceRouteTests {
                 it.copy(
                     callLogID = logID,
                     startedTarget = state.target,
+                    startedSettings = store.withDependencies { CallSettings.now() },
                     activeRoute = route,
                     activeVoice = activeVoice,
                     diagnosesFailure = engine != VoiceEngine.grok,
@@ -226,6 +227,7 @@ class VoiceRouteTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 startedTarget = state.target,
+                startedSettings = store.withDependencies { CallSettings.now() },
                 activeRoute = if (probing) VoiceRoute.serverOpenAI(VoiceRoute.OpenAI.gptLive) else VoiceRoute.PhoneKey(VoiceEngine.gptLive),
                 activeVoice = CallVoice.marin,
                 diagnosesFailure = true,

@@ -203,6 +203,10 @@ extension HomeFeature {
          .settings(.experimentalFeatureApplied(.sessionLiveActivity, false)):
       return stopSessionActivity(&state)
 
+    case .settings(.restartCall):
+      guard state.sessionDetail?.voice != nil else { return .none }
+      return .send(.sessionDetail(.presented(.voice(.presented(.restartTapped)))))
+
     case .settings:
       return .none
 

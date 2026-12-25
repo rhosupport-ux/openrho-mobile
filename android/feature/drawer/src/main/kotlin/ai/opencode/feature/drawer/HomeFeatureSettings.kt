@@ -26,6 +26,7 @@ import ai.opencode.feature.settings.SettingsFeature.SettingsDelegate
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.feature.voice.VoiceRoutePreferences
+import ai.opencode.feature.voice.VoiceFeature
 
 /*
  * And the Settings half of `HomeFeature` and `SettingsPresentation`: Home presents
@@ -169,6 +170,12 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
             is SettingsDelegate.OpenSessionOnServer ->
                 Reduced(state.copy(settings = null), Effect.send(Action.Delegate(DelegateAction.SessionOnServerTapped(delegate.server, delegate.sessionID))))
             SettingsDelegate.OpenAtWorkNow -> Reduced(state)
+            SettingsDelegate.RestartCall ->
+                if (state.sessionDetail?.voice == null) {
+                    Reduced(state)
+                } else {
+                    Reduced(state, Effect.send(Action.detail(SessionFeature.Action.Voice(PresentationAction.Presented(VoiceFeature.Action.RestartTapped)))))
+                }
         }
         else -> Reduced(state)
     }

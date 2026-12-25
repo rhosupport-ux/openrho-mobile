@@ -343,9 +343,11 @@
         "ios/OpenCode/Core/RhoOrb/RhoOrbAtWork.swift",
         "ios/OpenCode/Core/RhoOrb/RhoOrbModel.swift",
         "ios/OpenCode/Core/RhoOrb/RhoOrbSmall.swift",
+        "ios/OpenCode/Voice/CallSettings.swift",
         "ios/OpenCode/Voice/LitOrb.swift",
         "ios/OpenCode/Voice/RhoOrbTunables.swift",
         "ios/OpenCode/Voice/RhoOrbView.swift",
+        "ios/OpenCodeTests/CallSettingsTests.swift",
         "ios/OpenCodeTests/LitOrbTests.swift",
         "ios/OpenCodeTests/RhoOrbTests.swift"
       ],

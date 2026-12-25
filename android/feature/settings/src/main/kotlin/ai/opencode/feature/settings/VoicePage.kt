@@ -11,6 +11,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.ThisDevice
+import ai.opencode.feature.voice.CallSetting
 import ai.opencode.feature.voice.ListenPlace
 import ai.opencode.feature.voice.VoiceCallSoundPack
 import ai.opencode.feature.voice.VoiceMakerPart
@@ -184,7 +185,10 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
             }
             VoicePart.Thinks -> settingsSection(key = "thinks", footer = footerText(if (state.talksFree) freeFooter else keySource.footer)) { ThinksRows(state, engine, store, voice, settings) }
             VoicePart.Speaks -> {
-                if (callVoice != null) settingsSection(key = "speaks", header = words.talk) { TalkVoiceRows(state, engine, callVoice, store, voice) }
+                if (callVoice != null) settingsSection(key = "speaks", header = words.talk) {
+                    TalkVoiceRows(state, engine, callVoice, store, voice)
+                    CallWaitsNote(store, CallSetting.Voice)
+                }
                 if (!showsMakers) {
                     settingsSection(key = "aloud", header = words.aloud, footer = if (readsAloud) footerText(readsFooter) else null) {
                         ReadsToggle(readsAloud, voice)
@@ -225,6 +229,7 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
                         SettingsButtonRow(stringResource(R.string.settings_voice_page_turns_realtime), onClick = { pickEngine(VoiceEngine.realtime, voice, settings) })
                     }
                 }
+                CallWaitsNote(store, CallSetting.Turns)
             }
         }
         settingsSection(key = "key", header = words.key, footer = footerText(words.keyFooter)) {
@@ -345,16 +350,22 @@ private fun ColumnScope.ThinksRows(
             stringResource(R.string.settings_voice_page_free_note),
             isPicked = state.talksFree,
         ) { voice.send(VoiceSettingsFeature.Action.TalkWaySelected(TalkWay.free)) }
+        if (state.talksFree) CallWaitsNote(store, CallSetting.Talk)
         SettingsDivider()
     }
-    if (state.showsProviderRow) VoiceProviderSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceProvider())) }
+    if (state.showsProviderRow) {
+        VoiceProviderSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceProvider())) }
+        CallWaitsNote(store, CallSetting.Provider)
+    }
     if (engine != null) {
         // RHOBEAR's own shows only while the connected server's catalog offers it.
         val providers = VoiceProvider.allCases + if (state.rhoOmniAvailable) listOf(VoiceProvider.rhobear) else emptyList()
         providers.flatMap { it.engines }.forEachIndexed { index, option ->
             if (index > 0 || state.showsProviderRow) SettingsDivider()
             val note = if (option == VoiceEngine.grok) stringResource(R.string.settings_voice_page_own_key_note, option.provider.displayName) else option.provider.displayName
-            ChoiceRow(option.title, note, option == engine && !state.talksFree) { pickEngine(option, voice, settings) }
+            val isPicked = option == engine && !state.talksFree
+            ChoiceRow(option.title, note, isPicked) { pickEngine(option, voice, settings) }
+            if (isPicked) CallWaitsNote(store, CallSetting.Talk)
         }
     }
     val server = state.connectedServer?.persistenceID
@@ -369,10 +380,12 @@ private fun ColumnScope.ThinksRows(
             options = listOf(SettingsMenuOption<String?>(null, serverDefault)) + state.availableRhoModels.map { SettingsMenuOption<String?>(it.id, it.name ?: it.id) },
             onSelect = { voice.send(VoiceSettingsFeature.Action.RhoVoiceModelSelected(server, it)) },
         )
+        CallWaitsNote(store, CallSetting.Model)
     }
     if (state.showsDelegatorRow) {
         SettingsDivider()
         VoiceDelegatorSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceDelegator)) }
+        CallWaitsNote(store, CallSetting.Delegator)
     }
 }
 

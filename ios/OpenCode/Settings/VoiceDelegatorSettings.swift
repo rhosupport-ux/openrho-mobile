@@ -93,6 +93,8 @@ struct VoiceDelegatorSettingsPage: View {
     store.delegatorRouteAvailability
   }
 
+  private var waits: some View { CallWaitsNote(.delegator) { send(.restartCall) } }
+
   private var filteredSessions: [OpenCodeSession] {
     let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !query.isEmpty else { return store.delegatorSessions }
@@ -137,6 +139,7 @@ struct VoiceDelegatorSettingsPage: View {
         ) {
           select(.builtIn)
         }
+        if !choice.usesOpenCodeSession { waits }
 
         modeRow(
           title: "OpenRho Chat",
@@ -163,6 +166,7 @@ struct VoiceDelegatorSettingsPage: View {
           ) {
             select(.automaticSession)
           }
+          if choice == .automaticSession { waits }
 
           modeRow(
             title: "Viewed Chat",
@@ -173,6 +177,7 @@ struct VoiceDelegatorSettingsPage: View {
           ) {
             select(.viewedSession)
           }
+          if choice == .viewedSession { waits }
 
           if let otherServerPick = store.crossServerPickedSession {
             modeRow(
@@ -205,6 +210,7 @@ struct VoiceDelegatorSettingsPage: View {
                 ) {
                   select(.pickedSession(.init(session: session, on: server)))
                 }
+                if isPicked { waits }
               }
             }
           } header: {

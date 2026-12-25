@@ -306,6 +306,11 @@ fun HomeFloatingCallWindow(store: StoreOf<HomeFeature.State, HomeFeature.Action>
     val call = rememberHomeCall(store)
     val showsCard = call?.observe { it.phase.showsCard }?.value
     FloatingCallWindow(if (call != null && showsCard == false) call else null)
+    // However Settings closes, a call whose gear opened it stands where it stood.
+    val showsSettings by store.observe { it.isSettingsShown }
+    LaunchedEffect(showsSettings) {
+        if (!showsSettings && call != null) call.send(VoiceFeature.Action.SettingsClosed)
+    }
 }
 
 /**

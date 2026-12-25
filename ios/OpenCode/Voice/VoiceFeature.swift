@@ -170,6 +170,11 @@ struct VoiceFeature {
     var connectedAt: Date?
     /// The target the model was configured with when the call started.
     var startedTarget: VoiceWorkTarget?
+    /// Settings › Voice as the call read it when it started (`CallSettings.changes`).
+    var startedSettings: CallSettings?
+    /// The stage the call stood on when its gear opened Settings: back there
+    /// when Settings closes.
+    var stageBeforeSettings: FloatingCallStage?
     /// No start has run yet: the call bar's appearance may start it. After
     /// that, only an explicit request (Try Again, Rejoin) starts it again.
     var awaitsFirstStart: Bool { startedTarget == nil && phase == .connecting }
@@ -550,6 +555,16 @@ struct VoiceFeature {
     /// or retry a failed one.
     case startIfNeeded
     case rejoinTapped
+    /// The call card's gear: Settings › Voice, the call going on as the orb.
+    case settingsTapped
+    /// Settings closed: a call its gear opened it from stands where it stood.
+    case settingsClosed
+    /// Settings › Voice, after a change that waits for the next call: hang up
+    /// and call again in the same chat.
+    case restartTapped
+    /// The restarted call's audio is down: its next call starts, unless it
+    /// was ended meanwhile.
+    case restartReady
     /// A failed call's Try Again.
     case tryAgainTapped
     case callDropped
@@ -919,6 +934,38 @@ struct VoiceFeature {
         state.captions = []
         state.clearLiveReply()
         return .send(.start)
+
+      case .settingsTapped:
+        state.stageBeforeSettings = state.floatingStage.stage
+        state.floatingStage.dragTarget = nil
+        state.floatingStage.stage = .orb
+        return .send(.delegate(.openVoiceSettings(.voice)))
+
+      case .settingsClosed:
+        guard let stage = state.stageBeforeSettings else { return .none }
+        state.stageBeforeSettings = nil
+        guard !state.phase.isTerminal, !state.floatingStage.isHeld, state.floatingStage.stage == .orb else { return .none }
+        state.floatingStage.stage = stage
+        return .none
+
+      case .restartTapped:
+        guard !state.phase.isTerminal else { return .none }
+        CallTrigger.restart.log()
+        // As a hang-up and a rejoin, without the orb leaving in between: the
+        // new call's instructions carry this call's tail as the previous call.
+        let finished = finish(&state, phase: .dropped)
+        state.phase = .connecting
+        state.previousEndedAt = now
+        state.captions = []
+        state.connectedAt = nil
+        state.startedSettings = nil
+        return .merge(finished, .run { send in
+          await voiceCall.end()
+          await send(.restartReady)
+        })
+
+      case .restartReady:
+        return state.phase.isTerminal ? .none : .send(.start)
 
       case let .callEvent(.serviceError(message)):
         return finish(&state, phase: .failed(VoiceCallUserMessage.sanitizeDisplayMessage(message, didConnect: true)))

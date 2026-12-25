@@ -53,6 +53,7 @@ extension VoiceFeature {
     // assumes they aren't looking.
     state.userLooking = false
     state.startedTarget = state.target
+    state.startedSettings = .now
     state.startedViewing = state.viewing
   }
 

@@ -353,6 +353,15 @@ carried up above the card's top still grows smoothly instead of jumping.
   sheet. The resting orb's face is placed with a bloom the size of the glass, so it
   fills the glass.
 
+**The gear beside the chevron opens Settings › Voice itself** (`settingsTapped`,
+`HomeFeature.State.settingsForCall`): the call goes on as the orb, one Back closes Settings, and the
+call stands where it stood (`stageBeforeSettings`). What a call reads once, as it starts, is
+`CallSettings`, kept as `startedSettings`. A choice in there saved during a call shows "Saved.
+Restart the call to use it." under its row with **Restart call** (`CallWaitsNote`), until the call is
+restarted, ends, or the choice is set back; what counts at once (call sounds, who reads answers aloud
+and how fast) shows nothing. Restart call (`restartTapped`) hangs up and calls again in the same chat
+with this call's tail as the previous call, as Rejoin does. Android's `CallSettings.kt` is the same.
+
 **The orb is our own (Rho).** A call shows `LitOrb` (`Voice/LitOrb.swift`): a ball of dots that
 fills its place, with light running through it. The light follows the moment and the voice that
 speaks, its colours come from the theme's accent, and muted all of it is red. Android's

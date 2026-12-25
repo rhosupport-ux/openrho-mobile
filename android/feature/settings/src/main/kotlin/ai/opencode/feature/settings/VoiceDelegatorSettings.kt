@@ -8,6 +8,7 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.voice.CallSetting
 import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.voice.VoiceDelegatorChoice
 import ai.opencode.feature.voice.VoiceDelegatorRouteAvailability
@@ -157,6 +158,7 @@ internal fun VoiceDelegatorSettingsPage(store: SettingsStore) {
                 title = stringResource(R.string.settings_delegator_built_in),
                 isSelected = !choice.usesOpenCodeSession || !isAvailable,
             ) { select(VoiceDelegatorChoice.BuiltIn) }
+            if (!choice.usesOpenCodeSession) CallWaitsNote(store, CallSetting.Delegator)
             SettingsDivider()
             ModeRow(
                 title = stringResource(R.string.settings_delegator_opencode_session),
@@ -174,11 +176,13 @@ internal fun VoiceDelegatorSettingsPage(store: SettingsStore) {
                     title = stringResource(R.string.settings_delegator_automatic),
                     isSelected = choice == VoiceDelegatorChoice.AutomaticSession,
                 ) { select(VoiceDelegatorChoice.AutomaticSession) }
+                if (choice == VoiceDelegatorChoice.AutomaticSession) CallWaitsNote(store, CallSetting.Delegator)
                 SettingsDivider()
                 ModeRow(
                     title = stringResource(R.string.settings_delegator_viewed_session),
                     isSelected = choice == VoiceDelegatorChoice.ViewedSession,
                 ) { select(VoiceDelegatorChoice.ViewedSession) }
+                if (choice == VoiceDelegatorChoice.ViewedSession) CallWaitsNote(store, CallSetting.Delegator)
                 if (otherServerPick != null) {
                     SettingsDivider()
                     ModeRow(title = otherServerPick.displayTitle, isSelected = true) {}
@@ -218,6 +222,7 @@ internal fun VoiceDelegatorSettingsPage(store: SettingsStore) {
                                 subtitle = if (folder.isEmpty() || folder == "/") null else folder,
                                 isSelected = picked?.sessionID == session.id && picked.serverID == serverID,
                             ) { select(VoiceDelegatorChoice.PickedSession(VoiceDelegatorChoice.Picked(session, server))) }
+                            if (picked?.sessionID == session.id && picked.serverID == serverID) CallWaitsNote(store, CallSetting.Delegator)
                         }
                     }
                 }

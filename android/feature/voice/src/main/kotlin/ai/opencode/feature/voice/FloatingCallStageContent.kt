@@ -183,6 +183,7 @@ private fun FloatingCallStageHeader(store: VoiceStoreOf, status: String, onMinim
     val title by store.observe { it.sessionTitle }
     val connectedAt by store.observe { it.connectedAt }
     val minimizeDescription = stringResource(R.string.voice_stage_minimize_description)
+    val settingsDescription = stringResource(ai.opencode.core.R.string.common_settings)
     Row(
         modifier.padding(start = 18.dp, end = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -204,6 +205,16 @@ private fun FloatingCallStageHeader(store: VoiceStoreOf, status: String, onMinim
             )
         }
         FloatingCallDuration(connectedAt, status, Modifier.padding(end = 4.dp))
+        Box(
+            Modifier
+                .size(48.dp)
+                .clickable(role = Role.Button) { store.send(VoiceFeature.Action.SettingsTapped) }
+                .openCodeTapTarget()
+                .semantics { contentDescription = settingsDescription },
+            contentAlignment = Alignment.Center,
+        ) {
+            OpenCodeIcon(SFSymbol.Gearshape, null, tint = OpenCodeTheme.colors.secondaryText, size = 20.dp)
+        }
         Box(
             Modifier
                 .size(48.dp)

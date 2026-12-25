@@ -136,6 +136,7 @@ fun SettingsView(store: SettingsStore, modifier: Modifier = Modifier) {
                             when (shown) {
                                 SettingsFeature.State.Root.settings -> SettingsRootPage(store)
                                 SettingsFeature.State.Root.whatsNew -> WhatsNewListPage(store)
+                                SettingsFeature.State.Root.voice -> VoiceSettingsView(store)
                             }
                         }
                     }

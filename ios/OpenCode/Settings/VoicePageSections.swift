@@ -117,6 +117,7 @@ struct VoiceSpeaksSections: View {
           LabeledContent("Voice", value: talkVoice)
         }
         .accessibilityIdentifier("voice-picker-row")
+        CallWaitsNote(.voice) { send(.restartCall) }
       }
     }
     Section {
@@ -206,6 +207,7 @@ struct VoiceTurnsSection: View {
               .accessibilityIdentifier("voice-turns-normal")
           }
         }
+        CallWaitsNote(.turns) { send(.restartCall) }
       } footer: {
         if turns.mode == .smart {
           Text("It listens to how you say it. A thinking pause does not end your turn, a finished sentence does. You can cut in at any time. Your next talk starts with this.")

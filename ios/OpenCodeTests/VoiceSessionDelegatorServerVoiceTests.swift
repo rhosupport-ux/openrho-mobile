@@ -58,6 +58,7 @@ extension VoiceSessionDelegatorTests {
 
     await pkBuiltInStore.send(.start) {
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.diagnosesFailure = true
       $0.usesDelegator = true
       $0.usesSessionDelegator = false
@@ -142,6 +143,7 @@ extension VoiceSessionDelegatorTests {
 
     await pkSessionStore.send(.start) {
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.diagnosesFailure = true
       $0.usesDelegator = false
       $0.usesSessionDelegator = true
@@ -259,6 +261,7 @@ extension VoiceSessionDelegatorTests {
       $0.callPlace = VoiceCallPlace(name: server.friendlyName, brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.usesDelegator = true
       $0.usesSessionDelegator = false
     }
@@ -348,6 +351,7 @@ extension VoiceSessionDelegatorTests {
       $0.callPlace = VoiceCallPlace(name: server.friendlyName, brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.usesDelegator = false
       $0.usesSessionDelegator = true
     }
@@ -468,6 +472,7 @@ extension VoiceSessionDelegatorTests {
       $0.callPlace = VoiceCallPlace(name: server.friendlyName, brand: .openCode)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.usesDelegator = false
       $0.usesSessionDelegator = true
     }
@@ -681,6 +686,7 @@ extension VoiceSessionDelegatorTests {
       $0.callPlace = VoiceCallPlace(name: server.friendlyName, brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.usesDelegator = false
       $0.usesSessionDelegator = true
     }

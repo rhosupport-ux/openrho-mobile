@@ -94,6 +94,8 @@ final class FloatingCallCenter {
   var landingButton: CGRect? {
     (isDrawerOpen ? drawerCallButton : nil).flatMap { $0.width > 0 ? $0 : nil }
   }
+  /// Settings › Voice as the floating call read it when it started; nil with no call.
+  var callSettings: CallSettings?
   /// The floating call's screen, safe area and resting size while its
   /// window shows one, for `restingOrb(composerTop:)`.
   var orbLayout: FloatingCallOrbLayout?
@@ -317,6 +319,7 @@ private struct FloatingCallSurface: View {
     .onDisappear {
       window?.touchArea = .none
       if center.orbLayout != nil { center.orbLayout = nil }
+      if center.callSettings != nil { center.callSettings = nil }
       if center.isLanding { center.isLanding = false }
       motion.stop()
       connect.stop()
@@ -326,6 +329,7 @@ private struct FloatingCallSurface: View {
     }
     // The keyboard raises the composer in one layout pass: glide after it.
     .animation(Motion.layout.animation(reduceMotion: reduceMotion), value: composerTop)
+    .onChange(of: store.phase.isTerminal ? nil : store.startedSettings, initial: true) { _, started in center.callSettings = started }
     .onChange(of: store.phase.isTerminal) { _, ended in if ended { leave() } }
     .onChange(of: motion.hasLanded) { _, landed in if landed, center.isLanding { center.isLanding = false } }
     .onChange(of: store.connectedAt != nil) { _, connected in

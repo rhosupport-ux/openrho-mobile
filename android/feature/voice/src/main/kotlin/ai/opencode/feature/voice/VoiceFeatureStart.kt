@@ -62,6 +62,7 @@ private fun beginCall(state: VoiceFeature.State): VoiceFeature.State {
             lastMove = null,
             userLooking = false,
             startedTarget = state.target,
+            startedSettings = CallSettings.now(),
             startedViewing = state.viewing,
         )
 }

@@ -370,6 +370,9 @@ struct HomeFeature {
     var serversRequest = 0
     /// The Voice page Settings opens at, from a failed call's card.
     var settingsVoicePage: VoiceSettingsPage?
+    /// Voice itself is the page Settings shows, opened from a running call's
+    /// gear: one Back is back at the call.
+    var settingsForCall = false
     /// Keys is pushed at once: an empty chat's Add a Key asked for it.
     var settingsKeys = false
     @Presents var sessionDetail: SessionFeature.State?
@@ -449,6 +452,7 @@ struct HomeFeature {
     mutating func showSettings(at voicePage: VoiceSettingsPage? = nil, keys: Bool = false) {
       whatsNew.isPresented = false
       settingsVoicePage = voicePage
+      settingsForCall = voicePage != nil && sessionDetail?.voice?.stageBeforeSettings != nil
       settingsKeys = keys
       isSettingsShown = true
     }

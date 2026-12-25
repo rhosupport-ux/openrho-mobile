@@ -305,6 +305,9 @@ class FloatingCallCenter {
     var hasCall by mutableStateOf(false)
         private set
 
+    /** Settings › Voice as the floating call read it when it started; null with no call. */
+    var callSettings by mutableStateOf<CallSettings?>(null)
+
     /** The hosts floating a call: one closing leaves the others'. */
     private val callAnchors = mutableSetOf<Any>()
 
@@ -452,10 +455,13 @@ fun FloatingCallWindow(
     DisposableEffect(Unit) {
         onDispose {
             center.noteCall(false, anchor)
+            center.callSettings = null
             content.touchArea = FloatingCallTouchArea.None
             content.last = null
         }
     }
+    val started = call?.observe { if (it.phase.isTerminal) null else it.startedSettings }?.value
+    SideEffect { if (center.callSettings != started) center.callSettings = started }
     val reduceMotion = rememberReduceMotion()
     // Waits for the landing up to 40 × 0.1 s before taking the window down.
     var expired by remember { mutableStateOf(false) }

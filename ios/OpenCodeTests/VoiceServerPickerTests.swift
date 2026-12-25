@@ -462,6 +462,7 @@ struct VoiceServerPickerTests {
       $0.diagnosesFailure = true
       $0.callPlace = VoiceCallPlace(name: "Studio", brand: .openAI)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeRoute = .server(.openAI(.gptLive))
     }
     await store.receive(.serverVoiceSupportUpdated(.supported)) {
@@ -525,6 +526,7 @@ struct VoiceServerPickerTests {
       $0.diagnosesFailure = true
       $0.callPlace = VoiceCallPlace(name: "My Mac", brand: .openAI)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeRoute = .server(.openAI(.gptLive))
     }
     await store.receive(.serverVoiceSupportUpdated(.supported)) {
@@ -595,6 +597,7 @@ struct VoiceServerPickerTests {
     await store.send(.start) {
       $0.diagnosesFailure = true
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
     }
     await store.receive(.callEvent(.connected)) {
       $0.phase = .live
@@ -645,6 +648,7 @@ struct VoiceServerPickerTests {
       $0.diagnosesFailure = true
       $0.callPlace = VoiceCallPlace(name: "My Mac", brand: .openAI)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeRoute = .server(.openAI(.gptLive))
     }
     await store.receive(.callEvent(.connected)) {

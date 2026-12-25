@@ -6,6 +6,7 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.voice.CallSetting
 import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.voice.VoiceProviderOption
 import ai.opencode.feature.voice.VoiceProviderState
@@ -131,6 +132,7 @@ internal fun VoiceProviderDetailPage(store: SettingsStore, opensAccount: Boolean
                 state = active.state,
             )
         }
+        item(key = "waits") { CallWaitsNote(store, CallSetting.Provider) }
         if (active.place == VoiceProviderOption.Place.Phone) {
             settingsSection(key = "account") {
                 SettingsRow(stringResource(R.string.settings_voice_api_key_title), symbol = null, value = state.keyBadgeTitle, onClick = openAccount)
@@ -226,6 +228,7 @@ internal fun VoiceProviderAccountPage(store: SettingsStore) {
         ) {
             VoiceKeyEditor(state, voice)
         }
+        if (isPicked) item(key = "waits") { CallWaitsNote(store, CallSetting.Provider) }
         if (state.hasOpenAIKey && !isPicked) {
             settingsSection(key = "use") {
                 SettingsButtonRow(stringResource(R.string.settings_voice_account_use_for_calls), onClick = {

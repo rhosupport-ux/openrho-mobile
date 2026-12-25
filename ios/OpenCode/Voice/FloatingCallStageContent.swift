@@ -80,6 +80,16 @@ struct FloatingCallStageContent: View {
       .accessibilityElement(children: .combine)
       FloatingCallDuration(store: store, status: status)
         .padding(.trailing, 4)
+      Button { store.send(.settingsTapped) } label: {
+        Image(systemName: "gearshape")
+          .font(.body)
+          .foregroundStyle(.secondary)
+          .frame(width: 44, height: 44)
+          .contentShape(.rect)
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("Settings")
+      .accessibilityIdentifier("floating-call-settings")
       Button(action: onMinimize) {
         Image(systemName: "chevron.down")
           .font(.body.weight(.semibold))
