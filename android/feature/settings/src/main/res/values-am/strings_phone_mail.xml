@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">በዚህ መሣሪያ (%1$s) ላይ ያለ ደብዳቤ</string>
+    <string name="settings_phone_mail_intro">ይህ መሣሪያ (%1$s) ደብዳቤዎን ራሱ ያመጣል፣ በእሱ ላይ ያለው ሞዴልም ምን እንደሚፈልግዎ ይነግርዎታል። ወደ እኛ ወይም ወደ ኮምፒውተርዎ ምንም አይላክም።</string>
+    <string name="settings_phone_mail_no_model">ሞዴል ያግኙ፣ ምን አስፈላጊ እንደሆነ ይነግርዎታል።</string>
+    <string name="settings_phone_mail_check">አሁን ይመልከቱ</string>
+    <string name="settings_phone_mail_checking">በመመልከት ላይ…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">የመጨረሻ እይታ፦ %1$s</string>
+    <string name="settings_phone_mail_by_itself">ራሱ ይመልከት</string>
+    <string name="settings_phone_mail_by_itself_footer">በግምት በየ15 ደቂቃው፣ ስልኩ ሳይንቀሳቀስ ሲቆይ ደግሞ ያነሰ። አንድ ነገር ሲፈልግዎ ማሳወቂያ ይደርስዎታል።</string>
+    <string name="settings_phone_mail_no_notices">የዚህ መተግበሪያ ማሳወቂያዎች ጠፍተዋል፣ ስለዚህ አይደርሱዎትም። በ Android ቅንብሮች ውስጥ ያብሯቸው።</string>
+    <string name="settings_phone_mail_matters">ይፈልግዎታል</string>
+    <string name="settings_phone_mail_unsorted">ገና አልተደረደረም</string>
+    <string name="settings_phone_mail_rest">አስቸኳይ ነገር የለም (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">ሞዴሉ እንዲህ ይላል፦ %1$s</string>
+    <string name="settings_phone_mail_no_sender">ላኪ የለም</string>
+    <string name="settings_phone_mail_no_subject">ርዕስ የለም</string>
+    <string name="settings_phone_mail_boxes">የደብዳቤ ሳጥኖች</string>
+    <string name="settings_phone_mail_add">የደብዳቤ ሳጥን ጨምር</string>
+    <string name="settings_phone_mail_address">የደብዳቤ አድራሻ</string>
+    <string name="settings_phone_mail_app_password">የመተግበሪያ የይለፍ ቃል</string>
+    <string name="settings_phone_mail_server">አገልጋይ፣ ለምሳሌ imap.example.com</string>
+    <string name="settings_phone_mail_port">ወደብ</string>
+    <string name="settings_phone_mail_reads_only">ያነባል ብቻ፦ በደብዳቤ ሳጥንዎ ውስጥ ምንም አይለወጥም፣ ደብዳቤዎችም ሳይነበቡ ይቆያሉ። የይለፍ ቃሉ በዚህ መሣሪያ (%1$s) ላይ ይቆያል።</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">የመተግበሪያ የይለፍ ቃል %1$s ለዚህ መተግበሪያ ብቻ የሚያዘጋጀው የይለፍ ቃል ነው። እዚያ በማንኛውም ጊዜ መሰረዝ ይችላሉ። በዚህ መሣሪያ (%2$s) ላይ ይቆያል።</string>
+    <string name="settings_phone_mail_make_password">በ%1$s እንዴት እንደሚሠራ</string>
+    <string name="settings_phone_mail_no_password_here">%1$s መተግበሪያዎችን በራሱ የመግቢያ ገጽ በኩል ብቻ ያስገባል። ይህ እዚህ ገና አይሠራም።</string>
+    <string name="settings_phone_mail_read_why">በ%1$s ምክንያቱን ያንብቡ</string>
+    <string name="settings_phone_mail_server_more">የደብዳቤ ኩባንያዎ የእርዳታ ገጽ የIMAP አገልጋዩን ይጠቅሳል። ወደቡ ሁልጊዜ ማለት ይቻላል 993 ነው።</string>
+    <string name="settings_phone_mail_remove">አስወግድ</string>
+    <string name="settings_phone_mail_remove_title">ይህ የደብዳቤ ሳጥን ይወገድ?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">የ%1$s የይለፍ ቃል እና በእሱ የተነበበው ሁሉ ይህን መሣሪያ (%2$s) ይለቃል። ደብዳቤዎ ባለበት ይቆያል።</string>
+    <string name="settings_phone_mail_keep">አቆይ</string>
+</resources>

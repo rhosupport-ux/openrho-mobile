@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">የክፍለ ጊዜ ሂደቶች</string>
     <string name="system_channel_session_updates">የክፍለ ጊዜ ዝማኔዎች</string>
     <string name="system_channel_shared_items">የተጋሩ ንጥሎች</string>
+    <string name="system_channel_mail">ደብዳቤ</string>
     <string name="system_channel_push_attention">እርስዎን ይፈልጋል</string>
     <string name="system_channel_push_finished">ተጠናቋል</string>
     <string name="system_channel_push_failed">አልተሳካም</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">ክፍለ-ጊዜዎች</string>
     <string name="system_share_pinned_header">የተሰኩ</string>
     <string name="system_share_recents_header">የቅርብ ጊዜ</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d ደብዳቤ ይፈልግዎታል</item>
+        <item quantity="other">%1$d ደብዳቤዎች ይፈልጉዎታል</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d አዲስ ደብዳቤ</item>
+        <item quantity="other">%1$d አዳዲስ ደብዳቤዎች</item>
+    </plurals>
+    <string name="system_mail_not_sorted">ገና አልተደረደረም። ምን አስፈላጊ እንደሆነ ለማየት ገጹን ይክፈቱ።</string>
 </resources>
