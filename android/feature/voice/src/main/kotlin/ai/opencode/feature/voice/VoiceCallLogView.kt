@@ -12,8 +12,6 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.motion.AmbientRate
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.rememberReduceMotion
-import ai.opencode.core.sharing.SharedKeys
-import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
@@ -64,7 +62,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -116,9 +113,6 @@ import kotlin.math.roundToInt
  *
  * @param onBack the top bar's Back.
  * @param onOpenCall pushes [VoiceCallReplayView] for a saved call.
- * @param onOpenWeb Developer Mode's Open on the Web; Diagnostics sit above Voice, so the host opens
- *     the page. `null` hides it.
- * @param onShareLink Developer Mode's Share Link; the host shares it. `null` hides it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -126,11 +120,8 @@ fun VoiceCallLogList(
     onBack: () -> Unit,
     onOpenCall: (VoiceCallLog) -> Unit,
     modifier: Modifier = Modifier,
-    onOpenWeb: (() -> Unit)? = null,
-    onShareLink: (() -> Unit)? = null,
 ) {
     val voiceCallLog = remember { dependency(VoiceCallLogClient) }
-    val developerMode by remember { shared(SharedKeys.developerMode).flow }.collectAsState()
     var logs by remember { mutableStateOf<List<VoiceCallLog>>(emptyList()) }
     var confirmingDeleteAll by remember { mutableStateOf(false) }
     var showsOptions by remember { mutableStateOf(false) }
@@ -145,28 +136,12 @@ fun VoiceCallLogList(
                 navigation = { OpenCodeTopBarBackButton(onClick = onBack) },
                 centerTitle = true,
                 actions = {
-                    if (developerMode || logs.isNotEmpty()) {
+                    if (logs.isNotEmpty()) {
                         Box {
                             IconButton(onClick = { showsOptions = true }, modifier = Modifier.testTag("diagnostics-history-options")) {
                                 OpenCodeIcon(SFSymbol.Ellipsis, contentDescription = stringResource(R.string.voice_call_history_options_description))
                             }
                             DropdownMenu(expanded = showsOptions, onDismissRequest = { showsOptions = false }) {
-                                if (developerMode) {
-                                    onOpenWeb?.let { open ->
-                                        DropdownMenuItem(
-                                            text = { Text("Open on the Web") },
-                                            leadingIcon = { OpenCodeIcon(SFSymbol.Safari, null) },
-                                            onClick = { showsOptions = false; open() },
-                                        )
-                                    }
-                                    onShareLink?.let { share ->
-                                        DropdownMenuItem(
-                                            text = { Text("Share Link") },
-                                            leadingIcon = { OpenCodeIcon(SFSymbol.SquareAndArrowUp, null) },
-                                            onClick = { showsOptions = false; share() },
-                                        )
-                                    }
-                                }
                                 if (logs.isNotEmpty()) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.voice_call_history_delete_all), color = OpenCodeTheme.colors.destructive) },
