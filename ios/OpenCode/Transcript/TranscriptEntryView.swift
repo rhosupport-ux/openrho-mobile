@@ -298,7 +298,8 @@ struct TranscriptEntryView: View {
         LinkPreviewReplyEnd(blocks: blocks, key: rowID ?? entry.id, entryID: entry.id, disclosure: disclosure) {
           ReplyActions(
             blocks: blocks, entryID: id,
-            onReport: { send(.reportReplyTapped(entryID: id, text: $0)) }
+            onReport: { send(.reportReplyTapped(entryID: id, text: $0)) },
+            onVote: { send(.voteTapped(entryID: id, text: $0, vote: $1)) }
           ) { send(.copyTextTapped($0)) }
         }
       }
@@ -1024,11 +1025,12 @@ private struct ReplyListenGlyph: View {
   }
 }
 
-/// Under a finished reply: copy the whole reply as Markdown, listen to it, or report it.
+/// Under a finished reply: copy the whole reply as Markdown, listen to it, give it a thumb, or report it.
 private struct ReplyActions: View {
   let blocks: [OpenCodeMarkdownBlock]
   let entryID: String
   var onReport: (String) -> Void = { _ in }
+  var onVote: (String, AnswerVote) -> Void = { _, _ in }
   var onCopy: (String) -> Void = { _ in }
   /// Injected by the transcript list; nil in previews and settings rows,
   /// where the Listen button stays hidden.
@@ -1084,6 +1086,7 @@ private struct ReplyActions: View {
       }
       // The bar takes the row while it reads.
       if !isReading {
+        ReplyVoteButtons(entryID: entryID) { onVote(OpenCodeMarkdownBlock.markdown(from: blocks), $0) }
         Button {
           onReport(OpenCodeMarkdownBlock.markdown(from: blocks))
         } label: {

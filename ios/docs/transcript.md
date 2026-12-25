@@ -511,6 +511,12 @@ change must keep, and the tests that pin them.
 - **Copy button**: a finished reply ends with one (`TranscriptEntry.replyEnd`) that
   copies the turn's text as Markdown (playing `.tap`); a running reply gets it when the
   session stops.
+- **Thumbs** (OpenRho, as in the desktop app): Good Answer and Bad Answer beside Copy and Listen
+  (`ReplyVoteButtons`). The thumb stays on the phone (`SharedKey.answerVotes`); when RHOBEAR's own
+  model wrote the reply (`writer(ofReply:)`) and the phone has an account, it also goes to
+  `/v1/models/feedback`. Bad Answer opens `AnswerVoteFeature`'s sheet: what was wrong, Include the
+  Answer (off), Send to RHOBEAR, and Try Again, which queues a message that names the answer by its
+  first line. `AnswerVoteTests`.
 - **Report This Reply** (OpenRho): the last button of that row opens `ReplyReportFeature`'s
   sheet. It shows exactly what leaves the phone, the reply (cut as it is sent) and the model
   that wrote it (`modelName(ofReply:)`: after a switch, the one before it), takes a reason and an

@@ -106,6 +106,7 @@ extension SessionFeature {
     switch action {
     case .shellOutput where state.shellOutput == nil,
          .replyReport where state.replyReport == nil,
+         .answerVote where state.answerVote == nil,
          .sessionSheet where state.sessionSheet == nil,
          .folderBrowser where state.folderBrowser == nil,
          .filesPage where state.filesPage == nil,
@@ -359,6 +360,7 @@ extension SessionFeature {
   private func coreChain(stream: Reduce<State, Action>) -> some Reducer<State, Action> {
     let shellOutput = ShellOutputFeature()
     let replyReport = ReplyReportFeature()
+    let answerVote = AnswerVoteFeature()
     let sessionSheet = SessionSheetFeature()
     let folderBrowser = FolderBrowserFeature()
     let filesPage = FilesPageFeature()
@@ -371,6 +373,10 @@ extension SessionFeature {
     .boxed()
     .ifLet(\.$replyReport, action: \.replyReport) {
       replyReport.boxed()
+    }
+    .boxed()
+    .ifLet(\.$answerVote, action: \.answerVote) {
+      answerVote.boxed()
     }
     .boxed()
     // Plain optional `.ifLet` (not `\.$sessionSheet`): `sessionSheet` runs
