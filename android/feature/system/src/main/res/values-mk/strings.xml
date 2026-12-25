@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Извршувања на сесии</string>
     <string name="system_channel_session_updates">Ажурирања на сесии</string>
     <string name="system_channel_shared_items">Споделени ставки</string>
+    <string name="system_channel_mail">Пошта</string>
     <string name="system_channel_push_attention">Бара внимание</string>
     <string name="system_channel_push_finished">Завршено</string>
     <string name="system_channel_push_failed">Неуспешно</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Сесии</string>
     <string name="system_share_pinned_header">Закачени</string>
     <string name="system_share_recents_header">Неодамнешни</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d порака ве бара</item>
+        <item quantity="other">%1$d пораки ве бараат</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d нова порака</item>
+        <item quantity="other">%1$d нови пораки</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Сè уште не е сортирано. Отворете ја страницата за да видите што е важно.</string>
 </resources>
