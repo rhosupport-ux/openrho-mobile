@@ -135,8 +135,6 @@ nonisolated struct RealtimeConnection: Sendable {
   var events: AsyncThrowingStream<RealtimeServerEvent, any Error>
   var send: @Sendable (RealtimeCommand) async throws -> Void
   var close: @Sendable () async -> Void
-  /// Negotiated grant expiry, when the transport has one before session.created.
-  var expiresAt: Date? = nil
 }
 
 nonisolated struct RealtimeClient: Sendable {
@@ -146,10 +144,9 @@ nonisolated struct RealtimeClient: Sendable {
 nonisolated extension RealtimeClient: DependencyKey {
   /// WebRTC first (`RealtimeRTC`); a WebSocket when WebRTC can't get
   /// through (see `LiveTransportChoice`). Grok Voice is WebSocket only: its
-  /// WebRTC isn't OpenAI's `/v1/realtime/calls`. Rho Omni is WebSocket only
-  /// too: it speaks Realtime over the gateway's Omni adapter.
+  /// WebRTC isn't OpenAI's `/v1/realtime/calls`.
   static let liveValue = Self(connect: { apiKey, config in
-    if config.engine == .grok || config.engine == .rhobearOmni {
+    if config.engine == .grok {
       return try await RealtimeSocket(apiKey: apiKey, config: config).open()
     }
     @Dependency(\.liveTransportChoice) var transportChoice
@@ -269,85 +266,20 @@ nonisolated enum RealtimeClientError: Error, LocalizedError {
 }
 
 actor RealtimeSocket {
-  typealias SocketOpener = @Sendable (URL, String) -> (URLSession, URLSessionWebSocketTask)
-  typealias Handshake = @Sendable (
-    URLSessionWebSocketTask,
-    URLSession,
-    @Sendable () async throws -> Void
-  ) async throws -> Void
-
   private let apiKey: String
   private let config: RealtimeSessionConfig
-  private let socketOpener: SocketOpener
-  private let handshake: Handshake
   private var task: URLSessionWebSocketTask?
   private var session: URLSession?
-  /// The negotiated Rho grant stays pinned to the account that created it until
-  /// this exact connection retires it. Replacement sockets own their own grants.
-  private var rhoVoice: RhoVoiceClient?
-  private var rhoConfiguration: RhoVoiceConfiguration?
-  private var rhoGrant: RhoVoiceSessionGrant?
 
-  init(
-    apiKey: String,
-    config: RealtimeSessionConfig,
-    socketOpener: @escaping SocketOpener = { URLSession.openVoiceWebSocket(url: $0, apiKey: $1) },
-    handshake: @escaping Handshake = { task, session, operation in
-      try await task.sendVoiceHandshake(session: session, named: "realtime.session_update", operation: operation)
-    }
-  ) {
+  init(apiKey: String, config: RealtimeSessionConfig) {
     self.apiKey = apiKey
     self.config = config
-    self.socketOpener = socketOpener
-    self.handshake = handshake
   }
 
   func open() async throws -> RealtimeConnection {
     let targetURL: URL
     let bearerToken: String
-    var negotiatedExpiry: Date?
-    if config.engine == .rhobearOmni {
-      // RHOBEAR Omni: the call-start snapshot negotiates every replacement.
-      // Settings changes cannot move this conversation to another account.
-      @Dependency(\.rhoVoice) var rhoVoice
-      guard let configuration = config.rhoConfiguration else { throw RhoVoiceError.notConfigured }
-      let grant: RhoVoiceSessionGrant
-      do {
-        grant = try await rhoVoice.createSession(configuration, RhoVoiceSessionRequest(
-          engine: VoiceEngine.rhobearOmni.rawValue,
-          brain: config.rhoTargetServerID == nil ? "conversation" : "openrho-session",
-          model: config.model == RealtimeSessionConfig.rhoDefaultModel ? nil : config.model,
-          voice: config.rhoVoiceID,
-          target: config.rhoTargetServerID.map {
-            RhoVoiceSessionRequest.Target(serverID: $0, sessionID: config.rhoTargetSessionID)
-          },
-          transport: "websocket",
-          audio: RhoVoiceSessionRequest.AudioFormats()
-        ))
-      } catch {
-        // A refused negotiation (limits, sign-in) is recorded only if this is
-        // still the configured account; an old call cannot poison a new one.
-        RhoVoiceEntitlement.recordFailure(error, configuration: configuration)
-        throw RealtimeClientError.closed(VoiceCallUserMessage.message(for: error))
-      }
-      self.rhoVoice = rhoVoice
-      self.rhoConfiguration = configuration
-      self.rhoGrant = grant
-      do {
-        try Task.checkCancellation()
-      } catch {
-        await retireRhoGrant()
-        throw error
-      }
-      guard case let .websocket(url, token, expiresAt) = grant.transport, url.scheme?.lowercased() == "wss" else {
-        // Retire an admitted grant even when this build cannot use its transport.
-        await retireRhoGrant()
-        throw RealtimeClientError.closed(RhoVoiceError.unsupportedTransport.errorDescription ?? "Unsupported transport.")
-      }
-      negotiatedExpiry = expiresAt
-      targetURL = url
-      bearerToken = token
-    } else if let server = config.serverVoice {
+    if let server = config.serverVoice {
       @Dependency(\.serverVoice) var serverVoice
       let transport: ServerVoiceTransportResponse
       do {
@@ -384,22 +316,21 @@ actor RealtimeSocket {
       bearerToken = apiKey
     }
 
-    let (session, task) = socketOpener(targetURL, bearerToken)
+    let (session, task) = URLSession.openVoiceWebSocket(url: targetURL, apiKey: bearerToken)
     self.session = session
     self.task = task
 
     do {
-      try await handshake(task, session) {
+      try await task.sendVoiceHandshake(session: session, named: "realtime.session_update") {
         try await self.send(.sessionUpdate(self.config))
       }
       // Cancellation can land after a cooperative handshake answers. Never
-      // return an abandoned connection or leave its admitted grant running.
+      // return an abandoned connection.
       try Task.checkCancellation()
     } catch {
       session.closeVoiceWebSocket(task)
       self.task = nil
       self.session = nil
-      await retireRhoGrant()
       throw error
     }
 
@@ -409,8 +340,7 @@ actor RealtimeSocket {
     return RealtimeConnection(
       events: events,
       send: { command in try await self.send(command) },
-      close: { await self.close() },
-      expiresAt: negotiatedExpiry
+      close: { await self.close() }
     )
   }
 
@@ -425,26 +355,6 @@ actor RealtimeSocket {
     session?.closeVoiceWebSocket(task)
     task = nil
     session = nil
-    await retireRhoGrant()
-  }
-
-  /// Idempotent per socket: closing an abandoned, failed, replaced, or hung-up
-  /// connection retires only its own grant with its own pinned account.
-  private func retireRhoGrant() async {
-    guard let rhoVoice, let rhoConfiguration, let rhoGrant else { return }
-    self.rhoVoice = nil
-    self.rhoConfiguration = nil
-    self.rhoGrant = nil
-    let sessionID = rhoGrant.sessionID
-    // A cancelled opening must still retire its admitted grant. Detached cleanup
-    // owns the bounded retry instead of inheriting the opening task's cancellation.
-    let cleanup = Task.detached {
-      if await rhoVoice.endSession(rhoConfiguration, sessionID) { return }
-      try? await Task.sleep(for: .milliseconds(100))
-      if await rhoVoice.endSession(rhoConfiguration, sessionID) { return }
-      AppLog.network.error("Rho voice end-session failed after one retry")
-    }
-    await cleanup.value
   }
 }
 

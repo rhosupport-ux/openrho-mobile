@@ -1,7 +1,6 @@
 // OpenRho origin: new file for OpenRho's rhobear-omni voice engine.
 package ai.opencode.feature.voice
 
-
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
@@ -64,7 +63,7 @@ internal class RhoOmniRoom private constructor(private val room: Room, private v
                 answers[call.requestId] = answer
                 events.trySend(RhoOmniServerEvent.FunctionCall(call.requestId, method, arguments))
                 try {
-                    val output = withTimeoutOrNull((RhoOmniChats.TOOL_SECONDS + 1).seconds) { answer.await() } ?: RhoOmniChats.failure("The computer did not answer in time.")
+                    val output = withTimeoutOrNull(RhoOmniChats.ANSWER_SECONDS.seconds) { answer.await() } ?: RhoOmniChats.failure("The computer has not answered yet. It may still get done.")
                     RhoOmniChats.problem(output)?.let { throw RpcError(FAILED, it) }
                     output
                 } finally {

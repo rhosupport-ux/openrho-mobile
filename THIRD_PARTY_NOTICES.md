@@ -16,7 +16,7 @@ The Android app contains the unmodified `llama-server` program of the llama.cpp 
 
 ## LiveKit
 
-The Android app contains the unmodified LiveKit Android SDK, release `2.32.0`. Copyright 2023-2026 LiveKit, Inc. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). It contains a build of WebRTC, Copyright (c) 2011 The WebRTC project authors, under the BSD 3-Clause License.
+The Android app contains the unmodified LiveKit Android SDK, release `2.32.0`, and the iPhone app the unmodified LiveKit Swift SDK, release `2.21.0`, with its `webrtc-xcframework` 150.7871.10 and `livekit-ffi-xcframework` 0.13.4. Copyright 2023-2026 LiveKit, Inc. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Each contains a build of WebRTC, Copyright (c) 2011 The WebRTC project authors, under the BSD 3-Clause License.
 
 ## three.js
 

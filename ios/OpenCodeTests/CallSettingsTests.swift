@@ -14,7 +14,7 @@ nonisolated private let session = OpenCodeSession(
 @Suite(.serialized)
 struct CallSettingsTests {
   private let started = CallSettings(
-    way: .ownKey, engine: .realtime, provider: .openAI, server: .automatic, delegator: .builtIn, voice: .marin, turns: VoiceTurns()
+    way: .ownKey, engine: .realtime, provider: .openAI, server: .automatic, delegator: .builtIn, voice: .marin, rhoVoice: "", turns: VoiceTurns()
   )
 
   private func changes(_ base: CallSettings, _ change: (inout CallSettings) -> Void) -> Set<CallSetting> {
@@ -34,6 +34,12 @@ struct CallSettingsTests {
     var live = started
     live.engine = .gptLive
     #expect(changes(live) { $0.turns = VoiceTurns(mode: .simple) }.isEmpty)
+    #expect(changes(live) { $0.rhoVoice = "v1" }.isEmpty)
+    // RHOBEAR Omni speaks with its own voices.
+    var omni = started
+    omni.engine = .rhobearOmni
+    #expect(changes(omni) { $0.rhoVoice = "v1" } == [.voice])
+    #expect(changes(omni) { $0.voice = .cedar }.isEmpty)
   }
 
   @Test func aFreeCallWaitsOnlyForAnotherWayToTalk() {

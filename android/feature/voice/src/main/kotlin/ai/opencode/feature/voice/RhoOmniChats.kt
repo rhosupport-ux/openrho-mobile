@@ -20,7 +20,7 @@ object RhoOmniChats {
     const val ANSWER_LIMIT = 14_000
 
     /** Rho waits 12 seconds. */
-    const val TOOL_SECONDS = 10
+    const val ANSWER_SECONDS = 11
 
     /** @throws OpenCodeClientError with the tool's own reason. */
     suspend fun run(name: String, arguments: JsonObject, directory: String, tool: suspend (name: String, arguments: JsonObject) -> String): String {

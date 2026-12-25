@@ -17,6 +17,7 @@ nonisolated struct CallSettings: Equatable, Sendable {
   var server: VoiceServerChoice
   var delegator: VoiceDelegatorChoice
   var voice: CallVoice
+  var rhoVoice: String
   var turns: VoiceTurns
 
   /// As they are saved now.
@@ -27,8 +28,9 @@ nonisolated struct CallSettings: Equatable, Sendable {
     @Shared(.voiceServerChoice) var server
     @Shared(.voiceDelegatorChoice) var delegator = .builtIn
     @Shared(.callVoice) var voice = .default
+    @Shared(.rhoVoice) var rhoVoice
     @Shared(.voiceTurns) var turns
-    return Self(way: way, engine: engine, provider: provider, server: server, delegator: delegator, voice: voice, turns: turns)
+    return Self(way: way, engine: engine, provider: provider, server: server, delegator: delegator, voice: voice, rhoVoice: rhoVoice, turns: turns)
   }
 
   /// What differs from `started`, as far as it changes a call that runs on these.
@@ -38,7 +40,7 @@ nonisolated struct CallSettings: Equatable, Sendable {
     if way == .free, started.way == .free { return changed }
     if provider != started.provider || server != started.server { changed.insert(.provider) }
     if delegator != started.delegator { changed.insert(.delegator) }
-    if voice != started.voice { changed.insert(.voice) }
+    if engine == .rhobearOmni ? rhoVoice != started.rhoVoice : voice != started.voice { changed.insert(.voice) }
     if engine == .realtime, turns != started.turns { changed.insert(.turns) }
     return changed
   }
@@ -56,6 +58,7 @@ struct CallWaitsNote: View {
   @Shared(.voiceServerChoice) private var server
   @Shared(.voiceDelegatorChoice) private var delegator = .builtIn
   @Shared(.callVoice) private var voice = .default
+  @Shared(.rhoVoice) private var rhoVoice
   @Shared(.voiceTurns) private var turns
 
   init(_ settings: CallSetting..., restart: @escaping () -> Void) {
@@ -65,7 +68,7 @@ struct CallWaitsNote: View {
 
   private var isWaiting: Bool {
     guard let started = FloatingCallCenter.shared.callSettings else { return false }
-    let saved = CallSettings(way: way, engine: engine, provider: provider, server: server, delegator: delegator, voice: voice, turns: turns)
+    let saved = CallSettings(way: way, engine: engine, provider: provider, server: server, delegator: delegator, voice: voice, rhoVoice: rhoVoice, turns: turns)
     return !saved.changes(from: started).isDisjoint(with: settings)
   }
 

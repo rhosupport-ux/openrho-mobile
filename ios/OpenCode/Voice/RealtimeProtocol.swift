@@ -58,9 +58,6 @@ nonisolated struct RealtimeSessionConfig: Equatable, Sendable {
   static let defaultModel = "gpt-realtime-2.1"
   /// Pinned rather than `grok-voice-latest`, as xAI recommends for production.
   static let grokModel = "grok-voice-3.0"
-  /// Rho Omni's model until the gateway's catalog pick exists: the server
-  /// chooses for the account's tier.
-  static let rhoDefaultModel = "rhobear-omni"
   var engine: VoiceEngine? = .realtime
   var model = Self.defaultModel
   var voice = CallVoice.default
@@ -85,17 +82,8 @@ nonisolated struct RealtimeSessionConfig: Equatable, Sendable {
   /// OpenCode Session Delegator: sends unbound spoken updates (`delegationID == nil`)
   /// via `session.instructions.append` and runs the 900 ms action-claim backstop.
   var unboundSpeechUsesInstructions = false
-  /// Rho Omni: the picked catalog voice ID, which is not a `CallVoice`. Nil
-  /// lets the gateway choose for the account.
+  /// RHOBEAR Omni: the picked voice's ID, which is not a `CallVoice`; nil is Rho's own.
   var rhoVoiceID: String? = nil
-  /// Rho Omni: the attached server's stable identity, sent as the session
-  /// target so delegations land in the right place. Never a URL or credential.
-  var rhoTargetServerID: String? = nil
-  /// The attached coding session, nil for a draft. Reconnects retain this target.
-  var rhoTargetSessionID: String? = nil
-  /// Immutable gateway/account pair captured at call start. Settings edits
-  /// never migrate an existing conversation to another origin or account.
-  var rhoConfiguration: RhoVoiceConfiguration? = nil
 
   func liveSessionConfig(input: [LiveInputMessage] = []) -> LiveSessionConfig {
     LiveSessionConfig(
@@ -140,28 +128,20 @@ nonisolated struct RealtimeSessionConfig: Equatable, Sendable {
       ]),
       "turn_detection": turns.detection(eagerness: turnEagerness),
     ]
-    // Rho automatic choices stay absent: the negotiated grant owns those
-    // defaults. Explicit catalog selections are still sent on the wire.
-    var output: [String: RealtimeJSON] = [:]
-    if engine != .rhobearOmni || rhoVoiceID != nil {
-      output["voice"] = .string(rhoVoiceID ?? voice.rawValue)
-    }
+    var output: [String: RealtimeJSON] = ["voice": .string(voice.rawValue)]
     if includeAudioFormat {
       input["format"] = .object(["type": .string("audio/pcm"), "rate": .number(24_000)])
       output["format"] = .object(["type": .string("audio/pcm"), "rate": .number(24_000)])
     }
-    var payload: [String: RealtimeJSON] = [
+    return .object([
       "type": .string("realtime"),
+      "model": .string(model),
       "instructions": .string(instructions),
       "output_modalities": .array([.string("audio")]),
       "tool_choice": .string("auto"),
       "tools": .array(tools.map(Self.toolJSON)),
       "audio": .object(["input": .object(input), "output": .object(output)]),
-    ]
-    if engine != .rhobearOmni || model != Self.rhoDefaultModel {
-      payload["model"] = .string(model)
-    }
-    return .object(payload)
+    ])
   }
 
   /// Grok Voice's documented shape: voice and turn detection at the top and no
