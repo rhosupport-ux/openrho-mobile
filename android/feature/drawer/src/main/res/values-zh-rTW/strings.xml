@@ -15,19 +15,21 @@
     <!-- For You: Catch Up where agents put up cards -->
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">關閉工作階段清單</string>
+    <string name="drawer_close_description">關閉聊天清單</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">刪除「%1$s」？</string>
-    <string name="drawer_delete_session_message">這會從伺服器刪除此工作階段，所有用戶端都將無法存取。</string>
-    <string name="drawer_new_session">新增工作階段</string>
+    <string name="drawer_delete_session_message">這會從伺服器移除這個聊天，所有用戶端都適用。</string>
+    <string name="drawer_new_session">新增聊天</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">聊天</string>
+    <string name="drawer_side_label">聊天或 Code</string>
     <string name="drawer_start_voice_call_description">開始語音通話</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">已封存</string>
     <string name="drawer_archived_search_placeholder">搜尋已封存項目</string>
-    <string name="drawer_archived_empty">沒有已封存的工作階段</string>
+    <string name="drawer_archived_empty">沒有已封存的聊天</string>
     <string name="drawer_no_results">無結果</string>
 
     <!-- Session row actions -->
@@ -53,20 +55,20 @@
     <string name="drawer_section_older">更早</string>
     <string name="drawer_show_all">全部顯示</string>
     <string name="drawer_all_projects">所有專案</string>
-    <string name="drawer_new_session_in_project">在 %1$s 中新增工作階段</string>
+    <string name="drawer_new_session_in_project">在 %1$s 中新增聊天</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="other">%1$d 個工作階段</item>
+        <item quantity="other">%1$d 個聊天</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">滑動瀏覽未讀和等待回應的工作階段</string>
+    <string name="drawer_catch_up_open_action">滑動檢視未讀和待處理的聊天</string>
     <string name="drawer_mark_all_read">全部標示為已讀</string>
     <string name="drawer_whats_new">最新消息</string>
     <string name="drawer_whats_new_hide">隱藏</string>
-    <string name="drawer_empty_title">沒有工作階段</string>
-    <string name="drawer_empty_message">點選「新增工作階段」開始。</string>
+    <string name="drawer_empty_title">還沒有聊天</string>
+    <string name="drawer_empty_message">點「新增聊天」開始一個。</string>
     <string name="drawer_search_no_results_title">找不到「%1$s」的結果</string>
     <string name="drawer_search_no_results_message">檢查拼字或換個關鍵字搜尋。</string>
-    <string name="drawer_load_more_description">正在載入更多工作階段</string>
-    <string name="drawer_load_more_failed">無法載入更多工作階段</string>
+    <string name="drawer_load_more_description">正在載入更多聊天</string>
+    <string name="drawer_load_more_failed">無法載入更多聊天</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">取消選取</string>
@@ -75,22 +77,22 @@
     </plurals>
     <string name="drawer_selection_more_options_description">更多選項</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="other">刪除 %1$d 個工作階段？</item>
+        <item quantity="other">刪除 %1$d 個聊天？</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">這會從伺服器刪除這些工作階段，所有用戶端都將無法存取。</string>
+    <string name="drawer_delete_sessions_message">這會將它們從伺服器移除，所有用戶端都適用。</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">未讀</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">開啟工作階段清單</string>
+    <string name="drawer_button_open_sessions_description">開啟聊天</string>
     <string name="drawer_button_hide_sidebar_description">隱藏側邊欄</string>
     <string name="drawer_button_show_sidebar_description">顯示側邊欄</string>
-    <string name="drawer_button_attention_state">有工作階段需要你回應</string>
-    <string name="drawer_button_unread_state">有未讀工作階段</string>
+    <string name="drawer_button_attention_state">有個聊天需要你輸入</string>
+    <string name="drawer_button_unread_state">未讀聊天</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">搜尋工作階段</string>
+    <string name="drawer_search_description">搜尋聊天</string>
     <string name="drawer_search_cancel_description">取消搜尋</string>
 
     <!-- Pin drop zone -->
@@ -135,19 +137,19 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">無法刪除「%1$s」</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="other">無法刪除 %1$d 個工作階段</item>
+        <item quantity="other">無法刪除 %1$d 個聊天</item>
     </plurals>
     <string name="drawer_archive_error">無法封存「%1$s」</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="other">無法封存 %1$d 個工作階段</item>
+        <item quantity="other">無法封存 %1$d 個聊天</item>
     </plurals>
     <string name="drawer_unarchive_error">無法取消封存「%1$s」</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="other">無法取消封存 %1$d 個工作階段</item>
+        <item quantity="other">無法取消封存 %1$d 個聊天</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">新增工作階段</string>
+    <string name="drawer_session_activity_new_session">新增聊天</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">剛剛</string>
@@ -163,11 +165,12 @@
     <string name="drawer_date_yesterday">昨天</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">幫我改善工作階段畫面。讓我看看你發現了什麼，並說明修改內容。</string>
+    <string name="drawer_appearance_preview_user_text">幫我改進聊天畫面。秀出你找到的問題，並說明要怎麼改。</string>
     <string name="drawer_appearance_preview_assistant_text">我在 `SessionView.swift` 找到了版面配置問題。對話紀錄和輸入區共用可用高度，所以可以用鍵盤來測試版面能否正常運作。</string>
     <string name="drawer_appearance_preview_changes_heading">我會調整的地方</string>
     <string name="drawer_appearance_preview_change_composer">讓輸入區保持在鍵盤上方。</string>
     <string name="drawer_appearance_preview_change_scroll">新文字出現時固定捲動位置。</string>
     <string name="drawer_appearance_preview_change_tools">讓**工具進度**一目了然。</string>
     <string name="drawer_notifications_change_error">無法變更通知設定，請再試一次。</string>
+    <string name="drawer_notifications_needs_newer_openrho">你的電腦需要更新版的 OpenRho。</string>
 </resources>

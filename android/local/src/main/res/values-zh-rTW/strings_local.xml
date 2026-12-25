@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">此聊天已不存在</string>
     <string name="local_chat_delete_failed">無法刪除這個工作階段</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">無法在這台 %1$s 上儲存此聊天</string>
     <string name="local_still_answering">還在回答中。請先停止，或再等一下。</string>
     <string name="local_answering_elsewhere">還在另一個工作階段中回答。請先停止那個，或再等一下。</string>
     <string name="local_text_only">這台 %1$s 上的模型只能讀文字。請傳到你的電腦。</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">你離開應用程式時，回答就停止了。這台 %1$s 上的模型只有在應用程式開啟時才能回答。</string>
     <string name="local_tool_stopped">已停止</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$s 還無法接手聊天。請在那邊更新 OpenRho。</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">無法將此聊天交給 %1$s。%2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">此聊天的模型已不在这台 %1$s 上。請改選其他模型。</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">登入已關閉，所以沒有任何變更。準備好後再點一次。</string>

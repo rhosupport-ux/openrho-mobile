@@ -13,11 +13,12 @@
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <!-- %1$s is the name of a branch -->
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <string name="session_pushed_sign_in">在你的電腦上登入 GitHub，這裡就會顯示檢查結果。</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">顯示執行中的子代理、腳本與 Shell</string>
     <string name="session_background_work_collapsed_description">已摺疊</string>
     <string name="session_background_work_expanded_description">已展開</string>
-    <string name="session_background_work_open_subagent_label">開啟子代理的工作階段</string>
+    <string name="session_background_work_open_subagent_label">開啟子代理的聊天</string>
     <string name="session_background_work_show_shell_label">顯示 Shell 的輸出</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
@@ -60,7 +61,8 @@
     <string name="session_delivery_steer">引導</string>
     <string name="session_delivery_queue">排入佇列</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">選擇工作階段的起始位置</string>
+    <string name="session_draft_project_choose_label">選擇聊天開始的位置</string>
+    <string name="session_draft_computer_choose">選擇電腦</string>
     <string name="session_project_choose_folder">選擇資料夾…</string>
     <string name="session_project_all_projects">所有專案</string>
     <string name="session_project_selected_description">已選取</string>
@@ -81,8 +83,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">無法重新命名</string>
     <string name="session_sheet_status_description">狀態</string>
-    <string name="session_rename_title">重新命名工作階段</string>
-    <string name="session_untitled_title">工作階段</string>
+    <string name="session_rename_title">重新命名聊天</string>
+    <string name="session_untitled_title">聊天</string>
     <string name="session_pin">釘選</string>
     <string name="session_pinned">已釘選</string>
     <string name="session_unread">未讀</string>
@@ -111,11 +113,11 @@
     <string name="session_timers_delete_title">要刪除此計時器嗎？</string>
     <string name="session_sheet_media">媒體</string>
     <string name="session_sheet_media_value">檔案與連結</string>
-    <string name="session_delete_session">刪除工作階段</string>
+    <string name="session_delete_session">刪除聊天</string>
     <string name="session_rename_placeholder">標題</string>
     <string name="session_auto_rename">自動重新命名</string>
     <string name="session_delete_confirm_title">刪除「%1$s」？</string>
-    <string name="session_delete_confirm_message">這會從伺服器移除此工作階段，所有用戶端都將無法存取。</string>
+    <string name="session_delete_confirm_message">這會從伺服器移除這個聊天，適用於所有用戶端。</string>
     <!-- Transcript -->
     <string name="session_move_to_background">移至背景</string>
     <string name="session_move_to_background_hint">讓目前的工作在背景繼續執行，讓代理程式讀取你的下一則訊息</string>
@@ -155,23 +157,23 @@
     <string name="session_dictation_preparing">正在準備口述輸入…</string>
     <string name="session_message_placeholder">訊息</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">返回主要工作階段</string>
-    <string name="session_header_open_from_catch_up_label">開啟工作階段並離開補看動態</string>
-    <string name="session_header_show_details_label">顯示工作階段詳細資訊</string>
+    <string name="session_back_to_main_description">返回主聊天</string>
+    <string name="session_header_open_from_catch_up_label">開啟聊天並離開補看動態</string>
+    <string name="session_header_show_details_label">顯示聊天詳細資料</string>
     <string name="session_header_syncing_description">同步中</string>
     <string name="session_header_last_known_description">上次已知狀態</string>
     <string name="session_menu_more_description">更多</string>
     <string name="session_unpin">取消釘選</string>
-    <string name="session_copy_session_id">複製工作階段 ID</string>
+    <string name="session_copy_session_id">複製聊天 ID</string>
     <string name="session_mark_as_read">標示為已讀</string>
     <string name="session_mark_as_unread">標示為未讀</string>
     <string name="session_unmute">取消靜音</string>
     <string name="session_menu_export_expanded_description">已展開</string>
     <string name="session_menu_export_collapsed_description">已摺疊</string>
-    <string name="session_info">工作階段資訊</string>
+    <string name="session_info">聊天資訊</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
-    <string name="session_load_failed_title">無法載入工作階段</string>
+    <string name="session_load_failed_title">無法載入聊天</string>
     <string name="session_location_share_failed_title">無法分享位置</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">停止此 Shell？</string>
@@ -270,6 +272,7 @@
     <string name="session_talk_stays_here">免費，不需要金鑰。你的語音會留在這台裝置上；只有文字會傳到這個對話。</string>
     <string name="session_talk_leaves">不需要金鑰。這台裝置目前還無法自己把你的語言語音轉成文字，所以改由它的語音服務在製造商的伺服器上處理。文字會傳到這個對話。</string>
     <string name="session_talk_needs_key">你選取的聲音尚未設定金鑰。在此之前你可以免費通話。</string>
+    <string name="session_talk_needs_update">你選的語音需要你的電腦裝較新的 OpenRho。在那之前你還是可以免費用語音。</string>
     <string name="session_start_voice_call_description">開始語音通話</string>
     <string name="session_model_level_default">預設</string>
 
@@ -283,7 +286,7 @@
     <string name="session_server_lost">%1$s 已關機或沒有網路</string>
     <string name="session_server_not_connected">%1$s 未連線</string>
     <string name="session_server_no_internet">你沒有連上網際網路</string>
-    <string name="session_server_chats_readable">你的聊天仍可在這裡閱讀</string>
+    <string name="session_server_chats_readable">你的聊天還是可以留在這裡看</string>
     <string name="session_server_maybe_closed">那裡的 OpenRho 可能已關閉</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">上次上線：%1$s</string>
@@ -302,31 +305,36 @@
     <string name="session_something_went_wrong_sentence">出了點問題。</string>
     <string name="session_load_earlier_failed">無法載入較早的訊息</string>
     <string name="session_move_to_background_failed">無法移至背景：%1$s</string>
-    <string name="session_move_failed_reason">無法移動工作階段</string>
+    <string name="session_move_failed_reason">無法移動聊天</string>
     <string name="session_delivery_waiting_to_send">等待傳送</string>
-    <string name="session_create_failed">無法建立工作階段。</string>
+    <string name="session_create_failed">無法建立聊天。</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">更新這台電腦的 OpenRho，才能在這裡開始新的對話。</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connectors_empty">這台電腦沒有提供任何連接器。</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">會多讀一點：%1$s 詞元</string>
+    <string name="session_chat_connectors_connect_hint">請在你的電腦上連線它。</string>
     <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">開著的項目會讓每個答案多一點：大約 %1$s 詞元。</string>
+    <string name="session_chat_connectors_free">全部關閉。開啟這個聊天需要的項目。每個都會讓每個答案多一點。</string>
     <string name="session_switch_agent_failed">無法切換代理程式：%1$s</string>
     <string name="session_switch_model_failed">無法切換模型：%1$s</string>
     <string name="session_pending_send_now_failed_details">無法立即傳送待傳訊息：%1$s</string>
     <string name="session_pending_cancel_failed_details">無法取消待傳訊息：%1$s</string>
     <string name="session_pending_queue_failed_details">無法將待傳訊息排入佇列：%1$s</string>
     <string name="session_stopped_before_sent">傳送前已中斷</string>
-    <string name="session_stop_failed">無法停止工作階段</string>
+    <string name="session_stop_failed">無法停止聊天</string>
     <string name="session_undo_message_failed">無法復原訊息：%1$s</string>
     <string name="session_revert_failed">無法重設</string>
     <string name="session_revert_failed_details">無法重設：%1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">無法重新命名工作階段</string>
-    <string name="session_sheet_compact_failed_title">無法精簡工作階段</string>
-    <string name="session_sheet_fork_failed_title">無法分支工作階段</string>
+    <string name="session_sheet_rename_failed_title">無法重新命名聊天</string>
+    <string name="session_sheet_compact_failed_title">無法精簡聊天</string>
+    <string name="session_sheet_fork_failed_title">無法分支聊天</string>
     <string name="session_sheet_save_export_failed">無法儲存匯出檔案</string>
-    <string name="session_sheet_export_failed_title">無法匯出工作階段</string>
+    <string name="session_sheet_export_failed_title">無法匯出聊天</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">伺服器不支援檔案</string>
@@ -339,19 +347,20 @@
         <item quantity="other">無法附加 %1$d 個檔案。</item>
     </plurals>
     <string name="session_large_upload_title">要上傳 %1$s 嗎？</string>
-    <string name="session_large_upload_message_one">「%1$s」檔案較大。上傳至你的伺服器後，就會傳送訊息。</string>
+    <string name="session_large_upload_message_one">「%1$s」是大型檔案。等上傳到你的電腦完成後，就會傳送訊息。</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="other">有 %1$d 個檔案較大。上傳至你的伺服器後，就會傳送訊息。</item>
+        <item quantity="other">%1$d 個檔案很大。等上傳到你的電腦完成後，就會傳送訊息。</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">新增工作階段</string>
+    <string name="session_new_session_title">新聊天</string>
     <string name="session_pasted_text_screen_title">貼上的文字</string>
     <string name="session_pasted_text_viewer_screen_title">貼上文字檢視器</string>
     <string name="session_context_summary">%2$s 的 %1$d%%</string>
     <string name="session_context_accessibility_value">共 %2$s 詞元，已使用 %1$d%%</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_no_models_title">還有一件事，在你的電腦上</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">無法更新輸出</string>
@@ -359,7 +368,7 @@
     <string name="session_shell_stop_failed">無法停止 Shell</string>
     <string name="session_quote_remove_description">移除引用</string>
     <string name="session_quote_comment_placeholder">新增留言（選填）…</string>
-    <string name="session_media_title">工作階段媒體</string>
+    <string name="session_media_title">聊天媒體</string>
     <string name="session_media_filter_media">媒體</string>
     <string name="session_media_filter_files">檔案</string>
     <string name="session_media_filter_links">連結</string>
@@ -371,11 +380,11 @@
     <string name="session_media_open_click_label">開啟</string>
     <string name="session_media_open_link_click_label">開啟連結</string>
     <string name="session_media_empty_media_title">沒有媒體</string>
-    <string name="session_media_empty_media_message">此工作階段中分享的圖片、影片和音訊會顯示在這裡。</string>
+    <string name="session_media_empty_media_message">在這個聊天中分享的圖片、影片和音訊都會顯示在這裡。</string>
     <string name="session_media_empty_files_title">沒有檔案</string>
-    <string name="session_media_empty_files_message">此工作階段中的文件和貼上的文字會顯示在這裡。</string>
+    <string name="session_media_empty_files_message">這個聊天的文件和貼上的文字會顯示在這裡。</string>
     <string name="session_media_empty_links_title">沒有連結</string>
-    <string name="session_media_empty_links_message">此工作階段中分享的網頁連結會顯示在這裡。</string>
+    <string name="session_media_empty_links_message">這個聊天中分享的網頁連結會顯示在這裡。</string>
     <string name="session_media_earlier_note">較早的訊息尚未載入。</string>
     <string name="session_media_load_earlier">載入較早的訊息</string>
     <string name="session_media_loading_earlier">載入中…</string>

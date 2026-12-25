@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_chat">開始聊天</string>
+    <string name="settings_phone_models_intro">不需要電腦也能回答。免費，也不用網際網路。你輸入的內容會留在這台 %1$s 上，除非你允許連接器使用。</string>
+    <string name="settings_phone_models_cannot_run">聊天模型無法在這台 %1$s 上執行。它們需要較新的處理器。語音模型則可以。</string>
     <string name="settings_phone_models_note_freed">已刪除 %1$s。%2$s 又有空間了。</string>
     <string name="settings_phone_models_note_deleted">已刪除 %1$s。</string>
     <string name="settings_phone_models_empty">這台 %1$s 上還沒有任何模型。</string>
