@@ -54,6 +54,7 @@ struct ComposerPersistenceTests {
     return TestStore(initialState: resolvedState) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       $0.uuid = .incrementing
       $0.continuousClock = ImmediateClock()
@@ -132,6 +133,7 @@ struct ComposerPersistenceTests {
     let firstStore = TestStore(initialState: initialState) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = firstLaunchPersistence
       $0.promptOutbox = PromptOutbox()
       $0.undeliveredPrompts = UndeliveredPrompts()
@@ -223,6 +225,7 @@ struct ComposerPersistenceTests {
     let secondStore = TestStore(initialState: relaunchedState) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       $0.composerPersistence = secondLaunchPersistence
       $0.promptOutbox = PromptOutbox()
@@ -271,6 +274,7 @@ struct ComposerPersistenceTests {
     let store = TestStore(initialState: initialState) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = persistence
       $0.promptOutbox = PromptOutbox()
       $0.undeliveredPrompts = UndeliveredPrompts()
@@ -369,6 +373,7 @@ struct ComposerPersistenceTests {
     let homeStore = TestStore(initialState: homeState) {
       HomeFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = persistence
       $0.homeSnapshotDate = .constant(Date(timeIntervalSince1970: 1_000_000))
     }
@@ -400,6 +405,7 @@ struct ComposerPersistenceTests {
     let appStore = TestStore(initialState: appState) {
       AppFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = persistence
       $0.shareInbox.removeTargets = { _ in }
       $0.systemIntegration.removeServer = { _ in }
@@ -461,7 +467,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 1
       $0.promptStates[firstID] = .init(requestEpoch: 1, admission: .sent)
       $0.optimisticPromptIDs = [firstID]
-      $0.items.append(.userText(id: firstID, text: "Ship durable outbox"))
+      $0.items.keep(.userText(id: firstID, text: "Ship durable outbox"))
       $0.lastSentItemID = firstID
       $0.sendGeneration = 1
       $0.updateWorkingRun(from: oldSignal)
@@ -503,7 +509,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 1
       $0.promptStates[firstID] = .init(requestEpoch: 1, admission: .sent)
       $0.optimisticPromptIDs = [firstID]
-      $0.items.append(.userText(id: firstID, text: "Ship durable outbox"))
+      $0.items.keep(.userText(id: firstID, text: "Ship durable outbox"))
       $0.isAwaitingReply = true
       $0.updateWorkingRun(from: oldSignal)
     }
@@ -566,7 +572,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 1
       $0.promptStates[firstID] = .init(requestEpoch: 1, admission: .sent)
       $0.optimisticPromptIDs = [firstID]
-      $0.items.append(.userText(id: firstID, text: "Already reached server"))
+      $0.items.keep(.userText(id: firstID, text: "Already reached server"))
       $0.isAwaitingReply = true
       $0.updateWorkingRun(from: oldSignal)
     }
@@ -617,7 +623,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 1
       $0.promptStates[firstID] = .init(requestEpoch: 1, admission: .sent)
       $0.optimisticPromptIDs = [firstID]
-      $0.items.append(.userText(id: firstID, text: "First prompt fails"))
+      $0.items.keep(.userText(id: firstID, text: "First prompt fails"))
       $0.lastSentItemID = firstID
       $0.sendGeneration = 1
       $0.updateWorkingRun(from: oldSignal)
@@ -670,7 +676,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 2
       $0.promptStates[secondID] = .init(requestEpoch: 2, admission: .sent)
       $0.optimisticPromptIDs = [firstID, secondID]
-      $0.items.append(.userText(id: secondID, text: "Second prompt drains without waiting"))
+      $0.items.keep(.userText(id: secondID, text: "Second prompt drains without waiting"))
       $0.lastSentItemID = secondID
       $0.sendGeneration = 2
       $0.updateWorkingRun(from: oldSignal)
@@ -706,8 +712,8 @@ struct ComposerPersistenceTests {
     await secondStore.send(.task) {
       let oldSignal = $0.workingRunSignal
       $0.optimisticPromptIDs = [firstID, secondID]
-      $0.items.append(.userText(id: firstID, text: "First prompt fails"))
-      $0.items.append(.userText(id: secondID, text: "Second prompt drains without waiting"))
+      $0.items.keep(.userText(id: firstID, text: "First prompt fails"))
+      $0.items.keep(.userText(id: secondID, text: "Second prompt drains without waiting"))
       $0.failedSends = [
         SessionFeature.FailedSend(
           pending: expectedFailedPending,
@@ -822,7 +828,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 1
       $0.promptStates[firstID] = .init(requestEpoch: 1, admission: .sent)
       $0.optimisticPromptIDs = [firstID]
-      $0.items.append(.userText(id: firstID, text: "Start in second project"))
+      $0.items.keep(.userText(id: firstID, text: "Start in second project"))
       $0.lastSentItemID = firstID
       $0.sendGeneration = 1
       $0.updateWorkingRun(from: oldSignal)
@@ -942,7 +948,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 1
       $0.promptStates[firstID] = .init(requestEpoch: 1, admission: .sent)
       $0.optimisticPromptIDs = [firstID]
-      $0.items.append(.userText(id: firstID, text: "Start in second project"))
+      $0.items.keep(.userText(id: firstID, text: "Start in second project"))
       $0.isAwaitingReply = true
       $0.updateWorkingRun(from: oldSignal)
     }
@@ -1029,7 +1035,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 1
       $0.promptStates[firstID] = .init(requestEpoch: 1, admission: .sent)
       $0.optimisticPromptIDs = [firstID]
-      $0.items.append(.userText(id: firstID, text: "Created before crash"))
+      $0.items.keep(.userText(id: firstID, text: "Created before crash"))
       $0.lastSentItemID = firstID
       $0.sendGeneration = 1
       $0.updateWorkingRun(from: oldSignal)
@@ -1109,7 +1115,7 @@ struct ComposerPersistenceTests {
       $0.nextPromptRequestEpoch = 1
       $0.promptStates[firstID] = .init(requestEpoch: 1, admission: .sent)
       $0.optimisticPromptIDs = [firstID]
-      $0.items.append(.userText(id: firstID, text: "Created before crash"))
+      $0.items.keep(.userText(id: firstID, text: "Created before crash"))
       $0.isAwaitingReply = true
       $0.updateWorkingRun(from: oldSignal)
     }
@@ -1159,6 +1165,7 @@ struct ComposerPersistenceTests {
     let store = TestStore(initialState: homeState) {
       HomeFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = persistence
       $0.openCodeClient.viewSession = { _, _, _ throws(OpenCodeClientError) in }
     }
@@ -1453,6 +1460,7 @@ struct ComposerPersistenceTests {
     let catchUpStore = TestStore(initialState: homeState) {
       HomeFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = persistence
       $0.openCodeClient.viewSession = { _, _, _ throws(OpenCodeClientError) in }
     }
@@ -1561,6 +1569,7 @@ struct ComposerPersistenceTests {
     let familyDedupStore = TestStore(initialState: homeState) {
       HomeFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.composerPersistence = persistence
       $0.promptOutbox = outbox
       $0.undeliveredPrompts = undelivered
@@ -1904,5 +1913,12 @@ struct ComposerPersistenceTests {
     await subagentCatchUpStore.send(.sessionDetail(.presented(.familyPicked(unreadSession.id))))
     #expect(subagentCatchUpStore.state.sessionDetail?.draft == "Earlier unread root draft\n\nUnread root card draft")
     await subagentCatchUpStore.skipInFlightEffects(strict: false)
+  }
+}
+
+private extension Array where Element == OpenCodeTranscriptItem {
+  /// A store that isn't exhaustive hands over the state after the change: the row may be there already.
+  mutating func keep(_ item: Element) {
+    if !contains(item) { append(item) }
   }
 }

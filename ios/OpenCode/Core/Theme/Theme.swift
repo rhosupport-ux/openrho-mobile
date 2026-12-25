@@ -735,6 +735,8 @@ nonisolated enum ThemePalette {
         let apply = {
           window.traitOverrides.appTheme = theme
           window.overrideUserInterfaceStyle = style
+          // Buttons, links, and sheets take the theme's accent, not system blue.
+          window.tintColor = theme == .system ? nil : ThemePalette.uiAccent
           window.updateTraitsIfNeeded()
         }
         if animated {

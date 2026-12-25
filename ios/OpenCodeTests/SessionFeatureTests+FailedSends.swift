@@ -21,6 +21,7 @@ extension SessionFeatureTests {
     attempt: @escaping @Sendable (Int) throws(OpenCodeClientError) -> Void
   ) -> TestStoreOf<SessionFeature> {
     TestStore(initialState: state) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.uuid = .incrementing
       $0.serverID = .incrementing
       $0.continuousClock = ImmediateClock()

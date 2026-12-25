@@ -701,6 +701,7 @@ struct SessionSwitchTests {
       cachedItems: [.userText(id: "c1", text: "Cached")]
     )
     let store = TestStore(initialState: detail) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.openCodeClient.answerOpeningReads()
       $0.continuousClock = ImmediateClock()
       $0.dictation.releaseHold = { _ in

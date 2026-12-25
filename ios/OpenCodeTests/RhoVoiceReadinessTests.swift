@@ -39,47 +39,23 @@ struct RhoVoiceReadinessTests {
     }
   }
 
-  @Test func coldLaunchRefreshesReadinessAndReconcilesRetiredPicks() async {
+  /// The gateway page is gone: the address and token it once asked for leave
+  /// the phone at launch, and nothing is asked with them.
+  @Test func coldLaunchTakesTheOldGatewaySignInAway() async {
     let restore = preserve(); defer { restore() }
     @Shared(.rhoVoiceCredential) var credential
-    @Shared(.rhoVoiceCatalogAnswer) var answer
-    @Shared(.rhoVoiceEntitlement) var entitlement
-    @Shared(.rhoVoiceUsage) var usage
-    @Shared(.rhoVoiceReadinessEpoch) var epoch
-    @Shared(.rhoVoiceModel) var model
-    @Shared(.rhoVoice) var voice
     @Shared(.savedServer) var savedServer
     $credential.withLock { $0 = RhoVoiceCredential(gateway: "https://voice.example", token: "secret") }
-    $answer.withLock { $0 = nil }
-    $entitlement.withLock { $0 = nil }
-    $model.withLock { $0 = "retired-model" }
-    $voice.withLock { $0 = "retired-voice" }
     $savedServer.withLock { $0 = nil }
-    let configuration = RhoVoiceConfiguration.current()!
-    let catalog = RhoVoiceCatalog(
-      engines: [RhoVoiceEngineInfo(id: "rho", models: [RhoVoiceModelInfo(id: "current-model")])],
-      voices: [RhoVoiceOption(id: "current-voice")]
-    )
-    let expectedUsage = RhoVoiceUsage(tiers: [])
     let store = TestStore(initialState: AppFeature.State()) { AppFeature() } withDependencies: {
-      $0.rhoVoice.catalog = { requested in
-        #expect(requested == configuration)
-        return .listed(catalog)
-      }
-      $0.rhoVoice.entitlement = { requested in
-        #expect(requested == configuration)
-        return .entitled(expectedUsage)
-      }
+      $0.rhoVoice.catalog = { _ in Issue.record("The old gateway was asked"); return .listed(.empty) }
+      $0.rhoVoice.entitlement = { _ in Issue.record("The old gateway was asked"); return .entitled(RhoVoiceUsage(tiers: [])) }
     }
 
     await store.send(.task)
-    await store.receive(.rhoVoiceReadinessRefreshed(epoch, configuration, .listed(catalog), .entitled(expectedUsage)))
-    #expect(answer == .listed(catalog))
-    #expect(entitlement == .entitled(expectedUsage))
-    #expect(usage == expectedUsage)
-    #expect(model.isEmpty)
-    #expect(voice.isEmpty)
     await store.finish()
+    #expect(credential == .empty)
+    #expect(RhoVoiceConfiguration.current() == nil)
   }
 
   @Test func aNewerProbeWinsOverAnOlderLaunchAnswer() async {
