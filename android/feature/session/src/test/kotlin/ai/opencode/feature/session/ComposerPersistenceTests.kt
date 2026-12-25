@@ -515,7 +515,7 @@ class ComposerPersistenceTests {
     @Test fun newSessionDraftSendPreservesDirectoryRestoresInProcessLaneAndReconcilesAfterCreateSession() = persistenceTest { h ->
         val secondProject = OpenCodeProject(id = "proj_2", name = "Second", directory = "/Users/kit/code/second")
         val createdSession = OpenCodeSession(
-            id = "ses_new_2", serverTitle = "New Chat", projectID = secondProject.id,
+            id = "ses_new_2", serverTitle = "New Session", projectID = secondProject.id,
             directory = secondProject.directory, updatedAt = Instant.ofEpochSecond(2_000),
         )
         val firstGate = Gate()
@@ -690,7 +690,7 @@ class ComposerPersistenceTests {
     @Test fun newSessionDraftKilledBetweenCreateSessionAndSettlementResumesCreatedSessionOnRelaunch() = persistenceTest { h ->
         val secondProject = OpenCodeProject(id = "proj_2", name = "Second", directory = "/Users/kit/code/second")
         val createdSession = OpenCodeSession(
-            id = "ses_created_after_post", serverTitle = "New Chat", projectID = secondProject.id,
+            id = "ses_created_after_post", serverTitle = "New Session", projectID = secondProject.id,
             directory = secondProject.directory, updatedAt = Instant.ofEpochSecond(2_500),
         )
         val sendGate = Gate()
