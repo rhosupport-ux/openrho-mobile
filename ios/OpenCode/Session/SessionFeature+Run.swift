@@ -125,7 +125,14 @@ extension SessionFeature {
         if !state.hasPendingLocalPrompt { state.isAwaitingReply = false }
         return publishCache(state)
       }
-      markFailed(pending, reason: chatRefusalMessage(error) ?? error.message, in: &state)
+      let reason = if sessionID == nil {
+        chatRefusalMessage(error) ?? error.message
+      } else if error.message == OpenCodeClientError.notFromAwayMessage {
+        chatNotOnThisDeviceMessage
+      } else {
+        error.message
+      }
+      markFailed(pending, reason: reason, in: &state)
       // Only clear Working when no other local send is still moving.
       if !state.hasMovingLocalPrompt { state.isAwaitingReply = false }
       haptics.play(.error)

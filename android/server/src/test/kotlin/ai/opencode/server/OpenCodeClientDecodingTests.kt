@@ -317,6 +317,35 @@ class OpenCodeClientDecodingTests {
         }
     }
 
+    /** From away the computer says how much of it is let in; that can change, so every list asks. */
+    @Test
+    fun theListSaysHowMuchOfTheComputerIsLetIn() = runTest {
+        for ((reach, onlyChats) in listOf("\"reach\":\"chats\"," to true, "\"reach\":\"other\"," to false, "" to false)) {
+            val fixture = WireFixture { request ->
+                when {
+                    request.path.endsWith("/api/info") -> Reply.Json(200, "{$reach\"version\":\"2.6.1\",\"pid\":1}")
+                    request.path.endsWith("/api/project") -> Reply.Json(200, "[]")
+                    request.path.endsWith("/active") -> Reply.Json(200, """{"data":{}}""")
+                    else -> Reply.Json(200, """{"data":[]}""")
+                }
+            }
+            withFixture(fixture) {
+                val away = OpenCodeServer(url = "${fixture.url}/v1/machines/m1/c", username = "", password = "")
+                repeat(2) { assertEquals(reach, onlyChats, OpenCodeClient.liveValue.homeSnapshot(away).onlyChats) }
+                assertEquals(2, fixture.requests.count { it.path.endsWith("/api/info") })
+            }
+        }
+    }
+
+    @Test
+    fun aRefusalFromAwayIsSaidInWords() = runTest {
+        val fixture = WireFixture { Reply.Json(403, """{"error":"machine_scope"}""") }
+        withFixture(fixture) {
+            val error = runCatching { OpenCodeClient.liveValue.getSession(fixture.server, "ses_a") }.exceptionOrNull() as OpenCodeClientError
+            assertEquals("The computer doesn’t allow this from away.", error.message)
+        }
+    }
+
     /** Step 1 only. */
     @Test
     fun completeHomeSnapshotResolvesActiveAncestryForOtherServersAndVoiceListing() = runTest {

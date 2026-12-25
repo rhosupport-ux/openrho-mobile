@@ -115,6 +115,8 @@ data class DrawerListRow(
     val grouped: Boolean = false,
     /** Session List Options: a session of another saved server, which opens by switching to it. */
     val remote: Boolean = false,
+    /** The computer lets in only single chats: none is deleted from here. */
+    val onlyChats: Boolean = false,
     /** Session List Options: the server's name, while the list holds several servers' sessions. */
     val serverLabel: String? = null,
 ) {
@@ -242,6 +244,8 @@ data class DrawerListModel(
     val projects: Map<String, DrawerProjectGroup> = emptyMap(),
     /** Grey rows for a first read, which may be over before anyone sees them. */
     val ghostsWait: Boolean = false,
+    /** The computer lets in only single chats: no project offers a new one. */
+    val onlyChats: Boolean = false,
 ) {
     /** Every item in display order. */
     val items: List<DrawerListItem> get() = order.flatMap { sections[it].orEmpty() }
@@ -343,6 +347,7 @@ data class DrawerListModel(
                 increasedContrast = inputs.increasedContrast,
                 checked = if (inputs.checkedIDs.isEmpty()) null else session.id in inputs.checkedIDs,
                 draggable = inputs.sessionList == null,
+                onlyChats = state.onlyChats,
             )
 
             fun header(kind: DrawerSectionHeaderKind, follows: Boolean): List<DrawerListItem> {
@@ -584,6 +589,7 @@ data class DrawerListModel(
                 ),
                 rows = rows,
                 ghostsWait = ghostsWait,
+                onlyChats = state.onlyChats,
                 headerFollows = headerFollows,
                 shortcuts = shortcuts,
                 archivedCount = archivedCount,

@@ -118,6 +118,8 @@ nonisolated extension OpenCodeClient {
     var hostname: String? = nil
     var paths: Paths? = nil
     var health: ServerHealthPayload? = nil
+    /// `chats` while a computer reached from away lets in only single chats.
+    var reach: String? = nil
 
     /// See `requestHealth`; `server.url` is the address that answered. A
     /// password, or a server with one address, needs nothing more. Without a

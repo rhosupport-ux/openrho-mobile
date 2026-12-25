@@ -149,7 +149,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
 
         Action.NewSessionTapped -> {
             // A draft is local; the server is only needed on first send. Only a confirmed outage blocks it.
-            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            if (state.onlyChats || state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
             val experiment = dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList)
             val listsOwnProject = sessionListOptionsOn(experiment, shared(ServerSharedKeys.savedServers).value.size) && state.drawerProjectServer == null
             val project = if (listsOwnProject) state.drawerProject else null
@@ -157,13 +157,13 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         }
 
         is Action.NewSessionAsked -> {
-            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            if (state.onlyChats || state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
             val s = state.leavingCatchUp().openingNewChat(reason = "you asked for something in Look Around")
             return Reduced(s.copy(sessionDetail = s.sessionDetail?.asking(action.text)))
         }
 
         is Action.NewSessionInProjectTapped -> {
-            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            if (state.onlyChats || state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
             val s = state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Chat")
             // A folder is Code's: the drawer follows it there.
             return Reduced(if (ai.opencode.server.chat.ChatSide.Chat in s.chatSides) s.copy(chatSide = ai.opencode.server.chat.ChatSide.Code) else s)
@@ -204,7 +204,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             // The install's first computer opens a new session in its home folder (where Downloads is), with
             // starter prompts, ready to send. With something already on screen it lands as any new computer does.
             val project = state.firstSessionProject
-            if (state.sessionDetail?.isDraft == false || state.catchUp != null) {
+            if (state.sessionDetail?.isDraft == false || state.catchUp != null || state.onlyChats) {
                 AppLog.app.info { "first computer keeps what is on screen projects=${state.projects.size}" }
                 return reduceDrawer(state, Action.PairedComputerOpened)
             }
@@ -291,7 +291,9 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         is Action.DrawerRowDropped -> return Reduced(dropPin(state, action.sessionID, action.pinnedIndex))
 
         is Action.DeleteSessionTapped -> {
-            val session = state.unsentDraft(action.sessionID)?.placeholderSession ?: state.sessions.firstOrNull { it.id == action.sessionID }
+            val unsent = state.unsentDraft(action.sessionID)?.placeholderSession
+            if (unsent == null && state.onlyChats) return Reduced(state)
+            val session = unsent ?: state.sessions.firstOrNull { it.id == action.sessionID }
             return Reduced(state.copy(pendingDeletion = session, deletionError = null))
         }
 

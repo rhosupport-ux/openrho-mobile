@@ -472,7 +472,7 @@ fun DrawerListView(
                         DrawerServerNoteRow(note, onAction = { store.send(HomeFeature.Action.ServerSwitchNoteActionTapped) })
                     }
                     is DrawerListItem.ProjectHeader -> current.projects[item.projectID]?.let { group ->
-                        val directory = if (group.remote) null else group.project.directory
+                        val directory = if (group.remote || current.onlyChats) null else group.project.directory
                         DrawerListProjectHeaderCell(
                             project = group.project,
                             serverLabel = group.serverLabel,

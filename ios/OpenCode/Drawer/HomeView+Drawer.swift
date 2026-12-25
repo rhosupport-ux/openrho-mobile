@@ -235,10 +235,12 @@ extension HomeView {
   /// for controls the bar holds.
   private func drawerControlsRaisedTargets(insets: EdgeInsets, footerBottom: CGFloat) -> some View {
     HStack(spacing: 0) {
-      Color.clear
-        .frame(width: drawerNewSessionWidth)
-        .contentShape(.rect)
-        .onTapGesture { if store.connectionStatus != .disconnected { startNewSessionFromDrawer() } }
+      if !store.onlyChats {
+        Color.clear
+          .frame(width: drawerNewSessionWidth)
+          .contentShape(.rect)
+          .onTapGesture { if store.connectionStatus != .disconnected { startNewSessionFromDrawer() } }
+      }
       Spacer(minLength: 0)
       if store.drawerShowsCallButton {
         Color.clear
@@ -263,7 +265,7 @@ extension HomeView {
   }
 
   func startNewSessionFromDrawer() {
-    guard store.connectionStatus != .disconnected else { return }
+    guard store.connectionStatus != .disconnected, !store.onlyChats else { return }
     DrawerKeyboardHold.cardWillChange()
     endSearch()
     closeSessionDrawer()
@@ -306,24 +308,26 @@ extension HomeView {
         // The Spacer is the gap: as an HStack item it would take a second
         // spacing beside the first, room New Chat's words need.
         HStack(spacing: 0) {
-          Button {
-            startNewSessionFromDrawer()
-          } label: {
-            DrawerNewSessionLabel()
-              .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-              // Dim the label, not the glass: a translucent pill lets the list
-              // rows scrolling under it read straight through.
-              .foregroundStyle(store.connectionStatus == .disconnected ? .tertiary : .primary)
-              .openCodeGlass(in: .capsule, interactive: true)
-              .openCodeTapTarget()
+          if !store.onlyChats {
+            Button {
+              startNewSessionFromDrawer()
+            } label: {
+              DrawerNewSessionLabel()
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                // Dim the label, not the glass: a translucent pill lets the list
+                // rows scrolling under it read straight through.
+                .foregroundStyle(store.connectionStatus == .disconnected ? .tertiary : .primary)
+                .openCodeGlass(in: .capsule, interactive: true)
+                .openCodeTapTarget()
+            }
+            .buttonStyle(.plain)
+            .disabled(store.connectionStatus == .disconnected)
+            .accessibilityLabel("New Chat")
+            .accessibilityShowsLargeContentViewer {
+              Label("New Chat", systemImage: "square.and.pencil")
+            }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { drawerNewSessionWidth = $0 }
           }
-          .buttonStyle(.plain)
-          .disabled(store.connectionStatus == .disconnected)
-          .accessibilityLabel("New Chat")
-          .accessibilityShowsLargeContentViewer {
-            Label("New Chat", systemImage: "square.and.pencil")
-          }
-          .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { drawerNewSessionWidth = $0 }
           Spacer(minLength: 12)
           DrawerFooterTrailing(store: store, openSettings: openSettings)
         }
