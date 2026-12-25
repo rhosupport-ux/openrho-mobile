@@ -152,6 +152,15 @@ extension SessionFeature {
     case let .requestDock(.permissionReplyTapped(id, reply, message)):
       return replyPermission(id: id, reply: reply, message: message, in: &state)
 
+    case let .requestDock(.guardAllowTapped(id, reply, answer)):
+      return allowGuarded(id: id, reply: reply, answer: answer, in: &state)
+
+    case let .guardChoice(action):
+      return guardChoice(action, in: &state)
+
+    case let .pushed(action):
+      return pushed(action, in: &state)
+
     case let .requestDock(.formSubmitTapped(id)):
       return submitForm(id: id, in: &state)
 
@@ -226,6 +235,24 @@ extension SessionFeature {
     let reason = reply == .reject ? message?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty : nil
     return respond(to: id, sessionID: request.sessionID, in: &state) { server throws(OpenCodeClientError) in
       try await openCodeClient.replyPermission(server, request.sessionID, id, reply, reason)
+    }
+  }
+
+  private func allowGuarded(
+    id: String,
+    reply: OpenCodePermissionReply,
+    answer: GuardAnswer,
+    in state: inout State
+  ) -> Effect<Action> {
+    guard let request = state.permissionRequests.first(where: { $0.id == id }), let question = request.question,
+          reply != .reject, canRespond(to: id, in: state),
+          state.requestDock.requestFailures[id]?.isSettled != true else { return .none }
+    // Never more than the card offers.
+    let level = answer.level ?? question.askedLevel
+    guard reply == .once || answer.scope == .chat
+      || answer.scope.map(question.scopes(level: level).contains) == true else { return .none }
+    return respond(to: id, sessionID: request.sessionID, in: &state) { server throws(OpenCodeClientError) in
+      try await openCodeClient.allowGuarded(server, request.sessionID, id, reply, answer)
     }
   }
 

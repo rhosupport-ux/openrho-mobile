@@ -72,7 +72,7 @@ extension LabCompareTests {
     try await reset(mode: "intro")
     _ = try await fixture(path: "/lab/folder-gone", body: ["directory": "/fixture/approval-playground/.worktrees/retry-path"])
     launch()
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     XCTAssertTrue(openSessions.waitForExistence(timeout: 20))
     tap(openSessions)
     let session = app.buttons.matching(NSPredicate(

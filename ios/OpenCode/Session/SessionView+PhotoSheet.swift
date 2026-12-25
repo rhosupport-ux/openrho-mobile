@@ -346,8 +346,8 @@ extension SessionView {
   private func keyboardDownSheetTop(composer: CGRect) -> CGFloat {
     let keyboard = DockedKeyboard.frameInScreen?.height ?? 0
     let safeBottom = scrollEdgeBridge.sendTransition.input?.window?.safeAreaInsets.bottom ?? 0
-    let gap = ComposerTunables.keyboardGap.value - ComposerTunables.restingBottomGap(windowBottom: composerSafeBottom ?? safeBottom)
-    let resting = composer.offsetBy(dx: 0, dy: max(keyboard - safeBottom + gap, 0))
+    let gap = ComposerTunables.keyboardGap.value - ComposerTunables.restingBottomGap(windowBottom: composerSafeBottom)
+    let resting = composer.offsetBy(dx: 0, dy: max(keyboard - safeBottom - ComposerTunables.tabsHeight + gap, 0))
     let lift = max(ComposerMorphTunables.leastLift.value, ModelPickerTunables.mediumMax.value - max(resting.height, 56))
     return resting.minY - lift
   }

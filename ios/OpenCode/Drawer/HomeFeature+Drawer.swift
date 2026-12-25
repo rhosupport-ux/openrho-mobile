@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -19,7 +21,10 @@ extension HomeFeature {
       // again now, so the one they open already has what's new.
       let likely = state.sessionsByPriority().prefix(Self.prefetchCount).map(\.id)
       // Ahead of any read still waiting out its delay.
-      return .merge(likely.map { refreshCachedTranscript(&state, $0, freshFor: 5, force: true) })
+      return .merge(
+        .merge(likely.map { refreshCachedTranscript(&state, $0, freshFor: 5, force: true) }),
+        readOtherServers(&state)
+      )
 
     case let .drawerRowPressed(sessionID):
       // The tap usually follows within a few hundred milliseconds.
@@ -58,6 +63,11 @@ extension HomeFeature {
       // .acceptedTranscriptUpdated, which publishes and persists once.
       return .send(.sessionDetail(.presented(.transcriptResponse(sessionID: sessionID, result, pageCursor: pageCursor))))
 
+    case let .chatSideTapped(side):
+      guard state.chatSides.count > 1, state.chatSide != side else { return .none }
+      state.chatSide = side
+      return .none
+
     case .newSessionTapped:
       // A draft is local; the server is only needed on first send, which
       // reports failure in the transcript. The event stream drops often on
@@ -65,8 +75,18 @@ extension HomeFeature {
       // Only a confirmed outage blocks it.
       guard state.connectionStatus != .disconnected else { return .none }
       state.leaveCatchUp()
-      state.sessionDetail = state.makeDraft(reason: "you tapped New Session")
+      let draft = state.openNewChat(reason: "you tapped New Chat")
+      state.sessionDetail = draft
       return .none
+
+    case let .newSessionAsked(text):
+      let opened = tryWhatsNew(.prompt(text), from: "look-around", &state)
+      state.sessionDetail?.composerFocusRequest += 1
+      return opened
+
+    case .serversRequested:
+      state.serversRequest += 1
+      return reduceDrawer(into: &state, action: .settingsTapped)
 
     case .drawerCallTapped:
       guard state.drawerShowsCallButton else { return .none }
@@ -79,13 +99,13 @@ extension HomeFeature {
       guard state.connectionStatus != .disconnected else { return .none }
       // The screen on top's own call: dictation yields first, and a pushed
       // subagent asks the root, which owns the call. No haptic here: the
-      // call's start plays it. The drawer stays open under the orb.
+      // call's start plays it. The drawer stays open under the orb. Without
+      // a voice, Talk's sheet says what to do now.
       if let detail = state.sessionDetail, detail.session != nil || detail.draftProject != nil {
-        CallTrigger.drawer.log()
         if let top = state.subagentStack.ids.last {
-          return .send(.subagentStack(.element(id: top, action: .voiceTapped)))
+          return .send(.subagentStack(.element(id: top, action: .talkTapped(.drawer))))
         }
-        return .send(.sessionDetail(.presented(.voiceTapped)))
+        return .send(.sessionDetail(.presented(.talkTapped(.drawer))))
       }
       // Nothing behind it to call: Start Voice Call's Last Viewed path.
       return openSystemDestination(.lastViewed, startsCall: true, trigger: .drawer, &state)
@@ -104,41 +124,35 @@ extension HomeFeature {
       return .none
 
     case .firstComputerPaired:
-      // The install's first computer opens a new session in its latest
-      // project, with starter prompts, ready to send. On a brand-new server
-      // with only a home folder (or no projects) and no root sessions, open
-      // a ready home draft with general starter prompts; if sessions already
-      // exist, or something is already on screen, land as any new computer does.
+      // The install's first computer opens a new session in its home folder
+      // (where Downloads is), with starter prompts, ready to send. With
+      // something already on screen it lands as any new computer does.
       guard state.sessionDetail?.isDraft != false, state.catchUp == nil else {
         AppLog.app.info("first computer keeps active screen projects=\(state.projects.count)")
         return reduceDrawer(into: &state, action: .pairedComputerOpened)
       }
-      if let project = state.firstSessionProject {
-        AppLog.app.info("first computer opens a ready session projects=\(state.projects.count)")
-        state.sessionDetail = state.makeDraft(directory: project.directory, reason: "you paired your first computer")
-        state.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters
-        return .none
-      }
-      // Counts non-child (root) sessions currently loaded in state.sessions.
-      let roots = state.sessions.filter { $0.parentID == nil }.count
-      guard roots == 0 else {
-        AppLog.app.info("first computer has no project to open projects=\(state.projects.count)")
-        return reduceDrawer(into: &state, action: .pairedComputerOpened)
-      }
-      let homeProject = state.projectsByRecency.first
-      let directory = state.defaultDirectory ?? homeProject?.directory
-      AppLog.app.info("first computer opens a ready home session projects=\(state.projects.count)")
+      let directory = state.firstSessionProject?.directory ?? state.defaultDirectory
+      @Shared(.startAnswers) var answers
+      AppLog.app.info("first computer opens a ready session projects=\(state.projects.count)")
       state.sessionDetail = state.makeDraft(directory: directory, reason: "you paired your first computer")
-      state.sessionDetail?.starterPrompts = SessionFeature.State.firstHomeSessionStarters
+      state.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters(hands: answers.hands)
       return .none
 
     case .drawerOpenRequestHandled:
       state.drawerOpenRequest = nil
       return .none
 
+    case let .closeSession(server, sessionID):
+      // Session List Options: Close on a chat in Open.
+      let key = server.persistenceID + "|" + sessionID
+      guard state.openSessionKeys.contains(key) else { return .none }
+      state.$openSessionKeys.withLock { $0.removeAll { $0 == key } }
+      return .none
+
     case let .sessionTapped(sessionID):
       // Navigation and cached transcripts do not require a live event stream.
       guard let session = state.sessions.first(where: { $0.id == sessionID }) else { return .none }
+      noteSessionOpened(session, into: &state)
       let moveReason = state.nextMoveReason
       if state.pendingSubagentPush?.parentID != sessionID { state.pendingSubagentPush = nil }
       // A subagent (a link, a notification, the voice agent) lands pushed
@@ -278,7 +292,9 @@ extension HomeFeature {
       }
       // A muted card leaves the stack unless it is the one on screen.
       state.reconcileCatchUp()
-      return .none
+      let sessionNotifications = sessionNotifications
+      let server = state.server
+      return .run { _ in await sessionNotifications.syncMuted(server) }
 
     case let .unhideSession(sessionID):
       let key = state.sessionKey(sessionID)
@@ -368,7 +384,7 @@ extension HomeFeature {
       }
       AppLog.network.notice("Rename failed: \(error.logSummary)")
       let detail = error.message.trimmingCharacters(in: .whitespacesAndNewlines)
-      state.deletionError = detail.isEmpty ? "Couldn’t rename session" : "Couldn’t rename session. \(detail)"
+      state.deletionError = detail.isEmpty ? "Couldn’t rename the chat" : "Couldn’t rename the chat. \(detail)"
       haptics.play(.error)
       return .run { send in
         try await clock.sleep(for: .seconds(3))
@@ -605,15 +621,15 @@ extension HomeFeature {
 
 /// The drawer's Call button: whether it's offered, and on what.
 extension HomeFeature.State {
-  /// The drawer offers a call (its orb floats above the open drawer): with
-  /// Voice set up, and with
+  /// The drawer offers a call (its orb floats above the open drawer), with
+  /// or without a voice set up, while there is
   /// something to call: the session or project draft behind the drawer, or
   /// the session Start Voice Call's Last Viewed path would open. A draft
   /// with no project and no session to fall back on offers none, rather
   /// than opening a project picker behind the drawer.
   var drawerOffersCall: Bool {
     guard let detail = sessionDetail else { return lastViewedOrNewestSession != nil }
-    guard detail.isVoiceAvailable else { return false }
+    guard detail.offersTalk else { return false }
     return detail.session != nil || detail.draftProject != nil || lastViewedOrNewestSession != nil
   }
 

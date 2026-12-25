@@ -1,0 +1,110 @@
+{
+  "app": "OpenRho for phones (iPhone and Android)",
+  "parts": {
+    "1": {
+      "state": "yes",
+      "proof": "ios/OpenCode/Server/OpenCodeClient.swift",
+      "android": "android/server/src/main/kotlin/ai/opencode/server/OpenCodeClient.kt"
+    },
+    "2": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: done, ios/OpenCode/Session/TalkSetup.swift. Android: the wave in the empty message box; calls are not in the first version"
+    },
+    "3": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: pause, 15 seconds and speeds while it reads aloud; the RHOBEAR voice first in the list. Android: two-way talk in the first version, and pause, 15 seconds and speeds while it reads aloud"
+    },
+    "4": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: models that run on the phone; adding a provider or your own address. Android: models that run on the phone; adding a provider or your own address"
+    },
+    "5": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: a page of their own, also away from home; connectors that run on the phone. Android: a page of their own, also away from home; connectors that run on the phone"
+    },
+    "6": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: pages for agents, skills and memory with search; memory only at home. Android: pages for agents, skills and memory with search; memory only at home"
+    },
+    "7": {
+      "state": "later",
+      "date": "2027-03-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: everything for sale; store rules decide what a phone may sell. Android: everything for sale; store rules decide what a phone may sell"
+    },
+    "8": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: parts that are switched off today and not shown: choosing the agent, hiding models, sounds. Android: parts that are switched off today and not shown: choosing the agent, hiding models, sounds"
+    },
+    "9": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: the circle, the check and the confetti, as one component. Android: the circle, the check and the confetti, as one component"
+    },
+    "10": {
+      "state": "yes",
+      "proof": "ios/OpenCode/Settings/Account/AccountView.swift",
+      "android": "android/app/src/main/kotlin/ai/opencode/app/AppFeatureAccount.kt"
+    },
+    "11": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: a comparison of every screen with the house look. Android: a comparison of every screen with the house look"
+    },
+    "12": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "iPhone: the dithered orb behind the empty chat. Android: the dithered orb behind the empty chat"
+    },
+    "13": {
+      "state": "yes",
+      "proof": "THIRD_PARTY_NOTICES.md",
+      "android": "THIRD_PARTY_NOTICES.md"
+    },
+    "14": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "Both: the opening is there; who we are, what do you do, samples to try and pairing as a choice are being drawn"
+    },
+    "15": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "Both: being drawn; the phone shows no price or buy button for what the app stores don't sell"
+    },
+    "16": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "Both: providers' marks are there; connectors' and our own products' icons are not"
+    },
+    "17": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "Both: choosing the dithered picture and the waves"
+    },
+    "18": {
+      "state": "later",
+      "date": "2027-01-31",
+      "who": "phone 1.1",
+      "missing": "Both: nothing is sold in the phone apps yet; it comes with the plans"
+    }
+  }
+}

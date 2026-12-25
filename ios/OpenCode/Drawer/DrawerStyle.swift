@@ -212,12 +212,12 @@ nonisolated extension DrawerTunables {
   static let searchGap = Tunable<CGFloat>("drawer.header.searchGap", "Title to search", default: 12, in: 0...32, step: 1)
   static let titleFont = Tunable<DrawerTextStyle>("drawer.header.font", "Title text", default: .title)
   static let footerHeight = Tunable<CGFloat>("drawer.footer.height", "Button height", default: 50, in: 44...64, step: 1)
-  static let footerPadding = Tunable<CGFloat>("drawer.footer.padding", "New Session padding", default: 18, in: 8...32, step: 1)
-  /// New Session's symbol starts as far from the pill's end as it sits from
+  static let footerPadding = Tunable<CGFloat>("drawer.footer.padding", "New Chat padding", default: 18, in: 8...32, step: 1)
+  /// New Chat's symbol starts as far from the pill's end as it sits from
   /// the top: `(height − glyph) / 2` less the symbol's own side bearing, both
   /// scaled with the text (OC-477).
-  static let footerGlyphBearing = Tunable<CGFloat>("drawer.footer.glyphBearing", "New Session glyph bearing (pt)", default: 2.75, in: -4...8, step: 0.25)
-  static let footerGlyphRise = Tunable<CGFloat>("drawer.footer.glyphRise", "New Session glyph lift (pt)", default: 0.75, in: -3...3, step: 0.25)
+  static let footerGlyphBearing = Tunable<CGFloat>("drawer.footer.glyphBearing", "New Chat glyph bearing (pt)", default: 2.75, in: -4...8, step: 0.25)
+  static let footerGlyphRise = Tunable<CGFloat>("drawer.footer.glyphRise", "New Chat glyph lift (pt)", default: 0.75, in: -3...3, step: 0.25)
 
   // The list's style beyond spacing (Sidebar Style, below). Each default is
   // what shipped, and each takes the shipped code path at its default.
@@ -418,12 +418,19 @@ struct RecentRowMenu<Items: View>: ViewModifier {
 nonisolated enum DrawerSectionHeaderKind: Hashable, Sendable {
   case pinned
   case recents
+  /// Session List Options: the chats opened and not closed since.
+  case open
+  /// Session List Options: Recents grouped by day.
+  case today
+  case yesterday
+  case older
 }
 
 /// Marks a Pinned or Recents section header cell so `DrawerPinDrag` can measure
 /// and shift section headers in lockstep with session rows.
 enum DrawerSectionHeaderTag {
   final class MarkerView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var kind: DrawerSectionHeaderKind = .recents
   }
 }

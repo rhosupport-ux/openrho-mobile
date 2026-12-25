@@ -85,7 +85,7 @@ static float resonanceShell(constant ResonanceUniforms &u, float2 q) {
 }
 
 static float3 resonancePaper(constant ResonanceUniforms &u) {
-  return mix(float3(0.9647, 0.9647, 0.9569), float3(0.0), u.mark.w);
+  return mix(float3(1.0), float3(0.0627, 0.0980, 0.1804), u.mark.w);
 }
 static float3 resonanceInk(constant ResonanceUniforms &u) {
   return mix(float3(0.067, 0.067, 0.075), float3(0.97, 0.97, 0.98), u.mark.w);
@@ -94,9 +94,8 @@ static float3 resonanceEmber(constant ResonanceUniforms &u) {
   return mix(float3(0.72, 0.24, 0.14), float3(0.87, 0.35, 0.23), u.mark.w);
 }
 
-// Rho, a premultiplied still of the orb, over the field.
-static float3 resonanceMarkOver(constant ResonanceUniforms &u, float3 colIn, float2 p, texture2d<float> orb) {
-  constexpr sampler smp(filter::linear, address::clamp_to_zero);
+// The light around the orb, which SwiftUI draws over the field.
+static float3 resonanceMarkOver(constant ResonanceUniforms &u, float3 colIn, float2 p) {
   float3 col = colIn;
   float wc = resonanceSat(u.st.z), we = resonanceSat(u.st.w);
   float vis = u.sb.w;
@@ -108,9 +107,7 @@ static float3 resonanceMarkOver(constant ResonanceUniforms &u, float3 colIn, flo
   float bloom = wc * (0.085 + 0.2 * exp(-u.ev.y * 1.4)) * exp(-away / (0.6 * r));
   col = mix(col, mix(float3(1.0), float3(0.92, 0.93, 1.0), u.mark.w), resonanceSat(bloom) * vis);
   col = mix(col, resonanceEmber(u), we * 0.12 * exp(-away / (0.52 * r)) * vis);
-
-  float4 still = orb.sample(smp, q / (2.0 * r) + 0.5) * vis;
-  return col * (1.0 - still.a) + still.rgb;
+  return col;
 }
 
 kernel void resonanceCells(constant ResonanceUniforms &u [[buffer(0)]],
@@ -265,8 +262,7 @@ kernel void resonanceCells(constant ResonanceUniforms &u [[buffer(0)]],
 
 fragment float4 resonanceFragment(float4 position [[position]],
                                   constant ResonanceUniforms &u [[buffer(0)]],
-                                  const device ResonanceCell *cells [[buffer(1)]],
-                                  texture2d<float> orb [[texture(0)]]) {
+                                  const device ResonanceCell *cells [[buffer(1)]]) {
   float k = u.res.z;
   float s = u.sb.z;
   float2 mc = u.mark.xy;
@@ -306,7 +302,7 @@ fragment float4 resonanceFragment(float4 position [[position]],
 
   float3 tone = mix(resonanceInk(u), resonanceEmber(u), warm);
   col = mix(col, tone, resonanceSat(cov + glow));
-  col = resonanceMarkOver(u, col, p, orb);
+  col = resonanceMarkOver(u, col, p);
 
   // Over the camera only the needles are drawn, premultiplied.
   float oa = resonanceSat(cov + glow);

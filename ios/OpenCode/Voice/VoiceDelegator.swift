@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Dependencies
 import Foundation
 
@@ -8,10 +10,10 @@ import Foundation
 /// app; only its effects do (navigation, Voice messages in sessions).
 nonisolated enum VoiceDelegator {
   static let model = "gpt-6.1-sol"
-  /// Model rounds per request: a backstop for a run stuck in a loop, set well
-  /// above what real work takes (a few waits on a long job used up 8). The
-  /// last round asks for an answer instead of giving up.
-  static let maxRounds = 50
+  /// There is no round limit. A run is stuck when one call has come back with
+  /// the same result this many times; real work changes what it sees. The
+  /// round after that asks for an answer instead of giving up.
+  static let stuckRepeats = 50
   /// Sent with the last round's tool results.
   static let lastRoundNote = "That was your last tool round for this request. Answer now without tools: say what you did and where the work stands."
   /// The answer when even the last round asked for more tools.
@@ -27,8 +29,8 @@ nonisolated enum VoiceDelegator {
 #endif
 
   static let instructions = """
-  You are the delegator behind a voice assistant for OpenCode, a coding agent.
-  The user talks to a voice agent in a phone app that shows ONE OpenCode session at a time. The voice agent hands you what the user asked; you act with tools and reply with what the voice agent should say.
+  You are the delegator behind a voice assistant for OpenRho, a coding agent.
+  The user talks to a voice agent in a phone app that shows ONE OpenRho session at a time. The voice agent hands you what the user asked; you act with tools and reply with what the voice agent should say.
 
   You manage sessions; you never write code yourself. Coding work happens by sending a message to a session, whose own agent does the work.
   - "This session", "here", "it" mean the session the call is on, the one the app shows (given in each request).
@@ -47,7 +49,7 @@ nonisolated enum VoiceDelegator {
   - What a session already wrote, you read; never ask it to restate or recap it. A [truncated: …] marker means more text exists, not that the reply is broken: call read_session with its message_id before answering about it. Never tell the user a reply is cut off, truncated, or unavailable.
   - When the user wants an answer now and you asked a session to produce it, wait_for_session before you answer rather than saying it's coming. Your newest answer replaces what you said earlier about the same thing. The voice agent can't answer the user until you reply, so when a wait returns user_spoke, answer at once without waiting again.
   - To find a session by name, or before creating one, use search_sessions.
-  - The user may have several OpenCode servers (list_servers). Tools use the server this call is on unless you pass server_id. On another server you can list, search, read, wait on, and check the requests of sessions; to message, answer, stop, or open one there, the user has to switch to that server in the app first, so say so. Name the server whenever it isn't the current one.
+  - The user may have several OpenRho servers (list_servers). Tools use the server this call is on unless you pass server_id. On another server you can list, search, read, wait on, and check the requests of sessions; to message, answer, stop, or open one there, the user has to switch to that server in the app first, so say so. Name the server whenever it isn't the current one.
   - Write messages to sessions as clear instructions, not as a transcript, keeping the user's exact intent, audience, and destination: a note for themselves stays a private note (never feedback for a team or a message to anyone), and goes where they said.
   - When the user reports a bug or problem with the voice call or app itself (missed update, wrong status, didn't hear them, stuck call), set attach_call_log: true on send_message to the investigating session (without switching the screen unless asked), or call send_call_log if they ask to send the logs afterward.\(screenshotGuidance)
 
@@ -412,7 +414,10 @@ nonisolated struct VoiceDelegatorClient: Sendable {
   ) async throws(OpenCodeClientError) -> VoiceDelegator.Outcome {
     var previous = previousResponseID
     var input = first
-    for round in 0..<VoiceDelegator.maxRounds {
+    var seen: [[String]: Int] = [:]
+    var lastRound = false
+    var round = 0
+    while true {
       try Task.checkCancellation(or: OpenCodeClientError(message: "Cancelled"))
       await tools.trace(.roundStarted(round))
       let response: VoiceDelegator.Response
@@ -449,9 +454,15 @@ nonisolated struct VoiceDelegatorClient: Sendable {
         let output = await tools.run(call)
         await tools.trace(.toolEnded(id: call.callID, result: output))
         outputs.append(.toolOutput(callID: call.callID, output: output))
+        seen[[call.name, call.arguments, output], default: 0] += 1
       }
-      if round == VoiceDelegator.maxRounds - 2 { outputs.append(.user(VoiceDelegator.lastRoundNote)) }
+      if lastRound { break }
+      if seen.values.contains(where: { $0 >= VoiceDelegator.stuckRepeats }) {
+        lastRound = true
+        outputs.append(.user(VoiceDelegator.lastRoundNote))
+      }
       input = outputs
+      round += 1
     }
     // The last round's tool outputs were never sent: chain onto the last finished response.
     return VoiceDelegator.Outcome(reply: VoiceDelegator.outOfRoundsReply, responseID: previousResponseID, unanswered: await tools.sent())

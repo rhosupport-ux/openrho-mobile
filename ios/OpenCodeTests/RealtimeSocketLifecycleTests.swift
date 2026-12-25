@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -94,7 +96,8 @@ struct RealtimeSocketLifecycleTests {
         Issue.record("Expected cancellation, got \(error)")
       }
     }
-    #expect(ended.value == [("account-token", "grant-1")])
+    #expect(ended.value.map(\.0) == ["account-token"])
+    #expect(ended.value.map(\.1) == ["grant-1"])
   }
 
   @Test func cancelledOpeningRetiresThroughAnUncancelledTransportAndRetriesHTTPFailure() async {

@@ -87,7 +87,7 @@ final class TourTests: GauntletUITestCase {
     message.typeText("Show me the send choreography")
     XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
     try await beat(0.7)
-    let menu = button("Open sessions")
+    let menu = button("Open chats")
     tap(button("Send message"))
     let sent = app.staticTexts["Show me the send choreography"]
     XCTAssertTrue(sent.waitForExistence(timeout: 1))
@@ -113,7 +113,7 @@ final class TourTests: GauntletUITestCase {
     )
     try await beat(0.9)
     contextAction(session: 8, action: "Delete")
-    XCTAssertTrue(text(containing: "removes the session from the server for all clients").waitForExistence(timeout: 3))
+    XCTAssertTrue(text(containing: "removes the chat from the server for all clients").waitForExistence(timeout: 3))
     try await beat(0.7)
     tap(app.buttons.matching(identifier: "Delete").allElementsBoundByIndex.last ?? app.buttons["Delete"])
     try await waitUntil(timeout: 3) { !self.row(8).exists }
@@ -147,7 +147,7 @@ final class TourTests: GauntletUITestCase {
 
     // A new session lists its recent projects above the composer.
     try await openDrawer()
-    tap(button("New Session"))
+    tap(button("New Chat"))
     XCTAssertTrue(app.buttons["All Projects"].waitForExistence(timeout: 5))
     try await beat(1.2)
     try await openDrawer()

@@ -7,6 +7,7 @@ import SwiftUI
 import UIKit
 
 final class TranscriptListViewController: UIViewController, UICollectionViewDelegate, TranscriptMotionTraceSource {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let layoutProbe = TranscriptLayoutProbe()
 #if DEBUG
   var snapshotTrace = TranscriptSnapshotTrace()
@@ -35,6 +36,8 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
     var runResizedItems: Set<ItemID> = []
     /// A layout-tuning redraw requested while a disclosure or promotion was running.
     var pendingRowRedraw = false
+    /// A run was seen here: its answer may be read aloud once it's whole.
+    var awaitsAnswer = false
     /// Rows held at a height while an update lands during a promotion (their
     /// settled one, a pixel for a new row), so their new height moves on the
     /// promotion's spring rather than landing at once.
@@ -387,6 +390,7 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
     self.dismissKeyboard = dismissKeyboard
     self.onPreviewImage = onPreviewImage
     super.init(nibName: nil, bundle: nil)
+    disclosure.setOpensThoughts(configuration.opensThoughts)
     inlineAudioPlayer.fallbackPathsProvider = { [weak self] in
       self?.inlineAudioFallbackPaths() ?? []
     }
@@ -771,8 +775,11 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
     let oldConfiguration = configuration
     let wasBrowsingBeforeApply = !sessionChanged && visit.behavior.mode == .browsing
     configuration = newConfiguration
+    disclosure.setOpensThoughts(newConfiguration.opensThoughts)
     // A run that ends settles every reply's line hold, rows off screen too.
     if oldConfiguration.isRunning, !newConfiguration.isRunning { textReveal.settleAll() }
+    readFinishedAnswer(wasRunning: oldConfiguration.isRunning, sessionChanged: sessionChanged)
+    if newConfiguration.working != nil { watchWorkingLine(isNew: oldConfiguration.working == nil || sessionChanged) }
     if !sessionChanged {
       if layoutTuningChanged {
         redrawMessageRows()
@@ -927,6 +934,7 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
 /// Posted as one `working_trace` lab mark.
 @MainActor
 final class WorkingHandoffTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = WorkingHandoffTrace()
   static let isEnabled = ProcessInfo.processInfo.arguments.contains("-lab-working-trace")
   private var pose: WorkingHandoffPose?

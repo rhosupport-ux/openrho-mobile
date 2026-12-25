@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -118,7 +120,7 @@ extension AppFeature.State {
     // Not `presentsOverSession`: the call itself counts there.
     let top = home.topDetail ?? detail
     let stack = [detail] + Array(home.subagentStack)
-    let coversSession = stack.contains { $0.activePicker != nil || $0.folderBrowser != nil || $0.shellOutput != nil }
+    let coversSession = stack.contains { $0.activePicker != nil || $0.folderBrowser != nil || $0.shellOutput != nil || $0.replyReport != nil }
       || top.browser.isOpen || (includingRequestDock && top.requestDock.isAnswering)
     guard !presentsOverApp, !coversHome, !coversSession else { return .covered }
     return nil

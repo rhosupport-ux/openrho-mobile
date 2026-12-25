@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
@@ -172,7 +174,8 @@ private struct AttachmentMenuRowLabel: View {
         .lineLimit(1)
       Spacer(minLength: 24)
     }
-    .foregroundStyle(.primary)
+    .foregroundStyle(item == .filesNeedUpdate ? .secondary : .primary)
+    .accessibilityHint(item == .filesNeedUpdate ? "Needs a newer OpenRho on your computer" : "")
     .padding(.leading, inset)
     .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
     .contentShape(.rect(cornerRadius: Self.highlightRadius))
@@ -293,6 +296,7 @@ private struct SystemPasteControl: UIViewRepresentable {
   }
 
   final class PasteTarget: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onPaste: ([NSItemProvider]) -> Void = { _ in }
     var onPress: (Bool) -> Void = { _ in }
 

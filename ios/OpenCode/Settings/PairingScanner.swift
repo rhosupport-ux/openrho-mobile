@@ -32,7 +32,7 @@ struct PairingScannerView: View {
           fallback(
             symbol: "camera.metering.unknown",
             title: "No Camera Available",
-            message: "Copy the pairing link from Settings › Pairing in OpenRho desktop on your server, then paste it here."
+            message: "Copy the pairing link from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), then paste it here."
           )
         } else if isAccessDenied {
           fallback(
@@ -71,7 +71,7 @@ struct PairingScannerView: View {
       .alert("Nothing to Paste", isPresented: $pasteFailed) {
         Button("OK", role: .cancel) {}
       } message: {
-        Text("Your clipboard doesn’t have a pairing link. Copy it from Settings › Pairing in OpenRho desktop, then try again.")
+        Text("Your clipboard doesn’t have a pairing link. Copy it from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), then try again.")
       }
       .task {
         guard cameraAccess == .notDetermined, PairingScannerView.isCameraAvailable else { return }
@@ -93,7 +93,7 @@ struct PairingScannerView: View {
       VStack(spacing: 6) {
         Text("Point your camera at the QR code")
           .font(.headline)
-        Text("On your server, open Settings › Pairing in OpenRho desktop, or run rho pair in a terminal, to show it.")
+        Text("In OpenRho on your computer, open Machines › Pair a Phone (older versions: Settings › Pairing), or run rho pair in a terminal, to show it.")
           .font(.subheadline)
           .foregroundStyle(.white.opacity(0.8))
       }

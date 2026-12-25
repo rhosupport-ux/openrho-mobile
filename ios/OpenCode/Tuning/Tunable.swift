@@ -115,7 +115,7 @@ nonisolated struct TuningContext: Hashable, Codable, Sendable {
   static let catchUp = TuningContext("catchUp")
   static let settings = TuningContext("settings")
   static let transcriptPlayground = TuningContext("transcriptPlayground", label: "Transcript", groups: ["transcript", "session", "composer", "launch"])
-  static let sessionListPlayground = TuningContext("sessionListPlayground", label: "Session List", groups: ["drawer", "catchUp", "launch"])
+  static let sessionListPlayground = TuningContext("sessionListPlayground", label: "Chat List", groups: ["drawer", "catchUp", "launch"])
   static let catchUpPlayground = TuningContext("catchUpPlayground", label: "Catch Up", groups: ["catchUp", "drawer"])
   static let composerPlayground = TuningContext("composerPlayground", label: "Composer", groups: ["launch", "composer", "modelPicker", "projectPicker", "drawer", "transcript", "call"])
   static let motionPlayground = TuningContext("motionPlayground", label: "Motion", groups: ["motion"])

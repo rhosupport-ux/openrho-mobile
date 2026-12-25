@@ -1,17 +1,13 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
 extension HomeFeature {
-  /// The share sheet's credentials, then its sends' "done" push: the
-  /// callback this phone's notifications use, or none while they're off.
+  /// The share sheet's credentials: the computer it sends to, as soon as it's connected.
   func publishShareCredentials(_ server: OpenCodeServer) -> Effect<Action> {
-    let shareInbox = shareInbox, sessionNotifications = sessionNotifications
-    return .run { _ in
-      shareInbox.publishCredentials(ShareCredentials(server: server), true)
-      let callbackURL = await sessionNotifications.callbackURL(server)
-      guard !Task.isCancelled else { return }
-      shareInbox.publishCredentials(ShareCredentials(server: server, callbackURL: callbackURL), false)
-    }
+    let shareInbox = shareInbox
+    return .run { _ in shareInbox.publishCredentials(ShareCredentials(server: server)) }
   }
 
   func reduceSystemAndShares(into state: inout State, action: Action) -> Effect<Action> {
@@ -109,10 +105,14 @@ extension HomeFeature {
       session = state.lastViewedOrNewestSession
     case .draft:
       session = nil
+    case let .words(words):
+      // The same link tapped again doesn't type its words twice.
+      if let detail = state.sessionDetail, detail.isDraft, detail.draft.hasSuffix(words) { return .none }
+      return tryWhatsNew(.prompt(words), from: "link", &state)
     }
 
     guard let session else {
-      // A draft, as New Session makes one; one already open keeps its text.
+      // A draft, as New Chat makes one; one already open keeps its text.
       guard state.connectionStatus != .disconnected else { return .none }
       state.catchUp = nil
       let projectID: String? = if case let .draft(projectID) = destination { projectID } else { nil }
@@ -158,6 +158,7 @@ extension HomeFeature {
     if detail.voice?.phase.isTerminal == true { state.sessionDetail?.voice = nil }
     guard state.sessionDetail?.voice == nil else { return .none }
     guard detail.isVoiceAvailable else {
+      if trigger == .drawer { return .send(.sessionDetail(.presented(.talkTapped(.drawer)))) }
       state.showSettings()
       return .none
     }

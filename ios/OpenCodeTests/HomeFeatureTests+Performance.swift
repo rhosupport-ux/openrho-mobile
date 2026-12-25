@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -79,15 +81,18 @@ extension HomeFeatureTests {
     }
     let counts = ProcessInfo.processInfo.environment["FULL_SWITCH_BENCH"] == "1" ? [50, 500] : [50]
     for count in counts {
-      let sessions = (0..<count).map { index in
-        OpenCodeSession(
+      let sessions = (0..<count).map { (index: Int) -> OpenCodeSession in
+        let project = index % projects.count
+        let minutes = Double((index * 37) % count)
+        let milliseconds = Int64(1_700_000_000_000 + index * 1_000)
+        return OpenCodeSession(
           id: "root-\(index)",
           title: "Session title \(index) with detail",
-          projectID: "proj_\(index % projects.count)",
-          directory: "/tmp/proj_\(index % projects.count)",
-          updatedAt: Date(timeIntervalSince1970: 1_700_000_000 + Double((index * 37) % count) * 60),
-          idleMilliseconds: Int64(1_700_000_000_000 + index * 1_000),
-          viewedMilliseconds: index < 12 ? nil : Int64(1_700_000_000_000 + index * 1_000)
+          projectID: "proj_\(project)",
+          directory: "/tmp/proj_\(project)",
+          updatedAt: Date(timeIntervalSince1970: 1_700_000_000 + minutes * 60),
+          idleMilliseconds: milliseconds,
+          viewedMilliseconds: index < 12 ? nil : milliseconds
         )
       }
       let parents = Dictionary(uniqueKeysWithValues: (0..<16).flatMap {

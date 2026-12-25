@@ -40,7 +40,7 @@ extension HomeView {
       }
     }
     .modifier(DrawerListPerfProbe.Marker())
-    // The title and search, and New Session and Settings, lie over the list
+    // The title and search, and New Chat and Settings, lie over the list
     // rather than beside it: rows scroll on beneath them and soften into
     // their edges (a blur rising toward the top, a fade toward the bottom)
     // instead of stopping at a hard line. They set the list's insets, so the
@@ -102,6 +102,20 @@ extension HomeView {
   /// Home's state itself. Only what this view knows (selection, environment,
   /// the gaps) and does (navigation, menus) is passed in.
   private func sessionList(width: CGFloat, insets: EdgeInsets, footerBottom: CGFloat, customBottom: Bool) -> some View {
+    let sessionListExperiment = ExperimentalFeature.sessionList.isActive(sessionListSwitch)
+    let listOptions: DrawerSessionListOptions? = sessionListOptionsOn(
+      experimentOn: sessionListExperiment,
+      savedServers: savedServers.count
+    ) ? DrawerSessionListOptions(
+      showsOpen: sessionListShowsOpen && sessionListExperiment,
+      grouping: sessionListGrouping,
+      otherServers: drawerOtherServers(
+        savedServers: savedServers,
+        hiddenServerIDs: sessionListHiddenServerIDs,
+        cachedSnapshots: cachedHomeSnapshots,
+        currentServerID: store.server.persistenceID
+      )
+    ) : nil
     let inputs = DrawerListInputs(
       selectedSessionID: drawerSelectedSessionID,
       reducedMotion: reducedMotion,
@@ -114,7 +128,10 @@ extension HomeView {
       footerReach: drawerControlsReach,
       style: DrawerListStyle(),
       catchUpFocusRequests: catchUpFocusRequests,
-      serverSwap: serverSwapTarget
+      serverSwap: serverSwapTarget,
+      modelNamesByServer: modelNamesByServer,
+      sessionList: listOptions,
+      chatSide: store.chatSides.count > 1 ? store.activeChatSide : nil
     )
     let actions = DrawerListActions(
       select: { selectSession($0) },
@@ -150,6 +167,13 @@ extension HomeView {
         case nil:
           break
         }
+      },
+      selectOnServer: { server, id in
+        endSearch()
+        store.send(.sessionOnServerTapped(server, id))
+      },
+      closeSession: { server, id in
+        store.send(.closeSession(server: server, sessionID: id))
       }
     )
     return GeometryReader { proxy in
@@ -203,7 +227,7 @@ extension HomeView {
     )
   }
 
-  /// The part of New Session and Settings that rises above their bar
+  /// The part of New Chat and Settings that rises above their bar
   /// (`controlsReach`) is laid out past the bar's top, where a touch goes to
   /// the list: a tap on Settings' upper half opened the row beneath it.
   /// These targets, over the list, take that strip's taps for the buttons.
@@ -264,14 +288,14 @@ extension HomeView {
     TranscriptMetrics.clustered + (HeaderBlurTunables.buttonSize.value - DrawerSearchPill.size) / 2
   }
 
-  /// Room below New Session and Settings: their centre sits on the resting
+  /// Room below New Chat and Settings: their centre sits on the resting
   /// composer's centre line, level with its + button.
   private func drawerFooterBottom(windowBottom: CGFloat) -> CGFloat {
     ComposerTunables.restingBottomGap(windowBottom: windowBottom)
       + (ComposerTunables.barHeight.value - DrawerTunables.footerHeight.value) / 2
   }
 
-  /// New Session and Settings, pinned to the drawer's bottom. They never move
+  /// New Chat and Settings, pinned to the drawer's bottom. They never move
   /// with the keyboard: the drawer's host ignores it (`SessionDrawerContainer`),
   /// since laid out above the keyboard they rose as it did, and an inset the
   /// host failed to update (the keyboard going away while the drawer opened)
@@ -280,7 +304,7 @@ extension HomeView {
     return VStack(spacing: 0) {
       VStack(spacing: 0) {
         // The Spacer is the gap: as an HStack item it would take a second
-        // spacing beside the first, room New Session's words need.
+        // spacing beside the first, room New Chat's words need.
         HStack(spacing: 0) {
           Button {
             startNewSessionFromDrawer()
@@ -295,9 +319,9 @@ extension HomeView {
           }
           .buttonStyle(.plain)
           .disabled(store.connectionStatus == .disconnected)
-          .accessibilityLabel("New Session")
+          .accessibilityLabel("New Chat")
           .accessibilityShowsLargeContentViewer {
-            Label("New Session", systemImage: "square.and.pencil")
+            Label("New Chat", systemImage: "square.and.pencil")
           }
           .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { drawerNewSessionWidth = $0 }
           Spacer(minLength: 12)
@@ -342,12 +366,12 @@ extension HomeView {
 
   /// The screen Scrawl recordings name while nothing covers Home.
   var visibleScreenName: String {
-    if store.catchUp != nil { return "Catch Up" }
+    if store.catchUp != nil { return store.offersForYou ? "For You" : "Catch Up" }
     if isSessionDrawerPresented || store.isDrawerOpen { return "Sessions" }
     guard let top = store.topDetail else { return "Sessions" }
     if top.browser.pageID != nil { return "In-App Browser" }
-    if !store.subagentStack.isEmpty { return "Session · subagent" }
-    return top.session == nil ? "New Session" : "Session"
+    if !store.subagentStack.isEmpty { return "Chat · subagent" }
+    return top.session == nil ? "New Chat" : "Session"
   }
 
   var tuningContext: TuningContext {
@@ -530,7 +554,7 @@ struct DrawerCallButton: View {
       store.send(.drawerCallTapped)
     } label: {
       Image(systemName: live ? "phone.badge.waveform.fill" : "phone.fill")
-        .foregroundStyle(live ? AnyShapeStyle(.green) : AnyShapeStyle(disconnected ? .tertiary : .primary))
+        .foregroundStyle(live ? AnyShapeStyle(ThemePalette.done) : AnyShapeStyle(disconnected ? .tertiary : .primary))
         .contentTransition(.symbolEffect(.replace))
         .font(.body.weight(.semibold))
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -555,7 +579,7 @@ struct DrawerCallButton: View {
   }
 }
 
-/// New Session's label in its pill. The symbol's ink sits as far from the
+/// New Chat's label in its pill. The symbol's ink sits as far from the
 /// pill's leading end as from its top at every text size (OC-477), so its
 /// leading padding shrinks as the symbol grows; the trailing stays
 /// `footerPadding`.
@@ -607,7 +631,7 @@ struct DrawerNewSessionLabel: View {
 
   private var label: some View {
     padded(Label {
-      Text("New Session")
+      Text("New Chat")
     } icon: {
       symbol
     }
@@ -620,7 +644,7 @@ struct DrawerNewSessionLabel: View {
   /// get (the symbol doesn't scale), for its smallest width.
   private var smallestLabel: some View {
     padded(Label {
-      Text("New Session")
+      Text("New Chat")
         .font(.system(size: glyph * Self.minimumScale, weight: .semibold))
     } icon: {
       symbol
@@ -651,5 +675,25 @@ enum DrawerTuningRegistration {
     DrawerTunables.register(in: store)
     CatchUpTunables.register(in: store)
     ServerFlowTunables.register(in: store)
+  }
+}
+
+/// Chat or Code, under the computer's name in the drawer. A segmented picker, so VoiceOver reads
+/// one radio per side and the group is named Chat or Code.
+struct DrawerChatSides: View {
+  let sides: [ChatSide]
+  let selected: ChatSide
+  let onPick: (ChatSide) -> Void
+
+  var body: some View {
+    Picker(
+      "Chat or Code",
+      selection: Binding(get: { selected }, set: { onPick($0) })
+    ) {
+      ForEach(sides) { side in
+        Text(side.title).tag(side)
+      }
+    }
+    .pickerStyle(.segmented)
   }
 }

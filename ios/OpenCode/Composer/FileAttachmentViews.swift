@@ -234,7 +234,7 @@ struct ComposerFileChip: View {
       case let .failed(message):
         Label(message, systemImage: canRetry ? "arrow.clockwise" : "exclamationmark.triangle")
           .labelStyle(.titleAndIcon)
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
       }
     }
     .background(Color(.secondarySystemFill), in: .rect(cornerRadius: cornerRadius, style: .continuous))

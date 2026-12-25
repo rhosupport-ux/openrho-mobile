@@ -355,7 +355,7 @@ extension HomeFeature {
     effects: inout [Effect<Action>]
   ) {
     let old = oldBox.value
-    // Whoever moves a live call (the drawer, New Session, a draft's project)
+    // Whoever moves a live call (the drawer, New Chat, a draft's project)
     // only edits its target; the voice model hears about it here.
     let currentPlacement = state.sessionDetail?.voice?.placement
     if old.voicePlacement != currentPlacement,

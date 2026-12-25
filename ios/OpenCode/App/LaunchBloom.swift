@@ -3,8 +3,8 @@ import SwiftUI
 import UIKit
 
 // The controller name stays stable for deep-link cancellation and tuning replay.
-// Cold launch keeps iOS's launch screen (plain `LaunchBackground`) until content
-// is ready, then cuts to it: no logo, snapshot, shader, scale or blur.
+// Cold launch keeps iOS's launch screen (Rho's orb, `LaunchMark`, on `LaunchBackground`) until
+// content is ready, then cuts to it: no snapshot, shader, scale or blur.
 nonisolated enum LaunchTunables {
   static let fade = Tunable<Double>("launch.fade.duration", "Content crossfade", default: 0, in: 0...0.12, step: 0.01)
   /// Longest the blank cover waits for content before showing the app's own
@@ -35,6 +35,7 @@ nonisolated enum LaunchBloomPolicy {
 }
 
 private final class LaunchPassthroughView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onTouch: (() -> Void)?
   override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
     if event?.allTouches?.contains(where: { $0.phase == .began }) == true { onTouch?() }
@@ -44,6 +45,7 @@ private final class LaunchPassthroughView: UIView {
 
 @MainActor
 final class LaunchBloomController {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = LaunchBloomController()
   static var coldLaunchController: LaunchBloomController { shared }
   /// How long a Tuning replay holds the blank cover, standing in for a slow load.
@@ -94,14 +96,20 @@ final class LaunchBloomController {
     mount(in: window, reducedMotion: reducedMotion, colorScheme: colorScheme)
   }
 
-  /// A blank `LaunchBackground` cover, identical to iOS's launch screen, so the
-  /// hand-off from the system splash is invisible.
+  /// The same orb in the same place as on iOS's launch screen, so the hand-off from it is invisible.
   private func mount(in window: UIWindow, reducedMotion: Bool, colorScheme: ColorScheme) {
     LaunchTunables.register()
     let cover = LaunchPassthroughView(frame: window.bounds)
     cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     cover.overrideUserInterfaceStyle = colorScheme == .dark ? .dark : .light
     cover.backgroundColor = UIColor(named: "LaunchBackground")
+    let mark = UIImageView(image: UIImage(named: "LaunchMark"))
+    mark.translatesAutoresizingMaskIntoConstraints = false
+    cover.addSubview(mark)
+    NSLayoutConstraint.activate([
+      mark.centerXAnchor.constraint(equalTo: cover.centerXAnchor),
+      mark.centerYAnchor.constraint(equalTo: cover.centerYAnchor),
+    ])
     cover.layer.zPosition = 100
     cover.isAccessibilityElement = false
     cover.onTouch = { [weak self] in self?.reveal() }
@@ -208,6 +216,7 @@ struct LaunchBloomWindowInstaller: UIViewRepresentable {
   func updateUIView(_ view: InstallerView, context: Context) { view.configure(with: self) }
 
   final class InstallerView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private var latest: LaunchBloomWindowInstaller?
 
     func configure(with installer: LaunchBloomWindowInstaller) {

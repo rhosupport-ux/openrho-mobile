@@ -1,8 +1,10 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
 extension SessionFeature {
-  nonisolated enum CancelID: Hashable, Sendable { case universalLink, models, requests, inbox, inboxFetch, promptEcho, requestsRetry, requestsChanged, freshness, watchdog, earlierHistory, familyRefresh, shells, jobs, revert, interrupt(Int), interruptSettle(Int), runEndCheck(Int), strandedSteer(Int), viewReceipt, resyncDelay, resyncMinimum, voiceExit, voiceViewing, autocompleteCatalog, autocompleteCommands, autocompleteFiles, autocompleteSessions, autocompleteAutoRun, autocompleteCommand, autocompleteCommandWait, agents, missingFolderMove, windowReset }
+  nonisolated enum CancelID: Hashable, Sendable { case universalLink, pushed, models, requests, inbox, inboxFetch, promptEcho, requestsRetry, requestsChanged, freshness, watchdog, earlierHistory, familyRefresh, shells, jobs, revert, interrupt(Int), interruptSettle(Int), runEndCheck(Int), strandedSteer(Int), viewReceipt, resyncDelay, resyncMinimum, voiceExit, voiceViewing, autocompleteCatalog, autocompleteCommands, autocompleteFiles, autocompleteSessions, autocompleteAutoRun, autocompleteCommand, autocompleteCommandWait, agents, missingFolderMove, windowReset, longThought, chatConnectors, chatConnector(String) }
 
   typealias BodyCache = ReducerBodyCache<State, Action, Void>
 
@@ -13,6 +15,7 @@ extension SessionFeature {
     var persistedSessionWatch: PersistedSessionWatch
     var voiceAdmittedPromptIDs: [String]
     var voiceTargetPendingRequests: Bool?
+    var voicePictures: [UUID]?
     var voiceCompaction: VoiceFeature.State.CompactionMark?
     var voiceViewing: VoiceViewingPage??
     var sendModel: OpenCodeModelRef?
@@ -25,6 +28,7 @@ extension SessionFeature {
       persistedSessionWatch = state.persistedSessionWatch
       voiceAdmittedPromptIDs = state.voice?.admittedPromptIDs ?? []
       voiceTargetPendingRequests = Self.makeVoiceTargetPendingRequests(&state)
+      voicePictures = state.voicePictures?.map(\.id)
       voiceCompaction = state.voiceCompaction
       voiceViewing = Self.makeVoiceViewing(&state)
       sendModel = state.sendModel
@@ -101,13 +105,15 @@ extension SessionFeature {
   private static func routeSessionCore(_ state: inout State, _ action: Action) -> SessionCoreRoute {
     switch action {
     case .shellOutput where state.shellOutput == nil,
+         .replyReport where state.replyReport == nil,
          .sessionSheet where state.sessionSheet == nil,
          .folderBrowser where state.folderBrowser == nil,
+         .filesPage where state.filesPage == nil,
          .sessionMedia where state.sessionMedia == nil,
          .voice where state.voice == nil:
       .drop
     // Composer keystrokes and caret updates never present or dismiss child
-    // sheets/calls, so they skip `coreChain`'s five nested `.ifLet` frames.
+    // sheets/calls, so they skip `coreChain`'s seven nested `.ifLet` frames.
     case .autocomplete, .binding(\.draft):
       .stream
     default:
@@ -202,7 +208,16 @@ extension SessionFeature {
     let targetPendingRequests = SessionWatchedValues.makeVoiceTargetPendingRequests(&state)
     if old.voiceTargetPendingRequests != targetPendingRequests {
       let needsInput = state.hasPendingRequests
+      if needsInput, state.voice?.targetNeedsInput == false, state.voice?.activeRoute == .onDevice {
+        effects.append(.send(.voice(.presented(.sessionNeedsInput))))
+      }
       state.voice?.targetNeedsInput = needsInput
+    }
+
+    // Pictures in the message box go with the next thing said.
+    let pictures = state.voicePictures
+    if let pictures, old.voicePictures ?? [] != pictures.map(\.id) {
+      effects.append(.send(.voice(.presented(.picturesChanged(pictures)))))
     }
 
     // A compaction in the call's session drops the delegation header from its
@@ -258,7 +273,7 @@ extension SessionFeature {
   static let coreSteps: [(SessionFeature) -> (inout State, Action, inout Bool) -> Effect<Action>] = [
     reduceCallAndBindings, reduceStream, reducePendingInputs, reduceSending, reduceDictation,
     reduceRunLifecycle, reduceModelsAndFamily, reduceBrowserAndBackgroundWork, reduceAttachments,
-    reduceRequests, reduceSessionMedia, reduceHistory,
+    reduceRequests, reduceSessionMedia, reduceFilesPage, reduceHistory,
   ]
 
   func reduceCore(_ state: inout State, _ action: Action) -> Effect<Action> {
@@ -343,13 +358,19 @@ extension SessionFeature {
 
   private func coreChain(stream: Reduce<State, Action>) -> some Reducer<State, Action> {
     let shellOutput = ShellOutputFeature()
+    let replyReport = ReplyReportFeature()
     let sessionSheet = SessionSheetFeature()
     let folderBrowser = FolderBrowserFeature()
+    let filesPage = FilesPageFeature()
     let sessionMedia = SessionMediaFeature()
     let voice = VoiceFeature()
     return stream
     .ifLet(\.$shellOutput, action: \.shellOutput) {
       shellOutput.boxed()
+    }
+    .boxed()
+    .ifLet(\.$replyReport, action: \.replyReport) {
+      replyReport.boxed()
     }
     .boxed()
     // Plain optional `.ifLet` (not `\.$sessionSheet`): `sessionSheet` runs
@@ -361,6 +382,10 @@ extension SessionFeature {
     .boxed()
     .ifLet(\.$folderBrowser, action: \.folderBrowser) {
       folderBrowser.boxed()
+    }
+    .boxed()
+    .ifLet(\.$filesPage, action: \.filesPage) {
+      filesPage.boxed()
     }
     .boxed()
     .ifLet(\.$sessionMedia, action: \.sessionMedia) {

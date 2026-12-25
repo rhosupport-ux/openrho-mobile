@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 import UIKit
@@ -128,7 +130,7 @@ final class SessionLabTests: SessionLabUITestCase {
     try await openDrawer()
     let catchUp = app.buttons["drawer-catch-up"]
     XCTAssertTrue(catchUp.waitForExistence(timeout: 5))
-    try await waitUntil(timeout: 5) { (catchUp.value as? String) == "2 sessions" }
+    try await waitUntil(timeout: 5) { (catchUp.value as? String) == "2 chats" }
 
     for unread in [9, 10] {
       _ = try await fixture(path: "/lab/other-session", body: ["action": "unread", "count": unread])
@@ -417,14 +419,14 @@ final class SessionLabTests: SessionLabUITestCase {
 
   func testSessionDrawerOpensAndHighlightsCurrentSession() async throws {
     try await startLab("markdown")
-    let open = app.buttons["Open sessions"]
+    let open = app.buttons["Open chats"]
     XCTAssertTrue(open.waitForExistence(timeout: 10))
     XCTAssertTrue(app.navigationBars.allElementsBoundByIndex.isEmpty)
     tap(open)
 
     let selected = app.buttons["drawer-session-row-ses_approval_root"]
     XCTAssertTrue(selected.waitForExistence(timeout: 5))
-    XCTAssertTrue(app.buttons["New Session"].exists)
+    XCTAssertTrue(app.buttons["New Chat"].exists)
     XCTAssertTrue(app.buttons["Settings"].exists, "Settings stays reachable from the drawer")
     XCTAssertTrue(selected.isSelected)
     XCTAssertEqual(app.collectionViews["drawer-list"].frame.width, app.frame.width * 0.75, accuracy: 4)
@@ -439,7 +441,7 @@ final class SessionLabTests: SessionLabUITestCase {
   func testOpenDrawerMutesTheSessionCard() async throws {
     for appearance in ["light", "dark"] {
       try await startLab("intro", launchArguments: interfaceStyleArguments(appearance))
-      let open = button("Open sessions")
+      let open = button("Open chats")
       XCTAssertTrue(open.waitForExistence(timeout: 10))
       // The strip of card still showing beside the open drawer, sampled at
       // the same screen spot (mostly background) closed and open.
@@ -447,7 +449,7 @@ final class SessionLabTests: SessionLabUITestCase {
       let closed = try medianLuminance(in: strip)
 
       tap(open)
-      let cover = app.buttons["Close session list"]
+      let cover = app.buttons["Close chat list"]
       XCTAssertTrue(cover.waitForExistence(timeout: 5))
       try await Task.sleep(for: .milliseconds(500))
       XCTAssertFalse(open.exists, "The muted card is hidden from accessibility while the drawer is open")
@@ -484,7 +486,7 @@ final class SessionLabTests: SessionLabUITestCase {
     return luminance[luminance.count / 2]
   }
 
-  /// New Session and Settings stay pinned to the drawer's bottom whatever
+  /// New Chat and Settings stay pinned to the drawer's bottom whatever
   /// the keyboard does: up in the session as the drawer is swiped open, going
   /// away while it opens from its button, and search's own keyboard. The
   /// trace keeps the highest they were ever laid out, so a single frame
@@ -514,19 +516,19 @@ final class SessionLabTests: SessionLabUITestCase {
     start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.42)), withVelocity: .default, thenHoldForDuration: 0)
     XCTAssertTrue(trace.waitForExistence(timeout: 5))
     // The keys slide aside with the card (OC-244); the controls stay put.
-    XCTAssertTrue(app.buttons["Close session list"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["Close chat list"].waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(500))
     assertPinned("Swiped open over the keyboard")
     capture("drawer-controls-after-swipe")
 
     // Back to the session, the keyboard up again, and the drawer's button.
-    tap(app.buttons["Close session list"])
+    tap(app.buttons["Close chat list"])
     try await Task.sleep(for: .milliseconds(600))
     focusComposer()
     try await Task.sleep(for: .milliseconds(600))
     // Not `tap(_:)`: with the keys up its reveal may scroll the transcript.
-    button("Open sessions").tap()
-    XCTAssertTrue(app.buttons["Close session list"].waitForExistence(timeout: 5))
+    button("Open chats").tap()
+    XCTAssertTrue(app.buttons["Close chat list"].waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(500))
     assertPinned("Opened by its button over the keyboard")
 
@@ -541,16 +543,16 @@ final class SessionLabTests: SessionLabUITestCase {
     assertPinned("After search")
   }
 
-  /// New Session and Settings never move with the keyboard: search's keyboard
+  /// New Chat and Settings never move with the keyboard: search's keyboard
   /// rises over them (they fade out of its way) and goes again, and they
   /// stand exactly where they rested throughout, never laid out a point
   /// higher (`-lab-drawer-controls-trace` keeps the highest they ever were).
   func testDrawerFloatingControlsStayAnchoredWithKeyboard() async throws {
     for appearance in ["light", "dark"] {
       try await startLab("markdown", launchArguments: interfaceStyleArguments(appearance) + ["-lab-drawer-controls-trace"])
-      tap(app.buttons["Open sessions"])
+      tap(app.buttons["Open chats"])
       let settings = button("Settings")
-      let newSession = button("New Session")
+      let newSession = button("New Chat")
       let trace = app.descendants(matching: .any)["drawer-controls-trace"]
       let keyboard = app.keyboards.firstMatch
       XCTAssertTrue(settings.waitForExistence(timeout: 5))
@@ -577,7 +579,7 @@ final class SessionLabTests: SessionLabUITestCase {
       try await waitUntil(timeout: 3) { settings.isHittable }
       try await Task.sleep(for: .milliseconds(400))
       XCTAssertEqual(settings.frame, restingSettings, "The keyboard going never moves Settings")
-      XCTAssertEqual(newSession.frame, restingNewSession, "or New Session")
+      XCTAssertEqual(newSession.frame, restingNewSession, "or New Chat")
       XCTAssertEqual(trace.value as? String, restingTrace, "and they were never laid out anywhere else")
       app.terminate()
     }
@@ -603,7 +605,7 @@ final class SessionLabTests: SessionLabUITestCase {
   func testCaptureDrawerSettingsAndDraft() async throws {
     try await startLab("markdown")
     capture("launch-remembered-session")
-    tap(app.buttons["Open sessions"])
+    tap(app.buttons["Open chats"])
     let settings = button("Settings")
     XCTAssertTrue(settings.waitForExistence(timeout: 5))
     settings.doubleTap()
@@ -611,10 +613,10 @@ final class SessionLabTests: SessionLabUITestCase {
     capture("settings")
     // Back returns to the open drawer.
     tap(settingsBackButton)
-    tap(button("New Session"))
+    tap(button("New Chat"))
     XCTAssertTrue(app.buttons["All Projects"].waitForExistence(timeout: 5))
     // No title yet: the drawer button keeps its leading place.
-    XCTAssertLessThan(button("Open sessions").frame.minX, 40)
+    XCTAssertLessThan(button("Open chats").frame.minX, 40)
     capture("launch-draft-session")
   }
 
@@ -698,7 +700,7 @@ final class SessionLabTests: SessionLabUITestCase {
     let quote = app.staticTexts["The fixture controls the conversation. You are looking at the actual native renderer."]
     XCTAssertTrue(quote.waitForExistence(timeout: 10))
     XCTAssertFalse(app.staticTexts["> The fixture controls the conversation. You are looking at the actual native renderer."].exists)
-    XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch.waitForExistence(timeout: 5))
+    XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch.waitForExistence(timeout: 5))
     XCTAssertEqual(app.activityIndicators.count, 0)
     capture("inline-working-rendered-quote")
   }
@@ -1097,7 +1099,7 @@ final class SessionLabTests: SessionLabUITestCase {
     // The server takes 4 s to admit it, so a row within 3 s is the local one.
     _ = try await fixture(path: "/lab/queue-tail", body: ["count": 0, "promotionDelayMs": 0, "admissionDelayMs": 4000])
     let working = app.descendants(matching: .any)
-      .matching(NSPredicate(format: "label == %@", "Working")).firstMatch
+      .matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch
     XCTAssertTrue(working.waitForExistence(timeout: 5))
     let message = answerField(named: "Message")
     XCTAssertTrue(message.waitForExistence(timeout: 5))
@@ -1257,7 +1259,7 @@ final class SessionLabTests: SessionLabUITestCase {
       try await reset(mode: "markdown")
       _ = try await fixture(path: "/lab/first-user", body: ["text": prompt])
       launch(arguments: interfaceStyleArguments(appearance))
-      let openSessions = button("Open sessions")
+      let openSessions = button("Open chats")
       XCTAssertTrue(openSessions.waitForExistence(timeout: 20))
       tap(openSessions)
       let session = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'drawer-session-row-' AND label BEGINSWITH 'Session rendering lab'")).firstMatch
@@ -1591,7 +1593,7 @@ final class SessionLabTests: SessionLabUITestCase {
     XCTAssertGreaterThanOrEqual(info.rootSessionCount, 3)
 
     launch(arguments: interfaceStyleArguments("dark"))
-    let openSessions = button("Open sessions")
+    let openSessions = button("Open chats")
     XCTAssertTrue(openSessions.waitForExistence(timeout: 20))
     try await openDrawer()
     try await Task.sleep(for: .milliseconds(800))
@@ -1778,7 +1780,7 @@ final class SettingsPushLabTests: SessionLabUITestCase {
     try await start(mode: "markdown")
     try await openDrawer()
     let row = firstDrawerRow
-    let newSession = button("New Session")
+    let newSession = button("New Chat")
     try await waitUntilStill([row, newSession])
     let rowFrame = row.frame, newSessionFrame = newSession.frame
     capture("settings-push-0-drawer")

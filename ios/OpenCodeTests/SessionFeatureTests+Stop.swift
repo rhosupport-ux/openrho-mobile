@@ -58,7 +58,7 @@ extension SessionFeatureTests {
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.interruptTapped) { $0.isInterrupting = true }
     await store.receive(.interruptFailed(sessionID: "ses_1", generation: 1)) { $0.isInterrupting = false }
-    #expect(store.state.items.last == .info(id: "info-00000000-0000-0000-0000-000000000000", text: "Couldn’t stop session"))
+    #expect(store.state.items.last == .info(id: "info-00000000-0000-0000-0000-000000000000", text: "Couldn’t stop the chat"))
   }
 
   /// The stream misses the run's end: reading the session settles it, and
@@ -123,7 +123,7 @@ extension SessionFeatureTests {
     #expect(store.state.isInterrupting, "Still within its reads")
     await clock.advance(by: .seconds(1))
     await store.receive(.interruptFailed(sessionID: "ses_1", generation: 1)) { $0.isInterrupting = false }
-    #expect(store.state.items.last == .info(id: "info-00000000-0000-0000-0000-000000000000", text: "Couldn’t stop session"))
+    #expect(store.state.items.last == .info(id: "info-00000000-0000-0000-0000-000000000000", text: "Couldn’t stop the chat"))
     #expect(store.state.isRunning)
   }
 
@@ -320,7 +320,7 @@ extension SessionFeatureTests {
     await clock.advance(by: .seconds(20))
     await settleEffects()
     #expect(!store.state.items.contains { if case let .info(_, text) = $0 { text == SessionFeature.stopFailedText } else { false } },
-            "No “Couldn’t stop session” for a Stop that took")
+            "No “Couldn’t stop the chat” for a Stop that took")
     await store.skipInFlightEffects(strict: false)
   }
 
@@ -627,6 +627,8 @@ extension SessionFeatureTests {
     state.inheritsLiveWork = true
     let session = testSession()
     let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
+      $0.openCodeClient.answerOpeningReads()
       $0.openCodeClient.transcript = { _, _, _ in [] }
       $0.openCodeClient.getSession = { _, _ in session }
     }

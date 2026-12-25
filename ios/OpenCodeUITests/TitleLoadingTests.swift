@@ -41,7 +41,10 @@ final class TitleLoadingTests: SessionLabUITestCase {
     let line = CGRect(x: frame.minX + 18, y: frame.minY + 3, width: frame.width - 36, height: 20)
     let pixels = try app.rgba(in: line)
     return stride(from: 0, to: pixels.count, by: 4).map { offset in
-      0.299 * Double(pixels[offset]) + 0.587 * Double(pixels[offset + 1]) + 0.114 * Double(pixels[offset + 2])
+      let red = 0.299 * Double(pixels[offset])
+      let green = 0.587 * Double(pixels[offset + 1])
+      let blue = 0.114 * Double(pixels[offset + 2])
+      return red + green + blue
     }.max() ?? 0
   }
 
@@ -104,7 +107,7 @@ final class TitleLoadingTests: SessionLabUITestCase {
   }
 
   private func switchTo(_ sessionID: String) async throws {
-    let open = button("Open sessions")
+    let open = button("Open chats")
     XCTAssertTrue(open.waitForExistence(timeout: 8))
     open.tapDrawn()
     let row = drawerRow(sessionID)

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 import UIKit
@@ -485,7 +487,7 @@ final class OnePickerCatalogCache {
       }()
 
       let rows = section.models.map { model -> OnePickerRowItem in
-        let scale = ModelLevelScale(variants: model.variants)
+        let scale = ModelLevelScale(model)
         let parsed = OnePickerCatalog.parsedSearchLevel(query: query, for: model)
         let shown = parsed.matched ? parsed.level : store.rememberedLevel(for: model)
         let providerTitle = model.providerTitle
@@ -507,7 +509,7 @@ final class OnePickerCatalogCache {
           inFavoritesSection: section.kind == .favorites,
           isAdjustable: scale.isAdjustable,
           shownLevel: shown,
-          levelLabel: ModelLevelScale.label(shown),
+          levelLabel: scale.label(shown),
           hasParsedSearchLevel: parsed.matched,
           showsArc: key.rowShowsArc,
           rowHeight: key.rowHeight,
@@ -569,6 +571,7 @@ final class OnePickerPrewarmSchedule {
 /// still calls the latest `SessionView` closures.
 @MainActor
 final class OnePickerPanelCallbacks {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onHideKeyboard: () -> Void = {}
   var onDismiss: () -> Void = {}
   var onPickModelAndClose: (_ model: OpenCodeModel, _ level: String?) -> Void = { _, _ in }
@@ -940,6 +943,7 @@ private struct WindowSpaceProbe: UIViewRepresentable {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onWindow: ((UIView, UIView?, UIWindow?) -> Void)?
     private var keyboardMarker: UIView?
 

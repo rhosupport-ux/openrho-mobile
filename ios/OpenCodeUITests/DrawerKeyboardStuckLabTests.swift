@@ -4,7 +4,7 @@ import XCTest
 /// OC-528: opening the drawer with the composer's keyboard up keeps the
 /// keyboard with the card (OC-244): the composer keeps its focus, the keys
 /// slide with the card and rest beside the drawer under the card's edge,
-/// never left over the drawer, and New Session and Settings stay at the
+/// never left over the drawer, and New Chat and Settings stay at the
 /// drawer's bottom. Opens the drawer two dozen times, by every way there is
 /// (back from the home screen too), and checks every time. The traces keep the worst frame they saw (the
 /// controls' highest, the keys' furthest from the card, the card's shortest),
@@ -18,7 +18,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
 
   private var keyboard: XCUIElement { app.keyboards.firstMatch }
   private var message: XCUIElement { answerField(named: "Message") }
-  private var closeCard: XCUIElement { app.buttons["Close session list"] }
+  private var closeCard: XCUIElement { app.buttons["Close chat list"] }
   private var title: XCUIElement { app.descendants(matching: .any)["session-title"] }
 
   /// Taps the card beside the open drawer and waits for the session's title.
@@ -28,7 +28,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
       !self.closeCard.exists && self.title.exists
     }
   }
-  private var newSession: XCUIElement { app.buttons["New Session"] }
+  private var newSession: XCUIElement { app.buttons["New Chat"] }
   private var controls: XCUIElement { app.descendants(matching: .any)["drawer-controls-trace"] }
   private var keyboardTrace: XCUIElement { app.descendants(matching: .any)["drawer-keyboard-trace"] }
 
@@ -80,7 +80,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
     switch opening {
     case .button:
       // Not `tap(_:)`: with the keys up its reveal may scroll the transcript.
-      button("Open sessions").tap()
+      button("Open chats").tap()
     case .fastSwipe, .midKeyboard, .afterTyping, .afterResume:
       point(0.06).press(forDuration: 0.02, thenDragTo: point(0.55, 0.42), withVelocity: .fast, thenHoldForDuration: 0)
     case .slowSwipe:
@@ -111,7 +111,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
     try await Task.sleep(for: .seconds(1))
 
     // Where the controls rest, with no keyboard anywhere.
-    button("Open sessions").tap()
+    button("Open chats").tap()
     XCTAssertTrue(newSession.waitForExistence(timeout: 5))
     XCTAssertTrue(controls.waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(600))
@@ -173,7 +173,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
       let (top, highest) = controlsPosition()
       XCTAssertEqual(top, rest, accuracy: 1, "\(what): the controls sit at the drawer's bottom")
       XCTAssertGreaterThanOrEqual(highest, rest - 1, "\(what): the controls never rose above their rest (highest \(highest))")
-      XCTAssertEqual(newSession.frame.minY, restingNewSession.minY, accuracy: 1, "\(what): New Session sits at the bottom safe area")
+      XCTAssertEqual(newSession.frame.minY, restingNewSession.minY, accuracy: 1, "\(what): New Chat sits at the bottom safe area")
       let measured = trace()
       XCTAssertEqual(measured["opens"] ?? 0, opensBefore + CGFloat(cycle + 1), "\(what): the opening was traced: \(measured)")
       XCTAssertLessThanOrEqual(measured["keysStray"] ?? .infinity, 2, "\(what): resting open, the keys were drawn away from the card, over the drawer: \(measured)")
@@ -214,7 +214,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
     XCTAssertTrue(transcriptList.waitForExistence(timeout: 10))
     _ = try await fixture(path: "/lab/other-session", body: ["action": "unread", "count": 6])
     try await Task.sleep(for: .seconds(1))
-    button("Open sessions").tap()
+    button("Open chats").tap()
     let rows = ["ses_lab_other_login", "ses_lab_other_upload", "ses_lab_other_3", "ses_lab_other_4", "ses_lab_other_5", "ses_lab_other_6"]
     let delays: [Duration] = [.zero, .milliseconds(150), .milliseconds(400), .seconds(1.2)]
     var drags = trace()["drags"] ?? 0
@@ -252,7 +252,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
     try await closeDrawer("After the cycles")
     try await Task.sleep(for: .milliseconds(400))
     let settles = trace()["settles"] ?? 0
-    button("Open sessions").tap()
+    button("Open chats").tap()
     try await expect("waited for: self.closeCard.exists", timeout: 5) { self.closeCard.exists }
     try await Task.sleep(for: .seconds(1))
     let opened = trace()

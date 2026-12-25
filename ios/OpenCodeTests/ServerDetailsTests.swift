@@ -57,8 +57,8 @@ struct ServerDetailsTests {
   }
 
   @Test func loadsOnceOnAppear() async {
-    let store = TestStore(initialState: ServerDetailsFeature.State(server: server)) {
-      ServerDetailsFeature()
+    let store = TestStore(initialState: ServerCapabilitiesFeature.State(server: server)) {
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.openCodeClient.serverCapabilities = { _ in Self.capabilities }
     }
@@ -71,8 +71,8 @@ struct ServerDetailsTests {
   }
 
   @Test func loadFailureKeepsTheError() async {
-    let store = TestStore(initialState: ServerDetailsFeature.State(server: server)) {
-      ServerDetailsFeature()
+    let store = TestStore(initialState: ServerCapabilitiesFeature.State(server: server)) {
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.openCodeClient.serverCapabilities = { _ throws(OpenCodeClientError) in
         throw OpenCodeClientError(message: "Offline")
@@ -90,10 +90,10 @@ struct ServerDetailsTests {
     var connected = Self.capabilities
     connected.mcpServers[1].status = .connected
     let reloaded = connected
-    var initial = ServerDetailsFeature.State(server: server)
+    var initial = ServerCapabilitiesFeature.State(server: server)
     initial.capabilities = Self.capabilities
     let store = TestStore(initialState: initial) {
-      ServerDetailsFeature()
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.openCodeClient.setMCPConnected = { _, name, isConnected in
         calls.withValue { $0.append("\(name):\(isConnected)") }
@@ -115,10 +115,10 @@ struct ServerDetailsTests {
   }
 
   @Test func failedMCPChangeSaysWhich() async {
-    var initial = ServerDetailsFeature.State(server: server)
+    var initial = ServerCapabilitiesFeature.State(server: server)
     initial.capabilities = Self.capabilities
     let store = TestStore(initialState: initial) {
-      ServerDetailsFeature()
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.openCodeClient.setMCPConnected = { _, _, _ throws(OpenCodeClientError) in
         throw OpenCodeClientError(message: "404")
@@ -139,7 +139,7 @@ struct ServerDetailsTests {
   }
 
   @Test func problemsListSignInFirstAndHideWhileConnecting() {
-    var state = ServerDetailsFeature.State(server: server)
+    var state = ServerCapabilitiesFeature.State(server: server)
     state.capabilities = OpenCodeServerCapabilities(
       location: nil,
       mcpServers: [
@@ -172,10 +172,10 @@ struct ServerDetailsTests {
     var reloaded = Self.needsAuth
     reloaded.mcpServers[0].status = .connected
     let after = reloaded
-    var initial = ServerDetailsFeature.State(server: server)
+    var initial = ServerCapabilitiesFeature.State(server: server)
     initial.capabilities = Self.needsAuth
     let store = TestStore(initialState: initial) {
-      ServerDetailsFeature()
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.continuousClock = clock
       $0.openURL = OpenURLEffect { url in opened.withValue { $0.append(url) }; return true }
@@ -190,7 +190,7 @@ struct ServerDetailsTests {
       $0.openCodeClient.setMCPConnected = { _, name, _ in connected.withValue { $0.append(name) } }
       $0.openCodeClient.serverCapabilities = { _ in after }
     }
-    let signIn = ServerDetailsFeature.SignIn(mcp: "linear", integrationID: "linear", attempt: attempt)
+    let signIn = ServerCapabilitiesFeature.SignIn(mcp: "linear", integrationID: "linear", attempt: attempt)
     await store.send(.signInTapped("linear")) {
       $0.changingMCP = ["linear"]
       $0.signingIn = "linear"
@@ -216,10 +216,10 @@ struct ServerDetailsTests {
   @Test func codeSignInCanBeCancelled() async {
     let cancelled = LockIsolated<[String]>([])
     let attempt = OpenCodeOAuthAttempt(attemptID: "att_2", url: URL(string: "https://example.com/device")!, instructions: "Paste the code", mode: .code)
-    var initial = ServerDetailsFeature.State(server: server)
+    var initial = ServerCapabilitiesFeature.State(server: server)
     initial.capabilities = Self.needsAuth
     let store = TestStore(initialState: initial) {
-      ServerDetailsFeature()
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.openURL = OpenURLEffect { _ in true }
       $0.openCodeClient.startIntegrationOAuth = { _, _ in attempt }
@@ -230,7 +230,7 @@ struct ServerDetailsTests {
       $0.signingIn = "linear"
     }
     await store.receive(\.signInStarted) {
-      $0.signIn = ServerDetailsFeature.SignIn(mcp: "linear", integrationID: "linear", attempt: attempt)
+      $0.signIn = ServerCapabilitiesFeature.SignIn(mcp: "linear", integrationID: "linear", attempt: attempt)
       $0.awaitingCode = true
     }
     await store.send(.codeCancelled) {
@@ -244,10 +244,10 @@ struct ServerDetailsTests {
   }
 
   @Test func failedSignInSaysWhich() async {
-    var initial = ServerDetailsFeature.State(server: server)
+    var initial = ServerCapabilitiesFeature.State(server: server)
     initial.capabilities = Self.needsAuth
     let store = TestStore(initialState: initial) {
-      ServerDetailsFeature()
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.openCodeClient.startIntegrationOAuth = { _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "nope") }
     }
@@ -278,10 +278,10 @@ struct ServerDetailsTests {
     let polls = LockIsolated(0)
     let cancelled = LockIsolated<[String]>([])
     let attempt = OpenCodeOAuthAttempt(attemptID: "att_3", url: URL(string: "https://linear.app/oauth")!, instructions: "", mode: .auto)
-    var initial = ServerDetailsFeature.State(server: server)
+    var initial = ServerCapabilitiesFeature.State(server: server)
     initial.capabilities = Self.needsAuth
     let store = TestStore(initialState: initial) {
-      ServerDetailsFeature()
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.continuousClock = clock
       $0.openURL = OpenURLEffect { _ in true }
@@ -297,7 +297,7 @@ struct ServerDetailsTests {
       $0.signingIn = "linear"
     }
     await store.receive(\.signInStarted) {
-      $0.signIn = ServerDetailsFeature.SignIn(mcp: "linear", integrationID: "linear", attempt: attempt)
+      $0.signIn = ServerCapabilitiesFeature.SignIn(mcp: "linear", integrationID: "linear", attempt: attempt)
     }
     await clock.advance(by: .seconds(2))
     await store.send(.disappeared) {
@@ -313,8 +313,8 @@ struct ServerDetailsTests {
   }
 
   @Test func leavingWhileLoadingCancelsTheRead() async {
-    let store = TestStore(initialState: ServerDetailsFeature.State(server: server)) {
-      ServerDetailsFeature()
+    let store = TestStore(initialState: ServerCapabilitiesFeature.State(server: server)) {
+      ServerCapabilitiesFeature()
     } withDependencies: {
       $0.openCodeClient.serverCapabilities = { _ in
         try? await Task.sleep(for: .seconds(60))

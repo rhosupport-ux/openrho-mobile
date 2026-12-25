@@ -395,7 +395,7 @@ struct VoiceFeatureTests {
     let request = requests.value.first ?? ""
     #expect(request.contains("The user's request: Research multimodal models for the app"))
     // The delegator hears where the screen just came from.
-    #expect(request.contains("The screen moved here from session \"OpenCode iOS\" (id ses_switch_ios) 5 s ago"))
+    #expect(request.contains("The screen moved here from session \"OpenRho iOS\" (id ses_switch_ios) 5 s ago"))
     #expect(completed.value == ["[COMPLETE] Started it."])
     await store.finish()
   }
@@ -405,7 +405,7 @@ struct VoiceFeatureTests {
     defer { forgetTranscripts([ios.id]) }
     var voice = delegatorCall(on: ios)
     voice.tail.record(.user, "Start a session that profiles the scroll view", id: "u1")
-    voice.retargetToDraft(directory: "/Users/kit/ios", model: nil, reason: "you started a new session")
+    voice.retargetToDraft(directory: "/Users/kit/ios", model: nil, reason: "you started a new chat")
     #expect(voice.isOnDraft)
     let requests = LockIsolated<[String]>([]), completed = LockIsolated<[String]>([])
     let store = delegatorStore(voice, requests: requests, completed: completed)

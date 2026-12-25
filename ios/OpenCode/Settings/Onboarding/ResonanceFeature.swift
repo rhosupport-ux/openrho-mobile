@@ -1,10 +1,12 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import UIKit
 
 /// The first run's Resonance onboarding: pair with your computer by scanning
 /// its code, pasting its link or adding it by hand, over the Resonance field.
-/// It holds only what the onboarding itself owns (the Desktop/CLI choice, the
+/// It holds only what the onboarding itself owns (the
 /// camera's answer, a found code's lock, the sheet, the landing's beats);
 /// every pairing and connection runs through `AppFeature`'s real flow
 /// (`AppFeature+Resonance.swift`), whose state the view reads as
@@ -19,7 +21,6 @@ struct ResonanceFeature {
     var isFirstRun = false
     /// The view is on screen.
     var isShowing = false
-    var mode = Mode.desktop
     /// The camera, once the scanner asked; nil before.
     var camera: CameraAccess?
     /// A code the camera found, held while the viewfinder tightens.
@@ -41,11 +42,6 @@ struct ResonanceFeature {
     var landing = Landing.none
     /// The computer the landing is for, named in the connected announcement.
     var landedName: String?
-  }
-
-  /// Where OpenCode runs on the computer: which steps the page lists.
-  nonisolated enum Mode: String, Equatable, Sendable, CaseIterable {
-    case desktop, cli
   }
 
   /// The way in: Pairing shows for at least `pairingMinimum` however fast
@@ -81,7 +77,6 @@ struct ResonanceFeature {
     case appeared
     case disappeared
     case sceneBecameActive
-    case modeTapped(Mode)
     case scanTapped
     case cameraChecked(CameraAccess)
     case cancelScanTapped
@@ -145,12 +140,6 @@ struct ResonanceFeature {
         guard state.camera != nil else { return .none }
         let access = pairingCamera.access()
         if state.camera != access { state.camera = access }
-        return .none
-
-      case let .modeTapped(mode):
-        guard mode != state.mode else { return .none }
-        state.mode = mode
-        haptics.play(.selection)
         return .none
 
       case .scanTapped:
@@ -313,7 +302,4 @@ struct ResonanceFeature {
 }
 
 /// The sheet's link is neither a pairing link nor a server address.
-let resonanceLinkProblemMessage = "Enter a full pairing link from Settings → Pairing in OpenRho desktop."
-
-/// The Desktop/CLI switch and the CLI's steps show now that OpenRho's CLI (`rho`) has a release (2.5.5, 2026-12-20).
-let resonanceCLIReleased = true
+let resonanceLinkProblemMessage = "Enter a full pairing link from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing)."

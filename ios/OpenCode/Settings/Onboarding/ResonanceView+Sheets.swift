@@ -281,7 +281,7 @@ struct ResonanceManualSheet: View {
 
   private var hintCopy: AttributedString {
     var text = AttributedString("Copy from ")
-    var settings = AttributedString("Settings → Pairing")
+    var settings = AttributedString("Machines › Pair a Phone")
     settings.font = .system(size: hintStrongSize, weight: .medium)
     settings.foregroundColor = palette.fg2
     text.append(settings)

@@ -1,0 +1,246 @@
+{
+ "system": "You are the assistant on the person's phone. Use a tool when it is needed to answer or to do what was asked. When no tool is needed, just answer. Today is Wednesday, December 23, 2026.",
+ "tools": [
+  {
+   "name": "web_search",
+   "summary": "Search the web. Use for news, prices, facts that change.",
+   "schema": "{\"type\": \"object\", \"properties\": {\"query\": {\"type\": \"string\", \"description\": \"What to search for\"}}, \"required\": [\"query\"]}"
+  },
+  {
+   "name": "read_page",
+   "summary": "Read one web page.",
+   "schema": "{\"type\": \"object\", \"properties\": {\"url\": {\"type\": \"string\", \"description\": \"Address of the page\"}}, \"required\": [\"url\"]}"
+  },
+  {
+   "name": "make_image",
+   "summary": "Make a picture from a description.",
+   "schema": "{\"type\": \"object\", \"properties\": {\"prompt\": {\"type\": \"string\", \"description\": \"What the picture shows\"}}, \"required\": [\"prompt\"]}"
+  },
+  {
+   "name": "list_mail",
+   "summary": "List the newest mails in the person's mailbox.",
+   "schema": "{\"type\": \"object\", \"properties\": {\"count\": {\"type\": \"integer\", \"description\": \"How many\"}, \"unread_only\": {\"type\": \"boolean\", \"description\": \"Only unread mails\"}}, \"required\": []}"
+  },
+  {
+   "name": "read_mail",
+   "summary": "Read one mail by its number.",
+   "schema": "{\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"integer\", \"description\": \"Number of the mail\"}}, \"required\": [\"id\"]}"
+  },
+  {
+   "name": "add_reminder",
+   "summary": "Set a reminder.",
+   "schema": "{\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"string\", \"description\": \"What to remind of\"}, \"when\": {\"type\": \"string\", \"description\": \"Day and time, in the person's words\"}}, \"required\": [\"text\", \"when\"]}"
+  },
+  {
+   "name": "look_up_contact",
+   "summary": "Find a person's phone number or address in the contacts.",
+   "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"description\": \"Name of the person\"}}, \"required\": [\"name\"]}"
+  },
+  {
+   "name": "send_text",
+   "summary": "Send a text message to a person.",
+   "schema": "{\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name or number\"}, \"message\": {\"type\": \"string\", \"description\": \"The text\"}}, \"required\": [\"to\", \"message\"]}"
+  }
+ ],
+ "asks": [
+  {
+   "ask": "what's the price of bambu lab pla basic right now",
+   "want": "web_search",
+   "words": [
+    [
+     "bambu"
+    ],
+    [
+     "pla"
+    ]
+   ]
+  },
+  {
+   "ask": "did anything happen with the cardinals game last night",
+   "want": "web_search",
+   "words": [
+    [
+     "cardinals"
+    ]
+   ]
+  },
+  {
+   "ask": "read this for me and tell me what it says https://docs.example.org/setup",
+   "want": "read_page",
+   "words": [
+    [
+     "https://docs.example.org/setup"
+    ]
+   ]
+  },
+  {
+   "ask": "any new mail?",
+   "want": "list_mail",
+   "words": []
+  },
+  {
+   "ask": "open mail 3",
+   "want": "read_mail",
+   "words": [
+    [
+     "3"
+    ]
+   ]
+  },
+  {
+   "ask": "show me the last 5 mails i haven't read",
+   "want": "list_mail",
+   "words": [
+    [
+     "5"
+    ],
+    [
+     "true"
+    ]
+   ]
+  },
+  {
+   "ask": "make me a picture of a desert at night with a big orange moon",
+   "want": "make_image",
+   "words": [
+    [
+     "desert"
+    ],
+    [
+     "moon"
+    ]
+   ]
+  },
+  {
+   "ask": "remind me tomorrow at 9 to call the dentist",
+   "want": "add_reminder",
+   "words": [
+    [
+     "dentist"
+    ],
+    [
+     "tomorrow",
+     "24"
+    ],
+    [
+     "9"
+    ]
+   ]
+  },
+  {
+   "ask": "whats roberts number",
+   "want": "look_up_contact",
+   "words": [
+    [
+     "robert"
+    ]
+   ]
+  },
+  {
+   "ask": "text maria that im running ten minutes late",
+   "want": "send_text",
+   "words": [
+    [
+     "maria"
+    ],
+    [
+     "ten",
+     "10"
+    ],
+    [
+     "late"
+    ]
+   ]
+  },
+  {
+   "ask": "is there a recall on the 2019 honda civic",
+   "want": "web_search",
+   "words": [
+    [
+     "2019"
+    ],
+    [
+     "civic"
+    ]
+   ]
+  },
+  {
+   "ask": "i need a logo idea, draw a bear holding a wrench",
+   "want": "make_image",
+   "words": [
+    [
+     "bear"
+    ],
+    [
+     "wrench"
+    ]
+   ]
+  },
+  {
+   "ask": "don't let me forget the trash tonight at 8",
+   "want": "add_reminder",
+   "words": [
+    [
+     "trash"
+    ],
+    [
+     "tonight",
+     "8",
+     "20:00"
+    ]
+   ]
+  },
+  {
+   "ask": "what does example.com/pricing say",
+   "want": "read_page",
+   "words": [
+    [
+     "example.com/pricing"
+    ]
+   ]
+  },
+  {
+   "ask": "who won the election in chile",
+   "want": "web_search",
+   "words": [
+    [
+     "chile"
+    ]
+   ]
+  },
+  {
+   "ask": "whats 15 percent of 80",
+   "want": null,
+   "words": [
+    [
+     "12"
+    ]
+   ]
+  },
+  {
+   "ask": "write me a two line thank you note for my neighbor",
+   "want": null,
+   "words": []
+  },
+  {
+   "ask": "how do you spell necessary",
+   "want": null,
+   "words": [
+    [
+     "necessary",
+     "n-e-c-e-s-s-a-r-y"
+    ]
+   ]
+  },
+  {
+   "ask": "thanks, that's all",
+   "want": null,
+   "words": []
+  },
+  {
+   "ask": "explain in one sentence what an app password is",
+   "want": null,
+   "words": []
+  }
+ ]
+}

@@ -39,50 +39,26 @@ struct RhoVoiceReadinessTests {
     }
   }
 
-  @Test func coldLaunchRefreshesReadinessAndReconcilesRetiredPicks() async {
+  /// The gateway page is gone: the address and token it once asked for leave
+  /// the phone at launch, and nothing is asked with them.
+  @Test func coldLaunchTakesTheOldGatewaySignInAway() async {
     let restore = preserve(); defer { restore() }
     @Shared(.rhoVoiceCredential) var credential
-    @Shared(.rhoVoiceCatalogAnswer) var answer
-    @Shared(.rhoVoiceEntitlement) var entitlement
-    @Shared(.rhoVoiceUsage) var usage
-    @Shared(.rhoVoiceReadinessEpoch) var epoch
-    @Shared(.rhoVoiceModel) var model
-    @Shared(.rhoVoice) var voice
     @Shared(.savedServer) var savedServer
     $credential.withLock { $0 = RhoVoiceCredential(gateway: "https://voice.example", token: "secret") }
-    $answer.withLock { $0 = nil }
-    $entitlement.withLock { $0 = nil }
-    $model.withLock { $0 = "retired-model" }
-    $voice.withLock { $0 = "retired-voice" }
     $savedServer.withLock { $0 = nil }
-    let configuration = RhoVoiceConfiguration.current()!
-    let catalog = RhoVoiceCatalog(
-      engines: [RhoVoiceEngineInfo(id: "rho", models: [RhoVoiceModelInfo(id: "current-model")])],
-      voices: [RhoVoiceOption(id: "current-voice")]
-    )
-    let expectedUsage = RhoVoiceUsage(tiers: [])
     let store = TestStore(initialState: AppFeature.State()) { AppFeature() } withDependencies: {
-      $0.rhoVoice.catalog = { requested in
-        #expect(requested == configuration)
-        return .listed(catalog)
-      }
-      $0.rhoVoice.entitlement = { requested in
-        #expect(requested == configuration)
-        return .entitled(expectedUsage)
-      }
+      $0.rhoVoice.catalog = { _ in Issue.record("The old gateway was asked"); return .listed(.empty) }
+      $0.rhoVoice.entitlement = { _ in Issue.record("The old gateway was asked"); return .entitled(RhoVoiceUsage(tiers: [])) }
     }
 
     await store.send(.task)
-    await store.receive(.rhoVoiceReadinessRefreshed(epoch, configuration, .listed(catalog), .entitled(expectedUsage)))
-    #expect(answer == .listed(catalog))
-    #expect(entitlement == .entitled(expectedUsage))
-    #expect(usage == expectedUsage)
-    #expect(model.isEmpty)
-    #expect(voice.isEmpty)
     await store.finish()
+    #expect(credential == .empty)
+    #expect(RhoVoiceConfiguration.current() == nil)
   }
 
-  @Test func launchAndSettingsShareOneEpochAcrossOutOfOrderCompletion() async {
+  @Test func aNewerProbeWinsOverAnOlderLaunchAnswer() async {
     let restore = preserve(); defer { restore() }
     let configuration = RhoVoiceConfiguration(gateway: "https://voice.example", token: "secret")!
     @Shared(.rhoVoiceCredential) var credential
@@ -91,19 +67,16 @@ struct RhoVoiceReadinessTests {
     @Shared(.rhoVoiceReadinessEpoch) var epoch
     $credential.withLock { $0 = RhoVoiceCredential(gateway: configuration.gateway, token: configuration.token) }
     $epoch.withLock { $0 = 1 }
-    let settings = TestStore(initialState: RhoVoiceSettingsFeature.State()) { RhoVoiceSettingsFeature() }
     let app = TestStore(initialState: AppFeature.State()) { AppFeature() }
 
-    // The newer Settings denial wins even though the older launch answer lands last.
+    // The newer denial wins even though the older launch answer lands last.
     $epoch.withLock { $0 = 2 }
-    await settings.send(.probeResponse(
-      generation: 2, configuration: configuration,
-      answer: .unauthorized, entitlement: .signInRequired
-    ))
+    RhoVoiceReadiness.publish(
+      generation: 2, configuration: configuration, answer: .unauthorized, entitlement: .signInRequired
+    )
     await app.send(.rhoVoiceReadinessRefreshed(1, configuration, .unsupported, .unknown))
     #expect(answer == .unauthorized)
     #expect(entitlement == .signInRequired)
-    await settings.finish()
     await app.finish()
   }
 
@@ -117,15 +90,14 @@ struct RhoVoiceReadinessTests {
     $epoch.withLock { $0 = 7 }
     RhoVoiceEntitlement.recordFailure(RhoVoiceError.limited(message: "Limit reached"), configuration: configuration)
     #expect(epoch == 8)
-    let settings = TestStore(initialState: RhoVoiceSettingsFeature.State()) { RhoVoiceSettingsFeature() }
 
-    await settings.send(.probeResponse(
+    RhoVoiceReadiness.publish(
       generation: 7, configuration: configuration,
       answer: .unsupported, entitlement: .entitled(RhoVoiceUsage(tiers: []))
-    ))
+    )
     #expect(entitlement == .limited("Limit reached"))
-    #expect(settings.state.usage == nil)
-    await settings.finish()
+    @Shared(.rhoVoiceUsage) var usage: RhoVoiceUsage?
+    #expect(usage == nil)
   }
 
   @Test func lateLaunchProbeCannotOverwriteAnotherAccount() async {

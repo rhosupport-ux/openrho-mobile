@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -117,6 +119,7 @@ struct OpenCodeClientDecodingTests {
 
   @Test func homeActivityResolvesOnlyActiveAncestorsIncludingNestedChildren() async throws {
     let responses: [String: String] = [
+      "GET /api/info": #"{"version":"2.6.0","pid":1}"#,
       "GET /api/project": "[]",
       "GET /api/session": "{\"data\":[\(sessionJSON("ses_root"))]}",
       "GET /api/session/active": #"{"data":{"ses_deep":{"type":"busy"},"ses_sibling":{"type":"busy"}}}"#,
@@ -132,8 +135,9 @@ struct OpenCodeClientDecodingTests {
     #expect(snapshot.sessions.map(\.id) == ["ses_root"])
     #expect(snapshot.activeSessionIDs == ["ses_deep", "ses_sibling"])
     #expect(snapshot.activeSessionParents == nil, "Snapshot publishes without blocking on unknown ancestry lookups")
-    #expect(fixture.requests.count == 3)
-    #expect(Set(fixture.requests.map(\.route)) == ["GET /api/project", "GET /api/session", "GET /api/session/active"])
+    // The first list also asks the version, once: it decides what the list offers.
+    #expect(fixture.requests.count == 4)
+    #expect(Set(fixture.requests.map(\.route)) == ["GET /api/info", "GET /api/project", "GET /api/session", "GET /api/session/active"])
 
     let parents = try await OpenCodeClient.liveValue.activeSessionParents(
       fixture.server,
@@ -141,14 +145,14 @@ struct OpenCodeClientDecodingTests {
       snapshot.sessions.map(\.id)
     )
     #expect(parents == ["ses_deep": "ses_child", "ses_child": "ses_root", "ses_sibling": "ses_root"])
-    #expect(fixture.requests.count == 6)
+    #expect(fixture.requests.count == 7)
     #expect(Set(fixture.requests.map(\.route)) == Set(responses.keys))
 
     // Parents never change: the next refresh is one wave, with no lookups.
     let again = try await OpenCodeClient.liveValue.homeSnapshot(fixture.server)
     #expect(again.activeSessionParents == parents)
-    #expect(fixture.requests.count == 9)
-    #expect(Set(fixture.requests.dropFirst(6).map(\.route)) == ["GET /api/project", "GET /api/session", "GET /api/session/active"])
+    #expect(fixture.requests.count == 10)
+    #expect(Set(fixture.requests.dropFirst(7).map(\.route)) == ["GET /api/project", "GET /api/session", "GET /api/session/active"])
   }
 
   @Test func completeHomeSnapshotResolvesActiveAncestryForOtherServersAndVoiceListing() async throws {
@@ -661,7 +665,7 @@ struct OpenCodeClientDecodingTests {
   @Test(arguments: [
     ("GET /api/form", WireFixture.Reply.status(401), "The server rejected these credentials."),
     ("GET /api/form", .status(500), "The server returned HTTP 500."),
-    ("GET /api/form", .json(status: 200, body: #"{"data":[{"id":"frm_bad"}]}"#), "The server response does not match the current OpenCode V2 contract."),
+    ("GET /api/form", .json(status: 200, body: #"{"data":[{"id":"frm_bad"}]}"#), "The server response does not match the current OpenRho V2 contract."),
     ("GET /api/permission/request", .status(404), "The server returned HTTP 404."),
   ])
   func pendingSnapshotDoesNotTreatRealFailuresAsEmpty(route: String, reply: WireFixture.Reply, message: String) async {
@@ -782,7 +786,8 @@ struct OpenCodeClientDecodingTests {
     ]}
     """#.utf8))
 
-    #expect(items.count == 4)
+    #expect(items.count == 5)
+    #expect(items.filter(\.isThought).map(\.id) == ["msg_assistant-reasoning-0"])
     let calls = items.compactMap { item -> OpenCodeToolCall? in
       guard case let .tool(_, call) = item else { return nil }
       return call
@@ -904,7 +909,7 @@ struct OpenCodeClientDecodingTests {
       {"id":"msg_dropped","type":"assistant","content":[],"error":{"type":"provider.transport","message":"Connection lost while reading the response: ECONNRESET"}},
       {"id":"msg_filter","type":"assistant","content":[],"error":{"type":"provider.content-filter","message":"Provider blocked the response"}},
       {"id":"msg_long","type":"assistant","content":[],"error":{"type":"provider.invalid-request","message":"prompt is too long: 214733 tokens > 200000 maximum","status":400}},
-      {"id":"msg_rate","type":"assistant","content":[],"error":{"type":"provider.rate-limit","message":"Rate limited {\"code\":429}","status":429}},
+      {"id":"msg_rate","type":"assistant","model":{"id":"claude-opus-5-5","providerID":"anthropic"},"content":[],"error":{"type":"provider.rate-limit","message":"Rate limited {\"code\":429}","status":429}},
       {"id":"msg_stopped","type":"assistant","content":[],"error":{"type":"aborted","message":"Step interrupted"}},
       {"id":"msg_ok","type":"idle","outcome":"succeeded"}
     ]}
@@ -918,13 +923,14 @@ struct OpenCodeClientDecodingTests {
     #expect(errors.map(\.1.line) == [
       "Interrupted",
       "Rate limit reached",
-      "Session too long for this model",
+      "Chat too long for this model",
       "Safety filter blocked the reply",
       "Connection to the model dropped",
       "This model isn’t available",
     ])
     #expect(errors.map(\.1.action) == [nil, .tryAgain, .compact, .edit, .tryAgain, .switchModel])
     #expect(errors[1].1.details == "provider.rate-limit · 429\nRate limited {\"code\":429}")
+    #expect(errors.map(\.1.refusedBy) == [nil, "Anthropic · 429", "400", nil, nil, nil])
     #expect(errors[5].1.beforeReply)
     #expect(errors[0].1.isStop && errors[0].1.actions.isEmpty)
   }

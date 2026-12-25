@@ -1,0 +1,22 @@
+name: LocalSpike
+options: { bundleIdPrefix: ai.rhobear.localspike, deploymentTarget: { iOS: "18.0" } }
+packages:
+  PhoneModels: { path: ../Vendor/PhoneModels }
+settings:
+  base: { SWIFT_VERSION: "6.0", MARKETING_VERSION: "1.0", CURRENT_PROJECT_VERSION: "1", CODE_SIGN_IDENTITY: "-", CODE_SIGN_STYLE: Manual, TARGETED_DEVICE_FAMILY: "1" }
+targets:
+  LocalSpike:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: ai.rhobear.localspike, GENERATE_INFOPLIST_FILE: YES, INFOPLIST_KEY_UILaunchScreen_Generation: YES } }
+  LocalSpikeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
+    dependencies: [{ target: LocalSpike }, { package: PhoneModels, product: PhoneModelsBench }]
+schemes:
+  LocalSpike:
+    build: { targets: { LocalSpike: all, LocalSpikeTests: [test] } }
+    test: { config: Release, targets: [LocalSpikeTests] }

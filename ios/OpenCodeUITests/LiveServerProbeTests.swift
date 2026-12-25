@@ -17,7 +17,7 @@ final class LiveServerProbeTests: FixtureUITestCase {
   func testOpenAndResumeLiveSession() throws {
     let title = try launchAgainstLiveServer()
 
-    let openSessions = app.buttons["Open sessions"]
+    let openSessions = app.buttons["Open chats"]
     XCTAssertTrue(openSessions.waitForExistence(timeout: 15))
     openSessions.tap()
     let row = app.staticTexts[title].firstMatch
@@ -38,8 +38,8 @@ final class LiveServerProbeTests: FixtureUITestCase {
   func testCaptureLiveDiagnostics() throws {
     let title = try launchAgainstLiveServer()
 
-    XCTAssertTrue(app.buttons["Open sessions"].waitForExistence(timeout: 15))
-    app.buttons["Open sessions"].tap()
+    XCTAssertTrue(app.buttons["Open chats"].waitForExistence(timeout: 15))
+    app.buttons["Open chats"].tap()
     XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 5))
     app.buttons["Settings"].tap()
     let developer = app.buttons["settings-developer"]
@@ -60,7 +60,7 @@ final class LiveServerProbeTests: FixtureUITestCase {
     row.tap()
     settle(defaultSeconds: 10)
 
-    app.buttons["Open sessions"].tap()
+    app.buttons["Open chats"].tap()
     XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 5))
     app.buttons["Settings"].tap()
     for _ in 0..<3 where !developer.isHittable { app.swipeUp() }

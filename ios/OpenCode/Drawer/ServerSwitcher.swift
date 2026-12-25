@@ -55,14 +55,20 @@ nonisolated extension OpenCodeServer {
   /// A name to show, never an address: the user's name, else the machine's
   /// from a tailnet or Bonjour address, else the address in use when it's a
   /// name ("my-mac" → "My Mac"). An IP the server hasn't named reads as
-  /// "Server" and its last part, as a last resort.
+  /// "Computer" and its last part, as a last resort.
   var friendlyName: String {
+    ownName ?? Self.friendlyName(host: preferredHostname ?? url)
+  }
+
+  /// The person's name for it, or the machine's own; nil when only an address is known.
+  var ownName: String? {
     let chosen = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     if !chosen.isEmpty { return chosen }
     if let reported = reportedHostname?.trimmingCharacters(in: .whitespacesAndNewlines), !reported.isEmpty {
       return reported
     }
-    return Self.friendlyName(host: preferredHostname ?? url)
+    guard let host = preferredHostname, host.hasSuffix(".ts.net") || host.hasSuffix(".local") else { return nil }
+    return Self.friendlyName(host: host)
   }
 
   /// A friendly name for an address: a URL, `host`, `host:port`, `[v6]:port`
@@ -78,14 +84,14 @@ nonisolated extension OpenCodeServer {
     if let zone = host.firstIndex(of: "%") { host = String(host[..<zone]) }
     if host.contains(":") {
       let last = host.split(separator: ":").last.map(String.init) ?? ""
-      return last.isEmpty ? "Server" : "Server \(last)"
+      return last.isEmpty ? "Your Computer" : "Computer \(last)"
     }
     if isOpenTunnelHost(host) { return openTunnelFallbackName }
     let labels = host.split(separator: ".")
     if labels.count == 4, labels.allSatisfy({ $0.allSatisfy(\.isNumber) }) {
-      return "Server \(labels[3])"
+      return "Computer \(labels[3])"
     }
-    guard let first = labels.first, !first.isEmpty else { return "Server" }
+    guard let first = labels.first, !first.isEmpty else { return "Your Computer" }
     return formattedHostLabel(first)
   }
 }

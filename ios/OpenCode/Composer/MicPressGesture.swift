@@ -9,6 +9,7 @@ import UIKit.UIGestureRecognizerSubclass
 /// with the touch's own timestamp, then `.changed` per move and `.ended` or
 /// `.cancelled` once. Only the first finger counts; another one is ignored.
 final class MicPressRecognizer: UIGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// When the finger landed and lifted, on the touch's clock (system uptime).
   private(set) var touchDownTime: TimeInterval = 0
   private(set) var touchUpTime: TimeInterval = 0
@@ -94,8 +95,11 @@ final class MicPress {
     self.callbacks = callbacks
   }
 
-  isolated deinit {
-    if isPressing { end(.interrupted) }
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      if isPressing { end(.interrupted) }
+    }
   }
 
   func began(at uptime: TimeInterval) {

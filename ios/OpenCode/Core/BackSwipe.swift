@@ -161,6 +161,7 @@ enum BackSwipeRules {
 /// rightward, from anywhere, under `BackSwipeRules`. It follows the finger
 /// from where it touched down; the owner settles it with `BackSwipeSpring`.
 final class BackPanGestureRecognizer: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// Whether there is a layer to go back from right now.
   var isActive: () -> Bool = { true }
   /// The view whose excluded controls (`excludedFromDrawerPan`) keep their
@@ -349,6 +350,7 @@ final class BackSwipeSpring {
 /// leading edge, it waits for content that claims the drag and for a
 /// resting finger's hold. Everything else is UIKit's original delegate.
 final class SystemBackSwipeGate: NSObject, UIGestureRecognizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// UIKit asks `responds(to:)` from its own gesture machinery, on the main
   /// thread; the reference is only ever written at install.
   nonisolated(unsafe) private weak var original: UIGestureRecognizerDelegate?

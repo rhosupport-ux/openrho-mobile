@@ -46,7 +46,7 @@ final class DrawerTypographyTests: SessionLabUITestCase {
     XCTAssertTrue(catchUp.waitForExistence(timeout: 8))
     // Three of them, and the lab's own session unless an earlier test on
     // this simulator opened it.
-    try await waitUntil(timeout: 8) { ["3 sessions", "4 sessions"].contains(catchUp.value as? String) }
+    try await waitUntil(timeout: 8) { ["3 chats", "4 chats"].contains(catchUp.value as? String) }
     try await waitUntil(timeout: 8) { self.row(titled: "Background check 4").exists }
     try await waitUntilStill([catchUp, row(titled: "Background check 4")])
     try await Task.sleep(for: .milliseconds(400))
@@ -117,7 +117,7 @@ final class DrawerTypographyCompareTests: SessionLabUITestCase {
     _ = try await fixture(path: "/lab/other-session", body: ["action": "unread", "count": 3])
     try await beat(1.0)
     try await markSyncPoint()
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     let catchUp = app.buttons["drawer-catch-up"]
     XCTAssertTrue(catchUp.waitForExistence(timeout: 8))
     try await beat(2.5)

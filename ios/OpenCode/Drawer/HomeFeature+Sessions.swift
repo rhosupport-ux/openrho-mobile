@@ -244,6 +244,12 @@ extension HomeFeature {
         return openSessionLink(id, into: &state)
       case .callRequested:
         return startCallOnTop(&state)
+      case let .openVoiceSettings(page):
+        state.showSettings(at: page)
+        return .none
+      case .openKeysSettings:
+        state.showSettings(keys: true)
+        return .none
       case let .togglePin(sessionID):
         return .send(.togglePin(sessionID))
       case let .setPinned(session, pinned):
@@ -285,6 +291,19 @@ extension HomeFeature {
         return .send(.deleteSessionConfirmed)
       case .sendFeedback:
         return .send(.feedback(.requested(state.feedbackContext)))
+      case let .switchServer(server):
+        if server.persistenceID == state.server.persistenceID { return .none }
+        // The other computer's Home takes this one's place: the draft is saved
+        // here, where it waits for a return.
+        if let detail = state.sessionDetail, state.catchUp == nil, detail.readsOnView, !detail.sessionComposer.isEmpty {
+          composerPersistence.scheduleDraft(
+            state.server.persistenceID,
+            detail.session?.id,
+            detail.session == nil ? detail.draftProject : nil,
+            detail.sessionComposer
+          )
+        }
+        return .send(.newSessionOnServerTapped(server))
       case .reportProblem:
 #if APP_STORE
         return .none
@@ -376,12 +395,15 @@ extension HomeFeature {
     let delegatorToolsEffect: Effect<Action> = toolEvents.isEmpty
       ? .none
       : .send(.sessionDetail(.presented(.voice(.presented(.sessionDelegatorTools(sessionID: sessionID, events: toolEvents))))))
+    let freeCallEffect: Effect<Action> = state.sessionDetail?.voice?.hearsContent(of: sessionID) == true
+      ? .send(.sessionDetail(.presented(.voice(.presented(.sessionContent(events))))))
+      : .none
     let pushed = forwardToSubagents(state, sessionID: sessionID, .contentBatch(sessionID: sessionID, events: events))
     guard state.sessionDetail?.session?.id == sessionID else {
-      return .merge(stepEffect, delegatorToolsEffect, pushed)
+      return .merge(stepEffect, delegatorToolsEffect, freeCallEffect, pushed)
     }
     let batchEffect: Effect<Action> = .send(.sessionDetail(.presented(.contentBatch(sessionID: sessionID, events: events))))
-    return .merge(batchEffect, stepEffect, delegatorToolsEffect, pushed)
+    return .merge(batchEffect, stepEffect, delegatorToolsEffect, freeCallEffect, pushed)
   }
 
   func notifyVoiceExecutionEnded(_ state: inout State, sessionID: String) -> Effect<Action> {

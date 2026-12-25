@@ -197,8 +197,6 @@ nonisolated final class VoiceCallLogRecorder: Sendable {
   /// write at once, so this only bounds what a crash can lose.
   static let liveWriteInterval: TimeInterval = 10
   private let watchesNetwork: Bool
-  private let isDeveloperMode: @Sendable () -> Bool
-  private let upload: @Sendable (VoiceCallLog) async -> Bool
   private let writeFile: @Sendable (Data, URL) throws -> Void
   private let readFile: @Sendable (URL) throws -> Data
   /// Serial: live writes, the delete after a hang-up, and launch recovery's
@@ -216,8 +214,6 @@ nonisolated final class VoiceCallLogRecorder: Sendable {
       .appending(path: "VoiceCallLogs", directoryHint: .isDirectory),
     liveInterval: TimeInterval = VoiceCallLogRecorder.liveWriteInterval,
     watchesNetwork: Bool = true,
-    isDeveloperMode: @escaping @Sendable () -> Bool = { DeveloperMode.isEnabled },
-    upload: @escaping @Sendable (VoiceCallLog) async -> Bool = { await DeveloperMode.upload($0) },
     writeFile: @escaping @Sendable (Data, URL) throws -> Void = {
       try $0.write(to: $1, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     },
@@ -226,8 +222,6 @@ nonisolated final class VoiceCallLogRecorder: Sendable {
     self.directory = directory
     self.liveInterval = liveInterval
     self.watchesNetwork = watchesNetwork
-    self.isDeveloperMode = isDeveloperMode
-    self.upload = upload
     self.writeFile = writeFile
     self.readFile = readFile
   }
@@ -366,10 +360,6 @@ nonisolated final class VoiceCallLogRecorder: Sendable {
       }
       finished.withLock { _ = $0.removeValue(forKey: id) }
     }
-    if directory != nil, isDeveloperMode() {
-      let upload = upload
-      Task.detached(priority: .utility) { _ = await upload(log) }
-    }
   }
 
   // MARK: In-progress copy
@@ -463,8 +453,7 @@ nonisolated final class VoiceCallLogRecorder: Sendable {
   }
 
   /// At launch, once: saves each call log a previous run left in progress as
-  /// interrupted, and uploads it once when Developer Mode is on. Returns the
-  /// recovered logs.
+  /// interrupted. Returns the recovered logs.
   @discardableResult
   func recoverInterrupted() async -> [VoiceCallLog] {
     let first = recoveryRan.withLock { ran in
@@ -476,11 +465,7 @@ nonisolated final class VoiceCallLogRecorder: Sendable {
       liveQueue.async { [self] in continuation.resume(returning: claimInterrupted()) }
     }
     guard !recovered.isEmpty else { return [] }
-    var uploaded = 0
-    if isDeveloperMode() {
-      for log in recovered where await upload(log) { uploaded += 1 }
-    }
-    AppLog.voice.notice("Recovered \(recovered.count) interrupted call logs, uploaded \(uploaded)")
+    AppLog.voice.notice("Recovered \(recovered.count) interrupted call logs")
     return recovered
   }
 

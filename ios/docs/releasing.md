@@ -9,7 +9,7 @@ The short rules are in AGENTS.md. This is the detail.
   (`+` when dirty) into the built Info.plist. Never put it in `MARKETING_VERSION`.
 - `MARKETING_VERSION` is set in `Project.swift`, the same on every target. TestFlight builds
   are **9.0.0** and stay there, so TestFlight sits above any App Store version and keeps
-  uploading. The App Store build (`APP_STORE=1`) takes `appStoreVersion` (1.0 for the first
+  uploading. The App Store build (`APP_STORE=1`) takes `appStoreVersion` (1.0 was the first
   release), raised by hand for each App Store release.
 - The build number is the iOS release workflow's run number plus 100, passed as
   `CURRENT_PROJECT_VERSION` at archive time; it only goes up. Never commit a build number or
@@ -48,6 +48,13 @@ The short rules are in AGENTS.md. This is the detail.
   into the project). Never delete it or broadly upgrade dependencies to fix a resolution error.
 - Report the tag, the workflow run and the TestFlight build number.
 
+## Plans in the app
+
+`STORE_PLANS=1` in the environment when the project is generated builds an app that sells Lite, Pro and Max through the
+App Store (`StorePlansClient.isOn`). No workflow sets it, so releases don't sell. Turn it on only when Apple has confirmed
+the 15% rate, the three products (`ai.rhobear.openrho.lite`, `.pro`, `.max`, one subscription group) are ready in App
+Store Connect, and the cloud sells them (`RHOBEAR_STORE_PLANS=on`, rhobear-builds).
+
 ## App Store build
 
 The App Store variant is the same `dev` with `APP_STORE=1` in the environment when the
@@ -61,15 +68,14 @@ rejected for `itms-services` in a block list).
 
 What the App Store build leaves out or changes:
 
-- **Scrawl and Team Feedback** (recorder, problems board uploads, the three-finger gesture,
-  `opencode-ios://scrawl` and `tether` links, `opencode://team/join`): compiled out, not linked.
-- **Developer Mode** and everything it uploads (call logs, Report a Problem, the delegator's
+- **ScrawlKit** (screen names for the recorder, which no build turns on): compiled out, not linked.
+- **Developer Mode** and what it adds (Report a Problem, the delegator's
   `capture_app_screenshot`), Touch Probe, Motion Watch and Demo Call Audio: off, with no way to
-  turn them on. `DeveloperMode` is a stub that uploads nothing.
+  turn them on. `DeveloperMode` is a stub.
 - **Tuning**: no Tuning Panel, gestures, `opencode://tune` pairing or tune socket
   (`TuningAccess.isAvailable` is false); every `Tunable` reads its baked value. Playgrounds
   are unreachable.
-- **Experiments**: Settings › Experimental is gone and every experiment reads off
+- **Experiments**: Settings › Experimental is gone and every experiment still on it reads off
   (`ExperimentalFeature.isActive`, `ExperimentalFeatures.liveValue`). The Background Call
   intent and its App Shortcut, the screen-request client tool (Share Screen with Agents),
   the in-app browser's routing and Call Memory's `recall_calls` delegator tool are compiled
@@ -77,13 +83,11 @@ What the App Store build leaves out or changes:
 - **Private APIs**: compiled out (docs/architecture.md §5); the public fallbacks run.
 - **`InternalBuild.isTestFlight`** is false: App Review's install has a sandbox receipt too,
   and must not get TestFlight's default diagnostics.
-- **Voice calls go through a server only** (Server Voice: the server's key or its OpenCode
-  Console connection). No phone OpenAI/xAI keys, no Your OpenAI Account page, no Grok, no
-  voice previews; a This iPhone pick chooses automatically. Without a server that can take
-  the call, the call's card says “Couldn’t find an OpenCode server for voice calls.” with
-  Voice Settings. On-device dictation is unchanged.
+- **No Grok in voice calls**: the consent sheet doesn't name xAI yet, so its model and key
+  aren't offered. The person's own OpenAI key on the phone works as in every other build.
 - **Consent**: before a provider (OpenAI or Google) first hears a call, a sheet says so,
-  with Continue and Not Now (`VoiceAIConsentSheet`, stored per provider).
+  with Continue and Not Now (`VoiceAIConsentSheet`, stored per provider), also when Automatic
+  moves a starting call to the other one.
 - **Settings**: Developer becomes **About** (version, build, Privacy Policy, Support, the
   on-device recorder and Troubleshooting export); Server Details sits under the server card;
   a Privacy Policy row; no What's New.

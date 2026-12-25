@@ -2,7 +2,7 @@
 
 Reads the shipped sources on both platforms: every Android string resource in every language (any spelling), every manifest label, and
 every Kotlin and Swift string literal that names OpenCode as a word or gives an `opencode` command, any field that
-shows "opencode" as its placeholder, and any spelling handed straight to a view (Text, Label, a title...). Code identifiers (OpenCodeClient, ai.opencode.*, OpenCode/ paths, X-OpenCode-* headers) are not
+shows "opencode" as its placeholder, the pictures and shared files named after it, and any spelling handed straight to a view (Text, Label, a title...). Code identifiers (OpenCodeClient, ai.opencode.*, OpenCode/ paths, X-OpenCode-* headers) are not
 words and pass. Tests, debug-only source sets and the exceptions in ALLOWED below are left out.
 """
 from pathlib import Path
@@ -25,6 +25,11 @@ SHOWN = re.compile(
     r'|contentDescription|title|subtitle)\s*[(=:]\s*(?:(?:text\s*=|verbatim:)\s*)?"((?:[^"\\\n]|\\.)*)"'
 )
 SHOWN_WORD = re.compile(r'(?<![\w.@/-])opencode(?![\w./-])', re.IGNORECASE)
+
+
+# What a person sees without a word on screen: the picture beside a call, and a shared file's name.
+PICTURE = re.compile(r'\b(?:Image|UIImage)\((?:named:\s*)?"(opencode[^"]*)"', re.IGNORECASE)
+FILE_NAME = re.compile(r'suggestedFileName\("(opencode[^"]*)"', re.IGNORECASE)
 
 
 def visible(text):
@@ -100,6 +105,8 @@ def literal_hits():
                 continue
             if PLACEHOLDER.search(line):
                 yield f'{path.relative_to(ROOT)}:{number}: opencode as a placeholder'
+            for match in [*PICTURE.finditer(line), *FILE_NAME.finditer(line)]:
+                yield f'{path.relative_to(ROOT)}:{number}: {match.group(1)}'
             for match in SHOWN.finditer(line):
                 if SHOWN_WORD.search(match.group(1)) and not visible(match.group(1)) and not allowed(path, line, match.group(1)):
                     yield f'{path.relative_to(ROOT)}:{number}: shown: "{match.group(1)[:100]}"'

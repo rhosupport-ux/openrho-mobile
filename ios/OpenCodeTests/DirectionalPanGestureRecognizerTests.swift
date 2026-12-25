@@ -510,7 +510,7 @@ struct SessionDrawerSettleTests {
     }
 
     var scrim: UIView? {
-      controller.view.subviews.lazy.flatMap(\.subviews).first { $0.accessibilityLabel == "Close session list" }
+      controller.view.subviews.lazy.flatMap(\.subviews).first { $0.accessibilityLabel == "Close chat list" }
     }
 
     /// Longer than the 0.3 s settle.
@@ -713,7 +713,7 @@ struct SessionDrawerSettleTests {
     try await harness.waitForSettle()
     #expect(harness.settled == [true])
     harness.controller.setPresented(false, animated: true)
-    #expect(harness.commits == 1, "Choosing a session or New Session closes it quietly: that tap is navigation")
+    #expect(harness.commits == 1, "Choosing a session or New Chat closes it quietly: that tap is navigation")
     try await harness.waitForSettle()
     #expect(harness.settled == [true, false])
     harness.controller.setPresented(true, animated: true)

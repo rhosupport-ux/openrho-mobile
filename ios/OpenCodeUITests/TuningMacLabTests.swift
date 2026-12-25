@@ -83,7 +83,7 @@ final class TuningMacLabTests: GauntletUITestCase {
     app.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.25)).tap()
     try await waitForMac("session")
     try await beat(4)
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     try await waitForMac("drawer")
 
     // The page settles the drawer's group, brings it back, and returns to Today.

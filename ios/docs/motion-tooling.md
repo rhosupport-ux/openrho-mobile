@@ -20,7 +20,7 @@ Four complementary tools catch non-perfect animations where rows or chrome jump,
 - **Riding the keyboard:** under `keyboard`, a row may step up to 60 pt a 60 Hz frame. The keyboard's first frame carries the composer farther (64–73 pt), so a row moving with the composer's drawn top in that frame, within 1 pt and up to 90 pt, isn't a jump; it's still a pop if the row then stops dead instead of gliding on, wherever in the glide that step falls (`MotionAuditDetectorTests/rowsRidingTheKeyboardsFirstFrameAreNotAJump`).
 - **Surfacing & uploads:**
   - `DiagnosticsView` displays a **Motion Watch** count in Summary and a dedicated **Motion Watch** section listing each jump and its 2 s frame count.
-  - `TraceUploadsFeature` / `ProblemReportBuilder` attaches `motion-jumps.json` (bounded, preserving the jump frame on trim) and `motion-jumps.txt` to Developer Mode trace uploads (`/c/<owner>/t/<id>`).
+  - `TraceUploadsFeature` / `ProblemReportBuilder` attaches `motion-jumps.json` (bounded, preserving the jump frame on trim) and `motion-jumps.txt` to Developer Mode problem reports, which go into the person's own chat.
 
 ## 2. Video Jump Analyzer (`scripts/find-jumps.py`)
 

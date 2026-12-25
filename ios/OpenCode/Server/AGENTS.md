@@ -6,6 +6,7 @@ Specs: [docs/network-resilience.md](../../docs/network-resilience.md), [docs/arc
 
 - `OpenCodeClient.swift` (`@Dependency(\.openCodeClient)`, V2 REST & SSE transport, wire models, `EventBatcher`, session family discovery).
 - `OpenCodeServer.swift` (`OpenCodeServer` model, `persistenceID`, Basic Auth encoding, custom header resolution — compiled into `OpenCode` and `OpenCodeShare`).
+- `RhobearAccount.swift` (`@Dependency(\.rhobearAccount)`: RHOBEAR sign-in, the account's computers and their relay address, sign-out and account deletion).
 - `NetworkRetry.swift` (`NetworkRetry`, `RetryPolicy`, `RetryBudget`, `TransportFailure`).
 - `NetworkPath.swift` (`NetworkPathMonitor` and its split-tunnel-aware `Snapshot`, `NetworkPathClient`, `ServerContact`, `RetrySignals`).
 - `ServerLink.swift` (`@Dependency(\.serverLink)`: which of a server's addresses to use now, the single-flight `/api/info` address race, stream activity).

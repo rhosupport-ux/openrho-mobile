@@ -4,6 +4,7 @@ import UIKit
 /// The gestures that start and end a reply selection, with their own
 /// delegate so they never take the controller's other delegate roles.
 final class TranscriptSelectionGestures: NSObject, UIGestureRecognizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let hold = UILongPressGestureRecognizer()
   let doubleTap = UITapGestureRecognizer()
   /// A tap elsewhere in the list lets the selection go.

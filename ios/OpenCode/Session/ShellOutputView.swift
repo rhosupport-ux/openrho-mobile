@@ -144,7 +144,7 @@ struct ShellOutputView: View {
         }
         .buttonStyle(.bordered)
         .buttonBorderShape(.capsule)
-        .tint(.red)
+        .tint(ThemePalette.stopped)
         .disabled(store.isStopping)
         .accessibilityIdentifier("shell-output-stop")
       }
@@ -205,7 +205,7 @@ private struct ShellStatusLabel: View {
         }
         .font(.subheadline.weight(.medium))
         if let error = state.errorMessage {
-          Text(error).font(.caption).foregroundStyle(.red)
+          Text(error).font(.caption).foregroundStyle(ThemePalette.stopped)
         }
       }
     }
@@ -234,12 +234,12 @@ private struct ShellStatusLabel: View {
     case .running, .killed:
       Image(systemName: "hand.raised.fill").foregroundStyle(.secondary)
     case .timeout:
-      Image(systemName: "clock.badge.exclamationmark").foregroundStyle(.orange)
+      Image(systemName: "clock.badge.exclamationmark").foregroundStyle(ThemePalette.waiting)
     case .exited:
       if (state.shell.exitCode ?? 0) == 0 {
-        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+        Image(systemName: "checkmark.circle.fill").foregroundStyle(ThemePalette.done)
       } else {
-        Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
+        Image(systemName: "xmark.circle.fill").foregroundStyle(ThemePalette.stopped)
       }
     }
   }
@@ -295,6 +295,7 @@ struct ShellOutputTextView: UIViewRepresentable {
   }
 
   final class OutputTextView: UITextView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onResize: (() -> Void)?
     private var lastSize: CGSize = .zero
 
@@ -307,6 +308,7 @@ struct ShellOutputTextView: UIViewRepresentable {
   }
 
   final class Coordinator: NSObject, UITextViewDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var isFollowing = true
     var jumpRequest = 0
     var onFollowingChanged: ((Bool) -> Void)?

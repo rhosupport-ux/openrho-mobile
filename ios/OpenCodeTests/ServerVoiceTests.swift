@@ -211,7 +211,7 @@ struct ServerVoiceTests {
 
     await openAIStore.send(.start) {
       $0.diagnosesFailure = true
-      $0.callPlace = VoiceCallPlace(name: "Server 1", brand: .openAI)
+      $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
       $0.activeVoice = .marin
@@ -265,7 +265,7 @@ struct ServerVoiceTests {
 
     await geminiStore.send(.start) {
       $0.diagnosesFailure = true
-      $0.callPlace = VoiceCallPlace(name: "Server 1", brand: .gemini)
+      $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .gemini)
       $0.activeRoute = .server(.geminiLive)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
       $0.activeVoice = .marin
@@ -326,7 +326,7 @@ struct ServerVoiceTests {
 
     await store.send(.start) {
       $0.diagnosesFailure = true
-      $0.callPlace = VoiceCallPlace(name: "Server 1", brand: .openAI)
+      $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
       $0.activeVoice = .marin
@@ -494,7 +494,7 @@ struct ServerVoiceTests {
 
     await store.send(.start) {
       $0.diagnosesFailure = true
-      $0.callPlace = VoiceCallPlace(name: "Server 1", brand: .openAI)
+      $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
       $0.activeVoice = .marin
@@ -927,7 +927,7 @@ struct ServerVoiceTests {
 
     await store.send(.start) {
       $0.diagnosesFailure = true
-      $0.callPlace = VoiceCallPlace(name: "Server 1", brand: .openAI)
+      $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
       $0.activeVoice = .marin

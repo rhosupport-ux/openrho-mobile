@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -297,6 +299,11 @@ struct FileAttachmentFeatureTests {
     await store.send(.fileRetryTapped(file.id))
     // Another screen on the same server starts out without file options.
     #expect(!SessionFeature.State(server: server, session: session).supportsFileUploads)
+    // Try Again, once the computer is updated: Files work again, without a relaunch.
+    await store.send(.fileSupportRetried) {
+      $0.$uploadUnsupportedServerIDs.withLock { $0 = [] }
+    }
+    #expect(store.state.supportsFileUploads)
   }
 
   @Test func pdfTravelsInlineWhenTheModelReadsPDFs() async throws {

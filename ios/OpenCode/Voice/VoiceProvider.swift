@@ -101,6 +101,16 @@ nonisolated enum VoiceProviderState: Equatable, Sendable {
     }
   }
 
+  /// What makes it ready.
+  var wayOn: String? {
+    switch self {
+    case .unknown, .ready: label
+    case .noKey: "Add a key in OpenRho on that computer."
+    case .needsUpdate: "Update OpenRho on that computer."
+    case .offline: "Start that computer, then look again."
+    }
+  }
+
   var symbol: String? {
     switch self {
     case .unknown: nil
@@ -124,7 +134,7 @@ nonisolated struct VoiceReadiness: Equatable, Sendable {
     switch provider {
     case .geminiLive: .geminiLive
     case .rhobear: .rhobearOmni
-    case .openAI: .openAI(engine == .gptLive ? .gptLive : .realtime)
+    case .openAI: .openAI(engine.offered == .gptLive ? .gptLive : .realtime)
     }
   }
 
@@ -175,7 +185,7 @@ nonisolated struct VoiceProviderOption: Equatable, Identifiable, Sendable {
   var title: String {
     switch brand {
     case .openAI: "OpenAI"
-    case .openCode: "OpenCode"
+    case .openCode: "Your Computer’s Account"
     case .gemini: "Gemini Live"
     case .openAIAccount: "Your OpenAI Account"
     case .rhobear: "RHOBEAR"
@@ -185,7 +195,7 @@ nonisolated struct VoiceProviderOption: Equatable, Identifiable, Sendable {
 
   /// "OpenAI on My Mac", or the server's name alone while it can't run calls.
   var name: String { brand == nil ? title : "\(title) on \(placeName)" }
-  var subtitle: String { brand == nil ? (state.label ?? "") : "On \(placeName)" }
+  var subtitle: String { brand == nil ? (state.wayOn ?? "") : "On \(placeName)" }
   var isReady: Bool { state == .ready }
 }
 
@@ -263,25 +273,21 @@ nonisolated struct VoicePick: Equatable, Sendable {
     return nil
   }
 
-  /// Automatic takes the first that can place the call: the connected
-  /// server, this iPhone's key, then the other saved servers. The connected
+  /// Automatic takes the first that can place the call: OpenAI on the
+  /// connected server, this iPhone's key, Google on the connected server,
+  /// then the other saved servers. The connected
   /// server counts until it's known it can't (its support check still
   /// decides); another server only once it's known ready. With none ready,
   /// the connected server, whose failure says why. A pick is never swapped;
   /// one no longer saved chooses automatically, and so does Automatic only
-  /// for OpenAI.
+  /// when Google wasn't the pick.
   static func resolve(
     choice: VoiceServerChoice, provider: ServerVoiceProvider,
     connected: OpenCodeServer?, saved: [OpenCodeServer], readiness: VoiceReadiness
   ) -> Self {
     switch choice {
     case .phone:
-#if APP_STORE
-      // No phone keys in the App Store build: an old This iPhone pick chooses automatically.
-      break
-#else
       return VoicePick(place: .phone, provider: .openAI, isAutomatic: false)
-#endif
     case .connected:
       if let connected { return VoicePick(place: .server(connected), provider: provider, isAutomatic: false) }
     case .saved:
@@ -301,14 +307,18 @@ nonisolated struct VoicePick: Equatable, Sendable {
     if let connected, [.ready, .unknown].contains(readiness.state(of: connected)) {
       return VoicePick(place: .server(connected), provider: .openAI, isAutomatic: true)
     }
-#if !APP_STORE
     if readiness.hasPhoneKey {
       return VoicePick(place: .phone, provider: .openAI, isAutomatic: true)
     }
-#endif
+    // Only a Google key there: its calls work as well.
+    if let connected, readiness.state(of: connected, provider: .geminiLive) == .ready {
+      return VoicePick(place: .server(connected), provider: .geminiLive, isAutomatic: true)
+    }
     let others = saved.filter { $0.persistenceID != connected?.persistenceID }
-    if let ready = others.first(where: { readiness.state(of: $0) == .ready }) {
-      return VoicePick(place: .server(ready), provider: .openAI, isAutomatic: true)
+    for provider in [ServerVoiceProvider.openAI, .geminiLive] {
+      if let ready = others.first(where: { readiness.state(of: $0, provider: provider) == .ready }) {
+        return VoicePick(place: .server(ready), provider: provider, isAutomatic: true)
+      }
     }
     if let connected {
       return VoicePick(place: .server(connected), provider: .openAI, isAutomatic: true)
@@ -335,19 +345,15 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
   case chooseProvider
   case updateOpenCode
   case openSettings
+  case tryAgain
 
   /// Where Update OpenCode sends the person.
   static let downloadURL = URL(string: "https://rhobear.ai/openrho")!
 
   /// Where Set Up on iPhone opens Settings: Your OpenAI Account under a
-  /// diagnosed failure, else Voice. The App Store build keeps no key on the
-  /// phone, so its provider page says what's missing.
+  /// diagnosed failure, else Voice.
   static func setUpPage(diagnosed: Bool) -> VoiceSettingsPage {
-#if APP_STORE
-    .provider
-#else
     diagnosed ? .account : .voice
-#endif
   }
 
   var title: String {
@@ -356,6 +362,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
     case .chooseProvider: "Choose Provider"
     case .updateOpenCode: "Update OpenRho"
     case .openSettings: "Open Settings"
+    case .tryAgain: "Try Again"
     }
   }
 }
@@ -373,17 +380,20 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     if VoiceCallUserMessage.isMicrophoneDenied(message: message) {
       return VoiceCallDiagnosis(sentence: message, fix: .openSettings, place: nil)
     }
-    let server = place ?? "Your server"
+    // The phone's own sound: the server had no part in it.
+    if [VoiceAudioError.formatUnavailable.errorDescription, VoiceCallUserMessage.audioStartFallback].contains(message) {
+      return VoiceCallDiagnosis(sentence: message, fix: .tryAgain, place: nil)
+    }
+    let server = place ?? "Your computer"
     if message == ServerVoiceError.unsupportedServerNotice || route == .unavailable(.serverUnsupported) {
       return VoiceCallDiagnosis(sentence: "\(server) needs a newer OpenRho for voice calls.", fix: .updateOpenCode, place: place)
     }
     if case let .unavailable(.missingPhoneKey(engine)) = route {
       return VoiceCallDiagnosis(sentence: missingKey(engine), fix: phoneFix, place: nil)
     }
-    // Rho Omni's setup lives in Settings › Voice: its failures point there,
-    // keeping the gateway's own sentence (sign-in, limits, transport).
-    if route == .unavailable(.rhoVoiceNotReady) {
-      return VoiceCallDiagnosis(sentence: VoiceRoute.Reason.rhoVoiceNotReady.message, fix: phoneFix, place: nil)
+    if route == .onDevice {
+      let fix: VoiceCallFix = message == FreeCallError.speechDenied.errorDescription ? .openSettings : .tryAgain
+      return VoiceCallDiagnosis(sentence: VoiceCallUserMessage.sanitizeDisplayMessage(message), fix: fix, place: nil)
     }
     if case .server(.rhobearOmni) = route {
       return VoiceCallDiagnosis(
@@ -397,7 +407,7 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
       } else if message == RealtimePreflightError.noConnection.errorDescription || lowered.contains("no connection")
         || lowered.contains("offline") || lowered.contains("could not connect") || lowered.contains("couldn’t connect")
         || lowered.contains("timed out") {
-        "Couldn’t reach \(server)."
+        "Couldn’t reach \(place ?? "your computer")."
       } else {
         "\(server) couldn’t start the call."
       }
@@ -412,20 +422,11 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     return VoiceCallDiagnosis(sentence: VoiceCallUserMessage.sanitizeDisplayMessage(message), fix: phoneFix, place: nil)
   }
 
-#if APP_STORE
-  /// The App Store build has no key on the phone to set up: the provider page says what's missing.
-  private static let phoneFix = VoiceCallFix.chooseProvider
-
-  private static func missingKey(_ engine: VoiceEngine) -> String {
-    "Couldn’t find an OpenRho server for voice calls."
-  }
-#else
   private static let phoneFix = VoiceCallFix.setUpOnIPhone
 
   private static func missingKey(_ engine: VoiceEngine) -> String {
     "Add your \(engine.provider.name) API key to call from this iPhone."
   }
-#endif
 }
 
 /// Plain-English copy and content-free log summaries for voice call errors:

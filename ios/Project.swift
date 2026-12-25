@@ -10,7 +10,9 @@ let hotReload = Env.flag("HOT_RELOAD")
 /// configuration, so Debug runs and tests see the same app), and no ScrawlKit. Unset on
 /// `main` and in the TestFlight workflow, where nothing changes.
 let appStore = Env.flag("APP_STORE")
-let appStoreConditions: Settings = appStore ? .compilationConditions(["APP_STORE"]) : Settings([])
+/// Lite, Pro and Max sold in the app (`StorePlansClient.isOn`): off unless a build asks with `STORE_PLANS=1`.
+let buildConditions = (appStore ? ["APP_STORE"] : []) + (Env.flag("STORE_PLANS") ? ["STORE_PLANS"] : [])
+let appStoreConditions: Settings = buildConditions.isEmpty ? Settings([]) : .compilationConditions(buildConditions)
 
 let platform = Platform.iOS("26.0")
 // OpenRho has no Apple Developer team yet: pass OPENRHO_TEAM=<id> once one
@@ -33,7 +35,7 @@ let runtimeIdentity = Settings.set("OPENRHO_TEAM", teamID)
 /// to new uploads once the App Store approves it, and TestFlight has to keep uploading.
 /// `appStoreVersion` is the App Store version in review or next to submit; raise it for
 /// each App Store release (docs/releasing.md#versions).
-let appStoreVersion = "1.0.1"
+let appStoreVersion = "1.1"
 let versioning = Settings.version(marketing: appStore ? appStoreVersion : "9.0.0", build: 37)
 let swift6Main = Settings.swift(.v6, defaultIsolation: .mainActor, approachableConcurrency: true)
 let nonTestableDebug = Settings.set("ENABLE_TESTABILITY", false, in: .debug)
@@ -57,6 +59,8 @@ let webRTC = PackageRef("WebRTC", url: "https://github.com/stasel/WebRTC", .exac
 let swiftMath = PackageRef("SwiftMath", url: "https://github.com/mgriebling/SwiftMath", .exact("1.7.3"))
 let runeKit = PackageRef("RuneKit", path: "Vendor/RuneKit")
 let scrawlKit = PackageRef("ScrawlKit", path: "Vendor/ScrawlKit")
+let phoneModels = PackageRef("PhoneModels", path: "Vendor/PhoneModels")
+let localVoice = PackageRef("LocalVoice", path: "Vendor/LocalVoice")
 let hotReloadKit = PackageRef(
     "HotReloadKit",
     path: Env.string("HOT_RELOAD_KIT_PATH", default: "../hot-reload-kit")
@@ -91,6 +95,7 @@ let openCodeShare = ExtensionTarget(
         "OpenCode/Composer/DictationLevels.swift",
         "OpenCode/Composer/DictationHoldTracker.swift",
         "OpenCode/Composer/MicPressGesture.swift",
+        "OpenCode/Core/MainActorCleanup.swift",
         "OpenCode/Voice/DotScopeView.swift",
         "OpenCode/Voice/DotScopeSimulation.swift",
         "OpenCode/Voice/DotScopeBeamField.swift",
@@ -118,6 +123,9 @@ let openCodeNotifications = ExtensionTarget(
         "OpenCode/Core/AppGroup.swift",
         "OpenCode/Core/OpenRhoIdentity.swift",
         "OpenCode/System/Notifications/AppBadgeLedger.swift",
+        "OpenCode/System/Notifications/PushMessage.swift",
+        "OpenCode/System/Notifications/PushShown.swift",
+        "OpenCode/System/Notifications/PushLedger.swift",
         "OpenCode/System/Notifications/NotificationCrypto.swift",
         "OpenCode/System/Notifications/NotificationKeyStore.swift",
         "OpenCode/System/Notifications/NotificationContent.swift",
@@ -175,6 +183,13 @@ var openCode = AppTarget(
         .generated("OpenCode/Settings/WhatsNew/WhatsNewList.generated.swift"),
         .resources("AppIcon.icon"),
         .resources("Vendor/Mermaid"),
+        .resources("Vendor/StlViewer"),
+        // The first start's pictures, clips and catalog: one folder for both phones.
+        .resources("../shared/first-start"),
+        // The hand-drawn state symbols, as strokes: one file for both phones.
+        .resources("../shared/state-symbols"),
+        // The notices of every package and font (tools/licenses.py).
+        .resources("Licenses"),
     ],
     packages: [
         tca.product(),
@@ -182,6 +197,10 @@ var openCode = AppTarget(
         swiftMath.product(),
         runeKit.product("RuneMermaidKit"),
         runeKit.product("RuneSVGKit"),
+        phoneModels.product("PhoneModels"),
+        phoneModels.product("PhoneLibrary"),
+        phoneModels.product("PhoneConnectors"),
+        localVoice.product(),
     ] + (appStore ? [] : [scrawlKit.product()]),
     embed: [openCodeShare, openCodeWidgets, openCodeNotifications],
     entitlements: .file(
@@ -191,7 +210,7 @@ var openCode = AppTarget(
             appKeychain.capability,
             controlsKeychain.capability,
             notifyKeychain.capability,
-            // applinks:opencode.ai removed: OpenRho holds no opencode.ai domain.
+            // No associated domain: OpenRho holds none of the upstream project's.
             // Universal links return with a RHOBEAR domain (adoption doc follow-up).
             .pushNotifications,
             // Communication Notifications is left out until OpenRho runs a notification relay

@@ -289,6 +289,7 @@ final class GlassMorphTrace {
 /// composer expands on focus and collapses on unfocus (`composer-expand-trace`).
 @MainActor @Observable
 final class ComposerExpandTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   enum Role: String {
     case composer, plus, model, level, input, mic, send, placeholder, bar, capsule
   }
@@ -548,6 +549,7 @@ struct ComposerExpandProbeView: UIViewRepresentable {
   }
 
   final class ProbeUIView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var role: ComposerExpandTrace.Role?
     var reportedAlpha: CGFloat = 1
 

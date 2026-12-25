@@ -24,7 +24,7 @@ extension VoiceFeature {
     let abandoned = state.abandonedCallIDs
     state.abandonedCallIDs = []
     let engine = state.activeEngine
-    let abandonedMessage = "The call moved to another session; that request keeps running in its own session."
+    let abandonedMessage = "The call moved to another chat; that request keeps running in its own chat."
     let release: Effect<Action> = abandoned.isEmpty ? .none : .merge(
       .merge(abandoned.map { .cancel(id: CancelID.workAdmission($0)) }),
       .merge(abandoned.map { .cancel(id: CancelID.workCall($0)) }),

@@ -6,6 +6,7 @@ import UIKit
 /// the preview's 0.92 scale must never propagate window safe-area insets
 /// into the hosted session's header, transcript, or composer.
 final class CatchUpCardSurfaceView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var locksSafeAreaInsets = false {
     didSet {
       guard locksSafeAreaInsets != oldValue else { return }
@@ -59,8 +60,11 @@ final class CatchUpMotionStart {
   private var generation = 0
   private let probe = CALayer()
 
-  isolated deinit {
-    finish()
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      finish()
+    }
   }
 
   /// Shows `animator`'s first pose now and keeps it there until `start`.
@@ -153,8 +157,11 @@ final class CatchUpNextFrame {
 
   var isPending: Bool { body != nil }
 
-  isolated deinit {
-    link?.invalidate()
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      link?.invalidate()
+    }
   }
 
   /// Replaces any work still waiting, which runs first.
@@ -195,6 +202,8 @@ struct CatchUpStage {
   var onExit: () -> Void
   /// The stack emptied: Catch Up closes itself (`CatchUpFinish.swift`).
   var onFinish: () -> Void = {}
+  /// What the open card's swipes do.
+  var kind = CatchUpFeature.CardKind.chat
 
   var cardID: String? { queue.first }
   var nextCardID: String? { queue.dropFirst().first }
@@ -247,6 +256,7 @@ final class CatchUpPreviewStores {
     // Marked as the card will be once it's open, so it doesn't jump then.
     home.applyOpening(for: session, to: &state)
     state.readsOnView = false
+    state.forYou = session.forYou
     // Inert: its shell glyph doesn't probe the server either.
     state.requestsConnectionIsAvailable = false
     if let entry = cached, entry.session.id == session.id, entry.store.hasRenderedFirstContentFrame {

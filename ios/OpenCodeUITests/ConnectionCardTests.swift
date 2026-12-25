@@ -16,7 +16,7 @@ final class ConnectionCardTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: "complete")
     launch(arguments: interfaceStyleArguments(appearance) + ["-lab-connection-state", state] + arguments)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     try await openDrawer()
     tap(app.buttons["Settings"])
     XCTAssertTrue(card.waitForExistence(timeout: 5))

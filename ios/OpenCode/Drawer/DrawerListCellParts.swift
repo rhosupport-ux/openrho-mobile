@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 import UIKit
@@ -36,70 +38,6 @@ enum DrawerListFonts {
   }
 }
 
-/// The Working ring in layers: an open arc with a fading tail, turned by a Core
-/// Animation rotation (`RenderServerLoop`), so the render server spins it with
-/// no main-thread work per frame, and it's back turning after the app was
-/// suspended. Stops under Reduce Motion; opaque tail under Reduce
-/// Transparency or Increase Contrast.
-final class DrawerListActivityRing: UIView {
-  private let gradient = CAGradientLayer()
-  private let arc = CAShapeLayer()
-  /// One turn per half of `Motion.sweepPeriod`, in step with every sweep.
-  private lazy var spin = RenderServerLoop.sweep(
-    layer: layer, key: "spin", keyPath: "transform.rotation.z", from: 0, to: Double.pi * 2, fraction: 0.5
-  )
-  var isSpinning: Bool {
-    get { spin.isEnabled }
-    set { spin.isEnabled = newValue }
-  }
-  var opaqueTail = false {
-    didSet { if opaqueTail != oldValue { updateColors() } }
-  }
-
-  override init(frame: CGRect) {
-    super.init(frame: frame)
-    isUserInteractionEnabled = false
-    gradient.type = .conic
-    gradient.startPoint = CGPoint(x: 0.5, y: 0.5)
-    gradient.endPoint = CGPoint(x: 1, y: 0.5)
-    gradient.locations = [0, 0.72, 0.78, 0.9]
-    arc.fillColor = nil
-    arc.strokeColor = UIColor.black.cgColor
-    arc.lineWidth = 1.8
-    arc.lineCap = .round
-    arc.strokeEnd = 0.72
-    gradient.mask = arc
-    layer.addSublayer(gradient)
-    updateColors()
-    registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitAccessibilityContrast.self]) { (view: Self, _) in
-      view.updateColors()
-    }
-  }
-
-  @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
-
-  private func updateColors() {
-    let color = UIColor.secondaryLabel.resolvedColor(with: traitCollection)
-    let tail = color.withAlphaComponent(opaqueTail ? color.cgColor.alpha : 0)
-    gradient.colors = [tail.cgColor, color.cgColor, color.cgColor, tail.cgColor]
-  }
-
-  override func layoutSubviews() {
-    super.layoutSubviews()
-    CATransaction.begin()
-    CATransaction.setDisableActions(true)
-    gradient.frame = bounds
-    arc.frame = bounds
-    arc.path = UIBezierPath(ovalIn: bounds.insetBy(dx: 0.9, dy: 0.9)).cgPath
-    CATransaction.commit()
-  }
-
-  override func didMoveToWindow() {
-    super.didMoveToWindow()
-    spin.windowChanged(window)
-  }
-}
-
 /// The project tile's look, snapshotted with the row's style so a tile never
 /// reads `TuningStore` while scrolling.
 struct DrawerProjectTileStyle: Equatable {
@@ -119,6 +57,7 @@ struct DrawerProjectTileStyle: Equatable {
 /// Increase Contrast widens the ring to 1 pt `palette.border`; Reduce
 /// Transparency drops the sheen. Loads through `ProjectIconClient`, cached first.
 final class DrawerListProjectTile: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let surface = UIView()
   private let initial = UILabel()
   private let image = UIImageView()
@@ -533,6 +472,7 @@ private struct ProjectIconTileRepresentable: UIViewRepresentable {
 /// time reveal is the whole row's (`DrawerListSessionCell`). Under Reduce
 /// Motion the reveal cross-fades the title into the session's time instead.
 final class DrawerListTitleView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let revealHost = UIView()
   private let clip = UIView()
   private let label = UILabel()

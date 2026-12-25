@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -121,7 +123,7 @@ extension SessionFeatureTests {
       #expect(TranscriptEntryView.toolGroupLabel([Self.pendingNotice]).text == "General finished", "A lone notice says what it was")
     } else {
       #expect(entries.last == .toolGroup(id: "msg_0-tool-1", tools: [Self.noticeTool("1"), Self.pendingNotice]))
-      #expect(TranscriptEntryView.toolGroupLabel([Self.noticeTool("1"), Self.pendingNotice]).text == "Used 1 tool", "Notices don't inflate the count")
+      #expect(TranscriptEntryView.toolGroupLabel([Self.noticeTool("1"), Self.pendingNotice]).text == "Ran a command", "Notices don't inflate the count")
     }
   }
 
@@ -234,7 +236,7 @@ extension SessionFeatureTests {
     let entries = TranscriptEntry.build(from: store.state.visibleItems, isRunning: true)
     #expect(entries.map(\.id) == ["msg_0-text-0", "group-msg_1-tool-read", "msg_1-text-0"], "No Updates row of its own")
     #expect(entries[1] == .toolGroup(id: "msg_1-tool-read", tools: [read, Self.pendingNotice]))
-    #expect(TranscriptEntryView.toolGroupLabel([read, Self.pendingNotice]).text == "Used 1 tool", "Notices don't inflate the count")
+    #expect(TranscriptEntryView.toolGroupLabel([read, Self.pendingNotice]).text == "Ran a command", "Notices don't inflate the count")
   }
 
   @Test func cancelledPendingNoticeLeavesTheTranscript() async {
@@ -650,29 +652,6 @@ extension SessionFeatureTests {
     #expect(store.state.queuedInputs == [input])
     #expect(store.state.cancelledInputIDs.isEmpty)
     started.continuation.finish()
-  }
-
-  @Test func composerSendCarriesThisPhonesNotificationCallback() async {
-    let session = testSession(id: "ses_notify", title: "Notify")
-    var state = makeState(session: session, cachedItems: [])
-    state.draft = "Fix the bug"
-    let callback = URL(string: "https://relay.example/v1/notify/sealed")!
-    let seen = LockIsolated<[URL?]>([])
-    let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
-      $0.uuid = .incrementing
-      $0.sessionNotifications.callbackURL = { _ in callback }
-      $0.openCodeClient.sendPrompt = { _, _, _, _, _, _, _ in
-        seen.withValue { $0.append(PromptNotification.callbackURL) }
-      }
-      $0.openCodeClient.pendingInputs = { _, _ in [] }
-      $0.openCodeClient.waitForIdle = { _, _ in try? await Task.sleep(for: .seconds(60)) }
-    }
-    store.exhaustivity = .off(showSkippedAssertions: false)
-    await store.send(.sendTapped)
-    await store.receive(\.promptAdmitted)
-    await store.skipInFlightEffects()
-    #expect(seen.value == [callback])
-    #expect(PromptNotification.callbackURL == nil, "The callback must not leak beyond the send")
   }
 
   /// A send from a reader browsing a long session lets go of the rows they

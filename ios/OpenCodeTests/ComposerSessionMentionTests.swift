@@ -21,7 +21,7 @@ extension ComposerAutocompleteTests {
 
     #expect(OpenCodeAutocompleteSession.isMentionable(mentionID("DrawerPolish")))
     #expect(!OpenCodeAutocompleteSession.isMentionable("ses_short"))
-    #expect(OpenCodeAutocompleteSession(id: "ses_x", title: "  ", project: "", updatedAt: .distantPast).title == "New Session")
+    #expect(OpenCodeAutocompleteSession(id: "ses_x", title: "  ", project: "", updatedAt: .distantPast).title == "New Chat")
     #expect(drawerPolish.sentToken == "@session:\(mentionID("DrawerPolish"))")
 
     // Only the mention already open keeps single spaces in its query.
@@ -71,7 +71,7 @@ extension ComposerAutocompleteTests {
     #expect(sessionRow.title == "Drawer Polish")
     #expect(sessionRow.label == "opencode-ios", "The project is the row's hint")
     #expect(sessionRow.draftToken == "@Drawer Polish")
-    #expect(sessionRow.accessibilityLabel == "Session, Drawer Polish, opencode-ios")
+    #expect(sessionRow.accessibilityLabel == "Chat, Drawer Polish, opencode-ios")
 
     // Nothing fixed matches: sessions alone. A spaced query: sessions alone.
     let noFixed = AutocompleteFuzzy.displayRows(
@@ -402,12 +402,13 @@ extension ComposerPersistenceTests {
     let firstStore = TestStore(initialState: initialState) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
+      $0.openCodeClient.answerOpeningReads()
       $0.uuid = .incrementing
       $0.continuousClock = ImmediateClock()
       $0.composerPersistence = firstPersistence
       $0.promptOutbox = PromptOutbox()
       $0.undeliveredPrompts = UndeliveredPrompts()
-      $0.sessionNotifications.callbackURL = { _ in nil }
       $0.openCodeClient.sendPrompt = { _, _, _, _, _, _, _ in await firstGate.wait() }
       $0.openCodeClient.waitForIdle = OpenCodeClient.idleNotUnderTest
     }
@@ -441,12 +442,13 @@ extension ComposerPersistenceTests {
     ) {
       SessionFeature()
     } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
+      $0.openCodeClient.answerOpeningReads()
       $0.uuid = .incrementing
       $0.continuousClock = ImmediateClock()
       $0.composerPersistence = secondPersistence
       $0.promptOutbox = PromptOutbox()
       $0.undeliveredPrompts = UndeliveredPrompts()
-      $0.sessionNotifications.callbackURL = { _ in nil }
       $0.openCodeClient.message = { _, _, _ throws(OpenCodeClientError) in
         throw OpenCodeClientError(message: "Missing", statusCode: 404)
       }

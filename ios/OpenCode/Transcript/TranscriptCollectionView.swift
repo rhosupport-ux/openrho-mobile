@@ -6,6 +6,7 @@ import UIKit
 /// accessibility hit test, as touches there already reach the header: a link
 /// scrolled beneath the title never takes VoiceOver's touch from it.
 final class TranscriptCollectionView: UICollectionView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var aroundLayoutSubviews: (((() -> Void)) -> Void)?
   var didLayoutSubviews: (() -> Void)?
   /// The list joined or left a window or a superview.

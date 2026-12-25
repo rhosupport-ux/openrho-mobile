@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import Foundation
 
-/// Settings › Sessions › Start In: where a new session starts when nothing
+/// Settings › Chats › Start In: where a new session starts when nothing
 /// names a folder for it, as Rune desktop's New sessions start in.
 nonisolated enum NewSessionStart: String, CaseIterable, Codable, Equatable, Sendable, Identifiable {
   /// The folder the server was started in (`GET /api/location`).

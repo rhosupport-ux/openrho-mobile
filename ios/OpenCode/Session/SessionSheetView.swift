@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 import UIKit
@@ -54,7 +56,6 @@ private struct SessionSheetContent: View {
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.colorSchemeContrast) private var colorSchemeContrast
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-  @Dependency(\.sessionNotifications) private var sessionNotifications
   /// The content's height, so the sheet opens just tall enough for it.
   @State private var contentHeight: CGFloat = 420
   @ScaledMetric(relativeTo: .title2) private var orbSize: CGFloat = 22
@@ -73,10 +74,10 @@ private struct SessionSheetContent: View {
         hero
         tiles
         detailsCard
-        mediaCard
-        if isListRow, sessionNotifications.isAvailable {
-          alwaysNotifyCard
+        if !sheet.timers.isEmpty {
+          SessionTimersCard(timers: sheet.timers, fill: cardFill) { sheet.send(.timerPauseTapped($0)) } onDelete: { sheet.send(.timerDeleteTapped($0)) }
         }
+        mediaCard
         if isListRow {
           deleteRow
         }
@@ -89,6 +90,7 @@ private struct SessionSheetContent: View {
     .scrollBounceBehavior(.basedOnSize)
     .modifier(SheetGlassBackground())
     .accessibilityIdentifier("session-sheet")
+    .task { sheet.send(.timersRequested) }
     // Inside the sheet's root, not around it: wrapping the scoped content
     // broke Fork's hand-off to the copy (OC-371).
     .screenName("Session Sheet")
@@ -126,11 +128,11 @@ private struct SessionSheetContent: View {
   }
 
   private var statusText: String {
-    switch status {
-    case .working: "Working"
-    case .waiting: "Needs your input"
-    case .idle: "Idle"
-    }
+    // The list's own words; what nobody said is "Not known".
+    AgentState(
+      waitsForYou: status == .waiting, isRunning: status == .working, reported: session?.reported,
+      pushed: store.pushedWork?.items.first { $0.sessionID == session?.id }?.sign, speaks: true
+    )?.words ?? ""
   }
 
   /// The session's own activity, drawn like a subagent's elsewhere.
@@ -180,7 +182,7 @@ private struct SessionSheetContent: View {
     }
     .buttonStyle(.plain)
     .disabled(isBusy)
-    .accessibilityLabel("Rename Session")
+    .accessibilityLabel("Rename Chat")
     .accessibilityValue([session?.title, sheet.autoRenameFailed ? "Couldn’t rename" : nil].compactMap { $0 }.joined(separator: ", "))
     .accessibilityIdentifier("session-sheet-title")
   }
@@ -286,7 +288,7 @@ private struct SessionSheetContent: View {
     return Menu {
       ForEach(OpenCodeExportFormat.allCases, id: \.self) { format in
         Button(format == .markdown ? "Markdown" : "JSON") {
-          sheet.send(.exportTapped(format, title: session?.title ?? "Session"))
+          sheet.send(.exportTapped(format, title: session?.title ?? "Chat"))
         }
       }
     } label: {
@@ -345,8 +347,8 @@ private struct SessionSheetContent: View {
 
   /// The current reasoning level, when the model has levels and one is chosen.
   private var currentLevel: (variants: [String], level: String)? {
-    guard let level = store.currentModel?.variant, level != "default",
-          let model = store.currentModelInfo, !model.variants.isEmpty else { return nil }
+    guard let model = store.currentModelInfo, !model.variants.isEmpty,
+          let level = store.currentLevel ?? model.defaultVariant else { return nil }
     return (ModelVariant.sorted(model.variants), level)
   }
 
@@ -368,7 +370,7 @@ private struct SessionSheetContent: View {
             ModelLevelBars(variants: currentLevel.variants, level: currentLevel.level)
               .foregroundStyle(.primary)
               .padding(.leading, 3)
-            Text(ModelVariant.label(currentLevel.level))
+            Text(ModelVariant.label(currentLevel.level, offered: currentLevel.variants))
               .foregroundStyle(.secondary)
               .lineLimit(1)
           }
@@ -466,35 +468,15 @@ private struct SessionSheetContent: View {
     .accessibilityIdentifier("session-sheet-media")
   }
 
-  // MARK: Always Notify
-
-  private var alwaysNotifyCard: some View {
-    let isOn = sheet.alwaysNotifyPending ?? session?.alwaysNotify ?? false
-    return VStack(alignment: .leading, spacing: 8) {
-      Toggle("Always Notify", isOn: Binding(get: { isOn }, set: { sheet.send(.alwaysNotifyToggled($0)) }))
-        .font(.callout)
-        .disabled(sheet.alwaysNotifyPending != nil)
-        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-        .padding(.horizontal, 16)
-        .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 10 : 0)
-        .background(cardFill, in: .rect(cornerRadius: 20, style: .continuous))
-        .accessibilityIdentifier("session-sheet-always-notify")
-      Text("Notify this \(ThisDevice.name) whenever a reply finishes, even ones you didn’t send from here.")
-        .font(.footnote)
-        .foregroundStyle(.secondary)
-        .padding(.horizontal, 16)
-    }
-  }
-
   // MARK: Delete
 
   private var deleteRow: some View {
     Button(role: .destructive) {
       sheet.send(.deleteTapped)
     } label: {
-      Text("Delete Session")
+      Text("Delete Chat")
         .font(.callout)
-        .foregroundStyle(.red)
+        .foregroundStyle(ThemePalette.stopped)
         .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
         .padding(.horizontal, 16)
         .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 10 : 0)
@@ -561,7 +543,11 @@ struct ModelLevelBars: View {
 
   /// Each bar's height as a share of the tallest: from 5/13 up to the full height.
   static func heights(count: Int) -> [Double] {
-    (0..<count).map { i in (5 + 8 * Double(i) / Double(max(1, count - 1))) / 13 }
+    let last = Double(max(1, count - 1))
+    return (0..<count).map { (i: Int) -> Double in
+      let grown: Double = 8 * Double(i) / last
+      return (5 + grown) / 13
+    }
   }
 
   var body: some View {
@@ -633,6 +619,7 @@ struct ActivitySharePresenter: UIViewControllerRepresentable {
   }
 
   final class Coordinator {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var presented: URL?
     var onDismiss: () -> Void = {}
   }
@@ -646,7 +633,7 @@ struct SessionActionPresentations: ViewModifier {
 
   func body(content: Content) -> some View {
     content
-      .alert("Rename Session", isPresented: $sheet.isRenaming) {
+      .alert("Rename Chat", isPresented: $sheet.isRenaming) {
         TextField("Title", text: $sheet.renameDraft)
           .submitLabel(.done)
         Button("Cancel", role: .cancel) {}
@@ -670,7 +657,7 @@ struct SessionActionPresentations: ViewModifier {
         Button("Delete", role: .destructive) { sheet.send(.deleteConfirmed) }
         Button("Cancel", role: .cancel) {}
       } message: {
-        Text("This removes the session from the server for all clients.")
+        Text("This removes the chat from the server for all clients.")
       }
       .background {
         ActivitySharePresenter(file: sheet.exportedFile?.url) { sheet.send(.exportDismissed) }

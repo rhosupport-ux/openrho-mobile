@@ -343,9 +343,12 @@ final class WindowStore: WindowRosterMember {
     DispatchQueue.main.async { [weak self] in self?.revision += 1 }
   }
 
-  isolated deinit {
-    if sceneWindow !== SceneWindow.liveValue { SceneWindows.noteCall(sceneWindow, active: false) }
-    roster.left()
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      if sceneWindow !== SceneWindow.liveValue { SceneWindows.noteCall(sceneWindow, active: false) }
+      roster.left()
+    }
   }
 }
 
@@ -361,6 +364,7 @@ final class WindowStore: WindowRosterMember {
 /// where it is, so intents that run in the background are still handled.
 @MainActor
 final class AppWideWork {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let roster: WindowRoster
   /// The store listening to the inbox.
   private(set) weak var store: StoreOf<AppFeature>?
@@ -455,6 +459,7 @@ private struct WindowSceneProbe: UIViewRepresentable {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var windowStore: WindowStore?
 
     override func didMoveToWindow() {
@@ -471,6 +476,7 @@ private struct WindowSceneProbe: UIViewRepresentable {
 @MainActor
 @Observable
 private final class LabWindowReset {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = LabWindowReset()
   @ObservationIgnored var pending = false
   private(set) var generation = 0

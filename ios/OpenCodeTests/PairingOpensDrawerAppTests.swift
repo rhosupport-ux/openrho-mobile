@@ -191,13 +191,13 @@ struct PairingOpensDrawerAppTests {
   func aFailedListReadAfterPairingKeepsTodaysFailure() async {
     let gates = Gates()
     let store = pairingStore(paired: paired, gates: gates) { () throws(OpenCodeClientError) in
-      throw OpenCodeClientError(message: "Couldn’t load projects and sessions")
+      throw OpenCodeClientError(message: "Couldn’t load projects and chats")
     }
     await pairUntilListLoads(store, gates)
     await store.receive(\.homeResponse) {
       $0.connectionAttempt = nil
       $0.connection = .failed(
-        message: "Couldn’t load projects and sessions",
+        message: "Couldn’t load projects and chats",
         context: .init(server: self.paired, phase: .loadSessions, attempt: 2)
       )
     }

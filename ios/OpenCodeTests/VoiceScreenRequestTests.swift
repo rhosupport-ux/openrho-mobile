@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -61,7 +63,7 @@ struct VoiceScreenRequestTests {
 
     #expect(captures.value == 1)
     #expect(replies.value == [ClientToolResult(content: [
-      .text("The user shared the OpenCode iOS app's screen; screen: Session; dark mode."),
+      .text("The user shared the OpenRho iOS app's screen; screen: Session; dark mode."),
       .jpeg(Data([0xFF, 0xD8])),
     ])])
   }

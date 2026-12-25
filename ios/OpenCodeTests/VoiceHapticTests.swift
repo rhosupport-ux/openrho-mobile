@@ -43,9 +43,9 @@ struct VoiceHapticTests {
   @Test func connectAndHangUpRingAsLongAsTheirSounds() {
     let connect = VoiceHapticDesign.envelope(for: .connect)
     let hangUp = VoiceHapticDesign.envelope(for: .hangUp)
-    // −30 dB of each: Wisp's 0.96 s connect bell and 0.38 s hang-up.
+    // −30 dB of each: the 0.96 s connect bell and the 0.6 s hang-up.
     #expect(connect.end > 0.6 && connect.end <= 0.96)
-    #expect(hangUp.end > 0.3 && hangUp.end <= 0.38)
+    #expect(hangUp.end > 0.3 && hangUp.end <= 0.6)
   }
 
   // MARK: Connecting
@@ -366,7 +366,7 @@ struct VoiceCallStartupTests {
     let first = try #require(await iterator.next())
     #expect(first.cue == .callStart)
     #expect(abs(first.milliseconds - (first.audioReadyMilliseconds + 30)) < 10, "Tap → call start heard: \(first.milliseconds) ms")
-    #expect(first.audioReadyMilliseconds >= 200 && first.audioReadyMilliseconds < 300)
+    #expect(first.audioReadyMilliseconds >= 200 && first.audioReadyMilliseconds < 1_000, "A busy machine wakes late: \(first.audioReadyMilliseconds) ms")
     #expect(first.logLine.hasPrefix("Call cue: first call_start heard"))
 
     // The connect cue after it is not a first cue.

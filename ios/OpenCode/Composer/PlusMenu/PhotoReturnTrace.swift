@@ -30,6 +30,7 @@ import UIKit
   }
 
   private final class Capture: NSObject {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var link: CADisplayLink?
     let started = CACurrentMediaTime()
     var rows: [[Double]] = []

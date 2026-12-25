@@ -4,7 +4,8 @@ import Foundation
 import Sharing
 
 /// Developer Mode problem reports (`Report a Problem` in the session menu).
-/// Nothing leaves the phone unless the person presses Send. A crash on the
+/// Nothing leaves the phone unless the person presses Send, and then it goes
+/// into their own chat on their own computer, nowhere else. A crash on the
 /// previous run is noted locally at launch so the next report includes it.
 @Reducer
 struct TraceUploadsFeature {
@@ -29,37 +30,6 @@ struct TraceUploadsFeature {
     /// Whether the report reached its session, shown for a moment over the
     /// sheet, or over Home once the sheet is closed.
     var toast: Toast?
-    /// Active Team Feedback enrollment, restored from Keychain on launch.
-    var teamEnrollment: TeamFeedbackEnrollment?
-    /// Join Team Feedback confirmation or the 3-step interactive tutorial.
-    var teamSheet: TeamSheet?
-
-    enum TeamSheet: Equatable, Identifiable {
-      case invite(TeamFeedbackInvite)
-      case tutorial(Tutorial)
-
-      var id: String {
-        switch self {
-        case let .invite(invite): "invite-\(invite.memberID)"
-        case let .tutorial(tutorial): "tutorial-\(tutorial.enrollment.memberID)"
-        }
-      }
-    }
-
-    struct Tutorial: Equatable {
-      enum Step: Int, CaseIterable, Equatable, Comparable {
-        case holdThreeFingers = 1
-        case talkTapAndDraw = 2
-        case sendToTeamQueue = 3
-
-        static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
-      }
-
-      var enrollment: TeamFeedbackEnrollment
-      var step: Step = .holdThreeFingers
-      var isRecordingPractice = false
-      var practiceSubmitted = false
-    }
 
     enum Toast: Equatable {
       case sentToSession
@@ -76,14 +46,12 @@ struct TraceUploadsFeature {
     struct Report: Equatable, Identifiable {
       var id: UUID
       var context: ProblemReportContext
-      /// The session the report is also sent into, on this Home's server.
+      /// The session the report is sent into, on this Home's server; nil when it has none.
       var destination: ProblemReportDestination?
       var note = ""
       var includesScreenshot = false
       var phase: Phase = .composing
       var copiedReportID = false
-      /// The summary reached the session, so a retry only sends the trace link.
-      var deliveredToSession = false
 
       enum Phase: Equatable {
         case composing
@@ -96,8 +64,11 @@ struct TraceUploadsFeature {
     }
 
     static var summaryLine: String {
-      "App logs from the last \(DiagnosticsRecorder.retentionMinutes) minutes, this session’s ID, app version and device model"
+      "App logs from the last \(DiagnosticsRecorder.retentionMinutes) minutes, this chat’s ID, app version and device model. It goes into your own chat, nowhere else."
     }
+
+    /// No chat on this computer can take the report.
+    static let nowhereLine = "There is no chat to send this to yet. You can share the log from Settings, Developer, Troubleshooting."
   }
 
   enum Action: Equatable {
@@ -110,22 +81,9 @@ struct TraceUploadsFeature {
     case copyReportIDTapped
     case cancelTapped
     case dismissed
-    case uploaded(id: UUID, Bool)
     case sentToSession(id: UUID, Bool)
     case uploadsUnsupported(serverID: String)
     case toastExpired
-    case teamInviteOpened(TeamFeedbackInvite)
-    case teamAcceptTapped
-    case teamNotNowTapped
-    case teamTutorialStepSelected(State.Tutorial.Step)
-    case teamPracticeStartTapped
-    case teamPracticeSendTapped
-    case teamPracticeRecordingChanged(Bool)
-    case teamPracticeSubmitted
-    case teamGotItTapped
-    case teamSheetDismissed
-    case teamReplayTutorialTapped
-    case teamLeaveTapped
   }
 
   nonisolated enum CancelID: Hashable, Sendable {
@@ -139,12 +97,11 @@ struct TraceUploadsFeature {
   @Dependency(\.date.now) var now
   @Dependency(\.diagnostics) var diagnostics
   @Dependency(\.problemReportCapture) var capture
-  @Dependency(\.traceUploader) var uploader
+  @Dependency(\.problemReportAccess) var access
   @Dependency(\.haptics) var haptics
   @Dependency(\.pasteboard) var pasteboard
   @Dependency(\.openCodeClient) var openCodeClient
   @Dependency(\.continuousClock) var clock
-  @Dependency(\.teamFeedback) var teamFeedback
 
   var body: some Reducer<State, Action> {
     Reduce { state, action in
@@ -153,18 +110,10 @@ struct TraceUploadsFeature {
         if Self.reportsCrashes, diagnostics.takeUnexpectedEnd() {
           state.crashedLastRun = true
         }
-        if let enrollment = teamFeedback.loadEnrollment() {
-          state.teamEnrollment = enrollment
-          let practice = if case .tutorial = state.teamSheet { true } else { false }
-          teamFeedback.activate(enrollment, practice)
-        }
-        if let invite = teamFeedback.takeLaunchInvite() {
-          state.teamSheet = .invite(invite)
-        }
         return .none
 
       case let .reportProblemTapped(context, destination):
-        guard uploader.isEnabled() else { return .none }
+        guard access.isEnabled() else { return .none }
         state.report = State.Report(id: uuid(), context: context, destination: destination)
         return .none
 
@@ -181,23 +130,9 @@ struct TraceUploadsFeature {
       case .sendTapped, .tryAgainTapped:
         return sendReport(&state)
 
-      case let .uploaded(id, ok):
-        guard state.report?.id == id, state.report?.phase == .sending else { return .none }
-        if ok {
-          state.crashedLastRun = false
-          state.report?.phase = .sent
-        } else if state.report?.destination == nil || state.report?.deliveredToSession == true {
-          state.report?.phase = .failed
-        }
-        // Otherwise the summary is still on its way to the session: Try Again
-        // waits for it (`sentToSession`), so a retry can't race it.
-        return .none
-
       case let .sentToSession(id, ok):
-        if state.report?.id == id {
-          if ok { state.report?.deliveredToSession = true }
-          if state.report?.phase == .sending { state.report?.phase = .failed }
-        }
+        if ok { state.crashedLastRun = false }
+        if state.report?.id == id { state.report?.phase = ok ? .sent : .failed }
         state.toast = ok ? .sentToSession : .sessionFailed
         haptics.play(ok ? .success : .error)
         return .run { [clock] send in
@@ -224,135 +159,17 @@ struct TraceUploadsFeature {
         }
 
       case .cancelTapped, .dismissed:
-        guard let report = state.report else { return .none }
+        guard state.report != nil else { return .none }
         state.report = nil
-        // Once uploaded, closing the sheet lets the session message finish.
-        return report.phase == .sent ? .none : .cancel(id: CancelID.upload)
-
-      case let .teamInviteOpened(invite):
-        state.teamSheet = .invite(invite)
-        return .none
-
-      case .teamNotNowTapped:
-        guard case .invite = state.teamSheet else { return .none }
-        state.teamSheet = nil
-        haptics.play(.cancel)
-        return .none
-
-      case .teamAcceptTapped:
-        guard case let .invite(invite) = state.teamSheet else { return .none }
-        let enrollment = TeamFeedbackEnrollment(
-          memberID: invite.memberID,
-          memberName: invite.memberName,
-          token: invite.token,
-          ingestURL: invite.ingestURL,
-          enrolledAt: now
-        )
-        @Shared(.developerMode) var developerMode = false
-        if !developerMode {
-          $developerMode.withLock { $0 = true }
-        }
-        diagnostics.developerModeChanged(true)
-        if !diagnostics.isEnabled() {
-          diagnostics.setEnabled(true)
-        }
-        teamFeedback.saveEnrollment(enrollment)
-        teamFeedback.activate(enrollment, true)
-        state.teamEnrollment = enrollment
-        state.teamSheet = .tutorial(State.Tutorial(enrollment: enrollment))
-        haptics.play(.confirm)
-        AppLog.send.info("Team feedback enrolled for member \(enrollment.memberID)")
-        return .none
-
-      case let .teamTutorialStepSelected(step):
-        guard case var .tutorial(tutorial) = state.teamSheet, tutorial.step != step else { return .none }
-        tutorial.step = step
-        state.teamSheet = .tutorial(tutorial)
-        haptics.play(.selection)
-        return .none
-
-      case .teamPracticeStartTapped:
-        guard case var .tutorial(tutorial) = state.teamSheet else { return .none }
-        tutorial.isRecordingPractice = true
-        if tutorial.step == .holdThreeFingers {
-          tutorial.step = .talkTapAndDraw
-        }
-        state.teamSheet = .tutorial(tutorial)
-        haptics.play(.tap)
-        teamFeedback.startPracticeRecording()
-        return .none
-
-      case let .teamPracticeRecordingChanged(isRecording):
-        guard case var .tutorial(tutorial) = state.teamSheet else { return .none }
-        let wasRecording = tutorial.isRecordingPractice
-        tutorial.isRecordingPractice = isRecording
-        if isRecording, tutorial.step == .holdThreeFingers {
-          tutorial.step = .talkTapAndDraw
-        } else if wasRecording, !isRecording, tutorial.step < .sendToTeamQueue {
-          tutorial.step = .sendToTeamQueue
-        }
-        state.teamSheet = .tutorial(tutorial)
-        return .none
-
-      case .teamPracticeSendTapped, .teamPracticeSubmitted:
-        guard case var .tutorial(tutorial) = state.teamSheet else { return .none }
-        tutorial.step = .sendToTeamQueue
-        tutorial.isRecordingPractice = false
-        tutorial.practiceSubmitted = true
-        state.teamSheet = .tutorial(tutorial)
-        if action == .teamPracticeSendTapped {
-          haptics.play(.confirm)
-          teamFeedback.stopPracticeRecording()
-        }
-        return .none
-
-      case .teamGotItTapped:
-        guard case let .tutorial(tutorial) = state.teamSheet else { return .none }
-        finishTutorial(tutorial)
-        state.teamSheet = nil
-        haptics.play(.tap)
-        return .none
-
-      case .teamSheetDismissed:
-        guard let sheet = state.teamSheet else { return .none }
-        if case let .tutorial(tutorial) = sheet {
-          finishTutorial(tutorial)
-        }
-        state.teamSheet = nil
-        return .none
-
-      case .teamReplayTutorialTapped:
-        guard let enrollment = state.teamEnrollment ?? teamFeedback.loadEnrollment() else { return .none }
-        state.teamEnrollment = enrollment
-        teamFeedback.activate(enrollment, true)
-        state.teamSheet = .tutorial(State.Tutorial(enrollment: enrollment))
-        haptics.play(.tap)
-        return .none
-
-      case .teamLeaveTapped:
-        guard state.teamEnrollment != nil || teamFeedback.loadEnrollment() != nil else { return .none }
-        let previousMember = state.teamEnrollment?.memberID ?? "enrolled"
-        state.teamEnrollment = nil
-        state.teamSheet = nil
-        teamFeedback.clearEnrollment()
-        teamFeedback.deactivate()
-        haptics.play(.confirm)
-        AppLog.send.info("Team feedback left for member \(previousMember)")
-        return .none
+        return .cancel(id: CancelID.upload)
       }
     }
   }
 
-  private func finishTutorial(_ tutorial: State.Tutorial) {
-    if tutorial.isRecordingPractice {
-      teamFeedback.stopPracticeRecording()
-    }
-    teamFeedback.activate(tutorial.enrollment, false)
-  }
-
   private func sendReport(_ state: inout State) -> Effect<Action> {
-    guard uploader.isEnabled(),
+    guard access.isEnabled(),
           var report = state.report,
+          let destination = report.destination,
           report.phase == .composing || report.phase == .failed
     else { return .none }
     report.phase = .sending
@@ -361,10 +178,10 @@ struct TraceUploadsFeature {
     haptics.play(.confirm)
     let snapshot = report
     @Shared(.uploadUnsupportedServerIDs) var unsupported
-    let attaches = report.destination.map { !unsupported.contains($0.server.persistenceID) } ?? false
+    let attaches = !unsupported.contains(destination.server.persistenceID)
     let crashedLastRun = state.crashedLastRun
     let at = now
-    return .run { [diagnostics, capture, uploader, openCodeClient] send in
+    return .run { [diagnostics, capture, openCodeClient] send in
       let screenshot = snapshot.includesScreenshot ? await capture.screenshot() : nil
       let bundle = await ProblemReportsBuild.make(
         id: snapshot.id,
@@ -375,45 +192,37 @@ struct TraceUploadsFeature {
         screenshot: screenshot,
         diagnostics: diagnostics
       )
-      let ok = await NetworkRetry.$policy.withValue(NetworkRetry.currentPolicy(default: Self.retryPolicy)) {
-        await uploader.upload(bundle)
-      }
-      await send(.uploaded(id: snapshot.id, ok))
-      guard let destination = snapshot.destination else { return }
       let shortID = ProblemReport.shortID(snapshot.id)
       let text: String
       var files: [OpenCodeFileReference] = []
-      if snapshot.deliveredToSession {
-        guard ok else { return }
-        text = ProblemReportBuilder.sessionTraceFollowUp(bundle.report, traceURL: await uploader.traceURL(snapshot.id))
-      } else {
-        let traceURL = ok ? await uploader.traceURL(snapshot.id) : nil
-        // The full report goes as a file, through the composer's upload, so
-        // the agent reads it with its tools; inline when the server can't.
-        let attached = attaches ? await Self.uploadAttachment(bundle, to: destination, client: openCodeClient) : .failed
-        switch attached {
-        case let .uploaded(file):
-          files = [file]
-          text = ProblemReportBuilder.sessionMessageWithAttachment(bundle, traceURL: traceURL)
-        case .unsupported, .failed:
-          if case .unsupported = attached {
-            await send(.uploadsUnsupported(serverID: destination.server.persistenceID))
-          }
-          text = ProblemReportBuilder.sessionMessage(bundle, traceURL: traceURL)
+      // The full report goes as a file, through the composer's upload, so
+      // the agent reads it with its tools; inline when the server can't.
+      let attached = attaches ? await Self.uploadAttachment(bundle, to: destination, client: openCodeClient) : .failed
+      switch attached {
+      case let .uploaded(file):
+        files = [file]
+        text = ProblemReportBuilder.sessionMessageWithAttachment(bundle)
+      case .unsupported, .failed:
+        if case .unsupported = attached {
+          await send(.uploadsUnsupported(serverID: destination.server.persistenceID))
         }
+        text = ProblemReportBuilder.sessionMessage(bundle)
       }
-      // Made from the report's ID, so the server admits each message once.
-      let messageID = ProblemReportBuilder.sessionMessageID(snapshot.id, followUp: snapshot.deliveredToSession)
+      let pictures = bundle.files[ProblemReportBundle.File.screenshot].map {
+        [OpenCodeOutgoingAttachment(data: $0, mime: "image/jpeg", name: ProblemReportBundle.File.screenshot)]
+      } ?? []
+      // Made from the report's ID, so the server admits it once however often it's sent.
+      let messageID = ProblemReportBuilder.sessionMessageID(snapshot.id)
       let sent: Result<String, OpenCodeClientError> = await NetworkRetry.$policy.withValue(NetworkRetry.currentPolicy(default: Self.retryPolicy)) {
         do throws(OpenCodeClientError) {
-          return .success(try await openCodeClient.sendPromptConfirming(destination.server, destination.sessionID, text, .queue, files: files, messageID: messageID))
+          return .success(try await openCodeClient.sendPromptConfirming(destination.server, destination.sessionID, text, .queue, files: files, attachments: pictures, messageID: messageID))
         } catch {
           return .failure(error)
         }
       }
       switch sent {
       case let .success(messageID):
-        AppLog.send.info("Problem report \(shortID) sent to \(destination.sessionID) as \(messageID): \(text.count) characters, \(files.count) files, uploaded \(ok)")
+        AppLog.send.info("Problem report \(shortID) sent to \(destination.sessionID) as \(messageID): \(text.count) characters, \(files.count) files")
       case let .failure(error):
         AppLog.send.error("Problem report \(shortID) couldn’t reach \(destination.sessionID): \(error.logSummary)")
       }
@@ -487,7 +296,7 @@ nonisolated enum ProblemReportsBuild {
   }
 }
 
-/// Where a report is also sent: its session, or Home's most recent one, on
+/// Where a report is sent: its session, or Home's most recent one, on
 /// Home's server.
 nonisolated struct ProblemReportDestination: Equatable, Sendable {
   var server: OpenCodeServer
@@ -496,31 +305,24 @@ nonisolated struct ProblemReportDestination: Equatable, Sendable {
   var directory: String? = nil
 }
 
-/// Uploads a trace under this iPhone's Developer Mode owner key.
-nonisolated struct TraceUploader: Sendable {
+/// Whether this phone offers Report a Problem at all.
+nonisolated struct ProblemReportAccess: Sendable {
   var isEnabled: @Sendable () -> Bool
-  var upload: @Sendable (ProblemReportBundle) async -> Bool
-  /// The uploaded trace's page (owner key included: never log it).
-  var traceURL: @Sendable (UUID) async -> URL = { id in DeveloperMode.base.appending(path: "t/\(id.uuidString)") }
 }
 
-nonisolated extension TraceUploader: DependencyKey {
-  static let liveValue = Self(
-    isEnabled: { DeveloperMode.isEnabled },
-    upload: { bundle in await DeveloperMode.upload(bundle) },
-    traceURL: { id in await DeveloperMode.traceURL(id) }
-  )
-  static let testValue = Self(isEnabled: { false }, upload: { _ in false })
+nonisolated extension ProblemReportAccess: DependencyKey {
+  static let liveValue = Self(isEnabled: { DeveloperMode.isEnabled })
+  static let testValue = Self(isEnabled: { false })
 }
 
 nonisolated extension DependencyValues {
-  var traceUploader: TraceUploader {
-    get { self[TraceUploader.self] }
-    set { self[TraceUploader.self] = newValue }
+  var problemReportAccess: ProblemReportAccess {
+    get { self[ProblemReportAccess.self] }
+    set { self[ProblemReportAccess.self] = newValue }
   }
 }
 
-/// The app window at the moment of a trace, as a JPEG.
+/// The app window at the moment of a report, as a JPEG.
 nonisolated struct ProblemReportCapture: Sendable {
   var screenshot: @Sendable () async -> Data?
 }

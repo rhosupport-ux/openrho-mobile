@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -19,6 +21,7 @@ extension SessionFeatureTests {
     attempt: @escaping @Sendable (Int) throws(OpenCodeClientError) -> Void
   ) -> TestStoreOf<SessionFeature> {
     TestStore(initialState: state) { SessionFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
       $0.uuid = .incrementing
       $0.serverID = .incrementing
       $0.continuousClock = ImmediateClock()
@@ -35,6 +38,7 @@ extension SessionFeatureTests {
       $0.openCodeClient.getSession = { _, _ in try? await Task.sleep(for: .seconds(3600)); return testSession() }
       $0.openCodeClient.transcript = { _, _, _ in try? await Task.sleep(for: .seconds(3600)); return [] }
       $0.openCodeClient.runningShells = { _, _ in [] }
+      $0.openCodeClient.sessionFamily = { _, root in .init(sessions: [root], activeSessionIDs: []) }
       $0.openCodeClient.familyPendingRequests = { _, _, _ throws(OpenCodeClientError) in
         throw OpenCodeClientError(message: "Offline")
       }
@@ -98,6 +102,34 @@ extension SessionFeatureTests {
     #expect(store.state.items == [.userText(id: Self.sentID, text: "hello")], "The bubble stays in place")
     #expect(store.state.lastSentItemID == Self.sentID)
     #expect(store.state.sendGeneration == 1, "A retry doesn't fly from the composer")
+    await store.skipInFlightEffects()
+  }
+
+  /// The chat was made, one connector refused, the message waited: Retry turns
+  /// on what it still carries, in the chat's folder, before the message goes.
+  @Test
+  func retryTurnsOnTheConnectorsTheFirstTryDidNot() async {
+    let attempts = LockIsolated<[(String, OpenCodeDelivery)]>([])
+    let turnedOn = LockIsolated<[String]>([])
+    var state = makeState(session: testSession(directory: "/chats/one"))
+    state.chatSide = .chat
+    state.chatConnectors.read = ChatConnectors(connectors: [
+      ChatConnector(server: "notes", name: "Notes"), ChatConnector(server: "mail", name: "Mail", on: true),
+    ])
+    var pending = SessionFeature.PendingPrompt(messageID: Self.sentID, text: "hello", attachments: [], requestEpoch: 1)
+    pending.connectors = ["notes", "mail"]
+    state.failedSends = [.init(pending: pending, reason: "Couldn’t turn on notes. The message waits.")]
+    let store = failedSendStore(state, attempts: attempts) { _ throws(OpenCodeClientError) in }
+    store.dependencies.openCodeClient.setChatConnector = { _, directory, _, name, on throws(OpenCodeClientError) in
+      if on { turnedOn.withValue { $0.append("\(directory ?? "nowhere") \(name)") } }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+
+    await store.send(.chatConnectorToggled(server: "mail", on: false))
+    await store.send(.failedSendRetryTapped(Self.sentID))
+    await store.receive(\.promptAdmitted)
+    #expect(turnedOn.value == ["/chats/one notes"], "Mail was turned off since, and stays off")
+    #expect(attempts.value.map(\.0) == [Self.sentID])
     await store.skipInFlightEffects()
   }
 
@@ -226,7 +258,7 @@ extension SessionFeatureTests {
     gate.continuation.finish()
     await store.receive(\.missingFolderMoveFailed) {
       $0.movingFailedSendID = nil
-      $0.failedSends[id: Self.sentID]?.reason = "Couldn’t move session"
+      $0.failedSends[id: Self.sentID]?.reason = "Couldn’t move the chat"
     }
     #expect(moves.value == 1)
     #expect(attempts.value.count == 1, "Retry waited for the move")
@@ -485,7 +517,7 @@ extension SessionFeatureTests {
     var state = makeState(session: session, draft: "hello")
     state.pendingAttachments = [OpenCodeOutgoingAttachment(data: Data([0x89, 0x50]), mime: "image/png")]
     let store = failedSendStore(state, kept: kept, attempts: .init([])) { _ throws(OpenCodeClientError) in
-      throw OpenCodeClientError(message: "Couldn’t reach the OpenCode server.")
+      throw OpenCodeClientError(message: "Couldn’t reach the OpenRho server.")
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.sendTapped)
@@ -650,7 +682,7 @@ extension SessionFeatureTests {
     await store.receive(.interruptFailed(sessionID: "ses_1", generation: 1)) {
       $0.isInterrupting = false
       $0.stopAttempt = nil
-      $0.items = [.info(id: "info-00000000-0000-0000-0000-000000000000", text: "Couldn’t stop session")]
+      $0.items = [.info(id: "info-00000000-0000-0000-0000-000000000000", text: "Couldn’t stop the chat")]
     }
     #expect(attempts.value == 5, "The first try and four more")
     #expect(store.state.isExternallyActive)

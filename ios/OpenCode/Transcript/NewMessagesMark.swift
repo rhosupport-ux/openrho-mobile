@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Synchronization
@@ -53,7 +55,8 @@ nonisolated struct NewMessagesMark: Equatable, Sendable {
     return items[start...].first { item in
       if isSeen(item) || watched.contains(item.id) || item.id.hasPrefix("info-") { return false }
       switch item {
-      case .sendFailure, .runRetry, .undone: return false
+      // A thought may be hidden, and its answer is what's new.
+      case .sendFailure, .runRetry, .undone, .thought: return false
       default: return true
       }
     }?.id

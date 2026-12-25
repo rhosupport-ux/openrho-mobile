@@ -14,6 +14,11 @@ extension PlaygroundFixtureEngine {
   var client: OpenCodeClient {
     OpenCodeClient(
       health: { _ in },
+      atWorkInfo: { server in OpenCodeAtWorkInfo(server: server, health: nil) },
+      activeSessionIDs: { _ in [] },
+      atWorkSession: { _, id in
+        OpenCodeSession(id: id, title: id, projectID: "playground", directory: "/playground", updatedAt: Date())
+      },
       redeemPairing: { _ in Self.server },
       homeSnapshot: { [weak self] _ in
         await MainActor.run {
@@ -204,6 +209,15 @@ extension PlaygroundFixtureEngine {
           self?.emit(.attentionChanged(askedSessionID: nil))
         }
       },
+      allowGuarded: { [weak self] _, sessionID, requestID, _, _ in
+        await MainActor.run {
+          self?.pendingRequestsBySession[sessionID]?.permissions.removeAll { $0.id == requestID }
+          self?.emit(.attentionChanged(askedSessionID: nil))
+        }
+      },
+      setGuardMode: { _, _, _ in },
+      guardGrants: { _ in [] },
+      removeGuardGrant: { _, _ in },
       replyForm: { [weak self] _, sessionID, formID, _ in
         await MainActor.run {
           self?.pendingRequestsBySession[sessionID]?.forms.removeAll { $0.id == formID }
@@ -222,7 +236,6 @@ extension PlaygroundFixtureEngine {
           return OpenCodeSession(id: sessionID, title: "Playground Session", projectID: "prj_ios", directory: Self.directory, updatedAt: .now)
         }
       },
-      notifyPluginStatus: { _ in .active },
       runningShells: { [weak self] _, _ in
         await MainActor.run { self?.shells ?? [] }
       },
@@ -265,7 +278,12 @@ extension PlaygroundFixtureEngine {
         }
       },
       moveSession: { _, _, _ in },
-      setAlwaysNotify: { _, _, _ in },
+      registerPushDevice: { _, _, _, _, _, _, _, _ in "" },
+      removePushDevice: { _, _ in },
+      offersPush: { _ in true },
+      mutedPushSessions: { _, _ in [] },
+      setPushSessionMuted: { _, _, _, _ in },
+      updateForYou: { _, _, _, _ in },
       compactSession: { [weak self] _, sessionID in
         await MainActor.run {
           self?.itemsBySession[sessionID, default: []].append(

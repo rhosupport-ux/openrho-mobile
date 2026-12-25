@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 
@@ -66,7 +68,7 @@ final class SettingsCompareTests: SessionLabUITestCase {
   func testExperimentalSettings() async throws {
     try await start(mode: "markdown", launchArguments: ["-tuning-enabled", "NO"])
     // Not `openDrawer()`: an earlier run may have left Inbox Sidebar's rows.
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     XCTAssertTrue(button("Settings").waitForExistence(timeout: 5))
     try await Task.sleep(for: .seconds(1))
     tap(button("Settings"))
@@ -204,7 +206,7 @@ final class SettingsCompareTests: SessionLabUITestCase {
     try await markSyncEnd()
   }
 
-  /// Settings › Sessions › Return Key Sends: toggle off, return to the
+  /// Settings › Chats › Return Key Sends: toggle off, return to the
   /// session, and press Return in the composer to insert a new line instead of
   /// sending.
   func testReturnKeySends() async throws {
@@ -216,7 +218,7 @@ final class SettingsCompareTests: SessionLabUITestCase {
 
     // Sessions on this build, Composer on main.
     let pageRow = app.buttons["settings-sessions"].exists ? app.buttons["settings-sessions"] : app.buttons["settings-composer"]
-    let pageBar = app.buttons["settings-sessions"].exists ? app.navigationBars["Sessions"] : app.navigationBars["Composer"]
+    let pageBar = app.buttons["settings-sessions"].exists ? app.navigationBars["Chats"] : app.navigationBars["Composer"]
     if pageRow.exists {
       try await markSyncPoint()
       tap(pageRow)
@@ -282,8 +284,8 @@ final class SettingsCompareTests: SessionLabUITestCase {
     try await markSyncEnd()
     try await Task.sleep(for: .milliseconds(600))
   }
-  /// Settings › Voice redesign: Model + provider key row (OpenAI Verified ->
-  /// Grok Missing -> OpenAI Verified), then Voice picker with TTS preview playback.
+  /// Settings › Voice: Thinks (the key row follows Grok and back to OpenAI),
+  /// then Speaks and the voice picker with TTS preview playback.
   func testVoiceSettingsRedesign() async throws {
     try await start(
       mode: "markdown",
@@ -313,24 +315,14 @@ final class SettingsCompareTests: SessionLabUITestCase {
     try await markSustainedSyncPoint()
     try await Task.sleep(for: .seconds(2.0))
 
-    let enginePicker = app.descendants(matching: .any).matching(
-      NSPredicate(format: "identifier == 'voice-model-picker' OR label BEGINSWITH 'Voice Model' OR label BEGINSWITH 'Model'")
-    ).firstMatch
-    XCTAssertTrue(enginePicker.waitForExistence(timeout: 5))
-    let enginePickerFrame = enginePicker.frame
-    point(CGPoint(x: enginePickerFrame.midX, y: enginePickerFrame.midY)).tap()
-    let grokOption = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Grok Voice")).firstMatch
-    XCTAssertTrue(grokOption.waitForExistence(timeout: 5))
-    try await Task.sleep(for: .milliseconds(500))
-    point(CGPoint(x: grokOption.frame.midX, y: grokOption.frame.midY)).tap()
-    try await Task.sleep(for: .seconds(2.0))
-
-    point(CGPoint(x: enginePickerFrame.midX, y: enginePickerFrame.midY)).tap()
-    let gptLiveOption = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "GPT-Live")).firstMatch
-    XCTAssertTrue(gptLiveOption.waitForExistence(timeout: 5))
-    try await Task.sleep(for: .milliseconds(500))
-    point(CGPoint(x: gptLiveOption.frame.midX, y: gptLiveOption.frame.midY)).tap()
-    try await Task.sleep(for: .seconds(1.6))
+    tap(app.buttons["voice-part-thinks"])
+    for engine in ["grok", "gpt-live"] {
+      let option = app.buttons["voice-engine-\(engine)"]
+      XCTAssertTrue(option.waitForExistence(timeout: 5))
+      tap(option)
+      try await Task.sleep(for: .seconds(1.6))
+    }
+    tap(app.buttons["voice-part-speaks"])
 
     let voiceRow = app.buttons["voice-picker-row"]
     XCTAssertTrue(voiceRow.waitForExistence(timeout: 5))

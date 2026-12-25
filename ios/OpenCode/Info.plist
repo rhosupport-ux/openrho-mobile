@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>OpenRho</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
@@ -32,6 +32,8 @@
 	<false/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Checks that it’s you before a connector is used without asking you.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<!--
@@ -108,21 +110,24 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Share where you are with a session when you choose Location from the + menu.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Dictate messages on device, and talk with Rho in voice calls. Call audio goes to the voice engine your calls use: RHOBEAR Omni, or a provider you configure, such as OpenAI or Google.</string>
+	<string>Dictate messages, and talk with Rho in voice calls. Call audio goes to the voice provider you set up, such as OpenAI.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Connect to the OpenRho server running on a computer on your network.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Transcribe your dictation on device. Dictation audio never leaves your phone.</string>
+	<string>Turn what you say into words when you dictate. This happens on this device where it can; otherwise Apple does it.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>remote-notification</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchMark</string>
 	</dict>
 	<!-- iPad runs natively in every orientation, so it can join Split View and Stage Manager. -->
 	<key>UISupportedInterfaceOrientations~ipad</key>
@@ -141,7 +146,6 @@
 	</dict>
 	<!-- openrho://session/<id>, openrho://new-session: open only, never start a call (SystemAction).
 	openrho://pair?code=<code>&url=<origin>: same-phone pairing without preview prefetch (OpenCodePairingLink).
-	openrho-ios://scrawl?…: ScrawlKit's setup links (.scrawl() in OpenCodeApp).
 	Legacy opencode:// links are still parsed (the server CLI prints them) but never declared here. -->
 	<key>CFBundleURLTypes</key>
 	<array>
@@ -162,7 +166,7 @@
 			<key>UIApplicationShortcutItemType</key>
 			<string>ai.rhobear.openrho.new-session</string>
 			<key>UIApplicationShortcutItemTitle</key>
-			<string>New Session</string>
+			<string>New Chat</string>
 			<key>UIApplicationShortcutItemIconSymbolName</key>
 			<string>square.and.pencil</string>
 		</dict>

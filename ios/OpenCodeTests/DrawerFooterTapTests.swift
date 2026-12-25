@@ -5,7 +5,7 @@ import Testing
 import UIKit
 @testable import OpenCode
 
-/// Rows scrolled beneath New Session, Call and Settings never steal their taps:
+/// Rows scrolled beneath New Chat, Call and Settings never steal their taps:
 /// `DrawerListCollectionView` turns away touches across the full footer band
 /// (`safeArea.bottom + footerReach`), both at rest and while scrolled, and
 /// `DrawerFooterHitTarget` maps any turned-away tap inside a button's frame
@@ -83,7 +83,7 @@ struct DrawerFooterTapTests {
 
   /// Both the bar's safe area (lower half) and `footerReach` (upper half) are
   /// outside the collection view's hit region, at rest and after scrolling, so
-  /// a row scrolled behind New Session can never be hit-tested.
+  /// a row scrolled behind New Chat can never be hit-tested.
   @Test func rowsUnderFooterNeverReceiveHits() throws {
     let (controller, container) = makeList(footerReach: 25)
     _ = container
@@ -95,13 +95,13 @@ struct DrawerFooterTapTests {
     list.layoutIfNeeded()
 
     let upperHalfHit = controller.view.hitTest(CGPoint(x: 90, y: 530), with: nil)
-    #expect(upperHalfHit === controller.view, "Upper half of New Session turns away list hits")
+    #expect(upperHalfHit === controller.view, "Upper half of New Chat turns away list hits")
 
     let lowerHalfHit = controller.view.hitTest(CGPoint(x: 90, y: 560), with: nil)
-    #expect(lowerHalfHit === controller.view, "Lower half of New Session turns away list hits")
+    #expect(lowerHalfHit === controller.view, "Lower half of New Chat turns away list hits")
 
     let marginHit = controller.view.hitTest(CGPoint(x: 8, y: 550), with: nil)
-    #expect(marginHit === controller.view, "Leading margin beside New Session turns away list hits")
+    #expect(marginHit === controller.view, "Leading margin beside New Chat turns away list hits")
 
     let bottomHit = controller.view.hitTest(CGPoint(x: 150, y: 590), with: nil)
     #expect(bottomHit === controller.view, "Area below buttons turns away list hits")
@@ -143,7 +143,7 @@ struct DrawerFooterTapTests {
     #expect(!controller.gestureRecognizer(tap, shouldRequireFailureOf: UITapGestureRecognizer(target: nil, action: nil)))
   }
 
-  /// `DrawerFooterHitTarget` resolves New Session, Call and Settings across
+  /// `DrawerFooterHitTarget` resolves New Chat, Call and Settings across
   /// their full height and returns nil in margins, gaps and outside the row.
   @Test func footerHitTargetMapsButtonsAndSwallowsGaps() {
     func hit(_ x: CGFloat, _ y: CGFloat, showsCall: Bool = true, newSessionWidth: CGFloat = 152) -> DrawerFooterHitTarget? {
@@ -159,7 +159,7 @@ struct DrawerFooterTapTests {
       )
     }
 
-    // New Session spans x: 16...168, y: 23...73.
+    // New Chat spans x: 16...168, y: 23...73.
     #expect(hit(16, 23) == .newSession)
     #expect(hit(90, 70) == .newSession)
     #expect(hit(168, 73) == .newSession)
@@ -173,7 +173,7 @@ struct DrawerFooterTapTests {
     #expect(hit(234, 50) == .settings)
     #expect(hit(284, 70) == .settings)
 
-    // Margins, gap between New Session and Call, below and above the row.
+    // Margins, gap between New Chat and Call, below and above the row.
     #expect(hit(8, 50) == nil)
     #expect(hit(176, 50) == nil)
     #expect(hit(292, 50) == nil)

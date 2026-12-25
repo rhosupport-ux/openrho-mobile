@@ -152,6 +152,8 @@ extension HomeFeature.State {
     guard var detail = sessionDetail else { return }
     let wasCatchUpCard = !detail.readsOnView
     detail.readsOnView = true
+    detail.forYou = nil
+    detail.answeredForYouID = nil
     guard wasCatchUpCard else {
       sessionDetail = detail
       return
@@ -218,6 +220,10 @@ extension HomeFeature.State {
             serverID: server.persistenceID,
             composerPersistence: composerPersistence
           )
+        } else if let chatHome = entry.pending.chatHome {
+          detail.draftProject = nil
+          detail.chatSide = .chat
+          detail.chatHome = chatHome
         } else if !preservesExplicitProject, let directory = entry.directory, !directory.isEmpty {
           detail.draftProject = OpenCodeProject.folder(directory, among: detail.projects)
         }

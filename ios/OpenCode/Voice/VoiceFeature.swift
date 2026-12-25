@@ -5,7 +5,7 @@ import Foundation
 import UIKit
 
 /// One voice call attached to the open session. It follows the screen: the
-/// drawer moves it to another session, and New Session moves it to the draft,
+/// drawer moves it to another session, and New Chat moves it to the draft,
 /// where the first spoken request creates the session. The voice model
 /// converses; the target session does the work; its reply comes back as speech.
 /// One caption line the transcript shows: a finished caption or the agent's live reply.
@@ -183,6 +183,9 @@ struct VoiceFeature {
     /// pick still waiting for the next send. Kept out of `target` so picking
     /// one isn't a move.
     var pendingModel: OpenCodeModelRef?
+    /// Pictures in the message box of the call's session (`VoiceFeature+Pictures`).
+    var pictures: [OpenCodeOutgoingAttachment] = []
+    var picturesOnTheirWay: Set<UUID> = []
     /// The route locked in when the call starts: its engine and provider are
     /// what the call runs on.
     var activeRoute: VoiceRoute = .phoneKey(.gptLive)
@@ -250,7 +253,7 @@ struct VoiceFeature {
     var compactions: [String: String] = [:]
 
     /// Where the call is and what it let go of. Home tells the voice model
-    /// when either changes; New Session from a draft in the same folder
+    /// when either changes; New Chat from a draft in the same folder
     /// leaves the target as it was but still lets work go, while a session
     /// changing folders stays the same session.
     struct Placement: Equatable {
@@ -295,21 +298,14 @@ struct VoiceFeature {
     @Shared(.voiceDelegatorChoice) var voiceDelegatorChoice = .builtIn
     @Shared(.voiceDelegatorSessionIDs) var voiceDelegatorSessionIDs: [String: String]
     @Shared(.voiceTranscripts) var transcripts: [String: VoiceTranscriptRecord]
-    /// Rho Omni's gateway, account token, and last catalog answer: the
-    /// engine's only availability source (`RhoVoiceAvailability`).
-    @Shared(.rhoVoiceCredential) var rhoVoiceCredential
-    @Shared(.rhoVoiceCatalogAnswer) var rhoVoiceCatalogAnswer: RhoVoiceCatalogAnswer?
-    /// The account's last known entitlement (limits/sign-in recorded from a
-    /// refused session or Settings' probe).
-    @Shared(.rhoVoiceEntitlement) var rhoVoiceEntitlement: RhoVoiceEntitlement?
+    @Shared(.talkWay) var talkWay
 
-    /// Whether a Rho Omni call can start now. Routing reads this; it is never
-    /// inferred from anything but configuration plus the catalog probe.
-    var rhoVoiceReady: Bool {
-      RhoVoiceAvailability.resolve(
-        gateway: rhoVoiceCredential.gateway, token: rhoVoiceCredential.token,
-        answer: rhoVoiceCatalogAnswer, entitlement: rhoVoiceEntitlement
-      ).isReady
+    /// A call from here runs on this device alone (`startFreeCall`).
+    var talksFree: Bool {
+      TalkWay.isFree(
+        talkWay, hasPhoneKey: !(apiKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+        voiceServer: voiceServer
+      )
     }
 
     /// Nil on a draft, which has nothing to remember yet.
@@ -328,7 +324,7 @@ struct VoiceFeature {
 #if DEBUG
       if let override = VoiceLabDemo.overrideEngine { return override }
 #endif
-      return voiceEngine
+      return voiceEngine.offered
     }
     var appContextSummary: String {
       if isOnDraft {
@@ -351,7 +347,8 @@ struct VoiceFeature {
         managesSessions: usesDelegator || usesSessionDelegator,
         viewing: viewing,
         userSeesScreen: screenVisibility.userSeesScreen,
-        memory: callMemory
+        memory: callMemory,
+        pictures: waitingPictures.count
       )
     }
     var isWorking: Bool { !pendingWork.isEmpty || !delegatorWork.isEmpty || sessionDelegator.hasActiveTurns }
@@ -369,13 +366,14 @@ struct VoiceFeature {
 
     nonisolated static func usableTitle(_ title: String) -> String? {
       let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !trimmed.isEmpty, trimmed.caseInsensitiveCompare("Untitled session") != .orderedSame else { return nil }
+      // "Untitled session" is what lists cached by earlier builds hold.
+      guard !trimmed.isEmpty, !["new chat", "untitled session"].contains(trimmed.lowercased()) else { return nil }
       return trimmed
     }
 
     init(server: OpenCodeServer, session: OpenCodeSession) {
       target = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
-      sessionTitle = Self.usableTitle(session.title) ?? "New session"
+      sessionTitle = Self.usableTitle(session.title) ?? "New Chat"
       let previous = _transcripts.wrappedValue["\(server.id):\(session.id)"]
       let previousLines = VoiceTranscriptRecord.continuityLines(from: previous?.tail ?? [])
       tail = VoiceTranscriptTail(lines: previousLines)
@@ -388,7 +386,7 @@ struct VoiceFeature {
     init(server: OpenCodeServer, draftDirectory directory: String, model: OpenCodeModelRef?) {
       target = VoiceWorkTarget(server: server, sessionID: nil, directory: directory)
       pendingModel = model
-      sessionTitle = "New session"
+      sessionTitle = "New Chat"
       tail = VoiceTranscriptTail(lines: [])
     }
 
@@ -397,11 +395,13 @@ struct VoiceFeature {
     /// a reply being spoken, and requests still on their way all carry on.
     mutating func retarget(to session: OpenCodeSession, reason: String? = nil, endedAt: Date = Date()) {
       let leaving = sessionTitle
-      sessionTitle = Self.usableTitle(session.title) ?? "New session"
+      sessionTitle = Self.usableTitle(session.title) ?? "New Chat"
       guard target.sessionID != session.id else { return }
       leave(title: leaving, reason: reason, at: endedAt)
-      // The new screen hands over its own pick, if any.
+      // The new screen hands over its own pick and pictures, if any.
       pendingModel = nil
+      pictures = []
+      picturesOnTheirWay = []
       target.sessionID = session.id
       target.directory = session.directory
       previousCallTail = []
@@ -417,9 +417,11 @@ struct VoiceFeature {
       previousEndedAt = nil
       callMemory?.lastCall = nil
       pendingModel = model
+      pictures = []
+      picturesOnTheirWay = []
       target.sessionID = nil
       target.directory = directory
-      sessionTitle = "New session"
+      sessionTitle = "New Chat"
     }
 
     private mutating func leave(title: String, reason: String?, at date: Date) {
@@ -584,6 +586,10 @@ struct VoiceFeature {
     /// A request applied the screen's waiting pick to its session before
     /// its prompt.
     case pendingModelApplied(sessionID: String, OpenCodeModelRef)
+    /// The message box's pictures changed.
+    case picturesChanged([OpenCodeOutgoingAttachment])
+    /// A request that carried these pictures was taken, or refused.
+    case picturesSettled(Set<UUID>, sent: Bool)
     /// A session the delegator created couldn't take the draft's model: it
     /// waits there for the next send.
     case delegatorKeptPick(sessionID: String, OpenCodeModelRef)
@@ -603,6 +609,12 @@ struct VoiceFeature {
     case sessionDelegatorSessionDeleted(String)
     case replyWatch(ReplyWatch.Event)
     case muteTapped
+    /// The free call: a tap on the orb while it speaks stops it.
+    case hushTapped
+    /// The free call: what its session writes and does, as it happens.
+    case sessionContent([OpenCodeLiveContentEvent])
+    /// The free call: the session waits for an answer on the screen.
+    case sessionNeedsInput
     case atEarChanged(Bool)
     /// The finger's own hang-up: the bar's End, or Close on a call's card.
     case endPressed
@@ -622,6 +634,8 @@ struct VoiceFeature {
     case callBrokerMoved(OpenCodeServer?, VoiceCallPlace?)
     /// A failed call's card: its fix button.
     case failureFixTapped(VoiceCallFix)
+    /// Automatic moved a starting call to a provider that still needs the sheet.
+    case aiConsentNeeded(ServerVoiceProvider)
     case aiConsentAnswered(Bool)
     case delegate(Delegate)
 
@@ -652,6 +666,8 @@ struct VoiceFeature {
       case modelSwitched(sessionID: String?, OpenCodeModelRef)
       /// A request applied the screen's waiting pick (`pendingModel`).
       case pendingModelApplied(sessionID: String, OpenCodeModelRef)
+      /// A spoken request carried these pictures: they leave the message box.
+      case picturesSent(Set<UUID>)
       /// The session's model is picked but not set: it waits for the next send.
       case pickWaiting(sessionID: String, OpenCodeModelRef)
       case ended
@@ -705,6 +721,10 @@ struct VoiceFeature {
       case .start:
         return startCall(&state)
 
+      case let .aiConsentNeeded(provider):
+        state.pendingAIConsent = provider
+        return .none
+
       case let .aiConsentAnswered(agreed):
         return answerAIConsent(agreed, &state)
 
@@ -725,6 +745,8 @@ struct VoiceFeature {
           return .send(.delegate(.openVoiceSettings(.provider)))
         case .updateOpenCode:
           return .run { _ in await openURL(VoiceCallFix.downloadURL) }
+        case .tryAgain:
+          return .send(.tryAgainTapped)
         case .openSettings:
           return .run { _ in
             guard let url = await MainActor.run(body: { URL(string: UIApplication.openSettingsURLString) }) else { return }
@@ -1017,6 +1039,9 @@ struct VoiceFeature {
         if sessionID == state.target.sessionID, state.pendingModel == model { state.pendingModel = nil }
         return .send(.delegate(.pendingModelApplied(sessionID: sessionID, model)))
 
+      case let .picturesChanged(pictures): return reducePicturesChanged(&state, to: pictures)
+      case let .picturesSettled(ids, sent): return reducePicturesSettled(&state, ids, sent: sent)
+
       case let .delegatorKeptPick(sessionID, model):
         if sessionID == state.target.sessionID { state.pendingModel = model }
         return .send(.delegate(.pickWaiting(sessionID: sessionID, model)))
@@ -1104,6 +1129,20 @@ struct VoiceFeature {
           }
         }
         return completeFunction(callID: callID, output: callID.hasPrefix("client_verify_") ? "" : VoiceHandoff.failure(message))
+
+      case .hushTapped:
+        haptics.play(.tap)
+        return .run { _ in await voiceCall.hush() }
+
+      case let .sessionContent(events):
+        // In this pass: an effect of its own for each batch could overtake the one before.
+        voiceCall.hearSession(events)
+        return .none
+
+      case .sessionNeedsInput:
+        guard state.activeRoute == .onDevice, state.phase == .live else { return .none }
+        return .run { _ in await voiceCall.announce(FreeCallText.needsInput) }
+          .cancellable(id: CancelID.callScope)
 
       case .muteTapped:
         state.isMuted.toggle()

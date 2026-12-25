@@ -338,6 +338,7 @@ struct AnimatedLevelArc: View {
 /// providers and level counts at one or two display scales.
 @MainActor
 final class TemplateImageCache<Key: Hashable> {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var images: [Key: UIImage] = [:]
   private let limit: Int
 

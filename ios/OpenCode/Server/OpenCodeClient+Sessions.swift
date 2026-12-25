@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Dependencies
 import Foundation
 
@@ -69,6 +71,40 @@ nonisolated extension OpenCodeClient {
     return active.data[sessionID] != nil
   }
 
+  /// Every chat whose agent runs right now (`GET /api/session/active`).
+  /// Sent at the address a health probe found, so it never moves the one in
+  /// use; its own answer is the one small read this page repeats.
+  @concurrent
+  static func requestActiveSessionIDs(
+    _ server: OpenCodeServer
+  ) async throws(OpenCodeClientError) -> Set<String> {
+    let active: DataPayload<[String: ActiveSessionPayload]> = try await request(
+      path: "/api/session/active",
+      timeout: ServerLinkStore.probeTimeout,
+      retry: .once,
+      isConnectionProbe: true,
+      server: server
+    )
+    return Set(active.data.keys)
+  }
+
+  /// One chat's title, folder and parent (`GET /api/session/{id}`) at the
+  /// address a health probe found, as a probe itself.
+  @concurrent
+  static func requestAtWorkSession(
+    _ server: OpenCodeServer,
+    sessionID: String
+  ) async throws(OpenCodeClientError) -> OpenCodeSession {
+    let payload: DataPayload<SessionPayload> = try await request(
+      path: "/api/session/\(sessionID)",
+      timeout: ServerLinkStore.probeTimeout,
+      retry: .once,
+      isConnectionProbe: true,
+      server: server
+    )
+    return session(from: payload.data)
+  }
+
   @concurrent
   static func requestInterrupt(
     _ server: OpenCodeServer,
@@ -78,6 +114,22 @@ nonisolated extension OpenCodeClient {
     let payload: Payload = try await request(
       path: "/api/session/\(sessionID)/interrupt",
       query: [URLQueryItem(name: "resume", value: "true")],
+      method: "POST",
+      server: server
+    )
+    return payload.interrupted
+  }
+
+  @concurrent
+  static func requestAskThinking(
+    _ server: OpenCodeServer,
+    sessionID: String,
+    ask: OpenCodeThinkingAsk
+  ) async throws(OpenCodeClientError) -> Bool {
+    struct Payload: Decodable, Sendable { var interrupted: Bool }
+    let payload: Payload = try await request(
+      path: "/api/session/\(sessionID)/interrupt",
+      query: [URLQueryItem(name: "think", value: ask.rawValue)],
       method: "POST",
       server: server
     )
@@ -241,26 +293,36 @@ nonisolated extension OpenCodeClient {
     )
   }
 
+  /// Takes `cardID` off the session, or with `restored` puts it back. A newer
+  /// card stays.
   @concurrent
-  static func requestSetAlwaysNotify(
+  static func requestUpdateForYou(
     _ server: OpenCodeServer,
     sessionID: String,
-    callbackURL: URL?
+    cardID: String,
+    restored: ForYouCard?
   ) async throws(OpenCodeClientError) {
-    // PATCH replaces the whole metadata object, so merge into what's there.
+    // PATCH replaces the whole metadata object, so change only the card in
+    // what's there.
     let current = try await perform(path: "/api/session/\(sessionID)", server: server)
     let info = (try? JSONSerialization.jsonObject(with: current.data) as? [String: Any])?["data"] as? [String: Any]
     var metadata = info?["metadata"] as? [String: Any] ?? [:]
-    if let callbackURL {
-      metadata["notification"] = ["always": true, "callbackURL": callbackURL.absoluteString]
+    let shown = metadata[ForYouCard.metadataKey] as? [String: Any]
+    let shownID = shown?["sessionID"] as? String == sessionID ? shown?["id"] as? String : nil
+    if let restored {
+      guard shownID == nil, let data = try? JSONEncoder().encode(restored),
+            let object = try? JSONSerialization.jsonObject(with: data) else { return }
+      metadata[ForYouCard.metadataKey] = object
     } else {
-      metadata.removeValue(forKey: "notification")
+      guard shownID == cardID else { return }
+      metadata.removeValue(forKey: ForYouCard.metadataKey)
     }
     guard let body = try? JSONSerialization.data(withJSONObject: ["metadata": metadata]) else {
-      throw OpenCodeClientError(message: "Couldn’t update the session")
+      throw OpenCodeClientError(message: "Couldn’t update the chat")
     }
-    // Sets the whole metadata object to the same value each time.
-    _ = try await perform(path: "/api/session/\(sessionID)", method: "PATCH", body: body, idempotency: .idempotent, server: server)
+    _ = try await perform(
+      path: "/api/session/\(sessionID)", method: "PATCH", body: body, timeout: 10, idempotency: .idempotent, server: server
+    )
   }
 
   @concurrent
@@ -342,17 +404,29 @@ nonisolated extension OpenCodeClient {
     directory: String,
     id: String?
   ) async throws(OpenCodeClientError) -> OpenCodeSession {
+    try await requestCreateSessionAsAgent(server, directory: directory, id: id, agent: nil)
+  }
+
+  /// Creates a session as `agent` (`POST /api/session` with `agent`), which the engine runs the chat with.
+  @concurrent
+  static func requestCreateSessionAsAgent(
+    _ server: OpenCodeServer,
+    directory: String,
+    id: String?,
+    agent: String?
+  ) async throws(OpenCodeClientError) -> OpenCodeSession {
     struct CreateBody: Encodable {
       struct Location: Encodable { var directory: String }
       var id: String?
       var location: Location
+      var agent: String?
     }
     // With a client-made ID the server returns the existing session on a
     // repeat; without one a retry could create a second.
     let payload: DataPayload<SessionPayload> = try await request(
       path: "/api/session",
       method: "POST",
-      body: encodedBody(CreateBody(id: id, location: .init(directory: directory))),
+      body: encodedBody(CreateBody(id: id, location: .init(directory: directory), agent: agent)),
       idempotency: id == nil ? .unsafe : .idempotent,
       server: server
     )

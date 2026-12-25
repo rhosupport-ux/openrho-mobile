@@ -27,10 +27,10 @@ nonisolated struct OpenCodeProjectIcon: Equatable, Codable, Sendable {
   }
 
   /// Matches the desktop client (`getProjectAvatarSource` in `@opencode/ui/project-avatar`):
-  /// user `override` first, then a chosen `color` tile (`nil`), then the built-in
-  /// OpenCode icon, then the server-discovered `url`.
+  /// user `override` first, then a chosen `color` tile (`nil`), then the
+  /// server-discovered `url`.
   var resolvedSource: String? {
-    ProjectMark.avatarSource(projectID: nil, icon: self)
+    ProjectMark.avatarSource(icon: self)
   }
 
   var isEmpty: Bool {
@@ -71,37 +71,13 @@ nonisolated struct OpenCodeProjectIcon: Equatable, Codable, Sendable {
 /// Deterministic project name, initial, source precedence, and hash derivation
 /// shared with the desktop specification (`@opencode/ui/project-avatar`).
 nonisolated enum ProjectMark {
-  /// Project IDs for the OpenCode repository (`git-remote:github.com/anomalyco/opencode`,
-  /// `git-remote:github.com/sst/opencode`, and the V1 root-commit ID).
-  static let openCodeProjectIDs: Set<String> = [
-    "012780c4098d08caa4ea8c479ed0a4690489f38d",
-    "476fbfe6befa9e63ddd7f9ae71655999a0104256",
-    "4b0ea68d7af9a6031a7ffda7ad66e0cb83315750",
-  ]
-
-  static let openCodeFaviconURL = "https://opencode.ai/favicon.svg"
-  static let openCodeFaviconSVG = Data("""
-  <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" fill="#131010"/>
-  <path d="M320 224V352H192V224H320Z" fill="#5A5858"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z" fill="white"/>
-  </svg>
-  """.utf8)
-
   /// Matches `getProjectAvatarSource` in `@opencode/ui/project-avatar`:
   /// 1. User override (`icon.override`)
   /// 2. Chosen color (`icon.color` -> `nil` so the color initial tile shows)
-  /// 3. Built-in OpenCode icon (`openCodeProjectIDs`)
-  /// 4. Server-discovered icon (`icon.url`)
-  static func avatarSource(
-    projectID: String? = nil,
-    icon: OpenCodeProjectIcon?
-  ) -> String? {
+  /// 3. Server-discovered icon (`icon.url`)
+  static func avatarSource(icon: OpenCodeProjectIcon?) -> String? {
     if let override = icon?.override, !override.isEmpty { return override }
     if let color = icon?.color, !color.isEmpty { return nil }
-    if let projectID, openCodeProjectIDs.contains(projectID) {
-      return openCodeFaviconURL
-    }
     return icon?.url
   }
 
@@ -224,9 +200,9 @@ nonisolated extension OpenCodeProject {
   }
 
   /// The resolved icon source following desktop precedence (`override`, `color`,
-  /// built-in OpenCode project IDs, then the server-discovered `url`).
+  /// then the server-discovered `url`).
   var avatarSource: String? {
-    ProjectMark.avatarSource(projectID: id, icon: icon)
+    ProjectMark.avatarSource(icon: icon)
   }
 
   /// The request to load this project's icon on `server`, or nil when the
@@ -394,11 +370,11 @@ nonisolated struct ProjectIconRequest: Equatable, Sendable {
   }
 
   /// True when the icon URL is versioned by content hash (`?v=<hash>`), a `data:`
-  /// URI, or the built-in OpenCode icon, so a cached hit never needs revalidation.
+  /// URI, so a cached hit never needs revalidation.
   var isVersioned: Bool {
     let trimmed = source.trimmingCharacters(in: .whitespacesAndNewlines)
     if trimmed.hasPrefix("//") { return false }
-    if trimmed.lowercased().hasPrefix("data:") || trimmed == ProjectMark.openCodeFaviconURL {
+    if trimmed.lowercased().hasPrefix("data:") {
       return true
     }
     if let components = URLComponents(string: trimmed),

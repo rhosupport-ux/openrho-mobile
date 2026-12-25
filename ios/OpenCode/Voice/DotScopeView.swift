@@ -89,6 +89,7 @@ struct DotScopeMetalView<Renderer: DotScopeMetalRenderer & MTKViewDelegate, Stat
   /// UIKit visibility wake that does not cause a SwiftUI update still draws
   /// the surface that is showing.
   final class Coordinator: NSObject, MTKViewDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     let renderer: Renderer?
     var configure: (Renderer) -> Bool = { _ in true }
     var isDark = true
@@ -145,6 +146,7 @@ struct DotScopeMetalView<Renderer: DotScopeMetalRenderer & MTKViewDelegate, Stat
 /// Effective mounting and explicit coverage both own the Metal display link.
 /// A covered scope keeps its renderer/simulation, but performs no frame work.
 final class DotScopeMTKView: MTKView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   #if DEBUG && !OPENCODE_SHARE
   var labDraws = 0
   private var labTimer: Timer?
@@ -456,6 +458,7 @@ extension MTKView {
 
 /// Triple-buffered shared-memory field buffers for CPU-rasterized dot grids.
 final class DotScopeFieldBuffers {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private static let inFlight = 3
   let shared: DotScopeMetalShared
   private let frames = DispatchSemaphore(value: DotScopeFieldBuffers.inFlight)
@@ -500,6 +503,7 @@ final class DotScopeFieldBuffers {
 
 /// Steps the scope's simulation at a fixed rate and draws the lit grid.
 final class DotScopeRenderer: NSObject, MTKViewDelegate, DotScopeMetalRenderer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private struct Uniforms {
     var grid: SIMD4<Float>
     var origin: SIMD4<Float>

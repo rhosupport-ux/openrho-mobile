@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -39,10 +41,10 @@ struct HomeView: View {
   @Environment(\.colorSchemeContrast) var contrast
   @Environment(\.floatingCallCenter) var floatingCallCenter
   @State var pinDrag = DrawerPinDrag()
-  /// New Session and Settings, measured, so the last row scrolls clear of
+  /// New Chat and Settings, measured, so the last row scrolls clear of
   /// them at any text size.
   @State var drawerControlsHeight: CGFloat = 50
-  /// New Session's width, for the target over its raised part.
+  /// New Chat's width, for the target over its raised part.
   @State var drawerNewSessionWidth: CGFloat = 0
   /// How far the drawer's list has scrolled beneath its title.
   @State var headerScroll = DrawerHeaderScrollState()
@@ -58,9 +60,17 @@ struct HomeView: View {
   /// Counts the times leaving Catch Up hands VoiceOver back to its row.
   @State var catchUpFocusRequests = 0
   @State private var catchUpPreviews = CatchUpPreviewStores()
-  @Shared(.savedServers) private var savedServers
+  @Shared(.savedServers) var savedServers
+  @SharedReader(.modelDisplayNamesByServer) var modelNamesByServer
+  @SharedReader(.cachedHomeSnapshots) var cachedHomeSnapshots
+  /// Session List Options: how the drawer groups the chats, and which computers it lists.
+  @Shared(.sessionListGrouping) var sessionListGrouping
+  @Shared(.sessionListShowsOpen) var sessionListShowsOpen
+  @Shared(.sessionListHiddenServerIDs) var sessionListHiddenServerIDs: Set<String>
   /// Inbox Sidebar (experimental): the drawer lists sessions as an inbox.
   @Shared(.experimental(.inboxSidebar)) var inboxSidebarSwitch
+  /// Session List Options (experimental, or on with a second computer).
+  @Shared(.experimental(.sessionList)) var sessionListSwitch
   @State var serverSwap = ServerSwapMotion()
   /// The header shows the search field in place of the title.
   @State var search = DrawerSearchState()
@@ -207,7 +217,7 @@ struct HomeView: View {
     }
   }
 
-  /// The drawer's insets with the window's bottom safe area: New Session and
+  /// The drawer's insets with the window's bottom safe area: New Chat and
   /// Settings sit on it whatever the keyboard does, even when a reader's
   /// inset goes stale with the keyboard's height (OC-528).
   private func drawerInsets(_ insets: EdgeInsets) -> EdgeInsets {
@@ -215,10 +225,11 @@ struct HomeView: View {
     return EdgeInsets(top: insets.top, leading: insets.leading, bottom: drawerWindowBottom, trailing: insets.trailing)
   }
 
-  private var homeLifecycle: some View {
+  // In two parts: as one chain it is past what the compiler type-checks in time.
+  private var homeSignals: some View {
     homeLayout
     // The drawer's insets never include the keyboard: its bottom inset pads
-    // New Session and Settings, which raised them with the keyboard (and,
+    // New Chat and Settings, which raised them with the keyboard (and,
     // when that inset went stale, left them in the middle of the drawer).
     .ignoresSafeArea(.keyboard)
     // Settings, sheets, and viewers shown over Home name themselves later,
@@ -260,6 +271,11 @@ struct HomeView: View {
       pinDrag.cancelDrag(immediate: true)
       endSearch()
     }
+  }
+
+  private var homeLifecycle: some View {
+    homeSignals
+    .onChange(of: store.serversRequest) { settingsFocusesServers = true }
     .onChange(of: store.isSettingsShown) { _, shown in
       if shown { pinDrag.cancelDrag(immediate: true) }
       if !shown { settingsFocusesServers = false }
@@ -296,7 +312,7 @@ struct HomeView: View {
     #endif
     homeLifecycle
     .confirmationDialog(
-      store.pendingDeletion.map { "Delete “" + $0.title + "”?" } ?? "Delete session?",
+      store.pendingDeletion.map { "Delete “" + $0.title + "”?" } ?? "Delete chat?",
       isPresented: Binding(
         get: { store.pendingDeletion != nil },
         set: { if !$0 { store.send(.deleteSessionCancelled) } }
@@ -306,7 +322,7 @@ struct HomeView: View {
       Button("Delete", role: .destructive) { store.send(.deleteSessionConfirmed) }
       Button("Cancel", role: .cancel) { store.send(.deleteSessionCancelled) }
     } message: {
-      Text("This removes the session from the server for all clients.")
+      Text("This removes the chat from the server for all clients.")
     }
     .renameSessionAlert(
       store.pendingRename,
@@ -429,7 +445,8 @@ struct HomeView: View {
       credentialsRejected: store.credentialsRejected,
       errorMessage: store.connectionErrorMessage,
       server: store.server,
-      isSwitching: store.switchingTo != nil
+      isSwitching: store.switchingTo != nil,
+      absence: store.connection.absence
     )
   }
 
@@ -437,6 +454,7 @@ struct HomeView: View {
     switch action {
     case .retry: store.send(.retryConnectionTapped)
     case .pairAgain: store.send(.pairServerRequested)
+    case .signIn: store.send(.accountRequested)
     case .editServer: store.send(.editServerRequested(store.server))
     }
   }
@@ -453,7 +471,8 @@ struct HomeView: View {
       },
       onUndo: { [store] in store.send(.catchUpUndoTapped) },
       onExit: { leaveCatchUp() },
-      onFinish: { leaveCatchUp(finished: true) }
+      onFinish: { leaveCatchUp(finished: true) },
+      kind: store.state.catchUpCardKind
     )
   }
 
@@ -497,11 +516,21 @@ struct HomeView: View {
     if let catchUp = store.catchUp {
       CatchUpChrome(
         remaining: catchUp.queue.count,
-        canUndo: !catchUp.handled.isEmpty,
+        canUndo: catchUp.canUndo,
+        kind: store.state.catchUpCardKind,
+        isForYou: store.offersForYou,
         onExit: { leaveCatchUp() },
         onUndo: { catchUpProxy.undoCard() },
         onDismiss: { catchUpProxy.dismissCard($0) }
       )
+      // Answered: a moment to see the pick, then the card goes by itself.
+      .task(id: store.sessionDetail?.answeredForYouID) {
+        guard store.sessionDetail?.answeredForYouID != nil else { return }
+        // motion-allow: sleep-visual-timer -- how long the pick rests before its card flies
+        try? await Task.sleep(for: .milliseconds(450))
+        guard !Task.isCancelled else { return }
+        catchUpProxy.dismissCard(.answered)
+      }
     }
   }
 
@@ -510,31 +539,43 @@ struct HomeView: View {
   /// stretches over the title into the search field (`DrawerSearchPill`).
   var drawerHeader: some View {
     let inbox = ExperimentalFeature.inboxSidebar.isActive(inboxSidebarSwitch)
-    return ZStack(alignment: .trailing) {
-      Group {
-        if inbox {
-          // Inbox Sidebar: Select stands beside search and fades with the title.
-          HStack(spacing: DrawerTunables.searchGap.value) {
+    return VStack(spacing: 0) {
+      ZStack(alignment: .trailing) {
+        Group {
+          if inbox {
+            // Inbox Sidebar: Select stands beside search and fades with the title.
+            HStack(spacing: DrawerTunables.searchGap.value) {
+              drawerTitle
+                .frame(maxWidth: .infinity, alignment: .leading)
+              InboxSelectButton(store: store, willSelect: endSearch)
+            }
+          } else {
             drawerTitle
-              .frame(maxWidth: .infinity, alignment: .leading)
-            InboxSelectButton(store: store, willSelect: endSearch)
           }
-        } else {
-          drawerTitle
         }
+        .padding(.leading, DrawerMetrics.textInset)
+        .padding(.trailing, DrawerSearchPill.size + DrawerTunables.searchGap.value)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(DrawerSearchTitleFade(state: search))
+        DrawerSearchPill(
+          state: search,
+          store: store,
+          reducedMotion: reducedMotion,
+          onEnd: endSearch
+        )
       }
-      .padding(.leading, DrawerMetrics.textInset)
-      .padding(.trailing, DrawerSearchPill.size + DrawerTunables.searchGap.value)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .modifier(DrawerSearchTitleFade(state: search))
-      DrawerSearchPill(
-        state: search,
-        store: store,
-        reducedMotion: reducedMotion,
-        onEnd: endSearch
-      )
+      .modifier(InboxSelectionSwap(store: store, isOn: inbox) { InboxSelectionHeader(store: store) })
+      // Chat beside Code, under the computer's name; only a computer that knows the chat agent has it.
+      if store.chatSides.count > 1 {
+        DrawerChatSides(
+          sides: store.chatSides,
+          selected: store.activeChatSide,
+          onPick: { store.send(.chatSideTapped($0)) }
+        )
+        .padding(.top, 8)
+        .padding(.horizontal, DrawerMetrics.textInset)
+      }
     }
-    .modifier(InboxSelectionSwap(store: store, isOn: inbox) { InboxSelectionHeader(store: store) })
     .windowControlsClearance()
   }
 

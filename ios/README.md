@@ -13,7 +13,7 @@ the server revalidates), or a draft when nothing is remembered. A drawer button
 or one horizontal drag reveals the drawer: **Pinned** first, in your order, then
 **Recents**. Rows carry a quiet indicator (orange needs your input, blue unread,
 a running mark while the agent works); search filters both, and a hold offers
-Pin, Read, Mute and Delete. A **New Session** pill and Settings sit at the bottom.
+Pin, Read, Mute and Delete. A **New Chat** pill and Settings sit at the bottom.
 Details: [drawer-and-settings.md](docs/drawer-and-settings.md).
 
 Agent-facing specs for each area are indexed in [AGENTS.md](AGENTS.md).

@@ -22,7 +22,7 @@ enum DictationLiveActivity {
   static func recording(in detail: SessionFeature.State?) -> Recording? {
     guard let detail, detail.voice.map(\.phase.isTerminal) ?? true, detail.dictationPhase == .recording,
           detail.dictationHold?.isLocked ?? true else { return nil }
-    let title = detail.session?.title.nonEmpty ?? "New session"
+    let title = detail.session?.title.nonEmpty ?? "New Chat"
     return Recording(title: title, serverID: detail.server.id)
   }
 
@@ -90,6 +90,7 @@ nonisolated extension DependencyValues {
 /// still running never reads as stopped.
 @MainActor
 final class LiveDictationActivity {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   typealias Content = DictationActivityAttributes.ContentState
 
   fileprivate static let shared = LiveDictationActivity()

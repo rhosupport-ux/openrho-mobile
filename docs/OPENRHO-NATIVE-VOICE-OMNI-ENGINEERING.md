@@ -1,6 +1,7 @@
 # OpenRho Native Voice and Omni Sessions
 
 **Engineering draft:** 2026-12-14  
+**Since 2026-12-23:** the app offers no RHOBEAR Omni and has no page for its gateway until the server answers. What the wave does without any setup is the free talk (`ios/docs/voice.md`, Free Talk).  
 **Status:** Direct OpenAI Realtime device call and coding-session delegation passed. OpenRho Mobile now has an unverified native RHOBEAR Omni WebSocket adapter, origin-bound account snapshots, catalog/entitlement probes, grant cleanup, and attached-session targeting; native build and signed-device acceptance remain open. First-clause Listen streaming and gateway-backed Listen voices remain deferred.
 
 **Audience:** OpenRho native mobile, voice runtime, gateway, session, and entitlement engineers.

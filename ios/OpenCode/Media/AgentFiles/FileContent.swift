@@ -67,6 +67,9 @@ struct FileContent: View {
         .onChange(of: playback.failure, initial: true) { _, error in
           if let error { onStreamFailed(error) }
         }
+    case let .ready(.quickLook(url), _) where StlPreview.canShow(url):
+      StlPreview(url: url)
+        .ignoresSafeArea(edges: .bottom)
     case let .ready(.quickLook(url), _):
       QuickLookPreview(url: url)
         .ignoresSafeArea(edges: .bottom)
@@ -179,7 +182,7 @@ struct AgentFilePlayer: UIViewControllerRepresentable {
   }
 }
 
-private struct QuickLookPreview: UIViewControllerRepresentable {
+struct QuickLookPreview: UIViewControllerRepresentable {
   let url: URL
 
   func makeCoordinator() -> Coordinator { Coordinator(url: url) }
@@ -197,6 +200,7 @@ private struct QuickLookPreview: UIViewControllerRepresentable {
   }
 
   final class Coordinator: NSObject, QLPreviewControllerDataSource {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var url: URL
 
     init(url: URL) { self.url = url }
@@ -317,6 +321,7 @@ private struct AgentLazyCodeView: UIViewRepresentable {
   }
 
   final class LazyCodeTextView: UITextView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var documentID: UUID?
     var focusRange: NSRange?
     var didScrollToFocus = false

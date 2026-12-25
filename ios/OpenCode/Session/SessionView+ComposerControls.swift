@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -27,7 +29,10 @@ extension SessionView {
           #endif
 
           HStack(alignment: .center, spacing: ComposerTunables.leadingSpacing.value) {
-            ComposerAgentChip(store: store, isFolded: foldsComposerControls)
+            // A Chat chat runs with the chat agent: there is no agent to pick.
+            if !store.isChatSide {
+              ComposerAgentChip(store: store, isFolded: foldsComposerControls)
+            }
             OnePickerChip(
               store: store,
               controller: onePicker,
@@ -223,7 +228,7 @@ extension SessionView {
   /// A draft lists its recent projects above the composer until its first
   /// send leaves (or a call creates its session).
   var showsDraftProjects: Bool {
-    store.canChooseProject && onCatchUpOpen == nil && !holdsClientToolCard
+    (store.canChooseProject || (store.isChatSide && store.isDraft)) && onCatchUpOpen == nil && !holdsClientToolCard
   }
 
   /// The first computer's starter prompts stand above the projects until
@@ -240,16 +245,25 @@ extension SessionView {
       || store.dictationHold != nil || store.isDictating || store.isFinishingDictation
       || attachmentMenu != .closed || onePicker.isShown
   }
+  var messagePlaceholder: String {
+    store.shownForYou == nil ? "Message" : "Say it in your own words"
+  }
+
+  /// A For You card is mostly answered by voice: until there are words, the
+  /// mic is the big button.
+  private var micLeads: Bool { store.shownForYou != nil && !canSend }
+
   var secondaryMicButton: some View {
     holdToDictateButton {
       ComposerControlLabel(
         systemImage: ComposerTunables.micSymbol,
         showsProgress: false,
-        font: ComposerTunables.micFont,
+        font: micLeads ? .title2.weight(.semibold) : ComposerTunables.micFont,
         imageScale: ComposerTunables.micImageScale,
-        foreground: .secondary,
-        background: AnyShapeStyle(Color.clear),
-        reducedMotion: reducedMotion
+        foreground: micLeads ? ThemePalette.sendButtonForeground : .secondary,
+        background: micLeads ? AnyShapeStyle(ThemePalette.sendButtonBackground) : AnyShapeStyle(Color.clear),
+        reducedMotion: reducedMotion,
+        isLarge: micLeads
       )
     }
     .accessibilityLabel("Dictate message")
@@ -323,30 +337,31 @@ extension SessionView {
 
   func trailingButton(_ control: ComposerTrailingControl) -> some View {
     let steers = store.isRunning && control == .send(enabled: true)
-    let persistentSend = control == .send(enabled: true) || control == .send(enabled: false)
+    let persistentSend = control == .send(enabled: true) || control == .send(enabled: false) || control == .talk
     let visualOffset = (ComposerTunables.innerHorizontal.value + (44 - ComposerTunables.buttonDiameter.value) / 2)
       - ComposerTunables.trailingGap.value
     let label = Group {
-      if persistentSend {
-        ComposerSendLabel(
-          enabled: control == .send(enabled: true),
-          showsProgress: store.isWaitingForUploads,
-          reducedMotion: reducedMotion, visualOffsetX: visualOffset
+      if let glyph = control.glyph {
+        MessageButtonLabel(
+          control: control, glyph: glyph,
+          showsProgress: store.isWaitingForUploads || (control == .talk && store.isCheckingTalk)
+            || (control == .stop && store.isInterrupting),
+          reducedMotion: reducedMotion, visualOffsetX: visualOffset, face: messageButtonFace
         )
       } else {
-      ComposerControlLabel(
-      systemImage: control.symbolName,
-      showsProgress: store.isWaitingForUploads || (control == .stop && store.isInterrupting),
-      font: control == .stop ? .caption.weight(.bold) : .body.weight(.medium),
-      imageScale: control == .mic ? .large : .medium,
-      foreground: control.foreground,
-      background: control.background,
-      reducedMotion: reducedMotion,
-      visualOffsetX: visualOffset,
-      // The mic's stand and base weigh its mass low: lifted, its blurred
-      // optical centre sits on the end-cap's centre (OC-477).
-      glyphRise: control == .mic ? ComposerTunables.micInkRise.value : 0
-    )
+        ComposerControlLabel(
+          systemImage: "mic",
+          showsProgress: store.isWaitingForUploads,
+          font: .body.weight(.medium),
+          imageScale: .large,
+          foreground: control.foreground,
+          background: control.background,
+          reducedMotion: reducedMotion,
+          visualOffsetX: visualOffset,
+          // The mic's stand and base weigh its mass low: lifted, its blurred
+          // optical centre sits on the end-cap's centre (OC-477).
+          glyphRise: ComposerTunables.micInkRise.value
+        )
       }
     }
     return Group {
@@ -357,7 +372,12 @@ extension SessionView {
       } else if control == .stop {
         // Each control is its own view, so a press can't change meaning
         // when a run starts or ends under the finger.
-        ComposerStopButton(onStop: { store.send(.interruptTapped) }) { label }
+        ComposerTapButton(onTap: { store.send(.interruptTapped) }) { label }
+      } else if control == .talk {
+        // A thumb resting on the corner never starts a call.
+        ComposerTapButton(onTap: { store.send(.talkTapped(.composer)) }) { label }
+      } else if control == .endCall {
+        ComposerTapButton(onTap: { callStore?.send(.endTapped) }) { label }
       } else {
         Button { sendMessage() } label: { label }
           // Faded White owns its disabled paint; avoid a second dimming pass.
@@ -374,11 +394,12 @@ extension SessionView {
     .accessibilityIdentifier(control.accessibilityLabel)
     .accessibilityLabel(
       store.isWaitingForUploads ? "Sending after uploads finish"
-         : steers ? "Steer message" : persistentSend ? "Send" : control.accessibilityLabel
+         : steers ? "Steer message" : control == .talk ? "Talk" : persistentSend ? "Send" : control.accessibilityLabel
     )
     .accessibilityHint(
       steers ? "Steers at the next step. Touch and hold to queue after this response."
-        : control == .mic ? "Touch and hold to record, then let go to send" : ""
+        : control == .mic ? "Touch and hold to record, then let go to send"
+        : control == .talk ? "Starts a voice call with this chat\u{2019}s agent" : ""
     )
     .accessibilityValue(control == .stop && store.isInterrupting ? "Stopping" : "")
     .disabled((imageImporter.isLoading && control == .send(enabled: true)) || disablesTrailingButton(control))
@@ -388,7 +409,7 @@ extension SessionView {
 
   private func disablesTrailingButton(_ control: ComposerTrailingControl) -> Bool {
     switch control {
-    case .stop, .mic: false
+    case .stop, .mic, .talk, .endCall: false
     case let .send(enabled): !enabled
     }
   }

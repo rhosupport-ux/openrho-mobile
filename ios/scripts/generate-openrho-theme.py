@@ -8,14 +8,21 @@ same OKLab/OKLCH math, the same contrast floors (text 7:1, body/weak 4.5/4.2,
 syntax 4.2 on the code band, diff text 4.5), the same gamut mapping. Seeds are
 the RHOBEAR design tokens (`tokens.css` in rhobear-design, cited per line).
 
+The house skins (Graphite, Pink, Clear Colors) go the same way into
+`ThemePalette+Skins.swift`: `shared/skins/skins.json` says their colours, and
+what it says is taken as it is; the pipeline adds only what it leaves out.
+
 Usage: python3 scripts/generate-openrho-theme.py
 """
 
+import json
 import math
 import os
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT = os.path.join(REPO_ROOT, "OpenCode", "Core", "Theme", "ThemePalette+OpenRho.swift")
+SKINS = os.path.join(os.path.dirname(REPO_ROOT), "shared", "skins", "skins.json")
+SKINS_OUTPUT = os.path.join(REPO_ROOT, "OpenCode", "Core", "Theme", "ThemePalette+Skins.swift")
 
 
 def clamp(v, lo, hi):
@@ -194,7 +201,7 @@ def swift_rgba(c):
     return f"ThemeRGBA(r: {fmt(c['r'])}, g: {fmt(c['g'])}, b: {fmt(c['b'])}, a: {fmt(c['a'])}) /* {comment} */"
 
 
-def resolve_variant(seeds, is_dark, indent):
+def resolve_variant(seeds, is_dark, indent, skin=None):
     canvas = parse_color(seeds["background-base"])
     canvas_weak = parse_color(seeds["background-weak"])
     canvas_lch = rgb_to_oklch(canvas)
@@ -285,6 +292,17 @@ def resolve_variant(seeds, is_dark, indent):
     swatch_accent = gamut_map_oklch({"L": 0.78 if is_dark else 0.52,
                                      "C": clamp(accent_dot_lch["C"], 0.125, 0.165), "h": accent_dot_lch["h"]})
 
+    if skin:
+        said = {k: parse_color(v) for k, v in skin.items()}
+        canvas, canvas_weak, user_bubble = said["ground"], said["card"], said["raised"]
+        text, text_weak, text_tertiary = said["text"], said["second"], said["faint"]
+        border, accent, link = said["line"], said["accent"], said["link"]
+        border_strong = said["faint"]
+        diff_added_text = ensure_contrast_oklch(said["added"], code_band, 4.5, is_dark)
+        diff_removed_text = ensure_contrast_oklch(said["removed"], code_band, 4.5, is_dark)
+        # A grey accent keeps a grey dot.
+        swatch_accent = adjust_oklch(accent, L=0.78 if is_dark else 0.52)
+
     fields = [
         ("canvas", canvas), ("canvasWeak", canvas_weak), ("codeBand", code_band),
         ("userBubble", user_bubble), ("surfaceStrong", surface_strong),
@@ -303,12 +321,20 @@ def resolve_variant(seeds, is_dark, indent):
     for i, (name, color) in enumerate(fields):
         comma = "," if i < len(fields) - 1 else ""
         lines.append(f"{indent}  {name}: {swift_rgba(color)}{comma}")
+    if skin:
+        lines[-1] += ","
+        lines.append(f"{indent}  states: ThemeStates(")
+        states = [("done", "done"), ("waiting", "waiting"), ("stopped", "stopped"), ("note", "note")]
+        for i, (name, key) in enumerate(states):
+            comma = "," if i < len(states) - 1 else ""
+            lines.append(f"{indent}    {name}: {swift_rgba(said[key])}{comma}")
+        lines.append(f"{indent}  )")
     lines.append(f"{indent})")
     return "\n".join(lines)
 
 
 # The RHOBEAR house look (`tokens.css` in rhobear-design), as generate-themes
-# seed keys. Light is the plain ground; night is the deck's midnight ground.
+# seed keys. Light is the plain ground; night is a neutral near-black.
 LIGHT_SEEDS = {
     "background-base": "#ffffff",            # --rb-ground
     "background-weak": "#f5f5f7",            # --rb-ground-2
@@ -333,27 +359,71 @@ LIGHT_SEEDS = {
 }
 
 NIGHT_SEEDS = {
-    "background-base": "#10192e",            # --rb-ground
-    "background-weak": "#18233d",            # --rb-ground-2
-    "surface-base": "#18233d",               # --rb-card
-    "surface-raised-base": "#24314f",        # --rb-press
-    "surface-weak": "#24314f",               # --rb-press
-    "surface-weaker": "#2c3a5c",             # one step past --rb-press
+    "background-base": "#121212",            # --rb-ground
+    "background-weak": "#1d1d1d",            # --rb-ground-2
+    "surface-base": "#1d1d1d",               # --rb-card
+    "surface-raised-base": "#2b2b2b",        # --rb-press
+    "surface-weak": "#2b2b2b",               # --rb-press
+    "surface-weaker": "#3a3a3a",             # one step past --rb-press
     "text-base": "#f5f5f7",                  # --rb-ink
     "text-strong": "#ffffff",                # crisp extreme (generator clamps L >= 0.965)
-    "text-weak": "#a9b1c7",                  # --rb-muted
+    "text-weak": "#b7b7b7",                  # --rb-muted
     "border-base": "rgba(255, 255, 255, .1)",   # --rb-line
     "border-strong-base": "rgba(255, 255, 255, .2)",
-    "primary": "#b9adff",                    # --rb-accent
-    "markdown-link": "#b9adff",              # --rb-accent
-    "syntax-keyword": "#b9adff",             # the one accent
+    "primary": "#a9a3ff",                    # --rb-accent
+    "markdown-link": "#a9a3ff",              # --rb-accent
+    "syntax-keyword": "#a9a3ff",             # the one accent
     "syntax-string": "#8de4ab",              # --rb-green
     "syntax-primitive": "#ffd187",           # --rb-amber
-    "syntax-comment": "#7f89a3",             # --rb-soft
+    "syntax-comment": "#8c8c8c",             # --rb-soft
     "syntax-type": "#9ad8ff",                # --rb-blue
     "text-diff-add-base": "#8de4ab",         # --rb-green
     "text-diff-delete-base": "#ff9e9e",      # --rb-red
 }
+
+
+def skin_seeds(c):
+    return {
+        "background-base": c["ground"], "background-weak": c["card"],
+        "surface-base": c["card"], "surface-raised-base": c["raised"],
+        "surface-weak": c["raised"], "surface-weaker": c["selected"],
+        "text-base": c["text"], "text-strong": c["text"], "text-weak": c["second"],
+        "border-base": c["line"], "border-strong-base": c["faint"],
+        "primary": c["accent"], "markdown-link": c["link"],
+        "syntax-keyword": c["link"], "syntax-string": c["done"], "syntax-primitive": c["waiting"],
+        "syntax-comment": c["faint"], "syntax-type": c["note"],
+        "text-diff-add-base": c["added"], "text-diff-delete-base": c["removed"],
+    }
+
+
+def write_skins():
+    with open(SKINS, encoding="utf-8") as f:
+        skins = json.load(f)
+    blocks = []
+    for key in ("graphite", "pink", "clear"):
+        skin = skins[key]
+        title = "Clear Colors" if key == "clear" else skin["name"]
+        light = resolve_variant(skin_seeds(skin["day"]), False, "    ", skin["day"]).lstrip()
+        dark = resolve_variant(skin_seeds(skin["night"]), True, "    ", skin["night"]).lstrip()
+        blocks.append(f"""  static let {key} = ThemeDefinition(
+    id: .{key},
+    title: "{title}",
+    light: {light},
+    dark: {dark}
+  )
+""")
+    source = """// Generated by scripts/generate-openrho-theme.py from shared/skins/skins.json.
+// Do not edit by hand; run the script to regenerate.
+
+import Foundation
+
+/// The house skins: Graphite, Pink, and Clear Colors for people who see
+/// colours badly. Each brings its own state colours.
+nonisolated extension ThemePalette {
+""" + "\n".join(blocks) + "}\n"
+    with open(SKINS_OUTPUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write(source)
+    print(f"Wrote {os.path.relpath(SKINS_OUTPUT, REPO_ROOT)}")
 
 
 def main():
@@ -367,7 +437,7 @@ import Foundation
 
 nonisolated extension ThemePalette {{
   /// The OpenRho house look: plain white ground with the claw's violet accent
-  /// by day, the deck's midnight ground with the accent lit up at night.
+  /// by day, a neutral near-black with the accent lit up at night.
   static let openrho = ThemeDefinition(
     id: .openrho,
     title: "OpenRho",
@@ -379,6 +449,7 @@ nonisolated extension ThemePalette {{
     with open(OUTPUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(source)
     print(f"Wrote {os.path.relpath(OUTPUT, REPO_ROOT)}")
+    write_skins()
 
 
 if __name__ == "__main__":

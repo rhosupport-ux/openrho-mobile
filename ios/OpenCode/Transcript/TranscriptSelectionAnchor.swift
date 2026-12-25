@@ -115,6 +115,7 @@ private struct TranscriptSelectionAnchor: UIViewRepresentable {
 /// the `Text.Layout` SwiftUI drew it with. The list's selection reads glyph
 /// and line boxes from it only while something is selected.
 final class TranscriptSelectionAnchorView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   struct DrawnLayout: Equatable {
     var origin: CGPoint
     var layout: Text.Layout
@@ -345,6 +346,7 @@ final class TranscriptSelectionAnchorView: UIView {
 /// Every mounted leaf in the list, by key, for the list's selection.
 @MainActor
 final class TranscriptSelectionRegistry {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var anchors: [TranscriptSelectionLeafKey: NSHashTable<TranscriptSelectionAnchorView>] = [:]
   /// A leaf mounted, moved, or re-laid out (only listened to while selecting).
   var onChange: (() -> Void)?

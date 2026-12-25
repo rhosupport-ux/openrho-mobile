@@ -251,6 +251,7 @@ enum ShellGlyphModels {
 /// the measured byte rate becomes Poisson chunks, each an impulse.
 @MainActor
 final class ShellGlyphModel {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   nonisolated static let step = 1.0 / 120
   private var glyph: ShellPromptGlyph?
   private var feed = ShellOutputFeed()

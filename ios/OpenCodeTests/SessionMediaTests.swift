@@ -427,7 +427,7 @@ struct SessionMediaTests {
     }
     store.exhaustivity = .off
     await store.send(.task)
-    await store.skipReceivedActions()
+    await store.takeAnswers { $0.history == .truncated }
     #expect(store.state.history == .truncated)
     #expect(store.state.earlier.count == SessionMediaFeature.maxHistoryPages)
   }

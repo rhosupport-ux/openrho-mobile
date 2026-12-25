@@ -128,7 +128,7 @@ extension SessionFeature {
   func adoptDraftAgent(_ sessionID: String, in state: inout State) {
     let picked = state.draftAgent
     state.draftAgent = nil
-    guard experimentalFeatures(.agentSelection), let agent = picked ?? state.defaultAgentID.nonEmpty else { return }
+    guard experimentalFeatures(.agentSelection), !state.isChatSide, let agent = picked ?? state.defaultAgentID.nonEmpty else { return }
     if state.sessionAgents[sessionID] != agent {
       state.agentSelection.$sessionAgents.withLock { $0[sessionID] = agent }
     }
@@ -171,6 +171,7 @@ extension SessionFeature.State {
     if let session {
       return sessionAgents[session.id] ?? session.agent ?? primaryAgents.first?.id
     }
+    if isChatSide { return ChatSideModel.chatAgent }
     return draftAgent ?? defaultAgentID.nonEmpty ?? primaryAgents.first?.id
   }
 
@@ -183,7 +184,8 @@ extension SessionFeature.State {
 
   /// The agent a send applies first, or nil when the session already has it.
   var sendAgent: String? {
-    guard let session else { return draftAgent ?? defaultAgentID.nonEmpty }
+    // A Chat chat is made with the chat agent; the Settings default is for Code.
+    guard let session else { return isChatSide ? nil : draftAgent ?? defaultAgentID.nonEmpty }
     guard let picked = sessionAgents[session.id], picked != session.agent else { return nil }
     return picked
   }

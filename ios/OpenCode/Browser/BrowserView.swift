@@ -144,7 +144,7 @@ struct BrowserPage: View {
     }
     .buttonStyle(.plain)
     .keyboardShortcut("[", modifiers: .command)
-    .accessibilityLabel("Back to Session")
+    .accessibilityLabel("Back to Chat")
     .accessibilityIdentifier("browser-pop")
   }
 
@@ -326,7 +326,7 @@ struct BrowserPage: View {
     .allowsHitTesting(goesBack)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(label)
-    .accessibilityHint(goesBack ? "Goes back to the session" : "")
+    .accessibilityHint(goesBack ? "Goes back to the chat" : "")
     .accessibilityAddTraits(goesBack ? .isButton : [])
     .accessibilityIdentifier("browser-reply")
   }
@@ -343,6 +343,7 @@ struct BrowserWebViewHost: UIViewRepresentable {
   let onEvent: (BrowserFeature.Action) -> Void
 
   final class Coordinator {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var pageID: UUID
     init(pageID: UUID) { self.pageID = pageID }
   }
@@ -429,6 +430,7 @@ struct BrowserWebViewHost: UIViewRepresentable {
 /// takes the same drag and pops back to the session, so there's only ever one
 /// back gesture.
 final class BrowserPageContainer: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onWindowSceneChanged: ((String?) -> Void)?
   private lazy var pan: BackPanGestureRecognizer = {
     let pan = BackPanGestureRecognizer(target: self, action: #selector(panned(_:)))

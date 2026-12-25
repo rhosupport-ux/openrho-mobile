@@ -72,7 +72,7 @@ final class DrawerStyleCompareTests: SessionLabUITestCase {
     _ = try await fixture(path: "/lab/other-session", body: ["action": "unread", "count": 3])
     _ = try await fixture(path: "/lab/other-session", body: ["action": "input"])
     try await markSyncPoint()
-    tap(button("Open sessions"))
+    tap(button("Open chats"))
     let catchUp = app.buttons["drawer-catch-up"]
     XCTAssertTrue(catchUp.waitForExistence(timeout: 8))
     let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'drawer-session-row-' AND label BEGINSWITH %@", "Background check 5")).firstMatch

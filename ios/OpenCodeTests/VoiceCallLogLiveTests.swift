@@ -6,15 +6,6 @@ import Testing
 
 @Suite(.serialized)
 struct VoiceCallLogLiveTests {
-  private nonisolated final class Uploads: Sendable {
-    private let ids = Mutex<[UUID]>([])
-    var all: [UUID] { ids.withLock { $0 } }
-    func add(_ log: VoiceCallLog) { ids.withLock { $0.append(log.id) } }
-    func wait(for count: Int) async {
-      for _ in 0..<200 where all.count < count { try? await Task.sleep(for: .milliseconds(10)) }
-    }
-  }
-
   private nonisolated final class Flag: Sendable {
     private let value: Mutex<Bool>
     init(_ value: Bool) { self.value = Mutex(value) }
@@ -32,16 +23,12 @@ struct VoiceCallLogLiveTests {
 
   private func makeRecorder(
     _ directory: URL,
-    developerMode: Bool = true,
-    uploads: Uploads = Uploads(),
     interval: TimeInterval = 0,
     failSavedWrites: Flag = Flag(false),
     readFile: (@Sendable (URL) throws -> Data)? = nil
   ) -> VoiceCallLogRecorder {
     VoiceCallLogRecorder(
       directory: directory, liveInterval: interval, watchesNetwork: false,
-      isDeveloperMode: { developerMode },
-      upload: { uploads.add($0); return true },
       writeFile: { data, url in
         if failSavedWrites.isOn, url.deletingLastPathComponent().lastPathComponent != "InProgress" {
           throw WriteRefused()
@@ -109,16 +96,14 @@ struct VoiceCallLogLiveTests {
     recorder.finish(id)
   }
 
-  @Test func launchRecoversAnInterruptedCallAndUploadsOnce() async throws {
+  @Test func launchRecoversAnInterruptedCallOnce() async throws {
     let directory = temporaryDirectory()
     defer { try? FileManager.default.removeItem(at: directory) }
     let id = leaveInterruptedCall(in: directory)
 
-    let uploads = Uploads()
-    let next = makeRecorder(directory, uploads: uploads)
+    let next = makeRecorder(directory)
     let recovered = await next.recoverInterrupted()
     #expect(recovered.map(\.id) == [id])
-    #expect(uploads.all == [id])
 
     let saved = try #require(next.list().first)
     #expect(saved.id == id)
@@ -128,39 +113,23 @@ struct VoiceCallLogLiveTests {
     #expect(liveFiles(directory).isEmpty)
 
     #expect(await next.recoverInterrupted().isEmpty, "Recovery runs once per launch")
-    #expect(await makeRecorder(directory, uploads: uploads).recoverInterrupted().isEmpty, "The next launch finds nothing")
-    #expect(uploads.all == [id])
+    #expect(await makeRecorder(directory).recoverInterrupted().isEmpty, "The next launch finds nothing")
   }
 
-  @Test func cleanHangUpLeavesNothingToRecoverAndUploadsOnce() async throws {
+  @Test func cleanHangUpLeavesNothingToRecover() async throws {
     let directory = temporaryDirectory()
     defer { try? FileManager.default.removeItem(at: directory) }
-    let uploads = Uploads()
-    let recorder = makeRecorder(directory, uploads: uploads)
+    let recorder = makeRecorder(directory)
     let id = UUID()
     recorder.begin(id, title: "Voice lab", engine: "gptLive")
     recorder.note(id, .marker, "hello")
     recorder.finish(id)
     recorder.note(id, .marker, "after hang-up")
     recorder.waitForLiveWrites()
-    await uploads.wait(for: 1)
 
     #expect(liveFiles(directory).isEmpty)
-    #expect(await makeRecorder(directory, uploads: uploads).recoverInterrupted().isEmpty)
-    #expect(uploads.all == [id])
+    #expect(await makeRecorder(directory).recoverInterrupted().isEmpty)
     #expect(recorder.list().count == 1)
-  }
-
-  @Test func developerModeOffSavesRecoveredLogButNeverUploads() async throws {
-    let directory = temporaryDirectory()
-    defer { try? FileManager.default.removeItem(at: directory) }
-    _ = leaveInterruptedCall(in: directory)
-
-    let uploads = Uploads()
-    let next = makeRecorder(directory, developerMode: false, uploads: uploads)
-    #expect(await next.recoverInterrupted().count == 1)
-    #expect(uploads.all.isEmpty)
-    #expect(next.list().count == 1)
   }
 
   // MARK: Review findings
@@ -170,8 +139,7 @@ struct VoiceCallLogLiveTests {
   @Test func recoveryLeavesThisLaunchsCallsAlone() async throws {
     let directory = temporaryDirectory()
     defer { try? FileManager.default.removeItem(at: directory) }
-    let uploads = Uploads()
-    let recorder = makeRecorder(directory, uploads: uploads)
+    let recorder = makeRecorder(directory)
     let hungUp = UUID()
     recorder.begin(hungUp, title: "Voice lab", engine: "gptLive")
     recorder.note(hungUp, .marker, "done")
@@ -180,7 +148,6 @@ struct VoiceCallLogLiveTests {
     let hungUpData = try Data(contentsOf: hungUpFile)
     recorder.finish(hungUp)
     recorder.waitForLiveWrites()
-    await uploads.wait(for: 1)
 
     let running = UUID()
     recorder.begin(running, title: "Voice lab", engine: "gptLive")
@@ -190,7 +157,6 @@ struct VoiceCallLogLiveTests {
     try hungUpData.write(to: hungUpFile)
 
     #expect(await recorder.recoverInterrupted().isEmpty)
-    #expect(uploads.all == [hungUp], "Hang-up's upload is the only one")
     #expect(liveFiles(directory).count == 2, "Neither this launch's running call nor its stray copy is touched")
     #expect(recorder.list().map(\.id) == [hungUp])
     recorder.finish(running)
@@ -203,22 +169,19 @@ struct VoiceCallLogLiveTests {
     defer { try? FileManager.default.removeItem(at: directory) }
     let id = leaveInterruptedCall(in: directory)
 
-    let uploads = Uploads()
-    let locked = makeRecorder(directory, uploads: uploads, readFile: { _ in
+    let locked = makeRecorder(directory, readFile: { _ in
       throw CocoaError(.fileReadNoPermission)
     })
     #expect(await locked.recoverInterrupted().isEmpty)
     #expect(liveFiles(directory).count == 1)
 
-    let refusing = makeRecorder(directory, uploads: uploads, failSavedWrites: Flag(true))
+    let refusing = makeRecorder(directory, failSavedWrites: Flag(true))
     #expect(await refusing.recoverInterrupted().isEmpty)
     #expect(liveFiles(directory).count == 1)
-    #expect(uploads.all.isEmpty)
 
-    let unlocked = makeRecorder(directory, uploads: uploads)
+    let unlocked = makeRecorder(directory)
     #expect(await unlocked.recoverInterrupted().map(\.id) == [id])
     #expect(liveFiles(directory).isEmpty)
-    #expect(uploads.all == [id])
   }
 
   @Test func liveCopiesAreWrittenAtMostEveryTenSeconds() {
@@ -246,31 +209,26 @@ struct VoiceCallLogLiveTests {
     let id = leaveInterruptedCall(in: directory)
     let leftover = try #require(liveFiles(directory).first)
     try Data(contentsOf: leftover).write(to: directory.appending(path: "\(id.uuidString).json"))
-    let uploads = Uploads()
-    #expect(await makeRecorder(directory, uploads: uploads, readFile: counting).recoverInterrupted().isEmpty)
+    #expect(await makeRecorder(directory, readFile: counting).recoverInterrupted().isEmpty)
     #expect(reads.count == 0)
     #expect(liveFiles(directory).isEmpty)
-    #expect(uploads.all.isEmpty)
   }
 
   /// Finding 4: a new call saves one that was torn down without hanging up.
   @Test func beginSavesAStrandedCall() async throws {
     let directory = temporaryDirectory()
     defer { try? FileManager.default.removeItem(at: directory) }
-    let uploads = Uploads()
-    let recorder = makeRecorder(directory, uploads: uploads)
+    let recorder = makeRecorder(directory)
     let stranded = UUID()
     recorder.begin(stranded, title: "Voice lab", engine: "gptLive")
     recorder.note(stranded, .marker, "torn down")
     let next = UUID()
     recorder.begin(next, title: "Voice lab", engine: "gptLive")
     recorder.waitForLiveWrites()
-    await uploads.wait(for: 1)
 
     #expect(recorder.list().map(\.id) == [stranded])
     #expect(recorder.list().first?.endedAt != nil)
     #expect(liveFiles(directory).map { $0.deletingPathExtension().lastPathComponent } == [next.uuidString])
-    #expect(uploads.all == [stranded])
     recorder.finish(next)
   }
 
@@ -299,7 +257,6 @@ struct VoiceCallLogLiveTests {
     let gate = DispatchSemaphore(value: 0)
     let recorder = VoiceCallLogRecorder(
       directory: directory, liveInterval: 0, watchesNetwork: false,
-      isDeveloperMode: { false }, upload: { _ in true },
       writeFile: { data, url in
         if Thread.isMainThread { mainWrites.increment() }
         // Hang-up's save waits here, so it is still pending when read.
@@ -343,7 +300,7 @@ struct VoiceCallLogLiveTests {
   @Test func leavingHomeMidCallSavesTheCallLog() async throws {
     let directory = temporaryDirectory()
     defer { try? FileManager.default.removeItem(at: directory) }
-    let recorder = makeRecorder(directory, developerMode: false)
+    let recorder = makeRecorder(directory)
     let server = OpenCodeServer(url: "http://localhost:4096", username: "", password: "")
     let session = OpenCodeSession(id: "ses_1", title: "Live call", projectID: "p", directory: "/project", updatedAt: .distantPast)
     let callLogID = UUID()

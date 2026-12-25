@@ -1,10 +1,11 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 
-/// A call starts only from a deliberate tap on the drawer's Call button: the
-/// session screen offers none, so a thumb resting on the composer's
-/// trailing control, Stop held mid-run, or a palm on the screen's edge and
-/// bottom corner start nothing (docs/voice.md, The call composer). Counts
+/// A call starts only from a deliberate tap, on Talk or the drawer's Call
+/// button: a thumb resting on Talk, Stop held mid-run, or a palm on the
+/// screen's edge and bottom corner start nothing (docs/voice.md, The call composer). Counts
 /// the lab's `voice_call_start` marks against `scripts/session-lab.py`.
 @MainActor
 final class AccidentalCallTests: SessionLabUITestCase {
@@ -14,12 +15,12 @@ final class AccidentalCallTests: SessionLabUITestCase {
     return environment
   }
 
-  private var send: XCUIElement { app.buttons["Send message"] }
+  private var talk: XCUIElement { app.buttons["Talk"] }
 
   private func startLab() async throws {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments("dark"))
-    XCTAssertTrue(send.waitForExistence(timeout: 8))
-    try await waitUntilStill([send])
+    XCTAssertTrue(talk.waitForExistence(timeout: 8))
+    try await waitUntilStill([talk])
   }
 
   private func callStarts() async throws -> Int {
@@ -38,23 +39,21 @@ final class AccidentalCallTests: SessionLabUITestCase {
     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y))
   }
 
-  /// The composer keeps dictation only: nothing on the session screen is a
-  /// call button, and a thumb resting where one used to be starts nothing.
-  /// The drawer's Call button still does, once.
-  func testTheSessionScreenOffersNoCallAndTheDrawerDoes() async throws {
+  /// The empty composer offers Talk beside dictation: a thumb resting on it
+  /// starts nothing, a tap starts one call.
+  func testARestingThumbOnTalkStartsNothingAndATapCallsOnce() async throws {
     try await startLab()
-    XCTAssertFalse(app.buttons["Start voice call"].exists, "The composer offers no call")
     XCTAssertTrue(app.buttons["Dictate message"].exists, "Dictation stays in the composer")
-    send.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 1.2)
-    try await assertNoCall("a 1.2 s press on the empty Send")
+    talk.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 1.2)
+    try await assertNoCall("a 1.2 s press on Talk")
 
-    startCallFromDrawer(closesDrawer: false)
+    tap(talk)
     var starts = 0
     for _ in 0..<50 where starts == 0 {
       starts = try await callStarts()
       if starts == 0 { try await Task.sleep(for: .milliseconds(100)) }
     }
-    XCTAssertEqual(starts, 1, "The drawer's Call button starts the call")
+    XCTAssertEqual(starts, 1, "A tap on Talk starts one call")
   }
 
   /// Mid-run, Stop held past a tap (and past the old call hold's 1 s)
@@ -87,7 +86,7 @@ final class AccidentalCallTests: SessionLabUITestCase {
 
   func testTouchesAtTheEdgeAndCornerBesideTheComposerDoNotStartACall() async throws {
     try await startLab()
-    let frame = send.frame
+    let frame = talk.frame
     let screen = app.frame
     point(screen.maxX - 3, frame.midY).tap()
     try await assertNoCall("a touch on the trailing edge")

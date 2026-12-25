@@ -5,7 +5,11 @@ import Foundation
 /// the Home it left, and goes back to it on its own when the server fails or
 /// doesn't answer in `ServerFlowTunables.timeout`, leaving a note.
 extension AppFeature {
-  func switchServer(to server: OpenCodeServer, _ state: inout State) -> Effect<Action> {
+  func switchServer(
+    to server: OpenCodeServer,
+    _ state: inout State,
+    preservingPending: Bool = false
+  ) -> Effect<Action> {
     guard let home = state.home else { return .none }
     state.home?.serverSwitchNote = nil
     // Picking the server in use while another connects turns back.
@@ -16,7 +20,7 @@ extension AppFeature {
     // A switch that fails leaves the picker offering the way back.
     state.returnServer = home.server
     let keepsHome = state.keepsHome(switchingTo: server)
-    let connecting = selectServer(server, &state, keepingHome: keepsHome)
+    let connecting = selectServer(server, &state, preservingPending: preservingPending, keepingHome: keepsHome)
     guard keepsHome, let attempt = state.connectionAttempt else { return connecting }
     state.connectionAttempt?.switchesBack = true
     let seconds = ServerFlowTunables.timeout.value
@@ -29,6 +33,17 @@ extension AppFeature {
       }
       .cancellable(id: CancelID.switchTimeout, cancelInFlight: true)
     )
+  }
+
+  /// A chat, or a new one, on a saved computer: it opens once the switch is
+  /// there, and is forgotten when the switch goes back.
+  func open(_ destination: SystemAction.Destination, on server: OpenCodeServer, _ state: inout State) -> Effect<Action> {
+    let key = SessionDirectory.serverKey(for: server.persistenceID)
+    let action = SystemAction(serverKey: key, destination: destination)
+    if state.home?.server.persistenceID == server.persistenceID { return .send(.systemActionReceived(action)) }
+    state.pendingNotification = nil
+    state.pendingSystemAction = action
+    return switchServer(to: server, &state, preservingPending: true)
   }
 
   func serverSwitchTimedOut(_ attemptID: Int, _ state: inout State) -> Effect<Action> {
@@ -51,6 +66,9 @@ extension AppFeature {
     state.connectionAttempt = nil
     state.connection = .connected
     state.returnServer = nil
+    if state.pendingSystemAction?.serverKey == SessionDirectory.serverKey(for: target.persistenceID) {
+      state.pendingSystemAction = nil
+    }
     state.load(home.server)
     // The target's health check remembered it as the server to reopen.
     if state.savedServer?.persistenceID != home.server.persistenceID {
