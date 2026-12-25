@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">S\'estan carregant els agents…</string>
     <string name="composer_agent_server_default">Per defecte del servidor</string>
     <string name="composer_agent_default_title">Agent per defecte</string>
-    <string name="composer_agent_default_footer">Les sessions noves comencen amb aquest agent. Cada sessió recorda el que tries.</string>
+    <string name="composer_agent_default_footer">Els xats nous comencen amb aquest agent. Cada xat recorda el que tries.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Visor</string>
@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Comprova l\'ortografia o prova una altra cerca.</string>
     <string name="composer_model_load_failed_title">No s\'han pogut carregar els models</string>
     <string name="composer_model_empty_title">No hi ha models</string>
-    <string name="composer_model_empty_message">Connecta un proveïdor a OpenRho al teu servidor i torna-ho a provar.</string>
+    <string name="composer_model_empty_message">Connecta un proveïdor a OpenRho al teu ordinador i torna-ho a provar.</string>
     <string name="composer_model_unfavorite">Desmarca com a preferit</string>
     <string name="composer_model_favorite">Marca com a preferit</string>
     <string name="composer_model_choose_description">Tria el model</string>
@@ -163,7 +163,7 @@
     <string name="composer_attachment_menu_paste">Enganxa</string>
     <string name="composer_attachment_menu_connectors">Connectors</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nova sessió</string>
+    <string name="composer_autocomplete_new_session">Xat nou</string>
     <string name="composer_autocomplete_skill">Habilitat</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Ordre</string>
@@ -173,7 +173,7 @@
     <string name="composer_autocomplete_skill_description">Habilitat, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fitxer, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sessió, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Xat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Ordre, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Ordre, %1$s, %2$s</string>
     <!-- Send and upload failures -->

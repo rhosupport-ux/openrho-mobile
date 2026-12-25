@@ -72,21 +72,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">No s\'ha pogut contactar amb el servidor d\'OpenRho</string>
     <string name="server_error_folder_gone">La carpeta ja no existeix</string>
-    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza OpenRho al teu servidor.</string>
-    <string name="server_error_chat_connectors_unsupported">Aquest servidor no té connectors de sessió. Actualitza OpenRho en ell.</string>
-    <string name="server_error_archiving_unsupported">Aquest servidor no admet l\'arxivament. Actualitza OpenRho al teu servidor.</string>
+    <string name="server_error_uploads_unsupported">Aquest ordinador encara no rep fitxers. Actualitza l\'OpenRho que hi ha.</string>
+    <string name="server_error_chat_connectors_unsupported">Aquest ordinador no té connectors de xat. Actualitza l\'OpenRho que hi ha.</string>
+    <string name="server_error_archiving_unsupported">Aquest ordinador encara no desa a l\'arxiu. Actualitza l\'OpenRho que hi ha.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a OpenRho a Configuració i torna-ho a provar.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Sessió sense títol</string>
+    <string name="server_session_title_untitled">Xat nou</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Intèrpret d\'ordres</string>
     <string name="server_tool_shell_killed">S\'ha aturat forçosament l\'intèrpret d\'ordres</string>
     <string name="server_tool_shell_exit_code">L\'ordre ha acabat amb el codi %1$d</string>
-    <string name="server_notice_session_update">Actualització de la sessió</string>
+    <string name="server_notice_session_update">Actualització del xat</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">La connexió ha fallat</string>
@@ -109,8 +109,8 @@
     <string name="server_pairing_origin_path">té un camí i el servidor ha de ser a l\'arrel de l\'adreça</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Servidor</string>
-    <string name="server_friendly_name_numbered">Servidor %1$s</string>
+    <string name="server_friendly_name_fallback">El teu ordinador</string>
+    <string name="server_friendly_name_numbered">Ordinador %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">S\'ha perdut la connexió després d\'enviar el missatge, així que pot haver arribat.</string>
@@ -121,8 +121,8 @@
     <string name="server_error_load_server_details">No s\'han pogut carregar els detalls del servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha utilitzat. Crea\'n un de nou a l\'escriptori d\'OpenRho (Configuració → Aparellament).</string>
-    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza OpenRho al teu servidor o introdueix el servidor manualment.</string>
+    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha fet servir. Fes-ne un de nou a OpenRho al teu ordinador: Màquines → Aparella un mòbil (versions anteriors: Configuració → Aparellament).</string>
+    <string name="server_error_pairing_unsupported">Aquest ordinador encara no coneix enllaços d\'aparellament. Actualitza l\'OpenRho que hi ha, o introdueix tu mateix la seva adreça.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdueix un URL de servidor HTTP o HTTPS vàlid.</string>
@@ -137,9 +137,9 @@
     <string name="server_error_list_folder">El servidor no ha pogut llistar el contingut d\'aquesta carpeta</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">No s\'han pogut carregar els projectes i les sessions</string>
-    <string name="server_error_load_session_family">No s\'ha pogut carregar la família de sessions</string>
-    <string name="server_error_load_session_ancestry">No s\'ha pogut carregar l\'ascendència de la sessió activa</string>
+    <string name="server_error_load_projects_and_sessions">No s\'han pogut carregar els projectes i els xats</string>
+    <string name="server_error_load_session_family">No s\'han pogut carregar els ajudants del xat</string>
+    <string name="server_error_load_session_ancestry">No s\'ha pogut carregar el xat actiu</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Ja s\'ha respost en un altre lloc</string>
