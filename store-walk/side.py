@@ -6,9 +6,7 @@ from away_steps import connect, reach, settings
 def on(label, wait=5):
     ok = maybe(label, wait); print("TAP", label, ok, flush=True); return ok
 def drawer():
-    for _ in range(4):
-        if find("Open chats"): break
-        back()
+    if not find("Open chats"): start()
     on("Open chats"); time.sleep(2)
 
 start(); connect("m1", True)
@@ -17,7 +15,7 @@ on("Chat", 4); drawer(); say("side-code")
 hits = [n for n in nodes() if n["text"] == "Chat" and n["y"] < 1200]
 if hits: sh("input", "tap", str(hits[0]["x"]), str(hits[0]["y"])); time.sleep(2)
 say("side-chat"); on("New Chat"); time.sleep(3); say("side-new")
-if on("Add", 3) or on("Attach", 2) or on("Add content", 2): pass
+on("Add attachment")
 time.sleep(2); say("side-plus"); on("Connectors"); time.sleep(3); say("side-connectors")
 n = next((n for n in nodes() if n["cls"].endswith("Switch") or "Switch" in n["cls"]), None)
 if not n: n = next((n for n in nodes() if n["text"].lower().startswith("gmail")), None); n = n and dict(n, x=1080)
@@ -26,11 +24,11 @@ say("side-connector-on")
 if not on("Done", 3): back()
 n = find("Message") or find("Message", False)
 if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(1); type_text("Any new orders since this morning?"); on("Send"); time.sleep(12)
-sh("input", "keyevent", "4"); time.sleep(1); say("side-answer")
-drawer(); say("side-list")
+say("side-answer"); start(); drawer(); say("side-list")
 keep(f, "side")
 
 # The voice on the phone itself.
+start()
 if settings() and reach("Models on this phone"):
     time.sleep(4); say("voice-page")
     for _ in range(8):
@@ -46,13 +44,17 @@ if settings() and reach("Models on this phone"):
     say("voice-ready"); a = find("Alba")
     u = a and next((n for n in nodes() if n["text"] == "Use" and n["y"] > a["y"]), None)
     if u: sh("input", "tap", str(u["x"]), str(u["y"])); time.sleep(2); say("voice-used")
-for _ in range(5):
-    if find("You") and find("Look around"): break
-    back()
-on("Chat", 4); time.sleep(3)
+start(); time.sleep(3)
 if not find("Listen to reply"): drawer(); on("Orders of the week", 5) or maybe("Any new orders", 4, exact=False); time.sleep(4)
 say("voice-chat"); room = Room(); g = film("reads", 40)
 print("LISTEN", on("Listen to reply"), flush=True); time.sleep(4); say("voice-reading"); time.sleep(22)
 room.end(f"{OUT}/reads.wav", f"{OUT}/mic.wav"); keep(g, "reads")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{OUT}/reads.mp4", "-i", f"{OUT}/reads.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", f"{OUT}/reads-sound.mp4"])
 print(subprocess.run("adb logcat -d | grep -aE 'Listen|sherpa|LocalVoice|UnsatisfiedLink' | tail -20 | cut -c1-240", shell=True, capture_output=True, text=True).stdout, flush=True)
+
+# A question from an agent, on a computer that asks before a connector is used.
+sh("pm", "clear", "ai.rhobear.openrho.debug"); start(); connect("m2", True)
+h = film("asks", 100); drawer(); say("ask-list"); on("Orders of the week"); time.sleep(4); say("ask-card")
+if not find("Yes, Once") and find("Message"):
+    n = find("Message"); sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(1); type_text("Send the mail"); on("Send"); time.sleep(10); say("ask-card-2")
+on("Yes, Once"); time.sleep(6); say("ask-yes"); keep(h, "asks")

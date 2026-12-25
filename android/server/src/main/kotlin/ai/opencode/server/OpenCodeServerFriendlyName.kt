@@ -8,14 +8,14 @@ import ai.opencode.server.internal.UrlParts
  * Moved down to `:server` because App and Drawer both name servers with it. A name to show, never
  * an address: the user's name, else the one the computer reports, else the machine's from a tailnet or Bonjour address, else the
  * address in use when it's a name ("my-mac" → "My Mac"). An IP the server hasn't named reads as
- * "Server" and its last part, as a last resort.
+ * "Computer" and its last part, as a last resort.
  */
 val OpenCodeServer.friendlyName: String
     get() = friendlyName(among = shared(ServerSharedKeys.savedServers).value)
 
 /**
  * [friendlyName] among [among] (the saved servers): an unnamed server whose name another saved
- * server also reads, on another port, gets its port (“Server 2 · 4197”), so two servers on one
+ * server also reads, on another port, gets its port (“Computer 2 · 4197”), so two servers on one
  * machine can be told apart.
  */
 fun OpenCodeServer.friendlyName(among: List<OpenCodeServer>): String {

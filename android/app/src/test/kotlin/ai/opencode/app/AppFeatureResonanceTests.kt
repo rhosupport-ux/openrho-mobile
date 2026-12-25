@@ -287,7 +287,7 @@ class AppFeatureResonanceTests {
         val connect = screen(idle.copy(connection = AppFeature.State.Connection.Failed("Refused", context = context)))
         assertEquals("Couldn’t Connect to ${context.friendlyName}", connect.failureTitle)
         val unnamed = screen(idle.copy(connection = AppFeature.State.Connection.Failed("Refused")))
-        assertEquals("Couldn’t Connect to Server", unnamed.failureTitle)
+        assertEquals("Couldn’t Connect to Your Computer", unnamed.failureTitle)
         val sessions = screen(idle.copy(connection = AppFeature.State.Connection.Failed("Gone", phase = AppFeature.FailureContext.Phase.LoadSessions)))
         assertEquals("Couldn’t Load Chats", sessions.failureTitle)
 

@@ -354,10 +354,10 @@ class ConnectionHealthTests {
     @Test fun theCardNamesTheMachineNotItsAddress() {
         val direct = OpenCodeServer(url = "http://100.101.102.103:4096", username = "opencode", password = "")
         assertEquals("100.101.102.103", ServerCardName.lookupAddress(direct))
-        assertEquals("Server 103", ServerCardName.name(direct, resolved = null))
+        assertEquals("Computer 103", ServerCardName.name(direct, resolved = null))
         assertEquals("My Mac", ServerCardName.name(direct, resolved = "my-mac"))
         val loopback = OpenCodeServer(url = "http://127.0.0.1:4117", username = "opencode", password = "")
-        assertEquals("Server 1", ServerCardName.name(loopback, resolved = null))
+        assertEquals("Computer 1", ServerCardName.name(loopback, resolved = null))
         val named = direct.copy(name = "Work")
         assertEquals("The user's name wins", "Work", ServerCardName.name(named, resolved = "my-mac"))
         val tailnet = OpenCodeServer(
