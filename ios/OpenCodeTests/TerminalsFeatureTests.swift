@@ -100,6 +100,30 @@ struct TerminalsFeatureTests {
     await store.finish()
   }
 
+  @Test func theQuestionCanBeTurnedOffByWhoPassedIt() async {
+    answer.setValue(.stayedShut)
+    let shut = store()
+    await shut.send(.task)
+    await shut.receive(\.lockAnswered)
+    await shut.send(.asksForLockChanged(false))
+    #expect(shut.state.asksForLock)
+    await shut.finish()
+
+    answer.setValue(.opened)
+    let store = store()
+    await store.send(.task)
+    await store.receive(\.listed)
+    await store.send(.asksForLockChanged(false))
+    #expect(!store.state.asksForLock)
+    await store.send(.sceneChanged(isActive: false))
+    now.withValue { $0 += 7_200 }
+    await store.send(.sceneChanged(isActive: true))
+    #expect(asked.value == 2)
+    #expect(store.state.lock == .open)
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
   @Test func tilesStayWhenOneAnswerIsLost() async {
     let clock = TestClock()
     let store = store(clock: clock)

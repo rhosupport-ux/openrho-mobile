@@ -56,6 +56,9 @@ struct TerminalsView: View {
               .onTapGesture { store.send(.troubleSeen) }
           }
           ForEach(store.computers) { computer($0) }
+          Toggle("Ask for Face ID or Passcode Every Hour", isOn: Binding(get: { store.asksForLock }, set: { store.send(.asksForLockChanged($0)) }))
+            .padding(.top, 24)
+            .accessibilityIdentifier("terminals-ask-for-lock")
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 24)

@@ -13,6 +13,8 @@ struct TerminalsFeature: Reducer {
     var opening: String?
     var trouble: String?
     var shell: Tile?
+    /// Off: the phone’s own lock is enough, and it is not asked for again here.
+    @Shared(.terminalsAskForLock) var asksForLock
     var isOnScreen = false
     var isSceneActive = true
 
@@ -95,6 +97,7 @@ struct TerminalsFeature: Reducer {
     case swiped(Int)
     case shellClosed
     case troubleSeen
+    case asksForLockChanged(Bool)
   }
 
   nonisolated private enum CancelID: Hashable, Sendable { case watch, open }
@@ -180,11 +183,19 @@ struct TerminalsFeature: Reducer {
       case .troubleSeen:
         state.trouble = nil
         return .none
+
+      // Only from the open page, so whoever turns it off has passed the lock.
+      case let .asksForLockChanged(asks):
+        guard state.lock == .open else { return .none }
+        state.$asksForLock.withLock { $0 = asks }
+        return .none
       }
     }
   }
 
   private var isFresh: Bool {
+    @Shared(.terminalsAskForLock) var asksForLock
+    guard asksForLock else { return true }
     @Shared(.terminalsOpenedAt) var openedAt
     guard let since = openedAt.map(date.now.timeIntervalSince) else { return false }
     return (0..<Self.staysOpen).contains(since)
@@ -262,6 +273,10 @@ struct TerminalsFeature: Reducer {
     default: (error.statusCode ?? 0) >= 500 ? "The computer couldn’t open it. Try again." : error.message
     }
   }
+}
+
+extension SharedKey where Self == AppStorageKey<Bool>.Default {
+  static var terminalsAskForLock: Self { Self[.appStorage("terminals-ask-for-lock"), default: true] }
 }
 
 extension SharedKey where Self == AppStorageKey<Date?> {
