@@ -101,6 +101,22 @@ class PhoneMailTests {
         assertEquals(MailVerdict(true, "Pay now"), MailJudge.verdict("Here: {\"notify\": true, \"line\": \"Pay\\nnow\"}"))
     }
 
+    @Test fun oneMailTheModelFailsOnDoesNotStopTheOlderOnes() = runBlocking {
+        val book = book { mail -> if ("too long" in mail) throw IllegalStateException("does not fit") else matters(mail) }
+        server.put(1, "A <a@example.com>", "urgent old", "x")
+        server.put(2, "B <b@example.com>", "urgent middle", "x")
+        server.put(3, "C <c@example.com>", "too long, newest", "x")
+        book.addMine()
+        book.check(seen = false)
+        assertEquals(listOf("urgent middle", "urgent old"), book.state.value.items.filter { it.matters == true }.map { it.subject })
+        val before = book.state.value.items.single { "too long" in it.subject }.tries
+        assertTrue("It was asked, and the count was kept", before >= 1)
+        asked.clear()
+        book.check(seen = false)
+        assertTrue("Only the one nobody could sort is asked again", asked.size <= 1)
+        assertEquals(before + 1, book.state.value.items.single { "too long" in it.subject }.tries)
+    }
+
     @Test fun aMailCantEndItsFrame() = runBlocking {
         val book = book()
         book.addMine()
@@ -239,6 +255,11 @@ class PhoneMailTests {
     @Test fun theServerIsFilledInForTheOnesWeKnow() {
         assertEquals("imap.gmail.com", MailMaker.of("a@Gmail.com")?.host)
         assertEquals("imap.mail.yahoo.com", MailMaker.of("a@yahoo.co.uk")?.host)
+        assertEquals("imap.mail.yahoo.co.jp", MailMaker.of("a@yahoo.co.jp")?.host)
+        assertEquals("support.google.com", MailMaker.of("a@gmail.com")?.helpHost)
+        assertEquals(false, MailMaker.of("a@yahoo.co.jp")?.appPassword)
+        assertEquals(true, MailMaker.of("a@yahoo.com")?.appPassword)
+        for (maker in MailMaker.all) assertTrue(maker.name, maker.helpHost.contains("."))
         assertEquals("imap.gmx.net", MailMaker.of("a@gmx.de")?.host)
         assertEquals(false, MailMaker.of("a@hotmail.com")?.takesPassword)
         assertNull(MailMaker.of("a@yahoo.example.com"))

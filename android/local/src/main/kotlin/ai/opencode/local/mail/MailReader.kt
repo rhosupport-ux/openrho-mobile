@@ -171,11 +171,11 @@ class MailReader(private val socket: Socket) : Closeable {
         private const val MOST = 1_000_000
         private const val WHAT = "(UID BODY.PEEK[]<0.$PART>)"
         private val EXISTS = Regex("""^\* (\d+) EXISTS""", RegexOption.IGNORE_CASE)
-        private val VALIDITY = Regex("""\[UIDVALIDITY (\d+)]""", RegexOption.IGNORE_CASE)
+        private val VALIDITY = Regex("""\[UIDVALIDITY (\d+)\]""", RegexOption.IGNORE_CASE)
         private val FETCH = Regex("""^\* \d+ FETCH """, RegexOption.IGNORE_CASE)
         private val UID = Regex("""[( ]UID (\d+)""", RegexOption.IGNORE_CASE)
-        private val QUOTED = Regex("""BODY\[](?:<0>)? "((?:[^"\\]|\\.)*)"""", RegexOption.IGNORE_CASE)
-        private val BLOCK = Regex("""\{(\d+)}$""")
+        private val QUOTED = Regex("""BODY\[\](?:<0>)? "((?:[^"\\]|\\.)*)"""", RegexOption.IGNORE_CASE)
+        private val BLOCK = Regex("""\{(\d+)\}$""")
 
         /** The live way: TLS, a certificate the phone trusts, made out to this very server. */
         fun secure(host: String, port: Int): MailReader {

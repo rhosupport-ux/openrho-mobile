@@ -41,6 +41,7 @@
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_mail_save_failed">Couldn’t save this mailbox on this %1$s. Is there space left?</string>
     <string name="local_mail_refused_app_password">%1$s didn’t take it. It wants an app password, not the one you sign in with.</string>
+    <string name="local_mail_refused_usual_password">%1$s didn’t take it. Check your password, and that its mail settings let other programs read your mail.</string>
     <string name="local_mail_refused">The server didn’t take this address and password. Some companies want an app password.</string>
     <string name="local_mail_no_passwords">%1$s only lets apps in through its own sign-in page. That doesn’t work here yet.</string>
     <string name="local_mail_not_mail">%1$s didn’t answer like a mail server. Check the server’s name.</string>

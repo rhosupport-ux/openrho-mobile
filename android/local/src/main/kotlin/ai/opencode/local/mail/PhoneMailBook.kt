@@ -61,6 +61,8 @@ data class PhoneMailItem(
     val told: Boolean = false,
     /** Counted in a notice about mail nobody has sorted yet. */
     val counted: Boolean = false,
+    /** How often the model was asked about it, kept in the file: the mail it fails on or runs out of time on sinks, it does not stay first. */
+    val tries: Int = 0,
 )
 
 @Serializable
@@ -171,16 +173,26 @@ class PhoneMailBook(
     }
 
     private suspend fun sort() {
-        for (item in kept.value.items) {
-            if (item.matters != null || item.words == null) continue
+        var failures = 0
+        val asked = mutableSetOf<String>()
+        while (true) {
+            // Fewest tries first, then newest: a mail the model fails on, or runs out of time on, goes to the back at every look.
+            val item = kept.value.items
+                .filter { it.matters == null && it.words != null && it.id !in asked }
+                .minWithOrNull(compareBy<PhoneMailItem> { it.tries }.thenByDescending { it.at }) ?: return
+            asked += item.id
+            change { mail -> mail.copy(items = mail.items.map { if (it.id == item.id) it.copy(tries = it.tries + 1) else it }) }
             val answer = try {
-                judge(MailJudge.mail("${item.sender} <${item.address}>", item.subject, item.words))
+                judge(MailJudge.mail("${item.sender} <${item.address}>", item.subject, item.words!!))
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
-                // The model was stopped or didn't fit into memory: the rest waits for the next look.
-                return
+                // This one mail failed (too long for the model, or the model went away): the next ones still get their turn.
+                // Three failures in a row mean the model is gone: the rest waits for the next look.
+                if (++failures >= 3) return
+                continue
             } ?: return
+            failures = 0
             val verdict = MailJudge.verdict(answer) ?: continue
             change { mail ->
                 mail.copy(items = mail.items.map { if (it.id == item.id) it.copy(words = null, matters = verdict.matters, line = verdict.line.ifEmpty { null }) else it })
@@ -258,7 +270,11 @@ class PhoneMailBook(
         val maker = MailMaker.at(box.host)
         return when (error) {
             is MailError.Refused ->
-                if (maker != null) localized(R.string.local_mail_refused_app_password, maker.name) else localized(R.string.local_mail_refused)
+                when {
+                    maker == null -> localized(R.string.local_mail_refused)
+                    maker.appPassword -> localized(R.string.local_mail_refused_app_password, maker.name)
+                    else -> localized(R.string.local_mail_refused_usual_password, maker.name)
+                }
             is MailError.NoPasswords -> localized(R.string.local_mail_no_passwords, maker?.name ?: box.host)
             is MailError.NotMail -> localized(R.string.local_mail_not_mail, box.host)
             is SSLException -> localized(R.string.local_mail_not_safe, box.host)
