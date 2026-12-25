@@ -83,6 +83,7 @@ terminals_new
 terminals_no_computer
 terminals_no_lock
 terminals_not_allowed
+terminals_not_opened
 terminals_off
 terminals_sign_in_failed
 terminals_state_done

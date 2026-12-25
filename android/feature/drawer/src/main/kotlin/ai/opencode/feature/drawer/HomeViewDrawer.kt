@@ -616,7 +616,6 @@ private fun DrawerTerminalsRow(onTap: () -> Unit) {
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clickable(role = Role.Button, onClick = onTap)
-            .openCodeTapTarget()
             .testTag("drawer-terminals")
             .padding(horizontal = DrawerMetrics.textInset),
         verticalAlignment = Alignment.CenterVertically,

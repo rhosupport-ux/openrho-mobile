@@ -228,7 +228,7 @@ class TerminalsFeature : Reducer<TerminalsFeature.State, TerminalsFeature.Action
         "terminal_gone", "terminal_ended" -> localized(R.string.terminals_gone)
         "folder_missing" -> localized(R.string.terminals_folder_missing)
         "terminals_off" -> localized(R.string.terminals_not_allowed)
-        else -> error.message
+        else -> if ((error.statusCode ?: 0) >= 500) localized(R.string.terminals_not_opened) else error.message
     }
 
     private companion object {

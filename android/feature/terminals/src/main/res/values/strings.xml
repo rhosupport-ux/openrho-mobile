@@ -16,6 +16,7 @@
     <string name="terminals_tmux_missing">tmux isn’t installed on this computer, so this one can’t open.</string>
     <string name="terminals_gone">This terminal is gone.</string>
     <string name="terminals_folder_missing">Its folder no longer exists on the computer.</string>
+    <string name="terminals_not_opened">The computer couldn’t open it. Try again.</string>
     <string name="terminals_lock_title">Open Your Terminals</string>
     <string name="terminals_lock_sentence">A terminal can do everything you can do on that computer.</string>
     <string name="terminals_locked">Your terminals are locked.</string>
