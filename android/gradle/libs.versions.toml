@@ -114,6 +114,8 @@ webrtc = { module = "io.getstream:stream-webrtc-android", version.ref = "webrtc"
 # :feature:transcript. jlatexmath = TeX typesetting (iOS: SwiftMath).
 jlatexmath-android = { module = "ru.noties:jlatexmath-android", version.ref = "jlatexmath" }
 
+termlib = { module = "org.connectbot:termlib", version = "0.4.0" }
+sshlib = { module = "org.connectbot.sshlib:sshlib", version = "0.6.16" }
 junit = { module = "junit:junit", version.ref = "junit" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
