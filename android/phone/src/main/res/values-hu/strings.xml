@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Modellletöltések</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Szüneteltetve %1$d%%-nál</string>
+    <string name="phone_download_checking">Fájl ellenőrzése…</string>
+    <string name="phone_download_ready">Kész</string>
+    <string name="phone_download_failed">A letöltés nem sikerült</string>
+    <string name="phone_download_waiting">Várakozik</string>
+    <string name="phone_download_pause">Szünet</string>
 </resources>
