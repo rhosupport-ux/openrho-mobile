@@ -137,7 +137,7 @@ struct VoiceSpeaksSections: View {
       } header: {
         Text("Who Reads")
       } footer: {
-        Text(reads ? "Every finished answer in the session you look at is read by itself, with the key on your computer. If the maker doesn’t answer, your \(ThisDevice.name) reads it and says so." : "Tap Listen under an answer to hear it read by the maker you pick here.")
+        Text(reads ? "Every finished answer in the chat you look at is read by itself, with the key on your computer. If the maker doesn’t answer, your \(ThisDevice.name) reads it and says so." : "Tap Listen under an answer to hear it read by the maker you pick here.")
       }
     }
     Section {
@@ -176,7 +176,7 @@ struct VoiceSpeaksSections: View {
 
   private var readingFooter: String {
     reads
-      ? "Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it. Free, your \(ThisDevice.name) already has the voices."
+      ? "Every finished answer in the chat you look at is read by itself. A tap on the speaker under it stops it. Free, your \(ThisDevice.name) already has the voices."
       : "Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices."
   }
 }

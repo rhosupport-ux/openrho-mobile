@@ -97,7 +97,7 @@ gone; `ExperimentalFeature.retiredKeys` clears their saved keys at launch.
   and the Model Picker menu (including New and Custom Model Picker) are deleted.
 - **Agents, models and sounds** (2026-12-23): the [agent chip](composer.md#agent-selection-oc-511)
   and [Settings › Models](composer.md#hide-unused-models-oc-510) are there for everyone;
-  [Sound Effects](#sound-effects-oc-588-d-142) moved to Settings › Sessions, still off by
+  [Sound Effects](#sound-effects-oc-588-d-142) moved to Settings › Chats, still off by
   default. The App Store build has all three.
   Composer Autocomplete, the New Plus Menu and Project Icons ship too.
 - **Transcript and media:** Logo Loading is the always-on delayed, still mark and
@@ -238,7 +238,7 @@ changes with the experiment off. State and actions: `InboxSidebarFeature+Selecti
 
 ## Sound Effects (OC-588, D-142)
 
-`sound-effects`, **Sound Effects** (Settings › Sessions, in every build), is off by default. It plays OpenRho's
+`sound-effects`, **Sound Effects** (Settings › Chats, in every build), is off by default. It plays OpenRho's
 own sounds: soft sines with a breath of air, in D minor, rendered
 offline by `scripts/render-openrho-sounds.py` into 24 kHz 16-bit WAVs in `OpenCode/Core/Sounds`
 (about −23 dBFS, under 0.8 s each). A sound never carries meaning alone; each plays on the

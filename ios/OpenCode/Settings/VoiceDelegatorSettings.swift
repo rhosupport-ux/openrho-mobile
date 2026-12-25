@@ -46,7 +46,7 @@ extension VoiceSettingsFeature.State {
     let choice = voiceDelegatorChoice
     switch delegatorRouteAvailability {
     case .geminiLive, .unsupportedEngine:
-      return choice.usesOpenCodeSession ? "Direct · Session unavailable" : "Direct"
+      return choice.usesOpenCodeSession ? "Direct · Chat unavailable" : "Direct"
     case .available:
       switch choice {
       case .builtIn:
@@ -54,7 +54,7 @@ extension VoiceSettingsFeature.State {
       case .automaticSession:
         return "Automatic"
       case .viewedSession:
-        return "Viewed Session"
+        return "Viewed Chat"
       case let .pickedSession(picked):
         if crossServerPickedSession != nil {
           return "\(picked.displayTitle) · Another server"
@@ -118,7 +118,7 @@ struct VoiceDelegatorSettingsPage: View {
       } else if let otherServerPick = store.crossServerPickedSession {
         Section {
           Label(
-            "“\(otherServerPick.displayTitle)” is on another server. Choose a session on this server, or switch servers before starting a call.",
+            "“\(otherServerPick.displayTitle)” is on another server. Choose a chat on this server, or switch servers before starting a call.",
             systemImage: "exclamationmark.triangle"
           )
           .font(.subheadline)
@@ -139,8 +139,8 @@ struct VoiceDelegatorSettingsPage: View {
         }
 
         modeRow(
-          title: "OpenRho Session",
-          subtitle: "Steers a session on your connected OpenRho server",
+          title: "OpenRho Chat",
+          subtitle: "Steers a chat on your connected OpenRho server",
           isSelected: choice.usesOpenCodeSession && isAvailable,
           isEnabled: isAvailable,
           identifier: "voice-delegator-opencode-session"
@@ -153,10 +153,10 @@ struct VoiceDelegatorSettingsPage: View {
       }
 
       if choice.usesOpenCodeSession, isAvailable {
-        Section("Session Target") {
+        Section("Chat Target") {
           modeRow(
             title: "Automatic",
-            subtitle: "Finds or creates a “Voice” session on this server",
+            subtitle: "Finds or creates a “Voice” chat on this server",
             isSelected: choice == .automaticSession,
             isEnabled: true,
             identifier: "voice-delegator-target-automatic"
@@ -165,8 +165,8 @@ struct VoiceDelegatorSettingsPage: View {
           }
 
           modeRow(
-            title: "Viewed Session",
-            subtitle: "Uses whichever session is open on your screen",
+            title: "Viewed Chat",
+            subtitle: "Uses whichever chat is open on your screen",
             isSelected: choice == .viewedSession,
             isEnabled: true,
             identifier: "voice-delegator-target-viewed"
@@ -188,12 +188,12 @@ struct VoiceDelegatorSettingsPage: View {
         if let server = store.connectedServer {
           Section {
             if filteredSessions.isEmpty {
-              Text(searchQuery.isEmpty ? "No Sessions on This Server" : "No Matching Sessions")
+              Text(searchQuery.isEmpty ? "No Chats on This Server" : "No Matching Chats")
                 .foregroundStyle(.secondary)
             } else {
               ForEach(filteredSessions) { session in
                 let folder = URL(fileURLWithPath: session.directory).lastPathComponent
-                let title = VoiceFeature.State.usableTitle(session.title) ?? "New session"
+                let title = VoiceFeature.State.usableTitle(session.title) ?? "New Chat"
                 let isPicked = choice.picked?.sessionID == session.id
                   && choice.picked?.serverID == VoiceDelegatorWorkspace.serverID(server)
                 modeRow(
@@ -208,9 +208,9 @@ struct VoiceDelegatorSettingsPage: View {
               }
             }
           } header: {
-            Text("Pick a Session")
+            Text("Pick a Chat")
           } footer: {
-            Text("Picking an existing session keeps its current model.")
+            Text("Picking an existing chat keeps its current model.")
           }
         }
       }
@@ -222,7 +222,7 @@ struct VoiceDelegatorSettingsPage: View {
     .searchable(
       text: $searchQuery,
       placement: .navigationBarDrawer(displayMode: .automatic),
-      prompt: "Filter sessions"
+      prompt: "Filter chats"
     )
     .task {
       store.send(.delegatorPageAppeared)

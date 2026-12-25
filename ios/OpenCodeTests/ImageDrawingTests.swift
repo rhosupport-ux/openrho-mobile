@@ -161,7 +161,7 @@ struct ImageDrawingFeatureTests {
       $0.isAdding = false
       $0.failure = .prompt
     }
-    #expect(ImageDrawingFeature.Failure.prompt.message == "This session’s message doesn’t take attachments right now.")
+    #expect(ImageDrawingFeature.Failure.prompt.message == "This chat’s message doesn’t take attachments right now.")
     #expect(added.value == [Self.copy(UUID(0))], "Offered once; the opener declined it")
     #expect(dismissals.value == 0)
   }

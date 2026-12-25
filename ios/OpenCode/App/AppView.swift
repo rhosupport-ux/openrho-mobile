@@ -118,8 +118,8 @@ struct AppView: View {
         .hidesFromScreenshots()
     }
     .errorAlert("Couldn’t Add Shared Items", message: $store.shareError)
-    .errorAlert("Couldn’t Open Session", message: $store.notificationError)
-    .errorAlert("Couldn’t Open Session", message: $store.systemActionError)
+    .errorAlert("Couldn’t Open Chat", message: $store.notificationError)
+    .errorAlert("Couldn’t Open Chat", message: $store.systemActionError)
     .errorAlert(
       "Couldn’t Pair with Server",
       message: Binding(
@@ -479,7 +479,7 @@ struct AppView: View {
     ) { server in
       Button("Remove Server", role: .destructive) { store.send(.serverDeleted(server)) }
     } message: { _ in
-      Text("This forgets the address and password on this \(ThisDevice.name). Sessions on the server are not affected.")
+      Text("This forgets the address and password on this \(ThisDevice.name). Chats on the server are not affected.")
     }
   }
 

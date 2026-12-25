@@ -158,7 +158,7 @@ struct VoiceSettingsView: View {
           store.send(.talkWaySelected(.free))
         } label: {
           VoiceChoiceRow(
-            title: "Free, on This \(ThisDevice.name)", note: "Apple hears you and speaks; this session’s own model answers. No key.",
+            title: "Free, on This \(ThisDevice.name)", note: "Apple hears you and speaks; this chat’s own model answers. No key.",
             isPicked: store.talksFree
           )
         }
@@ -251,7 +251,7 @@ struct VoiceSettingsView: View {
             }
           )
         )
-        .accessibilityHint("Raise your iPhone to your ear on a session to start a call through the earpiece")
+        .accessibilityHint("Raise your iPhone to your ear on a chat to start a call through the earpiece")
         .accessibilityIdentifier("voice-raise-to-talk")
       }
       if store.voiceModeEnabled {

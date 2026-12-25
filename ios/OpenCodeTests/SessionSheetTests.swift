@@ -475,7 +475,7 @@ struct SessionSheetTests {
     }
     await store.receive(\.sessionSheet.renameFinished) {
       $0.sessionSheet?.operation = nil
-      $0.sessionSheet?.failure = .init(title: "Couldn’t Rename Session", message: "Offline")
+      $0.sessionSheet?.failure = .init(title: "Couldn’t Rename Chat", message: "Offline")
     }
     #expect(store.state.session?.title == "Sheet")
     await store.send(.sessionSheet(.failureDismissed)) { $0.sessionSheet?.failure = nil }
@@ -548,7 +548,7 @@ struct SessionSheetTests {
     await store.send(.sessionSheet(.compactTapped)) { $0.sessionSheet?.operation = .compacting }
     await store.receive(\.sessionSheet.compactFinished) {
       $0.sessionSheet?.operation = nil
-      $0.sessionSheet?.failure = .init(title: "Couldn’t Compact Session", message: "Nothing to compact")
+      $0.sessionSheet?.failure = .init(title: "Couldn’t Compact Chat", message: "Nothing to compact")
     }
     #expect(store.state.activePicker == .session)
   }
@@ -580,7 +580,7 @@ struct SessionSheetTests {
     await store.send(.sessionSheet(.forkTapped)) { $0.sessionSheet?.operation = .forking }
     await store.receive(\.sessionSheet.forkFinished) {
       $0.sessionSheet?.operation = nil
-      $0.sessionSheet?.failure = .init(title: "Couldn’t Fork Session", message: "Session not found")
+      $0.sessionSheet?.failure = .init(title: "Couldn’t Fork Chat", message: "Session not found")
     }
   }
 
@@ -634,7 +634,7 @@ struct SessionSheetTests {
       await store.send(.sessionSheet(.exportTapped(.markdown, title: "Sheet"))) { $0.sessionSheet?.operation = .exporting(.markdown) }
       await store.receive(\.sessionSheet.exportFinished) {
         $0.sessionSheet?.operation = nil
-        $0.sessionSheet?.failure = .init(title: "Couldn’t Export Session", message: message)
+        $0.sessionSheet?.failure = .init(title: "Couldn’t Export Chat", message: message)
       }
       await store.send(.sessionSheet(.failureDismissed)) { $0.sessionSheet?.failure = nil }
     }

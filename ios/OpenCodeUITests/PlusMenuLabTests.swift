@@ -26,7 +26,7 @@ final class PlusMenuLabTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: mode)
     launch(arguments: interfaceStyleArguments(appearance) + ["-lab-photo-fixture", "-lab-glass-trace"] + arguments, environment: environment)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       let row = drawerRow("ses_approval_root")
       if !row.waitForExistence(timeout: 2) || !row.isHittable {

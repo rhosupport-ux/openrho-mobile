@@ -288,7 +288,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   notification, a link, Spotlight) wins.
 - **Open at Launch** (Jay's request, then Kit's: one setting) is one value per server,
   `OpenAtLaunch` (`HomeFeature+OpenAtLaunch.swift`, `@Shared(.openAtLaunchChoices)`,
-  server persistence ID → choice), set in **Settings › Sessions › Open at Launch** or
+  server persistence ID → choice), set in **Settings › Chats › Open at Launch** or
   from a session's ⋯ menu:
   - **Last Session** (the default, `OpenAtLaunch.defaultBase`, one constant to flip
     back): never switches. A launch or a return after any absence stays on, or
@@ -1105,7 +1105,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
 - **Controls & Shortcuts** page (`ControlsAndShortcutsView`, `ControlsAndShortcutsFeature`),
   in both builds: where to find every system piece the app ships, so App Review (or anyone)
   can find and try it. Spec: [system-integrations.md](system-integrations.md#controls--shortcuts-page).
-- **Sessions** page (`SessionsSettingsView`, `Settings › Sessions`, D-145 option 2):
+- **Sessions** page (`SessionsSettingsView`, `Settings › Chats`, D-145 option 2):
   regular preferences for the session screen, grouped by where they act.
   - **Open at Launch** (`settings-open-at-launch`): New Chat, Last Session, or the
     session chosen from its ⋯ menu (see Open at Launch above).

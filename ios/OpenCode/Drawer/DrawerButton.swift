@@ -108,10 +108,10 @@ struct DrawerButton: View {
           .contentShape(.rect)
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("Open sessions")
-      .accessibilityValue(badge == .attention ? "A session needs your input" : badge == .unread ? "Unread sessions" : "")
+      .accessibilityLabel("Open chats")
+      .accessibilityValue(badge == .attention ? "A chat needs your input" : badge == .unread ? "Unread chats" : "")
       .accessibilityShowsLargeContentViewer {
-        Label("Open sessions", systemImage: "line.3.horizontal")
+        Label("Open chats", systemImage: "line.3.horizontal")
       }
       if showsLabel, let shown {
         Button { onNoticeTapped(shown.target) } label: {
@@ -126,7 +126,7 @@ struct DrawerButton: View {
         .allowsHitTesting(expanded)
         .animation(expanded ? grow : fold, value: expanded)
         .accessibilityLabel(shown.announcement)
-        .accessibilityHint(shown.target == .drawer ? "Opens sessions" : "Opens the session")
+        .accessibilityHint(shown.target == .drawer ? "Opens chats" : "Opens the chat")
         .accessibilityIdentifier("drawer-notice")
         .accessibilityHidden(!expanded)
       }

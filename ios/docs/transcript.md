@@ -558,7 +558,7 @@ change must keep, and the tests that pin them.
   Copy. When the thought ends it folds to “Thought for 43 s” among the tools around it
   (it isn't counted as one), and opens again there, also in old sessions. A model whose maker
   sends no words reads “This model does not share its thoughts.”; one that sends a summary
-  (`OpenCodeModel.summarizesThoughts`) says so. **Settings › Sessions › Thinking** is Always
+  (`OpenCodeModel.summarizesThoughts`) says so. **Settings › Chats › Thinking** is Always
   Open, Folded (the default) or Hidden (`@Shared(.thinkingView)`), kept in the RHOBEAR account
   for every device. A tap counts for the running turn; the next one follows Settings again.
   While a folded thought runs, its three newest lines stand under the line

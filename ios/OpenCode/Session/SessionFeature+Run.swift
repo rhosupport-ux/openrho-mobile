@@ -173,7 +173,7 @@ extension SessionFeature {
   /// after that, it's offered for Retry.
   nonisolated static let sendRetryPolicy = RetryPolicy.send
   nonisolated static let stoppedReason = "Interrupted before it was sent"
-  nonisolated static let stopFailedText = "Couldn’t stop session"
+  nonisolated static let stopFailedText = "Couldn’t stop the chat"
   /// Once the server has taken Stop, the session's state is read at these
   /// gaps in case the stream misses the run's end: about 15 s in all.
   nonisolated static let interruptSettleDelays: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]

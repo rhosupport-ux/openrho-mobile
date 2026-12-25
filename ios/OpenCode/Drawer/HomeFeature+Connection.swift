@@ -171,7 +171,7 @@ extension HomeFeature {
     let connected = server
     return .merge(
       .send(.serverEvent(.connected)),
-      // Where Settings › Sessions › Start In's Default Directory starts,
+      // Where Settings › Chats › Start In's Default Directory starts,
       // read again on every connect as Rune desktop does.
       .run { send in
         if let directory = await openCodeClient.defaultDirectory(connected) {

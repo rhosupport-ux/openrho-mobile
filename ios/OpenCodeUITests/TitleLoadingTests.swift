@@ -104,7 +104,7 @@ final class TitleLoadingTests: SessionLabUITestCase {
   }
 
   private func switchTo(_ sessionID: String) async throws {
-    let open = button("Open sessions")
+    let open = button("Open chats")
     XCTAssertTrue(open.waitForExistence(timeout: 8))
     open.tapDrawn()
     let row = drawerRow(sessionID)

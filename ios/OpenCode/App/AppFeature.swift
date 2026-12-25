@@ -256,7 +256,7 @@ struct AppFeature {
       switch connection {
       case .pairing: "Pairing"
       case .connecting: "Connecting"
-      case .loadingHome: "Loading sessions"
+      case .loadingHome: "Loading chats"
       default: nil
       }
     }
@@ -396,7 +396,7 @@ struct AppFeature {
     enum Phase: String, Equatable, Sendable {
       case pair = "Pair"
       case connect = "Connect"
-      case loadSessions = "Load sessions"
+      case loadSessions = "Load chats"
     }
 
     let phase: Phase
@@ -1182,7 +1182,7 @@ struct AppFeature {
   }
 }
 
-let serverNoLongerSavedMessage = "This server is no longer saved on this \(ThisDevice.name). Connect to it again to open the session."
+let serverNoLongerSavedMessage = "This server is no longer saved on this \(ThisDevice.name). Connect to it again to open the chat."
 let sessionNoLongerAvailableMessage = "It may have been deleted, or the server may be unavailable."
 
 private var developmentServicePassword: String {

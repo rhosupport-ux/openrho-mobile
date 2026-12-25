@@ -46,7 +46,7 @@ struct MainThreadStackBudgetTests {
     let project = OpenCodeProject(id: "proj_1", name: "Project", directory: "/project")
     let openSession = OpenCodeSession(
       id: "ses_open",
-      title: "Open Session",
+      title: "Open Chat",
       projectID: project.id,
       directory: project.directory,
       updatedAt: awayStart

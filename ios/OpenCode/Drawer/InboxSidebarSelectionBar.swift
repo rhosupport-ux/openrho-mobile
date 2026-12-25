@@ -82,7 +82,7 @@ struct InboxSelectionHeader: View {
   var body: some View {
     let count = store.state.inboxSidebarSelectionSummary?.count ?? 0
     HStack(spacing: DrawerTunables.searchGap.value) {
-      Text(count == 0 ? "Select Sessions" : "\(count) Selected")
+      Text(count == 0 ? "Select Chats" : "\(count) Selected")
         .font(DrawerTunables.titleFont.value.font.weight(.bold))
         .lineLimit(1)
         .minimumScaleFactor(0.7)
@@ -136,7 +136,7 @@ struct InboxSelectionActionBar: View {
       }
       .disabled(none)
       .confirmationDialog(
-        "Delete \(store.inboxSidebarStatus.selection?.ids.count ?? 0) Sessions?",
+        "Delete \(store.inboxSidebarStatus.selection?.ids.count ?? 0) Chats?",
         isPresented: Binding(
           get: { store.inboxSidebarStatus.selection?.isConfirmingDelete == true },
           set: { if !$0 { store.send(.inboxSidebar(.selection(.deleteCancelled))) } }

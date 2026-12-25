@@ -14,7 +14,7 @@ extension SessionFeature {
   /// A message whose send failed. Retry reuses its ID, which the server
   /// admits at most once, so a send that did land is never duplicated.
   nonisolated struct FailedSend: Equatable, Sendable, Identifiable {
-    static let moveFailedReason = "Couldn’t move session"
+    static let moveFailedReason = "Couldn’t move the chat"
     var pending: PendingPrompt
     var reason: String
     var id: String { pending.messageID }
@@ -219,7 +219,7 @@ extension SessionFeature {
             handle.networkOperation.retried()
           }
         }
-        guard let session = created else { return failed(nil, nil, OpenCodeClientError(message: "Couldn’t create the session.")) }
+        guard let session = created else { return failed(nil, nil, OpenCodeClientError(message: "Couldn’t create the chat.")) }
         sessionID = session.id
       }
       let messageID = handle.current().messageID

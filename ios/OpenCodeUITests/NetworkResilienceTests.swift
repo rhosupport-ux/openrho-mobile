@@ -32,7 +32,7 @@ final class NetworkResilienceTests: GauntletUITestCase {
     try await act("drop", drop)
     tap(row)
     let loaded = text(containing: reply)
-    let failure = text(containing: "Couldn’t Load Session")
+    let failure = text(containing: "Couldn’t Load Chat")
     let deadline = Date().addingTimeInterval(20)
     while !loaded.exists {
       XCTAssertFalse(failure.exists, "The read gave up during the drop instead of retrying")

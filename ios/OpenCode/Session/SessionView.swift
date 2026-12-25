@@ -279,7 +279,7 @@ struct SessionView: View {
     Group {
       if let message = store.errorMessage {
         ContentUnavailableView {
-          Label("Couldn’t Load Session", systemImage: "exclamationmark.triangle")
+          Label("Couldn’t Load Chat", systemImage: "exclamationmark.triangle")
         } description: {
           Text(message)
         } actions: {

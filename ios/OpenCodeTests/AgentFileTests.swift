@@ -756,7 +756,7 @@ struct ToolSummaryTests {
     ("Explore finished · Find the header", false, "Explore finished"),
     ("Subagent interrupted · Review", false, "Subagent interrupted"),
     ("Shell failed · swift test", true, "Shell failed"),
-    ("Session update · Rebased", false, "Session update"),
+    ("Chat update · Rebased", false, "Chat update"),
   ])
   func aLoneNoticeSaysWhatItWas(text: String, isError: Bool, label: String) {
     let notice = OpenCodeTranscriptItem.notice(id: "n", text: text, isError: isError)
@@ -783,7 +783,7 @@ struct ToolSummaryTests {
     let failed = OpenCodeTranscriptItem.notice(id: "n2", text: "Explore failed · Review", isError: true, kind: .init(source: .subagent, outcome: .failed))
     let other = OpenCodeTranscriptItem.notice(id: "n3", text: "Shell finished · swift build", kind: .init(source: .shell, outcome: .finished))
     #expect(label([finished, failed, other]) == "Updates · Explore failed")
-    let updates = (1...2).map { OpenCodeTranscriptItem.notice(id: "u\($0)", text: "Session update · Rebased") }
+    let updates = (1...2).map { OpenCodeTranscriptItem.notice(id: "u\($0)", text: "Chat update · Rebased") }
     #expect(label(updates) == "Updates", "Only shells and subagents are counted")
   }
 

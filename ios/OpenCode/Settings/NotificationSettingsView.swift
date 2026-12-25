@@ -16,9 +16,9 @@ struct NotificationSettingsView: View {
     if isUnsupported { return "Update OpenRho on this computer to get notifications." }
     if isBlocked { return "Notifications are off. Turn on Allow Notifications in iOS Settings." }
     if store.isNotificationsOn {
-      return "A notification says what it is about: the session, the question, or how the answer begins. It travels locked, and only this \(ThisDevice.name) can open it."
+      return "A notification says what it is about: the chat, the question, or how the answer begins. It travels locked, and only this \(ThisDevice.name) can open it."
     }
-    return "Get a notification when a session finishes, asks a question or needs permission."
+    return "Get a notification when a chat finishes, asks a question or needs permission."
   }
 
   var body: some View {
@@ -72,7 +72,7 @@ struct NotificationSettingsView: View {
         }
         .accessibilityIdentifier("experimental-in-app-notices")
       } footer: {
-        Text("Names sessions needing your input or finishing at the drawer button.")
+        Text("Names chats needing your input or finishing at the drawer button.")
       }
     }
     .navigationTitle("Notifications")

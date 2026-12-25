@@ -369,7 +369,7 @@ extension HomeView {
     if isSessionDrawerPresented || store.isDrawerOpen { return "Sessions" }
     guard let top = store.topDetail else { return "Sessions" }
     if top.browser.pageID != nil { return "In-App Browser" }
-    if !store.subagentStack.isEmpty { return "Session · subagent" }
+    if !store.subagentStack.isEmpty { return "Chat · subagent" }
     return top.session == nil ? "New Chat" : "Session"
   }
 

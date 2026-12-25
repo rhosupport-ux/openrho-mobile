@@ -117,8 +117,8 @@ extension SessionLabTests {
     XCTAssertTrue(message.waitForExistence(timeout: 5))
     let copy = app.buttons["Copy"]
 
-    let multiLinePrompt = "Help me improve the session screen. Show me what you find and explain the changes."
-    let multiLine = text(containing: "Help me improve the session screen")
+    let multiLinePrompt = "Help me improve the chat screen. Show me what you find and explain the changes."
+    let multiLine = text(containing: "Help me improve the chat screen")
     XCTAssertTrue(multiLine.waitForExistence(timeout: 5))
     try await waitUntilStill([multiLine])
 
@@ -173,8 +173,8 @@ extension SessionLabTests {
     try await startLab("intro", launchArguments: interfaceStyleArguments("dark"))
     _ = try await fixture(path: "/lab/reply-delay", body: ["ms": 120000])
 
-    let multiLinePrompt = "Help me improve the session screen. Show me what you find and explain the changes."
-    let multiLine = text(containing: "Help me improve the session screen")
+    let multiLinePrompt = "Help me improve the chat screen. Show me what you find and explain the changes."
+    let multiLine = text(containing: "Help me improve the chat screen")
     XCTAssertTrue(multiLine.waitForExistence(timeout: 5))
     try await waitUntilStill([multiLine])
 

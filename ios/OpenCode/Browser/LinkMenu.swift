@@ -25,7 +25,7 @@ nonisolated enum LinkMenuAction: String, CaseIterable, Equatable, Sendable {
     case .openInApp: "Open in App"
     case .copy: "Copy Link"
     case .share: "Share…"
-    case .openSession: "Open Session"
+    case .openSession: "Open Chat"
     case .copySessionID: "Copy ID"
     }
   }
@@ -297,7 +297,7 @@ nonisolated enum LinkMenuText {
       let name = SessionLink.title(from: url) ?? SessionLink.shortID(id)
       switch action {
       case .copySessionID: return links.count > 1 ? "Copy ID of \(name)" : "Copy ID"
-      default: return "Open session \(name)"
+      default: return "Open chat \(name)"
       }
     }
     guard links.count > 1 else { return action.title.replacingOccurrences(of: "…", with: "") }
@@ -688,7 +688,7 @@ struct LinkPreviewCardContent: View {
         .frame(width: 32, height: 32)
       VStack(alignment: .leading, spacing: 3) {
         if let sessionID {
-          Text(SessionLink.title(from: url) ?? "Session").font(.headline).lineLimit(2)
+          Text(SessionLink.title(from: url) ?? "Chat").font(.headline).lineLimit(2)
           Text(sessionID).font(.footnote.monospaced()).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
         } else {
           Text(LinkMenuText.displayHost(for: url)).font(.headline).lineLimit(1)

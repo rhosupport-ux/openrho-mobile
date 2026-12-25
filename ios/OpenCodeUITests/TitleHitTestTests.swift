@@ -38,7 +38,7 @@ final class TitleHitTestTests: GauntletUITestCase {
     XCTAssertTrue(clear.isHittable, "Clear of the title, the link takes the hit test")
 
     tap(title)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5))
     try await waitUntilStill([title, transcriptList])
     // In the session, under the status bar and header: the title wins, and
     // the link resting below them still takes the hit test.
@@ -53,7 +53,7 @@ final class TitleHitTestTests: GauntletUITestCase {
   func testDrawerFooterIsHittableWithTheTranscriptUnderTheHeader() async throws {
     try await connectDrawer()
     tap(drawerRow(id(1)))
-    let drawer = button("Open sessions")
+    let drawer = button("Open chats")
     try await waitUntil(timeout: 5) { drawer.exists && self.app.frame.contains(drawer.frame) && !self.firstDrawerRow.isHittable }
     try await waitUntilStill([title, transcriptList])
     let list = transcriptList.frame

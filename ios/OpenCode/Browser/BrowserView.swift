@@ -144,7 +144,7 @@ struct BrowserPage: View {
     }
     .buttonStyle(.plain)
     .keyboardShortcut("[", modifiers: .command)
-    .accessibilityLabel("Back to Session")
+    .accessibilityLabel("Back to Chat")
     .accessibilityIdentifier("browser-pop")
   }
 
@@ -326,7 +326,7 @@ struct BrowserPage: View {
     .allowsHitTesting(goesBack)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(label)
-    .accessibilityHint(goesBack ? "Goes back to the session" : "")
+    .accessibilityHint(goesBack ? "Goes back to the chat" : "")
     .accessibilityAddTraits(goesBack ? .isButton : [])
     .accessibilityIdentifier("browser-reply")
   }

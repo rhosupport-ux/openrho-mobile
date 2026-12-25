@@ -114,7 +114,7 @@ extension VoiceSessionDelegatorTests {
       _ = $0.replyWatch.step(.delegatorStarted(requestID: "d1"))
     }
     #expect(await eventually(timeout: .seconds(5)) { listing.value })
-    #expect(activities.value == [["d1", "looking through your sessions"], ["d1", nil], ["d1", "looking through your sessions"]])
+    #expect(activities.value == [["d1", "looking through your chats"], ["d1", nil], ["d1", "looking through your chats"]])
 
     await store.send(.endTapped) {
       _ = $0.replyWatch.step(.callPhaseChanged(.ended))

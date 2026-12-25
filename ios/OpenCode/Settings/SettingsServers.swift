@@ -74,7 +74,7 @@ struct SettingsServersSection: View {
     ) { server in
       Button("Remove Server", role: .destructive) { send(.serverRemovalConfirmed(server)) }
     } message: { _ in
-      Text("This forgets the address and password on this iPhone. Your sessions stay on it.")
+      Text("This forgets the address and password on this iPhone. Your chats stay on it.")
     }
   }
 

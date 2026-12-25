@@ -373,7 +373,7 @@ struct VoiceFeature {
 
     init(server: OpenCodeServer, session: OpenCodeSession) {
       target = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
-      sessionTitle = Self.usableTitle(session.title) ?? "New session"
+      sessionTitle = Self.usableTitle(session.title) ?? "New Chat"
       let previous = _transcripts.wrappedValue["\(server.id):\(session.id)"]
       let previousLines = VoiceTranscriptRecord.continuityLines(from: previous?.tail ?? [])
       tail = VoiceTranscriptTail(lines: previousLines)
@@ -386,7 +386,7 @@ struct VoiceFeature {
     init(server: OpenCodeServer, draftDirectory directory: String, model: OpenCodeModelRef?) {
       target = VoiceWorkTarget(server: server, sessionID: nil, directory: directory)
       pendingModel = model
-      sessionTitle = "New session"
+      sessionTitle = "New Chat"
       tail = VoiceTranscriptTail(lines: [])
     }
 
@@ -395,7 +395,7 @@ struct VoiceFeature {
     /// a reply being spoken, and requests still on their way all carry on.
     mutating func retarget(to session: OpenCodeSession, reason: String? = nil, endedAt: Date = Date()) {
       let leaving = sessionTitle
-      sessionTitle = Self.usableTitle(session.title) ?? "New session"
+      sessionTitle = Self.usableTitle(session.title) ?? "New Chat"
       guard target.sessionID != session.id else { return }
       leave(title: leaving, reason: reason, at: endedAt)
       // The new screen hands over its own pick and pictures, if any.
@@ -421,7 +421,7 @@ struct VoiceFeature {
       picturesOnTheirWay = []
       target.sessionID = nil
       target.directory = directory
-      sessionTitle = "New session"
+      sessionTitle = "New Chat"
     }
 
     private mutating func leave(title: String, reason: String?, at date: Date) {

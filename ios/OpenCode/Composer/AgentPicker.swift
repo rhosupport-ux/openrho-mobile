@@ -117,7 +117,7 @@ struct AgentChip: View {
   }
 }
 
-/// Settings › Sessions › Default Agent: the agent new sessions start with,
+/// Settings › Chats › Default Agent: the agent new sessions start with,
 /// only while Agent Selection is on.
 struct DefaultAgentSection: View {
   var onChange: (String) -> Void
@@ -145,7 +145,7 @@ struct DefaultAgentSection: View {
       }
       .accessibilityIdentifier("settings-default-agent")
     } footer: {
-      Text("New sessions start with this agent. Each session remembers the one you choose.")
+      Text("New chats start with this agent. Each chat remembers the one you choose.")
     }
   }
 }

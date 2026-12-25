@@ -104,7 +104,7 @@ struct SessionLinkTests {
     let url = SessionLink.url(id: Self.id, title: "HOME")
     #expect(LinkMenuAction.offers(url))
     #expect(LinkMenuAction.actions(for: url, experimental: .testValue) == [.copySessionID])
-    #expect(LinkMenuText.accessibilityName(.openSession, url: url, among: [url]) == "Open session HOME")
+    #expect(LinkMenuText.accessibilityName(.openSession, url: url, among: [url]) == "Open chat HOME")
     #expect(LinkMenuText.accessibilityName(.copySessionID, url: url, among: [url]) == "Copy ID")
     #expect(InlineLinkText.decorate(AttributedString("x"), style: .address, isGrowing: false) == nil)
     var text = AttributedString("HOME")

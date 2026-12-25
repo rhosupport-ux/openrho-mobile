@@ -59,22 +59,22 @@ struct HomeSettingsFeature {
     case appearanceColorSchemeChanged(AppearanceColorScheme)
     case returnKeySendsChanged(Bool)
     case sendVoiceAsAudioChanged(Bool)
-    /// Settings › Sessions › Thinking.
+    /// Settings › Chats › Thinking.
     case thinkingViewChanged(ThinkingView)
     /// Brings the choice and the signed-in account's together.
     case thinkingSyncRequested
     /// `sent` is what this phone had to send, `view` what the account has now.
     case thinkingSynced(RhobearAccount, sent: ThinkingView?, view: ThinkingView?)
-    /// Settings › Sessions › Start In.
+    /// Settings › Chats › Start In.
     case newSessionStartChanged(NewSessionStart)
-    /// Settings › Sessions › Open at Launch, for this server.
+    /// Settings › Chats › Open at Launch, for this server.
     case openAtLaunchChanged(OpenAtLaunch)
     /// Agent Selection: the agent new sessions start with ("" is the server's).
     case defaultAgentChanged(String)
-    /// Settings › Sessions › Session List.
+    /// Settings › Chats › Session List.
     case sessionListGroupingChanged(SessionListGrouping)
     case sessionListShowsOpenChanged(Bool)
-    /// Settings › Sessions › Show Chats From.
+    /// Settings › Chats › Show Chats From.
     case sessionListServerShownChanged(String, Bool)
   }
 

@@ -29,7 +29,7 @@ nonisolated enum SessionExport {
       .components(separatedBy: CharacterSet(charactersIn: "/\\:?%*|\"<>").union(.whitespacesAndNewlines).union(.controlCharacters))
       .filter { !$0.isEmpty }
       .joined(separator: " ")
-    let base = cleaned.isEmpty ? "Session" : String(cleaned.prefix(80))
+    let base = cleaned.isEmpty ? "Chat" : String(cleaned.prefix(80))
     return "\(base).\(format.fileExtension)"
   }
 
@@ -48,7 +48,7 @@ nonisolated enum SessionExport {
         return nil
       }
     }
-    let title = (info["title"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "Session"
+    let title = (info["title"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "Chat"
     var header = "# \(title)\n\n**Session ID:** \(info["id"] as? String ?? "")"
     let time = info["time"] as? [String: Any]
     for (label, key) in [("Created", "created"), ("Updated", "updated")] {

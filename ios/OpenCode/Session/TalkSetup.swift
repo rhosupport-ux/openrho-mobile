@@ -191,8 +191,8 @@ struct TalkSetupView: View {
 
   private var whoHears: String {
     staysHere == false
-      ? "No key needed. Apple turns your speech into words on its servers, because this \(ThisDevice.name) can’t do that itself in your language. The words go to this session."
-      : "Free, no key needed. Your voice stays on this \(ThisDevice.name); only the words go to this session."
+      ? "No key needed. Apple turns your speech into words on its servers, because this \(ThisDevice.name) can’t do that itself in your language. The words go to this chat."
+      : "Free, no key needed. Your voice stays on this \(ThisDevice.name); only the words go to this chat."
   }
 
   var body: some View {

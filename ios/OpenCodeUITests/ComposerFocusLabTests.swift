@@ -147,7 +147,7 @@ final class ComposerFocusLabTests: SessionLabUITestCase {
     try await Task.sleep(for: .milliseconds(900))
     mark("drawer-close")
     try await markSyncPoint(.now)
-    app.buttons["Close session list"].tap()
+    app.buttons["Close chat list"].tap()
     try await Task.sleep(for: .milliseconds(1200))
     try await markSyncEnd()
 

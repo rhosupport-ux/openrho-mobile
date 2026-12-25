@@ -47,7 +47,7 @@ nonisolated struct WhatsNewEntry: Identifiable, Equatable, Sendable {
   enum SettingsDestination: Hashable, Sendable {
     /// Settings › Appearance › Themes.
     case themes
-    /// Settings › Sessions (the transcript and the composer).
+    /// Settings › Chats (the transcript and the composer).
     case sessions
     /// Settings › Voice.
     case voice

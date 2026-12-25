@@ -32,7 +32,7 @@ final class PickerInteractionsLabTests: SessionLabUITestCase {
     try await reset(mode: "markdown")
     _ = try await fixture(path: "/lab/models", body: ["catalog": "picker"])
     launch(arguments: interfaceStyleArguments(appearance) + ["-lab-photo-fixture", "-lab-glass-trace", "-lab-reset-model-preferences"])
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       let row = drawerRow("ses_approval_root")
       if !row.waitForExistence(timeout: 2) || !row.isHittable {

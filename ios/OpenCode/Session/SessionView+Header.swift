@@ -271,12 +271,12 @@ extension SessionView {
           if let onCatchUpOpen {
             Button(action: onCatchUpOpen) { titleView.openCodeTapTarget() }
               .buttonStyle(.plain)
-              .accessibilityHint("Opens the session and leaves Catch Up")
+              .accessibilityHint("Opens the chat and leaves Catch Up")
           } else {
             // A draft's capsule chooses its project; a session's shows its details.
             Button { if isDraft { store.send(.projectButtonTapped) } else { showSessionInfo() } } label: { titleView.openCodeTapTarget() }
               .buttonStyle(.plain)
-              .accessibilityHint(isDraft ? (store.canChooseProject ? "Chooses where the session starts" : "") : "Shows session details")
+              .accessibilityHint(isDraft ? (store.canChooseProject ? "Chooses where the chat starts" : "") : "Shows chat details")
           }
         }
         .accessibilityLabel(
@@ -321,7 +321,7 @@ extension SessionView {
     let size = HeaderBlurTunables.buttonSize.value
     return HStack(spacing: 8) {
       if let rootID = store.familyRootID, rootID != store.session?.id {
-        floatingControl("arrow.uturn.backward", label: "Back to main session") {
+        floatingControl("arrow.uturn.backward", label: "Back to main chat") {
           store.send(.familyPicked(rootID))
         }
       }
@@ -376,7 +376,7 @@ extension SessionView {
 
   @ViewBuilder
   private var sessionMenuItems: some View {
-    let title = store.session?.title ?? "Session"
+    let title = store.session?.title ?? "Chat"
     Section {
       if let isPinned = listContext.isPinned {
         Button(isPinned ? "Unpin" : "Pin", systemImage: isPinned ? "pin.slash" : "pin") {
@@ -388,7 +388,7 @@ extension SessionView {
       }
       // Each time the menu opens: the computer may have changed the choice.
       .onAppear { store.send(.guardChoice(.shown)) }
-      Button("Copy Session ID", systemImage: "square.on.square") {
+      Button("Copy Chat ID", systemImage: "square.on.square") {
         store.send(.sessionMenu(.copySessionIDTapped))
       }
       if listContext.isPinned != nil {
@@ -435,7 +435,7 @@ extension SessionView {
         Button("Media", systemImage: "photo.on.rectangle") { store.send(.sessionMediaTapped) }
           .accessibilityIdentifier("session-menu-media")
       }
-      Button("Session Info", systemImage: "info.circle") { showSessionInfo() }
+      Button("Chat Info", systemImage: "info.circle") { showSessionInfo() }
       if FeedbackConfiguration.isAvailable {
         Button("Send Feedback", systemImage: "text.bubble") { store.send(.sendFeedbackTapped) }
           .accessibilityIdentifier("session-menu-feedback")
@@ -455,7 +455,7 @@ extension SessionView {
           store.send(.sessionMenu(.archiveTapped))
         }
         .accessibilityIdentifier("session-menu-archive")
-        Button("Delete Session", systemImage: "trash", role: .destructive) {
+        Button("Delete Chat", systemImage: "trash", role: .destructive) {
           store.send(.sessionMenu(.deleteTapped))
         }
       }
@@ -498,7 +498,7 @@ extension SessionView {
         .buttonStyle(.plain)
         .keyboardShortcut(KeyboardShortcut("s", modifiers: [.command, .control]))
         .accessibilityLabel(sidebarShown == true ? "Hide sidebar" : "Show sidebar")
-        .accessibilityValue(badge == .attention ? "A session needs your input" : badge == .unread ? "Unread sessions" : "")
+        .accessibilityValue(badge == .attention ? "A chat needs your input" : badge == .unread ? "Unread chats" : "")
         .accessibilityShowsLargeContentViewer {
           Label(sidebarShown == true ? "Hide sidebar" : "Show sidebar", systemImage: "sidebar.left")
         }

@@ -46,7 +46,7 @@ extension HomeFeature.State {
     let transition = beginDetailTransition(defaultReason: reason, targetIsDraft: true)
     var projects = projectsByRecency
     // The voice agent can ask for a draft in a particular project, or in
-    // a folder no project holds yet. Otherwise Settings › Sessions ›
+    // a folder no project holds yet. Otherwise Settings › Chats ›
     // Start In decides.
     let start = directory ?? newSessionDirectory
     if let start, let index = projects.firstIndex(where: { $0.directory == start }) {

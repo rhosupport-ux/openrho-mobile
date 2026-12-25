@@ -23,7 +23,7 @@ final class OnePickerLabTests: SessionLabUITestCase {
     try await reset(mode: mode)
     _ = try await fixture(path: "/lab/models", body: ["catalog": "picker"])
     launch(arguments: interfaceStyleArguments(appearance) + ["-lab-reset-model-preferences"] + arguments)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     if !(titleButton.waitForExistence(timeout: 3) && titleButton.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
       tap(drawerRow("ses_approval_root"))

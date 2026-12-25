@@ -547,7 +547,7 @@ struct TranscriptEntryView: View {
     .disabled(!isKnown)
     .accessibilityIdentifier("subagent-task")
     .accessibilityValue(call.status == .error ? "Failed" : running ? "Running" : "Completed")
-    .accessibilityHint(!isKnown ? "" : "Opens the subagent’s session")
+    .accessibilityHint(!isKnown ? "" : "Opens the subagent’s chat")
   }
 
   // MARK: Inline Rows

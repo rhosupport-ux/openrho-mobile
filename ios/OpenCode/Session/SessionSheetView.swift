@@ -182,7 +182,7 @@ private struct SessionSheetContent: View {
     }
     .buttonStyle(.plain)
     .disabled(isBusy)
-    .accessibilityLabel("Rename Session")
+    .accessibilityLabel("Rename Chat")
     .accessibilityValue([session?.title, sheet.autoRenameFailed ? "Couldn’t rename" : nil].compactMap { $0 }.joined(separator: ", "))
     .accessibilityIdentifier("session-sheet-title")
   }
@@ -288,7 +288,7 @@ private struct SessionSheetContent: View {
     return Menu {
       ForEach(OpenCodeExportFormat.allCases, id: \.self) { format in
         Button(format == .markdown ? "Markdown" : "JSON") {
-          sheet.send(.exportTapped(format, title: session?.title ?? "Session"))
+          sheet.send(.exportTapped(format, title: session?.title ?? "Chat"))
         }
       }
     } label: {
@@ -474,7 +474,7 @@ private struct SessionSheetContent: View {
     Button(role: .destructive) {
       sheet.send(.deleteTapped)
     } label: {
-      Text("Delete Session")
+      Text("Delete Chat")
         .font(.callout)
         .foregroundStyle(ThemePalette.stopped)
         .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
@@ -633,7 +633,7 @@ struct SessionActionPresentations: ViewModifier {
 
   func body(content: Content) -> some View {
     content
-      .alert("Rename Session", isPresented: $sheet.isRenaming) {
+      .alert("Rename Chat", isPresented: $sheet.isRenaming) {
         TextField("Title", text: $sheet.renameDraft)
           .submitLabel(.done)
         Button("Cancel", role: .cancel) {}
@@ -657,7 +657,7 @@ struct SessionActionPresentations: ViewModifier {
         Button("Delete", role: .destructive) { sheet.send(.deleteConfirmed) }
         Button("Cancel", role: .cancel) {}
       } message: {
-        Text("This removes the session from the server for all clients.")
+        Text("This removes the chat from the server for all clients.")
       }
       .background {
         ActivitySharePresenter(file: sheet.exportedFile?.url) { sheet.send(.exportDismissed) }

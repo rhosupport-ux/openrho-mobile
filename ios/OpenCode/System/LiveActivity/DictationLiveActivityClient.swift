@@ -22,7 +22,7 @@ enum DictationLiveActivity {
   static func recording(in detail: SessionFeature.State?) -> Recording? {
     guard let detail, detail.voice.map(\.phase.isTerminal) ?? true, detail.dictationPhase == .recording,
           detail.dictationHold?.isLocked ?? true else { return nil }
-    let title = detail.session?.title.nonEmpty ?? "New session"
+    let title = detail.session?.title.nonEmpty ?? "New Chat"
     return Recording(title: title, serverID: detail.server.id)
   }
 

@@ -106,7 +106,7 @@ struct SessionSettingsView: View {
             openAtLaunchTitle: home.openAtLaunchTitle
           ) { home.send(.settings($0)) }
         } label: {
-          SettingsRow("Sessions", symbol: "bubble.left.fill", color: .blue)
+          SettingsRow("Chats", symbol: "bubble.left.fill", color: .blue)
         }
         .accessibilityIdentifier("settings-sessions")
         NavigationLink {

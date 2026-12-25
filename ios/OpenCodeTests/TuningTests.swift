@@ -1061,7 +1061,7 @@ struct TuningPanelGroupTests {
     // late teardown cannot clear the new playground's context.
     store.setPlaygroundContext(.sessionListPlayground, token: secondToken)
     #expect(store.context == .sessionListPlayground)
-    #expect(store.context.displayTitle == "Session List")
+    #expect(store.context.displayTitle == "Chat List")
     store.clearPlaygroundContext(token: firstToken)
     #expect(store.context == .sessionListPlayground)
 

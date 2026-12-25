@@ -33,7 +33,7 @@ final class LinkPreviewLabTests: SessionLabUITestCase {
     app.terminate()
     try await reset(mode: mode)
     launch(arguments: interfaceStyleArguments(appearance) + ["-lab-link-previews"] + arguments)
-    XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Open chats").waitForExistence(timeout: 20))
     let title = app.buttons["session-title"]
     if !(title.waitForExistence(timeout: 3) && title.label.hasPrefix("Session rendering lab")) {
       try await openDrawer()
@@ -365,7 +365,7 @@ final class LinkPreviewLabTests: SessionLabUITestCase {
     try await openDrawer()
     let catchUp = app.buttons["drawer-catch-up"]
     XCTAssertTrue(catchUp.waitForExistence(timeout: 5))
-    try await waitUntil(timeout: 5) { (catchUp.value as? String) == "2 sessions" }
+    try await waitUntil(timeout: 5) { (catchUp.value as? String) == "2 chats" }
     tap(catchUp)
 
     let remaining = app.staticTexts["catch-up-remaining"]

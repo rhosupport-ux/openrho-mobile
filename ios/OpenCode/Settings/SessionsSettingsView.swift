@@ -3,7 +3,7 @@
 import Sharing
 import SwiftUI
 
-/// Settings › Sessions › Session List: Group By, Open Sessions, and which
+/// Settings › Chats › Session List: Group By, Open Sessions, and which
 /// computers' chats the drawer shows. The experiment, or a second saved
 /// computer, puts it up.
 private struct SessionListSettingsSection: View {
@@ -28,11 +28,11 @@ private struct SessionListSettingsSection: View {
         }
         .accessibilityIdentifier("settings-session-list-grouping")
         if experimentOn {
-          Toggle("Open Sessions", isOn: Binding(get: { showsOpen }, set: { send(.sessionListShowsOpenChanged($0)) }))
+          Toggle("Open Chats", isOn: Binding(get: { showsOpen }, set: { send(.sessionListShowsOpenChanged($0)) }))
             .accessibilityIdentifier("settings-session-list-open")
         }
       } header: {
-        Text("Session List")
+        Text("Chat List")
       } footer: {
         if experimentOn { Text("Chats you open wait in Open until you close them.") }
       }
@@ -64,7 +64,7 @@ private struct SessionListSettingsSection: View {
   }
 }
 
-/// Settings › Sessions: Open at Launch, New Chats (where they start), Thinking and
+/// Settings › Chats: Open at Launch, New Chats (where they start), Thinking and
 /// Composer (Return Key Sends and the default agent), and Sound Effects.
 struct SessionsSettingsView: View {
   /// The folder the connected server was started in, once it has said.
@@ -83,9 +83,9 @@ struct SessionsSettingsView: View {
       Section {
         Picker("Open at Launch", selection: Binding(get: { openAtLaunch }, set: { send(.openAtLaunchChanged($0)) })) {
           Text("New Chat").tag(OpenAtLaunch.newSession)
-          Text("Last Session").tag(OpenAtLaunch.lastSession)
+          Text("Last Chat").tag(OpenAtLaunch.lastSession)
           if openAtLaunch.sessionID != nil {
-            Text(openAtLaunchTitle ?? "Session").tag(openAtLaunch)
+            Text(openAtLaunchTitle ?? "Chat").tag(openAtLaunch)
           }
         }
         .accessibilityIdentifier("settings-open-at-launch")
@@ -129,16 +129,16 @@ struct SessionsSettingsView: View {
       SoundEffectsSection(send: send)
     }
     .listSectionSpacing(.compact)
-    .navigationTitle("Sessions")
-    .screenName("Settings › Sessions")
+    .navigationTitle("Chats")
+    .screenName("Settings › Chats")
     .navigationBarTitleDisplayMode(.inline)
   }
 
   private var startFooter: String {
     switch (newSessionStart, defaultDirectory) {
-    case let (.defaultDirectory, directory?): "New sessions start in \(directory), where the server was started."
-    case (.defaultDirectory, nil): "New sessions start in the folder the server was started in."
-    case (.recentProject, _): "New sessions start in the project you used most recently."
+    case let (.defaultDirectory, directory?): "New chats start in \(directory), where the server was started."
+    case (.defaultDirectory, nil): "New chats start in the folder the server was started in."
+    case (.recentProject, _): "New chats start in the project you used most recently."
     }
   }
 }

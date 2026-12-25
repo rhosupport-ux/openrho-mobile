@@ -64,7 +64,7 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
     case "provider.model-budget-limit": "Model spend limit reached"
     case "provider.chatgpt-limit", "provider.chatgpt-workspace-limit": "ChatGPT usage limit reached"
     case "provider.auth": "The provider rejected its key"
-    case "provider.invalid-request": isContextOverflow ? "Session too long for this model" : "The provider rejected the request"
+    case "provider.invalid-request": isContextOverflow ? "Chat too long for this model" : "The provider rejected the request"
     case "provider.internal": isOverloaded ? "The model is overloaded" : "The provider had a problem"
     case "provider.transport": "Connection to the model dropped"
     case "provider.timeout": "The model took too long to reply"
