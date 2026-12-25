@@ -1,0 +1,38 @@
+# Temporary: the small (R8) build of the Android app with and without RHOBEAR Omni, and a debug app to try it on. No key. Never merged.
+name: Omni size on Android (temporary)
+on:
+  push:
+    branches: [chore/omni-size]
+permissions:
+  contents: read
+jobs:
+  r8:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: with, ref: 0e9432cbec17742f0164a5629e6b226c47ca60c5 }
+          - { name: without, ref: 52cc1bb5d665ff635e9b1af32e69306a421e6152 }
+    name: r8 ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false, ref: "${{ matrix.ref }}" }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with: { packages: platform-tools }
+      - run: yes | sdkmanager "platforms;android-37.1" "build-tools;37.0.0" > /dev/null
+      - name: Small build
+        shell: bash {0}
+        run: |
+          install -Dm644 .github/gradle/maven-mirror.init.gradle.kts ~/.gradle/init.d/maven-mirror.init.gradle.kts
+          cd android; for n in 1 2; do ./gradlew --no-daemon :app:bundleRelease :app:assembleBenchmark :app:assembleDebug --console=plain > ../build.log 2>&1; c=$?; [ $c = 0 ] && break; done
+          grep -nE "^e:|ERROR|Missing class|went wrong|R8:|BUILD|duplicate|Duplicate" ../build.log | cut -c1-300 | head -60
+          [ $c = 0 ] || tail -40 ../build.log
+          ls -l app/build/outputs/bundle/release/*.aab $(find app/build/outputs/apk -name "*.apk"); unzip -v app/build/outputs/bundle/release/*.aab | sort -k3 -rn | head -25
+          exit $c
+      - if: success() && matrix.name == 'with'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: omni-apks, path: "android/app/build/outputs/apk/**/*.apk", retention-days: 3 }
