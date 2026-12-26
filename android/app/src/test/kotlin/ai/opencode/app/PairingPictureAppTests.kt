@@ -32,7 +32,8 @@ class PairingPictureAppTests {
         effects = detachedScope(coroutineContext)
         var redeemed = 0
         var seen = 0
-        val store = shared.appStore(shared.appState(), effects) {
+        // Asked from the Add Server sheet, as a pasted link is.
+        val store = shared.appStore(shared.appState().copy(isEditingServer = true), effects) {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                 redeemPairing = {
                     redeemed += 1
@@ -51,6 +52,7 @@ class PairingPictureAppTests {
         store.send(AppFeature.Action.PairingCodeScanned(code))
         assertEquals(2, store.state.pairingPicture?.picture)
         assertNull(store.state.connectionAttempt)
+        assertEquals(false, store.state.isEditingServer)
         store.send(AppFeature.Action.PairingPictureRejected)
         assertNull(store.state.pairingPicture)
         assertEquals(0, redeemed)

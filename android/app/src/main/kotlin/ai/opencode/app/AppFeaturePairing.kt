@@ -214,6 +214,10 @@ internal fun pairingAsks(
             ignoredPendingPairingCount = 0,
             pairingError = null,
             isScanningPairingCode = false,
+            // A pasted link came from the Add Server sheet, a window of its own that would cover the question.
+            isEditingServer = false,
+            editingSavedServer = null,
+            manualEntryDraft = null,
             pairingPicture = asking,
         ),
         Effect.run<AppFeature.Action> {
