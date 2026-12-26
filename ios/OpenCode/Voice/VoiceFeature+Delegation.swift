@@ -63,6 +63,7 @@ extension VoiceFeature {
     let pictureIDs = Set(submission.pictures.map(\.id))
     let target = submission
     let outbox = promptOutbox
+    let spoken = resolvedInstruction
     return .run { send in
       let admission: VoiceWorkAdmission
       do throws(OpenCodeClientError) {
@@ -97,7 +98,7 @@ extension VoiceFeature {
       guard !Task.isCancelled, let sessionID = admission.createdSession?.id ?? target.sessionID, let promptID = admission.promptID else { return }
       await send(.workAdmitted(callID: callID, promptID: promptID, beside: admission.beside))
       if admission.waitsBehindWork {
-        await voiceCall.announce(sessionID, [promptID], BesideWords.passedOn(target.title, resolvedInstruction))
+        await voiceCall.announce(sessionID, [promptID], BesideWords.passedOn(target.title, spoken))
       }
     }
     .cancellable(id: CancelID.workAdmission(callID), cancelInFlight: true)

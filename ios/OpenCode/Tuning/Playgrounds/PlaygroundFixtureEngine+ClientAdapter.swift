@@ -323,6 +323,10 @@ extension PlaygroundFixtureEngine {
           return fork
         }
       },
+      // The playground's computer is older than side chats: offersBeside stays false.
+      makeBeside: { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "No side chat here") },
+      besideNotes: { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "No side chat here") },
+      besideActs: { _, _, _ in [] },
       exportSession: { _, _ in Data("{\"data\":{}}".utf8) },
       historyPage: { [weak self] _, sessionID, cursor in
         await MainActor.run {

@@ -10,7 +10,7 @@ struct BesideTalkTests {
   private nonisolated struct Sent: Equatable, Sendable {
     var sessionID: String
     var text: String
-    var delivery: OpenCodeDelivery
+    var delivery: OpenCodeDelivery?
   }
 
   private final class Engine {
