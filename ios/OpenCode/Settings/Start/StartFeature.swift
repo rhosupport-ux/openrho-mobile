@@ -7,7 +7,8 @@ import Foundation
 /// over to its scanner (`AppFeature+Start.swift`).
 @Reducer
 struct StartFeature {
-  nonisolated enum Page: Int, Equatable, Sendable { case open, show, choose, signIn, connect, link }
+  nonisolated enum Page: Int, Equatable, Sendable { case open, show, choose, signIn, connect, link, may, say }
+  nonisolated enum Way: Equatable, Sendable { case signIn, connect, look }
   nonisolated enum Scene: Int, CaseIterable, Equatable, Sendable { case job, tools, models, keep, hands, server }
   /// With a computer the bar has Home, Chat, Rho and Code, and `thread` is the chat itself;
   /// `look` and `you` are pages reached from Everything. Without one, `chat` is the sample chat.
@@ -27,6 +28,10 @@ struct StartFeature {
     var tab = Tab.thread
     /// The 1.2 bar; set at launch. A lab launch keeps the chat as it was.
     var usesBar = false
+    /// How they want to start, followed after the last step.
+    var way = Way.signIn
+    /// What the phone has said yes to.
+    var allowed: Set<StartPermission> = []
     /// Where the open chat was opened from: Back goes there.
     var cameFrom = Tab.home
     /// Everything, the folder over the Magic Board, is open.
@@ -95,6 +100,10 @@ struct StartFeature {
     case lookAroundTapped
     case tabPicked(Tab)
     case backTapped
+    case wayPicked(Way)
+    case skipTapped
+    case permissionTapped(StartPermission)
+    case permissionAnswered(StartPermission, Bool)
     case folderTapped(Bool)
     case pinTapped(String)
     case cardOpened(String)
@@ -108,6 +117,7 @@ struct StartFeature {
   }
 
   @Dependency(\.haptics) var haptics
+  @Dependency(\.startPermission) var startPermission
 
   var body: some Reducer<State, Action> {
     Reduce(core)
@@ -119,6 +129,30 @@ struct StartFeature {
       state.page = page
       if page == .show { state.scene = .job }
       state.isLookingAround = false
+
+    case .next where state.usesBar:
+      switch state.page {
+      case .show: state.page = .choose
+      case .choose: state.page = .may
+      case .may: state.page = .say
+      default: follow(&state)
+      }
+
+    case let .wayPicked(way):
+      state.way = way
+      haptics.play(.selection)
+
+    case .skipTapped:
+      // Before the choice there is nothing to follow yet.
+      if state.page == .show { state.page = .choose } else { follow(&state) }
+
+    case let .permissionTapped(permission):
+      return .run { [startPermission] send in
+        await send(.permissionAnswered(permission, startPermission(permission)))
+      }
+
+    case let .permissionAnswered(permission, isAllowed):
+      if isAllowed { state.allowed.insert(permission) }
 
     case .next:
       if let next = Scene(rawValue: state.scene.rawValue + 1) { state.scene = next } else { state.page = .choose }
@@ -231,6 +265,19 @@ struct StartFeature {
     return .none
   }
 
+  /// The way the person picked, after the last step.
+  private func follow(_ state: inout State) {
+    switch state.way {
+    case .signIn: state.page = .signIn
+    case .connect: state.page = .connect
+    case .look:
+      state.$answers.withLock { $0.lookedAround = true }
+      state.isLookingAround = true
+      state.tab = .look
+      state.openCard = nil
+    }
+  }
+
   private func goBack(_ state: inout State) {
     switch state.page {
     case .open:
@@ -239,7 +286,11 @@ struct StartFeature {
       if let earlier = Scene(rawValue: state.scene.rawValue - 1) { state.scene = earlier } else { state.page = .open }
     case .choose:
       state.page = .show
-      state.scene = .server
+      state.scene = state.usesBar ? .job : .server
+    case .may:
+      state.page = .choose
+    case .say:
+      state.page = .may
     case .signIn, .connect:
       // From the tabs, back to them.
       if state.answers.lookedAround { state.isLookingAround = true } else { state.page = .choose }

@@ -30,6 +30,8 @@ struct StartView<SignIn: View, Computers: View>: View {
     switch store.page {
     case .open:
       EmptyView()
+    case .show where store.usesBar, .choose where store.usesBar, .may, .say:
+      StartDrawnView(store: store, catalog: catalog)
     case .show:
       StartScenes(store: store, catalog: catalog)
     case .choose:

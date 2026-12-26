@@ -37,3 +37,41 @@ struct BarTests {
     await store.send(.backTapped) { $0.tab = .code }
   }
 }
+
+@MainActor
+struct DrawnStartTests {
+  private func store(_ change: (inout StartFeature.State) -> Void = { _ in }) -> TestStoreOf<StartFeature> {
+    var state = StartFeature.State()
+    state.usesBar = true
+    state.page = .show
+    change(&state)
+    return TestStore(initialState: state) { StartFeature() }
+  }
+
+  @Test
+  func theStepsRunAsDrawnAndEndInTheChosenWay() async {
+    let store = store()
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.next) { $0.page = .choose }
+    await store.send(.wayPicked(.connect)) { $0.way = .connect }
+    await store.send(.next) { $0.page = .may }
+    await store.send(.next) { $0.page = .say }
+    await store.send(.next) { $0.page = .connect }
+  }
+
+  @Test
+  func aNoFromThePhoneLeavesTheSwitchOff() async {
+    let store = store { $0.page = .may }
+    await store.send(.permissionTapped(.hear))
+    await store.receive(\.permissionAnswered)
+    #expect(store.state.allowed.isEmpty)
+  }
+
+  @Test
+  func backWalksTheStepsTheOtherWay() async {
+    let store = store { $0.page = .say }
+    await store.send(.back) { $0.page = .may }
+    await store.send(.back) { $0.page = .choose }
+    await store.send(.back) { $0.page = .show }
+  }
+}
