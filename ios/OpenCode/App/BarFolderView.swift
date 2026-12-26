@@ -27,7 +27,7 @@ struct BarFolderView: View {
               .font(.subheadline.weight(.semibold))
               .frame(maxWidth: .infinity, minHeight: 36)
           }
-          .buttonStyle(HouseButtonStyle(shape: Capsule(), isChosen: part == each))
+          .buttonStyle(HouseButtonStyle(shape: Capsule(), isFilled: part == each))
           .accessibilityAddTraits(part == each ? .isSelected : [])
         }
       }

@@ -215,9 +215,12 @@ struct BarCodeView: View {
         BarSign(name: sign)
         Text(name).font(.footnote.weight(.semibold))
       }
+      .foregroundStyle(ThemePalette.strongText)
       .frame(maxWidth: .infinity, minHeight: 68)
+      .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(ThemePalette.border, lineWidth: 0.5))
+      .contentShape(.rect(cornerRadius: 16))
     }
-    .buttonStyle(HouseButtonStyle(shape: RoundedRectangle(cornerRadius: 16)))
+    .buttonStyle(.plain)
   }
 
   private func chip(_ name: String, isChosen: Bool, action: @escaping () -> Void) -> some View {
@@ -227,7 +230,7 @@ struct BarCodeView: View {
         .padding(.horizontal, 14)
         .frame(minHeight: 34)
     }
-    .buttonStyle(HouseButtonStyle(shape: Capsule(), isChosen: isChosen))
+    .buttonStyle(HouseButtonStyle(shape: Capsule(), isFilled: isChosen, isOutlined: true))
     .accessibilityAddTraits(isChosen ? .isSelected : [])
   }
 }

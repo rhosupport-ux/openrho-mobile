@@ -239,14 +239,17 @@ struct StartDrawnView: View {
   }
 }
 
-/// A card to pick, ringed once it is.
+/// A card to pick: light until it is the chosen one, then black with a silver edge.
 private struct StartChoice: ViewModifier {
   let isChosen: Bool
+  @Environment(\.colorScheme) private var colorScheme
 
   func body(content: Content) -> some View {
     content
-      .background(ThemePalette.canvas, in: .rect(cornerRadius: 20))
-      .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(isChosen ? ThemePalette.strongText : ThemePalette.border, lineWidth: isChosen ? 2 : 0.5))
+      // On black the card's words and signs take their night colours.
+      .environment(\.colorScheme, isChosen ? .dark : colorScheme)
+      .background(isChosen ? HouseInk.ground(colorScheme) : ThemePalette.canvas, in: .rect(cornerRadius: 20))
+      .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(isChosen ? HouseInk.silver : ThemePalette.border, lineWidth: isChosen ? 1.5 : 0.5))
       .contentShape(.rect(cornerRadius: 20))
   }
 }
