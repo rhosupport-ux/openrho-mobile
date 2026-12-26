@@ -1115,6 +1115,7 @@
         "ios/OpenCode/App/BarView.swift",
         "ios/OpenCode/Settings/Start/StartDrawnView.swift",
         "ios/OpenCode/Settings/Start/StartPermissions.swift",
+        "ios/OpenCode/Voice/Rho/RhoOmniAsk.swift",
         "ios/OpenCodeTests/BarTests.swift"
       ]
     }

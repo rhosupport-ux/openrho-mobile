@@ -215,25 +215,19 @@ struct BarCodeView: View {
         BarSign(name: sign)
         Text(name).font(.footnote.weight(.semibold))
       }
-      .foregroundStyle(ThemePalette.strongText)
       .frame(maxWidth: .infinity, minHeight: 68)
-      .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(ThemePalette.border, lineWidth: 0.5))
-      .contentShape(.rect(cornerRadius: 16))
     }
-    .buttonStyle(.plain)
+    .buttonStyle(HouseButtonStyle(shape: RoundedRectangle(cornerRadius: 16)))
   }
 
   private func chip(_ name: String, isChosen: Bool, action: @escaping () -> Void) -> some View {
     Button(action: action) {
       Text(name)
         .font(.footnote.weight(.semibold))
-        .foregroundStyle(isChosen ? ThemePalette.sendButtonForeground : ThemePalette.strongText)
         .padding(.horizontal, 14)
         .frame(minHeight: 34)
-        .background(isChosen ? ThemePalette.sendButtonBackground : ThemePalette.canvas, in: .capsule)
-        .overlay(Capsule().strokeBorder(ThemePalette.border, lineWidth: isChosen ? 0 : 0.5))
     }
-    .buttonStyle(.plain)
+    .buttonStyle(HouseButtonStyle(shape: Capsule(), isChosen: isChosen))
     .accessibilityAddTraits(isChosen ? .isSelected : [])
   }
 }

@@ -20,23 +20,17 @@ struct BarFolderView: View {
         .foregroundStyle(ThemePalette.strongText)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityAddTraits(.isHeader)
-      HStack(spacing: 4) {
+      HStack(spacing: 6) {
         ForEach(FolderCard.Part.allCases, id: \.self) { each in
           Button { part = each; query = "" } label: {
             Text(each.title)
               .font(.subheadline.weight(.semibold))
-              .foregroundStyle(part == each ? ThemePalette.sendButtonForeground : ThemePalette.strongText)
               .frame(maxWidth: .infinity, minHeight: 36)
-              .background { if part == each { Capsule().fill(ThemePalette.sendButtonBackground) } }
-              .contentShape(.capsule)
           }
-          .buttonStyle(.plain)
+          .buttonStyle(HouseButtonStyle(shape: Capsule(), isChosen: part == each))
           .accessibilityAddTraits(part == each ? .isSelected : [])
         }
       }
-      .padding(3)
-      .background(ThemePalette.canvas, in: .capsule)
-      .overlay(Capsule().strokeBorder(ThemePalette.border, lineWidth: 0.5))
       ScrollView {
         if cards.isEmpty {
           Text("Not in the folder. Try another word.")
@@ -135,20 +129,15 @@ struct BarFolderView: View {
         Button { open(card) } label: {
           Text("Open")
             .font(.body.weight(.semibold))
-            .foregroundStyle(ThemePalette.sendButtonForeground)
             .frame(maxWidth: .infinity, minHeight: 48)
-            .background(ThemePalette.sendButtonBackground, in: .capsule)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(HouseButtonStyle(shape: Capsule()))
         Button { start.send(.pinTapped(card.id)) } label: {
           Text(isPinned ? "Take out of the bar" : "Put in the bar")
             .font(.body.weight(.semibold))
-            .foregroundStyle(ThemePalette.strongText)
             .frame(maxWidth: .infinity, minHeight: 48)
-            .overlay(Capsule().strokeBorder(ThemePalette.border, lineWidth: 1))
-            .contentShape(.capsule)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(HouseButtonStyle(shape: Capsule()))
       }
       .padding(20)
     }

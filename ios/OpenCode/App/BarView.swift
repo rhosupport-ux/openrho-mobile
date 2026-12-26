@@ -67,12 +67,9 @@ struct AppBar: View {
           .minimumScaleFactor(0.7)
       }
       .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-      .foregroundStyle(isHere ? ThemePalette.strongText : ThemePalette.secondaryText)
       .frame(maxWidth: .infinity, minHeight: 50)
-      .background { if isHere { Capsule().fill(ThemePalette.border.opacity(0.5)) } }
-      .contentShape(.capsule)
     }
-    .buttonStyle(.plain)
+    .buttonStyle(HouseButtonStyle(shape: Capsule(), isFilled: isHere))
     .accessibilityAddTraits(isHere ? .isSelected : [])
     .accessibilityShowsLargeContentViewer()
   }
@@ -97,11 +94,9 @@ struct BarAskBox: View {
         Button(action: onTalk) {
           Image(systemName: "waveform")
             .font(.system(size: 17, weight: .semibold))
-            .foregroundStyle(ThemePalette.sendButtonForeground)
             .frame(width: 40, height: 40)
-            .background(ThemePalette.sendButtonBackground, in: .circle)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(HouseButtonStyle(shape: Circle()))
         .accessibilityLabel("Talk with Rho")
       }
     }

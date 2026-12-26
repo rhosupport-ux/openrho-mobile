@@ -230,11 +230,9 @@ struct StartDrawnView: View {
       Button { store.send(.next) } label: {
         Text(store.page == .say ? "Start" : "Next")
           .font(.headline)
-          .foregroundStyle(ThemePalette.sendButtonForeground)
           .frame(maxWidth: .infinity, minHeight: 52)
-          .background(ThemePalette.sendButtonBackground, in: .capsule)
       }
-      .buttonStyle(.plain)
+      .buttonStyle(HouseButtonStyle(shape: Capsule()))
     }
     .padding(.horizontal, 20)
     .padding(.vertical, 12)
