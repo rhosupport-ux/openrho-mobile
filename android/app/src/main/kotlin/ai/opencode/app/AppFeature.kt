@@ -54,6 +54,7 @@ import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.ConnectionFailureDetail
 import ai.opencode.server.ConnectionRoute
 import ai.opencode.server.LocalNetworkPermission
+import ai.opencode.server.PAIRING_PICTURES
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.OpenCodeClientError
@@ -103,6 +104,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val start: StartFeature.State = StartFeature.State(),
         /** How the onboarding's last redeemed pairing arrives, so Try Again still lands it as the first (or a new) computer. */
         val resonanceRetryArrival: PairingArrival? = null,
+        /** The pairing picture over the app. */
+        val pairingPicture: PairingPictureState? = null,
         /** The phone's client tools' socket (Share Screen with Agents and the other call tools). */
         val clientTools: ClientToolsFeature.State = ClientToolsFeature.State(),
         /** Its second socket, for a call's delegator session in another directory. */
@@ -537,6 +540,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object ScannerDismissed : Action
         data object PastePairingCodeTapped : Action
         data class PairingCodeScanned(val text: String) : Action
+        /** "Yes, same picture". Only now is the code redeemed. */
+        data object PairingPictureConfirmed : Action
+        /** "No, stop": nothing was redeemed. */
+        data object PairingPictureRejected : Action
+        /** The claw has stood. */
+        data object PairingPictureDone : Action
         data class PairingURLOpened(val url: String) : Action
         data class PairingConfirmed(val id: String) : Action
         data class PairingCancelled(val id: String) : Action
@@ -745,6 +754,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         Action.PastePairingCodeTapped -> pastePairingCode(state)
         is Action.PairingCodeScanned -> pairingCodeScanned(state, action.text)
+        Action.PairingPictureConfirmed -> pairingPictureConfirmed(state)
+        Action.PairingPictureRejected, Action.PairingPictureDone -> Reduced(state.copy(pairingPicture = null))
         is Action.PairingURLOpened -> {
             LaunchBloomController.completeColdLaunch()
             requestPairing(action.url, state)
@@ -1034,7 +1045,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
      * the press; the onboarding's camera lock has already answered with its own haptic. [naming]
      * replaces the link's own name for the computer.
      */
-    internal fun pair(state: State, text: String, tap: Boolean, naming: String? = null): Reduced<State, Action> {
+    internal fun pair(state: State, text: String, tap: Boolean, naming: String? = null, seen: Boolean = false): Reduced<State, Action> {
         LaunchBloomController.completeColdLaunch()
         SystemAction.fromChatLink(text)?.let { link ->
             if (tap) dependency(HapticsClient).play(Haptic.tap)
@@ -1042,6 +1053,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             // Opened over Home, Home carries on.
             val closing = if (closed.home == null) cancelConnection(closed) else Reduced(closed)
             return Reduced(closing.state, Effect.concatenate(closing.effect, Effect.send(Action.SystemActionReceived(link))))
+        }
+        if (!seen) {
+            // A computer that draws a picture names it in its code: the person compares before anything is redeemed.
+            val link = validatePairing(text).getOrNull()
+            val picture = PAIRING_PICTURES.indexOf(link?.picture)
+            if (link != null && picture >= 0) return pairingAsks(state, link, PairingPictureState(picture, text, naming), tap)
         }
         val next = leaveHome(
             state.copy(
@@ -1078,6 +1095,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
             return Reduced(
                 state.copy(
+                    pairingPicture = null,
                     connectionAttempt = null,
                     connection = failed(clientError, attempt.server, FailureContext.of(attempt.server, FailureContext.Phase.Pair, action.attemptID, clientError.connectionFailures)),
                 ),
@@ -1100,6 +1118,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             // A form's attempt fails in the form, over the Home it kept.
             return Reduced(
                 state.copy(
+                    pairingPicture = null,
                     connectionAttempt = null,
                     connection = failed(clientError, attempt.server, FailureContext.of(attempt.server, FailureContext.Phase.Connect, action.attemptID, clientError.connectionFailures)),
                     home = state.home?.copy(switchingTo = null),

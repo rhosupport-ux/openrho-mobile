@@ -1,5 +1,8 @@
 package ai.opencode.app
 
+import java.util.UUID
+import ai.opencode.server.PairingPictureClient
+import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
@@ -186,3 +189,51 @@ internal fun unusableAddressMessage(unusable: OpenCodePairingLink.UnusableAddres
 
 internal val loopbackPairingMessage: String
     get() = localized(R.string.app_pairing_loopback, ThisDevice.casualName)
+
+/** The picture over the app. [text] is the code as read, never logged; null for a computer of the account, which only plays. */
+data class PairingPictureState(val picture: Int, val text: String?, val naming: String? = null, val confirmed: Boolean = false) {
+    override fun toString() = "PairingPictureState(picture=$picture, confirmed=$confirmed)"
+}
+
+/** A code whose computer draws a picture: tell it the code was read, and ask. Nothing is redeemed. */
+internal fun pairingAsks(
+    state: AppFeature.State,
+    link: OpenCodePairingLink,
+    asking: PairingPictureState,
+    tap: Boolean,
+): Reduced<AppFeature.State, AppFeature.Action> {
+    // The camera may still see the code it just read.
+    if (state.pairingPicture != null) return Reduced(state)
+    if (tap) dependency(HapticsClient).play(Haptic.tap)
+    val computer = dependency(PairingPictureClient)
+    val localNetwork = dependency(LocalNetworkPermission)
+    return Reduced(
+        state.copy(
+            pasteError = null,
+            pendingPairing = null,
+            ignoredPendingPairingCount = 0,
+            pairingError = null,
+            isScanningPairingCode = false,
+            pairingPicture = asking,
+        ),
+        Effect.run<AppFeature.Action> {
+            if (localNetwork.blocks(link.server)) localNetwork.request()
+            computer.seen(link)
+        },
+    )
+}
+
+internal fun AppFeature.pairingPictureConfirmed(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
+    val asking = state.pairingPicture?.takeUnless { it.confirmed } ?: return Reduced(state)
+    val text = asking.text ?: return Reduced(state)
+    return pair(state.copy(pairingPicture = asking.copy(confirmed = true)), text, tap = true, naming = asking.naming, seen = true)
+}
+
+private val phoneDeviceKey = SharedKey.appStorage("pairing-phone-id", "")
+
+/** This install's id for the shared picture table, made the first time. */
+internal fun phoneDeviceID(): String {
+    val kept = shared(phoneDeviceKey)
+    if (kept.value.isEmpty()) kept.set(UUID.randomUUID().toString())
+    return kept.value
+}

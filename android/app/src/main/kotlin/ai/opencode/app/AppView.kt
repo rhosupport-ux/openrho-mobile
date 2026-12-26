@@ -52,6 +52,7 @@ import ai.opencode.feature.drawer.HomeFloatingCallWindow
 import ai.opencode.feature.drawer.HomeView
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
 import ai.opencode.feature.media.MediaView
+import ai.opencode.feature.settings.pairing.PairingPictureScreen
 import ai.opencode.feature.settings.servers.PairingScannerView
 import ai.opencode.feature.system.clienttools.ClientToolsFeature
 import ai.opencode.feature.transcript.TranscriptMediaProviders
@@ -231,6 +232,18 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isScanning && !showsResonance) PairingScannerPresenter(store)
             if (showsAccount) AccountSheet(store) { store.send(AppFeature.Action.Account(AccountAction.Closed)) }
             AppAlerts(store, showsResonance)
+            // Over everything: the same picture as on the computer, then the claw.
+            val pairing by store.observe { it.pairingPicture }
+            pairing?.let { shown ->
+                PairingPictureScreen(
+                    picture = shown.picture,
+                    asks = shown.text != null,
+                    answeredYes = shown.confirmed,
+                    onYes = { store.send(AppFeature.Action.PairingPictureConfirmed) },
+                    onNo = { store.send(AppFeature.Action.PairingPictureRejected) },
+                    onDone = { store.send(AppFeature.Action.PairingPictureDone) },
+                )
+            }
         }
         }
     }
