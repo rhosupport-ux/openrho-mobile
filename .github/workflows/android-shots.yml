@@ -1,0 +1,51 @@
+# Temporary: pictures of the debug app on the runner's own emulator. Never merged.
+name: Android shots (temporary)
+on:
+  push:
+    branches: [chore/android-shots]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: android-shots
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with: { packages: platform-tools }
+      - name: The APK the check built
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh run download "$(cat .github/shots-run)" -R "$GITHUB_REPOSITORY" -n app-debug -D apk
+      - name: Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          yes | sdkmanager "emulator" "system-images;android-34;google_apis;x86_64" "build-tools;37.0.0" > /dev/null
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n shots -k "system-images;android-34;google_apis;x86_64" -d pixel_7
+          nohup "$ANDROID_HOME/emulator/emulator" -avd shots -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$HOME/emu.log" 2>&1 &
+          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+      - name: A computer to pair with
+        run: |
+          npm install -g opencode-ai > /dev/null
+          mkdir -p "$HOME/bakery" && cd "$HOME/bakery" && git init -q && echo '<h1>Maple Street Bakery</h1>' > index.html && git add . && git -c user.name=shots -c user.email=shots@localhost commit -qm start
+          nohup opencode serve --hostname 0.0.0.0 --port 4096 > "$HOME/opencode.log" 2>&1 &
+      - name: Pictures
+        run: |
+          timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 3; done' || { tail -30 "$HOME/emu.log"; exit 1; }
+          adb shell 'wm size 1080x2400; wm density 420; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; settings put secure show_ime_with_hard_keyboard 0'
+          package=$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump packagename apk/app-debug.apk)
+          adb install -g apk/app-debug.apk
+          adb shell pm revoke "$package" android.permission.CAMERA || true
+          python3 .github/shots.py "$package"
+          head -c 3000 "$HOME/opencode.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with: { name: shots, path: out, retention-days: 3 }
