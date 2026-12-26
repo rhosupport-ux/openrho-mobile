@@ -27,7 +27,7 @@ struct BarFolderView: View {
               .font(.subheadline.weight(.semibold))
               .frame(maxWidth: .infinity, minHeight: 36)
           }
-          .buttonStyle(HouseButtonStyle(shape: Capsule(), isFilled: part == each))
+          .buttonStyle(RhoChoiceStyle(isChosen: part == each))
           .accessibilityAddTraits(part == each ? .isSelected : [])
         }
       }
@@ -128,16 +128,16 @@ struct BarFolderView: View {
         Text(card.does).foregroundStyle(ThemePalette.secondaryText)
         Button { open(card) } label: {
           Text("Open")
-            .font(.body.weight(.semibold))
-            .frame(maxWidth: .infinity, minHeight: 48)
+            .frame(maxWidth: .infinity)
         }
-        .buttonStyle(HouseButtonStyle(shape: Capsule()))
+        .buttonStyle(RhoButtonStyle())
+        .controlSize(.large)
         Button { start.send(.pinTapped(card.id)) } label: {
           Text(isPinned ? "Take out of the bar" : "Put in the bar")
-            .font(.body.weight(.semibold))
-            .frame(maxWidth: .infinity, minHeight: 48)
+            .frame(maxWidth: .infinity)
         }
-        .buttonStyle(HouseButtonStyle(shape: Capsule()))
+        .buttonStyle(RhoButtonStyle())
+        .controlSize(.large)
       }
       .padding(20)
     }

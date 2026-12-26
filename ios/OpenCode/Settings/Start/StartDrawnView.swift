@@ -229,10 +229,10 @@ struct StartDrawnView: View {
       }
       Button { store.send(.next) } label: {
         Text(store.page == .say ? "Start" : "Next")
-          .font(.headline)
-          .frame(maxWidth: .infinity, minHeight: 52)
+          .frame(maxWidth: .infinity)
       }
-      .buttonStyle(HouseButtonStyle(shape: Capsule()))
+      .buttonStyle(RhoButtonStyle())
+      .controlSize(.large)
     }
     .padding(.horizontal, 20)
     .padding(.vertical, 12)
@@ -248,8 +248,8 @@ private struct StartChoice: ViewModifier {
     content
       // On black the card's words and signs take their night colours.
       .environment(\.colorScheme, isChosen ? .dark : colorScheme)
-      .background(isChosen ? HouseInk.ground(colorScheme) : ThemePalette.canvas, in: .rect(cornerRadius: 20))
-      .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(isChosen ? HouseInk.silver : ThemePalette.border, lineWidth: isChosen ? 1.5 : 0.5))
+      .background(isChosen ? ThemePalette.chosenBackground : ThemePalette.canvas, in: .rect(cornerRadius: 20))
+      .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(isChosen ? ThemePalette.buttonEdge : ThemePalette.border, lineWidth: isChosen ? 1.5 : 0.5))
       .contentShape(.rect(cornerRadius: 20))
   }
 }

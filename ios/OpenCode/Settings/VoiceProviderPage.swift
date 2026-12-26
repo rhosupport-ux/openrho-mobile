@@ -86,7 +86,7 @@ struct VoiceProviderDetailPage: View {
         ForEach(catalog.others) { other in
           VoiceProviderListRow(option: other, showsStatus: false) {
             Button("Use") { use(other) }
-              .buttonStyle(.bordered)
+              .buttonStyle(RhoButtonStyle())
               .buttonBorderShape(.capsule)
               .controlSize(.small)
               .frame(minHeight: 44)

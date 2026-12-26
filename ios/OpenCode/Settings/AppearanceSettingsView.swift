@@ -25,6 +25,7 @@ struct AppearanceSettingsView: View {
   @Environment(\.colorSchemeContrast) private var contrast
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
+  @Shared(.buttonLook) private var buttonLook = .black
 
   init(send: @escaping (HomeFeature.SettingsAction) -> Void = { _ in }) {
     self.send = send
@@ -39,6 +40,16 @@ struct AppearanceSettingsView: View {
       appearance: appearanceColorScheme,
       system: systemColorScheme,
       contrast: contrast
+    )
+  }
+
+  private var buttonSelection: Binding<ButtonLook> {
+    Binding(
+      get: { buttonLook },
+      set: { next in
+        $buttonLook.withLock { $0 = next }
+        ThemePalette.applyToWindows(theme: appTheme, colorScheme: appearanceColorScheme, animated: true)
+      }
     )
   }
 
@@ -70,6 +81,22 @@ struct AppearanceSettingsView: View {
         .listRowBackground(surface.groupedCard)
       } header: {
         Text("Mode")
+          .foregroundStyle(surface.secondaryText)
+      }
+
+      Section {
+        NavigationLink("My board") { MyBoardSettingsView() }
+          .foregroundStyle(surface.primaryText)
+          .frame(minHeight: 44)
+          .accessibilityIdentifier("appearance-board-row")
+          .listRowBackground(surface.groupedCard)
+        RhoChoice(values: ButtonLook.allCases, chosen: buttonSelection) { $0 == .black ? "Black" : "Silver" }
+          .accessibilityElement(children: .contain)
+          .accessibilityLabel("Buttons")
+          .accessibilityIdentifier("appearance-button-look")
+        .listRowBackground(surface.groupedCard)
+      } header: {
+        Text("Board and buttons")
           .foregroundStyle(surface.secondaryText)
       }
 

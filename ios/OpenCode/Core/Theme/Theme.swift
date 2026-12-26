@@ -306,6 +306,44 @@ nonisolated struct ThemeDefinition: Equatable, Identifiable, Sendable {
   }
 }
 
+/// Buttons and chips: black unless the person picked silver.
+nonisolated enum ButtonLook: String, CaseIterable, Sendable {
+  case black, silver
+}
+
+nonisolated struct ButtonLookTrait: UITraitDefinition {
+  static let defaultValue = ButtonLook.black
+  static let affectsColorAppearance = true
+}
+
+extension UITraitCollection {
+  nonisolated var buttonLook: ButtonLook { self[ButtonLookTrait.self] }
+}
+
+extension UIMutableTraits {
+  nonisolated var buttonLook: ButtonLook {
+    get { self[ButtonLookTrait.self] }
+    set { self[ButtonLookTrait.self] = newValue }
+  }
+}
+
+private struct ButtonLookEnvironmentKey: UITraitBridgedEnvironmentKey {
+  static let defaultValue = ButtonLook.black
+  static func read(from traitCollection: UITraitCollection) -> ButtonLook { traitCollection.buttonLook }
+  static func write(to mutableTraits: inout UIMutableTraits, value: ButtonLook) { mutableTraits.buttonLook = value }
+}
+
+extension EnvironmentValues {
+  var buttonLook: ButtonLook {
+    get { self[ButtonLookEnvironmentKey.self] }
+    set { self[ButtonLookEnvironmentKey.self] = newValue }
+  }
+}
+
+extension SharedKey where Self == AppStorageKey<ButtonLook>.Default {
+  nonisolated static var buttonLook: Self { Self[.appStorage("appearance-button-look"), default: .black] }
+}
+
 /// Propagates the active `AppTheme` through UIKit's trait system with
 /// `affectsColorAppearance = true` so dynamic `UIColor` providers re-resolve
 /// in place across all hosted cells and views without tearing down cells.
@@ -625,17 +663,25 @@ nonisolated enum ThemePalette {
   )
   static let orb = Color(uiColor: uiOrb)
 
-  static let uiSendButtonBackground = dynamicColor(
-    system: { UIColor.label.resolvedColor(with: $0) },
-    themed: { variant, _ in variant.accent }
-  )
+  private static let black = UIColor(white: 0.02, alpha: 1)
+  private static let silver = UIColor(red: 0.776, green: 0.784, blue: 0.804, alpha: 1)
+
+  static let uiSendButtonBackground = UIColor { traits in traits.buttonLook == .silver ? silver : black }
   static let sendButtonBackground = Color(uiColor: uiSendButtonBackground)
 
-  static let uiSendButtonForeground = dynamicColor(
-    system: { UIColor.systemBackground.resolvedColor(with: $0) },
-    themed: { variant, _ in variant.accent.highContrastForeground }
-  )
+  static let uiSendButtonForeground = UIColor { traits in traits.buttonLook == .silver ? black : .white }
   static let sendButtonForeground = Color(uiColor: uiSendButtonForeground)
+
+  /// The chosen one of a few: black by day, a lifted dark ground after dark.
+  static let chosenBackground = Color(uiColor: UIColor { traits in
+    traits.buttonLook == .silver ? silver : traits.userInterfaceStyle == .dark ? UIColor(white: 0.15, alpha: 1) : black
+  })
+
+  /// The thin silver edge every button and chip wears.
+  static let buttonEdge = Color(.sRGB, red: 0.6, green: 0.62, blue: 0.66, opacity: 1)
+  /// Silver grey with black letters, only under the finger.
+  static let pressedSilver = Color(uiColor: silver)
+  static let pressedSilverInk = Color(uiColor: black)
 
   static let uiLink = dynamicColor(
     system: { UIColor.tintColor.resolvedColor(with: $0) },
@@ -759,8 +805,12 @@ nonisolated enum ThemePalette {
         let hasOverride = window.traitOverrides.contains(AppThemeTrait.self)
         let themeChanged = !hasOverride || window.traitOverrides.appTheme != theme || window.traitCollection.appTheme != theme
         let styleChanged = window.overrideUserInterfaceStyle != style
-        guard themeChanged || styleChanged else { continue }
+        @Shared(.buttonLook) var buttonLook = .black
+        let look = buttonLook
+        let lookChanged = window.traitCollection.buttonLook != look
+        guard themeChanged || styleChanged || lookChanged else { continue }
         let apply = {
+          window.traitOverrides.buttonLook = look
           window.traitOverrides.appTheme = theme
           window.overrideUserInterfaceStyle = style
           // Buttons, links, and sheets take the theme's accent, not system blue.

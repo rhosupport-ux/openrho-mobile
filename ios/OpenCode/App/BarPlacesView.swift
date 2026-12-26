@@ -230,7 +230,7 @@ struct BarCodeView: View {
         .padding(.horizontal, 14)
         .frame(minHeight: 34)
     }
-    .buttonStyle(HouseButtonStyle(shape: Capsule(), isFilled: isChosen, isOutlined: true))
+    .buttonStyle(RhoChoiceStyle(isChosen: isChosen))
     .accessibilityAddTraits(isChosen ? .isSelected : [])
   }
 }

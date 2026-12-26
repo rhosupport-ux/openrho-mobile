@@ -100,7 +100,7 @@ struct AgentChip: View {
           .accessibilityHidden(true)
       }
       .font(.subheadline.weight(.medium))
-      .foregroundStyle(.secondary)
+      .modifier(RhoChip())
       // A menu takes touches across its label's frame, whatever its content
       // shape says: the whole menu moves its target down and its ink back.
       .offset(y: -ComposerLayout.pickerTargetDrop)

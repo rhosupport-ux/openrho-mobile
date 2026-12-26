@@ -95,8 +95,7 @@ struct CatchUpChrome: View {
               .minimumScaleFactor(0.75)
               .frame(maxWidth: .infinity)
           }
-          .openCodePrimaryButton(ownTint: true)
-          .tint(Color(uiColor: CatchUpMetrics.readControlColor))
+          .openCodePrimaryButton()
           .dynamicTypeSize(...DynamicTypeSize.accessibility1)
           .accessibilityShowsLargeContentViewer {
             Text(doneTitle)

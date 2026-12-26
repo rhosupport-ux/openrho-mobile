@@ -71,6 +71,7 @@ struct SessionView: View {
   @State var showsFileImporter = false
   @State var showsFilesNeedUpdate = false
   @State var showsChatConnectors = false
+  @State var showsChanges = false
   @State var showsAllPhotos = false
   @State var allPhotosSelection: [PhotosPickerItem] = []
   @State var allPhotosSeedIDs: Set<String> = []
@@ -423,6 +424,9 @@ struct SessionView: View {
     .modifier(TalkSetupSheet(store: store))
     .sheet(isPresented: $showsChatConnectors) {
       ChatConnectorsSheet(store: store)
+    }
+    .sheet(isPresented: $showsChanges) {
+      if let sessionID = store.session?.id { SessionChangesView(server: store.server, sessionID: sessionID) }
     }
     .modifier(FilesNeedUpdateAlert(isPresented: $showsFilesNeedUpdate) {
       store.send(.fileSupportRetried)

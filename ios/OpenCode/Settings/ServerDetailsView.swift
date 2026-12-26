@@ -422,21 +422,15 @@ struct CapsuleActionStyle: ButtonStyle {
   let kind: Kind
 
   func makeBody(configuration: Configuration) -> some View {
-    let (fill, text): (Color, Color) = switch kind {
-    case .prominent: (ThemePalette.accent, ThemePalette.onAccent)
-    case .inverse: (Color(.label), Color(.systemBackground))
-    case .tinted: (ThemePalette.accent.opacity(0.15), ThemePalette.accent)
-    case .neutral: (Color(.tertiarySystemFill), .primary)
-    }
     configuration.label
       .font(.subheadline.weight(.semibold))
       .lineLimit(1)
       .minimumScaleFactor(0.75)
-      .foregroundStyle(text)
       .padding(.horizontal, 14)
       .padding(.vertical, 6)
       .frame(minHeight: 32)
-      .background(fill, in: .capsule)
+      // Every kind looks the same: a button is black.
+      .modifier(RhoFill(shape: Capsule(), isPressed: configuration.isPressed))
       .motionPressEffect(configuration.isPressed)
       .frame(minHeight: 44)
       .contentShape(.rect)

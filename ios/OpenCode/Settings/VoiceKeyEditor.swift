@@ -43,7 +43,7 @@ struct VoiceKeyEditor: View {
     let verifyButton = Button("Verify") {
       store.send(.verifyKeyTapped)
     }
-    .buttonStyle(.bordered)
+    .buttonStyle(RhoButtonStyle())
     .controlSize(.small)
     .frame(minHeight: 44)
     .disabled(store.activeAPIKey.isEmpty || store.isCheckingKey)

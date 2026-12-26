@@ -80,8 +80,7 @@ struct PlanSection: View {
           Text("Get \(offer.name)")
         }
       }
-      .openCodeAccentLabel()
-      .buttonStyle(.borderedProminent)
+      .buttonStyle(RhoButtonStyle())
       .controlSize(.large)
       .disabled(isBusy)
       .accessibilityIdentifier("plan-get-\(offer.name)")

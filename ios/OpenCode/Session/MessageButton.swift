@@ -103,6 +103,7 @@ struct MessageButtonLabel: View {
     .foregroundStyle(control.foreground)
     .frame(width: diameter, height: diameter)
     .background(control.background, in: .circle)
+    .overlay { if control != .mic { Circle().strokeBorder(ThemePalette.buttonEdge, lineWidth: 1) } }
     // The disc and its shape dim as one.
     .compositingGroup()
     .opacity(isOff ? ComposerTunables.emptySendOpacity.value : 1)

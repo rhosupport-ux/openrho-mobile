@@ -79,9 +79,15 @@ nonisolated struct StateSymbolDrawings: Decodable, Sendable {
     symbols = try values.decode([String: [String: Drawing]].self, forKey: .symbols)
   }
 
-  static let shared: StateSymbolDrawings? = Bundle.main.url(forResource: "state-symbols", withExtension: "json")
-    .flatMap { try? Data(contentsOf: $0) }
-    .flatMap { try? JSONDecoder().decode(StateSymbolDrawings.self, from: $0) }
+  static let shared = load("state-symbols")
+  /// The step signs of the calm chat stream (`shared/step-signs`).
+  static let steps = load("step-signs")
+
+  private static func load(_ file: String) -> StateSymbolDrawings? {
+    Bundle.main.url(forResource: file, withExtension: "json")
+      .flatMap { try? Data(contentsOf: $0) }
+      .flatMap { try? JSONDecoder().decode(StateSymbolDrawings.self, from: $0) }
+  }
 
   func cut(size: Double) -> Cut {
     size >= sizes["big"] ?? 40 ? .big : size >= sizes["middle"] ?? 20 ? .middle : .small

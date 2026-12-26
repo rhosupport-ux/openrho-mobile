@@ -443,6 +443,9 @@ extension SessionView {
           Button("Markdown") { store.send(.sessionMenu(.exportTapped(.markdown, title: title))) }
           Button("JSON") { store.send(.sessionMenu(.exportTapped(.json, title: title))) }
         }
+        Button("Changes", systemImage: "plusminus") { showsChanges = true }
+          .disabled(store.session == nil)
+          .accessibilityIdentifier("session-menu-changes")
         Button("Files", systemImage: "folder") { store.send(.filesPageTapped) }
           .accessibilityIdentifier("session-menu-files")
         Button("Media", systemImage: "photo.on.rectangle") { store.send(.sessionMediaTapped) }

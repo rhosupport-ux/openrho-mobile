@@ -130,13 +130,15 @@ struct PairingPictureView: View {
       Spacer()
       if asks {
         Button { accept() } label: {
-          Text("Yes, same picture").font(.headline).frame(maxWidth: .infinity, minHeight: 52)
+          Text("Yes, same picture").frame(maxWidth: .infinity)
         }
-        .buttonStyle(HouseButtonStyle(shape: Capsule()))
+        .buttonStyle(RhoButtonStyle())
+        .controlSize(.large)
         Button { answered(false) } label: {
-          Text("No, stop").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
+          Text("No, stop").frame(maxWidth: .infinity)
         }
-        .buttonStyle(HouseButtonStyle(shape: Capsule()))
+        .buttonStyle(RhoButtonStyle())
+        .controlSize(.large)
       }
     }
     .disabled(clawed > 0)

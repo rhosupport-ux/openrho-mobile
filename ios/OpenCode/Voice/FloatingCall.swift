@@ -498,11 +498,12 @@ private struct FloatingCallSurface: View {
 
   private func callButtonLook(size: CGSize, angle: Double) -> some View {
     Circle()
-      .fill(Color(.label))
+      .fill(ThemePalette.sendButtonBackground)
+      .overlay { Circle().strokeBorder(ThemePalette.buttonEdge, lineWidth: 1) }
       .overlay {
         Image(systemName: "phone.fill")
           .font(.body.weight(.medium))
-          .foregroundStyle(Color(.systemBackground))
+          .foregroundStyle(ThemePalette.sendButtonForeground)
           .rotationEffect(.radians(angle))
       }
       .frame(width: max(0, size.width), height: max(0, size.height))

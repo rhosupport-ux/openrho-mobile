@@ -263,7 +263,8 @@ extension SessionView {
         foreground: micLeads ? ThemePalette.sendButtonForeground : .secondary,
         background: micLeads ? AnyShapeStyle(ThemePalette.sendButtonBackground) : AnyShapeStyle(Color.clear),
         reducedMotion: reducedMotion,
-        isLarge: micLeads
+        isLarge: micLeads,
+        isEdged: micLeads
       )
     }
     .accessibilityLabel("Dictate message")
@@ -443,7 +444,8 @@ extension SessionView {
           font: .body.weight(.medium),
           foreground: ThemePalette.sendButtonForeground,
           background: AnyShapeStyle(ThemePalette.sendButtonBackground),
-          reducedMotion: reducedMotion
+          reducedMotion: reducedMotion,
+          isEdged: true
         )
       }
       .buttonStyle(.plain)

@@ -142,7 +142,7 @@ struct ShellOutputView: View {
           }
           .padding(.vertical, 6)
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(RhoButtonStyle())
         .buttonBorderShape(.capsule)
         .tint(ThemePalette.stopped)
         .disabled(store.isStopping)

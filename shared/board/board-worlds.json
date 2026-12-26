@@ -1,0 +1,602 @@
+{
+ "worlds": [
+  {
+   "id": "rings",
+   "name": "Rings",
+   "day": {
+    "sky": [
+     "#deccfa",
+     "#c9defa",
+     "#e8cceb",
+     "#fccccc"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#ffffff"
+    ],
+    "strength": 0,
+    "size": 0.95,
+    "shape": "rings"
+   },
+   "night": {
+    "sky": [
+     "#1b1742",
+     "#2b2a5e",
+     "#321a50",
+     "#4b2352"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#8b6bb8",
+     "#c4809c",
+     "#eaa283"
+    ],
+    "strength": 1,
+    "size": 0.95,
+    "shape": "rings"
+   }
+  },
+  {
+   "id": "black",
+   "name": "Black",
+   "day": {
+    "sky": [
+     "#F4F4F6",
+     "#ECECEF",
+     "#F7F7F9",
+     "#E6E6EA"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#B9BCC4",
+     "#9A9EA8",
+     "#6F737C"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   },
+   "night": {
+    "sky": [
+     "#060608",
+     "#0A0A0D",
+     "#101014",
+     "#08080A"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#4A4D55",
+     "#8F949E",
+     "#E9EBEF"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   }
+  },
+  {
+   "id": "sea",
+   "name": "Night sea",
+   "day": {
+    "sky": [
+     "#CFE6EC",
+     "#BFDDE8",
+     "#DDEFF0",
+     "#B5D3E2"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#5D9DB2",
+     "#3F7F98",
+     "#FFFFFF"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   },
+   "night": {
+    "sky": [
+     "#03121C",
+     "#052635",
+     "#0A3947",
+     "#041E2C"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#245F75",
+     "#4FA6B8",
+     "#B9EEF0"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   }
+  },
+  {
+   "id": "paper",
+   "name": "Paper",
+   "day": {
+    "sky": [
+     "#F6F0E4",
+     "#F1E9DA",
+     "#FAF6EE",
+     "#EADFCB"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#8C7F69",
+     "#5F5545",
+     "#B49F7D"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "braille"
+   },
+   "night": {
+    "sky": [
+     "#17140F",
+     "#1E1A13",
+     "#28221A",
+     "#14110C"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#7A6E59",
+     "#B9A988",
+     "#EFE4CC"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "braille"
+   }
+  },
+  {
+   "id": "snow",
+   "name": "First snow",
+   "day": {
+    "sky": [
+     "#DDE8F2",
+     "#CFDDEC",
+     "#EAF1F7",
+     "#C3D4E6"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#FFFFFF"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings",
+    "falls": {
+     "colors": [
+      "#FFFFFF"
+     ],
+     "amount": 0.6,
+     "speed": 0.7,
+     "size": 1.1,
+     "sway": 1.2
+    }
+   },
+   "night": {
+    "sky": [
+     "#0B1526",
+     "#122137",
+     "#1B2E49",
+     "#0D1A2E"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#5C7698",
+     "#9FB6D3",
+     "#FFFFFF"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings",
+    "falls": {
+     "colors": [
+      "#FFFFFF",
+      "#DCE9F7"
+     ],
+     "amount": 0.6,
+     "speed": 0.7,
+     "size": 1.1,
+     "sway": 1.2
+    }
+   }
+  },
+  {
+   "id": "neon",
+   "name": "Neon night",
+   "day": {
+    "sky": [
+     "#F0DDF0",
+     "#DDDDF8",
+     "#FBE1EA",
+     "#D3E6F6"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#E0457F",
+     "#7A5CE0",
+     "#1FA3C4"
+    ],
+    "strength": 1,
+    "size": 1,
+    "shape": "rings"
+   },
+   "night": {
+    "sky": [
+     "#0A0616",
+     "#140A2A",
+     "#1D0A2C",
+     "#07101F"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#FF3D81",
+     "#8A5CFF",
+     "#35E0FF"
+    ],
+    "strength": 1,
+    "size": 1,
+    "shape": "rings"
+   }
+  },
+  {
+   "id": "garden",
+   "name": "Garden",
+   "day": {
+    "sky": [
+     "#E1EBD2",
+     "#D2E3C6",
+     "#F0F0DA",
+     "#C6DAB9"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#6E9A5B",
+     "#D28A8F",
+     "#FFFFFF"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings",
+    "falls": {
+     "colors": [
+      "#F2B8BC",
+      "#F6DDA2"
+     ],
+     "amount": 0.32,
+     "speed": 0.45,
+     "size": 0.9,
+     "sway": 2.2
+    }
+   },
+   "night": {
+    "sky": [
+     "#07150C",
+     "#0D2214",
+     "#16301A",
+     "#0A1A10"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#3E7A4E",
+     "#A5C86B",
+     "#F4D98A"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings",
+    "falls": {
+     "colors": [
+      "#F2B8BC",
+      "#F6DDA2"
+     ],
+     "amount": 0.32,
+     "speed": 0.45,
+     "size": 0.9,
+     "sway": 2.2
+    }
+   }
+  },
+  {
+   "id": "blue",
+   "name": "Blueprint",
+   "day": {
+    "sky": [
+     "#DCE6F7",
+     "#CBDAF3",
+     "#E8EEFA",
+     "#BFD0EE"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#2B57A8",
+     "#4C78C6",
+     "#1D3F85"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "round"
+   },
+   "night": {
+    "sky": [
+     "#0A2458",
+     "#0C2C6B",
+     "#103680",
+     "#081D49"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#5F86CE",
+     "#A9C1EE",
+     "#FFFFFF"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "round"
+   }
+  },
+  {
+   "id": "dawn",
+   "name": "Desert dawn",
+   "day": {
+    "sky": [
+     "#F7E1CF",
+     "#F3D3C0",
+     "#FBEDDD",
+     "#EBC2B0"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#C97B5A",
+     "#E3A57E",
+     "#FFFFFF"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   },
+   "night": {
+    "sky": [
+     "#1E1014",
+     "#2E161A",
+     "#43211F",
+     "#1A0E16"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#8F4A3E",
+     "#D98A5E",
+     "#FFD9A8"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   }
+  },
+  {
+   "id": "leaves",
+   "name": "Autumn",
+   "day": {
+    "sky": [
+     "#F3E4CC",
+     "#EDD6B2",
+     "#F8EFDD",
+     "#E2C49A"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#B4632A",
+     "#D99A3A",
+     "#8A3E1E"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings",
+    "falls": {
+     "colors": [
+      "#D9822B",
+      "#B4481E",
+      "#F2B544"
+     ],
+     "amount": 0.34,
+     "speed": 0.8,
+     "size": 1.05,
+     "sway": 2.6
+    }
+   },
+   "night": {
+    "sky": [
+     "#160D07",
+     "#22130A",
+     "#33200F",
+     "#120B08"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#8C4A1F",
+     "#D9822B",
+     "#F6C65B"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings",
+    "falls": {
+     "colors": [
+      "#D9822B",
+      "#B4481E",
+      "#F2B544"
+     ],
+     "amount": 0.34,
+     "speed": 0.8,
+     "size": 1.05,
+     "sway": 2.6
+    }
+   }
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "day": {
+    "sky": [
+     "#D9EFE6",
+     "#CFE3F0",
+     "#E4F3E6",
+     "#D9D3EF"
+    ],
+    "veils": [
+     1,
+     1
+    ],
+    "dots": [
+     "#2E9E7A",
+     "#5C7FC9",
+     "#FFFFFF"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   },
+   "night": {
+    "sky": [
+     "#050F16",
+     "#0A2A2A",
+     "#113F37",
+     "#1D1740"
+    ],
+    "veils": [
+     1,
+     1
+    ],
+    "dots": [
+     "#2BB58A",
+     "#6FE3B4",
+     "#A998F0"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   }
+  },
+  {
+   "id": "newyear",
+   "name": "New Year",
+   "day": {
+    "sky": [
+     "#E4E0F4",
+     "#D8DEF2",
+     "#F1E6EE",
+     "#D0D2EA"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#8A6BD0",
+     "#D06B94",
+     "#E0A24A"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings"
+   },
+   "night": {
+    "sky": [
+     "#07071A",
+     "#0F0F2E",
+     "#1C1238",
+     "#0A0A20"
+    ],
+    "veils": [
+     0.8,
+     0.9
+    ],
+    "dots": [
+     "#3B3F78",
+     "#7A74C0",
+     "#E8D9A8"
+    ],
+    "strength": 1,
+    "size": 0.9,
+    "shape": "rings",
+    "bursts": {
+     "colors": [
+      "#FF9E7A",
+      "#8FC7FF",
+      "#F6D56B"
+     ],
+     "spark": "#fff5db",
+     "size": 0.8,
+     "every": [
+      1.6,
+      4
+     ]
+    }
+   }
+  }
+ ]
+}

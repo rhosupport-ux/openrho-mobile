@@ -3,9 +3,8 @@ import SwiftUI
 /// Behind Home and the folder.
 struct BarBackdrop: View {
   var body: some View {
-    ThemePalette.canvas
+    MagicBoardView()
       .ignoresSafeArea()
-      .accessibilityHidden(true)
   }
 }
 
@@ -68,8 +67,13 @@ struct AppBar: View {
       }
       .dynamicTypeSize(...DynamicTypeSize.accessibility1)
       .frame(maxWidth: .infinity, minHeight: 50)
+      // Only the place you are in is black (a lifted dark after dark); the others stand bare.
+      .foregroundStyle(isHere ? ThemePalette.sendButtonForeground : ThemePalette.secondaryText)
+      .background(isHere ? ThemePalette.chosenBackground : .clear, in: .capsule)
+      .overlay { Capsule().strokeBorder(isHere ? ThemePalette.buttonEdge : .clear, lineWidth: 1) }
+      .contentShape(.capsule)
     }
-    .buttonStyle(HouseButtonStyle(shape: Capsule(), isFilled: isHere))
+    .buttonStyle(.plain)
     .accessibilityAddTraits(isHere ? .isSelected : [])
     .accessibilityShowsLargeContentViewer()
   }
@@ -95,8 +99,9 @@ struct BarAskBox: View {
           Image(systemName: "waveform")
             .font(.system(size: 17, weight: .semibold))
             .frame(width: 40, height: 40)
+            .modifier(RhoFill(shape: Circle()))
         }
-        .buttonStyle(HouseButtonStyle(shape: Circle()))
+        .buttonStyle(.plain)
         .accessibilityLabel("Talk with Rho")
       }
     }
