@@ -1,0 +1,52 @@
+# Temporary: takes the store pictures of phones/one-one on a real server with made-up chats and a free model that needs no key. Never merged.
+name: Store pictures (temporary)
+on:
+  push:
+    branches: [chore/store-shots]
+permissions:
+  contents: read
+concurrency: { group: store-shots, cancel-in-progress: true }
+jobs:
+  walk:
+    strategy: { fail-fast: false, matrix: { include: [{ device: iphone, sim: "iPhone 17 Pro Max" }, { device: ipad, sim: "iPad Pro 13" }] } }
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { ref: 31b1120c0ceba6c0907a682968cb6af63391075b, path: app, persist-credentials: false }
+      - name: A computer with real chats
+        run: |
+          mkdir -p out; npm i -g @opencode/cli@2.2.5 > out/npm.log 2>&1
+          H=/Users/Shared/demo; P=$H/Projects; mkdir -p $H/.config/opencode $P/Roof $P/Website $P/Trip $P/Dinner
+          printf 'Roof, 14 squares, tear-off and new shingles\n\nHarbor Roofing: 11,900 dollars, 3 days, starts 8 January\nTidepool Roofing: 9,400 dollars, 4 days, starts 12 January, same shingles, same 10 year promise\n' > $P/Roof/quotes.txt
+          printf 'Dear roofer,\n\nWe would like to go ahead with your quote.\n\nPrice: (to fill in)\nStart: (to fill in)\n' > $P/Roof/letter.txt
+          printf 'Old draft, not needed any more.\n' > $P/Roof/old-draft.txt
+          printf 'Weekend trip for two: train 180, two nights 420, food 220, museum 40 (dollars).\n' > $P/Trip/trip.txt
+          printf '{"$schema":"https://opencode.ai/config.json","model":"opencode/deepseek-v4.1-flash-free","permission":{"edit":"allow","bash":"ask"}}\n' > $H/.config/opencode/opencode.json
+          openssl rand -hex 24 > $H/pw
+          cd $P/Roof && HOME=$H OPENCODE_PASSWORD=$(cat $H/pw) nohup opencode serve --hostname 127.0.0.1 --port 4931 > $H/serve.log 2>&1 &
+          sleep 10; cd $GITHUB_WORKSPACE
+          python3 store/seed.py "$(cat $H/pw)" $P opencode/deepseek-v4.1-flash-free || { tail -20 $H/serve.log; exit 1; }
+      - name: Build and walk
+        env: { WANT: "${{ matrix.sim }}" }
+        run: |
+          set +e; top=$PWD; mkdir -p $top/out/shots
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+          sim=$(xcrun simctl list devices available -j | python3 -c 'import json,os,sys; print(sorted((k,d["name"],d["udid"]) for k,l in json.load(sys.stdin)["devices"].items() if "iOS-26" in k for d in l if d["name"].startswith(os.environ["WANT"]))[-1][2])')
+          cp store/StoreShotsTests.swift app/ios/OpenCodeUITests/; cd app
+          ios/scripts/ensure-project.sh > $top/out/project.log 2>&1 || tail -5 $top/out/project.log
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > $top/out/build.log 2>&1
+          c=$?; echo "BUILD exit $c"; [ $c = 0 ] || { grep -A3 "error:" $top/out/build.log | sort -u | head -60; exit 1; }
+          xcrun simctl boot $sim; xcrun simctl bootstatus $sim > /dev/null 2>&1
+          xcrun simctl ui $sim appearance dark
+          xcrun simctl status_bar $sim override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
+          TEST_RUNNER_STORE_SHOTS=$top/out/shots TEST_RUNNER_STORE_SERVER=http://127.0.0.1:4931 TEST_RUNNER_STORE_PASSWORD=$(cat /Users/Shared/demo/pw) \
+            xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -derivedDataPath dd -destination "id=$sim" -only-testing:OpenCodeUITests/StoreShotsTests -parallel-testing-enabled NO > $top/out/walk.log 2>&1
+          c=$?; echo "walk exit $c"; grep -E "SHOT|MISSING| error: " $top/out/walk.log | sort -u | head -30
+          rm -f $top/out/build.log; exit $c
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: "${{ matrix.device }}", path: out, retention-days: 2 }
