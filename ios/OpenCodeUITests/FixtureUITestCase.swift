@@ -174,18 +174,23 @@ class FixtureUITestCase: XCTestCase {
   func closeSessionDrawer(file: StaticString = #filePath, line: UInt = #line) {
     let card = app.buttons["Close chat list"]
     XCTAssertTrue(card.waitForExistence(timeout: 5), file: file, line: line)
-    card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)).tap()
+    // The card runs on past the screen's edge: tap the part that shows.
+    let shown = card.frame.intersection(app.windows.firstMatch.frame)
+    card.coordinate(withNormalizedOffset: CGVector(dx: (shown.midX - card.frame.minX) / card.frame.width, dy: 0.25)).tap()
     XCTAssertTrue(button("Open chats").waitForExistence(timeout: 5), "The drawer closed", file: file, line: line)
   }
 
-  /// Taps New Chat or Settings at the open drawer's foot. The composer's
-  /// keyboard, held beside the drawer (`DrawerKeyboardHold`), is still
-  /// reported where the system put it, over those controls, so XCTest calls
-  /// them unhittable: with the keys up, tap where the control is drawn.
+  /// Taps New Chat, Call or Settings at the open drawer's foot. Under the app's
+  /// tabs XCTest calls them unhittable while they are drawn and take taps (26 Dec,
+  /// every touch logged: the call started), and the composer's keyboard, held
+  /// beside the drawer (`DrawerKeyboardHold`), is still reported over them. Then
+  /// tap where the control is drawn, in its middle: the corners of a round button
+  /// are outside it.
   func tapDrawerFooter(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-    guard app.keyboards.firstMatch.exists else { return tap(element, file: file, line: line) }
     XCTAssertTrue(element.waitForExistence(timeout: 5), file: file, line: line)
-    element.tapDrawn()
+    if !app.keyboards.firstMatch.exists, element.isHittable { return tap(element, file: file, line: line) }
+    XCTAssertTrue(element.isEnabled, file: file, line: line)
+    element.tapDrawn(at: .centre)
   }
 
   /// Settings pushes over the drawer; Back is the navigation bar's system
