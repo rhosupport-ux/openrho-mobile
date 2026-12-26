@@ -41,7 +41,7 @@ nonisolated enum PairingSendKey: DependencyKey {
   static let testValue: @Sendable (URLRequest) async -> Void = { _ in }
 }
 
-extension DependencyValues {
+nonisolated extension DependencyValues {
   var pairingSend: @Sendable (URLRequest) async -> Void {
     get { self[PairingSendKey.self] }
     set { self[PairingSendKey.self] = newValue }

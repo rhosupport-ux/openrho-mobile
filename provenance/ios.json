@@ -1110,6 +1110,7 @@
         "ios/OpenCode/Voice/VoiceFeature+Delegation.swift",
         "ios/OpenCode/Voice/VoiceFeature.swift",
         "ios/OpenCode/Voice/VoiceOpenLinkFeature.swift",
+        "ios/OpenCode/Voice/VoiceTimeline.swift",
         "ios/Project.swift"
       ],
       "original_files": [
