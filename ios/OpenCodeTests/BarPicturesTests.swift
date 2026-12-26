@@ -54,6 +54,12 @@ struct BarPicturesTests {
   }
 
   @Test
+  func thePairingPictureIsDrawn() async throws {
+    let picture = try #require(PairingPicture.named("lighthouse"))
+    try await shoot("10-pairing", PairingPictureView(picture: picture) { _ in })
+  }
+
+  @Test
   func thePagesAreDrawn() async throws {
     let home = home
     try await shoot("1-home", page(.home) { BarHomeView(home: home, start: start()) })
