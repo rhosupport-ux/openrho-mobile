@@ -1,6 +1,7 @@
 package ai.opencode.core.ui
 
 import androidx.compose.ui.graphics.Color
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -94,6 +95,12 @@ class ThemePaletteTests {
     }
 
     /** The accent is ink by day, silver at night; violet only for who picks it. Buttons are black in both. The orb keeps its colour. */
+    /** The first button a phone drew crashed it here (26 Dec): the key asked a class that was still loading. */
+    @Test
+    fun theButtonInkKeyIsMadeAndStartsBlack() {
+        assertEquals(ButtonInk.Black, shared(ButtonInk.key).value)
+    }
+
     @Test
     fun theHouseButtonsAreBlackByDayAndByNight() {
         for (isDark in listOf(false, true)) {

@@ -26,7 +26,8 @@ enum class ButtonInk {
     Black, Silver;
 
     companion object {
-        val key = SharedKey.appStorage("appearance-button-ink", Black)
+        // Lazy: making the key asks this class for its serializer, which isn't there while the class is still loading.
+        val key by lazy { SharedKey.appStorage("appearance-button-ink", Black) }
     }
 }
 
