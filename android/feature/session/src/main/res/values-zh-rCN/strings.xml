@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">选择聊天从哪里开始</string>
     <string name="session_draft_computer_choose">选择电脑</string>
+    <string name="session_place_copy">拷贝路径</string>
+    <string name="session_place_whole">显示完整路径</string>
+    <string name="session_place_search">搜索，或粘贴路径</string>
+    <string name="session_place_open_path">打开 %1$s</string>
     <string name="session_project_choose_folder">选择文件夹…</string>
     <string name="session_project_all_projects">所有项目</string>
     <string name="session_project_selected_description">已选择</string>

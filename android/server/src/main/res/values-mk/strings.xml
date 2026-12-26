@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Овој сервер нема конектори за сесии. Ажурирај го OpenRho на него.</string>
     <string name="server_error_archiving_unsupported">Овој сервер не поддржува архивирање. Ажурирај го OpenRho на твојот сервер.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Вашата домашна папка</string>
+    <string name="server_place_none">Изберете папка</string>
+    <string name="server_place_gone">Оваа папка ја нема веќе. Изберете друга.</string>
+    <string name="server_place_on">%1$s на %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho нема дозвола за пристап до уреди на локалната мрежа. Во Поставки, вклучи „Уреди во близина“ за OpenRho, па обиди се повторно.</string>
 

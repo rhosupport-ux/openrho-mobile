@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Энэ төхөөрөмж (%1$s) дээрх шуудан</string>
+    <string name="settings_phone_mail_intro">Энэ төхөөрөмж (%1$s) таны шууданг өөрөө татаж авдаг бөгөөд дотор нь байгаа загвар танд юу хэрэгтэйг хэлж өгнө. Бидэн рүү эсвэл таны компьютер руу юу ч явахгүй.</string>
+    <string name="settings_phone_mail_no_model">Загвар аваарай, тэр юу чухал болохыг хэлнэ.</string>
+    <string name="settings_phone_mail_check">Одоо шалгах</string>
+    <string name="settings_phone_mail_checking">Шалгаж байна…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Сүүлд харсан: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Өөрөө шалга</string>
+    <string name="settings_phone_mail_by_itself_footer">Ойролцоогоор 15 минут тутамд, утас хөдөлгөөнгүй байвал арай ховор. Танд ямар нэг зүйл хэрэгтэй болоход мэдэгдэл ирнэ.</string>
+    <string name="settings_phone_mail_no_notices">Энэ аппын мэдэгдэл унтраастай тул танд мэдэгдэл ирэхгүй. Тэдгээрийг Android-ын тохиргоонд асаана уу.</string>
+    <string name="settings_phone_mail_matters">Танд хэрэгтэй</string>
+    <string name="settings_phone_mail_unsorted">Хараахан ангилаагүй</string>
+    <string name="settings_phone_mail_rest">Яаралтай зүйл алга (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Загвар хэлж байна: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Илгээгч алга</string>
+    <string name="settings_phone_mail_no_subject">Гарчиг алга</string>
+    <string name="settings_phone_mail_boxes">Шууданы хайрцгууд</string>
+    <string name="settings_phone_mail_add">Шууданы хайрцаг нэмэх</string>
+    <string name="settings_phone_mail_address">Шууданы хаяг</string>
+    <string name="settings_phone_mail_app_password">Аппын нууц үг</string>
+    <string name="settings_phone_mail_server">Сервер, жишээ нь imap.example.com</string>
+    <string name="settings_phone_mail_port">Порт</string>
+    <string name="settings_phone_mail_reads_only">Энэ зөвхөн уншдаг: таны шууданы хайрцагт юу ч өөрчлөгдөхгүй, захидал уншаагүй хэвээр үлдэнэ. Нууц үг энэ төхөөрөмж (%1$s) дээр үлдэнэ.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Аппын нууц үг гэдэг нь %1$s зөвхөн энэ аппад зориулж үүсгэдэг нууц үг юм. Та түүнийг тэнд хэзээ ч буцааж авч болно. Энэ нь энэ төхөөрөмж (%2$s) дээр үлдэнэ.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s-ийн шууданы тохиргоо бусад программд таны шууданг унших эрх олгосны дараа тэр таны ердийн нууц үгийг хүлээн авна. Энэ нь энэ төхөөрөмж (%2$s) дээр үлдэнэ.</string>
+    <string name="settings_phone_mail_allow_how">%1$s дээр хэрхэн зөвшөөрөх вэ</string>
+    <string name="settings_phone_mail_make_password">%1$s дээр хэрхэн үүсгэх вэ</string>
+    <string name="settings_phone_mail_no_password_here">%1$s аппуудыг зөвхөн өөрийн нэвтрэх хуудсаар оруулдаг. Энэ нь энд хараахан ажилладаггүй.</string>
+    <string name="settings_phone_mail_opens">%1$s нээгдэнэ</string>
+    <string name="settings_phone_mail_read_why">%1$s дээр шалтгааныг унших</string>
+    <string name="settings_phone_mail_server_more">Таны шууданы компанийн тусламжийн хуудсанд түүний IMAP серверийг заасан байдаг. Порт бараг үргэлж 993 байдаг.</string>
+    <string name="settings_phone_mail_remove">Хасах</string>
+    <string name="settings_phone_mail_remove_title">Энэ шууданы хайрцгийг хасах уу?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s-ийн нууц үг болон түүгээр уншсан бүх зүйл энэ төхөөрөмжөөс (%2$s) гарна. Таны шуудан байгаа газраа үлдэнэ.</string>
+    <string name="settings_phone_mail_keep">Үлдээх</string>
+</resources>

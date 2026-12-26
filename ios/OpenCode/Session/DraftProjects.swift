@@ -54,21 +54,18 @@ struct ProjectHeaderSubtitle: View {
   }
 }
 
-/// A draft's recent projects, listed above the composer (D-34): the chosen
-/// one carries a filled folder, its name in semibold primary, and a quiet
-/// highlight that slides between rows. All Projects opens the Project sheet,
-/// which also browses the server's folders. Composing, the list folds down
-/// to the chosen row, which then opens the sheet: the other rows fade and
-/// blur out where they are, riding up with the composer, while the chosen
-/// one glides down to sit on it (`DraftProjectStack`). Reduce Motion
-/// cross-fades.
+/// A draft's recent projects, listed above the composer (D-34), each with its
+/// real path: the chosen one carries a filled folder, its name in semibold
+/// primary, and a quiet highlight that slides between rows. All Projects opens
+/// the Project sheet, which also browses the server's folders. Once the person
+/// writes, the list leaves: the message box's own first line (`PlaceChip`)
+/// says where the chat runs.
 struct DraftProjectList: View {
   var identity: SessionFeature.State.TaskIdentity
   var server: OpenCodeServer
   var projects: [OpenCodeProject]
   /// The draft's project; a listed one at its folder counts as it.
   var chosen: OpenCodeProject?
-  var isComposing: Bool
   var onPick: (OpenCodeProject) -> Void
   var onAll: () -> Void
   /// The saved computers, the one in use first: with a second, the list leads with it.
@@ -85,8 +82,6 @@ struct DraftProjectList: View {
   var body: some View {
     let projects = visibleProjects
     let chosenIndex = projects.firstIndex(where: isChosen)
-    // Folded, the chosen row stays; without one, All Projects (the last) does.
-    let kept = chosenIndex ?? projects.count
     VStack(spacing: 0) {
     // The computer the chat starts on, above the folders: another one's folders
     // and models come with it.
@@ -123,53 +118,41 @@ struct DraftProjectList: View {
       .accessibilityIdentifier("draft-computer-row")
     }
     if showsFolders {
-    DraftProjectStack(folded: isComposing ? kept : nil) {
+    VStack(spacing: 0) {
       // Keep the layout slots alive while an old folder fades out: putting
-      // the transition directly under Layout temporarily adds a sixth row.
+      // the transition directly in the stack temporarily adds a sixth row.
       ForEach(Array(projects.enumerated()), id: \.offset) { index, project in
         let isChosen = index == chosenIndex
-        // Under Reduce Motion the folded list is its own view: just the row.
-        if !(reducedMotion && isComposing) || index == kept {
-          ZStack {
-            Button { isComposing ? onAll() : onPick(project) } label: {
-              row(title: project.name, chosen: isChosen) {
-                ProjectIconTile(project: project, server: server, side: 20, muted: !isChosen)
-              }
+        ZStack {
+          Button { onPick(project) } label: {
+            row(title: project.name, path: project.directory, chosen: isChosen) {
+              ProjectIconTile(project: project, server: server, side: 20, muted: !isChosen)
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(project.name)
-            .accessibilityAddTraits(isChosen ? .isSelected : [])
-            .accessibilityHint(isComposing ? "Chooses where the chat starts" : "")
-            .accessibilityIdentifier("draft-project-row")
-            .id(project.directory)
-            .transition(.opacity)
           }
-          .modifier(DraftProjectFade(isHidden: isComposing && index != kept, reducedMotion: reducedMotion))
+          .buttonStyle(.plain)
+          .accessibilityLabel(project.name)
+          .accessibilityValue(project.directory)
+          .accessibilityAddTraits(isChosen ? .isSelected : [])
+          .accessibilityIdentifier("draft-project-row")
+          .id(project.directory)
+          .transition(.opacity)
         }
       }
-      if !(reducedMotion && isComposing) || kept == projects.count {
-        Button(action: onAll) {
-          row(
-            title: projects.isEmpty ? "Choose Folder…" : "All Projects",
-            chosen: false
-          ) {
-            Image(systemName: projects.isEmpty ? "folder.badge.plus" : "magnifyingglass")
-              .font(.body)
-              .foregroundStyle(.secondary)
-          }
+      Button(action: onAll) {
+        row(
+          title: projects.isEmpty ? "Choose Folder…" : "All Projects",
+          path: nil,
+          chosen: false
+        ) {
+          Image(systemName: projects.isEmpty ? "folder.badge.plus" : "magnifyingglass")
+            .font(.body)
+            .foregroundStyle(.secondary)
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("draft-projects-all")
-        .modifier(DraftProjectFade(isHidden: isComposing && kept != projects.count, reducedMotion: reducedMotion))
       }
+      .buttonStyle(.plain)
+      .accessibilityIdentifier("draft-projects-all")
     }
-    // Under Reduce Motion the folded and full lists are separate views that
-    // cross-fade; otherwise the rows move.
-    .id(reducedMotion && isComposing)
-    .transition(.opacity)
-    // Folded, a pick from the sheet swaps in place: nothing flies over the
-    // transcript to or from the chosen row's slot.
-    .animation(isComposing ? nil : Motion.layout.animation(reduceMotion: reducedMotion), value: self.chosen)
+    .animation(Motion.layout.animation(reduceMotion: reducedMotion), value: self.chosen)
     .onChange(of: identity, initial: true) { _, identity in order.update(self.projects, chosen: chosen, identity: identity) }
     .onChange(of: self.projects) { _, projects in order.update(projects, chosen: chosen, identity: identity) }
     .onChange(of: chosen) { _, chosen in order.update(self.projects, chosen: chosen, identity: identity) }
@@ -190,15 +173,25 @@ struct DraftProjectList: View {
     return project.id == chosen.id || project.directory == chosen.directory
   }
 
-  private func row<Leading: View>(title: String, chosen: Bool, @ViewBuilder leading: () -> Leading) -> some View {
+  private func row<Leading: View>(title: String, path: String?, chosen: Bool, @ViewBuilder leading: () -> Leading) -> some View {
     HStack(spacing: 12) {
       leading()
         .frame(width: iconWidth)
         .accessibilityHidden(true)
-      Text(title)
-        .font(chosen ? .body.weight(.semibold) : .body)
-        .foregroundStyle(chosen ? .primary : .secondary)
-        .lineLimit(1)
+      VStack(alignment: .leading, spacing: 0) {
+        Text(title)
+          .font(chosen ? .body.weight(.semibold) : .body)
+          .foregroundStyle(chosen ? .primary : .secondary)
+          .lineLimit(1)
+        if let path {
+          Text(path)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .truncationMode(.middle)
+        }
+      }
+      .padding(.vertical, 4)
       Spacer(minLength: 0)
     }
     // The folder lines up under the composer's +.
@@ -220,62 +213,20 @@ struct DraftProjectList: View {
   }
 }
 
-/// A row folded away: it fades and blurs out where it is, quickly, so it's
-/// gone before the chosen row glides past; unfolding, it comes back just
-/// behind. Hidden rows take no touches and leave VoiceOver.
-private struct DraftProjectFade: ViewModifier {
-  var isHidden: Bool
-  var reducedMotion: Bool
-
-  func body(content: Content) -> some View {
-    content
-      .opacity(isHidden ? 0 : 1)
-      .blur(radius: isHidden && !reducedMotion ? 6 : 0)
-      .animation(
-        isHidden
-          ? Motion.swap.animation(.exit, reduceMotion: reducedMotion)
-          : Motion.swap.animation(reduceMotion: reducedMotion, delay: Motion.contentDelay.value),
-        value: isHidden
-      )
-      .allowsHitTesting(!isHidden)
-      .accessibilityHidden(isHidden)
-  }
-}
-
-/// The list's rows, stacked from the bottom (the composer's edge). Folded
-/// to one row, it's that row's height and that row sits at the bottom; the
-/// rest keep the places they had, measured from the bottom, so while they
-/// fade they ride with the composer instead of being left behind or
-/// dropping. Placement changes animate with the transaction that folds it.
-struct DraftProjectStack: Layout {
-  /// The row that stays when folded; nil shows them all.
-  var folded: Int?
-
-  func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-    let width = proposal.width ?? subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
-    let heights = subviews.map { $0.sizeThatFits(ProposedViewSize(width: width, height: nil)).height }
-    if let folded, heights.indices.contains(folded) { return CGSize(width: width, height: heights[folded]) }
-    return CGSize(width: width, height: heights.reduce(0, +))
-  }
-
-  func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-    let size = ProposedViewSize(width: bounds.width, height: nil)
-    let heights = subviews.map { $0.sizeThatFits(size).height }
-    var below: CGFloat = 0
-    for index in subviews.indices.reversed() {
-      let height = heights[index]
-      let fromBottom = index == folded ? 0 : below
-      subviews[index].place(at: CGPoint(x: bounds.minX, y: bounds.maxY - fromBottom - height), anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: height))
-      below += height
-    }
-  }
-}
-
 /// The Project sheet: search, Choose Folder… (the server's folders), then
 /// every project, the chosen one checked. One navigation stack throughout,
 /// so nothing swaps under it while it slides away.
 struct ProjectPickerSheet: View {
   @Bindable var store: StoreOf<SessionFeature>
+  /// The saved computers, the one in use first, while there is more than one.
+  var computers: [OpenCodeServer] = []
+
+  /// A path typed or pasted into the search opens that folder: the computer
+  /// lists it, or says it can't.
+  private var typedPath: String? {
+    let text = store.projectFilter.trimmingCharacters(in: .whitespacesAndNewlines)
+    return text.hasPrefix("/") || ServerPath.isWindows(text) ? text : nil
+  }
 
   var body: some View {
     NavigationStack(path: routes) {
@@ -301,8 +252,32 @@ struct ProjectPickerSheet: View {
 
   private var projectList: some View {
     List {
+      if let current = computers.first {
+        Section {
+          Menu {
+            ForEach(Array(computers.dropFirst()), id: \.persistenceID) { server in
+              Button(server.friendlyName) { store.send(.serverPicked(server)) }
+            }
+          } label: {
+            Label(current.friendlyName, systemImage: current.isThisPhone ? "iphone" : "desktopcomputer")
+          }
+          .accessibilityHint("Chooses the computer")
+          .accessibilityIdentifier("picker-computer")
+        }
+      }
       if store.folderBrowser != nil {
         Section {
+          if let typedPath {
+            NavigationLink(value: FolderBrowserFeature.Route(path: typedPath)) {
+              Text("Open \(typedPath)")
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .foregroundStyle(.tint)
+                .frame(minHeight: 24)
+            }
+            .listRowInsets(rowInsets)
+            .accessibilityIdentifier("typed-path")
+          }
           NavigationLink(value: FolderBrowserFeature.Route(path: nil)) {
             HStack {
               Text("Choose Folder…")
@@ -361,11 +336,11 @@ struct ProjectPickerSheet: View {
     .listSectionSpacing(ProjectPickerTunables.sectionGap.value)
     .contentMargins(.top, ProjectPickerTunables.searchGap.value, for: .scrollContent)
     .overlay {
-      if !store.projectFilter.isEmpty, store.filteredProjects.isEmpty {
+      if !store.projectFilter.isEmpty, store.filteredProjects.isEmpty, typedPath == nil {
         ContentUnavailableView.search(text: store.projectFilter)
       }
     }
-    .searchable(text: $store.projectFilter, placement: .alwaysVisibleDrawer())
+    .searchable(text: $store.projectFilter, placement: .alwaysVisibleDrawer(), prompt: "Search, or paste a path")
     .navigationTitle("Project")
     .screenName("Project Picker")
     .navigationBarTitleDisplayMode(.inline)

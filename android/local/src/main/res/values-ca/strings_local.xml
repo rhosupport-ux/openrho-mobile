@@ -35,4 +35,16 @@
     <string name="local_connector_full">Hi ha %1$d eines activades, i un model d\'un mòbil no en pot distingir més. Desactiva\'n una primer.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Aquest %1$s no ha pogut desar això. Comprova que tingui espai lliure.</string>
+    <string name="local_mail_already_here">Aquesta bústia ja és aquí.</string>
+    <string name="local_mail_save_failed">No s’ha pogut desar aquesta bústia en aquest dispositiu (%1$s). Queda espai?</string>
+    <string name="local_mail_refused_app_password">%1$s no l’ha acceptada. Vol una contrasenya d’aplicació, no la que fas servir per iniciar la sessió.</string>
+    <string name="local_mail_refused_usual_password">%1$s no l’ha acceptada. Revisa la contrasenya i que la seva configuració de correu deixi que altres programes llegeixin el teu correu.</string>
+    <string name="local_mail_refused">El servidor no ha acceptat aquesta adreça i contrasenya. Algunes empreses volen una contrasenya d’aplicació.</string>
+    <string name="local_mail_no_passwords">%1$s només deixa entrar les aplicacions per la seva pròpia pàgina d’inici de sessió. Això encara no funciona aquí.</string>
+    <string name="local_mail_not_mail">%1$s no ha respost com un servidor de correu. Comprova el nom del servidor.</string>
+    <string name="local_mail_not_safe">%1$s no ha pogut demostrar qui és, així que la teva contrasenya no s’ha enviat.</string>
+    <string name="local_mail_offline">Aquest dispositiu (%1$s) no té internet ara mateix.</string>
+    <string name="local_mail_no_server">No hi ha cap servidor anomenat %1$s. Comprova’n el nom i el teu internet.</string>
+    <string name="local_mail_silent">%1$s no ha respost. Torna-ho a provar d’aquí a una estona.</string>
+    <string name="local_mail_broke_off">S’ha trencat la connexió amb %1$s. Torna-ho a provar.</string>
 </resources>

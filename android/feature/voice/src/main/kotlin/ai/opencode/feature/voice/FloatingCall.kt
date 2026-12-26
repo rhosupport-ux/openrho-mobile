@@ -1232,17 +1232,21 @@ private fun FloatingCallSurface(store: VoiceStoreOf, screen: Size, safeArea: Flo
         tool = runningTool,
     )
 
+    // TalkBack's dismiss steps one stage down. What carries it hides all under it from TalkBack:
+    // the whole window only while the sheet takes it, else the card alone, and the orb nothing.
+    val stepsBack = Modifier.semantics {
+        dismiss {
+            model.send(FloatingCallStageFeature.Action.StepBack)
+            true
+        }
+    }
+    val takesWindow = touchKind == FloatingCallTouchKind.everywhere
+
     FloatingCallStack(
         Modifier
             .fillMaxSize()
             .onPlaced { model.root = it }
-            // TalkBack's dismiss steps one stage down.
-            .semantics {
-                dismiss {
-                    model.send(FloatingCallStageFeature.Action.StepBack)
-                    true
-                }
-            },
+            .then(if (takesWindow) stepsBack else Modifier),
     ) {
         if (dimmed) {
             // The session behind dims as the sheet fills.
@@ -1253,7 +1257,7 @@ private fun FloatingCallSurface(store: VoiceStoreOf, screen: Size, safeArea: Flo
                     .clearAndSetSemantics {},
             )
         }
-        if (touchKind == FloatingCallTouchKind.everywhere) {
+        if (takesWindow) {
             // With the sheet up the window takes every touch; a tap on the dimmed session steps back.
             Box(
                 Modifier
@@ -1311,7 +1315,8 @@ private fun FloatingCallSurface(store: VoiceStoreOf, screen: Size, safeArea: Flo
                     // The orb's own shadow hands over to the card's, so the card never wears both.
                     shadowElevation = max(0.0, restShadow / 2 * (1 - look.buttonLook()) * (1 - look.cardShadow())).toFloat().dp.toPx()
                 }
-                .then(gestures),
+                .then(gestures)
+                .then(if (shaping && !takesWindow) stepsBack else Modifier),
         ) {
             val rides = shaping || lifting || !look.isResting
             // Growing, the orb's face keeps its own size and is scaled with the shape, as it is lifting out of the call button.

@@ -218,4 +218,18 @@
     <string name="system_share_sessions_title">Sesijos</string>
     <string name="system_share_pinned_header">Prisegti</string>
     <string name="system_share_recents_header">Naujausi</string>
+    <string name="system_channel_mail">Paštas</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d laiškui reikia jūsų</item>
+        <item quantity="few">%1$d laiškams reikia jūsų</item>
+        <item quantity="many">%1$d laiško reikia jūsų</item>
+        <item quantity="other">%1$d laiškų reikia jūsų</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d naujas laiškas</item>
+        <item quantity="few">%1$d nauji laiškai</item>
+        <item quantity="many">%1$d naujo laiško</item>
+        <item quantity="other">%1$d naujų laiškų</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Dar nerūšiuota. Atidarykite puslapį, kad pamatytumėte, kas svarbu.</string>
 </resources>

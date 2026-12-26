@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">ክፍለ ጊዜው የሚጀምርበትን ቦታ ምረጥ</string>
     <string name="session_draft_computer_choose">አገልጋይ ይምረጡ</string>
+    <string name="session_place_copy">ዱካውን ቅዳ</string>
+    <string name="session_place_whole">ሙሉውን ዱካ አሳይ</string>
+    <string name="session_place_search">ይፈልጉ ወይም ዱካ ይለጥፉ</string>
+    <string name="session_place_open_path">%1$s ክፈት</string>
     <string name="session_project_choose_folder">አቃፊ ምረጥ…</string>
     <string name="session_project_all_projects">ሁሉም ፕሮጀክቶች</string>
     <string name="session_project_selected_description">ተመርጧል</string>

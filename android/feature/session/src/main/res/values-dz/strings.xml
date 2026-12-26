@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">ལཱ་ཡུན་ག་ཏེ་ལས་འགོ་བཙུགས་ནི་ཨིན་ན་གདམ།</string>
     <string name="session_draft_computer_choose">སར་བ་གདམ་ཁ་རྐྱབས།</string>
+    <string name="session_place_copy">འགྲུལ་ལམ་འདྲ་བཤུས།</string>
+    <string name="session_place_whole">འགྲུལ་ལམ་ཆ་མཉམ་སྟོན།</string>
+    <string name="session_place_search">འཚོལ་ ཡང་ན་ འགྲུལ་ལམ་སྦྱར།</string>
+    <string name="session_place_open_path">%1$s ཁ་ཕྱེ།</string>
     <string name="session_project_choose_folder">སྣོད་འཛིན་གདམ་ཁ་རྐྱབས…</string>
     <string name="session_project_all_projects">ལས་གཞི་ཆ་མཉམ།</string>
     <string name="session_project_selected_description">སེལ་འཐུ་འབད་ཡོདཔ།</string>

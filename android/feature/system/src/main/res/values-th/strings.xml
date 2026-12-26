@@ -179,4 +179,12 @@
     <string name="system_share_sessions_title">แชท</string>
     <string name="system_share_pinned_header">ปักหมุดแล้ว</string>
     <string name="system_share_recents_header">ล่าสุด</string>
+    <string name="system_channel_mail">อีเมล</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d อีเมลต้องการคุณ</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">อีเมลใหม่ %1$d ฉบับ</item>
+    </plurals>
+    <string name="system_mail_not_sorted">ยังไม่ได้จัดเรียง เปิดหน้านี้เพื่อดูว่าอะไรสำคัญ</string>
 </resources>

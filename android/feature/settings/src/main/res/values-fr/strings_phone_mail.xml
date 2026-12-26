@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Messagerie sur cet %1$s</string>
+    <string name="settings_phone_mail_intro">Cet %1$s récupère lui-même votre courrier, et un modèle dessus vous dit ce qui a besoin de vous. Rien ne part vers nous ni vers votre ordinateur.</string>
+    <string name="settings_phone_mail_no_model">Prenez un modèle et il vous dira ce qui compte.</string>
+    <string name="settings_phone_mail_check">Vérifier maintenant</string>
+    <string name="settings_phone_mail_checking">Vérification…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Dernier coup d’œil : %1$s</string>
+    <string name="settings_phone_mail_by_itself">Vérifier tout seul</string>
+    <string name="settings_phone_mail_by_itself_footer">Environ toutes les 15 minutes, moins souvent quand le téléphone reste immobile. Vous recevez une notification quand quelque chose a besoin de vous.</string>
+    <string name="settings_phone_mail_no_notices">Les notifications sont désactivées pour cette app, vous n’en recevrez donc pas. Activez-les dans les réglages d’Android.</string>
+    <string name="settings_phone_mail_matters">A besoin de vous</string>
+    <string name="settings_phone_mail_unsorted">Pas encore trié</string>
+    <string name="settings_phone_mail_rest">Rien d’urgent (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Le modèle dit : %1$s</string>
+    <string name="settings_phone_mail_no_sender">Pas d’expéditeur</string>
+    <string name="settings_phone_mail_no_subject">Pas d’objet</string>
+    <string name="settings_phone_mail_boxes">Boîtes mail</string>
+    <string name="settings_phone_mail_add">Ajouter une boîte mail</string>
+    <string name="settings_phone_mail_address">Adresse e-mail</string>
+    <string name="settings_phone_mail_app_password">Mot de passe d’application</string>
+    <string name="settings_phone_mail_server">Serveur, par exemple imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Il ne fait que lire : rien ne change dans votre boîte et vos messages restent non lus. Le mot de passe reste sur cet %1$s.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Un mot de passe d’application est un mot de passe que %1$s crée rien que pour cette app. Vous pouvez le retirer là-bas à tout moment. Il reste sur cet %2$s.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s accepte votre mot de passe habituel, une fois que ses réglages de messagerie laissent d’autres programmes lire votre courrier. Il reste sur cet %2$s.</string>
+    <string name="settings_phone_mail_allow_how">Comment l’autoriser chez %1$s</string>
+    <string name="settings_phone_mail_make_password">Comment en créer un chez %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s ne laisse entrer les apps que par sa propre page de connexion. Cela ne marche pas encore ici.</string>
+    <string name="settings_phone_mail_opens">Ouvre %1$s</string>
+    <string name="settings_phone_mail_read_why">Lire pourquoi chez %1$s</string>
+    <string name="settings_phone_mail_server_more">La page d’aide de votre fournisseur de messagerie indique son serveur IMAP. Le port est presque toujours 993.</string>
+    <string name="settings_phone_mail_remove">Retirer</string>
+    <string name="settings_phone_mail_remove_title">Retirer cette boîte mail ?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Le mot de passe de %1$s et tout ce qui en a été lu quittent cet %2$s. Votre courrier reste où il est.</string>
+    <string name="settings_phone_mail_keep">Garder</string>
+</resources>

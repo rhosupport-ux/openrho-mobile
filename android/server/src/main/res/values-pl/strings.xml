@@ -82,6 +82,12 @@
     <string name="server_error_chat_connectors_unsupported">Ten komputer nie ma jeszcze łączników czatu. Zaktualizuj OpenRho na tym komputerze.</string>
     <string name="server_error_archiving_unsupported">Ten komputer nie obsługuje jeszcze archiwizacji. Zaktualizuj OpenRho na tym komputerze.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Twój folder domowy</string>
+    <string name="server_place_none">Wybierz folder</string>
+    <string name="server_place_gone">Tego folderu już nie ma. Wybierz inny.</string>
+    <string name="server_place_on">%1$s na %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nie ma dostępu do urządzeń w sieci lokalnej. W ustawieniach włącz uprawnienie „Urządzenia w pobliżu” dla OpenRho i spróbuj ponownie.</string>
 

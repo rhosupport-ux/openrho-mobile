@@ -215,7 +215,7 @@ fun HomeWidgetHeader(
 ) {
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Image(
-            provider = ImageProvider(R.drawable.ic_opencode_mark),
+            provider = ImageProvider(R.drawable.ic_openrho_mark),
             contentDescription = null,
             modifier = GlanceModifier.size(16.dp),
             colorFilter = ColorFilter.tint(homeWidgetColors.text),

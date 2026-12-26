@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d tööriista on sisse lülitatud, ja telefonil oleva mudel ei suuda enam eristada. Lülita esmalt üks välja.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">See %1$s ei suuda seda salvestada. Kontrolli, et see on ruumi jäänud.</string>
+    <string name="local_mail_already_here">See postkast on juba siin.</string>
+    <string name="local_mail_save_failed">Seda postkasti ei õnnestunud sellesse seadmesse (%1$s) salvestada. Kas ruumi on veel?</string>
+    <string name="local_mail_refused_app_password">%1$s ei võtnud seda vastu. Ta tahab rakenduse parooli, mitte seda, millega sisse logid.</string>
+    <string name="local_mail_refused_usual_password">%1$s ei võtnud seda vastu. Kontrolli oma parooli ja seda, kas selle posti seaded lubavad teistel programmidel sinu posti lugeda.</string>
+    <string name="local_mail_refused">Server ei võtnud seda aadressi ja parooli vastu. Mõned ettevõtted tahavad rakenduse parooli.</string>
+    <string name="local_mail_no_passwords">%1$s laseb rakendused sisse ainult oma sisselogimislehe kaudu. See ei tööta siin veel.</string>
+    <string name="local_mail_not_mail">%1$s ei vastanud nagu postiserver. Kontrolli serveri nime.</string>
+    <string name="local_mail_not_safe">%1$s ei suutnud tõestada, kes ta on, nii et sinu parooli ei saadetud.</string>
+    <string name="local_mail_offline">Sellel seadmel (%1$s) pole praegu internetti.</string>
+    <string name="local_mail_no_server">Serverit nimega %1$s pole. Kontrolli selle nime ja oma internetti.</string>
+    <string name="local_mail_silent">%1$s ei vastanud. Proovi hiljem uuesti.</string>
+    <string name="local_mail_broke_off">Ühendus serveriga %1$s katkes. Proovi uuesti.</string>
 </resources>

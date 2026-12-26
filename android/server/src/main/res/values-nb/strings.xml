@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Denne datamaskinen har ingen chat-tilkoblinger. Oppdater OpenRho på den.</string>
     <string name="server_error_archiving_unsupported">Denne datamaskinen arkiverer ikke ennå. Oppdater OpenRho på den.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Hjemmemappen din</string>
+    <string name="server_place_none">Velg en mappe</string>
+    <string name="server_place_gone">Denne mappen er borte. Velg en annen.</string>
+    <string name="server_place_on">%1$s på %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho har ikke tilgang til enheter på lokalnettverket ditt. Slå på Enheter i nærheten for OpenRho i Innstillinger, og prøv igjen.</string>
 

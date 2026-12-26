@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Keskustelut</string>
     <string name="system_share_pinned_header">Kiinnitetyt</string>
     <string name="system_share_recents_header">Viimeaikaiset</string>
+    <string name="system_channel_mail">Posti</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d viesti tarvitsee sinua</item>
+        <item quantity="other">%1$d viestiä tarvitsee sinua</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d uusi viesti</item>
+        <item quantity="other">%1$d uutta viestiä</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ei vielä lajiteltu. Avaa sivu nähdäksesi, mikä on tärkeää.</string>
 </resources>

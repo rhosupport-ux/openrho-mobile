@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">මෙම %1$s මත තැපෑල</string>
+    <string name="settings_phone_mail_intro">මෙම %1$s ඔබේ තැපෑල තනිවම ගෙන එන අතර, එහි ඇති ආකෘතිය ඔබට අවශ්‍ය දේ කියයි. අපට හෝ ඔබේ පරිගණකයට කිසිවක් නොයැවේ.</string>
+    <string name="settings_phone_mail_no_model">ආකෘතියක් ගන්න, එය වැදගත් දේ ඔබට කියනු ඇත.</string>
+    <string name="settings_phone_mail_check">දැන් පරීක්ෂා කරන්න</string>
+    <string name="settings_phone_mail_checking">පරීක්ෂා කරමින්…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">අවසන් වරට බැලුවේ: %1$s</string>
+    <string name="settings_phone_mail_by_itself">තනිවම පරීක්ෂා කරන්න</string>
+    <string name="settings_phone_mail_by_itself_footer">විනාඩි 15කට වරක් පමණ; දුරකථනය නිශ්චලව ඇති විට අඩුවෙන්. යමක් ඔබට අවශ්‍ය වූ විට දැනුම්දීමක් ලැබේ.</string>
+    <string name="settings_phone_mail_no_notices">මෙම යෙදුමට දැනුම්දීම් වසා ඇති නිසා ඔබට ඒවා නොලැබේ. Android සැකසුම්වල ඒවා සක්‍රිය කරන්න.</string>
+    <string name="settings_phone_mail_matters">ඔබට අවශ්‍යයි</string>
+    <string name="settings_phone_mail_unsorted">තවම පෙළගස්වා නැත</string>
+    <string name="settings_phone_mail_rest">හදිසි කිසිවක් නැත (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">ආකෘතිය කියන්නේ: %1$s</string>
+    <string name="settings_phone_mail_no_sender">යවන්නෙකු නැත</string>
+    <string name="settings_phone_mail_no_subject">විෂයක් නැත</string>
+    <string name="settings_phone_mail_boxes">තැපැල් පෙට්ටි</string>
+    <string name="settings_phone_mail_add">තැපැල් පෙට්ටියක් එක් කරන්න</string>
+    <string name="settings_phone_mail_address">විද්‍යුත් තැපැල් ලිපිනය</string>
+    <string name="settings_phone_mail_app_password">යෙදුම් මුරපදය</string>
+    <string name="settings_phone_mail_server">සේවාදායකය, උදාහරණයක් ලෙස imap.example.com</string>
+    <string name="settings_phone_mail_port">පෝට්</string>
+    <string name="settings_phone_mail_reads_only">එය කියවන්නේ පමණි: ඔබේ තැපැල් පෙට්ටියේ කිසිවක් වෙනස් නොවන අතර, තැපැල් නොකියවූ ලෙසම පවතී. මුරපදය මෙම %1$s මතම පවතී.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">යෙදුම් මුරපදයක් යනු %1$s මෙම යෙදුමට පමණක් සාදන මුරපදයකි. ඔබට එහිදී ඕනෑම වේලාවක එය අවලංගු කළ හැක. එය මෙම %2$s මතම පවතී.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s හි තැපැල් සැකසුම් වෙනත් වැඩසටහන්වලට ඔබේ තැපෑල කියවීමට ඉඩ දුන් පසු, එය ඔබේ සුපුරුදු මුරපදය පිළිගනී. එය මෙම %2$s මතම පවතී.</string>
+    <string name="settings_phone_mail_allow_how">%1$s හි ඉඩ දෙන ආකාරය</string>
+    <string name="settings_phone_mail_make_password">%1$s හි එය සාදන ආකාරය</string>
+    <string name="settings_phone_mail_no_password_here">%1$s යෙදුම් ඇතුළු කරන්නේ තමන්ගේම පිවිසුම් පිටුව හරහා පමණි. මෙය මෙහි තවම ක්‍රියා නොකරයි.</string>
+    <string name="settings_phone_mail_opens">%1$s විවෘත කරයි</string>
+    <string name="settings_phone_mail_read_why">%1$s හි හේතුව කියවන්න</string>
+    <string name="settings_phone_mail_server_more">ඔබේ තැපැල් සමාගමේ උදව් පිටුවේ එහි IMAP සේවාදායකය සඳහන් වේ. පෝට් එක සෑම විටම පාහේ 993 වේ.</string>
+    <string name="settings_phone_mail_remove">ඉවත් කරන්න</string>
+    <string name="settings_phone_mail_remove_title">මෙම තැපැල් පෙට්ටිය ඉවත් කරන්නද?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s සඳහා මුරපදය සහ එයින් කියවූ සියල්ල මෙම %2$s හැර යයි. ඔබේ තැපෑල තිබූ තැනම පවතී.</string>
+    <string name="settings_phone_mail_keep">තබාගන්න</string>
+</resources>

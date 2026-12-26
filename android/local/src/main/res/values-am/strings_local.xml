@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d መሳሪያዎች እየሰሩ ነው፤ በስልክ ላይ ያለ ሞዴል ከዚያ የበለጠ መለየት አይችልም። መጀመሪያ አንዱን ይዝጉ።</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">ይህ %1$s ይህን ማስቀመጥ አልቻለም። ባዶ ቦታ እንዳለው ይረጋግጡ።</string>
+    <string name="local_mail_already_here">ይህ የደብዳቤ ሳጥን አስቀድሞ እዚህ አለ።</string>
+    <string name="local_mail_save_failed">ይህን የደብዳቤ ሳጥን በዚህ መሣሪያ (%1$s) ላይ ማስቀመጥ አልተቻለም። ቦታ ቀርቷል?</string>
+    <string name="local_mail_refused_app_password">%1$s አልተቀበለውም። የሚፈልገው የመተግበሪያ የይለፍ ቃል እንጂ የሚገቡበትን አይደለም።</string>
+    <string name="local_mail_refused_usual_password">%1$s አልተቀበለውም። የይለፍ ቃልዎን፣ እና የደብዳቤ ቅንብሮቹ ሌሎች ፕሮግራሞች ደብዳቤዎን እንዲያነቡ የሚፈቅዱ መሆናቸውን ይፈትሹ።</string>
+    <string name="local_mail_refused">አገልጋዩ ይህን አድራሻና የይለፍ ቃል አልተቀበለም። አንዳንድ ኩባንያዎች የመተግበሪያ የይለፍ ቃል ይፈልጋሉ።</string>
+    <string name="local_mail_no_passwords">%1$s መተግበሪያዎችን በራሱ የመግቢያ ገጽ በኩል ብቻ ያስገባል። ይህ እዚህ ገና አይሠራም።</string>
+    <string name="local_mail_not_mail">%1$s እንደ የደብዳቤ አገልጋይ አልመለሰም። የአገልጋዩን ስም ይፈትሹ።</string>
+    <string name="local_mail_not_safe">%1$s ማን እንደሆነ ማረጋገጥ አልቻለም፣ ስለዚህ የይለፍ ቃልዎ አልተላከም።</string>
+    <string name="local_mail_offline">ይህ መሣሪያ (%1$s) አሁን ኢንተርኔት የለውም።</string>
+    <string name="local_mail_no_server">%1$s የሚባል አገልጋይ የለም። ስሙን እና ኢንተርኔትዎን ይፈትሹ።</string>
+    <string name="local_mail_silent">%1$s አልመለሰም። ከትንሽ ቆይታ በኋላ እንደገና ይሞክሩ።</string>
+    <string name="local_mail_broke_off">ከ%1$s ጋር ያለው ግንኙነት ተቋረጠ። እንደገና ይሞክሩ።</string>
 </resources>

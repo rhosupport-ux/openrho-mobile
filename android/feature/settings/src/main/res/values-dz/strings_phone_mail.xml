@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">འཕྲུལ་ཆས་འདི་ (%1$s) ཐོག་གི་ཡིག་འཕྲིན།</string>
+    <string name="settings_phone_mail_intro">འཕྲུལ་ཆས་འདི་ (%1$s) གིས་ཁྱོད་ཀྱི་ཡིག་འཕྲིན་རང་ཉིད་ཀྱིས་ལེན་ཏེ་ དེ་གི་ཐོག་གི་དཔེ་ཚད་ཀྱིས་ ཁྱོད་ལུ་ག་རེ་དགོཔ་ཡོད་མེདཔ་སླབ་སྦེ་བཀོད་ནི་ཨིན། ང་བཅས་ཡང་ན་ ཁྱོད་ཀྱི་རྩིས་འཕྲུལ་ལུ་ ག་ཅི་ཡང་མི་གཏང་།</string>
+    <string name="settings_phone_mail_no_model">དཔེ་ཚད་ཅིག་ལེན། ཅ་ག་རེ་གལ་ཅན་ཨིན་མི་ སླབ་སྦེ་བཀོད་འོང་།</string>
+    <string name="settings_phone_mail_check">ད་ལྟོ་ཞིབ་དཔྱད་འབད།</string>
+    <string name="settings_phone_mail_checking">ཞིབ་དཔྱད་འབད་དོ…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">མཐའ་མའི་བལྟས་ཚུལ། %1$s</string>
+    <string name="settings_phone_mail_by_itself">རང་ཉིད་ཀྱིས་ཞིབ་དཔྱད་འབད།</string>
+    <string name="settings_phone_mail_by_itself_footer">སྐར་མ་༡༥ རེ་ནང་ཚུན་ཆོད། ཁ་པར་ཏོག་ཏོ་ཡོད་པའི་སྐབས་ ཡང་ཅིག་རེ་རེ། ཅ་ཅིག་ཁྱོད་ལུ་དགོཔ་འགྱོ་པའི་སྐབས་ བརྡ་བསྐུལ་ཅིག་ཐོབ་འོང་།</string>
+    <string name="settings_phone_mail_no_notices">གློག་རིམ་འདི་གི་དོན་ལུ་ བརྡ་བསྐུལ་ཚུ་ཁ་བསྡམས་ཏེ་ཡོདཔ་ལས་ ཁྱོད་ཀྱིས་ཐོབ་ཚུགས་ཀྱི་མེན། Android གི་སྒྲིག་བཀོད་ནང་ ཁ་ཕྱེ།</string>
+    <string name="settings_phone_mail_matters">ཁྱོད་ལུ་དགོཔ་ཨིན།</string>
+    <string name="settings_phone_mail_unsorted">ད་ལྟོ་ཡང་རིམ་སྒྲིག་མ་འབད་བས།</string>
+    <string name="settings_phone_mail_rest">མགྱོགས་དྲགས་པའི་ཅ་ག་ཡང་མིན་འདུག (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">དཔེ་ཚད་ཀྱིས་སླབ་དོ། %1$s</string>
+    <string name="settings_phone_mail_no_sender">གཏང་མི་མིན་འདུག</string>
+    <string name="settings_phone_mail_no_subject">བརྗོད་དོན་མིན་འདུག</string>
+    <string name="settings_phone_mail_boxes">ཡིག་འཕྲིན་སྒམ།</string>
+    <string name="settings_phone_mail_add">ཡིག་འཕྲིན་སྒམ་ཁ་སྣོན།</string>
+    <string name="settings_phone_mail_address">གློག་འཕྲིན་ཁ་བྱང་།</string>
+    <string name="settings_phone_mail_app_password">གློག་རིམ་གྱི་གསང་ཚིག</string>
+    <string name="settings_phone_mail_server">སར་བར། དཔེར་ན་ imap.example.com</string>
+    <string name="settings_phone_mail_port">འདྲེན་སྒོ།</string>
+    <string name="settings_phone_mail_reads_only">འདི་གིས་ལྷག་ནི་རྐྱངམ་ཅིག་འབདཝ་ཨིན། ཁྱོད་ཀྱི་ཡིག་འཕྲིན་སྒམ་ནང་ ག་ཅི་ཡང་མི་འགྱུར། ཡིག་འཕྲིན་ཚུ་ལྷག་མེད་སྦེ་སྡོད་འོང་། གསང་ཚིག་འདི་ འཕྲུལ་ཆས་འདི་ (%1$s) ཐོག་ལུ་སྡོད་འོང་།</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">གློག་རིམ་གྱི་གསང་ཚིག་ཟེར་མི་འདི་ %1$s གིས་ གློག་རིམ་འདི་གི་དོན་ལུ་རྐྱངམ་ཅིག་བཟོཝ་ཨིན། ཁྱོད་ཀྱིས་ས་གནས་དེ་ལུ་ དུས་ཚོད་གང་རུང་ལུ་ཕྱིར་ལེན་འབད་ཚུགས། འདི་ འཕྲུལ་ཆས་འདི་ (%2$s) ཐོག་ལུ་སྡོད་འོང་།</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s གི་ཡིག་འཕྲིན་སྒྲིག་བཀོད་ཀྱིས་ གློག་རིམ་གཞན་ལུ་ ཁྱོད་ཀྱི་ཡིག་འཕྲིན་ལྷག་ནི་ལུ་ཆོག་ཐམ་པའི་ཤུལ་ལས་ ཁྱོད་ཀྱི་གསང་ཚིག་རྒྱུན་ལྡན་འདི་ ལེན་འོང་། འདི་ འཕྲུལ་ཆས་འདི་ (%2$s) ཐོག་ལུ་སྡོད་འོང་།</string>
+    <string name="settings_phone_mail_allow_how">%1$s ནང་ ག་དེ་སྦེ་ཆོག་ནི།</string>
+    <string name="settings_phone_mail_make_password">%1$s ནང་ ག་དེ་སྦེ་བཟོ་ནི།</string>
+    <string name="settings_phone_mail_no_password_here">%1$s གིས་ གློག་རིམ་ཚུ་ རང་གི་ནང་འཛུལ་ཤོག་ལེབ་ཀྱི་བརྒྱུད་དེ་རྐྱངམ་ཅིག་ ནང་འཛུལ་བཅུགཔ་ཨིན། འདི་ འདིནང་ད་ལྟོ་ལཱ་མི་འབད།</string>
+    <string name="settings_phone_mail_opens">%1$s ཁ་ཕྱེ་འོང་།</string>
+    <string name="settings_phone_mail_read_why">%1$s ནང་ རྒྱུ་མཚན་ལྷག།</string>
+    <string name="settings_phone_mail_server_more">ཁྱོད་ཀྱི་ཡིག་འཕྲིན་ལས་ཁུངས་ཀྱི་རོགས་རམ་ཤོག་ལེབ་ནང་ དེ་གི་ IMAP སར་བར་འཁོད་དེ་ཡོད། འདྲེན་སྒོ་འདི་ཧེ་མ་ལས་ 993 ཨིན།</string>
+    <string name="settings_phone_mail_remove">བསུབ།</string>
+    <string name="settings_phone_mail_remove_title">ཡིག་འཕྲིན་སྒམ་འདི་བསུབ་ནི་ཨིན་ན།</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s གི་གསང་ཚིག་དང་ དེ་གིས་ལྷག་མི་ཆ་མཉམ་ འཕྲུལ་ཆས་འདི་ (%2$s) ལས་ཕྱིར་འགྱོ་འོང་། ཁྱོད་ཀྱི་ཡིག་འཕྲིན་ ཡོད་སའི་ས་གནས་ཁོ་ནར་སྡོད་འོང་།</string>
+    <string name="settings_phone_mail_keep">བཞག།</string>
+</resources>

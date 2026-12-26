@@ -666,13 +666,29 @@ class FloatingCallControlsTests {
 
     private fun idle(millis: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis))
 
-    private fun buttons(view: View): List<SemanticsNode> {
+    private fun nodes(view: View): List<SemanticsNode> {
         fun root(v: View): RootForTest? = v as? RootForTest ?: (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { root(g.getChildAt(it)) } }
         fun all(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::all)
-        return all(root(view)!!.semanticsOwner.rootSemanticsNode).filter { it.config.getOrNull(SemanticsProperties.Role) == Role.Button }
+        return all(root(view)!!.semanticsOwner.rootSemanticsNode)
     }
 
+    private fun buttons(view: View) = nodes(view).filter { it.config.getOrNull(SemanticsProperties.Role) == Role.Button }
+
     private fun SemanticsNode.name() = config.getOrNull(SemanticsProperties.ContentDescription)?.single()
+
+    /** A layer over the whole window that means something to TalkBack takes every page under the orb away from it. */
+    @Test fun theOrbLeavesThePageUnderItToTalkBack() {
+        val store = CallStore(VoiceFeature.State(VoiceFeatureTestSupport.server, VoiceFeatureTestSupport.session).copy(phase = VoiceFeature.State.Phase.Live))
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val view = ComposeView(activity)
+        composed = view
+        activity.setContentView(view)
+        view.setContent { FloatingCallOverlay(store, Modifier.fillMaxSize()) }
+        idle(2_000)
+        val screen = view.width.toFloat() * view.height
+        val layers = nodes(view).filter { !it.isRoot && it.config.any() && it.boundsInRoot.run { width * height } > screen / 2 }
+        assertEquals(emptyList<Any>(), layers.map { it.config.toString() })
+    }
 
     @Test fun everyButtonOnTheCardAndTheSheetDoesSomething() {
         for (fullness in listOf(0f, 1f)) {

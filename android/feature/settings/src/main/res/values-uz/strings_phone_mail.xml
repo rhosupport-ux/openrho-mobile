@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Ushbu qurilmadagi (%1$s) pochta</string>
+    <string name="settings_phone_mail_intro">Bu qurilma (%1$s) pochtangizni o‘zi oladi va undagi model sizga nima sizni kutayotganini aytadi. Bizga yoki kompyuteringizga hech narsa yuborilmaydi.</string>
+    <string name="settings_phone_mail_no_model">Model oling, u nima muhimligini aytadi.</string>
+    <string name="settings_phone_mail_check">Hozir tekshirish</string>
+    <string name="settings_phone_mail_checking">Tekshirilmoqda…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Oxirgi qarash: %1$s</string>
+    <string name="settings_phone_mail_by_itself">O‘zi tekshirsin</string>
+    <string name="settings_phone_mail_by_itself_footer">Taxminan har 15 daqiqada, telefon qimirlamay yotganda siyrakroq. Biror narsa sizni kutganda bildirishnoma olasiz.</string>
+    <string name="settings_phone_mail_no_notices">Bu ilova uchun bildirishnomalar o‘chirilgan, shuning uchun ularni olmaysiz. Ularni Android sozlamalarida yoqing.</string>
+    <string name="settings_phone_mail_matters">Sizni kutmoqda</string>
+    <string name="settings_phone_mail_unsorted">Hali saralanmagan</string>
+    <string name="settings_phone_mail_rest">Shoshilinch narsa yo‘q (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Model aytadi: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Jo‘natuvchi yo‘q</string>
+    <string name="settings_phone_mail_no_subject">Mavzu yo‘q</string>
+    <string name="settings_phone_mail_boxes">Pochta qutilari</string>
+    <string name="settings_phone_mail_add">Pochta qutisini qo‘shish</string>
+    <string name="settings_phone_mail_address">Pochta manzili</string>
+    <string name="settings_phone_mail_app_password">Ilova paroli</string>
+    <string name="settings_phone_mail_server">Server, masalan imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">U faqat o‘qiydi: pochta qutingizda hech narsa o‘zgarmaydi, xatlar o‘qilmagan holda qoladi. Parol shu qurilmada (%1$s) qoladi.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Ilova paroli — %1$s faqat shu ilova uchun yaratadigan paroldir. Uni u yerda istalgan vaqt bekor qilishingiz mumkin. U shu qurilmada (%2$s) qoladi.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s pochta sozlamalari boshqa dasturlarga pochtangizni o‘qishga ruxsat bergach, odatdagi parolingizni qabul qiladi. U shu qurilmada (%2$s) qoladi.</string>
+    <string name="settings_phone_mail_allow_how">%1$s da qanday ruxsat berish mumkin</string>
+    <string name="settings_phone_mail_make_password">%1$s da uni qanday yaratish mumkin</string>
+    <string name="settings_phone_mail_no_password_here">%1$s ilovalarni faqat o‘zining kirish sahifasi orqali kiritadi. Bu bu yerda hali ishlamaydi.</string>
+    <string name="settings_phone_mail_opens">%1$s ochiladi</string>
+    <string name="settings_phone_mail_read_why">%1$s da sababini o‘qing</string>
+    <string name="settings_phone_mail_server_more">Pochta kompaniyangizning yordam sahifasida uning IMAP serveri ko‘rsatilgan. Port deyarli har doim 993.</string>
+    <string name="settings_phone_mail_remove">Olib tashlash</string>
+    <string name="settings_phone_mail_remove_title">Bu pochta qutisi olib tashlansinmi?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s uchun parol va u bilan o‘qilgan hamma narsa shu qurilmadan (%2$s) chiqib ketadi. Pochtangiz joyida qoladi.</string>
+    <string name="settings_phone_mail_keep">Qoldirish</string>
+</resources>

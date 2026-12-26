@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Mejl på den här enheten (%1$s)</string>
+    <string name="settings_phone_mail_intro">Den här enheten (%1$s) hämtar din mejl själv, och en modell på den säger vad som behöver dig. Inget går till oss eller till din dator.</string>
+    <string name="settings_phone_mail_no_model">Skaffa en modell så berättar den vad som är viktigt.</string>
+    <string name="settings_phone_mail_check">Kolla nu</string>
+    <string name="settings_phone_mail_checking">Kollar…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Senaste titt: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Kolla själv</string>
+    <string name="settings_phone_mail_by_itself_footer">Ungefär var 15:e minut, mer sällan när telefonen ligger stilla. Du får en avisering när något behöver dig.</string>
+    <string name="settings_phone_mail_no_notices">Aviseringar är av för den här appen, så du får ingen. Slå på dem i Androids inställningar.</string>
+    <string name="settings_phone_mail_matters">Behöver dig</string>
+    <string name="settings_phone_mail_unsorted">Inte sorterat än</string>
+    <string name="settings_phone_mail_rest">Inget brådskande (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Modellen säger: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Ingen avsändare</string>
+    <string name="settings_phone_mail_no_subject">Inget ämne</string>
+    <string name="settings_phone_mail_boxes">Brevlådor</string>
+    <string name="settings_phone_mail_add">Lägg till en brevlåda</string>
+    <string name="settings_phone_mail_address">Mejladress</string>
+    <string name="settings_phone_mail_app_password">Applösenord</string>
+    <string name="settings_phone_mail_server">Server, till exempel imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Den läser bara: inget ändras i din brevlåda och din mejl förblir oläst. Lösenordet stannar på den här enheten (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Ett applösenord är ett som %1$s skapar bara för den här appen. Du kan dra tillbaka det där när som helst. Det stannar på den här enheten (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s tar ditt vanliga lösenord, när dess e-postinställningar låter andra program läsa din e-post. Det stannar på den här enheten (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Så tillåter du det hos %1$s</string>
+    <string name="settings_phone_mail_make_password">Så skapar du ett hos %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s släpper bara in appar via sin egen inloggningssida. Det fungerar inte här än.</string>
+    <string name="settings_phone_mail_opens">Öppnar %1$s</string>
+    <string name="settings_phone_mail_read_why">Läs varför hos %1$s</string>
+    <string name="settings_phone_mail_server_more">Hjälpsidan hos ditt mejlföretag anger dess IMAP-server. Porten är nästan alltid 993.</string>
+    <string name="settings_phone_mail_remove">Ta bort</string>
+    <string name="settings_phone_mail_remove_title">Ta bort den här brevlådan?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Lösenordet för %1$s och allt som lästs med det lämnar den här enheten (%2$s). Din mejl ligger kvar där den är.</string>
+    <string name="settings_phone_mail_keep">Behåll</string>
+</resources>

@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Ин компютер пайвасткунакҳои сӯҳбат надорад. Дар он OpenRho-ро навсозӣ кунед.</string>
     <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Папкаи хонагии шумо</string>
+    <string name="server_place_none">Папкаро интихоб кунед</string>
+    <string name="server_place_gone">Ин папка дигар нест. Дигарашро интихоб кунед.</string>
+    <string name="server_place_on">%1$s дар %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho барои дастрасӣ ба дастгоҳҳои шабакаи маҳаллии шумо иҷозат надорад. Дар танзимотҳо «Дастгоҳҳои наздик»-ро барои OpenRho фаъол кунед ва аз нав кӯшиш кунед.</string>
 

@@ -375,6 +375,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionMediaNothingNew: Boolean = false,
         /** The server's folders, browsed from the Project sheet (`@Presents`). */
         val folderBrowser: FolderBrowserFeature.State? = null,
+        /** The new chat's folder, when the computer says it isn't there. */
+        val goneFolder: String? = null,
         /** The session's own folder, read from the `…` menu's Files (`@Presents`). */
         val filesPage: FilesPageFeature.State? = null,
         /** What the latest reply filled; null when unknown or nothing fills it. */
@@ -755,6 +757,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ProjectPicked(val project: OpenCodeProject) : Action
         /** A recent project above a draft's composer was tapped. */
         data class DraftProjectTapped(val project: OpenCodeProject) : Action
+        /** The message box shows where the chat will run: asks the computer whether the folder is there. */
+        data object PlaceShown : Action
+        data class PlaceChecked(val directory: String, val isGone: Boolean) : Action
 
         /** A new chat's computer row: another saved computer, which takes this Home's place. */
         data class ServerPicked(val server: OpenCodeServer) : Action
@@ -1112,6 +1117,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object AutocompleteCommand : CancelID
         data object AutocompleteCommandWait : CancelID
         data object Agents : CancelID
+        data object Place : CancelID
         data object WindowReset : CancelID
         data object ChatConnectors : CancelID
         data class ChatConnector(val server: String) : CancelID

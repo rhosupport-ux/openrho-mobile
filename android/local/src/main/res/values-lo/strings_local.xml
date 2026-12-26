@@ -35,4 +35,16 @@
     <string name="local_connector_full">ເປີດເຄື່ອງມືຢູ່ %1$d ອັນ ແລະ ໂມເດວໃນໂທລະສັບແຍກຫຼາຍກວ່ານັ້ນບໍ່ໄດ້. ປິດໜຶ່ງອັນກ່ອນ.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">ອຸປະກອນນີ້ (%1$s) ບັນທຶກສິ່ງນີ້ບໍ່ໄດ້. ກວດເບິ່ງວ່າຍັງມີພື້ນທີ່ເຫຼືອບໍ.</string>
+    <string name="local_mail_already_here">ກ່ອງເມລນີ້ມີຢູ່ແລ້ວ.</string>
+    <string name="local_mail_save_failed">ບັນທຶກກ່ອງເມລນີ້ເທິງ%1$sນີ້ບໍ່ໄດ້. ຍັງມີບ່ອນຫວ່າງບໍ?</string>
+    <string name="local_mail_refused_app_password">%1$s ບໍ່ຮັບມັນ. ມັນຕ້ອງການລະຫັດຜ່ານແອັບ, ບໍ່ແມ່ນລະຫັດທີ່ທ່ານໃຊ້ເຂົ້າສູ່ລະບົບ.</string>
+    <string name="local_mail_refused_usual_password">%1$s ບໍ່ຮັບມັນ. ກວດລະຫັດຜ່ານຂອງທ່ານ ແລະ ວ່າການຕັ້ງຄ່າເມລຂອງເຂົາອະນຸຍາດໃຫ້ໂປຣແກຣມອື່ນອ່ານເມລຂອງທ່ານບໍ.</string>
+    <string name="local_mail_refused">ເຊີບເວີບໍ່ຮັບທີ່ຢູ່ ແລະ ລະຫັດຜ່ານນີ້. ບາງບໍລິສັດຕ້ອງການລະຫັດຜ່ານແອັບ.</string>
+    <string name="local_mail_no_passwords">%1$s ອະນຸຍາດໃຫ້ແອັບເຂົ້າຜ່ານໜ້າເຂົ້າສູ່ລະບົບຂອງຕົນເອງເທົ່ານັ້ນ. ອັນນີ້ຍັງໃຊ້ບໍ່ໄດ້ຢູ່ທີ່ນີ້.</string>
+    <string name="local_mail_not_mail">%1$s ບໍ່ຕອບຄືເຊີບເວີເມລ. ກວດຊື່ເຊີບເວີ.</string>
+    <string name="local_mail_not_safe">%1$s ພິສູດບໍ່ໄດ້ວ່າຕົນເປັນໃຜ, ດັ່ງນັ້ນລະຫັດຜ່ານຂອງທ່ານຈຶ່ງບໍ່ຖືກສົ່ງ.</string>
+    <string name="local_mail_offline">%1$sນີ້ບໍ່ມີອິນເຕີເນັດໃນຕອນນີ້.</string>
+    <string name="local_mail_no_server">ບໍ່ມີເຊີບເວີຊື່ %1$s. ກວດຊື່ຂອງມັນ ແລະ ອິນເຕີເນັດຂອງທ່ານ.</string>
+    <string name="local_mail_silent">%1$s ບໍ່ຕອບ. ລອງໃໝ່ອີກຄັ້ງໃນອີກຄາວໜຶ່ງ.</string>
+    <string name="local_mail_broke_off">ການເຊື່ອມຕໍ່ກັບ %1$s ຂາດ. ລອງໃໝ່ອີກຄັ້ງ.</string>
 </resources>

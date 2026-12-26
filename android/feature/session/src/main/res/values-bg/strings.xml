@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Изберете къде започва чатът</string>
     <string name="session_draft_computer_choose">Изберете компютър</string>
+    <string name="session_place_copy">Копиране на пътя</string>
+    <string name="session_place_whole">Показване на целия път</string>
+    <string name="session_place_search">Търсете или поставете път</string>
+    <string name="session_place_open_path">Отваряне на %1$s</string>
     <string name="session_project_choose_folder">Изберете папка…</string>
     <string name="session_project_all_projects">Всички проекти</string>
     <string name="session_project_selected_description">Избран</string>
