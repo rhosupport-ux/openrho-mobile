@@ -132,7 +132,15 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     is Action.ActiveAncestryResolved,
     is Action.AttentionRefreshed,
     is Action.PushedSignsLoaded,
-    -> reduceConnection(state, action)
+    -> reduceConnection(
+        if (action == Action.SceneEnteredBackground || action == Action.ConnectionLost || action == Action.NetworkRerouted) {
+            val call = state.sessionDetail?.voice?.phase?.isTerminal == false
+            state.copy(connection = state.connection.copy(aCallListens = call))
+        } else {
+            state
+        },
+        action,
+    )
 
     is Action.ServerEvent -> reduceServerEvent(state, action.event)
 
