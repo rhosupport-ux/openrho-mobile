@@ -265,7 +265,7 @@
     <string name="composer_guard_level_live">Ez a kiszolgáló Élőként van megjelölve: most emberek is használják. Ezért minden alkalommal rákérdez, sosem a „Mindig” lehetőséggel.</string>
     <string name="composer_guard_level_change">Ott módosíthat, újraindíthat és törölhet.</string>
     <string name="composer_guard_waits_since">Várakozik: %1$s óta</string>
-    <string name="composer_guard_allowed_from_now">Ezentől engedélyezve: %1$s. Vesa... Vonja vissza a Beállításokban, a „Mit tehet?” menüben.</string>
+    <string name="composer_guard_allowed_from_now">Mostantól engedélyezve: %1$s. Visszavonhatja a Beállításokban, az „Engedélyek” menüben.</string>
     <string name="composer_guard_scope_selected">Kijelölve</string>
     <string name="composer_guard_yes_once">Igen, egyszer</string>
     <string name="composer_guard_yes_chat">Igen, ebben a csevegésben</string>

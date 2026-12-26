@@ -149,9 +149,9 @@
     <string name="session_menu_thinking_hidden">Tersembunyi</string>
     <string name="session_guard_menu_title">Seberapa bebas agen bekerja?</string>
     <string name="session_guard_mode_ask">Tanya saya dulu</string>
-    <string name="session_guard_mode_big">Tanya untuk hal besar</string>
-    <string name="session_guard_mode_go">Langsung jalan</string>
-    <string name="session_guard_go_sign_description">Langsung jalan aktif. Tidak ada yang ditanyakan. Ketuk untuk kembali ditanya soal hal besar.</string>
+    <string name="session_guard_mode_big">Tanya sebelum perubahan besar</string>
+    <string name="session_guard_mode_go">Akses penuh</string>
+    <string name="session_guard_go_sign_description">Akses penuh aktif. Tidak ada yang ditanyakan. Ketuk agar ditanya lagi sebelum perubahan besar.</string>
     <string name="session_guard_switch_on_computer">Aktifkan di komputer Anda</string>
     <string name="session_read_answers_aloud">Baca jawaban nyaring</string>
     <string name="session_export">Ekspor</string>

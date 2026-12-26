@@ -153,9 +153,9 @@
     <string name="session_menu_thinking_hidden">Oculto</string>
     <string name="session_guard_menu_title">¿Con qué libertad puede trabajar?</string>
     <string name="session_guard_mode_ask">Pregúntame primero</string>
-    <string name="session_guard_mode_big">Pregunta por cosas grandes</string>
-    <string name="session_guard_mode_go">Solo adelante</string>
-    <string name="session_guard_go_sign_description">«Solo adelante» está activado. No pregunta nada. Toca para que vuelva a preguntar por cosas grandes.</string>
+    <string name="session_guard_mode_big">Preguntar antes de grandes cambios</string>
+    <string name="session_guard_mode_go">Acceso completo</string>
+    <string name="session_guard_go_sign_description">«Acceso completo» está activado. No pregunta nada. Toca para que vuelva a preguntar antes de grandes cambios.</string>
     <string name="session_guard_switch_on_computer">Actívalo en tu ordenador</string>
     <string name="session_read_answers_aloud">Leer respuestas en voz alta</string>
     <string name="session_export">Exportar</string>

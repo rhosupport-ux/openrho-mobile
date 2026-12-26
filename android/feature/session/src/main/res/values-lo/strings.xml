@@ -149,9 +149,9 @@
     <string name="session_menu_thinking_hidden">ເຊື່ອງໄວ້</string>
     <string name="session_guard_menu_title">ໃຫ້ມັນເຮັດວຽກໄດ້ອິດສະຫຼະແຕ່ໃດ?</string>
     <string name="session_guard_mode_ask">ຖາມຂ້ອຍກ່ອນ</string>
-    <string name="session_guard_mode_big">ຖາມກ່ອນເລື່ອງໃຫຍ່</string>
-    <string name="session_guard_mode_go">ເຮັດເລີຍ</string>
-    <string name="session_guard_go_sign_description">ເຮັດເລີຍແມ່ນເປີດຢູ່ ບໍ່ຖາມຫຍັງເລີຍ. ແຕະເພື່ອໃຫ້ມັນຖາມເລື່ອງໃຫຍ່ອີກ.</string>
+    <string name="session_guard_mode_big">ຖາມກ່ອນປ່ຽນແປງຄັ້ງໃຫຍ່</string>
+    <string name="session_guard_mode_go">ເຂົ້າເຖິງໄດ້ທັງໝົດ</string>
+    <string name="session_guard_go_sign_description">“ເຂົ້າເຖິງໄດ້ທັງໝົດ” ເປີດຢູ່. ບໍ່ຖາມຫຍັງເລີຍ. ແຕະເພື່ອໃຫ້ຖາມອີກກ່ອນປ່ຽນແປງຄັ້ງໃຫຍ່.</string>
     <string name="session_guard_switch_on_computer">ເປີດຢູ່ຄອມພິວເຕີຂອງເຈົ້າ</string>
     <string name="session_read_answers_aloud">ອ່ານຄຳຕອບອອກສຽງ</string>
     <string name="session_export">ສົ່ງອອກ</string>

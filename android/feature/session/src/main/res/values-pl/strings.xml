@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Zatrzymano: brak środków</string>
     <string name="session_state_stopped_limit">Zatrzymano: limit planu</string>
     <string name="session_state_stopped_by_you">Zatrzymano: przez ciebie</string>
-    <string name="session_state_unknown">Nieznane</string>
+    <string name="session_state_unknown">Nieznany</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Zamknięte</string>
@@ -155,9 +155,9 @@
     <string name="session_menu_thinking_hidden">Ukryte</string>
     <string name="session_guard_menu_title">Jak swobodnie może działać?</string>
     <string name="session_guard_mode_ask">Najpierw pytaj</string>
-    <string name="session_guard_mode_big">Pytaj o ważne rzeczy</string>
-    <string name="session_guard_mode_go">Działaj bez pytań</string>
-    <string name="session_guard_go_sign_description">Tryb „Działaj bez pytań” jest włączony. Nie pyta o nic. Dotknij, aby ponownie pytać o ważne rzeczy.</string>
+    <string name="session_guard_mode_big">Pytaj przed dużymi zmianami</string>
+    <string name="session_guard_mode_go">Pełny dostęp</string>
+    <string name="session_guard_go_sign_description">„Pełny dostęp” jest włączony. Nie pyta o nic. Dotknij, aby znów pytał przed dużymi zmianami.</string>
     <string name="session_guard_switch_on_computer">Włącz to na komputerze</string>
     <string name="session_read_answers_aloud">Czytaj odpowiedzi na głos</string>
     <string name="session_export">Eksportuj</string>

@@ -303,7 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
-    <string name="settings_voice_account_title">ඔබේ OpenAI ගිණුම</string>
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">මෙම දුරකථනයේ</string>
     <string name="settings_voice_account_place_tablet">මෙම ටැබ්ලටයේ</string>
     <string name="settings_voice_account_key_footer">ඇමතුම් සඳහා සේවාදායකයක් වෙනුවට ඔබේ OpenAI ගිණුම භාවිත කරයි.</string>
@@ -426,7 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% කාර්යබහුලයි</string>
     <string name="settings_at_work_now_free">%1$s නිදහසි</string>
     <string name="settings_at_work_now_free_of">%2$s න් %1$s නිදහසි</string>
-    <string name="settings_at_work_now_not_known">නොදනී</string>
+    <string name="settings_at_work_now_not_known">නොදන්නා</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">අඩු</string>
     <string name="settings_at_work_now_update">මෙය බැලීමට මෙම පරිගණකයේ OpenRho යාවත්කාලීන කරන්න</string>

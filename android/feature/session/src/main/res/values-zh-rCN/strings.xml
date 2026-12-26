@@ -149,9 +149,9 @@
     <string name="session_menu_thinking_hidden">隐藏</string>
     <string name="session_guard_menu_title">允许自主操作的程度？</string>
     <string name="session_guard_mode_ask">先询问我</string>
-    <string name="session_guard_mode_big">重大操作时询问</string>
-    <string name="session_guard_mode_go">直接执行</string>
-    <string name="session_guard_go_sign_description">已开启“直接执行”。不会询问任何事项。点击可恢复在重大操作时询问。</string>
+    <string name="session_guard_mode_big">重大更改前先询问</string>
+    <string name="session_guard_mode_go">完全访问</string>
+    <string name="session_guard_go_sign_description">已开启“完全访问”。不会询问任何事项。点击可恢复在重大更改前询问。</string>
     <string name="session_guard_switch_on_computer">在你的服务器上开启它</string>
     <string name="session_read_answers_aloud">朗读回答</string>
     <string name="session_export">导出</string>

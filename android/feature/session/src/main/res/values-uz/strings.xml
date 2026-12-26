@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">To‘xtatildi: kredit yo‘q</string>
     <string name="session_state_stopped_limit">To‘xtatildi: tarif cheklovi</string>
     <string name="session_state_stopped_by_you">To‘xtatildi: siz to‘xtatdingiz</string>
-    <string name="session_state_unknown">Noma’lum</string>
+    <string name="session_state_unknown">Noma\'lum</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Jonli</string>
     <string name="session_pushed_closed">Yopilgan</string>
@@ -151,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Yashirin</string>
     <string name="session_guard_menu_title">Qanchalik erkin ishlashi mumkin?</string>
     <string name="session_guard_mode_ask">Avval mendan so‘rash</string>
-    <string name="session_guard_mode_big">Muhim amallarda so‘rash</string>
-    <string name="session_guard_mode_go">Erkin ishlash</string>
-    <string name="session_guard_go_sign_description">Erkin ishlash yoqilgan. Hech narsa so‘ralmaydi. Muhim amallarda yana so‘ralishi uchun bosing.</string>
+    <string name="session_guard_mode_big">Katta o‘zgarishlardan oldin so‘rash</string>
+    <string name="session_guard_mode_go">To‘liq kirish</string>
+    <string name="session_guard_go_sign_description">«To‘liq kirish» yoqilgan. Hech narsa so‘ralmaydi. Katta o‘zgarishlardan oldin yana so‘ralishi uchun bosing.</string>
     <string name="session_guard_switch_on_computer">Uni kompyuteringizda yoqing</string>
     <string name="session_read_answers_aloud">Javoblarni ovoz chiqarib o‘qish</string>
     <string name="session_export">Eksport</string>

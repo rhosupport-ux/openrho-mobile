@@ -25,7 +25,7 @@
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Sisselogimine on sulgetud, nii et midagi ei muutus. Proovi uuesti, kui oled valmis.</string>
-    <string name="local_connector_sign_in_failed">Sisselogimine siin ei õnnestunud. Kui ühenduse pakkuja on sul klahvi andnud, kleebi see ja proovi uuesti.</string>
+    <string name="local_connector_sign_in_failed">Sisselogimine siin ei õnnestunud. Kui ühenduse pakkuja on sul võtme andnud, kleebi see ja proovi uuesti.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Sellal aadressil ei vastanud mikski. Kontrolli aadressi ja et see %1$s on internetis.</string>
     <string name="local_connector_not_a_connector">Sellal aadressil on vastus, aga see ei ole ühendus. Kontrolli seda isegi, kes sulle selle andis.</string>

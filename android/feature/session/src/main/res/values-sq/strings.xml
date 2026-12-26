@@ -151,9 +151,9 @@
     <string name="session_menu_thinking_hidden">I fshehur</string>
     <string name="session_guard_menu_title">Sa lirisht mund të punojë?</string>
     <string name="session_guard_mode_ask">Më pyet fillimisht</string>
-    <string name="session_guard_mode_big">Pyet për gjërat e mëdha</string>
-    <string name="session_guard_mode_go">Vepro lirisht</string>
-    <string name="session_guard_go_sign_description">«Vepro lirisht» është aktive. Nuk pyetesh për asgjë. Prek që të pyetesh sërish për gjërat e mëdha.</string>
+    <string name="session_guard_mode_big">Pyet para ndryshimeve të mëdha</string>
+    <string name="session_guard_mode_go">Qasje e plotë</string>
+    <string name="session_guard_go_sign_description">«Qasje e plotë» është aktive. Nuk pyetesh për asgjë. Prek që të pyetesh sërish para ndryshimeve të mëdha.</string>
     <string name="session_guard_switch_on_computer">Aktivizoje te kompjuteri yt</string>
     <string name="session_read_answers_aloud">Lexo përgjigjet me zë</string>
     <string name="session_export">Eksporto</string>

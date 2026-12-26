@@ -149,9 +149,9 @@
     <string name="session_menu_thinking_hidden">숨기기</string>
     <string name="session_guard_menu_title">어느 정도 자유롭게 할까요?</string>
     <string name="session_guard_mode_ask">먼저 물어보기</string>
-    <string name="session_guard_mode_big">중요한 일만 물어보기</string>
-    <string name="session_guard_mode_go">바로 진행</string>
-    <string name="session_guard_go_sign_description">‘바로 진행’이 켜져 있어요. 아무것도 묻지 않아요. 큰 작업에 대해 다시 묻고 싶으면 탭하세요.</string>
+    <string name="session_guard_mode_big">큰 변경 전에 물어보기</string>
+    <string name="session_guard_mode_go">전체 접근</string>
+    <string name="session_guard_go_sign_description">‘전체 접근’이 켜져 있어요. 아무것도 묻지 않아요. 큰 변경 전에 다시 묻게 하려면 탭하세요.</string>
     <string name="session_guard_switch_on_computer">컴퓨터에서 켜세요</string>
     <string name="session_read_answers_aloud">답변 소리 내어 읽기</string>
     <string name="session_export">내보내기</string>

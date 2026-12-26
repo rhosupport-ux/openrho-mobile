@@ -155,9 +155,9 @@
     <string name="session_menu_thinking_hidden">Скрыто</string>
     <string name="session_guard_menu_title">Как свободно действовать?</string>
     <string name="session_guard_mode_ask">Сначала спрашивать</string>
-    <string name="session_guard_mode_big">Спрашивать о важном</string>
-    <string name="session_guard_mode_go">Без подтверждений</string>
-    <string name="session_guard_go_sign_description">Включен режим «Без подтверждений». Вопросы не задаются. Нажмите, чтобы снова спрашивать о важном.</string>
+    <string name="session_guard_mode_big">Спрашивать перед крупными изменениями</string>
+    <string name="session_guard_mode_go">Полный доступ</string>
+    <string name="session_guard_go_sign_description">Включён «Полный доступ». Вопросы не задаются. Нажмите, чтобы снова спрашивать перед крупными изменениями.</string>
     <string name="session_guard_switch_on_computer">Включите на компьютере</string>
     <string name="session_read_answers_aloud">Читать ответы вслух</string>
     <string name="session_export">Экспортировать</string>

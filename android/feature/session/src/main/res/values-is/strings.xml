@@ -151,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Falin</string>
     <string name="session_guard_menu_title">Hve frjálst mega það vinna?</string>
     <string name="session_guard_mode_ask">Spyrðu mig fyrst</string>
-    <string name="session_guard_mode_big">Spyrðu um stóra hluti</string>
-    <string name="session_guard_mode_go">Áfram</string>
-    <string name="session_guard_go_sign_description">Áfram er í gangi. Engin spurnst. Pikkaðu til að spurt um stóra hluti aftur.</string>
+    <string name="session_guard_mode_big">Spyrja fyrir stórar breytingar</string>
+    <string name="session_guard_mode_go">Fullur aðgangur</string>
+    <string name="session_guard_go_sign_description">Kveikt er á fullum aðgangi. Einskis er spurt. Ýttu til að vera aftur spurð(ur) fyrir stórar breytingar.</string>
     <string name="session_guard_switch_on_computer">Kveiktu á því á tölvunni þinni</string>
     <string name="session_read_answers_aloud">Lestu svar hátt</string>
     <string name="session_export">Útflutningur</string>

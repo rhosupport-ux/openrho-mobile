@@ -153,9 +153,9 @@
     <string name="session_menu_thinking_hidden">Skriveno</string>
     <string name="session_guard_menu_title">Koliko slobodno može raditi?</string>
     <string name="session_guard_mode_ask">Prvo me pitaj</string>
-    <string name="session_guard_mode_big">Pitaj za važne stvari</string>
-    <string name="session_guard_mode_go">Samo radi</string>
-    <string name="session_guard_go_sign_description">Opcija „Samo radi“ je uključena. Ništa se ne pita. Dodirni da se ponovo pita za važne stvari.</string>
+    <string name="session_guard_mode_big">Pitaj prije velikih promjena</string>
+    <string name="session_guard_mode_go">Puni pristup</string>
+    <string name="session_guard_go_sign_description">Puni pristup je uključen. Ništa se ne pita. Dodirni da se ponovo pita prije velikih promjena.</string>
     <string name="session_guard_switch_on_computer">Uključi na svom računaru</string>
     <string name="session_read_answers_aloud">Pročitaj odgovore naglas</string>
     <string name="session_export">Izvezi</string>

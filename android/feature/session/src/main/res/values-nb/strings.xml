@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Stanset: ingen kreditt</string>
     <string name="session_state_stopped_limit">Stanset: abonnementsgrense</string>
     <string name="session_state_stopped_by_you">Stanset: av deg</string>
-    <string name="session_state_unknown">Ikke kjent</string>
+    <string name="session_state_unknown">Ukjent</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Direkte</string>
     <string name="session_pushed_closed">Lukket</string>
@@ -151,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Skjult</string>
     <string name="session_guard_menu_title">Hvor fritt kan den jobbe?</string>
     <string name="session_guard_mode_ask">Spør meg først</string>
-    <string name="session_guard_mode_big">Spør om store ting</string>
-    <string name="session_guard_mode_go">Kjør bare</string>
-    <string name="session_guard_go_sign_description">Kjør bare er på. Ingenting spør om. Trykk for å bli spurt om store ting igjen.</string>
+    <string name="session_guard_mode_big">Spør før store endringer</string>
+    <string name="session_guard_mode_go">Full tilgang</string>
+    <string name="session_guard_go_sign_description">Full tilgang er på. Du blir ikke spurt om noe. Trykk for å bli spurt før store endringer igjen.</string>
     <string name="session_guard_switch_on_computer">Slå det på på datamaskinen din</string>
     <string name="session_read_answers_aloud">Les svar høyt</string>
     <string name="session_export">Eksporter</string>

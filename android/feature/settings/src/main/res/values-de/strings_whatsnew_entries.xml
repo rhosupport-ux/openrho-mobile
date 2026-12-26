@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Ein Ja gilt einmal oder für den ganzen Chat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">„Immer“ zeigt genau an, was du erlaubst und wo.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Zu einem Nein kannst du etwas hinzufügen: Schreib einfach, was stattdessen getan werden soll.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Unter Einstellungen › Was darf der Agent findest du alle dauerhaften Zustimmungen. Mit einem Tippen nimmst du sie zurück.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Unter Einstellungen › Berechtigungen findest du alle dauerhaften Zustimmungen. Mit einem Tippen nimmst du eine zurück.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Erfordert OpenRho 2.6 auf deinem Computer.</string>
     <string name="settings_whatsnew_entry_big_things_example">Bitte den Agenten, einen Ordner zu löschen, um die Karte zu sehen</string>
 

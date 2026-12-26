@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Спряно: няма кредит</string>
     <string name="session_state_stopped_limit">Спряно: лимит на плана</string>
     <string name="session_state_stopped_by_you">Спряно: от вас</string>
-    <string name="session_state_unknown">Не е известно</string>
+    <string name="session_state_unknown">Неизвестен</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">На живо</string>
     <string name="session_pushed_closed">Затворено</string>
@@ -151,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Скрито</string>
     <string name="session_guard_menu_title">Колко свободно може да работи?</string>
     <string name="session_guard_mode_ask">Първо ме питай</string>
-    <string name="session_guard_mode_big">Питане за важни неща</string>
-    <string name="session_guard_mode_go">Просто действай</string>
-    <string name="session_guard_go_sign_description">„Просто действай“ е включено. Няма да се пита за нищо. Докоснете, за да се пита отново за важни неща.</string>
+    <string name="session_guard_mode_big">Питай преди големи промени</string>
+    <string name="session_guard_mode_go">Пълен достъп</string>
+    <string name="session_guard_go_sign_description">„Пълен достъп“ е включен. Няма да се пита за нищо. Докоснете, за да се пита отново за големи промени.</string>
     <string name="session_guard_switch_on_computer">Включете го от компютъра си</string>
     <string name="session_read_answers_aloud">Четене на отговорите на глас</string>
     <string name="session_export">Експортиране</string>

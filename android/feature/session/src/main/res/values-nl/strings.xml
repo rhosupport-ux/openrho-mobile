@@ -151,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Verborgen</string>
     <string name="session_guard_menu_title">Hoe vrij mag het werken?</string>
     <string name="session_guard_mode_ask">Vraag me eerst</string>
-    <string name="session_guard_mode_big">Vraag bij grote dingen</string>
-    <string name="session_guard_mode_go">Gewoon werken</string>
-    <string name="session_guard_go_sign_description">Gewoon werken staat aan. Er wordt niets gevraagd. Tik om weer gevraagd te worden bij grote dingen.</string>
+    <string name="session_guard_mode_big">Vragen vóór grote wijzigingen</string>
+    <string name="session_guard_mode_go">Volledige toegang</string>
+    <string name="session_guard_go_sign_description">Volledige toegang staat aan. Er wordt niets gevraagd. Tik om weer gevraagd te worden vóór grote wijzigingen.</string>
     <string name="session_guard_switch_on_computer">Schakel het in op je computer</string>
     <string name="session_read_answers_aloud">Antwoorden voorlezen</string>
     <string name="session_export">Exporteren</string>

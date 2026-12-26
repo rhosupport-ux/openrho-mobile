@@ -179,7 +179,7 @@ class VoiceServerPickerTests {
         shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Phone)
         shared.read {
             assertTrue(!settings.broker.isEnabled && settings.broker.server == null)
-            assertEquals("Your OpenAI Account on This Phone", settings.providerCatalog.active.name)
+            assertEquals("OpenAI on This Phone", settings.providerCatalog.active.name)
             assertEquals(VoiceProviderState.noKey, settings.providerCatalog.active.state)
         }
     }
