@@ -184,9 +184,9 @@ describe("our own service", () => {
     expect(callerKey("2001:db8:1:12ff::1")).toBe("2001:db8:1:1200")
     expect(callerKey("1::")).toBe("1:0:0:0")
     expect(callerKey("::1")).toBe("0:0:0:0")
-    expect(callerKey(null)).toBe("unknown")
+    expect(callerKey(null)).toBeNull()
     for (const other of ["not:an address", "1.2.3.4, 5.6.7.8", "1.2.3.4 x", "1.2.3.999", "192.0.2.1:5678", "[2001:db8::1]", ""])
-      expect(callerKey(other)).toBe("unknown")
+      expect(callerKey(other)).toBeNull()
   })
 
   test("settings that cannot work stop the start", async () => {
@@ -231,10 +231,24 @@ describe("our own service", () => {
   const send = (url: string, ms: number) =>
     post(url, { method: "POST", headers: {}, body: "{}", signal: AbortSignal.timeout(ms) })
 
+  test("without a caller's address nothing is served but the health check", async () => {
+    const serve = handler(env())
+    for (const caller of ["", "192.0.2.1:5678", "192.0.2.1, 192.0.2.2"]) {
+      const response = await serve(call("/v2/register", { token: token(1), environment: "production", ref: REF }, caller))
+      expect(response.status).toBe(500)
+      expect(await response.json()).toEqual({ error: "caller_unknown" })
+    }
+    expect((await serve(new Request(`${ORIGIN}/`))).status).toBe(200)
+  })
+
   test("a connection that went silent is replaced, so only the first push is lost", async () => {
     let connections = 0
+    const closed: number[] = []
     const silent = createServer()
-    silent.on("session", () => connections++)
+    silent.on("session", (session) => {
+      const number = ++connections
+      session.on("close", () => closed.push(number))
+    })
     silent.on("stream", (stream) => {
       if (connections === 1) return
       stream.respond({ ":status": 200 })
@@ -245,6 +259,7 @@ describe("our own service", () => {
     await expect(send(url, 50)).rejects.toThrow()
     for (let i = 0; i < 3; i++) expect((await send(url, 1_000)).status).toBe(200)
     expect(connections).toBe(2)
+    expect(closed).toEqual([1])
     silent.close()
   })
 
