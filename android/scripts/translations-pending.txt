@@ -41,6 +41,10 @@ app_places_working
 app_places_yesterday
 drawer_back_to_list
 server_error_not_from_away
+session_changes_count
+session_changes_hidden
+session_changes_shown
+session_changes_title
 session_chat_not_on_this_device
 settings_notifications_kind_terminals
 settings_places_3d_line
