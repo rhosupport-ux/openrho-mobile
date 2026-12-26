@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Ձայնային ծառայության հասցեն անվավեր է։</string>
     <string name="voice_error_connection_lost">Ձայնային կապը կորել է։</string>
     <string name="voice_error_connection_closed">Ձայնային կապը փակված է։</string>
+    <string name="voice_omni_sign_in">Omni-ի հետ խոսելու համար մուտք գործեք RHOBEAR-ով։</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni-ն դեռ բաց չէ։</string>
     <string name="voice_error_connection_setup">Չհաջողվեց հաստատել ձայնային կապը։</string>
     <string name="voice_error_safety_filter">Անվտանգության զտիչն ավարտեց ձայնային զանգը։</string>
     <string name="voice_error_audio_reset">Համակարգը վերականգնեց ձայնը։ Կրկին սկսեք զանգը։</string>

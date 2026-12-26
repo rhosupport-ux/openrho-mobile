@@ -146,6 +146,8 @@
     <string name="voice_error_service_address_invalid">Alamat perkhidmatan suara tidak sah.</string>
     <string name="voice_error_connection_lost">Sambungan suara terputus.</string>
     <string name="voice_error_connection_closed">Sambungan suara ditutup.</string>
+    <string name="voice_omni_sign_in">Log masuk dengan RHOBEAR untuk bercakap dengan Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni belum dibuka lagi.</string>
     <string name="voice_error_connection_setup">Sambungan suara tidak dapat disediakan.</string>
     <string name="voice_error_safety_filter">Penapis keselamatan menamatkan panggilan suara.</string>
     <string name="voice_error_audio_reset">Audio ditetapkan semula oleh sistem. Mulakan panggilan semula.</string>

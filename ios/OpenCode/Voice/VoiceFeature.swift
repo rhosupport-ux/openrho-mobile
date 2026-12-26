@@ -876,6 +876,9 @@ struct VoiceFeature {
             completeFunction(callID: callID, output: "{\"status\":\"ending\"}"),
             beginEndingAfterGoodbye(&state, timeout: .seconds(6))
           )
+        case _ where RhoOmniChats.methods.contains(name):
+          state.replyWatch.noteUserActed()
+          return delegateToDelegator(&state, callID: callID, chats: ChatsRequest(name: name, arguments: arguments))
         default:
           return completeFunction(callID: callID, output: VoiceHandoff.failure("Unknown tool"))
         }

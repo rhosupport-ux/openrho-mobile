@@ -105,7 +105,7 @@ data class RealtimeSessionConfig(
      */
     val unboundSpeechUsesInstructions: Boolean = false,
     /**
-     * rhobear-omni only: the brain, its session target and a catalog voice id
+     * rhobear-omni only: a catalog voice id
      * (`VoiceRoute.sessionConfig` fills it for `ServerRoute.RhoOmni`). The
      * omni coordinator reads this; `voice`/`model` above stay with the
      * Realtime-shaped seam and `voice` is unused by omni.

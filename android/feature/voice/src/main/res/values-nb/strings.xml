@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Adressen til taletjenesten er ugyldig.</string>
     <string name="voice_error_connection_lost">Taletilkoblingen ble brutt.</string>
     <string name="voice_error_connection_closed">Taletilkoblingen er lukket.</string>
+    <string name="voice_omni_sign_in">Logg inn med RHOBEAR for å snakke med Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni er ikke åpnet ennå.</string>
     <string name="voice_error_connection_setup">Kunne ikke opprette taletilkoblingen.</string>
     <string name="voice_error_safety_filter">Et sikkerhetsfilter avsluttet talesamtalen.</string>
     <string name="voice_error_audio_reset">Systemet tilbakestilte lyden. Start samtalen på nytt.</string>

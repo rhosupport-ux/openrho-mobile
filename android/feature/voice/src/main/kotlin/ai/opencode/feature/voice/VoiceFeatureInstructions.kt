@@ -33,15 +33,6 @@ internal fun adoptDraftSessionOnTheBrain(state: VoiceFeature.State): Effect<Voic
     val route = state.activeRoute
     val context = state.instructionsContext
     return Effect.run<VoiceFeature.Action> {
-        if (state.activeEngine == VoiceEngine.rhobearOmni) {
-            voiceCall.retargetOmni(
-                RhoOmniOptions(
-                    brain = if (state.target.sessionID == null) RhoOmniBrain.conversation else RhoOmniBrain.openrhoSession,
-                    targetSessionID = state.target.sessionID,
-                    voice = state.rhoVoiceSelection(state.target.server).voiceID,
-                ),
-            )
-        }
         if (state.phase == VoiceFeature.State.Phase.Live) {
             voiceCall.updateInstructions(
                 VoiceInstructions.build(context, route = route),
@@ -83,19 +74,7 @@ internal fun retargetCall(state: VoiceFeature.State): Reduced<VoiceFeature.State
     // The call hears of the move before the new session is read; requests
     // already on their way keep going to where they were sent.
     if (next.phase != VoiceFeature.State.Phase.Live) {
-        return Reduced(next, Effect.merge(Effect.run {
-            if (engine == VoiceEngine.rhobearOmni) {
-                voiceCall.retargetOmni(
-                    RhoOmniOptions(
-                        brain = if (next.target.sessionID == null) RhoOmniBrain.conversation else RhoOmniBrain.openrhoSession,
-                        targetSessionID = next.target.sessionID,
-                        voice = next.rhoVoiceSelection(next.target.server).voiceID,
-                    ),
-                )
-            } else {
-                voiceCall.retarget()
-            }
-        }, release))
+        return Reduced(next, Effect.merge(Effect.run { voiceCall.retarget() }, release))
     }
     val sendsDelta = engine == VoiceEngine.gptLive || next.activeProvider == ServerVoiceProvider.geminiLive
     val target = next.target
@@ -113,17 +92,7 @@ internal fun retargetCall(state: VoiceFeature.State): Reduced<VoiceFeature.State
     }
     val baseContext = context
     val update = Effect.run<VoiceFeature.Action> {
-        if (engine == VoiceEngine.rhobearOmni) {
-            voiceCall.retargetOmni(
-                RhoOmniOptions(
-                    brain = if (target.sessionID == null) RhoOmniBrain.conversation else RhoOmniBrain.openrhoSession,
-                    targetSessionID = target.sessionID,
-                    voice = next.rhoVoiceSelection(target.server).voiceID,
-                ),
-            )
-        } else {
-            voiceCall.retarget()
-        }
+        voiceCall.retarget()
         if (delegatorInstructions != null) voiceCall.updateDelegatorInstructions(delegatorInstructions)
         // Optional context, on the call start's short deadline: the new
         // target's instructions never wait out a read's retries. A newer

@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">හඬ සේවාවේ ලිපිනය වලංගු නැත.</string>
     <string name="voice_error_connection_lost">හඬ සම්බන්ධතාවය බිඳ වැටුණි.</string>
     <string name="voice_error_connection_closed">හඬ සම්බන්ධතාවය වසා ඇත.</string>
+    <string name="voice_omni_sign_in">Omni සමඟ කතා කිරීමට RHOBEAR සමඟ පිවිසෙන්න.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni තවම විවෘත නැත.</string>
     <string name="voice_error_connection_setup">හඬ සම්බන්ධතාවය සැකසීමට නොහැකි විය.</string>
     <string name="voice_error_safety_filter">ආරක්ෂක පෙරහනක් හඬ ඇමතුම අවසන් කළේය.</string>
     <string name="voice_error_audio_reset">පද්ධතිය ශ්රව්ය යළි පිහිටුවා ඇත. ඇමතුම නැවත අරඹන්න.</string>

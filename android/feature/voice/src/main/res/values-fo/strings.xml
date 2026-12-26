@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Adressan hjá raddtænastuni er ógyldug.</string>
     <string name="voice_error_connection_lost">Raddsambandið slitnaði.</string>
     <string name="voice_error_connection_closed">Raddsambandið er stongt.</string>
+    <string name="voice_omni_sign_in">Rita inn við RHOBEAR fyri at tosa við Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni er ikki opið enn.</string>
     <string name="voice_error_connection_setup">Kundi ikki seta raddsambandið upp.</string>
     <string name="voice_error_safety_filter">Eitt trygdarfiltur endaði raddsamrøðuna.</string>
     <string name="voice_error_audio_reset">Skipanin nullstillaði ljóðið. Byrja samrøðuna aftur.</string>

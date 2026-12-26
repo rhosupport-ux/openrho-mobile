@@ -9,9 +9,9 @@ nonisolated enum VoiceEngine: String, CaseIterable, Codable, Equatable, Sendable
   /// xAI's Grok Voice. It speaks the Realtime protocol, so it runs on the
   /// Realtime coordinator and delegates straight into the session on screen.
   case grok = "grok"
-  /// RHOBEAR's Omni engine: the configured RHOBEAR voice gateway negotiates a
-  /// Realtime-compatible session (`RhoVoiceClient`), so it also runs on the
-  /// Realtime coordinator. Its key is the RHOBEAR account, never a phone key.
+  /// RHOBEAR's own voice, with the person's RHOBEAR account at `api.rhobear.ai`
+  /// (`RhoVoiceClient`): no paired computer and no key has a part in it. No
+  /// screen names it before RHOBEAR offers it to the account (`RhoVoiceOffer`).
   case rhobearOmni = "rhobear-omni"
 
   var id: Self { self }
@@ -21,7 +21,7 @@ nonisolated enum VoiceEngine: String, CaseIterable, Codable, Equatable, Sendable
     case .gptLive: "GPT-Live"
     case .realtime: "Realtime"
     case .grok: "Grok Voice"
-    case .rhobearOmni: "Rho Omni"
+    case .rhobearOmni: "RHOBEAR Omni"
     }
   }
 
@@ -30,20 +30,17 @@ nonisolated enum VoiceEngine: String, CaseIterable, Codable, Equatable, Sendable
     case .gptLive: LiveSessionConfig.defaultModel
     case .realtime: RealtimeSessionConfig.defaultModel
     case .grok: RealtimeSessionConfig.grokModel
-    // The gateway's catalog names real models; until a pick exists the server
-    // chooses for the tier. `rhoVoiceModel` stores the pick.
-    case .rhobearOmni: RealtimeSessionConfig.rhoDefaultModel
+    case .rhobearOmni: RhoVoiceClient.engine
     }
   }
 
   /// The engine a call with this pick runs on: a pick an earlier build left of one
-  /// this build doesn't offer runs as GPT-Live. RHOBEAR Omni waits for its server,
-  /// and the App Store build doesn't offer Grok.
+  /// this build doesn't offer runs as GPT-Live. The App Store build doesn't offer Grok.
   var offered: Self {
 #if APP_STORE
-    self == .grok || self == .rhobearOmni ? .gptLive : self
+    self == .grok ? .gptLive : self
 #else
-    self == .rhobearOmni ? .gptLive : self
+    self
 #endif
   }
 
@@ -62,7 +59,7 @@ nonisolated enum VoiceEngine: String, CaseIterable, Codable, Equatable, Sendable
     case .gptLive: "GPT-Live (\(modelID))"
     case .realtime: "the Realtime model (\(modelID))"
     case .grok: "Grok Voice (\(modelID)) from xAI"
-    case .rhobearOmni: "Rho Omni from RHOBEAR"
+    case .rhobearOmni: "RHOBEAR Omni"
     }
   }
 
@@ -106,8 +103,7 @@ nonisolated enum VoiceEngine: String, CaseIterable, Codable, Equatable, Sendable
 nonisolated enum VoiceProvider: String, Equatable, Sendable {
   case openAI
   case xAI
-  /// RHOBEAR's own voice service (the configured gateway), keyed by the
-  /// RHOBEAR account rather than a provider API key.
+  /// RHOBEAR's own voice, keyed by the RHOBEAR account rather than an API key.
   case rhobear
 
   var name: String {

@@ -113,7 +113,7 @@ internal fun VoiceSettingsFeature.checkRhoCatalog(
         val epoch = RhoVoiceModelsCache.epoch(server.persistenceID)
         Effect.merge(
             Effect.run<VoiceSettingsFeature.Action> { send ->
-                val models = client.models(server)
+                val models = client.models()
                 send(
                     VoiceSettingsFeature.Action.RhoVoiceModelsLoaded(
                         server.persistenceID,
@@ -123,7 +123,7 @@ internal fun VoiceSettingsFeature.checkRhoCatalog(
                 )
             }.cancellable(VoiceSettingsFeature.CancelID.RhoVoiceModels(server.persistenceID), cancelInFlight = true),
             Effect.run<VoiceSettingsFeature.Action> { send ->
-                val voices = client.voices(server)
+                val voices = client.voices()
                 send(
                     VoiceSettingsFeature.Action.RhoVoicesLoaded(
                         server.persistenceID,

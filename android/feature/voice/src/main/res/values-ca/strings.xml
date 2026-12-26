@@ -150,6 +150,8 @@
     <string name="voice_error_service_address_invalid">L\'adreça del servei de veu no és vàlida.</string>
     <string name="voice_error_connection_lost">S\'ha perdut la connexió de veu.</string>
     <string name="voice_error_connection_closed">La connexió de veu està tancada.</string>
+    <string name="voice_omni_sign_in">Inicia la sessió amb RHOBEAR per parlar amb Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni encara no està obert.</string>
     <string name="voice_error_connection_setup">No s\'ha pogut establir la connexió de veu.</string>
     <string name="voice_error_safety_filter">Un filtre de seguretat ha finalitzat la trucada de veu.</string>
     <string name="voice_error_audio_reset">El sistema ha restablert l\'àudio. Torna a iniciar la trucada.</string>

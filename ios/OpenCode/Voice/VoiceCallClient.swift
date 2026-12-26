@@ -34,6 +34,8 @@ nonisolated struct VoiceCallClient: Sendable {
   /// started has finished since, or an interim line): `session.commentary.append`
   /// with no ID.
   var announce: @Sendable (_ sessionID: String?, _ promptIDs: [String], _ text: String) async -> Void = { _, _, _ in }
+  /// RHOBEAR Omni: a chat Rho wrote into has answered; he says it in his own words.
+  var chatAnswered: @Sendable (_ chat: String, _ title: String, _ text: String) async -> Void = { _, _, _ in }
   /// Drops un-flushed announcements whose every prompt the delegator already
   /// answered.
   var cancelPendingAnnouncements: @Sendable (_ promptIDs: [String]) async -> Void = { _ in }
@@ -96,6 +98,8 @@ nonisolated extension VoiceCallClient: DependencyKey {
         @Dependency(\.realtime) var realtime
         @Dependency(\.live) var live
         @Dependency(\.geminiLive) var geminiLive
+        @Dependency(\.rhoOmni) var rhoOmni
+        @Dependency(\.rhoVoice) var rhoVoice
         @Dependency(\.voiceAudio) var voiceAudio
         return try await host.start(
           apiKey: apiKey,
@@ -103,6 +107,8 @@ nonisolated extension VoiceCallClient: DependencyKey {
           realtime: realtime,
           live: live,
           gemini: geminiLive,
+          omni: rhoOmni,
+          rhobear: rhoVoice,
           audio: voiceAudio
         )
       },
@@ -121,6 +127,7 @@ nonisolated extension VoiceCallClient: DependencyKey {
       noteProgressActivity: { callID, activity in await host.noteProgressActivity(callID: callID, activity: activity) },
       stopProgressLine: { callID in await host.stopProgressLine(callID: callID) },
       announce: { sessionID, promptIDs, text in await host.announce(text, sessionID: sessionID, promptIDs: promptIDs) },
+      chatAnswered: { chat, title, text in await host.chatAnswered(chat: chat, title: title, text: text) },
       cancelPendingAnnouncements: { promptIDs in await host.cancelPendingAnnouncements(promptIDs: promptIDs) },
       closeDelegation: { callID, reason in await host.closeDelegation(callID: callID, reason: reason) },
       retarget: { await host.retarget() },

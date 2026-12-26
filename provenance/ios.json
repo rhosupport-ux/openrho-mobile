@@ -95,10 +95,7 @@
       ],
       "original_files": [
         "ios/OpenCode/Settings/RhoVoiceSettingsView.swift",
-        "ios/OpenCode/Voice/Rho/RhoVoiceCatalog.swift",
-        "ios/OpenCode/Voice/Rho/RhoVoiceClient.swift",
-        "ios/OpenCode/Voice/Rho/RhoVoiceSession.swift",
-        "ios/OpenCodeTests/RhoVoiceTests.swift"
+        "ios/OpenCode/Voice/Rho/RhoVoiceCatalog.swift"
       ]
     },
     {
@@ -116,10 +113,8 @@
         "ios/OpenCode/Settings/VoiceSettingsView.swift",
         "ios/OpenCode/Voice/RealtimeClient.swift",
         "ios/OpenCode/Voice/Rho/RhoVoiceCatalog.swift",
-        "ios/OpenCode/Voice/Rho/RhoVoiceClient.swift",
         "ios/OpenCode/Voice/VoiceFeature.swift",
-        "ios/OpenCode/Voice/VoiceRoutePreferences.swift",
-        "ios/OpenCodeTests/RhoVoiceTests.swift"
+        "ios/OpenCode/Voice/VoiceRoutePreferences.swift"
       ]
     },
     {
@@ -408,13 +403,6 @@
         "ios/OpenCode/Settings/Account/AccountView.swift",
         "ios/OpenCode/Settings/Account/PlanFeature.swift",
         "ios/OpenCode/Settings/Account/PlanSection.swift",
-        "ios/OpenCode/Settings/Account/YourPlan.swift",
-        "ios/Licenses/licenses.txt",
-        "ios/OpenCode/Settings/LicensesView.swift",
-        "ios/OpenCode/Settings/ConnectorsView.swift",
-        "ios/OpenCode/Settings/ServerCapabilities.swift",
-        "ios/OpenCode/Settings/ServerCapabilitiesViews.swift",
-        "ios/OpenCode/Settings/SkillsView.swift",
         "ios/OpenCode/Settings/Account/StorePlansClient.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-22-01-rhobear-sign-in.swift",
         "ios/OpenCode/System/WebSignIn.swift",
@@ -692,7 +680,6 @@
       "license": "MIT",
       "summary": "A model's thoughts can be read: live under the Working line after a tap, then folded to one line among the tools. Settings › Sessions › Thinking keeps them always open, folded or hidden, the same on every device of a RHOBEAR account.",
       "modified_upstream_files": [
-        "ios/OpenCode/Composer/AgentPicker.swift",
         "ios/OpenCode/Drawer/HomeFeature+Connection.swift",
         "ios/OpenCode/Drawer/HomeSettingsFeature.swift",
         "ios/OpenCode/Media/SessionMedia/SessionMediaIndex.swift",
@@ -708,17 +695,11 @@
         "ios/OpenCode/Session/SessionFeature+Composition.swift",
         "ios/OpenCode/Session/SessionFeature+PendingInputs.swift",
         "ios/OpenCode/Session/SessionFeature+Run.swift",
-        "ios/OpenCode/Session/SessionFeature+StateModels.swift",
         "ios/OpenCode/Session/SessionFeature+StateTranscript.swift",
         "ios/OpenCode/Session/SessionFeature+Stream.swift",
         "ios/OpenCode/Session/SessionFeature.swift",
         "ios/OpenCode/Session/SessionTranscriptView.swift",
-        "ios/OpenCode/Settings/Experimental/ExperimentalFeature.swift",
-        "ios/OpenCode/Settings/ExperimentalFeatures.swift",
-        "ios/OpenCode/Settings/ExperimentalSettingsView.swift",
         "ios/OpenCode/Settings/SessionsSettingsView.swift",
-        "ios/OpenCode/Settings/SettingsView.swift",
-        "ios/OpenCode/Settings/SoundEffectsSettings.swift",
         "ios/OpenCode/Transcript/InlineRows.swift",
         "ios/OpenCode/Transcript/NewMessagesMark.swift",
         "ios/OpenCode/Transcript/TranscriptBandMotion.swift",
@@ -727,41 +708,19 @@
         "ios/OpenCode/Transcript/TranscriptListViewController+Configuration.swift",
         "ios/OpenCode/Transcript/TranscriptListViewController+DataSource.swift",
         "ios/OpenCode/Transcript/TranscriptListViewController.swift",
-        "ios/OpenCodeTests/AllExperimentsTests.swift",
-        "ios/OpenCodeTests/AppFeatureTests+Migrations.swift",
-        "ios/OpenCodeTests/AppFeatureTests.swift",
-        "ios/OpenCodeTests/AppStoreBuildTests.swift",
-        "ios/OpenCodeTests/ConnectionErrorReportTests.swift",
-        "ios/OpenCodeTests/ExperimentalFeatureTests.swift",
-        "ios/OpenCodeTests/ModelVisibilityTests.swift",
-        "ios/OpenCodeTests/NetworkRetryTests.swift",
         "ios/OpenCodeTests/NewMessagesTests.swift",
         "ios/OpenCodeTests/OpenCodeClientDecodingTests.swift",
-        "ios/OpenCodeTests/OpenCodeClientFamilyTests.swift",
         "ios/OpenCodeTests/OpenCodeEventDecodingTests.swift",
-        "ios/OpenCodeTests/ResonanceOnboardingTests.swift",
-        "ios/OpenCodeTests/ServerDetailsAndPairingFixTests.swift",
-        "ios/OpenCodeTests/ServerLinkTests.swift",
-        "ios/OpenCodeTests/SessionFeatureTests+FailedSends.swift",
         "ios/OpenCodeTests/TestIsolationGuard+Probes.swift",
-        "ios/OpenCodeTests/TraceTests.swift",
         "ios/OpenCodeTests/TranscriptStreamWorkTests.swift",
-        "ios/OpenCodeTests/VoiceFeatureTests+CallLog.swift",
-        "ios/OpenCodeTests/VoiceProviderTests.swift",
-        "ios/OpenCodeTests/VoiceScreenRequestTests.swift",
-        "ios/OpenCodeUITests/HideModelsLabTests.swift",
-        "ios/docs/composer.md",
         "ios/docs/drawer-and-settings.md",
-        "ios/docs/experiments.md",
         "ios/docs/network-resilience.md",
-        "ios/docs/releasing.md",
         "ios/docs/transcript.md"
       ],
       "original_files": [
         "ios/OpenCode/Session/AgentActivity/ThinkingOffer.swift",
         "ios/OpenCode/Settings/ThinkingView.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-06-thoughts.swift",
-        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-07-agents-models-sounds.swift",
         "ios/OpenCode/Transcript/ThoughtView.swift",
         "ios/OpenCodeTests/ThinkingOfferTests.swift",
         "ios/OpenCodeTests/ThoughtTests.swift"
@@ -781,7 +740,6 @@
       "original_files": [
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-08-play-bar.swift",
         "ios/OpenCode/Transcript/ReplyPlayBar.swift",
-        "ios/OpenCode/Session/MessageButton.swift",
         "ios/OpenCode/Voice/Listen/ListenPlace.swift"
       ]
     },
@@ -899,60 +857,6 @@
       ]
     },
     {
-      "id": "ios-thoughts",
-      "kind": "licensed-derivative-change",
-      "upstream": "https://github.com/anomalyco/opencode-mobile",
-      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
-      "license": "MIT",
-      "summary": "A model's thoughts can be read: live under the Working line after a tap, then folded to one line among the tools. Settings › Sessions › Thinking keeps them always open, folded or hidden, the same on every device of a RHOBEAR account.",
-      "modified_upstream_files": [
-        "ios/OpenCode/Drawer/HomeFeature+Connection.swift",
-        "ios/OpenCode/Drawer/HomeSettingsFeature.swift",
-        "ios/OpenCode/Media/SessionMedia/SessionMediaIndex.swift",
-        "ios/OpenCode/Server/OpenCodeClient+Events.swift",
-        "ios/OpenCode/Server/OpenCodeClient+Models.swift",
-        "ios/OpenCode/Server/OpenCodeClient+Payloads.swift",
-        "ios/OpenCode/Server/OpenCodeClient+Sessions.swift",
-        "ios/OpenCode/Server/OpenCodeClient+Transcript.swift",
-        "ios/OpenCode/Server/OpenCodeClient.swift",
-        "ios/OpenCode/Server/OpenCodeTranscriptItem.swift",
-        "ios/OpenCode/Session/AgentActivity/AgentActivitySource.swift",
-        "ios/OpenCode/Session/SessionFeature+Bindings.swift",
-        "ios/OpenCode/Session/SessionFeature+Composition.swift",
-        "ios/OpenCode/Session/SessionFeature+PendingInputs.swift",
-        "ios/OpenCode/Session/SessionFeature+Run.swift",
-        "ios/OpenCode/Session/SessionFeature+StateTranscript.swift",
-        "ios/OpenCode/Session/SessionFeature+Stream.swift",
-        "ios/OpenCode/Session/SessionFeature.swift",
-        "ios/OpenCode/Session/SessionTranscriptView.swift",
-        "ios/OpenCode/Settings/SessionsSettingsView.swift",
-        "ios/OpenCode/Transcript/InlineRows.swift",
-        "ios/OpenCode/Transcript/NewMessagesMark.swift",
-        "ios/OpenCode/Transcript/TranscriptBandMotion.swift",
-        "ios/OpenCode/Transcript/TranscriptEntry.swift",
-        "ios/OpenCode/Transcript/TranscriptEntryView.swift",
-        "ios/OpenCode/Transcript/TranscriptListViewController+Configuration.swift",
-        "ios/OpenCode/Transcript/TranscriptListViewController+DataSource.swift",
-        "ios/OpenCode/Transcript/TranscriptListViewController.swift",
-        "ios/OpenCodeTests/NewMessagesTests.swift",
-        "ios/OpenCodeTests/OpenCodeClientDecodingTests.swift",
-        "ios/OpenCodeTests/OpenCodeEventDecodingTests.swift",
-        "ios/OpenCodeTests/TestIsolationGuard+Probes.swift",
-        "ios/OpenCodeTests/TranscriptStreamWorkTests.swift",
-        "ios/docs/drawer-and-settings.md",
-        "ios/docs/network-resilience.md",
-        "ios/docs/transcript.md"
-      ],
-      "original_files": [
-        "ios/OpenCode/Session/AgentActivity/ThinkingOffer.swift",
-        "ios/OpenCode/Settings/ThinkingView.swift",
-        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-06-thoughts.swift",
-        "ios/OpenCode/Transcript/ThoughtView.swift",
-        "ios/OpenCodeTests/ThinkingOfferTests.swift",
-        "ios/OpenCodeTests/ThoughtTests.swift"
-      ]
-    },
-    {
       "id": "ios-free-talk",
       "kind": "licensed-derivative-change",
       "upstream": "https://github.com/anomalyco/opencode-mobile",
@@ -971,8 +875,7 @@
         "ios/OpenCode/Voice/Free/FreeCallMouth.swift",
         "ios/OpenCode/Voice/Free/FreeCallText.swift",
         "ios/OpenCode/Voice/Free/TalkWay.swift",
-        "ios/OpenCodeTests/FreeCallTests.swift",
-        "ios/OpenCodeTests/RhoVoiceReadinessTests.swift"
+        "ios/OpenCodeTests/FreeCallTests.swift"
       ]
     },
     {
@@ -1013,77 +916,6 @@
       "scope": "ios/Vendor/StlViewer/, ios/OpenCode/Media/AgentFiles/StlPreview.swift, ios/OpenCodeTests/StlPreviewTests.swift",
       "changes": "Original OpenRho work: a 3D print file (.stl) turns in the file viewer. The page is the desktop's own code (rho, packages/session-ui/src/model/turning.ts) with three.js 0.160.0 (MIT) inside.",
       "imported_at": "2026-12-24"
-    },
-    {
-      "id": "ios-rhobear-account",
-      "kind": "licensed-derivative-change",
-      "upstream": "https://github.com/anomalyco/opencode-mobile",
-      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
-      "license": "MIT",
-      "summary": "Sign in with RHOBEAR and the account's servers over the cloud relay; the first page says what OpenRho is and sends the download link; what to try when nothing answers; no row for notifications this build cannot send; the account's plan, and Lite, Pro and Max through the App Store, off unless built with STORE_PLANS=1.",
-      "modified_upstream_files": [
-        "ios/OpenCode/App/AppFeature+Resonance.swift",
-        "ios/OpenCode/App/AppFeature.swift",
-        "ios/OpenCode/App/AppView.swift",
-        "ios/OpenCode/Core/SharedKeys.swift",
-        "ios/OpenCode/Drawer/HomeFeature+Core.swift",
-        "ios/OpenCode/Drawer/HomeFeature.swift",
-        "ios/OpenCode/Server/AGENTS.md",
-        "ios/OpenCode/Server/ConnectionDoctor.swift",
-        "ios/OpenCode/Server/OpenCodeClient+Files.swift",
-        "ios/OpenCode/Server/OpenCodeServer.swift",
-        "ios/OpenCode/Settings/AGENTS.md",
-        "ios/OpenCode/Settings/AboutView.swift",
-        "ios/OpenCode/Settings/Onboarding/ResonanceParts.swift",
-        "ios/OpenCode/Settings/Onboarding/ResonanceView.swift",
-        "ios/OpenCode/Settings/SettingsServers.swift",
-        "ios/OpenCode/Settings/SettingsView.swift",
-        "ios/OpenCode/System/AGENTS.md",
-        "ios/OpenCode/Transcript/RunError.swift",
-        "ios/OpenCodeTests/HomeFeatureTests+Performance.swift",
-        "ios/OpenCodeTests/ListenSpeechAdapterTests.swift",
-        "ios/OpenCodeTests/NetworkRetryTests.swift",
-        "ios/OpenCodeTests/RealtimeSocketLifecycleTests.swift",
-        "ios/OpenCodeTests/SessionLinkTests.swift",
-        "ios/OpenCodeTests/SystemIntegrationTests.swift",
-        "ios/OpenCodeTests/TestIsolationGuardTests.swift",
-        "ios/docs/drawer-and-settings.md",
-        "ios/docs/releasing.md"
-      ],
-      "original_files": [
-        "ios/OpenCode/App/AppFeature+Account.swift",
-        "ios/OpenCode/Assets.xcassets/SignInGitHub.imageset/Contents.json",
-        "ios/OpenCode/Assets.xcassets/SignInGitHub.imageset/github.svg",
-        "ios/OpenCode/Assets.xcassets/SignInGoogle.imageset/Contents.json",
-        "ios/OpenCode/Assets.xcassets/SignInGoogle.imageset/google.svg",
-        "ios/OpenCode/Server/RhobearAccount.swift",
-        "ios/OpenCode/Settings/Account/AccountFeature.swift",
-        "ios/OpenCode/Settings/Account/AccountView.swift",
-        "ios/OpenCode/Settings/Account/PlanFeature.swift",
-        "ios/OpenCode/Settings/Account/PlanSection.swift",
-        "ios/OpenCode/Settings/Account/StorePlansClient.swift",
-        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-22-01-rhobear-sign-in.swift",
-        "ios/OpenCode/System/WebSignIn.swift",
-        "ios/OpenCodeTests/RhobearAccountTests.swift",
-        "ios/OpenCodeTests/StorePlansTests.swift"
-      ]
-    },
-    {
-      "id": "ios-play-bar",
-      "kind": "licensed-derivative-change",
-      "upstream": "https://github.com/anomalyco/opencode-mobile",
-      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
-      "license": "MIT",
-      "summary": "While a reply is read aloud its row is a play bar: 15 seconds back or on, the speed (kept) and how far it is.",
-      "modified_upstream_files": [
-        "ios/OpenCode/Transcript/TranscriptEntryView.swift",
-        "ios/docs/voice.md"
-      ],
-      "original_files": [
-        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-08-play-bar.swift",
-        "ios/OpenCode/Transcript/ReplyPlayBar.swift",
-        "ios/OpenCode/Voice/Listen/ListenPlace.swift"
-      ]
     },
     {
       "id": "ios-for-you",
@@ -1219,6 +1051,40 @@
         "ios/OpenCodeTests/TerminalConnectionTests.swift",
         "ios/OpenCodeTests/TerminalsClientTests.swift",
         "ios/OpenCodeTests/TerminalsFeatureTests.swift"
+      ]
+    },
+    {
+      "id": "ios-omni-call",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "A call with RHOBEAR Omni goes through the unmodified LiveKit Swift SDK 2.21.0 (Apache 2.0) with the person's RHOBEAR account at api.rhobear.ai: no gateway address, no computer and no key. Rho asks for the person's chats, and the delegator's own tools answer him.",
+      "modified_upstream_files": [
+        "ios/OpenCode/App/AppFeature+Migrations.swift",
+        "ios/OpenCode/App/AppFeature.swift",
+        "ios/OpenCode/Core/SharedKeys.swift",
+        "ios/OpenCode/Settings/VoiceKeySource.swift",
+        "ios/OpenCode/Settings/VoiceSettingsView.swift",
+        "ios/OpenCode/Voice/LiveProtocol.swift",
+        "ios/OpenCode/Voice/RealtimeClient.swift",
+        "ios/OpenCode/Voice/RealtimeProtocol.swift",
+        "ios/OpenCode/Voice/VoiceCallClient.swift",
+        "ios/OpenCode/Voice/VoiceCallHost.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Delegation.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Start.swift",
+        "ios/OpenCode/Voice/VoiceFeature.swift",
+        "ios/OpenCode/Voice/VoiceProvider.swift",
+        "ios/OpenCode/Voice/VoiceRoute.swift",
+        "ios/OpenCodeTests/VoiceRouteTests.swift",
+        "ios/Package.resolved",
+        "ios/Project.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Voice/Rho/RhoOmniCall.swift",
+        "ios/OpenCode/Voice/Rho/RhoOmniChats.swift",
+        "ios/OpenCode/Voice/Rho/RhoOmniRoom.swift",
+        "ios/OpenCodeTests/RhoOmniTests.swift"
       ]
     }
   ],

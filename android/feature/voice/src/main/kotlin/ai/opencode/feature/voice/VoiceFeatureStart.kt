@@ -158,18 +158,10 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
     val modelsEpoch = VoiceModelsCache.epoch(brokerServer.persistenceID)
     val previousSupport = if (omniEngine) ServerVoiceSupport.unknown else next.serverVoiceSupport
     val previousCached = if (omniEngine) null else next.serverVoiceSupportByServer[brokerServer.persistenceID]
-    val initialSupport = if (omniEngine) ServerVoiceSupport.unknown else if (previousSupport != ServerVoiceSupport.unknown) previousSupport else previousCached ?: ServerVoiceSupport.unknown
+    val initialSupport = if (omniEngine) ServerVoiceSupport.supported else if (previousSupport != ServerVoiceSupport.unknown) previousSupport else previousCached ?: ServerVoiceSupport.unknown
     val resolve: (VoiceBroker, ServerVoiceSupport) -> VoiceRoute = { routeBroker, support ->
         if (omniEngine) {
-            VoiceRoute.resolve(
-                selectedEngine = selectedEngine,
-                serverVoiceEnabled = true,
-                serverVoiceProvider = ServerVoiceProvider.rhobearOmni,
-                serverVoiceSupport = support,
-                hasOpenAIKey = false,
-                hasXAIKey = false,
-                fallsBackToPhoneKey = false,
-            )
+            VoiceRoute.serverRhoOmni
         } else {
             routeBroker.route(selectedEngine, support, hasOpenAIKey = openAIKey.isNotEmpty(), hasXAIKey = xaiKey.isNotEmpty())
         }
@@ -193,12 +185,12 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
     }
     val place: (VoiceBroker, VoiceReadiness) -> VoiceCallPlace? = place@{ placeBroker, known ->
         val server = placeBroker.server
-        if (server == null || selectedEngine == VoiceEngine.grok) return@place null
+        if (server == null || selectedEngine == VoiceEngine.grok || omniEngine) return@place null
         VoiceCallPlace(name = server.friendlyName, brand = known.brand(server, placeBroker.provider))
     }
     val route = resolve(broker, initialSupport)
     next = next.copy(diagnosesFailure = selectedEngine != VoiceEngine.grok, callPlace = null)
-    val shouldProbe = omniEngine || (serverVoiceEnabled && selectedEngine != VoiceEngine.grok && initialSupport != ServerVoiceSupport.supported)
+    val shouldProbe = !omniEngine && (serverVoiceEnabled && selectedEngine != VoiceEngine.grok && initialSupport != ServerVoiceSupport.supported)
     if (route is VoiceRoute.Unavailable && !shouldProbe) {
         next = next.setActiveRoute(route, usesDelegator = false).copy(callPlace = place(broker, readiness))
         return Reduced(next.withPhase(VoiceFeature.State.Phase.Failed(route.reason.message)))
@@ -248,7 +240,6 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
     val startsAtEar = next.isAtEar
     val voiceAudio = dependency(VoiceAudioClient)
     val serverVoice = dependency(ServerVoiceClient)
-    val rhoVoiceCatalog = dependency(RhoVoiceCatalogClient)
     val omniSelection = next.rhoVoiceSelection(target.server)
     val realtimePreflight = dependency(RealtimePreflightClient)
     val voiceCall = dependency(VoiceCallClient)
@@ -308,18 +299,18 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
             }
 
             if (shouldProbe) {
-                val probed = if (omniEngine) rhoVoiceCatalog.checkSupport(target.server) else serverVoice.checkSupport(brokerServer)
+                val probed = serverVoice.checkSupport(brokerServer)
                 if (!currentCoroutineContext().isActive) {
                     discardPrepared()
                     return@run
                 }
-                if (!omniEngine && (probed == ServerVoiceSupport.supported || probed == ServerVoiceSupport.unsupported) &&
+                if ((probed == ServerVoiceSupport.supported || probed == ServerVoiceSupport.unsupported) &&
                     (previousSupport != probed || previousCached != probed)
                 ) {
                     send(VoiceFeature.Action.ServerVoiceSupportUpdated(probed))
                 }
                 resolvedRoute = resolve(broker, probed)
-                if (!omniEngine && probed == ServerVoiceSupport.unsupported && broker.isAutomatic) moveOn(brokerServer)
+                if (probed == ServerVoiceSupport.unsupported && broker.isAutomatic) moveOn(brokerServer)
                 resolvedAgain()
             }
 
@@ -381,7 +372,6 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                     voice = voice, context = context, isAtEar = atEarBox.current,
                     server = server, delegation = delegation,
                     unboundSpeechUsesInstructions = useSession,
-                    omniTargetSessionID = target.sessionID,
                     omniVoice = omniSelection.voiceID,
                     omniModel = omniSelection.modelID,
                 )

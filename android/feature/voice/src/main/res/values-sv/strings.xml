@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Rösttjänstens adress är ogiltig.</string>
     <string name="voice_error_connection_lost">Röstanslutningen bröts.</string>
     <string name="voice_error_connection_closed">Röstanslutningen är stängd.</string>
+    <string name="voice_omni_sign_in">Logga in med RHOBEAR för att prata med Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni är inte öppet än.</string>
     <string name="voice_error_connection_setup">Kunde inte upprätta röstanslutningen.</string>
     <string name="voice_error_safety_filter">Ett säkerhetsfilter avslutade röstsamtalet.</string>
     <string name="voice_error_audio_reset">Systemet återställde ljudet. Starta samtalet igen.</string>

@@ -157,23 +157,19 @@ hears and speaks, the session's own model answers. No key, no server of ours, no
 
 ## RHOBEAR Omni and Listen
 
-- **Omni is not offered** (`VoiceEngine.offered`) until its server answers. No screen asks for
-  an address or a token: the RHOBEAR sign-in the app has will be the key.
-
-- Kept underneath, reached by no route: Omni stores its gateway and account token as one `RhoVoiceCredential`
-  keychain record. Every probe and call captures one immutable configuration;
-  a failed keychain read or save fails closed rather than combining origins and
-  tokens from different records. Changing the origin requires re-entering the token.
-- Cold launch, foreground and Settings share one readiness epoch and cancellation
-  identity. Only the current generation and configuration may publish catalog,
-  entitlement and usage. A call refusal for sign-in or limits supersedes an older
-  in-flight probe. Explicit model and voice picks are cleared only by an authoritative
-  listed catalog that no longer contains them; missing, unsupported or unreadable
-  routes preserve them. Session negotiation validates the picks again.
-- Each admitted Rho grant stays pinned to its creating socket and account. Retirement
-  is idempotent, checks the end route's HTTP status, and makes one bounded retry in
-  cancellation-independent cleanup. A 404 means the grant or route is already absent;
-  transport and other HTTP failures are logged without tokens or gateway addresses.
+- **RHOBEAR Omni** (`Voice/Rho/`) is RHOBEAR's own voice, with the person's RHOBEAR account at
+  `api.rhobear.ai`: no computer, address or key has a part in it. Settings names it only while
+  `GET /v1/voice/models` lists it for the account (`RhoVoiceOffer`), asked at launch, on every
+  return and with the Voice page. No answer changes nothing.
+- The call runs in a LiveKit room (`RhoOmniRoom`), through their SDK as it is. LiveKit runs without
+  a sound device (`setManualRenderingMode`): the app's engine keeps the microphone, the speaker,
+  echo and the audio session, and the room takes and gives plain PCM. Turns, cut-in and the
+  thinking are on Rho's side, so `RhoOmniCallCoordinator` rotates and cancels nothing.
+- Rho asks for the person's chats by RPC (`RhoOmniChats`: list, read, send, start, open), only as
+  the room's agent, and the delegator's own tools do it. A reason goes back as
+  `{"error": "a finished sentence"}`. A chat he wrote into tells him its answer.
+- A line that is really gone joins the same call again by its ID; 404 or 410 there means the call
+  is over. The way into a room is good for a minute, never kept and never logged.
 - Listen speaks a reply sentence by sentence straight to the speaker (`SystemReading`),
   so the first sound waits for one sentence, whatever the length. It holds the audio
   session through `AudioSessionOwner` in the playback category: it sounds with the ring

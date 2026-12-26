@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Суроғаи хидмати овоз нодуруст аст.</string>
     <string name="voice_error_connection_lost">Пайвастшавии овозӣ канда шуд.</string>
     <string name="voice_error_connection_closed">Пайвастшавии овозӣ баста аст.</string>
+    <string name="voice_omni_sign_in">Барои суҳбат бо Omni бо RHOBEAR ворид шавед.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ҳоло кушода нест.</string>
     <string name="voice_error_connection_setup">Пайвастшавии овозӣ барқарор нашуд.</string>
     <string name="voice_error_safety_filter">Филтри бехатарӣ занги овозиро анҷом дод.</string>
     <string name="voice_error_audio_reset">Система аудиоро бозсозӣ кард. Зангро аз нав оғоз кунед.</string>

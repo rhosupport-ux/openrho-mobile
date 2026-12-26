@@ -189,7 +189,6 @@ internal object VoiceFeatureTestSupport {
         delegatorRound: suspend (String) -> Result<VoiceDelegator.Response> = this.delegatorRound,
         submitDelegatorInput: suspend (String, List<VoiceDelegator.InputItem>) -> Boolean = this.submitDelegatorInput,
         updateDelegatorInstructions: suspend (String) -> Unit = this.updateDelegatorInstructions,
-        retargetOmni: suspend (RhoOmniOptions) -> Unit = this.retargetOmni,
     ) = VoiceCallClient(
         start = start,
         completeFunction = completeFunction,
@@ -206,7 +205,6 @@ internal object VoiceFeatureTestSupport {
         delegatorRound = delegatorRound,
         submitDelegatorInput = submitDelegatorInput,
         updateDelegatorInstructions = updateDelegatorInstructions,
-        retargetOmni = retargetOmni,
         startFree = startFree,
         hearSession = hearSession,
         hush = hush,

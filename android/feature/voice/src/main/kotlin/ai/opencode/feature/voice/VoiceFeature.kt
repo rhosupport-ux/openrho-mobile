@@ -1378,6 +1378,8 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                     Reduced(ending.state, Effect.merge(completeFunction(event.callID, "{\"status\":\"ending\"}"), ending.effect))
                 }
 
+                in RhoOmniChats.methods -> delegateToDelegator(state.copy(replyWatch = state.replyWatch.noteUserActed()), callID = event.callID, chats = event)
+
                 else -> Reduced(state, completeFunction(event.callID, VoiceHandoff.failure("Unknown tool")))
             }
 

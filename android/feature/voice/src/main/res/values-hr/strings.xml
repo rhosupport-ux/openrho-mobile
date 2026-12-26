@@ -150,6 +150,8 @@
     <string name="voice_error_service_address_invalid">Adresa glasovne usluge nije valjana.</string>
     <string name="voice_error_connection_lost">Glasovna veza je izgubljena.</string>
     <string name="voice_error_connection_closed">Glasovna veza je zatvorena.</string>
+    <string name="voice_omni_sign_in">Prijavite se pomoću RHOBEAR da razgovarate s Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni još nije otvoren.</string>
     <string name="voice_error_connection_setup">Nije moguće uspostaviti glasovnu vezu.</string>
     <string name="voice_error_safety_filter">Sigurnosni filtar prekinuo je glasovni poziv.</string>
     <string name="voice_error_audio_reset">Sustav je resetirao zvuk. Ponovno pokrenite poziv.</string>
