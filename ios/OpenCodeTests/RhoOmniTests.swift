@@ -40,7 +40,7 @@ nonisolated struct RhoOmniChatsTests {
     #expect(RhoOmniChats.parse(listed) == .array([
       .object(["id": .string("a"), "title": .string("Roof"), "state": .string("working"), "folder": .string("house"), "on_screen": .bool(true)]),
       .object(["id": .string("b"), "title": .string("Invoice"), "state": .string("asks"), "folder": .string("books"), "unread": .bool(true)]),
-      .object(["id": .string("c"), "title": .string("Old"), "state": .string("waiting"), "folder": .string("books")]),
+      .object(["id": .string("c"), "title": .string("Old"), "state": .string("finished"), "folder": .string("books")]),
     ]))
     _ = try await ask("chats.list", ["search": "roof"], ["search_sessions": "[]"], asked: asked)
     #expect(asked.value == ["list_sessions {}", #"search_sessions {"query":"roof"}"#])

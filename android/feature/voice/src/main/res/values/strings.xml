@@ -108,6 +108,8 @@
     <!-- Voice key source -->
     <string name="voice_key_source_server_row_title">Key on Your Computer</string>
     <string name="voice_key_source_phone_footer">Calls use your own OpenAI or xAI key.</string>
+    <string name="voice_key_source_rhobear_row_title">RHOBEAR Account</string>
+    <string name="voice_key_source_rhobear_footer">Calls use your RHOBEAR account.</string>
     <string name="voice_key_source_server_footer">Calls use your computer’s %1$s key.</string>
     <string name="voice_key_source_opencode_footer">Calls are billed to the account your computer is signed in to.</string>
 

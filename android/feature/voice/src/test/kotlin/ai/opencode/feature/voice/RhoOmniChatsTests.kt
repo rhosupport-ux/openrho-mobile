@@ -54,7 +54,7 @@ class RhoOmniChatsTests {
         assertEquals(
             """[{"id":"a","title":"Roof","state":"working","folder":"house","on_screen":true},""" +
                 """{"id":"b","title":"Invoice","state":"asks","folder":"books","unread":true},""" +
-                """{"id":"c","title":"Old","state":"waiting","folder":"books"}]""",
+                """{"id":"c","title":"Old","state":"finished","folder":"books"}]""",
             ask("chats.list", answers = arrayOf("list_sessions" to rows)),
         )
         ask("chats.list", words("search" to "roof"), "search_sessions" to "[]")

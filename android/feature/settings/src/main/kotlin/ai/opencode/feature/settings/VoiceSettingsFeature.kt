@@ -160,10 +160,10 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         val modelRowValue: String get() = if (showsProviderRow) voiceEngine.title else voiceEngine.providerModelTitle
 
         /**
-         * The Voice Provider row stands in for the key row. Grok always uses this phone's xAI key,
-         * so it keeps its key row.
+         * The Voice Provider row stands in for the key row. Grok always uses this phone's xAI key, and
+         * RHOBEAR Omni the RHOBEAR account, so neither shows a computer's.
          */
-        val showsProviderRow: Boolean get() = voiceEngine != VoiceEngine.grok
+        val showsProviderRow: Boolean get() = voiceEngine != VoiceEngine.grok && voiceEngine != VoiceEngine.rhobearOmni
 
         val serverVoiceSupport: ServerVoiceSupport get() = broker.support(serverVoiceSupportByServer)
 

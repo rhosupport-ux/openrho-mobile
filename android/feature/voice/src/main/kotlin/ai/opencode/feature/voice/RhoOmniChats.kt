@@ -82,7 +82,7 @@ object RhoOmniChats {
             put("title", row["title"] ?: JsonPrimitive(""))
             val asks = (row["needs_input"] as? JsonPrimitive)?.content == "true"
             val works = (row["working"] as? JsonPrimitive)?.content == "true"
-            put("state", JsonPrimitive(if (asks) "asks" else if (works) "working" else "waiting"))
+            put("state", JsonPrimitive(if (asks) "asks" else if (works) "working" else "finished"))
             row["project"]?.let { put("folder", it) }
             if ((row["on_screen"] as? JsonPrimitive)?.content == "true") put("on_screen", JsonPrimitive(true))
             if ((row["unread"] as? JsonPrimitive)?.content == "true") put("unread", JsonPrimitive(true))
