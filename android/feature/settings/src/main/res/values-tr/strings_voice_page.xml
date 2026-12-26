@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Bağlan</string>
     <string name="settings_voice_page_api_keys">API anahtarları</string>
     <string name="settings_voice_page_where">Anahtarlar nerede saklanır</string>
-    <string name="settings_voice_page_where_kept">Yapıştırdığınız anahtar bu cihazda kalır. Google anahtarı bilgisayarınızda saklanır.</string>
     <string name="settings_voice_page_on">Açık</string>
     <string name="settings_voice_page_rhobear_free">Önce plan, sonra kredi</string>
     <string name="settings_voice_page_on_phone">Bu telefonda</string>

@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Lidhu</string>
     <string name="settings_voice_page_api_keys">Çelësat API</string>
     <string name="settings_voice_page_where">Ku ruhen çelësat</string>
-    <string name="settings_voice_page_where_kept">Çelësi që ngjit mbetet në këtë pajisje. Çelësi i Google ruhet në kompjuterin tënd.</string>
     <string name="settings_voice_page_on">Aktivizuar</string>
     <string name="settings_voice_page_rhobear_free">Plani, pastaj krediti</string>
     <string name="settings_voice_page_on_phone">Në këtë telefon</string>

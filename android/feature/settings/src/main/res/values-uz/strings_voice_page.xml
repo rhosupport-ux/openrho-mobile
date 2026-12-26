@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Ulanish</string>
     <string name="settings_voice_page_api_keys">API kalitlari</string>
     <string name="settings_voice_page_where">Kalitlar qayerda saqlanadi</string>
-    <string name="settings_voice_page_where_kept">Siz qo‘ygan kalit shu qurilmada qoladi. Google kaliti kompyuteringizda saqlanadi.</string>
     <string name="settings_voice_page_on">Yoqilgan</string>
     <string name="settings_voice_page_rhobear_free">Avval tarif, keyin kredit</string>
     <string name="settings_voice_page_on_phone">Bu telefonda</string>

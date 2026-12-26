@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">연결</string>
     <string name="settings_voice_page_api_keys">API 키</string>
     <string name="settings_voice_page_where">키 저장 위치</string>
-    <string name="settings_voice_page_where_kept">붙여넣은 키는 이 기기에 남아요. Google 키는 컴퓨터에 저장돼요.</string>
     <string name="settings_voice_page_on">켜짐</string>
     <string name="settings_voice_page_rhobear_free">요금제 먼저, 다음은 크레딧</string>
     <string name="settings_voice_page_on_phone">이 휴대폰에서</string>

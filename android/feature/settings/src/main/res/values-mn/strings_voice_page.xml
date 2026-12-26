@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Холбох</string>
     <string name="settings_voice_page_api_keys">API түлхүүрүүд</string>
     <string name="settings_voice_page_where">Түлхүүрүүд хаана хадгалагддаг</string>
-    <string name="settings_voice_page_where_kept">Таны буулгасан түлхүүр энэ төхөөрөмж дээр үлдэнэ. Google-ийн түлхүүр таны компьютерт хадгалагдана.</string>
     <string name="settings_voice_page_on">Асаалттай</string>
     <string name="settings_voice_page_rhobear_free">Эхлээд багц, дараа нь кредит</string>
     <string name="settings_voice_page_on_phone">Энэ утсан дээр</string>

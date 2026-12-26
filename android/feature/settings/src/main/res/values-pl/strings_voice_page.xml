@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Połącz</string>
     <string name="settings_voice_page_api_keys">Klucze API</string>
     <string name="settings_voice_page_where">Gdzie są przechowywane klucze</string>
-    <string name="settings_voice_page_where_kept">Wklejony klucz zostaje na tym urządzeniu. Klucz Google jest przechowywany na Twoim komputerze.</string>
     <string name="settings_voice_page_on">Włączone</string>
     <string name="settings_voice_page_rhobear_free">Plan, potem środki</string>
     <string name="settings_voice_page_on_phone">Na tym telefonie</string>

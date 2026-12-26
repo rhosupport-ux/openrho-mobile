@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Yhdistä</string>
     <string name="settings_voice_page_api_keys">API-avaimet</string>
     <string name="settings_voice_page_where">Missä avaimet säilytetään</string>
-    <string name="settings_voice_page_where_kept">Liittämäsi avain pysyy tällä laitteella. Googlen avain säilytetään tietokoneellasi.</string>
     <string name="settings_voice_page_on">Käytössä</string>
     <string name="settings_voice_page_rhobear_free">Ensin paketti, sitten saldo</string>
     <string name="settings_voice_page_on_phone">Tässä puhelimessa</string>

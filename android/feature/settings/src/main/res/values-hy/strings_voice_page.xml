@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Միացնել</string>
     <string name="settings_voice_page_api_keys">API բանալիներ</string>
     <string name="settings_voice_page_where">Որտեղ են պահվում բանալիները</string>
-    <string name="settings_voice_page_where_kept">Ձեր տեղադրած բանալին մնում է այս սարքում։ Google-ի բանալին պահվում է ձեր համակարգչում։</string>
     <string name="settings_voice_page_on">Միացված</string>
     <string name="settings_voice_page_rhobear_free">Նախ պլանը, հետո կրեդիտը</string>
     <string name="settings_voice_page_on_phone">Այս հեռախոսում</string>

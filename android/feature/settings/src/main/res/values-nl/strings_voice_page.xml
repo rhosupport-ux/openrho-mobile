@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Verbinden</string>
     <string name="settings_voice_page_api_keys">API-sleutels</string>
     <string name="settings_voice_page_where">Waar sleutels worden bewaard</string>
-    <string name="settings_voice_page_where_kept">Een sleutel die je plakt, blijft op dit apparaat. Die van Google wordt op je computer bewaard.</string>
     <string name="settings_voice_page_on">Aan</string>
     <string name="settings_voice_page_rhobear_free">Abonnement, daarna tegoed</string>
     <string name="settings_voice_page_on_phone">Op deze telefoon</string>

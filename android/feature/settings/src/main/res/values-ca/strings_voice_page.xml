@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Connecta</string>
     <string name="settings_voice_page_api_keys">Claus API</string>
     <string name="settings_voice_page_where">On es guarden les claus</string>
-    <string name="settings_voice_page_where_kept">La clau que enganxes es queda en aquest dispositiu. La de Google es guarda al teu ordinador.</string>
     <string name="settings_voice_page_on">Activat</string>
     <string name="settings_voice_page_rhobear_free">Pla i després crèdit</string>
     <string name="settings_voice_page_on_phone">En aquest mòbil</string>

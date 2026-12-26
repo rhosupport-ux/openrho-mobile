@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Pripojiť</string>
     <string name="settings_voice_page_api_keys">Kľúče API</string>
     <string name="settings_voice_page_where">Kde sú uložené kľúče</string>
-    <string name="settings_voice_page_where_kept">Vložený kľúč zostáva v tomto zariadení. Kľúč Google je uložený vo vašom počítači.</string>
     <string name="settings_voice_page_on">Zapnuté</string>
     <string name="settings_voice_page_rhobear_free">Plán, potom kredit</string>
     <string name="settings_voice_page_on_phone">Na tomto telefóne</string>

@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Verbinden</string>
     <string name="settings_voice_page_api_keys">API-Schlüssel</string>
     <string name="settings_voice_page_where">Wo Schlüssel gespeichert sind</string>
-    <string name="settings_voice_page_where_kept">Ein eingefügter Schlüssel bleibt auf diesem Gerät. Der von Google liegt auf deinem Computer.</string>
     <string name="settings_voice_page_on">An</string>
     <string name="settings_voice_page_rhobear_free">Erst Tarif, dann Guthaben</string>
     <string name="settings_voice_page_on_phone">Auf diesem Handy</string>

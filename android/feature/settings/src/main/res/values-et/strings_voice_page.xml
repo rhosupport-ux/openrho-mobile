@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Ühenda</string>
     <string name="settings_voice_page_api_keys">API võtmed</string>
     <string name="settings_voice_page_where">Kus võtmeid hoitakse</string>
-    <string name="settings_voice_page_where_kept">Kleebitud võti jääb sellesse seadmesse. Google\'i võtit hoitakse sinu arvutis.</string>
     <string name="settings_voice_page_on">Sees</string>
     <string name="settings_voice_page_rhobear_free">Pakett, siis krediit</string>
     <string name="settings_voice_page_on_phone">Selles telefonis</string>

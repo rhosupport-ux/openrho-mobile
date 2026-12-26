@@ -275,7 +275,7 @@ struct VoiceSettingsView: View {
       Text("Connect")
     } footer: {
       if showsWhere {
-        Text("A key you paste stays on this \(ThisDevice.name). Google’s is kept on your computer.")
+        Text("An OpenAI or xAI key you paste here stays on this \(ThisDevice.name). Every other key is kept on your computer.")
       }
     }
   }

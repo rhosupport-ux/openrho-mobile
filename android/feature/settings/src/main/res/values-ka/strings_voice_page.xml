@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">დაკავშირება</string>
     <string name="settings_voice_page_api_keys">API გასაღებები</string>
     <string name="settings_voice_page_where">სად ინახება გასაღებები</string>
-    <string name="settings_voice_page_where_kept">თქვენი ჩასმული გასაღები ამ მოწყობილობაზე რჩება. Google-ის გასაღები თქვენს კომპიუტერში ინახება.</string>
     <string name="settings_voice_page_on">ჩართული</string>
     <string name="settings_voice_page_rhobear_free">ჯერ გეგმა, მერე კრედიტი</string>
     <string name="settings_voice_page_on_phone">ამ ტელეფონზე</string>

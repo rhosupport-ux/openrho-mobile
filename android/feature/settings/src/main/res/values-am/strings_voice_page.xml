@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">አገናኝ</string>
     <string name="settings_voice_page_api_keys">የAPI ቁልፎች</string>
     <string name="settings_voice_page_where">ቁልፎች የሚቀመጡበት ቦታ</string>
-    <string name="settings_voice_page_where_kept">የሚለጥፉት ቁልፍ በዚህ መሣሪያ ላይ ይቀራል። የGoogle ቁልፍ በኮምፒውተርዎ ላይ ይቀመጣል።</string>
     <string name="settings_voice_page_on">በርቷል</string>
     <string name="settings_voice_page_rhobear_free">መጀመሪያ ዕቅድ፣ ከዚያ ክሬዲት</string>
     <string name="settings_voice_page_on_phone">በዚህ ስልክ ላይ</string>

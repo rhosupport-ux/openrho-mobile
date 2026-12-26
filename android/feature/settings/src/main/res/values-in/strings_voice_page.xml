@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Hubungkan</string>
     <string name="settings_voice_page_api_keys">Kunci API</string>
     <string name="settings_voice_page_where">Tempat kunci disimpan</string>
-    <string name="settings_voice_page_where_kept">Kunci yang Anda tempel tetap di perangkat ini. Kunci Google disimpan di komputer Anda.</string>
     <string name="settings_voice_page_on">Aktif</string>
     <string name="settings_voice_page_rhobear_free">Paket, lalu kredit</string>
     <string name="settings_voice_page_on_phone">Di ponsel ini</string>

@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">कनेक्ट करें</string>
     <string name="settings_voice_page_api_keys">API कुंजियाँ</string>
     <string name="settings_voice_page_where">कुंजियाँ कहाँ रखी जाती हैं</string>
-    <string name="settings_voice_page_where_kept">आप जो कुंजी पेस्ट करते हैं, वह इसी डिवाइस पर रहती है। Google की कुंजी आपके कंप्यूटर पर रखी जाती है।</string>
     <string name="settings_voice_page_on">चालू</string>
     <string name="settings_voice_page_rhobear_free">पहले प्लान, फिर क्रेडिट</string>
     <string name="settings_voice_page_on_phone">इस फ़ोन पर</string>

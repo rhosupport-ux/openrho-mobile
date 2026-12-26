@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">接続</string>
     <string name="settings_voice_page_api_keys">APIキー</string>
     <string name="settings_voice_page_where">キーの保存場所</string>
-    <string name="settings_voice_page_where_kept">貼り付けたキーはこの端末に残ります。Googleのキーはパソコンに保存されます。</string>
     <string name="settings_voice_page_on">オン</string>
     <string name="settings_voice_page_rhobear_free">プラン、次にクレジット</string>
     <string name="settings_voice_page_on_phone">このスマホ上</string>

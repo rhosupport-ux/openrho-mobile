@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">ភ្ជាប់</string>
     <string name="settings_voice_page_api_keys">សោ API</string>
     <string name="settings_voice_page_where">កន្លែងរក្សាទុកសោ</string>
-    <string name="settings_voice_page_where_kept">សោដែលអ្នកបិទភ្ជាប់ នៅលើឧបករណ៍នេះ។ សោ Google ត្រូវបានរក្សាទុកនៅលើកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="settings_voice_page_on">បើក</string>
     <string name="settings_voice_page_rhobear_free">គម្រោងមុន បន្ទាប់មកឥណទាន</string>
     <string name="settings_voice_page_on_phone">លើទូរសព្ទនេះ</string>

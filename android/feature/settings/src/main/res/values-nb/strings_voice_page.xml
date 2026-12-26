@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Koble til</string>
     <string name="settings_voice_page_api_keys">API-nøkler</string>
     <string name="settings_voice_page_where">Hvor nøkler lagres</string>
-    <string name="settings_voice_page_where_kept">En nøkkel du limer inn, blir på denne enheten. Google-nøkkelen lagres på datamaskinen din.</string>
     <string name="settings_voice_page_on">På</string>
     <string name="settings_voice_page_rhobear_free">Abonnement, så kreditt</string>
     <string name="settings_voice_page_on_phone">På denne telefonen</string>

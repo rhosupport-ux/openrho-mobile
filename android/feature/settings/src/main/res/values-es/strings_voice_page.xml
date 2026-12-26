@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Conectar</string>
     <string name="settings_voice_page_api_keys">Claves API</string>
     <string name="settings_voice_page_where">Dónde se guardan las claves</string>
-    <string name="settings_voice_page_where_kept">La clave que pegas se queda en este dispositivo. La de Google se guarda en tu ordenador.</string>
     <string name="settings_voice_page_on">Activado</string>
     <string name="settings_voice_page_rhobear_free">Plan y después crédito</string>
     <string name="settings_voice_page_on_phone">En este teléfono</string>

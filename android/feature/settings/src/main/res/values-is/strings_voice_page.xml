@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Tengdu</string>
     <string name="settings_voice_page_api_keys">API-lyklar</string>
     <string name="settings_voice_page_where">Hvar lyklar eru geymdir</string>
-    <string name="settings_voice_page_where_kept">Lykill sem þú límir inn verður áfram í þessu tæki. Google-lykillinn er geymdur á tölvunni þinni.</string>
     <string name="settings_voice_page_on">Kveikt</string>
     <string name="settings_voice_page_rhobear_free">Áskrift, síðan inneign</string>
     <string name="settings_voice_page_on_phone">Á þessum síma</string>

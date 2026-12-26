@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Σύνδεση</string>
     <string name="settings_voice_page_api_keys">Κλειδιά API</string>
     <string name="settings_voice_page_where">Πού φυλάσσονται τα κλειδιά</string>
-    <string name="settings_voice_page_where_kept">Το κλειδί που επικολλάτε μένει σε αυτή τη συσκευή. Της Google φυλάσσεται στον υπολογιστή σας.</string>
     <string name="settings_voice_page_on">Ενεργό</string>
     <string name="settings_voice_page_rhobear_free">Πρόγραμμα, μετά πίστωση</string>
     <string name="settings_voice_page_on_phone">Σε αυτό το κινητό</string>

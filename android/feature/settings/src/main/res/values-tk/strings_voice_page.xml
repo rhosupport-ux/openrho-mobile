@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Birikdiriň</string>
     <string name="settings_voice_page_api_keys">API açarlary</string>
     <string name="settings_voice_page_where">Açarlar nirede saklanýar</string>
-    <string name="settings_voice_page_where_kept">Goýan açaryňyz bu enjamda galýar. Google açary kompýuteriňizde saklanýar.</string>
     <string name="settings_voice_page_on">Işledilen</string>
     <string name="settings_voice_page_rhobear_free">Ilki meýilnama, soň kredit</string>
     <string name="settings_voice_page_on_phone">Bu telefonda</string>

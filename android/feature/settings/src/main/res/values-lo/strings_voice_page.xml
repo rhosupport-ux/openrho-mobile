@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">ເຊື່ອມຕໍ່</string>
     <string name="settings_voice_page_api_keys">ລະຫັດ API</string>
     <string name="settings_voice_page_where">ບ່ອນເກັບລະຫັດ</string>
-    <string name="settings_voice_page_where_kept">ລະຫັດທີ່ເຈົ້າວາງຈະຢູ່ໃນອຸປະກອນນີ້. ລະຫັດຂອງ Google ຈະເກັບໄວ້ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
     <string name="settings_voice_page_on">ເປີດ</string>
     <string name="settings_voice_page_rhobear_free">ແພັກເກດກ່ອນ ແລ້ວຈຶ່ງເຄຣດິດ</string>
     <string name="settings_voice_page_on_phone">ໃນໂທລະສັບນີ້</string>

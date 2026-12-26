@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">ချိတ်ဆက်ပါ</string>
     <string name="settings_voice_page_api_keys">API သော့များ</string>
     <string name="settings_voice_page_where">သော့များ သိမ်းထားရာနေရာ</string>
-    <string name="settings_voice_page_where_kept">သင်ထည့်လိုက်သော သော့သည် ဤစက်ထဲတွင်သာ ရှိနေသည်။ Google ၏ သော့ကို သင့်ကွန်ပျူတာတွင် သိမ်းထားသည်။</string>
     <string name="settings_voice_page_on">ဖွင့်</string>
     <string name="settings_voice_page_rhobear_free">အစီအစဉ်ဦးစွာ၊ ထို့နောက် ခရက်ဒစ်</string>
     <string name="settings_voice_page_on_phone">ဤဖုန်းတွင်</string>

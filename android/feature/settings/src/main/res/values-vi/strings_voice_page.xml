@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Kết nối</string>
     <string name="settings_voice_page_api_keys">Khóa API</string>
     <string name="settings_voice_page_where">Nơi lưu khóa</string>
-    <string name="settings_voice_page_where_kept">Khóa bạn dán vào nằm trên thiết bị này. Khóa Google được lưu trên máy tính của bạn.</string>
     <string name="settings_voice_page_on">Bật</string>
     <string name="settings_voice_page_rhobear_free">Gói trước, rồi đến tín dụng</string>
     <string name="settings_voice_page_on_phone">Trên điện thoại này</string>

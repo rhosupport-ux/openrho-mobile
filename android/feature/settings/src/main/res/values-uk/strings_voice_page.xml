@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Підключити</string>
     <string name="settings_voice_page_api_keys">Ключі API</string>
     <string name="settings_voice_page_where">Де зберігаються ключі</string>
-    <string name="settings_voice_page_where_kept">Вставлений ключ залишається на цьому пристрої. Ключ Google зберігається на вашому комп\'ютері.</string>
     <string name="settings_voice_page_on">Увімкнено</string>
     <string name="settings_voice_page_rhobear_free">Тариф, потім кредит</string>
     <string name="settings_voice_page_on_phone">На цьому телефоні</string>

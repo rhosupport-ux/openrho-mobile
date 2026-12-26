@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Forbind</string>
     <string name="settings_voice_page_api_keys">API-nøgler</string>
     <string name="settings_voice_page_where">Hvor nøgler gemmes</string>
-    <string name="settings_voice_page_where_kept">En nøgle, du indsætter, bliver på denne enhed. Googles nøgle gemmes på din computer.</string>
     <string name="settings_voice_page_on">Til</string>
     <string name="settings_voice_page_rhobear_free">Abonnement, derefter kredit</string>
     <string name="settings_voice_page_on_phone">På denne telefon</string>

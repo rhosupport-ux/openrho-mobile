@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Qoş</string>
     <string name="settings_voice_page_api_keys">API açarları</string>
     <string name="settings_voice_page_where">Açarlar harada saxlanılır</string>
-    <string name="settings_voice_page_where_kept">Yapışdırdığınız açar bu cihazda qalır. Google açarı kompüterinizdə saxlanılır.</string>
     <string name="settings_voice_page_on">Aktivdir</string>
     <string name="settings_voice_page_rhobear_free">Əvvəl plan, sonra balans</string>
     <string name="settings_voice_page_on_phone">Bu telefonda</string>

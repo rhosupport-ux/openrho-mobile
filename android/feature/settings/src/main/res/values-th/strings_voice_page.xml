@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">เชื่อมต่อ</string>
     <string name="settings_voice_page_api_keys">คีย์ API</string>
     <string name="settings_voice_page_where">ที่เก็บคีย์</string>
-    <string name="settings_voice_page_where_kept">คีย์ที่คุณวางจะอยู่ในอุปกรณ์นี้ คีย์ของ Google จะเก็บไว้ในคอมพิวเตอร์ของคุณ</string>
     <string name="settings_voice_page_on">เปิด</string>
     <string name="settings_voice_page_rhobear_free">แพ็กเกจก่อน แล้วจึงเครดิต</string>
     <string name="settings_voice_page_on_phone">บนมือถือเครื่องนี้</string>

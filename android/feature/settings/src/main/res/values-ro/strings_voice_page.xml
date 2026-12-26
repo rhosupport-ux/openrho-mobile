@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Conectează</string>
     <string name="settings_voice_page_api_keys">Chei API</string>
     <string name="settings_voice_page_where">Unde se păstrează cheile</string>
-    <string name="settings_voice_page_where_kept">Cheia pe care o lipești rămâne pe acest dispozitiv. Cea Google se păstrează pe calculatorul tău.</string>
     <string name="settings_voice_page_on">Activat</string>
     <string name="settings_voice_page_rhobear_free">Plan, apoi credit</string>
     <string name="settings_voice_page_on_phone">Pe acest telefon</string>

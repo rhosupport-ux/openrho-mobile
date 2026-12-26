@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">সংযোগ করুন</string>
     <string name="settings_voice_page_api_keys">API কী</string>
     <string name="settings_voice_page_where">কী কোথায় রাখা হয়</string>
-    <string name="settings_voice_page_where_kept">আপনি যে কী পেস্ট করেন তা এই ডিভাইসেই থাকে। Google-এর কী আপনার কম্পিউটারে রাখা হয়।</string>
     <string name="settings_voice_page_on">চালু</string>
     <string name="settings_voice_page_rhobear_free">আগে প্ল্যান, তারপর ক্রেডিট</string>
     <string name="settings_voice_page_on_phone">এই ফোনে</string>

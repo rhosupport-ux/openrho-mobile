@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Poveži</string>
     <string name="settings_voice_page_api_keys">API ključevi</string>
     <string name="settings_voice_page_where">Gdje se čuvaju ključevi</string>
-    <string name="settings_voice_page_where_kept">Ključ koji zalijepiš ostaje na ovom uređaju. Google ključ se čuva na tvom računaru.</string>
     <string name="settings_voice_page_on">Uključeno</string>
     <string name="settings_voice_page_rhobear_free">Plan, zatim kredit</string>
     <string name="settings_voice_page_on_phone">Na ovom telefonu</string>

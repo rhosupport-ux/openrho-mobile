@@ -41,7 +41,7 @@
     <string name="settings_voice_page_connect">Connect</string>
     <string name="settings_voice_page_api_keys">API keys</string>
     <string name="settings_voice_page_where">Where keys are kept</string>
-    <string name="settings_voice_page_where_kept">A key you paste stays on this device. Google’s is kept on your computer.</string>
+    <string name="settings_voice_page_where_kept">An OpenAI or xAI key you paste here stays on this device. Every other key is kept on your computer.</string>
     <string name="settings_voice_page_on">On</string>
     <string name="settings_voice_page_rhobear_free">Plan, then credit</string>
     <string name="settings_voice_page_on_phone">On this phone</string>

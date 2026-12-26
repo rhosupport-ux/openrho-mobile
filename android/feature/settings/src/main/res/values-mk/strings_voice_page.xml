@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Поврзи се</string>
     <string name="settings_voice_page_api_keys">API-клучеви</string>
     <string name="settings_voice_page_where">Каде се чуваат клучевите</string>
-    <string name="settings_voice_page_where_kept">Клучот што ќе го залепиш останува на овој уред. Клучот за Google се чува на твојот компјутер.</string>
     <string name="settings_voice_page_on">Вклучено</string>
     <string name="settings_voice_page_rhobear_free">План, па кредит</string>
     <string name="settings_voice_page_on_phone">На овој телефон</string>

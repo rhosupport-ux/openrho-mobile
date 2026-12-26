@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Savienot</string>
     <string name="settings_voice_page_api_keys">API atslēgas</string>
     <string name="settings_voice_page_where">Kur glabājas atslēgas</string>
-    <string name="settings_voice_page_where_kept">Atslēga, ko ielīmē, paliek šajā ierīcē. Google atslēga glabājas tavā datorā.</string>
     <string name="settings_voice_page_on">Ieslēgts</string>
     <string name="settings_voice_page_rhobear_free">Plāns, pēc tam kredīts</string>
     <string name="settings_voice_page_on_phone">Šajā tālrunī</string>

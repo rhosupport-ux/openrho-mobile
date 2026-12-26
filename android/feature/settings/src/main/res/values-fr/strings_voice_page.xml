@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Connecter</string>
     <string name="settings_voice_page_api_keys">Clés API</string>
     <string name="settings_voice_page_where">Où les clés sont conservées</string>
-    <string name="settings_voice_page_where_kept">Une clé que vous collez reste sur cet appareil. Celle de Google est conservée sur votre ordinateur.</string>
     <string name="settings_voice_page_on">Activé</string>
     <string name="settings_voice_page_rhobear_free">Forfait, puis crédit</string>
     <string name="settings_voice_page_on_phone">Sur ce téléphone</string>

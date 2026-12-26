@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Prijungti</string>
     <string name="settings_voice_page_api_keys">API raktai</string>
     <string name="settings_voice_page_where">Kur laikomi raktai</string>
-    <string name="settings_voice_page_where_kept">Jūsų įklijuotas raktas lieka šiame įrenginyje. „Google“ raktas laikomas jūsų kompiuteryje.</string>
     <string name="settings_voice_page_on">Įjungta</string>
     <string name="settings_voice_page_rhobear_free">Planas, tada kreditas</string>
     <string name="settings_voice_page_on_phone">Šiame telefone</string>

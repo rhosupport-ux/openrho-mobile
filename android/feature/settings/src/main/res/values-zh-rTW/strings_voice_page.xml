@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">連線</string>
     <string name="settings_voice_page_api_keys">API 金鑰</string>
     <string name="settings_voice_page_where">金鑰存放位置</string>
-    <string name="settings_voice_page_where_kept">你貼上的金鑰留在這台裝置上。Google 的金鑰存放在你的電腦上。</string>
     <string name="settings_voice_page_on">開啟</string>
     <string name="settings_voice_page_rhobear_free">先用方案，再用點數</string>
     <string name="settings_voice_page_on_phone">在這台手機上</string>

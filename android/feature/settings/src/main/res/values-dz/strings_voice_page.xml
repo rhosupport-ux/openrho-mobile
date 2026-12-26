@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">མཐུད།</string>
     <string name="settings_voice_page_api_keys">API ལྡེ་མིག་ཚུ།</string>
     <string name="settings_voice_page_where">ལྡེ་མིག་ཚུ་བཞག་ས།</string>
-    <string name="settings_voice_page_where_kept">ཁྱོད་ཀྱིས་སྦྱར་མི་ལྡེ་མིག་འདི་ ལག་ཆས་འདི་གུ་ལུསཔ་ཨིན། Google གི་ལྡེ་མིག་འདི་ ཁྱོད་ཀྱི་གློག་རིག་གུ་བཞགཔ་ཨིན།</string>
     <string name="settings_voice_page_on">ཨོན།</string>
     <string name="settings_voice_page_rhobear_free">ཧེ་མ་འཆར་གཞི་ དེ་ལས་ཀེརེ་ཌིཊི།</string>
     <string name="settings_voice_page_on_phone">འགྲུལ་འཕྲིན་འདི་གུ།</string>

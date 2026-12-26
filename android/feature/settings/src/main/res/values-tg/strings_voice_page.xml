@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Пайваст кунед</string>
     <string name="settings_voice_page_api_keys">Калидҳои API</string>
     <string name="settings_voice_page_where">Калидҳо дар куҷо нигоҳ дошта мешаванд</string>
-    <string name="settings_voice_page_where_kept">Калиде, ки мегузоред, дар ин дастгоҳ мемонад. Калиди Google дар компютери шумо нигоҳ дошта мешавад.</string>
     <string name="settings_voice_page_on">Фаъол</string>
     <string name="settings_voice_page_rhobear_free">Аввал нақша, баъд кредит</string>
     <string name="settings_voice_page_on_phone">Дар ин телефон</string>

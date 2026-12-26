@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Csatlakozás</string>
     <string name="settings_voice_page_api_keys">API-kulcsok</string>
     <string name="settings_voice_page_where">Hol vannak a kulcsok</string>
-    <string name="settings_voice_page_where_kept">A beillesztett kulcs ezen az eszközön marad. A Google-kulcsot a számítógépe őrzi.</string>
     <string name="settings_voice_page_on">Bekapcsolva</string>
     <string name="settings_voice_page_rhobear_free">Előbb csomag, aztán kredit</string>
     <string name="settings_voice_page_on_phone">Ezen a telefonon</string>

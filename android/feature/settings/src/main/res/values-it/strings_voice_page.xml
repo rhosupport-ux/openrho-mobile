@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Connetti</string>
     <string name="settings_voice_page_api_keys">Chiavi API</string>
     <string name="settings_voice_page_where">Dove sono conservate le chiavi</string>
-    <string name="settings_voice_page_where_kept">La chiave che incolli resta su questo dispositivo. Quella di Google è conservata sul tuo computer.</string>
     <string name="settings_voice_page_on">Attivato</string>
     <string name="settings_voice_page_rhobear_free">Piano, poi credito</string>
     <string name="settings_voice_page_on_phone">Su questo telefono</string>

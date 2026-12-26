@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Conectar</string>
     <string name="settings_voice_page_api_keys">Chaves de API</string>
     <string name="settings_voice_page_where">Onde as chaves ficam</string>
-    <string name="settings_voice_page_where_kept">A chave que você cola fica neste dispositivo. A do Google fica no seu computador.</string>
     <string name="settings_voice_page_on">Ativado</string>
     <string name="settings_voice_page_rhobear_free">Plano, depois crédito</string>
     <string name="settings_voice_page_on_phone">Neste celular</string>

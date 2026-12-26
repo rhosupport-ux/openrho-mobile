@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">සම්බන්ධ කරන්න</string>
     <string name="settings_voice_page_api_keys">API යතුරු</string>
     <string name="settings_voice_page_where">යතුරු තබා ඇති තැන</string>
-    <string name="settings_voice_page_where_kept">ඔබ අලවන යතුර මෙම උපාංගයේම පවතී. Google යතුර ඔබේ පරිගණකයේ තබා ඇත.</string>
     <string name="settings_voice_page_on">සක්‍රියයි</string>
     <string name="settings_voice_page_rhobear_free">පළමුව සැලැස්ම, පසුව ණය</string>
     <string name="settings_voice_page_on_phone">මෙම දුරකථනයේ</string>

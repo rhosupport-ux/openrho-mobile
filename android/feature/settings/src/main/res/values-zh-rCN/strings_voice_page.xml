@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">连接</string>
     <string name="settings_voice_page_api_keys">API 密钥</string>
     <string name="settings_voice_page_where">密钥保存在哪里</string>
-    <string name="settings_voice_page_where_kept">你粘贴的密钥留在这台设备上。Google 的密钥保存在你的电脑上。</string>
     <string name="settings_voice_page_on">开启</string>
     <string name="settings_voice_page_rhobear_free">先用套餐，再用余额</string>
     <string name="settings_voice_page_on_phone">在此手机上</string>

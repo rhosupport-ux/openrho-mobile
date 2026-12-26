@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">जडान गर्नुहोस्</string>
     <string name="settings_voice_page_api_keys">API कुञ्जीहरू</string>
     <string name="settings_voice_page_where">कुञ्जीहरू कहाँ राखिन्छन्</string>
-    <string name="settings_voice_page_where_kept">तपाईंले टाँस्नुभएको कुञ्जी यही डिभाइसमा रहन्छ। Google को कुञ्जी तपाईंको कम्प्युटरमा राखिन्छ।</string>
     <string name="settings_voice_page_on">चालु</string>
     <string name="settings_voice_page_rhobear_free">पहिले प्लान, त्यसपछि क्रेडिट</string>
     <string name="settings_voice_page_on_phone">यो फोनमा</string>

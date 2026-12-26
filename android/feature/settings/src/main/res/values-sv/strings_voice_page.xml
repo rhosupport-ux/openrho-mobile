@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Anslut</string>
     <string name="settings_voice_page_api_keys">API-nycklar</string>
     <string name="settings_voice_page_where">Var nycklar sparas</string>
-    <string name="settings_voice_page_where_kept">En nyckel du klistrar in stannar på den här enheten. Googles nyckel sparas på din dator.</string>
     <string name="settings_voice_page_on">På</string>
     <string name="settings_voice_page_rhobear_free">Abonnemang, sedan kredit</string>
     <string name="settings_voice_page_on_phone">På den här telefonen</string>

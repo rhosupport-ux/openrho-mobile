@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Set samband</string>
     <string name="settings_voice_page_api_keys">API-lyklar</string>
     <string name="settings_voice_page_where">Hvar lyklar verða goymdir</string>
-    <string name="settings_voice_page_where_kept">Ein lykil, sum tú setir inn, verður verandi á hesi eindini. Google-lykilin verður goymdur á tíni teldu.</string>
     <string name="settings_voice_page_on">Tendrað</string>
     <string name="settings_voice_page_rhobear_free">Hald, síðani inneign</string>
     <string name="settings_voice_page_on_phone">Á hesi telefonini</string>

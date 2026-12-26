@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Sambung</string>
     <string name="settings_voice_page_api_keys">Kunci API</string>
     <string name="settings_voice_page_where">Tempat kunci disimpan</string>
-    <string name="settings_voice_page_where_kept">Kunci yang anda tampal kekal pada peranti ini. Kunci Google disimpan pada komputer anda.</string>
     <string name="settings_voice_page_on">Dihidupkan</string>
     <string name="settings_voice_page_rhobear_free">Pelan, kemudian kredit</string>
     <string name="settings_voice_page_on_phone">Pada telefon ini</string>

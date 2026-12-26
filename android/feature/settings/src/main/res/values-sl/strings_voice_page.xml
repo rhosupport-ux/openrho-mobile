@@ -40,7 +40,6 @@
     <string name="settings_voice_page_connect">Poveži</string>
     <string name="settings_voice_page_api_keys">Ključi API</string>
     <string name="settings_voice_page_where">Kje so shranjeni ključi</string>
-    <string name="settings_voice_page_where_kept">Prilepljeni ključ ostane v tej napravi. Googlov ključ je shranjen v vašem računalniku.</string>
     <string name="settings_voice_page_on">Vklopljeno</string>
     <string name="settings_voice_page_rhobear_free">Paket, nato dobroimetje</string>
     <string name="settings_voice_page_on_phone">Na tem telefonu</string>
