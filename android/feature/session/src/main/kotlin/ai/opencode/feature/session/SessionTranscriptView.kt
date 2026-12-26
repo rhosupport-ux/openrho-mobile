@@ -52,7 +52,10 @@ import ai.opencode.feature.transcript.list.TranscriptSlots
 import ai.opencode.feature.transcript.rows.AgentGlyphState
 import ai.opencode.feature.transcript.rows.DisclosureChevron
 import ai.opencode.feature.transcript.rows.InlineToolRow
+import ai.opencode.feature.transcript.rows.CalmItem
+import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.feature.transcript.rows.LiveThoughtView
+import ai.opencode.feature.transcript.rows.StepLine
 import ai.opencode.feature.transcript.rows.LocalTranscriptRowSlots
 import ai.opencode.feature.transcript.rows.ReplyCopyGlyph
 import ai.opencode.feature.transcript.rows.TranscriptFonts
@@ -281,6 +284,9 @@ fun SessionTranscriptView(
             }
         }
     }
+    // The one line that stays with the reader who scrolled away.
+    SideEffect { host?.stepInWork = projection.stepInWork }
+
     // A new screen starts without the jump button (iOS `resetShowsJumpButton`).
     DisposableEffect(host) {
         onDispose {
@@ -344,7 +350,7 @@ fun SessionTranscriptView(
 object SessionTranscriptView {
     /** What the list draws, and the Working line beside it (iOS `Configuration.working`). */
     @Immutable
-    data class Projection(val configuration: TranscriptConfiguration, val working: WorkingActivity?)
+    data class Projection(val configuration: TranscriptConfiguration, val working: WorkingActivity?, val stepInWork: StepLine? = null)
 
     /**
      * iOS `ProjectionCache`: rebuilds each stage of the projection only when its own inputs
@@ -634,7 +640,12 @@ object SessionTranscriptView {
             newMessages = newMessages,
             snapshotRevision = state.perfSnapshotRevision,
         )
-        return Projection(configuration, working)
+        val inWork = visibleItems.lastOrNull {
+            val status = (it as? OpenCodeTranscriptItem.Tool)?.call?.status
+            status == OpenCodeToolCall.Status.Running || status == OpenCodeToolCall.Status.Streaming
+        }
+        val step = inWork?.let { (StepLine.of(listOf(it)).firstOrNull() as? CalmItem.Step)?.line }
+        return Projection(configuration, working, step)
     }
 
     /**
