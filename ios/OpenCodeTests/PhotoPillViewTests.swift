@@ -48,7 +48,7 @@ struct PhotoPillViewTests {
     #expect(tint.alpha == CGFloat(PhotoPillTunables.tintOpacity.value))
     #expect(drawnAlpha(try #require(labels(in: glass, "All").first), in: glass) == 0)
     #expect(drawnAlpha(try #require(labels(in: glass, "Add").first), in: glass) == 1)
-    #expect(photo.first { $0.alpha == 1 }?.textColor == .white)
+    #expect(photo.first { $0.alpha == 1 }?.textColor == ThemePalette.uiOnAccent)
     #expect(glass.frame.maxX == view.bounds.maxX)
   }
 
