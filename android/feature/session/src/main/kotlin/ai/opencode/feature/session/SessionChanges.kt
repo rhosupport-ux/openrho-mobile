@@ -64,9 +64,9 @@ internal fun changedFiles(items: List<OpenCodeTranscriptItem>): List<ChangedFile
         if (!call.isEdit) continue
         val input = call.input.obj
         val path = input?.get("filePath")?.string ?: input?.get("path")?.string ?: continue
-        val old = input["oldString"]?.string
-        val new = input["newString"]?.string
-        val written = input["content"]?.string
+        val old = input?.get("oldString")?.string
+        val new = input?.get("newString")?.string
+        val written = input?.get("content")?.string
         files.getOrPut(path) { mutableListOf() } += when {
             old != null && new != null -> DiffPreviewLines.replacement(old, new)
             written != null -> written.trimEnd('\n').split("\n").map { DiffPreviewLines.Line(DiffPreviewLines.Kind.Added, "+$it") }
