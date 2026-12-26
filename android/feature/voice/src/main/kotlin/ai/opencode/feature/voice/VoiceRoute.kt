@@ -80,7 +80,7 @@ sealed interface VoiceRoute {
             is Server -> when (server) {
                 is ServerRoute.OpenAI -> VoiceKeySource.Server(providerName = "OpenAI")
                 ServerRoute.GeminiLive -> VoiceKeySource.Server(providerName = "Gemini Live")
-                ServerRoute.RhoOmni -> VoiceKeySource.Server(providerName = "RHOBEAR")
+                ServerRoute.RhoOmni -> VoiceKeySource.Rhobear
             }
             is Unavailable -> when (val reason = reason) {
                 Reason.ServerUnsupported -> VoiceKeySource.Server(providerName = "Gemini Live")
@@ -171,10 +171,14 @@ sealed interface VoiceKeySource {
      */
     data object OpenCode : VoiceKeySource
 
+    /** RHOBEAR Omni: the RHOBEAR account this phone is signed in with. */
+    data object Rhobear : VoiceKeySource
+
     val rowTitle: String
         get() = when (this) {
             is Phone -> provider.keyRowTitle
             is Server, OpenCode -> localized(R.string.voice_key_source_server_row_title)
+            Rhobear -> localized(R.string.voice_key_source_rhobear_row_title)
         }
 
     /** Settings › Voice's footer: whose key, or which workspace, pays for calls. */
@@ -183,6 +187,7 @@ sealed interface VoiceKeySource {
             is Phone -> localized(R.string.voice_key_source_phone_footer)
             is Server -> localized(R.string.voice_key_source_server_footer, providerName)
             OpenCode -> localized(R.string.voice_key_source_opencode_footer)
+            Rhobear -> localized(R.string.voice_key_source_rhobear_footer)
         }
 
     val isPhoneKey: Boolean get() = this is Phone

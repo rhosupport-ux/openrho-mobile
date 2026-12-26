@@ -39,7 +39,7 @@ class RhoOmniRouteTests {
         assertEquals(VoiceEngine.rhobearOmni, route.engine)
         assertEquals("rhobear-omni", route.logEngine)
         assertEquals(ServerVoiceProvider.rhobearOmni, route.provider)
-        assertEquals(VoiceKeySource.Server(providerName = "RHOBEAR"), route.keySource)
+        assertEquals(VoiceKeySource.Rhobear, route.keySource)
         assertTrue(route.isAvailable)
         assertTrue(route.isServer)
         assertFalse(route.warmsPhoneConnection)

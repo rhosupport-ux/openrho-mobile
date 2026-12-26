@@ -101,7 +101,7 @@ nonisolated enum RhoOmniChats {
 
   /// A chat that waits for the person says so before anything else about it.
   private static func chat(_ row: RealtimeJSON) -> RealtimeJSON {
-    let state = row["needs_input"] == .bool(true) ? "asks" : row["working"] == .bool(true) ? "working" : "waiting"
+    let state = row["needs_input"] == .bool(true) ? "asks" : row["working"] == .bool(true) ? "working" : "finished"
     var chat: [String: RealtimeJSON] = ["id": row["id"] ?? .string(""), "title": row["title"] ?? .string(""), "state": .string(state)]
     chat["folder"] = row["project"]
     if row["on_screen"] == .bool(true) { chat["on_screen"] = .bool(true) }

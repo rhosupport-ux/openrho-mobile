@@ -127,5 +127,9 @@ class VoiceProviderTestsSettings {
             assertFalse(settings.showsProviderRow)
             assertEquals("xAI · ${VoiceEngine.grok.title}", settings.modelRowValue)
         }
+
+        // Omni runs on the RHOBEAR account: no computer's row, no computer's key.
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.rhobearOmni)
+        shared.read { assertFalse(settings.showsProviderRow) }
     }
 }
