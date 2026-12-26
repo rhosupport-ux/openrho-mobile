@@ -1,5 +1,6 @@
 package ai.opencode.app.places
 
+import ai.opencode.core.ui.chosenPaint
 import ai.opencode.app.R
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.AppearanceColorScheme
@@ -318,13 +319,15 @@ private fun Door(sign: String, name: String, count: String?, onOpen: () -> Unit,
 
 @Composable
 private fun Chip(name: String, chosen: Boolean, onPick: () -> Unit) {
-    val paint = buttonPaint()
+    val colors = OpenCodeTheme.colors
+    val paint = chosenPaint()
     Box(
-        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(paint.fill).inkEdge(CircleShape, chosen = chosen)
+        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(if (chosen) paint.fill else colors.text.copy(alpha = 0.06f))
+            .then(if (chosen) Modifier.inkEdge(CircleShape, chosen = true) else Modifier)
             .selectable(chosen, role = Role.Tab, onClick = onPick).padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(name, style = OpenCodeTextStyles.subheadline, fontWeight = FontWeight.SemiBold, color = paint.letters)
+        Text(name, style = OpenCodeTextStyles.subheadline, fontWeight = FontWeight.SemiBold, color = if (chosen) paint.letters else colors.text)
     }
 }
 

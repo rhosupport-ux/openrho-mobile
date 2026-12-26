@@ -1,7 +1,5 @@
 package ai.opencode.feature.settings.start
 
-import ai.opencode.core.ui.Ink
-import ai.opencode.core.ui.inkEdge
 import ai.opencode.core.ui.Button
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
@@ -231,9 +229,9 @@ internal fun StartVoice(sample: StartCatalog.Sample, modifier: Modifier = Modifi
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         val label = stringResource(if (isPlaying) R.string.settings_start_pause else R.string.settings_start_play)
         Box(
-            Modifier.size(48.dp).clip(CircleShape).background(Ink.black).inkEdge(CircleShape).clickable(role = Role.Button, onClick = toggle).semantics { contentDescription = label },
+            Modifier.size(48.dp).clip(CircleShape).background(colors.text.copy(alpha = 0.08f)).clickable(role = Role.Button, onClick = toggle).semantics { contentDescription = label },
             contentAlignment = Alignment.Center,
-        ) { OpenCodeIcon(if (isPlaying) SFSymbol.PauseFill else SFSymbol.PlayFill, contentDescription = null, size = 20.dp, tint = Color.White) }
+        ) { OpenCodeIcon(if (isPlaying) SFSymbol.PauseFill else SFSymbol.PlayFill, contentDescription = null, size = 20.dp, tint = colors.text) }
         Row(Modifier.weight(1f).height(36.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
             sample.loud.forEachIndexed { index, loud ->
                 val passed = played > 0f && index <= played * sample.loud.size

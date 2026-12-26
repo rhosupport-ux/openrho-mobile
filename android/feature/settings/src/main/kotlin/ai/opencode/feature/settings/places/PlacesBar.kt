@@ -1,5 +1,7 @@
 package ai.opencode.feature.settings.places
 
+import ai.opencode.core.ui.inkEdge
+import ai.opencode.core.ui.chosenPaint
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeIcon
@@ -85,9 +87,11 @@ private fun androidx.compose.foundation.layout.RowScope.Place(
     sign: @Composable (Color) -> Unit,
 ) {
     val colors = OpenCodeTheme.colors
-    val ink = if (here) colors.strongText else colors.secondaryText
+    val paint = chosenPaint()
+    val ink = if (here) paint.letters else colors.secondaryText
     Column(
-        Modifier.weight(1f).heightIn(min = 48.dp).clip(CircleShape).background(if (here) colors.text.copy(alpha = 0.09f) else Color.Transparent)
+        Modifier.weight(1f).heightIn(min = 48.dp).clip(CircleShape).background(if (here) paint.fill else Color.Transparent)
+            .then(if (here) Modifier.inkEdge(CircleShape, chosen = true) else Modifier)
             .selectable(here, role = Role.Tab, onClick = onPick).padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
     ) {

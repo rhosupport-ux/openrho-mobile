@@ -6,7 +6,7 @@ import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
-import ai.opencode.core.ui.buttonPaint
+import ai.opencode.core.ui.chosenPaint
 import ai.opencode.core.ui.inkEdge
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.start.LookAroundView
@@ -174,13 +174,13 @@ fun EverythingView(
 @Composable
 private fun Parts(here: Part, onPick: (Part) -> Unit) {
     val names = listOf(Part.Make to R.string.settings_places_part_make, Part.Apps to R.string.settings_places_part_apps, Part.Yours to R.string.settings_places_part_yours)
-    val paint = buttonPaint()
+    val paint = chosenPaint()
     Row(Modifier.fillMaxWidth().clip(CircleShape).background(placeCard()).padding(4.dp).selectableGroup()) {
         for ((part, name) in names) {
             val chosen = part == here
             Box(
                 Modifier.weight(1f).heightIn(min = 44.dp).clip(CircleShape).background(if (chosen) paint.fill else Color.Transparent)
-                    .then(if (chosen) Modifier.inkEdge(CircleShape) else Modifier)
+                    .then(if (chosen) Modifier.inkEdge(CircleShape, chosen = true) else Modifier)
                     .selectable(chosen, role = Role.Tab) { onPick(part) },
                 contentAlignment = Alignment.Center,
             ) {

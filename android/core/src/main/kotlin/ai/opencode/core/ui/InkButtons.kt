@@ -5,7 +5,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -64,21 +63,9 @@ fun FilledTonalButton(
 
 /** A chip in ink; the chosen one has the whole silver edge and its check. */
 @Composable
-fun inkChipColors() = buttonPaint().let { paint ->
-    FilterChipDefaults.filterChipColors(
-        containerColor = paint.fill, labelColor = paint.letters, iconColor = paint.letters,
-        selectedContainerColor = paint.fill, selectedLabelColor = paint.letters,
-        selectedLeadingIconColor = paint.letters, selectedTrailingIconColor = paint.letters,
-    )
-}
-
-@Composable
-fun inkChipBorder(selected: Boolean) = BorderStroke(if (selected) 2.dp else 1.dp, Ink.silver.copy(alpha = if (selected) 1f else 0.55f))
-
-@Composable
-fun inkSegmentColors() = buttonPaint().let { paint ->
+fun inkSegmentColors() = chosenPaint().let { paint ->
     SegmentedButtonDefaults.colors(
         activeContainerColor = paint.fill, activeContentColor = paint.letters, activeBorderColor = Ink.silver,
-        inactiveContainerColor = paint.fill, inactiveContentColor = paint.letters.copy(alpha = 0.6f), inactiveBorderColor = Ink.silver,
+        inactiveContainerColor = Color.Transparent, inactiveContentColor = OpenCodeTheme.colors.text,
     )
 }
