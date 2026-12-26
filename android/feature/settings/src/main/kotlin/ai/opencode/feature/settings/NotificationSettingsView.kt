@@ -30,6 +30,7 @@ private val kindTitles = listOf(
     PushKind.Finished to R.string.settings_notifications_kind_finished,
     PushKind.Failed to R.string.settings_notifications_kind_failed,
     PushKind.OtherAgents to R.string.settings_notifications_kind_other_agents,
+    PushKind.Terminals to R.string.settings_notifications_kind_terminals,
 )
 
 /** Settings → Notifications: whether the connected server notifies this phone and about what. */

@@ -30,6 +30,8 @@ data class PushMessage(
     val form: Form? = null,
     val turn: Turn? = null,
     val agent: Agent? = null,
+    /** The `key` of the person's own terminal that needs them. */
+    val terminal: String? = null,
 ) {
     @Serializable
     data class Permission(
@@ -113,6 +115,7 @@ data class PushMessage(
                 form = if (type == "form") data?.let(::form) else null,
                 turn = if (type == "turn") data?.let(::turn) else null,
                 agent = if (type == "agent") Agent(data?.string("harness"), data?.string("reason")) else null,
+                terminal = if (type == "terminal") data?.string("terminal") else null,
             )
         }
 

@@ -46,7 +46,15 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import kotlin.math.max
+import ai.opencode.feature.system.SessionDirectory
+import ai.opencode.feature.system.SystemAction
+import ai.opencode.feature.system.intents.TerminalShortcut
+import ai.opencode.feature.terminals.TerminalsFeature
+import ai.opencode.feature.terminals.TerminalsPresenter
+import ai.opencode.feature.terminals.TerminalsSharedKeys
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.isThisPhone
 import androidx.compose.runtime.collectAsState
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.core.store.Reduced
@@ -91,6 +99,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -152,6 +161,7 @@ fun HomeView(
         }
     }
     HomeSettingsBack(store)
+    HomeTerminals(store, view)
     if (floatsCall) HomeFloatingCallWindow(store)
     HomeLifecycle(store, view)
     // Hosted on Home, so deletes from the session's own menu confirm too.
@@ -446,9 +456,10 @@ private fun HomeSessionStack(
             is StackEntry.Subagent -> {
                 val child = subagent(entry.navigationID)
                 val project by child.observe { SessionListContext.project(it.session, store.state.projects) }
+                val onlyChats by store.observe { it.onlyChats }
                 SessionView(
                     child,
-                    listContext = SessionListContext(project = project),
+                    listContext = SessionListContext(project = project, onlyChats = onlyChats),
                     onBack = {
                         val index = store.state.subagentStack.indexOfFirst { it.navigationID == entry.navigationID }
                         if (index >= 0) store.send(HomeFeature.Action.SubagentsPopped(index))
@@ -779,6 +790,30 @@ private fun HomeSettingsBack(store: StoreOf<HomeFeature.State, HomeFeature.Actio
             store.send(HomeFeature.Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.BackTapped)))
         }
     }
+}
+
+/** The person's own terminals over everything, from the drawer's row, a notification or a shortcut. */
+@Composable
+private fun HomeTerminals(store: StoreOf<HomeFeature.State, HomeFeature.Action>, view: HomeViewState) {
+    val wanted by store.observe { it.terminalToOpen }
+    LaunchedEffect(wanted) { if (wanted != null) view.showsTerminals = true }
+    if (!view.showsTerminals) return
+    val context = LocalContext.current
+    val current by store.observe { it.server.persistenceID }
+    val onlyChats by store.observe { it.onlyChats }
+    val saved by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val computers = saved.filterNot { it.isThisPhone || (onlyChats && it.persistenceID == current) }
+    val machines by remember { shared(TerminalsSharedKeys.ownMachines).flow }.collectAsState()
+    TerminalsPresenter(
+        current = computers.firstOrNull { it.persistenceID == current },
+        saved = computers,
+        wanted = wanted?.let { door ->
+            TerminalsFeature.Wanted((computers + machines.map { it.server }).firstOrNull { SessionDirectory.serverKey(it.persistenceID) == door.server }?.persistenceID.orEmpty(), door.key)
+        },
+        onTaken = { store.send(HomeFeature.Action.TerminalTaken) },
+        onPin = { server, key, name -> TerminalShortcut.pin(context, SystemAction.terminal(server.persistenceID, key), name) },
+        onClose = { view.showsTerminals = false },
+    )
 }
 
 private const val TIME_REVEAL_REACH = 76f

@@ -28,6 +28,7 @@ private var builtEntries: List<WhatsNewEntry> = emptyList()
 
 private fun buildEntries(): List<WhatsNewEntry> =
     listOfNotNull(
+        WhatsNewShipped.terminals,
         WhatsNewShipped.atWorkNow,
         WhatsNewShipped.voiceOnThisPhone,
         WhatsNewShipped.modelsOnThisPhone,

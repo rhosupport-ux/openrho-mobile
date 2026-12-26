@@ -119,6 +119,7 @@ data class OpenCodeClientError(
 
         private val refusals = setOf(
             "phone_not_let_in", "machine_scope", "ForbiddenError", "key_gone", "key_format", "key_refused", "provider_unknown",
+            "terminals_off", "terminal_gone", "terminal_ended", "tmux_missing", "folder_missing",
         )
 
         /** Why a request was refused, for the few reasons the app has an answer to. */

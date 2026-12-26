@@ -12,6 +12,7 @@ dependencies {
     api(project(":feature:session"))
     api(project(":feature:settings"))
     api(project(":feature:system"))
+    implementation(project(":feature:terminals"))
     // Report a Problem.
     implementation(project(":devtools"))
 }

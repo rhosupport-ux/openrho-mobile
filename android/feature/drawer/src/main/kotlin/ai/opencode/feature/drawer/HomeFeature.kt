@@ -197,6 +197,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val sessionDetail: SessionFeature.State? = null,
         /** A subagent waiting for its parent to open under it (`sessionTapped`). */
         val pendingSubagentPush: OpenCodeSession? = null,
+        /** From a notification or a shortcut, until the Terminals page has taken it. */
+        val terminalToOpen: SystemAction.Destination.Terminal? = null,
         /** Subagents pushed over [sessionDetail], bottom first; keyed by their (negative) `navigationID`. */
         val subagentStack: List<SessionFeature.State> = emptyList(),
         /** Sessions looked up for links in transcripts (`SessionLink`), by ID. */
@@ -801,6 +803,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
             /** Which system surface asked, for the call's trigger log. */
             val origin: SystemActionOrigin = SystemActionOrigin.other,
         ) : Action
+        data object TerminalTaken : Action
         /** From the view, on appearing and whenever Voice is set up or not: publishes to the system. */
         data class SystemPublishRequested(val voiceAvailable: Boolean) : Action
         /** From the view: whether the drawer button can show the label. */

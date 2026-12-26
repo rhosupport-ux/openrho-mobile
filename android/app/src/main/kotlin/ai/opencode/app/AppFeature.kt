@@ -945,8 +945,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
      */
     internal fun routeSystemAction(action: SystemAction, state: State): Reduced<State, Action> {
         val home = state.home ?: return Reduced(state)
-        // The mail is on this phone: no computer has to answer first.
-        if (action.destination == SystemAction.Destination.Mail) return Reduced(state, openInHome(action, action.destination))
+        // The mail is on this phone, and the terminals ask their own computers: this one doesn't have to answer first.
+        if (action.destination == SystemAction.Destination.Mail || action.destination is SystemAction.Destination.Terminal) return Reduced(state, openInHome(action, action.destination))
         val server = state.homeServer ?: return Reduced(state)
         if (!state.isHomeSnapshotLoaded) {
             return Reduced(state.copy(pendingSystemAction = action.copy(serverKey = SessionDirectory.serverKey(server.persistenceID))))
@@ -958,7 +958,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val sessionID = when (val destination = action.destination) {
             is SystemAction.Destination.Session -> destination.id
             SystemAction.Destination.LastViewed -> next.lastViewedSessionIDs.value[server.persistenceID]
-            is SystemAction.Destination.Draft, is SystemAction.Destination.Words, SystemAction.Destination.Mail -> null
+            is SystemAction.Destination.Draft, is SystemAction.Destination.Words, SystemAction.Destination.Mail,
+            is SystemAction.Destination.Terminal -> null
         }
         if (sessionID != null && home.sessions.none { it.id == sessionID }) {
             val client = dependency(OpenCodeClient)

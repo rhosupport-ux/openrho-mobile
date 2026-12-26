@@ -57,7 +57,7 @@ enum class NotificationPermission { NotDetermined, Disabled, Enabled }
 /** A kind of notification a person can leave out; [wire] is the server's name for it. */
 @Serializable
 enum class PushKind(val wire: String) {
-    NeedsYou("needs-you"), Finished("finished"), Failed("failed"), OtherAgents("other-agents")
+    NeedsYou("needs-you"), Finished("finished"), Failed("failed"), OtherAgents("other-agents"), Terminals("terminals")
 }
 
 /** This phone's choice for one server. */
