@@ -26,7 +26,7 @@ private struct HouseFace<Face: InsettableShape, Label: View>: View {
   let isFilled: Bool
   let isPressed: Bool
   let label: Label
-  @Shared(.appStorage("appearance-button-look")) private var look = "auto"
+  @Shared(.appStorage("appearance-button-look")) private var look = "black"
   @State private var isUnderPointer = false
 
   var body: some View {
