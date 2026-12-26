@@ -249,19 +249,22 @@ struct VoiceSettingsView: View {
         LabeledContent("Google", value: store.googleKeyValue)
       }
       .accessibilityIdentifier("voice-keys-google")
-      if store.keySource.isPhoneKey, store.activeProvider == .xAI {
-        keyField
-      } else {
-        // Connecting xAI is talking with Grok: its model is picked and its field opens here.
-        Button {
-          store.send(.talkWaySelected(.ownKey))
-          store.send(.voiceEngineChanged(.grok))
-          send(.voiceEngineChanged(.grok))
-        } label: {
-          LabeledContent("xAI", value: store.xaiAPIKey == nil ? "Not connected" : "On this \(ThisDevice.name)")
+      // The App Store build offers no Grok (VoiceProvider.callable), so it names no xAI here either.
+      if VoiceProvider.callable.contains(.xAI) {
+        if store.keySource.isPhoneKey, store.activeProvider == .xAI {
+          keyField
+        } else {
+          // Connecting xAI is talking with Grok: its model is picked and its field opens here.
+          Button {
+            store.send(.talkWaySelected(.ownKey))
+            store.send(.voiceEngineChanged(.grok))
+            send(.voiceEngineChanged(.grok))
+          } label: {
+            LabeledContent("xAI", value: store.xaiAPIKey == nil ? "Not connected" : "On this \(ThisDevice.name)")
+          }
+          .buttonStyle(.plain)
+          .accessibilityIdentifier("voice-keys-xai")
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("voice-keys-xai")
       }
       NavigationLink("API keys") { ComputerKeyPage(kind: .chats) }
         .accessibilityIdentifier("voice-keys-chats")
@@ -275,7 +278,7 @@ struct VoiceSettingsView: View {
       Text("Connect")
     } footer: {
       if showsWhere {
-        Text("An OpenAI or xAI key you paste here stays on this \(ThisDevice.name). Every other key is kept on your computer.")
+        Text("An OpenAI\(VoiceProvider.callable.contains(.xAI) ? " or xAI" : "") key you paste here stays on this \(ThisDevice.name). Every other key is kept on your computer.")
       }
     }
   }
