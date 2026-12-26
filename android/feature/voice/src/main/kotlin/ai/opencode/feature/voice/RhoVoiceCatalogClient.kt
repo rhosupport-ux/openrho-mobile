@@ -212,7 +212,7 @@ class RhoVoiceCatalogClient(
         /** Null when nobody is signed in. */
         private suspend fun ask(path: String, body: ByteArray? = null, timeoutSeconds: Long = 10): VoiceHttpResponse? {
             val account = shared(ServerSharedKeys.rhobearAccount).value ?: return null
-            val request = Request.Builder().url(RhobearAccountClient.DEFAULT_BASE_URL + path)
+            val request = Request.Builder().url((FilmApi.url ?: RhobearAccountClient.DEFAULT_BASE_URL) + path)
                 .header("Accept", "application/json")
                 .header("Authorization", "Bearer ${account.token}")
             if (body != null) request.post(body.toRequestBody(voiceJsonMediaType))

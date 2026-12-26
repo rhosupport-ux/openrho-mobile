@@ -59,3 +59,8 @@ internal object FilmTap {
         out.flush()
     }
 }
+
+/** Film branch only, never merged: a stand-in's address in place of RHOBEAR's. */
+object FilmApi {
+    @Volatile var url: String? = null
+}

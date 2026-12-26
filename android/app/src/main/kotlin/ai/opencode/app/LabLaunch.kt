@@ -43,6 +43,7 @@ internal object LabLaunch {
             val pasteboard = dependency(PasteboardClient)
             CoroutineScope(Dispatchers.Main).launch { pasteboard.setString(text) }
         }
+        intent.getStringExtra("lab-omni-api")?.let { ai.opencode.feature.voice.FilmApi.url = it }
         filmAccount()
         seedVoiceKeys(intent)
         setExperiments(intent.getStringExtra("lab-experiments-on"), true)
