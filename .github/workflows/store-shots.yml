@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: 31b1120c0ceba6c0907a682968cb6af63391075b, path: app, persist-credentials: false }
+        with: { ref: 5456c18a7e3c53676ddf12a3fefe1ea587d59b7b, path: app, persist-credentials: false }
       - name: A computer with real chats
         run: |
           mkdir -p out; npm i -g @opencode/cli@2.2.5 > out/npm.log 2>&1
