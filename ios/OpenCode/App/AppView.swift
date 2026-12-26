@@ -161,6 +161,8 @@ struct AppView: View {
           store.send(isSame ? .pairingConfirmed(id: pending.id) : .pairingCancelled(id: pending.id))
         }
         .id(pending.id)
+      } else if let picture = store.greeting {
+        PairingPictureView(picture: picture, asks: false) { _ in store.send(.greetingFinished) }
       }
     }
     .task {

@@ -1,5 +1,6 @@
 // OpenRho origin: new file. Pairing as LOCKED 13 has it: the same picture in dots on both screens, then the claw.
 import ComposableArchitecture
+import CryptoKit
 import SwiftUI
 import UIKit
 
@@ -31,34 +32,66 @@ nonisolated struct PairingPicture: Equatable, Sendable, Decodable {
   }
 }
 
-/// Tells the computer its code was read, so it turns into the picture. It redeems nothing,
-/// and an older computer or a lost request changes nothing here.
-nonisolated enum PairingSeenKey: DependencyKey {
-  static let liveValue: @Sendable (OpenCodePairingLink) async -> Void = { link in
-    await withTaskGroup(of: Void.self) { group in
-      for origin in link.redeemOrigins {
-        guard let base = URL(string: origin) else { continue }
-        group.addTask {
-          var request = URLRequest(url: base.appending(path: "auth/connect/\(link.code)/seen"), timeoutInterval: 8)
-          request.httpMethod = "POST"
-          _ = try? await URLSession.shared.data(for: request)
-        }
-      }
-    }
+/// What pairing tells a computer about the picture. It redeems and proves nothing, and an
+/// older computer or a lost request changes nothing here.
+nonisolated enum PairingSendKey: DependencyKey {
+  static let liveValue: @Sendable (URLRequest) async -> Void = { request in
+    _ = try? await URLSession.shared.data(for: request)
   }
-  static let testValue: @Sendable (OpenCodePairingLink) async -> Void = { _ in }
+  static let testValue: @Sendable (URLRequest) async -> Void = { _ in }
 }
 
 extension DependencyValues {
-  var pairingSeen: @Sendable (OpenCodePairingLink) async -> Void {
-    get { self[PairingSeenKey.self] }
-    set { self[PairingSeenKey.self] = newValue }
+  var pairingSend: @Sendable (URLRequest) async -> Void {
+    get { self[PairingSendKey.self] }
+    set { self[PairingSendKey.self] = newValue }
+  }
+}
+
+nonisolated extension OpenCodePairingLink {
+  /// "Your code was read", to every address: the computer turns into the picture. It does not spend the code.
+  var seenRequests: [URLRequest] {
+    redeemOrigins.compactMap { origin in
+      guard let base = URL(string: origin) else { return nil }
+      var request = URLRequest(url: base.appending(path: "auth/connect/\(code)/seen"), timeoutInterval: 8)
+      request.httpMethod = "POST"
+      return request
+    }
+  }
+}
+
+/// A computer of the account needs no yes: at the first connection both screens just play the same picture.
+nonisolated enum PairingGreeting {
+  /// The table and the hash are one for desktop, iPhone and Android.
+  static func index(machine: String, phone: String, count: Int) -> Int {
+    let first = SHA256.hash(data: Data("\(machine):\(phone)".utf8)).prefix(4).reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
+    return Int(first % UInt32(count))
+  }
+
+  /// The picture and the word to the computer, once for each computer; nil after that.
+  static func take(for server: OpenCodeServer, in defaults: UserDefaults) -> (picture: PairingPicture, request: URLRequest)? {
+    let parts = server.relayPath.split(separator: "/")
+    let all = PairingPicture.all
+    guard parts.count == 4, !all.isEmpty else { return nil }
+    let machine = String(parts[2])
+    let greeted = defaults.stringArray(forKey: "pairing-greeted") ?? []
+    guard !greeted.contains(machine) else { return nil }
+    defaults.set(greeted + [machine], forKey: "pairing-greeted")
+    let phone = defaults.string(forKey: "pairing-device-id") ?? UUID().uuidString
+    defaults.set(phone, forKey: "pairing-device-id")
+    let index = index(machine: machine, phone: phone, count: all.count)
+    guard let url = server.endpoint(path: "/v1/health", query: [URLQueryItem(name: "picture", value: String(index))]) else { return nil }
+    var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+    server.authorize(&request)
+    return (all[index], request)
   }
 }
 
 /// "Same picture on both?": the dots gather into it, and after a yes they become the claw.
 struct PairingPictureView: View {
   let picture: PairingPicture
+  /// False for a computer of the account: the scene plays through by itself.
+  var asks = true
   let answered: (Bool) -> Void
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -70,9 +103,11 @@ struct PairingPictureView: View {
   var body: some View {
     VStack(spacing: 18) {
       Spacer()
-      Text("Same picture on both?")
-        .font(.title.weight(.semibold))
-        .accessibilityAddTraits(.isHeader)
+      if asks {
+        Text("Same picture on both?")
+          .font(.title.weight(.semibold))
+          .accessibilityAddTraits(.isHeader)
+      }
       PairingDots(picture: picture.points, claw: PairingDots.claw, gathered: gathered, clawed: clawed)
         .aspectRatio(1, contentMode: .fit)
         .frame(maxWidth: 320)
@@ -80,19 +115,23 @@ struct PairingPictureView: View {
         .accessibilityLabel(name)
         .accessibilityAddTraits(.isImage)
       Text(name).font(.title3.weight(.semibold))
-      Text("Your computer shows a picture now. If it is this one, it is your computer.")
-        .font(.callout)
-        .foregroundStyle(ThemePalette.secondaryText)
-        .multilineTextAlignment(.center)
+      if asks {
+        Text("Your computer shows a picture now. If it is this one, it is your computer.")
+          .font(.callout)
+          .foregroundStyle(ThemePalette.secondaryText)
+          .multilineTextAlignment(.center)
+      }
       Spacer()
-      Button { accept() } label: {
-        Text("Yes, same picture").font(.headline).frame(maxWidth: .infinity, minHeight: 52)
+      if asks {
+        Button { accept() } label: {
+          Text("Yes, same picture").font(.headline).frame(maxWidth: .infinity, minHeight: 52)
+        }
+        .buttonStyle(HouseButtonStyle(shape: Capsule()))
+        Button { answered(false) } label: {
+          Text("No, stop").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(HouseButtonStyle(shape: Capsule()))
       }
-      .buttonStyle(HouseButtonStyle(shape: Capsule()))
-      Button { answered(false) } label: {
-        Text("No, stop").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
-      }
-      .buttonStyle(HouseButtonStyle(shape: Capsule()))
     }
     .disabled(clawed > 0)
     .padding(24)
@@ -100,8 +139,15 @@ struct PairingPictureView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(ThemePalette.canvas.ignoresSafeArea())
     .accessibilityAddTraits(.isModal)
+    .contentShape(.rect)
+    .onTapGesture { if !asks { answered(true) } }
     .onAppear {
       withAnimation(reduceMotion ? nil : .smooth(duration: 1.6)) { gathered = 1 }
+    }
+    .task {
+      guard !asks else { return }
+      try? await Task.sleep(for: .seconds(2.6))
+      if !Task.isCancelled { accept() }
     }
   }
 

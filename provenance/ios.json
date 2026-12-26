@@ -1097,6 +1097,7 @@
       "modified_upstream_files": [
         "ios/OpenCode/App/AppFeature+Pairing.swift",
         "ios/OpenCode/App/AppFeature+Resonance.swift",
+        "ios/OpenCode/App/AppFeature.swift",
         "ios/OpenCode/App/AppView.swift",
         "ios/OpenCode/App/OpenCodeApp.swift",
         "ios/OpenCode/Drawer/DrawerButton.swift",

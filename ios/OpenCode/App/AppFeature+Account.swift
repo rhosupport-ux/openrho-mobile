@@ -13,8 +13,17 @@ extension AppFeature {
 
       case let .account(.delegate(.connect(server))):
         let server = server.keepingLocalSettings(of: state.knownServers)
-        guard state.home != nil else { return selectServer(server, &state, pairing: .first(server, among: state.knownServers)) }
-        return switchServer(to: server, &state)
+        @Dependency(\.defaultAppStorage) var defaults
+        @Dependency(\.pairingSend) var pairingSend
+        var word: Effect<Action> = .none
+        if let greeting = PairingGreeting.take(for: server, in: defaults) {
+          state.greeting = greeting.picture
+          word = .run { _ in await pairingSend(greeting.request) }
+        }
+        guard state.home != nil else {
+          return .merge(word, selectServer(server, &state, pairing: .first(server, among: state.knownServers)))
+        }
+        return .merge(word, switchServer(to: server, &state))
 
       case let .account(.machinesLoaded(account, result)):
         // Another account's late answer changes nothing.

@@ -223,7 +223,6 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     var queryCode: String?
     var rawURLs: [String] = []
     var name: String?
-    var picture: String?
     for item in queryItems {
       switch item.name.lowercased() {
       case "code":
@@ -245,8 +244,6 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
       case "name":
         guard name == nil else { return nil }
         name = item.value
-      case "picture":
-        picture = item.value
       default:
         // Reject credential-bearing (`username`, `password`, `token`) or unknown parameters.
         return nil
@@ -254,9 +251,7 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     }
     if let pathCode, let queryCode, pathCode != queryCode { return nil }
     guard let code = queryCode ?? pathCode, isCode(code) else { return nil }
-    var decoded = validatedLink(code: code, rawURLs: rawURLs, name: name)
-    decoded?.picture = picture
-    return decoded
+    return validatedLink(code: code, rawURLs: rawURLs, name: name)
   }
 
   /// Maximum display length for a pairing link's suggested server name.
@@ -326,17 +321,14 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     guard parts.count == 4, parts[0].isEmpty, parts[1] == "auth", parts[2] == "connect",
           isCode(String(parts[3]))
     else { return nil }
-    var picture: String?
-    if let queryItems = link.queryItems {
-      guard queryItems.allSatisfy({ $0.name == "picture" || isAllowedLinkQueryParameter($0.name) }) else { return nil }
-      picture = queryItems.first { $0.name == "picture" }?.value
+    if let queryItems = link.queryItems,
+       !queryItems.allSatisfy({ isAllowedLinkQueryParameter($0.name) }) {
+      return nil
     }
     link.path = ""
     link.query = nil
     guard let address = link.string.flatMap(normalizedOrigin) else { return nil }
-    var decoded = Self(origin: address, code: String(parts[3]))
-    decoded.picture = picture
-    return decoded
+    return Self(origin: address, code: String(parts[3]))
   }
 
   /// A server base URL normalized to its origin: HTTP(S), a host, no

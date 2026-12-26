@@ -270,6 +270,8 @@ struct AppFeature {
 
     var isScanningPairingCode = false
     var pendingPairing: PendingPairing?
+    /// The picture scene of an account computer's first connection, while it plays.
+    var greeting: PairingPicture?
     var ignoredPendingPairingCount = 0
     var pairingError: String?
 
@@ -365,6 +367,7 @@ struct AppFeature {
     case pairingURLOpened(URL)
     case pairingConfirmed(id: UUID)
     case pairingCancelled(id: UUID)
+    case greetingFinished
     case pairingErrorDismissed
     case pairingRedeemed(attemptID: Int, Result<OpenCodeServer, OpenCodeClientError>)
     case healthResponse(attemptID: Int, Result<OpenCodeServer, OpenCodeClientError>)
@@ -832,6 +835,10 @@ struct AppFeature {
         guard state.pendingPairing?.id == id else { return .none }
         state.pendingPairing = nil
         state.ignoredPendingPairingCount = 0
+        return .none
+
+      case .greetingFinished:
+        state.greeting = nil
         return .none
 
       case .pairingErrorDismissed:

@@ -135,8 +135,12 @@ extension AppFeature {
       )
       guard link.picture.flatMap(PairingPicture.named) != nil else { return .none }
       // The computer turns into the same picture while the phone's dots gather.
-      @Dependency(\.pairingSeen) var pairingSeen
-      return .run { _ in await pairingSeen(link) }
+      @Dependency(\.pairingSend) var pairingSend
+      return .run { _ in
+        await withTaskGroup(of: Void.self) { group in
+          for request in link.seenRequests { group.addTask { await pairingSend(request) } }
+        }
+      }
     case let .failure(error):
       haptics.play(.error)
       state.pairingError = error.message
