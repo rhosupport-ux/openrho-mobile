@@ -1,5 +1,7 @@
 package ai.opencode.app
 
+import ai.opencode.core.ui.OpenCodeTheme
+import androidx.compose.foundation.background
 import ai.opencode.app.places.ChatPage
 import ai.opencode.app.places.ChatRow
 import ai.opencode.app.places.CodePage
@@ -82,7 +84,8 @@ internal fun StartTabs(
     }
     val showsThread = state.inThread
     val place: @Composable (HomeViewState) -> Unit = { view ->
-        Column(Modifier.fillMaxSize()) {
+        // Its own ground: the chat behind must not show round the bar.
+        Column(Modifier.fillMaxSize().background(OpenCodeTheme.colors.canvas)) {
             Box(Modifier.weight(1f).aboveBar(!WindowInsets.isImeVisible)) { Place(store, home, view, state, send) }
             Bar(state, send, shown = !WindowInsets.isImeVisible)
         }
