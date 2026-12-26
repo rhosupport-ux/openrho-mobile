@@ -6,6 +6,12 @@ import Foundation
 extension HomeFeature {
   func reduceConnection(into state: inout State, action: Action) -> Effect<Action> {
     switch action {
+    case .sceneEnteredBackground, .connectionLost, .networkRerouted:
+      state.connection.aCallListens = state.sessionDetail?.voice?.phase.isTerminal == false
+    default:
+      break
+    }
+    switch action {
     case .task:
       return reduceConnectionTask(&state)
 
