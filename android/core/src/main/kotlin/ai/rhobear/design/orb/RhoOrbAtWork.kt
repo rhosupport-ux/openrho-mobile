@@ -14,6 +14,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -81,10 +82,11 @@ fun RhoOrbAtWork(
     }
     val listens = muted && state == RhoOrbWork.Listening
     val said = (word ?: if (listens) RhoOrbWork.Muted.word else state.word) + if (muted && !listens && state != RhoOrbWork.Muted) ", muted" else ""
+    // Rho's balls are the small glossy blue ones everywhere, as on the desktop's first start; only an end changes them.
     val accent = when (state) {
         RhoOrbWork.Done -> good
         RhoOrbWork.Failed -> bad
-        else -> ball
+        else -> blueBall
     }
     Canvas(
         modifier
@@ -101,13 +103,25 @@ fun RhoOrbAtWork(
     }
 }
 
+private val blueBall = Color(0xFF3D9BFF)
+private val gloss = listOf(Color(0xFFF2FAFF), Color(0xFF6FC4FF), Color(0xFF0F4FE0))
+
 private fun DrawScope.mark(mark: RhoOrbMark, ink: Color, accent: Color) {
     fun Double.px() = (this * density).toFloat()
     fun colour(tone: RhoOrbTone) = if (tone == RhoOrbTone.ball) accent else ink.takeIf { tone == RhoOrbTone.ink } ?: Color.Black
     fun blend(tone: RhoOrbTone) = if (tone == RhoOrbTone.cut) BlendMode.DstOut else BlendMode.SrcOver
     when (mark) {
-        is RhoOrbMark.Dot ->
-            drawCircle(colour(mark.tone), mark.radius.px(), Offset(mark.x.px(), mark.y.px()), mark.alpha.toFloat(), blendMode = blend(mark.tone))
+        is RhoOrbMark.Dot -> {
+            val centre = Offset(mark.x.px(), mark.y.px())
+            val radius = mark.radius.px()
+            if (mark.tone == RhoOrbTone.ball && accent == blueBall && radius > 0f) {
+                // Lit from the upper left.
+                val light = Brush.radialGradient(gloss, center = centre - Offset(radius * .35f, radius * .35f), radius = radius * 1.5f)
+                drawCircle(light, radius, centre, mark.alpha.toFloat())
+            } else {
+                drawCircle(colour(mark.tone), radius, centre, mark.alpha.toFloat(), blendMode = blend(mark.tone))
+            }
+        }
         is RhoOrbMark.Pixel -> {
             val side = mark.side.toFloat()
             if (side < 3) {
