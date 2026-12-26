@@ -320,13 +320,18 @@ extension VoiceFeatureTests {
     #expect(started.value.map(\.engine) == [.rhobearOmni])
     #expect(store.state.activeRoute == .server(.rhobearOmni), "Without a key and without a computer's voice: \(server.id)")
 
+    // The card, its stage and the reply watch change too; the card's own rules are RhoOmniAskTests'.
+    store.exhaustivity = .off
     continuation.yield(.functionCall(callID: "rpc_1", name: "chats.start", arguments: .object(["message": .string("Write the invoice")])))
-    await store.receive(\.callEvent)
+    await store.receive(\.rhoAsked)
+    #expect(calls.value.isEmpty, "Nothing is made or sent before the tap")
+    await store.send(.rhoAskAnswered(callID: "rpc_1", isYes: true))
     await store.receive(\.delegatorFinished)
     #expect(calls.value.first == "create")
     #expect(calls.value.last?.hasPrefix("prompt ses_new") == true && calls.value.last?.contains("Write the invoice") == true)
-    #expect(answers.value.count == 1 && answers.value[0].hasPrefix("rpc_1 ") && answers.value[0].contains("\"id\":\"ses_new\""))
+    // The room ignores a second answer to one request, and his was that it waits for the tap.
+    #expect(answers.value.first?.hasPrefix("rpc_1 ") == true && answers.value.first?.contains("waiting_for_confirmation") == true)
     continuation.finish()
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 }
