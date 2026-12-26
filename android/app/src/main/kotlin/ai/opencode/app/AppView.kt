@@ -19,9 +19,7 @@ import ai.opencode.core.motion.HouseMotion
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
-import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
-import androidx.compose.foundation.BorderStroke
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.HidesFromScreenshots
 import ai.opencode.core.experiments.key
@@ -54,6 +52,7 @@ import ai.opencode.feature.drawer.HomeFloatingCallWindow
 import ai.opencode.feature.drawer.HomeView
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
 import ai.opencode.feature.media.MediaView
+import ai.opencode.feature.settings.pairing.PairingPictureScreen
 import ai.opencode.feature.settings.servers.PairingScannerView
 import ai.opencode.feature.system.clienttools.ClientToolsFeature
 import ai.opencode.feature.transcript.TranscriptMediaProviders
@@ -93,7 +92,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import ai.opencode.core.ui.OpenCodeAlertDialog
-import androidx.compose.material3.Button
+import ai.opencode.core.ui.Button
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -119,7 +119,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -206,9 +205,9 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 // so the onboarding fades off a Home that is already drawn.
                 val covered = if (showsResonance) Modifier.clearAndSetSemantics {} else Modifier
                 Box(covered) {
-                    StartTabs(store, hasComputer = true) {
+                    StartTabs(store, home) { page, onBack, onOpened ->
                         // The app's one media root: the fullscreen viewer covers the whole Home.
-                        MediaView { HomeView(home, floatsCall = false) }
+                        MediaView { HomeView(home, floatsCall = false, page = page, onBack = onBack, onOpened = onOpened) }
                     }
                     // Over the tabs' bar too, as on the iPhone: the call's full screen is the whole screen.
                     HomeFloatingCallWindow(home)
@@ -233,6 +232,18 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isScanning && !showsResonance) PairingScannerPresenter(store)
             if (showsAccount) AccountSheet(store) { store.send(AppFeature.Action.Account(AccountAction.Closed)) }
             AppAlerts(store, showsResonance)
+            // Over everything: the same picture as on the computer, then the claw.
+            val pairing by store.observe { it.pairingPicture }
+            pairing?.let { shown ->
+                PairingPictureScreen(
+                    picture = shown.picture,
+                    asks = shown.text != null,
+                    answeredYes = shown.confirmed,
+                    onYes = { store.send(AppFeature.Action.PairingPictureConfirmed) },
+                    onNo = { store.send(AppFeature.Action.PairingPictureRejected) },
+                    onDone = { store.send(AppFeature.Action.PairingPictureDone) },
+                )
+            }
         }
         }
     }
@@ -398,22 +409,16 @@ private val COLUMN_WIDTH = 520.dp
 @Composable
 private fun PairingActionsButtons(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val progress by store.observe { it.connectionProgressLabel }
-    val colors = OpenCodeTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         PairingActionButton(
             onClick = { store.send(AppFeature.Action.AddServerTapped) },
-            container = OpenCodeSurfaces.neutralFill,
-            content = colors.text,
-            border = OpenCodeSurfaces.border,
         ) { Text(stringResource(R.string.app_connection_enter_manually), style = PairingActionLabel, textAlign = TextAlign.Center) }
         PairingActionButton(
             onClick = { store.send(AppFeature.Action.ScanPairingCodeTapped) },
             enabled = progress == null,
-            container = colors.text,
-            content = colors.canvas,
         ) {
             if (progress != null) {
-                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.canvas)
+                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
                 Spacer(Modifier.width(10.dp))
                 Text(progress!!, style = PairingActionLabel)
             } else {
@@ -428,10 +433,7 @@ private fun PairingActionsButtons(store: StoreOf<AppFeature.State, AppFeature.Ac
 @Composable
 private fun PairingActionButton(
     onClick: () -> Unit,
-    container: Color,
-    content: Color,
     enabled: Boolean = true,
-    border: BorderStroke? = null,
     label: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
 ) {
     Button(
@@ -439,14 +441,6 @@ private fun PairingActionButton(
         enabled = enabled,
         // The desktop's button: small radius, not a 16 dp card.
         shape = RoundedCornerShape(OpenCodeRadius.fill),
-        border = border,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = container,
-            contentColor = content,
-            // The progress state keeps its fill: the label says what's happening.
-            disabledContainerColor = container,
-            disabledContentColor = content,
-        ),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         content = label,
@@ -838,26 +832,19 @@ private fun editHint(editing: OpenCodeServer?): String {
     }
 }
 
-/** Label-coloured when ready, a quiet fill while disabled, an arrow at the end. */
+/** The button that connects, an arrow at its end. */
 @Composable
 private fun ConnectButton(label: String, inProgress: Boolean, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val colors = OpenCodeTheme.colors
     Button(
         onClick = onClick,
         enabled = enabled,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = colors.text,
-            contentColor = colors.canvas,
-            disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            disabledContentColor = colors.secondaryText,
-        ),
         // The desktop's contrast button: small radius, medium label.
         shape = RoundedCornerShape(OpenCodeRadius.fill),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 10.dp),
         modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
     ) {
         if (inProgress) {
-            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.secondaryText)
+            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
             Spacer(Modifier.width(10.dp))
         }
         Text(label, style = PairingActionLabel)

@@ -232,4 +232,10 @@
         <item quantity="one">%1$d voice</item>
         <item quantity="other">%1$d voices</item>
     </plurals>
+    <string name="voice_chat_ask_send">Send to “%1$s”?</string>
+    <string name="voice_chat_ask_send_button">Send</string>
+    <string name="voice_chat_ask_stop">Stop “%1$s”?</string>
+    <string name="voice_chat_ask_stop_button">Stop</string>
+    <string name="voice_chat_ask_start">Start a chat in %1$s?</string>
+    <string name="voice_chat_ask_start_button">Start</string>
 </resources>

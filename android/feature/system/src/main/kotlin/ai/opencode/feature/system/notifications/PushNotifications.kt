@@ -10,6 +10,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.feature.system.R
 import ai.opencode.feature.system.SessionDirectory
+import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.intents.SystemActionActivity
 import ai.opencode.feature.system.widgets.home.HomeWidgetData
 import ai.opencode.feature.system.widgets.home.HomeWidgetStore
@@ -185,7 +186,7 @@ internal object PushNotifications {
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         SystemNotificationChannels.ensure(context)
         val target = Target(ref, key, message.sessionID, shown.title)
-        val open = openIntent(context, target, message.agent)
+        val open = openIntent(context, target, message.agent, message.terminal)
         val channel = channel(shown.kind)
         val folder = message.directory?.trimEnd('/')?.substringAfterLast('/')?.takeIf { it.isNotEmpty() }
         val group = "$ref:${message.directory.orEmpty()}"
@@ -386,11 +387,15 @@ internal object PushNotifications {
     internal fun agentIntent(context: Context, agent: PushMessage.Agent?): Intent? =
         agent?.appPackage?.let(context.packageManager::getLaunchIntentForPackage)
 
-    private fun openIntent(context: Context, target: Target, agent: PushMessage.Agent? = null): PendingIntent? {
+    private fun openIntent(context: Context, target: Target, agent: PushMessage.Agent? = null, terminal: String? = null): PendingIntent? {
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         if (target.sessionID != null) {
             val intent = SystemActionActivity.pushIntent(context, target.ref, target.sessionID)
             return PendingIntent.getActivity(context, target.sessionID.hashCode(), intent, flags)
+        }
+        if (terminal != null) SessionNotifications.shared.server(target.ref)?.let { server ->
+            val intent = SystemActionActivity.intent(context, SystemAction.terminal(server.persistenceID, terminal))
+            return PendingIntent.getActivity(context, target.key.hashCode(), intent, flags)
         }
         agentIntent(context, agent)?.let { return PendingIntent.getActivity(context, agent?.appPackage.hashCode(), it, flags) }
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null

@@ -50,10 +50,11 @@ data class PushShown(
                 message.turn?.let { turn -> turn(title, turn)?.let { return it } }
             }
             val body = message.body?.takeIf { it.isNotBlank() } ?: return null
-            // Another app's question is answered there, so its notification never has buttons.
-            val kind = when (message.agent?.reason.takeIf { message.version == 1 }) {
-                "permission" -> Kind.Permission
-                "question" -> Kind.Question
+            // Another app's question is answered there, and a terminal's in it, so neither has buttons.
+            val reason = message.agent?.reason.takeIf { message.version == 1 }
+            val kind = when {
+                reason == "permission" -> Kind.Permission
+                reason == "question" || message.terminal != null -> Kind.Question
                 else -> Kind.Other
             }
             return PushShown(kind, title, body)

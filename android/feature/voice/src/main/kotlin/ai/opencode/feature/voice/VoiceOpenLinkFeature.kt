@@ -256,4 +256,4 @@ class VoiceOpenURLClient(val open: suspend (String) -> Boolean) {
  * call's stands over it.
  */
 val VoiceFeature.State.holdsClientToolCard: Boolean
-    get() = screenRequest.pending != null || openLink.pending != null
+    get() = screenRequest.pending != null || openLink.pending != null || chatAsk != null

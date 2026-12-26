@@ -96,6 +96,8 @@ class SystemActionActivity : Activity() {
         private const val EXTRA_DESTINATION = "destination"
         private const val EXTRA_SESSION = "session"
         private const val EXTRA_PROJECT = "project"
+        private const val EXTRA_TERMINAL = "terminal"
+        private const val EXTRA_TERMINAL_SERVER = "terminalServer"
         private const val EXTRA_STARTS_CALL = "startsCall"
         private const val EXTRA_ORIGIN = "origin"
         /** A quick action's kind (`SystemQuickAction.Kind`), static or dynamic. */
@@ -128,6 +130,8 @@ class SystemActionActivity : Activity() {
                         // Only links carry words, and they don't pass through here.
                         is SystemAction.Destination.Words -> putExtra(EXTRA_DESTINATION, "draft")
                         SystemAction.Destination.Mail -> putExtra(EXTRA_DESTINATION, "mail")
+                        is SystemAction.Destination.Terminal ->
+                            putExtra(EXTRA_DESTINATION, "terminal").putExtra(EXTRA_TERMINAL_SERVER, destination.server).putExtra(EXTRA_TERMINAL, destination.key)
                     }
                     // Distinct data keeps PendingIntents for different actions apart.
                     data = Uri.parse("opencode-system://${action.hashCode()}")
@@ -164,6 +168,9 @@ class SystemActionActivity : Activity() {
                 val resolved = when (destination) {
                     "last" -> SystemAction.Destination.LastViewed
                     "mail" -> SystemAction.Destination.Mail
+                    "terminal" -> SystemAction.Destination.Terminal(
+                        intent.getStringExtra(EXTRA_TERMINAL_SERVER) ?: return null, intent.getStringExtra(EXTRA_TERMINAL) ?: return null,
+                    )
                     "session" -> SystemAction.Destination.Session(intent.getStringExtra(EXTRA_SESSION) ?: return null)
                     "draft" -> SystemAction.Destination.Draft(intent.getStringExtra(EXTRA_PROJECT))
                     else -> return null

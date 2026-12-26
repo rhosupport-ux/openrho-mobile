@@ -15,6 +15,8 @@ import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.res.stringResource
 import ai.opencode.feature.drawer.catchup.CatchUpChrome
 import ai.opencode.feature.drawer.catchup.CatchUpFeature
 import ai.opencode.feature.drawer.catchup.CatchUpStage
@@ -46,7 +48,15 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import kotlin.math.max
+import ai.opencode.feature.system.SessionDirectory
+import ai.opencode.feature.system.SystemAction
+import ai.opencode.feature.system.intents.TerminalShortcut
+import ai.opencode.feature.terminals.TerminalsFeature
+import ai.opencode.feature.terminals.TerminalsPresenter
+import ai.opencode.feature.terminals.TerminalsSharedKeys
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.isThisPhone
 import androidx.compose.runtime.collectAsState
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.core.store.Reduced
@@ -91,6 +101,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -111,6 +122,8 @@ import ai.opencode.feature.drawer.catchup.CatchUpDisposition
  * this view: the container's plain objects own it, and only settled open/shut reaches the reducer.
  *
  * @param floatsCall false: somebody else mounts [HomeFloatingCallWindow], over more than Home.
+ * @param page A place of the app (Home, a list, Everything) standing over the chat; the drawer slides over it too.
+ * @param onBack Given, the chat's header goes back to its list instead of opening the drawer.
  */
 @Composable
 fun HomeView(
@@ -118,12 +131,16 @@ fun HomeView(
     modifier: Modifier = Modifier,
     initiallyOpenDrawer: Boolean = false,
     floatsCall: Boolean = true,
+    page: (@Composable (HomeViewState) -> Unit)? = null,
+    onBack: (() -> Unit)? = null,
+    onOpened: () -> Unit = {},
 ) {
     val view = rememberHomeViewState(store, initiallyOpenDrawer)
     val reducedMotion = rememberReduceMotion()
     view.keyboardHold = rememberDrawerKeyboardHold(view.keyboardMonitor)
     view.shortcutMotion = rememberDrawerShortcutMotion()
     val hasDetail by store.observe { it.sessionDetail != null }
+    SideEffect { view.onOpened = onOpened }
 
     val settingsShown by store.observe { it.settings != null }
     val settingsAtRoot by store.observe { it.settings?.path?.isEmpty() ?: true }
@@ -145,13 +162,15 @@ fun HomeView(
             ai.opencode.feature.composer.OpenCodeSheetHost {
                 Box(Modifier.fillMaxSize()) {
                     SideEffect { view.usesSidebar = usesSidebar }
-                    if (hasDetail) HomeLayout(store, view, usesSidebar, drawerWidth, reducedMotion)
+                    if (hasDetail) HomeLayout(store, view, usesSidebar, drawerWidth, reducedMotion, page, onBack)
+                    else page?.invoke(view)
                     HomeSidebarEffects(store, view, usesSidebar)
                 }
             }
         }
     }
     HomeSettingsBack(store)
+    HomeTerminals(store, view)
     if (floatsCall) HomeFloatingCallWindow(store)
     HomeLifecycle(store, view)
     // Hosted on Home, so deletes from the session's own menu confirm too.
@@ -168,6 +187,8 @@ private fun HomeLayout(
     usesSidebar: Boolean,
     drawerWidth: Dp,
     reducedMotion: Boolean,
+    page: (@Composable (HomeViewState) -> Unit)?,
+    onBack: (() -> Unit)?,
 ) {
     val controller = rememberSessionDrawerController(view.isSessionDrawerPresented)
     val haptics = remember { dependency(HapticsClient) }
@@ -260,11 +281,21 @@ private fun HomeLayout(
         isSheetPresented = settingsShown || sheetPresented,
         content = {
             ai.opencode.feature.composer.OpenCodeSheetPane(ComposerTunables.horizontalMargin.dp, Modifier.fillMaxSize()) {
-                HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
-                    controller.captureCardThen {
-                        if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
+                // Catch Up shows its cards in the chat's place, so no page stands over them.
+                val shownPage = if (catchUp == null) page else null
+                Box(Modifier.fillMaxSize()) {
+                    // Behind a page the chat stays composed, so nothing in it restarts.
+                    Box(if (shownPage != null) Modifier.clearAndSetSemantics {} else Modifier) {
+                        // Before the stack, so whatever the chat itself has open goes back first.
+                        BackHandler(enabled = onBack != null && shownPage == null && !pushed && !view.isSessionDrawerPresented) { onBack?.invoke() }
+                        HomeSessionStack(store, view, usesSidebar, onBack = onBack, onCatchUpOpen = {
+                            controller.captureCardThen {
+                                if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
+                            }
+                        })
                     }
-                })
+                    if (shownPage != null) Box(Modifier.fillMaxSize().swallowingTouches()) { shownPage(view) }
+                }
             }
         },
         // The drawer's panel; Home hosts the delete confirmation. The drawer's selection reaches
@@ -397,6 +428,7 @@ private fun HomeSessionStack(
     store: StoreOf<HomeFeature.State, HomeFeature.Action>,
     view: HomeViewState,
     usesSidebar: Boolean,
+    onBack: (() -> Unit)?,
     onCatchUpOpen: () -> Unit,
 ) {
     val root = rememberRootStore(store)
@@ -435,7 +467,13 @@ private fun HomeSessionStack(
         root = {
             SessionView(
                 root,
-                navigationIcon = { HomeDrawerButton(store, view, usesSidebar) },
+                navigationIcon = {
+                    if (onBack != null && !usesSidebar) {
+                        OpenCodeIconButton(SFSymbol.ChevronBackward, stringResource(R.string.drawer_back_to_list), onClick = onBack)
+                    } else {
+                        HomeDrawerButton(store, view, usesSidebar)
+                    }
+                },
                 listContext = listContext,
                 onCatchUpOpen = if (catchingUp) onCatchUpOpen else null,
                 onConnectionAction = { action -> store.send(serverConnectionAction(action, store.state.server)) },
@@ -446,9 +484,10 @@ private fun HomeSessionStack(
             is StackEntry.Subagent -> {
                 val child = subagent(entry.navigationID)
                 val project by child.observe { SessionListContext.project(it.session, store.state.projects) }
+                val onlyChats by store.observe { it.onlyChats }
                 SessionView(
                     child,
-                    listContext = SessionListContext(project = project),
+                    listContext = SessionListContext(project = project, onlyChats = onlyChats),
                     onBack = {
                         val index = store.state.subagentStack.indexOfFirst { it.navigationID == entry.navigationID }
                         if (index >= 0) store.send(HomeFeature.Action.SubagentsPopped(index))
@@ -779,6 +818,30 @@ private fun HomeSettingsBack(store: StoreOf<HomeFeature.State, HomeFeature.Actio
             store.send(HomeFeature.Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.BackTapped)))
         }
     }
+}
+
+/** The person's own terminals over everything, from the drawer's row, a notification or a shortcut. */
+@Composable
+private fun HomeTerminals(store: StoreOf<HomeFeature.State, HomeFeature.Action>, view: HomeViewState) {
+    val wanted by store.observe { it.terminalToOpen }
+    LaunchedEffect(wanted) { if (wanted != null) view.showsTerminals = true }
+    if (!view.showsTerminals) return
+    val context = LocalContext.current
+    val current by store.observe { it.server.persistenceID }
+    val onlyChats by store.observe { it.onlyChats }
+    val saved by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val computers = saved.filterNot { it.isThisPhone || (onlyChats && it.persistenceID == current) }
+    val machines by remember { shared(TerminalsSharedKeys.ownMachines).flow }.collectAsState()
+    TerminalsPresenter(
+        current = computers.firstOrNull { it.persistenceID == current },
+        saved = computers,
+        wanted = wanted?.let { door ->
+            TerminalsFeature.Wanted((computers + machines.map { it.server }).firstOrNull { SessionDirectory.serverKey(it.persistenceID) == door.server }?.persistenceID.orEmpty(), door.key)
+        },
+        onTaken = { store.send(HomeFeature.Action.TerminalTaken) },
+        onPin = { server, key, name -> TerminalShortcut.pin(context, SystemAction.terminal(server.persistenceID, key), name) },
+        onClose = { view.showsTerminals = false },
+    )
 }
 
 private const val TIME_REVEAL_REACH = 76f

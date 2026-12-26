@@ -9,6 +9,7 @@ import ai.opencode.core.motion.MotionSpring
 import ai.opencode.core.motion.MotionTunables
 import ai.opencode.core.motion.motionPress
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.ui.inkEdge
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTheme
@@ -337,8 +338,8 @@ fun DictationScopeBar(
                 val finishing = p.isFinishing && !p.isSending
                 RoundBarButton(
                     symbol = SFSymbol.StopFill,
-                    foreground = OpenCodeTheme.colors.text,
-                    background = OpenCodeTheme.colors.variant.surfaceStrong.color,
+                    foreground = OpenCodeTheme.colors.sendButtonForeground,
+                    background = OpenCodeTheme.colors.sendButtonBackground,
                     diameter = diameter,
                     glyph = 12f,
                     showsProgress = finishing,
@@ -449,7 +450,7 @@ private fun RoundBarButton(
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            Modifier.motionPress(interactions).size(diameter.dp).clip(OpenCodeShape.circle).background(background).indication(interactions, ripple()),
+            Modifier.motionPress(interactions).size(diameter.dp).clip(OpenCodeShape.circle).background(background).inkEdge(OpenCodeShape.circle).indication(interactions, ripple()),
             contentAlignment = Alignment.Center,
         ) {
             AnimatedContent(

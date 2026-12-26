@@ -77,7 +77,8 @@ class FreeCallCoordinator(
 
     private class Line(val text: String, val itemID: String)
     private class SaidLine(val text: String, val milliseconds: Double)
-    private class Delegation(val callID: String, var lastLine: Duration, var lines: Int = 0)
+    /** [firstPart]: parts written before the request aren't part of its reply. */
+    private class Delegation(val callID: String, val firstPart: Int, var lastLine: Duration, var lines: Int = 0)
 
     private val values = DependencyValues.current.asContextElement()
     private val scope = CoroutineScope(SupervisorJob() + dispatcher + values)
@@ -314,7 +315,7 @@ class FreeCallCoordinator(
             emit(VoiceCallEvent.FunctionCall(id, "end_voice_session", JsonObject(emptyMap())))
             return
         }
-        delegations += Delegation(id, lastLine = clock.now())
+        delegations += Delegation(id, firstPart = parts.size, lastLine = clock.now())
         emit(VoiceCallEvent.FunctionCall(id, "delegate", JsonObject(mapOf("text" to JsonPrimitive(text)))))
         keepCompany()
     }
@@ -377,8 +378,9 @@ class FreeCallCoordinator(
     private fun complete(callID: String, output: String) {
         val index = delegations.indexOfFirst { it.callID == callID }
         if (index < 0) return
+        val firstPart = delegations.first().firstPart
         delegations.removeAt(index)
-        if (!isHushed) sayMissing(output.removePrefix("[COMPLETE]").trim())
+        if (!isHushed) sayMissing(output.removePrefix("[COMPLETE]").trim(), firstPart)
         if (delegations.isNotEmpty()) return
         progressTask?.cancel()
         progressTask = null
@@ -387,25 +389,23 @@ class FreeCallCoordinator(
         parts.keys.toList().dropLast(8).forEach(parts::remove)
     }
 
-    /** What was said as it was written isn't said again; only its end may still be missing. */
-    private fun sayMissing(reply: String) {
-        val letters = FreeCallText.letters(reply)
-        if (letters.isEmpty()) return
-        val written = parts.values.map { it to FreeCallText.letters(it.text) }.filter { it.second.isNotEmpty() }
-        if (written.joinToString("") { it.second }.contains(letters)) {
-            for ((part, _) in written) if (!part.isOver) {
-                part.isOver = true
-                speak(part)
-            }
-            return
+    /** Only what no part has said is left: a stream with a gap in it never makes the call tell the whole story again. */
+    private fun sayMissing(reply: String, firstPart: Int) {
+        if (FreeCallText.letters(reply).isEmpty()) return
+        val heard = mutableMapOf<String, Int>()
+        for (part in parts.values.drop(firstPart)) {
+            FreeCallText.pieces(part.text.take(part.said)).forEach { heard.merge(FreeCallText.letters(it), 1, Int::plus) }
         }
-        val begun = written.lastOrNull { letters.startsWith(it.second) }?.first
-        if (begun != null && reply.startsWith(begun.text)) {
-            begun.text = reply
-            begun.isOver = true
-            return speak(begun)
+        for (piece in FreeCallText.pieces(reply)) {
+            val said = FreeCallText.letters(piece)
+            val count = heard[said] ?: 0
+            if (count > 0) heard[said] = count - 1 else say(piece)
         }
-        FreeCallText.pieces(reply).forEach(::say)
+        // What the reply holds is now said: a late end of a part says only what is new.
+        for (part in parts.values) {
+            part.said = part.text.length
+            if (delegations.isEmpty()) part.isSilenced = true
+        }
     }
 
     suspend fun closeDelegation(callID: String) = completeFunction(callID, "")

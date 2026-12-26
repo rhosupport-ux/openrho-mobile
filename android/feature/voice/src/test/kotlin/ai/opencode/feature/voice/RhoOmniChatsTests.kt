@@ -1,6 +1,7 @@
 // OpenRho origin: new test file for OpenRho's rhobear-omni voice engine.
 package ai.opencode.feature.voice
 
+import ai.opencode.feature.voice.VoiceFeatureTestSupport.receive
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
@@ -43,6 +44,28 @@ class RhoOmniChatsTests {
         ""
     } catch (error: OpenCodeClientError) {
         error.message
+    }
+
+    private fun askFirst(name: String, arguments: JsonObject, vararg answers: Pair<String, String>): RhoOmniAsk? = runBlocking {
+        RhoOmniChats.askFirst("call", name, arguments, "/home/me/front") { tool, _ -> answers.toMap().getValue(tool) }
+    }
+
+    @Test fun nothingIsSentStartedOrStoppedBeforeTheChatAndTheWordsAreShown() {
+        val read = "read_session" to """{"title":"Roof","messages":[]}"""
+        val send = askFirst("chats.send", words("chat" to "a", "message" to "Order the tiles"), read)!!
+        assertEquals("Roof" to "Order the tiles", send.place to send.message)
+        val stop = askFirst("chats.stop", words("chat" to "a"), read)!!
+        assertEquals("Roof" to null, stop.place to stop.message)
+        val start = askFirst("chats.start", words("folder" to "house", "message" to "Check the gutter"), "list_projects" to """[{"name":"house","directory":"/home/me/house"}]""")!!
+        assertEquals("house" to "Check the gutter", start.place to start.message)
+        // The yes is for what was shown: the folder is settled before it is asked.
+        assertEquals("/home/me/house", start.arguments["folder"]?.stringValue)
+    }
+
+    @Test fun whatChangesNothingAsksNothing() {
+        for (name in listOf("chats.list", "chats.read", "chats.open")) assertEquals(null, askFirst(name, words("chat" to "a")))
+        assertEquals(null, askFirst("chats.start", words()))
+        assertEquals("There is no such chat.", refused { askFirst("chats.stop", words("chat" to "z"), "read_session" to """{"error":"There is no such chat."}""") })
     }
 
     @Test fun aChatSaysWhetherItWorksWaitsOrAsks() {
@@ -114,7 +137,7 @@ class RhoOmniChatsTests {
         assertTrue(long.encodeToByteArray().size < 12_200)
     }
 
-    /** Through the call: Rho names one thing, the phone does it with its own hands and answers him, no other model asked. */
+    /** Through the call: Rho names one thing, the phone does it with its own hands, no other model asked. */
     @Test fun rhoStartsAChatWithThePhonesOwnHands() = voiceTest { h ->
         val made = VoiceFeatureTestSupport.session("ses_new", "", "/front")
         val calls = LockIsolated(listOf<String>())
@@ -134,10 +157,24 @@ class RhoOmniChatsTests {
             voiceCall { copy(completeFunction = { callID, output -> answers.append("$callID $output") }) }
         }
         store.exhaustive = false
+        // A finished delegation also completes its call with nothing: only what Rho is told counts here.
+        fun told() = answers.value.filter { it.substringAfter(' ').isNotEmpty() }
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall("rpc_1", "chats.start", words("message" to "Write the invoice"))))
-        eventually { answers.value.isNotEmpty() }
+        // With words to send, nothing happens until they tap the button.
+        store.receive(VoiceFeature.Action.ChatAsked::class)
+        eventually { told().isNotEmpty() }
+        assertEquals(emptyList<String>(), calls.value)
+        assertEquals("rpc_1 ${RhoOmniChats.WAITING}", told().first())
+        // A second request leaves the card as it is, and a tap for another card does nothing.
+        store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall("rpc_2", "chats.start", words("message" to "And the receipt"))))
+        store.receive(VoiceFeature.Action.ChatAsked::class)
+        eventually { told().size == 2 }
+        assertEquals("rpc_2 ${RhoOmniChats.failure(RhoOmniChats.BUSY)}", told().last())
+        store.send(VoiceFeature.Action.ChatAskConfirmed("rpc_2"))
+        assertEquals(emptyList<String>(), calls.value)
+        store.send(VoiceFeature.Action.ChatAskConfirmed("rpc_1"))
+        eventually { calls.value.size == 2 }
         assertEquals(listOf("create /front", "prompt ses_new"), calls.value)
-        assertEquals("""rpc_1 {"id":"ses_new","title":"","folder":"front"}""", answers.value.first())
         h.skipInFlightEffects()
     }
 }

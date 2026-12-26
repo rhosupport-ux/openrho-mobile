@@ -61,6 +61,30 @@ class RhobearAccountTests {
     }
 
     @Test
+    fun theServersItBoughtAndThisPhonesKeyOnThem() = runTest {
+        var answer = Reply.Json(200, """{"keys":[],"servers":[{"id":"s1","name":"Shop","host":"192.0.2.7","port":22,"user":"space","hostKeys":["SHA256:a","SHA256:b"],"ssh":"open"},{"id":"s2","name":"New","host":null}]}""")
+        val fixture = WireFixture { answer }
+        withFixture(fixture) { client ->
+            assertEquals(
+                listOf(RhobearServer("s1", "Shop", "192.0.2.7", 22, "space", listOf("SHA256:a", "SHA256:b")), RhobearServer("s2", "New")),
+                client.servers(account),
+            )
+            answer = Reply.Json(200, """{"keys":[]}""")
+            assertEquals("a cloud that doesn't list them yet", emptyList<RhobearServer>(), client.servers(account))
+            answer = Reply.Json(201, """{"id":"k1","servers":[{"id":"s1","keys":"on_server","ssh":"open"},{"id":"s2","keys":"offline"}]}""")
+            assertEquals(mapOf("s1" to "on_server", "s2" to "offline"), client.letIn(account, "ecdsa-sha2-nistp256 AAAA openrho-phone"))
+            val request = fixture.requests.last()
+            assertEquals("POST /v1/account/ssh-keys", request.route)
+            assertEquals("ecdsa-sha2-nistp256 AAAA openrho-phone", request.json()["publicKey"]?.jsonPrimitive?.content)
+            assertEquals("Pixel 7", request.json()["label"]?.jsonPrimitive?.content)
+            answer = Reply.Json(409, """{"error":"ssh_key_exists"}""")
+            assertEquals(emptyMap<String, String>(), client.letIn(account, "ecdsa-sha2-nistp256 AAAA openrho-phone"))
+            answer = Reply.Json(409, """{"error":"too_many_ssh_keys"}""")
+            assertEquals("too_many_ssh_keys", expectError { client.letIn(account, "ecdsa-sha2-nistp256 BBBB openrho-phone") }.code)
+        }
+    }
+
+    @Test
     fun oneComputerSaysWhyItIsAway() = runTest {
         var machine = ""
         val fixture = WireFixture { Reply.Json(200, "{\"machine\":$machine}") }

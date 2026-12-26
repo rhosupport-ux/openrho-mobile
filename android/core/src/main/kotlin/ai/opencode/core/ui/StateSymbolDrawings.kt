@@ -119,15 +119,15 @@ data class StateSymbolDrawings(
     companion object {
         private val ease = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)
         private val json = Json { ignoreUnknownKeys = true }
-        private var shared: StateSymbolDrawings? = null
+        private val shared = HashMap<String, StateSymbolDrawings>()
         private val paths = HashMap<String, Path>()
 
         fun parse(text: String): StateSymbolDrawings = json.decodeFromString(serializer(), text)
 
         /** Null where the file isn't in the app (a module's own tests): then nothing is drawn. */
-        fun shared(context: Context): StateSymbolDrawings? = shared ?: runCatching {
-            context.assets.open("state-symbols/state-symbols.json").bufferedReader().use { parse(it.readText()) }
-        }.getOrNull()?.also { shared = it }
+        fun shared(context: Context, file: String = "state-symbols"): StateSymbolDrawings? = shared[file] ?: runCatching {
+            context.assets.open("$file/$file.json").bufferedReader().use { parse(it.readText()) }
+        }.getOrNull()?.also { shared[file] = it }
 
         /** Main thread only, as everything that draws. */
         fun path(d: String): Path = paths.getOrPut(d) { PathParser().parsePathString(d).toPath() }

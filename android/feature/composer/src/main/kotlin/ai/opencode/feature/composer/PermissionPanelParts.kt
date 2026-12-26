@@ -1,6 +1,5 @@
 package ai.opencode.feature.composer
 
-import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.feature.media.DiffPreview
 import ai.opencode.feature.media.DiffPreviewLines
@@ -21,9 +20,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
+import ai.opencode.core.ui.Button
+import ai.opencode.core.ui.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -126,15 +124,9 @@ internal fun RequestPermissionButton(
     val padding = PaddingValues(horizontal = 16.dp, vertical = 9.dp)
     val sized = modifier.heightIn(min = RequestTunables.labelHeight + 18.dp)
     if (primary) {
-        Button(onClick, sized, enabled, shape = shape, colors = ButtonDefaults.buttonColors(), contentPadding = padding, content = content)
+        Button(onClick, sized, enabled, shape = shape, contentPadding = padding, content = content)
     } else {
-        // The desktop's neutral button: a light neutral fill and a hairline.
-        FilledTonalButton(
-            onClick, sized, enabled, shape = shape,
-            colors = ButtonDefaults.filledTonalButtonColors(containerColor = OpenCodeSurfaces.neutralFill, contentColor = OpenCodeTheme.colors.text),
-            border = OpenCodeSurfaces.border,
-            contentPadding = padding, content = content,
-        )
+        FilledTonalButton(onClick, sized, enabled, shape = shape, contentPadding = padding, content = content)
     }
 }
 

@@ -3,6 +3,7 @@ package ai.opencode.feature.system.mail
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.intents.SystemActionActivity
+import ai.opencode.feature.system.intents.TerminalShortcut
 import ai.opencode.local.mail.PhoneMailItem
 import ai.opencode.local.mail.PhoneMailNews
 import org.junit.Assert.assertEquals
@@ -39,5 +40,14 @@ class PhoneMailNoticeTests {
         val context = RuntimeEnvironment.getApplication()
         val action = SystemAction(destination = SystemAction.Destination.Mail)
         assertEquals(action, SystemActionActivity.action(SystemActionActivity.intent(context, action)))
+    }
+
+    @Test fun aTerminalsNoticeAndItsHomeScreenIconOpenThatTerminal() {
+        val context = RuntimeEnvironment.getApplication()
+        val action = SystemAction.terminal("http://studio.test:4096", "tmux:hq:@2")
+        assertEquals(action, SystemActionActivity.action(SystemActionActivity.intent(context, action)))
+        val icon = TerminalShortcut.shortcut(context, action, "claude-a")
+        assertEquals("claude-a", icon.shortLabel)
+        assertEquals(action, SystemActionActivity.action(icon.intent))
     }
 }

@@ -162,3 +162,9 @@ Total (`./gradlew :feature:transcript:testDebugUnitTest`): 249 tests, 1 skipped 
 Bugs the ported tests found, fixed: inline code drawn at body size instead of `.subheadline`
 (`inlineCodeInHeadingsUses…`); bare URLs not linked like Foundation's Markdown (InlineLinkIcons);
 German stamps writing “08:24” for iOS's “8:24” (`followsTheLocale`).
+
+## The calm step stream (26 Dec)
+
+| iOS | Android | State | Notes |
+|---|---|---|---|
+| to do | `rows/StepLines.kt`, `rows/StepRows.kt`, `rows/StepLinesTests.kt` | Android first | One line per step with its sign (`shared/step-signs`), same kind folds, the one in work glows, the change shows on a tap. Medium shows the lines with no “Used N” header; High keeps every row open as before. The jump button names the step in work. |

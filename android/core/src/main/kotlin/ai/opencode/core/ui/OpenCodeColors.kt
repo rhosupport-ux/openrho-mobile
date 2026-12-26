@@ -150,8 +150,9 @@ class OpenCodeColors(
                 border = (if ((!system && highContrast) || strongBorders) v.borderStrong else v.border).color,
                 accent = v.accent.color,
                 orb = (v.orb ?: v.accent).color,
-                sendButtonBackground = (if (system) label else v.accent).color,
-                sendButtonForeground = (if (system) v.canvas else v.accent.highContrastForeground).color,
+                // Every button is ink (ButtonInk), whatever the theme.
+                sendButtonBackground = Ink.black,
+                sendButtonForeground = Color.White,
                 link = v.link.color,
                 signal = v.link.color,
                 selection = when {

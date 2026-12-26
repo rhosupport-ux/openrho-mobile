@@ -1,5 +1,7 @@
 package ai.opencode.core.ui
 
+import androidx.compose.ui.graphics.Color
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -92,9 +94,15 @@ class ThemePaletteTests {
         assertEquals(SystemColors.red(false).color, OpenCodeColors.resolve(AppTheme.OpenCode, isDark = false).destructive)
     }
 
-    /** Ink by day, silver at night, letters that can be read on both; violet only for who picks it. The orb keeps its colour. */
+    /** The accent is ink by day, silver at night; violet only for who picks it. Buttons are black in both. The orb keeps its colour. */
+    /** The first button a phone drew crashed it here (26 Dec): the key asked a class that was still loading. */
     @Test
-    fun theHouseButtonsAreInkByDayAndSilverAtNight() {
+    fun theButtonInkKeyIsMadeAndStartsBlack() {
+        assertEquals(ButtonInk.Black, shared(ButtonInk.key).value)
+    }
+
+    @Test
+    fun theHouseButtonsAreBlackByDayAndByNight() {
         for (isDark in listOf(false, true)) {
             val house = OpenCodeColors.resolve(AppTheme.OpenCode, isDark)
             val violet = OpenCodeColors.resolve(AppTheme.Violet, isDark)
@@ -102,7 +110,8 @@ class ThemePaletteTests {
             assertTrue("no hue in ${button.oklch}", button.oklch.second < 0.02)
             assertTrue(button.contrastRatio(ThemePalette.definition(AppTheme.OpenCode).variant(isDark).canvas) >= 4.5)
             assertTrue(button.highContrastForeground.contrastRatio(button) >= 4.5)
-            assertEquals(house.accent, house.sendButtonBackground)
+            assertEquals(Ink.black, house.sendButtonBackground)
+            assertEquals(Color.White, house.sendButtonForeground)
             assertEquals(house.accent, house.selection)
             assertTrue(ThemePalette.definition(AppTheme.Violet).variant(isDark).accent.oklch.second > 0.1)
             assertEquals("the orb is the same in both", violet.orb, house.orb)

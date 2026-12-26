@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="terminals_title">Terminals</string>
+    <string name="terminals_new">New Terminal</string>
+    <string name="terminals_empty">Nothing is open on this computer.</string>
+    <string name="terminals_no_computer">No computer is connected for terminals yet. Pair one with OpenRho, or add one you reach by ssh.</string>
+    <string name="terminals_state_needs_you">Needs you</string>
+    <string name="terminals_state_working">Working</string>
+    <string name="terminals_state_quiet">Quiet</string>
+    <string name="terminals_state_done">Done</string>
+    <string name="terminals_state_stopped">Stopped</string>
+    <string name="terminals_off">This computer doesn’t answer. It may be asleep or offline.</string>
+    <string name="terminals_not_allowed">Terminals are off for this phone. Turn them on in OpenRho on the computer.</string>
+    <string name="terminals_unsupported">Update OpenRho on this computer to open its terminals here.</string>
+    <string name="terminals_sign_in_failed">The sign-in for this computer no longer works. Connect it again.</string>
+    <string name="terminals_tmux_missing">tmux isn’t installed on this computer, so this one can’t open.</string>
+    <string name="terminals_gone">This terminal is gone.</string>
+    <string name="terminals_folder_missing">Its folder no longer exists on the computer.</string>
+    <string name="terminals_not_opened">The computer couldn’t open it. Try again.</string>
+    <string name="terminals_lock_title">Open Your Terminals</string>
+    <string name="terminals_lock_sentence">A terminal can do everything you can do on that computer.</string>
+    <string name="terminals_locked">Your terminals are locked.</string>
+    <string name="terminals_unlock">Unlock</string>
+    <string name="terminals_no_lock">A terminal can do everything on your computer. Set a screen lock on this phone first, then come back.</string>
+    <string name="terminals_pin">Add to Home Screen</string>
+    <string name="terminals_ask_for_lock">Ask for the Screen Lock Every Hour</string>
+    <string name="terminals_machine_add">Add a Computer by ssh</string>
+    <string name="terminals_machine_add_words">For a computer or server without OpenRho. This phone signs in with a key of its own; no password is asked for or kept.</string>
+    <string name="terminals_machine_address">Address</string>
+    <string name="terminals_machine_user">User</string>
+    <string name="terminals_machine_name">Name (optional)</string>
+    <!-- Two buttons that swap: sign in with a private key the person brings, or with the key this phone made. -->
+    <string name="terminals_machine_own_key">Use a Key I Have</string>
+    <string name="terminals_machine_phone_key">Use This Phone’s Key</string>
+    <string name="terminals_machine_private_key">Private key</string>
+    <string name="terminals_machine_key_words">Paste the whole private key. It stays on this phone, locked in its key store, and goes when you remove the computer.</string>
+    <string name="terminals_machine_key_unreadable">This isn’t a private key OpenRho can read. Paste all of it, from the first line to the last.</string>
+    <string name="terminals_machine_key_passphrase">This key has a passphrase, and OpenRho never keeps one. Use this phone’s own key instead.</string>
+    <string name="terminals_machine_new">First time here. Whoever answers at this address shows the fingerprint below. If you can, compare it with the one your computer or provider gives. From then on only this one is let in.</string>
+    <string name="terminals_machine_trust">Trust This Computer</string>
+    <string name="terminals_machine_changed">Stopped: another computer answers at this address than the one you trusted. Nothing was sent to it. It may have been set up anew, or someone stands in between. If you know why, remove it here and add it again. It shows this fingerprint now:</string>
+    <string name="terminals_machine_key">This computer doesn’t know your phone yet. Run this line once in a terminal on it, signed in as the same user. It adds this phone’s key and changes nothing else.</string>
+    <string name="terminals_machine_copy">Copy the Line</string>
+    <string name="terminals_machine_try">Try Again</string>
+    <string name="terminals_machine_options">Options</string>
+    <string name="terminals_machine_remove">Remove This Computer</string>
+    <!-- A server the person bought from us: its account puts this phone's key on it by itself. -->
+    <string name="terminals_server_letting_in">Letting this phone in…</string>
+    <string name="terminals_server_not_yet">This server hasn’t let your phone in yet. It may be off or still starting.</string>
+    <string name="terminals_server_too_old">This server can’t take a phone’s key yet. Update OpenRho on it, then try again.</string>
+    <string name="terminals_server_full">Your account already holds as many keys as it can. Remove one on your account page, then try again.</string>
+    <string name="terminals_machine_no_tmux">tmux isn’t installed here. You can open a terminal, but it ends when your phone sleeps or loses the connection. With tmux it keeps running.</string>
+    <string name="terminals_line_connecting">Connecting…</string>
+    <string name="terminals_line_broken">Connection lost. Trying again; what you type is sent when it’s back.</string>
+    <string name="terminals_line_ended">The program has ended.</string>
+    <string name="terminals_key_escape">Escape</string>
+    <string name="terminals_key_control">Control</string>
+    <string name="terminals_key_alt">Alt</string>
+    <string name="terminals_key_tab">Tab</string>
+    <string name="terminals_key_left">Left</string>
+    <string name="terminals_key_down">Down</string>
+    <string name="terminals_key_up">Up</string>
+    <string name="terminals_key_right">Right</string>
+    <string name="terminals_key_paste">Paste</string>
+    <string name="terminals_key_hide">Hide Keyboard</string>
+</resources>

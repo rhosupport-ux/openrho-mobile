@@ -489,6 +489,7 @@ fun SessionView(
                         .then(if (!isCovered) Modifier.floatingCallComposerColumn() else Modifier),
                 ) {
                     SessionCallCards(callStore)
+                    if (!isInertPreview) SessionChangesButton(store)
                     SessionComposer(store, Modifier.modelPanelsComposer(composerHost), callStore = callStore)
                 }
                 if (!isInertPreview) {

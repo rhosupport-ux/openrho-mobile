@@ -1,5 +1,8 @@
 package ai.opencode.feature.settings.onboarding
 
+import ai.opencode.core.ui.underPointer
+import ai.opencode.core.ui.inkEdge
+import ai.opencode.core.ui.buttonPaint
 import ai.opencode.core.motion.motionPress
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
@@ -185,6 +188,8 @@ internal fun ResonancePrimaryButton(
     enabled: Boolean = true,
 ) {
     val interaction = remember { MutableInteractionSource() }
+    // The house button: black with a silver edge, silver only under the finger.
+    val paint = buttonPaint(interaction.underPointer())
     Row(
         modifier
             .fillMaxWidth()
@@ -192,14 +197,15 @@ internal fun ResonancePrimaryButton(
             .motionPress(interaction)
             .graphicsLayer { alpha = if (enabled) 1f else 0.4f }
             .clip(OpenCodeShape.capsule)
-            .background(palette.ctaBackground)
-            .clickable(interactionSource = interaction, indication = ripple(color = palette.ctaForeground), enabled = enabled, role = Role.Button, onClick = onClick)
+            .background(paint.fill)
+            .inkEdge(OpenCodeShape.capsule)
+            .clickable(interactionSource = interaction, indication = ripple(color = paint.letters), enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (symbol != null) OpenCodeIcon(symbol, contentDescription = null, size = 18.dp, tint = palette.ctaForeground)
-        Text(text, style = ResonanceText.cta, color = palette.ctaForeground, textAlign = TextAlign.Center)
+        if (symbol != null) OpenCodeIcon(symbol, contentDescription = null, size = 18.dp, tint = paint.letters)
+        Text(text, style = ResonanceText.cta, color = paint.letters, textAlign = TextAlign.Center)
     }
 }
 

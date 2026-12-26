@@ -78,6 +78,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         val absence: ServerAbsence? = null,
         /** Left for the background and not yet active again. */
         val isInBackground: Boolean = false,
+        /** A call is on: it says what the stream brings, so the stream stays up and comes back behind the lock screen too. */
+        val aCallListens: Boolean = false,
     ) {
         @Suppress("EnumEntryName")
         enum class ConnectionStatus { reconnecting, connected, disconnected }
@@ -162,7 +164,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             val grace: Effect<Action> =
                 Effect.merge(Effect.cancel(HomeFeature.CancelID.ConnectionGrace), Effect.cancel(HomeFeature.CancelID.Absence))
             if (!next.isEventStreamLive) {
-                Reduced(next, Effect.merge(grace, Effect.cancel(HomeFeature.CancelID.Events)))
+                Reduced(next, if (next.aCallListens) grace else Effect.merge(grace, Effect.cancel(HomeFeature.CancelID.Events)))
             } else {
                 // Hold the live stream briefly so a quick return has already caught up.
                 val backgroundTime = dependency(BackgroundTimeClient)
@@ -228,8 +230,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                 )
             }
             val expiry = if (wasConnected) lastKnownActivityExpiry(next) else Effect.none()
-            if (next.isInBackground) {
-                // No reconnect loop in the background: becoming active starts one.
+            if (next.isInBackground && !next.aCallListens) {
+                // No reconnect loop in the background without a call: becoming active starts one.
                 Reduced(
                     next,
                     Effect.merge(
@@ -268,7 +270,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             AppLog.stream.info("Network route changed")
             if (!state.isStreaming || state.credentialsRejected) {
                 Reduced(state)
-            } else if (state.isInBackground) {
+            } else if (state.isInBackground && !state.aCallListens) {
                 // A stream on the old route is stranded; reconnecting waits for the app to be
                 // active again. What runs meanwhile (a call's requests) still gets fresh pools and
                 // races the addresses again.

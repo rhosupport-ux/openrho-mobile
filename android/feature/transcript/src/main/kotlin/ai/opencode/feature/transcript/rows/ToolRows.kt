@@ -326,8 +326,11 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
     val toolImageLabel = stringResource(R.string.transcript_tool_image)
+    // At High every row stands open as before. Otherwise the calm lines, and at Medium with no header over them.
+    val calm = remember(tools) { StepLine.of(tools) }
+    val showsLines = disclosure.verbosity == TranscriptVerbosity.Medium && thought == null
     Column {
-        InlineToolGroupHeaderLabel(
+        if (!showsLines) InlineToolGroupHeaderLabel(
             header,
             isExpanded,
             Modifier
@@ -365,11 +368,21 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
         }
         val videos = entry.toolVideoReferences
         if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
-        DisclosedBand(isExpanded) {
+        val lines = @Composable {
             Column {
-                for (row in rows) InlineToolRowView(entry, row, subagents, isAlone = thought != null)
+                if (disclosure.verbosity == TranscriptVerbosity.High || thought != null) {
+                    for (row in rows) InlineToolRowView(entry, row, subagents, isAlone = thought != null)
+                } else {
+                    for (item in calm) {
+                        when (item) {
+                            is CalmItem.Step -> key(item.line.id) { CalmStepView(entry, item.line) }
+                            is CalmItem.Row -> key(item.row.id) { InlineToolRowView(entry, item.row, subagents, isAlone = false) }
+                        }
+                    }
+                }
             }
         }
+        if (showsLines) lines() else DisclosedBand(isExpanded) { lines() }
     }
 }
 
@@ -667,7 +680,7 @@ private fun FoldedCode(entry: TranscriptEntry, key: String, text: String, color:
  * structures as compact JSON per argument.
  */
 @Composable
-private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall, headerDetail: String? = null) {
+internal fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall, headerDetail: String? = null) {
     val context = LocalTranscriptRowContext.current
     val colors = OpenCodeTheme.colors
     val shellCommand = if (call.isShell) call.input.obj?.get("command")?.string?.nonEmpty else null

@@ -1528,15 +1528,10 @@ internal fun RequestMonochromeButton(
     enabled: Boolean = true,
     content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
 ) {
-    val colors = OpenCodeTheme.colors
-    androidx.compose.material3.Button(
+    ai.opencode.core.ui.Button(
         onClick = onClick,
         modifier = modifier.heightIn(min = ai.opencode.core.ui.OpenCodeButtonDefaults.height),
         enabled = enabled,
-        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-            containerColor = colors.sendButtonBackground,
-            contentColor = colors.sendButtonForeground,
-        ),
         contentPadding = ai.opencode.core.ui.OpenCodeButtonDefaults.contentPadding,
         content = content,
     )

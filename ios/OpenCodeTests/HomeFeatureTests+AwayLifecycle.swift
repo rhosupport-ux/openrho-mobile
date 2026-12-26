@@ -201,6 +201,34 @@ extension HomeFeatureTests {
     await store.skipInFlightEffects()
   }
 
+  /// A call goes on with the phone locked or behind another app, so its stream
+  /// comes back there too: what is written meanwhile is what the call says.
+  @Test func aCallKeepsItsStreamInTheBackground() async {
+    var (state, session) = homeOnSession()
+    let server = state.server
+    state.sessionDetail?.voice = VoiceFeature.State(server: server, session: session)
+    state.isStreaming = true
+    state.isEventStreamLive = true
+    let opened = LockIsolated(0)
+    let time = TestClock()
+    let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+      $0.continuousClock = time
+      $0.openCodeClient.events = { _ in
+        opened.withValue { $0 += 1 }
+        return AsyncThrowingStream { $0.finish(throwing: OpenCodeClientError(message: "Outage", statusCode: 503)) }
+      }
+      $0.openCodeClient.transcript = { _, _, _ in [] }
+      $0.networkPath.serverAnswered = { _ in for await _ in AsyncStream<Void>.never {} }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.sceneEnteredBackground)
+    await store.send(.networkRerouted)
+    await store.receive(\.connectionLost)
+    for _ in 1...4 { await time.advance(by: .seconds(2)) }
+    #expect(opened.value > 1, "Lost in the background during a call: tried again")
+    await store.skipInFlightEffects()
+  }
+
   /// Control Center, Notification Center, a Face ID sheet or an app switcher
   /// peek make the scene inactive, never background: nothing is timed.
   @Test func anInactiveGlanceIsNotAnAbsence() async {

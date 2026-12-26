@@ -1,5 +1,7 @@
 package ai.opencode.feature.settings.start
 
+import ai.opencode.core.ui.chosenPaint
+import ai.opencode.core.ui.inkEdge
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -66,35 +68,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import kotlin.math.absoluteValue
 
-/** Chat, Look around, You: the app's three places, at the bottom. */
-@Composable
-fun StartTabBar(tab: Tab, onPick: (Tab) -> Unit, modifier: Modifier = Modifier) {
-    val colors = OpenCodeTheme.colors
-    val tabs = listOf(
-        Triple(Tab.Chat, SFSymbol.SquareAndPencil, R.string.settings_start_tab_chat),
-        Triple(Tab.Look, SFSymbol.Magnifyingglass, R.string.settings_start_tab_look),
-        Triple(Tab.You, SFSymbol.Gearshape, R.string.settings_start_tab_you),
-    )
-    Column(modifier.fillMaxWidth().background(colors.canvas)) {
-        HorizontalDivider(color = colors.border)
-        Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()) {
-            for ((place, symbol, name) in tabs) {
-                val here = place == tab
-                Column(
-                    Modifier.weight(1f).heightIn(min = 52.dp).selectable(here, role = Role.Tab) { onPick(place) }.padding(vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
-                ) {
-                    OpenCodeIcon(symbol, contentDescription = null, size = 20.dp, tint = if (here) colors.accent else colors.secondaryText)
-                    Text(
-                        stringResource(name), style = OpenCodeTextStyles.footnote, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        fontWeight = if (here) FontWeight.SemiBold else FontWeight.Normal, color = if (here) colors.accent else colors.secondaryText,
-                    )
-                }
-            }
-        }
-    }
-}
-
 private val shelves = listOf(
     Triple("imagine", "imagine", "Imagine"), Triple("voice", "speech", "Voice"), Triple("search", "search", "Search"),
     Triple("vision", "sight", "Vision"), Triple("3d", "shaperho", "3D"), Triple("servers", "servers", "Servers"),
@@ -141,13 +114,15 @@ fun LookAroundView(state: StartFeature.State, catalog: StartCatalog?, hasCompute
 @Composable
 private fun Chip(name: String, icon: String?, chosen: Boolean, onPick: () -> Unit) {
     val colors = OpenCodeTheme.colors
+    val paint = chosenPaint()
     Row(
-        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(if (chosen) colors.accent.copy(alpha = 0.12f) else startFill)
+        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(if (chosen) paint.fill else startFill)
+            .then(if (chosen) Modifier.inkEdge(CircleShape, chosen = true) else Modifier)
             .selectable(chosen, role = Role.Tab, onClick = onPick).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         icon?.let { StartPicture(it, null, Modifier.size(26.dp)) }
-        Text(name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = if (chosen) colors.accent else colors.text)
+        Text(name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal), color = if (chosen) paint.letters else colors.text)
     }
 }
 

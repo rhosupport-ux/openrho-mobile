@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.feature.transcript.rows.StepLine
 import ai.opencode.core.strings.localized
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.Motion
@@ -224,6 +225,8 @@ class SessionComposerHost {
     var veilsJumpButton by mutableStateOf(false)
     /** iOS `scrollEdgeBridge.jumpRequest += 1`. */
     var onJumpToLatest: () -> Unit by mutableStateOf({})
+    /** The step the agent is on, named in the jump button while the reader is elsewhere. */
+    var stepInWork: StepLine? by mutableStateOf(null)
     /** iOS `passesDragsToTranscript(scrollEdgeBridge)`: the transcript a pill's drag scrolls. */
     var borrowedDrag: TranscriptBorrowedDrag? by mutableStateOf(null)
     /** Where [BackgroundWorkPresentation] draws the capsule (iOS `backgroundActivityAnchor()`). */
@@ -1071,6 +1074,7 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
                 JumpToLatestPill(
                     isShown = jumpShown,
                     onClick = host.onJumpToLatest,
+                    step = host.stepInWork,
                     veiled = { host.veilsJumpButton },
                     modifier = Modifier.passesDragsToTranscript(host.borrowedDrag, isEnabled = jumpShown && !host.veilsJumpButton),
                 )
@@ -1241,7 +1245,7 @@ private fun SessionComposerEnv.ComposerPills() {
     val queued: @Composable () -> Unit = { QueuedActivity(hasQueued) }
     // Beside the queued pill the jump slot carries its own gap, so the queued pill slides over as it closes.
     val jump: @Composable (Boolean) -> Unit = { collapsesSlot ->
-        JumpToLatestPill(isShown = showsJump, onClick = host.onJumpToLatest, collapsesSlot = collapsesSlot, veiled = { host.veilsJumpButton }, modifier = Modifier.passesDragsToTranscript(host.borrowedDrag, isEnabled = showsJump && !host.veilsJumpButton))
+        JumpToLatestPill(isShown = showsJump, onClick = host.onJumpToLatest, step = host.stepInWork, collapsesSlot = collapsesSlot, veiled = { host.veilsJumpButton }, modifier = Modifier.passesDragsToTranscript(host.borrowedDrag, isEnabled = showsJump && !host.veilsJumpButton))
     }
     val jumpInRow: @Composable () -> Unit = { jump(true) }
     val jumpAlone: @Composable () -> Unit = { jump(false) }

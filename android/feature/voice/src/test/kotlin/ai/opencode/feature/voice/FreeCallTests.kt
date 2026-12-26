@@ -156,6 +156,17 @@ class FreeCallCoordinatorTests {
         assertEquals(listOf("Hi there."), rendered)
     }
 
+    /** A stream that dropped and came back missed the first step; the finished reply fills that in and tells nothing again. */
+    @Test fun aGapInTheStreamNeverBringsTheWholeStoryBack() = call {
+        say("Sort my Downloads.")
+        pause()
+        write(ended("The films are moved.", message = "m2"))
+        drain()
+        call.completeFunction("free-1", "[COMPLETE] I found the folder.\n\nThe films are moved.")
+        settle()
+        assertEquals(listOf("The films are moved.", "I found the folder."), rendered)
+    }
+
     @Test fun talkingOverItStopsItAndIsTheNextTurn() = call {
         say("Tell me about whales")
         pause()

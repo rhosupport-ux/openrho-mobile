@@ -223,6 +223,35 @@ class VoiceFeatureTests {
         assertEquals(true, store.state.sessionDetail?.voice?.isOnDraft)
     }
 
+    /** A call goes on with the phone locked or behind another app, so its stream comes back there too. */
+    @Test fun aCallKeepsItsStreamInTheBackground() = voiceHomeTest { h ->
+        val a = OpenCodeSession(id = "ses_locked", serverTitle = "Sort", projectID = "p", directory = "/p", updatedAt = distantPast)
+        val home = h.state {
+            val home = HomeFeature.State(server, OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(a), activeSessionIDs = emptySet()))
+                .openingDetail(a)
+                .withCall(VoiceFeature.State(server, a).live())
+            home.copy(connection = home.connection.copy(isStreaming = true, isEventStreamLive = true))
+        }
+        val opened = java.util.concurrent.atomic.AtomicInteger(0)
+        val store = h.store(home) {
+            this[Clock] = ImmediateClock()
+            this[ai.opencode.server.OpenCodeClient] = this[ai.opencode.server.OpenCodeClient].copy(
+                events = {
+                    if (opened.incrementAndGet() == 1) {
+                        kotlinx.coroutines.flow.flow { throw java.io.IOException("Outage") }
+                    } else {
+                        kotlinx.coroutines.flow.flow { kotlinx.coroutines.awaitCancellation() }
+                    }
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(HomeFeature.Action.SceneEnteredBackground)
+        store.send(HomeFeature.Action.NetworkRerouted)
+        eventually { opened.get() >= 2 }
+        assertEquals("Lost in the background during a call: tried again", 2, opened.get())
+    }
+
     /**
      * A request spoken on A and still on its way when the user switches to B
      * is delivered to A, and its result is still spoken.

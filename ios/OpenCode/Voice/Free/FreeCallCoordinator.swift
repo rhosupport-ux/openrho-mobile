@@ -52,6 +52,8 @@ actor FreeCallCoordinator {
   private struct Delegation {
     let callID: String
     let since: ContinuousClock.Instant
+    /// Parts written before the request aren't part of its reply.
+    let firstPart: Int
     var lines = 0
     var lastLine: ContinuousClock.Instant
   }
@@ -301,7 +303,7 @@ actor FreeCallCoordinator {
       return
     }
     let now = clock.now()
-    delegations.append(Delegation(callID: id, since: now, lastLine: now))
+    delegations.append(Delegation(callID: id, since: now, firstPart: partOrder.count, lastLine: now))
     continuation?.yield(.functionCall(callID: id, name: "delegate", arguments: .object(["text": .string(text)])))
     keepCompany()
   }
@@ -360,6 +362,7 @@ actor FreeCallCoordinator {
 
   func completeFunction(callID: String, output: String) {
     guard let index = delegations.firstIndex(where: { $0.callID == callID }) else { return }
+    let firstPart = delegations[0].firstPart
     delegations.remove(at: index)
     defer {
       if delegations.isEmpty {
@@ -377,22 +380,24 @@ actor FreeCallCoordinator {
     reply = reply.trimmingCharacters(in: .whitespacesAndNewlines)
     let letters = FreeCallText.letters(reply)
     guard !letters.isEmpty else { return }
-    // What was said as it was written isn't said again; only its end may still be missing.
-    let written = partOrder.map { ($0, FreeCallText.letters(parts[$0]?.text ?? "")) }.filter { !$0.1.isEmpty }
-    if written.map(\.1).joined().contains(letters) {
-      for (key, _) in written where parts[key]?.isOver == false {
-        parts[key]?.isOver = true
-        speak(key)
+    // Only what no part has said is left to say. A stream with a gap in it
+    // must never make the call tell the whole story again.
+    var heard: [String: Int] = [:]
+    for key in partOrder.dropFirst(firstPart) {
+      guard let part = parts[key] else { continue }
+      for piece in FreeCallText.pieces(of: String(decoding: part.text.utf8.prefix(part.said), as: UTF8.self)) {
+        heard[FreeCallText.letters(piece), default: 0] += 1
       }
-      return
     }
-    if let (key, _) = written.last(where: { letters.hasPrefix($0.1) }), reply.hasPrefix(parts[key]!.text) {
-      parts[key]?.text = reply
-      parts[key]?.isOver = true
-      speak(key)
-      return
+    for piece in FreeCallText.pieces(of: reply) {
+      let said = FreeCallText.letters(piece)
+      if let count = heard[said], count > 0 { heard[said] = count - 1 } else { say(piece) }
     }
-    for piece in FreeCallText.pieces(of: reply) { say(piece) }
+    // What the reply holds is now said: a late end of a part says only what is new.
+    for key in partOrder {
+      parts[key]?.said = parts[key]?.text.utf8.count ?? 0
+      if delegations.isEmpty { parts[key]?.isSilenced = true }
+    }
   }
 
   func closeDelegation(callID: String) {
