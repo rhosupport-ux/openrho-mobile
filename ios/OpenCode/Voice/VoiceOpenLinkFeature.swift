@@ -181,5 +181,5 @@ struct VoiceOpenLinkFeature {
 extension VoiceFeature.State {
   /// A client tool's card (a screen request or a link) is up above the
   /// composer: nothing of the call's stands over it.
-  var holdsClientToolCard: Bool { screenRequest.pending != nil || openLink.pending != nil }
+  var holdsClientToolCard: Bool { screenRequest.pending != nil || openLink.pending != nil || rhoAsk != nil }
 }

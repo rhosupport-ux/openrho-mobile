@@ -63,7 +63,7 @@ extension AppFeature {
   private static func opensAChat(_ action: Action) -> Bool {
     switch action {
     case .home(.sessionTapped), .home(.newSessionTapped), .home(.barNewChat), .home(.barMenu), .home(.newSessionAsked), .home(.drawerCallTapped),
-         .home(.sharesReceived), .home(.sessionOnServerTapped), .home(.newSessionOnServerTapped):
+         .home(.sharesReceived), .home(.sessionDetail(.presented(.voice(.presented(.rhoAsked))))), .home(.sessionOnServerTapped), .home(.newSessionOnServerTapped):
       true
     case let .home(.systemActionOpened(_, _, inBackground, _)):
       !inBackground

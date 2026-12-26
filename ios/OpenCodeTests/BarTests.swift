@@ -75,3 +75,19 @@ struct DrawnStartTests {
     await store.send(.back) { $0.page = .show }
   }
 }
+
+struct RhoOmniAskTests {
+  @Test
+  func sendingAndStoppingWaitForTheTapAndReadingDoesNot() {
+    let send: RealtimeJSON = .object(["chat": .string("a"), "message": .string("Use the cheaper quote.")])
+    #expect(RhoOmniAsk.needsYes("chats.send", arguments: send))
+    #expect(RhoOmniAsk.needsYes("chats.stop", arguments: .object(["chat": .string("a")])))
+    #expect(RhoOmniAsk.needsYes("chats.start", arguments: .object(["message": .string("The invoice")])))
+    #expect(!RhoOmniAsk.needsYes("chats.start", arguments: .object([:])))
+    #expect(!RhoOmniAsk.needsYes("chats.read", arguments: .object(["chat": .string("a")])))
+    let ask = RhoOmniAsk(callID: "c", name: "chats.send", arguments: send, chat: "Roof")
+    #expect(ask.title == "Send to “Roof”?")
+    #expect(ask.words == "Use the cheaper quote.")
+    #expect(RhoOmniChats.problem(RhoOmniAsk.waiting) == nil)
+  }
+}

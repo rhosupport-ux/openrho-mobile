@@ -1102,6 +1102,10 @@
         "ios/OpenCode/Drawer/HomeFeature+Drawer.swift",
         "ios/OpenCode/Drawer/HomeFeature.swift",
         "ios/OpenCode/Session/SessionView+PhotoSheet.swift",
+        "ios/OpenCode/Voice/VoiceCallRows.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Delegation.swift",
+        "ios/OpenCode/Voice/VoiceFeature.swift",
+        "ios/OpenCode/Voice/VoiceOpenLinkFeature.swift",
         "ios/Project.swift"
       ],
       "original_files": [

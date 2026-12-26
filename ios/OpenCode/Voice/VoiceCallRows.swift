@@ -123,23 +123,25 @@ struct VoiceCallRowPrimaryButton: View {
 struct VoiceCallRows: Equatable {
   var screen: ClientToolCall?
   var link: ClientToolCall?
+  var ask: RhoOmniAsk?
   /// Audio on the call: its row sits on the bar, under any request.
   var track: CallAudioTrack?
 
   /// The request on its row: one at a time, a screen request first.
   var request: ClientToolCall? { screen ?? link }
-  var isEmpty: Bool { request == nil && track == nil }
+  var hasRequest: Bool { request != nil || ask != nil }
+  var isEmpty: Bool { !hasRequest && track == nil }
 
   /// Whichever rows `live` has replace these; the rest stay, still drawn
   /// while the glass folds over them.
   mutating func take(_ live: VoiceCallRows) {
-    if live.request != nil { screen = live.screen; link = live.link }
+    if live.hasRequest { screen = live.screen; link = live.link; ask = live.ask }
     if live.track != nil { track = live.track }
   }
 
   /// The rows `live` no longer has.
   mutating func drop(missingFrom live: VoiceCallRows) {
-    if live.request == nil { screen = nil; link = nil }
+    if !live.hasRequest { screen = nil; link = nil; ask = nil }
     if live.track == nil { track = nil }
   }
 }
@@ -151,6 +153,7 @@ extension VoiceCallRows {
     guard let store, !store.phase.isTerminal else { return }
     screen = store.screenRequest.pending
     link = screen == nil ? store.openLink.pending : nil
+    ask = request == nil ? store.rhoAsk : nil
     track = store.callAudio.track
   }
 }
@@ -196,7 +199,7 @@ final class VoiceCallRowsPanel {
   }
 
   static func room(for rows: VoiceCallRows, heights: [Row: CGFloat]) -> CGFloat {
-    (rows.request != nil ? heights[.request] ?? 0 : 0) + (rows.track != nil ? heights[.track] ?? 0 : 0)
+    (rows.hasRequest ? heights[.request] ?? 0 : 0) + (rows.track != nil ? heights[.track] ?? 0 : 0)
   }
 
   private func retarget(reduceMotion: Bool) {
@@ -206,7 +209,7 @@ final class VoiceCallRowsPanel {
     // when only the track goes under a live request, fold its slot to 0.
     let nextTrack: CGFloat = if live.track != nil {
       heights[.track] ?? 0
-    } else if live.request != nil || shown.track == nil {
+    } else if live.hasRequest || shown.track == nil {
       0
     } else {
       trackTarget
@@ -264,10 +267,12 @@ struct VoiceCallRowsPanelContent: View {
           VoiceScreenRequestCard(store: store, request: screen)
         } else if let link = panel.shown.link {
           VoiceOpenLinkCard(store: store, request: link)
+        } else if let ask = panel.shown.ask {
+          RhoOmniAskCard(store: store, ask: ask)
         }
       }
       .modifier(MeasuredRow(row: .request, panel: panel))
-      .modifier(LeavingRow(isLeaving: live.request == nil))
+      .modifier(LeavingRow(isLeaving: !live.hasRequest))
       .padding(.bottom, panel.trackRoom)
     }
     // Its own height, whatever room the glass has grown to so far.

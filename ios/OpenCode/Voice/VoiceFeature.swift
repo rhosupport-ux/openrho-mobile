@@ -157,6 +157,8 @@ struct VoiceFeature {
     var screenRequest = VoiceScreenRequestFeature.State()
     /// An agent asking to open a link on the phone (Open Links from Calls).
     var openLink = VoiceOpenLinkFeature.State()
+    /// Rho's send or stop, waiting for the person's tap.
+    var rhoAsk: RhoOmniAsk?
     /// Music or a clip an agent plays on the call (Audio in Calls).
     var callAudio = VoiceCallAudioFeature.State()
     /// Another app or call took the audio; the bar shows a pause glyph until it's back.
@@ -637,6 +639,8 @@ struct VoiceFeature {
     case floatingStage(FloatingCallStageFeature.Action)
     case screenRequest(VoiceScreenRequestFeature.Action)
     case openLink(VoiceOpenLinkFeature.Action)
+    case rhoAsked(RhoOmniAsk)
+    case rhoAskAnswered(Bool)
     case callAudio(VoiceCallAudioFeature.Action)
     case serverVoiceSupportUpdated(ServerVoiceSupport)
     /// What a starting call's broker said of its voice models, asked because
@@ -878,7 +882,10 @@ struct VoiceFeature {
           )
         case _ where RhoOmniChats.methods.contains(name):
           state.replyWatch.noteUserActed()
-          return delegateToDelegator(&state, callID: callID, chats: ChatsRequest(name: name, arguments: arguments))
+          guard RhoOmniAsk.needsYes(name, arguments: arguments) else {
+            return delegateToDelegator(&state, callID: callID, chats: ChatsRequest(name: name, arguments: arguments))
+          }
+          return askBeforeChats(state, callID: callID, name: name, arguments: arguments)
         default:
           return completeFunction(callID: callID, output: VoiceHandoff.failure("Unknown tool"))
         }
@@ -1232,6 +1239,21 @@ struct VoiceFeature {
       case .screenRequest, .openLink:
         state.floatingStage.isHeld = state.holdsClientToolCard
         return .none
+
+      case let .rhoAsked(ask):
+        guard !state.phase.isTerminal else { return .none }
+        state.rhoAsk = ask
+        state.floatingStage.dragTarget = nil
+        state.floatingStage.stage = .orb
+        state.floatingStage.isHeld = true
+        return completeFunction(callID: ask.callID, output: RhoOmniAsk.waiting)
+
+      case let .rhoAskAnswered(isYes):
+        guard let ask = state.rhoAsk else { return .none }
+        state.rhoAsk = nil
+        state.floatingStage.isHeld = state.holdsClientToolCard
+        guard isYes, !state.phase.isTerminal else { return .none }
+        return delegateToDelegator(&state, callID: RhoOmniAsk.confirmed + ask.callID, chats: ChatsRequest(name: ask.name, arguments: ask.arguments))
 
       case .floatingStage, .callAudio, .delegate:
         return .none

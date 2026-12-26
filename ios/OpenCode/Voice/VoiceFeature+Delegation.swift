@@ -280,6 +280,10 @@ extension VoiceFeature {
           let output = await Self.chatsAnswer(chats, callID: callID, directory: start.draftDirectory, tools: tools)
           guard !Task.isCancelled else { return }
           await voiceCall.completeFunction(callID, output)
+          // His request was answered when the card went up: what failed after the tap is told to him now.
+          if callID.hasPrefix(RhoOmniAsk.confirmed), let problem = RhoOmniChats.problem(output) {
+            await voiceCall.chatAnswered(chats.arguments["chat"]?.stringValue ?? "", "", "Not done: \(problem)")
+          }
           result = .success(VoiceDelegator.Outcome(reply: "", responseID: nil, unanswered: tracked.value, spoken: true))
         } else {
           result = .success(onCall
@@ -296,6 +300,27 @@ extension VoiceFeature {
       await send(.delegatorFinished(callID: callID, result))
     }
     .cancellable(id: CancelID.workCall(callID), cancelInFlight: true)
+  }
+
+  /// Puts up the card with the exact chat; nothing runs until it is tapped.
+  func askBeforeChats(_ state: State, callID: String, name: String, arguments: RealtimeJSON) -> Effect<Action> {
+    let server = state.target.server
+    let directory = state.target.directory
+    let client = openCodeClient
+    let voiceCall = voiceCall
+    return .run { send in
+      var chat = RhoOmniAsk.said("folder", in: arguments)
+        ?? directory.split(whereSeparator: { $0 == "/" || $0 == "\\" }).last.map(String.init) ?? "your folder"
+      if name != "chats.start" {
+        do throws(OpenCodeClientError) {
+          chat = try await client.getSession(server, RhoOmniAsk.said("chat", in: arguments) ?? "").title
+        } catch {
+          await voiceCall.completeFunction(callID, RhoOmniChats.failure("That chat wasn’t found."))
+          return
+        }
+      }
+      await send(.rhoAsked(RhoOmniAsk(callID: callID, name: name, arguments: arguments, chat: chat)))
+    }
   }
 
   /// One of Rho's five requests about chats.
