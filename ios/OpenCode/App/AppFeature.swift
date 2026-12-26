@@ -338,7 +338,6 @@ struct AppFeature {
   enum Action: BindableAction, Equatable {
     case binding(BindingAction<State>)
     case task
-    case rhoVoiceReadinessRefreshed(Int, RhoVoiceConfiguration, RhoVoiceCatalogAnswer, RhoVoiceEntitlement)
     case notificationOpened(NotificationDestination)
     case notificationSessionLoaded(NotificationDestination, Result<OpenCodeSession, OpenCodeClientError>)
     /// Listens for intents and quick actions for as long as the app runs.
@@ -604,19 +603,11 @@ struct AppFeature {
     .boxed()
   }
 
-  /// Cold launch and foreground re-entry share Settings' readiness epoch;
-  /// the nested Settings screen is not required to make voice ready.
-  private func refreshRhoVoiceReadiness() -> Effect<Action> {
-    let generation = RhoVoiceReadiness.begin()
-    guard let configuration = RhoVoiceConfiguration.current() else {
-      return .cancel(id: RhoVoiceReadinessCancelID.probe)
-    }
-    return .run { send in
-      let answer = await rhoVoice.catalog(configuration)
-      let entitlement = await rhoVoice.entitlement(configuration)
-      await send(.rhoVoiceReadinessRefreshed(generation, configuration, answer, entitlement))
-    }
-    .cancellable(id: RhoVoiceReadinessCancelID.probe, cancelInFlight: true)
+  /// Whether RHOBEAR Omni is open to this account: asked at launch and on every
+  /// return, so the voice page knows before it is opened.
+  private func refreshRhoVoiceOffer() -> Effect<Action> {
+    .run { _ in await rhoVoice.refresh() }
+      .cancellable(id: RhoVoiceOfferCancelID.ask, cancelInFlight: true)
   }
 
   @inline(never)
@@ -634,7 +625,7 @@ struct AppFeature {
       case .task:
         migrateSettingsIfNeeded(savedServers: state.knownServers)
         if experimentalFeatures(.soundEffects) { soundEffects.prepare() }
-        let readiness = refreshRhoVoiceReadiness()
+        let readiness = refreshRhoVoiceOffer()
         // Restored home owns revalidation; never replace its cached list with setup.
         guard state.connection == .idle, state.home == nil else { return readiness }
         if let saved = state.savedServer {
@@ -643,13 +634,6 @@ struct AppFeature {
         }
         // With no last-used server, wait for a scan or an explicit selection.
         return readiness
-
-      case let .rhoVoiceReadinessRefreshed(generation, configuration, answer, entitlement):
-        RhoVoiceReadiness.publish(
-          generation: generation, configuration: configuration,
-          answer: answer, entitlement: entitlement
-        )
-        return .none
 
       case let .notificationOpened(destination):
         LaunchBloomController.completeColdLaunch()
@@ -757,7 +741,7 @@ struct AppFeature {
           AppLog.app.info(isInForeground ? "Foreground" : "Background")
         }
         state.isInForeground = isInForeground
-        return isInForeground ? refreshRhoVoiceReadiness() : .none
+        return isInForeground ? refreshRhoVoiceOffer() : .none
 
       case .pendingSharesRequested:
         return .run { send in

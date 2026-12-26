@@ -146,6 +146,8 @@
     <string name="voice_error_service_address_invalid">အသံဝန်ဆောင်မှုလိပ်စာ မမှန်ပါ။</string>
     <string name="voice_error_connection_lost">အသံချိတ်ဆက်မှု ပြတ်တောက်သွားသည်။</string>
     <string name="voice_error_connection_closed">အသံချိတ်ဆက်မှု ပိတ်သွားသည်။</string>
+    <string name="voice_omni_sign_in">Omni နှင့် စကားပြောရန် RHOBEAR ဖြင့် ဝင်ရောက်ပါ။</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ကို မဖွင့်ရသေးပါ။</string>
     <string name="voice_error_connection_setup">အသံချိတ်ဆက်မှုကို မတည်ဆောက်နိုင်ပါ။</string>
     <string name="voice_error_safety_filter">ဘေးကင်းရေး စစ်ထုတ်မှုက အသံခေါ်ဆိုမှုကို အဆုံးသတ်လိုက်သည်။</string>
     <string name="voice_error_audio_reset">စနစ်က အသံကို ပြန်လည်သတ်မှတ်လိုက်သည်။ ခေါ်ဆိုမှုကို ပြန်စတင်ပါ။</string>

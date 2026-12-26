@@ -531,7 +531,7 @@ private open class VoiceSDPObserver : SdpObserver {
  */
 class VoiceRTCAudioContext {
     private val lock = Mutex()
-    @Volatile private var device: LiveRTCAudioDevice? = null
+    @Volatile private var device: VoiceRTCHardware? = null
     @Volatile private var muted = false
     @Volatile private var interrupted = false
     @Volatile private var volume = 1f
@@ -570,7 +570,7 @@ class VoiceRTCAudioContext {
         audio
     }
 
-    internal suspend fun start(atEar: Boolean, next: LiveRTCAudioDevice): VoiceAudioSession = lock.withLock {
+    internal suspend fun start(atEar: Boolean, next: VoiceRTCHardware): VoiceAudioSession = lock.withLock {
         check(!stopped) { "The voice connection is closed." }
         if (device !== next) {
             device?.stop(); device?.engine = null
@@ -600,7 +600,7 @@ class VoiceRTCAudioContext {
         }
     }
 
-    internal suspend fun detach(old: LiveRTCAudioDevice) = lock.withLock {
+    internal suspend fun detach(old: VoiceRTCHardware) = lock.withLock {
         old.stop(); old.engine = null
         if (device === old) {
             device = null
@@ -633,7 +633,7 @@ class LiveRTCAudioDevice(
     context: Context,
     private val realtime: Boolean,
     private val onPlayout: (ByteArray) -> Unit,
-) : VoiceExternalAudioControl {
+) : VoiceRTCHardware {
     val hardwareAEC = JavaAudioDeviceModule.isBuiltInAcousticEchoCancelerSupported()
     val hardwareNS = JavaAudioDeviceModule.isBuiltInNoiseSuppressorSupported()
     private val scheduler = Executors.newSingleThreadScheduledExecutor { Thread(it, "voice-rtc-adm") }
@@ -641,7 +641,7 @@ class LiveRTCAudioDevice(
     // Native stop/removal can wait on a sink callback. Never hold the PCM/state lock
     // while calling native control, and never call the engine while holding either lock.
     private val hardwareLock = Any()
-    @Volatile var engine: VoiceAudioEngine? = null
+    @Volatile override var engine: VoiceAudioEngine? = null
     private var peer: PeerConnection? = null
     private val tracks = mutableSetOf<AudioTrack>()
     private var active = false
@@ -650,10 +650,7 @@ class LiveRTCAudioDevice(
     private var interrupted = false
     private var volume = 1f
     private val speech = RealtimeRTCSpeech()
-    private val chunk = ShortArray(chunkFrames)
-    private var used = 0
-    private var phase = 0.0
-    private var last = 0.0
+    private val chunks = VoicePlayoutChunks(sampleRate, chunkFrames)
     private var hangover = 0
     private var playing = false
     private var flushed = false
@@ -673,7 +670,7 @@ class LiveRTCAudioDevice(
         }.createAudioDeviceModule()
 
     internal fun bind(peer: PeerConnection) = synchronized(hardwareLock) { this.peer = peer }
-    internal fun activate() = synchronized(hardwareLock) {
+    override fun activate(): Unit = synchronized(hardwareLock) {
         val enabled = synchronized(lock) { check(!released); active = true; !interrupted }
         module.setMicrophoneMute(muted || !enabled); module.setSpeakerMute(muteOutput)
         runCatching { peer?.setAudioRecording(enabled) }
@@ -706,20 +703,8 @@ class LiveRTCAudioDevice(
     private val sink = AudioTrackSink { buffer, bits, rate, channels, frames, _ ->
         val completed = mutableListOf<Playout>()
         synchronized(lock) {
-            if (!active || interrupted || released || rate <= 0 || channels <= 0 || bits != 16) return@synchronized
-            val shorts = buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
-            val count = min(frames, shorts.remaining() / channels)
-            for (frame in 0 until count) {
-                var value = 0.0
-                repeat(channels) { value += shorts.get() }
-                value /= channels
-                while (phase <= 0) {
-                    chunk[used++] = (last + (value - last) * (1 + phase)).toInt().coerceIn(-32768, 32767).toShort()
-                    phase += rate.toDouble() / sampleRate
-                    if (used == chunk.size) { completed += takeChunk(); used = 0 }
-                }
-                phase -= 1; last = value
-            }
+            if (!active || interrupted || released) return@synchronized
+            chunks.add(buffer, bits, rate, channels, frames) { completed += takeChunk(it) }
         }
         for (playout in completed) {
             if (playout.audible) engine?.recordExternalPlayback(playout.samples, playout.itemID)
@@ -728,8 +713,8 @@ class LiveRTCAudioDevice(
         }
     }
     private data class Playout(val pcm: ByteArray, val samples: FloatArray, val itemID: String?, val audible: Boolean, val drained: Boolean)
-    private fun takeChunk(): Playout {
-        val pcm = ByteBuffer.allocate(chunk.size * 2).order(ByteOrder.LITTLE_ENDIAN).apply { asShortBuffer().put(chunk) }.array()
+    private fun takeChunk(chunk: ShortArray): Playout {
+        val pcm = VoicePlayoutChunks.bytes(chunk)
         val audible = if (realtime) speech.event(pcm) != null else {
             if (PCM.hasSpeechEnergy(pcm)) { hangover = 300; true }
             else (hangover > 0).also { hangover = max(0, hangover - 40) }
@@ -753,7 +738,7 @@ class LiveRTCAudioDevice(
         }
     }
     override fun flush() {
-        synchronized(lock) { used = 0; hangover = 0; playing = false; flushed = realtime }
+        synchronized(lock) { chunks.clear(); hangover = 0; playing = false; flushed = realtime }
         // Realtime clears server output as part of barge-in. Suppress the local tail
         // until the next output_audio_buffer.started; no second playout queue exists.
         // This ADM setter only changes a mute flag. A native track operation here
@@ -785,6 +770,39 @@ class LiveRTCAudioDevice(
         const val sampleRate = 24000
         const val pullFrames = sampleRate / 100
         const val chunkFrames = pullFrames * 4
+    }
+}
+
+/** Decoded playout in any rate, as even pieces of 16-bit mono. */
+class VoicePlayoutChunks(private val sampleRate: Int, chunkFrames: Int) {
+    private val chunk = ShortArray(chunkFrames)
+    private var used = 0
+    private var phase = 0.0
+    private var last = 0.0
+
+    /** [onChunk] borrows its piece until it returns. */
+    fun add(buffer: ByteBuffer, bits: Int, rate: Int, channels: Int, frames: Int, onChunk: (ShortArray) -> Unit) {
+        if (rate <= 0 || channels <= 0 || bits != 16) return
+        val shorts = buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        val count = min(frames, shorts.remaining() / channels)
+        for (frame in 0 until count) {
+            var value = 0.0
+            repeat(channels) { value += shorts.get() }
+            value /= channels
+            while (phase <= 0) {
+                chunk[used++] = (last + (value - last) * (1 + phase)).toInt().coerceIn(-32768, 32767).toShort()
+                phase += rate.toDouble() / sampleRate
+                if (used == chunk.size) { onChunk(chunk); used = 0 }
+            }
+            phase -= 1; last = value
+        }
+    }
+
+    fun clear() { used = 0 }
+
+    companion object {
+        fun bytes(chunk: ShortArray): ByteArray =
+            ByteBuffer.allocate(chunk.size * 2).order(ByteOrder.LITTLE_ENDIAN).apply { asShortBuffer().put(chunk) }.array()
     }
 }
 

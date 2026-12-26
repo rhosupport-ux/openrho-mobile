@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Adresa e shërbimit të zërit është e pavlefshme.</string>
     <string name="voice_error_connection_lost">Lidhja zanore humbi.</string>
     <string name="voice_error_connection_closed">Lidhja zanore është mbyllur.</string>
+    <string name="voice_omni_sign_in">Hyni me RHOBEAR për të folur me Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni nuk është hapur ende.</string>
     <string name="voice_error_connection_setup">Lidhja zanore nuk u vendos dot.</string>
     <string name="voice_error_safety_filter">Një filtër sigurie e përfundoi thirrjen zanore.</string>
     <string name="voice_error_audio_reset">Sistemi e rivendosi audion. Nise sërish thirrjen.</string>

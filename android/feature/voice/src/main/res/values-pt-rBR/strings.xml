@@ -150,6 +150,8 @@
     <string name="voice_error_service_address_invalid">O endereço do serviço de voz é inválido.</string>
     <string name="voice_error_connection_lost">A conexão de voz foi perdida.</string>
     <string name="voice_error_connection_closed">A conexão de voz está encerrada.</string>
+    <string name="voice_omni_sign_in">Entre com RHOBEAR para falar com o Omni.</string>
+    <string name="voice_omni_not_open">O RHOBEAR Omni ainda não está aberto.</string>
     <string name="voice_error_connection_setup">Não foi possível estabelecer a conexão de voz.</string>
     <string name="voice_error_safety_filter">Um filtro de segurança encerrou a chamada de voz.</string>
     <string name="voice_error_audio_reset">O sistema redefiniu o áudio. Inicie a chamada novamente.</string>

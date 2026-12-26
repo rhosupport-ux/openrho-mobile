@@ -19,7 +19,7 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
   enum Server: Equatable, Sendable {
     case openAI(OpenAI)
     case geminiLive
-    /// RHOBEAR Omni. No route resolves to it until its server answers (`VoiceEngine.offered`).
+    /// RHOBEAR Omni, with the person's RHOBEAR account.
     case rhobearOmni
   }
 
@@ -45,6 +45,9 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     fallsBackToPhoneKey: Bool = true
   ) -> Self {
     let selectedEngine = selectedEngine.offered
+    // RHOBEAR's own voice, with the person's account: never a phone key, and
+    // never silently swapped for another engine.
+    if selectedEngine == .rhobearOmni { return .server(.rhobearOmni) }
     // Server Voice never owns Grok, including when Gemini is selected on the server.
     if selectedEngine == .grok {
       return hasXAIKey ? .phoneKey(.grok) : .unavailable(.missingPhoneKey(.grok))
@@ -106,7 +109,7 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     switch self {
     case .server(.openAI): .server(providerName: "OpenAI")
     case .server(.geminiLive), .unavailable(.serverUnsupported): .server(providerName: "Gemini Live")
-    case .server(.rhobearOmni): .server(providerName: "RHOBEAR")
+    case .server(.rhobearOmni): .rhobear
     // Never asked for: a call on this device needs no key.
     case .onDevice: .phone(.openAI)
     case let .phoneKey(engine), let .unavailable(.missingPhoneKey(engine)): .phone(engine.provider)
@@ -115,12 +118,11 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
 
   func sessionConfig(
     voice: CallVoice, context: VoiceInstructions.Context, isAtEar: Bool,
-    server: OpenCodeServer, sessionID: String? = nil, delegation: LiveDelegation = .client,
+    server: OpenCodeServer, delegation: LiveDelegation = .client,
     unboundSpeechUsesInstructions: Bool = false
   ) -> RealtimeSessionConfig {
-    // Rho Omni negotiates through the RHOBEAR gateway (`RhoVoiceClient`), not
-    // the server's `/api/experimental/voice/session`, so `serverVoice` stays
-    // nil; the attached server is recorded as the session's target instead.
+    // RHOBEAR Omni opens its call with the RHOBEAR account (`RhoVoiceClient`),
+    // not through the computer, so `serverVoice` stays nil.
     let isRho = self == .server(.rhobearOmni)
     @Shared(.voiceTurns) var turns
     return RealtimeSessionConfig(
@@ -129,9 +131,7 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
       tools: engine == .gptLive ? [] : VoiceInstructions.tools,
       turns: turns, isAtEar: isAtEar, serverVoice: isServer && !isRho ? server : nil,
       provider: provider, liveDelegation: usesBrokerDelegator ? delegation : .client,
-      unboundSpeechUsesInstructions: unboundSpeechUsesInstructions,
-      rhoTargetServerID: isRho ? VoiceDelegatorWorkspace.serverID(server) : nil,
-      rhoTargetSessionID: isRho ? sessionID : nil
+      unboundSpeechUsesInstructions: unboundSpeechUsesInstructions
     )
   }
 }

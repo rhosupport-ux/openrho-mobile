@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">ხმის სერვისის მისამართი არასწორია.</string>
     <string name="voice_error_connection_lost">ხმოვანი კავშირი გაწყდა.</string>
     <string name="voice_error_connection_closed">ხმოვანი კავშირი დახურულია.</string>
+    <string name="voice_omni_sign_in">Omni-სთან სასაუბროდ შედით RHOBEAR-ით.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ჯერ არ არის გახსნილი.</string>
     <string name="voice_error_connection_setup">ხმოვანი კავშირის დამყარება ვერ მოხერხდა.</string>
     <string name="voice_error_safety_filter">უსაფრთხოების ფილტრმა ხმოვანი ზარი დაასრულა.</string>
     <string name="voice_error_audio_reset">სისტემამ აუდიო გადატვირთა. ზარი თავიდან დაიწყეთ.</string>

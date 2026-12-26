@@ -95,10 +95,7 @@
       ],
       "original_files": [
         "ios/OpenCode/Settings/RhoVoiceSettingsView.swift",
-        "ios/OpenCode/Voice/Rho/RhoVoiceCatalog.swift",
-        "ios/OpenCode/Voice/Rho/RhoVoiceClient.swift",
-        "ios/OpenCode/Voice/Rho/RhoVoiceSession.swift",
-        "ios/OpenCodeTests/RhoVoiceTests.swift"
+        "ios/OpenCode/Voice/Rho/RhoVoiceCatalog.swift"
       ]
     },
     {
@@ -116,10 +113,8 @@
         "ios/OpenCode/Settings/VoiceSettingsView.swift",
         "ios/OpenCode/Voice/RealtimeClient.swift",
         "ios/OpenCode/Voice/Rho/RhoVoiceCatalog.swift",
-        "ios/OpenCode/Voice/Rho/RhoVoiceClient.swift",
         "ios/OpenCode/Voice/VoiceFeature.swift",
-        "ios/OpenCode/Voice/VoiceRoutePreferences.swift",
-        "ios/OpenCodeTests/RhoVoiceTests.swift"
+        "ios/OpenCode/Voice/VoiceRoutePreferences.swift"
       ]
     },
     {
@@ -971,8 +966,7 @@
         "ios/OpenCode/Voice/Free/FreeCallMouth.swift",
         "ios/OpenCode/Voice/Free/FreeCallText.swift",
         "ios/OpenCode/Voice/Free/TalkWay.swift",
-        "ios/OpenCodeTests/FreeCallTests.swift",
-        "ios/OpenCodeTests/RhoVoiceReadinessTests.swift"
+        "ios/OpenCodeTests/FreeCallTests.swift"
       ]
     },
     {
@@ -1172,6 +1166,40 @@
         "ios/OpenCodeTests/PhoneConnectorsTests.swift",
         "ios/OpenCodeTests/PhoneModelsLiveTests.swift",
         "ios/OpenCodeTests/PhoneModelsTests.swift"
+      ]
+    },
+    {
+      "id": "ios-omni-call",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "A call with RHOBEAR Omni goes through the unmodified LiveKit Swift SDK 2.21.0 (Apache 2.0) with the person's RHOBEAR account at api.rhobear.ai: no gateway address, no computer and no key. Rho asks for the person's chats, and the delegator's own tools answer him.",
+      "modified_upstream_files": [
+        "ios/OpenCode/App/AppFeature+Migrations.swift",
+        "ios/OpenCode/App/AppFeature.swift",
+        "ios/OpenCode/Core/SharedKeys.swift",
+        "ios/OpenCode/Settings/VoiceKeySource.swift",
+        "ios/OpenCode/Settings/VoiceSettingsView.swift",
+        "ios/OpenCode/Voice/LiveProtocol.swift",
+        "ios/OpenCode/Voice/RealtimeClient.swift",
+        "ios/OpenCode/Voice/RealtimeProtocol.swift",
+        "ios/OpenCode/Voice/VoiceCallClient.swift",
+        "ios/OpenCode/Voice/VoiceCallHost.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Delegation.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Start.swift",
+        "ios/OpenCode/Voice/VoiceFeature.swift",
+        "ios/OpenCode/Voice/VoiceProvider.swift",
+        "ios/OpenCode/Voice/VoiceRoute.swift",
+        "ios/OpenCodeTests/VoiceRouteTests.swift",
+        "ios/Package.resolved",
+        "ios/Project.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Voice/Rho/RhoOmniCall.swift",
+        "ios/OpenCode/Voice/Rho/RhoOmniChats.swift",
+        "ios/OpenCode/Voice/Rho/RhoOmniRoom.swift",
+        "ios/OpenCodeTests/RhoOmniTests.swift"
       ]
     }
   ],

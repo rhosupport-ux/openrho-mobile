@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">የድምፅ አገልግሎቱ አድራሻ ልክ አይደለም።</string>
     <string name="voice_error_connection_lost">የድምፅ ግንኙነቱ ተቋርጧል።</string>
     <string name="voice_error_connection_closed">የድምፅ ግንኙነቱ ተዘግቷል።</string>
+    <string name="voice_omni_sign_in">ከOmni ጋር ለመነጋገር በ RHOBEAR ይግቡ።</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ገና አልተከፈተም።</string>
     <string name="voice_error_connection_setup">የድምፅ ግንኙነቱን ማዋቀር አልተቻለም።</string>
     <string name="voice_error_safety_filter">የደህንነት ማጣሪያ የድምፅ ጥሪውን አቋርጦታል።</string>
     <string name="voice_error_audio_reset">ስርዓቱ ድምጹን ዳግም አስጀምሯል። ጥሪውን እንደገና ይጀምሩ።</string>

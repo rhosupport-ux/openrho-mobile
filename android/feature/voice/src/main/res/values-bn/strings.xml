@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">ভয়েস পরিষেবার ঠিকানা অবৈধ।</string>
     <string name="voice_error_connection_lost">ভয়েস সংযোগ বিচ্ছিন্ন হয়েছে।</string>
     <string name="voice_error_connection_closed">ভয়েস সংযোগ বন্ধ আছে।</string>
+    <string name="voice_omni_sign_in">Omni-র সঙ্গে কথা বলতে RHOBEAR দিয়ে সাইন-ইন করুন।</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni এখনও চালু হয়নি।</string>
     <string name="voice_error_connection_setup">ভয়েস সংযোগ স্থাপন করা যায়নি।</string>
     <string name="voice_error_safety_filter">নিরাপত্তা ফিল্টার ভয়েস কলটি শেষ করেছে।</string>
     <string name="voice_error_audio_reset">সিস্টেম অডিও রিসেট করেছে। আবার কল শুরু করুন।</string>

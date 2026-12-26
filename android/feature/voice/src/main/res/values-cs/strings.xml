@@ -152,6 +152,8 @@
     <string name="voice_error_service_address_invalid">Adresa hlasové služby je neplatná.</string>
     <string name="voice_error_connection_lost">Hlasové spojení bylo přerušeno.</string>
     <string name="voice_error_connection_closed">Hlasové spojení je ukončeno.</string>
+    <string name="voice_omni_sign_in">Chcete-li mluvit s Omni, přihlaste se přes RHOBEAR.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ještě není otevřený.</string>
     <string name="voice_error_connection_setup">Nepodařilo se navázat hlasové spojení.</string>
     <string name="voice_error_safety_filter">Bezpečnostní filtr ukončil hlasový hovor.</string>
     <string name="voice_error_audio_reset">Systém resetoval zvuk. Zahajte hovor znovu.</string>

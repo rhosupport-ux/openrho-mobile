@@ -397,7 +397,8 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     }
     if case .server(.rhobearOmni) = route {
       return VoiceCallDiagnosis(
-        sentence: VoiceCallUserMessage.sanitizeDisplayMessage(message), fix: phoneFix, place: place
+        // RHOBEAR's own finished sentence: signed out, no credit, not open yet.
+        sentence: VoiceCallUserMessage.sanitizeDisplayMessage(message), fix: .chooseProvider, place: nil
       )
     }
     if case .server = route {

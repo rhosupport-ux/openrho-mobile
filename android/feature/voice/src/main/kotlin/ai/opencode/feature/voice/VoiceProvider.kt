@@ -414,6 +414,8 @@ data class VoiceCallDiagnosis(
                 return VoiceCallDiagnosis(missingKey(reason.engine), VoiceCallFix.setUpOnIPhone, null)
             }
             if (route == VoiceRoute.OnDevice) return VoiceCallDiagnosis(message, VoiceCallFix.chooseProvider, null)
+            // RHOBEAR's own finished sentence: signed out, no credit, not open yet.
+            if (route == VoiceRoute.serverRhoOmni) return VoiceCallDiagnosis(voiceFailureDisplayText(message), VoiceCallFix.chooseProvider, null)
             if (route is VoiceRoute.Server) {
                 val lowered = message.lowercase()
                 val sentence = when {

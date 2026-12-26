@@ -20,6 +20,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.serialization.json.JsonObject
 
 private typealias Action = VoiceFeature.Action
 private typealias State = VoiceFeature.State
@@ -150,9 +151,11 @@ internal fun VoiceFeature.delegateToDelegator(
     callID: String,
     onCall: Boolean = false,
     rawFraming: String? = null,
+    /** Omni: Rho has thought already and names the one thing to do (`RhoOmniChats`). */
+    chats: VoiceCallEvent.FunctionCall? = null,
 ): Reduced<State, Action> {
     val apiKey = state.activeEngine?.let { state.callAPIKey(it) }?.trim() ?: ""
-    if (!onCall && apiKey.isEmpty()) {
+    if (!onCall && chats == null && apiKey.isEmpty()) {
         return Reduced(state, completeFunction(callID, VoiceHandoff.failure("No OpenAI API key.")))
     }
     val isVerify = callID.startsWith("client_verify_")
@@ -167,7 +170,7 @@ internal fun VoiceFeature.delegateToDelegator(
     } else {
         userRequest.ifEmpty { promisedClaim?.let { "Voice promised: \"$it\"" } ?: "" }
     }
-    if (!onCall && request.isEmpty()) {
+    if (!onCall && chats == null && request.isEmpty()) {
         next = next.copy(tail = next.tail.release(capture))
         return Reduced(next, completeFunction(callID, VoiceHandoff.failure(VoiceHandoff.nothingNewToSend)))
     }
@@ -238,7 +241,7 @@ internal fun VoiceFeature.delegateToDelegator(
     val viewingText = delegatorContext(next, otherRequests = maxOf(0, next.delegatorWork.size - 1))
     val text = VoiceDelegator.requestText(viewing = viewingText, conversation = next.tail.lines, request = request)
     val previous = next.delegatorResponseID
-    if (recorder != null && log != null) recorder.note(log, VoiceCallLog.Note.Kind.received, text)
+    if (recorder != null && log != null) recorder.note(log, VoiceCallLog.Note.Kind.received, chats?.let { "${it.name} ${it.arguments}" } ?: text)
     val client = dependency(OpenCodeClient)
     val delegator = dependency(VoiceDelegatorClient)
     val voiceCall = dependency(VoiceCallClient)
@@ -324,7 +327,12 @@ internal fun VoiceFeature.delegateToDelegator(
         )
         val result: Result<VoiceDelegator.Outcome> = try {
             Result.success(
-                if (onCall) {
+                if (chats != null) {
+                    val output = chatsAnswer(chats, start.draftDirectory, workspace.tools)
+                    if (isCancelled()) return@run
+                    voiceCall.completeFunction(callID, output)
+                    VoiceDelegator.Outcome(reply = "", responseID = null, unanswered = tracked.toList(), spoken = true)
+                } else if (onCall) {
                     delegator.runOnCall(delegationID = callID, rounds = voiceCall.delegatorRounds, tools = workspace.tools)
                 } else {
                     delegator.run(apiKey = apiKey, request = text, previousResponseID = previous, tools = workspace.tools)
@@ -342,6 +350,24 @@ internal fun VoiceFeature.delegateToDelegator(
         send(VoiceFeature.Action.DelegatorFinished(callID, result))
     }.cancellable(VoiceFeature.CancelID.WorkCall(callID), cancelInFlight = true)
     return Reduced(next, effect)
+}
+
+/** Rho hears a reason in words, never silence: what went wrong is part of the answer. */
+private suspend fun chatsAnswer(call: VoiceCallEvent.FunctionCall, directory: String, tools: VoiceDelegatorTools): String = try {
+    RhoOmniChats.run(call.name, call.arguments as? JsonObject ?: JsonObject(emptyMap()), directory) { name, arguments ->
+        tools.run(VoiceDelegator.ToolCall(call.callID, name, arguments.toString()))
+    }
+} catch (error: CancellationException) {
+    throw error
+} catch (error: Exception) {
+    RhoOmniChats.failure(error.asClientError().message ?: "It didn’t work.")
+}
+
+/** A result out loud: Rho gets the chat's own words, the other voices a finished notice. */
+private suspend fun VoiceCallClient.say(effect: ReplyWatch.Effect.Announce, state: State) {
+    if (state.activeEngine != VoiceEngine.rhobearOmni) return announce(sessionID = effect.sessionID, promptIDs = effect.promptIDs, text = effect.text)
+    val done = state.replyWatch.completed.lastOrNull { it.promptID in effect.promptIDs } ?: return
+    chatAnswered(done.sessionID, done.title, (done.outcome as? ReplyWatch.Outcome.Replied)?.reply ?: done.outcome.contextSummary)
 }
 
 /**
@@ -367,7 +393,7 @@ internal fun answerThenRelease(
         voiceCall.completeFunction(callID, output)
         for (announcement in announcements) {
             if (isCancelled()) return@run
-            voiceCall.announce(sessionID = announcement.sessionID, promptIDs = announcement.promptIDs, text = announcement.text)
+            voiceCall.say(announcement, state)
         }
     }
     return Effect.merge(runReplyWatch(bookkeeping, state), speech.cancellable(VoiceFeature.CancelID.CallScope))
@@ -409,7 +435,7 @@ internal fun runReplyWatch(effects: List<ReplyWatch.Effect>, state: State): Effe
             }
             is ReplyWatch.Effect.Announce -> tcaEffects += Effect.run {
                 if (isCancelled()) return@run
-                voiceCall.announce(sessionID = effect.sessionID, promptIDs = effect.promptIDs, text = effect.text)
+                voiceCall.say(effect, state)
             }
             is ReplyWatch.Effect.CancelWireAnnouncements -> tcaEffects += Effect.run { voiceCall.cancelPendingAnnouncements(effect.promptIDs) }
             is ReplyWatch.Effect.ExpireDeferral -> tcaEffects += Effect.run<Action> { send ->

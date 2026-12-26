@@ -12,7 +12,7 @@ struct VoiceRouteTests {
   let session = OpenCodeSession(id: "route", title: "Routing", projectID: "p", directory: "/project", updatedAt: .distantPast)
 
   /// 384 combinations. Expected precedence is tabulated independently of the resolver:
-  /// RHOBEAR Omni waits for its server and runs as GPT-Live;
+  /// RHOBEAR Omni always at RHOBEAR, whatever the computer and the keys are;
   /// Grok always phone; active Gemini always server; a broker whose support is
   /// supported/undetermined owns remaining OpenAI; confirmed 404 falls back.
   @Test func completePrecedenceTable() {
@@ -25,6 +25,8 @@ struct VoiceRouteTests {
               for xai in [false, true] {
                 let expected: VoiceRoute
                 switch (engine, enabled, provider, support) {
+                case (.rhobearOmni, _, _, _):
+                  expected = .server(.rhobearOmni)
                 case (.grok, _, _, _):
                   expected = xai ? .phoneKey(.grok) : .unavailable(.missingPhoneKey(.grok))
                 case (_, true, .geminiLive, .unsupported):
@@ -34,8 +36,7 @@ struct VoiceRouteTests {
                 case (_, true, _, .unknown), (_, true, _, .checking), (_, true, _, .supported):
                   expected = .server(.openAI(engine == .realtime ? .realtime : .gptLive))
                 default:
-                  let runs = engine == .rhobearOmni ? .gptLive : engine
-                  expected = openAI ? .phoneKey(runs) : .unavailable(.missingPhoneKey(runs))
+                  expected = openAI ? .phoneKey(engine) : .unavailable(.missingPhoneKey(engine))
                 }
                 let route = VoiceRoute.resolve(
                   selectedEngine: engine,
@@ -54,23 +55,38 @@ struct VoiceRouteTests {
     #expect(count == 384)
   }
 
-  /// Nobody can pick RHOBEAR Omni until its server answers; its session is ready for that day.
-  @Test func rhoOmniIsNotOfferedYet() {
+  /// Nobody can pick RHOBEAR Omni before RHOBEAR offers it to their account.
+  @Test func rhoOmniIsNamedOnlyWhileItIsOffered() {
     #expect(!VoiceProvider.callable.contains(.rhobear))
-    #expect(VoiceEngine.rhobearOmni.offered == .gptLive)
+    @Shared(.rhoVoiceOffer) var offer
+    @Shared(.rhoVoice) var picked
+    defer {
+      $offer.withLock { $0 = nil }
+      $picked.withLock { $0 = "" }
+    }
+    var settings = VoiceSettingsFeature.State(server: server)
+    #expect(!settings.pickableEngines.contains(.rhobearOmni))
+    $offer.withLock { $0 = RhoVoiceOffer(voices: [RhoVoice(id: "v1", title: "Alba")]) }
+    #expect(settings.pickableEngines.last == .rhobearOmni)
+    settings.$voiceEngine.withLock { $0 = .rhobearOmni }
+    defer { settings.$voiceEngine.withLock { $0 = .gptLive } }
+    #expect(settings.keySource == .rhobear)
+    #expect(settings.talkVoice == "Automatic")
+    $picked.withLock { $0 = "v1" }
+    #expect(settings.talkVoice == "Alba")
+    $offer.withLock { $0 = RhoVoiceOffer(voices: []) }
+    #expect(settings.talkVoice == "Automatic", "A voice taken off the list is Rho's own again")
     // Its session negotiates on its own, not through the server.
     let route = VoiceRoute.server(.rhobearOmni)
     let config = route.sessionConfig(
       voice: .marin, context: VoiceInstructions.Context(
         sessionTitle: "T", directoryName: "d", recentMessages: [], previousTail: [], previousEndedAt: nil
       ),
-      isAtEar: false, server: server, sessionID: session.id
+      isAtEar: false, server: server
     )
     #expect(config.engine == .rhobearOmni)
     #expect(config.serverVoice == nil)
-    #expect(config.rhoTargetServerID == VoiceDelegatorWorkspace.serverID(server))
-    #expect(config.rhoTargetSessionID == session.id)
-    #expect(config.model == RealtimeSessionConfig.rhoDefaultModel)
+    #expect(config.model == "rhobear-omni")
   }
 
   /// Restores the real shared values, including any prior test's values.

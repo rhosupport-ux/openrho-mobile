@@ -31,8 +31,7 @@ class VoiceCallHost {
     suspend fun start(apiKey: String, config: RealtimeSessionConfig, realtime: RealtimeClient, live: LiveClient,
         gemini: GeminiLiveClient = GeminiLiveClient.testValue, audio: VoiceAudioClient,
         omni: RhoOmniClient = dependency(RhoOmniClient),
-        omniCatalog: RhoVoiceCatalogClient = dependency(RhoVoiceCatalogClient),
-        omniAccount: RhoAccountClient = dependency(RhoAccountClient)): Flow<VoiceCallEvent> = withContext(dispatcher) {
+        omniCatalog: RhoVoiceCatalogClient = dependency(RhoVoiceCatalogClient)): Flow<VoiceCallEvent> = withContext(dispatcher) {
         val attemptID = dependency(UuidClient).next()
         startingAttemptID = attemptID; pendingAtEar = null
         endCurrent()
@@ -57,7 +56,7 @@ class VoiceCallHost {
             }
             VoiceEngine.rhobearOmni -> {
                 val coordinator = RhoOmniCallCoordinator()
-                launch(coordinator) { coordinator.start(initial, omni, omniCatalog, omniAccount, audio) }
+                launch(coordinator) { coordinator.start(initial, omni, omniCatalog, audio) }
             }
             null -> throw ServerVoiceError.InvalidResponse
         }
@@ -101,6 +100,10 @@ class VoiceCallHost {
             else -> Unit
         }
     }
+    suspend fun chatAnswered(chat: String, title: String, text: String) = withContext(dispatcher) {
+        (current as? RhoOmniCallCoordinator)?.chatAnswered(chat, title, text)
+        Unit
+    }
     suspend fun cancelPendingAnnouncements(promptIDs: List<String>) = withContext(dispatcher) { (current as? LiveCallCoordinator)?.cancelPendingAnnouncements(promptIDs); Unit }
     suspend fun closeDelegation(callID: String, reason: VoiceDelegationCloseReason) = withContext(dispatcher) {
         free?.closeDelegation(callID)
@@ -108,10 +111,6 @@ class VoiceCallHost {
         Unit
     }
     suspend fun retarget() = withContext(dispatcher) { coordinator?.retarget(); Unit }
-    suspend fun retarget(target: RhoOmniOptions) = withContext(dispatcher) {
-        (current as? RhoOmniCallCoordinator)?.retarget(target)
-        Unit
-    }
     suspend fun setMuted(muted: Boolean) = withContext(dispatcher) {
         free?.setMuted(muted)
         coordinator?.setMuted(muted)

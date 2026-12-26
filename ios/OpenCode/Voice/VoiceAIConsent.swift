@@ -79,11 +79,13 @@ struct VoiceAIConsentSheet: View {
   /// How the audio gets there. The answer covers every later call to this
   /// provider, and the route can change with the Voice settings or with what
   /// the server turns out to offer, so OpenAI's names both ways and claims
-  /// neither. Google's key is only ever on the computer.
+  /// neither. Google's key is only ever on the computer; RHOBEAR is called directly.
   static func way(_ provider: ServerVoiceProvider) -> String {
-    provider == .openAI
-      ? "It goes straight from this \(ThisDevice.name) or through OpenRho on your computer, depending on your Voice settings."
-      : "It goes through OpenRho on your computer."
+    switch provider {
+    case .openAI: "It goes straight from this \(ThisDevice.name) or through OpenRho on your computer, depending on your Voice settings."
+    case .rhobear: "It goes straight from this \(ThisDevice.name)."
+    default: "It goes through OpenRho on your computer."
+    }
   }
 
   /// What a call is, for someone who has never made one. The Talk sheet says it too.
@@ -105,12 +107,7 @@ struct VoiceAIConsentSheet: View {
           .font(.title2.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Text(Self.liveAudio)
-        // Rho Omni reaches RHOBEAR's own voice gateway directly.
-        if provider == .rhobear {
-          Text("Voice calls send your microphone audio to your configured RHOBEAR voice gateway, so it can hear you and answer. RHOBEAR handles it under its own privacy policy.")
-        } else {
-          Text("Voice calls send your microphone audio to \(company), so it can hear you and answer. \(Self.way(provider)) \(company) handles it under its own privacy policy.")
-        }
+        Text("Voice calls send your microphone audio to \(company), so it can hear you and answer. \(Self.way(provider)) \(company) handles it under its own privacy policy.")
         Text("Dictation stays on this \(ThisDevice.name). You can turn Voice off in Settings at any time.")
           .foregroundStyle(.secondary)
         Link("Privacy Policy", destination: AppLinks.privacyPolicy)

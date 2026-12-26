@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Die Adresse des Sprachdienstes ist ungültig.</string>
     <string name="voice_error_connection_lost">Die Sprachverbindung wurde unterbrochen.</string>
     <string name="voice_error_connection_closed">Die Sprachverbindung ist geschlossen.</string>
+    <string name="voice_omni_sign_in">Melde dich mit RHOBEAR an, um mit Omni zu sprechen.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ist noch nicht offen.</string>
     <string name="voice_error_connection_setup">Die Sprachverbindung konnte nicht hergestellt werden.</string>
     <string name="voice_error_safety_filter">Ein Sicherheitsfilter hat den Sprachanruf beendet.</string>
     <string name="voice_error_audio_reset">Audio wurde vom System zurückgesetzt. Starte den Anruf erneut.</string>

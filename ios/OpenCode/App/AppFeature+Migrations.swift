@@ -18,12 +18,15 @@ extension AppFeature {
   }
 
   /// A pick an earlier build left of a model this build doesn't offer becomes GPT-Live, so Settings
-  /// shows what a call runs on. The address and token RHOBEAR Omni once asked for leave the keychain.
+  /// shows what a call runs on; so does RHOBEAR Omni with nobody signed in. The address and token
+  /// Omni once asked for leave the keychain.
   private func leaveEnginesNotOffered() {
     // Reading a preference saves its default: a fresh install has no pick to leave.
     if defaultAppStorage.object(forKey: "voice-engine") != nil {
       @Shared(.voiceEngine) var voiceEngine = .gptLive
-      if voiceEngine != voiceEngine.offered { $voiceEngine.withLock { $0 = $0.offered } }
+      @Shared(.rhobearAccount) var account
+      let kept: VoiceEngine = voiceEngine == .rhobearOmni && account == nil ? .gptLive : voiceEngine.offered
+      if voiceEngine != kept { $voiceEngine.withLock { $0 = kept } }
     }
     @Shared(.rhoVoiceCredential) var credential
     if credential != .empty { $credential.withLock { $0 = .empty } }
@@ -179,5 +182,19 @@ extension AppFeature.State {
       $watermarks.withLock { $0 = SessionSeenWatermarks() }
     }
     defaults.removeObject(forKey: key)
+  }
+}
+
+/// What RHOBEAR Omni once asked for, kept only to be taken out of the keychain.
+nonisolated private struct RhoVoiceCredential: Codable, Equatable, Sendable {
+  var gateway: String
+  var token: String?
+
+  static let empty = Self(gateway: "", token: nil)
+}
+
+private extension SharedKey where Self == KeychainKey<RhoVoiceCredential>.Default {
+  static var rhoVoiceCredential: Self {
+    Self[.keychain("rhobear-voice-credential"), default: .empty]
   }
 }

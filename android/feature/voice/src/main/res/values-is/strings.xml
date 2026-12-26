@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Heimilisfang raddþjónustunnar er ógilt.</string>
     <string name="voice_error_connection_lost">Raddtengingin rofnaði.</string>
     <string name="voice_error_connection_closed">Raddtengingin er lokuð.</string>
+    <string name="voice_omni_sign_in">Skráðu þig inn með RHOBEAR til að tala við Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni er ekki opið enn.</string>
     <string name="voice_error_connection_setup">Ekki tókst að koma á raddtengingu.</string>
     <string name="voice_error_safety_filter">Öryggissía lauk raddsímtalinu.</string>
     <string name="voice_error_audio_reset">Kerfið endurstillti hljóðið. Byrjaðu símtalið aftur.</string>

@@ -146,6 +146,8 @@
     <string name="voice_error_service_address_invalid">Địa chỉ dịch vụ giọng nói không hợp lệ.</string>
     <string name="voice_error_connection_lost">Đã mất kết nối thoại.</string>
     <string name="voice_error_connection_closed">Kết nối thoại đã đóng.</string>
+    <string name="voice_omni_sign_in">Đăng nhập bằng RHOBEAR để nói chuyện với Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni chưa mở.</string>
     <string name="voice_error_connection_setup">Không thể thiết lập kết nối thoại.</string>
     <string name="voice_error_safety_filter">Bộ lọc an toàn đã kết thúc cuộc gọi thoại.</string>
     <string name="voice_error_audio_reset">Hệ thống đã đặt lại âm thanh. Hãy bắt đầu lại cuộc gọi.</string>

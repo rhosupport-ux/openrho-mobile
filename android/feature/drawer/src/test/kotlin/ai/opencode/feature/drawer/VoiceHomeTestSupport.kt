@@ -107,7 +107,7 @@ internal object VoiceHomeTestSupport {
         submitDelegatorInput: suspend (String, List<VoiceDelegator.InputItem>) -> Boolean = this.submitDelegatorInput,
         updateDelegatorInstructions: suspend (String) -> Unit = this.updateDelegatorInstructions,
     ) = VoiceCallClient(
-        start, startFree, hearSession, hush, completeFunction, noteProgressActivity, stopProgressLine, announce, cancelPendingAnnouncements, closeDelegation,
+        start, startFree, hearSession, hush, completeFunction, noteProgressActivity, stopProgressLine, announce, chatAnswered, cancelPendingAnnouncements, closeDelegation,
         retarget, setMuted, setAtEar, updateInstructions, end, delegatorRound, submitDelegatorInput, updateDelegatorInstructions,
     )
 

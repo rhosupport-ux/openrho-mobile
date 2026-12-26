@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">वॉइस सेवा का पता अमान्य है।</string>
     <string name="voice_error_connection_lost">वॉइस कनेक्शन टूट गया।</string>
     <string name="voice_error_connection_closed">वॉइस कनेक्शन बंद है।</string>
+    <string name="voice_omni_sign_in">Omni से बात करने के लिए RHOBEAR से साइन इन करें।</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni अभी शुरू नहीं हुआ है।</string>
     <string name="voice_error_connection_setup">वॉइस कनेक्शन सेट अप नहीं हो सका।</string>
     <string name="voice_error_safety_filter">सुरक्षा फ़िल्टर ने वॉइस कॉल खत्म कर दी।</string>
     <string name="voice_error_audio_reset">सिस्टम ने ऑडियो रीसेट कर दिया। कॉल फिर से शुरू करें।</string>

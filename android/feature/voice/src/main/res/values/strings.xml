@@ -108,6 +108,8 @@
     <!-- Voice key source -->
     <string name="voice_key_source_server_row_title">Key on Your Computer</string>
     <string name="voice_key_source_phone_footer">Calls use your own OpenAI or xAI key.</string>
+    <string name="voice_key_source_rhobear_row_title">RHOBEAR Account</string>
+    <string name="voice_key_source_rhobear_footer">Calls use your RHOBEAR account.</string>
     <string name="voice_key_source_server_footer">Calls use your computer’s %1$s key.</string>
     <string name="voice_key_source_opencode_footer">Calls are billed to the account your computer is signed in to.</string>
 
@@ -148,6 +150,8 @@
     <string name="voice_error_service_address_invalid">The voice service address is invalid.</string>
     <string name="voice_error_connection_lost">The voice connection was lost.</string>
     <string name="voice_error_connection_closed">The voice connection is closed.</string>
+    <string name="voice_omni_sign_in">Sign in with RHOBEAR to talk with Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni isn’t open yet.</string>
     <string name="voice_error_connection_setup">The voice connection couldn\'t be set up.</string>
     <string name="voice_error_safety_filter">A safety filter ended the voice call.</string>
     <string name="voice_error_audio_reset">Audio was reset by the system. Start the call again.</string>

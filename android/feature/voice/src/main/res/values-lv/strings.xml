@@ -150,6 +150,8 @@
     <string name="voice_error_service_address_invalid">Balss pakalpojuma adrese nav derīga.</string>
     <string name="voice_error_connection_lost">Balss savienojums pārtrūka.</string>
     <string name="voice_error_connection_closed">Balss savienojums ir slēgts.</string>
+    <string name="voice_omni_sign_in">Pierakstieties ar RHOBEAR, lai runātu ar Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni vēl nav atvērts.</string>
     <string name="voice_error_connection_setup">Neizdevās izveidot balss savienojumu.</string>
     <string name="voice_error_safety_filter">Drošības filtrs pārtrauca balss zvanu.</string>
     <string name="voice_error_audio_reset">Sistēma atiestatīja audio. Sāc zvanu vēlreiz.</string>

@@ -195,6 +195,12 @@ interface VoiceExternalAudioControl {
     fun stop()
 }
 
+/** The microphone and speaker of a WebRTC call, whichever library brings them. */
+interface VoiceRTCHardware : VoiceExternalAudioControl {
+    var engine: VoiceAudioEngine?
+    fun activate()
+}
+
 /** Debug lab supplies synthetic input/preroll without depending on a future lab type. */
 interface VoiceAudioLabHooks {
     val isScriptedDemo: Boolean get() = false

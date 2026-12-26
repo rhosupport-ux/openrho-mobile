@@ -109,7 +109,9 @@ struct VoiceSpeaksSections: View {
   @State private var name: String?
 
   var body: some View {
-    if let talkVoice = store.talkVoice {
+    if store.pageEngine == .rhobearOmni {
+      RhoVoiceSection(store: store, send: send)
+    } else if let talkVoice = store.talkVoice {
       Section("In a live talk") {
         NavigationLink {
           CallVoicePicker(store: store, send: send)
@@ -179,6 +181,28 @@ struct VoiceSpeaksSections: View {
     reads
       ? "Every finished answer in the chat you look at is read by itself. A tap on the speaker under it stops it. Free, your \(ThisDevice.name) already has the voices."
       : "Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices."
+  }
+}
+
+/// The voices RHOBEAR lists for Omni, with the name its licence asks for.
+private struct RhoVoiceSection: View {
+  let store: StoreOf<VoiceSettingsFeature>
+  var send: (HomeFeature.SettingsAction) -> Void
+  @Shared(.rhoVoice) private var picked
+
+  var body: some View {
+    Section {
+      Picker("Voice", selection: Binding(get: { store.state.pickedRhoVoice?.id ?? "" }, set: { id in $picked.withLock { $0 = id } })) {
+        Text("Automatic").tag("")
+        ForEach(store.rhoVoiceOffer?.voices ?? []) { Text($0.name).tag($0.id) }
+      }
+      .accessibilityIdentifier("rho-voice-picker")
+      CallWaitsNote(.voice) { send(.restartCall) }
+    } header: {
+      Text("In a live talk")
+    } footer: {
+      if let credit = store.state.pickedRhoVoice?.credit { Text(credit) }
+    }
   }
 }
 

@@ -152,6 +152,8 @@
     <string name="voice_error_service_address_invalid">Netinkamas balso paslaugos adresas.</string>
     <string name="voice_error_connection_lost">Balso ryšys nutrūko.</string>
     <string name="voice_error_connection_closed">Balso ryšys uždarytas.</string>
+    <string name="voice_omni_sign_in">Prisijunkite su RHOBEAR, kad kalbėtumėte su Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni dar neatidarytas.</string>
     <string name="voice_error_connection_setup">Nepavyko užmegzti balso ryšio.</string>
     <string name="voice_error_safety_filter">Saugos filtras nutraukė balso skambutį.</string>
     <string name="voice_error_audio_reset">Sistema iš naujo nustatė garsą. Pradėkite skambutį dar kartą.</string>

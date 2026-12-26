@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Het adres van de spraakdienst is ongeldig.</string>
     <string name="voice_error_connection_lost">De spraakverbinding is verbroken.</string>
     <string name="voice_error_connection_closed">De spraakverbinding is gesloten.</string>
+    <string name="voice_omni_sign_in">Meld je aan met RHOBEAR om met Omni te praten.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni is nog niet open.</string>
     <string name="voice_error_connection_setup">De spraakverbinding kon niet worden opgezet.</string>
     <string name="voice_error_safety_filter">Een veiligheidsfilter heeft de spraakoproep beëindigd.</string>
     <string name="voice_error_audio_reset">Het systeem heeft de audio opnieuw ingesteld. Start de oproep opnieuw.</string>

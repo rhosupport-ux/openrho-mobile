@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Äänipalvelun osoite on virheellinen.</string>
     <string name="voice_error_connection_lost">Ääniyhteys katkesi.</string>
     <string name="voice_error_connection_closed">Ääniyhteys on suljettu.</string>
+    <string name="voice_omni_sign_in">Kirjaudu RHOBEARilla, niin voit puhua Omnin kanssa.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ei ole vielä avoinna.</string>
     <string name="voice_error_connection_setup">Ääniyhteyden muodostus epäonnistui.</string>
     <string name="voice_error_safety_filter">Turvasuodatin päätti äänipuhelun.</string>
     <string name="voice_error_audio_reset">Järjestelmä nollasi äänen. Aloita puhelu uudelleen.</string>

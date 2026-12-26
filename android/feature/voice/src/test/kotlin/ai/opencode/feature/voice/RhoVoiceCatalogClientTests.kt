@@ -2,14 +2,17 @@
 package ai.opencode.feature.voice
 
 import ai.opencode.core.dependencies.DependencyValues
+import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.sharing.shared
-import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccount
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
+import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
@@ -17,193 +20,80 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Test
-import java.time.Instant
 
-/**
- * The paired server's omni catalog and session routes (`/v1/voice/…`,
- * OPENRHO-NATIVE-VOICE-OMNI-ENGINEERING.md §8) and the account voice
- * entitlement boundary (§12). Parsers never invent availability: unknown
- * stays unknown, a 404 list route is an empty catalog, and refusals keep
- * their status.
- */
+/** Omni at `api.rhobear.ai` with the phone's own account; anything but a list keeps it hidden. */
 class RhoVoiceCatalogClientTests {
-    private fun bytes(text: String): ByteArray = text.trimIndent().toByteArray()
+    private val asked = mutableListOf<Request>()
 
-    @Test fun openAPIDetectsTheOmniSessionRoute() {
-        val supported = bytes(
-            """
-            {
-              "openapi": "3.1.0",
-              "paths": {
-                "/api/info": { "get": {} },
-                "/v1/voice/session": { "post": {} }
-              }
-            }
-            """,
-        )
-        assertEquals(ServerVoiceSupport.supported, RhoVoiceSupportDetector.support(supported))
-        val missing = bytes("""{ "openapi": "3.1.0", "paths": { "/api/info": { "get": {} } } }""")
-        assertEquals(ServerVoiceSupport.unsupported, RhoVoiceSupportDetector.support(missing))
-        assertEquals(ServerVoiceSupport.unknown, RhoVoiceSupportDetector.support(ByteArray(0)))
-        assertEquals(ServerVoiceSupport.unknown, RhoVoiceSupportDetector.support(bytes("not json")))
-        assertEquals(ServerVoiceSupport.unknown, RhoVoiceSupportDetector.support(bytes("""{"openapi":"3.1.0"}""")))
-    }
-
-    @Test fun modelsParseWithAvailabilityAndEntitlement() {
-        val answer = RhoVoiceCatalog.models(
-            bytes(
-                """
-                {
-                  "data": {
-                    "models": [
-                      { "id": "omni-alpha", "name": "Omni Alpha", "available": true, "entitlement": "included" },
-                      { "id": "omni-beta", "name": "Omni Beta", "available": false, "entitlement": "upgrade" }
-                    ]
-                  }
-                }
-                """,
-            ),
-        )
-        assertEquals(2, answer.size)
-        assertEquals(RhoVoiceModel(id = "omni-alpha", name = "Omni Alpha", available = true, entitlement = "included"), answer[0])
-        assertEquals(RhoVoiceModel(id = "omni-beta", name = "Omni Beta", available = false, entitlement = "upgrade"), answer[1])
-        assertTrue(RhoVoiceCatalog.offersOmni(answer))
-        assertFalse(RhoVoiceCatalog.offersOmni(listOf(answer[1])))
-        assertFalse(RhoVoiceCatalog.offersOmni(emptyList()))
-    }
-
-    @Test fun voicesParseWithAvailability() {
-        val voices = RhoVoiceCatalog.voices(
-            bytes(
-                """
-                {
-                  "data": {
-                    "voices": [
-                      { "id": "rho-calm", "name": "Calm", "available": true },
-                      { "id": "rho-bright", "available": false }
-                    ]
-                  }
-                }
-                """,
-            ),
-        )
-        assertEquals(
-            listOf(
-                RhoVoice(id = "rho-calm", name = "Calm", available = true),
-                RhoVoice(id = "rho-bright", name = null, available = false),
-            ),
-            voices,
-        )
-    }
-
-    @Test fun sessionEnvelopeReadsTheWebsocketTransport() {
-        val session = RhoVoiceSessionEnvelope.parse(
-            bytes(
-                """
-                {
-                  "data": {
-                    "voiceSessionID": "vs_1",
-                    "expiresAt": 2000000000,
-                    "transport": { "type": "websocket", "url": "wss://server.local/v1/voice/ws", "token": "tok_1" }
-                  }
-                }
-                """,
-            ),
-        )
-        assertEquals("vs_1", session.voiceSessionID)
-        assertEquals(RhoOmniTarget(url = "wss://server.local/v1/voice/ws", token = "tok_1"), session.transport)
-        assertEquals(Instant.ofEpochSecond(2_000_000_000), session.expiresAt)
-    }
-
-    @Test fun sessionEnvelopeRejectsOtherTransportsAndMissingFields() {
-        for (bad in listOf(
-            """{"data":{"voiceSessionID":"vs_1","transport":{"type":"webrtc","sdp":"x"}}}""",
-            """{"data":{"voiceSessionID":"vs_1","transport":{"type":"websocket","url":"wss://x"}}}""",
-            """{"data":{"transport":{"type":"websocket","url":"wss://x","token":"t"}}}""",
-            """{"voiceSessionID":"vs_1"}""",
-            """not json""",
-        )) {
-            try {
-                RhoVoiceSessionEnvelope.parse(bytes(bad))
-                fail("Expected rejection: $bad")
-            } catch (_: IllegalArgumentException) {
-            }
-        }
-    }
-
-    @Test fun refusalsKeepTheirStatusAndMessage() {
-        assertEquals(RhoVoiceError.UnsupportedRoute, RhoVoiceError.fromHTTPResponse(404, ByteArray(0)))
-        val quota = bytes("""{"error":{"message":"Voice needs the Omni plan."}}""")
-        assertEquals(
-            RhoVoiceError.Rejected(status = 402, message = "Couldn’t start voice: Voice needs the Omni plan."),
-            RhoVoiceError.fromHTTPResponse(402, quota),
-        )
-        assertEquals(
-            RhoVoiceError.Rejected(status = 503, message = "Couldn’t start voice (HTTP 503)."),
-            RhoVoiceError.fromHTTPResponse(503, ByteArray(0)),
-        )
-    }
-
-    @Test fun entitlementParsesAllowedPlanAndRenewal() {
-        val entitlement = RhoAccountEntitlement.parse(
-            bytes(
-                """
-                {
-                  "data": {
-                    "voice": { "allowed": true, "plan": "omni", "renewURL": "https://account.example/renew" }
-                  }
-                }
-                """,
-            ),
-        )
-        assertEquals(
-            RhoVoiceEntitlement(allowed = true, plan = "omni", renewURL = "https://account.example/renew"),
-            entitlement,
-        )
-        val denied = RhoAccountEntitlement.parse(bytes("""{"data":{"voice":{"allowed":false}}}"""))
-        assertEquals(RhoVoiceEntitlement(allowed = false), denied)
-        // Anything unreadable is unknown, never a silent allow or deny.
-        assertNull(RhoAccountEntitlement.parse(bytes("not json")))
-        assertNull(RhoAccountEntitlement.parse(bytes("""{"data":{}}""")))
-    }
-
-    @Test fun sessionRequestBodyOmitsNullChoices() {
-        val bare = RhoVoiceSessionRequest().json
-        assertNull(bare["model"])
-        assertNull(bare["voice"])
-        val chosen = RhoVoiceSessionRequest(model = "omni-alpha", voice = "rho-calm").json
-        assertEquals("omni-alpha", chosen["model"]?.stringValue)
-        assertEquals("rho-calm", chosen["voice"]?.stringValue)
-    }
-
-    @Test fun resumePostsAnExplicitEmptyBodyToTheLiveTransport() = runBlocking {
-        val server = OpenCodeServer(url = "http://127.0.0.1:4096", username = "", password = "")
-        var method: String? = null
-        var path: String? = null
-        var bodySize: Long? = null
-        val transport = OkHttpClient.Builder().addInterceptor(Interceptor { chain ->
-            val request = chain.request()
-            method = request.method
-            path = request.url.encodedPath
-            bodySize = request.body?.let { body ->
-                Buffer().also(body::writeTo).size
-            }
-            val payload = """{"data":{"voiceSessionID":"vs_1","transport":{"type":"websocket","url":"wss://server.local/voice","token":"tok"}}}"""
-            Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK")
-                .body(payload.toResponseBody("application/json".toMediaType())).build()
-        }).build()
+    /** One request against the live client, signed in unless [account] says otherwise. */
+    private fun <T> ask(status: Int, body: String, account: RhobearAccount? = RhobearAccount("tok"), block: suspend RhoVoiceCatalogClient.() -> T): T {
+        val http = OkHttpClient.Builder().addInterceptor(
+            Interceptor { chain ->
+                asked += chain.request()
+                Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(status).message("")
+                    .body(body.toResponseBody("application/json".toMediaType())).build()
+            },
+        ).build()
         val values = DependencyValues.testing().update {
-            this[OpenCodeTransport] = OpenCodeTransport(transport, transport, transport, transport)
+            this[SharedStore] = SharedStore.inMemory()
+            this[OpenCodeTransport] = OpenCodeTransport(http, http, http, http)
         }
-        val resumed = DependencyValues.withValues(values) {
-            runBlocking { RhoVoiceCatalogClient.liveValue.resumeSession(server, "vs_1") }
+        return DependencyValues.withValues(values) {
+            shared(ServerSharedKeys.rhobearAccount).set(account)
+            runBlocking { RhoVoiceCatalogClient.liveValue.block() }
         }
-        assertEquals("vs_1", resumed.voiceSessionID)
-        assertEquals("POST", method)
-        assertEquals("/v1/voice/session/vs_1/resume", path)
-        assertEquals(0L, bodySize)
+    }
+
+    private fun sent(request: Request): String = Buffer().also { request.body?.writeTo(it) }.readUtf8()
+
+    @Test fun omniShowsOnlyOnceItIsOpenToThisAccount() {
+        val open = ask(200, """{"engines":[{"id":"rhobear-omni","title":"RHOBEAR Omni"}],"price":{"line":"…"}}""") { models() }
+        assertEquals(listOf(RhoVoiceModel(id = "rhobear-omni", name = "RHOBEAR Omni")), open)
+        assertTrue(RhoVoiceCatalog.offersOmni(open.orEmpty()))
+        assertEquals("https://api.rhobear.ai/v1/voice/models", asked.single().url.toString())
+        assertEquals("Bearer tok", asked.single().header("Authorization"))
+        for (status in listOf(401, 403, 404, 500)) assertEquals("$status", emptyList<RhoVoiceModel>(), ask(status, "{}") { models() })
+        assertNull("An answer nobody can read says nothing", ask(200, "<html>") { models() })
+        asked.clear()
+        assertEquals(emptyList<RhoVoiceModel>(), ask(200, "{}", account = null) { models() })
+        assertTrue("Signed out, nothing is asked", asked.isEmpty())
+    }
+
+    @Test fun aVoiceNamesWhoSpokeIt() {
+        assertEquals(
+            listOf(RhoVoice(id = "alba", name = "Alba", credit = "Alba, CC BY 4.0"), RhoVoice(id = "carl")),
+            ask(200, """{"voices":[{"id":"alba","title":"Alba","credit":"Alba, CC BY 4.0"},{"id":"carl"}]}""") { voices() },
+        )
+    }
+
+    private val way = """{"session":{"id":"u1","expires_at":1798092000},"transport":{"type":"livekit","url":"wss://r","token":"t","room":"call-u1"},"identity":"caller-u1"}"""
+
+    @Test fun aCallOpensThroughLiveKitAndComesBackByItsID() {
+        val request = RhoVoiceSessionRequest(voice = "alba", tools = listOf("chats.list"))
+        val session = ask(201, way) { createSession(request) }
+        assertEquals(RhoVoiceSession("u1", "wss://r", "t"), session)
+        assertFalse("The way in stays out of every log", session.toString().contains("wss") || session.toString().contains("t,"))
+        assertEquals("""{"engine":"rhobear-omni","transport":"livekit","voice":"alba","tools":["chats.list"]}""", sent(asked.single()))
+        ask(200, way) { resumeSession("u1") }
+        ask(200, "{}") { endSession("u1") }
+        assertEquals(listOf("/v1/voice/session", "/v1/voice/session/u1/resume", "/v1/voice/session/u1/end"), asked.map { it.url.encodedPath })
+        assertEquals(listOf("POST", "POST", "POST"), asked.map { it.method })
+    }
+
+    @Test fun aRefusalKeepsRhobearsOwnSentence() {
+        fun refusal(status: Int, body: String, account: RhobearAccount? = RhobearAccount("tok"), block: suspend RhoVoiceCatalogClient.() -> Unit): RhoVoiceError =
+            try { ask(status, body, account, block); throw AssertionError("Expected a refusal") } catch (error: RhoVoiceError) { error }
+        val open: suspend RhoVoiceCatalogClient.() -> Unit = { createSession(RhoVoiceSessionRequest()) }
+        assertTrue(refusal(200, way, account = null, block = open) is RhoVoiceError.SignIn)
+        assertTrue(refusal(401, "{}", block = open) is RhoVoiceError.SignIn)
+        assertTrue(refusal(404, "", block = open) is RhoVoiceError.NotOpen)
+        assertEquals(
+            RhoVoiceError.Rejected(429, "Many people are talking right now. Try again in a minute."),
+            refusal(429, """{"error":{"code":"busy","message":"Many people are talking right now. Try again in a minute."}}""", block = open),
+        )
+        assertTrue((refusal(410, """{"error":{"code":"call_over","message":"Over."}}""") { resumeSession("u1") } as RhoVoiceError.Rejected).isOver)
+        assertEquals(RhoVoiceError.InvalidResponse, refusal(201, way.replace("livekit", "websocket"), block = open))
     }
 
     @Test fun invalidatingAServerDropsItsModelsAndVoicesAnswersTogether() {

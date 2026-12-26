@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Ses hyzmatynyň salgysy nädogry.</string>
     <string name="voice_error_connection_lost">Ses baglanyşygy kesildi.</string>
     <string name="voice_error_connection_closed">Ses baglanyşygy ýapyldy.</string>
+    <string name="voice_omni_sign_in">Omni bilen gürleşmek üçin RHOBEAR bilen giriň.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni entek açyk däl.</string>
     <string name="voice_error_connection_setup">Ses baglanyşygyny gurup bolmady.</string>
     <string name="voice_error_safety_filter">Howpsuzlyk süzgüji sesli jaňy tamamlady.</string>
     <string name="voice_error_audio_reset">Ulgam ses sazlamalaryny täzeden düzdi. Jaňy täzeden başlaň.</string>
