@@ -205,7 +205,8 @@ extension HomeFeatureTests {
   /// comes back there too: what is written meanwhile is what the call says.
   @Test func aCallKeepsItsStreamInTheBackground() async {
     var (state, session) = homeOnSession()
-    state.sessionDetail?.voice = VoiceFeature.State(server: state.server, session: session)
+    let server = state.server
+    state.sessionDetail?.voice = VoiceFeature.State(server: server, session: session)
     state.isStreaming = true
     state.isEventStreamLive = true
     let opened = LockIsolated(0)
