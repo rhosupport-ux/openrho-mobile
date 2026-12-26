@@ -49,7 +49,7 @@ nonisolated enum VoiceCallCue: String, CaseIterable, Sendable, Codable {
   private static let lookTools: Set = ["read_session", "search_sessions", "websearch", "webfetch"]
   private static let openTools: Set = ["open_session", "ios_voice_open_session", "create_session", "new_session_draft"]
   private static let steerTools: Set = [
-    "send_message", "steer_queued", "interrupt_session", "wait_for_session", "pin_session", "unpin_session",
+    "send_message", "interrupt_session", "wait_for_session", "pin_session", "unpin_session",
     "ios_voice_pin_session", "ios_voice_watch_session", "subagent", "task",
   ]
   private static let stepTools: Set = ["shell", "bash", "read", "edit", "write", "grep", "glob", "apply_patch"]

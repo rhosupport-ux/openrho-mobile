@@ -104,7 +104,7 @@ struct VoiceSessionToolsTests {
     let names = tools.compactMap { $0["name"] as? String }
     for name in [
       "list_sessions", "pin_session", "unpin_session", "new_session_draft", "list_projects", "open_session",
-      "read_session", "send_message", "send_call_log", "list_queued", "steer_queued", "cancel_queued",
+      "read_session", "send_message", "send_call_log", "list_queued", "cancel_queued",
       "list_requests", "reply_permission", "answer_question", "dismiss_question", "end_call",
       "create_session", "wait_for_session", "interrupt_session", "search_sessions", "list_servers",
     ] {
@@ -517,6 +517,7 @@ struct VoiceModelToolsTests {
     let applied = LockIsolated<[String]>([])
     let notes = LockIsolated<[String]>([])
     let prompts = LockIsolated<[String]>([])
+    let isWorking = LockIsolated(false)
   }
 
   private func workspace(
@@ -544,9 +545,8 @@ struct VoiceModelToolsTests {
     client.createSession = { _, directory, _ in
       OpenCodeSession(id: "ses_new", title: "New", projectID: "p", directory: directory, updatedAt: .distantPast)
     }
-    client.moveToBackground = { _, _ in }
-    client.setPendingInputDelivery = { _, _, _, _ in }
-    // Every steer reads its target's requests first: none here.
+    client.isSessionActive = { _, _ in calls.isWorking.value }
+    // Every message reads its target's requests first: none here.
     client.familyPendingRequests = { _, _, _ in OpenCodePendingRequests(permissions: [], forms: []) }
     client.sendDeliveredPrompt = { _, id, _, _ in
       calls.prompts.withValue { $0.append(id) }
@@ -674,25 +674,21 @@ struct VoiceModelToolsTests {
   }
 
   /// A queued message mustn't switch the run it waits behind, as a typed
-  /// queued send doesn't: the pick waits for a steer.
+  /// queued send doesn't: the pick waits until the work is done.
   @Test func aQueuedPromptLeavesTheScreensPickWaiting() async throws {
     let calls = Calls()
     let pick = OpenCodeModelRef(id: "gpt-5.5", providerID: "openai", variant: "xhigh")
     let tools = workspace(calls, viewing: fable, viewingModel: pick)
-    _ = try await object(tools, "send_message", #"{"text":"After this, update the docs","delivery":"queue"}"#)
+    calls.isWorking.setValue(true)
+    let waiting = try await object(tools, "send_message", #"{"text":"After this, update the docs"}"#)
+    #expect(waiting["waits_for_running_work"] as? Bool == true)
     #expect(calls.switched.value == ["prompt ses_fable"])
     #expect(calls.applied.value.isEmpty)
-    _ = try await object(tools, "send_message", #"{"text":"Fix it"}"#)
+    calls.isWorking.setValue(false)
+    let taken = try await object(tools, "send_message", #"{"text":"Fix it"}"#)
+    #expect(taken["waits_for_running_work"] as? Bool == false)
     #expect(calls.switched.value == ["prompt ses_fable", "ses_fable openai/gpt-5.5 xhigh", "prompt ses_fable"])
     #expect(calls.applied.value == ["ses_fable openai/gpt-5.5 xhigh"])
-
-    // Steering the queued message applies the pick first.
-    let steered = Calls()
-    let other = workspace(steered, viewing: fable, viewingModel: pick)
-    _ = try await object(other, "send_message", #"{"text":"After this, update the docs","delivery":"queue"}"#)
-    _ = try await object(other, "steer_queued", #"{"message_id":"msg_1"}"#)
-    #expect(steered.switched.value == ["prompt ses_fable", "ses_fable openai/gpt-5.5 xhigh"])
-    #expect(steered.applied.value == ["ses_fable openai/gpt-5.5 xhigh"])
   }
 
   @Test func switchModelRefusesUnknownModelsAndVariants() async throws {

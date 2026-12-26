@@ -260,6 +260,7 @@ extension HomeFeature.State {
   func hasUnreadWatermark(_ session: OpenCodeSession) -> Bool {
     let key = sessionKey(session.id)
     if manuallyUnreadSessionKeys.contains(key) { return true }
+    if session.isBeside { return false }
     if let idle = session.idleMilliseconds {
       return idle > (session.viewedMilliseconds ?? -1)
     }
@@ -571,6 +572,7 @@ extension HomeFeature.State {
 
     func isUnread(_ session: OpenCodeSession) -> Bool {
       if !manuallyUnreadKeys.isEmpty, manuallyUnreadKeys.contains(key(session.id)) { return true }
+      if session.isBeside { return false }
       if let idle = session.idleMilliseconds {
         return idle > (session.viewedMilliseconds ?? -1)
       }

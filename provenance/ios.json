@@ -1074,6 +1074,48 @@
       ]
     },
     {
+      "id": "ios-talk-while-it-works",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "A talk with a chat at work goes on beside it: its questions are answered in a read-only side chat, the work is never interrupted, and what was said goes along when it is done. The rules, notes and words are a port of the desktop's own (rho, packages/session-ui).",
+      "modified_upstream_files": [
+        "ios/OpenCode/Drawer/HomeFeature+DrawerState.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Family.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Models.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Payloads.swift",
+        "ios/OpenCode/Server/OpenCodeClient.swift",
+        "ios/OpenCode/Session/ComposerViews.swift",
+        "ios/OpenCode/Session/SessionView+Composer.swift",
+        "ios/OpenCode/Voice/VoiceCallCues.swift",
+        "ios/OpenCode/Voice/VoiceDelegator.swift",
+        "ios/OpenCode/Voice/VoiceDelegatorWorkspace.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Delegation.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Finish.swift",
+        "ios/OpenCode/Voice/VoiceFeature.swift",
+        "ios/OpenCode/Voice/VoiceSessionDelegator.swift",
+        "ios/OpenCode/Voice/VoiceTimeline.swift",
+        "ios/OpenCode/Voice/VoiceTranscript.swift",
+        "ios/OpenCode/Voice/VoiceWorkClient.swift",
+        "ios/OpenCodeTests/ComposerItemProviderLoaderTests.swift",
+        "ios/OpenCodeTests/VoiceFeatureTests+Screen.swift",
+        "ios/OpenCodeTests/VoiceFeatureTests.swift",
+        "ios/OpenCodeTests/VoiceHandoffParseTests.swift",
+        "ios/OpenCodeTests/VoiceLatencyBudgetTests.swift",
+        "ios/OpenCodeTests/VoicePendingRequestTests.swift",
+        "ios/OpenCodeTests/VoiceSessionToolsTests.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Server/BesideChat.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-25-03-talk-while-it-works.swift",
+        "ios/OpenCode/Voice/BesideTalk.swift",
+        "ios/OpenCodeTests/BesideTalkTests.swift",
+        "ios/OpenCodeTests/BesideWireTests.swift"
+      ],
+      "removed_upstream_files": []
+    },
+    {
       "id": "ios-play-bar",
       "kind": "licensed-derivative-change",
       "upstream": "https://github.com/anomalyco/opencode-mobile",

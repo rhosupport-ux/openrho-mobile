@@ -58,9 +58,12 @@ extension VoiceFeature {
     submission.model = state.pendingModel
     submission.newSessionID = state.isOnDraft ? state.draftSessionID : nil
     submission.pictures = state.takePictures()
+    submission.title = state.sessionTitle
+    submission.waitsForPerson = state.targetNeedsInput
     let pictureIDs = Set(submission.pictures.map(\.id))
     let target = submission
     let outbox = promptOutbox
+    let spoken = resolvedInstruction
     return .run { send in
       let admission: VoiceWorkAdmission
       do throws(OpenCodeClientError) {
@@ -71,7 +74,7 @@ extension VoiceFeature {
         await send(.workFailed(callID: callID, message: error.message))
         return
       }
-      if let promptID = admission.promptID, let sessionID = admission.createdSession?.id ?? target.sessionID {
+      if let promptID = admission.promptID, let sessionID = admission.beside?.id ?? admission.createdSession?.id ?? target.sessionID {
         await Self.recordAdmission(
           SessionFeature.PendingPrompt(messageID: promptID, text: text, attachments: target.pictures, requestEpoch: 0),
           sessionID: sessionID,
@@ -89,11 +92,14 @@ extension VoiceFeature {
         await send(.workFailed(callID: callID, message: "Couldn’t switch model: \(error.message)"))
         return
       }
-      if let model = target.model, let sessionID = admission.createdSession?.id ?? target.sessionID {
+      if let model = target.model, !admission.leavesModel, let sessionID = admission.createdSession?.id ?? target.sessionID {
         await send(.pendingModelApplied(sessionID: sessionID, model))
       }
-      guard !Task.isCancelled, (admission.createdSession?.id ?? target.sessionID) != nil, let promptID = admission.promptID else { return }
-      await send(.workAdmitted(callID: callID, promptID: promptID))
+      guard !Task.isCancelled, let sessionID = admission.createdSession?.id ?? target.sessionID, let promptID = admission.promptID else { return }
+      await send(.workAdmitted(callID: callID, promptID: promptID, beside: admission.beside))
+      if admission.waitsBehindWork {
+        await voiceCall.announce(sessionID, [promptID], BesideWords.passedOn(target.title, spoken))
+      }
     }
     .cancellable(id: CancelID.workAdmission(callID), cancelInFlight: true)
   }

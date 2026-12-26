@@ -294,6 +294,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
 
             fun isUnread(session: OpenCodeSession): Boolean {
                 if (manuallyUnreadKeys.isNotEmpty() && key(session.id) in manuallyUnreadKeys) return true
+                if (session.isBeside) return false
                 session.idleMilliseconds?.let { return it > (session.viewedMilliseconds ?: -1) }
                 return readDates[key(session.id)]?.let { it < session.updatedAt } ?: true
             }

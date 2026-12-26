@@ -312,7 +312,7 @@ struct VoiceSteeringInstructionsTests {
     #expect(waitDescription.contains("ending early if the user starts talking"))
     // From a call log: steers stacked behind a question form, and the voice
     // said a Slack draft was sent while it still waited for the user's OK.
-    #expect(delegator.contains("A session waiting on a permission or question takes no steering"))
+    #expect(delegator.contains("A session waiting on a permission or question takes no message"))
     #expect(delegator.contains("Never answer, grant, or dismiss a request the user didn't speak to."))
     #expect(delegator.contains("A draft waiting for the user's OK hasn't been sent."))
     #expect(description.contains("the result is not_sent with its pending requests"))
@@ -410,7 +410,7 @@ struct VoiceSteeringInstructionsTests {
   @Test func clarificationsStatusChecksRepeatedReadsAndAmbiguousWritesHaveDistinctRules() {
     for engine in VoiceEngine.allCases {
       let text = VoiceInstructions.build(context, engine: engine)
-      #expect(text.contains("Clarifications steer the existing task; status requests ask the session for its state; a repeated read-only request is just delegated again."))
+      #expect(text.contains("Clarifications are passed on to the existing task; status requests ask the session for its state; a repeated read-only request is just delegated again."))
       #expect(text.contains("Never say \"I can't submit the same request again while it's running\"."))
       #expect(text.contains("Only for an external write with an uncertain outcome (a send, post, or purchase), delegate a status check first and retry the write only if it didn't happen."))
       #expect(text.contains("Keep any status to one short line—no repeated \"it's still running\" warnings, no \"just wait\", and no \"open the session\" unless the session is blocked on an approval or question only the user can answer there."))

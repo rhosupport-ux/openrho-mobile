@@ -546,9 +546,10 @@ object VoiceSessionDelegator {
             return text to includeHeader
         }
 
-        suspend fun steer(sessionID: String, text: String, messageID: String = submission.messageID): String =
+        /** The talk's own session hears it at once; a chat of the person's never in the middle of its work. */
+        suspend fun steer(sessionID: String, text: String, messageID: String = submission.messageID, delivery: OpenCodeDelivery = OpenCodeDelivery.Steer): String =
             budget.required {
-                client.sendPromptConfirming(server, sessionID, text, OpenCodeDelivery.Steer, attachments = submission.pictures, messageID = messageID)
+                client.sendPromptConfirming(server, sessionID, text, delivery, attachments = submission.pictures, messageID = messageID)
             }
 
         when (val choice = submission.choice) {
@@ -563,9 +564,8 @@ object VoiceSessionDelegator {
                 }
                 if (picked.sessionID in submission.deletedSessionIDs) throw OpenCodeClientError(message = pickedGone(picked))
                 val (text, explained) = makePrompt(picked.sessionID)
-                client.moveToBackgroundBeforeSteer(server, picked.sessionID)
                 val promptID = try {
-                    steer(picked.sessionID, text)
+                    steer(picked.sessionID, text, delivery = OpenCodeDelivery.Queue)
                 } catch (error: OpenCodeClientError) {
                     if (error.statusCode == 404) throw OpenCodeClientError(message = pickedGone(picked), statusCode = 404)
                     throw error
@@ -587,9 +587,8 @@ object VoiceSessionDelegator {
                         throw OpenCodeClientError(message = "That session was deleted.", statusCode = 404)
                     }
                     val (text, explained) = makePrompt(viewing.id)
-                    client.moveToBackgroundBeforeSteer(server, viewing.id)
                     val promptID = try {
-                        steer(viewing.id, text)
+                        steer(viewing.id, text, delivery = OpenCodeDelivery.Queue)
                     } catch (error: OpenCodeClientError) {
                         if (error.statusCode == 404) throw OpenCodeClientError(message = "That session was deleted.", statusCode = 404)
                         throw error

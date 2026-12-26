@@ -84,7 +84,7 @@ extension VoiceFeatureTests {
       $0.openCodeClient.getSession = { _, _ in session }
       $0.openCodeClient.moveToBackground = { _, _ in }
       $0.openCodeClient.sendDeliveredPrompt = { _, id, text, delivery in
-        #expect(id == session.id && delivery == .steer)
+        #expect(id == session.id && delivery == .queue)
         posted.setValue(text)
         return "msg_voice_admitted"
       }

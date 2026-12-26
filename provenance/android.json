@@ -78,6 +78,16 @@
       "imported_at": "2026-12-14"
     },
     {
+      "id": "android-talk-while-it-works",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "android/feature/settings/src/main/kotlin/ai/opencode/feature/settings/whatsnew/entries/2026-12-25-03-talk-while-it-works.kt, android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/BesideTalk.kt, android/feature/voice/src/test/kotlin/ai/opencode/feature/voice/BesideTalkTests.kt, android/server/src/main/kotlin/ai/opencode/server/live/LiveBeside.kt, android/server/src/main/kotlin/ai/opencode/server/model/BesideChat.kt, android/server/src/test/kotlin/ai/opencode/server/BesideWireTests.kt",
+      "changes": "Original OpenRho work: a talk with a chat at work goes on beside it, in a read-only side chat, a port of the desktop's own rules, notes and words (rho, packages/session-ui) and of ios/OpenCode/Voice/BesideTalk.swift.",
+      "imported_at": "2026-12-25"
+    },
+    {
       "id": "android-openrho-marks",
       "kind": "original-work",
       "upstream": "None",

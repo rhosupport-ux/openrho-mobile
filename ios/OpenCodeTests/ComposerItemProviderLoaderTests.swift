@@ -212,13 +212,13 @@ struct ComposerItemProviderLoaderTests {
   }
 
   /// The one box in every app: empty and idle it offers Talk with dictation
-  /// beside it, words turn Talk into Send, a run puts Stop there and a call
+  /// beside it, words turn Talk into Send, a run puts Stop beside it and a call
   /// End; dictation never leaves for any of them.
   @Test(arguments: [
     (false, false, false, false, ComposerControls.Talk.offered, ComposerControls(trailing: .talk, secondaryMic: .trailing, dictation: nil)),
     (false, false, false, true, .offered, ComposerControls(trailing: .talk, secondaryMic: .leading, dictation: nil)),
     (false, false, true, true, .offered, ComposerControls(trailing: .send(enabled: true), secondaryMic: .leading, dictation: nil)),
-    (false, true, false, true, .offered, ComposerControls(trailing: .stop, secondaryMic: .leading, dictation: nil)),
+    (false, true, false, true, .offered, ComposerControls(trailing: .stop, secondaryMic: .leading, dictation: nil, talksBesideStop: true)),
     (false, false, false, true, .onCall, ComposerControls(trailing: .endCall, secondaryMic: .leading, dictation: nil)),
     (false, true, false, true, .onCall, ComposerControls(trailing: .endCall, secondaryMic: .leading, dictation: nil)),
     (false, false, true, true, .onCall, ComposerControls(trailing: .send(enabled: true), secondaryMic: .leading, dictation: nil)),

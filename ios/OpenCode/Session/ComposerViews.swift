@@ -560,10 +560,12 @@ struct ComposerControls: Equatable {
   var trailing: ComposerTrailingControl
   var secondaryMic: MicPlacement
   var dictation: DictationControls?
+  /// A chat at work can be talked with: Talk stands beside Stop.
+  var talksBesideStop = false
 
   /// Empty and idle, Talk (the phone) stands in Send's place with dictation
   /// beside it, and turns into Send as you type; during a run Stop takes the
-  /// place, and on a call End does. Where no talk is offered (an attachment
+  /// place with Talk beside it, and on a call End does. Where no talk is offered (an attachment
   /// that failed, a call still landing) a dimmed Send holds the place.
   static func make(
     isDictating: Bool,
@@ -593,7 +595,10 @@ struct ComposerControls: Equatable {
     } else {
       .trailing
     }
-    return Self(trailing: trailing, secondaryMic: secondaryMic, dictation: dictation)
+    return Self(
+      trailing: trailing, secondaryMic: secondaryMic, dictation: dictation,
+      talksBesideStop: trailing == .stop && talk == .offered && dictation == nil
+    )
   }
 }
 

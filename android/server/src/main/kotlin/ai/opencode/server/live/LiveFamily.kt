@@ -27,6 +27,7 @@ import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -333,6 +334,7 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     startedBy = payload.metadata?.let { metadata ->
         runCatching { metadata.jsonObject.getValue("openrho/startedBy").jsonObject.getValue("title").jsonPrimitive.content }.getOrNull()?.nonEmpty
     },
+    isBeside = (payload.metadata as? JsonObject)?.containsKey("openrho/beside") == true,
     // A shape this app can't read is not known, and never fails the session.
     reported = payload.state?.let { runCatching { WireJson.decodeFromJsonElement(ReportedState.serializer(), it) }.getOrNull() },
 )
