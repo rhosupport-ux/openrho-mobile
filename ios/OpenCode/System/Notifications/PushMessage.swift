@@ -80,6 +80,8 @@ nonisolated struct PushMessage: Equatable, Sendable {
   var form: Form?
   var turn: Turn?
   var agent: Agent?
+  /// The `key` of the person's own terminal that needs them.
+  var terminal: String?
 
   /// Nil when `text` isn't a push message at all.
   static func parse(_ text: String) -> PushMessage? {
@@ -103,7 +105,8 @@ nonisolated struct PushMessage: Equatable, Sendable {
       permission: type == "permission" ? data.flatMap(Permission.init(json:)) : nil,
       form: type == "form" ? data.flatMap(Form.init(json:)) : nil,
       turn: type == "turn" ? data.flatMap(Turn.init(json:)) : nil,
-      agent: type == "agent" ? Agent(harness: data?.string("harness"), reason: data?.string("reason")) : nil
+      agent: type == "agent" ? Agent(harness: data?.string("harness"), reason: data?.string("reason")) : nil,
+      terminal: type == "terminal" ? data?.string("terminal") : nil
     )
   }
 }
