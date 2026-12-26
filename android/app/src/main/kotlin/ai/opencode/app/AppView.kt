@@ -206,9 +206,9 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 // so the onboarding fades off a Home that is already drawn.
                 val covered = if (showsResonance) Modifier.clearAndSetSemantics {} else Modifier
                 Box(covered) {
-                    StartTabs(store, hasComputer = true) {
+                    StartTabs(store, home) { page, onBack, onOpened ->
                         // The app's one media root: the fullscreen viewer covers the whole Home.
-                        MediaView { HomeView(home, floatsCall = false) }
+                        MediaView { HomeView(home, floatsCall = false, page = page, onBack = onBack, onOpened = onOpened) }
                     }
                     // Over the tabs' bar too, as on the iPhone: the call's full screen is the whole screen.
                     HomeFloatingCallWindow(home)

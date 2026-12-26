@@ -59,6 +59,9 @@ class HomeViewState internal constructor(
     /** The person's own terminals stand over everything. */
     var showsTerminals: Boolean by mutableStateOf(false)
 
+    /** A chat was picked: the app brings it to the front of whatever place it showed. */
+    var onOpened: () -> Unit = {}
+
     /** How far the drawer's list has scrolled beneath its title. */
     val headerScroll = DrawerHeaderScrollState()
 
@@ -132,6 +135,7 @@ class HomeViewState internal constructor(
         // An uncached session keeps the old one's card until it loads; the drawer closes onto the
         // one chosen, in the same update.
         chosenSessionID = sessionID
+        onOpened()
         if (selectedSessionID != sessionID) store.send(HomeFeature.Action.SessionTapped(sessionID))
         endSearch()
         closeSessionDrawer()
@@ -140,6 +144,7 @@ class HomeViewState internal constructor(
     /** Session List Options: a session of another saved server. */
     fun selectSessionOnServer(server: OpenCodeServer, sessionID: String) {
         endSearch()
+        onOpened()
         store.send(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.SessionOnServerTapped(server, sessionID)))
     }
 

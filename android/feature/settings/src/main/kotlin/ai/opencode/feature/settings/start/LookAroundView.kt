@@ -66,35 +66,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import kotlin.math.absoluteValue
 
-/** Chat, Look around, You: the app's three places, at the bottom. */
-@Composable
-fun StartTabBar(tab: Tab, onPick: (Tab) -> Unit, modifier: Modifier = Modifier) {
-    val colors = OpenCodeTheme.colors
-    val tabs = listOf(
-        Triple(Tab.Chat, SFSymbol.SquareAndPencil, R.string.settings_start_tab_chat),
-        Triple(Tab.Look, SFSymbol.Magnifyingglass, R.string.settings_start_tab_look),
-        Triple(Tab.You, SFSymbol.Gearshape, R.string.settings_start_tab_you),
-    )
-    Column(modifier.fillMaxWidth().background(colors.canvas)) {
-        HorizontalDivider(color = colors.border)
-        Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()) {
-            for ((place, symbol, name) in tabs) {
-                val here = place == tab
-                Column(
-                    Modifier.weight(1f).heightIn(min = 52.dp).selectable(here, role = Role.Tab) { onPick(place) }.padding(vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
-                ) {
-                    OpenCodeIcon(symbol, contentDescription = null, size = 20.dp, tint = if (here) colors.accent else colors.secondaryText)
-                    Text(
-                        stringResource(name), style = OpenCodeTextStyles.footnote, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        fontWeight = if (here) FontWeight.SemiBold else FontWeight.Normal, color = if (here) colors.accent else colors.secondaryText,
-                    )
-                }
-            }
-        }
-    }
-}
-
 private val shelves = listOf(
     Triple("imagine", "imagine", "Imagine"), Triple("voice", "speech", "Voice"), Triple("search", "search", "Search"),
     Triple("vision", "sight", "Vision"), Triple("3d", "shaperho", "3D"), Triple("servers", "servers", "Servers"),

@@ -44,7 +44,9 @@ fun OpenCodePrimaryButton(
         // SystemRed in every theme.
         ButtonDefaults.buttonColors(containerColor = red, contentColor = Color.White)
     } else {
-        ButtonDefaults.buttonColors()
+        val material = ButtonDefaults.buttonColors()
+        val paint = buttonPaint(material.containerColor, material.contentColor)
+        ButtonDefaults.buttonColors(containerColor = paint.fill, contentColor = paint.letters)
     }
     val interactions = remember { MutableInteractionSource() }
     Button(

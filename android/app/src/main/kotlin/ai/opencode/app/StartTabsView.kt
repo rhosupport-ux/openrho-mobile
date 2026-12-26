@@ -1,16 +1,31 @@
 package ai.opencode.app
 
+import ai.opencode.app.places.ChatPage
+import ai.opencode.app.places.ChatRow
+import ai.opencode.app.places.CodePage
+import ai.opencode.app.places.ConnectPage
+import ai.opencode.app.places.HomePage
+import ai.opencode.app.places.RhoPage
+import ai.opencode.app.places.listing
+import ai.opencode.feature.drawer.HomeFeature
+import ai.opencode.feature.drawer.HomeViewState
+import ai.opencode.feature.drawer.activeChatSide
+import ai.opencode.feature.settings.places.EverythingView
+import ai.opencode.feature.settings.places.PlacesBar
+import ai.opencode.feature.settings.places.TileTarget
+import ai.opencode.server.chat.ChatSide
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.res.stringResource
 import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.feature.settings.phonemodels.PhoneModelsClient
 import ai.opencode.feature.settings.phonemodels.FirstPhoneModelsView
-import ai.opencode.feature.settings.start.LookAroundView
 import ai.opencode.feature.settings.start.SampleChatView
 import ai.opencode.feature.settings.start.StartFeature
 import ai.opencode.feature.settings.start.StartPerson
-import ai.opencode.feature.settings.start.StartTabBar
 import ai.opencode.feature.settings.start.StartView
 import ai.opencode.feature.settings.start.YouView
 import ai.opencode.feature.settings.start.rememberStartCatalog
@@ -21,7 +36,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
@@ -33,31 +47,140 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 
-/** Chat ([chat]), Look around and You, with their bar. The chat stays composed under the other two, so nothing in it restarts. */
+/**
+ * The places of the app over the chat ([chat]), with their bar: Home at rest, Chat, Rho, Code and Everything. A chat
+ * fills the screen and the bar steps away. The chat stays composed under the places, so nothing in it restarts.
+ * [home] is null before there is a computer.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun StartTabs(store: StoreOf<AppFeature.State, AppFeature.Action>, hasComputer: Boolean, modifier: Modifier = Modifier, chat: @Composable () -> Unit) {
+internal fun StartTabs(
+    store: StoreOf<AppFeature.State, AppFeature.Action>,
+    home: StoreOf<HomeFeature.State, HomeFeature.Action>?,
+    modifier: Modifier = Modifier,
+    chat: @Composable (page: (@Composable (HomeViewState) -> Unit)?, onBack: (() -> Unit)?, onOpened: () -> Unit) -> Unit,
+) {
     val state by store.observe { it.start }
-    val showsSettings by store.observe { it.home?.settings != null }
-    val isTyping = WindowInsets.isImeVisible
-    val tab = if (showsSettings) StartFeature.Tab.Chat else state.tab
-    val showsBar = !showsSettings && !isTyping
     val send = { action: StartFeature.Action -> store.send(AppFeature.Action.Start(action)); Unit }
-    Column(modifier) {
-        // The bar stands on the system's; the message box keeps its small gap above the bar.
-        Box(Modifier.weight(1f).then(if (showsBar) Modifier.consumeWindowInsets(WindowInsets.navigationBars.exclude(WindowInsets(bottom = 8.dp))) else Modifier)) {
-            Box(if (tab == StartFeature.Tab.Chat) Modifier else Modifier.clearAndSetSemantics {}) { chat() }
-            when (tab) {
-                StartFeature.Tab.Chat -> Unit
-                StartFeature.Tab.Look -> LookAroundView(state, rememberStartCatalog(), hasComputer, send)
-                StartFeature.Tab.You -> You(store, state, send)
+    val opened = { send(StartFeature.Action.ThreadOpened) }
+    if (home == null) {
+        // Without a computer the sample chat is the Chat place, and Home too.
+        val showsSample = state.tab == StartFeature.Tab.Chat || state.tab == StartFeature.Tab.Home
+        Column(modifier) {
+            Box(Modifier.weight(1f).aboveBar(true)) {
+                Box(if (showsSample) Modifier else Modifier.clearAndSetSemantics {}) { chat(null, null, opened) }
+                if (!showsSample) Place(store, home = null, view = null, state, send)
             }
+            Bar(state, send, shown = true)
         }
-        if (showsBar) StartTabBar(tab, { send(StartFeature.Action.TabPicked(it)) })
+        return
+    }
+    val showsThread = state.inThread
+    val place: @Composable (HomeViewState) -> Unit = { view ->
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f).aboveBar(!WindowInsets.isImeVisible)) { Place(store, home, view, state, send) }
+            Bar(state, send, shown = !WindowInsets.isImeVisible)
+        }
+    }
+    val back = { send(StartFeature.Action.ThreadClosed(code = home.state.activeChatSide == ChatSide.Code)) }
+    Box(modifier) { chat(place.takeUnless { showsThread }, back, opened) }
+}
+
+/** The bar stands on the system's; a place's ask box keeps its small gap above the bar. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Modifier.aboveBar(barShown: Boolean): Modifier =
+    if (barShown) consumeWindowInsets(WindowInsets.navigationBars) else this
+
+@Composable
+private fun Bar(state: StartFeature.State, send: (StartFeature.Action) -> Unit, shown: Boolean) {
+    if (!shown) return
+    PlacesBar(
+        state.tab,
+        onPick = { send(StartFeature.Action.TabPicked(it)) },
+        onPinned = { tile ->
+            send(StartFeature.Action.TabPicked(StartFeature.Tab.Everything))
+            when (val target = tile.target) {
+                is TileTarget.Shelf -> { send(StartFeature.Action.Opened(StartFeature.Open.Catalog)); send(StartFeature.Action.ShelfPicked(target.page)) }
+                is TileTarget.Card -> { send(StartFeature.Action.Opened(StartFeature.Open.Catalog)); send(StartFeature.Action.CardTapped(target.id)) }
+                TileTarget.Catalog -> send(StartFeature.Action.Opened(StartFeature.Open.Catalog))
+                TileTarget.Board -> send(StartFeature.Action.Opened(StartFeature.Open.Board))
+                TileTarget.You -> send(StartFeature.Action.Opened(StartFeature.Open.You))
+                else -> send(StartFeature.Action.PartPicked(tile.part))
+            }
+        },
+    )
+}
+
+@Composable
+private fun Place(
+    store: StoreOf<AppFeature.State, AppFeature.Action>,
+    home: StoreOf<HomeFeature.State, HomeFeature.Action>?,
+    view: HomeViewState?,
+    state: StartFeature.State,
+    send: (StartFeature.Action) -> Unit,
+) {
+    val tab = state.tab
+    BackHandler(enabled = tab != StartFeature.Tab.Home && tab != StartFeature.Tab.Everything && view?.isSessionDrawerPresented != true) {
+        send(StartFeature.Action.TabPicked(StartFeature.Tab.Home))
+    }
+    val connect = { send(StartFeature.Action.Go(StartFeature.Page.Connect)) }
+    val computers = { send(StartFeature.Action.Asked(StartFeature.Request.Computers)) }
+    val everything: @Composable () -> Unit = {
+        EverythingView(
+            state, hasComputer = home != null, send,
+            onApp = { target ->
+                when (target) {
+                    TileTarget.Code -> send(StartFeature.Action.TabPicked(StartFeature.Tab.Code))
+                    TileTarget.Terminals -> if (view != null) view.showsTerminals = true else connect()
+                    TileTarget.Settings -> if (home != null) send(StartFeature.Action.Asked(StartFeature.Request.Settings)) else connect()
+                    else -> computers()
+                }
+            },
+            you = { You(store, state, send) },
+        )
+    }
+    if (home == null || view == null) {
+        when (tab) {
+            StartFeature.Tab.Code -> ConnectPage(stringResource(R.string.app_places_code), connect)
+            StartFeature.Tab.Rho -> ConnectPage("Rho", connect)
+            else -> everything()
+        }
+        return
+    }
+    val listing by home.observe { it.listing() }
+    val savedComputers by store.observe { it.savedServers.value.count { server -> !server.isThisPhone } }
+    val side = if (tab == StartFeature.Tab.Code) ChatSide.Code else ChatSide.Chat
+    // The menu beside a place lists that place's side, and a new chat starts on it.
+    LaunchedEffect(tab, listing.connected) {
+        if (tab == StartFeature.Tab.Chat || tab == StartFeature.Tab.Code) home.send(HomeFeature.Action.ChatSideTapped(side))
+    }
+    val menu = { view.isSessionDrawerPresented = true }
+    val open = { row: ChatRow -> view.selectSession(row.id) }
+    val ask = { on: ChatSide ->
+        home.send(HomeFeature.Action.ChatSideTapped(on))
+        home.send(HomeFeature.Action.NewSessionTapped)
+    }
+    when (tab) {
+        StartFeature.Tab.Home -> HomePage(listing, menu, open, { ask(ChatSide.Chat) })
+        StartFeature.Tab.Chat -> ChatPage(listing, menu, open, { ask(ChatSide.Chat) })
+        StartFeature.Tab.Rho -> RhoPage(listing, menu, open, { ask(ChatSide.Chat) })
+        StartFeature.Tab.Code -> CodePage(
+            listing, state.project, savedComputers, menu,
+            onProject = { send(StartFeature.Action.ProjectPicked(it)) },
+            onTerminals = { view.showsTerminals = true },
+            onProjects = menu,
+            onComputers = computers,
+            onOpen = open,
+            onAsk = {
+                val project = listing.projects.firstOrNull { it.first == state.project }?.first
+                if (project == null) ask(ChatSide.Code) else home.send(HomeFeature.Action.NewSessionInProjectTapped(project))
+            },
+        )
+        StartFeature.Tab.Everything -> everything()
     }
 }
 
@@ -105,7 +228,7 @@ internal fun StartOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                     store.send(AppFeature.Action.ServerTapped(thisPhoneServer()))
                 },
             )
-        } else StartTabs(store, hasComputer = false) {
+        } else StartTabs(store, home = null) { _, _, _ ->
             SampleChatView(
                 catalog,
                 onConnect = { send(StartFeature.Action.Go(StartFeature.Page.Connect)) },

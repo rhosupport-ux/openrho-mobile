@@ -621,7 +621,7 @@ private fun DrawerTerminalsRow(onTap: () -> Unit) {
 }
 
 /** Takes the touches that land on this band, so nothing beneath it reacts. */
-private fun Modifier.swallowingTouches(): Modifier = pointerInput(Unit) {
+internal fun Modifier.swallowingTouches(): Modifier = pointerInput(Unit) {
     awaitPointerEventScope {
         while (true) awaitPointerEvent()
     }

@@ -604,9 +604,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             announceResonanceLanding(connected, state)
         }
         .onChange({ it.startNews }) { _, news, state -> tellAboutYou(news, state) }
-        .onChange({ it.shownChat }) { _, chat, state ->
-            if (chat == null || state.start.tab == StartFeature.Tab.Chat) return@onChange Reduced(state)
-            Reduced(state.copy(start = state.start.copy(tab = StartFeature.Tab.Chat)))
+        .onChange({ it.shownChat }) { old, chat, state ->
+            // The first chat a launch restores stays behind Home; one that takes another's place comes forward.
+            if (chat == null || old?.second == null || state.start.inThread) return@onChange Reduced(state)
+            Reduced(state.copy(start = state.start.copy(inThread = true)))
         }
 
     /**

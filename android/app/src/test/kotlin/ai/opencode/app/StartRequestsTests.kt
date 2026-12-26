@@ -85,7 +85,7 @@ class StartRequestsTests {
         val home = shared.run {
             HomeFeature.State(server = computer, snapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet()))
         }
-        val state = shared.appState().let { it.copy(home = home, start = it.start.copy(tab = Tab.You)) }
+        val state = shared.appState().let { it.copy(home = home, start = it.start.copy(tab = Tab.Everything)) }
         val store = shared.appStore(state, detachedScope(coroutineContext))
         store.exhaustive = false
         store.send(asked)
@@ -94,21 +94,22 @@ class StartRequestsTests {
     }
 
     @Test
-    fun whateverOpensAnotherSessionBringsChatToTheFront() = runTest {
+    fun whateverOpensAnotherSessionBringsTheChatToTheFront() = runTest {
         val session = OpenCodeSession(id = "ses_1", serverTitle = "Orders", projectID = "p", directory = "/project", updatedAt = Instant.ofEpochSecond(1))
         val home = shared.run {
             HomeFeature.State(server = computer, snapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session), activeSessionIDs = emptySet()))
                 .copy(sessionDetail = SessionFeature.State.session(computer, session))
         }
-        val state = shared.appState().let { it.copy(home = home, start = it.start.copy(tab = Tab.You)) }
+        val state = shared.appState().let { it.copy(home = home, start = it.start.copy(tab = Tab.Everything)) }
         val effects = detachedScope(coroutineContext)
         val store = shared.appStore(state, effects)
         store.exhaustive = false
-        store.send(AppFeature.Action.Start(StartFeature.Action.TabPicked(Tab.Look)))
-        assertEquals("a tab alone stays", Tab.Look, store.state.start.tab)
+        store.send(AppFeature.Action.Start(StartFeature.Action.TabPicked(Tab.Code)))
+        assertEquals("a tab alone stays", Tab.Code, store.state.start.tab)
+        assertEquals(false, store.state.start.inThread)
         store.send(AppFeature.Action.Home(HomeFeature.Action.NewSessionTapped))
         assertNull(store.state.home?.sessionDetail?.session)
-        assertEquals(Tab.Chat, store.state.start.tab)
+        assertEquals(true, store.state.start.inThread)
         effects.skipInFlightEffects()
     }
 }

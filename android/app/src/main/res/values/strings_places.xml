@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_places_chat">Chat</string>
+    <string name="app_places_code">Code</string>
+    <string name="app_places_morning">Good morning.</string>
+    <string name="app_places_afternoon">Good afternoon.</string>
+    <string name="app_places_evening">Good evening.</string>
+    <string name="app_places_late">Still up?</string>
+    <string name="app_places_build">What should we build?</string>
+    <string name="app_places_late_line">So is Rho.</string>
+    <string name="app_places_to_day">Turn to day</string>
+    <string name="app_places_to_night">Turn to night</string>
+    <string name="app_places_ask_rho">Ask Rho anything</string>
+    <string name="app_places_ask">Ask anything</string>
+    <string name="app_places_menu">Menu</string>
+    <string name="app_places_no_chats">No chats yet. Ask anything below.</string>
+    <string name="app_places_no_threads">No threads yet. Start one below.</string>
+    <string name="app_places_nothing_waits">Nothing waits for you.</string>
+    <string name="app_places_rho_line">Need you: %1$d · Working: %2$d</string>
+    <string name="app_places_connected">%1$s is connected</string>
+    <string name="app_places_connecting">Looking for %1$s</string>
+    <string name="app_places_new_thread">New thread</string>
+    <string name="app_places_new_thread_in">New thread in %1$s</string>
+    <string name="app_places_terminals">Terminals</string>
+    <string name="app_places_projects">Projects</string>
+    <string name="app_places_computers">Computers</string>
+    <string name="app_places_all">All</string>
+    <string name="app_places_needs_you">Needs you</string>
+    <string name="app_places_working">Working</string>
+    <string name="app_places_new">New</string>
+    <string name="app_places_done">Done</string>
+    <string name="app_places_pinned">Pinned</string>
+    <string name="app_places_today">Today</string>
+    <string name="app_places_yesterday">Yesterday</string>
+    <string name="app_places_earlier">Earlier</string>
+    <string name="app_places_needs_computer">This needs your computer. Connect it once and it is here.</string>
+    <string name="app_places_connect">Connect my computer</string>
+</resources>

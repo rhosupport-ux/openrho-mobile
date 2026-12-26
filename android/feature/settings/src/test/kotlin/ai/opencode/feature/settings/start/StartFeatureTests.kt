@@ -56,7 +56,7 @@ class StartFeatureTests {
     @Test
     fun lookingAroundIsRememberedAndConnectingLeadsBackToIt() = runTest {
         val store = start(State(page = Page.Choose))
-        store.send(Action.LookAroundTapped) { it.copy(isLookingAround = true, tab = Tab.Look) }
+        store.send(Action.LookAroundTapped) { it.copy(isLookingAround = true, tab = Tab.Everything, before = Tab.Chat) }
         assertTrue(State().isLookingAround)
         store.send(Action.Go(Page.Connect)) { it.copy(page = Page.Connect, isLookingAround = false) }
         store.send(Action.Back) { it.copy(isLookingAround = true) }
@@ -65,8 +65,27 @@ class StartFeatureTests {
 
     @Test
     fun askingForSomethingOpensTheChat() = runTest {
-        val store = start(State(tab = Tab.Look, openCard = "gmail"))
-        store.send(Action.Asked(Request.Ask("Help me set up Gmail in OpenRho."))) { it.copy(tab = Tab.Chat, openCard = null) }
+        val store = start(State(tab = Tab.Everything, openCard = "gmail"))
+        store.send(Action.Asked(Request.Ask("Help me set up Gmail in OpenRho."))) { it.copy(tab = Tab.Chat, inThread = true, openCard = null) }
+        store.finish()
+    }
+
+    @Test
+    fun aPlaceStartsFromItsBeginningAndTheFolderGoesBackToWhereItWas() = runTest {
+        val store = start(State(inThread = true))
+        store.send(Action.TabPicked(Tab.Code)) { it.copy(tab = Tab.Code, inThread = false, before = Tab.Home) }
+        store.send(Action.TabPicked(Tab.Everything)) { it.copy(tab = Tab.Everything, before = Tab.Code) }
+        store.send(Action.TabPicked(Tab.Everything)) { it.copy(tab = Tab.Code, before = Tab.Code) }
+        store.finish()
+    }
+
+    @Test
+    fun backFromAChatLandsInItsOwnList() = runTest {
+        val store = start(State(tab = Tab.Home))
+        store.send(Action.ThreadOpened) { it.copy(inThread = true) }
+        store.send(Action.ThreadClosed(code = true)) { it.copy(inThread = false, tab = Tab.Code) }
+        store.send(Action.ThreadOpened) { it.copy(inThread = true) }
+        store.send(Action.ThreadClosed(code = false)) { it.copy(inThread = false, tab = Tab.Chat) }
         store.finish()
     }
 
