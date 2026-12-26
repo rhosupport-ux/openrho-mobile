@@ -79,6 +79,20 @@ extension HomeFeature {
       state.sessionDetail = draft
       return .none
 
+    case let .barNewChat(side):
+      if state.chatSides.count > 1 { state.chatSide = side }
+      let effect = reduceDrawer(into: &state, action: .newSessionTapped)
+      state.sessionDetail?.composerFocusRequest += 1
+      return effect
+
+    case .barMenu:
+      state.drawerOpenRequest = state.detailGeneration
+      return .none
+
+    case .barVoicePage:
+      state.showSettings(at: .voice)
+      return .none
+
     case let .newSessionAsked(text):
       let opened = tryWhatsNew(.prompt(text), from: "look-around", &state)
       state.sessionDetail?.composerFocusRequest += 1

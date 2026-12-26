@@ -9,7 +9,9 @@ import Foundation
 struct StartFeature {
   nonisolated enum Page: Int, Equatable, Sendable { case open, show, choose, signIn, connect, link }
   nonisolated enum Scene: Int, CaseIterable, Equatable, Sendable { case job, tools, models, keep, hands, server }
-  nonisolated enum Tab: Equatable, Sendable { case chat, look, you }
+  /// With a computer the bar has Home, Chat, Rho and Code, and `thread` is the chat itself;
+  /// `look` and `you` are pages reached from Everything. Without one, `chat` is the sample chat.
+  nonisolated enum Tab: Equatable, Sendable { case thread, home, chat, rho, code, look, you }
 
   @ObservableState
   struct State: Equatable {
@@ -22,7 +24,15 @@ struct StartFeature {
     var brain = "ours"
     /// Counts the taps on the laptop, so each one plays its message again.
     var sent = 0
-    var tab = Tab.chat
+    var tab = Tab.thread
+    /// The 1.2 bar; set at launch. A lab launch keeps the chat as it was.
+    var usesBar = false
+    /// Where the open chat was opened from: Back goes there.
+    var cameFrom = Tab.home
+    /// Everything, the folder over the Magic Board, is open.
+    var isFolderOpen = false
+    /// The cards the person put in the bar, two at most.
+    @Shared(.barPins) var pins: [String]
     /// No computer yet, but looking around: the tabs show in place of the first start.
     var isLookingAround: Bool
     /// You, About you, open.
@@ -39,6 +49,9 @@ struct StartFeature {
       isLookingAround = answers.lookedAround
     }
 
+    /// The chat is what shows, not a page over it.
+    var showsChat: Bool { tab == .thread || (!usesBar && tab == .chat) }
+
     /// Which sample of `tool` shows.
     func sampleIndex(_ tool: String, in catalog: StartCatalog) -> Int {
       let last = max(0, catalog.samples(of: tool).count - 1)
@@ -54,6 +67,14 @@ struct StartFeature {
     /// The computers: the list, or how to connect the first one.
     case computers
     case settings
+    /// A new chat from the bar's message box.
+    case newChat(ChatSide)
+    case session(String)
+    /// A call on the chat behind the bar.
+    case talk
+    case voicePage
+    /// The side menu, from a page of the bar.
+    case menu
     case signOut
     case signIn
   }
@@ -73,6 +94,10 @@ struct StartFeature {
     case handTapped(String)
     case lookAroundTapped
     case tabPicked(Tab)
+    case backTapped
+    case folderTapped(Bool)
+    case pinTapped(String)
+    case cardOpened(String)
     case shelfPicked(String?)
     case kindPicked(StartCatalog.Kind?)
     case queryChanged(String)
@@ -152,6 +177,30 @@ struct StartFeature {
         state.isAboutOpen = false
       }
       state.tab = tab
+      state.isFolderOpen = false
+
+    case .backTapped:
+      state.tab = state.cameFrom
+
+    case let .folderTapped(isOpen):
+      state.isFolderOpen = isOpen
+      haptics.play(.selection)
+
+    case let .pinTapped(id):
+      state.$pins.withLock { $0 = BarPins.toggled(id, in: $0) }
+      haptics.play(.selection)
+
+    case let .cardOpened(id):
+      state.isFolderOpen = false
+      switch id {
+      case "projects": state.tab = .code
+      case "you": state.tab = .you
+      default:
+        state.tab = .look
+        state.shelf = nil
+        state.kind = nil
+        state.openCard = id == "look" ? nil : id
+      }
 
     case let .shelfPicked(id):
       state.shelf = id

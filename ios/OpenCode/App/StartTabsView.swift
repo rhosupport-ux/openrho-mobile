@@ -1,26 +1,43 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Chat (`chat`), Look around and You, with their bar. The chat stays under
-/// the other two, so nothing in it restarts. While somebody types, or Settings
-/// is open, the bar gives its place up.
+/// With a computer: Home, Chat, Rho, Code and Everything, with the bar; the chat itself
+/// (`chat`) stays under them, so nothing in it restarts, and has no bar on a phone. Without
+/// one: the sample chat, Look around and You. While somebody types, or Settings is open,
+/// the bar gives its place up.
 struct StartTabs<Chat: View>: View {
   let store: StoreOf<AppFeature>
   let hasComputer: Bool
   @ViewBuilder let chat: Chat
   @Shared(.savedServers) private var savedServers
+  @Shared(.barBack) private var barBack
+  @Shared(.terminalsDoor) private var door
+  @Environment(\.horizontalSizeClass) private var width
   @State private var isTyping = false
 
   var body: some View {
     let showsSettings = store.home?.isSettingsShown == true
     let start = store.scope(state: \.start, action: \.start)
-    let tab = showsSettings ? .chat : start.tab
+    let usesBar = hasComputer && start.usesBar
+    let tab: StartFeature.Tab = showsSettings || start.showsChat ? .thread : start.tab
+    let isFolderOpen = usesBar && start.isFolderOpen && !showsSettings
+    let home = store.scope(state: \.home, action: \.home)
+    // A wide screen keeps the bar under the chat too: its header has the sidebar's button, not Back.
+    let showsBar = !showsSettings && !isTyping && (!usesBar || isFolderOpen || tab != .thread || width == .regular)
     VStack(spacing: 0) {
       ZStack {
         chat
-          .accessibilityHidden(tab != .chat)
+          .accessibilityHidden(tab != .thread || isFolderOpen)
         switch tab {
-        case .chat: EmptyView()
+        case .thread: EmptyView()
+        case .home:
+          if let home { BarHomeView(home: home, start: start) }
+        case .chat:
+          if let home, usesBar { BarChatView(home: home, start: start) }
+        case .rho:
+          if let home { BarRhoView(home: home, start: start) }
+        case .code:
+          if let home { BarCodeView(home: home, start: start) }
         case .look: LookAroundView(store: start, catalog: .bundled, hasComputer: hasComputer)
         case .you:
           YouView(
@@ -32,9 +49,30 @@ struct StartTabs<Chat: View>: View {
             store.send(.account(.plan(.requested)))
           }
         }
+        if isFolderOpen, let home {
+          BarFolderView(start: start, server: home.state.server, onlyChats: home.state.onlyChats)
+        }
       }
-      if !showsSettings, !isTyping { StartTabBar(tab: tab) { start.send(.tabPicked($0)) } }
+      if showsBar {
+        if usesBar {
+          AppBar(tab: tab, isFolderOpen: isFolderOpen, pins: start.pins.compactMap(FolderCard.card)) { action in
+            // A pinned card leads where it leads from the folder.
+            if case let .cardOpened(id) = action {
+              BarDoors.open(id, start: start, door: $door)
+            } else {
+              start.send(action)
+            }
+          }
+        } else {
+          StartTabBar(tab: tab == .thread ? .chat : tab) { start.send(.tabPicked($0)) }
+        }
+      }
     }
+    .background(ThemePalette.canvas)
+    .onChange(of: usesBar && tab == .thread && !showsSettings && width != .regular, initial: true) { _, isShown in
+      $barBack.withLock { $0.isShown = isShown }
+    }
+    .onChange(of: barBack.taps) { _, _ in start.send(.backTapped) }
     .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in isTyping = true }
     .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isTyping = false }
   }

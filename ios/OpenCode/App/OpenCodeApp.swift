@@ -21,11 +21,11 @@ struct OpenCodeApp: App {
 #endif
 #if DEBUG
     OpenCodeApp.forgetLabServersIfRequested()
-    let store = Store(initialState: AppFeature.State()) {
+    let store = Store(initialState: AppFeature.State.atLaunch()) {
       WindowAppFeature(base: LabTapAuditReducer(base: AppFeature()))
     }
 #else
-    let store = Store(initialState: AppFeature.State()) { WindowAppFeature(base: AppFeature()) }
+    let store = Store(initialState: AppFeature.State.atLaunch()) { WindowAppFeature(base: AppFeature()) }
 #endif
     LabMarks.mark("app_store_ready")
     return store

@@ -1,3 +1,4 @@
+import ComposableArchitecture
 import SwiftUI
 
 /// The session header's drawer button. With In-App Notices on, it grows into
@@ -14,6 +15,8 @@ struct DrawerButton: View {
   let onNoticeTapped: (InAppNotice.Target) -> Void
 
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
+  /// A chat opened from the bar: the button leads back there. The drawer still swipes open.
+  @Shared(.barBack) private var barBack
   /// What the label shows, kept while it folds away.
   @State private var shown: InAppNotice?
   @State private var expanded = false
@@ -102,16 +105,24 @@ struct DrawerButton: View {
 
   private func capsule(width: CGFloat, showsLabel: Bool) -> some View {
     HStack(spacing: 0) {
-      Button(action: onOpenSessions) {
-        DrawerGlyph()
-          .frame(width: size, height: size)
-          .contentShape(.rect)
+      Button {
+        if barBack.isShown { $barBack.withLock { $0.taps += 1 } } else { onOpenSessions() }
+      } label: {
+        Group {
+          if barBack.isShown {
+            Image(systemName: "chevron.backward").font(.system(size: 18, weight: .semibold))
+          } else {
+            DrawerGlyph()
+          }
+        }
+        .frame(width: size, height: size)
+        .contentShape(.rect)
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("Open chats")
+      .accessibilityLabel(barBack.isShown ? "Back" : "Open chats")
       .accessibilityValue(badge == .attention ? "A chat needs your input" : badge == .unread ? "Unread chats" : "")
       .accessibilityShowsLargeContentViewer {
-        Label("Open chats", systemImage: "line.3.horizontal")
+        Label(barBack.isShown ? "Back" : "Open chats", systemImage: barBack.isShown ? "chevron.backward" : "line.3.horizontal")
       }
       if showsLabel, let shown {
         Button { onNoticeTapped(shown.target) } label: {

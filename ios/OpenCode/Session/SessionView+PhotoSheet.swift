@@ -347,7 +347,9 @@ extension SessionView {
     let keyboard = DockedKeyboard.frameInScreen?.height ?? 0
     let safeBottom = scrollEdgeBridge.sendTransition.input?.window?.safeAreaInsets.bottom ?? 0
     let gap = ComposerTunables.keyboardGap.value - ComposerTunables.restingBottomGap(windowBottom: composerSafeBottom)
-    let resting = composer.offsetBy(dx: 0, dy: max(keyboard - safeBottom - ComposerTunables.tabsHeight + gap, 0))
+    @Shared(.barBack) var barBack
+    let tabs = barBack.isShown ? 0 : ComposerTunables.tabsHeight
+    let resting = composer.offsetBy(dx: 0, dy: max(keyboard - safeBottom - tabs + gap, 0))
     let lift = max(ComposerMorphTunables.leastLift.value, ModelPickerTunables.mediumMax.value - max(resting.height, 56))
     return resting.minY - lift
   }

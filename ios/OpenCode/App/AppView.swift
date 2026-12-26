@@ -229,7 +229,7 @@ struct AppView: View {
       StartTabs(store: store, hasComputer: true) {
         HomeView(
           store: homeStore,
-          isBlockedByAppOverlay: store.presentsOverApp || showsResonance || store.start.tab != .chat
+          isBlockedByAppOverlay: store.presentsOverApp || showsResonance || !(store.start.showsChat || homeStore.isSettingsShown)
         )
       }
     } else if !showsResonance {

@@ -32,6 +32,11 @@ extension AppFeature {
     case let .ask(text): hasHome ? .send(.home(.newSessionAsked(text))) : .none
     case .computers: .send(hasHome ? .home(.serversRequested) : .start(.go(.connect)))
     case .settings: hasHome ? .send(.home(.settingsTapped)) : .none
+    case let .newChat(side): hasHome ? .send(.home(.barNewChat(side))) : .none
+    case let .session(id): hasHome ? .send(.home(.sessionTapped(id))) : .none
+    case .talk: hasHome ? .send(.home(.drawerCallTapped)) : .none
+    case .voicePage: hasHome ? .send(.home(.barVoicePage)) : .none
+    case .menu: hasHome ? .send(.home(.barMenu)) : .none
     case .signOut: .send(.account(.signOutTapped))
     case .signIn: .send(hasHome ? .account(.opened) : .start(.go(.signIn)))
     }
@@ -44,10 +49,33 @@ extension AppFeature {
       let news = state.startNews
       let shown = state.shownChat
       let effect = base._reduce(into: &state, action: action)
-      if let now = state.shownChat, now != shown, state.start.tab != .chat { state.start.tab = .chat }
+      if state.start.tab != .thread, state.home != nil, Self.opensAChat(action) || Self.switchedChat(from: shown, to: state.shownChat) {
+        state.start.cameFrom = state.start.tab
+        state.start.tab = .thread
+        state.start.isFolderOpen = false
+      }
       guard let fresh = state.startNews, fresh != news else { return effect }
       return .merge(effect, tell(fresh))
     }
+  }
+
+  /// Somebody asked for a chat: a row, a new one, a notification, a link, a share.
+  private static func opensAChat(_ action: Action) -> Bool {
+    switch action {
+    case .home(.sessionTapped), .home(.newSessionTapped), .home(.barNewChat), .home(.barMenu), .home(.newSessionAsked), .home(.drawerCallTapped),
+         .home(.sharesReceived), .home(.sessionOnServerTapped), .home(.newSessionOnServerTapped):
+      true
+    case let .home(.systemActionOpened(_, _, inBackground, _)):
+      !inBackground
+    default:
+      false
+    }
+  }
+
+  /// From one chat to another on the same computer. The chat restored at launch comes from none.
+  private static func switchedChat(from old: [String]?, to new: [String]?) -> Bool {
+    guard let old, let new, old.count == 2, new.count == 2, old[0] == new[0] else { return false }
+    return !old[1].isEmpty && !new[1].isEmpty && old[1] != new[1]
   }
 
   /// A computer that can't be told now (older, or gone) is told when the app next opens it.
@@ -65,6 +93,19 @@ extension AppFeature {
 }
 
 extension AppFeature.State {
+  /// The app opens on Home. A lab launch opens on the chat, as its tests know it; so does a
+  /// person who chose a chat to open at launch.
+  static func atLaunch() -> Self {
+    var state = Self()
+    let process = ProcessInfo.processInfo
+    let isLab = process.arguments.contains { $0.hasPrefix("-lab-") } || process.environment.keys.contains { $0.hasPrefix("OPENCODE_LAB_") }
+    guard !isLab else { return state }
+    state.start.usesBar = true
+    @Shared(.openAtLaunchChoices) var choices
+    state.start.tab = choices.values.contains { $0.sessionID != nil } ? .thread : .home
+    return state
+  }
+
   /// Answers the open computer hasn't heard yet.
   nonisolated struct StartNews: Equatable, Sendable {
     var server: OpenCodeServer

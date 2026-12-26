@@ -811,6 +811,12 @@ struct HomeFeature {
     /// The drawer's Chat or Code control.
     case chatSideTapped(ChatSide)
     case newSessionTapped
+    /// The bar's message box: a new chat on this side, ready to be typed.
+    case barNewChat(ChatSide)
+    /// Everything, Voice: Settings at its voice page.
+    case barVoicePage
+    /// A page of the bar asked for the side menu.
+    case barMenu
     /// Look Around: a new session with this in its message box, for the person to send.
     case newSessionAsked(String)
     /// You, My computers: Settings at its servers.
