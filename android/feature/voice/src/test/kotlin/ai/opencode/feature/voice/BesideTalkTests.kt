@@ -2,14 +2,15 @@
 package ai.opencode.feature.voice
 
 import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.model.BesideAct
 import ai.opencode.server.model.BesideChat
 import ai.opencode.server.model.BesideNotes
 import ai.opencode.server.model.OpenCodeDelivery
-import ai.opencode.server.model.OpenCodeLiveContentEvent
 import ai.opencode.feature.voice.VoiceFeature.Action
 import ai.opencode.feature.voice.VoiceFeature.State
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.LockIsolated
@@ -23,6 +24,7 @@ import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceCall
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceTest
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceWork
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.withTestDependencies
+import java.time.Instant
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonArray
@@ -39,7 +41,7 @@ import org.junit.Test
 
 /** A talk while the agent works: beside it, never into it. */
 class BesideTalkTests {
-    private data class Sent(val sessionID: String, val text: String, val delivery: OpenCodeDelivery)
+    private data class Sent(val sessionID: String, val text: String, val delivery: OpenCodeDelivery?)
 
     private class Engine(var isWorking: Boolean, val offers: Boolean = true) {
         val sent = mutableListOf<Sent>()
@@ -157,6 +159,7 @@ class BesideTalkTests {
         val heard = LockIsolated(0)
         val store = h.store(h.state { State(server, session).withPhase(State.Phase.Live) }) {
             this[Clock] = ImmediateClock()
+            this[DateClient] = DateClient.constant(Instant.EPOCH)
             voiceCall {
                 copy(
                     completeFunction = { _, output -> completed.append(output) },

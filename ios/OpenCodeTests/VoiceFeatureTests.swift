@@ -251,6 +251,8 @@ struct VoiceFeatureTests {
       }
       $0.openCodeClient.familyPendingRequests = { _, ids, _ in
         #expect(ids == [session.id])
+        // Answered, they are gone, as on the computer.
+        if replies.value.count == 2 { return OpenCodePendingRequests(permissions: [], forms: []) }
         return OpenCodePendingRequests(
           permissions: [OpenCodePermissionRequest(id: "perm_1", sessionID: session.id, action: "bash", resources: ["swift test"], save: nil)],
           forms: [form]

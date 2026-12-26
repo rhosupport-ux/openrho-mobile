@@ -63,6 +63,7 @@ class VoicePendingRequestTests {
         val prompts = Locked(0)
         val readIDs = Locked(listOf<List<String>>())
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             getSession = { _, _ -> workshop },
             familyPendingRequests = { _, ids, _ ->
                 readIDs.update { it + listOf(ids) }
@@ -86,6 +87,7 @@ class VoicePendingRequestTests {
     @Test fun aGlobalFormDoesntHoldASteer() = runBlocking<Unit> {
         val prompts = Locked(0)
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             getSession = { _, _ -> workshop },
             familyPendingRequests = { _, _, _ ->
                 OpenCodePendingRequests(
@@ -103,6 +105,7 @@ class VoicePendingRequestTests {
     @Test fun aSessionHomeFlagsStaysHeldWhenItsRequestsCantBeRead() = runBlocking<Unit> {
         val prompts = Locked(0)
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             getSession = { _, _ -> workshop },
             familyPendingRequests = { _, _, _ -> throw OpenCodeClientError(message = "Offline") },
             sendDeliveredPrompt = { _, _, _, _ -> prompts.update { it + 1 }; "msg_1" },
@@ -119,6 +122,7 @@ class VoicePendingRequestTests {
         val reads = Locked(0)
         val prompts = Locked(0)
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             getSession = { _, _ -> workshop },
             familyPendingRequests = { _, _, _ -> reads.update { it + 1 }; OpenCodePendingRequests(permissions = emptyList(), forms = listOf(iconForm)) },
             sendDeliveredPrompt = { _, _, _, _ -> prompts.update { it + 1 }; "msg_1" },
@@ -141,6 +145,7 @@ class VoicePendingRequestTests {
         val prompts = Locked(0)
         val readIDs = Locked(listOf<List<String>>())
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             getSession = { _, _ -> workshop },
             familyPendingRequests = { _, ids, _ ->
                 readIDs.update { it + listOf(ids) }
@@ -160,6 +165,7 @@ class VoicePendingRequestTests {
     @Test fun anUnflaggedSessionWhoseRequestsCantBeReadIsStillSent() = runBlocking<Unit> {
         val prompts = Locked(0)
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             getSession = { _, _ -> workshop },
             familyPendingRequests = { _, _, _ -> throw OpenCodeClientError(message = "Offline") },
             sendDeliveredPrompt = { _, _, _, _ -> prompts.update { it + 1 }; "msg_1" },

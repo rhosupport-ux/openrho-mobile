@@ -190,6 +190,7 @@ internal object VoiceFeatureTestSupport {
         submitDelegatorInput: suspend (String, List<VoiceDelegator.InputItem>) -> Boolean = this.submitDelegatorInput,
         updateDelegatorInstructions: suspend (String) -> Unit = this.updateDelegatorInstructions,
         retargetOmni: suspend (RhoOmniOptions) -> Unit = this.retargetOmni,
+        hearSession: (List<ai.opencode.server.OpenCodeLiveContentEvent>) -> Unit = this.hearSession,
     ) = VoiceCallClient(
         start = start,
         completeFunction = completeFunction,
@@ -227,6 +228,7 @@ internal object VoiceFeatureTestSupport {
         noteSessionSettled: suspend (OpenCodeServer, String) -> Unit = this.noteSessionSettled,
         noteActiveSessions: suspend (OpenCodeServer, Set<String>) -> Unit = this.noteActiveSessions,
         recentMessages: suspend (OpenCodeServer, String, Int) -> List<String> = this.recentMessages,
+        outcome: suspend (OpenCodeServer, String) -> String? = this.outcome,
     ) = VoiceWorkClient(
         submit = submit,
         awaitReply = awaitReply,
@@ -241,6 +243,7 @@ internal object VoiceFeatureTestSupport {
         noteSessionSettled = noteSessionSettled,
         noteActiveSessions = noteActiveSessions,
         recentMessages = recentMessages,
+        outcome = outcome,
     )
 
     fun DependencyValues.Builder.voiceCall(update: VoiceCallClient.() -> VoiceCallClient) {

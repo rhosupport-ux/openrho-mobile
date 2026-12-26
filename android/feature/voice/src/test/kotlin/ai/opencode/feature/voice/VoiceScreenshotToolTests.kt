@@ -67,6 +67,7 @@ class VoiceScreenshotToolTests {
     }
 
     private fun client(sent: Locked<List<Sent>>): OpenCodeClient = OpenCodeClient.testValue.copy(
+        isSessionActive = { _, _ -> false },
         getSession = { _, _ -> session },
         familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
         moveToBackground = { _, _ -> },

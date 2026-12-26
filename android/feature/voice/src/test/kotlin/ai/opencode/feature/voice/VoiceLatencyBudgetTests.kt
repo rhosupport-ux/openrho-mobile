@@ -181,6 +181,7 @@ class VoiceLatencyBudgetTests {
 
     @Test fun aChosenModelThatCouldntBeSetIsReportedNotSkipped() = voiceTest {
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             createSession = { _, directory, _ -> OpenCodeSession(id = "ses_new", serverTitle = "New", projectID = "p", directory = directory, updatedAt = VoiceFeatureTestSupport.distantPast) },
             switchModel = { _, _, _ -> throw OpenCodeClientError(message = "The server returned HTTP 500.", statusCode = 500) },
             getSession = { _, _ -> throw OpenCodeClientError(message = "unused") },
@@ -196,6 +197,7 @@ class VoiceLatencyBudgetTests {
         // of the new session hangs too. Neither holds it up.
         val switched = LockIsolated(0)
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             modelCatalog = { _, _ -> hang() },
             createSession = { _, directory, _ -> OpenCodeSession(id = "ses_new", serverTitle = "New", projectID = "p", directory = directory, updatedAt = VoiceFeatureTestSupport.distantPast) },
             switchModel = { _, _, _ -> switched.increment() },
@@ -262,6 +264,7 @@ class VoiceLatencyBudgetTests {
         val calls = LockIsolated(listOf<String>())
         val opened = LockIsolated(listOf<OpenCodeSession>())
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             createSession = { _, directory, _ -> OpenCodeSession(id = "ses_new", serverTitle = "New", projectID = "p", directory = directory, updatedAt = VoiceFeatureTestSupport.distantPast) },
             switchModel = { _, _, _ -> throw OpenCodeClientError(message = "Unknown model", statusCode = 400) },
             getSession = { _, _ -> throw OpenCodeClientError(message = "unused") },
@@ -288,6 +291,7 @@ class VoiceLatencyBudgetTests {
     @Test fun aSetModelShowsOnTheOpenedSessionWithoutAFreshRead() = voiceTest {
         val opened = LockIsolated(listOf<OpenCodeSession>())
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             createSession = { _, directory, _ -> OpenCodeSession(id = "ses_new", serverTitle = "New", projectID = "p", directory = directory, updatedAt = VoiceFeatureTestSupport.distantPast) },
             switchModel = { _, _, _ -> },
             getSession = { _, _ -> throw OpenCodeClientError(message = "Offline") },
@@ -305,6 +309,8 @@ class VoiceLatencyBudgetTests {
         val prompts = LockIsolated(0)
         val fixture = WireFixture { request ->
             when (request.route) {
+                // Idle, so the pick goes with the message.
+                "GET /api/session/active" -> WireFixture.json(status = 200, body = """{"data":{}}""")
                 "POST /api/session/ses_ear/model" -> {
                     clock.advance(28.seconds)
                     WireFixture.status(204)
@@ -329,6 +335,7 @@ class VoiceLatencyBudgetTests {
     @Test fun aRefusedPickFailsTheSendAndSaysWhy() = voiceTest {
         val prompts = LockIsolated(0)
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             switchModel = { _, _, _ -> throw OpenCodeClientError(message = "Unknown model", statusCode = 400) },
             sendDeliveredPrompt = { _, _, _, _ ->
                 prompts.increment()
@@ -509,6 +516,7 @@ class VoiceLatencyBudgetTests {
 
     @Test fun aSessionCreatedBeforeItsMessageFailedIsStillReported() = voiceTest {
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             createSession = { _, directory, _ -> OpenCodeSession(id = "ses_new", serverTitle = "New", projectID = "p", directory = directory, updatedAt = VoiceFeatureTestSupport.distantPast) },
             modelCatalog = { _, _ -> OpenCodeModelCatalog(models = emptyList(), defaultModel = null) },
             getSession = { _, _ -> throw OpenCodeClientError(message = "Offline") },
@@ -538,6 +546,7 @@ class VoiceLatencyBudgetTests {
     @Test fun aHangingLogUploadFallsBackInlineInOnePrompt() = voiceTest {
         val prompts = LockIsolated(listOf<String>())
         val client = OpenCodeClient.testValue.copy(
+            isSessionActive = { _, _ -> false },
             uploadFile = { _, _, _, _ -> flow<OpenCodeUploadEvent> { awaitCancellation() } },
             sendDeliveredPrompt = { _, _, text, _ ->
                 prompts.append(text)

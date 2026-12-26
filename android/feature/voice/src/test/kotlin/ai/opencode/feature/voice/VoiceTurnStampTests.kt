@@ -281,6 +281,7 @@ class VoiceTurnStampTests {
                 }
             }
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                isSessionActive = { _, _ -> false },
                 getSession = { _, id -> sessions[id] ?: throw OpenCodeClientError(message = "No session") },
                 sendDeliveredPrompt = { _, sessionID, _, _ -> "msg_$sessionID" },
                 message = { _, _, _ -> throw OpenCodeClientError(message = "Offline") },

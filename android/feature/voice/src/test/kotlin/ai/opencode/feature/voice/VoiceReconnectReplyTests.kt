@@ -249,6 +249,7 @@ class VoiceReconnectReplyTests {
                 }
             }
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                isSessionActive = { _, _ -> false },
                 sendDeliveredPrompt = { _, _, _, _ -> "msg_steer" },
                 familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
             )
@@ -296,6 +297,7 @@ class VoiceReconnectReplyTests {
                 throw AssertionError("The phone's delegator must not run on a Responses delegation")
             }
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                isSessionActive = { _, _ -> false },
                 sendDeliveredPrompt = { _, _, _, _ -> "msg_steer" },
                 familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
             )

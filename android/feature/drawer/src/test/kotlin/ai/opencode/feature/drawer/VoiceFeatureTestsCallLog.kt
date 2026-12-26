@@ -170,6 +170,7 @@ class VoiceFeatureTestsCallLog {
                     "msg_blog"
                 },
                 familyPendingRequests = { _, _, _ -> throw OpenCodeClientError(message = "Offline") },
+                isSessionActive = { _, _ -> false },
             )
             voiceWork {
                 copy(

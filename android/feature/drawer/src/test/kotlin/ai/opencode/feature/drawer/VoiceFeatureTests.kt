@@ -112,6 +112,7 @@ class VoiceFeatureTests {
                     "msg_fix"
                 },
                 moveToBackground = { _, id -> backgrounded.append(id) },
+                isSessionActive = { _, _ -> false },
                 message = { _, _, _ -> throw OpenCodeClientError(message = "Offline") },
             )
             voiceWork {
@@ -135,8 +136,8 @@ class VoiceFeatureTests {
 
         assertTrue(keys.value.all { it == "sk-test" })
         assertNull(previousIDs.value.firstOrNull())
-        assertEquals(listOf(OpenCodeDelivery.Steer), deliveries.value)
-        assertTrue(backgrounded.value.all { it == other.id })
+        assertEquals(listOf(OpenCodeDelivery.Queue), deliveries.value)
+        assertEquals("a talk never moves running work", emptyList<String>(), backgrounded.value)
         assertTrue(waited.value.all { it == (other.id to "msg_fix") })
         // The delegator heard where the user was and what they said.
         val request = (requests.value.firstOrNull()?.firstOrNull() as? VoiceDelegator.InputItem.User)?.text

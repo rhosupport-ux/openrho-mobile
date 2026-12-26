@@ -233,9 +233,9 @@ class VoiceFeatureTestsScreenSession {
             )
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 getSession = { _, _ -> session },
-                moveToBackground = { _, _ -> },
+                isSessionActive = { _, _ -> false },
                 sendDeliveredPrompt = { _, id, text, delivery ->
-                    assertTrue(id == session.id && delivery == OpenCodeDelivery.Steer)
+                    assertTrue(id == session.id && delivery == OpenCodeDelivery.Queue)
                     posted.setValue(text)
                     "msg_voice_admitted"
                 },

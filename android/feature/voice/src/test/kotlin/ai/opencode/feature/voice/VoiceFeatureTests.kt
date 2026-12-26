@@ -95,10 +95,15 @@ class VoiceFeatureTests {
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 familyPendingRequests = { _, ids, _ ->
                     assertEquals(listOf(session.id), ids)
-                    OpenCodePendingRequests(
-                        permissions = listOf(OpenCodePermissionRequest(id = "perm_1", sessionID = session.id, action = "bash", resources = listOf("swift test"), save = null)),
-                        forms = listOf(form),
-                    )
+                    // Answered, they are gone, as on the computer.
+                    if (replies.value.size == 2) {
+                        OpenCodePendingRequests(permissions = emptyList(), forms = emptyList())
+                    } else {
+                        OpenCodePendingRequests(
+                            permissions = listOf(OpenCodePermissionRequest(id = "perm_1", sessionID = session.id, action = "bash", resources = listOf("swift test"), save = null)),
+                            forms = listOf(form),
+                        )
+                    }
                 },
                 replyPermission = { _, _, id, reply, _ -> replies.append("$id:${reply.name.lowercase()}") },
                 replyForm = { _, _, id, answers -> replies.append("$id:${answers["db"] == OpenCodeFormValue.Str("pg")}") },

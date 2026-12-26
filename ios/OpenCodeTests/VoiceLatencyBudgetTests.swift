@@ -212,6 +212,8 @@ struct VoiceLatencyBudgetTests {
     let prompts = LockIsolated(0)
     let fixture = WireFixture { request in
       switch request.route {
+      // Idle, so the pick goes with the message.
+      case "GET /api/session/active": return .json(status: 200, body: #"{"data":{}}"#)
       case "POST /api/session/ses_ear/model":
         clock.advance(by: .seconds(28))
         return .status(204)
@@ -242,6 +244,7 @@ struct VoiceLatencyBudgetTests {
   @Test func aRefusedPickFailsTheSendAndSaysWhy() async throws {
     let prompts = LockIsolated(0)
     var client = OpenCodeClient.testValue
+    client.isSessionActive = { _, _ in false }
     client.switchModel = { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unknown model", statusCode: 400) }
     client.sendDeliveredPrompt = { _, _, _, _ in prompts.withValue { $0 += 1 }; return "msg_1" }
     client.familyPendingRequests = { _, _, _ in .init(permissions: [], forms: []) }

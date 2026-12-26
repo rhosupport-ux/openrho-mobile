@@ -453,6 +453,7 @@ class VoiceSuppressionTests {
                 }
             }
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                isSessionActive = { _, _ -> false },
                 sendDeliveredPrompt = { _, _, _, _ -> "msg_cafe" },
                 // Every steer reads its target's requests first: none here.
                 familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
@@ -687,6 +688,7 @@ class VoiceSuppressionTests {
                 }
             }
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                isSessionActive = { _, _ -> false },
                 sendDeliveredPrompt = { _, _, _, _ -> "msg_rename" },
                 familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
             )
