@@ -32,6 +32,8 @@ struct OpenCodeApp: App {
   }()
 
   init() {
+    // Before anything reads the keychain.
+    if !isTesting { EarlierInstall.forgetSecrets() }
     // The transcript cache (up to 16 sessions, 4 MB) decodes off the main
     // thread while UIKit connects the scene; the store's first read takes it.
     if !isTesting {
