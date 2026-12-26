@@ -37,10 +37,14 @@ final class StoreShotsTests: XCTestCase {
     sleep(2)
   }
 
+  private func row(_ title: String) -> XCUIElement {
+    app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@", "drawer-session-row-", title)).firstMatch
+  }
+
+  // On a phone the list is under the chat; on a tablet it stands beside it.
   private func openList() {
     let open = app.buttons["Open chats"].firstMatch
-    let row = app.staticTexts["Website"].firstMatch
-    if !(row.exists && row.frame.midX > 0 && row.frame.maxX < app.frame.width * 0.9), open.exists { tap(open) }
+    if app.frame.width < 600, !app.buttons["Close chat list"].exists, open.exists { tap(open) }
   }
 
   private func finish() {
@@ -55,6 +59,8 @@ final class StoreShotsTests: XCTestCase {
     app.launch()
     sleep(10)
     answerAlerts()
+    let skip = app.buttons["Skip"].firstMatch
+    if seen(skip, "skip") { tap(skip); sleep(4); answerAlerts() }
     shot("01-pair-with-your-computer")
 
     app.terminate()
@@ -64,23 +70,21 @@ final class StoreShotsTests: XCTestCase {
     ]
     app.launch()
     let open = app.buttons["Open chats"].firstMatch
-    let website = app.staticTexts["Website"].firstMatch
     let end = Date(timeIntervalSinceNow: 60)
-    while !open.exists, !website.exists, Date() < end { answerAlerts(); sleep(2) }
+    while !open.exists, !row("Website").exists, Date() < end { answerAlerts(); sleep(2) }
     sleep(5)
-    print("WALK connected\n\(app.debugDescription)")
 
     openList()
-    guard seen(website, "list") else { return }
+    guard seen(row("Roof"), "list") else { return }
     sleep(2)
     shot("02-your-chats")
 
-    tap(app.staticTexts["Roof"].firstMatch)
+    tap(row("Roof"))
     sleep(5)
     shot("03-a-real-answer")
 
     openList()
-    if seen(website, "website-row") { tap(website) }
+    if seen(row("Website"), "website-row") { tap(row("Website")) }
     sleep(5)
     shot("04-files-it-made")
 

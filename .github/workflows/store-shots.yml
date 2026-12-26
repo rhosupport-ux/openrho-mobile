@@ -24,7 +24,7 @@ jobs:
           printf 'Dear roofer,\n\nWe would like to go ahead with your quote.\n\nPrice: (to fill in)\nStart: (to fill in)\n' > $P/Roof/letter.txt
           printf 'Old draft, not needed any more.\n' > $P/Roof/old-draft.txt
           printf 'Weekend trip for two: train 180, two nights 420, food 220, museum 40 (dollars).\n' > $P/Trip/trip.txt
-          printf '{"$schema":"https://opencode.ai/config.json","model":"opencode/deepseek-v4.1-flash-free","permission":{"edit":"allow","bash":"ask"}}\n' > $H/.config/opencode/opencode.json
+          printf '{"$schema":"https://opencode.ai/config.json","model":"opencode/deepseek-v4.1-flash-free","permission":{"edit":"allow","bash":"ask"},"provider":{"opencode":{"models":{"deepseek-v4.1-flash-free":{"name":"DeepSeek V4.1 Flash"}}}}}\n' > $H/.config/opencode/opencode.json
           openssl rand -hex 24 > $H/pw
           cd $P/Roof && HOME=$H OPENCODE_PASSWORD=$(cat $H/pw) nohup opencode serve --hostname 127.0.0.1 --port 4931 > $H/serve.log 2>&1 &
           sleep 10; cd $GITHUB_WORKSPACE
