@@ -1,0 +1,29 @@
+# Temporary: compile and the new tests of the iPhone on GitHub's free Mac. Never merged.
+name: iPhone compile (temporary)
+on:
+  push:
+    branches: [chore/ios12-check]
+permissions:
+  contents: read
+concurrency:
+  group: ios12-check
+  cancel-in-progress: true
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - name: Compile
+        id: compile
+        run: bash walk/gh.sh compile
+      - name: All unit tests
+        if: always() && steps.compile.outcome == 'success'
+        run: |
+          rt=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print([r["identifier"] for r in json.load(sys.stdin)["runtimes"] if r["identifier"].split(".")[-1].startswith("iOS-26") and r["isAvailable"]][-1])')
+          sim=$(xcrun simctl create join "iPhone 17 Pro" "$rt"); xcrun simctl boot $sim; xcrun simctl bootstatus $sim > /dev/null
+          echo "sim=$sim" > out/env; bash walk/gh.sh all
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: iphone-12, path: out, retention-days: 1 }
