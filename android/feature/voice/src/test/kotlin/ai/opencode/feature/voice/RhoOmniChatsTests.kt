@@ -157,17 +157,19 @@ class RhoOmniChatsTests {
             voiceCall { copy(completeFunction = { callID, output -> answers.append("$callID $output") }) }
         }
         store.exhaustive = false
+        // A finished delegation also completes its call with nothing: only what Rho is told counts here.
+        fun told() = answers.value.filter { it.substringAfter(' ').isNotEmpty() }
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall("rpc_1", "chats.start", words("message" to "Write the invoice"))))
         // With words to send, nothing happens until they tap the button.
         store.receive(VoiceFeature.Action.ChatAsked::class)
-        eventually { answers.value.isNotEmpty() }
+        eventually { told().isNotEmpty() }
         assertEquals(emptyList<String>(), calls.value)
-        assertEquals("rpc_1 ${RhoOmniChats.WAITING}", answers.value.first())
+        assertEquals("rpc_1 ${RhoOmniChats.WAITING}", told().first())
         // A second request leaves the card as it is, and a tap for another card does nothing.
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall("rpc_2", "chats.start", words("message" to "And the receipt"))))
         store.receive(VoiceFeature.Action.ChatAsked::class)
-        eventually { answers.value.size == 2 }
-        assertEquals("rpc_2 ${RhoOmniChats.failure(RhoOmniChats.BUSY)}", answers.value.last())
+        eventually { told().size == 2 }
+        assertEquals("rpc_2 ${RhoOmniChats.failure(RhoOmniChats.BUSY)}", told().last())
         store.send(VoiceFeature.Action.ChatAskConfirmed("rpc_2"))
         assertEquals(emptyList<String>(), calls.value)
         store.send(VoiceFeature.Action.ChatAskConfirmed("rpc_1"))
