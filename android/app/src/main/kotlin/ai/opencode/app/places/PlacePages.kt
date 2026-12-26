@@ -11,6 +11,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.core.ui.buttonPaint
+import ai.opencode.core.ui.inkEdge
 import ai.opencode.feature.settings.places.MagicBoard
 import ai.opencode.feature.settings.places.PlaceSign
 import ai.opencode.feature.settings.places.RhoOrb
@@ -280,7 +281,7 @@ private fun AskBox(words: String, onAsk: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(words, style = OpenCodeTextStyles.body, color = colors.secondaryText, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Box(Modifier.size(40.dp).clip(CircleShape).background(paint.fill), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(40.dp).clip(CircleShape).background(paint.fill).inkEdge(CircleShape), contentAlignment = Alignment.Center) {
             OpenCodeIcon(SFSymbol.ArrowUp, contentDescription = null, size = 18.dp, tint = paint.letters)
         }
     }
@@ -306,14 +307,13 @@ private fun Door(sign: String, name: String, count: String?, onOpen: () -> Unit,
 
 @Composable
 private fun Chip(name: String, chosen: Boolean, onPick: () -> Unit) {
-    val colors = OpenCodeTheme.colors
     val paint = buttonPaint()
     Box(
-        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(if (chosen) paint.fill else colors.text.copy(alpha = 0.06f))
+        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(paint.fill).inkEdge(CircleShape, chosen = chosen)
             .selectable(chosen, role = Role.Tab, onClick = onPick).padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(name, style = OpenCodeTextStyles.subheadline, fontWeight = FontWeight.SemiBold, color = if (chosen) paint.letters else colors.text)
+        Text(name, style = OpenCodeTextStyles.subheadline, fontWeight = FontWeight.SemiBold, color = paint.letters)
     }
 }
 

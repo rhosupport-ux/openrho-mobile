@@ -1,5 +1,7 @@
 package ai.opencode.feature.settings.start
 
+import ai.opencode.core.ui.buttonPaint
+import ai.opencode.core.ui.inkEdge
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -111,14 +113,14 @@ fun LookAroundView(state: StartFeature.State, catalog: StartCatalog?, hasCompute
 
 @Composable
 private fun Chip(name: String, icon: String?, chosen: Boolean, onPick: () -> Unit) {
-    val colors = OpenCodeTheme.colors
+    val paint = buttonPaint()
     Row(
-        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(if (chosen) colors.accent.copy(alpha = 0.12f) else startFill)
+        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(paint.fill).inkEdge(CircleShape, chosen = chosen)
             .selectable(chosen, role = Role.Tab, onClick = onPick).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         icon?.let { StartPicture(it, null, Modifier.size(26.dp)) }
-        Text(name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = if (chosen) colors.accent else colors.text)
+        Text(name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal), color = paint.letters)
     }
 }
 

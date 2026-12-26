@@ -42,7 +42,6 @@ server_error_not_from_away
 session_chat_not_on_this_device
 settings_notifications_kind_terminals
 settings_places_3d_line
-settings_places_auto
 settings_places_back
 settings_places_bar_full
 settings_places_behind

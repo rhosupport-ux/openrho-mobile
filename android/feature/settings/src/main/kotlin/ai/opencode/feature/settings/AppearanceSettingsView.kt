@@ -2,6 +2,7 @@ package ai.opencode.feature.settings
 
 import ai.opencode.core.motion.MotionPresence
 import ai.opencode.core.motion.MotionRole
+import ai.opencode.core.ui.ButtonInk
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
@@ -150,6 +151,10 @@ fun AppearanceSettingsView(store: SettingsStore) {
     // Back from the Theme picker puts TalkBack back on the Theme row.
     val returnFocus = rememberSettingsReturnFocus(store, page = SettingsPage.Appearance)
     val modeHeader = stringResource(R.string.settings_appearance_mode_header)
+    val ink by remember { shared(ButtonInk.key).flow }.collectAsState()
+    val buttonsHeader = stringResource(R.string.settings_places_buttons)
+    val black = stringResource(R.string.settings_places_black)
+    val silver = stringResource(R.string.settings_places_silver)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_appearance_title), store = store) {
         settingsSection(key = "mode", header = modeHeader) {
@@ -158,6 +163,15 @@ fun AppearanceSettingsView(store: SettingsStore) {
                 selected = scheme,
                 title = { it.title },
                 onSelect = { send(HomeSettingsFeature.Action.AppearanceColorSchemeChanged(it)) },
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            )
+        }
+        settingsSection(key = "buttons", header = buttonsHeader) {
+            SettingsSegmentedControl(
+                options = ButtonInk.entries,
+                selected = ink,
+                title = { if (it == ButtonInk.Black) black else silver },
+                onSelect = { shared(ButtonInk.key).set(it) },
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
             )
         }

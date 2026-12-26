@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.ui.inkEdge
 import ai.opencode.core.ui.StateSymbol
 import ai.opencode.feature.transcript.rows.StepLine
 import androidx.compose.foundation.layout.height
@@ -472,17 +473,13 @@ sealed interface ComposerTrailingControl {
     @Composable
     fun foreground(): Color = when (this) {
         Mic -> OpenCodeTheme.colors.secondaryText
-        is Send -> if (enabled) OpenCodeTheme.colors.sendButtonForeground else OpenCodeTheme.colors.secondaryText
-        Call -> OpenCodeTheme.colors.sendButtonForeground
-        Stop -> OpenCodeTheme.colors.text
+        is Send -> OpenCodeTheme.colors.sendButtonForeground.let { if (enabled) it else it.copy(alpha = 0.4f) }
+        Call, Stop -> OpenCodeTheme.colors.sendButtonForeground
     }
 
     @Composable
     fun background(): Color = when (this) {
-        is Send -> if (enabled) OpenCodeTheme.colors.sendButtonBackground else Color.Transparent
-        Call -> OpenCodeTheme.colors.sendButtonBackground
-        // Neutral, so stopping never looks like the next step.
-        Stop -> OpenCodeSurfaces.neutralFill
+        is Send, Call, Stop -> OpenCodeTheme.colors.sendButtonBackground
         Mic -> Color.Transparent
     }
 }
@@ -613,7 +610,8 @@ fun ComposerControlLabel(
             .size(diameter.dp)
             // The desktop's submit button: a rounded square, not a circle.
             .clip(RoundedCornerShape(8.dp))
-            .background(background),
+            .background(background)
+            .then(if (background == Color.Transparent) Modifier else Modifier.inkEdge(RoundedCornerShape(8.dp))),
         contentAlignment = Alignment.Center,
     ) {
         AnimatedContent(
@@ -683,13 +681,14 @@ fun ComposerTrailingLabel(
     val blend = Motion.swap.animation<Color>(MotionPhase.Enter, reduceMotion)
     val foreground by animateColorAsState(control.foreground(), blend, label = "trailingForeground")
     val background by animateColorAsState(
-        if (control == ComposerTrailingControl.Send(enabled = false)) OpenCodeSurfaces.neutralFill else control.background(),
+        control.background(),
         blend,
         label = "trailingBackground",
     )
     val diameter = min(LocalDensity.current.fontScale * ComposerTunables.faceDiameter, ComposerTunables.faceDiameter + 6f)
     Box(
-        modifier.offset(x = visualOffsetX.dp).size(diameter.dp).clip(CircleShape).background(background),
+        modifier.offset(x = visualOffsetX.dp).size(diameter.dp).clip(CircleShape).background(background)
+            .inkEdge(CircleShape, enabled = control != ComposerTrailingControl.Send(enabled = false)),
         contentAlignment = Alignment.Center,
     ) {
         if (showsProgress) CircularProgressIndicator(Modifier.size(16.dp), color = foreground, strokeWidth = 2.dp)

@@ -5,15 +5,11 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -39,22 +35,13 @@ fun OpenCodePrimaryButton(
     role: OpenCodeButtonRole = OpenCodeButtonRole.Normal,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val colors = if (role == OpenCodeButtonRole.Destructive) {
-        val red = OpenCodeTheme.colors.destructive
-        // SystemRed in every theme.
-        ButtonDefaults.buttonColors(containerColor = red, contentColor = Color.White)
-    } else {
-        val material = ButtonDefaults.buttonColors()
-        val paint = buttonPaint(material.containerColor, material.contentColor)
-        ButtonDefaults.buttonColors(containerColor = paint.fill, contentColor = paint.letters)
-    }
     val interactions = remember { MutableInteractionSource() }
     Button(
         onClick = onClick,
         modifier = modifier.heightIn(min = OpenCodeButtonDefaults.height).motionPress(interactions),
         enabled = enabled,
         shape = OpenCodeShape.control,
-        colors = colors,
+        letters = OpenCodeTheme.colors.destructive.takeIf { role == OpenCodeButtonRole.Destructive },
         contentPadding = OpenCodeButtonDefaults.contentPadding,
         interactionSource = interactions,
         content = content,
@@ -83,21 +70,13 @@ fun OpenCodeSecondaryButton(
     role: OpenCodeButtonRole = OpenCodeButtonRole.Normal,
     content: @Composable RowScope.() -> Unit,
 ) {
-    // Desktop neutral button: a light neutral fill with a hairline.
-    val container = OpenCodeSurfaces.neutralFill
-    val colors = if (role == OpenCodeButtonRole.Destructive) {
-        ButtonDefaults.filledTonalButtonColors(containerColor = container, contentColor = OpenCodeTheme.colors.destructive)
-    } else {
-        ButtonDefaults.filledTonalButtonColors(containerColor = container, contentColor = OpenCodeTheme.colors.text)
-    }
     val interactions = remember { MutableInteractionSource() }
     FilledTonalButton(
         onClick = onClick,
         modifier = modifier.heightIn(min = OpenCodeButtonDefaults.height).motionPress(interactions),
         enabled = enabled,
         shape = OpenCodeShape.control,
-        border = OpenCodeSurfaces.border,
-        colors = colors,
+        letters = OpenCodeTheme.colors.destructive.takeIf { role == OpenCodeButtonRole.Destructive },
         contentPadding = OpenCodeButtonDefaults.contentPadding,
         interactionSource = interactions,
         content = content,

@@ -39,8 +39,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.ButtonDefaults
+import ai.opencode.core.ui.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -458,17 +457,12 @@ private fun StatusBar(state: ShellOutputFeature.State, runningGlyph: @Composable
     ) {
         ShellStatusLabel(state, runningGlyph, Modifier.weight(1f))
         if (state.isRunning || state.isStopping) {
-            // A tonal red fill.
+            // Red words on the black.
             val red = OpenCodeTheme.colors.destructive
             FilledTonalButton(
                 onClick = { send(ShellOutputFeature.Action.StopTapped) },
                 enabled = !state.isStopping,
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = red.copy(alpha = 0.15f),
-                    contentColor = red,
-                    disabledContainerColor = red.copy(alpha = 0.08f),
-                    disabledContentColor = red.copy(alpha = 0.5f),
-                ),
+                letters = red,
                 modifier = Modifier.heightIn(min = 48.dp).testTag("shell-output-stop"),
                 shape = OpenCodeShape.control,
             ) {

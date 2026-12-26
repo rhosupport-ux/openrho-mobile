@@ -5,15 +5,14 @@ import ai.opencode.core.ui.ButtonInk
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.buttonPaint
+import ai.opencode.core.ui.inkEdge
 import ai.opencode.feature.settings.R
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -95,7 +95,7 @@ fun BoardSettings(modifier: Modifier = Modifier) {
         }
         Heading(R.string.settings_places_buttons)
         FlowRow(Modifier.padding(bottom = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for ((choice, name) in listOf(ButtonInk.Auto to R.string.settings_places_auto, ButtonInk.Silver to R.string.settings_places_silver, ButtonInk.Black to R.string.settings_places_black)) {
+            for ((choice, name) in listOf(ButtonInk.Black to R.string.settings_places_black, ButtonInk.Silver to R.string.settings_places_silver)) {
                 Choice(stringResource(name), ink == choice) { shared(ButtonInk.key).set(choice) }
             }
         }
@@ -110,16 +110,15 @@ private fun Heading(name: Int) = Text(
 
 @Composable
 private fun Choice(name: String, chosen: Boolean, swatch: Pair<Color, Color>? = null, onPick: () -> Unit) {
-    val colors = OpenCodeTheme.colors
     val paint = buttonPaint()
     androidx.compose.foundation.layout.Row(
-        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(if (chosen) paint.fill else colors.text.copy(alpha = 0.06f))
-            .border(BorderStroke(1.dp, colors.border), CircleShape).selectable(chosen, role = Role.RadioButton, onClick = onPick)
+        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(paint.fill)
+            .inkEdge(CircleShape, chosen = chosen).selectable(chosen, role = Role.RadioButton, onClick = onPick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (swatch != null) Box(Modifier.size(20.dp).clip(CircleShape).background(Brush.linearGradient(listOf(swatch.first, swatch.second))))
-        Text(name, style = OpenCodeTextStyles.subheadline, color = if (chosen) paint.letters else colors.text)
+        Text(name, style = OpenCodeTextStyles.subheadline, fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal, color = paint.letters)
     }
 }
 

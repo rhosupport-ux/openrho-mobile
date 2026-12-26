@@ -31,7 +31,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
+import ai.opencode.core.ui.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -363,14 +363,13 @@ private fun ScannerFallback(
     }
 }
 
-/** Prominent is a white primary button with black text; otherwise secondary. */
+/** Prominent is the primary button; otherwise secondary. */
 @Composable
 private fun ScannerFallbackButton(prominent: Boolean, onClick: () -> Unit, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
     if (prominent) {
         Button(
             onClick = onClick,
             modifier = Modifier.fillMaxWidth().heightIn(min = OpenCodeButtonDefaults.height),
-            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
             contentPadding = OpenCodeButtonDefaults.contentPadding,
             content = content,
             shape = OpenCodeShape.control,

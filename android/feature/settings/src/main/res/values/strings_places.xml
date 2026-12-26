@@ -55,7 +55,6 @@
     <string name="settings_places_sky">Sky</string>
     <string name="settings_places_photo">Your photo</string>
     <string name="settings_places_buttons">Buttons</string>
-    <string name="settings_places_auto">As it is</string>
     <string name="settings_places_silver">Silver</string>
     <string name="settings_places_black">Black</string>
 </resources>

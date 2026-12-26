@@ -7,6 +7,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.buttonPaint
+import ai.opencode.core.ui.inkEdge
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.start.LookAroundView
 import ai.opencode.feature.settings.start.StartFeature
@@ -181,6 +182,7 @@ private fun Parts(here: Part, onPick: (Part) -> Unit) {
             val chosen = part == here
             Box(
                 Modifier.weight(1f).heightIn(min = 44.dp).clip(CircleShape).background(if (chosen) paint.fill else Color.Transparent)
+                    .then(if (chosen) Modifier.inkEdge(CircleShape) else Modifier)
                     .selectable(chosen, role = Role.Tab) { onPick(part) },
                 contentAlignment = Alignment.Center,
             ) {

@@ -1,5 +1,6 @@
 package ai.opencode.core.ui
 
+import androidx.compose.foundation.BorderStroke
 import ai.opencode.core.motion.motionPress
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.OutlinedIconButton
@@ -72,17 +73,19 @@ fun OpenCodeIconButton(
             OpenCodeIcon(symbol, contentDescription = contentDescription, size = iconSize)
         }
         OpenCodeIconButtonStyle.Circle -> {
-            val container = tint ?: OpenCodeSurfaces.neutralFill
+            // Ink like every button; a [tint] that means something colours the glyph.
+            val underPointer = interactions.underPointer()
+            val paint = buttonPaint(underPointer)
             OutlinedIconButton(
                 onClick = onClick,
                 modifier = face,
                 enabled = enabled,
                 shape = OpenCodeShape.card,
                 colors = IconButtonDefaults.outlinedIconButtonColors(
-                    containerColor = container,
-                    contentColor = tint?.highContrastForeground() ?: OpenCodeTheme.colors.text,
+                    containerColor = paint.fill,
+                    contentColor = tint?.takeUnless { underPointer || it == OpenCodeTheme.colors.accent } ?: paint.letters,
                 ),
-                border = if (tint == null) OpenCodeSurfaces.border else null,
+                border = BorderStroke(1.dp, paint.edge),
                 interactionSource = interactions,
             ) {
                 OpenCodeIcon(symbol, contentDescription = contentDescription, size = iconSize)
