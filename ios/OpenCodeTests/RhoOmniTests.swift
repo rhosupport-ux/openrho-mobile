@@ -65,6 +65,7 @@ nonisolated struct RhoOmniChatsTests {
     #expect(await refused("chats.send", ["chat": "a", "message": "Yes"], ["send_message": #"{"not_sent":true,"note":"…"}"#]).hasPrefix("Not sent"))
     #expect(await refused("chats.send", ["chat": "z", "message": "Yes"], ["send_message": #"{"error":"No such session."}"#]) == "No such session.")
     _ = await refused("chats.send", ["chat": "a"])
+    #expect(try await ask("chats.stop", ["chat": "a"], ["interrupt_session": #"{"interrupted":"Roof"}"#], asked: asked) == #"{"interrupted":"Roof"}"#)
   }
 
   @Test func aNewChatStartsInTheFolderThatWasSaidOrTheOneInFront() async throws {
@@ -141,7 +142,7 @@ nonisolated struct RhoVoiceClientTests {
     #expect(body?["engine"] == .string("rhobear-omni"))
     #expect(body?["transport"] == .string("livekit"))
     #expect(body?["voice"] == .string("v1"))
-    #expect(body?["tools"] == .array(["chats.list", "chats.read", "chats.send", "chats.start", "chats.open"].map { .string($0) }))
+    #expect(body?["tools"] == .array(["chats.list", "chats.read", "chats.send", "chats.start", "chats.open", "chats.stop"].map { .string($0) }))
     #expect(try await rho.resumeSession("s1") == session)
   }
 

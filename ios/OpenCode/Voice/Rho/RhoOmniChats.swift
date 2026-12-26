@@ -7,7 +7,7 @@ import Foundation
 /// place whichever voice asks. Android's `RhoOmniChats.kt` is its twin.
 nonisolated enum RhoOmniChats {
   /// What this app offers when it opens a call; the room's method is `rhobear.` before the name.
-  static let methods = ["chats.list", "chats.read", "chats.send", "chats.start", "chats.open"]
+  static let methods = ["chats.list", "chats.read", "chats.send", "chats.start", "chats.open", "chats.stop"]
 
   /// An answer may be 15 KB: older messages and chats go first, never the newest.
   static let answerLimit = 14_000
@@ -64,6 +64,8 @@ nonisolated enum RhoOmniChats {
       var answer: [String: RealtimeJSON] = ["id": id, "title": made["title"] ?? .string(""), "folder": made["project"] ?? .string("")]
       if let reason = made["send_error"] ?? made["model_error"] { answer["message_not_sent"] = reason }
       return text(.object(answer))
+    case "chats.stop":
+      return text(try await use("interrupt_session", ["session_id": try need("chat")]))
     case "chats.open":
       _ = try await use("open_session", ["session_id": try need("chat")])
       return "{}"
