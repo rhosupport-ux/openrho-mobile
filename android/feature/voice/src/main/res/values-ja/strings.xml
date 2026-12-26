@@ -97,7 +97,7 @@
     <string name="voice_provider_place_phone">このスマホ</string>
     <string name="voice_provider_place_tablet">このタブレット</string>
     <string name="voice_provider_brand_computer_account">パソコンのアカウント</string>
-    <string name="voice_provider_brand_openai_account">あなたのOpenAIアカウント</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$sの%1$s</string>
     <string name="voice_provider_subtitle">%1$s上</string>
     <string name="voice_provider_key_row_title">%1$sのキー</string>

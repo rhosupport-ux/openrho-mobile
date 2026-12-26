@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Одне «Так» діє раз або для всього чату.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">У «Завжди» чітко видно, що саме й де ви дозволили.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Кнопка «Ні» приймає й вашо відповідь: напишіть, що зробити натомість.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Налаштування › Що йому можна зберігає всі назавжди дані дозволи. Прибрати одне можна одним дотиком.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">У «Налаштування › Дозволи» показано всі постійні дозволи. Будь-який можна скасувати одним дотиком.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Потрібен OpenRho 2.6 на комп’ютері.</string>
     <string name="settings_whatsnew_entry_big_things_example">Попросіть агента видалити папку й побачите картку</string>
 

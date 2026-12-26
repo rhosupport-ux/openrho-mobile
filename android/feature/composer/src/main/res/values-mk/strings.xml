@@ -265,7 +265,7 @@
     <string name="composer_guard_level_live">Овој сервер е означен како Live: луѓе го користат сега. Затоа се праша секој пат, а никогаш Секогаш.</string>
     <string name="composer_guard_level_change">Може да менува, рестартира и брише таму.</string>
     <string name="composer_guard_waits_since">Чека од %1$s</string>
-    <string name="composer_guard_allowed_from_now">Дозволено од сега: %1$s. Врати го назад во Поставки, во Што смее да прави.</string>
+    <string name="composer_guard_allowed_from_now">Дозволено од сега: %1$s. Повлечи го во Поставки, Дозволи.</string>
     <string name="composer_guard_scope_selected">Избрана</string>
     <string name="composer_guard_yes_once">Да, еднаш</string>
     <string name="composer_guard_yes_chat">Да, во овој разговор</string>

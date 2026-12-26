@@ -268,7 +268,7 @@
     <string name="composer_guard_level_live">Questo server è Live: è in uso adesso. Quindi viene chiesto ogni volta, mai Sempre.</string>
     <string name="composer_guard_level_change">Lì può modificare, riavviare ed eliminare.</string>
     <string name="composer_guard_waits_since">In attesa da %1$s</string>
-    <string name="composer_guard_allowed_from_now">Consentito da ora: %1$s. Revocalo in Impostazioni, Cosa può fare.</string>
+    <string name="composer_guard_allowed_from_now">Consentito da ora: %1$s. Revocalo in Impostazioni, Autorizzazioni.</string>
     <string name="composer_guard_scope_selected">Selezionata</string>
     <string name="composer_guard_yes_once">Sì, una volta</string>
     <string name="composer_guard_yes_chat">Sì, in questa chat</string>

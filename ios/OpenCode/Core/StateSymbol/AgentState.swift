@@ -34,7 +34,7 @@ nonisolated struct AgentState: Equatable, Sendable {
     case .merged: "Merged"
     case .needsYou: reason == .signIn ? "Needs you: sign in" : "Needs you"
     case .works: "Working"
-    case .unknown: "Not known"
+    case .unknown: "Unknown"
     case .brokeOff:
       switch reason {
       case .error: "Stopped: an error"

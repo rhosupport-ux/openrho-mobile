@@ -71,7 +71,7 @@
     <string name="settings_phone_models_search_none">Cap model coincideix amb “%1$s”.</string>
     <string name="settings_phone_models_search_none_more">Prova amb el nom del creador, o amb menys paraules.</string>
     <string name="settings_phone_models_search_offline">La cerca necessita Internet. Comprova el Wi-Fi o les dades mòbils i torna-ho a provar.</string>
-    <string name="settings_phone_models_search_wrong_key">Hugging Face no ha acceptat la tecla desada en aquest %1$s. Enganxa\'n una de nova a sota.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face no ha acceptat la clau desada en aquest %1$s. Enganxa\'n una de nova a sota.</string>
     <string name="settings_phone_models_search_failed">No s\'ha pogut cercar a Hugging Face. Torna-ho a provar.</string>
     <string name="settings_phone_models_search_gated">Hugging Face vol un compte que hagi acceptat les condicions del creador. Obre la pàgina del model.</string>
     <string name="settings_phone_models_needs_account">Necessita un compte</string>
@@ -85,19 +85,19 @@
     <string name="settings_phone_models_no_check_value">El lloc web no ha indicat cap valor de comprovació per a aquest fitxer, així que no es pot comprovar.</string>
     <string name="settings_phone_models_no_version">El lloc web no ha indicat cap versió fixa. Torna-ho a provar.</string>
 
-    <string name="settings_phone_models_own_key">Fes servir la meva tecla</string>
-    <string name="settings_phone_models_key_title">La teva tecla d\'Hugging Face</string>
-    <string name="settings_phone_models_key_asked">Aquest model demana una tecla</string>
-    <string name="settings_phone_models_key_field">La teva tecla d\'Hugging Face</string>
-    <string name="settings_phone_models_key_saved">Hi ha una tecla desada. Enganxa\'n una altra per canviar-la.</string>
+    <string name="settings_phone_models_own_key">Fes servir la meva clau</string>
+    <string name="settings_phone_models_key_title">La teva clau d\'Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Aquest model demana una clau</string>
+    <string name="settings_phone_models_key_field">La teva clau d\'Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Hi ha una clau desada. Enganxa\'n una altra per canviar-la.</string>
     <string name="settings_phone_models_key_more">Es desa només en aquest %1$s, i només s\'usa per a models que en demanin una.</string>
-    <string name="settings_phone_models_key_check">Comprova la tecla</string>
+    <string name="settings_phone_models_key_check">Comprova la clau</string>
     <string name="settings_phone_models_key_gated">Hugging Face vol un compte que hagi acceptat les condicions del creador abans de lliurar aquest fitxer.</string>
-    <string name="settings_phone_models_key_works">Hugging Face accepta aquesta tecla.</string>
-    <string name="settings_phone_models_key_wrong">Hugging Face no ha acceptat aquesta tecla. Comprova-la a la pàgina i torna-la a enganxar.</string>
-    <string name="settings_phone_models_key_none">Encara no hi ha cap tecla desada. Enganxa primer la teva tecla.</string>
-    <string name="settings_phone_models_key_offline">No hi ha Internet, així que ara no es pot comprovar la tecla. Torna-ho a provar quan n\'hi hagi.</string>
-    <string name="settings_phone_models_key_failed">No s\'ha pogut comprovar la tecla. Torna-ho a provar.</string>
+    <string name="settings_phone_models_key_works">Hugging Face accepta aquesta clau.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face no ha acceptat aquesta clau. Comprova-la a la pàgina i torna-la a enganxar.</string>
+    <string name="settings_phone_models_key_none">Encara no hi ha cap clau desada. Enganxa primer la teva clau.</string>
+    <string name="settings_phone_models_key_offline">No hi ha Internet, així que ara no es pot comprovar la clau. Torna-ho a provar quan n\'hi hagi.</string>
+    <string name="settings_phone_models_key_failed">No s\'ha pogut comprovar la clau. Torna-ho a provar.</string>
     <string name="settings_phone_models_key_status">Hugging Face ha respost %1$d. Torna-ho a provar més tard.</string>
 
     <string name="settings_phone_models_line_code">Escriu i comprova codi.</string>

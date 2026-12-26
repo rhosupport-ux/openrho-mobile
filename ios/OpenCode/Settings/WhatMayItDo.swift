@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Settings › What May It Do: how freely agents work on this computer, and
+/// Settings › Permissions: how freely agents work on this computer, and
 /// every lasting yes a person gave, each one taken back with a tap.
 @Reducer
 struct WhatMayItDoFeature {
@@ -173,8 +173,8 @@ struct WhatMayItDoView: View {
       }
     }
     .listSectionSpacing(.compact)
-    .navigationTitle("What May It Do")
-    .screenName("Settings › What May It Do")
+    .navigationTitle("Permissions")
+    .screenName("Settings › Permissions")
     .navigationBarTitleDisplayMode(.inline)
     .task { store.send(.task) }
     .refreshable { await store.send(.task).finish() }
@@ -195,7 +195,7 @@ private struct GuardGrantRow: View {
           .foregroundStyle(.secondary)
       }
       Spacer(minLength: 0)
-      Button("Take Back", action: onTakeBack)
+      Button("Remove", action: onTakeBack)
         .buttonStyle(.borderless)
         .frame(minHeight: 44)
         .accessibilityLabel("Take Back \(grant.allows)")
