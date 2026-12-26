@@ -617,7 +617,7 @@ extension SharedKey where Self == KeychainKey<KeyDoorKeys?>.Default {
 
 extension SharedKey where Self == KeychainKey<RhobearAccount?>.Default {
   /// The RHOBEAR account this phone is signed in with (Your servers).
-  static var rhobearAccount: Self {
+  nonisolated static var rhobearAccount: Self {
     Self[.keychain("rhobear-account"), default: nil]
   }
 }

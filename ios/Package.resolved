@@ -2,12 +2,30 @@
   "originHash" : "776a7d609084e0c6e5ca60c07542b33f232c05d7025bf0683debb41d99c8b89d",
   "pins" : [
     {
+      "identity" : "client-sdk-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/livekit/client-sdk-swift",
+      "state" : {
+        "revision" : "d7fa66c27009e15b04ccec7807fbd928a2e473ff",
+        "version" : "2.21.0"
+      }
+    },
+    {
       "identity" : "combine-schedulers",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/combine-schedulers",
       "state" : {
         "revision" : "114354e8c1667a2edc4993700fb9fa4f90157b56",
         "version" : "1.2.2"
+      }
+    },
+    {
+      "identity" : "livekit-ffi-xcframework",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/livekit/livekit-ffi-xcframework.git",
+      "state" : {
+        "revision" : "e26f5ea129b7dd6f63e6887e845494a24cb1cd32",
+        "version" : "0.13.4"
       }
     },
     {
@@ -143,6 +161,15 @@
       "state" : {
         "revision" : "0c0ad84dac6c1941c16a414dfcfba94691866e4c",
         "version" : "154.0.0"
+      }
+    },
+    {
+      "identity" : "webrtc-xcframework",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/livekit/webrtc-xcframework.git",
+      "state" : {
+        "revision" : "0aeab84526aa1ab982ecf67378a3b4ef967b8fbe",
+        "version" : "150.7871.10"
       }
     }
   ],

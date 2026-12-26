@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">भ्वाइस सेवाको ठेगाना अवैध छ।</string>
     <string name="voice_error_connection_lost">भ्वाइस जडान टुट्यो।</string>
     <string name="voice_error_connection_closed">भ्वाइस जडान बन्द छ।</string>
+    <string name="voice_omni_sign_in">Omni सँग कुरा गर्न RHOBEAR सँग साइन इन गर्नुहोस्।</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni अझै खुलेको छैन।</string>
     <string name="voice_error_connection_setup">भ्वाइस जडान सेटअप गर्न सकिएन।</string>
     <string name="voice_error_safety_filter">सुरक्षा फिल्टरले आवाज कल अन्त्य गर्‍यो।</string>
     <string name="voice_error_audio_reset">प्रणालीले अडियो रिसेट गर्‍यो। कल फेरि सुरु गर्नुहोस्।</string>

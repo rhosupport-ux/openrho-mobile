@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Η διεύθυνση της υπηρεσίας φωνής δεν είναι έγκυρη.</string>
     <string name="voice_error_connection_lost">Η φωνητική σύνδεση χάθηκε.</string>
     <string name="voice_error_connection_closed">Η φωνητική σύνδεση είναι κλειστή.</string>
+    <string name="voice_omni_sign_in">Συνδεθείτε με RHOBEAR για να μιλήσετε με το Omni.</string>
+    <string name="voice_omni_not_open">Το RHOBEAR Omni δεν είναι ακόμα ανοιχτό.</string>
     <string name="voice_error_connection_setup">Δεν ήταν δυνατή η δημιουργία φωνητικής σύνδεσης.</string>
     <string name="voice_error_safety_filter">Ένα φίλτρο ασφαλείας τερμάτισε τη φωνητική κλήση.</string>
     <string name="voice_error_audio_reset">Το σύστημα έκανε επαναφορά του ήχου. Ξεκινήστε ξανά την κλήση.</string>

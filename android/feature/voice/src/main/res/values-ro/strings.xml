@@ -150,6 +150,8 @@
     <string name="voice_error_service_address_invalid">Adresa serviciului vocal este invalidă.</string>
     <string name="voice_error_connection_lost">Conexiunea vocală s-a pierdut.</string>
     <string name="voice_error_connection_closed">Conexiunea vocală este închisă.</string>
+    <string name="voice_omni_sign_in">Conectează-te cu RHOBEAR ca să vorbești cu Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni nu este încă deschis.</string>
     <string name="voice_error_connection_setup">Conexiunea vocală nu a putut fi stabilită.</string>
     <string name="voice_error_safety_filter">Un filtru de siguranță a încheiat apelul vocal.</string>
     <string name="voice_error_audio_reset">Sistemul a resetat sunetul. Pornește din nou apelul.</string>

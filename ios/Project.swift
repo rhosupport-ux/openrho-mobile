@@ -56,6 +56,8 @@ let tca = PackageRef(
     traits: ["ComposableArchitecture2Deprecations"]
 )
 let webRTC = PackageRef("WebRTC", url: "https://github.com/stasel/WebRTC", .exact("154.0.0"))
+/// The way into a call with RHOBEAR Omni. Its WebRTC carries another name (`LiveKitWebRTC`), so it stands beside the one above.
+let liveKit = PackageRef("LiveKit", url: "https://github.com/livekit/client-sdk-swift", .exact("2.21.0"))
 let swiftMath = PackageRef("SwiftMath", url: "https://github.com/mgriebling/SwiftMath", .exact("1.7.3"))
 let runeKit = PackageRef("RuneKit", path: "Vendor/RuneKit")
 let scrawlKit = PackageRef("ScrawlKit", path: "Vendor/ScrawlKit")
@@ -194,6 +196,7 @@ var openCode = AppTarget(
     packages: [
         tca.product(),
         webRTC.product(),
+        liveKit.product(),
         swiftMath.product(),
         runeKit.product("RuneMermaidKit"),
         runeKit.product("RuneSVGKit"),

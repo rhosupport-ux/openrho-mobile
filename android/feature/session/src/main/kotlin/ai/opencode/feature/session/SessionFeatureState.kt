@@ -371,7 +371,7 @@ val State.talkState: VoiceProviderState
     get() = when (val route = voiceRoute) {
         is VoiceRoute.Unavailable ->
             if (route.reason == VoiceRoute.Reason.ServerUnsupported) VoiceProviderState.needsUpdate else VoiceProviderState.noKey
-        VoiceRoute.OnDevice, is VoiceRoute.PhoneKey -> VoiceProviderState.ready
+        VoiceRoute.OnDevice, VoiceRoute.serverRhoOmni, is VoiceRoute.PhoneKey -> VoiceProviderState.ready
         is VoiceRoute.Server -> {
             val (broker, readiness) = voiceBroker
             broker.server?.let { readiness.state(it, broker.provider) } ?: VoiceProviderState.noKey

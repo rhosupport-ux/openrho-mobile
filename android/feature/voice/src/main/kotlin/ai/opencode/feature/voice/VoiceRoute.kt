@@ -24,9 +24,8 @@ sealed interface VoiceRoute {
         data object GeminiLive : ServerRoute
 
         /**
-         * RHOBEAR's omni engine on the paired server's `/v1/voice/` routes.
-         * Carries no model or voice: the server's catalog and the session
-         * start negotiate them (`RhoVoiceCatalogClient`).
+         * RHOBEAR Omni, with the person's RHOBEAR account at `api.rhobear.ai`
+         * (`RhoVoiceCatalogClient`): no paired server and no key has a part in it.
          */
         data object RhoOmni : ServerRoute
     }
@@ -81,7 +80,7 @@ sealed interface VoiceRoute {
             is Server -> when (server) {
                 is ServerRoute.OpenAI -> VoiceKeySource.Server(providerName = "OpenAI")
                 ServerRoute.GeminiLive -> VoiceKeySource.Server(providerName = "Gemini Live")
-                ServerRoute.RhoOmni -> VoiceKeySource.Server(providerName = "RHOBEAR")
+                ServerRoute.RhoOmni -> VoiceKeySource.Rhobear
             }
             is Unavailable -> when (val reason = reason) {
                 Reason.ServerUnsupported -> VoiceKeySource.Server(providerName = "Gemini Live")
@@ -98,8 +97,6 @@ sealed interface VoiceRoute {
         server: OpenCodeServer,
         delegation: LiveDelegation = LiveDelegation.client,
         unboundSpeechUsesInstructions: Boolean = false,
-        /** The session omni's brain answers from, when the call attaches to one. */
-        omniTargetSessionID: String? = null,
         /** A voice id from the server's `GET /v1/voice/voices` catalog. */
         omniVoice: String? = null,
         /** A model id from the server's `GET /v1/voice/models` catalog. */
@@ -117,11 +114,7 @@ sealed interface VoiceRoute {
         liveDelegation = if (usesBrokerDelegator) delegation else LiveDelegation.client,
         unboundSpeechUsesInstructions = unboundSpeechUsesInstructions,
         omni = if (this == serverRhoOmni) {
-            RhoOmniOptions(
-                brain = if (omniTargetSessionID != null) RhoOmniBrain.openrhoSession else RhoOmniBrain.conversation,
-                targetSessionID = omniTargetSessionID,
-                voice = omniVoice,
-            )
+            RhoOmniOptions(voice = omniVoice)
         } else {
             null
         },
@@ -143,15 +136,9 @@ sealed interface VoiceRoute {
             hasXAIKey: Boolean,
             fallsBackToPhoneKey: Boolean = true,
         ): VoiceRoute {
-            // rhobear-omni runs only on a paired server: never a phone key,
-            // and never silently swapped for another engine.
-            if (selectedEngine == VoiceEngine.rhobearOmni) {
-                return if (serverVoiceEnabled && serverVoiceSupport != ServerVoiceSupport.unsupported) {
-                    serverRhoOmni
-                } else {
-                    Unavailable(Reason.ServerUnsupported)
-                }
-            }
+            // RHOBEAR's own voice, with the person's RHOBEAR account: never a phone
+            // key, and never silently swapped for another engine.
+            if (selectedEngine == VoiceEngine.rhobearOmni) return serverRhoOmni
             // Server Voice never owns Grok, including when Gemini is selected on the server.
             if (selectedEngine == VoiceEngine.grok) {
                 return if (hasXAIKey) PhoneKey(VoiceEngine.grok) else Unavailable(Reason.MissingPhoneKey(VoiceEngine.grok))
@@ -184,10 +171,14 @@ sealed interface VoiceKeySource {
      */
     data object OpenCode : VoiceKeySource
 
+    /** RHOBEAR Omni: the RHOBEAR account this phone is signed in with. */
+    data object Rhobear : VoiceKeySource
+
     val rowTitle: String
         get() = when (this) {
             is Phone -> provider.keyRowTitle
             is Server, OpenCode -> localized(R.string.voice_key_source_server_row_title)
+            Rhobear -> localized(R.string.voice_key_source_rhobear_row_title)
         }
 
     /** Settings › Voice's footer: whose key, or which workspace, pays for calls. */
@@ -196,6 +187,7 @@ sealed interface VoiceKeySource {
             is Phone -> localized(R.string.voice_key_source_phone_footer)
             is Server -> localized(R.string.voice_key_source_server_footer, providerName)
             OpenCode -> localized(R.string.voice_key_source_opencode_footer)
+            Rhobear -> localized(R.string.voice_key_source_rhobear_footer)
         }
 
     val isPhoneKey: Boolean get() = this is Phone

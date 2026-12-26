@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">A hangszolgáltatás címe érvénytelen.</string>
     <string name="voice_error_connection_lost">A hangkapcsolat megszakadt.</string>
     <string name="voice_error_connection_closed">A hangkapcsolat lezárult.</string>
+    <string name="voice_omni_sign_in">Jelentkezzen be RHOBEAR-ral, hogy beszélhessen az Omnival.</string>
+    <string name="voice_omni_not_open">A RHOBEAR Omni még nem nyílt meg.</string>
     <string name="voice_error_connection_setup">Nem sikerült létrehozni a hangkapcsolatot.</string>
     <string name="voice_error_safety_filter">Egy biztonsági szűrő megszakította a hanghívást.</string>
     <string name="voice_error_audio_reset">A rendszer alaphelyzetbe állította a hangot. Indítsa újra a hívást.</string>

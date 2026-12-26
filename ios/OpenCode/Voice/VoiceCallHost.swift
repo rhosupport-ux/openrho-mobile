@@ -15,6 +15,7 @@ actor VoiceCallHost {
     case live(LiveCallCoordinator)
     case realtime(VoiceCallCoordinator)
     case gemini(GeminiCallCoordinator)
+    case omni(RhoOmniCallCoordinator)
     case free(FreeCallCoordinator)
     #if DEBUG
     case testing(any VoiceCallTestingCoordinator)
@@ -25,6 +26,7 @@ actor VoiceCallHost {
       case let .live(coordinator): coordinator
       case let .realtime(coordinator): coordinator
       case let .gemini(coordinator): coordinator
+      case let .omni(coordinator): coordinator
       case .free: nil
       #if DEBUG
       case .testing: nil
@@ -94,6 +96,8 @@ actor VoiceCallHost {
     realtime: RealtimeClient,
     live: LiveClient,
     gemini: GeminiLiveClient = .testValue,
+    omni: RhoOmniClient = .testValue,
+    rhobear: RhoVoiceClient = .testValue,
     audio: VoiceAudioClient
   ) async throws -> AsyncThrowingStream<VoiceCallEvent, any Error> {
     let attemptID = UUID()
@@ -133,9 +137,12 @@ actor VoiceCallHost {
           audio: audio
         )
       }
-    case .realtime, .grok, .rhobearOmni:
-      // Rho Omni negotiates its socket in `RealtimeSocket.open` (`rhoVoice`),
-      // then runs on the Realtime coordinator like Realtime and Grok Voice.
+    case .rhobearOmni:
+      let coordinator = RhoOmniCallCoordinator()
+      return try await launch(.omni(coordinator)) {
+        try await coordinator.start(config: config, omni: omni, rhobear: rhobear, audio: audio)
+      }
+    case .realtime, .grok:
       let coordinator = VoiceCallCoordinator()
       return try await launch(.realtime(coordinator)) {
         try await coordinator.start(apiKey: apiKey, config: config, realtime: realtime, audio: audio)
@@ -212,6 +219,10 @@ actor VoiceCallHost {
     default:
       break
     }
+  }
+
+  func chatAnswered(chat: String, title: String, text: String) async {
+    if case let .omni(coordinator) = current { await coordinator.chatAnswered(chat: chat, title: title, text: text) }
   }
 
   func cancelPendingAnnouncements(promptIDs: [String]) async {

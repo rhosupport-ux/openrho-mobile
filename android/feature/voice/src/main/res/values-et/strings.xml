@@ -148,6 +148,8 @@
     <string name="voice_error_service_address_invalid">Häälteenuse aadress on vigane.</string>
     <string name="voice_error_connection_lost">Häälühendus katkes.</string>
     <string name="voice_error_connection_closed">Häälühendus on suletud.</string>
+    <string name="voice_omni_sign_in">Omniga rääkimiseks logi sisse RHOBEAR’iga.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ei ole veel avatud.</string>
     <string name="voice_error_connection_setup">Häälühendust ei saanud luua.</string>
     <string name="voice_error_safety_filter">Turvafilter lõpetas häälkõne.</string>
     <string name="voice_error_audio_reset">Süsteem lähtestas heli. Alusta kõnet uuesti.</string>

@@ -39,12 +39,7 @@ class VoiceRouteTests {
                         for (openAI in listOf(false, true)) {
                             for (xai in listOf(false, true)) {
                                 val expected: VoiceRoute = when {
-                                    engine == VoiceEngine.rhobearOmni ->
-                                        if (enabled && support != ServerVoiceSupport.unsupported) {
-                                            VoiceRoute.serverRhoOmni
-                                        } else {
-                                            VoiceRoute.Unavailable(VoiceRoute.Reason.ServerUnsupported)
-                                        }
+                                    engine == VoiceEngine.rhobearOmni -> VoiceRoute.serverRhoOmni
                                     engine == VoiceEngine.grok ->
                                         if (xai) VoiceRoute.PhoneKey(VoiceEngine.grok) else VoiceRoute.Unavailable(VoiceRoute.Reason.MissingPhoneKey(VoiceEngine.grok))
                                     enabled && provider == ServerVoiceProvider.geminiLive && support == ServerVoiceSupport.unsupported ->

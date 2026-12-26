@@ -103,14 +103,18 @@ extension VoiceFeature {
   ///
   /// `onCall`: Server Voice, where GPT-Live already handed the request to
   /// the delegator on its Responses backend; the phone runs its tools.
+  ///
+  /// `chats`: RHOBEAR Omni, where Rho has thought already and names the one
+  /// thing to do (`RhoOmniChats`).
   func delegateToDelegator(
     _ state: inout State,
     callID: String,
     onCall: Bool = false,
-    rawFraming: String? = nil
+    rawFraming: String? = nil,
+    chats: ChatsRequest? = nil
   ) -> Effect<Action> {
     let apiKey = state.activeEngine.flatMap { state.callAPIKey(for: $0) }?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-    guard onCall || !apiKey.isEmpty else {
+    guard onCall || chats != nil || !apiKey.isEmpty else {
       return completeFunction(callID: callID, output: VoiceHandoff.failure("No OpenAI API key."))
     }
     let isVerify = callID.hasPrefix("client_verify_")
@@ -120,7 +124,7 @@ extension VoiceFeature {
     let userRequest = capture.userText.trimmingCharacters(in: .whitespacesAndNewlines)
     let request = isVerify ? (rawFraming?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "")
       : (userRequest.isEmpty ? (promisedClaim.map { "Voice promised: \"\($0)\"" } ?? "") : userRequest)
-    guard onCall || !request.isEmpty else {
+    guard onCall || chats != nil || !request.isEmpty else {
       state.tail.release(capture)
       return completeFunction(
         callID: callID,
@@ -191,7 +195,7 @@ extension VoiceFeature {
     let viewingText = delegatorContext(state, otherRequests: max(0, state.delegatorWork.count - 1))
     let text = VoiceDelegator.requestText(viewing: viewingText, conversation: state.tail.lines, request: request)
     let previous = state.delegatorResponseID
-    if let recorder, let log { recorder.note(log, .received, text) }
+    if let recorder, let log { recorder.note(log, .received, chats.map { "\($0.name) \($0.arguments)" } ?? text) }
     let client = openCodeClient
     let delegator = voiceDelegator
     let voiceCall = voiceCall
@@ -271,9 +275,17 @@ extension VoiceFeature {
       ))
       let result: Result<VoiceDelegator.Outcome, OpenCodeClientError>
       do throws(OpenCodeClientError) {
-        result = .success(onCall
-          ? try await delegator.runOnCall(delegationID: callID, rounds: voiceCall.delegatorRounds, tools: workspace.tools)
-          : try await delegator.run(apiKey: apiKey, request: text, previousResponseID: previous, tools: workspace.tools))
+        if let chats {
+          let tools = await workspace.tools
+          let output = await Self.chatsAnswer(chats, callID: callID, directory: start.draftDirectory, tools: tools)
+          guard !Task.isCancelled else { return }
+          await voiceCall.completeFunction(callID, output)
+          result = .success(VoiceDelegator.Outcome(reply: "", responseID: nil, unanswered: tracked.value, spoken: true))
+        } else {
+          result = .success(onCall
+            ? try await delegator.runOnCall(delegationID: callID, rounds: voiceCall.delegatorRounds, tools: workspace.tools)
+            : try await delegator.run(apiKey: apiKey, request: text, previousResponseID: previous, tools: workspace.tools))
+        }
       } catch {
         result = .failure(error)
       }
@@ -284,6 +296,36 @@ extension VoiceFeature {
       await send(.delegatorFinished(callID: callID, result))
     }
     .cancellable(id: CancelID.workCall(callID), cancelInFlight: true)
+  }
+
+  /// One of Rho's five requests about chats.
+  nonisolated struct ChatsRequest: Equatable, Sendable {
+    var name: String
+    var arguments: RealtimeJSON
+  }
+
+  /// Rho hears a reason in words, never silence: what went wrong is part of the answer.
+  nonisolated private static func chatsAnswer(
+    _ request: ChatsRequest, callID: String, directory: String, tools: VoiceDelegatorTools
+  ) async -> String {
+    do {
+      return try await RhoOmniChats.run(request.name, arguments: request.arguments, directory: directory) { name, arguments in
+        await tools.run(VoiceDelegator.ToolCall(callID: callID, name: name, arguments: arguments))
+      }
+    } catch {
+      return RhoOmniChats.failure(error.message)
+    }
+  }
+
+  /// A result out loud: Rho gets the chat's own words, the other voices a finished notice.
+  private func say(sessionID: String, promptIDs: [String], text: String, state: State) -> @Sendable () async -> Void {
+    let voiceCall = voiceCall
+    guard state.activeEngine == .rhobearOmni else {
+      return { await voiceCall.announce(sessionID: sessionID, promptIDs: promptIDs, text) }
+    }
+    guard let done = state.replyWatch.completed.last(where: { promptIDs.contains($0.promptID) }) else { return {} }
+    let words = if case let .replied(reply) = done.outcome { reply } else { done.outcome.contextSummary }
+    return { await voiceCall.chatAnswered(done.sessionID, done.title, words) }
   }
 
   /// A delegator's answer, then the results it released out loud: they reach
@@ -299,11 +341,11 @@ extension VoiceFeature {
     _ watchEffects: [ReplyWatch.Effect],
     state: State
   ) -> Effect<Action> {
-    var announcements: [(sessionID: String, promptIDs: [String], text: String)] = []
+    var announcements: [@Sendable () async -> Void] = []
     var bookkeeping: [ReplyWatch.Effect] = []
     for effect in watchEffects {
       if case let .announce(sessionID, promptIDs, text) = effect {
-        announcements.append((sessionID, promptIDs, text))
+        announcements.append(say(sessionID: sessionID, promptIDs: promptIDs, text: text, state: state))
       } else {
         bookkeeping.append(effect)
       }
@@ -313,7 +355,7 @@ extension VoiceFeature {
       await voiceCall.completeFunction(callID, output)
       for announcement in announcements {
         guard !Task.isCancelled else { return }
-        await voiceCall.announce(sessionID: announcement.sessionID, promptIDs: announcement.promptIDs, announcement.text)
+        await announcement()
       }
     }
     return .merge(runReplyWatch(bookkeeping, state: state), speech.cancellable(id: CancelID.callScope))
@@ -347,9 +389,10 @@ extension VoiceFeature {
           .cancellable(id: CancelID.replyActiveRefresh, cancelInFlight: true)
         )
       case let .announce(sessionID, promptIDs, text):
+        let speech = say(sessionID: sessionID, promptIDs: promptIDs, text: text, state: state)
         tcaEffects.append(.run { _ in
           guard !Task.isCancelled else { return }
-          await voiceCall.announce(sessionID: sessionID, promptIDs: promptIDs, text)
+          await speech()
         })
       case let .cancelWireAnnouncements(promptIDs):
         tcaEffects.append(.run { _ in await voiceCall.cancelPendingAnnouncements(promptIDs) })

@@ -134,7 +134,7 @@ extension VoiceFeature {
       : (previousCached ?? .unknown)
     // Unknown isn't “no key”: a broker that hasn't said what it holds (since
     // launch or its last reconnect, or it didn't answer) is asked once first.
-    // Rho Omni asks its own gateway (`RhoVoiceClient`), never the models list.
+    // RHOBEAR Omni has its own list (`RhoVoiceClient`), never the computer's models.
     let modelsServer = brokerServer
     let asksModels = serverVoiceEnabled && selectedEngine != .grok && selectedEngine != .rhobearOmni
       && [nil, .noAnswer].contains(state.voiceModelsByServer[modelsServer.persistenceID])
@@ -160,7 +160,7 @@ extension VoiceFeature {
       return VoiceBroker(choice: .automatic, connected: target.server, saved: saved, readiness: readiness)
     }
     let place: @Sendable (VoiceBroker, VoiceReadiness) -> VoiceCallPlace? = { broker, readiness in
-      // Rho Omni runs on the RHOBEAR gateway, wherever the session lives.
+      // RHOBEAR Omni runs at RHOBEAR, wherever the session lives.
       if selectedEngine == .rhobearOmni {
         return VoiceCallPlace(name: "RHOBEAR", brand: .rhobear)
       }
@@ -180,7 +180,7 @@ extension VoiceFeature {
     }
 #if APP_STORE
     // Before a provider first hears the microphone, the person says it may.
-    // Rho Omni's provider is RHOBEAR itself, not the OpenCode server's broker.
+    // RHOBEAR Omni's provider is RHOBEAR itself, not the OpenCode server's broker.
     let consentProvider: ServerVoiceProvider = selectedEngine == .rhobearOmni ? .rhobear : broker.provider
     if !VoiceAIConsent.isGiven(consentProvider) {
       state.pendingAIConsent = consentProvider
@@ -352,25 +352,14 @@ extension VoiceFeature {
         var config = route.sessionConfig(
           voice: voice, context: context, isAtEar: atEarBox.current,
           server: route == .server(.rhobearOmni) ? target.server : brokerServer,
-          sessionID: target.sessionID, delegation: delegation,
+          delegation: delegation,
           unboundSpeechUsesInstructions: useSession
         )
         if route == .server(.rhobearOmni) {
-          // The catalog picks ride in the session payload; empty means the
-          // gateway chooses for the account's tier. The account/origin pair is
-          // captured once and retained by every reconnect of this call.
-          guard let configuration = RhoVoiceConfiguration.current() else { throw RhoVoiceError.notConfigured }
-          config.rhoConfiguration = configuration
-          @Shared(.rhoVoiceModel) var rhoModel
-          @Shared(.rhoVoice) var rhoVoiceID
-          @Shared(.rhoVoiceCatalogAnswer) var answer
-          // Revalidate at the actual negotiation snapshot too: a persisted pick
-          // may predate this run's authoritative catalog publication.
-          let picks = RhoVoiceReadiness.reconciledSelections(
-            answer: answer, model: rhoModel, voice: rhoVoiceID
-          )
-          if !picks.model.isEmpty { config.model = picks.model }
-          if !picks.voice.isEmpty { config.rhoVoiceID = picks.voice }
+          @Shared(.rhoVoice) var picked
+          @Shared(.rhoVoiceOffer) var offer
+          // A pick the list no longer has is Rho's own voice again; no list, no evidence.
+          if !picked.isEmpty, offer?.voice(picked) != nil || offer == nil { config.rhoVoiceID = picked }
         }
         do {
           return try await voiceCall.start("", config)

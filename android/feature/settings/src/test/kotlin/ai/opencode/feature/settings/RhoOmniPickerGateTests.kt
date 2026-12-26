@@ -80,20 +80,17 @@ class RhoOmniPickerGateTests {
                 createSession = { _, _ -> throw AssertionError("Unused") },
             )
             this[RhoVoiceCatalogClient] = RhoVoiceCatalogClient(
-                checkSupport = { ServerVoiceSupport.unknown },
-                models = { requested ->
+                models = {
                     asked += 1
-                    assertEquals(server, requested)
                     listOf(alpha)
                 },
-                voices = { requested ->
+                voices = {
                     voicesAsked += 1
-                    assertEquals(server, requested)
                     emptyList()
                 },
-                createSession = { _, _ -> throw AssertionError("Unused") },
-                resumeSession = { _, _ -> throw AssertionError("Unused") },
-                endSession = { _, _ -> },
+                createSession = { throw AssertionError("Unused") },
+                resumeSession = { throw AssertionError("Unused") },
+                endSession = { },
             )
         }
         store.withDependencies { assertFalse(store.state.rhoOmniAvailable) }
