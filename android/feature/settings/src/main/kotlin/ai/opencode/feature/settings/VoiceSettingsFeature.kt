@@ -199,6 +199,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
                 when (val source = keySource) {
                     is VoiceKeySource.Server -> return VoiceKeyStatus.OnServer(source.providerName)
                     VoiceKeySource.OpenCode -> return VoiceKeyStatus.OnServer(localized(R.string.settings_voice_key_signed_in))
+                    VoiceKeySource.Rhobear -> return VoiceKeyStatus.OnServer("RHOBEAR")
                     is VoiceKeySource.Phone -> Unit
                 }
                 if (activeAPIKey.isEmpty()) return VoiceKeyStatus.Missing
