@@ -73,6 +73,10 @@ extension SessionFeature.State {
   /// The model that wrote `replyID`: a later switch names the one before it,
   /// otherwise it is the session's own. A model picked for the next message isn't it.
   func modelName(ofReply replyID: String) -> String? {
+    writer(ofReply: replyID).map { modelName(of: $0) }
+  }
+
+  func writer(ofReply replyID: String) -> OpenCodeModelRef? {
     var before: OpenCodeModelRef?
     if let reply = items.lastIndex(where: { $0.id == replyID }) {
       for case let .modelSwitch(_, _, previous?, _) in items[(reply + 1)...] {
@@ -80,8 +84,7 @@ extension SessionFeature.State {
         break
       }
     }
-    let model = before ?? session?.model ?? (pendingModel == nil ? currentModel : nil)
-    return model.map { modelName(of: $0) }
+    return before ?? session?.model ?? (pendingModel == nil ? currentModel : nil)
   }
 }
 

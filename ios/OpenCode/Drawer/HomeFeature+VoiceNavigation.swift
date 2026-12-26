@@ -36,5 +36,6 @@ private extension SessionFeature.State {
     folderBrowser = nil
     shellOutput = nil
     replyReport = nil
+    answerVote = nil
   }
 }

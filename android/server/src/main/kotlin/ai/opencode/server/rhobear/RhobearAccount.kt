@@ -2,6 +2,7 @@ package ai.opencode.server.rhobear
 
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.sharing.AnswerVote
 import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
@@ -215,6 +216,25 @@ class RhobearAccountClient(
             put("accurate", true)
         }
         return call(post("v1/safety/reports", body)).string("reference") ?: throw malformed()
+    }
+
+    /** `POST /v1/models/feedback`: the account's thumb on one of RHOBEAR's models; null takes it back. */
+    suspend fun vote(account: RhobearAccount, model: String, vote: AnswerVote?) {
+        val body = buildJsonObject {
+            put("model", model)
+            put("thumb", vote?.id)
+        }
+        call(signedPost(account, "v1/models/feedback", body))
+    }
+
+    /** `POST /v1/models/feedback`: what the person wrote about one of RHOBEAR's models ([AnswerNote.text]). */
+    suspend fun note(account: RhobearAccount, model: String, text: String) {
+        val body = buildJsonObject {
+            put("model", model)
+            put("kind", "feedback")
+            put("text", text)
+        }
+        call(signedPost(account, "v1/models/feedback", body))
     }
 
     /** `GET /v1/plans/status`: the account's plan and what is left of it, whoever bills it (web, App Store, Google Play). */

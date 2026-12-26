@@ -141,6 +141,7 @@ enum SessionKeyboardShortcuts {
         || screen.folderBrowser != nil
         || screen.shellOutput != nil
         || screen.replyReport != nil
+        || screen.answerVote != nil
         || screen.browser.isOpen
         || screen.voice?.pendingAIConsent != nil
     }

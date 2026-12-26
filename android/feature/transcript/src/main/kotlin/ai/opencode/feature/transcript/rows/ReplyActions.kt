@@ -64,7 +64,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
+import ai.opencode.core.sharing.AnswerVote
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.transcript.LocalListenProgress
 import java.text.NumberFormat
@@ -132,6 +134,10 @@ fun ReplyActions(
     onListen: (() -> Unit)? = null,
     onListenMove: (seconds: Int) -> Unit = {},
     onListenSpeed: () -> Unit = {},
+    /** The thumb the person gave this reply. */
+    vote: AnswerVote? = null,
+    /** Null where nothing can take a thumb: no thumbs. */
+    onVote: ((AnswerVote) -> Unit)? = null,
     /** Null where nothing can take a report: no Report button. */
     onReport: (() -> Unit)? = null,
     onCopy: (String) -> Unit,
@@ -184,6 +190,9 @@ fun ReplyActions(
             if (listen.note == null && listen.sentence == null) ReplyListenProgress(Modifier.align(Alignment.CenterVertically).weight(1f))
         }
         // The bar takes the row while it reads.
+        if (onVote != null && !isReading) {
+            for (thumb in AnswerVote.entries) ReplyVoteGlyph(thumb, isGiven = vote == thumb) { onVote(thumb) }
+        }
         if (onReport != null && !isReading) ReplyReportGlyph(onReport)
         val said = listen.sentence ?: listen.note?.let { stringResource(it) }
         said?.let { note ->
@@ -318,6 +327,42 @@ private fun ReplyListenProgress(modifier: Modifier) {
         gapSize = 0.dp,
         drawStopIndicator = {},
     )
+}
+
+/** One thumb under the reply (OpenRho), filled once it is given. */
+@Composable
+private fun ReplyVoteGlyph(thumb: AnswerVote, isGiven: Boolean, onTap: () -> Unit) {
+    val scale = min(LocalDensity.current.fontScale, 1.35f)
+    val isUp = thumb == AnswerVote.Up
+    val label = stringResource(if (isUp) R.string.transcript_vote_up else R.string.transcript_vote_down)
+    Box(
+        Modifier
+            .width(ReplyCopyGlyph.slot)
+            .rowHitTarget(
+                top = TranscriptMetrics.flowHalf,
+                bottom = ReplyCopyGlyph.targetBottom,
+                leading = 0.dp,
+                target = Modifier
+                    .rowClickable(onClick = onTap)
+                    .clearAndSetSemantics {
+                        contentDescription = label
+                        role = Role.Button
+                        selected = isGiven
+                        onClick { onTap(); true }
+                    },
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        OpenCodeIcon(
+            when {
+                isUp -> if (isGiven) SFSymbol.HandThumbsupFill else SFSymbol.HandThumbsup
+                else -> if (isGiven) SFSymbol.HandThumbsdownFill else SFSymbol.HandThumbsdown
+            },
+            contentDescription = null,
+            size = (17f * scale).dp,
+            tint = OpenCodeTheme.colors.secondaryText,
+        )
+    }
 }
 
 /** The reply's Report button (OpenRho), one [ReplyCopyGlyph.slot] after the others: opens the report sheet. */

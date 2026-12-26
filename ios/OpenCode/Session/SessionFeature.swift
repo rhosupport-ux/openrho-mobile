@@ -555,6 +555,8 @@ struct SessionFeature {
     @Presents var shellOutput: ShellOutputFeature.State?
     /// The report sheet for one reply (OpenRho).
     @Presents var replyReport: ReplyReportFeature.State?
+    /// The sheet under a thumb down (OpenRho).
+    @Presents var answerVote: AnswerVoteFeature.State?
     /// Talk with no voice to call: the sheet that says what to do now.
     var talkNeed: TalkNeed?
     /// Its button was tapped: what it does waits until the sheet has gone.
@@ -571,7 +573,7 @@ struct SessionFeature {
     /// output, the in-app browser, or an answer to a request.
     var presentsOverSession: Bool {
       activePicker != nil || voice != nil || folderBrowser != nil || filesPage != nil || shellOutput != nil
-        || replyReport != nil || talkNeed != nil || browser.isOpen || requestDock.isAnswering
+        || replyReport != nil || answerVote != nil || talkNeed != nil || browser.isOpen || requestDock.isAnswering
     }
 
     /// Only the transcript's tail can hold the run's current tool.
@@ -824,6 +826,8 @@ struct SessionFeature {
     /// The Report button under a finished reply (`TranscriptEntry.replyEnd`).
     case reportReplyTapped(entryID: String, text: String)
     case replyReport(PresentationAction<ReplyReportFeature.Action>)
+    case voteTapped(entryID: String, text: String, vote: AnswerVote)
+    case answerVote(PresentationAction<AnswerVoteFeature.Action>)
     case moveToBackgroundFinished(sessionID: String, key: String, OpenCodeClientError?)
     /// A send's delivery ended: its claim, if it never moved the work, lapses.
     case autoBackgroundClaimLapsed(messageID: String, requestEpoch: Int)

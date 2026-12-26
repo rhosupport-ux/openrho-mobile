@@ -445,9 +445,14 @@
         "ios/docs/transcript.md"
       ],
       "original_files": [
+        "ios/OpenCode/Server/AnswerNote.swift",
         "ios/OpenCode/Server/ReplyReport.swift",
+        "ios/OpenCode/Session/AnswerVoteFeature.swift",
         "ios/OpenCode/Session/ReplyReportFeature.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-01-report-a-reply.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-25-02-thumbs.swift",
+        "ios/OpenCode/Transcript/ReplyVoteButtons.swift",
+        "ios/OpenCodeTests/AnswerVoteTests.swift",
         "ios/OpenCodeTests/ReplyReportTests.swift"
       ]
     },
