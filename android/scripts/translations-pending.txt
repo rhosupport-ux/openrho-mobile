@@ -4,3 +4,5 @@ app_chat_computer_not_in_account
 app_only_single_chats
 server_error_not_from_away
 session_chat_not_on_this_device
+voice_key_source_rhobear_footer
+voice_key_source_rhobear_row_title
