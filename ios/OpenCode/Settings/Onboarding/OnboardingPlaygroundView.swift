@@ -562,11 +562,9 @@ private struct PrimaryButton: View {
     Button(action: action) {
       Text(title)
         .font(.headline)
-        .foregroundStyle(Color(.systemBackground))
         .frame(maxWidth: .infinity)
     }
-    .openCodePrimaryButton(ownTint: true)
-    .tint(Color(.label))
+    .openCodePrimaryButton()
     .accessibilityIdentifier(id ?? title)
   }
 }

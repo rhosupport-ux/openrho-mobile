@@ -23,15 +23,9 @@ struct MyBoardSettingsView: View {
           .padding(.vertical, 2)
         }
         heading("Dots")
-        Picker("Dots", selection: Binding($dots)) {
-          ForEach(BoardDots.allCases, id: \.self) { Text($0.title).tag($0) }
-        }
-        .pickerStyle(.segmented)
+        RhoChoice(values: BoardDots.allCases, chosen: Binding($dots), title: \.title)
         heading("Moving")
-        Picker("Moving", selection: Binding($pace)) {
-          ForEach(BoardPace.allCases, id: \.self) { Text($0.title).tag($0) }
-        }
-        .pickerStyle(.segmented)
+        RhoChoice(values: BoardPace.allCases, chosen: Binding($pace), title: \.title)
         heading("Behind")
         HStack(spacing: 12) {
           Button {
@@ -43,7 +37,7 @@ struct MyBoardSettingsView: View {
             Label("Your photo", systemImage: pictureName.isEmpty ? "photo" : "checkmark")
           }
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(RhoButtonStyle())
         if pickFailed {
           Text("That picture could not be opened.").font(.footnote).foregroundStyle(ThemePalette.stopped)
         }

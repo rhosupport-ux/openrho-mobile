@@ -22,6 +22,7 @@ struct SessionChangesView: View {
             Label("Couldn’t Load Changes", systemImage: "exclamationmark.triangle")
           } actions: {
             Button("Try Again") { Task { await load() } }
+              .buttonStyle(RhoButtonStyle())
           }
         } else {
           ProgressView()

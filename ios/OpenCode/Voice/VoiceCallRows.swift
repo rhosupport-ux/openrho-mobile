@@ -105,10 +105,9 @@ struct VoiceCallRowPrimaryButton: View {
     Button(action: action) {
       Text(title)
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(ThemePalette.sendButtonForeground)
         .padding(.horizontal, 14)
         .frame(minWidth: 64, minHeight: min(height * (ComposerTunables.buttonDiameter.value / 34), 44))
-        .background(ThemePalette.sendButtonBackground, in: .capsule)
+        .modifier(RhoFill(shape: Capsule()))
         .padding(.horizontal, VoiceCallRowMetrics.controlInk)
         .frame(minHeight: 44)
         .contentShape(.rect)

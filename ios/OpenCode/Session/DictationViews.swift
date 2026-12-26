@@ -316,6 +316,7 @@ struct DictationScopeBar: View {
     }
     .frame(width: diameter, height: diameter)
     .background(background, in: .circle)
+    .overlay { if background == ThemePalette.sendButtonBackground { Circle().strokeBorder(ThemePalette.buttonEdge, lineWidth: 1) } }
     .openCodeTapTarget(minSize: slot)
   }
 }
@@ -464,11 +465,12 @@ struct DictationHoldLayer: View {
     return TimelineView(.animation(minimumInterval: AmbientRate.foreground.minimumInterval, paused: !swells || scenePhase != .active)) { context in
       let swell = swells ? level.step(to: levels.level, at: context.date) : 0
       ZStack {
-        Circle().fill(Color(.label))
+        Circle().fill(ThemePalette.sendButtonBackground)
+          .overlay { Circle().strokeBorder(ThemePalette.buttonEdge, lineWidth: 1) }
         Image(systemName: "mic.fill")
           .font(grown ? .title2.weight(.semibold) : .body.weight(.medium))
           .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-          .foregroundStyle(Color(.systemBackground))
+          .foregroundStyle(ThemePalette.sendButtonForeground)
       }
       .frame(
         width: grown ? DictationBarPose.holdDiameter : diameter,

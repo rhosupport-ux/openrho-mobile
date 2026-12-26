@@ -182,10 +182,8 @@ private struct KeyDoorScanner: View {
           Button("Open Settings") {
             if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
           }
-          .foregroundStyle(.black)
           .frame(maxWidth: .infinity)
-          .openCodePrimaryButton(ownTint: true)
-          .tint(.white)
+          .openCodePrimaryButton()
         }
         Button(KeyDoorWords.useDigits) { onDigits() }
           .openCodeSecondaryButton()

@@ -306,13 +306,13 @@ nonisolated struct ThemeDefinition: Equatable, Identifiable, Sendable {
   }
 }
 
-/// Buttons and chips black or silver, the person's choice; `auto` is the theme's own.
+/// Buttons and chips: black unless the person picked silver.
 nonisolated enum ButtonLook: String, CaseIterable, Sendable {
-  case auto, silver, black
+  case black, silver
 }
 
 nonisolated struct ButtonLookTrait: UITraitDefinition {
-  static let defaultValue = ButtonLook.auto
+  static let defaultValue = ButtonLook.black
   static let affectsColorAppearance = true
 }
 
@@ -328,7 +328,7 @@ extension UIMutableTraits {
 }
 
 private struct ButtonLookEnvironmentKey: UITraitBridgedEnvironmentKey {
-  static let defaultValue = ButtonLook.auto
+  static let defaultValue = ButtonLook.black
   static func read(from traitCollection: UITraitCollection) -> ButtonLook { traitCollection.buttonLook }
   static func write(to mutableTraits: inout UIMutableTraits, value: ButtonLook) { mutableTraits.buttonLook = value }
 }
@@ -341,7 +341,7 @@ extension EnvironmentValues {
 }
 
 extension SharedKey where Self == AppStorageKey<ButtonLook>.Default {
-  nonisolated static var buttonLook: Self { Self[.appStorage("appearance-button-look"), default: .auto] }
+  nonisolated static var buttonLook: Self { Self[.appStorage("appearance-button-look"), default: .black] }
 }
 
 /// Propagates the active `AppTheme` through UIKit's trait system with
@@ -663,32 +663,20 @@ nonisolated enum ThemePalette {
   )
   static let orb = Color(uiColor: uiOrb)
 
-  private static let themedSendBackground = dynamicColor(
-    system: { UIColor.label.resolvedColor(with: $0) },
-    themed: { variant, _ in variant.accent }
-  )
-  static let uiSendButtonBackground = UIColor { traits in
-    switch traits.buttonLook {
-    case .silver: UIColor(red: 0.776, green: 0.784, blue: 0.804, alpha: 1)
-    // A shade up after dark, so it still stands off a black page.
-    case .black: UIColor(white: traits.userInterfaceStyle == .dark ? 0.12 : 0.045, alpha: 1)
-    case .auto: themedSendBackground.resolvedColor(with: traits)
-    }
-  }
+  private static let black = UIColor(white: 0.02, alpha: 1)
+  private static let silver = UIColor(red: 0.776, green: 0.784, blue: 0.804, alpha: 1)
+
+  static let uiSendButtonBackground = UIColor { traits in traits.buttonLook == .silver ? silver : black }
   static let sendButtonBackground = Color(uiColor: uiSendButtonBackground)
 
-  private static let themedSendForeground = dynamicColor(
-    system: { UIColor.systemBackground.resolvedColor(with: $0) },
-    themed: { variant, _ in variant.accent.highContrastForeground }
-  )
-  static let uiSendButtonForeground = UIColor { traits in
-    switch traits.buttonLook {
-    case .silver: UIColor(white: 0.115, alpha: 1)
-    case .black: .white
-    case .auto: themedSendForeground.resolvedColor(with: traits)
-    }
-  }
+  static let uiSendButtonForeground = UIColor { traits in traits.buttonLook == .silver ? black : .white }
   static let sendButtonForeground = Color(uiColor: uiSendButtonForeground)
+
+  /// The thin silver edge every button and chip wears.
+  static let buttonEdge = Color(.sRGB, red: 0.6, green: 0.62, blue: 0.66, opacity: 1)
+  /// Silver grey with black letters, only under the finger.
+  static let pressedSilver = Color(uiColor: silver)
+  static let pressedSilverInk = Color(uiColor: black)
 
   static let uiLink = dynamicColor(
     system: { UIColor.tintColor.resolvedColor(with: $0) },
@@ -812,7 +800,7 @@ nonisolated enum ThemePalette {
         let hasOverride = window.traitOverrides.contains(AppThemeTrait.self)
         let themeChanged = !hasOverride || window.traitOverrides.appTheme != theme || window.traitCollection.appTheme != theme
         let styleChanged = window.overrideUserInterfaceStyle != style
-        @Shared(.buttonLook) var buttonLook = .auto
+        @Shared(.buttonLook) var buttonLook = .black
         let look = buttonLook
         let lookChanged = window.traitCollection.buttonLook != look
         guard themeChanged || styleChanged || lookChanged else { continue }

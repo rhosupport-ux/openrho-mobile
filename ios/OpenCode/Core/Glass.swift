@@ -17,29 +17,15 @@ extension View {
 
   /// Native prominent glass. Keeping this here prevents custom blue rectangles
   /// from drifting away from the platform's interaction and accessibility states.
-  /// `ownTint`: the caller tints it and colours its letters itself.
-  func openCodePrimaryButton(ownTint: Bool = false) -> some View {
-    modifier(AccentLabel(isOff: ownTint))
-      .buttonStyle(.glassProminent)
+  /// The page's main action.
+  func openCodePrimaryButton() -> some View {
+    buttonStyle(RhoButtonStyle())
       .controlSize(.large)
   }
 
-  /// Letters that can be read on a button filled with the theme's accent: the
-  /// system draws them white, and the house accent is silver at night.
-  func openCodeAccentLabel() -> some View { modifier(AccentLabel()) }
-
-  /// Neutral companion to the primary action.
+  /// Companion to the primary action: the same black, as every button is.
   func openCodeSecondaryButton() -> some View {
-    buttonStyle(.glass)
+    buttonStyle(RhoButtonStyle())
       .controlSize(.large)
-  }
-}
-
-private struct AccentLabel: ViewModifier {
-  var isOff = false
-  @Environment(\.isEnabled) private var isEnabled
-
-  func body(content: Content) -> some View {
-    if isOff || !isEnabled { content } else { content.foregroundStyle(ThemePalette.onAccent) }
   }
 }

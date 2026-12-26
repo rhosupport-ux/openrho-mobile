@@ -151,11 +151,9 @@ struct ConnectionDiagnosisCard: View {
         }
       }
       .font(.subheadline.weight(.semibold))
-      .foregroundStyle(Color(.systemBackground))
       .frame(maxWidth: .infinity)
     }
-    .openCodePrimaryButton(ownTint: true)
-    .tint(Color(.label))
+    .openCodePrimaryButton()
     .disabled(isDiagnosing && action == .runActiveTest)
     .accessibilityIdentifier("connection-diagnosis-primary-fix")
   }

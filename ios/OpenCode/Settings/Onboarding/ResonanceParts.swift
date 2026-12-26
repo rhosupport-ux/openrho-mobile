@@ -328,13 +328,11 @@ struct ResonancePrimaryButton: View {
           .fixedSize(horizontal: false, vertical: true)
       }
       .resonanceText(.cta)
-      .foregroundStyle(palette.ctaForeground)
       .frame(maxWidth: .infinity)
       // The large glass style insets its label 15.1 pt (iOS 27.2); this makes the capsule the design's 50.
       .padding(.vertical, 0.35)
     }
-    .openCodePrimaryButton(ownTint: true)
-    .tint(palette.ctaBackground)
+    .openCodePrimaryButton()
     .disabled(!isEnabled)
     .opacity(isEnabled ? 1 : 0.4)
   }

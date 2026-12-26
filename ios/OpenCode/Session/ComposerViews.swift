@@ -526,16 +526,14 @@ extension ComposerTrailingControl {
   var foreground: Color {
     switch self {
     case .mic: .secondary
-    case .send, .talk: ThemePalette.sendButtonForeground
-    case .stop, .endCall: Color(.label)
+    case .send, .talk, .stop, .endCall: ThemePalette.sendButtonForeground
     }
   }
 
   var background: AnyShapeStyle {
     switch self {
-    case .send, .talk: AnyShapeStyle(ThemePalette.sendButtonBackground)
-    // Neutral, so stopping never looks like the next step.
-    case .stop, .endCall: AnyShapeStyle(Color(.secondarySystemFill))
+    // Every button is black; the shape in it says which it is.
+    case .send, .talk, .stop, .endCall: AnyShapeStyle(ThemePalette.sendButtonBackground)
     case .mic: AnyShapeStyle(Color.clear)
     }
   }
@@ -700,6 +698,8 @@ struct ComposerControlLabel: View {
   var glyphRise: CGFloat = 0
   /// The one button a screen is mostly used through.
   var isLarge = false
+  /// A filled button wears the thin silver edge.
+  var isEdged = false
   @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
   /// The circle grows with the glyph up to the 44 pt slot, so large text
   /// never clips it or spills it past the composer. The metric reads the
@@ -742,6 +742,7 @@ struct ComposerControlLabel: View {
     .foregroundStyle(foreground)
     .frame(width: tunedDiameter, height: tunedDiameter)
     .background(background, in: .circle)
+    .overlay { if isEdged { Circle().strokeBorder(ThemePalette.buttonEdge, lineWidth: 1) } }
     .offset(x: visualOffsetX)
     // Its buttons pin their own VoiceOver frames.
     .openCodeTapTarget(accessibility: false)

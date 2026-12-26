@@ -161,9 +161,7 @@ private struct PasteButtonStyle: ViewModifier {
   func body(content: Content) -> some View {
     if prominent {
       content
-        .foregroundStyle(.black)
-        .openCodePrimaryButton(ownTint: true)
-        .tint(.white)
+        .openCodePrimaryButton()
     } else {
       content.openCodeSecondaryButton()
     }

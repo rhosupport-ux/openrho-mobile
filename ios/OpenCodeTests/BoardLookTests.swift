@@ -18,7 +18,8 @@ struct BoardLookTests {
     #expect(BoardPace.fast.speed > BoardPace.slow.speed)
   }
 
-  @MainActor @Test func theButtonsAreThePersonsChoiceByDayAndNight() {
+  @MainActor @Test func theButtonsAreBlackUntilThePersonPicksSilver() {
+    #expect(UITraitCollection().buttonLook == .black)
     func fill(_ look: ButtonLook, _ style: UIUserInterfaceStyle) -> CGFloat {
       var white: CGFloat = 0
       let traits = UITraitCollection { $0.buttonLook = look; $0.userInterfaceStyle = style }

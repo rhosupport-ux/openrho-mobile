@@ -591,10 +591,8 @@ struct AppView: View {
         }
         .font(.headline)
         .frame(maxWidth: .infinity)
-        .foregroundStyle(isConnectDisabled ? Color.secondary : Color(.systemBackground))
       }
-      .openCodePrimaryButton(ownTint: true)
-      .tint(isConnectDisabled ? Color(.tertiarySystemFill) : Color(.label))
+      .openCodePrimaryButton()
       .disabled(isConnectDisabled)
 
       Text(formatted(editHint))
