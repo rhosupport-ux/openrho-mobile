@@ -91,15 +91,11 @@ fun HomePage(
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 if (onMenu != null) Menu(onMenu)
                 Spacer(Modifier.weight(1f))
-                OpenCodeIconButton(onClick = {
-                    shared(ThemeSharedKeys.appearanceColorScheme).set(if (dark) AppearanceColorScheme.Light else AppearanceColorScheme.Dark)
-                }) {
-                    OpenCodeIcon(
-                        if (dark) SFSymbol.SunMaxFill else SFSymbol.MoonFill,
-                        contentDescription = stringResource(if (dark) R.string.app_places_to_day else R.string.app_places_to_night),
-                        size = 20.dp, tint = colors.text,
-                    )
-                }
+                OpenCodeIconButton(
+                    if (dark) SFSymbol.SunMaxFill else SFSymbol.MoonFill,
+                    stringResource(if (dark) R.string.app_places_to_day else R.string.app_places_to_night),
+                    onClick = { shared(ThemeSharedKeys.appearanceColorScheme).set(if (dark) AppearanceColorScheme.Light else AppearanceColorScheme.Dark) },
+                )
             }
             Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 Text(
@@ -305,9 +301,7 @@ private fun AskBox(words: String, onAsk: () -> Unit) {
 }
 
 @Composable
-private fun Menu(onMenu: () -> Unit) = OpenCodeIconButton(onClick = onMenu) {
-    OpenCodeIcon(SFSymbol.Line3Horizontal, contentDescription = stringResource(R.string.app_places_menu), size = 22.dp, tint = OpenCodeTheme.colors.text)
-}
+private fun Menu(onMenu: () -> Unit) = OpenCodeIconButton(SFSymbol.Line3Horizontal, stringResource(R.string.app_places_menu), onClick = onMenu)
 
 @Composable
 private fun Door(sign: String, name: String, count: String?, onOpen: () -> Unit, modifier: Modifier) {
