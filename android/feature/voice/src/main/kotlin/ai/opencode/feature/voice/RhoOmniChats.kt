@@ -26,6 +26,7 @@ object RhoOmniChats {
     const val ANSWER_SECONDS = 11
 
     /** Rho's answer while the card is up: his twelve seconds don't wait for a thumb. */
+    const val BUSY = "Another request is still waiting for their tap. Ask again after they answer."
     const val WAITING = "{\"status\":\"waiting_for_confirmation\",\"note\":\"Nothing is sent or stopped yet. The phone shows them the chat and the exact words; they have to tap the button.\"}"
 
     /**

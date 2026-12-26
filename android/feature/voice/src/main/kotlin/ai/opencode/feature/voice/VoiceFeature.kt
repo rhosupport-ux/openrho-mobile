@@ -104,7 +104,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         val screenRequest: VoiceScreenRequestFeature.State = VoiceScreenRequestFeature.State(),
         /** An agent asking to open a link on the phone (Open Links from Calls). */
         val openLink: VoiceOpenLinkFeature.State = VoiceOpenLinkFeature.State(),
-        /** What Rho asked to do to a chat and the person hasn't tapped yet; a newer one takes its place. */
+        /** What Rho asked to do to a chat and the person hasn't tapped yet. One at a time. */
         val chatAsk: RhoOmniAsk? = null,
         /** Music or a clip an agent plays on the call (Audio in Calls). */
         val callAudio: VoiceCallAudioFeature.State = VoiceCallAudioFeature.State(),
@@ -709,8 +709,8 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         data class DelegatorPinned(val session: OpenCodeSession, val pinned: Boolean) : Action
         data object DelegatorRequestedEnd : Action
         data class ChatAsked(val ask: RhoOmniAsk) : Action
-        data object ChatAskConfirmed : Action
-        data object ChatAskDeclined : Action
+        data class ChatAskConfirmed(val callID: String) : Action
+        data class ChatAskDeclined(val callID: String) : Action
 
         /** The delegator answered or dismissed a request in this session. */
         data class DelegatorSettledRequest(val sessionID: String) : Action
@@ -1280,13 +1280,25 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             }
 
             is Action.ChatAsked ->
-                if (state.phase.isTerminal) Reduced(state)
-                else Reduced(holdForClientToolCard(state.copy(chatAsk = action.ask), requested = true))
+                if (state.phase.isTerminal) {
+                    Reduced(state)
+                } else {
+                    // A second request never takes a waiting card's place: the tap means the words that are on it.
+                    val free = state.chatAsk == null
+                    val voiceCall = dependency(VoiceCallClient)
+                    val output = if (free) RhoOmniChats.WAITING else RhoOmniChats.failure(RhoOmniChats.BUSY)
+                    Reduced(
+                        if (free) holdForClientToolCard(state.copy(chatAsk = action.ask), requested = true) else state,
+                        Effect.run<Action> { voiceCall.completeFunction(action.ask.callID, output) },
+                    )
+                }
 
-            Action.ChatAskDeclined -> Reduced(holdForClientToolCard(state.copy(chatAsk = null), requested = false))
+            is Action.ChatAskDeclined ->
+                if (state.chatAsk?.callID != action.callID) Reduced(state)
+                else Reduced(holdForClientToolCard(state.copy(chatAsk = null), requested = false))
 
-            Action.ChatAskConfirmed -> {
-                val ask = state.chatAsk ?: return Reduced(state)
+            is Action.ChatAskConfirmed -> {
+                val ask = state.chatAsk?.takeIf { it.callID == action.callID } ?: return Reduced(state)
                 delegateToDelegator(
                     holdForClientToolCard(state.copy(chatAsk = null, replyWatch = state.replyWatch.noteUserActed()), requested = false),
                     callID = ask.callID,

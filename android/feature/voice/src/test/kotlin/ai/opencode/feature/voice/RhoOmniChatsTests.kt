@@ -161,7 +161,13 @@ class RhoOmniChatsTests {
         eventually { answers.value.isNotEmpty() }
         assertEquals(emptyList<String>(), calls.value)
         assertEquals("rpc_1 ${RhoOmniChats.WAITING}", answers.value.first())
-        store.send(VoiceFeature.Action.ChatAskConfirmed)
+        // A second request leaves the card as it is, and a tap for another card does nothing.
+        store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall("rpc_2", "chats.stop", words("chat" to "ses_new"))))
+        eventually { answers.value.size == 2 }
+        assertEquals("rpc_2 ${RhoOmniChats.failure(RhoOmniChats.BUSY)}", answers.value.last())
+        store.send(VoiceFeature.Action.ChatAskConfirmed("rpc_2"))
+        assertEquals(emptyList<String>(), calls.value)
+        store.send(VoiceFeature.Action.ChatAskConfirmed("rpc_1"))
         eventually { calls.value.size == 2 }
         assertEquals(listOf("create /front", "prompt ses_new"), calls.value)
         h.skipInFlightEffects()

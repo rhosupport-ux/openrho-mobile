@@ -243,11 +243,11 @@ private fun ChatAskRow(ask: RhoOmniAsk, send: (VoiceFeature.Action) -> Unit) {
             )
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-            TextButton(onClick = { send(VoiceFeature.Action.ChatAskDeclined) }, modifier = Modifier.semantics { testTag = "voice-chat-ask-not-now" }) {
+            TextButton(onClick = { send(VoiceFeature.Action.ChatAskDeclined(ask.callID)) }, modifier = Modifier.semantics { testTag = "voice-chat-ask-not-now" }) {
                 Text(stringResource(CoreR.string.common_not_now))
             }
             Button(
-                onClick = { send(VoiceFeature.Action.ChatAskConfirmed) },
+                onClick = { send(VoiceFeature.Action.ChatAskConfirmed(ask.callID)) },
                 modifier = Modifier.semantics { testTag = "voice-chat-ask-yes" },
                 shape = OpenCodeShape.control,
             ) { Text(stringResource(yes)) }

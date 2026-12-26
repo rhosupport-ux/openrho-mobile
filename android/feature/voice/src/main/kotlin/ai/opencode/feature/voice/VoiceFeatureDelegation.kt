@@ -340,10 +340,11 @@ internal fun VoiceFeature.delegateToDelegator(
                         if (asked != null) RhoOmniChats.WAITING else RhoOmniChats.run(chats.name, arguments, start.draftDirectory, tool)
                     }
                     if (isCancelled()) return@run
-                    asked?.let { send(VoiceFeature.Action.ChatAsked(it)) }
-                    // Rho already heard that he waits; a tap that fails is news for him.
-                    if (confirmed == null) voiceCall.completeFunction(callID, output)
-                    else RhoOmniChats.problem(output)?.let { voiceCall.chatAnswered(confirmed.arguments["chat"]?.stringValue.orEmpty(), confirmed.place, "Not done: $it") }
+                    val ask = asked
+                    // Rho hears that they are asked once the card is up; a tap that fails is news for him.
+                    if (ask != null) send(VoiceFeature.Action.ChatAsked(ask))
+                    else if (confirmed == null) voiceCall.completeFunction(callID, output)
+                    if (confirmed != null) RhoOmniChats.problem(output)?.let { voiceCall.chatAnswered(confirmed.arguments["chat"]?.stringValue.orEmpty(), confirmed.place, "Not done: $it") }
                     VoiceDelegator.Outcome(reply = "", responseID = null, unanswered = tracked.toList(), spoken = true)
                 } else if (onCall) {
                     delegator.runOnCall(delegationID = callID, rounds = voiceCall.delegatorRounds, tools = workspace.tools)
