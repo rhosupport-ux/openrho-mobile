@@ -306,6 +306,44 @@ nonisolated struct ThemeDefinition: Equatable, Identifiable, Sendable {
   }
 }
 
+/// Buttons and chips black or silver, the person's choice; `auto` is the theme's own.
+nonisolated enum ButtonLook: String, CaseIterable, Sendable {
+  case auto, silver, black
+}
+
+nonisolated struct ButtonLookTrait: UITraitDefinition {
+  static let defaultValue = ButtonLook.auto
+  static let affectsColorAppearance = true
+}
+
+extension UITraitCollection {
+  nonisolated var buttonLook: ButtonLook { self[ButtonLookTrait.self] }
+}
+
+extension UIMutableTraits {
+  nonisolated var buttonLook: ButtonLook {
+    get { self[ButtonLookTrait.self] }
+    set { self[ButtonLookTrait.self] = newValue }
+  }
+}
+
+private struct ButtonLookEnvironmentKey: UITraitBridgedEnvironmentKey {
+  static let defaultValue = ButtonLook.auto
+  static func read(from traitCollection: UITraitCollection) -> ButtonLook { traitCollection.buttonLook }
+  static func write(to mutableTraits: inout UIMutableTraits, value: ButtonLook) { mutableTraits.buttonLook = value }
+}
+
+extension EnvironmentValues {
+  var buttonLook: ButtonLook {
+    get { self[ButtonLookEnvironmentKey.self] }
+    set { self[ButtonLookEnvironmentKey.self] = newValue }
+  }
+}
+
+extension SharedKey where Self == AppStorageKey<ButtonLook>.Default {
+  nonisolated static var buttonLook: Self { Self[.appStorage("appearance-button-look"), default: .auto] }
+}
+
 /// Propagates the active `AppTheme` through UIKit's trait system with
 /// `affectsColorAppearance = true` so dynamic `UIColor` providers re-resolve
 /// in place across all hosted cells and views without tearing down cells.
@@ -625,16 +663,31 @@ nonisolated enum ThemePalette {
   )
   static let orb = Color(uiColor: uiOrb)
 
-  static let uiSendButtonBackground = dynamicColor(
+  private static let themedSendBackground = dynamicColor(
     system: { UIColor.label.resolvedColor(with: $0) },
     themed: { variant, _ in variant.accent }
   )
+  static let uiSendButtonBackground = UIColor { traits in
+    switch traits.buttonLook {
+    case .silver: UIColor(red: 0.776, green: 0.784, blue: 0.804, alpha: 1)
+    // A shade up after dark, so it still stands off a black page.
+    case .black: UIColor(white: traits.userInterfaceStyle == .dark ? 0.12 : 0.045, alpha: 1)
+    case .auto: themedSendBackground.resolvedColor(with: traits)
+    }
+  }
   static let sendButtonBackground = Color(uiColor: uiSendButtonBackground)
 
-  static let uiSendButtonForeground = dynamicColor(
+  private static let themedSendForeground = dynamicColor(
     system: { UIColor.systemBackground.resolvedColor(with: $0) },
     themed: { variant, _ in variant.accent.highContrastForeground }
   )
+  static let uiSendButtonForeground = UIColor { traits in
+    switch traits.buttonLook {
+    case .silver: UIColor(white: 0.115, alpha: 1)
+    case .black: .white
+    case .auto: themedSendForeground.resolvedColor(with: traits)
+    }
+  }
   static let sendButtonForeground = Color(uiColor: uiSendButtonForeground)
 
   static let uiLink = dynamicColor(
@@ -759,8 +812,12 @@ nonisolated enum ThemePalette {
         let hasOverride = window.traitOverrides.contains(AppThemeTrait.self)
         let themeChanged = !hasOverride || window.traitOverrides.appTheme != theme || window.traitCollection.appTheme != theme
         let styleChanged = window.overrideUserInterfaceStyle != style
-        guard themeChanged || styleChanged else { continue }
+        @Shared(.buttonLook) var buttonLook = .auto
+        let look = buttonLook
+        let lookChanged = window.traitCollection.buttonLook != look
+        guard themeChanged || styleChanged || lookChanged else { continue }
         let apply = {
+          window.traitOverrides.buttonLook = look
           window.traitOverrides.appTheme = theme
           window.overrideUserInterfaceStyle = style
           // Buttons, links, and sheets take the theme's accent, not system blue.

@@ -25,6 +25,7 @@ struct AppearanceSettingsView: View {
   @Environment(\.colorSchemeContrast) private var contrast
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
+  @Shared(.buttonLook) private var buttonLook = .auto
 
   init(send: @escaping (HomeFeature.SettingsAction) -> Void = { _ in }) {
     self.send = send
@@ -39,6 +40,17 @@ struct AppearanceSettingsView: View {
       appearance: appearanceColorScheme,
       system: systemColorScheme,
       contrast: contrast
+    )
+  }
+
+  /// Until picked it shows what the theme wears: black by day, silver after dark.
+  private var buttonSelection: Binding<ButtonLook> {
+    Binding(
+      get: { buttonLook == .auto ? (surface.isDark ? .silver : .black) : buttonLook },
+      set: { next in
+        $buttonLook.withLock { $0 = next }
+        ThemePalette.applyToWindows(theme: appTheme, colorScheme: appearanceColorScheme, animated: true)
+      }
     )
   }
 
@@ -70,6 +82,24 @@ struct AppearanceSettingsView: View {
         .listRowBackground(surface.groupedCard)
       } header: {
         Text("Mode")
+          .foregroundStyle(surface.secondaryText)
+      }
+
+      Section {
+        NavigationLink("My board") { MyBoardSettingsView() }
+          .foregroundStyle(surface.primaryText)
+          .frame(minHeight: 44)
+          .accessibilityIdentifier("appearance-board-row")
+          .listRowBackground(surface.groupedCard)
+        Picker("Buttons", selection: buttonSelection) {
+          Text("Silver").tag(ButtonLook.silver)
+          Text("Black").tag(ButtonLook.black)
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("appearance-button-look")
+        .listRowBackground(surface.groupedCard)
+      } header: {
+        Text("Board and buttons")
           .foregroundStyle(surface.secondaryText)
       }
 
