@@ -64,6 +64,7 @@ internal class RhoOmniRoom private constructor(private val room: Room, private v
                 events.trySend(RhoOmniServerEvent.FunctionCall(call.requestId, method, arguments))
                 try {
                     val output = withTimeoutOrNull(RhoOmniChats.ANSWER_SECONDS.seconds) { answer.await() } ?: RhoOmniChats.failure("The computer has not answered yet. It may still get done.")
+                    android.util.Log.i("FilmOmni", "rpc $method ${if (RhoOmniChats.problem(output) == null) "ok" else "failed"}")
                     RhoOmniChats.problem(output)?.let { throw RpcError(FAILED, it) }
                     output
                 } finally {
