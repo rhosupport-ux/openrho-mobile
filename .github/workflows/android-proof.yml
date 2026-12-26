@@ -1,0 +1,42 @@
+# Temporary: film a background model download on Android 13 for the Play declaration. Never merged.
+name: Android proof (temporary)
+on:
+  push:
+    branches: [chore/android-proof]
+permissions:
+  contents: read
+concurrency:
+  group: android-proof
+  cancel-in-progress: true
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with: { distribution: temurin, java-version: 17 }
+      - name: Build
+        run: cd android && for n in 1 2 3; do ./gradlew --no-daemon :app:assembleDebug --console=plain > ../build.log 2>&1 && exit 0; sleep 40; done; { tail -40 ../build.log; exit 1; }
+      - name: Boot an Android phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          yes | sdkmanager --install "system-images;android-33;google_apis;x86_64" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; df -h / | tail -1; ls -l /dev/kvm
+          echo no | avdmanager create avd -n walk -k "system-images;android-33;google_apis;x86_64" -d pixel_7 > /dev/null
+          nohup emulator -avd walk -audio none -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 > emu.log 2>&1 &
+          sleep 15; pgrep -f "emulator.*walk|qemu" > /dev/null || { tail -30 emu.log; exit 1; }
+          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 emu.log; adb devices; exit 1; }
+          adb shell wm size 1200x2400; adb shell wm density 460
+          adb shell settings put secure show_ime_with_hard_keyboard 0
+      - name: Film a download that goes on
+        run: |
+          adb install "$(find android/app/build/outputs/apk -name "*.apk" | head -1)"
+          export PKG=ai.rhobear.openrho.debug; python3 proof/film.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: fgs-film, path: shots, retention-days: 2 }
