@@ -37,6 +37,9 @@ struct HomeConnectionFeature {
     var absence: ServerAbsence?
     /// Left for the background and not yet active again.
     @ObservationStateIgnored var isInBackground = false
+    /// A call is on. It runs behind the lock screen and other apps, and says
+    /// what the stream brings, so the stream stays up and comes back there too.
+    @ObservationStateIgnored var aCallListens = false
 
     /// What screens show. A reconnect stays quiet through its grace, so a
     /// handoff, a cold launch or a return to the app that recovers in a
@@ -132,7 +135,9 @@ struct HomeConnectionFeature {
         // starts the reconnect over.
         state.settleRecovery()
         let grace = Effect<Action>.merge(.cancel(id: CancelID.connectionGrace), .cancel(id: CancelID.absence))
-        guard state.isEventStreamLive else { return .merge(grace, .cancel(id: CancelID.events)) }
+        guard state.isEventStreamLive else {
+          return state.aCallListens ? grace : .merge(grace, .cancel(id: CancelID.events))
+        }
         // Hold the live stream briefly so a quick return has already caught up.
         return .merge(
           grace,
@@ -177,8 +182,8 @@ struct HomeConnectionFeature {
           state.lastKnownActivityDeadline = snapshotDate.now.addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
         }
         let expiry = wasConnected ? lastKnownActivityExpiry(state) : .none
-        guard !state.isInBackground else {
-          // No reconnect loop in the background: becoming active starts one.
+        guard !state.isInBackground || state.aCallListens else {
+          // No reconnect loop in the background without a call: becoming active starts one.
           return .merge(expiry, .cancel(id: CancelID.events), .cancel(id: CancelID.liveUpdatesAfterLeaving))
         }
         return .merge(expiry, recovering(&state))
@@ -202,7 +207,7 @@ struct HomeConnectionFeature {
         AppLog.stream.info("Network route changed")
         guard state.isStreaming, !state.credentialsRejected else { return .none }
         state.isEventStreamLive = false
-        guard !state.isInBackground else {
+        guard !state.isInBackground || state.aCallListens else {
           // A stream on the old route is stranded; reconnecting waits for
           // the app to be active again. What runs meanwhile (a call's
           // requests) still gets fresh pools and races the addresses again.
