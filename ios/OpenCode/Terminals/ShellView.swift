@@ -101,6 +101,8 @@ private struct ShellScreen: UIViewRepresentable {
 final class ShellTerminalView: TerminalView {
   private nonisolated let isSilent = Mutex(false)
 
+  nonisolated deinit {}
+
   override func didMoveToWindow() {
     super.didMoveToWindow()
     if window != nil { _ = becomeFirstResponder() }

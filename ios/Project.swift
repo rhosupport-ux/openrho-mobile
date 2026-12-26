@@ -35,7 +35,7 @@ let runtimeIdentity = Settings.set("OPENRHO_TEAM", teamID)
 /// to new uploads once the App Store approves it, and TestFlight has to keep uploading.
 /// `appStoreVersion` is the App Store version in review or next to submit; raise it for
 /// each App Store release (docs/releasing.md#versions).
-let appStoreVersion = "1.1"
+let appStoreVersion = "1.2.0"
 let versioning = Settings.version(marketing: appStore ? appStoreVersion : "9.0.0", build: 37)
 let swift6Main = Settings.swift(.v6, defaultIsolation: .mainActor, approachableConcurrency: true)
 let nonTestableDebug = Settings.set("ENABLE_TESTABILITY", false, in: .debug)
