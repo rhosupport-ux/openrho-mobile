@@ -211,7 +211,7 @@ extension AppFeature.State {
     } else {
       screen.namePrompt = typed.isEmpty ? "Name" : credentialNamePrompt
     }
-    if let pending = pendingPairing {
+    if let pending = pendingPairing, pending.link.picture.flatMap(PairingPicture.named) == nil {
       screen.deepLink = .init(id: pending.id, title: pending.title, message: pending.message)
     }
     switch resonance.landing {

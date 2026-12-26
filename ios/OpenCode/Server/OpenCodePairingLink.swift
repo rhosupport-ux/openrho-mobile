@@ -12,6 +12,8 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
   /// The name the link suggests for the server it pairs (`name` in the QR
   /// payload or deep link), such as “Anomaly Box”.
   var name: String?
+  /// The picture the computer is showing (`picture` in the QR), for the person to compare.
+  var picture: String?
 
   /// Every address to redeem at, in listed order, deduplicated.
   var candidateOrigins: [String] {
@@ -63,7 +65,8 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
       origin: first,
       code: code,
       alternateOrigins: Array(origins.dropFirst()),
-      name: name
+      name: name,
+      picture: picture
     )
   }
 
@@ -190,6 +193,7 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     var code: String
     var urls: [String]
     var name: String?
+    var picture: String?
   }
 
   /// One malformed address rejects the whole code.
@@ -197,7 +201,9 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     guard let payload = try? JSONDecoder().decode(Payload.self, from: Data(text.utf8)),
           isCode(payload.code)
     else { return nil }
-    return validatedLink(code: payload.code, rawURLs: payload.urls, name: payload.name)
+    var link = validatedLink(code: payload.code, rawURLs: payload.urls, name: payload.name)
+    link?.picture = payload.picture
+    return link
   }
 
   private static func decodeDeepLink(_ text: String) -> Self? {
@@ -217,6 +223,7 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     var queryCode: String?
     var rawURLs: [String] = []
     var name: String?
+    var picture: String?
     for item in queryItems {
       switch item.name.lowercased() {
       case "code":
@@ -238,6 +245,8 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
       case "name":
         guard name == nil else { return nil }
         name = item.value
+      case "picture":
+        picture = item.value
       default:
         // Reject credential-bearing (`username`, `password`, `token`) or unknown parameters.
         return nil
@@ -245,7 +254,9 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     }
     if let pathCode, let queryCode, pathCode != queryCode { return nil }
     guard let code = queryCode ?? pathCode, isCode(code) else { return nil }
-    return validatedLink(code: code, rawURLs: rawURLs, name: name)
+    var decoded = validatedLink(code: code, rawURLs: rawURLs, name: name)
+    decoded?.picture = picture
+    return decoded
   }
 
   /// Maximum display length for a pairing link's suggested server name.
@@ -315,14 +326,17 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     guard parts.count == 4, parts[0].isEmpty, parts[1] == "auth", parts[2] == "connect",
           isCode(String(parts[3]))
     else { return nil }
-    if let queryItems = link.queryItems,
-       !queryItems.allSatisfy({ isAllowedLinkQueryParameter($0.name) }) {
-      return nil
+    var picture: String?
+    if let queryItems = link.queryItems {
+      guard queryItems.allSatisfy({ $0.name == "picture" || isAllowedLinkQueryParameter($0.name) }) else { return nil }
+      picture = queryItems.first { $0.name == "picture" }?.value
     }
     link.path = ""
     link.query = nil
     guard let address = link.string.flatMap(normalizedOrigin) else { return nil }
-    return Self(origin: address, code: String(parts[3]))
+    var decoded = Self(origin: address, code: String(parts[3]))
+    decoded.picture = picture
+    return decoded
   }
 
   /// A server base URL normalized to its origin: HTTP(S), a host, no

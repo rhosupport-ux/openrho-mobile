@@ -71,6 +71,12 @@ extension AppFeature {
     state.isEditingServer = false
     state.editingSavedServer = nil
     state.manualEntryDraft = nil
+    // A computer that shows a picture is compared before anything is redeemed.
+    if var link = OpenCodePairingLink.decode(text), link.picture.flatMap(PairingPicture.named) != nil {
+      if let name { link.name = name }
+      if tap { haptics.play(.tap) }
+      return requestPairing(text, &state)
+    }
     leaveHome(&state)
     switch validatePairing(text) {
     case var .success(link):
@@ -127,7 +133,10 @@ extension AppFeature {
         link: link,
         replacedServerNames: link.replacedServers(in: state.knownServers).map(\.displayName)
       )
-      return .none
+      guard link.picture.flatMap(PairingPicture.named) != nil else { return .none }
+      // The computer turns into the same picture while the phone's dots gather.
+      @Dependency(\.pairingSeen) var pairingSeen
+      return .run { _ in await pairingSeen(link) }
     case let .failure(error):
       haptics.play(.error)
       state.pairingError = error.message

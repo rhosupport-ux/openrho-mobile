@@ -141,7 +141,7 @@ struct AppView: View {
     .alert(
       store.pendingPairing?.title ?? "",
       isPresented: Binding(
-        get: { store.pendingPairing != nil && !showsResonance },
+        get: { store.pendingPairing != nil && !showsResonance && store.pendingPairing?.link.picture.flatMap(PairingPicture.named) == nil },
         set: {
           if !$0, let id = store.pendingPairing?.id {
             store.send(.pairingCancelled(id: id))
@@ -154,6 +154,14 @@ struct AppView: View {
       Button("Cancel", role: .cancel) { store.send(.pairingCancelled(id: pending.id)) }
     } message: { pending in
       Text(pending.message)
+    }
+    .overlay {
+      if let pending = store.pendingPairing, let picture = pending.link.picture.flatMap(PairingPicture.named) {
+        PairingPictureView(picture: picture) { isSame in
+          store.send(isSame ? .pairingConfirmed(id: pending.id) : .pairingCancelled(id: pending.id))
+        }
+        .id(pending.id)
+      }
     }
     .task {
       store.send(.task)
