@@ -644,8 +644,13 @@ nonisolated enum ThemePalette {
   static let link = Color(uiColor: uiLink)
 
   /// The dot on something new to read: a colour, never the buttons' ink.
-  static let uiSignal = uiLink
-  static let signal = link
+  /// Its own system colour, never the view's tint: the unread dot's tint IS this colour, so
+  /// asking the tint would ask itself until the stack ran out.
+  static let uiSignal = dynamicColor(
+    system: { UIColor.systemBlue.resolvedColor(with: $0) },
+    themed: { variant, _ in variant.link }
+  )
+  static let signal = Color(uiColor: uiSignal)
 
   private static func stateColor(
     system: @escaping @Sendable () -> UIColor,
