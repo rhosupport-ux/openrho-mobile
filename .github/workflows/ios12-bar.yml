@@ -1,0 +1,28 @@
+# Temporary: compile and the new tests of the iPhone on GitHub's free Mac. Never merged.
+name: iPhone compile (temporary)
+on:
+  push:
+    branches: [chore/ios12-bar]
+permissions:
+  contents: read
+concurrency:
+  group: ios12-bar
+  cancel-in-progress: true
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - name: Compile
+        id: compile
+        run: bash walk/gh.sh compile
+      - name: Tests of what 1.2 adds, and pictures
+        if: always() && steps.compile.outcome == 'success'
+        run: bash walk/gh.sh tests BarPicturesTests PairingPictureTests PairPageLinkTests BarTests DrawnStartTests RhoOmniAskTests StartFeatureTests VoiceCallRowsTests RhoOmniTests ComposerBottomSpacingTests
+      - if: always()
+        run: mkdir -p out && cp -R /tmp/openrho-shots out/shots || true
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: iphone-12-bar, path: out, retention-days: 1 }
