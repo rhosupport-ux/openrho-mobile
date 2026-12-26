@@ -157,7 +157,7 @@ struct AppView: View {
     }
     .overlay {
       if let pending = store.pendingPairing, let picture = pending.link.picture.flatMap(PairingPicture.named) {
-        PairingPictureView(picture: picture) { isSame in
+        PairingPictureView(picture: picture, detail: pending.message) { isSame in
           store.send(isSame ? .pairingConfirmed(id: pending.id) : .pairingCancelled(id: pending.id))
         }
         .id(pending.id)

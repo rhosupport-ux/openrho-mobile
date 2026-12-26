@@ -92,6 +92,8 @@ struct PairingPictureView: View {
   let picture: PairingPicture
   /// False for a computer of the account: the scene plays through by itself.
   var asks = true
+  /// Which computer it is and what pairing it replaces, in the alert's words.
+  var detail = ""
   let answered: (Bool) -> Void
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -118,6 +120,10 @@ struct PairingPictureView: View {
       if asks {
         Text("Your computer shows a picture now. If it is this one, it is your computer.")
           .font(.callout)
+          .foregroundStyle(ThemePalette.secondaryText)
+          .multilineTextAlignment(.center)
+        Text(detail)
+          .font(.footnote)
           .foregroundStyle(ThemePalette.secondaryText)
           .multilineTextAlignment(.center)
       }

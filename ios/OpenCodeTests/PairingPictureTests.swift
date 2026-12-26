@@ -33,6 +33,24 @@ struct PairingPictureTests {
   }
 
   @Test
+  func aLinkSomebodySentKeepsTheAlertAndSendsNothing() async throws {
+    let fragment = Data(payload.utf8).base64EncodedString()
+      .replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+    let url = try #require(URL(string: "https://opencode.ai/pair#\(fragment)"))
+    let seen = LockIsolated<[URLRequest]>([])
+    let store = TestStore(initialState: AppFeature.State()) { AppFeature() } withDependencies: {
+      $0.uuid = .incrementing
+      $0.pairingSend = { request in seen.withValue { $0.append(request) } }
+    }
+    store.exhaustivity = .off
+    await store.send(.pairingURLOpened(url))
+    await store.finish()
+    #expect(store.state.pendingPairing != nil)
+    #expect(store.state.pendingPairing?.link.picture == nil)
+    #expect(seen.value.isEmpty)
+  }
+
+  @Test
   func anAccountComputerIsGreetedOnceWithTheSharedPicture() throws {
     #expect(PairingGreeting.index(machine: "machine-1", phone: "phone-1", count: 4) == 3)
     #expect(PairingGreeting.index(machine: "mch_8f3a", phone: "iphone-91c2", count: 4) == 0)

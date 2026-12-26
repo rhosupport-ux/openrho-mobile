@@ -72,10 +72,9 @@ extension AppFeature {
     state.editingSavedServer = nil
     state.manualEntryDraft = nil
     // A computer that shows a picture is compared before anything is redeemed.
-    if var link = OpenCodePairingLink.decode(text), link.picture.flatMap(PairingPicture.named) != nil {
-      if let name { link.name = name }
+    if OpenCodePairingLink.decode(text)?.picture.flatMap(PairingPicture.named) != nil {
       if tap { haptics.play(.tap) }
-      return requestPairing(text, &state)
+      return requestPairing(text, &state, readByPerson: true, naming: name)
     }
     leaveHome(&state)
     switch validatePairing(text) {
@@ -116,7 +115,12 @@ extension AppFeature {
   /// An unsolicited pairing link (`onOpenURL`, transcript tap, or in-app
   /// browser tap) waits for confirmation; one arriving while another waits
   /// is ignored.
-  func requestPairing(_ text: String, _ state: inout State) -> Effect<Action> {
+  ///
+  /// The picture counts only for a code the person scanned or pasted (`readByPerson`): a link
+  /// somebody sent chooses its own picture, so it gets the alert that names the computer.
+  func requestPairing(
+    _ text: String, _ state: inout State, readByPerson: Bool = false, naming name: String? = nil
+  ) -> Effect<Action> {
     LaunchBloomController.completeColdLaunch()
     if let pending = state.pendingPairing {
       state.ignoredPendingPairingCount += 1
@@ -125,7 +129,9 @@ extension AppFeature {
       return .none
     }
     switch validatePairing(text) {
-    case let .success(link):
+    case var .success(link):
+      if let name { link.name = name }
+      if !readByPerson { link.picture = nil }
       state.pairingError = nil
       state.ignoredPendingPairingCount = 0
       state.pendingPairing = .init(
