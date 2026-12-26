@@ -434,7 +434,7 @@ class VoiceServerPickerTests {
         assertEquals(listOf(server), configs.value.map { it.serverVoice })
     }
 
-    @Test fun omniStartsOnItsPairedServerWithItsOwnCatalogSelection() = runBlocking {
+    @Test fun omniStartsWithoutAskingThePairedServerAnything() = runBlocking {
         val shared = resetSharedState()
         shared.save(listOf(server, studio), choice = VoiceServerChoice.Phone)
         shared.run {
@@ -451,7 +451,6 @@ class VoiceServerPickerTests {
         }
         val configs = Locked(listOf<RealtimeSessionConfig>())
         val legacyProbes = Locked(listOf<String>())
-        val omniProbes = Locked(listOf<String>())
         val stream = Channel<VoiceCallEvent>(Channel.UNLIMITED)
         val effects = detachedScope(coroutineContext)
         val dependencies = callDependencies(
@@ -467,26 +466,23 @@ class VoiceServerPickerTests {
         val store = TestStore(shared.run { VoiceFeature.State(server, session) }, VoiceFeature(), effects) {
             dependencies()
             this[RhoVoiceCatalogClient] = RhoVoiceCatalogClient(
-                checkSupport = { requested -> omniProbes.update { it + requested.persistenceID }; ServerVoiceSupport.supported },
                 models = { null },
                 voices = { null },
-                createSession = { _, _ -> throw AssertionError("VoiceCallClient is faked") },
-                resumeSession = { _, _ -> throw AssertionError("VoiceCallClient is faked") },
-                endSession = { _, _ -> },
+                createSession = { throw AssertionError("VoiceCallClient is faked") },
+                resumeSession = { throw AssertionError("VoiceCallClient is faked") },
+                endSession = { },
             )
         }
 
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.rhobearOmni),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
                 startedSettings = store.withDependencies { CallSettings.now() },
                 activeRoute = VoiceRoute.serverRhoOmni,
                 callPresenceID = presenceID,
             )
         }
-        store.receive(VoiceFeature.Action.CallRouteResolved(VoiceRoute.serverRhoOmni, usesDelegator = false))
         store.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected)) {
             it.withPhase(VoiceFeature.State.Phase.Live).copy(connectedAt = Instant.ofEpochSecond(5_000))
         }
@@ -499,13 +495,11 @@ class VoiceServerPickerTests {
         effects.cancel()
 
         assertEquals(emptyList<String>(), legacyProbes.value)
-        assertEquals(listOf(server.persistenceID), omniProbes.value)
         assertEquals(emptyMap<String, ServerVoiceSupport>(), shared.run { shared(VoiceSharedKeys.serverVoiceSupportByServer).value })
         val config = configs.value.single()
         assertEquals(server, config.serverVoice)
         assertEquals("omni-alpha", config.model)
         assertEquals("voice-alpha", config.omni?.voice)
-        assertEquals(session.id, config.omni?.targetSessionID)
     }
 
     @Test fun omniStartNegotiatesTheServerDefaultWhenTheCatalogRevokesTheChoice() = runBlocking {
@@ -540,26 +534,23 @@ class VoiceServerPickerTests {
         val store = TestStore(shared.run { VoiceFeature.State(server, session) }, VoiceFeature(), effects) {
             dependencies()
             this[RhoVoiceCatalogClient] = RhoVoiceCatalogClient(
-                checkSupport = { ServerVoiceSupport.supported },
                 models = { null },
                 voices = { null },
-                createSession = { _, _ -> throw AssertionError("VoiceCallClient is faked") },
-                resumeSession = { _, _ -> throw AssertionError("VoiceCallClient is faked") },
-                endSession = { _, _ -> },
+                createSession = { throw AssertionError("VoiceCallClient is faked") },
+                resumeSession = { throw AssertionError("VoiceCallClient is faked") },
+                endSession = { },
             )
         }
 
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.rhobearOmni),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
                 startedSettings = store.withDependencies { CallSettings.now() },
                 activeRoute = VoiceRoute.serverRhoOmni,
                 callPresenceID = presenceID,
             )
         }
-        store.receive(VoiceFeature.Action.CallRouteResolved(VoiceRoute.serverRhoOmni, usesDelegator = false))
         store.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected)) {
             it.withPhase(VoiceFeature.State.Phase.Live).copy(connectedAt = Instant.ofEpochSecond(5_000))
         }

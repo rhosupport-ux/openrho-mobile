@@ -29,7 +29,8 @@ extension VoiceSettingsFeature.State {
 
   /// The voice of a live talk; nil when the model behind it brings its own.
   var talkVoice: String? {
-    guard let pageEngine, pageEngine != .rhobearOmni else { return nil }
+    guard let pageEngine else { return nil }
+    if pageEngine == .rhobearOmni { return pickedRhoVoice?.name ?? "Automatic" }
     return CallVoicePicker.rowValue(callVoice, engine: pageEngine)
   }
 
@@ -71,6 +72,7 @@ struct VoiceSettingsView: View {
   @State private var showsProvider = false
   @State private var openedPage = false
   @State private var showsWhere = false
+  @Dependency(\.rhoVoice) private var rhoVoice
   @Environment(\.raiseToEar) private var raiseToEar
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
@@ -129,6 +131,7 @@ struct VoiceSettingsView: View {
     .screenName("Settings › Voice")
     .task {
       store.send(.task)
+      await rhoVoice.refresh()
     }
     // The server that brokers calls, asked again when it changes.
     .task(id: store.broker.server?.persistenceID) {
@@ -186,7 +189,7 @@ struct VoiceSettingsView: View {
         CallWaitsNote(.provider) { send(.restartCall) }
       }
       if let current = store.pageEngine {
-        ForEach(VoiceProvider.callable.flatMap(\.engines)) { engine in
+        ForEach(store.pickableEngines) { engine in
           let isPicked = engine == current && !store.talksFree
           Button {
             store.send(.talkWaySelected(.ownKey))
@@ -203,7 +206,7 @@ struct VoiceSettingsView: View {
           if isPicked { CallWaitsNote(.talk) { send(.restartCall) } }
         }
       }
-      if store.showsDelegatorRow {
+      if store.showsDelegatorRow, store.pageEngine != .rhobearOmni {
         VoiceDelegatorSettingsRow(store: store, send: send)
         CallWaitsNote(.delegator) { send(.restartCall) }
       }

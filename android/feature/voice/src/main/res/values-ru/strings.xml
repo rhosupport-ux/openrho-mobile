@@ -152,6 +152,8 @@
     <string name="voice_error_service_address_invalid">Некорректный адрес голосового сервиса.</string>
     <string name="voice_error_connection_lost">Голосовое соединение потеряно.</string>
     <string name="voice_error_connection_closed">Голосовое соединение закрыто.</string>
+    <string name="voice_omni_sign_in">Войдите через RHOBEAR, чтобы говорить с Omni.</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni ещё не открыт.</string>
     <string name="voice_error_connection_setup">Не удалось установить голосовое соединение.</string>
     <string name="voice_error_safety_filter">Фильтр безопасности завершил голосовой звонок.</string>
     <string name="voice_error_audio_reset">Аудио было сброшено системой. Начните звонок заново.</string>

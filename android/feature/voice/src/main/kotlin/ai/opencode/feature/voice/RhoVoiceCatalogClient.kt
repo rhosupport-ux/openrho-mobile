@@ -1,109 +1,81 @@
 // OpenRho origin: new file for OpenRho's rhobear-omni voice engine.
-// Catalog and session routes: docs/OPENRHO-NATIVE-VOICE-OMNI-ENGINEERING.md §8.
 package ai.opencode.feature.voice
 
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.shared
-import ai.opencode.server.OpenCodeServer
+import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeTransport
-import ai.opencode.server.ServerLinkClient
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccountClient
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.longOrNull
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.time.Instant
 
-/** One model `GET /v1/voice/models` lists. `available` means this account may use it. */
+/** One engine `GET /v1/voice/models` lists. */
 @Serializable
 data class RhoVoiceModel(
     val id: String,
-    val name: String? = null,
-    val available: Boolean,
-    /** `included`, `upgrade`, … — shown as-is; never inferred client-side. */
-    val entitlement: String? = null,
+    @SerialName("title") val name: String? = null,
+    val available: Boolean = true,
 )
 
-/** One voice `GET /v1/voice/voices` lists. */
+/** One voice `GET /v1/voice/voices` lists; [credit] names whose voice it is, where its licence asks for that. */
 @Serializable
 data class RhoVoice(
     val id: String,
-    val name: String? = null,
-    val available: Boolean,
+    @SerialName("title") val name: String? = null,
+    val available: Boolean = true,
+    val credit: String? = null,
 )
 
-/** The catalog routes' envelopes and helpers. */
+/** What `api.rhobear.ai` answers about Omni. */
 object RhoVoiceCatalog {
+    const val engine = "rhobear-omni"
     const val modelsPath = "/v1/voice/models"
     const val voicesPath = "/v1/voice/voices"
     const val sessionPath = "/v1/voice/session"
 
     @Serializable
-    data class ModelsEnvelope(val data: ModelsPayload) {
-        @Serializable
-        data class ModelsPayload(val models: List<RhoVoiceModel>)
-    }
+    private data class Models(val engines: List<RhoVoiceModel>)
 
     @Serializable
-    data class VoicesEnvelope(val data: VoicesPayload) {
-        @Serializable
-        data class VoicesPayload(val voices: List<RhoVoice>)
-    }
+    private data class Voices(val voices: List<RhoVoice>)
 
-    /** Whether the server offers rhobear-omni to this account at all. */
+    /** Whether Omni is open to this account at all. */
     fun offersOmni(models: List<RhoVoiceModel>): Boolean = models.any { it.available }
 
     /** Throws on an unreadable answer. */
-    fun models(data: ByteArray): List<RhoVoiceModel> =
-        VoiceWireJson.decodeFromString(ModelsEnvelope.serializer(), data.decodeToString()).data.models
+    fun models(data: ByteArray): List<RhoVoiceModel> = VoiceWireJson.decodeFromString(Models.serializer(), data.decodeToString()).engines
 
     /** Throws on an unreadable answer. */
-    fun voices(data: ByteArray): List<RhoVoice> =
-        VoiceWireJson.decodeFromString(VoicesEnvelope.serializer(), data.decodeToString()).data.voices
+    fun voices(data: ByteArray): List<RhoVoice> = VoiceWireJson.decodeFromString(Voices.serializer(), data.decodeToString()).voices
 }
 
-object RhoVoiceSupportDetector {
-    const val routePath = RhoVoiceCatalog.sessionPath
-
-    /** Parses an OpenAPI 3 document for `POST /v1/voice/session`. */
-    fun support(openAPIJSON: ByteArray): ServerVoiceSupport = support(openAPIJSON, routePath)
-
-    /** Parses an OpenAPI 3 document for `POST [routePath]`. */
-    fun support(openAPIJSON: ByteArray, routePath: String): ServerVoiceSupport {
-        val root = try { VoiceWireJson.parseToJsonElement(openAPIJSON.decodeToString()) } catch (_: Exception) { null }
-        val top = root as? JsonObject ?: return ServerVoiceSupport.unknown
-        val paths = top["paths"] as? JsonObject ?: return ServerVoiceSupport.unknown
-        val operations = paths[routePath] as? JsonObject
-        if (operations != null && operations["post"] != null) return ServerVoiceSupport.supported
-        return ServerVoiceSupport.unsupported
-    }
-}
-
-/** Optional catalog choices for `POST /v1/voice/session`; nulls are left out. */
-data class RhoVoiceSessionRequest(
-    val model: String? = null,
-    val voice: String? = null,
-) {
+/** What `POST /v1/voice/session` is asked for; [tools] is what this app can do itself right now. */
+data class RhoVoiceSessionRequest(val model: String? = null, val voice: String? = null, val tools: List<String> = emptyList()) {
     val json: RealtimeJSON
-        get() {
-            val body = linkedMapOf<String, JsonElement>()
-            model?.let { body["model"] = JsonPrimitive(it) }
-            voice?.let { body["voice"] = JsonPrimitive(it) }
-            return JsonObject(body)
-        }
+        get() = JsonObject(
+            buildMap {
+                put("engine", JsonPrimitive(model ?: RhoVoiceCatalog.engine))
+                put("transport", JsonPrimitive("livekit"))
+                voice?.let { put("voice", JsonPrimitive(it)) }
+                if (tools.isNotEmpty()) put("tools", JsonArray(tools.map(::JsonPrimitive)))
+            },
+        )
 }
-
-/** Where the omni engine's WebSocket lives, as the server negotiated it. */
-data class RhoOmniTarget(val url: String, val token: String)
 
 /**
- * What a server last said of its omni catalog: its list, empty when it has
- * no such route, or nothing when it didn't answer.
+ * What RHOBEAR last said of Omni: its list, empty while it isn't open to
+ * this account, or nothing when it didn't answer. Kept under the connected
+ * server's ID, so it is asked again with every connection.
  */
 @Serializable
 sealed interface RhoVoiceModelsAnswer {
@@ -187,222 +159,116 @@ object RhoVoiceModelsCache {
     }
 }
 
-/** A started or resumed omni voice session. */
-data class RhoVoiceSession(
-    val voiceSessionID: String,
-    val transport: RhoOmniTarget,
-    val expiresAt: Instant?,
-)
+/** The way into one call. [token] opens the room for a minute after it was made: never kept, never in a log. */
+data class RhoVoiceSession(val id: String, val url: String, val token: String) {
+    override fun toString() = "RhoVoiceSession($id)"
 
-/** `{data: {voiceSessionID, expiresAt?, transport}}`. */
-object RhoVoiceSessionEnvelope {
-    fun parse(data: ByteArray): RhoVoiceSession {
-        val root = VoiceWireJson.parseToJsonElement(data.decodeToString()) as? JsonObject ?: throw IllegalArgumentException()
-        val payload = root["data"] as? JsonObject ?: throw IllegalArgumentException()
-        val id = payload["voiceSessionID"]?.stringValue ?: throw IllegalArgumentException()
-        val transport = payload["transport"] as? JsonObject ?: throw IllegalArgumentException()
-        if (transport["type"]?.stringValue != "websocket") throw IllegalArgumentException()
-        val url = transport["url"]?.stringValue ?: throw IllegalArgumentException()
-        val token = transport["token"]?.stringValue ?: throw IllegalArgumentException()
-        val expiresAt = when (val value = payload["expiresAt"]) {
-            null, kotlinx.serialization.json.JsonNull -> null
-            is JsonPrimitive -> value.longOrNull ?: throw IllegalArgumentException("expiresAt")
-            else -> throw IllegalArgumentException("expiresAt")
+    companion object {
+        /** `{session: {id}, transport: {type: "livekit", url, token}}`. */
+        fun parse(data: ByteArray): RhoVoiceSession {
+            val root = VoiceWireJson.parseToJsonElement(data.decodeToString()) as? JsonObject
+            val transport = root?.get("transport") as? JsonObject
+            require(transport?.get("type")?.stringValue == "livekit")
+            return RhoVoiceSession(
+                id = requireNotNull((root["session"] as? JsonObject)?.get("id")?.stringValue),
+                url = requireNotNull(transport["url"]?.stringValue),
+                token = requireNotNull(transport["token"]?.stringValue),
+            )
         }
-        return RhoVoiceSession(id, RhoOmniTarget(url, token), expiresAt?.let(Instant::ofEpochSecond))
     }
 }
 
-/** Why an omni catalog or session call failed. Mirrors [ServerVoiceError]'s shape. */
+/** Why an Omni call didn't open. */
 sealed class RhoVoiceError(message: String) : Exception(message) {
-    data object UnsupportedRoute : RhoVoiceError(unsupportedServerNotice)
-    data object InvalidServerURL : RhoVoiceError("Couldn’t start voice: Enter a valid HTTP or HTTPS server URL.")
-    data class Rejected(val status: Int, override val message: String) : RhoVoiceError(message)
+    class SignIn : RhoVoiceError(localized(R.string.voice_omni_sign_in))
+    class NotOpen : RhoVoiceError(localized(R.string.voice_omni_not_open))
     data object InvalidResponse : RhoVoiceError("Couldn’t start voice: The server returned an invalid response.")
 
-    /** §12: the account may not start omni voice until it renews or upgrades. */
-    data class EntitlementBlocked(val entitlement: RhoVoiceEntitlement) : RhoVoiceError(
-        entitlement.renewURL?.let { "RHOBEAR Omni voice isn’t included in this account. Renew or upgrade at $it" }
-            ?: "RHOBEAR Omni voice isn’t included in this account.",
-    )
-
-    val errorDescription: String get() = message ?: ""
+    /** RHOBEAR's own finished sentence: no credit left, many people talking, an app too old. */
+    data class Rejected(val status: Int, override val message: String) : RhoVoiceError(message) {
+        /** The call this phone wants back into has ended. */
+        val isOver: Boolean get() = status == 410 || status == 404
+    }
 
     override fun fillInStackTrace(): Throwable = this
-
-    companion object {
-        const val unsupportedServerNotice = "This server needs a newer OpenRho for RHOBEAR Omni voice"
-
-        fun fromHTTPResponse(statusCode: Int, data: ByteArray): RhoVoiceError {
-            if (statusCode == 404) return UnsupportedRoute
-            val extracted = ServerVoiceError.extractServerMessage(data)
-            return Rejected(status = statusCode, message = ServerVoiceError.formattedMessage(extracted, statusCode))
-        }
-    }
 }
 
 /**
- * The paired server's omni catalog and session negotiation. Answers stay
- * honest: empty from a server without the route (a 404), null when it
- * doesn't answer or answers otherwise. A session start is not repeated.
+ * Omni at `api.rhobear.ai`, with the RHOBEAR account this phone is signed in with: a paired
+ * computer has no part in it. Until it opens, [models] is empty and Omni stays hidden.
  */
 class RhoVoiceCatalogClient(
-    /** Whether the server has `POST /v1/voice/session` at all. */
-    val checkSupport: suspend (server: OpenCodeServer) -> ServerVoiceSupport,
-    /** The omni models the server lists for this account. */
-    val models: suspend (server: OpenCodeServer) -> List<RhoVoiceModel>?,
-    /** The omni voices the server lists for this account. */
-    val voices: suspend (server: OpenCodeServer) -> List<RhoVoice>?,
+    /** Null when RHOBEAR doesn't answer; empty when Omni isn't open to this account, or nobody is signed in. */
+    val models: suspend () -> List<RhoVoiceModel>?,
+    val voices: suspend () -> List<RhoVoice>?,
     /** Throws [RhoVoiceError]. */
-    val createSession: suspend (server: OpenCodeServer, request: RhoVoiceSessionRequest) -> RhoVoiceSession,
-    /** Throws [RhoVoiceError]. */
-    val resumeSession: suspend (server: OpenCodeServer, voiceSessionID: String) -> RhoVoiceSession,
-    /** Ends the session; failures are logged, never thrown. */
-    val endSession: suspend (server: OpenCodeServer, voiceSessionID: String) -> Unit,
+    val createSession: suspend (request: RhoVoiceSessionRequest) -> RhoVoiceSession,
+    /** A new way into the same call. Throws [RhoVoiceError]. */
+    val resumeSession: suspend (id: String) -> RhoVoiceSession,
+    /** Ends the call; failures are logged, never thrown. */
+    val endSession: suspend (id: String) -> Unit,
 ) {
     companion object Key : DependencyKey<RhoVoiceCatalogClient> {
-        private fun makeRequest(
-            server: OpenCodeServer,
-            path: String,
-            method: String = "GET",
-            body: ByteArray? = null,
-        ): Request? {
-            val url = dependency(ServerLinkClient).resolve(server).endpoint(path) ?: return null
-            val builder = Request.Builder().url(url).header("Accept", "application/json")
-            if (body != null) {
-                builder.header("Content-Type", "application/json")
-                builder.method(method, body.toRequestBody(voiceJsonMediaType))
-            } else {
-                builder.method(method, null)
-            }
-            server.authorize(builder)
-            return builder.build()
+        /** Null when nobody is signed in. */
+        private suspend fun ask(path: String, body: ByteArray? = null, timeoutSeconds: Long = 10): VoiceHttpResponse? {
+            val account = shared(ServerSharedKeys.rhobearAccount).value ?: return null
+            val request = Request.Builder().url(RhobearAccountClient.DEFAULT_BASE_URL + path)
+                .header("Accept", "application/json")
+                .header("Authorization", "Bearer ${account.token}")
+            if (body != null) request.post(body.toRequestBody(voiceJsonMediaType))
+            return dependency(OpenCodeTransport).request.withVoiceTimeout(timeoutSeconds).voiceSend(request.build())
         }
 
-        private suspend fun send(request: Request, timeoutSeconds: Long): VoiceHttpResponse =
-            dependency(OpenCodeTransport).request.withVoiceTimeout(timeoutSeconds).voiceSend(request)
-
-        /** Null on transport failure or a non-2xx other than 404; throws [RhoVoiceError] on refusal. */
-        private suspend fun <T> get(server: OpenCodeServer, path: String, parse: (ByteArray) -> T): T? {
-            val request = makeRequest(server, path) ?: return null
-            val response = try {
-                send(request, 10)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                return null
-            }
-            if (response.statusCode == 404) return null
-            if (response.statusCode !in 200..<300) return null
-            return try { parse(response.body) } catch (_: Exception) { null }
+        private suspend fun <T> list(path: String, parse: (ByteArray) -> List<T>): List<T>? = try {
+            val response = ask(path)
+            if (response == null || response.statusCode != 200) emptyList() else parse(response.body)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            null
         }
 
-        private suspend fun postSession(server: OpenCodeServer, path: String, body: ByteArray?): RhoVoiceSession {
-            val request = makeRequest(server, path, method = "POST", body = body)
-                ?: throw RhoVoiceError.InvalidServerURL
+        private suspend fun open(path: String, body: ByteArray): RhoVoiceSession {
             val response = try {
-                send(request, 15)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                throw RhoVoiceError.Rejected(
-                    status = 0,
-                    message = ServerVoiceError.formattedMessage(error.localizedMessage ?: error::class.java.simpleName, 0),
-                )
+                ask(path, body, timeoutSeconds = 15) ?: throw RhoVoiceError.SignIn()
+            } catch (error: IOException) {
+                throw RhoVoiceError.Rejected(0, ServerVoiceError.formattedMessage(error.localizedMessage ?: error::class.java.simpleName, 0))
             }
             if (response.statusCode !in 200..<300) {
-                AppLog.voice.notice { "Rho voice session HTTP ${response.statusCode}" }
-                throw RhoVoiceError.fromHTTPResponse(response.statusCode, response.body)
+                AppLog.voice.notice { "Omni call HTTP ${response.statusCode}" }
+                // Without the route at all, the answer names no reason of its own.
+                val said = ServerVoiceError.extractServerMessage(response.body)
+                throw when {
+                    response.statusCode == 401 -> RhoVoiceError.SignIn()
+                    response.statusCode == 404 && path == RhoVoiceCatalog.sessionPath -> RhoVoiceError.NotOpen()
+                    else -> RhoVoiceError.Rejected(response.statusCode, said ?: ServerVoiceError.formattedMessage(null, response.statusCode))
+                }
             }
-            try {
-                return RhoVoiceSessionEnvelope.parse(response.body)
-            } catch (_: Exception) {
-                throw RhoVoiceError.InvalidResponse
-            }
+            return try { RhoVoiceSession.parse(response.body) } catch (_: Exception) { throw RhoVoiceError.InvalidResponse }
         }
 
         override val liveValue: RhoVoiceCatalogClient = RhoVoiceCatalogClient(
-            checkSupport = { server ->
-                val request = makeRequest(server, "/openapi.json")
-                if (request == null) {
-                    ServerVoiceSupport.unknown
-                } else {
-                    try {
-                        val response = send(request, 10)
-                        when {
-                            response.statusCode == 404 -> ServerVoiceSupport.unsupported
-                            response.statusCode !in 200..<300 -> ServerVoiceSupport.unknown
-                            else -> RhoVoiceSupportDetector.support(response.body)
-                        }
-                    } catch (error: CancellationException) {
-                        throw error
-                    } catch (_: Exception) {
-                        ServerVoiceSupport.unknown
-                    }
-                }
-            },
-            models = models@{ server ->
-                val request = makeRequest(server, RhoVoiceCatalog.modelsPath) ?: return@models null
-                val response = try {
-                    send(request, 10)
+            models = { list(RhoVoiceCatalog.modelsPath, RhoVoiceCatalog::models) },
+            voices = { list(RhoVoiceCatalog.voicesPath, RhoVoiceCatalog::voices) },
+            createSession = { open(RhoVoiceCatalog.sessionPath, it.json.encodedBytes()) },
+            resumeSession = { open("${RhoVoiceCatalog.sessionPath}/$it/resume", ByteArray(0)) },
+            endSession = { id ->
+                try {
+                    ask("${RhoVoiceCatalog.sessionPath}/$id/end", ByteArray(0), timeoutSeconds = 5)
                 } catch (error: CancellationException) {
                     throw error
                 } catch (_: Exception) {
-                    return@models null
-                }
-                // A server without the list has no catalog at all; anything else is unknown.
-                if (response.statusCode == 404) return@models emptyList()
-                if (response.statusCode !in 200..<300) return@models null
-                try {
-                    RhoVoiceCatalog.models(response.body)
-                } catch (_: Exception) {
-                    null
-                }
-            },
-            voices = voices@{ server ->
-                val request = makeRequest(server, RhoVoiceCatalog.voicesPath) ?: return@voices null
-                val response = try {
-                    send(request, 10)
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (_: Exception) {
-                    return@voices null
-                }
-                if (response.statusCode == 404) return@voices emptyList()
-                if (response.statusCode !in 200..<300) return@voices null
-                try {
-                    RhoVoiceCatalog.voices(response.body)
-                } catch (_: Exception) {
-                    null
-                }
-            },
-            createSession = { server, sessionRequest ->
-                postSession(server, RhoVoiceCatalog.sessionPath, sessionRequest.json.encodedBytes())
-            },
-            resumeSession = { server, voiceSessionID ->
-                postSession(server, "${RhoVoiceCatalog.sessionPath}/$voiceSessionID/resume", ByteArray(0))
-            },
-            endSession = { server, voiceSessionID ->
-                val request = makeRequest(server, "${RhoVoiceCatalog.sessionPath}/$voiceSessionID/end", method = "POST", body = ByteArray(0))
-                if (request != null) {
-                    try {
-                        send(request, 5)
-                    } catch (error: CancellationException) {
-                        throw error
-                    } catch (_: Exception) {
-                        AppLog.voice.notice("Ending a Rho voice session failed; the server expires it")
-                    }
+                    AppLog.voice.notice("Ending an Omni call failed; RHOBEAR ends it by itself")
                 }
             },
         )
 
         override val testValue: RhoVoiceCatalogClient = RhoVoiceCatalogClient(
-            checkSupport = { ServerVoiceSupport.unknown },
             models = { null },
             voices = { null },
-            createSession = { _, _ -> throw RhoVoiceError.UnsupportedRoute },
-            resumeSession = { _, _ -> throw RhoVoiceError.UnsupportedRoute },
-            endSession = { _, _ -> },
+            createSession = { throw RhoVoiceError.InvalidResponse },
+            resumeSession = { throw RhoVoiceError.InvalidResponse },
+            endSession = { },
         )
     }
 }

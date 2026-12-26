@@ -24,6 +24,8 @@ struct VoiceSettingsFeature {
     @Shared(.voiceModeEnabled) var voiceModeEnabled = false
     @Shared(.voiceEngine) var voiceEngine = .gptLive
     @Shared(.callVoice) var callVoice = .default
+    @Shared(.rhoVoiceOffer) var rhoVoiceOffer
+    @Shared(.rhoVoice) var rhoVoice
     @Shared(.raiseToTalk) var raiseToTalk = false
     @Shared(.callSoundPack) var callSoundPack
     @Shared(.voiceTurns) var voiceTurns
@@ -71,8 +73,16 @@ struct VoiceSettingsFeature {
     }
 
     /// The Voice Provider row stands in for the key row. Grok always uses
-    /// this iPhone's xAI key, so it keeps its key row.
-    var showsProviderRow: Bool { voiceEngine != .grok }
+    /// this iPhone's xAI key, so it keeps its key row; RHOBEAR Omni runs at RHOBEAR alone.
+    var showsProviderRow: Bool { voiceEngine != .grok && voiceEngine != .rhobearOmni }
+
+    /// The models to pick from: RHOBEAR Omni only while RHOBEAR offers it to this account.
+    var pickableEngines: [VoiceEngine] {
+      VoiceProvider.callable.flatMap(\.engines) + (rhoVoiceOffer == nil ? [] : [.rhobearOmni])
+    }
+
+    /// The picked Omni voice; nil is Rho's own.
+    var pickedRhoVoice: RhoVoice? { rhoVoiceOffer?.voice(rhoVoice) }
 
     var offersFreeTalk: Bool {
       @Dependency(\.freeTalk) var freeTalk
@@ -126,7 +136,7 @@ struct VoiceSettingsFeature {
       if case let .server(providerName) = keySource {
         return .onServer(providerName: providerName)
       }
-      if keySource == .openCode { return .onServer(providerName: "Signed In") }
+      if keySource == .openCode || keySource == .rhobear { return .onServer(providerName: "Signed In") }
       guard !activeAPIKey.isEmpty else { return .missing }
       if isCheckingKey { return .checking }
       if keyVerificationError != nil { return .invalid }

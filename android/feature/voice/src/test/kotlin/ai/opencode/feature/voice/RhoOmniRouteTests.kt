@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
 
-/** rhobear-omni's route: server-only, honest about what it can't do. */
+/** rhobear-omni's route: the person's RHOBEAR account and nothing else. */
 class RhoOmniRouteTests {
     private val server = OpenCodeServer(url = "http://localhost:4096", username = "", password = "")
     private val context = VoiceInstructions.Context(
@@ -20,44 +20,17 @@ class RhoOmniRouteTests {
         previousEndedAt = Instant.EPOCH,
     )
 
-    @Test fun omniResolvesOnAnEnabledServerWithRoutes() {
-        for (support in listOf(ServerVoiceSupport.unknown, ServerVoiceSupport.checking, ServerVoiceSupport.supported)) {
-            assertEquals(
-                "support: $support",
-                VoiceRoute.serverRhoOmni,
-                VoiceRoute.resolve(
-                    selectedEngine = VoiceEngine.rhobearOmni,
-                    serverVoiceEnabled = true,
-                    serverVoiceProvider = ServerVoiceProvider.openAI,
-                    serverVoiceSupport = support,
-                    hasOpenAIKey = false,
-                    hasXAIKey = false,
-                ),
+    @Test fun omniNeedsNoServerAndNoKeyAndIsNeverSwapped() {
+        for (enabled in listOf(false, true)) for (keys in listOf(false, true)) for (support in listOf(ServerVoiceSupport.unknown, ServerVoiceSupport.unsupported)) {
+            val route = VoiceRoute.resolve(
+                selectedEngine = VoiceEngine.rhobearOmni,
+                serverVoiceEnabled = enabled,
+                serverVoiceProvider = ServerVoiceProvider.openAI,
+                serverVoiceSupport = support,
+                hasOpenAIKey = keys,
+                hasXAIKey = keys,
             )
-        }
-    }
-
-    @Test fun omniNeverFallsBackToAPhoneKey() {
-        for (enabled in listOf(false, true)) {
-            for (openAI in listOf(false, true)) {
-                for (xai in listOf(false, true)) {
-                    val route = VoiceRoute.resolve(
-                        selectedEngine = VoiceEngine.rhobearOmni,
-                        serverVoiceEnabled = enabled,
-                        serverVoiceProvider = ServerVoiceProvider.openAI,
-                        serverVoiceSupport = if (enabled) ServerVoiceSupport.unsupported else ServerVoiceSupport.supported,
-                        hasOpenAIKey = openAI,
-                        hasXAIKey = xai,
-                    )
-                    // Broker off or routes missing: unavailable, with keys never consulted.
-                    assertEquals(
-                        "enabled: $enabled, openAI: $openAI, xai: $xai",
-                        VoiceRoute.Unavailable(VoiceRoute.Reason.ServerUnsupported),
-                        route,
-                    )
-                    assertFalse(route is VoiceRoute.PhoneKey)
-                }
-            }
+            assertEquals("enabled: $enabled, keys: $keys, support: $support", VoiceRoute.serverRhoOmni, route)
         }
     }
 
@@ -66,33 +39,19 @@ class RhoOmniRouteTests {
         assertEquals(VoiceEngine.rhobearOmni, route.engine)
         assertEquals("rhobear-omni", route.logEngine)
         assertEquals(ServerVoiceProvider.rhobearOmni, route.provider)
-        assertEquals(VoiceKeySource.Server(providerName = "RHOBEAR"), route.keySource)
+        assertEquals(VoiceKeySource.Rhobear, route.keySource)
         assertTrue(route.isAvailable)
         assertTrue(route.isServer)
         assertFalse(route.warmsPhoneConnection)
         assertFalse(route.usesBrokerDelegator)
     }
 
-    @Test fun omniSessionConfigCarriesTheBrainAndCatalogVoice() {
-        val attached = VoiceRoute.serverRhoOmni.sessionConfig(
-            voice = CallVoice.default, context = context, isAtEar = false,
-            server = server, omniTargetSessionID = "ses_1", omniVoice = "catalog-voice",
+    @Test fun omniSessionConfigCarriesTheVoice() {
+        val config = VoiceRoute.serverRhoOmni.sessionConfig(
+            voice = CallVoice.default, context = context, isAtEar = false, server = server, omniVoice = "alba",
         )
-        assertEquals(VoiceEngine.rhobearOmni, attached.engine)
-        assertEquals(server, attached.serverVoice)
-        assertEquals(ServerVoiceProvider.rhobearOmni, attached.provider)
-        assertEquals(
-            RhoOmniOptions(brain = RhoOmniBrain.openrhoSession, targetSessionID = "ses_1", voice = "catalog-voice"),
-            attached.omni,
-        )
-        // Omni's delegate/end tools ride the same bridge as the other engines.
-        assertEquals(VoiceInstructions.tools, attached.tools)
-
-        val unattached = VoiceRoute.serverRhoOmni.sessionConfig(
-            voice = CallVoice.default, context = context, isAtEar = false, server = server,
-        )
-        assertEquals(RhoOmniOptions(brain = RhoOmniBrain.conversation), unattached.omni)
-
+        assertEquals(VoiceEngine.rhobearOmni, config.engine)
+        assertEquals(RhoOmniOptions(voice = "alba"), config.omni)
         val other = VoiceRoute.serverOpenAI(VoiceRoute.OpenAI.realtime).sessionConfig(
             voice = CallVoice.default, context = context, isAtEar = false, server = server,
         )

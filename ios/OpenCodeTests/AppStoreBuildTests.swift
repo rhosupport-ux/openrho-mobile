@@ -62,8 +62,8 @@ struct AppStoreBuildTests {
               serverVoiceSupport: support, hasOpenAIKey: true, hasXAIKey: true
             )
             #expect(route.engine != .grok)
-            #expect(route.engine != .rhobearOmni)
-            if !serverVoiceEnabled {
+            #expect((route == .server(.rhobearOmni)) == (engine == .rhobearOmni))
+            if !serverVoiceEnabled, engine != .rhobearOmni {
               #expect(route == .phoneKey(engine == .realtime ? .realtime : .gptLive))
             }
           }
@@ -129,6 +129,7 @@ struct AppStoreBuildTests {
     #expect(openAI.contains("straight from this") && openAI.contains("through OpenRho on your computer"))
     #expect(!openAI.contains("if your key"))
     #expect(!VoiceAIConsentSheet.way(.geminiLive).contains("straight"))
+    #expect(!VoiceAIConsentSheet.way(.rhobear).contains("computer"))
   }
 
   /// Starting the app corrects a leftover Grok pick, and keeps This iPhone picked.

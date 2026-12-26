@@ -146,6 +146,8 @@
     <string name="voice_error_service_address_invalid">语音服务地址无效。</string>
     <string name="voice_error_connection_lost">语音连接已断开。</string>
     <string name="voice_error_connection_closed">语音连接已关闭。</string>
+    <string name="voice_omni_sign_in">使用 RHOBEAR 登录即可与 Omni 对话。</string>
+    <string name="voice_omni_not_open">RHOBEAR Omni 尚未开放。</string>
     <string name="voice_error_connection_setup">无法建立语音连接。</string>
     <string name="voice_error_safety_filter">语音通话因安全过滤而结束。</string>
     <string name="voice_error_audio_reset">系统已重置音频，请重新发起通话。</string>

@@ -146,6 +146,8 @@
     <string name="voice_error_service_address_invalid">音声サービスのアドレスが無効です。</string>
     <string name="voice_error_connection_lost">音声接続が途切れました。</string>
     <string name="voice_error_connection_closed">音声接続は終了しています。</string>
+    <string name="voice_omni_sign_in">Omniと話すにはRHOBEARでサインインしてください。</string>
+    <string name="voice_omni_not_open">RHOBEAR Omniはまだ公開されていません。</string>
     <string name="voice_error_connection_setup">音声接続を確立できませんでした。</string>
     <string name="voice_error_safety_filter">安全フィルターにより音声通話が終了しました。</string>
     <string name="voice_error_audio_reset">システムにより音声がリセットされました。通話を開始し直してください。</string>
