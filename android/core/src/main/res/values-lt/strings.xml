@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistema</string>
+    <string name="core_theme_violet_title">Violetinė</string>
     <string name="core_theme_graphite_title">Grafitas</string>
     <string name="core_theme_pink_title">Rožinis</string>
     <string name="core_theme_clear_title">Šviesūs spalvos</string>

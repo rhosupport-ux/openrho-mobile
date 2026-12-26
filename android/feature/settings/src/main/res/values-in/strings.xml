@@ -298,7 +298,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
-    <string name="settings_voice_account_title">Akun OpenAI Anda</string>
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Di ponsel ini</string>
     <string name="settings_voice_account_place_tablet">Di tablet ini</string>
     <string name="settings_voice_account_key_footer">Panggilan memakai akun OpenAI Anda, bukan server.</string>

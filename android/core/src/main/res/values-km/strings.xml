@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">ប្រព័ន្ធ</string>
+    <string name="core_theme_violet_title">ពណ៌ស្វាយ</string>
     <string name="core_theme_graphite_title">ក្រាហ្វីត</string>
     <string name="core_theme_pink_title">ពណ៌ផ្កាឈូក</string>
     <string name="core_theme_clear_title">ពណ៌ថ្លា</string>

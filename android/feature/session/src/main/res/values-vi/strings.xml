@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Chọn nơi bắt đầu cuộc trò chuyện</string>
     <string name="session_draft_computer_choose">Chọn Máy tính</string>
+    <string name="session_place_copy">Sao chép đường dẫn</string>
+    <string name="session_place_whole">Hiện toàn bộ đường dẫn</string>
+    <string name="session_place_search">Tìm hoặc dán đường dẫn</string>
+    <string name="session_place_open_path">Mở %1$s</string>
     <string name="session_project_choose_folder">Chọn thư mục…</string>
     <string name="session_project_all_projects">Tất cả dự án</string>
     <string name="session_project_selected_description">Đã chọn</string>
@@ -145,9 +149,9 @@
     <string name="session_menu_thinking_hidden">Đã ẩn</string>
     <string name="session_guard_menu_title">Cho phép hoạt động thế nào?</string>
     <string name="session_guard_mode_ask">Hỏi tôi trước</string>
-    <string name="session_guard_mode_big">Hỏi khi có việc lớn</string>
-    <string name="session_guard_mode_go">Cứ làm</string>
-    <string name="session_guard_go_sign_description">Chế độ Cứ làm đang bật. Sẽ không hỏi gì. Chạm để được hỏi lại khi có việc lớn.</string>
+    <string name="session_guard_mode_big">Hỏi trước khi thay đổi lớn</string>
+    <string name="session_guard_mode_go">Toàn quyền</string>
+    <string name="session_guard_go_sign_description">“Toàn quyền” đang bật. Sẽ không hỏi gì. Chạm để được hỏi lại trước khi có thay đổi lớn.</string>
     <string name="session_guard_switch_on_computer">Bật nó lên trên máy tính của bạn</string>
     <string name="session_read_answers_aloud">Đọc to câu trả lời</string>
     <string name="session_export">Xuất</string>

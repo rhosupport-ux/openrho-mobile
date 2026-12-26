@@ -82,7 +82,8 @@ struct VoiceCallLogging: Reducer {
     default:
       break
     }
-    if state.phase.isTerminal {
+    // A restart goes straight on to the next call: this one's log is finished here.
+    if state.phase.isTerminal || action == .restartTapped {
       recorder.finish(log)
       state.callLogID = nil
     }

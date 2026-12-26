@@ -173,6 +173,7 @@ struct VoiceProviderTests {
     await store.send(.start) {
       $0.diagnosesFailure = true
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
     }
     await store.receive(.callEvent(.connected)) {
       $0.phase = .live
@@ -225,6 +226,7 @@ struct VoiceProviderTests {
       $0.diagnosesFailure = true
       $0.callPlace = VoiceCallPlace(name: "Studio", brand: .openAI)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeRoute = .server(.openAI(.gptLive))
     }
     #expect(store.state.statusText == "Connecting…")
@@ -272,6 +274,7 @@ struct VoiceProviderTests {
       $0.diagnosesFailure = true
       $0.callPlace = VoiceCallPlace(name: "My Mac", brand: .openAI)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeRoute = .server(.openAI(.gptLive))
     }
     await store.receive(.serverVoiceSupportUpdated(.unsupported)) {
@@ -327,6 +330,7 @@ struct VoiceProviderTests {
       $0.diagnosesFailure = true
       $0.callPlace = VoiceCallPlace(name: "My Mac", brand: .openAI)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeRoute = .server(.openAI(.gptLive))
     }
     await store.receive(.serverVoiceSupportUpdated(.unsupported)) {
@@ -388,6 +392,7 @@ struct VoiceProviderTests {
       $0.diagnosesFailure = true
       $0.callPlace = VoiceCallPlace(name: "My Mac", brand: .openAI)
       $0.startedTarget = VoiceWorkTarget(server: studio, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeRoute = .server(.openAI(.gptLive))
     }
     #expect(store.state.statusText == "Connecting…")
@@ -611,7 +616,7 @@ struct VoiceProviderTests {
     #expect(settings.providerCatalog.account.state == .noKey)
 
     savePhoneKey()
-    #expect(settings.providerCatalog.active.name == "Your OpenAI Account on This iPhone")
+    #expect(settings.providerCatalog.active.name == "OpenAI on This iPhone")
     #expect(settings.providerCatalog.active.state == .ready)
     #expect(settings.providerCatalog.isAutomatic)
     #expect(settings.providerCatalog.unavailable.map(\.title) == ["My Mac"])

@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">语音通话</string>
     <string name="voice_floating_orb_show_controls">显示通话控件</string>
     <string name="voice_floating_end_description">结束语音通话</string>
-    <string name="voice_floating_control_placeholder_state">此原型暂不支持</string>
     <string name="voice_floating_duration_description">通话时长</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">最小化</string>
     <string name="voice_mute">静音</string>
     <string name="voice_unmute">取消静音</string>
-    <string name="voice_stage_pause">暂停</string>
-    <string name="voice_stage_camera">相机</string>
     <string name="voice_transcript_empty">和你的智能体说点什么吧。</string>
     <string name="voice_transcript_you">你</string>
     <string name="voice_transcript_user_line_description">你：%1$s</string>
@@ -100,7 +97,7 @@
     <string name="voice_provider_place_phone">此手机</string>
     <string name="voice_provider_place_tablet">此平板</string>
     <string name="voice_provider_brand_computer_account">你电脑上的账户</string>
-    <string name="voice_provider_brand_openai_account">你的 OpenAI 账户</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s 上的 %1$s</string>
     <string name="voice_provider_subtitle">在 %1$s 上</string>
     <string name="voice_provider_key_row_title">%1$s 密钥</string>

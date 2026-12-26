@@ -105,7 +105,7 @@ fun HomeWidgetTheme(content: @Composable () -> Unit) {
     val dark = OpenCodeColors.resolve(theme, isDark = scheme != AppearanceColorScheme.Light)
     fun pair(pick: (OpenCodeColors) -> Color): ColorProvider = ColorProvider(day = pick(light), night = pick(dark))
     val material = GlanceTheme.colors
-    val brand = theme == AppTheme.OpenCode
+    val brand = theme == AppTheme.OpenCode || theme == AppTheme.Violet
     val warning = ColorProvider(day = Color(0xFF8E7231), night = Color(0xFFF2CF76))
     val attention = ColorProvider(day = Color(0xFFE7AF36), night = Color(0xFFF2CF76))
     val colors = if (theme == AppTheme.System) {

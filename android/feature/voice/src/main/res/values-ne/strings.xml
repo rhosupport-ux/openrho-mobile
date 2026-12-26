@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">आवाज कल</string>
     <string name="voice_floating_orb_show_controls">कलका नियन्त्रणहरू देखाउनुहोस्</string>
     <string name="voice_floating_end_description">आवाज कल अन्त्य गर्नुहोस्</string>
-    <string name="voice_floating_control_placeholder_state">यो प्रारम्भिक संस्करणमा उपलब्ध छैन</string>
     <string name="voice_floating_duration_description">कलको अवधि</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">सानो बनाउनुहोस्</string>
     <string name="voice_mute">म्यूट गर्नुहोस्</string>
     <string name="voice_unmute">अनम्यूट गर्नुहोस्</string>
-    <string name="voice_stage_pause">रोक्नुहोस्</string>
-    <string name="voice_stage_camera">क्यामेरा</string>
     <string name="voice_transcript_empty">आफ्नो सत्रमा केही भन्नुहोस्।</string>
     <string name="voice_transcript_you">तपाईं</string>
     <string name="voice_transcript_user_line_description">तपाईं: %1$s</string>
@@ -102,7 +99,7 @@
     <string name="voice_provider_place_phone">यो फोन</string>
     <string name="voice_provider_place_tablet">यो ट्याब्लेट</string>
     <string name="voice_provider_brand_computer_account">तपाईंको कम्प्युटरको खाता</string>
-    <string name="voice_provider_brand_openai_account">तपाईंको OpenAI खाता</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s मा %1$s</string>
     <string name="voice_provider_subtitle">%1$s मा</string>
     <string name="voice_provider_key_row_title">%1$s कुञ्जी</string>

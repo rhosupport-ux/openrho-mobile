@@ -115,7 +115,7 @@ class VoiceProviderTestsSettings {
 
         shared.savePhoneKey()
         shared.read {
-            assertEquals("Your OpenAI Account on This Phone", settings.providerCatalog.active.name)
+            assertEquals("OpenAI on This Phone", settings.providerCatalog.active.name)
             assertEquals(VoiceProviderState.ready, settings.providerCatalog.active.state)
             assertTrue(settings.providerCatalog.isAutomatic)
             assertEquals(listOf("My Mac"), settings.providerCatalog.unavailable.map { it.title })

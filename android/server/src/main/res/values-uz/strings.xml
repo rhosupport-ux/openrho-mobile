@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Bu kompyuterda suhbat ulagichlari yo‘q. Unda OpenRho’ni yangilang.</string>
     <string name="server_error_archiving_unsupported">Bu server arxivlashni qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Uy jildingiz</string>
+    <string name="server_place_none">Jildni tanlang</string>
+    <string name="server_place_gone">Bu jild endi yo‘q. Boshqasini tanlang.</string>
+    <string name="server_place_on">%2$s kompyuteridagi %1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho mahalliy tarmog‘ingizdagi qurilmalarga ulanishga ruxsati yo‘q. Sozlamalarda OpenRho uchun Yaqin-atrofdagi qurilmalar ruxsatini yoqing va qayta urinib ko‘ring.</string>
 

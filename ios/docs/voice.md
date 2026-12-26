@@ -131,9 +131,9 @@ starting call to another provider, so the check runs again right before the call
 ## Free Talk
 
 Not shipped yet: `FreeTalkClient.ships` turns it on, `OPENCODE_LAB_FREE_TALK=1` in a debug build. Without it
-the wave and the drawer’s Call stay away while no voice could answer (`offersTalk`).
+the phone and the drawer’s Call stay away while no voice could answer (`offersTalk`).
 
-What the wave does before anybody sets anything up (`Voice/Free/`, `TalkWay`): this device
+What the phone does before anybody sets anything up (`Voice/Free/`, `TalkWay`): this device
 hears and speaks, the session's own model answers. No key, no server of ours, no voice model.
 
 - `FreeCallCoordinator` takes the place of a voice model behind the same `VoiceCallClient`
@@ -315,7 +315,9 @@ off puts it back above the composer (416 × `cardHeight` 440, 12 pt above). A dr
 card grows it into a
 full-height sheet 70 pt from the top, with the orb at the top, the call's details and
 status below it, the live transcript (`FloatingCallTranscript`, you and the agent, words
-arriving as they stream) and the controls. A drag down steps back one stage; past the
+arriving as they stream) and the controls: Mute/Unmute and a red End, two equal capsules with
+their words, 52 pt tall in the card and 56 in the sheet, their ends concentric with the card's
+corners (upstream #318). Every button there does something. A drag down steps back one stage; past the
 top it rubber-bands (0.55). The finger holds the top edge; on release the stage comes
 from where the top would be 0.18 s on, a flick past 450 pt/s moves one stage, and the
 release velocity carries into `Motion.release` (`FloatingCallStageGeometry.settle`). The dot
@@ -351,19 +353,31 @@ carried up above the card's top still grows smoothly instead of jumping.
   sheet. The resting orb's face is placed with a bloom the size of the glass, so it
   fills the glass.
 
-**The orb is our own (Rho).** The call's orb is `RhoOrbAtWork` (`Core/RhoOrb/`), the
-dotted ball with three small balls around it that the desktop, the web and the Working line
-show too. It comes from rhobear-design `parts/orb-at-work` (tag
-orb-at-work-v2): the model and the small orb unchanged, `RhoOrbAtWork` with our own rules for a
-transcript row off screen and a finished row. Change it there first. The resting orb, the card, the sheet and the
-full call all draw it. A saved `living-orb-style` or `living-orb-presets.json` from the
+**The gear beside the chevron opens Settings › Voice itself** (`settingsTapped`,
+`HomeFeature.State.settingsForCall`): the call goes on as the orb, one Back closes Settings, and the
+call stands where it stood (`stageBeforeSettings`). What a call reads once, as it starts, is
+`CallSettings`, kept as `startedSettings`. A choice in there saved during a call shows "Saved.
+Restart the call to use it." under its row with **Restart call** (`CallWaitsNote`), until the call is
+restarted, ends, or the choice is set back; what counts at once (call sounds, who reads answers aloud
+and how fast) shows nothing. Restart call (`restartTapped`) hangs up and calls again in the same chat
+with this call's tail as the previous call, as Rejoin does. Android's `CallSettings.kt` is the same.
+
+**The orb is our own (Rho).** A call shows `LitOrb` (`Voice/LitOrb.swift`): a ball of dots that
+fills its place, with light running through it. The light follows the moment and the voice that
+speaks, its colours come from the theme's accent, and muted all of it is red. Android's
+`LitOrb.kt` has the same sums: change both. The resting orb, the card, the sheet and the full call
+all draw it. One switch, `CallOrb.shown` in `RhoOrbView.swift` (and `RhoOrbView.kt`), puts the call
+back to `RhoOrbAtWork` (`Core/RhoOrb/`), the dotted ball with three small balls around it that
+agents at work show everywhere: the desktop, the web and the Working line. That one comes from
+rhobear-design `parts/orb-at-work` (tag orb-at-work-v2): change it there first. A saved
+`living-orb-style` or `living-orb-presets.json` from the
 retired styles is still removed once at launch (`removeRetiredOrbStyles`).
 
 - States (`RhoOrbConfig.rhoPhase`, then `work`): connecting → Thinking, an open call →
   Listening, the agent speaking → Speaking, you speaking over it → Interrupted for 0.9 s and
   then Listening, working → Thinking, Searching or Using a Tool by the tool the agent runs
-  (`sessionDelegator.runningTools.last`), a pending request → Waiting. Muted strikes it
-  through. It rests when the call ends, is hidden or the app is away.
+  (`sessionDelegator.runningTools.last`), a pending request → Waiting. It rests
+  when it is hidden or the app is away.
 - It asks for the loudness of the voice that speaks once per picture (`VoiceAudioLevels`), so
   no per-frame action or view update.
 - Size: `call.rhoOrb.size` (87 pt), under Tuning only.
@@ -414,7 +428,7 @@ Working, Speaking, Both Speaking and Needs Your Input, silently.
   Viewed; [drawer-and-settings.md](drawer-and-settings.md)), from Raise to Talk, or from
   Siri, controls and quick actions ([system-integrations.md](system-integrations.md)).
   All go through the same `voiceTapped` path, so the Delegator setting applies to each.
-  The empty composer's wave, Talk, is the other way in, on the chat in front
+  The empty composer's phone, Talk, is the other way in, on the chat in front
   (composer.md, Trailing control); nothing on Stop or in the header starts one.
 - A grip never starts a call: Talk, at the composer's corner, takes only a tap. Stop
   (`ComposerTapButton`) stops only on a tap released within

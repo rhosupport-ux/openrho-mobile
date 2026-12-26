@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Համակարգ</string>
+    <string name="core_theme_violet_title">Մանուշակագույն</string>
     <string name="core_theme_graphite_title">Գրաֆիտ</string>
     <string name="core_theme_pink_title">Վարդագույն</string>
     <string name="core_theme_clear_title">Մաքուր գույներ</string>

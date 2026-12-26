@@ -11,12 +11,14 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.ThisDevice
+import ai.opencode.feature.voice.CallSetting
 import ai.opencode.feature.voice.ListenPlace
 import ai.opencode.feature.voice.VoiceCallSoundPack
 import ai.opencode.feature.voice.VoiceMakerPart
 import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceProvider
+import ai.opencode.feature.voice.VoiceProviderOption
 import ai.opencode.feature.voice.VoiceRoute
 import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.feature.voice.VoiceTurns
@@ -120,19 +122,26 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
         else -> CallVoicePicker.rowValue(state.callVoice, engine)
     }
     val thisDevice = stringResource(if (ThisDevice.isTablet) R.string.settings_voice_page_own_tablet else R.string.settings_voice_page_own_phone)
-    val takesTurns = stringResource(
-        when {
-            engine != VoiceEngine.realtime -> R.string.settings_voice_page_turns_itself
-            turns.mode == VoiceTurns.Mode.simple -> R.string.settings_voice_page_simple
-            else -> R.string.settings_voice_page_smart
-        },
-    )
+    val androidSpeech = stringResource(R.string.settings_voice_page_android_speech)
+    val androidVoice = stringResource(R.string.settings_voice_page_android_voice)
+    // Each of the four signs names the model that does that part, then the voice.
+    val hearsModel = state.makerPick(VoiceMakerPart.Hears)?.modelName ?: androidSpeech
+    val speaksModel = when {
+        callVoice != null -> "${engine?.title} · $callVoice"
+        else -> state.makerPick(VoiceMakerPart.Speaks)?.let { pick -> listOfNotNull(pick.modelName, pick.voiceName).joinToString(" · ") } ?: androidVoice
+    }
+    val takesTurns = when {
+        state.talksFree -> androidSpeech
+        engine == VoiceEngine.realtime -> if (turns.mode == VoiceTurns.Mode.simple) "Server VAD" else "Semantic VAD"
+        else -> engine?.title ?: state.providerCatalog.active.name
+    }
     val hearsFooter = stringResource(R.string.settings_voice_page_hears_footer, thinks)
     val turnsFooter = stringResource(R.string.settings_voice_page_turns_footer)
     val readsFooter = stringResource(R.string.settings_voice_page_read_answers_footer)
     val words = VoicePageWords(
         talk = stringResource(R.string.settings_voice_page_speaks_talk), aloud = stringResource(R.string.settings_voice_page_speaks_aloud),
-        key = stringResource(R.string.settings_voice_page_key_header), keyFooter = stringResource(R.string.settings_voice_page_key_footer),
+        connect = stringResource(R.string.settings_voice_page_connect), apiKeys = stringResource(R.string.settings_voice_page_api_keys),
+        where = stringResource(R.string.settings_voice_page_where), whereKept = stringResource(R.string.settings_voice_page_where_kept),
         calls = stringResource(R.string.settings_voice_calls_header),
         whoReads = stringResource(R.string.settings_voice_page_maker_who_reads),
         thisDevice = stringResource(
@@ -155,13 +164,16 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
     }
     val freeVoiceFooter = stringResource(R.string.settings_voice_page_maker_free_voice_footer)
 
+    var showsWhere by rememberSaveable { mutableStateOf(false) }
+
     SettingsPageScaffold(title = stringResource(R.string.settings_voice_title), store = store) {
+        settingsSection(key = "rhobear-voices") { RhobearVoicesRow(state, store) }
         item(key = "parts") {
             VoiceParts(part, { part = it }) {
                 when (it) {
-                    VoicePart.Hears -> thisDevice
+                    VoicePart.Hears -> hearsModel
                     VoicePart.Thinks -> thinks
-                    VoicePart.Speaks -> callVoice ?: thisDevice
+                    VoicePart.Speaks -> speaksModel
                     VoicePart.Turns -> takesTurns
                 }
             }
@@ -184,7 +196,10 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
             }
             VoicePart.Thinks -> settingsSection(key = "thinks", footer = footerText(if (state.talksFree) freeFooter else keySource.footer)) { ThinksRows(state, engine, store, voice, settings) }
             VoicePart.Speaks -> {
-                if (callVoice != null) settingsSection(key = "speaks", header = words.talk) { TalkVoiceRows(state, engine, callVoice, store, voice) }
+                if (callVoice != null) settingsSection(key = "speaks", header = words.talk) {
+                    TalkVoiceRows(state, engine, callVoice, store, voice)
+                    CallWaitsNote(store, CallSetting.Voice)
+                }
                 if (!showsMakers) {
                     settingsSection(key = "aloud", header = words.aloud, footer = if (readsAloud) footerText(readsFooter) else null) {
                         ReadsToggle(readsAloud, voice)
@@ -218,20 +233,26 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
                     TurnsRows(turns) { voice.send(VoiceSettingsFeature.Action.TurnsChanged(it)) }
                 } else {
                     SettingsRowFrame {
-                        SettingsRowText(takesTurns, stringResource(R.string.settings_voice_page_turns_itself_note, thinks), Modifier.weight(1f), summaryLines = 4)
+                        SettingsRowText(takesTurns, stringResource(R.string.settings_voice_page_turns_itself_note, takesTurns), Modifier.weight(1f), summaryLines = 4)
                     }
                     if (engine == VoiceEngine.gptLive) {
                         SettingsDivider()
                         SettingsButtonRow(stringResource(R.string.settings_voice_page_turns_realtime), onClick = { pickEngine(VoiceEngine.realtime, voice, settings) })
                     }
                 }
+                CallWaitsNote(store, CallSetting.Turns)
             }
         }
-        settingsSection(key = "key", header = words.key, footer = footerText(words.keyFooter)) {
-            KeyRows(state, store, voice)
+        settingsSection(key = "connect", header = words.connect, footer = if (showsWhere) footerText(words.whereKept) else null) {
+            ConnectRows(state, store, voice, settings)
             SettingsDivider()
-            SettingsRow(stringResource(R.string.settings_voice_page_key_chats), symbol = null, modifier = Modifier.testTag("voice-keys-chats")) {
+            SettingsRow(words.apiKeys, symbol = null, modifier = Modifier.testTag("voice-keys-chats")) {
                 store.send(SettingsFeature.Action.PagePushed(SettingsPage.Connections))
+            }
+            SettingsDivider()
+            SettingsRowFrame(onClick = { showsWhere = !showsWhere }) {
+                OpenCodeIcon(SFSymbol.InfoCircle, contentDescription = null, size = 20.dp, tint = OpenCodeTheme.colors.secondaryText)
+                SettingsRowText(words.where, null, Modifier.weight(1f))
             }
         }
         settingsSection(key = "calls", header = words.calls) { CallRows(state, store, voice, settings) }
@@ -273,8 +294,10 @@ private fun ColumnScope.VoiceAndSpeed(
 private class VoicePageWords(
     val talk: String,
     val aloud: String,
-    val key: String,
-    val keyFooter: String,
+    val connect: String,
+    val apiKeys: String,
+    val where: String,
+    val whereKept: String,
     val calls: String,
     val whoReads: String,
     val thisDevice: String,
@@ -345,16 +368,22 @@ private fun ColumnScope.ThinksRows(
             stringResource(R.string.settings_voice_page_free_note),
             isPicked = state.talksFree,
         ) { voice.send(VoiceSettingsFeature.Action.TalkWaySelected(TalkWay.free)) }
+        if (state.talksFree) CallWaitsNote(store, CallSetting.Talk)
         SettingsDivider()
     }
-    if (state.showsProviderRow) VoiceProviderSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceProvider())) }
+    if (state.showsProviderRow) {
+        VoiceProviderSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceProvider())) }
+        CallWaitsNote(store, CallSetting.Provider)
+    }
     if (engine != null) {
         // RHOBEAR's own shows only while the connected server's catalog offers it.
         val providers = VoiceProvider.allCases + if (state.rhoOmniAvailable) listOf(VoiceProvider.rhobear) else emptyList()
         providers.flatMap { it.engines }.forEachIndexed { index, option ->
             if (index > 0 || state.showsProviderRow) SettingsDivider()
             val note = if (option == VoiceEngine.grok) stringResource(R.string.settings_voice_page_own_key_note, option.provider.displayName) else option.provider.displayName
-            ChoiceRow(option.title, note, option == engine && !state.talksFree) { pickEngine(option, voice, settings) }
+            val isPicked = option == engine && !state.talksFree
+            ChoiceRow(option.title, note, isPicked) { pickEngine(option, voice, settings) }
+            if (isPicked) CallWaitsNote(store, CallSetting.Talk)
         }
     }
     val server = state.connectedServer?.persistenceID
@@ -369,10 +398,12 @@ private fun ColumnScope.ThinksRows(
             options = listOf(SettingsMenuOption<String?>(null, serverDefault)) + state.availableRhoModels.map { SettingsMenuOption<String?>(it.id, it.name ?: it.id) },
             onSelect = { voice.send(VoiceSettingsFeature.Action.RhoVoiceModelSelected(server, it)) },
         )
+        CallWaitsNote(store, CallSetting.Model)
     }
     if (state.showsDelegatorRow) {
         SettingsDivider()
         VoiceDelegatorSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceDelegator)) }
+        CallWaitsNote(store, CallSetting.Delegator)
     }
 }
 
@@ -455,22 +486,78 @@ private fun TurnSlider(
     }
 }
 
-/** One field for every key. While a computer runs the talks, the way to one's own key. */
+/** RHOBEAR's own voices, before anybody else's: in use, or the free voice this phone already has. */
 @Composable
-private fun KeyRows(state: VoiceSettingsFeature.State, store: SettingsStore, voice: VoiceStore) {
-    val reduceMotion = rememberReduceMotion()
-    if (!state.keySource.isPhoneKey) {
-        SettingsRow(stringResource(R.string.settings_voice_account_title), symbol = null) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceAccount)) }
-        return
-    }
-    KeyRow(state, reduceMotion) { voice.send(VoiceSettingsFeature.Action.KeyRowTapped) }
-    AnimatedVisibility(visible = state.isEditingKey, enter = keyEditorEnter(reduceMotion), exit = keyEditorExit(reduceMotion)) {
-        Column {
-            SettingsDivider()
-            VoiceKeyEditor(state, voice)
-        }
+private fun RhobearVoicesRow(state: VoiceSettingsFeature.State, store: SettingsStore) {
+    val on = VoiceMakerPart.entries.any { state.makerPick(it)?.maker == RHOBEAR }
+    val value = stringResource(if (on) R.string.settings_voice_page_on else R.string.settings_voice_page_rhobear_free)
+    val open = { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceMakerModels(VoiceMakerPart.Speaks, RHOBEAR))) }
+    // The computer asks RHOBEAR with the person's sign-in, so only a computer that knows voice makers can list them.
+    if (state.showsVoiceMakers) {
+        SettingsChoiceRow(RHOBEAR_VOICES, value = value) { open() }
+    } else {
+        SettingsValueRow(RHOBEAR_VOICES, value)
     }
 }
+
+/** One row a maker, each with where its key is. While this phone's key runs the talks, its row holds the field. */
+@Composable
+private fun ConnectRows(
+    state: VoiceSettingsFeature.State, store: SettingsStore, voice: VoiceStore, settings: (HomeSettingsFeature.Action) -> Unit,
+) {
+    val reduceMotion = rememberReduceMotion()
+    val openAIKey by remember { shared(SharedKeys.openAIAPIKey).flow }.collectAsState()
+    val xaiKey by remember { shared(SharedKeys.xaiAPIKey).flow }.collectAsState()
+    val onPhone = stringResource(if (ThisDevice.isTablet) R.string.settings_voice_page_on_tablet else R.string.settings_voice_page_on_phone)
+    val onComputer = stringResource(R.string.settings_voice_page_maker_on_computer)
+    val none = stringResource(R.string.settings_voice_page_not_connected)
+    val makers = state.makersAnswer.makers
+    fun ready(id: String) = makers.any { it.id == id && it.isReady }
+    val catalog = state.providerCatalog
+    val googleReady = (catalog.others + catalog.active).any { it.brand == VoiceProviderOption.Brand.gemini && it.isReady }
+    val editing = if (state.keySource.isPhoneKey) state.activeProvider else null
+
+    @Composable
+    fun field() {
+        KeyRow(state, reduceMotion) { voice.send(VoiceSettingsFeature.Action.KeyRowTapped) }
+        AnimatedVisibility(visible = state.isEditingKey, enter = keyEditorEnter(reduceMotion), exit = keyEditorExit(reduceMotion)) {
+            Column {
+                SettingsDivider()
+                VoiceKeyEditor(state, voice)
+            }
+        }
+    }
+
+    if (editing == VoiceProvider.openAI) {
+        field()
+    } else {
+        SettingsChoiceRow("OpenAI", value = if (openAIKey != null) onPhone else if (ready("openai")) onComputer else none) {
+            store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceAccount))
+        }
+    }
+    SettingsDivider()
+    SettingsChoiceRow("ElevenLabs", value = if (ready("elevenlabs")) onComputer else none) {
+        store.send(
+            SettingsFeature.Action.PagePushed(
+                if (ready("elevenlabs")) SettingsPage.VoiceMakerModels(VoiceMakerPart.Speaks, "elevenlabs") else SettingsPage.Connections,
+            ),
+        )
+    }
+    SettingsDivider()
+    SettingsChoiceRow("Google", value = if (googleReady) onComputer else none) {
+        store.send(SettingsFeature.Action.PagePushed(SettingsPage.Connections))
+    }
+    SettingsDivider()
+    if (editing == VoiceProvider.xAI) {
+        field()
+    } else {
+        // Connecting xAI is talking with Grok: its model is picked and its field opens here.
+        SettingsChoiceRow("xAI", value = if (xaiKey != null) onPhone else none) { pickEngine(VoiceEngine.grok, voice, settings) }
+    }
+}
+
+private const val RHOBEAR = "rhobear"
+private const val RHOBEAR_VOICES = "RHOBEAR Voices"
 
 @Composable
 private fun CallRows(state: VoiceSettingsFeature.State, store: SettingsStore, voice: VoiceStore, settings: (HomeSettingsFeature.Action) -> Unit) {

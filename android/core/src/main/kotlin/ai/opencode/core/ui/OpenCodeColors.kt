@@ -2,7 +2,7 @@ package ai.opencode.core.ui
 
 /*
  * OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
- * Modified: house accent roles (RHOBEAR violet) replace the upstream desktop blue.
+ * Modified: house accent roles (RHOBEAR ink, violet as a choice) replace the upstream desktop blue.
  * See provenance/android.json.
  */
 
@@ -56,6 +56,8 @@ class OpenCodeColors(
     val border: Color,
     /** Tint for controls and selection. */
     val accent: Color,
+    /** The orb, and nothing else: its colour stays when the buttons are ink. */
+    val orb: Color,
     val sendButtonBackground: Color,
     val sendButtonForeground: Color,
     val link: Color,
@@ -147,18 +149,19 @@ class OpenCodeColors(
                 defaultBodyText = bodyResolver(0.92),
                 border = (if ((!system && highContrast) || strongBorders) v.borderStrong else v.border).color,
                 accent = v.accent.color,
+                orb = (v.orb ?: v.accent).color,
                 sendButtonBackground = (if (system) label else v.accent).color,
                 sendButtonForeground = (if (system) v.canvas else v.accent.highContrastForeground).color,
                 link = v.link.color,
                 signal = v.link.color,
                 selection = when {
-                    theme == AppTheme.OpenCode -> DesktopAccent.bgAccent
+                    theme == AppTheme.Violet -> DesktopAccent.bgAccent
                     system -> v.link.color
                     else -> v.accent.color
                 },
-                onSelection = if (theme == AppTheme.OpenCode || system) Color.White else v.accent.highContrastForeground.color,
+                onSelection = if (theme == AppTheme.Violet || system) Color.White else v.accent.highContrastForeground.color,
                 focusRing = when {
-                    theme == AppTheme.OpenCode -> if (isDark) DesktopAccent.borderFocusDark else DesktopAccent.borderFocusLight
+                    theme == AppTheme.Violet -> if (isDark) DesktopAccent.borderFocusDark else DesktopAccent.borderFocusLight
                     system -> v.link.color
                     else -> v.accent.color
                 },
@@ -188,7 +191,7 @@ class OpenCodeColors(
 }
 
 /**
- * The RHOBEAR house accent roles (`rhobear-design` `tokens.css`): the violet fill is
+ * The accent roles of [AppTheme.Violet] (`rhobear-design` `tokens.css`, the violet palette): the fill is
  * constant, the ring follows the mode. Row hairlines stay the neutral 10% line.
  */
 internal object DesktopAccent {

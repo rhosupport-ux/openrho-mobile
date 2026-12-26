@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Hanghívás</string>
     <string name="voice_floating_orb_show_controls">Hívásvezérlők megjelenítése</string>
     <string name="voice_floating_end_description">Hanghívás befejezése</string>
-    <string name="voice_floating_control_placeholder_state">Ebben a prototípusban nem érhető el</string>
     <string name="voice_floating_duration_description">Hívás időtartama</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Kis méret</string>
     <string name="voice_mute">Némítás</string>
     <string name="voice_unmute">Némítás feloldása</string>
-    <string name="voice_stage_pause">Szünet</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Mondjon valamit az ügynökének.</string>
     <string name="voice_transcript_you">Ön</string>
     <string name="voice_transcript_user_line_description">Ön: %1$s</string>
@@ -102,7 +99,7 @@
     <string name="voice_provider_place_phone">Ez a telefon</string>
     <string name="voice_provider_place_tablet">Ez a táblagép</string>
     <string name="voice_provider_brand_computer_account">A számítógép fiókja</string>
-    <string name="voice_provider_brand_openai_account">Az Ön OpenAI-fiókja</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s (%2$s)</string>
     <string name="voice_provider_subtitle">Hely: %1$s</string>
     <string name="voice_provider_key_row_title">%1$s-kulcs</string>

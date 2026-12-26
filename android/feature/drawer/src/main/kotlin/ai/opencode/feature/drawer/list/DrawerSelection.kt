@@ -96,7 +96,7 @@ internal val LocalDrawerSelection = staticCompositionLocalOf<DrawerSelection?> {
 @Composable
 internal fun checkedRowTint(): Color {
     val colors = OpenCodeTheme.colors
-    return colors.signal.copy(alpha = if (colors.isDark) 0.18f else 0.10f)
+    return colors.selection.copy(alpha = if (colors.isDark) 0.18f else 0.10f)
 }
 
 /** The circle each row shows while the drawer selects: filled with a check when chosen, a ring when not. */
@@ -120,10 +120,10 @@ internal fun SelectionCheck(checked: Boolean, modifier: Modifier = Modifier, siz
                     scaleX = MotionReduce.scale(fill.value, reduce)
                     scaleY = scaleX
                 }
-                .background(colors.signal, CircleShape),
+                .background(colors.selection, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = size * 0.65f, tint = Color.White)
+            OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = size * 0.65f, tint = colors.onSelection)
         }
     }
 }

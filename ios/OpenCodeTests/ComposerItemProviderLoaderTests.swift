@@ -240,7 +240,7 @@ struct ComposerItemProviderLoaderTests {
 
   @Test func theThreeNamesPeopleHear() {
     #expect(ComposerTrailingControl.talk.accessibilityLabel == "Talk")
-    #expect(ComposerTrailingControl.talk.glyph == .voice)
+    #expect(ComposerTrailingControl.talk.glyph == .call)
     #expect(ComposerTrailingControl.send(enabled: false).glyph == .send)
     #expect(ComposerTrailingControl.stop.glyph == .stop)
     #expect(ComposerTrailingControl.endCall.glyph == .stop)

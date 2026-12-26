@@ -76,7 +76,7 @@ fun AgentActivityGlyph(
         RhoOrbAtWork(
             shown.orb,
             ink = OpenCodeTheme.colors.text,
-            ball = OpenCodeTheme.colors.accent,
+            ball = OpenCodeTheme.colors.orb,
             size = size,
             tools = tools,
             good = if (OpenCodeTheme.colors.isDark) Color(0xFF8DE4AB) else Color(0xFF13703B), // the house look's green

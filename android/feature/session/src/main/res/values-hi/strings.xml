@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">चुनें कि चैट कहाँ शुरू हो</string>
     <string name="session_draft_computer_choose">कंप्यूटर चुनें</string>
+    <string name="session_place_copy">पथ कॉपी करें</string>
+    <string name="session_place_whole">पूरा पथ दिखाएँ</string>
+    <string name="session_place_search">खोजें, या पथ पेस्ट करें</string>
+    <string name="session_place_open_path">%1$s खोलें</string>
     <string name="session_project_choose_folder">फ़ोल्डर चुनें…</string>
     <string name="session_project_all_projects">सभी प्रोजेक्ट</string>
     <string name="session_project_selected_description">चुना हुआ</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">छिपा हुआ</string>
     <string name="session_guard_menu_title">यह कितनी स्वतंत्रता से काम करे?</string>
     <string name="session_guard_mode_ask">पहले मुझसे पूछें</string>
-    <string name="session_guard_mode_big">बड़ी चीज़ों के लिए पूछें</string>
-    <string name="session_guard_mode_go">बस शुरू करें</string>
-    <string name="session_guard_go_sign_description">Just Go चालू है। कुछ नहीं पूछा जाता। बड़ी चीज़ों के बारे में फिर से पूछने के लिए टैप करें।</string>
+    <string name="session_guard_mode_big">बड़े बदलावों से पहले पूछें</string>
+    <string name="session_guard_mode_go">पूरा ऐक्सेस</string>
+    <string name="session_guard_go_sign_description">“पूरा ऐक्सेस” चालू है। कुछ नहीं पूछा जाता। बड़े बदलावों से पहले फिर से पूछा जाए, इसके लिए टैप करें।</string>
     <string name="session_guard_switch_on_computer">इसे अपने कंप्यूटर पर चालू करें</string>
     <string name="session_read_answers_aloud">उत्तर ज़ोर से पढ़ें</string>
     <string name="session_export">निर्यात करें</string>

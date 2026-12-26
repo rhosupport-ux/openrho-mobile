@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Chamada de voz</string>
     <string name="voice_floating_orb_show_controls">Mostrar controles da chamada</string>
     <string name="voice_floating_end_description">Encerrar chamada de voz</string>
-    <string name="voice_floating_control_placeholder_state">Indisponível neste protótipo</string>
     <string name="voice_floating_duration_description">Duração da chamada</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimizar</string>
     <string name="voice_mute">Silenciar</string>
     <string name="voice_unmute">Ativar som</string>
-    <string name="voice_stage_pause">Pausar</string>
-    <string name="voice_stage_camera">Câmera</string>
     <string name="voice_transcript_empty">Diga algo ao seu agente.</string>
     <string name="voice_transcript_you">Você</string>
     <string name="voice_transcript_user_line_description">Você: %1$s</string>
@@ -104,7 +101,7 @@
     <string name="voice_provider_place_phone">Este celular</string>
     <string name="voice_provider_place_tablet">Este tablet</string>
     <string name="voice_provider_brand_computer_account">Conta do seu computador</string>
-    <string name="voice_provider_brand_openai_account">Sua conta OpenAI</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s em %2$s</string>
     <string name="voice_provider_subtitle">Em %1$s</string>
     <string name="voice_provider_key_row_title">Chave de %1$s</string>

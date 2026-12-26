@@ -82,6 +82,12 @@
     <string name="server_error_chat_connectors_unsupported">Tento počítač nemá konektory chatů. Aktualizujte na něm OpenRho.</string>
     <string name="server_error_archiving_unsupported">Tento počítač zatím neumí archivovat. Aktualizujte na něm OpenRho.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Vaše domovská složka</string>
+    <string name="server_place_none">Vyberte složku</string>
+    <string name="server_place_gone">Tato složka už neexistuje. Vyberte jinou.</string>
+    <string name="server_place_on">%1$s na %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nemá povolený přístup k zařízením v místní síti. V nastavení povolte pro OpenRho oprávnění Zařízení v okolí a zkuste to znovu.</string>
 

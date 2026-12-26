@@ -125,6 +125,43 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
 
     is Action.DraftProjectTapped -> pickProject(action.project, byHand = true, state)
 
+    Action.PlaceShown -> {
+        val directory = state.draftProject?.directory
+        if (!state.canChooseProject || directory == null) {
+            Reduced(state)
+        } else {
+            val client = openCodeClient
+            val server = state.server
+            Reduced(
+                state,
+                Effect.run<Action> { send ->
+                    try {
+                        client.listDirectory(server, directory)
+                        send(Action.PlaceChecked(directory, isGone = false))
+                    } catch (error: OpenCodeClientError) {
+                        // The computer answers 500 for a folder that isn't there; no answer at all says nothing about it.
+                        // A computer in trouble answers 500 to everything: it has to list its own folder first.
+                        if (error.statusCode != 500 && error.statusCode != 404) return@run
+                        try {
+                            client.listDirectory(server, null)
+                        } catch (_: OpenCodeClientError) {
+                            return@run
+                        }
+                        send(Action.PlaceChecked(directory, isGone = true))
+                    }
+                }.cancellable(SessionFeature.CancelID.Place, cancelInFlight = true),
+            )
+        }
+    }
+
+    is Action.PlaceChecked -> Reduced(
+        when {
+            action.isGone && state.draftProject?.directory == action.directory -> state.copy(goneFolder = action.directory)
+            !action.isGone && state.goneFolder == action.directory -> state.copy(goneFolder = null)
+            else -> state
+        },
+    )
+
     is Action.ServerPicked -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.SwitchServer(action.server))))
 
     is Action.StarterPromptTapped -> {

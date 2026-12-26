@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vælg hvor chatten starter</string>
     <string name="session_draft_computer_choose">Vælg computer</string>
+    <string name="session_place_copy">Kopiér sti</string>
+    <string name="session_place_whole">Vis hele stien</string>
+    <string name="session_place_search">Søg, eller indsæt en sti</string>
+    <string name="session_place_open_path">Åbn %1$s</string>
     <string name="session_project_choose_folder">Vælg mappe…</string>
     <string name="session_project_all_projects">Alle projekter</string>
     <string name="session_project_selected_description">Valgt</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Skjult</string>
     <string name="session_guard_menu_title">Hvor frit må den arbejde?</string>
     <string name="session_guard_mode_ask">Spørg mig først</string>
-    <string name="session_guard_mode_big">Spørg ved store ting</string>
-    <string name="session_guard_mode_go">Bare kør</string>
-    <string name="session_guard_go_sign_description">Bare kør er slået til. Der bliver ikke spurgt om noget. Tryk for at blive spurgt om store ting igen.</string>
+    <string name="session_guard_mode_big">Spørg før store ændringer</string>
+    <string name="session_guard_mode_go">Fuld adgang</string>
+    <string name="session_guard_go_sign_description">Fuld adgang er slået til. Der bliver ikke spurgt om noget. Tryk for at blive spurgt før store ændringer igen.</string>
     <string name="session_guard_switch_on_computer">Slå det til på din computer</string>
     <string name="session_read_answers_aloud">Læs svar højt</string>
     <string name="session_export">Eksportér</string>

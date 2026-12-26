@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">সেশন কোথায় শুরু হবে বেছে নিন</string>
     <string name="session_draft_computer_choose">সার্ভার বেছে নিন</string>
+    <string name="session_place_copy">পাথ কপি করুন</string>
+    <string name="session_place_whole">পুরো পাথ দেখান</string>
+    <string name="session_place_search">খুঁজুন, বা একটি পাথ পেস্ট করুন</string>
+    <string name="session_place_open_path">%1$s খুলুন</string>
     <string name="session_project_choose_folder">ফোল্ডার নির্বাচন করুন…</string>
     <string name="session_project_all_projects">সব প্রকল্প</string>
     <string name="session_project_selected_description">নির্বাচিত</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">লুকানো</string>
     <string name="session_guard_menu_title">কতটা স্বাধীনভাবে কাজ করবে?</string>
     <string name="session_guard_mode_ask">আগে আমাকে জিজ্ঞেস করুন</string>
-    <string name="session_guard_mode_big">বড় কাজে জিজ্ঞেস করুন</string>
-    <string name="session_guard_mode_go">জিজ্ঞেস ছাড়াই চালান</string>
-    <string name="session_guard_go_sign_description">‘জিজ্ঞেস ছাড়াই চালান’ চালু আছে। কিছুই জিজ্ঞেস করা হয় না। বড় কাজ নিয়ে আবার জিজ্ঞেস করতে ট্যাপ করুন।</string>
+    <string name="session_guard_mode_big">বড় পরিবর্তনের আগে জিজ্ঞেস করুন</string>
+    <string name="session_guard_mode_go">সম্পূর্ণ অ্যাক্সেস</string>
+    <string name="session_guard_go_sign_description">‘সম্পূর্ণ অ্যাক্সেস’ চালু আছে। কিছুই জিজ্ঞেস করা হয় না। বড় পরিবর্তনের আগে আবার জিজ্ঞেস করাতে ট্যাপ করুন।</string>
     <string name="session_guard_switch_on_computer">আপনার কম্পিউটারে এটি চালু করুন</string>
     <string name="session_read_answers_aloud">উত্তর জোরে পড়ুন</string>
     <string name="session_export">রপ্তানি</string>

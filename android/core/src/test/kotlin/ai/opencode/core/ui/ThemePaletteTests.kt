@@ -21,7 +21,7 @@ class ThemePaletteTests {
     fun allCuratedThemesResolveLightAndDarkPalettes() {
         assertEquals(
             listOf(
-                "system", "oc-2", "graphite", "pink", "clear", "alabaster", "amoled", "aura", "ayu", "carbonfox", "catppuccin",
+                "system", "oc-2", "violet", "graphite", "pink", "clear", "alabaster", "amoled", "aura", "ayu", "carbonfox", "catppuccin",
                 "catppuccin-frappe", "catppuccin-macchiato", "cobalt2", "cursor", "cyberdream", "dracula",
                 "dune", "eink", "espresso", "everforest", "flexoki", "github", "gruvbox", "kanagawa",
                 "lucent-orng", "material", "matrix", "mercury", "modus", "monokai", "nightowl", "nord",
@@ -92,15 +92,33 @@ class ThemePaletteTests {
         assertEquals(SystemColors.red(false).color, OpenCodeColors.resolve(AppTheme.OpenCode, isDark = false).destructive)
     }
 
+    /** Ink by day, silver at night, letters that can be read on both; violet only for who picks it. The orb keeps its colour. */
+    @Test
+    fun theHouseButtonsAreInkByDayAndSilverAtNight() {
+        for (isDark in listOf(false, true)) {
+            val house = OpenCodeColors.resolve(AppTheme.OpenCode, isDark)
+            val violet = OpenCodeColors.resolve(AppTheme.Violet, isDark)
+            val button = ThemePalette.definition(AppTheme.OpenCode).variant(isDark).accent
+            assertTrue("no hue in ${button.oklch}", button.oklch.second < 0.02)
+            assertTrue(button.contrastRatio(ThemePalette.definition(AppTheme.OpenCode).variant(isDark).canvas) >= 4.5)
+            assertTrue(button.highContrastForeground.contrastRatio(button) >= 4.5)
+            assertEquals(house.accent, house.sendButtonBackground)
+            assertEquals(house.accent, house.selection)
+            assertTrue(ThemePalette.definition(AppTheme.Violet).variant(isDark).accent.oklch.second > 0.1)
+            assertEquals("the orb is the same in both", violet.orb, house.orb)
+            assertNotEquals("a new thing is not marked in the buttons' ink", house.accent, house.signal)
+        }
+    }
+
     @Test
     fun oklchDerivedSwatchesAndDiffsHaveConsistentPerceptualLightnessAndHue() {
         for (theme in AppTheme.entries) {
             if (theme == AppTheme.System) continue
             val def = ThemePalette.definition(theme)
 
-            if (theme == AppTheme.OpenCode) {
-                // The OpenRho theme's swatch dot is the RHOBEAR house accent (BrandPalette, rhobear-design
-                // --rb-accent): the violet itself, lighter at night than by day.
+            if (theme == AppTheme.OpenCode || theme == AppTheme.Violet) {
+                // The house looks' swatch dot is their button (BrandPalette): ink or violet by day, silver or a
+                // paler violet at night.
                 assertEquals(def.light.accent, def.light.swatchAccent)
                 assertEquals(def.dark.accent, def.dark.swatchAccent)
                 assertTrue("${theme.title} swatchAccent L dark=${def.dark.swatchAccent.oklch.first} light=${def.light.swatchAccent.oklch.first}",

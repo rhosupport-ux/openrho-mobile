@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">वॉइस कॉल</string>
     <string name="voice_floating_orb_show_controls">कॉल के कंट्रोल दिखाएँ</string>
     <string name="voice_floating_end_description">वॉइस कॉल खत्म करें</string>
-    <string name="voice_floating_control_placeholder_state">इस प्रोटोटाइप में उपलब्ध नहीं है</string>
     <string name="voice_floating_duration_description">कॉल की अवधि</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">छोटा करें</string>
     <string name="voice_mute">म्यूट करें</string>
     <string name="voice_unmute">म्यूट हटाएँ</string>
-    <string name="voice_stage_pause">रोकें</string>
-    <string name="voice_stage_camera">कैमरा</string>
     <string name="voice_transcript_empty">अपने एजेंट से कुछ कहें।</string>
     <string name="voice_transcript_you">आप</string>
     <string name="voice_transcript_user_line_description">आप: %1$s</string>
@@ -102,7 +99,7 @@
     <string name="voice_provider_place_phone">यह फ़ोन</string>
     <string name="voice_provider_place_tablet">यह टैबलेट</string>
     <string name="voice_provider_brand_computer_account">आपके कंप्यूटर का खाता</string>
-    <string name="voice_provider_brand_openai_account">आपका OpenAI खाता</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s पर %1$s</string>
     <string name="voice_provider_subtitle">%1$s पर</string>
     <string name="voice_provider_key_row_title">%1$s कुंजी</string>

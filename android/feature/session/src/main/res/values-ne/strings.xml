@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">रोकिएको: क्रेडिट छैन</string>
     <string name="session_state_stopped_limit">रोकिएको: प्लान सीमा</string>
     <string name="session_state_stopped_by_you">रोकिएको: तपाईंले रोके</string>
-    <string name="session_state_unknown">थाहा छैन</string>
+    <string name="session_state_unknown">अज्ञात</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">लाइव</string>
     <string name="session_pushed_closed">बन्द</string>
@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">सत्र कहाँ सुरु गर्ने छान्नुहोस्</string>
     <string name="session_draft_computer_choose">सर्भर छान्नुहोस्</string>
+    <string name="session_place_copy">पथ कपी गर्नुहोस्</string>
+    <string name="session_place_whole">पूरा पथ देखाउनुहोस्</string>
+    <string name="session_place_search">खोज्नुहोस्, वा पथ टाँस्नुहोस्</string>
+    <string name="session_place_open_path">%1$s खोल्नुहोस्</string>
     <string name="session_project_choose_folder">फोल्डर छान्नुहोस्…</string>
     <string name="session_project_all_projects">सबै परियोजनाहरू</string>
     <string name="session_project_selected_description">चयन गरिएको</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">लुकाइएको</string>
     <string name="session_guard_menu_title">यो कति स्वतन्त्र रूपमा काम गर्न सक्छ?</string>
     <string name="session_guard_mode_ask">पहिले मलाई सोध्नुहोस्</string>
-    <string name="session_guard_mode_big">ठुलो कुराका लागि सोध्नुहोस्</string>
-    <string name="session_guard_mode_go">बस जान्नुहोस्</string>
-    <string name="session_guard_go_sign_description">Just Go सकिएको छ। कुनै सोध्ने कुरा छैन। ठुलो कुराका लागि फेरि सोध्न ट्याप गर्नुहोस्।</string>
+    <string name="session_guard_mode_big">ठूला परिवर्तन गर्नुअघि सोध्नुहोस्</string>
+    <string name="session_guard_mode_go">पूर्ण पहुँच</string>
+    <string name="session_guard_go_sign_description">“पूर्ण पहुँच” चालु छ। केही पनि सोधिँदैन। ठूला परिवर्तनअघि फेरि सोधियोस् भन्नका लागि ट्याप गर्नुहोस्।</string>
     <string name="session_guard_switch_on_computer">आफ्नो कम्प्युटरमा यसलाई अन गर्नुहोस्</string>
     <string name="session_read_answers_aloud">उत्तरहरू ठूलो स्वरमा पढ्नुहोस्</string>
     <string name="session_export">निर्यात गर्नुहोस्</string>

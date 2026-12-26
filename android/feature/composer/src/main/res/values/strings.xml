@@ -265,7 +265,7 @@
     <string name="composer_guard_level_live">This server is marked Live: people use it now. So each time is asked, never Always.</string>
     <string name="composer_guard_level_change">It can change, restart and delete there.</string>
     <string name="composer_guard_waits_since">Waits since %1$s</string>
-    <string name="composer_guard_allowed_from_now">Allowed from now on: %1$s. Take it back in Settings, What May It Do.</string>
+    <string name="composer_guard_allowed_from_now">Allowed from now on: %1$s. Take it back in Settings, Permissions.</string>
     <string name="composer_guard_scope_selected">Selected</string>
     <string name="composer_guard_yes_once">Yes, Once</string>
     <string name="composer_guard_yes_chat">Yes, in This Chat</string>

@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Stopped: no credit</string>
     <string name="session_state_stopped_limit">Stopped: plan limit</string>
     <string name="session_state_stopped_by_you">Stopped: by you</string>
-    <string name="session_state_unknown">Not known</string>
+    <string name="session_state_unknown">Unknown</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Closed</string>
@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Choose where the chat starts</string>
     <string name="session_draft_computer_choose">Choose Computer</string>
+    <string name="session_place_copy">Copy path</string>
+    <string name="session_place_whole">Show the whole path</string>
+    <string name="session_place_search">Search, or paste a path</string>
+    <string name="session_place_open_path">Open %1$s</string>
     <string name="session_project_choose_folder">Choose Folder…</string>
     <string name="session_project_all_projects">All Projects</string>
     <string name="session_project_selected_description">Selected</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Hidden</string>
     <string name="session_guard_menu_title">How Freely May It Work?</string>
     <string name="session_guard_mode_ask">Ask Me First</string>
-    <string name="session_guard_mode_big">Ask for Big Things</string>
-    <string name="session_guard_mode_go">Just Go</string>
-    <string name="session_guard_go_sign_description">Just Go is on. Nothing is asked. Tap to be asked about big things again.</string>
+    <string name="session_guard_mode_big">Ask Before Big Changes</string>
+    <string name="session_guard_mode_go">Full Access</string>
+    <string name="session_guard_go_sign_description">Full Access is on. Nothing is asked. Tap to be asked about big changes again.</string>
     <string name="session_guard_switch_on_computer">Switch it on at your computer</string>
     <string name="session_read_answers_aloud">Read Answers Aloud</string>
     <string name="session_export">Export</string>

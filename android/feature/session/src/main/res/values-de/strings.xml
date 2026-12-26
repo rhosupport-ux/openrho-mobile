@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Wähle, wo der Chat startet</string>
     <string name="session_draft_computer_choose">Computer wählen</string>
+    <string name="session_place_copy">Pfad kopieren</string>
+    <string name="session_place_whole">Ganzen Pfad anzeigen</string>
+    <string name="session_place_search">Suchen oder Pfad einfügen</string>
+    <string name="session_place_open_path">%1$s öffnen</string>
     <string name="session_project_choose_folder">Ordner auswählen…</string>
     <string name="session_project_all_projects">Alle Projekte</string>
     <string name="session_project_selected_description">Ausgewählt</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Verborgen</string>
     <string name="session_guard_menu_title">Wie frei darf er arbeiten?</string>
     <string name="session_guard_mode_ask">Erst nachfragen</string>
-    <string name="session_guard_mode_big">Bei Wichtigem fragen</string>
-    <string name="session_guard_mode_go">Einfach loslegen</string>
-    <string name="session_guard_go_sign_description">„Einfach loslegen“ ist aktiv. Keine Nachfragen. Tippen, um wieder bei Wichtigem gefragt zu werden.</string>
+    <string name="session_guard_mode_big">Vor großen Änderungen fragen</string>
+    <string name="session_guard_mode_go">Voller Zugriff</string>
+    <string name="session_guard_go_sign_description">„Voller Zugriff“ ist aktiv. Keine Nachfragen. Tippen, um wieder vor großen Änderungen gefragt zu werden.</string>
     <string name="session_guard_switch_on_computer">Auf deinem Computer einschalten</string>
     <string name="session_read_answers_aloud">Antworten vorlesen</string>
     <string name="session_export">Exportieren</string>

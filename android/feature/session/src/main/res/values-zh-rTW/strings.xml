@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">選擇聊天開始的位置</string>
     <string name="session_draft_computer_choose">選擇電腦</string>
+    <string name="session_place_copy">拷貝路徑</string>
+    <string name="session_place_whole">顯示完整路徑</string>
+    <string name="session_place_search">搜尋，或貼上路徑</string>
+    <string name="session_place_open_path">打開 %1$s</string>
     <string name="session_project_choose_folder">選擇資料夾…</string>
     <string name="session_project_all_projects">所有專案</string>
     <string name="session_project_selected_description">已選取</string>
@@ -145,9 +149,9 @@
     <string name="session_menu_thinking_hidden">隱藏</string>
     <string name="session_guard_menu_title">執行的自由度？</string>
     <string name="session_guard_mode_ask">先詢問我</string>
-    <string name="session_guard_mode_big">重大操作先詢問</string>
-    <string name="session_guard_mode_go">直接執行</string>
-    <string name="session_guard_go_sign_description">「直接執行」已開啟。不會進行任何詢問。點一下即可改為在重大操作時詢問。</string>
+    <string name="session_guard_mode_big">重大變更前先詢問</string>
+    <string name="session_guard_mode_go">完整存取權</string>
+    <string name="session_guard_go_sign_description">「完整存取權」已開啟。不會進行任何詢問。點一下即可恢復在重大變更前詢問。</string>
     <string name="session_guard_switch_on_computer">在你的電腦上開啟它</string>
     <string name="session_read_answers_aloud">朗讀回答</string>
     <string name="session_export">匯出</string>

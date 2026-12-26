@@ -104,6 +104,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Виберіть, де починається чат</string>
     <string name="session_draft_computer_choose">Виберіть комп’ютер</string>
+    <string name="session_place_copy">Копіювати шлях</string>
+    <string name="session_place_whole">Показати весь шлях</string>
+    <string name="session_place_search">Шукайте або вставте шлях</string>
+    <string name="session_place_open_path">Відкрити %1$s</string>
     <string name="session_project_choose_folder">Вибрати папку…</string>
     <string name="session_project_all_projects">Всі проекти</string>
     <string name="session_project_selected_description">Вибрано</string>
@@ -151,9 +155,9 @@
     <string name="session_menu_thinking_hidden">Приховано</string>
     <string name="session_guard_menu_title">Наскільки вільно діяти?</string>
     <string name="session_guard_mode_ask">Спершу запитувати</string>
-    <string name="session_guard_mode_big">Запитувати про важливе</string>
-    <string name="session_guard_mode_go">Просто діяти</string>
-    <string name="session_guard_go_sign_description">Увімкнено «Просто діяти». Запитів немає. Торкніться, щоб знову запитувати про важливе.</string>
+    <string name="session_guard_mode_big">Запитувати перед великими змінами</string>
+    <string name="session_guard_mode_go">Повний доступ</string>
+    <string name="session_guard_go_sign_description">Увімкнено «Повний доступ». Запитів немає. Торкніться, щоб знову запитувати перед великими змінами.</string>
     <string name="session_guard_switch_on_computer">Увімкніть на своєму комп\'ютері</string>
     <string name="session_read_answers_aloud">Читати відповіді вголос</string>
     <string name="session_export">Експортувати</string>

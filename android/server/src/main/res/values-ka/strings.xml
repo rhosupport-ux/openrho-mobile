@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">ამ სერვერს სესიების კავშირები არ აქვს. განაახლეთ OpenRho მასზე.</string>
     <string name="server_error_archiving_unsupported">ეს სერვერი არ უჭერს მხარს არქივირებას. განაახლეთ OpenRho თქვენს სერვერზე.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">თქვენი მთავარი საქაღალდე</string>
+    <string name="server_place_none">აირჩიეთ საქაღალდე</string>
+    <string name="server_place_gone">ეს საქაღალდე აღარ არის. აირჩიეთ სხვა.</string>
+    <string name="server_place_on">%1$s %2$s-ზე</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-ს ადგილობრივი ქსელის მოწყობილობებთან წვდომის ნებართვა არ აქვს. პარამეტრებში OpenRho-სთვის ჩართეთ „ახლომდებარე მოწყობილობები“ და ხელახლა სცადეთ.</string>
 

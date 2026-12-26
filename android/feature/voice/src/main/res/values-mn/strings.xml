@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Дуут дуудлага</string>
     <string name="voice_floating_orb_show_controls">Дуудлагын удирдлагыг харуулах</string>
     <string name="voice_floating_end_description">Дуут дуудлагыг дуусгах</string>
-    <string name="voice_floating_control_placeholder_state">Энэ туршилтын хувилбарт боломжгүй</string>
     <string name="voice_floating_duration_description">Дуудлагын үргэлжлэх хугацаа</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Багасгах</string>
     <string name="voice_mute">Дууг хаах</string>
     <string name="voice_unmute">Дууг нээх</string>
-    <string name="voice_stage_pause">Түр зогсоох</string>
-    <string name="voice_stage_camera">Камер</string>
     <string name="voice_transcript_empty">Сессдээ ямар нэг зүйл хэлээрэй.</string>
     <string name="voice_transcript_you">Та</string>
     <string name="voice_transcript_user_line_description">Та: %1$s</string>
@@ -102,7 +99,7 @@
     <string name="voice_provider_place_phone">Энэ утас</string>
     <string name="voice_provider_place_tablet">Энэ таблет</string>
     <string name="voice_provider_brand_computer_account">Таны компьютерийн бүртгэл</string>
-    <string name="voice_provider_brand_openai_account">Таны OpenAI бүртгэл</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s дээрх %1$s</string>
     <string name="voice_provider_subtitle">%1$s дээр</string>
     <string name="voice_provider_key_row_title">%1$s түлхүүр</string>

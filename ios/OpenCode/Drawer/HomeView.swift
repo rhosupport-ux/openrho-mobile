@@ -278,7 +278,13 @@ struct HomeView: View {
     .onChange(of: store.serversRequest) { settingsFocusesServers = true }
     .onChange(of: store.isSettingsShown) { _, shown in
       if shown { pinDrag.cancelDrag(immediate: true) }
-      if !shown { settingsFocusesServers = false }
+      if !shown {
+        settingsFocusesServers = false
+        // However Settings closed, a call whose gear opened it stands where it stood.
+        if store.sessionDetail?.voice?.stageBeforeSettings != nil {
+          store.send(.sessionDetail(.presented(.voice(.presented(.settingsClosed)))))
+        }
+      }
     }
     .onChange(of: store.drawerCloseRequests) { closeSessionDrawer() }
 #if !APP_STORE

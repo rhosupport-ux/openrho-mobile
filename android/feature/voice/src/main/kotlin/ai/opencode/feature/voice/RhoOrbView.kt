@@ -1,6 +1,6 @@
 // OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
 // Modified: the upstream Wisp/Living Orb artwork is gone; the call shows OpenRho's own
-// dotted orb (`ai.rhobear.design.orb`). See provenance/android.json.
+// orb with a light in it ([LitOrb]). See provenance/android.json.
 package ai.opencode.feature.voice
 
 import ai.opencode.core.motion.rememberReduceMotion
@@ -10,6 +10,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.rhobear.design.orb.RhoOrbAtWork
 import ai.rhobear.design.orb.RhoOrbWork
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
@@ -131,13 +132,29 @@ data class RhoOrbConfig(
     }
 }
 
-/** Where the orb sits in its view, in dp: its balls stay within [radius] of [center]. */
+/** Which of our two orbs a call shows. Agents at work always show the dotted one. */
+internal enum class CallOrb {
+    /** The dotted orb of agents at work ([RhoOrbAtWork]). */
+    Dotted,
+
+    /** A ball that fills its place, lit from inside ([LitOrb]). */
+    Lit;
+
+    companion object {
+        /** The one switch: [Dotted] puts the call back to the orb it had. */
+        val shown = Lit
+    }
+}
+
+/** Where the orb sits in its view, in dp: it stays within [radius] of [center]. */
 data class RhoOrbBloom(
     val center: Offset,
     val radius: Float,
     /** The orb fades out over [fade] dp above this line. */
     val bottom: Float = Float.MAX_VALUE,
     val fade: Float = 0.5f,
+    /** Dots from side to side of the lit orb: few on the small one, so each can be seen. */
+    val across: Int = 43,
 )
 
 object RhoOrbTunables {
@@ -190,10 +207,26 @@ fun RhoOrbView(config: RhoOrbConfig, bloom: () -> RhoOrbBloom, modifier: Modifie
                 }
             },
     ) {
+        val still = rememberReduceMotion()
+        if (CallOrb.shown == CallOrb.Lit) {
+            LitOrb(
+                shown,
+                muted = config.isMuted,
+                accent = OpenCodeTheme.colors.orb,
+                placed = { placed() },
+                still = still,
+                level = {
+                    val heard = voices.snapshot()
+                    (if (now.scene != null) SCENE_LEVEL else if (now.isSpeaking) heard.assistant else if (now.isMuted) 0f else heard.user).toDouble()
+                },
+                modifier = Modifier.fillMaxSize(),
+            )
+            return@Box
+        }
         RhoOrbAtWork(
             shown,
             ink = OpenCodeTheme.colors.text,
-            ball = OpenCodeTheme.colors.accent,
+            ball = OpenCodeTheme.colors.orb,
             modifier = Modifier
                 .offset {
                     val at = placed()
@@ -202,11 +235,13 @@ fun RhoOrbView(config: RhoOrbConfig, bloom: () -> RhoOrbBloom, modifier: Modifie
                 .requiredSize(side.dp),
             size = side.dp,
             muted = config.isMuted,
-            still = rememberReduceMotion() || config.mood == FloatingCallMood.ended,
+            still = still || config.mood == FloatingCallMood.ended,
             level = if (config.scene != null) null else ({ voices.snapshot().let { if (now.isSpeaking) it.assistant else it.user }.toDouble() }),
         )
     }
 }
 
+/** A scripted scene has no voice: its light moves evenly. */
+private const val SCENE_LEVEL = .3f
 private const val VOICE_CHECK_MS = 80L
 private const val INTERRUPTED_MS = 900L

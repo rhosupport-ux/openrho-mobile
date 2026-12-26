@@ -231,6 +231,7 @@ class VoiceServerPickerTests {
                 diagnosesFailure = true,
                 callPlace = VoiceCallPlace("Studio", VoiceProviderOption.Brand.openAI),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
+                startedSettings = store.withDependencies { CallSettings.now() },
                 activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
                 callPresenceID = presenceID,
             )
@@ -294,6 +295,7 @@ class VoiceServerPickerTests {
                 diagnosesFailure = true,
                 callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.openAI),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
+                startedSettings = store.withDependencies { CallSettings.now() },
                 activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
                 callPresenceID = presenceID,
             )
@@ -359,6 +361,7 @@ class VoiceServerPickerTests {
             it.copy(
                 diagnosesFailure = true,
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
+                startedSettings = store.withDependencies { CallSettings.now() },
                 callPresenceID = presenceID,
             )
         }
@@ -410,6 +413,7 @@ class VoiceServerPickerTests {
                 diagnosesFailure = true,
                 callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.openAI),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
+                startedSettings = store.withDependencies { CallSettings.now() },
                 activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
                 callPresenceID = presenceID,
             )
@@ -477,6 +481,7 @@ class VoiceServerPickerTests {
                 diagnosesFailure = true,
                 callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.rhobearOmni),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
+                startedSettings = store.withDependencies { CallSettings.now() },
                 activeRoute = VoiceRoute.serverRhoOmni,
                 callPresenceID = presenceID,
             )
@@ -549,6 +554,7 @@ class VoiceServerPickerTests {
                 diagnosesFailure = true,
                 callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.rhobearOmni),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
+                startedSettings = store.withDependencies { CallSettings.now() },
                 activeRoute = VoiceRoute.serverRhoOmni,
                 callPresenceID = presenceID,
             )

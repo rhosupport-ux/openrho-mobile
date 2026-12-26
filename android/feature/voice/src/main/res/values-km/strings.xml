@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">ការហៅជាសំឡេង</string>
     <string name="voice_floating_orb_show_controls">បង្ហាញប៊ូតុងបញ្ជាការហៅ</string>
     <string name="voice_floating_end_description">បញ្ចប់ការហៅជាសំឡេង</string>
-    <string name="voice_floating_control_placeholder_state">មិនមានក្នុងកំណែសាកល្បងនេះទេ</string>
     <string name="voice_floating_duration_description">រយៈពេលហៅ</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">បង្រួម</string>
     <string name="voice_mute">បិទសំឡេង</string>
     <string name="voice_unmute">បើកសំឡេង</string>
-    <string name="voice_stage_pause">ផ្អាក</string>
-    <string name="voice_stage_camera">កាមេរ៉ា</string>
     <string name="voice_transcript_empty">និយាយអ្វីមួយទៅកាន់សម័យរបស់អ្នក។</string>
     <string name="voice_transcript_you">អ្នក</string>
     <string name="voice_transcript_user_line_description">អ្នក៖ %1$s</string>
@@ -100,7 +97,7 @@
     <string name="voice_provider_place_phone">ទូរសព្ទនេះ</string>
     <string name="voice_provider_place_tablet">ថេប្លេតនេះ</string>
     <string name="voice_provider_brand_computer_account">គណនីនៃកុំព្យូទ័ររបស់អ្នក</string>
-    <string name="voice_provider_brand_openai_account">គណនី OpenAI របស់អ្នក</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s លើ %2$s</string>
     <string name="voice_provider_subtitle">លើ %1$s</string>
     <string name="voice_provider_key_row_title">សោ %1$s</string>

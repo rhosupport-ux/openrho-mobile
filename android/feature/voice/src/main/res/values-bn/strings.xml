@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">ভয়েস কল</string>
     <string name="voice_floating_orb_show_controls">কলের নিয়ন্ত্রণ দেখান</string>
     <string name="voice_floating_end_description">ভয়েস কল শেষ করুন</string>
-    <string name="voice_floating_control_placeholder_state">এই প্রোটোটাইপে উপলব্ধ নয়</string>
     <string name="voice_floating_duration_description">কলের সময়কাল</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">ছোট করুন</string>
     <string name="voice_mute">মিউট করুন</string>
     <string name="voice_unmute">আনমিউট করুন</string>
-    <string name="voice_stage_pause">বিরতি দিন</string>
-    <string name="voice_stage_camera">ক্যামেরা</string>
     <string name="voice_transcript_empty">আপনার সেশনে কিছু বলুন।</string>
     <string name="voice_transcript_you">আপনি</string>
     <string name="voice_transcript_user_line_description">আপনি: %1$s</string>
@@ -102,7 +99,7 @@
     <string name="voice_provider_place_phone">এই ফোন</string>
     <string name="voice_provider_place_tablet">এই ট্যাবলেট</string>
     <string name="voice_provider_brand_computer_account">আপনার সার্ভারের অ্যাকাউন্ট</string>
-    <string name="voice_provider_brand_openai_account">আপনার OpenAI অ্যাকাউন্ট</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s-এ %1$s</string>
     <string name="voice_provider_subtitle">%1$s-এ</string>
     <string name="voice_provider_key_row_title">%1$s কী</string>

@@ -104,13 +104,19 @@ struct DrawerListRow: Equatable {
   /// The small line under the title: what it does, who started it, its model and computer, what became of its work, as on the desktop.
   /// In a narrow row the end gives way first.
   var detail: String? {
-    let parts = [stateWords, startedBy, model, serverName, sign?.title].compactMap(\.self)
+    let parts = [stateWords, place, startedBy, model, serverName, sign?.title].compactMap(\.self)
     return parts.isEmpty ? nil : parts.joined(separator: " · ")
+  }
+
+  /// The folder it runs in; nothing for a Chat chat.
+  private var place: String? {
+    guard session.agent != ChatSideModel.chatAgent else { return nil }
+    return ChatPlace(directory: session.directory, project: project).folder
   }
 
   private var startedBy: String? { session.startedBy.map { "Started by \($0)" } }
 
-  /// The sign says the same as "Merged" or "Pull request open", only more exactly, and more than "Not known".
+  /// The sign says the same as "Merged" or "Pull request open", only more exactly, and more than "Unknown".
   private var stateWords: String? {
     guard let state else { return nil }
     let saidBySign = state.name == .merged || state.name == .pullRequestOpen || state.name == .unknown
@@ -123,6 +129,7 @@ struct DrawerListRow: Equatable {
     if muted { parts.append("Muted") }
     if hidden { parts.append("Hidden") }
     if let stateWords { parts.append(stateWords) }
+    if let place { parts.append(place) }
     if let startedBy { parts.append(startedBy) }
     if let model { parts.append(model) }
     if let serverName { parts.append(serverName) }

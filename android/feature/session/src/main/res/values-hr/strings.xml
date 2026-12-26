@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Zaustavljeno: nema kredita</string>
     <string name="session_state_stopped_limit">Zaustavljeno: ograničenje plana</string>
     <string name="session_state_stopped_by_you">Zaustavljeno: vi</string>
-    <string name="session_state_unknown">Nije poznato</string>
+    <string name="session_state_unknown">Nepoznato</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Uživo</string>
     <string name="session_pushed_closed">Zatvoreno</string>
@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Odaberi gdje razgovor počinje</string>
     <string name="session_draft_computer_choose">Odaberi računalo</string>
+    <string name="session_place_copy">Kopiraj putanju</string>
+    <string name="session_place_whole">Prikaži cijelu putanju</string>
+    <string name="session_place_search">Pretražite ili zalijepite putanju</string>
+    <string name="session_place_open_path">Otvori %1$s</string>
     <string name="session_project_choose_folder">Odaberite mapu…</string>
     <string name="session_project_all_projects">Svi projekti</string>
     <string name="session_project_selected_description">Odabrano</string>
@@ -149,9 +153,9 @@
     <string name="session_menu_thinking_hidden">Skriveno</string>
     <string name="session_guard_menu_title">Koliko slobodno smije raditi?</string>
     <string name="session_guard_mode_ask">Pitaj me prvo</string>
-    <string name="session_guard_mode_big">Pitaj za velike stvari</string>
-    <string name="session_guard_mode_go">Samo kreni</string>
-    <string name="session_guard_go_sign_description">Način Samo kreni je uključen. Ništa se ne pita. Dodirni da te ponovno pitaju za velike stvari.</string>
+    <string name="session_guard_mode_big">Pitaj prije velikih promjena</string>
+    <string name="session_guard_mode_go">Puni pristup</string>
+    <string name="session_guard_go_sign_description">Puni pristup je uključen. Ništa se ne pita. Dodirnite da se ponovno pita prije velikih promjena.</string>
     <string name="session_guard_switch_on_computer">Uključite na svom računalu</string>
     <string name="session_read_answers_aloud">Čitanje odgovora naglas</string>
     <string name="session_export">Izvoz</string>

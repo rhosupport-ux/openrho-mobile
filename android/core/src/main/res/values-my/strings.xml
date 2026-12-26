@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">စနစ်</string>
+    <string name="core_theme_violet_title">ခရမ်းရောင်</string>
     <string name="core_theme_graphite_title">ဂရပ်ဖိုက်</string>
     <string name="core_theme_pink_title">ပန်းရောင်</string>
     <string name="core_theme_clear_title">အရောင်ရှင်း</string>

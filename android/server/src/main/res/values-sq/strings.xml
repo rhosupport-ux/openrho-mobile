@@ -41,7 +41,7 @@
     <string name="server_run_error_quota">U arrit kufiri i përdorimit</string>
     <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
     <string name="server_run_error_no_credit">Të ka mbaruar krediti.</string>
-    <string name="server_run_error_auth">Ofruesi refuzoi tastin API</string>
+    <string name="server_run_error_auth">Ofruesi refuzoi çelësin API</string>
     <string name="server_run_error_invalid_request">Ofruesi refuzoi kërkesën</string>
     <string name="server_run_error_overloaded">Modeli është i mbingarkuar</string>
     <string name="server_run_error_internal">Ofruesi pati një problem</string>
@@ -69,6 +69,12 @@
     <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitje skedarësh. Përditëso OpenRho në serverin tënd.</string>
     <string name="server_error_chat_connectors_unsupported">Ky kompjuter nuk ka lidhës bisede. Përditësoni OpenRho në të.</string>
     <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenRho në serverin tënd.</string>
+
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Dosja juaj kryesore</string>
+    <string name="server_place_none">Zgjidhni një dosje</string>
+    <string name="server_place_gone">Kjo dosje nuk është më. Zgjidhni një tjetër.</string>
+    <string name="server_place_on">%1$s në %2$s</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nuk ka leje të lidhet me pajisjet në rrjetin lokal. Aktivizo Pajisjet në afërsi për OpenRho te Cilësimet, pastaj provo sërish.</string>

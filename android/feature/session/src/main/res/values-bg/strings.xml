@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Спряно: няма кредит</string>
     <string name="session_state_stopped_limit">Спряно: лимит на плана</string>
     <string name="session_state_stopped_by_you">Спряно: от вас</string>
-    <string name="session_state_unknown">Не е известно</string>
+    <string name="session_state_unknown">Неизвестен</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">На живо</string>
     <string name="session_pushed_closed">Затворено</string>
@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Изберете къде започва чатът</string>
     <string name="session_draft_computer_choose">Изберете компютър</string>
+    <string name="session_place_copy">Копиране на пътя</string>
+    <string name="session_place_whole">Показване на целия път</string>
+    <string name="session_place_search">Търсете или поставете път</string>
+    <string name="session_place_open_path">Отваряне на %1$s</string>
     <string name="session_project_choose_folder">Изберете папка…</string>
     <string name="session_project_all_projects">Всички проекти</string>
     <string name="session_project_selected_description">Избран</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Скрито</string>
     <string name="session_guard_menu_title">Колко свободно може да работи?</string>
     <string name="session_guard_mode_ask">Първо ме питай</string>
-    <string name="session_guard_mode_big">Питане за важни неща</string>
-    <string name="session_guard_mode_go">Просто действай</string>
-    <string name="session_guard_go_sign_description">„Просто действай“ е включено. Няма да се пита за нищо. Докоснете, за да се пита отново за важни неща.</string>
+    <string name="session_guard_mode_big">Питай преди големи промени</string>
+    <string name="session_guard_mode_go">Пълен достъп</string>
+    <string name="session_guard_go_sign_description">„Пълен достъп“ е включен. Няма да се пита за нищо. Докоснете, за да се пита отново за големи промени.</string>
     <string name="session_guard_switch_on_computer">Включете го от компютъра си</string>
     <string name="session_read_answers_aloud">Четене на отговорите на глас</string>
     <string name="session_export">Експортиране</string>

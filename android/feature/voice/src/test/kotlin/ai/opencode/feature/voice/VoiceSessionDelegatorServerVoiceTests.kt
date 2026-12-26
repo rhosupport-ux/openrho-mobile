@@ -185,7 +185,7 @@ class VoiceSessionDelegatorServerVoiceTests {
         }
 
         pkBuiltInStore.send(VoiceFeature.Action.Start) {
-            it.started(VoiceRoute.PhoneKey(VoiceEngine.gptLive), usesDelegator = true, usesSessionDelegator = false).copy(diagnosesFailure = true)
+            it.started(VoiceRoute.PhoneKey(VoiceEngine.gptLive), usesDelegator = true, usesSessionDelegator = false).copy(diagnosesFailure = true, startedSettings = pkBuiltInStore.withDependencies { CallSettings.now() })
         }
         pkBuiltInStore.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected), update = connected(now))
         assertEquals("sk-phone", pkBuiltInStream.configs.value.first().first)
@@ -228,7 +228,7 @@ class VoiceSessionDelegatorServerVoiceTests {
         }
 
         pkSessionStore.send(VoiceFeature.Action.Start) {
-            it.started(VoiceRoute.PhoneKey(VoiceEngine.gptLive), usesDelegator = false, usesSessionDelegator = true).copy(diagnosesFailure = true)
+            it.started(VoiceRoute.PhoneKey(VoiceEngine.gptLive), usesDelegator = false, usesSessionDelegator = true).copy(diagnosesFailure = true, startedSettings = pkSessionStore.withDependencies { CallSettings.now() })
         }
         pkSessionStore.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected), update = connected(now))
         assertEquals("sk-phone", pkSessionStream.configs.value.first().first)
@@ -277,6 +277,7 @@ class VoiceSessionDelegatorServerVoiceTests {
 
         svBuiltInStore.send(VoiceFeature.Action.Start) {
             it.serverStarted(VoiceProviderOption.Brand.openAI, usesDelegator = true, usesSessionDelegator = false)
+                .copy(startedSettings = svBuiltInStore.withDependencies { CallSettings.now() })
         }
         svBuiltInStore.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected), update = connected(now))
         assertTrue(svBuiltInStream.configs.value.first().first.isEmpty())
@@ -330,6 +331,7 @@ class VoiceSessionDelegatorServerVoiceTests {
 
         svSessionStore.send(VoiceFeature.Action.Start) {
             it.serverStarted(VoiceProviderOption.Brand.openAI, usesDelegator = false, usesSessionDelegator = true)
+                .copy(startedSettings = svSessionStore.withDependencies { CallSettings.now() })
         }
         svSessionStore.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected), update = connected(now))
         assertTrue("Server Voice + OpenCode Session needs no phone OpenAI key", svSessionStream.configs.value.first().first.isEmpty())
@@ -391,6 +393,7 @@ class VoiceSessionDelegatorServerVoiceTests {
 
         store.send(VoiceFeature.Action.Start) {
             it.serverStarted(VoiceProviderOption.Brand.openCode, usesDelegator = false, usesSessionDelegator = true)
+                .copy(startedSettings = store.withDependencies { CallSettings.now() })
         }
         store.receive(
             VoiceFeature.Action.CallRouteResolved(
@@ -581,6 +584,7 @@ class VoiceSessionDelegatorServerVoiceTests {
 
         store.send(VoiceFeature.Action.Start) {
             it.serverStarted(VoiceProviderOption.Brand.openAI, usesDelegator = false, usesSessionDelegator = true)
+                .copy(startedSettings = store.withDependencies { CallSettings.now() })
         }
         store.receive(VoiceFeature.Action.ServerVoiceSupportUpdated(ServerVoiceSupport.unsupported)) {
             it.copy(serverVoiceSupport = ServerVoiceSupport.unsupported)

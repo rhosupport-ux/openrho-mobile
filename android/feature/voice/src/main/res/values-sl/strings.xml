@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Glasovni klic</string>
     <string name="voice_floating_orb_show_controls">Pokaži kontrolnike klica</string>
     <string name="voice_floating_end_description">Končaj glasovni klic</string>
-    <string name="voice_floating_control_placeholder_state">Ni na voljo v tem prototipu</string>
     <string name="voice_floating_duration_description">Trajanje klica</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Pomanjšaj</string>
     <string name="voice_mute">Utišaj</string>
     <string name="voice_unmute">Vklopi mikrofon</string>
-    <string name="voice_stage_pause">Premor</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Povejte kaj svoji seji.</string>
     <string name="voice_transcript_you">Vi</string>
     <string name="voice_transcript_user_line_description">Vi: %1$s</string>
@@ -106,7 +103,7 @@
     <string name="voice_provider_place_phone">Ta telefon</string>
     <string name="voice_provider_place_tablet">Ta tablica</string>
     <string name="voice_provider_brand_computer_account">Račun vašega računalnika</string>
-    <string name="voice_provider_brand_openai_account">Vaš račun OpenAI</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
     <string name="voice_provider_key_row_title">Ključ za %1$s</string>

@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Боздошта шуд: маблағ нест</string>
     <string name="session_state_stopped_limit">Боздошта шуд: маҳдудияти нақша</string>
     <string name="session_state_stopped_by_you">Боздошта шуд: аз ҷониби шумо</string>
-    <string name="session_state_unknown">Маълум нест</string>
+    <string name="session_state_unknown">Номаълум</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Мустақим</string>
     <string name="session_pushed_closed">Баста</string>
@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Ҷои оғози сессияро интихоб кунед</string>
     <string name="session_draft_computer_choose">Интихоби компютер</string>
+    <string name="session_place_copy">Нусха гирифтани масир</string>
+    <string name="session_place_whole">Нишон додани масири пурра</string>
+    <string name="session_place_search">Ҷустуҷӯ кунед ё масирро гузоред</string>
+    <string name="session_place_open_path">Кушодани %1$s</string>
     <string name="session_project_choose_folder">Папкаро интихоб кунед…</string>
     <string name="session_project_all_projects">Ҳамаи лоиҳаҳо</string>
     <string name="session_project_selected_description">Интихобшуда</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Пинҳон</string>
     <string name="session_guard_menu_title">То чӣ андоза озод кор кунад?</string>
     <string name="session_guard_mode_ask">Аввал аз ман пурсед</string>
-    <string name="session_guard_mode_big">Барои корҳои калон пурсед</string>
-    <string name="session_guard_mode_go">Танҳо пеш равед</string>
-    <string name="session_guard_go_sign_description">Ҳолати «Танҳо пеш равед» фаъол аст. Ҳеҷ чиз пурсида намешавад. Ламс кунед, то дар бораи корҳои калон боз пурсида шавад.</string>
+    <string name="session_guard_mode_big">Пеш аз тағйироти калон пурсед</string>
+    <string name="session_guard_mode_go">Дастрасии пурра</string>
+    <string name="session_guard_go_sign_description">«Дастрасии пурра» фаъол аст. Ҳеҷ чиз пурсида намешавад. Ламс кунед, то пеш аз тағйироти калон боз пурсида шавад.</string>
     <string name="session_guard_switch_on_computer">Онро дар компютери худ фаъол кунед</string>
     <string name="session_read_answers_aloud">Ҷавобҳоро бо овози баланд хонед</string>
     <string name="session_export">Содирот</string>

@@ -446,18 +446,18 @@ struct ServerFlowTests {
     #expect(rows["b"]?.model == "GPT 5.6 Luna")
     #expect(rows["c"]?.model == nil)
     rows["a"]?.state = .works
-    #expect(rows["a"]?.detail == "Working · Opus 5.5")
+    #expect(rows["a"]?.detail == "Working · p · Opus 5.5")
     // What became of its work stands last, and takes the place of the words that say the same.
     rows["a"]?.sign = .needsWork
-    #expect(rows["a"]?.detail == "Working · Opus 5.5 · Needs Work")
+    #expect(rows["a"]?.detail == "Working · p · Opus 5.5 · Needs Work")
     rows["a"]?.state = AgentState(name: .pullRequestOpen)
-    #expect(rows["a"]?.detail == "Opus 5.5 · Needs Work")
+    #expect(rows["a"]?.detail == "p · Opus 5.5 · Needs Work")
     rows["a"]?.session.startedBy = "Shop"
-    #expect(rows["a"]?.detail == "Started by Shop · Opus 5.5 · Needs Work")
+    #expect(rows["a"]?.detail == "p · Started by Shop · Opus 5.5 · Needs Work")
     var home = HomeFeature.State(server: laptop, snapshot: filled)
     home.pushedSigns = ["b": .merged]
     let merged = DrawerListModel.build(state: home, inputs: inputs, liftedID: nil, catchUpMounted: false, whatsNewMounted: false).rows["b"]
-    #expect(merged?.detail == "GPT 5.6 Luna · Merged")
+    #expect(merged?.detail == "p · GPT 5.6 Luna · Merged")
   }
 
   @Test

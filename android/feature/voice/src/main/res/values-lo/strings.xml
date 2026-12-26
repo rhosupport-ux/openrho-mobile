@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">ການໂທດ້ວຍສຽງ</string>
     <string name="voice_floating_orb_show_controls">ສະແດງປຸ່ມຄວບຄຸມການໂທ</string>
     <string name="voice_floating_end_description">ວາງສາຍການໂທດ້ວຍສຽງ</string>
-    <string name="voice_floating_control_placeholder_state">ຍັງໃຊ້ບໍ່ໄດ້ໃນຮຸ່ນຕົ້ນແບບນີ້</string>
     <string name="voice_floating_duration_description">ໄລຍະເວລາໂທ</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">ຫຍໍ້</string>
     <string name="voice_mute">ປິດສຽງ</string>
     <string name="voice_unmute">ເປີດສຽງ</string>
-    <string name="voice_stage_pause">ຢຸດຊົ່ວຄາວ</string>
-    <string name="voice_stage_camera">ກ້ອງ</string>
     <string name="voice_transcript_empty">ເວົ້າຫຍັງບາງຢ່າງກັບເຊດຊັນຂອງເຈົ້າ.</string>
     <string name="voice_transcript_you">ເຈົ້າ</string>
     <string name="voice_transcript_user_line_description">ເຈົ້າ: %1$s</string>
@@ -100,7 +97,7 @@
     <string name="voice_provider_place_phone">ໂທລະສັບນີ້</string>
     <string name="voice_provider_place_tablet">ແທັບເລັດນີ້</string>
     <string name="voice_provider_brand_computer_account">ບັນຊີຂອງຄອມພິວເຕີເຈົ້າ</string>
-    <string name="voice_provider_brand_openai_account">ບັນຊີ OpenAI ຂອງເຈົ້າ</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s ໃນ %2$s</string>
     <string name="voice_provider_subtitle">ໃນ %1$s</string>
     <string name="voice_provider_key_row_title">ລະຫັດ %1$s</string>

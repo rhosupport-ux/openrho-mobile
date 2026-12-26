@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">སྐད་ཀྱི་བོད་བརྡ།</string>
     <string name="voice_floating_orb_show_controls">བོད་བརྡའི་ཚད་འཛིན་ཚུ་སྟོན།</string>
     <string name="voice_floating_end_description">སྐད་ཀྱི་བོད་བརྡ་མཇུག་བསྡུ།</string>
-    <string name="voice_floating_control_placeholder_state">ཚོད་ལྟའི་ཐོན་རིམ་འདི་ནང་མེད།</string>
     <string name="voice_floating_duration_description">བོད་བརྡའི་དུས་ཡུན།</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">ཆུང་ཀུ་བཟོ།</string>
     <string name="voice_mute">བརྡ་བསྐུལ་བཀག</string>
     <string name="voice_unmute">བརྡ་བསྐུལ་ལོག་སྤྲོད།</string>
-    <string name="voice_stage_pause">ཐེངས་ཅིག་བཀག</string>
-    <string name="voice_stage_camera">པར་ཆས།</string>
     <string name="voice_transcript_empty">ཁྱོད་ཀྱི་ལཱ་ཡུན་ལུ་ག་ཅི་ཅིག་སླབ།</string>
     <string name="voice_transcript_you">ཁྱོད།</string>
     <string name="voice_transcript_user_line_description">ཁྱོད་: %1$s</string>
@@ -100,7 +97,7 @@
     <string name="voice_provider_place_phone">འགྲུལ་འཕྲིན་འདི།</string>
     <string name="voice_provider_place_tablet">ཊེབ་ལེཊ་འདི།</string>
     <string name="voice_provider_brand_computer_account">ཁྱོད་ཀྱི་གློག་ཀླད་ཀྱི་རྩིས་ཐོ།</string>
-    <string name="voice_provider_brand_openai_account">ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ།</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s གུའི་ %1$s</string>
     <string name="voice_provider_subtitle">%1$s གུ།</string>
     <string name="voice_provider_key_row_title">%1$s ལྡེ་མིག།</string>

@@ -25,8 +25,8 @@ nonisolated enum FloatingCallStageTunables {
   static let fullRadius = Tunable<CGFloat>("call.stage.fullRadius", "Sheet corner radius", default: 38, in: 12...56, step: 1)
   static let cardBloomY = Tunable<CGFloat>("call.stage.cardBloomY", "Card bloom centre", default: 166, in: 100...260, step: 1)
   static let cardBloomRadius = Tunable<CGFloat>("call.stage.cardBloomRadius", "Card bloom radius", default: 96, in: 40...160, step: 1)
-  static let fullBloomY = Tunable<CGFloat>("call.stage.fullBloomY", "Sheet bloom centre", default: 150, in: 80...260, step: 1)
-  static let fullBloomRadius = Tunable<CGFloat>("call.stage.fullBloomRadius", "Sheet bloom radius", default: 76, in: 30...160, step: 1)
+  static let fullBloomY = Tunable<CGFloat>("call.stage.fullBloomY", "Sheet bloom centre", default: 184, in: 80...260, step: 1)
+  static let fullBloomRadius = Tunable<CGFloat>("call.stage.fullBloomRadius", "Sheet bloom radius", default: 112, in: 30...160, step: 1)
   static let cardFill = Tunable<CGFloat>("call.stage.cardFill", "Card backing", default: 0.35, in: 0...1, step: 0.05)
   static let sheetFill = Tunable<CGFloat>("call.stage.sheetFill", "Sheet backing", default: 0.55, in: 0...1, step: 0.05)
   static let dim = Tunable<CGFloat>("call.stage.dim", "Dim behind the sheet", default: 0.4, in: 0...0.8, step: 0.05)
@@ -424,7 +424,7 @@ struct FloatingCallStageGeometry: Equatable {
   }
 
   /// The dot field's bloom in the shape: filling the orb, centred near the
-  /// card's top, then smaller and higher as the sheet fills.
+  /// card's top, then larger and higher as the sheet fills.
   func bloom(in frame: CGRect) -> (center: CGPoint, radius: CGFloat) {
     let card = cardness(of: frame), full = fullness(of: frame)
     let y = lerp(cardBloom.y, fullBloom.y, full), radius = lerp(cardBloom.radius, fullBloom.radius, full)

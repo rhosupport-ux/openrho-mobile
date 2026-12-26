@@ -417,7 +417,7 @@ fun DrawerShortcutLabel(
                 sfName = systemImage,
                 contentDescription = null,
                 size = OpenCodeIconSize.medium * symbolScale,
-                tint = OpenCodeTheme.colors.signal,
+                tint = OpenCodeTheme.colors.accent,
             )
         }
         ProvideTextStyle(DrawerTunables.rowFont.font) {

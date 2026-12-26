@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Sohbetin nerede başlayacağını seçin</string>
     <string name="session_draft_computer_choose">Bilgisayar seçin</string>
+    <string name="session_place_copy">Yolu kopyala</string>
+    <string name="session_place_whole">Yolun tamamını göster</string>
+    <string name="session_place_search">Arayın veya bir yol yapıştırın</string>
+    <string name="session_place_open_path">Aç: %1$s</string>
     <string name="session_project_choose_folder">Klasör seç…</string>
     <string name="session_project_all_projects">Tüm projeler</string>
     <string name="session_project_selected_description">Seçili</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Gizli</string>
     <string name="session_guard_menu_title">Ne kadar serbest çalışabilir?</string>
     <string name="session_guard_mode_ask">Önce bana sor</string>
-    <string name="session_guard_mode_big">Önemli şeyleri sor</string>
-    <string name="session_guard_mode_go">Sormadan devam et</string>
-    <string name="session_guard_go_sign_description">Sormadan devam et açık. Hiçbir şey sorulmaz. Önemli şeylerin yeniden sorulması için dokunun.</string>
+    <string name="session_guard_mode_big">Büyük değişikliklerden önce sor</string>
+    <string name="session_guard_mode_go">Tam erişim</string>
+    <string name="session_guard_go_sign_description">Tam erişim açık. Hiçbir şey sorulmaz. Büyük değişikliklerden önce yeniden sorulması için dokunun.</string>
     <string name="session_guard_switch_on_computer">Sunucunuzda açın</string>
     <string name="session_read_answers_aloud">Yanıtları sesli oku</string>
     <string name="session_export">Dışa aktar</string>

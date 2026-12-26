@@ -65,6 +65,55 @@ final class VoicePickerTests: SessionLabUITestCase {
     try await choose("marin")
   }
 
+  /// The call's gear opens Voice itself; a voice picked there waits for the
+  /// next call and says so; Restart call uses it; one Back is back at the call.
+  func testTheCallsGearChangesTheVoiceAndRestartsTheCall() async throws {
+    try await start(
+      mode: "markdown",
+      launchArguments: interfaceStyleArguments("dark") + ["-voice-mode-enabled", "<true/>"]
+    )
+    startCallFromDrawer()
+    XCTAssertTrue(callOrb.waitForExistence(timeout: 5))
+    try await Task.sleep(for: .seconds(4))
+    tap(callOrb)
+    let gear = app.buttons["floating-call-settings"]
+    XCTAssertTrue(gear.waitForExistence(timeout: 5))
+    try await Task.sleep(for: .milliseconds(900))
+    capture("call-settings-1-card")
+    tap(gear)
+    XCTAssertTrue(app.navigationBars["Voice"].waitForExistence(timeout: 5))
+    XCTAssertTrue(callOrb.waitForExistence(timeout: 5), "The call goes on as the orb")
+    let restart = app.buttons["voice-restart-call"]
+    XCTAssertFalse(restart.exists, "Nothing waits before a change")
+    tap(app.buttons["voice-part-speaks"])
+    try await Task.sleep(for: .milliseconds(900))
+    capture("call-settings-2-voice")
+    try await choose("cedar")
+    XCTAssertTrue(restart.waitForExistence(timeout: 5), "The change waits for the next call")
+    capture("call-settings-3-waits")
+    tap(app.navigationBars["Voice"].buttons.firstMatch)
+    XCTAssertTrue(voiceRow.waitForExistence(timeout: 5))
+    XCTAssertTrue(restart.waitForExistence(timeout: 5))
+    try await Task.sleep(for: .milliseconds(900))
+    capture("call-settings-4-waits-on-the-page")
+    tap(restart)
+    XCTAssertTrue(restart.waitForNonExistence(timeout: 5), "The call runs on it now")
+    XCTAssertTrue(callOrb.exists)
+    try await Task.sleep(for: .seconds(4))
+    capture("call-settings-5-restarted")
+    tap(app.navigationBars["Voice"].buttons.firstMatch)
+    XCTAssertTrue(app.buttons["End voice call"].waitForExistence(timeout: 5), "One Back is back at the call's card")
+    try await Task.sleep(for: .milliseconds(900))
+    capture("call-settings-6-back-at-the-call")
+    endVoiceCall()
+    XCTAssertTrue(callOrb.waitForNonExistence(timeout: 10))
+
+    // Back to the default, so later runs start from Marin; with no call nothing waits.
+    try await openVoicePage()
+    try await choose("marin")
+    XCTAssertFalse(restart.exists)
+  }
+
   private func openVoicePage() async throws {
     try await openDrawer()
     tap(app.buttons["Settings"])

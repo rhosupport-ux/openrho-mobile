@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Choisir où commence la discussion</string>
     <string name="session_draft_computer_choose">Choisir Ordinateur</string>
+    <string name="session_place_copy">Copier le chemin</string>
+    <string name="session_place_whole">Afficher le chemin complet</string>
+    <string name="session_place_search">Rechercher ou coller un chemin</string>
+    <string name="session_place_open_path">Ouvrir %1$s</string>
     <string name="session_project_choose_folder">Choisir un dossier…</string>
     <string name="session_project_all_projects">Tous les projets</string>
     <string name="session_project_selected_description">Sélectionné</string>
@@ -149,9 +153,9 @@
     <string name="session_menu_thinking_hidden">Masquée</string>
     <string name="session_guard_menu_title">Jusqu’où peut-il agir ?</string>
     <string name="session_guard_mode_ask">Me demander d’abord</string>
-    <string name="session_guard_mode_big">Me demander pour les grandes actions</string>
-    <string name="session_guard_mode_go">Avancer tout seul</string>
-    <string name="session_guard_go_sign_description">« Avancer tout seul » est activé. Rien ne vous est demandé. Appuyez pour être de nouveau consulté sur les grandes actions.</string>
+    <string name="session_guard_mode_big">Demander avant les gros changements</string>
+    <string name="session_guard_mode_go">Accès complet</string>
+    <string name="session_guard_go_sign_description">« Accès complet » est activé. Rien ne vous est demandé. Appuyez pour être de nouveau consulté avant les gros changements.</string>
     <string name="session_guard_switch_on_computer">Activez-le sur votre ordinateur</string>
     <string name="session_read_answers_aloud">Lire les réponses à voix haute</string>
     <string name="session_export">Exporter</string>

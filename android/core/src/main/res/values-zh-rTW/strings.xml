@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">系統</string>
+    <string name="core_theme_violet_title">紫羅蘭</string>
     <string name="core_theme_graphite_title">石墨</string>
     <string name="core_theme_pink_title">粉紅</string>
     <string name="core_theme_clear_title">清晰配色</string>

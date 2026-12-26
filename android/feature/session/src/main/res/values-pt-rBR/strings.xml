@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Escolha onde a conversa começa</string>
     <string name="session_draft_computer_choose">Escolher o computador</string>
+    <string name="session_place_copy">Copiar caminho</string>
+    <string name="session_place_whole">Mostrar o caminho completo</string>
+    <string name="session_place_search">Busque ou cole um caminho</string>
+    <string name="session_place_open_path">Abrir %1$s</string>
     <string name="session_project_choose_folder">Escolher pasta…</string>
     <string name="session_project_all_projects">Todos os projetos</string>
     <string name="session_project_selected_description">Selecionado</string>
@@ -149,9 +153,9 @@
     <string name="session_menu_thinking_hidden">Oculto</string>
     <string name="session_guard_menu_title">Quanta liberdade ele pode ter?</string>
     <string name="session_guard_mode_ask">Perguntar antes</string>
-    <string name="session_guard_mode_big">Perguntar em ações importantes</string>
-    <string name="session_guard_mode_go">Liberdade total</string>
-    <string name="session_guard_go_sign_description">A Liberdade total está ativada. Nada será perguntado. Toque para ser consultado sobre ações importantes novamente.</string>
+    <string name="session_guard_mode_big">Perguntar antes de grandes mudanças</string>
+    <string name="session_guard_mode_go">Acesso total</string>
+    <string name="session_guard_go_sign_description">O Acesso total está ativado. Nada será perguntado. Toque para voltar a ser consultado antes de grandes mudanças.</string>
     <string name="session_guard_switch_on_computer">Ative no seu computador</string>
     <string name="session_read_answers_aloud">Ler respostas em voz alta</string>
     <string name="session_export">Exportar</string>

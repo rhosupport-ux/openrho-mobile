@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Голосовой звонок</string>
     <string name="voice_floating_orb_show_controls">Показать управление звонком</string>
     <string name="voice_floating_end_description">Завершить голосовой звонок</string>
-    <string name="voice_floating_control_placeholder_state">Недоступно в этом прототипе</string>
     <string name="voice_floating_duration_description">Длительность звонка</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Свернуть</string>
     <string name="voice_mute">Выключить микрофон</string>
     <string name="voice_unmute">Включить микрофон</string>
-    <string name="voice_stage_pause">Пауза</string>
-    <string name="voice_stage_camera">Камера</string>
     <string name="voice_transcript_empty">Скажите что-нибудь агенту.</string>
     <string name="voice_transcript_you">Вы</string>
     <string name="voice_transcript_user_line_description">Вы: %1$s</string>
@@ -106,7 +103,7 @@
     <string name="voice_provider_place_phone">Этот телефон</string>
     <string name="voice_provider_place_tablet">Этот планшет</string>
     <string name="voice_provider_brand_computer_account">Аккаунт вашего компьютера</string>
-    <string name="voice_provider_brand_openai_account">Ваш аккаунт OpenAI</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s на %2$s</string>
     <string name="voice_provider_subtitle">На %1$s</string>
     <string name="voice_provider_key_row_title">Ключ %1$s</string>

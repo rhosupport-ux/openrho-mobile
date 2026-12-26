@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Запрено: нема кредит</string>
     <string name="session_state_stopped_limit">Запрено: лимит на планот</string>
     <string name="session_state_stopped_by_you">Запрено: од тебе</string>
-    <string name="session_state_unknown">Не е познато</string>
+    <string name="session_state_unknown">Непознат</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Во живо</string>
     <string name="session_pushed_closed">Затворено</string>
@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Избери каде да започне сесијата</string>
     <string name="session_draft_computer_choose">Изберете сервер</string>
+    <string name="session_place_copy">Копирај патека</string>
+    <string name="session_place_whole">Прикажи ја целата патека</string>
+    <string name="session_place_search">Пребарајте или залепете патека</string>
+    <string name="session_place_open_path">Отвори %1$s</string>
     <string name="session_project_choose_folder">Изберете папка…</string>
     <string name="session_project_all_projects">Сите проекти</string>
     <string name="session_project_selected_description">Избрано</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Скриено</string>
     <string name="session_guard_menu_title">Колку слободно да работи?</string>
     <string name="session_guard_mode_ask">Прашај ме прво</string>
-    <string name="session_guard_mode_big">Прашај за големите работи</string>
-    <string name="session_guard_mode_go">Само напред</string>
-    <string name="session_guard_go_sign_description">Само напред е вклучено. Ништо не се прашува. Допрете за повторно да ве праша за големите работи.</string>
+    <string name="session_guard_mode_big">Прашај пред големи промени</string>
+    <string name="session_guard_mode_go">Целосен пристап</string>
+    <string name="session_guard_go_sign_description">„Целосен пристап“ е вклучен. Ништо не се прашува. Допри за повторно да те праша пред големи промени.</string>
     <string name="session_guard_switch_on_computer">Вклучи го на твојот компјутер</string>
     <string name="session_read_answers_aloud">Читај ги одговорите на глас</string>
     <string name="session_export">Извоз</string>

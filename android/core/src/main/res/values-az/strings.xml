@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistem</string>
+    <string name="core_theme_violet_title">Bənövşəyi</string>
     <string name="core_theme_graphite_title">Qrafit</string>
     <string name="core_theme_pink_title">Çəhrayı</string>
     <string name="core_theme_clear_title">Aydın rənglər</string>

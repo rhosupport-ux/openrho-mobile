@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">འགག་བཞག: ཚད་གུ་མེད།</string>
     <string name="session_state_stopped_limit">འགག་བཞག: འཆར་གཞིའི་མཐའ་ཚད།</string>
     <string name="session_state_stopped_by_you">འགག་བཞག: ཁྱོད་ཀྱིས་ཨིན།</string>
-    <string name="session_state_unknown">ཤེས་མ་ཚུགས།</string>
+    <string name="session_state_unknown">མ་ཤེསཔ་</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">ཐད་ཀར།</string>
     <string name="session_pushed_closed">ཁ་བསྡམས་ཡོདཔ།</string>
@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">ལཱ་ཡུན་ག་ཏེ་ལས་འགོ་བཙུགས་ནི་ཨིན་ན་གདམ།</string>
     <string name="session_draft_computer_choose">སར་བ་གདམ་ཁ་རྐྱབས།</string>
+    <string name="session_place_copy">འགྲུལ་ལམ་འདྲ་བཤུས།</string>
+    <string name="session_place_whole">འགྲུལ་ལམ་ཆ་མཉམ་སྟོན།</string>
+    <string name="session_place_search">འཚོལ་ ཡང་ན་ འགྲུལ་ལམ་སྦྱར།</string>
+    <string name="session_place_open_path">%1$s ཁ་ཕྱེ།</string>
     <string name="session_project_choose_folder">སྣོད་འཛིན་གདམ་ཁ་རྐྱབས…</string>
     <string name="session_project_all_projects">ལས་གཞི་ཆ་མཉམ།</string>
     <string name="session_project_selected_description">སེལ་འཐུ་འབད་ཡོདཔ།</string>
@@ -145,9 +149,9 @@
     <string name="session_menu_thinking_hidden">སྦ་བཞག</string>
     <string name="session_guard_menu_title">ལས་ཚབ་འདི་ག་དེ་སྦེ་ལཱ་འབད་ཆོག?</string>
     <string name="session_guard_mode_ask">ང་ལུ་ཧེ་མ་འདྲི།</string>
-    <string name="session_guard_mode_big">ཆེ་བའི་ལཱ་ཚུ་ལུ་འདྲི།</string>
-    <string name="session_guard_mode_go">ཐད་ཀར་ལཱ་འབད།</string>
-    <string name="session_guard_go_sign_description">ཐད་ཀར་ལཱ་འབད་འདི་བཀུམ་ཡོདཔ་ཨིན། ག་ཡང་མི་འདྲིཝ་མེད། ཆེ་བའི་ལཱ་ཚུ་ལུ་ལོག་འདྲི་འབད་ནི་ལུ་ཨེབ།</string>
+    <string name="session_guard_mode_big">བསྒྱུར་བཅོས་ཆེན་པོ་མ་འབད་བའི་ཧེ་མ་འདྲི།</string>
+    <string name="session_guard_mode_go">འཛུལ་སྤྱོད་ཆ་ཚང་།</string>
+    <string name="session_guard_go_sign_description">འཛུལ་སྤྱོད་ཆ་ཚང་འདི་བཀུམ་ཡོདཔ་ཨིན། ག་ཡང་མི་འདྲི། བསྒྱུར་བཅོས་ཆེན་པོ་ཚུ་གི་ཧེ་མ་ལོག་འདྲི་ནི་ལུ་ཨེབ།</string>
     <string name="session_guard_switch_on_computer">ཁྱོད་ཀྱི་གློག་རིག་གུ་ ཨཱོན་འབད།</string>
     <string name="session_read_answers_aloud">ལན་ཚུ་སྐད་ཤུགས་སྦེ་ལྷག་ནི།</string>
     <string name="session_export">ཕྱིར་བཙོང</string>

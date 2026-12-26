@@ -303,7 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
-    <string name="settings_voice_account_title">OpenAI-kontoen din</string>
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">På denne telefonen</string>
     <string name="settings_voice_account_place_tablet">På dette nettbrettet</string>
     <string name="settings_voice_account_key_footer">Samtaler bruker OpenAI-kontoen din i stedet for en server.</string>
@@ -426,7 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% opptatt</string>
     <string name="settings_at_work_now_free">%1$s ledig</string>
     <string name="settings_at_work_now_free_of">%1$s av %2$s ledig</string>
-    <string name="settings_at_work_now_not_known">Ikke kjent</string>
+    <string name="settings_at_work_now_not_known">Ukjent</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Lavt</string>
     <string name="settings_at_work_now_update">Oppdater OpenRho på denne datamaskinen for å se dette</string>

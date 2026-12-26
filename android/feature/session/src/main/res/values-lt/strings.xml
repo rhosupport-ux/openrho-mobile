@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Sustabdyta: nėra kredito</string>
     <string name="session_state_stopped_limit">Sustabdyta: plano limitas</string>
     <string name="session_state_stopped_by_you">Sustabdyta: jūs</string>
-    <string name="session_state_unknown">Nežinoma</string>
+    <string name="session_state_unknown">Nežinomas</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Tiesiogiai</string>
     <string name="session_pushed_closed">Uždaryta</string>
@@ -104,6 +104,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Pasirinkite, kur pradėti seansą</string>
     <string name="session_draft_computer_choose">Pasirinkite serverį</string>
+    <string name="session_place_copy">Kopijuoti kelią</string>
+    <string name="session_place_whole">Rodyti visą kelią</string>
+    <string name="session_place_search">Ieškokite arba įklijuokite kelią</string>
+    <string name="session_place_open_path">Atidaryti %1$s</string>
     <string name="session_project_choose_folder">Pasirinkite aplanką…</string>
     <string name="session_project_all_projects">Visi projektai</string>
     <string name="session_project_selected_description">Pasirinktas</string>
@@ -151,9 +155,9 @@
     <string name="session_menu_thinking_hidden">Paslėpta</string>
     <string name="session_guard_menu_title">Kiek laisvai jis gali veikti?</string>
     <string name="session_guard_mode_ask">Klauskite mane pirmiau</string>
-    <string name="session_guard_mode_big">Klauskite dėl didelių dalykų</string>
-    <string name="session_guard_mode_go">Vykdyti be klausimų</string>
-    <string name="session_guard_go_sign_description">Įjungtas beklausimų režimas. Niekas neklausoma. Spustelėkite, kad vėl klausiotumėte apie didelius dalykus.</string>
+    <string name="session_guard_mode_big">Klausti prieš didelius pakeitimus</string>
+    <string name="session_guard_mode_go">Visiška prieiga</string>
+    <string name="session_guard_go_sign_description">Visiška prieiga įjungta. Nieko neklausiama. Bakstelėkite, kad prieš didelius pakeitimus vėl būtų klausiama.</string>
     <string name="session_guard_switch_on_computer">Įjunkite savo kompiuteryje</string>
     <string name="session_read_answers_aloud">Skaityti atsakymus balsu</string>
     <string name="session_export">Eksportuoti</string>

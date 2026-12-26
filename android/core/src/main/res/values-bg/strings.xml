@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Система</string>
+    <string name="core_theme_violet_title">Виолетово</string>
     <string name="core_theme_graphite_title">Графит</string>
     <string name="core_theme_pink_title">Розово</string>
     <string name="core_theme_clear_title">Изчистени цветове</string>

@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Röstsamtal</string>
     <string name="voice_floating_orb_show_controls">Visa samtalskontroller</string>
     <string name="voice_floating_end_description">Avsluta röstsamtal</string>
-    <string name="voice_floating_control_placeholder_state">Inte tillgängligt i den här prototypen</string>
     <string name="voice_floating_duration_description">Samtalslängd</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimera</string>
     <string name="voice_mute">Tysta</string>
     <string name="voice_unmute">Slå på ljudet</string>
-    <string name="voice_stage_pause">Pausa</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Säg något till din agent.</string>
     <string name="voice_transcript_you">Du</string>
     <string name="voice_transcript_user_line_description">Du: %1$s</string>
@@ -102,7 +99,7 @@
     <string name="voice_provider_place_phone">Den här telefonen</string>
     <string name="voice_provider_place_tablet">Den här surfplattan</string>
     <string name="voice_provider_brand_computer_account">Kontot på din dator</string>
-    <string name="voice_provider_brand_openai_account">Ditt OpenAI-konto</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s på %2$s</string>
     <string name="voice_provider_subtitle">På %1$s</string>
     <string name="voice_provider_key_row_title">%1$s-nyckel</string>

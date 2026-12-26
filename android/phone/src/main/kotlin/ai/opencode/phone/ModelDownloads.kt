@@ -6,7 +6,6 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.app.Service
 import android.app.job.JobInfo
 import android.app.job.JobParameters
 import android.app.job.JobScheduler
@@ -16,15 +15,12 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.pm.ServiceInfo
 import android.os.Build
-import android.os.IBinder
 import android.os.PersistableBundle
 import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
@@ -40,8 +36,9 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
 /**
- * Keeps a load running when the app is left: the user-initiated data transfer job on Android 14 and later,
- * the dataSync service on Android 13. One download at a time, one notification.
+ * Keeps a load running when the app is left: the user-initiated data transfer job on Android 14 and later.
+ * Before that the load runs in the app's own process, for as long as Android keeps it. One download at a
+ * time, one notification.
  *
  * The library's own files are the truth. After a kill, a stop or a time limit nothing is lost: the pieces
  * stay on disk, the state reads as Paused, and the load goes on when the app opens or the system starts the
@@ -94,7 +91,7 @@ object ModelDownloads {
         synchronized(lock) { command = Command(card, allowsCellular, token, library) }
         now.value = card.sha256
         val scheduled = Build.VERSION.SDK_INT >= 34 && scheduleJob(context, card, allowsCellular)
-        if (!scheduled && !startService(context, card, allowsCellular)) now.compareAndSet(card.sha256, null)
+        if (!scheduled) runInProcess(context.applicationContext)
     }
 
     /** Stops the download and keeps its pieces. The state reads as Paused. */
@@ -120,7 +117,7 @@ object ModelDownloads {
     private fun stop(context: Context, clearCommand: Boolean, onDone: (() -> Unit)? = null) {
         if (clearCommand) synchronized(lock) { command = null }
         val current = synchronized(lock) { running.also { running = null } }
-        cancelJobAndService(context)
+        cancelJobAndNotification(context)
         if (current == null) {
             // Asked for, and Android hadn't begun it yet.
             if (clearCommand) now.value = null
@@ -138,12 +135,12 @@ object ModelDownloads {
         }
     }
 
-    private fun cancelJobAndService(context: Context) {
+    private fun cancelJobAndNotification(context: Context) {
         context.getSystemService(JobScheduler::class.java)?.cancel(JOB_ID)
-        context.stopService(Intent(context, ModelDownloadService::class.java))
+        NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
     }
 
-    /** The card as the job and the service carry it: one JSON string, files and all. */
+    /** The card as the job carries it: one JSON string, files and all. */
     internal fun cardJson(card: PhoneModelCard): String = json.encodeToString(PhoneModelCard.serializer(), card)
 
     internal fun command(cardJson: String?, allowsCellular: Boolean): Command? {
@@ -271,7 +268,7 @@ object ModelDownloads {
         )
     }
 
-    // MARK: - The job and the service
+    // MARK: - The job and the process
 
     @RequiresApi(34)
     private fun scheduleJob(context: Context, card: PhoneModelCard, allowsCellular: Boolean): Boolean {
@@ -294,19 +291,15 @@ object ModelDownloads {
         }
     }
 
-    /** False when Android refuses it, as it does while the app isn't on screen. */
-    private fun startService(context: Context, card: PhoneModelCard, allowsCellular: Boolean): Boolean {
-        val intent = Intent(context, ModelDownloadService::class.java)
-            .setAction(ACTION_START)
-            .putExtra(EXTRA_CARD, cardJson(card))
-            .putExtra(EXTRA_ALLOWS_CELLULAR, allowsCellular)
-        return try {
-            ContextCompat.startForegroundService(context, intent)
-            true
-        } catch (error: Exception) {
-            AppLog.app.notice { "Model download service refused: ${error::class.simpleName}" }
-            false
-        }
+    /** Before Android 14: the load runs here, with its notification, until it ends or the process does. */
+    private fun runInProcess(context: Context) {
+        val command = synchronized(lock) { command } ?: return
+        run(
+            context = context,
+            command = command,
+            notify = { state -> show(context, notification(context, command.card, state)) },
+            finished = { NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID) },
+        )
     }
 
     internal data class Command(
@@ -373,61 +366,6 @@ class ModelDownloadJobService : JobService() {
         ModelDownloads.pause(this)
         return false
     }
-}
-
-/** Android 13: a dataSync service, which has no time limit there. */
-class ModelDownloadService : Service() {
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ModelDownloads.ACTION_PAUSE) {
-            stopSelf(startId)
-            ModelDownloads.pause(this)
-            return START_NOT_STICKY
-        }
-        val command = ModelDownloads.command(
-            intent?.getStringExtra(ModelDownloads.EXTRA_CARD),
-            intent?.getBooleanExtra(ModelDownloads.EXTRA_ALLOWS_CELLULAR, false) ?: false,
-        )
-        if (command == null) {
-            stopSelf(startId)
-            return START_NOT_STICKY
-        }
-        val initial = ModelDownloads.notification(this, command.card, PhoneModelState.Loading(0, command.card.bytes))
-        ServiceCompat.startForeground(
-            this,
-            ModelDownloads.NOTIFICATION_ID,
-            initial,
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
-        )
-        ModelDownloads.run(
-            context = this,
-            command = command,
-            notify = { state -> ModelDownloads.show(this, ModelDownloads.notification(this, command.card, state)) },
-            finished = { stopSelf() },
-        )
-        return START_NOT_STICKY
-    }
-
-    /** Android 15's time limit: the app has seconds to stop. */
-    @RequiresApi(35)
-    override fun onTimeout(startId: Int) {
-        stopSelf(startId)
-        ModelDownloads.pause(this)
-    }
-
-    /** Android 14's short-service time limit. */
-    @RequiresApi(34)
-    override fun onTimeout(startId: Int, fgsType: Int) {
-        stopSelf(startId)
-        ModelDownloads.pause(this)
-    }
-
-    override fun onDestroy() {
-        if (ModelDownloads.isRunning()) ModelDownloads.pause(this)
-        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        super.onDestroy()
-    }
-
-    override fun onBind(intent: Intent?): IBinder? = null
 }
 
 /** The notification's Pause button. */

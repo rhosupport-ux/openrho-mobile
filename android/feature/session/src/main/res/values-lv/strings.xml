@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Izvēlies, kur sākt sesiju</string>
     <string name="session_draft_computer_choose">Izvēlies serveri</string>
+    <string name="session_place_copy">Kopēt ceļu</string>
+    <string name="session_place_whole">Rādīt visu ceļu</string>
+    <string name="session_place_search">Meklējiet vai ielīmējiet ceļu</string>
+    <string name="session_place_open_path">Atvērt %1$s</string>
     <string name="session_project_choose_folder">Izvēlēties mapi…</string>
     <string name="session_project_all_projects">Visi projekti</string>
     <string name="session_project_selected_description">Atlasīts</string>
@@ -149,9 +153,9 @@
     <string name="session_menu_thinking_hidden">Paslēpta</string>
     <string name="session_guard_menu_title">Kā brīvi darboties?</string>
     <string name="session_guard_mode_ask">Jautā pirms</string>
-    <string name="session_guard_mode_big">Jautā par lielām lietām</string>
-    <string name="session_guard_mode_go">Tālāk</string>
-    <string name="session_guard_go_sign_description">Tālāk ir ieslēgts. Nekas netiek jautāts. Pieskaries, lai atkārtoti jautātu par lielām lietām.</string>
+    <string name="session_guard_mode_big">Jautāt pirms lielām izmaiņām</string>
+    <string name="session_guard_mode_go">Pilna piekļuve</string>
+    <string name="session_guard_go_sign_description">Pilna piekļuve ir ieslēgta. Nekas netiek jautāts. Pieskaries, lai pirms lielām izmaiņām atkal jautātu.</string>
     <string name="session_guard_switch_on_computer">Ieslēdz to savā datorā</string>
     <string name="session_read_answers_aloud">Lasīt atbildes balsī</string>
     <string name="session_export">Eksportēt</string>

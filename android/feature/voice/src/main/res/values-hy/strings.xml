@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Ձայնային զանգ</string>
     <string name="voice_floating_orb_show_controls">Ցույց տալ զանգի կառավարումը</string>
     <string name="voice_floating_end_description">Ավարտել ձայնային զանգը</string>
-    <string name="voice_floating_control_placeholder_state">Այս նախատիպում հասանելի չէ</string>
     <string name="voice_floating_duration_description">Զանգի տևողությունը</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Փոքրացնել</string>
     <string name="voice_mute">Լռեցնել</string>
     <string name="voice_unmute">Միացնել ձայնը</string>
-    <string name="voice_stage_pause">Դադարեցնել</string>
-    <string name="voice_stage_camera">Տեսախցիկ</string>
     <string name="voice_transcript_empty">Ինչ-որ բան ասեք ձեր նիստին։</string>
     <string name="voice_transcript_you">Դուք</string>
     <string name="voice_transcript_user_line_description">Դուք՝ %1$s</string>
@@ -102,7 +99,7 @@
     <string name="voice_provider_place_phone">Այս հեռախոսը</string>
     <string name="voice_provider_place_tablet">Այս պլանշետը</string>
     <string name="voice_provider_brand_computer_account">Ձեր համակարգչի հաշիվը</string>
-    <string name="voice_provider_brand_openai_account">Ձեր OpenAI հաշիվը</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s՝ %2$s-ում</string>
     <string name="voice_provider_subtitle">%1$s-ում</string>
     <string name="voice_provider_key_row_title">%1$s-ի բանալի</string>

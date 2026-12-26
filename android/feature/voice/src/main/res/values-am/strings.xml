@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">የድምፅ ጥሪ</string>
     <string name="voice_floating_orb_show_controls">የጥሪውን መቆጣጠሪያዎች አሳይ</string>
     <string name="voice_floating_end_description">የድምፅ ጥሪ ጨርስ</string>
-    <string name="voice_floating_control_placeholder_state">በዚህ የሙከራ ስሪት አይገኝም</string>
     <string name="voice_floating_duration_description">የጥሪ ቆይታ</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">አሳንስ</string>
     <string name="voice_mute">ድምፅ አጥፋ</string>
     <string name="voice_unmute">ድምፅ ክፈት</string>
-    <string name="voice_stage_pause">ለአፍታ አቁም</string>
-    <string name="voice_stage_camera">ካሜራ</string>
     <string name="voice_transcript_empty">ለክፍለ ጊዜዎ የሆነ ነገር ይናገሩ።</string>
     <string name="voice_transcript_you">እርስዎ</string>
     <string name="voice_transcript_user_line_description">እርስዎ፦ %1$s</string>
@@ -102,7 +99,7 @@
     <string name="voice_provider_place_phone">ይህ ስልክ</string>
     <string name="voice_provider_place_tablet">ይህ ታብሌት</string>
     <string name="voice_provider_brand_computer_account">የእርስዎ አገልጋይ መለያ</string>
-    <string name="voice_provider_brand_openai_account">የእርስዎ OpenAI መለያ</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s በ%2$s ላይ</string>
     <string name="voice_provider_subtitle">በ%1$s ላይ</string>
     <string name="voice_provider_key_row_title">የ%1$s ቁልፍ</string>

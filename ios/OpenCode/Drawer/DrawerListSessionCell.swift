@@ -317,7 +317,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
 
     let config = UIImage.SymbolConfiguration(textStyle: .caption2)
     dot.image = UIImage(systemName: "circle.fill", withConfiguration: config)?.withRenderingMode(.alwaysTemplate)
-    dot.tintColor = tintColor
+    dot.tintColor = ThemePalette.uiSignal
     let change = { self.dot.alpha = row.indicator == .unread ? 1 : 0 }
     // The dot arrives on `Motion.microIn` and leaves on `microOut`,
     // cross-fading (`Motion.reduced`) under Reduce Motion.

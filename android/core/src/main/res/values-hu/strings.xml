@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Rendszer</string>
+    <string name="core_theme_violet_title">Ibolya</string>
     <string name="core_theme_graphite_title">Grafit</string>
     <string name="core_theme_pink_title">Rózsaszín</string>
     <string name="core_theme_clear_title">Tiszta színek</string>

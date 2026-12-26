@@ -119,6 +119,10 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         val connectedAt: Instant? = null,
         /** The target the model was configured with when the call started. */
         val startedTarget: VoiceWorkTarget? = null,
+        /** Settings › Voice as the call read it when it started ([CallSettings.changes]). */
+        val startedSettings: CallSettings? = null,
+        /** The stage the call stood on when its gear opened Settings: back there when Settings closes. */
+        val stageBeforeSettings: FloatingCallStage? = null,
         /** The page the model was told about when the call started. */
         val startedViewing: VoiceViewingPage? = null,
         /**
@@ -654,6 +658,19 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
          */
         data object StartIfNeeded : Action
         data object RejoinTapped : Action
+
+        /** The call card's gear: Settings › Voice, the call going on as the orb. */
+        data object SettingsTapped : Action
+
+        /** Settings closed: a call its gear opened it from stands where it stood. */
+        data object SettingsClosed : Action
+
+        /** Settings › Voice, after a change that waits for the next call: hang up and call again in the same chat. */
+        data object RestartTapped : Action
+
+        /** The restarted call's audio is down: its next call starts, unless it was ended meanwhile. */
+        data object RestartReady : Action
+
         /** A failed call's Try Again. */
         data object TryAgainTapped : Action
         data object CallDropped : Action
@@ -993,6 +1010,34 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 val next = state.copy(previousEndedAt = dependency(DateClient).now(), captions = emptyList()).clearLiveReply()
                 Reduced(next, Effect.send(Action.Start))
             }
+
+            Action.SettingsTapped -> Reduced(
+                state.copy(
+                    stageBeforeSettings = state.floatingStage.stage,
+                    floatingStage = state.floatingStage.copy(dragTarget = null, stage = FloatingCallStage.orb),
+                ),
+                Effect.send(Action.Delegate(DelegateAction.OpenVoiceSettings(VoiceSettingsPage.voice))),
+            )
+
+            Action.SettingsClosed -> {
+                val stage = state.stageBeforeSettings ?: return Reduced(state)
+                val next = state.copy(stageBeforeSettings = null)
+                if (state.phase.isTerminal || state.floatingStage.isHeld || state.floatingStage.stage != FloatingCallStage.orb) return Reduced(next)
+                Reduced(next.copy(floatingStage = state.floatingStage.copy(stage = stage)))
+            }
+
+            Action.RestartTapped -> {
+                if (state.phase.isTerminal) return Reduced(state)
+                CallTrigger.Restart.log()
+                // As a hang-up and a rejoin, without the orb leaving in between: the new call's
+                // instructions carry this call's tail as the previous call.
+                val finished = finish(state, State.Phase.Dropped)
+                val next = finished.state.withPhase(State.Phase.Connecting)
+                    .copy(previousEndedAt = dependency(DateClient).now(), captions = emptyList(), connectedAt = null, startedSettings = null)
+                Reduced(next, Effect.merge(finished.effect, Effect.concatenate(Effect.run { voiceCall.end() }, Effect.send(Action.RestartReady))))
+            }
+
+            Action.RestartReady -> if (state.phase.isTerminal) Reduced(state) else Reduced(state, Effect.send(Action.Start))
 
             is Action.CallEnded -> {
                 if (state.phase.isTerminal) return Reduced(state)
@@ -1523,7 +1568,8 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             liveAssistantItemID = state.liveAssistantItemID,
             liveAssistantText = state.liveAssistantText,
             moveReason = state.moveReason,
-            isTerminal = state.phase.isTerminal,
+            // A restart goes straight on to the next call: this one's log is finished here.
+            isTerminal = state.phase.isTerminal || action == Action.RestartTapped,
         )
         val finished = logging.apply(snapshot, loggingEvent(action))
         return if (finished) state.copy(callLogID = null) else state

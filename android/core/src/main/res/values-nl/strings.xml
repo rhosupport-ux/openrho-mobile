@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Systeem</string>
+    <string name="core_theme_violet_title">Violet</string>
     <string name="core_theme_graphite_title">Graphiet</string>
     <string name="core_theme_pink_title">Roze</string>
     <string name="core_theme_clear_title">Heldere kleuren</string>

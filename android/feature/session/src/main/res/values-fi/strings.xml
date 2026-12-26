@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Pysäytetty: ei krediittiä</string>
     <string name="session_state_stopped_limit">Pysäytetty: tilausraja</string>
     <string name="session_state_stopped_by_you">Pysäytetty: sinä</string>
-    <string name="session_state_unknown">Ei tiedossa</string>
+    <string name="session_state_unknown">Tuntematon</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Suljettu</string>
@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Valitse, mistä keskustelu alkaa</string>
     <string name="session_draft_computer_choose">Valitse tietokone</string>
+    <string name="session_place_copy">Kopioi polku</string>
+    <string name="session_place_whole">Näytä koko polku</string>
+    <string name="session_place_search">Hae tai liitä polku</string>
+    <string name="session_place_open_path">Avaa %1$s</string>
     <string name="session_project_choose_folder">Valitse kansio…</string>
     <string name="session_project_all_projects">Kaikki projektit</string>
     <string name="session_project_selected_description">Valittu</string>
@@ -147,9 +151,9 @@
     <string name="session_menu_thinking_hidden">Piilotettu</string>
     <string name="session_guard_menu_title">Kuinka vapaasti se työskentelee?</string>
     <string name="session_guard_mode_ask">Kysy ensin</string>
-    <string name="session_guard_mode_big">Kysy isoista asioista</string>
-    <string name="session_guard_mode_go">Tee vain</string>
-    <string name="session_guard_go_sign_description">Tee vain -tila on päällä. Mitään ei kysytä. Napauta, jos haluat taas kysymykset isoista asioista.</string>
+    <string name="session_guard_mode_big">Kysy ennen isoja muutoksia</string>
+    <string name="session_guard_mode_go">Täydet oikeudet</string>
+    <string name="session_guard_go_sign_description">Täydet oikeudet on päällä. Mitään ei kysytä. Napauta, jos haluat taas kysymyksen ennen isoja muutoksia.</string>
     <string name="session_guard_switch_on_computer">Kytke se päälle tietokoneellasi</string>
     <string name="session_read_answers_aloud">Lue vastaukset ääneen</string>
     <string name="session_export">Vie</string>

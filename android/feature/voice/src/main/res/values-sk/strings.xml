@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Hlasový hovor</string>
     <string name="voice_floating_orb_show_controls">Zobraziť ovládanie hovoru</string>
     <string name="voice_floating_end_description">Ukončiť hlasový hovor</string>
-    <string name="voice_floating_control_placeholder_state">V tomto prototype nie je dostupné</string>
     <string name="voice_floating_duration_description">Trvanie hovoru</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimalizovať</string>
     <string name="voice_mute">Stlmiť</string>
     <string name="voice_unmute">Zrušiť stlmenie</string>
-    <string name="voice_stage_pause">Pozastaviť</string>
-    <string name="voice_stage_camera">Fotoaparát</string>
     <string name="voice_transcript_empty">Povedzte niečo svojmu agentovi.</string>
     <string name="voice_transcript_you">Vy</string>
     <string name="voice_transcript_user_line_description">Vy: %1$s</string>
@@ -106,7 +103,7 @@
     <string name="voice_provider_place_phone">Tento telefón</string>
     <string name="voice_provider_place_tablet">Tento tablet</string>
     <string name="voice_provider_brand_computer_account">Účet na vašom počítači</string>
-    <string name="voice_provider_brand_openai_account">Váš účet OpenAI</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
     <string name="voice_provider_key_row_title">Kľúč %1$s</string>

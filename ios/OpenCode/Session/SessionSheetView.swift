@@ -75,6 +75,9 @@ private struct SessionSheetContent: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
         hero
+        if let session, session.agent != ChatSideModel.chatAgent, !session.directory.isEmpty {
+          PlacePath(path: session.directory) { store.send(.copyTextTapped($0)) }
+        }
         tiles
         detailsCard
         if !sheet.timers.isEmpty {
@@ -131,7 +134,7 @@ private struct SessionSheetContent: View {
   }
 
   private var statusText: String {
-    // The list's own words; what nobody said is "Not known".
+    // The list's own words; what nobody said is "Unknown".
     AgentState(
       waitsForYou: status == .waiting, isRunning: status == .working, reported: session?.reported,
       pushed: store.pushedWork?.items.first { $0.sessionID == session?.id }?.sign, speaks: true
@@ -193,25 +196,19 @@ private struct SessionSheetContent: View {
   @ViewBuilder
   private var locationLine: some View {
     if let session {
-      let name = context.project?.name ?? URL(fileURLWithPath: session.directory).lastPathComponent
+      let name = ChatPlace(directory: session.directory, project: context.project).folder ?? ""
       VStack(alignment: .leading, spacing: 3) {
         if sheet.autoRenameFailed {
           Text("Couldn’t rename")
             .font(.footnote)
             .foregroundStyle(.secondary)
         }
-        HStack(alignment: .firstTextBaseline, spacing: 7) {
-          Text(name)
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
-            .layoutPriority(1)
-          Text(SessionSheetFormat.displayPath(session.directory))
-            .font(.footnote)
-            .foregroundStyle(.tertiary)
-            .lineLimit(1)
-            .truncationMode(.head)
-        }
+        // Its path stands below the title, where a press can show it whole and copy it.
+        Text(name)
+          .font(.subheadline)
+          .foregroundStyle(.secondary)
+          .lineLimit(1)
+          .truncationMode(.middle)
       }
       .accessibilityElement(children: .combine)
       .accessibilityIdentifier("session-sheet-location")
@@ -567,22 +564,6 @@ struct ModelLevelBars: View {
     }
     .frame(height: height, alignment: .bottom)
     .accessibilityHidden(true)
-  }
-}
-
-/// How the sheet writes what it shows.
-enum SessionSheetFormat {
-  /// A home directory reads as `~`: `/Users/kit/code/app` is `~/code/app`.
-  static func displayPath(_ directory: String) -> String {
-    let parts = directory.split(separator: "/", omittingEmptySubsequences: false)
-    let homeDepth: Int? = switch (parts.count > 1 ? parts[1] : "") {
-    case "Users", "home": parts.count > 2 && !parts[2].isEmpty ? 3 : nil
-    case "root": 2
-    default: nil
-    }
-    guard let homeDepth else { return directory }
-    let rest = parts.dropFirst(homeDepth).joined(separator: "/")
-    return rest.isEmpty ? "~" : "~/" + rest
   }
 }
 

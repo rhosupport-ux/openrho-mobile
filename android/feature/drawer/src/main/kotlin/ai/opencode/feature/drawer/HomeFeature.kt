@@ -498,6 +498,12 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
          */
         fun showingSettings(voicePage: VoiceSettingsPage? = null): State {
             val next = copy(settingsVoicePage = voicePage)
+            // A running call's gear: Voice itself is the page Settings shows, so one Back is back at the call.
+            if (sessionDetail?.voice?.stageBeforeSettings != null) {
+                val voice = SettingsFeature.State.Root.voice
+                val shown = settings ?: return next.presentingSettings(SettingsFeature.State(server = server, root = voice))
+                return next.copy(settings = SettingsFeature().reduce(shown, SettingsFeature.Action.ShowSettingsRoot).state.copy(root = voice))
+            }
             val shown = settings ?: return next.presentingSettings(SettingsFeature.State(server = server, path = voiceSettingsPath(voicePage)))
             if (shown.root != SettingsFeature.State.Root.whatsNew) return next
             val root = SettingsFeature().reduce(shown, SettingsFeature.Action.ShowSettingsRoot).state

@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Un sì vale una volta sola, o per tutta questa chat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Mostra sempre esattamente cosa consenti e dove.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Un no porta con sé una parola: scrivi cosa dovrebbe fare invece.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Impostazioni › Cosa può fare elenca tutti i sì permanenti. Ritira uno con un tocco.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Impostazioni › Autorizzazioni elenca tutte le autorizzazioni permanenti. Revocane una con un tocco.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Serve OpenRho 2.6 sul computer.</string>
     <string name="settings_whatsnew_entry_big_things_example">Chiedi all\'agente di eliminare una cartella e guarda la scheda</string>
 

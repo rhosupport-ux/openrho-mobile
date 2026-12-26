@@ -109,12 +109,15 @@ import ai.opencode.feature.drawer.catchup.CatchUpDisposition
  * [SidebarMetrics.minimumWindowHeight] tall lists the sessions in a sidebar beside the session;
  * anything smaller slides the phone's drawer under it. Per-frame drawer motion never recomposes
  * this view: the container's plain objects own it, and only settled open/shut reaches the reducer.
+ *
+ * @param floatsCall false: somebody else mounts [HomeFloatingCallWindow], over more than Home.
  */
 @Composable
 fun HomeView(
     store: StoreOf<HomeFeature.State, HomeFeature.Action>,
     modifier: Modifier = Modifier,
     initiallyOpenDrawer: Boolean = false,
+    floatsCall: Boolean = true,
 ) {
     val view = rememberHomeViewState(store, initiallyOpenDrawer)
     val reducedMotion = rememberReduceMotion()
@@ -149,7 +152,7 @@ fun HomeView(
         }
     }
     HomeSettingsBack(store)
-    HomeFloatingCallWindow(store)
+    if (floatsCall) HomeFloatingCallWindow(store)
     HomeLifecycle(store, view)
     // Hosted on Home, so deletes from the session's own menu confirm too.
     HomeDeleteConfirmation(store)
@@ -299,10 +302,15 @@ private const val ANSWERED_CARD_PAUSE = 450L
  * fades the orb.
  */
 @Composable
-private fun HomeFloatingCallWindow(store: StoreOf<HomeFeature.State, HomeFeature.Action>) {
+fun HomeFloatingCallWindow(store: StoreOf<HomeFeature.State, HomeFeature.Action>) {
     val call = rememberHomeCall(store)
     val showsCard = call?.observe { it.phase.showsCard }?.value
     FloatingCallWindow(if (call != null && showsCard == false) call else null)
+    // However Settings closes, a call whose gear opened it stands where it stood.
+    val showsSettings by store.observe { it.isSettingsShown }
+    LaunchedEffect(showsSettings) {
+        if (!showsSettings && call != null) call.send(VoiceFeature.Action.SettingsClosed)
+    }
 }
 
 /**

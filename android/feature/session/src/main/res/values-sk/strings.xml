@@ -104,6 +104,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vyberte, kde začne čat</string>
     <string name="session_draft_computer_choose">Vybrať počítač</string>
+    <string name="session_place_copy">Kopírovať cestu</string>
+    <string name="session_place_whole">Zobraziť celú cestu</string>
+    <string name="session_place_search">Hľadajte alebo vložte cestu</string>
+    <string name="session_place_open_path">Otvoriť %1$s</string>
     <string name="session_project_choose_folder">Vybrať priečinok…</string>
     <string name="session_project_all_projects">Všetky projekty</string>
     <string name="session_project_selected_description">Vybrané</string>
@@ -151,9 +155,9 @@
     <string name="session_menu_thinking_hidden">Skryté</string>
     <string name="session_guard_menu_title">Ako voľne môže pracovať?</string>
     <string name="session_guard_mode_ask">Najprv sa opýtať</string>
-    <string name="session_guard_mode_big">Pýtať sa na dôležité veci</string>
-    <string name="session_guard_mode_go">Bez pýtania</string>
-    <string name="session_guard_go_sign_description">Režim Bez pýtania je zapnutý. Na nič sa nepýta. Ťuknutím znova zapnete pýtanie sa na dôležité veci.</string>
+    <string name="session_guard_mode_big">Pýtať sa pred veľkými zmenami</string>
+    <string name="session_guard_mode_go">Plný prístup</string>
+    <string name="session_guard_go_sign_description">Plný prístup je zapnutý. Na nič sa nepýta. Ťuknutím sa bude znova pýtať pred veľkými zmenami.</string>
     <string name="session_guard_switch_on_computer">Zapnite to na svojom počítači</string>
     <string name="session_read_answers_aloud">Čítať odpovede nahlas</string>
     <string name="session_export">Exportovať</string>

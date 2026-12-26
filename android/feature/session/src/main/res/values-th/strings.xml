@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">เลือกจุดเริ่มต้นของแชท</string>
     <string name="session_draft_computer_choose">เลือกคอมพิวเตอร์</string>
+    <string name="session_place_copy">คัดลอกเส้นทาง</string>
+    <string name="session_place_whole">แสดงเส้นทางทั้งหมด</string>
+    <string name="session_place_search">ค้นหา หรือวางเส้นทาง</string>
+    <string name="session_place_open_path">เปิด %1$s</string>
     <string name="session_project_choose_folder">เลือกโฟลเดอร์…</string>
     <string name="session_project_all_projects">ทุกโปรเจกต์</string>
     <string name="session_project_selected_description">เลือกแล้ว</string>
@@ -145,9 +149,9 @@
     <string name="session_menu_thinking_hidden">ซ่อน</string>
     <string name="session_guard_menu_title">ให้ทำงานอิสระแค่ไหน?</string>
     <string name="session_guard_mode_ask">ถามฉันก่อน</string>
-    <string name="session_guard_mode_big">ถามเรื่องสำคัญ</string>
-    <string name="session_guard_mode_go">ลุยเลย</string>
-    <string name="session_guard_go_sign_description">เปิดโหมดลุยเลยอยู่ จะไม่มีการถาม แตะเพื่อให้ถามเรื่องสำคัญอีกครั้ง</string>
+    <string name="session_guard_mode_big">ถามก่อนการเปลี่ยนแปลงครั้งใหญ่</string>
+    <string name="session_guard_mode_go">สิทธิ์เต็มรูปแบบ</string>
+    <string name="session_guard_go_sign_description">“สิทธิ์เต็มรูปแบบ” เปิดอยู่ จะไม่มีการถาม แตะเพื่อให้ถามอีกครั้งก่อนการเปลี่ยนแปลงครั้งใหญ่</string>
     <string name="session_guard_switch_on_computer">เปิดใช้งานที่คอมพิวเตอร์ของคุณ</string>
     <string name="session_read_answers_aloud">อ่านคำตอบออกเสียง</string>
     <string name="session_export">ส่งออก</string>

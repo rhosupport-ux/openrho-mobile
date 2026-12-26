@@ -518,7 +518,7 @@ extension ComposerTrailingControl {
     switch self {
     case .send: .send
     case .stop, .endCall: .stop
-    case .talk: .voice
+    case .talk: .call
     case .mic: nil
     }
   }
@@ -561,7 +561,7 @@ struct ComposerControls: Equatable {
   var secondaryMic: MicPlacement
   var dictation: DictationControls?
 
-  /// Empty and idle, Talk (the wave) stands in Send's place with dictation
+  /// Empty and idle, Talk (the phone) stands in Send's place with dictation
   /// beside it, and turns into Send as you type; during a run Stop takes the
   /// place, and on a call End does. Where no talk is offered (an attachment
   /// that failed, a call still landing) a dimmed Send holds the place.

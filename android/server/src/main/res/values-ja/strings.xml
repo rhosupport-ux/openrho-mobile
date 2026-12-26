@@ -64,6 +64,12 @@
     <string name="server_error_chat_connectors_unsupported">このパソコンにはチャットのコネクタがありません。このパソコンのOpenRhoを更新してください。</string>
     <string name="server_error_archiving_unsupported">このパソコンはまだアーカイブできません。このパソコンのOpenRhoを更新してください。</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">あなたのホームフォルダ</string>
+    <string name="server_place_none">フォルダを選択</string>
+    <string name="server_place_gone">このフォルダはなくなりました。別のフォルダを選んでください。</string>
+    <string name="server_place_on">%2$sの%1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRhoにはローカルネットワーク上のデバイスへの接続が許可されていません。設定でOpenRhoの「付近のデバイス」を許可してから、もう一度試してください。</string>
 

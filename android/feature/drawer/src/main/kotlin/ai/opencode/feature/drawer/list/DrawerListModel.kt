@@ -20,6 +20,7 @@ import ai.opencode.feature.drawer.style.DrawerSectionHeaderKind
 import ai.opencode.feature.session.state.AgentState
 import ai.opencode.feature.session.words
 import ai.opencode.server.CachedHomeSnapshot
+import ai.opencode.server.ChatPlace
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.chat.CHAT_AGENT
 import ai.opencode.server.friendlyName
@@ -128,16 +129,23 @@ data class DrawerListRow(
     /** The row's project among every listed server's. */
     val groupID: String? get() = project?.let { if (remote) server.persistenceID + "|" + it.id else it.id }
 
+    /** The folder it runs in; nothing for a Chat chat, and nothing said twice under its own project's header. */
+    val place: String?
+        get() = when {
+            session.agent == CHAT_AGENT || session.directory.isEmpty() || (grouped && project?.directory == session.directory) -> null
+            else -> ChatPlace(session.directory, project = project?.takeIf { it.directory == session.directory }?.name).folder
+        }
+
     /**
-     * The small line under the title: what it does, who started it, its model, what became of its work, as on the desktop. In a
+     * The small line under the title: what it does, where, who started it, its model, what became of its work, as on the desktop. In a
      * narrow row the end gives way first. The sign says the same as "Merged" or "Pull request open", only more
-     * exactly, and more than "Not known".
+     * exactly, and more than "Unknown".
      */
     val detail: List<String>
         get() {
             val saidBySign = sign != null && state?.name in setOf(AgentState.Name.Merged, AgentState.Name.PullRequestOpen, AgentState.Name.Unknown)
             val startedBy = session.startedBy?.let { localized(R.string.drawer_row_started_by, it) }
-            return listOfNotNull(state?.takeUnless { saidBySign }?.words(), startedBy, model, sign?.let { localized(it.words) })
+            return listOfNotNull(state?.takeUnless { saidBySign }?.words(), place, startedBy, model, sign?.let { localized(it.words) })
         }
 
     /** TalkBack's state for the row. */

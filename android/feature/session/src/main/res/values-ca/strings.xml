@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Tria on comença el xat</string>
     <string name="session_draft_computer_choose">Tria l\'ordinador</string>
+    <string name="session_place_copy">Copia el camí</string>
+    <string name="session_place_whole">Mostra el camí sencer</string>
+    <string name="session_place_search">Cerca o enganxa un camí</string>
+    <string name="session_place_open_path">Obre %1$s</string>
     <string name="session_project_choose_folder">Tria una carpeta…</string>
     <string name="session_project_all_projects">Tots els projectes</string>
     <string name="session_project_selected_description">Seleccionada</string>
@@ -149,9 +153,9 @@
     <string name="session_menu_thinking_hidden">Ocult</string>
     <string name="session_guard_menu_title">Amb quanta llibertat pot treballar?</string>
     <string name="session_guard_mode_ask">Pregunta\'m primer</string>
-    <string name="session_guard_mode_big">Pregunta per a coses importants</string>
-    <string name="session_guard_mode_go">Endavant</string>
-    <string name="session_guard_go_sign_description">«Endavant» està activat. No es demana res. Toca per tornar a rebre preguntes sobre coses importants.</string>
+    <string name="session_guard_mode_big">Pregunta abans de grans canvis</string>
+    <string name="session_guard_mode_go">Accés complet</string>
+    <string name="session_guard_go_sign_description">L\'accés complet està activat. No es demana res. Toca perquè torni a preguntar abans de grans canvis.</string>
     <string name="session_guard_switch_on_computer">Activa-ho al teu ordinador</string>
     <string name="session_read_answers_aloud">Llegeix les respostes en veu alta</string>
     <string name="session_export">Exporta</string>
@@ -350,9 +354,9 @@
     <string name="session_stop_description">Atureu-vos</string>
     <string name="session_talk_title">Parla amb Rho</string>
     <string name="session_talk_how">Digues el que vulguis i fes una pausa: Rho et respondrà en veu alta. Parla-li a sobre o toca la bola per aturar-lo.</string>
-    <string name="session_talk_stays_here">Gratuït, no cal cap tecla. La teva veu es queda en aquest dispositiu; només les paraules van a aquest xat.</string>
-    <string name="session_talk_leaves">No cal cap tecla. Aquest dispositiu encara no pot convertir la veu en paraules per si sol en la teva llengua, així que el seu servei de veu ho fa als servidors del fabricant. Les paraules van a aquest xat.</string>
-    <string name="session_talk_needs_key">La veu que has triat encara no té cap tecla. Mentrestant, pots parlar de franc.</string>
+    <string name="session_talk_stays_here">Gratuït, no cal cap clau. La teva veu es queda en aquest dispositiu; només les paraules van a aquest xat.</string>
+    <string name="session_talk_leaves">No cal cap clau. Aquest dispositiu encara no pot convertir la veu en paraules per si sol en la teva llengua, així que el seu servei de veu ho fa als servidors del fabricant. Les paraules van a aquest xat.</string>
+    <string name="session_talk_needs_key">La veu que has triat encara no té cap clau. Mentrestant, pots parlar de franc.</string>
     <string name="session_talk_needs_update">La veu que has triat necessita un OpenRho més nou al teu ordinador. Mentrestant, pots parlar gratuïtament.</string>
     <string name="session_talk_start">Comença a parlar</string>
     <string name="session_start_voice_call_description">Inicia una trucada de veu</string>

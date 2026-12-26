@@ -89,16 +89,29 @@ nonisolated struct RhoOrbConfig: Equatable {
   }
 }
 
-/// Where the orb sits in its view, in points: its balls stay within `radius` of `center`.
+/// Which of our two orbs a call shows. Agents at work always show the dotted one.
+nonisolated enum CallOrb: Equatable, Sendable {
+  /// The dotted orb of agents at work (`RhoOrbAtWork`).
+  case dotted
+  /// A ball that fills its place, lit from inside (`LitOrb`).
+  case lit
+
+  /// The one switch: `.dotted` puts the call back to the orb it had.
+  static let shown = CallOrb.lit
+}
+
+/// Where the orb sits in its view, in points: it stays within `radius` of `center`.
 nonisolated struct RhoOrbBloom: Equatable, Sendable {
   var center: CGPoint
   var radius: CGFloat
   /// The orb fades out over `fade` points above this line.
   var bottom: CGFloat = .greatestFiniteMagnitude
   var fade: CGFloat = 0.5
+  /// Dots from side to side of the lit orb: few on the small one, so each can be seen.
+  var across = 43
 }
 
-/// The call's orb, our own (`RhoOrbAtWork`), where `bloom` says. What it does
+/// The call's orb, our own (`CallOrb.shown`), where `bloom` says. What it does
 /// follows the call; how strongly it moves follows the voice that speaks. The
 /// call's words stand beside it, so VoiceOver skips it.
 struct RhoOrbView: View {
@@ -115,14 +128,9 @@ struct RhoOrbView: View {
     GeometryReader { proxy in
       let size = proxy.size
       let placed = bloom ?? RhoOrbBloom(
-        center: CGPoint(x: size.width / 2, y: size.height / 2), radius: min(size.width, size.height) / 2 * 0.86
+        center: CGPoint(x: size.width / 2, y: size.height / 2), radius: min(size.width, size.height) / 2 * 0.86, across: 27
       )
-      RhoOrbAtWork(
-        work == .interrupted && hasYielded ? .listening : work, size: placed.radius * 2, isMuted: config.isMuted,
-        showsWord: false, ink: ThemePalette.text, ball: ThemePalette.accent,
-        isHidden: isHidden || config.mood == .ended, level: voice
-      )
-      .orbAlone(size: placed.radius * 2)
+      orb(work == .interrupted && hasYielded ? .listening : work, placed)
       .position(placed.center)
       .mask { fade(placed, in: size) }
     }
@@ -134,6 +142,24 @@ struct RhoOrbView: View {
       hasYielded = true
     }
     .onAppear { RhoOrbTunables.register() }
+  }
+
+  @ViewBuilder
+  private func orb(_ work: RhoOrbState, _ placed: RhoOrbBloom) -> some View {
+    switch CallOrb.shown {
+    case .lit:
+      LitOrb(work: work, isMuted: config.isMuted, radius: placed.radius, across: placed.across, isHidden: isHidden) { [config] in
+        // A scripted scene has no voice: its light moves evenly.
+        config.scene != nil ? 0.3 : config.isMuted && !config.isSpeaking ? 0 : config.loudness
+      }
+    case .dotted:
+      RhoOrbAtWork(
+        work, size: placed.radius * 2, isMuted: config.isMuted,
+        showsWord: false, ink: ThemePalette.text, ball: ThemePalette.orb,
+        isHidden: isHidden || config.mood == .ended, level: voice
+      )
+      .orbAlone(size: placed.radius * 2)
+    }
   }
 
   /// Asked once per picture; nil (a scripted scene) moves evenly.

@@ -262,7 +262,7 @@
     <string name="composer_guard_level_live">เซิร์ฟเวอร์นี้ถูกทำเครื่องหมายเป็น Live: กำลังมีคนใช้งานอยู่ จึงต้องถามทุกครั้ง ไม่อนุญาตเสมอ</string>
     <string name="composer_guard_level_change">สามารถแก้ไข รีสตาร์ต และลบได้ที่นั่น</string>
     <string name="composer_guard_waits_since">รอมาตั้งแต่ %1$s</string>
-    <string name="composer_guard_allowed_from_now">อนุญาตตั้งแต่นี้ไป: %1$s ยกเลิกได้ในการตั้งค่า สิ่งที่ทำได้</string>
+    <string name="composer_guard_allowed_from_now">อนุญาตตั้งแต่นี้ไป: %1$s ยกเลิกได้ในการตั้งค่า หัวข้อ “สิทธิ์”</string>
     <string name="composer_guard_scope_selected">เลือกแล้ว</string>
     <string name="composer_guard_yes_once">ใช่ ครั้งเดียว</string>
     <string name="composer_guard_yes_chat">ใช่ ในแชทนี้</string>

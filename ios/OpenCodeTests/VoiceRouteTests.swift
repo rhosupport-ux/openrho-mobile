@@ -179,6 +179,7 @@ struct VoiceRouteTests {
     await store.send(.start) {
       $0.callLogID = logID
       $0.startedTarget = state.target
+      $0.startedSettings = .now
       $0.activeRoute = route
       $0.activeVoice = state.callVoice.resolved(for: engine)
       if engine != .grok {
@@ -260,6 +261,7 @@ struct VoiceRouteTests {
     }
     await store.send(.start) {
       $0.startedTarget = state.target
+      $0.startedSettings = .now
       $0.activeRoute = probing ? .server(.openAI(.gptLive)) : .phoneKey(.gptLive)
       $0.activeVoice = .marin
       $0.diagnosesFailure = true
