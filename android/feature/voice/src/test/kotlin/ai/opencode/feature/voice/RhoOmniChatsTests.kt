@@ -1,6 +1,7 @@
 // OpenRho origin: new test file for OpenRho's rhobear-omni voice engine.
 package ai.opencode.feature.voice
 
+import ai.opencode.feature.voice.VoiceFeatureTestSupport.receive
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
@@ -158,11 +159,13 @@ class RhoOmniChatsTests {
         store.exhaustive = false
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall("rpc_1", "chats.start", words("message" to "Write the invoice"))))
         // With words to send, nothing happens until they tap the button.
+        store.receive(VoiceFeature.Action.ChatAsked::class)
         eventually { answers.value.isNotEmpty() }
         assertEquals(emptyList<String>(), calls.value)
         assertEquals("rpc_1 ${RhoOmniChats.WAITING}", answers.value.first())
         // A second request leaves the card as it is, and a tap for another card does nothing.
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall("rpc_2", "chats.stop", words("chat" to "ses_new"))))
+        store.receive(VoiceFeature.Action.ChatAsked::class)
         eventually { answers.value.size == 2 }
         assertEquals("rpc_2 ${RhoOmniChats.failure(RhoOmniChats.BUSY)}", answers.value.last())
         store.send(VoiceFeature.Action.ChatAskConfirmed("rpc_2"))
