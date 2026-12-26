@@ -66,7 +66,16 @@ private val cardShape = RoundedCornerShape(18.dp)
 
 /** Home at rest: the board, a greeting, what waits for you and the box to ask in. */
 @Composable
-fun HomePage(listing: Listing, onMenu: (() -> Unit)?, onOpen: (ChatRow) -> Unit, onAsk: () -> Unit, modifier: Modifier = Modifier) {
+fun HomePage(
+    listing: Listing,
+    /** What their job would ask first; shown until there is a chat. */
+    firstJob: String?,
+    onFirstJob: (String) -> Unit,
+    onMenu: (() -> Unit)?,
+    onOpen: (ChatRow) -> Unit,
+    onAsk: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = OpenCodeTheme.colors
     val dark = colors.canvas.luminance() < 0.5f
     val hour = LocalTime.now().hour
@@ -101,6 +110,11 @@ fun HomePage(listing: Listing, onMenu: (() -> Unit)?, onOpen: (ChatRow) -> Unit,
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (row in listing.waiting()) Card(row, where = null) { onOpen(row) }
+                if (firstJob != null && listing.connected && listing.rows.isEmpty()) {
+                    OpenCodePrimaryButton(onClick = { onFirstJob(firstJob) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.app_places_first_job, firstJob), textAlign = TextAlign.Center)
+                    }
+                }
                 AskBox(stringResource(R.string.app_places_ask_rho), onAsk)
             }
         }
@@ -157,13 +171,16 @@ fun CodePage(
 
 /** Rho: what needs you and what is under way, across Chat and Code, and a box to ask in. Only real chats. */
 @Composable
-fun RhoPage(listing: Listing, onMenu: () -> Unit, onOpen: (ChatRow) -> Unit, onAsk: () -> Unit, modifier: Modifier = Modifier) {
+fun RhoPage(listing: Listing, onCall: (() -> Unit)?, onMenu: () -> Unit, onOpen: (ChatRow) -> Unit, onAsk: () -> Unit, modifier: Modifier = Modifier) {
     val rows = listing.rows.filter { it.needsYou || it.working || it.unread }
     val sections = byState(rows, Section.New)
     val line = stringResource(R.string.app_places_rho_line, listing.rows.count { it.needsYou }, listing.rows.count { it.working })
     val chat = stringResource(R.string.app_places_chat)
     val code = stringResource(R.string.app_places_code)
     Page(modifier, "Rho", line, onMenu, stringResource(R.string.app_places_ask_rho), onAsk) {
+        if (onCall != null) item(key = "call") {
+            OpenCodePrimaryButton(stringResource(R.string.app_places_call_rho), onCall, Modifier.fillMaxWidth())
+        }
         grouped(sections, onOpen) { row -> if (row.code) listOfNotNull(code, row.project).joinToString(", ") else chat }
         if (sections.isEmpty()) item { Note(stringResource(R.string.app_places_nothing_waits)) }
     }

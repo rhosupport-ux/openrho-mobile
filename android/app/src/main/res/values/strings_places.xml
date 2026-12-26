@@ -35,4 +35,6 @@
     <string name="app_places_earlier">Earlier</string>
     <string name="app_places_needs_computer">This needs your computer. Connect it once and it is here.</string>
     <string name="app_places_connect">Connect my computer</string>
+    <string name="app_places_first_job">Try: “%1$s”</string>
+    <string name="app_places_call_rho">Call Rho</string>
 </resources>

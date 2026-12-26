@@ -10,6 +10,8 @@ import ai.opencode.app.places.listing
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.HomeViewState
 import ai.opencode.feature.drawer.activeChatSide
+import ai.opencode.feature.drawer.drawerShowsCallButton
+import ai.opencode.feature.settings.start.firstJob
 import ai.opencode.feature.settings.places.EverythingView
 import ai.opencode.feature.settings.places.PlacesBar
 import ai.opencode.feature.settings.places.TileTarget
@@ -165,9 +167,15 @@ private fun Place(
         home.send(HomeFeature.Action.NewSessionTapped)
     }
     when (tab) {
-        StartFeature.Tab.Home -> HomePage(listing, menu, open, { ask(ChatSide.Chat) })
+        StartFeature.Tab.Home -> HomePage(
+            listing, firstJob(state.job), { home.send(HomeFeature.Action.NewSessionAsked(it)) }, menu, open, { ask(ChatSide.Chat) },
+        )
         StartFeature.Tab.Chat -> ChatPage(listing, menu, open, { ask(ChatSide.Chat) })
-        StartFeature.Tab.Rho -> RhoPage(listing, menu, open, { ask(ChatSide.Chat) })
+        StartFeature.Tab.Rho -> {
+            val canCall by home.observe { it.drawerShowsCallButton }
+            val call = { home.send(HomeFeature.Action.DrawerCallTapped); Unit }
+            RhoPage(listing, call.takeIf { canCall && listing.connected }, menu, open, { ask(ChatSide.Chat) })
+        }
         StartFeature.Tab.Code -> CodePage(
             listing, state.project, savedComputers, menu,
             onProject = { send(StartFeature.Action.ProjectPicked(it)) },

@@ -19,9 +19,7 @@ import ai.opencode.server.model.StartAnswers
  * onboarding's: [Request.Scan] hands over to its scanner.
  */
 class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
-    enum class Page { Open, Show, Choose, SignIn, Connect, Link }
-
-    enum class Scene { Job, Tools, Models, Keep, Hands, Server }
+    enum class Page { Open, Show, Choose, May, SignIn, Connect, Link }
 
     /** [Home] is the app at rest and stands in no place of the bar. */
     enum class Tab { Home, Chat, Rho, Code, Everything }
@@ -33,14 +31,10 @@ class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
 
     data class State(
         val page: Page = Page.Open,
-        val scene: Scene = Scene.Job,
-        /** The tool whose sample stands in the first scene and on Look Around. */
-        val tool: String = "imagine",
+        /** How they chose to start, waiting behind what the phone may do; null to look around. */
+        val after: Page? = null,
         /** Which sample of a tool shows; the one that fits their job until another is asked for. */
         val samples: Map<String, Int> = emptyMap(),
-        val brain: String = "ours",
-        /** Counts the taps on the laptop, so each one plays its message again. */
-        val sent: Int = 0,
         val tab: Tab = Tab.Home,
         /** A chat fills the screen; the bar has stepped away. */
         val inThread: Boolean = false,
@@ -87,15 +81,14 @@ class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
         data object Next : Action
         data object Back : Action
         data class JobPicked(val id: String) : Action
-        data class ToolPicked(val id: String) : Action
         data class SamplePicked(val tool: String, val index: Int) : Action
         data class ViewPicked(val id: String) : Action
         data class ModePicked(val mode: AppearanceColorScheme) : Action
         data class AboutTapped(val isOpen: Boolean) : Action
-        data class BrainPicked(val id: String) : Action
-        data object MessageSent : Action
         data class HandTapped(val name: String) : Action
         data object LookAroundTapped : Action
+        /** How to start: [page] to sign in or connect, null to look around. */
+        data class Chosen(val page: Page?) : Action
         data class TabPicked(val tab: Tab) : Action
         /** A chat was opened or started: it fills the screen. */
         data object ThreadOpened : Action
@@ -112,18 +105,22 @@ class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
     }
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
-        is Action.Go -> Reduced(state.copy(page = action.page, scene = if (action.page == Page.Show) Scene.Job else state.scene, isLookingAround = false))
+        is Action.Go -> Reduced(state.copy(page = action.page, isLookingAround = false))
 
-        Action.Next -> {
-            val next = Scene.entries.getOrNull(state.scene.ordinal + 1)
-            Reduced(if (next == null) state.copy(page = Page.Choose) else state.copy(scene = next))
+        Action.Next -> when {
+            state.page != Page.May -> Reduced(state.copy(page = Page.Choose))
+            state.after != null -> Reduced(state.copy(page = state.after, isLookingAround = false))
+            else -> lookAround(state)
         }
+
+        is Action.Chosen -> Reduced(state.copy(page = Page.May, after = action.page))
 
         Action.Back -> Reduced(
             when (state.page) {
                 Page.Open -> state
-                Page.Show -> Scene.entries.getOrNull(state.scene.ordinal - 1)?.let { state.copy(scene = it) } ?: state.copy(page = Page.Open)
-                Page.Choose -> state.copy(page = Page.Show, scene = Scene.entries.last())
+                Page.Show -> state.copy(page = Page.Open)
+                Page.Choose -> state.copy(page = Page.Show)
+                Page.May -> state.copy(page = Page.Choose)
                 // From the tabs, back to them.
                 Page.SignIn, Page.Connect ->
                     if (state.answers.value.lookedAround) state.copy(isLookingAround = true) else state.copy(page = Page.Choose)
@@ -145,19 +142,13 @@ class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
             selected(state)
         }
         is Action.AboutTapped -> Reduced(state.copy(isAboutOpen = action.isOpen))
-        is Action.ToolPicked -> selected(state.copy(tool = action.id))
         is Action.SamplePicked -> Reduced(state.copy(samples = state.samples + (action.tool to action.index)))
-        is Action.BrainPicked -> selected(state.copy(brain = action.id))
-        Action.MessageSent -> Reduced(state.copy(sent = state.sent + 1))
         is Action.HandTapped -> {
             state.answers.update { it.copy(hands = if (action.name in it.hands) it.hands - action.name else it.hands + action.name) }
             selected(state)
         }
 
-        Action.LookAroundTapped -> {
-            state.answers.update { it.copy(lookedAround = true) }
-            Reduced(state.copy(isLookingAround = true, tab = Tab.Everything, before = Tab.Chat, open = null, openCard = null, shelf = null))
-        }
+        Action.LookAroundTapped -> lookAround(state)
         // A place picked shows that place from its start; Everything's arrow, pressed again, goes back.
         is Action.TabPicked -> {
             val tab = if (action.tab == Tab.Everything && state.tab == Tab.Everything) state.before else action.tab
@@ -180,6 +171,11 @@ class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
         is Action.QueryChanged -> Reduced(state.copy(query = action.text))
         is Action.CardTapped -> Reduced(state.copy(openCard = action.id))
         is Action.Asked -> Reduced(if (action.request is Request.Ask) state.copy(tab = Tab.Chat, inThread = true, open = null, shelf = null, openCard = null) else state)
+    }
+
+    private fun lookAround(state: State): Reduced<State, Action> {
+        state.answers.update { it.copy(lookedAround = true) }
+        return Reduced(state.copy(isLookingAround = true, tab = Tab.Everything, before = Tab.Chat, open = null, openCard = null, shelf = null))
     }
 
     /** Said again under You, it replaces what the computers have heard. */
