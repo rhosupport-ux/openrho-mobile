@@ -1,12 +1,12 @@
 package ai.opencode.feature.voice
 
 import ai.opencode.core.R as CoreR
-import ai.opencode.core.ui.OpenCodeShape
-import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
+import ai.opencode.core.ui.OpenCodeShape
+import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.server.clienttools.ClientTool
 import ai.opencode.server.clienttools.ClientToolCall
@@ -21,18 +21,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,18 +53,21 @@ import androidx.compose.ui.unit.dp
 data class VoiceCallRows(
     val screen: ClientToolCall? = null,
     val link: ClientToolCall? = null,
+    /** What Rho wants to do to a chat: it waits for a tap. */
+    val ask: RhoOmniAsk? = null,
     /** Audio on the call: its row sits under any request. */
     val track: CallAudioTrack? = null,
 ) {
     /** The request on its row: one at a time, a screen request first. */
     val request: ClientToolCall? get() = screen ?: link
 
-    val isEmpty: Boolean get() = request == null && track == null
+    val isEmpty: Boolean get() = request == null && ask == null && track == null
 
     /** Whichever rows [live] has replace these; the rest stay, still drawn while they leave. */
     fun take(live: VoiceCallRows): VoiceCallRows {
         var next = this
         if (live.request != null) next = next.copy(screen = live.screen, link = live.link)
+        if (live.ask != null) next = next.copy(ask = live.ask)
         if (live.track != null) next = next.copy(track = live.track)
         return next
     }
@@ -67,6 +76,7 @@ data class VoiceCallRows(
     fun drop(missingFrom: VoiceCallRows): VoiceCallRows {
         var next = this
         if (missingFrom.request == null) next = next.copy(screen = null, link = null)
+        if (missingFrom.ask == null) next = next.copy(ask = null)
         if (missingFrom.track == null) next = next.copy(track = null)
         return next
     }
@@ -77,7 +87,7 @@ data class VoiceCallRows(
             if (state == null || state.phase.isTerminal) return VoiceCallRows()
             val screen = state.screenRequest.pending
             val link = if (screen == null) state.openLink.pending else null
-            return VoiceCallRows(screen = screen, link = link, track = state.callAudio.track)
+            return VoiceCallRows(screen = screen, link = link, ask = state.chatAsk, track = state.callAudio.track)
         }
     }
 }
@@ -123,11 +133,19 @@ fun VoiceCallRowsCard(store: VoiceStoreOf?, hidden: Boolean, reduceMotion: Boole
                         }
                     }
                 }
+                val ask = shown.ask
+                AnimatedVisibility(visible = live.ask != null, enter = enter, exit = exit) {
+                    if (ask == null) return@AnimatedVisibility
+                    Column {
+                        if (live.request != null) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                        ChatAskRow(ask, send)
+                    }
+                }
                 val track = shown.track
                 AnimatedVisibility(visible = live.track != null, enter = enter, exit = exit) {
                     if (track == null) return@AnimatedVisibility
                     Column {
-                        if (live.request != null) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                        if (live.request != null || live.ask != null) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                         CallAudioRow(track, isPaused, send)
                     }
                 }
@@ -198,6 +216,42 @@ private fun OpenLinkRow(request: ClientToolCall, send: (VoiceFeature.Action) -> 
             modifier = Modifier.semantics { testTag = "voice-open-link-open" },
             shape = OpenCodeShape.control,
         ) { Text(stringResource(R.string.voice_open_link_open)) }
+    }
+}
+
+/** “Send to “Roof”?”, the exact words, then Not now and Send. */
+@Composable
+private fun ChatAskRow(ask: RhoOmniAsk, send: (VoiceFeature.Action) -> Unit) {
+    val (title, yes) = when (ask.name) {
+        "chats.send" -> R.string.voice_chat_ask_send to R.string.voice_chat_ask_send_button
+        "chats.stop" -> R.string.voice_chat_ask_stop to R.string.voice_chat_ask_stop_button
+        else -> R.string.voice_chat_ask_start to R.string.voice_chat_ask_start_button
+    }
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).semantics { testTag = "voice-chat-ask" },
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            stringResource(title, ask.place), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        // Every word of it, however long: what is not read can't be said yes to.
+        ask.message?.let {
+            Text(
+                it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.heightIn(max = 160.dp).verticalScroll(rememberScrollState()),
+            )
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+            TextButton(onClick = { send(VoiceFeature.Action.ChatAskDeclined) }, modifier = Modifier.semantics { testTag = "voice-chat-ask-not-now" }) {
+                Text(stringResource(CoreR.string.common_not_now))
+            }
+            Button(
+                onClick = { send(VoiceFeature.Action.ChatAskConfirmed) },
+                modifier = Modifier.semantics { testTag = "voice-chat-ask-yes" },
+                shape = OpenCodeShape.control,
+            ) { Text(stringResource(yes)) }
+        }
     }
 }
 

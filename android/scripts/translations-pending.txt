@@ -195,5 +195,11 @@ transcript_step_using
 transcript_step_web
 transcript_step_write
 transcript_step_writing
+voice_chat_ask_send
+voice_chat_ask_send_button
+voice_chat_ask_start
+voice_chat_ask_start_button
+voice_chat_ask_stop
+voice_chat_ask_stop_button
 voice_key_source_rhobear_footer
 voice_key_source_rhobear_row_title

@@ -7,6 +7,9 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
+/** What Rho asked to do to a chat, waiting for the person's tap; [place] is the chat's title, or the folder of a new one. */
+data class RhoOmniAsk(val callID: String, val name: String, val arguments: JsonObject, val place: String, val message: String?)
+
 /**
  * What Rho can do with the person's chats while they talk. The hands are the delegator's own tools
  * ([VoiceDelegatorWorkspace]); this only puts Rho's words into theirs and back, so a chat is found,
@@ -21,6 +24,45 @@ object RhoOmniChats {
 
     /** Rho waits 12 seconds. */
     const val ANSWER_SECONDS = 11
+
+    /** Rho's answer while the card is up: his twelve seconds don't wait for a thumb. */
+    const val WAITING = "{\"status\":\"waiting_for_confirmation\",\"note\":\"Nothing is sent or stopped yet. The phone shows them the chat and the exact words; they have to tap the button.\"}"
+
+    /**
+     * Nothing is sent, started with words or stopped on Rho's word alone, so no text he read can do it
+     * either: what the phone shows first, or null when [name] changes nothing. What [run] then gets is
+     * what was shown.
+     *
+     * @throws OpenCodeClientError when the chat or the folder isn't there.
+     */
+    suspend fun askFirst(
+        callID: String,
+        name: String,
+        arguments: JsonObject,
+        directory: String,
+        tool: suspend (name: String, arguments: JsonObject) -> String,
+    ): RhoOmniAsk? {
+        suspend fun use(name: String, vararg pairs: Pair<String, String>): JsonElement {
+            val answer = VoiceWireJson.parseToJsonElement(tool(name, JsonObject(pairs.associate { it.first to JsonPrimitive(it.second) })))
+            (answer as? JsonObject)?.get("error")?.stringValue?.let { throw OpenCodeClientError(it) }
+            return answer
+        }
+        fun need(key: String): String = arguments[key]?.stringValue?.takeIf { it.isNotBlank() } ?: throw OpenCodeClientError("“$key” is missing.")
+        suspend fun title(): String {
+            val id = need("chat")
+            return (use("read_session", "session_id" to id) as? JsonObject)?.get("title")?.stringValue?.takeIf { it.isNotBlank() } ?: id
+        }
+        return when (name) {
+            "chats.send" -> need("message").let { RhoOmniAsk(callID, name, arguments, title(), it) }
+            "chats.stop" -> RhoOmniAsk(callID, name, arguments, title(), null)
+            "chats.start" -> arguments["message"]?.stringValue?.trim()?.ifEmpty { null }?.let { message ->
+                val folder = folder(arguments["folder"]?.stringValue?.trim()?.ifEmpty { null }, directory) { use("list_projects") }
+                val shown = folder.split('/', '\\').lastOrNull(String::isNotEmpty) ?: folder
+                RhoOmniAsk(callID, name, JsonObject(arguments + ("folder" to JsonPrimitive(folder))), shown, message)
+            }
+            else -> null
+        }
+    }
 
     /** @throws OpenCodeClientError with the tool's own reason. */
     suspend fun run(name: String, arguments: JsonObject, directory: String, tool: suspend (name: String, arguments: JsonObject) -> String): String {

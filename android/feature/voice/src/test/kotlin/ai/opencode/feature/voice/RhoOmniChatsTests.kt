@@ -45,6 +45,28 @@ class RhoOmniChatsTests {
         error.message
     }
 
+    private fun askFirst(name: String, arguments: JsonObject, vararg answers: Pair<String, String>): RhoOmniAsk? = runBlocking {
+        RhoOmniChats.askFirst("call", name, arguments, "/home/me/front") { tool, _ -> answers.toMap().getValue(tool) }
+    }
+
+    @Test fun nothingIsSentStartedOrStoppedBeforeTheChatAndTheWordsAreShown() {
+        val read = "read_session" to """{"title":"Roof","messages":[]}"""
+        val send = askFirst("chats.send", words("chat" to "a", "message" to "Order the tiles"), read)!!
+        assertEquals("Roof" to "Order the tiles", send.place to send.message)
+        val stop = askFirst("chats.stop", words("chat" to "a"), read)!!
+        assertEquals("Roof" to null, stop.place to stop.message)
+        val start = askFirst("chats.start", words("folder" to "house", "message" to "Check the gutter"), "list_projects" to """[{"name":"house","directory":"/home/me/house"}]""")!!
+        assertEquals("house" to "Check the gutter", start.place to start.message)
+        // The yes is for what was shown: the folder is settled before it is asked.
+        assertEquals("/home/me/house", start.arguments["folder"]?.stringValue)
+    }
+
+    @Test fun whatChangesNothingAsksNothing() {
+        for (name in listOf("chats.list", "chats.read", "chats.open")) assertEquals(null, askFirst(name, words("chat" to "a")))
+        assertEquals(null, askFirst("chats.start", words()))
+        assertEquals("There is no such chat.", refused { askFirst("chats.stop", words("chat" to "z"), "read_session" to """{"error":"There is no such chat."}""") })
+    }
+
     @Test fun aChatSaysWhetherItWorksWaitsOrAsks() {
         val rows = """[
             {"id":"a","title":"Roof","project":"house","working":true,"needs_input":false,"on_screen":true,"unread":false},

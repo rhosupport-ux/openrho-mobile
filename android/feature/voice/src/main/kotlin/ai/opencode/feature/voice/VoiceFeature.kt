@@ -104,6 +104,8 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         val screenRequest: VoiceScreenRequestFeature.State = VoiceScreenRequestFeature.State(),
         /** An agent asking to open a link on the phone (Open Links from Calls). */
         val openLink: VoiceOpenLinkFeature.State = VoiceOpenLinkFeature.State(),
+        /** What Rho asked to do to a chat and the person hasn't tapped yet; a newer one takes its place. */
+        val chatAsk: RhoOmniAsk? = null,
         /** Music or a clip an agent plays on the call (Audio in Calls). */
         val callAudio: VoiceCallAudioFeature.State = VoiceCallAudioFeature.State(),
         /** Another app or call took the audio; the bar shows a pause glyph until it's back. */
@@ -706,6 +708,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         data class DelegatorOpened(val session: OpenCodeSession, val toolID: String? = null) : Action
         data class DelegatorPinned(val session: OpenCodeSession, val pinned: Boolean) : Action
         data object DelegatorRequestedEnd : Action
+        data class ChatAsked(val ask: RhoOmniAsk) : Action
+        data object ChatAskConfirmed : Action
+        data object ChatAskDeclined : Action
 
         /** The delegator answered or dismissed a request in this session. */
         data class DelegatorSettledRequest(val sessionID: String) : Action
@@ -1274,6 +1279,22 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 Reduced(holdForClientToolCard(state, requested))
             }
 
+            is Action.ChatAsked ->
+                if (state.phase.isTerminal) Reduced(state)
+                else Reduced(holdForClientToolCard(state.copy(chatAsk = action.ask), requested = true))
+
+            Action.ChatAskDeclined -> Reduced(holdForClientToolCard(state.copy(chatAsk = null), requested = false))
+
+            Action.ChatAskConfirmed -> {
+                val ask = state.chatAsk ?: return Reduced(state)
+                delegateToDelegator(
+                    holdForClientToolCard(state.copy(chatAsk = null, replyWatch = state.replyWatch.noteUserActed()), requested = false),
+                    callID = ask.callID,
+                    chats = VoiceCallEvent.FunctionCall(ask.callID, ask.name, ask.arguments),
+                    confirmed = ask,
+                )
+            }
+
             is Action.CallAudio, is Action.FloatingStage, is Action.Delegate -> Reduced(state)
         }
     }
@@ -1519,6 +1540,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         next = next.copy(
             screenRequest = screen.state,
             openLink = link.state,
+            chatAsk = null,
             callAudio = audio.state,
             floatingStage = next.floatingStage.copy(isHeld = false),
         )

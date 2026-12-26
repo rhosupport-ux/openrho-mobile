@@ -153,6 +153,8 @@ internal fun VoiceFeature.delegateToDelegator(
     rawFraming: String? = null,
     /** Omni: Rho has thought already and names the one thing to do (`RhoOmniChats`). */
     chats: VoiceCallEvent.FunctionCall? = null,
+    /** The person tapped the card for it: Rho's [chats] call is done now. */
+    confirmed: RhoOmniAsk? = null,
 ): Reduced<State, Action> {
     val apiKey = state.activeEngine?.let { state.callAPIKey(it) }?.trim() ?: ""
     if (!onCall && chats == null && apiKey.isEmpty()) {
@@ -328,9 +330,20 @@ internal fun VoiceFeature.delegateToDelegator(
         val result: Result<VoiceDelegator.Outcome> = try {
             Result.success(
                 if (chats != null) {
-                    val output = chatsAnswer(chats, start.draftDirectory, workspace.tools)
+                    var asked: RhoOmniAsk? = null
+                    val output = chatsAnswer {
+                        val arguments = chats.arguments as? JsonObject ?: JsonObject(emptyMap())
+                        val tool: suspend (String, JsonObject) -> String = { name, given ->
+                            workspace.tools.run(VoiceDelegator.ToolCall(chats.callID, name, given.toString()))
+                        }
+                        if (confirmed == null) asked = RhoOmniChats.askFirst(chats.callID, chats.name, arguments, start.draftDirectory, tool)
+                        if (asked != null) RhoOmniChats.WAITING else RhoOmniChats.run(chats.name, arguments, start.draftDirectory, tool)
+                    }
                     if (isCancelled()) return@run
-                    voiceCall.completeFunction(callID, output)
+                    asked?.let { send(VoiceFeature.Action.ChatAsked(it)) }
+                    // Rho already heard that he waits; a tap that fails is news for him.
+                    if (confirmed == null) voiceCall.completeFunction(callID, output)
+                    else RhoOmniChats.problem(output)?.let { voiceCall.chatAnswered(confirmed.arguments["chat"]?.stringValue.orEmpty(), confirmed.place, "Not done: $it") }
                     VoiceDelegator.Outcome(reply = "", responseID = null, unanswered = tracked.toList(), spoken = true)
                 } else if (onCall) {
                     delegator.runOnCall(delegationID = callID, rounds = voiceCall.delegatorRounds, tools = workspace.tools)
@@ -353,10 +366,8 @@ internal fun VoiceFeature.delegateToDelegator(
 }
 
 /** Rho hears a reason in words, never silence: what went wrong is part of the answer. */
-private suspend fun chatsAnswer(call: VoiceCallEvent.FunctionCall, directory: String, tools: VoiceDelegatorTools): String = try {
-    RhoOmniChats.run(call.name, call.arguments as? JsonObject ?: JsonObject(emptyMap()), directory) { name, arguments ->
-        tools.run(VoiceDelegator.ToolCall(call.callID, name, arguments.toString()))
-    }
+private suspend fun chatsAnswer(answer: suspend () -> String): String = try {
+    answer()
 } catch (error: CancellationException) {
     throw error
 } catch (error: Exception) {
