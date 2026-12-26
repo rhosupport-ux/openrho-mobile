@@ -129,7 +129,7 @@ struct NowStepLine: View {
 }
 
 /// Green and red, only once the reader asked for them.
-private struct ChangeLines: View {
+struct ChangeLines: View {
   let changes: [StepLine.Change]
 
   var body: some View {
@@ -149,7 +149,7 @@ private struct ChangeLines: View {
   }
 }
 
-private struct QuietCounts: View {
+struct QuietCounts: View {
   let changed: (added: Int, removed: Int)
 
   var body: some View {

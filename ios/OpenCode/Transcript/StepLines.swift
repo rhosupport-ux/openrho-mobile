@@ -135,14 +135,7 @@ nonisolated struct StepLine: Equatable, Identifiable, Sendable {
     guard ["edit", "write", "patch", "apply_patch", "multiedit"].contains(call.name) else { return [] }
     var lines: [Change] = []
     if case let .array(files)? = call.metadata["files"] {
-      for patch in files.compactMap({ $0.object?["patch"]?.string }) {
-        var inHunk = false
-        for line in patch.split(separator: "\n", omittingEmptySubsequences: false) {
-          if line.hasPrefix("@@") { inHunk = true; continue }
-          guard inHunk, let mark = line.first, mark == "+" || mark == "-" else { continue }
-          lines.append(.init(added: mark == "+", text: String(line.dropFirst())))
-        }
-      }
+      lines = files.compactMap { $0.object?["patch"]?.string }.flatMap(patchLines)
     }
     if !lines.isEmpty { return lines }
     let input = call.input.object
@@ -155,6 +148,18 @@ nonisolated struct StepLine: Equatable, Identifiable, Sendable {
       return split(old).map { .init(added: false, text: $0) } + split(new).map { .init(added: true, text: $0) }
     }
     return call.name == "write" ? split(input?["content"]?.string).map { .init(added: true, text: $0) } : []
+  }
+
+  /// The added and removed lines of one unified patch.
+  static func patchLines(_ patch: String) -> [Change] {
+    var lines: [Change] = []
+    var inHunk = false
+    for line in patch.split(separator: "\n", omittingEmptySubsequences: false) {
+      if line.hasPrefix("@@") { inHunk = true; continue }
+      guard inHunk, let mark = line.first, mark == "+" || mark == "-" else { continue }
+      lines.append(.init(added: mark == "+", text: String(line.dropFirst())))
+    }
+    return lines
   }
 
   private var settledWell: Bool { !isRunning && !isFailed && !isDenied }

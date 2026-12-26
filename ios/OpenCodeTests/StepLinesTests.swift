@@ -44,4 +44,9 @@ struct StepLinesTests {
     #expect(StepLine.inWork(items)?.spoken == "Reading index.html, in progress")
     #expect(StepLine.inWork([items[1]]) == nil)
   }
+
+  @Test func aPatchGivesOnlyItsAddedAndRemovedLines() {
+    let lines = StepLine.patchLines("--- a/x\n+++ b/x\n@@ -1 +1 @@\n-old\n+new\n kept")
+    #expect(lines == [.init(added: false, text: "old"), .init(added: true, text: "new")])
+  }
 }
