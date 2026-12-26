@@ -10,7 +10,11 @@ final class StateSymbolUIView: UIView {
   private static var paths: [String: CGPath] = [:]
   private var drawnSize: CGFloat = 0
 
-  var name: String? { didSet { if name != oldValue { build(arrives: oldValue != nil && window != nil) } } }
+  /// Which hand-drawn set: the states, or the step signs. Set before `name`.
+  var drawings: StateSymbolDrawings? = .shared
+  /// Draws itself on arrival even where it is the first one shown.
+  var drawsOnArrival = false
+  var name: String? { didSet { if name != oldValue { build(arrives: drawsOnArrival || (oldValue != nil && window != nil)) } } }
   var isStill = false { didSet { if isStill != oldValue { build(arrives: false) } } }
 
   var isMoving: Bool {
@@ -47,14 +51,14 @@ final class StateSymbolUIView: UIView {
   }
 
   private var drawing: StateSymbolDrawings.Drawing? {
-    name.flatMap { StateSymbolDrawings.shared?.drawing($0, size: bounds.width) }
+    name.flatMap { drawings?.drawing($0, size: bounds.width) }
   }
 
   private func build(arrives: Bool) {
     for part in parts { part.holder.removeFromSuperlayer() }
     parts = []
     drawnSize = bounds.width
-    guard let all = StateSymbolDrawings.shared, let drawing, bounds.width > 0 else { return }
+    guard let all = drawings, let drawing, bounds.width > 0 else { return }
     let scale = bounds.width / all.box
     var toSize = CGAffineTransform(scaleX: scale, y: scale)
     let cut = all.cut(size: bounds.width).rawValue
@@ -86,7 +90,7 @@ final class StateSymbolUIView: UIView {
   }
 
   private func paint() {
-    let own: UIColor? = switch name.flatMap({ StateSymbolDrawings.shared?.colour[$0] }) {
+    let own: UIColor? = switch name.flatMap({ drawings?.colour[$0] }) {
     case "--rb-amber": ThemePalette.uiWaiting
     case "--rb-red": ThemePalette.uiStopped
     default: nil
@@ -100,7 +104,7 @@ final class StateSymbolUIView: UIView {
 
   /// The pen draws it once, then it makes its own small movement.
   func play() {
-    guard !isStill, window != nil, let all = StateSymbolDrawings.shared, let drawing else { return }
+    guard !isStill, window != nil, let all = drawings, let drawing else { return }
     stop()
     var at = 0.0
     for part in parts {
@@ -123,7 +127,7 @@ final class StateSymbolUIView: UIView {
 
   /// A short sink and spring under the finger.
   func press() {
-    guard !isStill, let press = StateSymbolDrawings.shared?.press else { return }
+    guard !isStill, let press = drawings?.press else { return }
     UIView.animate(withDuration: press.ms / 1000, delay: 0, options: [.curveEaseOut, .allowUserInteraction]) {
       self.transform = CGAffineTransform(scaleX: press.scale, y: press.scale)
     } completion: { _ in
@@ -144,7 +148,7 @@ final class StateSymbolUIView: UIView {
   }
 
   private func run(_ move: StateSymbolDrawings.Move, delay: Double, times: Double, key: String) {
-    guard let all = StateSymbolDrawings.shared else { return }
+    guard let all = drawings else { return }
     let scale = bounds.width / all.box
     for index in move.strokes where parts.indices.contains(index) {
       let part = parts[index]

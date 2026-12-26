@@ -555,6 +555,45 @@ struct TranscriptEntryView: View {
   /// “Searched the web, read 6 pages”, opening to one row per tool on the band code
   /// and tables use. Grouping, notices and counting are unchanged.
   private func inlineToolGroupView(tools: [OpenCodeTranscriptItem]) -> some View {
+    // A run with work in it is the calm stream: its lines stand, with no header over them.
+    // Thoughts or notices alone keep their one collapsed line.
+    if tools.contains(where: { if case .tool = $0 { true } else { false } }) {
+      stepStream(tools)
+    } else {
+      collapsedToolGroupView(tools: tools)
+    }
+  }
+
+  private func stepStream(_ tools: [OpenCodeTranscriptItem]) -> some View {
+    let images = entry.toolImageAttachments
+    let movies = entry.toolMovies
+    return VStack(alignment: .leading, spacing: 0) {
+      // One calm line for each step; rows that are no step keep their own look.
+      ForEach(StepLine.items(InlineToolRow.rows(tools))) { item in
+        switch item {
+        case let .step(line):
+          CalmStepView(line: line, entryID: entry.id, disclosure: disclosure) { id, call in toolBody(id: id, call: call) }
+        case let .row(row):
+          inlineToolRow(row)
+        }
+      }
+      if !images.isEmpty {
+        ToolImageMosaic(images: images) { selectedID in
+          if let preview = TranscriptImagePreview(attachments: images, selectedID: selectedID, label: "Tool image", server: server) {
+            onPreviewImage(preview)
+          }
+        }
+        .padding(.top, TranscriptMetrics.clustered)
+      }
+      if !movies.isEmpty {
+        TranscriptFileChips(files: movies, onOpen: onOpenFile)
+      }
+    }
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier("step-stream")
+  }
+
+  private func collapsedToolGroupView(tools: [OpenCodeTranscriptItem]) -> some View {
     let key = rowID ?? entry.id
     let startsOpen = disclosure.opensThoughts && tools.contains { if case .thought = $0 { true } else { false } }
     var isExpanded = disclosure.toolGroups.contains(key) != startsOpen

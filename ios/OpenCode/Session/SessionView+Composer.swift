@@ -89,6 +89,20 @@ extension SessionView {
             .modifier(OrbClearanceLift(clearance: orbClearance, base: 44 + pillGap))
         }
       }
+      // Scrolled away from the step in work: one line says what it is.
+      .overlay(alignment: .top) {
+        Color.clear
+          .frame(height: 0)
+          .overlay(alignment: .bottomLeading) {
+            if scrollEdgeBridge.showsJumpButton && !holdsClientToolCard {
+              NowStepLine(store: store) { scrollEdgeBridge.jumpRequest += 1 }
+                .hiddenUnderComposerPanel(composerPanelCovers)
+                .padding(.leading, 16)
+                .padding(.trailing, 72)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+          }
+      }
       // A draft's recent projects stand above the composer as an overlay,
       // like the jump button: folding them, or their leaving on the first
       // send, never changes the transcript's insets, so nothing in it moves.
