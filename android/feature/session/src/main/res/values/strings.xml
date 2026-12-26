@@ -491,4 +491,8 @@
     <string name="session_report_failed">Couldn’t confirm that the report arrived. Check your connection and try again.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Thank you. RHOBEAR has your report. Its reference is %1$s.</string>
+    <string name="session_changes_title">Changes</string>
+    <string name="session_changes_count">Changes · %1$d</string>
+    <string name="session_changes_shown">Shown</string>
+    <string name="session_changes_hidden">Closed</string>
 </resources>

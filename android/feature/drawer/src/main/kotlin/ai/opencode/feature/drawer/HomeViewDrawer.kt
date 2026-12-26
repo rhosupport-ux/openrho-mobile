@@ -93,6 +93,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import ai.opencode.core.ui.OpenCodeAlertDialog
+import ai.opencode.feature.terminals.R as TerminalsR
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -422,6 +423,7 @@ fun HomeDrawer(
                         modifier = Modifier.padding(top = 8.dp, start = DrawerMetrics.textInset),
                     )
                 }
+                DrawerTerminalsRow { viewState.showsTerminals = true }
             }
         }
 
@@ -600,8 +602,26 @@ private fun DrawerNewSessionButton(enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
+/** One tap to the person's own terminals on their computers. */
+@Composable
+private fun DrawerTerminalsRow(onTap: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button, onClick = onTap)
+            .testTag("drawer-terminals")
+            .padding(horizontal = DrawerMetrics.textInset),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        OpenCodeIcon(SFSymbol.Terminal, contentDescription = null, tint = OpenCodeTheme.colors.text)
+        Text(stringResource(TerminalsR.string.terminals_title), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text)
+    }
+}
+
 /** Takes the touches that land on this band, so nothing beneath it reacts. */
-private fun Modifier.swallowingTouches(): Modifier = pointerInput(Unit) {
+internal fun Modifier.swallowingTouches(): Modifier = pointerInput(Unit) {
     awaitPointerEventScope {
         while (true) awaitPointerEvent()
     }

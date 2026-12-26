@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pairing: the same picture in dots on both screens, then the claw. -->
+<resources>
+    <string name="settings_pairing_same_title">Same picture on both?</string>
+    <string name="settings_pairing_same_line">Your computer shows a picture now. If it is this one, it is your computer.</string>
+    <string name="settings_pairing_same_yes">Yes, same picture</string>
+    <string name="settings_pairing_same_no">No, stop</string>
+    <string name="settings_pairing_account_title">Your computer and this phone</string>
+    <string name="settings_pairing_picture_windmill">Windmill</string>
+    <string name="settings_pairing_picture_castle">Castle</string>
+    <string name="settings_pairing_picture_frog">Frog</string>
+    <string name="settings_pairing_picture_lighthouse">Lighthouse</string>
+</resources>

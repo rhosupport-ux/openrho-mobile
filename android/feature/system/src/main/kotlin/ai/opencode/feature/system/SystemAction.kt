@@ -44,6 +44,8 @@ data class SystemAction(
         data class Words(val text: String) : Destination
         /** Settings › Mail on this phone, from its notice. */
         data object Mail : Destination
+        /** One of the person's own terminals, by the `key` of its tile. [server] is `SessionDirectory.serverKey(...)`: no switch of computers. */
+        data class Terminal(val server: String, val key: String) : Destination
     }
 
     /** Names one chat and its computer: what the computer's QR code for a chat holds. */
@@ -52,6 +54,9 @@ data class SystemAction(
 
     companion object {
         private val SERVER_KEY = Regex("[0-9a-f]{12}")
+
+        fun terminal(persistenceID: String, key: String) =
+            SystemAction(destination = Destination.Terminal(SessionDirectory.serverKey(persistenceID), key))
 
         /** The text of a scanned or pasted code, when it is a chat's. */
         fun fromChatLink(text: String): SystemAction? = fromUrl(text.trim())?.takeIf { it.isChatLink }

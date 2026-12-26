@@ -106,6 +106,16 @@
       "scope": "android/feature/media/src/main/assets/stl/, android/feature/media/src/main/kotlin/ai/opencode/feature/media/agentfiles/StlPreview.kt, android/feature/media/src/test/kotlin/ai/opencode/feature/media/StlPreviewTests.kt",
       "changes": "Original OpenRho work: a 3D print file (.stl) turns in the file viewer. The page is the desktop's own code (rho, packages/session-ui/src/model/turning.ts) with three.js 0.160.0 (MIT) inside.",
       "imported_at": "2026-12-24"
+    },
+    {
+      "id": "android-my-terminals",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "android/feature/terminals/, android/terminal/, android/server/src/main/kotlin/ai/opencode/server/terminals/",
+      "changes": "Original OpenRho work: My Terminals, the person's own terminals on every paired computer, on a computer reached by ssh and on a server bought with the account. ConnectBot's terminal view and ssh library (Apache-2.0) are used unmodified; the phone's one key is made in its key store.",
+      "imported_at": "2026-12-25"
     }
   ]
 }

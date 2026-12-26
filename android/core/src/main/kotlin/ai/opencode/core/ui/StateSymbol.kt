@@ -39,14 +39,25 @@ import androidx.compose.ui.unit.Dp
  * beside it, so it is silent for TalkBack.
  */
 @Composable
-fun StateSymbol(name: String, size: Dp, color: Color, modifier: Modifier = Modifier, still: Boolean = false, presses: Int = 0) {
-    val drawings = StateSymbolDrawings.shared(LocalContext.current) ?: return
+fun StateSymbol(
+    name: String,
+    size: Dp,
+    color: Color,
+    modifier: Modifier = Modifier,
+    still: Boolean = false,
+    presses: Int = 0,
+    /** Which hand-drawn set: the states, or the step signs. */
+    file: String = "state-symbols",
+    /** Draws itself on arrival even where it is the first one shown. */
+    draws: Boolean = false,
+) {
+    val drawings = StateSymbolDrawings.shared(LocalContext.current, file) ?: return
     val drawing = drawings.drawing(name, size.value) ?: return
     val holds = still || rememberReduceMotion()
     // The first symbol a place shows just stands; only a change draws itself.
     val shown = remember { arrayOf(name) }
     val time = remember { mutableFloatStateOf(0f) }
-    val arrives = remember(name) { shown[0] != name }
+    val arrives = remember(name) { draws || shown[0] != name }
     LaunchedEffect(name, holds) {
         shown[0] = name
         time.floatValue = 0f

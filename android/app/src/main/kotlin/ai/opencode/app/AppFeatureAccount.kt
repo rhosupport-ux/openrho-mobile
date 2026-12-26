@@ -11,6 +11,8 @@ import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsClient
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.SystemAction
+import ai.opencode.server.accountPicture
+import ai.opencode.server.PairingPictureClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
@@ -190,7 +192,19 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             val account = state.rhobearAccount.value ?: return Reduced(state)
             val server = dependency(RhobearAccountClient).server(action.machine, account)
             val next = with(flow.copy(isPresented = false))
-            if (state.home == null) selectServer(server, next, pairing = PairingArrival.ofFirst(server, state.knownServers)) else switchServer(server, next)
+            val first = state.knownServers.none { server.supersedes(it) }
+            val opened = if (state.home == null) selectServer(server, next, pairing = PairingArrival.ofFirst(server, state.knownServers)) else switchServer(server, next)
+            if (!first) {
+                opened
+            } else {
+                // The first time with this computer: both screens play the same picture, nothing to answer.
+                val picture = accountPicture(action.machine.id, phoneDeviceID())
+                val computer = dependency(PairingPictureClient)
+                Reduced(
+                    opened.state.copy(pairingPicture = PairingPictureState(picture, text = null)),
+                    Effect.merge(opened.effect, Effect.run { computer.show(server, picture) }),
+                )
+            }
         }
         AccountAction.SignOutTapped -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)

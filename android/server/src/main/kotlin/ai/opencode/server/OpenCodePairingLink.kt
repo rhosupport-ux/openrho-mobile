@@ -24,6 +24,8 @@ data class OpenCodePairingLink(
     val alternateOrigins: List<String> = emptyList(),
     /** The name the link suggests for the server it pairs, such as “Anomaly Box”. */
     val name: String? = null,
+    /** The picture the computer draws while it waits (QR payload only). The phone asks "same picture?" before it redeems. */
+    val picture: String? = null,
 ) {
     /** Every address to redeem at, in listed order, deduplicated. */
     val candidateOrigins: List<String> get() = (listOf(origin) + alternateOrigins).distinct()
@@ -57,7 +59,7 @@ data class OpenCodePairingLink(
         get() {
             val origins = redeemOrigins
             val first = origins.firstOrNull() ?: return this
-            return OpenCodePairingLink(first, code, origins.drop(1), name)
+            return OpenCodePairingLink(first, code, origins.drop(1), name, picture)
         }
 
     /** The unauthenticated server descriptor for this link's reachable addresses. */
@@ -213,7 +215,7 @@ data class OpenCodePairingLink(
 
         /** A code and its addresses as listed, before [validatedLink] checks them. */
         @Serializable
-        private data class Payload(val code: String, val urls: List<String>, val name: String? = null)
+        private data class Payload(val code: String, val urls: List<String>, val name: String? = null, val picture: String? = null)
 
         private fun decodePayload(text: String): Payload? {
             val payload = try { WireJson.decodeFromString(Payload.serializer(), text) } catch (_: Exception) { return null }
@@ -277,7 +279,7 @@ data class OpenCodePairingLink(
             if (addresses.isEmpty() || addresses.any { it == null }) return null
             val origins = addresses.filterNotNull().distinct()
             val name = listed.name?.trimmedWhitespace()?.ifEmpty { null }
-            return OpenCodePairingLink(origins[0], code, origins.drop(1), name)
+            return OpenCodePairingLink(origins[0], code, origins.drop(1), name, listed.picture)
         }
 
         private fun decodeLink(text: String): OpenCodePairingLink? {

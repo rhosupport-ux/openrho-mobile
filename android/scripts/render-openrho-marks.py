@@ -4,7 +4,7 @@
 
 - `ic_launcher_claw.png`: the adaptive icon's foreground, the slashes alone in
   white with their silver shading (`claw-mask.png`); the ground is the colour
-  `ic_launcher_background` (#10192E).
+  `ic_launcher_background` (#0B0B0F).
 - `ic_launcher_claw_monochrome.png`: the claw alone (`claw-mask.png`) for
   themed icons, inside the 66 dp safe zone.
 - `splash_rho.png`: Rho on the splash, a still of the rho1 orb (the orb the PC

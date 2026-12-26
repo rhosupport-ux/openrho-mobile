@@ -101,6 +101,8 @@ internal fun HomeFeature.reduceSystem(state: State, action: Action): HomeReduced
             trigger = CallTrigger.System(action.origin),
         )
 
+    Action.TerminalTaken -> Reduced(state.copy(terminalToOpen = null))
+
     is Action.SystemPublishRequested -> {
         // A change publishes through `systemPublication`'s watch.
         if (state.systemVoiceAvailable == action.voiceAvailable) publishToSystem(state)
@@ -256,6 +258,7 @@ internal fun HomeFeature.openSystemDestination(
         is SystemAction.Destination.Draft -> null
         SystemAction.Destination.Mail ->
             return Reduced(state.presentingSettings(SettingsFeature.State(server = state.server, path = listOf(SettingsPage.PhoneMail))))
+        is SystemAction.Destination.Terminal -> return Reduced(s.copy(terminalToOpen = destination))
         is SystemAction.Destination.Words -> {
             // The same link tapped again doesn't type its words twice.
             val detail = s.sessionDetail

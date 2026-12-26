@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.Animatable
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.motion.HouseMotion
+import ai.opencode.core.ui.Button
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -127,11 +128,12 @@ internal fun OneThingLeft(isAsking: Boolean, onStart: () -> Unit, modifier: Modi
             Text(stringResource(R.string.session_no_models_title), style = OpenCodeTextStyles.pageTitle.copy(lineBreak = LineBreak.Heading), color = colors.strongText, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
             Text(stringResource(R.string.session_no_models_note), style = OpenCodeTextStyles.pageLead.copy(lineBreak = LineBreak.Heading), color = colors.secondaryText, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 320.dp))
         }
-        Box(
-            Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(vertical = 20.dp).heightIn(min = 50.dp).clip(OpenCodeShape.capsule).background(colors.accent)
-                .clickable(enabled = !isAsking, role = Role.Button, onClick = onStart).padding(horizontal = 16.dp, vertical = 12.dp),
-            contentAlignment = Alignment.Center,
-        ) { Text(stringResource(R.string.session_no_models_done), style = OpenCodeTextStyles.headline.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold), color = colors.canvas.copy(alpha = if (isAsking) 0.6f else 1f)) }
+        Button(
+            onClick = onStart,
+            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(vertical = 20.dp).heightIn(min = 50.dp),
+            enabled = !isAsking,
+            shape = OpenCodeShape.capsule,
+        ) { Text(stringResource(R.string.session_no_models_done), style = OpenCodeTextStyles.headline.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold)) }
     }
 }
 

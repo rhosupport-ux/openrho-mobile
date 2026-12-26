@@ -388,7 +388,7 @@ private class StreamDiagnostics(private val operationID: String) {
     }
 }
 
-private fun streamTransportError(error: Exception): OpenCodeClientError =
+internal fun streamTransportError(error: Exception): OpenCodeClientError =
     transportError(error, ai.opencode.server.retry.TransportFailure.of(error))
 
 /** The fields events carry; any type mismatch drops `data` for the frame. */

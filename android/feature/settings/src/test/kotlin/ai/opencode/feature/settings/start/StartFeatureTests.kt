@@ -7,7 +7,6 @@ import ai.opencode.feature.settings.HapticsRecorder
 import ai.opencode.feature.settings.start.StartFeature.Action
 import ai.opencode.feature.settings.start.StartFeature.Page
 import ai.opencode.feature.settings.start.StartFeature.Request
-import ai.opencode.feature.settings.start.StartFeature.Scene
 import ai.opencode.feature.settings.start.StartFeature.State
 import ai.opencode.feature.settings.start.StartFeature.Tab
 import java.io.File
@@ -27,12 +26,22 @@ class StartFeatureTests {
     private val catalog = StartCatalog.read(File("../../../shared/first-start/start.json").inputStream())
 
     @Test
-    fun everySceneHasAWayOnAndAWayBack() = runTest {
+    fun theFirstStartHasAWayOnAndAWayBack() = runTest {
         val store = start()
         store.send(Action.Go(Page.Show)) { it.copy(page = Page.Show) }
-        for (scene in Scene.entries.drop(1)) store.send(Action.Next) { it.copy(scene = scene) }
         store.send(Action.Next) { it.copy(page = Page.Choose) }
-        store.send(Action.Back) { it.copy(page = Page.Show, scene = Scene.Server) }
+        store.send(Action.Chosen(Page.Connect)) { it.copy(page = Page.May, after = Page.Connect) }
+        store.send(Action.Back) { it.copy(page = Page.Choose) }
+        store.send(Action.Chosen(Page.SignIn)) { it.copy(page = Page.May, after = Page.SignIn) }
+        store.send(Action.Next) { it.copy(page = Page.SignIn) }
+        store.finish()
+    }
+
+    @Test
+    fun onlyLookingStillAsksWhatThePhoneMayDoFirst() = runTest {
+        val store = start(State(page = Page.Choose))
+        store.send(Action.Chosen(null)) { it.copy(page = Page.May) }
+        store.send(Action.Next) { it.copy(isLookingAround = true, tab = Tab.Everything, before = Tab.Chat) }
         store.finish()
     }
 
@@ -56,7 +65,7 @@ class StartFeatureTests {
     @Test
     fun lookingAroundIsRememberedAndConnectingLeadsBackToIt() = runTest {
         val store = start(State(page = Page.Choose))
-        store.send(Action.LookAroundTapped) { it.copy(isLookingAround = true, tab = Tab.Look) }
+        store.send(Action.LookAroundTapped) { it.copy(isLookingAround = true, tab = Tab.Everything, before = Tab.Chat) }
         assertTrue(State().isLookingAround)
         store.send(Action.Go(Page.Connect)) { it.copy(page = Page.Connect, isLookingAround = false) }
         store.send(Action.Back) { it.copy(isLookingAround = true) }
@@ -65,8 +74,27 @@ class StartFeatureTests {
 
     @Test
     fun askingForSomethingOpensTheChat() = runTest {
-        val store = start(State(tab = Tab.Look, openCard = "gmail"))
-        store.send(Action.Asked(Request.Ask("Help me set up Gmail in OpenRho."))) { it.copy(tab = Tab.Chat, openCard = null) }
+        val store = start(State(tab = Tab.Everything, openCard = "gmail"))
+        store.send(Action.Asked(Request.Ask("Help me set up Gmail in OpenRho."))) { it.copy(tab = Tab.Chat, inThread = true, openCard = null) }
+        store.finish()
+    }
+
+    @Test
+    fun aPlaceStartsFromItsBeginningAndTheFolderGoesBackToWhereItWas() = runTest {
+        val store = start(State(inThread = true))
+        store.send(Action.TabPicked(Tab.Code)) { it.copy(tab = Tab.Code, inThread = false, before = Tab.Home) }
+        store.send(Action.TabPicked(Tab.Everything)) { it.copy(tab = Tab.Everything, before = Tab.Code) }
+        store.send(Action.TabPicked(Tab.Everything)) { it.copy(tab = Tab.Code, before = Tab.Code) }
+        store.finish()
+    }
+
+    @Test
+    fun backFromAChatLandsInItsOwnList() = runTest {
+        val store = start(State(tab = Tab.Home))
+        store.send(Action.ThreadOpened) { it.copy(inThread = true) }
+        store.send(Action.ThreadClosed(code = true)) { it.copy(inThread = false, tab = Tab.Code) }
+        store.send(Action.ThreadOpened) { it.copy(inThread = true) }
+        store.send(Action.ThreadClosed(code = false)) { it.copy(inThread = false, tab = Tab.Chat) }
         store.finish()
     }
 

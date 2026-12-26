@@ -62,6 +62,7 @@
     <string name="settings_notifications_kind_needs_you">It Needs You</string>
     <string name="settings_notifications_kind_finished">Finished</string>
     <string name="settings_notifications_kind_failed">Something Went Wrong</string>
+    <string name="settings_notifications_kind_terminals">A Terminal Needs You</string>
     <string name="settings_notifications_kind_other_agents">Your Own Claude or Codex Asks</string>
     <string name="settings_notifications_hide_words">Hide words on the lock screen</string>
     <string name="settings_notifications_hide_words_summary">With hidden words, a notification says only that your agent is done or needs you.</string>

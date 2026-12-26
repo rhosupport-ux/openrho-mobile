@@ -21,6 +21,13 @@ internal val startRequests = Reducer<AppFeature.State, AppFeature.Action> { stat
         val signedIn = (action.action as? AccountAction.SignInFinished)?.result?.isSuccess == true
         return@Reducer if (signedIn && state.home == null && state.start.page == StartFeature.Page.SignIn) go(StartFeature.Page.Connect) else Reduced(state)
     }
+    // A chat opened or started, by a tap, a link or a notification, fills the screen.
+    val opens = when ((action as? AppFeature.Action.Home)?.action) {
+        is HomeFeature.Action.SessionTapped, HomeFeature.Action.NewSessionTapped,
+        is HomeFeature.Action.NewSessionAsked, is HomeFeature.Action.NewSessionInProjectTapped -> true
+        else -> false
+    }
+    if (opens) return@Reducer Reduced(if (state.start.inThread) state else state.copy(start = state.start.copy(inThread = true)))
     val request = ((action as? AppFeature.Action.Start)?.action as? StartFeature.Action.Asked)?.request ?: return@Reducer Reduced(state)
     when (request) {
         StartFeature.Request.Scan -> resonance(ResonanceFeature.Action.ScanTapped)
@@ -64,7 +71,7 @@ internal fun tellAboutYou(news: StartNews?, state: AppFeature.State): Reduced<Ap
     })
 }
 
-/** The computer and session Chat shows: whatever opens another one brings Chat to the front. */
+/** The computer and session the chat shows: whatever opens another one brings the chat to the front. */
 internal val AppFeature.State.shownChat: Pair<String, String?>?
     get() = home?.let { it.server.persistenceID to it.sessionDetail?.session?.id }
 

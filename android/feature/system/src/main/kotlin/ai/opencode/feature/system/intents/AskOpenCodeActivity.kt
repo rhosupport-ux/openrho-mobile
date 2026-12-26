@@ -1,6 +1,7 @@
 package ai.opencode.feature.system.intents
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.inkSegmentColors
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeTheme
@@ -256,6 +257,7 @@ private fun AskOpenCodeView(
                         SegmentedButton(
                             selected = state.delivery == option,
                             onClick = { onUpdate { it.copy(delivery = option) } },
+                            colors = inkSegmentColors(),
                             shape = SegmentedButtonDefaults.itemShape(index, DeliveryOption.entries.size),
                             icon = { OpenCodeIcon(option.symbol, contentDescription = null) },
                             enabled = !state.isSending,

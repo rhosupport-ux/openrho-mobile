@@ -19,6 +19,7 @@ Each area has one file listing **every** iOS source file it owns:
 | [voice.md](voice.md) | `:feature:voice` | `OpenCode/Voice/` |
 | [media.md](media.md) | `:feature:media` | `OpenCode/Media/`, `OpenCode/Browser/` |
 | [system.md](system.md) | `:feature:system` | `OpenCode/System/`, `OpenCodeShare/`, `OpenCodeWidgets/`, `OpenCodeNotifications/` |
+| [terminals.md](terminals.md) | `:feature:terminals`, `:server` | `OpenCode/Terminals/` |
 | [devtools.md](devtools.md) | `:devtools` | `OpenCode/Tuning/`, `OpenCode/Diagnostics/` (reference only) |
 
 ## Status values

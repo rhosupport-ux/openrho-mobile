@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.start
 
+import ai.opencode.core.ui.Button
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
@@ -124,22 +125,14 @@ internal fun StartNote(text: String, modifier: Modifier = Modifier, align: TextA
 
 @Composable
 internal fun StartPrimary(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    StartButton(text, OpenCodeTheme.colors.accent, OpenCodeTheme.colors.canvas, onClick, modifier)
+    Button(onClick, modifier.fillMaxWidth().heightIn(min = 50.dp), shape = OpenCodeShape.capsule) {
+        Text(text, style = strong(17), textAlign = TextAlign.Center)
+    }
 }
 
+/** The second choice: the same black button, told apart by its place under the first. */
 @Composable
-internal fun StartQuiet(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    StartButton(text, startFill, OpenCodeTheme.colors.text, onClick, modifier)
-}
-
-@Composable
-private fun StartButton(text: String, fill: Color, ink: Color, onClick: () -> Unit, modifier: Modifier) {
-    Box(
-        modifier.fillMaxWidth().heightIn(min = 50.dp).clip(OpenCodeShape.capsule).background(fill)
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) { Text(text, style = strong(17), color = ink, textAlign = TextAlign.Center) }
-}
+internal fun StartQuiet(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = StartPrimary(text, onClick, modifier)
 
 /** Words only: Skip, Later, Show me another. */
 @Composable
@@ -236,9 +229,9 @@ internal fun StartVoice(sample: StartCatalog.Sample, modifier: Modifier = Modifi
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         val label = stringResource(if (isPlaying) R.string.settings_start_pause else R.string.settings_start_play)
         Box(
-            Modifier.size(48.dp).clip(CircleShape).background(colors.accent).clickable(role = Role.Button, onClick = toggle).semantics { contentDescription = label },
+            Modifier.size(48.dp).clip(CircleShape).background(colors.text.copy(alpha = 0.08f)).clickable(role = Role.Button, onClick = toggle).semantics { contentDescription = label },
             contentAlignment = Alignment.Center,
-        ) { OpenCodeIcon(if (isPlaying) SFSymbol.PauseFill else SFSymbol.PlayFill, contentDescription = null, size = 20.dp, tint = colors.canvas) }
+        ) { OpenCodeIcon(if (isPlaying) SFSymbol.PauseFill else SFSymbol.PlayFill, contentDescription = null, size = 20.dp, tint = colors.text) }
         Row(Modifier.weight(1f).height(36.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
             sample.loud.forEachIndexed { index, loud ->
                 val passed = played > 0f && index <= played * sample.loud.size
