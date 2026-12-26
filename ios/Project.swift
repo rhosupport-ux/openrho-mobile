@@ -188,6 +188,8 @@ var openCode = AppTarget(
         .resources("../shared/first-start"),
         // The hand-drawn state symbols, as strokes: one file for both phones.
         .resources("../shared/state-symbols"),
+        // The step signs of the calm chat stream, in the same format.
+        .resources("../shared/step-signs"),
         // The notices of every package and font (tools/licenses.py).
         .resources("Licenses"),
     ],

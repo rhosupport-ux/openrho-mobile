@@ -232,4 +232,46 @@
         <item quantity="one">%1$s comment</item>
         <item quantity="other">%1$s comments</item>
     </plurals>
+    <string name="transcript_step_read">Read</string>
+    <string name="transcript_step_reading">Reading</string>
+    <string name="transcript_step_edit">Edit</string>
+    <string name="transcript_step_editing">Editing</string>
+    <string name="transcript_step_write">Write</string>
+    <string name="transcript_step_writing">Writing</string>
+    <string name="transcript_step_search">Search</string>
+    <string name="transcript_step_searching">Searching</string>
+    <string name="transcript_step_find">Find</string>
+    <string name="transcript_step_finding">Finding</string>
+    <string name="transcript_step_web">Look up</string>
+    <string name="transcript_step_looking_up">Looking up</string>
+    <string name="transcript_step_run">Run</string>
+    <string name="transcript_step_running">Running</string>
+    <string name="transcript_step_plan">Plan</string>
+    <string name="transcript_step_planning">Planning</string>
+    <string name="transcript_step_use">Use</string>
+    <string name="transcript_step_using">Using</string>
+    <string name="transcript_step_spoken_done">%1$s, done</string>
+    <string name="transcript_step_spoken_running">%1$s, in progress</string>
+    <string name="transcript_step_spoken_failed">%1$s, failed</string>
+    <string name="transcript_step_spoken_denied">%1$s, denied</string>
+    <plurals name="transcript_step_files">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <plurals name="transcript_step_searches">
+        <item quantity="one">%1$d search</item>
+        <item quantity="other">%1$d searches</item>
+    </plurals>
+    <plurals name="transcript_step_pages">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
+    </plurals>
+    <plurals name="transcript_step_commands">
+        <item quantity="one">%1$d command</item>
+        <item quantity="other">%1$d commands</item>
+    </plurals>
+    <plurals name="transcript_step_times">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
 </resources>

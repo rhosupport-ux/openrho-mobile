@@ -1,5 +1,9 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.ui.StateSymbol
+import ai.opencode.feature.transcript.rows.StepLine
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
 import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.motion.Motion
@@ -771,6 +775,7 @@ fun JumpToLatestPill(
     modifier: Modifier = Modifier,
     collapsesSlot: Boolean = false,
     veiled: () -> Boolean = { false },
+    step: StepLine? = null,
 ) {
     val reduceMotion = rememberReduceMotion()
     val scrollToLatestDescription = stringResource(R.string.session_scroll_to_latest_description)
@@ -804,7 +809,8 @@ fun JumpToLatestPill(
             }
         }
     }
-    Box(Modifier.width(slotWidth.dp).heightIn(min = 48.dp), contentAlignment = Alignment.CenterEnd) {
+    val slot = if (step != null && isShown) Modifier else Modifier.width(slotWidth.dp)
+    Box(slot.heightIn(min = 48.dp), contentAlignment = Alignment.CenterEnd) {
         Box(if (isShown || touched) modifier.then(tracksTouch) else Modifier) {
             if (mounted) {
                 val p = presence.value
@@ -817,7 +823,7 @@ fun JumpToLatestPill(
                             if (isShown && !veiled()) {
                                 Modifier
                                     .clickable(interactionSource = interactions, indication = null, role = Role.Button, onClick = onClick)
-                                    .semantics { contentDescription = scrollToLatestDescription }
+                                    .semantics { contentDescription = listOfNotNull(step?.spoken, scrollToLatestDescription).joinToString(". ") }
                                     .testTag("scroll-to-latest")
                             } else {
                                 Modifier.clearAndSetSemantics { }
@@ -829,7 +835,7 @@ fun JumpToLatestPill(
                     // Not an M3 Surface: a plain one swallows every touch on it, fading or not.
                     Box(
                         Modifier
-                            .size(34.dp)
+                            .then(if (step == null) Modifier.size(34.dp) else Modifier.height(34.dp).widthIn(max = 260.dp))
                             // The desktop's floating icon button: rounded square, hairline ring.
                             .shadow(OpenCodeSurfaces.raisedShadow, OpenCodeShape.control)
                             .clip(OpenCodeShape.control)
@@ -839,7 +845,14 @@ fun JumpToLatestPill(
                         contentAlignment = Alignment.Center,
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            OpenCodeIcon(SFSymbol.ArrowDown, contentDescription = null, size = 18.dp, tint = OpenCodeTheme.colors.text)
+                            if (step == null) {
+                                OpenCodeIcon(SFSymbol.ArrowDown, contentDescription = null, size = 18.dp, tint = OpenCodeTheme.colors.text)
+                            } else {
+                                Row(Modifier.padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                                    StateSymbol(step.step.sign, 18.dp, OpenCodeTheme.colors.text, file = "step-signs")
+                                    Text("${step.verb} ${step.thing}", style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
                         }
                     }
                 }
