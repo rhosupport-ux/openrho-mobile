@@ -8,7 +8,7 @@ permissions:
 concurrency: { group: settings-film, cancel-in-progress: true }
 jobs:
   android:
-    strategy: { fail-fast: false, matrix: { app: [lit] } }
+    strategy: { fail-fast: false, matrix: { app: [lit, dotted] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: 7f2b856c45743108a6f126304a065542468c3e82, path: theirs, persist-credentials: false }
+        with: { ref: 78cad19b30fdd7f9fce6d1c1e6c30c84f89a9bfd, path: theirs, persist-credentials: false }
       - run: |
           echo APP=theirs >> "$GITHUB_ENV"
           [ '${{ matrix.app }}' = lit ] || sed -i 's/val shown = Lit/val shown = Dotted/' theirs/android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/RhoOrbView.kt
@@ -73,13 +73,45 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: 7f2b856c45743108a6f126304a065542468c3e82, path: app, persist-credentials: false }
+        with: { ref: 78cad19b30fdd7f9fce6d1c1e6c30c84f89a9bfd, path: app, persist-credentials: false }
       - name: Build, test, film
         run: |
           set +e; mkdir -p out; top=$PWD
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
           sim=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(sorted((k,d["name"]=="iPhone 17 Pro",d["udid"]) for k,l in json.load(sys.stdin)["devices"].items() if "iOS-26" in k for d in l if d["name"].startswith("iPhone 17"))[-1][2])')
+          cp callfilm/CallFilmTests.swift app/ios/OpenCodeUITests/; cd app
+          ios/scripts/ensure-project.sh > $top/out/project.log 2>&1 || tail -5 $top/out/project.log
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > $top/out/build.log 2>&1
+          c=$?; echo "BUILD exit $c"; [ $c = 0 ] || { grep -A3 "error:" $top/out/build.log | sort -u | head -60; exit 1; }
+          xcrun simctl boot $sim; xcrun simctl bootstatus $sim > /dev/null 2>&1; xcrun simctl status_bar $sim override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          python3 ios/scripts/session-lab.py serve > $top/out/fixture.log 2>&1 &
+          sleep 3; bad=0
+          for t in VoicePickerTests/testTheCallsGearChangesTheVoiceAndRestartsTheCall CallFilmTests/testNight CallFilmTests/testDay FloatingCallTests/testFloatingCallStills; do
+            n=$(basename $t); xcrun simctl io $sim recordVideo --codec h264 --force $top/out/$n.mp4 > /dev/null 2>&1 & r=$!
+            n=$(basename $t); xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -derivedDataPath dd -destination "id=$sim" -only-testing:OpenCodeUITests/$t -parallel-testing-enabled NO > $top/out/$n.log 2>&1
+            c=$?; kill -INT $r; wait $r; echo "$t exit $c"; [ $c = 0 ] || { bad=1; grep " error: " $top/out/$n.log | head -4; }
+          done
+          cp -R ios/.lab-output $top/out/pictures; rm -f $top/out/build.log; exit $bad
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: iphone, path: out, retention-days: 2 }
+
+  iphone-why:
+    runs-on: macos-26
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { ref: 78cad19b30fdd7f9fce6d1c1e6c30c84f89a9bfd, path: app, persist-credentials: false }
+      - name: Build, test, film
+        run: |
+          set +e; mkdir -p out; top=$PWD
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+          sim=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(sorted((k,d["name"]=="iPhone 17 Pro",d["udid"]) for k,l in json.load(sys.stdin)["devices"].items() if "iOS-26" in k for d in l if d["name"].startswith("iPhone 17"))[-1][2])')
+          sed -i '' '/\.accessibilityHidden(tab != \.chat)/d' app/ios/OpenCode/App/StartTabsView.swift; ! grep -q 'accessibilityHidden(tab' app/ios/OpenCode/App/StartTabsView.swift || exit 1
           cp callfilm/CallFilmTests.swift callfilm/TapProbeTests.swift app/ios/OpenCodeUITests/; python3 callfilm/probe.py app || exit 1; cd app
           ios/scripts/ensure-project.sh > $top/out/project.log 2>&1 || tail -5 $top/out/project.log
           xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > $top/out/build.log 2>&1
@@ -96,4 +128,4 @@ jobs:
           cp -R ios/.lab-output $top/out/pictures; rm -f $top/out/build.log; grep -h "PROBE " $top/out/testCall*.log | grep -E "RESULT|enabled=|not there|windows="; grep TOUCHPROBE $top/out/touch.log | cut -c1-2500; exit $bad
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with: { name: iphone, path: out, retention-days: 2 }
+        with: { name: iphone-why, path: out, retention-days: 2 }
