@@ -57,6 +57,9 @@ let tca = PackageRef(
 )
 let webRTC = PackageRef("WebRTC", url: "https://github.com/stasel/WebRTC", .exact("154.0.0"))
 let swiftMath = PackageRef("SwiftMath", url: "https://github.com/mgriebling/SwiftMath", .exact("1.7.3"))
+let swiftTerm = PackageRef("SwiftTerm", url: "https://github.com/migueldeicaza/SwiftTerm", .exact("1.99.6"))
+let nioSSH = PackageRef("swift-nio-ssh", url: "https://github.com/apple/swift-nio-ssh", .exact("0.15.5"))
+let nio = PackageRef("swift-nio", url: "https://github.com/apple/swift-nio", .exact("2.106.1"))
 let runeKit = PackageRef("RuneKit", path: "Vendor/RuneKit")
 let scrawlKit = PackageRef("ScrawlKit", path: "Vendor/ScrawlKit")
 let phoneModels = PackageRef("PhoneModels", path: "Vendor/PhoneModels")
@@ -195,6 +198,11 @@ var openCode = AppTarget(
         tca.product(),
         webRTC.product(),
         swiftMath.product(),
+        swiftTerm.product(),
+        nioSSH.product("NIOSSH"),
+        nio.product("NIOCore"),
+        nio.product("NIOPosix"),
+        nio.product("NIOConcurrencyHelpers"),
         runeKit.product("RuneMermaidKit"),
         runeKit.product("RuneSVGKit"),
         phoneModels.product("PhoneModels"),
