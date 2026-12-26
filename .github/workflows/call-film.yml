@@ -80,19 +80,20 @@ jobs:
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
           sim=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(sorted((k,d["name"]=="iPhone 17 Pro",d["udid"]) for k,l in json.load(sys.stdin)["devices"].items() if "iOS-26" in k for d in l if d["name"].startswith("iPhone 17"))[-1][2])')
-          cp callfilm/CallFilmTests.swift app/ios/OpenCodeUITests/; cd app
+          cp callfilm/CallFilmTests.swift callfilm/TapProbeTests.swift app/ios/OpenCodeUITests/; python3 callfilm/probe.py app || exit 1; cd app
           ios/scripts/ensure-project.sh > $top/out/project.log 2>&1 || tail -5 $top/out/project.log
           xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > $top/out/build.log 2>&1
           c=$?; echo "BUILD exit $c"; [ $c = 0 ] || { grep -A3 "error:" $top/out/build.log | sort -u | head -60; exit 1; }
           xcrun simctl boot $sim; xcrun simctl bootstatus $sim > /dev/null 2>&1; xcrun simctl status_bar $sim override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           python3 ios/scripts/session-lab.py serve > $top/out/fixture.log 2>&1 &
           sleep 3; bad=0
-          for t in VoicePickerTests/testTheCallsGearChangesTheVoiceAndRestartsTheCall CallFilmTests/testNight CallFilmTests/testDay FloatingCallTests/testFloatingCallStills; do
+          xcrun simctl spawn $sim log stream --style compact --predicate 'eventMessage CONTAINS "TOUCHPROBE"' > $top/out/touch.log 2>&1 &
+          for t in TapProbeTests/testCallFromTheFirstList TapProbeTests/testCallFromTheListOverAChat; do
             n=$(basename $t); xcrun simctl io $sim recordVideo --codec h264 --force $top/out/$n.mp4 > /dev/null 2>&1 & r=$!
             n=$(basename $t); xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -derivedDataPath dd -destination "id=$sim" -only-testing:OpenCodeUITests/$t -parallel-testing-enabled NO > $top/out/$n.log 2>&1
             c=$?; kill -INT $r; wait $r; echo "$t exit $c"; [ $c = 0 ] || { bad=1; grep " error: " $top/out/$n.log | head -4; }
           done
-          cp -R ios/.lab-output $top/out/pictures; rm -f $top/out/build.log; exit $bad
+          cp -R ios/.lab-output $top/out/pictures; rm -f $top/out/build.log; grep -h "PROBE " $top/out/testCall*.log | grep -E "RESULT|enabled=|not there|windows="; grep TOUCHPROBE $top/out/touch.log | cut -c1-2500; exit $bad
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: iphone, path: out, retention-days: 2 }

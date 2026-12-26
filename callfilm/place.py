@@ -32,6 +32,8 @@ if not find("Open /fixture/home/code/lantern-ios"):
     held("emptied"); type_text("/fixture/home/code/lantern-ios"); time.sleep(2); held("typed in fours")
 pic("4-a-pasted-path")
 press(want("Open /fixture", "the pasted folder opens", exact=False)); time.sleep(3); pic("5-the-chip-follows")
+press(want("Select", "Select picks the folder")); time.sleep(3); pic("5b-picked")
+if find("Select Folder"): bad.append("the folder sheet stays open")
 want("lantern-ios", "the chip names the picked folder", exact=False)
 press(want("Open chats", "the list again")); press(want("Session rendering lab", "a chat", exact=False)); time.sleep(4); pic("6-a-running-chat")
 print("NOT AS WANTED:", bad, flush=True); sys.exit(1 if bad else 0)
