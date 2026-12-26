@@ -102,7 +102,7 @@ object DynamicSystemTheme {
             border = border,
             accent = scheme.primary,
             orb = scheme.primary,
-            sendButtonBackground = ButtonInk.black,
+            sendButtonBackground = Ink.black,
             sendButtonForeground = Color.White,
             link = scheme.primary,
             signal = scheme.primary,

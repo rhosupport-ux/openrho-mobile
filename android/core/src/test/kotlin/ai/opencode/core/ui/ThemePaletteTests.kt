@@ -103,7 +103,7 @@ class ThemePaletteTests {
             assertTrue("no hue in ${button.oklch}", button.oklch.second < 0.02)
             assertTrue(button.contrastRatio(ThemePalette.definition(AppTheme.OpenCode).variant(isDark).canvas) >= 4.5)
             assertTrue(button.highContrastForeground.contrastRatio(button) >= 4.5)
-            assertEquals(ButtonInk.black, house.sendButtonBackground)
+            assertEquals(Ink.black, house.sendButtonBackground)
             assertEquals(Color.White, house.sendButtonForeground)
             assertEquals(house.accent, house.selection)
             assertTrue(ThemePalette.definition(AppTheme.Violet).variant(isDark).accent.oklch.second > 0.1)

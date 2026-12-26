@@ -73,12 +73,12 @@ fun inkChipColors() = buttonPaint().let { paint ->
 }
 
 @Composable
-fun inkChipBorder(selected: Boolean) = BorderStroke(if (selected) 2.dp else 1.dp, ButtonInk.silver.copy(alpha = if (selected) 1f else 0.55f))
+fun inkChipBorder(selected: Boolean) = BorderStroke(if (selected) 2.dp else 1.dp, Ink.silver.copy(alpha = if (selected) 1f else 0.55f))
 
 @Composable
 fun inkSegmentColors() = buttonPaint().let { paint ->
     SegmentedButtonDefaults.colors(
-        activeContainerColor = paint.fill, activeContentColor = paint.letters, activeBorderColor = ButtonInk.silver,
-        inactiveContainerColor = paint.fill, inactiveContentColor = paint.letters.copy(alpha = 0.6f), inactiveBorderColor = ButtonInk.silver,
+        activeContainerColor = paint.fill, activeContentColor = paint.letters, activeBorderColor = Ink.silver,
+        inactiveContainerColor = paint.fill, inactiveContentColor = paint.letters.copy(alpha = 0.6f), inactiveBorderColor = Ink.silver,
     )
 }

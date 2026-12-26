@@ -151,7 +151,7 @@ class OpenCodeColors(
                 accent = v.accent.color,
                 orb = (v.orb ?: v.accent).color,
                 // Every button is ink (ButtonInk), whatever the theme.
-                sendButtonBackground = ButtonInk.black,
+                sendButtonBackground = Ink.black,
                 sendButtonForeground = Color.White,
                 link = v.link.color,
                 signal = v.link.color,

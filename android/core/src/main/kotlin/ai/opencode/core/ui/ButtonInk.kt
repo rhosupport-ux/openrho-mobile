@@ -26,11 +26,15 @@ enum class ButtonInk {
 
     companion object {
         val key = SharedKey.appStorage("appearance-button-ink", Black)
-        val black = Color(0xFF0B0B0F)
-        val silver = Color(0xFFC6C8CD)
-        /** The label on silver. */
-        val dark = Color(0xFF1D1D1F)
     }
+}
+
+/** The two inks. Apart from [ButtonInk], whose saved choice must not load with a colour table. */
+object Ink {
+    val black = Color(0xFF0B0B0F)
+    val silver = Color(0xFFC6C8CD)
+    /** The label on silver. */
+    val dark = Color(0xFF1D1D1F)
 }
 
 /** What a button or chip is painted with. */
@@ -39,8 +43,8 @@ data class ButtonPaint(val fill: Color, val letters: Color, val edge: Color)
 @Composable
 fun buttonPaint(underPointer: Boolean = false): ButtonPaint {
     val ink by remember { shared(ButtonInk.key).flow }.collectAsState()
-    return if (underPointer || ink == ButtonInk.Silver) ButtonPaint(ButtonInk.silver, ButtonInk.dark, ButtonInk.silver)
-    else ButtonPaint(ButtonInk.black, Color.White, ButtonInk.silver.copy(alpha = 0.7f))
+    return if (underPointer || ink == ButtonInk.Silver) ButtonPaint(Ink.silver, Ink.dark, Ink.silver)
+    else ButtonPaint(Ink.black, Color.White, Ink.silver.copy(alpha = 0.7f))
 }
 
 /** A finger on it or a mouse over it. */
@@ -54,6 +58,6 @@ fun InteractionSource.underPointer(): Boolean {
 /** The thin silver edge; the chosen one of a set wears it whole and twice as wide. */
 fun Modifier.inkEdge(shape: Shape, enabled: Boolean = true, chosen: Boolean = false): Modifier = border(
     if (chosen) 2.dp else 1.dp,
-    ButtonInk.silver.copy(alpha = if (!enabled) 0.3f else if (chosen) 1f else 0.55f),
+    Ink.silver.copy(alpha = if (!enabled) 0.3f else if (chosen) 1f else 0.55f),
     shape,
 )
