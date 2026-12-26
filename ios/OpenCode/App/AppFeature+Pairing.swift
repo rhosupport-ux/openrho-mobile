@@ -142,9 +142,10 @@ extension AppFeature {
       guard link.picture.flatMap(PairingPicture.named) != nil else { return .none }
       // The computer turns into the same picture while the phone's dots gather.
       @Dependency(\.pairingSend) var pairingSend
+      let send = pairingSend
       return .run { [link] _ in
         await withTaskGroup(of: Void.self) { group in
-          for request in link.seenRequests { group.addTask { await pairingSend(request) } }
+          for request in link.seenRequests { group.addTask { await send(request) } }
         }
       }
     case let .failure(error):

@@ -18,7 +18,7 @@ extension AppFeature {
         var word: Effect<Action> = .none
         if let greeting = PairingGreeting.take(for: server, in: defaults) {
           state.greeting = greeting.picture
-          word = .run { _ in await pairingSend(greeting.request) }
+          word = .run { [pairingSend, request = greeting.request] _ in await pairingSend(request) }
         }
         guard state.home != nil else {
           return .merge(word, selectServer(server, &state, pairing: .first(server, among: state.knownServers)))
