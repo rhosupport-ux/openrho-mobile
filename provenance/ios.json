@@ -1117,11 +1117,14 @@
         "ios/OpenCode/App/BarPlacesView.swift",
         "ios/OpenCode/App/BarView.swift",
         "ios/OpenCode/Core/HouseButton.swift",
+        "ios/OpenCode/Settings/PairingPictureView.swift",
         "ios/OpenCode/Settings/Start/StartDrawnView.swift",
         "ios/OpenCode/Settings/Start/StartPermissions.swift",
         "ios/OpenCode/Voice/Rho/RhoOmniAsk.swift",
         "ios/OpenCodeTests/BarPicturesTests.swift",
-        "ios/OpenCodeTests/BarTests.swift"
+        "ios/OpenCodeTests/BarTests.swift",
+        "ios/OpenCodeTests/PairingPictureTests.swift",
+        "shared/pairing/pictures.json"
       ]
     }
   ],

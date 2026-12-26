@@ -1,5 +1,5 @@
 // OpenRho origin: new file. Pairing as LOCKED 13 has it: the same picture in dots on both screens, then the claw.
-import Dependencies
+import ComposableArchitecture
 import SwiftUI
 import UIKit
 
