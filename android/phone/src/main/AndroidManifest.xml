@@ -5,18 +5,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <!-- The dataSync service runs on Android 13 only; the permission is read from 14. -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- A user-initiated data transfer job (Android 14 and later). -->
     <uses-permission android:name="android.permission.RUN_USER_INITIATED_JOBS" />
 
     <application>
-        <!-- Android 13: a dataSync service, which has no time limit there. -->
-        <service
-            android:name="ai.opencode.phone.ModelDownloadService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync" />
         <!-- Android 14 and later: the user-initiated data transfer job. -->
         <service
             android:name="ai.opencode.phone.ModelDownloadJobService"

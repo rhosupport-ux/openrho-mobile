@@ -1,10 +1,8 @@
 package ai.opencode.phone
 
 import android.app.Notification
-import android.app.Service
 import android.app.job.JobParameters
 import android.content.Context
-import android.content.Intent
 import android.os.PersistableBundle
 import java.io.File
 import java.security.MessageDigest
@@ -138,7 +136,7 @@ class ModelDownloadsTests {
     }
 
     @Test
-    fun testSixtyFileCardPassesToTheJobAndTheService() {
+    fun testSixtyFileCardPassesToTheJob() {
         ModelDownloads.reset(context)
         val (card, _) = makeFilesCard(60)
         val text = ModelDownloads.cardJson(card)
@@ -153,42 +151,6 @@ class ModelDownloadsTests {
         )
         assertEquals(card, fromJob?.card)
         assertEquals(60, fromJob?.card?.files?.size ?: -1)
-
-        val intent = Intent(context, ModelDownloadService::class.java).apply {
-            setAction(ModelDownloads.ACTION_START)
-            putExtra(ModelDownloads.EXTRA_CARD, text)
-            putExtra(ModelDownloads.EXTRA_ALLOWS_CELLULAR, true)
-        }
-        val fromService = ModelDownloads.command(
-            intent.getStringExtra(ModelDownloads.EXTRA_CARD),
-            intent.getBooleanExtra(ModelDownloads.EXTRA_ALLOWS_CELLULAR, false),
-        )
-        assertEquals(card, fromService?.card)
-        assertEquals(60, fromService?.card?.files?.size ?: -1)
-    }
-
-    @Test
-    fun testSixtyFilesArriveThroughTheService() {
-        ModelDownloads.reset(context)
-        val (card, payloads) = makeFilesCard(60)
-        val folder = PhoneLibraryFiles.folder(context)
-        val fake = FakeSession().apply { this.payloads = payloads }
-        ModelDownloads.sessionFactory = { fake }
-        ModelDownloads.pieceBytes = 16
-        val watcher = PhoneLibrary(folder, fake, pieceBytes = 16, who = context.packageName)
-        val intent = Intent(context, ModelDownloadService::class.java).apply {
-            setAction(ModelDownloads.ACTION_START)
-            putExtra(ModelDownloads.EXTRA_CARD, ModelDownloads.cardJson(card))
-            putExtra(ModelDownloads.EXTRA_ALLOWS_CELLULAR, true)
-        }
-        val service = Robolectric.buildService(ModelDownloadService::class.java).create().get()
-        assertEquals(Service.START_NOT_STICKY, service.onStartCommand(intent, 0, 1))
-
-        waitUntil { runBlocking { watcher.state(card) } == PhoneModelState.Ready }
-        for ((path, payload) in payloads) {
-            assertArrayEquals(path, payload, File(File(folder, card.sha256), path).readBytes())
-        }
-        watcher.close()
     }
 
     @Test

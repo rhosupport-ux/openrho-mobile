@@ -12,6 +12,6 @@ dependencies {
     implementation(project(":core"))
     api(libs.okhttp)
     testImplementation(libs.okhttp.mockwebserver)
-    // ModelDownloads: the job service, the dataSync service and the notification.
+    // ModelDownloads: the job service and the notification.
     testImplementation(libs.robolectric)
 }
