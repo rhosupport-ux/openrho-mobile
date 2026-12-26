@@ -85,6 +85,13 @@ class RhoOmniChatsTests {
         refused { ask("chats.send", words("chat" to "a")) }
     }
 
+    @Test fun aStopEndsTheWorkOfTheNamedChat() {
+        assertTrue("chats.stop" in RhoOmniChats.methods)
+        assertEquals("""{"interrupted":"Roof"}""", ask("chats.stop", words("chat" to "a"), "interrupt_session" to """{"interrupted":"Roof"}"""))
+        assertEquals(listOf("""interrupt_session {"session_id":"a"}"""), asked)
+        refused { ask("chats.stop") }
+    }
+
     @Test fun aNewChatStartsInTheFolderThatWasSaidOrTheOneInFront() {
         val projects = "list_projects" to """[{"name":"books","directory":"/work/books"},{"name":"roof","directory":"/work/roof"},{"name":"roof","directory":"/old/roof"}]"""
         val made = "create_session" to """{"created":"new","project":"books"}"""

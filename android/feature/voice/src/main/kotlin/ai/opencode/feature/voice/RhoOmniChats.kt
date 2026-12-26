@@ -14,7 +14,7 @@ import kotlinx.serialization.json.JsonPrimitive
  */
 object RhoOmniChats {
     /** What this app offers when it opens a call; the room's method is `rhobear.` before the name. */
-    val methods = listOf("chats.list", "chats.read", "chats.send", "chats.start", "chats.open")
+    val methods = listOf("chats.list", "chats.read", "chats.send", "chats.start", "chats.open", "chats.stop")
 
     /** An answer may be 15 KB: older messages and chats go first, never the newest. */
     const val ANSWER_LIMIT = 14_000
@@ -53,6 +53,7 @@ object RhoOmniChats {
                     ) + listOfNotNull(made["send_error"]?.let { "message_not_sent" to it }),
                 )
             }
+            "chats.stop" -> use("interrupt_session", "session_id" to need("chat"))
             "chats.open" -> { use("open_session", "session_id" to need("chat")); JsonObject(emptyMap()) }
             else -> throw OpenCodeClientError("Unknown request $name.")
         }
