@@ -31,13 +31,17 @@ struct MyBoardSettingsView: View {
           Button {
             $pictureName.withLock { $0 = "" }
           } label: {
-            Label("Sky", systemImage: pictureName.isEmpty ? "checkmark" : "cloud")
+            Label("Sky", systemImage: "cloud").frame(maxWidth: .infinity)
           }
+          .buttonStyle(RhoChoiceStyle(isChosen: pictureName.isEmpty))
+          .accessibilityAddTraits(pictureName.isEmpty ? [.isSelected] : [])
           PhotosPicker(selection: $picked, matching: .images) {
-            Label("Your photo", systemImage: pictureName.isEmpty ? "photo" : "checkmark")
+            Label("Your photo", systemImage: "photo").frame(maxWidth: .infinity)
           }
+          .buttonStyle(RhoChoiceStyle(isChosen: !pictureName.isEmpty))
+          .accessibilityAddTraits(pictureName.isEmpty ? [] : [.isSelected])
         }
-        .buttonStyle(RhoButtonStyle())
+        .frame(minHeight: 44)
         if pickFailed {
           Text("That picture could not be opened.").font(.footnote).foregroundStyle(ThemePalette.stopped)
         }

@@ -672,6 +672,11 @@ nonisolated enum ThemePalette {
   static let uiSendButtonForeground = UIColor { traits in traits.buttonLook == .silver ? black : .white }
   static let sendButtonForeground = Color(uiColor: uiSendButtonForeground)
 
+  /// The chosen one of a few: black by day, a lifted dark ground after dark.
+  static let chosenBackground = Color(uiColor: UIColor { traits in
+    traits.buttonLook == .silver ? silver : traits.userInterfaceStyle == .dark ? UIColor(white: 0.15, alpha: 1) : black
+  })
+
   /// The thin silver edge every button and chip wears.
   static let buttonEdge = Color(.sRGB, red: 0.6, green: 0.62, blue: 0.66, opacity: 1)
   /// Silver grey with black letters, only under the finger.

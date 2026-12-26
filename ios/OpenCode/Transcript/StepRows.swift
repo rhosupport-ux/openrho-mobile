@@ -114,9 +114,10 @@ struct NowStepLine: View {
             .lineLimit(1)
           RhoBall()
         }
+        .foregroundStyle(.primary)
         .padding(.horizontal, 14)
         .frame(minHeight: 34)
-        .modifier(RhoFill(shape: Capsule()))
+        .openCodeGlass(in: .capsule, interactive: true)
         .padding(.vertical, 5)
         .contentShape(.rect)
       }

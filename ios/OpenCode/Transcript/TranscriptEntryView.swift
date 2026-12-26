@@ -552,8 +552,8 @@ struct TranscriptEntryView: View {
 
   // MARK: Inline Rows
 
-  /// “Searched the web, read 6 pages”, opening to one row per tool on the band code
-  /// and tables use. Grouping, notices and counting are unchanged.
+  /// A run of tool work: the calm step stream, or one collapsed line when it holds no work.
+  @ViewBuilder
   private func inlineToolGroupView(tools: [OpenCodeTranscriptItem]) -> some View {
     // A run with work in it is the calm stream: its lines stand, with no header over them.
     // Thoughts or notices alone keep their one collapsed line.
@@ -593,6 +593,7 @@ struct TranscriptEntryView: View {
     .accessibilityIdentifier("step-stream")
   }
 
+  /// “Searched the web, read 6 pages”: thoughts or notices alone, opening to one row each.
   private func collapsedToolGroupView(tools: [OpenCodeTranscriptItem]) -> some View {
     let key = rowID ?? entry.id
     let startsOpen = disclosure.opensThoughts && tools.contains { if case .thought = $0 { true } else { false } }

@@ -65,6 +65,7 @@ struct OnePickerChip: View {
         chipRow(key: key, scale: scale, levelLabel: levelLabel, withWord: showWord)
         chipRow(key: key, scale: scale, levelLabel: levelLabel, withWord: false)
       }
+      .modifier(RhoChip())
       .geometryGroup()
       .animation(chipAnim, value: key)
       .animation(chipAnim, value: levelLabel)

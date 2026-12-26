@@ -34,26 +34,56 @@ struct RhoButtonStyle: ButtonStyle {
   }
 }
 
-/// A few words to choose between, as chips; the chosen one carries a tick and a brighter edge.
+/// A message box chip: black, as every labelled action is.
+struct RhoChip: ViewModifier {
+  @Environment(\.buttonLook) private var look
+
+  func body(content: Content) -> some View {
+    content
+      // Its own words are read on the chip's ground, not the page's.
+      .environment(\.colorScheme, look == .silver ? .light : .dark)
+      .padding(.horizontal, 11)
+      .frame(height: 32)
+      .modifier(RhoFill(shape: Capsule()))
+  }
+}
+
+/// One of a few choices: bare until chosen, so a row of them is no wall of black.
+struct RhoChoiceStyle: ButtonStyle {
+  let isChosen: Bool
+
+  func makeBody(configuration: Configuration) -> some View {
+    let ink = configuration.isPressed ? ThemePalette.pressedSilverInk
+      : isChosen ? ThemePalette.sendButtonForeground : Color.primary
+    let ground = configuration.isPressed ? ThemePalette.pressedSilver
+      : isChosen ? ThemePalette.chosenBackground : Color.clear
+    configuration.label
+      .font(.subheadline.weight(.semibold))
+      .foregroundStyle(ink)
+      .tint(ink)
+      .padding(.horizontal, 12)
+      .frame(minHeight: 36)
+      .background(ground, in: .capsule)
+      .overlay { if isChosen { Capsule().strokeBorder(ThemePalette.buttonEdge, lineWidth: 1) } }
+      .contentShape(.capsule)
+  }
+}
+
+/// A few words to choose between.
 struct RhoChoice<Value: Hashable>: View {
   let values: [Value]
   @Binding var chosen: Value
   let title: (Value) -> String
 
   var body: some View {
-    HStack(spacing: 8) {
+    HStack(spacing: 6) {
       ForEach(values, id: \.self) { value in
         Button {
           chosen = value
         } label: {
-          HStack(spacing: 5) {
-            if value == chosen { Image(systemName: "checkmark").font(.caption.weight(.bold)) }
-            Text(title(value)).lineLimit(1)
-          }
-          .frame(maxWidth: .infinity)
+          Text(title(value)).lineLimit(1).frame(maxWidth: .infinity)
         }
-        .buttonStyle(RhoButtonStyle())
-        .overlay { if value == chosen { Capsule().strokeBorder(ThemePalette.buttonEdge, lineWidth: 2.5).allowsHitTesting(false) } }
+        .buttonStyle(RhoChoiceStyle(isChosen: value == chosen))
         .frame(minHeight: 44)
         .accessibilityAddTraits(value == chosen ? [.isSelected] : [])
       }
