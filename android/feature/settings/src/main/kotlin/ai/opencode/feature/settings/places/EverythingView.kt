@@ -94,9 +94,7 @@ fun EverythingView(
         // A shelf or a card goes back to what it was opened from; after that, to the tiles.
         BackHandler { send(Action.Opened(null)) }
         Column(modifier.fillMaxSize().background(OpenCodeTheme.colors.canvas).statusBarsPadding().consumeWindowInsets(WindowInsets.statusBars)) {
-            OpenCodeIconButton(onClick = { send(Action.Opened(null)) }) {
-                OpenCodeIcon(SFSymbol.ChevronBackward, contentDescription = stringResource(R.string.settings_places_back), size = 22.dp, tint = OpenCodeTheme.colors.text)
-            }
+            OpenCodeIconButton(SFSymbol.ChevronBackward, stringResource(R.string.settings_places_back), onClick = { send(Action.Opened(null)) })
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when (open) {
                     Open.Catalog -> LookAroundView(state, rememberStartCatalog(), hasComputer, send)

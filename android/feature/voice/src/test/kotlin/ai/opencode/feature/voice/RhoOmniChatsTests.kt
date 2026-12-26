@@ -136,7 +136,7 @@ class RhoOmniChatsTests {
         assertTrue(long.encodeToByteArray().size < 12_200)
     }
 
-    /** Through the call: Rho names one thing, the phone does it with its own hands and answers him, no other model asked. */
+    /** Through the call: Rho names one thing, the phone does it with its own hands, no other model asked. */
     @Test fun rhoStartsAChatWithThePhonesOwnHands() = voiceTest { h ->
         val made = VoiceFeatureTestSupport.session("ses_new", "", "/front")
         val calls = LockIsolated(listOf<String>())
@@ -157,9 +157,13 @@ class RhoOmniChatsTests {
         }
         store.exhaustive = false
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall("rpc_1", "chats.start", words("message" to "Write the invoice"))))
+        // With words to send, nothing happens until they tap the button.
         eventually { answers.value.isNotEmpty() }
+        assertEquals(emptyList<String>(), calls.value)
+        assertEquals("rpc_1 ${RhoOmniChats.WAITING}", answers.value.first())
+        store.send(VoiceFeature.Action.ChatAskConfirmed)
+        eventually { calls.value.size == 2 }
         assertEquals(listOf("create /front", "prompt ses_new"), calls.value)
-        assertEquals("""rpc_1 {"id":"ses_new","title":"","folder":"front"}""", answers.value.first())
         h.skipInFlightEffects()
     }
 }
