@@ -21,7 +21,7 @@ struct StartTabs<Chat: View>: View {
     let usesBar = hasComputer && start.usesBar
     let tab: StartFeature.Tab = showsSettings || start.showsChat ? .thread : start.tab
     let isFolderOpen = usesBar && start.isFolderOpen && !showsSettings
-    let home = store.scope(state: \.home, action: \.home)
+    let home = store.scope(\.home, action: \.home)
     // A wide screen keeps the bar under the chat too: its header has the sidebar's button, not Back.
     let showsBar = !showsSettings && !isTyping && (!usesBar || isFolderOpen || tab != .thread || width == .regular)
     VStack(spacing: 0) {
