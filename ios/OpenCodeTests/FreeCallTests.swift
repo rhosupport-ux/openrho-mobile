@@ -146,6 +146,21 @@ struct FreeCallCoordinatorTests {
     await bench.end()
   }
 
+  /// A stream that dropped and came back missed the first step. The finished
+  /// reply fills that in, and never tells the rest again.
+  @Test func aGapInTheStreamNeverBringsTheWholeStoryBack() async throws {
+    let bench = FreeCallBench()
+    try await bench.begin()
+    await bench.say("Sort my Downloads.")
+    await bench.pause()
+    await bench.write(.textEnded(messageID: "m2", ordinal: 0, text: "The films are moved."))
+    await bench.drain()
+    await bench.call.completeFunction(callID: "free-1", output: "[COMPLETE] I found the folder.\n\nThe films are moved.")
+    await bench.settle()
+    #expect(bench.rendered.value == ["The films are moved.", "I found the folder."])
+    await bench.end()
+  }
+
   @Test func talkingOverItStopsItAndIsTheNextTurn() async throws {
     let bench = FreeCallBench()
     try await bench.begin()
