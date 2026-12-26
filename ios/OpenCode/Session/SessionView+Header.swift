@@ -196,10 +196,16 @@ extension SessionView {
     return session.title
   }
 
-  /// The capsule's second line: the project, which a draft knows before
-  /// the session list does.
+  /// The capsule's second line: where the chat runs, which a draft knows
+  /// before the session list does.
   private var headerProjectName: String? {
-    listContext.project?.name ?? (store.isDraft || store.session?.id == store.draftBecameSessionID ? store.draftProject?.name : nil)
+    // A Chat chat's own folder says nothing; a helper or a copy that runs in
+    // another folder says that folder.
+    guard !store.isChatSide, store.session?.agent != ChatSideModel.chatAgent,
+          let directory = store.session?.directory ?? store.draftProject?.directory else { return nil }
+    return ChatPlace(
+      directory: directory, project: listContext.project ?? store.draftProject, server: store.server, computers: savedServers
+    ).title
   }
 
   static func headerProjectColor(for contrast: ColorSchemeContrast) -> Color {
@@ -243,12 +249,17 @@ extension SessionView {
               .lineLimit(1)
               .motionSwapTransition()
           } else if let project {
-            ProjectHeaderSubtitle(project: project)
-              .font(HeaderBlurTunables.projectFont.value.font)
-              .foregroundStyle(projectStyle)
-              .lineLimit(1)
-              .truncationMode(.tail)
-              .motionSwapTransition()
+            HStack(spacing: 4) {
+              Image(systemName: "folder.fill")
+                .imageScale(.small)
+                .accessibilityHidden(true)
+              ProjectHeaderSubtitle(project: project)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            }
+            .font(HeaderBlurTunables.projectFont.value.font)
+            .foregroundStyle(projectStyle)
+            .motionSwapTransition()
           }
         }
         // A wider inset than the controls' 16 pt sets the text clear of the

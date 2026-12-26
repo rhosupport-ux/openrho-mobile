@@ -97,7 +97,8 @@ extension SessionView {
         Color.clear
           .frame(height: 0)
           .overlay(alignment: .bottom) {
-            if showsDraftProjects {
+            // Written into, the box itself says where the chat runs; a Chat chat keeps its computer row.
+            if showsDraftProjects, !(isComposingDraft && store.canChooseProject) {
               VStack(spacing: 0) {
                 if showsStarterPrompts {
                   let under = headerHeight + 50
@@ -111,7 +112,6 @@ extension SessionView {
                     server: store.server,
                     projects: store.recentProjects,
                     chosen: store.draftProject,
-                    isComposing: isComposingDraft,
                     onPick: { store.send(.draftProjectTapped($0)) },
                     onAll: { store.send(.projectButtonTapped) },
                     computers: draftComputers,
@@ -806,6 +806,20 @@ extension SessionView {
     }
   }
 
+  /// Where the new chat will run, the message box's first line.
+  private var placeLine: some View {
+    let directory = store.draftProject?.directory
+    return PlaceChip(
+      place: ChatPlace(
+        directory: directory, project: store.draftProject, server: store.server, computers: savedServers,
+        isGone: directory != nil && store.goneFolder == directory
+      ),
+      onPick: { store.send(.projectButtonTapped) },
+      onCopy: { store.send(.copyTextTapped($0)) }
+    )
+    .task(id: [store.server.persistenceID, directory ?? ""]) { store.send(.placeShown) }
+  }
+
   var composer: some View {
     let (composerExpanded, composerControls) = composerPresentation
     let recording = store.dictationHold != nil
@@ -822,7 +836,10 @@ extension SessionView {
       hasNonLocationAttachments: opensNonLocationAttachments,
       reduceMotion: reducedMotion
     )
-    return ComposerFoldLayout(isFolded: recording, attachmentRevealProgress: attachmentRevealProgress) {
+    return VStack(alignment: .leading, spacing: 0) {
+      // Outside the fold below, which closes over whatever stands above the field.
+      if store.canChooseProject, !recording, bar == nil { placeLine.transition(.opacity) }
+      ComposerFoldLayout(isFolded: recording, attachmentRevealProgress: attachmentRevealProgress) {
         if hasComposerAttachments {
           pendingAttachmentsRow(composerExpanded: composerExpanded)
             #if DEBUG
@@ -1037,6 +1054,7 @@ extension SessionView {
             .composerFolds()
         }
       }
+    }
     .padding(.horizontal, ComposerTunables.innerHorizontal.value)
     .padding(.bottom, ComposerTunables.innerVertical.value)
     .modifier(ComposerKeyboardSpacing(top: true, recording: recording))

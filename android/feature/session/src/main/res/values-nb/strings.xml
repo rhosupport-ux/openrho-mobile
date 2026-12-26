@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Velg hvor chatten starter</string>
     <string name="session_draft_computer_choose">Velg datamaskin</string>
+    <string name="session_place_copy">Kopier sti</string>
+    <string name="session_place_whole">Vis hele stien</string>
+    <string name="session_place_search">Søk, eller lim inn en sti</string>
+    <string name="session_place_open_path">Åpne %1$s</string>
     <string name="session_project_choose_folder">Velg mappe…</string>
     <string name="session_project_all_projects">Alle prosjekter</string>
     <string name="session_project_selected_description">Valgt</string>

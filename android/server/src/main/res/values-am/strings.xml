@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">ይህ አገልጋይ የክፍለ ጊዜ አገናኞች የሉትም። OpenRho በእሱ ላይ ያዘምኑት።</string>
     <string name="server_error_archiving_unsupported">ይህ አገልጋይ ማህደረ መቃኘትን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ።</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">የእርስዎ የቤት አቃፊ</string>
+    <string name="server_place_none">አቃፊ ይምረጡ</string>
+    <string name="server_place_gone">ይህ አቃፊ የለም። ሌላ ይምረጡ።</string>
+    <string name="server_place_on">%1$s በ%2$s ላይ</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho በአካባቢዎ አውታረ መረብ ያሉ መሣሪያዎችን እንዲያገኝ አልተፈቀደለትም። በቅንብሮች ውስጥ ለOpenRho በአቅራቢያ ያሉ መሣሪያዎችን ፈቃድ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
 

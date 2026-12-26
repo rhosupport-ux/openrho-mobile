@@ -17,6 +17,7 @@ import ai.opencode.core.motion.HouseMotion
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
+import ai.opencode.server.ServerSharedKeys
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Store
 import ai.opencode.core.store.StoreOf
@@ -1141,7 +1142,8 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
         }
         State.ActivePicker.model -> SessionModelPicker(store)
         State.ActivePicker.project -> {
-            val project by store.observe { ProjectSheetModel(it.filteredProjects, it.draftProject, it.projectFilter) }
+            val project by store.observe { ProjectSheetModel(it.filteredProjects, it.draftProject, it.projectFilter, it.server) }
+            val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
             val folderBrowser = store.rememberOptionalScope<FolderBrowserFeature.State, FolderBrowserFeature.Action>(
                 { it.folderBrowser },
                 { Action.FolderBrowser(PresentationAction.Presented(it)) },
@@ -1154,6 +1156,8 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
                 onProjectPicked = { store.send(Action.ProjectPicked(it)) },
                 onCancel = dismiss,
                 folderBrowser = folderBrowser,
+                computers = draftComputers(savedServers, project.server),
+                onPickComputer = { store.send(Action.ServerPicked(it)) },
             )
         }
         State.ActivePicker.requests -> {
@@ -1202,6 +1206,7 @@ private data class ProjectSheetModel(
     val projects: List<ai.opencode.server.model.OpenCodeProject>,
     val draftProject: ai.opencode.server.model.OpenCodeProject?,
     val filter: String,
+    val server: ai.opencode.server.OpenCodeServer,
 )
 
 private fun sessionSheetDetails(state: State) = SessionSheetDetails(

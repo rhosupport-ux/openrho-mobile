@@ -82,6 +82,12 @@
     <string name="server_error_chat_connectors_unsupported">На цьому комп’ютері немає з’єднувачів для чатів. Оновіть OpenRho на ньому.</string>
     <string name="server_error_archiving_unsupported">Цей комп’ютер ще не вміє архівувати. Оновіть OpenRho на ньому.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Ваша домашня папка</string>
+    <string name="server_place_none">Виберіть папку</string>
+    <string name="server_place_gone">Цієї папки вже немає. Виберіть іншу.</string>
+    <string name="server_place_on">%1$s на %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho не має дозволу на доступ до пристроїв у локальній мережі. У налаштуваннях увімкніть для OpenRho дозвіл «Пристрої поблизу» й повторіть спробу.</string>
 

@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">यस सर्भरमा सत्र कनेक्टरहरू छैनन्। त्यसमा OpenRho अपडेट गर्नुहोस्।</string>
     <string name="server_error_archiving_unsupported">यो सर्भरमा आर्काइभ गर्ने सुविधा छैन। तपाईंको सर्भरमा OpenRho अपडेट गर्नुहोस्।</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">तपाईंको गृह फोल्डर</string>
+    <string name="server_place_none">फोल्डर छान्नुहोस्</string>
+    <string name="server_place_gone">यो फोल्डर अब छैन। अर्को छान्नुहोस्।</string>
+    <string name="server_place_on">%2$s मा %1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho लाई तपाईंको स्थानीय नेटवर्कका उपकरणहरूसँग जडान गर्ने अनुमति छैन। सेटिङहरूमा OpenRho का लागि नजिकका उपकरणहरूको अनुमति दिनुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
 

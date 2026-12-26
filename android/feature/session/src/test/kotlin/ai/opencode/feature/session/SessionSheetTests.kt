@@ -748,19 +748,6 @@ class SessionSheetTests {
 
     // region What the sheet shows
 
-    @Test fun homeDirectoriesReadAsTilde() {
-        for ((directory, shown) in listOf(
-            "/Users/kit/code/opencode-ios" to "~/code/opencode-ios",
-            "/home/dev/app" to "~/app",
-            "/root/work" to "~/work",
-            "/Users/kit" to "~",
-            "/fixture/approval-playground" to "/fixture/approval-playground",
-            "/Users" to "/Users",
-        )) {
-            assertEquals(shown, SessionSheetFormat.displayPath(directory))
-        }
-    }
-
     @Test fun levelBarsFillUpToTheChosenLevel() {
         val variants = ModelVariant.sorted(listOf("high", "low", "max", "medium"))
         assertEquals(3, ModelLevelBars.filled(variants = variants, level = "high"))
