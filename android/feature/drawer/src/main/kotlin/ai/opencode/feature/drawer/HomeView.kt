@@ -17,7 +17,6 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.res.stringResource
-import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.feature.drawer.catchup.CatchUpChrome
 import ai.opencode.feature.drawer.catchup.CatchUpFeature
 import ai.opencode.feature.drawer.catchup.CatchUpStage
@@ -469,9 +468,11 @@ private fun HomeSessionStack(
             SessionView(
                 root,
                 navigationIcon = {
-                    if (onBack != null && !usesSidebar) OpenCodeIconButton(onClick = onBack) {
-                        OpenCodeIcon(SFSymbol.ChevronBackward, contentDescription = stringResource(R.string.drawer_back_to_list), size = 22.dp)
-                    } else HomeDrawerButton(store, view, usesSidebar)
+                    if (onBack != null && !usesSidebar) {
+                        OpenCodeIconButton(SFSymbol.ChevronBackward, stringResource(R.string.drawer_back_to_list), onClick = onBack)
+                    } else {
+                        HomeDrawerButton(store, view, usesSidebar)
+                    }
                 },
                 listContext = listContext,
                 onCatchUpOpen = if (catchingUp) onCatchUpOpen else null,
