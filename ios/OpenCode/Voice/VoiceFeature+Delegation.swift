@@ -309,15 +309,33 @@ extension VoiceFeature {
     let client = openCodeClient
     let voiceCall = voiceCall
     return .run { send in
-      var chat = RhoOmniAsk.said("folder", in: arguments)
-        ?? directory.split(whereSeparator: { $0 == "/" || $0 == "\\" }).last.map(String.init) ?? "your folder"
-      if name != "chats.start" {
-        do throws(OpenCodeClientError) {
+      var arguments = arguments
+      var chat = ""
+      do throws(OpenCodeClientError) {
+        if name == "chats.start" {
+          // The card shows the folder the chat will really start in, and that one is run.
+          var folder = directory
+          if let said = RhoOmniAsk.said("folder", in: arguments) {
+            if RhoOmniChats.isPath(said) {
+              folder = said
+            } else {
+              let projects = try await client.homeSnapshot(server).projects.prefix(20)
+              folder = try RhoOmniChats.pick(
+                said, from: projects.map { .object(["name": .string($0.name), "directory": .string($0.directory)]) }
+              )
+            }
+          }
+          if case var .object(given) = arguments, !folder.isEmpty {
+            given["folder"] = .string(folder)
+            arguments = .object(given)
+          }
+          chat = folder.split(whereSeparator: { $0 == "/" || $0 == "\\" }).last.map(String.init) ?? "your folder"
+        } else {
           chat = try await client.getSession(server, RhoOmniAsk.said("chat", in: arguments) ?? "").title
-        } catch {
-          await voiceCall.completeFunction(callID, RhoOmniChats.failure("That chat wasn’t found."))
-          return
         }
+      } catch {
+        await voiceCall.completeFunction(callID, RhoOmniChats.failure(name == "chats.start" ? error.message : "That chat wasn’t found."))
+        return
       }
       await send(.rhoAsked(RhoOmniAsk(callID: callID, name: name, arguments: arguments, chat: chat)))
     }

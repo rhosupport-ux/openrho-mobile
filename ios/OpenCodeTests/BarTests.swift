@@ -90,4 +90,27 @@ struct RhoOmniAskTests {
     #expect(ask.words == "Use the cheaper quote.")
     #expect(RhoOmniChats.problem(RhoOmniAsk.waiting) == nil)
   }
+
+  @Test @MainActor
+  func aSecondAskNeverTakesTheCardAndATapAnswersOnlyItsOwn() async {
+    let server = OpenCodeServer(url: "http://10.0.0.5:4096", username: "opencode", password: "p")
+    let session = OpenCodeSession(id: "a", title: "Roof", projectID: "p", directory: "/roof", updatedAt: .distantPast)
+    let answered = LockIsolated<[String]>([])
+    let store = TestStore(initialState: VoiceFeature.State(server: server, session: session)) { VoiceFeature() } withDependencies: {
+      $0.voiceCall.completeFunction = { callID, _ in answered.withValue { $0.append(callID) } }
+    }
+    store.exhaustivity = .off
+    let first = RhoOmniAsk(callID: "1", name: "chats.stop", arguments: .object(["chat": .string("a")]), chat: "Roof")
+    var second = first
+    second.callID = "2"
+    await store.send(.rhoAsked(first))
+    await store.send(.rhoAsked(second))
+    #expect(store.state.rhoAsk == first)
+    await store.send(.rhoAskAnswered(callID: "2", isYes: true))
+    #expect(store.state.rhoAsk == first)
+    await store.send(.rhoAskAnswered(callID: "1", isYes: false))
+    #expect(store.state.rhoAsk == nil)
+    await store.finish()
+    #expect(answered.value.sorted() == ["1", "2"])
+  }
 }

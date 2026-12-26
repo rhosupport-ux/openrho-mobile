@@ -640,7 +640,8 @@ struct VoiceFeature {
     case screenRequest(VoiceScreenRequestFeature.Action)
     case openLink(VoiceOpenLinkFeature.Action)
     case rhoAsked(RhoOmniAsk)
-    case rhoAskAnswered(Bool)
+    /// The tap on one card, by its request: a tap never answers a card it wasn't shown on.
+    case rhoAskAnswered(callID: String, isYes: Bool)
     case callAudio(VoiceCallAudioFeature.Action)
     case serverVoiceSupportUpdated(ServerVoiceSupport)
     /// What a starting call's broker said of its voice models, asked because
@@ -1242,14 +1243,17 @@ struct VoiceFeature {
 
       case let .rhoAsked(ask):
         guard !state.phase.isTerminal else { return .none }
+        guard state.rhoAsk == nil else {
+          return completeFunction(callID: ask.callID, output: RhoOmniAsk.busy)
+        }
         state.rhoAsk = ask
         state.floatingStage.dragTarget = nil
         state.floatingStage.stage = .orb
         state.floatingStage.isHeld = true
         return completeFunction(callID: ask.callID, output: RhoOmniAsk.waiting)
 
-      case let .rhoAskAnswered(isYes):
-        guard let ask = state.rhoAsk else { return .none }
+      case let .rhoAskAnswered(callID, isYes):
+        guard let ask = state.rhoAsk, ask.callID == callID else { return .none }
         state.rhoAsk = nil
         state.floatingStage.isHeld = state.holdsClientToolCard
         guard isYes, !state.phase.isTerminal else { return .none }

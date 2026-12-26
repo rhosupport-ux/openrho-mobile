@@ -33,6 +33,9 @@ nonisolated struct RhoOmniAsk: Equatable, Sendable {
   {"status":"waiting_for_confirmation","note":"Nothing is sent or stopped yet. The phone shows them the chat and the exact words; they have to tap the button."}
   """
 
+  /// One card at a time: a second ask never takes the place of the one being read.
+  static let busy = RhoOmniChats.failure("Another request is still waiting for their tap. Ask again after they answer.")
+
   /// The tapped yes runs under this name; Rho's own request is already answered.
   static let confirmed = "confirmed_"
 
@@ -52,22 +55,40 @@ nonisolated struct RhoOmniAsk: Equatable, Sendable {
   }
 }
 
-/// The ask's row on the call's card.
+/// The ask's row on the call's card: every word that will be sent, to scroll when long.
 struct RhoOmniAskCard: View {
   let store: StoreOf<VoiceFeature>
   let ask: RhoOmniAsk
+  @State private var wordsHeight: CGFloat = 0
 
   var body: some View {
-    VoiceCallRowContent(
-      systemImage: ask.name == "chats.stop" ? "stop.circle" : "paperplane", title: ask.title, detail: ask.words, detailLines: 12,
-      spoken: ["Needs your input.", ask.title, ask.words].compactMap(\.self).joined(separator: " ")
-    ) {
-      VoiceCallRowIconButton(systemImage: "xmark", label: "Not now") { store.send(.rhoAskAnswered(false)) }
-        .accessibilityIdentifier("voice-rho-ask-not-now")
-      VoiceCallRowPrimaryButton(title: ask.action) { store.send(.rhoAskAnswered(true)) }
-        .accessibilityIdentifier("voice-rho-ask-yes")
+    VStack(alignment: .leading, spacing: 8) {
+      Text(ask.title).font(.subheadline.weight(.semibold))
+      if let words = ask.words {
+        ScrollView {
+          Text(words)
+            .font(.footnote)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 }
+        }
+        .frame(height: min(max(wordsHeight, 18), 220))
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.visible)
+        .scrollIndicatorsFlash(onAppear: true)
+      }
+      HStack(spacing: ComposerTunables.trailingSpacing.value) {
+        Spacer()
+        VoiceCallRowIconButton(systemImage: "xmark", label: "Not now") { store.send(.rhoAskAnswered(callID: ask.callID, isYes: false)) }
+          .accessibilityIdentifier("voice-rho-ask-not-now")
+        VoiceCallRowPrimaryButton(title: ask.action) { store.send(.rhoAskAnswered(callID: ask.callID, isYes: true)) }
+          .accessibilityIdentifier("voice-rho-ask-yes")
+      }
     }
+    .padding(.leading, VoiceCallRowMetrics.glyphCenter - 8)
+    .padding(.trailing, VoiceCallRowMetrics.trailingInset)
+    .padding(.vertical, ComposerTunables.innerVertical.value)
     .accessibilityElement(children: .contain)
+    .accessibilityLabel("Needs your input. \(ask.title)")
     .accessibilityIdentifier("voice-rho-ask")
   }
 }

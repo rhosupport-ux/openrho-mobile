@@ -122,12 +122,12 @@ nonisolated enum RhoOmniChats {
     return .array(kept)
   }
 
-  private static func isPath(_ said: String) -> Bool {
+  static func isPath(_ said: String) -> Bool {
     said.hasPrefix("/") || said.range(of: #"^[A-Za-z]:[\\/]"#, options: .regularExpression) != nil
   }
 
   /// A folder said by name is one of the computer's projects.
-  private static func pick(_ said: String, from projects: [RealtimeJSON]) throws(OpenCodeClientError) -> String {
+  static func pick(_ said: String, from projects: [RealtimeJSON]) throws(OpenCodeClientError) -> String {
     let known = projects.compactMap { project -> (name: String, directory: String)? in
       guard let name = project["name"]?.stringValue, let directory = project["directory"]?.stringValue else { return nil }
       return (name, directory)
