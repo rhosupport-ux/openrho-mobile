@@ -57,7 +57,7 @@ struct AppBar: View {
     .accessibilityAddTraits(.isTabBar)
   }
 
-  private func place(_ name: String, isHere: Bool, action: StartFeature.Action, @ViewBuilder icon: () -> some View) -> some View {
+  private func place<Icon: View>(_ name: String, isHere: Bool, action: StartFeature.Action, @ViewBuilder icon: () -> Icon) -> some View {
     Button { send(action) } label: {
       VStack(spacing: 2) {
         icon()

@@ -101,7 +101,7 @@ extension HomeFeature.State {
   func barRows(_ wanted: ChatSide?) -> [BarRow] {
     let status = statusSnapshot()
     let hidden = hiddenSessionIDs
-    let projects = OpenCodeProject.Lookup(projects)
+    let lookup = OpenCodeProject.Lookup(projects)
     let day = DrawerTimestamp.Day(now: .now)
     let isSplit = chatSides.count > 1
     let prefix = server.persistenceID + "|"
@@ -122,7 +122,7 @@ extension HomeFeature.State {
         return BarRow(
           id: session.id,
           title: session.title,
-          project: isChat ? nil : ChatPlace(directory: session.directory, project: projects.resolved(for: session)).folder,
+          project: isChat ? nil : ChatPlace(directory: session.directory, project: lookup.resolved(for: session)).folder,
           words: agentState(for: session, indicator: indicator, status: status)?.words,
           time: day.text(for: session.updatedAt),
           updatedAt: session.updatedAt,
